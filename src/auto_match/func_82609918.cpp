@@ -34,9 +34,8 @@ extern "C" void fn_82D82E28(void *world, void *phantom);
 
 static __forceinline int IndexOf(const PtrArray_82609918 *array, const void *value)
 {
-    int i;
 
-    for (i = 0; i < array->size; i++) {
+    for (int i = 0; i < array->size; i++) {
         if (array->data[i] == value) {
             return i;
         }
@@ -47,19 +46,18 @@ static __forceinline int IndexOf(const PtrArray_82609918 *array, const void *val
 extern "C" void fn_82609918(Group_82609918 *group, Scene_82609918 *scene, int arg)
 {
     void *world = scene->world;
-    int i;
 
-    for (i = 0; i < group->entities.size; i++) {
+    for (int i = 0; i < group->entities.size; i++) {
         if (group->entities.data[i] != 0) {
             fn_82D890C8(world, group->entities.data[i]);
         }
     }
-    for (i = 0; i < group->constraints.size; i++) {
+    for (int i = 0; i < group->constraints.size; i++) {
         if (group->constraints.data[i] != 0) {
             fn_82D891F0(world, group->constraints.data[i]);
         }
     }
-    for (i = 0; i < group->actions.size; i++) {
+    for (int i = 0; i < group->actions.size; i++) {
         if (group->actions.data[i] != 0) {
             fn_8253D5A0(scene, arg, group->actions.data[i]);
         }
@@ -67,7 +65,7 @@ extern "C" void fn_82609918(Group_82609918 *group, Scene_82609918 *scene, int ar
     if (IndexOf(&group->phantoms, 0) == -1) {
         fn_82D86660(world, group->phantoms.data, group->phantoms.size);
     } else {
-        for (i = 0; i < group->phantoms.size; i++) {
+        for (int i = 0; i < group->phantoms.size; i++) {
             if (group->phantoms.data[i] != 0) {
                 fn_82D82E28(world, group->phantoms.data[i]);
             }

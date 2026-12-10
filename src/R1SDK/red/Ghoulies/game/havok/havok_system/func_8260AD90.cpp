@@ -9,6 +9,7 @@
 extern "C" {
 
 typedef struct Error_8260AD90 Error_8260AD90;
+
 struct Error_8260AD90 {
     struct {
         void *slots[3];
@@ -16,15 +17,20 @@ struct Error_8260AD90 {
                        int line);
     } *vt;
 };
+
+// hkErrStream: an hkOstream (0xC bytes) that writes into a caller's buffer.
 typedef struct {
-    unsigned char d[16];
+    void *vtable;
+    unsigned short memSizeAndFlags;
+    short referenceCount;
+    void *writer;
 } Stream_8260AD90;
+
 extern Error_8260AD90 *lbl_8323B464;
-extern void fn_82CEE578(Stream_8260AD90 *s, char *buf, int size);   // hkErrStream's constructor
+extern void fn_82CEE578(Stream_8260AD90 *s, char *buf, int size); // hkErrStream's constructor
 extern void fn_82CE68B8(hkTransform *self, const hkTransform *transform);
 extern hkBool fn_82CE5FE0(const hkRotation *self);
 extern hkBool fn_82CEBF80(const hkRotation *self, const hkRotation &other, float epsilon);
-
 }
 
 extern "C" void fn_8260AD90(hkpPhantom *phantom, const hkTransform &transform)
@@ -69,9 +75,9 @@ extern "C" void fn_8260AD90(hkpPhantom *phantom, const hkTransform &transform)
 
         fn_82CEE578(&s, buf, 0x200);
         *(hkOstream *)&s << "Don't know how to transform this phantom";
-        lbl_8323B464->vt->message(lbl_8323B464, 1, 0x606a578, buf,
-                                  "D:\\Work\\R1SDK\\Olympus_testing\\red\\Ghoulies\\game\\havok\\havok_system.cpp",
-                                  0x47c);
+        lbl_8323B464->vt->message(
+            lbl_8323B464, 1, 0x606a578, buf,
+            "D:\\Work\\R1SDK\\Olympus_testing\\red\\Ghoulies\\game\\havok\\havok_system.cpp", 0x47c);
         ((hkOstream *)&s)->hkOstream::~hkOstream();
         break;
     }

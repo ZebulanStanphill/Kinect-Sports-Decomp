@@ -11,9 +11,11 @@ struct PropVariant_82E7D568 {
     unsigned short reserved1;
     unsigned short reserved2;
     unsigned short reserved3;
+
     union {
         short boolVal;
         unsigned long ulVal;
+
         struct {
             unsigned long cbSize;
             unsigned char *pBlobData;
@@ -90,11 +92,15 @@ extern "C" long fn_82E7D568(void *self, Attributes_82E7D568 *attributes, Stream_
     PropertyStore_82E7D568 *store = 0;
     PropVariant_82E7D568 value;
     long hr;
+    const wchar_t *const isVbr = L"IsVBR";
+    const wchar_t *const leakyBucketPairs = L"ASFLeakyBucketPairs";
+    const wchar_t *const vbrPeak = L"VBR Peak";
+    const wchar_t *const bufferAverage = L"Buffer Average";
 
     InitPropVariant(&value);
     hr = stream->GetPropertyStore(attributes, 0, 0, &store);
     if (hr >= 0) {
-        if (store->GetValue(L"IsVBR", &value) == 0 && value.vt == 11) {
+        if (store->GetValue(isVbr, &value) == 0 && value.vt == 11) {
             hr = attributes->SetUINT32(lbl_8214C170, value.boolVal == -1);
             if (hr < 0) {
                 goto done;
@@ -102,7 +108,7 @@ extern "C" long fn_82E7D568(void *self, Attributes_82E7D568 *attributes, Stream_
         }
         fn_82E50330(&value);
         InitPropVariant(&value);
-        if (store->GetValue(L"VBR Peak", &value) == 0 && value.vt == 19) {
+        if (store->GetValue(vbrPeak, &value) == 0 && value.vt == 19) {
             hr = attributes->SetUINT32(lbl_8214C180, value.ulVal);
             if (hr < 0) {
                 goto done;
@@ -110,7 +116,7 @@ extern "C" long fn_82E7D568(void *self, Attributes_82E7D568 *attributes, Stream_
         }
         fn_82E50330(&value);
         InitPropVariant(&value);
-        if (store->GetValue(L"Buffer Average", &value) == 0 && value.vt == 19) {
+        if (store->GetValue(bufferAverage, &value) == 0 && value.vt == 19) {
             hr = attributes->SetUINT32(lbl_8214C190, value.ulVal);
             if (hr < 0) {
                 goto done;
@@ -118,7 +124,7 @@ extern "C" long fn_82E7D568(void *self, Attributes_82E7D568 *attributes, Stream_
         }
         fn_82E50330(&value);
         InitPropVariant(&value);
-        if (store->GetValue(L"ASFLeakyBucketPairs", &value) == 0 && value.vt == 65) {
+        if (store->GetValue(leakyBucketPairs, &value) == 0 && value.vt == 65) {
             hr = attributes->SetBlob(lbl_8214C1A0, value.blob.pBlobData, value.blob.cbSize);
         }
     }

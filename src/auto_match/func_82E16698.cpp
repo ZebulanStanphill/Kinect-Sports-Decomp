@@ -1,20 +1,10 @@
+// hkPackfileData::getImportsExports() const (slot +0x14 of ??_7hkPackfileData@@6B@): copies the packfile's
+// import and export arrays out (two inlined hkArray assignments).
+#include "havok/hkPackfileData.h"
 #include "havok/hkArrayCopy.h"
 
-struct Pair_82E16698 {
-    int a; /* 0x00 */
-    int b; /* 0x04 */
-};
-
-struct Owner_82E16698 {
-    char pad0[0x4c];
-    hkArray<Pair_82E16698> pairs4c; /* 0x4c */
-    hkArray<Pair_82E16698> pairs58; /* 0x58 */
-};
-
-// Copies the owner's two pair arrays into `out58` and `out4c` (hkArray assignments, inlined).
-extern "C" void fn_82E16698(Owner_82E16698 *self, hkArray<Pair_82E16698> *out58,
-                            hkArray<Pair_82E16698> *out4c)
+void hkPackfileData::getImportsExports(hkArray<Import> &impOut, hkArray<Export> &expOut) const
 {
-    hkArrayCopyFrom(*out58, self->pairs58);
-    hkArrayCopyFrom(*out4c, self->pairs4c);
+    hkArrayCopyFrom(impOut, m_imports);
+    hkArrayCopyFrom(expOut, m_exports);
 }

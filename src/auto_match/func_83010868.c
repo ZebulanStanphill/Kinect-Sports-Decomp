@@ -1,68 +1,107 @@
-typedef struct Info_83010868 { char pad[0x10]; unsigned f10; unsigned f14; char pad2[0x84]; int f9c; } Info_83010868;
-typedef struct Item_83010868 { char pad[8]; Info_83010868 *info; char pad2[8]; unsigned f14; char pad3[0x18]; int f30; } Item_83010868;
-typedef struct Node_83010868 { struct Node_83010868 *next; int pad; Item_83010868 *item; } Node_83010868;
-typedef struct List_83010868 { Node_83010868 *head; Node_83010868 *tail; Node_83010868 *free; int pad[2]; int count; } List_83010868;
-typedef struct Ctx_83010868 { char pad[0x50]; List_83010868 l; char pad2[0x70 - 0x50 - sizeof(List_83010868)]; Node_83010868 *head2; char pad3[0x1c]; unsigned f90; } Ctx_83010868;
-extern int fn_8300F2C0();
-extern int fn_8300F848();
-extern int fn_83019E38();
+typedef struct Info_83010868 {
+    char pad0[0x10];
+    unsigned int id;   /* 0x10 */
+    unsigned int kind; /* 0x14 */
+    char pad18[0x84];
+    int pending; /* 0x9c */
+} Info_83010868;
 
-int fn_83010868(Ctx_83010868 *c, Item_83010868 *target)
+typedef struct Item_83010868 {
+    char pad0[8];
+    Info_83010868 *info; /* 0x08 */
+    char padC[8];
+    unsigned int stamp; /* 0x14 */
+    char pad18[0x18];
+    int count; /* 0x30 */
+} Item_83010868;
+
+typedef struct Node_83010868 {
+    struct Node_83010868 *next;
+    int pad4;
+    Item_83010868 *item; /* 0x08 */
+} Node_83010868;
+
+typedef struct List_83010868 {
+    Node_83010868 *head;
+    Node_83010868 *tail;
+    Node_83010868 *free;
+    int padC[2];
+    int count; /* 0x14 */
+} List_83010868;
+
+typedef struct Ctx_83010868 {
+    char pad0[0x50];
+    List_83010868 active; /* 0x50 */
+    char pad68[0x70 - 0x50 - sizeof(List_83010868)];
+    Node_83010868 *queued; /* 0x70 */
+    char pad74[0x1c];
+    unsigned int time; /* 0x90 */
+} Ctx_83010868;
+
+int fn_83019E38(Node_83010868 **queue, unsigned int id, Item_83010868 **items);
+int fn_8300F848(Ctx_83010868 *ctx, Item_83010868 *item, int flags);
+void fn_8300F2C0(Ctx_83010868 *ctx, Item_83010868 *item);
+
+int fn_83010868(Ctx_83010868 *ctx, Item_83010868 *target)
 {
-  List_83010868 *l;
-  Node_83010868 *n, *prev, *n2;
-  Item_83010868 *it;
-  Info_83010868 *info;
-  int v; unsigned u;
-  Item_83010868 *arr[4];
+    List_83010868 *list;
+    Node_83010868 *node, *prev, *queued;
+    Item_83010868 *item;
+    Info_83010868 *info;
+    int count;
+    unsigned int id;
+    Item_83010868 *items[4];
 
-  if (target != 0) {
-    l = &c->l;
-    prev = 0;
-    for (n = l->head; n != 0; n = n->next) {
-      it = n->item;
-      info = it->info;
-      if (it == target) {
-        v = 0;
-        if ((info->f14 & 0xffffff00) == 0x501100) {
-          v = info->f9c - 1;
-          info->f9c = 0;
+    if (target != 0) {
+        list = &ctx->active;
+        prev = 0;
+        for (node = list->head; node != 0; node = node->next) {
+            item = node->item;
+            info = item->info;
+            if (item == target) {
+                count = 0;
+                if ((info->kind & 0xffffff00) == 0x501100) {
+                    count = info->pending - 1;
+                    info->pending = 0;
+                }
+                id = info->id;
+                items[0] = item;
+                item->stamp = ctx->time;
+                {
+                    int *itemCount = &item->count;
+                    *itemCount = count;
+                }
+                if (fn_83019E38(&ctx->queued, id, items) != 1) {
+                    fn_8300F848(ctx, item, 0);
+                    fn_8300F2C0(ctx, item);
+                }
+                if (node == list->head) {
+                    list->head = node->next;
+                } else {
+                    prev->next = node->next;
+                }
+                if (node == list->tail) {
+                    list->tail = prev;
+                }
+                node->next = list->free;
+                list->free = node;
+                list->count = list->count - 1;
+                return 1;
+            }
+            prev = node;
         }
-        u = info->f10;
-        arr[0] = it;
-        it->f14 = c->f90;
-        it->f30 = v;
-        if (fn_83019E38(&c->head2, u, arr) != 1) {
-          fn_8300F848(c, it, 0);
-          fn_8300F2C0(c, it);
+        for (queued = ctx->queued; queued != 0; queued = queued->next) {
+            item = queued->item;
+            info = item->info;
+            if (item == target) {
+                if ((info->kind & 0xffffff00) == 0x501100) {
+                    item->count = info->pending + item->count;
+                    return 1;
+                }
+                item->count = item->count + 1;
+                break;
+            }
         }
-        if (n == l->head) {
-          l->head = n->next;
-        } else {
-          prev->next = n->next;
-        }
-        if (n == l->tail) {
-          l->tail = prev;
-        }
-        n->next = l->free;
-        l->free = n;
-        l->count = l->count - 1;
-        return 1;
-      }
-      prev = n;
     }
-    for (n2 = c->head2; n2 != 0; n2 = n2->next) {
-      it = n2->item;
-      info = it->info;
-      if (it == target) {
-        if ((info->f14 & 0xffffff00) == 0x501100) {
-          it->f30 = info->f9c + it->f30;
-          return 1;
-        }
-        it->f30 = it->f30 + 1;
-        break;
-      }
-    }
-  }
-  return 1;
+    return 1;
 }

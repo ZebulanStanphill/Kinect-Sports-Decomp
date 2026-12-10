@@ -1,161 +1,146 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Pair_824E7E68 {
+    unsigned int first;
+    unsigned int second;
+} Pair_824E7E68;
 
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_82520158();
-extern int fn_8262FEC8();
-extern int fn_82631488();
-extern int fn_82631830();
-extern int fn_82631BF8();
-extern int fn_826438C0();
-extern int fn_82A1EFC0();
+typedef struct ShaderState_824E7E68 {
+    unsigned int shaders[16];
+    unsigned char vertexCache[0x12c0];
+    Pair_824E7E68 vertexBounds[2];
+    unsigned char textureCache[0x3c0];
+    Pair_824E7E68 textureBounds[2];
+    unsigned char depthCache[0x3c0];
+    Pair_824E7E68 depthBounds[2];
+} ShaderState_824E7E68;
 
-/* WARNING: Inlined function: __savegprlr_29 */
-
-void fn_824E7E68(undefined4 *param_1)
-
+static __forceinline void ClearBounds_824E7E68(Pair_824E7E68 *end)
 {
-  int iVar2;
-  undefined4 uVar3;
-  undefined8 uVar1;
-  undefined4 uStack_60;
-  undefined1 auStack_5c [4];
-  undefined1 auStack_58 [4];
-  undefined1 auStack_54 [4];
-  undefined1 auStack_50 [4];
-  undefined1 auStack_4c [4];
-  undefined1 auStack_48 [4];
-  undefined1 auStack_44 [4];
-  undefined1 auStack_40 [4];
-  undefined1 auStack_3c [4];
-  undefined1 auStack_38 [4];
-  undefined1 auStack_34 [4];
-  undefined1 auStack_30 [4];
-  undefined1 auStack_2c [12];
-  
-  fn_82520158(0xffffffff821c1708,&uStack_60,0);
-  fn_82520158(0xffffffff821c172c,auStack_5c,0);
-  fn_82520158(0xffffffff821c1758,auStack_58,0);
-  fn_82520158(0xffffffff821c1780,auStack_54,0);
-  fn_82520158(0xffffffff821c17a0,auStack_50,0);
-  fn_82520158(0xffffffff821c17c4,auStack_4c,0);
-  fn_82520158(0xffffffff821c17f0,auStack_48,0);
-  fn_82520158(0xffffffff821c1818,auStack_44,0);
-  fn_82520158(0xffffffff821c184c,auStack_40,0);
-  fn_82520158(0xffffffff821c186c,auStack_3c,0);
-  fn_82520158(0xffffffff821c1894,auStack_38,0);
-  fn_82520158(0xffffffff821c18c8,auStack_34,0);
-  fn_82520158(0xffffffff821c18f8,auStack_30,0);
-  fn_82520158(0xffffffff821c1920,auStack_2c,0);
-  iVar2 = fn_8251F720(&uStack_60,0);
-  uVar3 = fn_82631830();
-  *param_1 = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_5c,0);
-  uVar3 = fn_82631830();
-  param_1[1] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_58,0);
-  uVar3 = fn_82631830();
-  param_1[2] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_54,0);
-  uVar3 = fn_82631830();
-  param_1[3] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_50,0);
-  uVar3 = fn_82631830();
-  param_1[4] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_4c,0);
-  uVar3 = fn_82631830();
-  param_1[5] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_48,0);
-  uVar3 = fn_82631830();
-  param_1[6] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_44,0);
-  uVar3 = fn_82631830();
-  param_1[7] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_40,0);
-  uVar3 = fn_82631488();
-  param_1[8] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_3c,0);
-  uVar3 = fn_82631488();
-  param_1[9] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_38,0);
-  uVar3 = fn_82631488();
-  param_1[10] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_34,0);
-  uVar3 = fn_82631488();
-  param_1[0xb] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_30,0);
-  uVar3 = fn_82631488();
-  param_1[0xc] = uVar3;
-  fn_8251FA58(iVar2);
-  iVar2 = fn_8251F720(auStack_2c,0);
-  uVar3 = fn_82631488();
-  param_1[0xd] = uVar3;
-  fn_8251FA58(iVar2);
-  uVar1 = fn_82631BF8(0xffffffff831c32c4);
-  uStack_60 = 8;
-  fn_826438C0(*param_1,0,uVar1,&uStack_60,0);
-  fn_8262FEC8((void *)uVar1);
-  uVar1 = fn_82631BF8(0xffffffff831c32dc);
-  uStack_60 = 0x10;
-  fn_826438C0(param_1[1],0,uVar1,&uStack_60,0);
-  fn_8262FEC8((void *)uVar1);
-  uVar1 = fn_82631BF8(0xffffffff831c32f4);
-  uStack_60 = 0xc;
-  fn_826438C0(param_1[2],0,uVar1,&uStack_60,0);
-  fn_8262FEC8((void *)uVar1);
-  uVar1 = fn_82631BF8(0xffffffff831c324c);
-  uStack_60 = 0x14;
-  fn_826438C0(param_1[3],0,uVar1,&uStack_60,0);
-  fn_826438C0(param_1[4],0,uVar1,&uStack_60,0);
-  fn_826438C0(param_1[5],0,uVar1,&uStack_60,0);
-  fn_826438C0(param_1[6],0,uVar1,&uStack_60,0);
-  fn_826438C0(param_1[7],0,uVar1,&uStack_60,0);
-  fn_8262FEC8((void *)uVar1);
-  fn_82A1EFC0(param_1 + 0x10,0,0x12c0);
-  param_1[0x4c0] = 0;
-  param_1[0x4c1] = 0;
-  param_1[0x4c2] = 0;
-  param_1[0x4c3] = 0;
-  fn_82A1EFC0(param_1 + 0x4c4,0,0x3c0);
-  param_1[0x5b4] = 0;
-  param_1[0x5b5] = 0;
-  param_1[0x5b6] = 0;
-  param_1[0x5b7] = 0;
-  fn_82A1EFC0(param_1 + 0x5b8,0,0x3c0);
-  param_1[0x6a8] = 0;
-  param_1[0x6a9] = 0;
-  param_1[0x6aa] = 0;
-  param_1[0x6ab] = 0;
-  return;
+    Pair_824E7E68 *start = end - 1;
+    start->first = 0;
+    start->second = 0;
+    end->first = 0;
+    end->second = 0;
+}
+
+extern void *fn_8251F720(const unsigned int *name, int flags);
+extern int fn_8251FA58(void *shader);
+extern int fn_82520158(const char *name, unsigned int *handle, int flags);
+extern void fn_8262FEC8(void *declaration);
+extern unsigned int fn_82631488(void *program);
+extern unsigned int fn_82631830(void *program);
+
+typedef struct VertexElement_824E7E68 {
+    unsigned short type;
+    char details[10];
+} VertexElement_824E7E68;
+
+extern const VertexElement_824E7E68 lbl_831C324C[];
+extern void *fn_82631BF8(const VertexElement_824E7E68 *elements);
+extern void fn_826438C0(unsigned int shader, unsigned int stream, void *declaration,
+                        const unsigned int *stride, unsigned int flags);
+extern void XMemSet(void *dest, int value, unsigned int size);
+
+void fn_824E7E68(ShaderState_824E7E68 *state)
+{
+    void *program;
+    unsigned int shader;
+    void *declaration;
+    unsigned int shaderHandles[14];
+
+    fn_82520158("fxGfxUtilsScreenSpaceVertexShader", &shaderHandles[0], 0);
+    fn_82520158("fxGfxUtilsScreenSpaceTexCoordVertexShader", &shaderHandles[1], 0);
+    fn_82520158("fxGfxUtilsScreenSpaceDepthVertexShader", &shaderHandles[2], 0);
+    fn_82520158("fxGfxUtilsViewSpaceVertexShader", &shaderHandles[3], 0);
+    fn_82520158("fxGfxUtilsWorldSpaceVertexShader", &shaderHandles[4], 0);
+    fn_82520158("fxGfxUtilsWorldSpaceFixedSizeVertexShader", &shaderHandles[5], 0);
+    fn_82520158("fxGfxUtilsWorldSpaceVectorVertexShader", &shaderHandles[6], 0);
+    fn_82520158("fxGfxUtilsWorldSpaceVectorBoundingBoxVertexShader", &shaderHandles[7], 0);
+    fn_82520158("fxGfxUtilsTexturePixelShader", &shaderHandles[8], 0);
+    fn_82520158("fxGfxUtilsTextureWithAlphaPixelShader", &shaderHandles[9], 0);
+    fn_82520158("fxGfxUtilsTextureAlphaMultBoundingBoxPixelShader", &shaderHandles[10], 0);
+    fn_82520158("fxGfxUtilsTextureAlphaBoundingBoxPixelShader", &shaderHandles[11], 0);
+    fn_82520158("fxGfxUtilsFullScreenTexturePixelShader", &shaderHandles[12], 0);
+    fn_82520158("fxGfxUtilsDepthFeedPixelShader", &shaderHandles[13], 0);
+    program = fn_8251F720(&shaderHandles[0], 0);
+    shader = fn_82631830(program);
+    state->shaders[0] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[1], 0);
+    shader = fn_82631830(program);
+    state->shaders[1] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[2], 0);
+    shader = fn_82631830(program);
+    state->shaders[2] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[3], 0);
+    shader = fn_82631830(program);
+    state->shaders[3] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[4], 0);
+    shader = fn_82631830(program);
+    state->shaders[4] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[5], 0);
+    shader = fn_82631830(program);
+    state->shaders[5] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[6], 0);
+    shader = fn_82631830(program);
+    state->shaders[6] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[7], 0);
+    shader = fn_82631830(program);
+    state->shaders[7] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[8], 0);
+    shader = fn_82631488(program);
+    state->shaders[8] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[9], 0);
+    shader = fn_82631488(program);
+    state->shaders[9] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[10], 0);
+    shader = fn_82631488(program);
+    state->shaders[10] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[11], 0);
+    shader = fn_82631488(program);
+    state->shaders[0xb] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[12], 0);
+    shader = fn_82631488(program);
+    state->shaders[0xc] = shader;
+    fn_8251FA58(program);
+    program = fn_8251F720(&shaderHandles[13], 0);
+    shader = fn_82631488(program);
+    state->shaders[0xd] = shader;
+    fn_8251FA58(program);
+    declaration = fn_82631BF8(&lbl_831C324C[10]);
+    shaderHandles[0] = 8;
+    fn_826438C0(state->shaders[0], 0, declaration, &shaderHandles[0], 0);
+    fn_8262FEC8(declaration);
+    declaration = fn_82631BF8(&lbl_831C324C[12]);
+    shaderHandles[0] = 0x10;
+    fn_826438C0(state->shaders[1], 0, declaration, &shaderHandles[0], 0);
+    fn_8262FEC8(declaration);
+    declaration = fn_82631BF8(&lbl_831C324C[14]);
+    shaderHandles[0] = 0xc;
+    fn_826438C0(state->shaders[2], 0, declaration, &shaderHandles[0], 0);
+    fn_8262FEC8(declaration);
+    declaration = fn_82631BF8(lbl_831C324C);
+    shaderHandles[0] = 0x14;
+    fn_826438C0(state->shaders[3], 0, declaration, &shaderHandles[0], 0);
+    fn_826438C0(state->shaders[4], 0, declaration, &shaderHandles[0], 0);
+    fn_826438C0(state->shaders[5], 0, declaration, &shaderHandles[0], 0);
+    fn_826438C0(state->shaders[6], 0, declaration, &shaderHandles[0], 0);
+    fn_826438C0(state->shaders[7], 0, declaration, &shaderHandles[0], 0);
+    fn_8262FEC8(declaration);
+    XMemSet(state->vertexCache, 0, sizeof(state->vertexCache));
+    ClearBounds_824E7E68(&state->vertexBounds[1]);
+    XMemSet(state->textureCache, 0, sizeof(state->textureCache));
+    ClearBounds_824E7E68(&state->textureBounds[1]);
+    XMemSet(state->depthCache, 0, sizeof(state->depthCache));
+    ClearBounds_824E7E68(&state->depthBounds[1]);
 }

@@ -90975,7 +90975,7 @@ auto_match/func_828664F0.c:
 auto_match/func_82866520.c:
 	.text       start:0x82866520 end:0x82866528
 
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866528.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866528.cpp:
 	.pdata      start:0x822026D0 end:0x822026D8
 	.text       start:0x82866528 end:0x8286657C
 
@@ -91934,11 +91934,11 @@ auto_match/func_8286F598.c:
 	.pdata      start:0x82202D68 end:0x82202D70
 	.text       start:0x8286F598 end:0x8286F640
 
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F640.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F640.cpp:
 	.pdata      start:0x82202D70 end:0x82202D78
 	.text       start:0x8286F640 end:0x8286F80C
 
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F810.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F810.cpp:
 	.pdata      start:0x82202D78 end:0x82202D80
 	.text       start:0x8286F810 end:0x8286F9D4
 
