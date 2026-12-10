@@ -1,5 +1,5 @@
 address	function	unit	original_file	evidence
-0x8228E7E8	fn_8228E7E8	game/ui/ui_videotutorial/func_8228E7E8.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert
+0x8228E7E8	fn_8228E7E8	game/ui/ui_videotutorial/func_8228E7E8.cpp	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert
 0x8228F648	fn_8228F648	game/ui/ui_videotutorial/func_8228F648.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert
 0x8228F738	fn_8228F738	game/ui/ui_videotutorial/func_8228F738.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert
 0x822A1AF8	fn_822A1AF8	game/ui/ui_game/ui_game_loading/ui_game_loading_incubation/func_822A1AF8.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_game\ui_game_loading\ui_game_loading_incubation.cpp	assert
@@ -24,7 +24,7 @@ address	function	unit	original_file	evidence
 0x8247A5A8	fn_8247A5A8	game/scenecontroller/scenecontroller_frontend/scenecontroller_frontend_main/func_8247A5A8.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\scenecontroller\scenecontroller_frontend\scenecontroller_frontend_main.cpp	assert
 0x8247DC20	fn_8247DC20	game/scenecontroller/scenecontroller_frontend/scenecontroller_frontend_receivedinvite/func_8247DC20.cpp	D:\Work\Incubation\Olympus_Testing\Incubation\game\scenecontroller\scenecontroller_frontend\scenecontroller_frontend_receivedinvite.cpp	assert
 0x8247DDC8	fn_8247DDC8	game/scenecontroller/scenecontroller_frontend/scenecontroller_frontend_receivedinvite/func_8247DDC8.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\scenecontroller\scenecontroller_frontend\scenecontroller_frontend_receivedinvite.cpp	assert
-0x824904F0	fn_824904F0	game/replay/replay_manager/func_824904F0.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\replay_manager.cpp	assert
+0x824904F0	fn_824904F0	game/replay/replay_manager/func_824904F0.cpp	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\replay_manager.cpp	assert
 0x824910D0	fn_824910D0	game/replay/replay_manager/func_824910D0.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\replay_manager.cpp	assert
 0x82493A18	fn_82493A18	game/replay/event/athletics/replay_event_athletics_race/func_82493A18.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\event\athletics\replay_event_athletics_race.cpp	assert
 0x8251C6D8	fn_8251C6D8	R1SDK/red/Ghoulies/game/app/app_scene/func_8251C6D8.c	D:\Work\R1SDK\Olympus_testing\red\Ghoulies\game\app\app_scene.cpp	assert

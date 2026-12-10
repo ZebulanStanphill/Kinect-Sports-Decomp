@@ -128,6 +128,8 @@ int fn_82E27130(Guid_82E27130 formatType, unsigned char *format, unsigned int si
             } else {
                 entry = format + 8;
                 for (i = 0; i != count; i++) {
+                    unsigned int entrySize;
+
                     if (size < offset + sizeof(Entry_82E27130)) {
                         hr = (int)0xC00D36B4;
                         break;
@@ -137,14 +139,14 @@ int fn_82E27130(Guid_82E27130 formatType, unsigned char *format, unsigned int si
                         hr = (int)0xC00D36B4;
                         break;
                     }
-                    total = length + sizeof(Entry_82E27130);
-                    if (size < total + offset) {
+                    entrySize = length + sizeof(Entry_82E27130);
+                    if (size < entrySize + offset) {
                         hr = (int)0xC00D36B4;
                         break;
                     }
-                    total = (total + 7) & ~7;
-                    offset += total;
-                    entry += total;
+                    entrySize = (entrySize + 7) & ~7;
+                    offset += entrySize;
+                    entry += entrySize;
                 }
             }
         }

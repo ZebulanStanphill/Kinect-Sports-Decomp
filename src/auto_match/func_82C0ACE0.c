@@ -4,37 +4,42 @@ typedef struct Parser_82C0ACE0 {
     unsigned int dataOffset;       /* 0x010 */
     unsigned int packetSize;       /* 0x014 */
     char pad18[4];
-    unsigned int packetCount;      /* 0x01c */
-    unsigned int duration;         /* 0x020 */
-    unsigned int preroll;          /* 0x024 */
+    unsigned int packetCount; /* 0x01c */
+    unsigned int duration;    /* 0x020 */
+    unsigned int preroll;     /* 0x024 */
     char pad28[0xe4 - 0x28];
-    unsigned short streamNumber;   /* 0x0e4 */
+    unsigned short streamNumber; /* 0x0e4 */
     char padE6[0x188 - 0xe6];
-    int state;                     /* 0x188 */
+    int state; /* 0x188 */
     char pad18C[0x1a8 - 0x18c];
-    int f1a8;                      /* 0x1a8 */
+    int f1a8; /* 0x1a8 */
     char pad1AC[4];
-    int f1b0;                      /* 0x1b0 */
+    int f1b0; /* 0x1b0 */
     char pad1B4[0x1ec - 0x1b4];
-    unsigned int payloadCount;     /* 0x1ec */
+    unsigned int payloadCount; /* 0x1ec */
     char pad1F0[4];
-    unsigned char payloadStream;   /* 0x1f4 */
+    unsigned char payloadStream; /* 0x1f4 */
     char pad1F5[0x200 - 0x1f5];
-    unsigned int payloadTime;      /* 0x200 */
+    unsigned int payloadTime; /* 0x200 */
     char pad204[0x21c - 0x204];
-    unsigned int payloadIndex;     /* 0x21c */
+    unsigned int payloadIndex; /* 0x21c */
     char pad220[0x248 - 0x220];
-    void *stream;                  /* 0x248 */
-    int seeked;                    /* 0x24c */
+    void *stream; /* 0x248 */
+    int seeked;   /* 0x24c */
 } Parser_82C0ACE0;
 
 extern int fn_82C15DF0(Parser_82C0ACE0 *parser);
 extern int fn_82C16418(Parser_82C0ACE0 *parser);
 extern int fn_82C17460(void *stream);
 
-int fn_82C0ACE0(Parser_82C0ACE0 *parser, unsigned int *time, unsigned int *packet, unsigned int *foundTime,
-                int exact, int mode)
+int fn_82C0ACE0(Parser_82C0ACE0 *context, unsigned int *time, unsigned int *packet, unsigned int *foundTime,
+                int exactSeek, int mode)
 {
+    /* Local copies of the parser and the exact flag: they give the original's operand order in
+       index * packetSize (MSVC orders commutative operands by its symbol numbering). */
+    Parser_82C0ACE0 *parser = context;
+    int exact = exactSeek;
+
     unsigned int target = *time;
     unsigned int index = *packet;
     unsigned char done = 0;

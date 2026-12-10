@@ -34,10 +34,10 @@ typedef struct Encoder_82E90D68 {
     char pad594[0xc0];
     int field654; /* 0x654 */
     char pad658[0x3c];
-    int pixWidth; /* 0x694 */
+    int pixWidth;  /* 0x694 */
     int pixHeight; /* 0x698 */
-    int mbWidth; /* 0x69c */
-    int mbHeight; /* 0x6a0 */
+    int mbWidth;   /* 0x69c */
+    int mbHeight;  /* 0x6a0 */
     char pad6a4[0x1a8];
     int keyInterval; /* 0x84c */
     char pad850[0x34];
@@ -51,7 +51,7 @@ typedef struct Encoder_82E90D68 {
     char pad1a44[0x2c];
     int interlaceMode; /* 0x1a70 */
     char pad1a74[0x54];
-    int field1ac8; /* 0x1ac8 */
+    int field1ac8;  /* 0x1ac8 */
     int keyCounter; /* 0x1acc */
     char pad1ad0[0x144];
     int field1c14; /* 0x1c14 */
@@ -60,9 +60,9 @@ typedef struct Encoder_82E90D68 {
     int field1d94; /* 0x1d94 */
     char pad1d98[0x14];
     int codingMode; /* 0x1dac */
-    int passMode; /* 0x1db0 */
+    int passMode;   /* 0x1db0 */
     char pad1db4[0x18];
-    int frameNum; /* 0x1dcc */
+    int frameNum;  /* 0x1dcc */
     int field1dd0; /* 0x1dd0 */
     char pad1dd4[0x4];
     double totalBits; /* 0x1dd8 */
@@ -71,9 +71,9 @@ typedef struct Encoder_82E90D68 {
     char pad1df0[0x24];
     int field1e14; /* 0x1e14 */
     char pad1e18[0x10];
-    __int64 time1e28; /* 0x1e28 */
+    __int64 time1e28;  /* 0x1e28 */
     __int64 timestamp; /* 0x1e30 */
-    __int64 time1e38; /* 0x1e38 */
+    __int64 time1e38;  /* 0x1e38 */
     char pad1e40[0x8];
     int field1e48; /* 0x1e48 */
     int field1e4c; /* 0x1e4c */
@@ -97,7 +97,7 @@ typedef struct Encoder_82E90D68 {
     int field6f90; /* 0x6f90 */
     char pad6f94[0x4];
     int field6f98; /* 0x6f98 */
-    int stats[4]; /* 0x6f9c */
+    int stats[4];  /* 0x6f9c */
     char pad6fac[0x64c];
     int field75f8; /* 0x75f8 */
     char pad75fc[0xcc];
@@ -111,8 +111,8 @@ typedef struct Encoder_82E90D68 {
     char pad77ec[0x340];
     int field7b2c; /* 0x7b2c */
     char pad7b30[0x1];
-    unsigned char period; /* 0x7b31 */
-    unsigned char periodPos; /* 0x7b32 */
+    unsigned char period;      /* 0x7b31 */
+    unsigned char periodPos;   /* 0x7b32 */
     unsigned char periodCount; /* 0x7b33 */
     char pad7b34[0x4];
     int halfRes; /* 0x7b38 */
@@ -134,9 +134,9 @@ extern void fn_82E90960(Encoder_82E90D68 *e, int arg, int *reset);
 extern void fn_82F14D40(void *rateCtl);
 extern void fn_82F023B0(Bitstream_82E90D68 *bits);
 
-int fn_82E90D68(Encoder_82E90D68 *e, Frame_82E90D68 *frame, int a3, int a4, unsigned int *outBytes, int a6, int a7,
-                int hasTime, __int64 time, int a10, int quality, int a12, int flagA, int flagB, int a15, int a16,
-                int a17, int a18, int a19, int a20, int a21)
+int fn_82E90D68(Encoder_82E90D68 *e, Frame_82E90D68 *frame, int a3, int a4, unsigned int *outBytes, int a6,
+                int a7, int hasTime, __int64 time, int a10, int quality, int a12, int flagA, int flagB,
+                int a15, int a16, int a17, int a18, int a19, int a20, int a21)
 {
     int mode = e->interlaceMode;
     int frameType;
@@ -210,9 +210,12 @@ int fn_82E90D68(Encoder_82E90D68 *e, Frame_82E90D68 *frame, int a3, int a4, unsi
         }
     }
     if (e->period != 0) {
-        if (frameType == 1 && e->periodPos >= e->period)
+        if (e->frameType == 1 && e->periodPos >= e->period)
             e->periodPos = 0;
-        if (frameType != 0) {
+        if (frameType == 0) {
+            e->periodCount = 0;
+            e->periodPos = 0;
+        } else {
             e->periodCount++;
             e->periodPos++;
             if (e->periodPos >= e->period) {
@@ -222,66 +225,66 @@ int fn_82E90D68(Encoder_82E90D68 *e, Frame_82E90D68 *frame, int a3, int a4, unsi
                 if (gap < e->period >> 1)
                     e->periodPos = 0;
             }
-        } else {
-            e->periodCount = 0;
-            e->periodPos = 0;
         }
     }
     if (e->field7b2c != 0 && (e->codingMode == 0 || e->codingMode == 2))
         fn_82EFFF60(e);
     hr = fn_82E8F418(e, a4, frame, a3, a6, a7, a12, flagA, flagB, a20, a18, a19);
     {
-    int reset = 0;
-    if (hr != 0)
-        return hr;
-    if (e->codingMode == 0 || e->codingMode == 5) {
-        if (e->codecType == 8 && e->field1f28 == 0)
-            fn_82EFF4A8(e);
-        fn_82EFFFA8(e);
-        if (e->halfRes != 0) {
-            e->mbWidth = e->pixWidth / 16 / 2;
-            e->mbHeight = e->pixHeight / 16 / 2;
-            fn_82E90418(e, a21);
-        } else {
-            e->mbWidth = e->pixWidth / 16;
-            e->mbHeight = e->pixHeight / 16;
-            fn_82E90020(e, a21);
-        }
-        e->field1dd0 = e->field1dd0 - e->field1f58 + 1;
-    } else if (e->codingMode == 1 || e->field1c14 == 0) {
-        if (e->passMode == 1) {
-            e->qpB = e->field1d94;
-            e->qpA = e->field1d94;
-        } else if (e->passMode == 2) {
-            if (e->halfRes != 0)
-                { fn_82E90418(e, a21); e->field1dd0 = e->field1dd0 - e->field1f58 + 1; }
-            else
-                { fn_82E90020(e, a21); e->field1dd0 = e->field1dd0 - e->field1f58 + 1; }
-        }
-    } else if (e->codingMode == 2) {
-        if (quality >= 0 && quality <= 100) {
-            e->quality = quality;
-            fn_82F00008(e);
-        }
-        fn_82EFFFA8(e);
-        fn_82E90960(e, a21, &reset);
-    } else if (e->codingMode == 3) {
-        if (e->passMode == 1) {
-            e->field525c = 0;
-            fn_82E90960(e, a21, &reset);
-        } else if (e->passMode == 2 && quality != -1) {
+        int reset = 0;
+        if (hr != 0)
+            return hr;
+        if (e->codingMode == 0 || e->codingMode == 5) {
+            if (e->codecType == 8 && e->field1f28 == 0)
+                fn_82EFF4A8(e);
+            fn_82EFFFA8(e);
+            if (e->halfRes != 0) {
+                e->mbWidth = e->pixWidth / 16 / 2;
+                e->mbHeight = e->pixHeight / 16 / 2;
+                fn_82E90418(e, a21);
+            } else {
+                e->mbWidth = e->pixWidth / 16;
+                e->mbHeight = e->pixHeight / 16;
+                fn_82E90020(e, a21);
+            }
+            e->field1dd0 = e->field1dd0 - e->field1f58 + 1;
+        } else if (e->codingMode == 1 || e->field1c14 == 0) {
+            if (e->passMode == 1) {
+                e->qpB = e->field1d94;
+                e->qpA = e->field1d94;
+            } else if (e->passMode == 2) {
+                if (e->halfRes != 0) {
+                    fn_82E90418(e, a21);
+                    e->field1dd0 = e->field1dd0 - e->field1f58 + 1;
+                } else {
+                    fn_82E90020(e, a21);
+                    e->field1dd0 = e->field1dd0 - e->field1f58 + 1;
+                }
+            }
+        } else if (e->codingMode == 2) {
             if (quality >= 0 && quality <= 100) {
                 e->quality = quality;
                 fn_82F00008(e);
             }
             fn_82EFFFA8(e);
             fn_82E90960(e, a21, &reset);
+        } else if (e->codingMode == 3) {
+            if (e->passMode == 1) {
+                e->field525c = 0;
+                fn_82E90960(e, a21, &reset);
+            } else if (e->passMode == 2 && quality != -1) {
+                if (quality >= 0 && quality <= 100) {
+                    e->quality = quality;
+                    fn_82F00008(e);
+                }
+                fn_82EFFFA8(e);
+                fn_82E90960(e, a21, &reset);
+            }
         }
-    }
-    if (e->period != 0 && reset != 0) {
-        e->periodPos = 0;
-        e->periodCount = 0;
-    }
+        if (e->period != 0 && reset != 0) {
+            e->periodPos = 0;
+            e->periodCount = 0;
+        }
     }
     e->frameNum++;
     bits = (double)(((0x27 - e->bits->bitsLeft) >> 3) + e->bits->bytes) * 8.0;

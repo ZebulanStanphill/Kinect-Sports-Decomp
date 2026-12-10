@@ -8587,7 +8587,7 @@ auto_match/func_8228E768.c:
 auto_match/func_8228E770.cpp:
 	.text       start:0x8228E770 end:0x8228E77C
 
-game/ui/ui_videotutorial/func_8228E7E8.c:
+game/ui/ui_videotutorial/func_8228E7E8.cpp:
 	.pdata      start:0x821E09C0 end:0x821E09C8
 	.text       start:0x8228E7E8 end:0x8228EB88
 
@@ -33113,7 +33113,7 @@ auto_match/func_824902D8.cpp:
 	.pdata      start:0x821EB1D8 end:0x821EB1E0
 	.text       start:0x824902D8 end:0x824904EC
 
-game/replay/replay_manager/func_824904F0.c:
+game/replay/replay_manager/func_824904F0.cpp:
 	.pdata      start:0x821EB1E0 end:0x821EB1E8
 	.text       start:0x824904F0 end:0x824907AC
 
@@ -45383,7 +45383,7 @@ auto_match/func_8259AC38.c:
 	.pdata      start:0x821F07B0 end:0x821F07B8
 	.text       start:0x8259AC38 end:0x8259AD14
 
-auto_match/func_8259AD18.c:
+auto_match/func_8259AD18.cpp:
 	.pdata      start:0x821F07B8 end:0x821F07C0
 	.text       start:0x8259AD18 end:0x8259AF04
 

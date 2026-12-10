@@ -1,100 +1,171 @@
-#define true 1
-extern int fn_8265C990();
-extern int fn_82935258();
-extern int fn_82A9CEE8();
-extern int fn_82AAC760();
-extern unsigned int lbl_820D2B34;
+typedef struct Array_82A9D058 {
+    int data;
+    unsigned int count;
+    unsigned int capacity;
+} Array_82A9D058;
 
+typedef struct Leaf_82A9D058 {
+    char pad[0x10];
+    Array_82A9D058 list;
+} Leaf_82A9D058;
 
-void fn_82A9D058(unsigned int *param_1)
+typedef struct Branch_82A9D058 {
+    char pad[0xc];
+    Array_82A9D058 leaves;
+} Branch_82A9D058;
 
+typedef struct Pair_82A9D058 {
+    char pad[8];
+    Array_82A9D058 list;
+} Pair_82A9D058;
+
+typedef struct Node_82A9D058 {
+    char pad[0x114];
+    Array_82A9D058 a114;
+    Array_82A9D058 a120;
+    Array_82A9D058 a12c;
+    Array_82A9D058 a138;
+    Array_82A9D058 a144;
+    char x150[0x10];
+    Array_82A9D058 a160;
+    Array_82A9D058 a16c;
+    Array_82A9D058 pairs;
+    void *buffer;
+    int pad188;
+    Array_82A9D058 a18c;
+    Array_82A9D058 a198;
+    Array_82A9D058 a1a4;
+    Array_82A9D058 a1b0;
+    Array_82A9D058 branches;
+    char pad1c8[0x14];
+} Node_82A9D058;
+
+typedef struct Slot_82A9D058 {
+    char pad[0x110];
+    void *buffer;
+} Slot_82A9D058;
+
+typedef struct Owner_82A9D058 {
+    void *vtable;
+    Array_82A9D058 slots;
+    Array_82A9D058 nodes;
+    int pad1c;
+    Array_82A9D058 a20;
+    Array_82A9D058 a2c;
+    Array_82A9D058 a38;
+    char pad44[0x40];
+    void *buffer;
+} Owner_82A9D058;
+
+extern char lbl_820D2B34[];
+extern void fn_8265C990(void *p, unsigned int flags);
+extern void fn_82A9CEE8(Array_82A9D058 *a);
+extern void fn_82935258(void *p);
+extern void fn_82AAC760(Array_82A9D058 *a, void *data);
+
+static __forceinline Node_82A9D058 *BeginNode(Array_82A9D058 *a)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  unsigned int *puVar6;
-  int *piVar7;
-  
-  uVar3 = param_1[4];
-  *param_1 = &lbl_820D2B34;
-  piVar2 = param_1 + 4;
-  if (uVar3 < param_1[5] * 0x1dc + uVar3) {
-    piVar7 = (int *)(uVar3 + 0x1c0);
-    do {
-      fn_8265C990(piVar7[-0xf],0x24870000);
-      fn_82A9CEE8(piVar7 + -0x2b);
-      fn_82A9CEE8(piVar7 + -0x28);
-      fn_82A9CEE8(piVar7 + -0x25);
-      fn_82A9CEE8(piVar7 + -0x22);
-      fn_82A9CEE8(piVar7 + -0x1f);
-      fn_82935258(piVar7 + -0x1c);
-      fn_82A9CEE8(piVar7 + -0x18);
-      fn_82A9CEE8(piVar7 + -0x15);
-      uVar4 = piVar7[-0x12];
-      for (uVar5 = (unsigned __int64)(int)uVar4;
-          (uVar5 & 0xffffffff) <
-          ((unsigned __int64)(unsigned int)piVar7[-0x11] * 0x14 + (unsigned __int64)uVar4 & 0xffffffff);
-          uVar5 = uVar5 + 0x14) {
-        fn_82A9CEE8(uVar5 + 8);
-        uVar4 = piVar7[-0x12];
-      }
-      fn_82A9CEE8(piVar7 + -0x12);
-      fn_82A9CEE8(piVar7 + -0xd);
-      fn_82A9CEE8(piVar7 + -10);
-      fn_82A9CEE8(piVar7 + -7);
-      fn_82A9CEE8(piVar7 + -4);
-      uVar4 = piVar7[-1];
-      if (uVar4 < *piVar7 * 0x18 + uVar4) {
-        puVar6 = (unsigned int *)(uVar4 + 0xc);
-        do {
-          for (uVar5 = (unsigned __int64)*puVar6;
-              (uVar5 & 0xffffffff) < ((unsigned __int64)puVar6[1] * 0x1c + (unsigned __int64)*puVar6 & 0xffffffff)
-              ; uVar5 = uVar5 + 0x1c) {
-            fn_82A9CEE8(uVar5 + 0x10);
-          }
-          fn_82A9CEE8(puVar6);
-          uVar4 = uVar4 + 0x18;
-          puVar6 = puVar6 + 6;
-        } while (uVar4 < (unsigned int)(*piVar7 * 0x18 + piVar7[-1]));
-      }
-      fn_82A9CEE8(piVar7 + -1);
-      uVar3 = uVar3 + 0x1dc;
-      piVar7 = piVar7 + 0x77;
-    } while (uVar3 < (unsigned int)(param_1[5] * 0x1dc + *piVar2));
-  }
-  uVar3 = param_1[1];
-  puVar6 = param_1 + 1;
-  iVar1 = param_1[2];
-  uVar4 = uVar3;
-  while( true ) {
-    if (iVar1 * 0x114 + uVar3 <= uVar4) break;
-    if (*(int *)(uVar4 + 0x110) != 0) {
-      fn_8265C990(*(int *)(uVar4 + 0x110),0x24870000);
-      *(unsigned int *)(uVar4 + 0x110) = 0;
-    }
-    iVar1 = param_1[2];
-    uVar4 = uVar4 + 0x114;
-    uVar3 = *puVar6;
-  }
-  fn_8265C990(param_1[0x21],0x24870000);
-  param_1[0x21] = 0;
-  if (param_1[0xe] != 0) {
-    fn_82AAC760(param_1 + 0xe);
-  }
-  if (param_1[0xb] != 0) {
-    fn_82AAC760(param_1 + 0xb);
-  }
-  if (param_1[8] != 0) {
-    fn_82AAC760(param_1 + 8);
-  }
-  if (*piVar2 != 0) {
-    fn_82AAC760(piVar2);
-  }
-  if (*puVar6 != 0) {
-    fn_82AAC760(puVar6);
-  }
-  return;
+    return (Node_82A9D058 *)a->data;
 }
 
+static __forceinline Node_82A9D058 *EndNode(Array_82A9D058 *a)
+{
+    return (Node_82A9D058 *)a->data + a->count;
+}
+
+static __forceinline Pair_82A9D058 *BeginPair(Array_82A9D058 *a)
+{
+    return (Pair_82A9D058 *)a->data;
+}
+
+static __forceinline Pair_82A9D058 *EndPair(Array_82A9D058 *a)
+{
+    return (Pair_82A9D058 *)a->data + a->count;
+}
+
+static __forceinline Branch_82A9D058 *BeginBranch(Array_82A9D058 *a)
+{
+    return (Branch_82A9D058 *)a->data;
+}
+
+static __forceinline Branch_82A9D058 *EndBranch(Array_82A9D058 *a)
+{
+    return (Branch_82A9D058 *)a->data + a->count;
+}
+
+static __forceinline Leaf_82A9D058 *BeginLeaf(Array_82A9D058 *a)
+{
+    return (Leaf_82A9D058 *)a->data;
+}
+
+static __forceinline Leaf_82A9D058 *EndLeaf(Array_82A9D058 *a)
+{
+    return (Leaf_82A9D058 *)a->data + a->count;
+}
+
+static __forceinline Slot_82A9D058 *BeginSlot(Array_82A9D058 *a)
+{
+    return (Slot_82A9D058 *)a->data;
+}
+
+static __forceinline Slot_82A9D058 *EndSlot(Array_82A9D058 *a)
+{
+    return (Slot_82A9D058 *)a->data + a->count;
+}
+
+static __forceinline void FreeArray(Array_82A9D058 *a)
+{
+    if ((void *)a->data != 0) {
+        fn_82AAC760(a, (void *)a->data);
+    }
+}
+
+void fn_82A9D058(Owner_82A9D058 *self)
+{
+    Node_82A9D058 *node;
+    Pair_82A9D058 *pair;
+    Branch_82A9D058 *b;
+    Leaf_82A9D058 *leaf;
+    Slot_82A9D058 *slot;
+
+    self->vtable = lbl_820D2B34;
+    for (node = BeginNode(&self->nodes); node < EndNode(&self->nodes); node++) {
+        fn_8265C990(node->buffer, 0x24870000);
+        fn_82A9CEE8(&node->a114);
+        fn_82A9CEE8(&node->a120);
+        fn_82A9CEE8(&node->a12c);
+        fn_82A9CEE8(&node->a138);
+        fn_82A9CEE8(&node->a144);
+        fn_82935258(node->x150);
+        fn_82A9CEE8(&node->a160);
+        fn_82A9CEE8(&node->a16c);
+        for (pair = BeginPair(&node->pairs); pair < EndPair(&node->pairs); pair++) {
+            fn_82A9CEE8(&pair->list);
+        }
+        fn_82A9CEE8(&node->pairs);
+        fn_82A9CEE8(&node->a18c);
+        fn_82A9CEE8(&node->a198);
+        fn_82A9CEE8(&node->a1a4);
+        fn_82A9CEE8(&node->a1b0);
+        for (b = BeginBranch(&node->branches); b < EndBranch(&node->branches); b++) {
+            for (leaf = BeginLeaf(&b->leaves); leaf < EndLeaf(&b->leaves); leaf++) {
+                fn_82A9CEE8(&leaf->list);
+            }
+            fn_82A9CEE8(&b->leaves);
+        }
+        fn_82A9CEE8(&node->branches);
+    }
+    for (slot = BeginSlot(&self->slots); slot < EndSlot(&self->slots); slot++) {
+        if (slot->buffer != 0) {
+            fn_8265C990(slot->buffer, 0x24870000);
+            slot->buffer = 0;
+        }
+    }
+    fn_8265C990(self->buffer, 0x24870000);
+    self->buffer = 0;
+    FreeArray(&self->a38);
+    FreeArray(&self->a2c);
+    FreeArray(&self->a20);
+    FreeArray(&self->nodes);
+    FreeArray(&self->slots);
+}

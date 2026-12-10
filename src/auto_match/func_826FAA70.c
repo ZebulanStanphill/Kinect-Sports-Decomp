@@ -1,237 +1,220 @@
-#define CONCAT11(h,l) ((unsigned short)((((unsigned char)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT21(h,l) ((unsigned int)((((unsigned short)(h)) << 8) | ((unsigned char)(l))))
-#define CONCAT31(h,l) ((unsigned int)((((unsigned int)(h)) << 8) | ((unsigned char)(l))))
-extern unsigned int *auStack_11c;
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_fc;
-extern unsigned int fStack_e4;
-extern int fn_8267BE38();
-extern int fn_8267C498();
-extern int fn_826C6248();
-extern int fn_826C8C70();
-extern int fn_826E7408();
-extern int fn_826E7438();
-extern int fn_826E7800();
-extern int fn_826E7990();
-extern int fn_826E7B08();
-extern int fn_826E8AF0();
-extern int fn_826E8E18();
-extern int fn_826E92E8();
-extern int fn_826E9330();
-extern int fn_826E95F8();
-extern int fn_8278EA40();
-extern unsigned int iStack_120;
-extern unsigned int lbl_8200DD28;
-extern unsigned int uStack_d0;
-extern unsigned int uStack_d8;
-extern unsigned int uStack_dc;
-extern unsigned int uStack_e0;
+typedef struct Stream_826FAA70 {
+    char pad0[0x15];
+    unsigned char unusedBits; /* 0x15 */
+    char pad16[0x1c - 0x16];
+    void *heap; /* 0x1c */
+    char pad20[0x2c - 0x20];
+    int pos;     /* 0x2c */
+    int size;    /* 0x30 */
+    int filePos; /* 0x34 */
+    char pad38[0x4];
+    unsigned char *data; /* 0x3c */
+} Stream_826FAA70;
 
+typedef struct PlaceTail_826FAA70 {
+    float ratio;              /* 0x3c */
+    int depth;                /* 0x40 */
+    unsigned int characterId; /* 0x44 */
+    unsigned short clipDepth; /* 0x48 */
+    unsigned char blendMode;  /* 0x4a */
+    unsigned char hasFlags;   /* 0x4b */
+} PlaceTail_826FAA70;
 
-__int64 fn_826FAA70(int param_1)
+typedef struct PlaceObject_826FAA70 {
+    void *data;              /* 0x00 */
+    char cxform[0x20];       /* 0x04 */
+    char matrix[0x18];       /* 0x24 */
+    PlaceTail_826FAA70 tail; /* 0x3c */
+} PlaceObject_826FAA70;
 
+extern int fn_826E7408(Stream_826FAA70 *stream);
+extern unsigned char fn_826E7438(Stream_826FAA70 *stream);
+extern void fn_826C6248(PlaceObject_826FAA70 *place);
+extern void fn_826E7990(Stream_826FAA70 *stream);
+extern void fn_826E7800(Stream_826FAA70 *stream, int count);
+extern void fn_826E8AF0(Stream_826FAA70 *stream, void *matrix);
+extern void fn_826E8E18(Stream_826FAA70 *stream, void *cxform);
+extern char *fn_826E95F8(Stream_826FAA70 *stream, void *heap);
+extern void fn_826C8C70(Stream_826FAA70 *stream, const char *format, ...);
+extern void fn_826E9330(Stream_826FAA70 *stream, void *matrix);
+extern void fn_826E92E8(Stream_826FAA70 *stream, void *cxform);
+extern void fn_826E7B08(Stream_826FAA70 *stream, int pos);
+extern void fn_8267BE38(void *p);
+extern void fn_8267C498(void *data);
+extern void fn_8278EA40(Stream_826FAA70 *stream, void *filters, int maxFilters);
+
+static __forceinline unsigned char ReadU8(Stream_826FAA70 *stream)
 {
-  unsigned char uVar1;
-  unsigned char uVar2;
-  unsigned char uVar3;
-  unsigned char uVar4;
-  unsigned char bVar5;
-  unsigned char bVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  char cVar9;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  unsigned char *puVar13;
-  __int64 lVar14;
-  unsigned __int64 uVar15;
-  unsigned int uVar16;
-  int iStack_120;
-  unsigned char auStack_11c [32];
-  unsigned char auStack_fc [24];
-  float fStack_e4;
-  unsigned int uStack_e0;
-  unsigned int uStack_dc;
-  unsigned short uStack_d8;
-  unsigned char bStack_d6;
-  unsigned char bStack_d5;
-  unsigned __int64 uStack_d0;
-  unsigned char auStack_c0 [192];
-  
-  lVar14 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x34) - (unsigned __int64)*(unsigned int *)(param_1 + 0x30)) +
-           (unsigned __int64)*(unsigned int *)(param_1 + 0x2c);
-  lVar8 = fn_826E7408();
-  cVar9 = fn_826E7438(param_1);
-  if (cVar9 == '\0') {
-    return lVar8 - lVar14;
-  }
-  *(unsigned char *)(param_1 + 0x15) = 0;
-  if (*(int *)(param_1 + 0x30) - *(int *)(param_1 + 0x2c) < 1) {
-    fn_826E7990(param_1);
-  }
-  iVar12 = *(int *)(param_1 + 0x2c) + 1;
-  bVar5 = *(unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-  *(int *)(param_1 + 0x2c) = iVar12;
-  *(unsigned char *)(param_1 + 0x15) = 0;
-  if (*(int *)(param_1 + 0x30) - iVar12 < 1) {
-    fn_826E7990(param_1);
-  }
-  uVar16 = 0;
-  uVar15 = 0;
-  bVar6 = *(unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-  *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 1;
-  fn_826C6248(&iStack_120);
-  *(unsigned char *)(param_1 + 0x15) = 0;
-  if (*(int *)(param_1 + 0x30) - *(int *)(param_1 + 0x2c) < 2) {
-    fn_826E7800(param_1,2);
-  }
-  iVar12 = *(int *)(param_1 + 0x2c) + 2;
-  puVar13 = (unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-  uVar1 = puVar13[1];
-  uVar2 = *puVar13;
-  *(int *)(param_1 + 0x2c) = iVar12;
-  uStack_e0 = (unsigned int)CONCAT11(uVar1,uVar2);
-  if ((bVar5 & 2) != 0) {
-    bStack_d5 = bStack_d5 | 2;
-    *(unsigned char *)(param_1 + 0x15) = 0;
-    if (*(int *)(param_1 + 0x30) - iVar12 < 2) {
-      fn_826E7800(param_1,2);
+    unsigned char value;
+    int pos;
+
+    stream->unusedBits = 0;
+    if (stream->size - stream->pos < 1) {
+        fn_826E7990(stream);
     }
-    puVar13 = (unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-    uVar1 = puVar13[1];
-    uVar2 = *puVar13;
-    *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 2;
-    uStack_dc = (unsigned int)CONCAT11(uVar1,uVar2);
-  }
-  if ((bVar5 & 4) != 0) {
-    bStack_d5 = bStack_d5 | 4;
-    fn_826E8AF0(param_1,auStack_fc);
-  }
-  if ((bVar5 & 8) != 0) {
-    bStack_d5 = bStack_d5 | 8;
-    fn_826E8E18(param_1,auStack_11c);
-  }
-  if ((bVar5 & 0x10) != 0) {
-    bStack_d5 = bStack_d5 | 0x10;
-    *(unsigned char *)(param_1 + 0x15) = 0;
-    if (*(int *)(param_1 + 0x30) - *(int *)(param_1 + 0x2c) < 2) {
-      fn_826E7800(param_1,2);
-    }
-    fStack_e4 = lbl_8200DD28;
-    puVar13 = (unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-    uVar1 = puVar13[1];
-    uVar2 = *puVar13;
-    *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 2;
-    uStack_d0 = (unsigned __int64)CONCAT11(uVar1,uVar2);
-    fStack_e4 = (float)uStack_d0 * fStack_e4;
-  }
-  if ((bVar5 & 0x20) != 0) {
-    uVar15 = fn_826E95F8(param_1,*(unsigned int *)(param_1 + 0x1c));
-  }
-  if ((bVar5 & 0x40) != 0) {
-    bStack_d5 = bStack_d5 | 0x40;
-    *(unsigned char *)(param_1 + 0x15) = 0;
-    if (*(int *)(param_1 + 0x30) - *(int *)(param_1 + 0x2c) < 2) {
-      fn_826E7800(param_1,2);
-    }
-    puVar13 = (unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-    uVar1 = puVar13[1];
-    uVar2 = *puVar13;
-    *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 2;
-    uStack_d8 = CONCAT11(uVar1,uVar2);
-  }
-  if ((bVar6 & 1) != 0) {
-    bStack_d5 = bStack_d5 | 0x20;
-    fn_8278EA40(param_1,auStack_c0,4);
-  }
-  if ((bVar6 & 2) != 0) {
-    *(unsigned char *)(param_1 + 0x15) = 0;
-    if (*(int *)(param_1 + 0x30) - *(int *)(param_1 + 0x2c) < 1) {
-      fn_826E7990(param_1);
-    }
-    bStack_d6 = *(unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-    *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 1;
-    if ((bStack_d6 == 0) || (0xe < bStack_d6)) {
-      bStack_d6 = 1;
-    }
-    bStack_d5 = bStack_d5 | 0x80;
-  }
-  if ((bVar6 & 4) != 0) {
-    *(unsigned char *)(param_1 + 0x15) = 0;
-    if (*(int *)(param_1 + 0x30) - *(int *)(param_1 + 0x2c) < 1) {
-      fn_826E7990(param_1);
-    }
-    *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 1;
-  }
-  if ((bVar5 & 0x80) != 0) {
-    *(unsigned char *)(param_1 + 0x15) = 0;
-    if (*(int *)(param_1 + 0x30) - *(int *)(param_1 + 0x2c) < 2) {
-      fn_826E7800(param_1,2);
-    }
-    iVar12 = *(int *)(param_1 + 0x2c) + 2;
-    *(unsigned char *)(param_1 + 0x15) = 0;
-    *(int *)(param_1 + 0x2c) = iVar12;
-    if (*(int *)(param_1 + 0x30) - iVar12 < 4) {
-      fn_826E7800(param_1,4);
-    }
-    puVar13 = (unsigned char *)(*(int *)(param_1 + 0x3c) + *(int *)(param_1 + 0x2c));
-    uVar1 = puVar13[3];
-    uVar2 = puVar13[2];
-    uVar3 = puVar13[1];
-    uVar4 = *puVar13;
-    *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + 4;
-    uVar16 = CONCAT31(CONCAT21(CONCAT11(uVar1,uVar2),uVar3),uVar4);
-  }
-  fn_826E7B08(param_1,lVar14);
-  uVar7 = ((unsigned __int64)bVar5 & 2) >> 1;
-  fn_826C8C70(param_1,0xffffffff8200dd18,uStack_e0);
-  if ((bVar5 & 2) != 0) {
-    fn_826C8C70(param_1,0xffffffff8200dd08,uStack_dc & 0xffff);
-  }
-  if ((bVar5 & 4) != 0) {
-    fn_826C8C70(param_1,0xffffffff8200dd00);
-    fn_826E9330(param_1,auStack_fc);
-  }
-  if ((bVar5 & 8) != 0) {
-    fn_826C8C70(param_1,0xffffffff8200dc50);
-    fn_826E92E8(param_1,auStack_11c);
-  }
-  if ((bVar5 & 0x10) != 0) {
-    fn_826C8C70(param_1,0xffffffff8200dcf0,(double)fStack_e4);
-  }
-  if ((bVar5 & 0x20) != 0) {
-    uVar11 = uVar15;
-    if ((uVar15 & 0xffffffff) == 0) {
-      uVar11 = 0xffffffff8200dce8;
-    }
-    fn_826C8C70(param_1,0xffffffff8200dcd8,uVar11);
-  }
-  if ((bVar5 & 0x40) != 0) {
-    fn_826C8C70(param_1,0xffffffff8200dcc4,uStack_d8);
-  }
-  if ((bVar6 & 2) != 0) {
-    fn_826C8C70(param_1,0xffffffff8200dd2c,bStack_d6);
-  }
-  if ((bVar5 & 0x80) != 0) {
-    fn_826C8C70(param_1,0xffffffff8200dca8,uVar16);
-  }
-  if ((uVar7 == 0) || ((bVar5 & 1) == 0)) {
-    if ((uVar7 != 0) || ((bVar5 & 1) == 0)) goto LAB_826fafd8;
-    uVar10 = 0xffffffff8200dc84;
-  }
-  else {
-    uVar10 = 0xffffffff8200dc94;
-  }
-  fn_826C8C70(param_1,uVar10);
-LAB_826fafd8:
-  if ((uVar15 & 0xffffffff) != 0) {
-    fn_8267BE38(uVar15);
-  }
-  fn_826E7B08(param_1,lVar14);
-  if (iStack_120 != 0) {
-    fn_8267C498();
-  }
-  return lVar8 - lVar14;
+    pos = stream->pos;
+    value = stream->data[pos];
+    stream->pos = pos + 1;
+    return value;
 }
 
+static __forceinline unsigned short ReadU16(Stream_826FAA70 *stream)
+{
+    unsigned char *bytes;
+    unsigned short value;
+    int pos;
+
+    stream->unusedBits = 0;
+    if (stream->size - stream->pos < 2) {
+        fn_826E7800(stream, 2);
+    }
+    pos = stream->pos;
+    bytes = stream->data + pos;
+    value = (bytes[1] << 8) | bytes[0];
+    stream->pos = pos + 2;
+    return value;
+}
+
+static __forceinline unsigned int ReadU32(Stream_826FAA70 *stream)
+{
+    unsigned char *bytes;
+    unsigned int value;
+    int pos;
+
+    stream->unusedBits = 0;
+    if (stream->size - stream->pos < 4) {
+        fn_826E7800(stream, 4);
+    }
+    pos = stream->pos;
+    bytes = stream->data + pos;
+    value = ((((bytes[3] << 8) | bytes[2]) << 8 | bytes[1]) << 8) | bytes[0];
+    stream->pos = pos + 4;
+    return value;
+}
+
+static __forceinline int Tell(Stream_826FAA70 *stream)
+{
+    return stream->pos - stream->size + stream->filePos;
+}
+
+int fn_826FAA70(Stream_826FAA70 *stream)
+{
+    int start = Tell(stream);
+    int remaining = fn_826E7408(stream) - start;
+
+    if (fn_826E7438(stream)) {
+        PlaceObject_826FAA70 place;
+        char filters[0x30];
+        unsigned char flags = ReadU8(stream);
+        unsigned char flags2 = ReadU8(stream);
+        unsigned int eventFlags = 0;
+        char *name = 0;
+        unsigned char hasChar;
+        unsigned int hasMatrix;
+        unsigned int hasCxform;
+        unsigned int hasRatio;
+        unsigned int hasName;
+        unsigned int hasClip;
+        unsigned int hasBlend;
+        unsigned int hasActions;
+        unsigned char replace;
+        unsigned char move;
+
+        fn_826C6248(&place);
+        place.tail.depth = ReadU16(stream);
+        hasChar = flags & 2;
+        if (hasChar) {
+            place.tail.hasFlags |= 2;
+            place.tail.characterId = ReadU16(stream);
+        }
+        hasMatrix = flags & 4;
+        if (hasMatrix) {
+            place.tail.hasFlags |= 4;
+            fn_826E8AF0(stream, place.matrix);
+        }
+        hasCxform = flags & 8;
+        if (hasCxform) {
+            place.tail.hasFlags |= 8;
+            fn_826E8E18(stream, place.cxform);
+        }
+        hasRatio = flags & 0x10;
+        if (hasRatio) {
+            place.tail.hasFlags |= 0x10;
+            place.tail.ratio = (float)ReadU16(stream) * (1.0f / 65535.0f);
+        }
+        hasName = flags & 0x20;
+        if (hasName) {
+            name = fn_826E95F8(stream, stream->heap);
+        }
+        hasClip = flags & 0x40;
+        if (hasClip) {
+            place.tail.hasFlags |= 0x40;
+            place.tail.clipDepth = ReadU16(stream);
+        }
+        if (flags2 & 1) {
+            place.tail.hasFlags |= 0x20;
+            fn_8278EA40(stream, filters, 4);
+        }
+        hasBlend = flags2 & 2;
+        if (hasBlend) {
+            unsigned char blendMode = ReadU8(stream);
+
+            if (blendMode < 1 || blendMode > 14) {
+                blendMode = 1;
+            }
+            place.tail.blendMode = blendMode;
+            place.tail.hasFlags |= 0x80;
+        }
+        if (flags2 & 4) {
+            ReadU8(stream);
+        }
+        hasActions = flags & 0x80;
+        if (hasActions) {
+            ReadU16(stream);
+            eventFlags = ReadU32(stream);
+        }
+        fn_826E7B08(stream, start);
+        replace = hasChar >> 1;
+        move = flags & 1;
+        fn_826C8C70(stream, "  depth = %d\n", place.tail.depth);
+        if (hasChar) {
+            fn_826C8C70(stream, "  char id = %d\n", (unsigned short)place.tail.characterId);
+        }
+        if (hasMatrix) {
+            fn_826C8C70(stream, "  mat:\n");
+            fn_826E9330(stream, place.matrix);
+        }
+        if (hasCxform) {
+            fn_826C8C70(stream, "  cxform:\n");
+            fn_826E92E8(stream, place.cxform);
+        }
+        if (hasRatio) {
+            fn_826C8C70(stream, "  ratio: %f\n", place.tail.ratio);
+        }
+        if (hasName) {
+            fn_826C8C70(stream, "  name = %s\n", name ? name : "<null>");
+        }
+        if (hasClip) {
+            fn_826C8C70(stream, "  ClipDepth = %d\n", place.tail.clipDepth);
+        }
+        if (hasBlend) {
+            fn_826C8C70(stream, "  blend mode = %d\n", place.tail.blendMode);
+        }
+        if (hasActions) {
+            fn_826C8C70(stream, "  actions: flags = 0x%X\n", eventFlags);
+        }
+        if (replace && move) {
+            fn_826C8C70(stream, "    * (replace)\n");
+        } else if (!replace && move) {
+            fn_826C8C70(stream, "    * (move)\n");
+        }
+        if (name != 0) {
+            fn_8267BE38(name);
+        }
+        fn_826E7B08(stream, start);
+        if (place.data != 0) {
+            fn_8267C498(place.data);
+        }
+    }
+    return remaining;
+}

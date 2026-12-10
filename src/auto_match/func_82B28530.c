@@ -3,14 +3,14 @@ typedef struct Use_82B28530 Use_82B28530;
 
 struct Use_82B28530 {
     unsigned int pad28 : 4;
-    unsigned int count : 3;   /* components read */
+    unsigned int count : 3; /* components read */
     unsigned int pad13 : 12;
     unsigned int swizzle : 8;
     unsigned int mods : 5;
     int pad04;
-    Use_82B28530 *next;       /* 0x08 */
-    Instr_82B28530 *def;      /* 0x0c */
-    Instr_82B28530 *user;     /* 0x10 */
+    Use_82B28530 *next;   /* 0x08 */
+    Instr_82B28530 *def;  /* 0x0c */
+    Instr_82B28530 *user; /* 0x10 */
 };
 
 typedef struct Link_82B28530 {
@@ -20,17 +20,17 @@ typedef struct Link_82B28530 {
 
 struct Instr_82B28530 {
     int word00;
-    Use_82B28530 *uses;       /* 0x04 */
-    unsigned int pad22 : 10;  /* 0x08 */
+    Use_82B28530 *uses;      /* 0x04 */
+    unsigned int pad22 : 10; /* 0x08 */
     unsigned int numSrcs : 3;
     unsigned int pad14 : 5;
     unsigned int op : 7;
     unsigned int pad00 : 7;
     char pad0C[0x10];
-    int block;                /* 0x1c */
+    int block; /* 0x1c */
     int pad20;
-    Link_82B28530 link;       /* 0x24 */
-    Use_82B28530 *srcs[4];    /* 0x2c */
+    Link_82B28530 link;    /* 0x24 */
+    Use_82B28530 *srcs[4]; /* 0x2c */
 };
 
 typedef struct Ctx_82B28530 {
@@ -58,8 +58,7 @@ static __forceinline void insertBefore_82B28530(Instr_82B28530 *pos, Instr_82B28
     Link_82B28530 *at = &untag_82B28530(pos)->link;
     Link_82B28530 *link = &untag_82B28530(instr)->link;
     link->pprev = at->pprev;
-    *(Instr_82B28530 **)((unsigned int)at->pprev & ~1u) =
-        (Instr_82B28530 *)((char *)link - 0x24);
+    *(Instr_82B28530 **)((unsigned int)at->pprev & ~1u) = (Instr_82B28530 *)((char *)link - 0x24);
     link->next = (Instr_82B28530 *)((char *)at - 0x24);
     at->pprev = &link->next;
 }
@@ -116,8 +115,8 @@ static int less_82B28530(unsigned int a, unsigned int b)
     return 0;
 }
 
-void fn_82B28530(Ctx_82B28530 *ctx, Instr_82B28530 *def, int comp, Instr_82B28530 *cur,
-                 unsigned int mods, unsigned int flags, void *list)
+void fn_82B28530(Ctx_82B28530 *ctx, Instr_82B28530 *def, int comp, Instr_82B28530 *cur, unsigned int mods,
+                 unsigned int flags, void *list)
 {
     unsigned char changed = 0;
     Use_82B28530 **pp = &def->uses;
@@ -180,43 +179,37 @@ void fn_82B28530(Ctx_82B28530 *ctx, Instr_82B28530 *def, int comp, Instr_82B2853
                 unsigned int map;
                 int slot;
                 Instr_82B28530 *mov;
-                Use_82B28530 **src;
 
                 for (i = 0; i < use->count; i++) {
                     mask |= 1 << ((use->swizzle >> (i * 2)) & 3);
                 }
                 left = mask;
-                mov = fn_82B84350(ctx, user->block, 0,
-                                  (int)((0x8DA691691448ULL >> mask >> mask >> mask) & 7));
+                mov =
+                    fn_82B84350(ctx, user->block, 0, (int)((0x8DA691691448ULL >> mask >> mask >> mask) & 7));
                 insertBefore_82B28530(user, mov);
                 fn_82B25248(ctx, mov, list);
-                slot = 0;
                 map = 0;
-                if (mask != 0) {
-                    src = mov->srcs;
-                    do {
-                        unsigned int bit = left & ~(left - 1);
-                        int c;
-                        void *value;
-                        left -= bit;
-                        c = 31 - _CountLeadingZeros(bit);
-                        if (c == comp) {
-                            value = fn_82AD1918(ctx, cur, mods, flags);
-                        } else {
-                            value = fn_82AD18C0(ctx, def, c);
-                        }
-                        *src = fn_82AD1978(mov, value);
-                        map = (map & ~(3 << (c * 2))) | (slot << (c * 2));
-                        slot++;
-                        src++;
-                    } while (left != 0);
+                slot = 0;
+                while (left != 0) {
+                    unsigned int bit = left & ~(left - 1);
+                    int c;
+                    left -= bit;
+                    c = 31 - _CountLeadingZeros(bit);
+                    if (c == comp) {
+                        mov->srcs[slot] = fn_82AD1978(mov, fn_82AD1918(ctx, cur, mods, flags));
+                    } else {
+                        mov->srcs[slot] = fn_82AD1978(mov, fn_82AD18C0(ctx, def, c));
+                    }
+                    map = (map & ~(3 << (c * 2))) | (slot << (c * 2));
+                    slot++;
                 }
                 moveUse_82B28530(use, mov);
                 swizzle = use->swizzle;
-                use->swizzle = ((((map >> ((swizzle >> 5) & 6)) & 3) << 2 |
-                                 ((map >> ((swizzle >> 3) & 6)) & 3)) << 2 |
-                                ((map >> ((swizzle >> 1) & 6)) & 3)) << 2 |
-                               ((map >> ((swizzle << 1) & 6)) & 3);
+                use->swizzle =
+                    ((((map >> ((swizzle >> 5) & 6)) & 3) << 2 | ((map >> ((swizzle >> 3) & 6)) & 3)) << 2 |
+                     ((map >> ((swizzle >> 1) & 6)) & 3))
+                        << 2 |
+                    ((map >> ((swizzle << 1) & 6)) & 3);
             }
             fn_82B25248(ctx, user, list);
             changed = 1;

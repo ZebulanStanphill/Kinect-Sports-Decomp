@@ -1147,7 +1147,7 @@ XDK/xtl/graphics/xgraphics/ucode/ssm/util/ternary/func_82B9F578.c	e:\xenon\xdk-m
 XDK/xtl/graphics/xgraphics/ucode/ssm/util/ternary/func_82B9F6F0.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\util\ternary.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/ssm/util/ternary/func_82B9F808.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\util\ternary.cpp	assert	direct
 game/replay/event/athletics/replay_event_athletics_race/func_82493A18.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\event\athletics\replay_event_athletics_race.cpp	assert-ltcg	strong
-game/replay/replay_manager/func_824904F0.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\replay_manager.cpp	assert-ltcg	strong
+game/replay/replay_manager/func_824904F0.cpp	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\replay_manager.cpp	assert-ltcg	strong
 game/replay/replay_manager/func_824910D0.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\replay_manager.cpp	assert-ltcg	strong
 game/scenecontroller/scenecontroller_frontend/scenecontroller_frontend_main/func_82479C00.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\scenecontroller\scenecontroller_frontend\scenecontroller_frontend_main.cpp	assert-ltcg	strong
 game/scenecontroller/scenecontroller_frontend/scenecontroller_frontend_main/func_8247A428.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\scenecontroller\scenecontroller_frontend\scenecontroller_frontend_main.cpp	assert-ltcg	strong
@@ -1171,6 +1171,6 @@ game/sport/sport/func_823520F0.c	D:\Work\Incubation\Olympus_Testing\Incubation\g
 game/sport/sport/func_82352358.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\sport\sport.cpp	assert-ltcg	strong
 game/ui/ui_game/ui_game_loading/ui_game_loading_incubation/func_822A1AF8.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_game\ui_game_loading\ui_game_loading_incubation.cpp	assert-ltcg	strong
 game/ui/ui_game/ui_game_loading/ui_game_loading_incubation/func_822A1DD8.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_game\ui_game_loading\ui_game_loading_incubation.cpp	assert-ltcg	strong
-game/ui/ui_videotutorial/func_8228E7E8.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert-ltcg	strong
+game/ui/ui_videotutorial/func_8228E7E8.cpp	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert-ltcg	strong
 game/ui/ui_videotutorial/func_8228F648.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert	direct
 game/ui/ui_videotutorial/func_8228F738.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert-ltcg	strong

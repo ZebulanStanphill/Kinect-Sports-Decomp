@@ -1,189 +1,98 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Pager_8268F900 Pager_8268F900;
 
-extern int fn_8268F7F8();
-extern int memmove();
-extern int memset();
+typedef struct PagerVtbl_8268F900 {
+    void *slot0;
+    unsigned int (*reserve)(Pager_8268F900 *self, unsigned int size);
+    void (*release)(Pager_8268F900 *self, unsigned int base, unsigned int size);
+    unsigned int *(*commit)(Pager_8268F900 *self, unsigned int address, unsigned int size);
+} PagerVtbl_8268F900;
 
-void fn_8268F900(unsigned int r3, unsigned int r4)
+struct Pager_8268F900 {
+    PagerVtbl_8268F900 *vt;
+};
+
+typedef struct Region_8268F900 {
+    unsigned int base;
+    unsigned int size;
+    unsigned int used;
+} Region_8268F900;
+
+typedef struct Heap_8268F900 {
+    void *vt;
+    Pager_8268F900 *pager;
+    unsigned int unit;
+    unsigned int shift;
+    unsigned int regionSize;
+    unsigned int granularity;
+    unsigned int total;
+    Region_8268F900 regions[0x20];
+    unsigned int regionCount;
+} Heap_8268F900;
+
+extern unsigned int fn_8268F7F8(Heap_8268F900 *heap, unsigned int address);
+extern void *memset(void *dst, int value, unsigned int size);
+extern void *memmove(void *dst, const void *src, unsigned int size);
+
+static __forceinline unsigned int Header(Heap_8268F900 *heap, unsigned int size)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    return (((heap->unit * 8 + size - 1) >> (heap->shift + 3)) + heap->unit - 1) & ~(heap->unit - 1);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (412))));
-    r31 = r3;
-    r29 = r4;
-    if (((r11) >= (32))) goto L_8268FA7C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r9 = (r11 << 3);
-    r8 = r10 + (3);
-    r10 = r9 + r30;
-    r7 = r11 + (-1);
-    r10 = r10 + (-1);
-    r7 = (~(r7 | r7));
-    r10 = (r10 >> (r8 & 31));
-    r10 = r10 + r11;
-    r10 = r10 + (-1);
-    r10 = (r10 & r7);
-    r10 = r30 - r10;
-    if (((r10) >= (r4))) goto L_8268F994;
-    r6 = r9 + r4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r6 = r6 + (-1);
-    r6 = (r6 >> (r8 & 31));
-    r6 = r6 + r11;
-    r6 = r6 + (-1);
-    r6 = (r6 & r7);
-    r6 = r6 + r10;
-    r6 = r6 + r4;
-    r6 = r6 + (-1);
-    r6 = (r6 / r10);
-    r30 = (unsigned int)((int)r6 * (int)r10);
-L_8268F994:
-    r10 = r9 + r30;
-    r10 = r10 + (-1);
-    r10 = (r10 >> (r8 & 31));
-    r11 = r10 + r11;
-    r11 = r11 + (-1);
-    r11 = (r11 & r7);
-    r11 = r30 - r11;
-    if (((r11) >= (r29))) goto L_8268F9FC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r7 = r11 + (-1);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r8 = r10 + (3);
-    r7 = (~(r7 | r7));
-L_8268F9D0:
-    r30 = r9 + r30;
-    r10 = (r11 << 3);
-    r10 = r10 + r30;
-    r10 = r10 + (-1);
-    r10 = (r10 >> (r8 & 31));
-    r10 = r10 + r11;
-    r10 = r10 + (-1);
-    r10 = (r10 & r7);
-    r10 = r30 - r10;
-    if (((r10) < (r29))) goto L_8268F9D0;
-L_8268F9FC:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r4 = r30;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r27 = r3;
-    if (((r27) != (0))) goto L_8268FA88;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r10 = (r30 >> 1);
-    r10 = r10 + r11;
-    r9 = (r11 << 1);
-    r10 = r10 + (-1);
-    r10 = (r10 / r11);
-    r30 = (unsigned int)((int)r10 * (int)r11);
-    if (((r30) < (r9))) goto L_8268FA7C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r10 = (r11 << 3);
-    r9 = r9 + (3);
-    r10 = r10 + r30;
-    r8 = r11 + (-1);
-    r10 = r10 + (-1);
-    r10 = (r10 >> (r9 & 31));
-    r11 = r10 + r11;
-    r11 = r11 + (-1);
-    r11 = (r11 & ~r8);
-    r11 = r30 - r11;
-    if (((r11) >= (r29))) goto L_8268F9FC;
-L_8268FA7C:
-    r3 = 0;
-L_8268FA80:
-    return;
-L_8268FA88:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r10 = (r11 << 3);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r9 = r9 + (3);
-    r10 = r10 + r30;
-    r8 = r11 + (-1);
-    r10 = r10 + (-1);
-    r7 = r11 + (-1);
-    r6 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (r10 >> (r9 & 31));
-    r11 = r10 + r11;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (12))));
-    r9 = r11 + (-1);
-    r11 = r11 + (-1);
-    r9 = (r9 & ~r8);
-    r28 = (r11 & ~r7);
-    ctr = r10;
-    r11 = r27 - r9;
-    r5 = r28;
-    r4 = r11 + r30;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r3;
-    if (((r29) != (0))) goto L_8268FB08;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r5 = r30;
-    r4 = r27;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    goto L_8268FA7C;
-L_8268FB08:
-    r5 = (r28 & 0xFFFFFFFCu);
-    r4 = 0;
-    r3 = r29;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r8 = 1;
-    r9 = (r11 << 3);
-    r7 = r10 + (3);
-    r9 = r9 + r30;
-    r6 = r11 + (-1);
-    r9 = r9 + (-1);
-    r4 = r27;
-    r9 = (r9 >> (r7 & 31));
-    r11 = r9 + r11;
-    r3 = r31;
-    r11 = r11 + (-1);
-    r11 = (r11 & ~r6);
-    r11 = r30 - r11;
-    r10 = (r11 >> (r10 & 31));
-    r11 = (((r10 << 29) | (r10 >> 3)) & 0x1FFFFFFCu);
-    r10 = (r10 & 0x1Fu);
-    r10 = (r8 << (r10 & 31));
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r29))));
-    r10 = (r10 | r9);
-    *(unsigned int *)(((const char *)(r11) + (int)(r29))) = (unsigned int)(r10);
-    r3 = (unsigned int)fn_8268F7F8(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (412))));
-    r29 = r3;
-    if (((r3) >= (r11))) goto L_8268FBA0;
-    r10 = (unsigned int)((int)r3 * (12));
-    r10 = r10 + r31;
-    r11 = r11 - r3;
-    r4 = r10 + (28);
-    r5 = (unsigned int)((int)r11 * (12));
-    r3 = r10 + (40);
-    r3 = (unsigned int)memmove(r3, r4, r5);
-L_8268FBA0:
-    r11 = (unsigned int)((int)r29 * (12));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (412))));
-    r11 = r11 + r31;
-    r10 = r10 + (1);
-    r9 = 0;
-    *(unsigned int *)(((char *)(r31) + (412))) = (unsigned int)(r10);
-    r10 = r11 + (28);
-    r3 = 1;
-    *(unsigned int *)(((char *)(r11) + (28))) = (unsigned int)(r27);
-    *(unsigned int *)(((char *)(r11) + (32))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (36))) = (unsigned int)(r9);
-    goto L_8268FA80;
+static __forceinline unsigned int Usable(Heap_8268F900 *heap, unsigned int size)
+{
+    return size - Header(heap, size);
+}
+
+unsigned char fn_8268F900(Heap_8268F900 *heap, unsigned int size)
+{
+    unsigned int regionSize;
+    unsigned int base;
+    int header;
+    unsigned int *bitmap;
+    unsigned int bit;
+    unsigned int index;
+    Region_8268F900 *region;
+
+    if (heap->regionCount >= 0x20) {
+        return 0;
+    }
+    regionSize = heap->regionSize;
+    if (Usable(heap, regionSize) < size) {
+        regionSize =
+            (Header(heap, size) + heap->granularity + size - 1) / heap->granularity * heap->granularity;
+    }
+    while (Usable(heap, regionSize) < size) {
+        regionSize += heap->granularity;
+    }
+    do {
+        base = heap->pager->vt->reserve(heap->pager, regionSize);
+        if (base != 0) {
+            header = Header(heap, regionSize);
+            bitmap =
+                heap->pager->vt->commit(heap->pager, base - Header(heap, regionSize) + regionSize, header);
+            if (bitmap == 0) {
+                heap->pager->vt->release(heap->pager, base, regionSize);
+                return 0;
+            }
+            memset(bitmap, 0, header & ~3);
+            bit = Usable(heap, regionSize) >> heap->shift;
+            bitmap[bit >> 5] |= 1 << (bit & 0x1f);
+            index = fn_8268F7F8(heap, base);
+            if (index < heap->regionCount) {
+                memmove(&heap->regions[index + 1], &heap->regions[index],
+                        (heap->regionCount - index) * sizeof(Region_8268F900));
+            }
+            heap->regionCount++;
+            region = &heap->regions[index];
+            region->base = base;
+            region->size = regionSize;
+            region->used = 0;
+            return 1;
+        }
+        regionSize = ((regionSize >> 1) + heap->granularity - 1) / heap->granularity * heap->granularity;
+        if (regionSize < heap->granularity * 2) {
+            break;
+        }
+    } while (Usable(heap, regionSize) >= size);
+    return 0;
 }

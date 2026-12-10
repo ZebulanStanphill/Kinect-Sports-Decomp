@@ -19,8 +19,12 @@ extern void fn_82BE6BD8(void *stream);
 extern int fn_82F67FE8(const char *src, const char *fmt, ...);
 extern void *memset(void *dst, int value, unsigned int size);
 
-int fn_82BF2298(Decoder_82BF2298 *self, const char *data, int size)
+int fn_82BF2298(Decoder_82BF2298 *decoder, const char *input, int size)
 {
+    /* Local copies of both pointers: they give the original's operand order in total + count. */
+    Decoder_82BF2298 *self = decoder;
+    const char *data = input;
+
     int pos = 0;
     int *chunkSize;
     if (size > 0) {

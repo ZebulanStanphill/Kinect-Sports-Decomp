@@ -11,7 +11,7 @@ typedef struct Plane_82BE99F0 {
 
 typedef struct View_82BE99F0 {
     char pad0[0x18];
-    float view[4][4]; /* 0x18 */
+    float view[4][4];       /* 0x18 */
     float projection[4][4]; /* 0x58 */
     char pad98[0xd4 - 0x98];
     Plane_82BE99F0 planes[6]; /* 0xd4 */
@@ -29,11 +29,21 @@ extern float *fn_82BEEC58(float (*matrix)[4], unsigned int row);
 
 static __inline void NormalizePlane(Plane_82BE99F0 *plane)
 {
-    float scale = 1.0f / sqrtf(plane->a * plane->a + plane->b * plane->b + plane->c * plane->c);
-    plane->a = scale * plane->a;
-    plane->b = scale * plane->b;
-    plane->c = scale * plane->c;
-    plane->d = scale * plane->d;
+    float lengthSq = plane->a * plane->a + plane->b * plane->b + plane->c * plane->c;
+    float length = sqrtf(lengthSq);
+    float c = plane->c;
+    plane->a = plane->a / length;
+    plane->b = plane->b / length;
+    plane->c = c / length;
+    plane->d = plane->d / length;
+}
+
+/* The local c in NormalizePlane and the two assignments routed through this setter
+   only shift the compiler's temporary numbering, which picks the operand order of
+   several commutative adds and multiplies below. */
+static __forceinline void SetFloat(float *p, float v)
+{
+    *p = v;
 }
 
 void fn_82BE99F0(void)
@@ -57,7 +67,7 @@ void fn_82BE99F0(void)
 
         lbl_8322B22C->planes[2].a = fn_82BEEC58(m, 0)[3] + fn_82BEEC58(m, 0)[0];
         lbl_8322B22C->planes[2].b = fn_82BEEC58(m, 1)[3] + fn_82BEEC58(m, 1)[0];
-        lbl_8322B22C->planes[2].c = fn_82BEEC58(m, 2)[3] + fn_82BEEC58(m, 2)[0];
+        SetFloat(&lbl_8322B22C->planes[2].c, fn_82BEEC58(m, 2)[3] + fn_82BEEC58(m, 2)[0]);
         lbl_8322B22C->planes[2].d = fn_82BEEC58(m, 3)[3] + fn_82BEEC58(m, 3)[0];
         NormalizePlane(&lbl_8322B22C->planes[2]);
 
@@ -74,7 +84,7 @@ void fn_82BE99F0(void)
         NormalizePlane(&lbl_8322B22C->planes[4]);
 
         lbl_8322B22C->planes[5].a = fn_82BEEC58(m, 0)[3] + fn_82BEEC58(m, 0)[1];
-        lbl_8322B22C->planes[5].b = fn_82BEEC58(m, 1)[3] + fn_82BEEC58(m, 1)[1];
+        SetFloat(&lbl_8322B22C->planes[5].b, fn_82BEEC58(m, 1)[3] + fn_82BEEC58(m, 1)[1]);
         lbl_8322B22C->planes[5].c = fn_82BEEC58(m, 2)[3] + fn_82BEEC58(m, 2)[1];
         lbl_8322B22C->planes[5].d = fn_82BEEC58(m, 3)[3] + fn_82BEEC58(m, 3)[1];
         NormalizePlane(&lbl_8322B22C->planes[5]);
