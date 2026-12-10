@@ -7,10 +7,12 @@ typedef struct Ref_82721D00 {
 typedef struct Slot_82721D00 {
     unsigned char tag;
     unsigned char pad1[3];
+
     union {
         unsigned char b;
         Ref_82721D00 *r;
     } a;
+
     union {
         double d;
         int i;
@@ -49,6 +51,7 @@ typedef struct Base_82721D00 {
 } Base_82721D00;
 
 struct Obj_82721D00;
+
 typedef struct ObjVt_82721D00 {
     void *slots[16];
     int (*Get)(struct Obj_82721D00 *self);
@@ -69,8 +72,6 @@ extern void fn_826826A8(Stack_82721D00 *s);
 extern void fn_82696B20(Holder_82721D00 *h, int arg, Ctx_82721D00 *L);
 extern Base_82721D00 *fn_826A7398(Ctx_82721D00 *L);
 extern double fn_82F68918(double x);
-extern double lbl_82005720;
-extern double lbl_82005730;
 
 static __forceinline Slot_82721D00 *push_82721D00(Stack_82721D00 *s)
 {
@@ -80,8 +81,8 @@ static __forceinline Slot_82721D00 *push_82721D00(Stack_82721D00 *s)
     return s->top;
 }
 
-int fn_82721D00(Ctx_82721D00 *L, unsigned int idx, int type, int arg,
-                Ref_82721D00 **ref, unsigned int count, int ival, unsigned char flag)
+int fn_82721D00(Ctx_82721D00 *L, unsigned int idx, int type, int arg, Ref_82721D00 **ref, unsigned int count,
+                int ival, unsigned char flag)
 {
     Holder_82721D00 h;
     Slot_82721D00 *s;
@@ -92,8 +93,6 @@ int fn_82721D00(Ctx_82721D00 *L, unsigned int idx, int type, int arg,
     int n;
     float x;
     float y;
-    double k;
-    double m;
     double d;
 
     done = L->g->mode != 1;
@@ -105,7 +104,7 @@ int fn_82721D00(Ctx_82721D00 *L, unsigned int idx, int type, int arg,
             if (count > 1) {
                 if ((h.flags & 2) == 0 && h.p != 0)
                     fn_826824B0(h.p);
-fail:
+            fail:
                 h.p = 0;
                 if ((h.flags & 1) == 0 && h.q != 0)
                     fn_826824B0(h.q);
@@ -138,16 +137,13 @@ fail:
             e = &base->ent[idx];
         y = e->y;
         x = e->x;
-        k = lbl_82005730;
-        d = fn_82F68918(y + k);
-        m = lbl_82005720;
-        d = d * m;
+        d = fn_82F68918(y + 0.5) * 0.05;
         s = push_82721D00(&L->stack);
         if (s != 0) {
             s->v.d = d;
             s->tag = 3;
         }
-        d = fn_82F68918(x + k) * m;
+        d = fn_82F68918(x + 0.5) * 0.05;
         s = push_82721D00(&L->stack);
         if (s != 0) {
             s->v.d = d;

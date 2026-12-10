@@ -107,7 +107,11 @@ struct Self_82719178 {
     char pad24[0x44];
     Sub_82719178 sub68;
     char pad6c[0x20];
-    unsigned int flags;
+    unsigned int flagsHi : 18;
+    unsigned int flag13 : 1;
+    unsigned int flagsMid : 8;
+    unsigned int flag4 : 1;
+    unsigned int flagsLo : 4;
     char pad90[0xc];
     Data_82719178 *p9c;
     char padA0[0x18];
@@ -166,8 +170,9 @@ int fn_82719178(Self_82719178 *self, Msg_82719178 *msg)
     Ref_82719178 *r;
     St_82719178 st;
     Event_82719178 *q;
+    Game_82719178 *game;
 
-    if (((self->flags >> 4) & 1) == 0) {
+    if ((unsigned char)self->flag4 == 0) {
         return 0;
     }
     result = 0;
@@ -186,7 +191,7 @@ int fn_82719178(Self_82719178 *self, Msg_82719178 *msg)
             self->mode = 0;
             break;
         case 0x10000:
-            if ((self->flags >> 13) & 1) {
+            if ((unsigned char)self->flag13) {
                 self->mode = 0;
             } else {
                 self->mode = 2;
@@ -238,8 +243,7 @@ int fn_82719178(Self_82719178 *self, Msg_82719178 *msg)
             if (obj != 0) {
                 for (i = 0; i < self->p9c->count; i++) {
                     e = self->p9c->entries[i].bits;
-                    if ((e & mask & 0xFFFF01FF) != 0 ||
-                        (id > 0 && ((e >> 9) & 0x7f) == id)) {
+                    if ((e & mask & 0xFFFF01FF) != 0 || (id > 0 && ((e >> 9) & 0x7f) == id)) {
                         ctx = &obj->vt->f5c(obj)->ctx;
                         n = self->p9c->entries[i].count;
                         for (j = 0; j < n; j++) {
@@ -272,7 +276,8 @@ int fn_82719178(Self_82719178 *self, Msg_82719178 *msg)
             st.b = 0;
             if (self->sub68.vt->f2c(&self->sub68, ctx, &ref, &st)) {
                 result = 1;
-                q = fn_82700248(&self->vt->f40(self)->queue, 4);
+                game = self->vt->f40(self);
+                q = fn_82700248(&game->queue, 4);
                 if (q != 0) {
                     Msg_82719178 m = *msg;
                     q->type = 2;

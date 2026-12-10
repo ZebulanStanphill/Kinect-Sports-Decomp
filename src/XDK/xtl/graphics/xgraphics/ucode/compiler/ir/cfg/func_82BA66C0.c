@@ -110,13 +110,13 @@ extern void fn_82BC3428(Inst *inst, Register *value);
 extern Inst *fn_82BC3B08(Inst *inst, int op, Context *ctx);
 extern void fn_82BC55C8(Block *block, Inst *after, Inst *inst);
 
+#define FILE_82BA66C0                                                                                        \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\ir"                \
+    "\\cfg.cpp"
+
 void fn_82BA66C0(Compiler *self)
 {
     Block *block = self->blocks;
-    const char *file = "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode"
-                       "\\compiler\\ir\\cfg.cpp";
-    const char *format = "Assertion failed: %s (%s:%u)";
-    const char *mapCheck = "vfetch_map_list";
     int first;
     int length;
     unsigned int stream;
@@ -137,18 +137,20 @@ void fn_82BA66C0(Compiler *self)
                     FetchMap *map = &allocation->map;
                     FetchGroup *group;
                     unsigned int swizzle;
+                    unsigned char *grouped = &inst->grouped;
 
                     allocation->heap = heap;
                     map->next = maps;
                     maps = map;
                     map->inst = inst;
-                    inst->grouped = 1;
+                    *grouped = 1;
                     swizzle = inst->sourceSwizzle;
                     fn_82BC3138(inst, &stream, &first, &length);
                     map->first = first;
                     map->length = length;
                     if (length > 8) {
-                        fn_82AB15D0(0, format, "num_dwords <= 8", file, 0xce8);
+                        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "num_dwords <= 8", FILE_82BA66C0,
+                                    0xce8);
                     }
                     for (group = groups; group != 0; group = group->next) {
                         if (group->stream == stream && group->sourceType == type &&
@@ -163,9 +165,9 @@ void fn_82BA66C0(Compiler *self)
                         newGroup = fn_82B7BD28(heap, sizeof(*newGroup));
                         newGroup->heap = heap;
                         group = &newGroup->group;
-                        group->sourceSwizzle = swizzle;
-                        group->sourceType = type;
                         group->stream = stream;
+                        group->sourceType = type;
+                        group->sourceSwizzle = swizzle;
                         group->first = first;
                         {
                             int end = first + length;
@@ -195,7 +197,7 @@ void fn_82BA66C0(Compiler *self)
             Register *temp;
 
             if (maps == 0) {
-                fn_82AB15D0(0, format, mapCheck, file, 0xd14);
+                fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "vfetch_map_list", FILE_82BA66C0, 0xd14);
             }
             remainingGroups = 0;
             temp = fn_82BAFE48(self->regs, 0x1f, 3);
@@ -211,7 +213,8 @@ void fn_82BA66C0(Compiler *self)
                 groups = group->next;
                 group->next = 0;
                 if (group->count <= 0) {
-                    fn_82AB15D0(0, format, "vf_grp->num_members > 0", file, 0xd1f);
+                    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "vf_grp->num_members > 0", FILE_82BA66C0,
+                                0xd1f);
                 }
                 inst = group->firstFetch;
                 group->fetch = inst;
@@ -259,18 +262,16 @@ void fn_82BA66C0(Compiler *self)
                 while (maps != 0) {
                     FetchMap *map = maps;
                     FetchGroup *group = map->group;
-                    Inst *fetch;
                     int length;
 
                     maps = map->next;
                     map->next = 0;
-                    fetch = group->fetch;
                     length = (map->first - group->base) + map->length;
-                    if (map->inst != fetch) {
+                    if (map->inst != group->fetch) {
                         if (length <= 8) {
                             if (group->length < length) {
                                 group->length = length;
-                                fetch->extractLength = length;
+                                group->fetch->extractLength = length;
                             }
                             fn_82BBFDD0(map->inst);
                             fn_82BBFDB0(map->inst, group->extract);
@@ -291,7 +292,7 @@ void fn_82BA66C0(Compiler *self)
                     } else {
                         if (group->length < length) {
                             group->length = length;
-                            fetch->extractLength = length;
+                            group->fetch->extractLength = length;
                         }
                     }
                 }

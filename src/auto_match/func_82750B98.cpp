@@ -23,22 +23,25 @@ struct Props_82750B98 {
     virtual void Define(unsigned int *ctx, Str_82750B98 **name, Var_82750B98 *value, unsigned char *flags);
 };
 
-typedef union Color_82750B98 {
+union Color_82750B98 {
     unsigned int raw;
+
     struct {
         unsigned char a;
         unsigned char r;
         unsigned char g;
         unsigned char b;
     } c;
-} Color_82750B98;
 
-typedef struct Glow_82750B98 {
-    char pad0[8];
-    unsigned int refs;
-    char padc[4];
-    Props_82750B98 props;
-    char pad14[0x30 - 0x14];
+    __forceinline void SetRGB(unsigned int rgb)
+    {
+        unsigned char a = c.a;
+        raw = rgb;
+        c.a = a;
+    }
+};
+
+struct Params_82750B98 {
     unsigned char flags;
     unsigned char blurX;
     unsigned char blurY;
@@ -46,6 +49,24 @@ typedef struct Glow_82750B98 {
     unsigned short f34;
     unsigned short f36;
     Color_82750B98 color;
+
+    __forceinline void Reset()
+    {
+        unsigned char a = color.c.a;
+        f34 = 0;
+        f36 = 0;
+        color.raw = 0xff0000;
+        color.c.a = a;
+    }
+};
+
+typedef struct Glow_82750B98 {
+    char pad0[8];
+    unsigned int refs;
+    char padc[4];
+    Props_82750B98 props;
+    char pad14[0x30 - 0x14];
+    Params_82750B98 params;
 } Glow_82750B98;
 
 typedef struct Vm_82750B98 {
@@ -91,13 +112,6 @@ extern "C" char lbl_82013864[];
 extern "C" char lbl_820138B8[];
 extern "C" char lbl_82013900[];
 extern "C" char lbl_820138B0[];
-
-static __forceinline void SetRGB_82750B98(Color_82750B98 *color, unsigned int rgb)
-{
-    unsigned char a = color->c.a;
-    color->raw = rgb;
-    color->c.a = a;
-}
 
 static __forceinline unsigned char ToByte_82750B98(float value)
 {
@@ -146,46 +160,39 @@ extern "C" void fn_82750B98(Call_82750B98 *call)
         glow = made;
     }
     fn_82696BC8(call->owner, glow);
-    {
-        Color_82750B98 *color = &glow->color;
-        unsigned char a = color->c.a;
-        glow->f34 = 0;
-        glow->f36 = 0;
-        color->raw = 0xff0000;
-        color->c.a = a;
-    }
-    glow->color.c.a = 0xff;
-    glow->blurX = 0x60;
-    glow->blurY = 0x60;
-    glow->strength = 0x20;
-    glow->flags &= 0x9f;
+    glow->params.Reset();
+    glow->params.color.c.a = 0xff;
+    glow->params.blurX = 0x60;
+    glow->params.blurY = 0x60;
+    glow->params.strength = 0x20;
+    glow->params.flags &= 0x9f;
     if (call->argc > 0) {
         vm = call->vm;
         arg = fn_826957D0(call, 0);
-        SetRGB_82750B98(&glow->color, fn_82697700(arg, vm));
+        glow->params.color.SetRGB(fn_82697700(arg, vm));
         if (call->argc > 1) {
             vm = call->vm;
             arg = fn_826957D0(call, 1);
-            glow->color.c.a = (unsigned char)((float)fn_826972E0(arg, vm) * 255.0f);
+            glow->params.color.c.a = (unsigned char)((float)fn_826972E0(arg, vm) * 255.0f);
             if (call->argc > 2) {
                 vm = call->vm;
                 arg = fn_826957D0(call, 2);
-                glow->blurX = ToByte_82750B98((float)fn_826972E0(arg, vm));
+                glow->params.blurX = ToByte_82750B98((float)fn_826972E0(arg, vm));
                 if (call->argc > 3) {
                     vm = call->vm;
                     arg = fn_826957D0(call, 3);
-                    glow->blurY = ToByte_82750B98((float)fn_826972E0(arg, vm));
+                    glow->params.blurY = ToByte_82750B98((float)fn_826972E0(arg, vm));
                     if (call->argc > 4) {
                         vm = call->vm;
                         arg = fn_826957D0(call, 4);
-                        glow->strength = ToByte_82750B98((float)fn_826972E0(arg, vm));
+                        glow->params.strength = ToByte_82750B98((float)fn_826972E0(arg, vm));
                         if (call->argc > 5 && call->argc > 6 && call->argc > 7) {
                             vm = call->vm;
                             arg = fn_826957D0(call, 7);
                             if (fn_82695608(arg, vm))
-                                glow->flags |= 0x20;
+                                glow->params.flags |= 0x20;
                             else
-                                glow->flags &= 0xdf;
+                                glow->params.flags &= 0xdf;
                         }
                     }
                 }

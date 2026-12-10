@@ -19,6 +19,7 @@ struct String_82871118 {
 };
 
 extern "C" {
+extern const float lbl_82006848[2];
 void fn_828648B8(String_82871118 *result, const void *name);
 String_82871118 *fn_8223B688(String_82871118 *result, const String_82871118 *source);
 String_82871118 *fn_8286A3D8(String_82871118 *text, unsigned int at, const char *prefix, unsigned int count);
@@ -43,8 +44,10 @@ extern "C" float fn_82871118(void *, Playback_82871118 *self)
         String_82871118 temporary, message, builder, report;
         fn_828648B8(&temporary, self->name);
         String_82871118 *text = fn_8223B688(&builder, &temporary);
-        text = fn_8286A3D8(text, 0, "AK::SoundEngine::GetSourcePlayPosition( ", 40);
-        text = fn_8223DFF0(text, " )", 2);
+        const char *suffix = " )";
+        const char *prefix = "AK::SoundEngine::GetSourcePlayPosition( ";
+        text = fn_8286A3D8(text, 0, prefix, 40);
+        text = fn_8223DFF0(text, suffix, 2);
         fn_82240378(&message, text);
         fn_82230300(&builder, 1, 0);
         fn_82230300(&temporary, 1, 0);
@@ -57,7 +60,7 @@ extern "C" float fn_82871118(void *, Playback_82871118 *self)
         fn_82230300(&message, 1, 0);
         return position;
     }
-    self->position = (float)milliseconds * 0.001f;
+    self->position = (float)milliseconds * lbl_82006848[0];
     fn_828684F8();
     return self->position;
 }

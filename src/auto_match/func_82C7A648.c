@@ -7,13 +7,14 @@ unsigned int _rotl(unsigned int value, int shift);
 #define W6 1108 /* 2048*sqrt(2)*cos(6*pi/16) */
 #define W7 565  /* 2048*sqrt(2)*cos(7*pi/16) */
 
-/* Wang/MSSG-style 8x8 integer IDCT: row pass from `in` (8 ints per row) into
+/* Wang/MSSG-style 8x8 integer IDCT: row pass from `in` (8 coefficients per row) into
    `out`, then an in-place column pass on `out`. The original tests a rotating
    row bit that is never zero, so the DC-only row shortcut is never taken. */
 void fn_82C7A648(short *out, const short *in, int stride)
 {
     int x0, x1, x2, x3, x4, x5, x6, x7, x8;
     int i;
+    unsigned int column;
     int last = 0;
     int bit;
     short *blk = out;
@@ -87,28 +88,28 @@ void fn_82C7A648(short *out, const short *in, int stride)
     r5 = r4 + stride;
     r6 = r5 + stride;
     r7 = r6 + stride;
-    for (i = 0; i < 8; i++) {
+    for (column = 0; column < 8; column++) {
         if (last == 0) {
-            if (out[i] != 0) {
-                int dc = (short)((out[i] + 32) >> 6);
-                r7[i] = dc;
-                r6[i] = dc;
-                r5[i] = dc;
-                r4[i] = dc;
-                r3[i] = dc;
-                r2[i] = dc;
-                r1[i] = dc;
-                out[i] = dc;
+            if (out[column] != 0) {
+                short dc = (short)((out[column] + 32) >> 6);
+                r7[column] = dc;
+                r6[column] = dc;
+                r5[column] = dc;
+                r4[column] = dc;
+                r3[column] = dc;
+                r2[column] = dc;
+                r1[column] = dc;
+                out[column] = dc;
             }
         } else {
-            x0 = (out[i] + 32) << 8;
-            x1 = r4[i] << 8;
-            x2 = r6[i];
-            x3 = r2[i];
-            x4 = r1[i];
-            x5 = r7[i];
-            x6 = r5[i];
-            x7 = r3[i];
+            x0 = (out[column] + 32) << 8;
+            x1 = r4[column] << 8;
+            x2 = r6[column];
+            x3 = r2[column];
+            x4 = r1[column];
+            x5 = r7[column];
+            x6 = r5[column];
+            x7 = r3[column];
 
             x8 = W7 * (x4 + x5) + 4;
             x4 = (x8 + (W1 - W7) * x4) >> 3;
@@ -134,14 +135,14 @@ void fn_82C7A648(short *out, const short *in, int stride)
             x2 = (181 * (x4 + x5) + 128) >> 8;
             x4 = (181 * (x4 - x5) + 128) >> 8;
 
-            out[i] = (x7 + x1) >> 14;
-            r1[i] = (x3 + x2) >> 14;
-            r2[i] = (x0 + x4) >> 14;
-            r3[i] = (x8 + x6) >> 14;
-            r4[i] = (x8 - x6) >> 14;
-            r5[i] = (x0 - x4) >> 14;
-            r6[i] = (x3 - x2) >> 14;
-            r7[i] = (x7 - x1) >> 14;
+            out[column] = (x7 + x1) >> 14;
+            r1[column] = (x3 + x2) >> 14;
+            r2[column] = (x0 + x4) >> 14;
+            r3[column] = (x8 + x6) >> 14;
+            r4[column] = (x8 - x6) >> 14;
+            r5[column] = (x0 - x4) >> 14;
+            r6[column] = (x3 - x2) >> 14;
+            r7[column] = (x7 - x1) >> 14;
         }
     }
 }

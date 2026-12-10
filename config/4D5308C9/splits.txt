@@ -91074,7 +91074,7 @@ auto_match/func_82867AF8.cpp:
 	.pdata      start:0x82202788 end:0x82202790
 	.text       start:0x82867AF8 end:0x82867C5C
 
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867C60.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867C60.cpp:
 	.pdata      start:0x82202790 end:0x82202798
 	.text       start:0x82867C60 end:0x82867E68
 
@@ -91922,11 +91922,11 @@ auto_match/func_8286EEC0.c:
 	.pdata      start:0x82202D50 end:0x82202D58
 	.text       start:0x8286EEC0 end:0x8286F154
 
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F158.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F158.cpp:
 	.pdata      start:0x82202D58 end:0x82202D60
 	.text       start:0x8286F158 end:0x8286F3A8
 
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F3A8.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F3A8.cpp:
 	.pdata      start:0x82202D60 end:0x82202D68
 	.text       start:0x8286F3A8 end:0x8286F594
 
@@ -102236,7 +102236,7 @@ R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBB90.c:
 	.pdata      start:0x82206D88 end:0x82206D90
 	.text       start:0x828EBB90 end:0x828EBF4C
 
-R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBF50.c:
+R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBF50.cpp:
 	.pdata      start:0x82206D90 end:0x82206D98
 	.text       start:0x828EBF50 end:0x828EC07C
 
@@ -157894,7 +157894,7 @@ auto_match/func_82E2EB60.c:
 	.pdata      start:0x8221C7B8 end:0x8221C7C0
 	.text       start:0x82E2EB60 end:0x82E2EBE4
 
-auto_match/func_82E2EBE8.c:
+auto_match/func_82E2EBE8.cpp:
 	.pdata      start:0x8221C7C0 end:0x8221C7C8
 	.text       start:0x82E2EBE8 end:0x82E2F11C
 

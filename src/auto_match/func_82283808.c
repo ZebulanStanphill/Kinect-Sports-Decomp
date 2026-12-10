@@ -2,9 +2,9 @@ typedef struct Menu_82283808 {
     char pad0[0x144];
     void *message; /* 0x144 */
     char pad148[0x14];
-    float elapsed;      /* 0x15c */
+    float elapsed;       /* 0x15c */
     unsigned int option; /* 0x160 */
-    int selection;      /* 0x164 */
+    int selection;       /* 0x164 */
 } Menu_82283808;
 
 typedef struct Strings_82283808 {
@@ -49,7 +49,7 @@ extern void *fn_8265C9E0(int size);
 extern void fn_8229DCA8(Dialog_82283808 *dialog, const unsigned short *title, const unsigned short *question,
                         const unsigned short *yes, const unsigned short *no, void (*callback)(void),
                         Menu_82283808 *self, int one, int zero);
-extern void fn_8229E410(void);
+extern void fn_8229E410(Dialog_82283808 *dialog);
 
 void fn_82283808(Menu_82283808 *self, unsigned int option)
 {
@@ -131,7 +131,7 @@ void fn_82283808(Menu_82283808 *self, unsigned int option)
             dialog = 0;
         }
         self->message = dialog;
-        fn_8229E410();
+        fn_8229E410(dialog);
         break;
     }
     case 1: {
@@ -169,7 +169,7 @@ void fn_82283808(Menu_82283808 *self, unsigned int option)
             dialog = 0;
         }
         self->message = dialog;
-        fn_8229E410();
+        fn_8229E410(dialog);
         break;
     }
     case 2:

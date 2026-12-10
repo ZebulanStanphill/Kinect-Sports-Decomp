@@ -37,8 +37,8 @@ int fn_82866690(WwiseSystem_82866860 *self, String_82866860 *language);
 
 extern "C" int fn_82866860(WwiseSystem_82866860 *self)
 {
-    const char *languageNameText = "English(US)\\";
     const char *gamePathText = "game:";
+    const char *languageNameText = "English(US)\\";
     unsigned int memorySettings = 0;
     String_82866860 gamePath, language;
     unsigned int ioSettings[12];

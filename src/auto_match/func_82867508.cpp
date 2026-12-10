@@ -27,8 +27,8 @@ extern "C" unsigned int fn_82867508(void *self, const void *name, float value)
 {
     int result = fn_82FE69B0(fn_828647D8(name), value, 0xffffffff);
     if (result != 1) {
-        const char *prefix = "AK::SoundEngine::SetRTPCValue( ";
         const char *suffix = "...)";
+        const char *prefix = "AK::SoundEngine::SetRTPCValue( ";
         String_82867508 temporary, message, builder, report;
         fn_828648B8(&temporary, name);
         String_82867508 *text = fn_8223B688(&builder, &temporary);

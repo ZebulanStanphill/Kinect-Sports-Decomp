@@ -57,10 +57,12 @@ void fn_82864898(AudioVariant_c *value);
 extern "C" unsigned int fn_828792E0(const GameObject_828792E0 *self, const void *name, AudioVariant_c *value)
 {
     unsigned int switchId;
+
     struct {
         String_828792E0 temporary;
         String_828792E0 message;
         String_828792E0 builder;
+
         // The report is consumed before this storage is reused for the result.
         union {
             String_828792E0 report;
@@ -73,8 +75,10 @@ extern "C" unsigned int fn_828792E0(const GameObject_828792E0 *self, const void 
     if (result != 1) {
         fn_828648B8(&logStorage.temporary, name);
         String_828792E0 *text = fn_8223B688(&logStorage.builder, &logStorage.temporary);
-        text = fn_8286A3D8(text, 0, "AK::SoundEngine::Query::GetSwitch( ", 35);
-        text = fn_8223DFF0(text, "...)", 4);
+        const char *suffix = "...)";
+        const char *prefix = "AK::SoundEngine::Query::GetSwitch( ";
+        text = fn_8286A3D8(text, 0, prefix, 35);
+        text = fn_8223DFF0(text, suffix, 4);
         fn_82240378(&logStorage.message, text);
         fn_82230300(&logStorage.builder, 1, 0);
         fn_82230300(&logStorage.temporary, 1, 0);
