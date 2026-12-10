@@ -94,7 +94,8 @@ static __forceinline unsigned char BitLength(unsigned int v)
 
 void fn_8275F338(Builder_8275F338 *builder, Allocator_8275F338 *alloc, Stats_8275F338 *stats)
 {
-    unsigned int indexSize = 4;
+    Builder_8275F338 *self = builder;
+    unsigned int indexSize;
     unsigned int bits = BitLength(builder->b | builder->a | builder->c);
     unsigned char *out;
     unsigned char *p;
@@ -111,29 +112,29 @@ void fn_8275F338(Builder_8275F338 *builder, Allocator_8275F338 *alloc, Stats_827
     unsigned int extraSize;
     unsigned int flag;
 
-    if (builder->empty) {
+    if (self->empty) {
         out = fn_8275D158(alloc, 1, 1);
         *out = 0;
-    } else if (bits <= 8 && builder->maxBits <= 16 && builder->count <= 4) {
-        header = (((builder->count - 1) & 3) << 1) | 1;
+    } else if (bits <= 8 && self->maxBits <= 16 && self->count <= 4) {
+        header = (((self->count - 1) & 3) << 1) | 1;
         present = 0;
-        out = fn_8275F260(alloc, (builder->rows * 2 + builder->extra + 1) * 4, 1, 2);
+        out = fn_8275F260(alloc, (self->rows * 2 + self->extra + 1) * 4, 1, 2);
         bit = 1;
-        out[1] = (unsigned char)builder->a;
-        out[2] = (unsigned char)builder->b;
-        out[3] = (unsigned char)builder->c;
+        out[1] = (unsigned char)self->a;
+        out[2] = (unsigned char)self->b;
+        out[3] = (unsigned char)self->c;
         p16 = (unsigned short *)((unsigned int)(out + 5) & ~1);
-        *p16++ = (unsigned short)builder->d;
-        *p16++ = (unsigned short)builder->e;
-        for (i = 0; i < builder->count; i++) {
-            if (!builder->entries[i].skipped) {
+        *p16++ = (unsigned short)self->d;
+        *p16++ = (unsigned short)self->e;
+        for (i = 0; i < self->count; i++) {
+            if (!self->entries[i].skipped) {
                 present |= bit;
-                *p16++ = (unsigned short)builder->entries[i].x;
-                *p16++ = (unsigned short)builder->entries[i].y;
+                *p16++ = (unsigned short)self->entries[i].x;
+                *p16++ = (unsigned short)self->entries[i].y;
             }
             bit <<= 1;
-            *p16++ = (unsigned short)builder->entries[i].width;
-            *p16++ = (unsigned short)builder->entries[i].height;
+            *p16++ = (unsigned short)self->entries[i].width;
+            *p16++ = (unsigned short)self->entries[i].height;
         }
         out[0] = ((present & 0xf) << 3) | header;
     } else {
@@ -148,90 +149,91 @@ void fn_8275F338(Builder_8275F338 *builder, Allocator_8275F338 *alloc, Stats_827
             align = 4;
         }
         extraSize = 0;
-        if (builder->maxBits <= 16 && builder->count <= 0xffff) {
+        if (self->maxBits <= 16 && self->count <= 0xffff) {
             indexSize = 2;
         } else {
+            indexSize = 4;
             header |= 8;
         }
-        if (builder->count < 16) {
-            header |= builder->count << 4;
+        if (self->count < 16) {
+            header |= self->count << 4;
         } else {
             extraSize = indexSize;
         }
-        if (builder->maxBits <= 16) {
-            extraSize += ((builder->count + 15) >> 3) & ~1;
+        if (self->maxBits <= 16) {
+            extraSize += ((self->count + 15) >> 3) & ~1;
         } else {
-            extraSize += ((builder->count + 31) >> 3) & ~3;
+            extraSize += ((self->count + 31) >> 3) & ~3;
         }
-        out = fn_8275F260(alloc, (builder->rows * 2 + builder->extra + 1) * indexSize * 2 + extraSize, align,
+        out = fn_8275F260(alloc, (self->rows * 2 + self->extra + 1) * indexSize * 2 + extraSize, align,
                           indexSize);
         *out = header;
         p = (unsigned char *)((unsigned int)(out + align) & ~(align - 1));
         switch (align) {
         case 1:
-            p[0] = (unsigned char)builder->a;
-            p[1] = (unsigned char)builder->b;
-            p[2] = (unsigned char)builder->c;
+            p[0] = (unsigned char)self->a;
+            p[1] = (unsigned char)self->b;
+            p[2] = (unsigned char)self->c;
             break;
         case 2:
-            ((unsigned short *)p)[0] = (unsigned short)builder->a;
-            ((unsigned short *)p)[1] = (unsigned short)builder->b;
-            ((unsigned short *)p)[2] = (unsigned short)builder->c;
+            ((unsigned short *)p)[0] = (unsigned short)self->a;
+            ((unsigned short *)p)[1] = (unsigned short)self->b;
+            ((unsigned short *)p)[2] = (unsigned short)self->c;
             break;
         case 4:
-            ((unsigned int *)p)[0] = builder->a;
-            ((unsigned int *)p)[1] = builder->b;
-            ((unsigned int *)p)[2] = builder->c;
+            ((unsigned int *)p)[0] = self->a;
+            ((unsigned int *)p)[1] = self->b;
+            ((unsigned int *)p)[2] = self->c;
             break;
         }
         p += align * 3;
         if (indexSize == 2) {
             p16 = (unsigned short *)((unsigned int)(p + 1) & ~1);
-            if (builder->count >= 16) {
-                *p16++ = (unsigned short)builder->count;
+            if (self->count >= 16) {
+                *p16++ = (unsigned short)self->count;
             }
             mask16 = 0;
             flag = 0;
-            *p16++ = (unsigned short)builder->d;
-            *p16++ = (unsigned short)builder->e;
-            for (n = 0; n < builder->count; n++) {
+            *p16++ = (unsigned short)self->d;
+            *p16++ = (unsigned short)self->e;
+            for (n = 0; n < self->count; n++) {
                 if ((n & 15) == 0) {
                     mask16 = p16++;
                     flag = 1;
                     *mask16 = 0;
                 }
-                if (!builder->entries[n].skipped) {
-                    *p16++ = (unsigned short)builder->entries[n].x;
-                    *p16++ = (unsigned short)builder->entries[n].y;
+                if (!self->entries[n].skipped) {
+                    *p16++ = (unsigned short)self->entries[n].x;
+                    *p16++ = (unsigned short)self->entries[n].y;
                     *mask16 |= flag;
                 }
                 flag <<= 1;
-                *p16++ = (unsigned short)builder->entries[n].width;
-                *p16++ = (unsigned short)builder->entries[n].height;
+                *p16++ = (unsigned short)self->entries[n].width;
+                *p16++ = (unsigned short)self->entries[n].height;
             }
         } else {
             p32 = (unsigned int *)((unsigned int)(p + indexSize - 1) & ~(indexSize - 1));
-            if (builder->count >= 16) {
-                *p32++ = builder->count;
+            if (self->count >= 16) {
+                *p32++ = self->count;
             }
             mask32 = 0;
             flag = 0;
-            *p32++ = builder->d;
-            *p32++ = builder->e;
-            for (n = 0; n < builder->count; n++) {
+            *p32++ = self->d;
+            *p32++ = self->e;
+            for (n = 0; n < self->count; n++) {
                 if ((n & 31) == 0) {
                     mask32 = p32++;
                     flag = 1;
                     *mask32 = 0;
                 }
-                if (!builder->entries[n].skipped) {
-                    *p32++ = builder->entries[n].x;
-                    *p32++ = builder->entries[n].y;
+                if (!self->entries[n].skipped) {
+                    *p32++ = self->entries[n].x;
+                    *p32++ = self->entries[n].y;
                     *mask32 |= flag;
                 }
                 flag <<= 1;
-                *p32++ = builder->entries[n].width;
-                *p32++ = builder->entries[n].height;
+                *p32++ = self->entries[n].width;
+                *p32++ = self->entries[n].height;
             }
         }
     }
@@ -240,13 +242,13 @@ void fn_8275F338(Builder_8275F338 *builder, Allocator_8275F338 *alloc, Stats_827
             stats->offset = (short)(out - alloc->base);
             stats->first = out;
         }
-        if (builder->empty) {
+        if (self->empty) {
             stats->emptyCount++;
         }
         stats->count++;
     }
-    builder->rows = 0;
-    builder->extra = 0;
-    builder->count = 0;
-    builder->empty = 0;
+    self->rows = 0;
+    self->extra = 0;
+    self->count = 0;
+    self->empty = 0;
 }

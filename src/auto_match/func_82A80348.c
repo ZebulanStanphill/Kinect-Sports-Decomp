@@ -1,6 +1,6 @@
 typedef struct RandState_82A80348 {
-    int prev;
-    int seed;
+    int prior;
+    unsigned int seed;
 } RandState_82A80348;
 
 typedef struct Hdr_82A80348 {
@@ -39,17 +39,17 @@ extern void *memset(void *, int, unsigned int);
 
 static __forceinline int quickRand_82A80348(RandState_82A80348 *r)
 {
-    RandState_82A80348 *self = r;
-    int x = self->seed * 0x19660d + 0x3c6ef35f;
-    int prev = self->prev;
-    self->seed = x;
-    x >>= 2;
-    x = (x >> 2) + x;
-    self->prev = x;
-    return x - prev;
+    int iTemp;
+    int iTemp1;
+    r->seed = 0x19660d * r->seed + 0x3c6ef35f;
+    iTemp = (int)r->seed >> 2;
+    iTemp += (iTemp >> 2);
+    iTemp1 = iTemp - r->prior;
+    r->prior = iTemp;
+    return iTemp1;
 }
 
-int fn_82A80348(Hdr_82A80348 *h, Chnl_82A80348 *c, float *weights)
+int fn_82A80348(Hdr_82A80348 *h, Chnl_82A80348 *c, int *iweights)
 {
     float qstep = fn_82A6E650(h->quantStep);
     int band = 0;
@@ -65,6 +65,7 @@ int fn_82A80348(Hdr_82A80348 *h, Chnl_82A80348 *c, float *weights)
     int end;
     int noiseIdx;
     float lastScale;
+    const float *weights = (const float *)iweights;
 
     if (h->f28 == 0) {
         memset(out, 0, h->lowCutOff * 4);
@@ -78,7 +79,7 @@ int fn_82A80348(Hdr_82A80348 *h, Chnl_82A80348 *c, float *weights)
     end = h->lowCutOff;
     dither = h->ditherLevel * (1.0f / 536870912.0f);
     for (; idx < end; idx++) {
-        out[idx] = (float)quickRand_82A80348(&h->rand) * dither * weights[h->lowCutOff] * scale;
+        out[idx] = weights[h->lowCutOff] * ((float)quickRand_82A80348(&h->rand) * dither) * scale;
     }
 
     end = h->firstNoiseIndex;
@@ -97,8 +98,8 @@ int fn_82A80348(Hdr_82A80348 *h, Chnl_82A80348 *c, float *weights)
         }
         end = (h->barkIndex[band + 1] < h->highCutOff) ? h->barkIndex[band + 1] : h->highCutOff;
         if (bandFlags[band] == 1) {
-            float nscale = c->noisePower[noiseIdx] * fn_82A6E650(noiseQuant[noiseIdx]) * invMaxWeight *
-                           (1.0f / 536870912.0f);
+            float nq = fn_82A6E650(noiseQuant[noiseIdx]);
+            float nscale = c->noisePower[noiseIdx] * nq * invMaxWeight * (1.0f / 536870912.0f);
             for (; idx < end; idx++) {
                 out[idx] = nscale * (weights[idx] * (float)quickRand_82A80348(&h->rand));
             }
@@ -109,7 +110,7 @@ int fn_82A80348(Hdr_82A80348 *h, Chnl_82A80348 *c, float *weights)
             }
             for (; idx < end; idx++, coefIdx++) {
                 out[idx] = ((float)quickRand_82A80348(&h->rand) * dither + (float)coefs[coefIdx]) *
-                           weights[idx] * (invMaxWeight * qstep);
+                           weights[idx] * scale;
             }
         }
     }

@@ -1,226 +1,203 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Map_82436648 {
+    int head;
+    int size;
+} Map_82436648;
 
-extern unsigned int fn_822ABA88();
-extern int fn_82340BD8();
-extern int fn_82436130();
-extern int fn_82436CB8();
-extern void fn_8243E150();
-extern int fn_82F64988();
-extern float lbl_82193AD8;
-extern unsigned int lbl_8328D41C[];
-extern float ltcg_pool_0_0f;
+typedef struct Player_82436648 {
+    Map_82436648 stats; /* 0x00 */
+    char pad08[0x1c - 0x8];
+    int changed; /* 0x1c */
+} Player_82436648;
 
-void fn_82436648(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct Team_82436648 {
+    Player_82436648 **players; /* 0x00 */
+    char pad04[0x10 - 0x4];
+    int current; /* 0x10 */
+} Team_82436648;
+
+typedef struct TeamList_82436648 {
+    Team_82436648 **teams;
+} TeamList_82436648;
+
+typedef struct Mode_82436648 {
+    char pad00[0x40];
+    unsigned int type; /* 0x40 */
+} Mode_82436648;
+
+typedef struct Game_82436648 {
+    char pad00[0x8];
+    TeamList_82436648 *teams; /* 0x08 */
+    char pad0C[0xa0 - 0xc];
+    Mode_82436648 *mode; /* 0xa0 */
+} Game_82436648;
+
+typedef struct Info_82436648 {
+    char pad000[0x24];
+    int active; /* 0x24 */
+    char pad028[0x1a0 - 0x28];
+    char *records; /* 0x1a0 */
+} Info_82436648;
+
+typedef struct Event_82436648 {
+    int team;                /* 0x00 */
+    unsigned short name[32]; /* 0x04 */
+    int points;              /* 0x44 */
+    int score;               /* 0x48 */
+    int kind;                /* 0x4c */
+    int best;                /* 0x50 */
+    int record;              /* 0x54 */
+    int extra;               /* 0x58 */
+} Event_82436648;
+
+typedef struct EventList_82436648 {
+    int pad0;
+    Event_82436648 *begin; /* 0x4 */
+    Event_82436648 *end;   /* 0x8 */
+    char padC[0x18 - 0xc];
+} EventList_82436648;
+
+typedef struct Context_82436648 {
+    Game_82436648 *game; /* 0x000 */
+    char pad004[0xf8 - 0x4];
+    int lowerIsBetter; /* 0x0f8 */
+    char pad0FC[0x108 - 0xfc];
+    float base; /* 0x108 */
+    float step; /* 0x10c */
+    int scale;  /* 0x110 */
+    int pad114;
+    int bestScore; /* 0x118 */
+    char pad11C[0x124 - 0x11c];
+    Event_82436648 *eventsBegin; /* 0x124 */
+    Event_82436648 *eventsEnd;   /* 0x128 */
+    char pad12C[0x138 - 0x12c];
+    EventList_82436648 *lists; /* 0x138 */
+    char pad13C[0x148 - 0x13c];
+    int currentList; /* 0x148 */
+    char pad14C[0x208 - 0x14c];
+    int recordKey; /* 0x208 */
+} Context_82436648;
+
+typedef struct Self_82436648 {
+    char pad00[0x40];
+    Context_82436648 *context; /* 0x40 */
+} Self_82436648;
+
+typedef struct Ranking_82436648 {
+    int score;
+} Ranking_82436648;
+
+extern Info_82436648 *fn_822ABA88(Map_82436648 *map, unsigned int key);
+extern int fn_82F64988(unsigned short *dst, unsigned int size, const unsigned short *src);
+extern void fn_82436130(Ranking_82436648 *out, Self_82436648 *self, Info_82436648 *info);
+extern int fn_82340BD8(char *records, int key);
+extern void fn_82436CB8(Self_82436648 *self);
+extern void fn_8243E150(EventList_82436648 *list, Event_82436648 *event, int flags);
+extern int lbl_8328D41C;
+
+static __forceinline Player_82436648 *GetPlayer_82436648(Self_82436648 *self, int team)
 {
-    __declspec(align(16)) unsigned char stack[272];
-    unsigned int r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f12, f13;
+    Team_82436648 *t = self->context->game->teams->teams[team];
 
-    r29 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (64))));
-    r10 = -1;
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r29);
-    r24 = (r4 << 2);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r10);
-    r27 = r4;
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r29);
-    r4 = 0;
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r29);
-    r31 = r3;
-    *(unsigned int *)((stack + (176))) = (unsigned int)(r29);
-    r28 = r6;
-    *(unsigned int *)((stack + (180))) = (unsigned int)(r29);
-    r30 = r7;
-    *(unsigned int *)((stack + (184))) = (unsigned int)(r29);
-    r25 = r9;
-    *(unsigned short *)((stack + (100))) = (unsigned short)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r24))));
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (r11 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r6);
-    r23 = r3;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r27);
-    r4 = 32;
-    *(unsigned int *)((stack + (184))) = (unsigned int)(r8);
-    r3 = ((unsigned int)stack) + (100);
-    r3 = (unsigned int)fn_82F64988(r3, r4, r5);
-    r27 = (unsigned int)&lbl_8328D41C;
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_8328D41C)));
-    if (((r30) == (r11))) goto L_82436724;
-    r11 = r30;
-    r10 = (unsigned int)&lbl_82193AD8;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (80))));
-    f0 = (double)(__int64)(f0);
-    r11 = (unsigned int)&lbl_82193AD8;
-    f12 = ((double)(float)(f0));
-    f0 = (double)(*(const float *)(((char *)(r11) + (24))));
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f0 = (double)(float)(f12 * f0);
-    if (((f0) > (f13))) goto L_8243672C;
-L_82436724:
-    r11 = r29;
-    goto L_8243678C;
-L_8243672C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r10 = r29;
-    r8 = (r29 >> 31);
-    r9 = r11;
-    f13 = (double)(*(const float *)(((char *)(r11) + (264))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (248))));
-    f0 = (double)(float)(f0 - f13);
-    f13 = (double)(*(const float *)(((char *)(r11) + (268))));
-    r11 = (unsigned int)(0 - (int)r7);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (272))));
-    r11 = (r11 & 0xFFFFFFFEu);
-    r11 = r11 + (1);
-    f0 = (double)(float)(f0 / f13);
-    f0 = (double)(int)(f0);
-    *(double *)((stack + (80))) = (double)(f0);
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = (unsigned int)((int)r7 * (int)r11);
-    r11 = (unsigned int)((int)r11 * (int)r9);
-    r11 = r11 + (100);
-    r9 = (r11 >> 31);
-    r11 = (r10 & r11);
-L_8243678C:
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r11);
-    if (((r25) == (0))) goto L_8243679C;
-    *(unsigned int *)((r25)) = (unsigned int)(r29);
-L_8243679C:
-    r26 = 1;
-    if (((r28) != (1))) goto L_82436950;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (160))));
-    if (((r10) == (0))) goto L_824367C8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (64))));
-    if (((r10) == (1))) goto L_82436894;
-L_824367C8:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (248))));
-    if (((r10) == (0))) goto L_824367E8;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (280))));
-    if (((int)(r30) < (int)(r9))) goto L_824367F4;
-    if (((r10) != (0))) goto L_82436894;
-L_824367E8:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (280))));
-    if (((int)(r30) <= (int)(r10))) goto L_82436894;
-L_824367F4:
-    *(unsigned int *)(((char *)(r11) + (280))) = (unsigned int)(r30);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    *(unsigned int *)((stack + (176))) = (unsigned int)(r26);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (312))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (328))));
-    r10 = (unsigned int)((int)r10 * (24));
-    r11 = r10 + r11;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    goto L_82436824;
-L_8243681C:
-    *(unsigned int *)(((char *)(r10) + (80))) = (unsigned int)(r29);
-    r10 = r10 + (92);
-L_82436824:
-    if (((r10) != (r11))) goto L_8243681C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (292))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (296))));
-    goto L_82436844;
-L_8243683C:
-    *(unsigned int *)(((char *)(r11) + (80))) = (unsigned int)(r29);
-    r11 = r11 + (92);
-L_82436844:
-    if (((r11) != (r10))) goto L_8243683C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r4 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r10 = (r10 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    if (((r11) == (0))) goto L_82436894;
-    r3 = r31;
-    r3 = (unsigned int)fn_82436CB8(r3, r4);
-L_82436894:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r4 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r10 = (r10 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r30 = r3;
-    r5 = r3;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82436130(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (168))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (248))));
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((r10) == (0))) goto L_82436910;
-    if (((int)(r5) < (int)(r28))) goto L_82436908;
-    if (((int)(r28) > (int)(r9))) goto L_82436940;
-L_82436908:
-    if (((r10) != (0))) goto L_82436918;
-L_82436910:
-    if (((int)(r5) <= (int)(r28))) goto L_82436940;
-L_82436918:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (416))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (520))));
-    r3 = r10 + (404);
-    r3 = (unsigned int)fn_82340BD8(r3, r4, r5);
-    if (((r3) == (0))) goto L_82436940;
-    r11 = r11 - r28;
-    r10 = r11 + (-1);
-L_82436940:
-    *(unsigned int *)((stack + (180))) = (unsigned int)(r29);
-    if (((r25) == (0))) goto L_82436950;
-    *(unsigned int *)((r25)) = (unsigned int)(r29);
-L_82436950:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (36))));
-    if (((r11) == (0))) goto L_82436990;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (180))));
-    if (((r11) == (0))) goto L_82436990;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r24))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    *(unsigned int *)(((char *)(r11) + (28))) = (unsigned int)(r26);
-L_82436990:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    r5 = 1;
-    r4 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (328))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (312))));
-    r10 = (unsigned int)((int)r10 * (24));
-    r3 = r10 + r11;
-    fn_8243E150(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (176))));
-    return;
+    return t->players[t->current];
+}
+
+static __forceinline Info_82436648 *GetInfo_82436648(Self_82436648 *self, int team)
+{
+    return fn_822ABA88(&GetPlayer_82436648(self, team)->stats, 0);
+}
+
+static __forceinline void ClearBest_82436648(Event_82436648 *e, Event_82436648 *end)
+{
+    for (; e != end; e++) {
+        e->best = 0;
+    }
+}
+
+static __forceinline int ComputePoints_82436648(Self_82436648 *self, int score)
+{
+    Context_82436648 *context;
+    float scaled;
+    int points;
+
+    if (score == lbl_8328D41C) {
+        return 0;
+    }
+    scaled = (float)score * 0.01f;
+    if (scaled > 0.0f) {
+        context = self->context;
+        points = (int)((scaled - context->base) / context->step) * (context->lowerIsBetter ? -1 : 1) *
+                     context->scale +
+                 100;
+        return 0 < points ? points : 0;
+    }
+    return 0;
+}
+
+int fn_82436648(Self_82436648 *self, int team, const unsigned short *name, int kind, int score, int extra,
+                int *isRecord)
+{
+    Event_82436648 event;
+    Info_82436648 *info;
+    Info_82436648 *current;
+    Context_82436648 *context;
+    int points;
+    float scaled;
+
+    event.points = 0;
+    event.team = -1;
+    event.score = 0;
+    event.kind = 0;
+    event.best = 0;
+    event.record = 0;
+    event.extra = 0;
+    event.name[0] = 0;
+    info = GetInfo_82436648(self, team);
+    event.kind = kind;
+    event.team = team;
+    event.extra = extra;
+    fn_82F64988(event.name, 0x20, name);
+    event.score = score;
+    event.points = ComputePoints_82436648(self, score);
+    if (isRecord != 0) {
+        *isRecord = 0;
+    }
+    if (kind == 1) {
+        int record = 0;
+        Ranking_82436648 ranking;
+
+        context = self->context;
+        if ((int)context->game->mode == 0 || context->game->mode->type != 1) {
+            if ((context->lowerIsBetter != 0 && score < context->bestScore) ||
+                (context->lowerIsBetter == 0 && score > context->bestScore)) {
+                EventList_82436648 *list;
+
+                context->bestScore = score;
+                event.best = 1;
+                list = &self->context->lists[self->context->currentList];
+                ClearBest_82436648(list->begin, list->end);
+                ClearBest_82436648(self->context->eventsBegin, self->context->eventsEnd);
+                if (GetInfo_82436648(self, event.team)->active != 0) {
+                    fn_82436CB8(self);
+                }
+            }
+        }
+        current = GetInfo_82436648(self, event.team);
+        fn_82436130(&ranking, self, current);
+        context = self->context;
+        if ((context->lowerIsBetter != 0 && (event.score < ranking.score || ranking.score <= lbl_8328D41C)) ||
+            (context->lowerIsBetter == 0 && event.score > ranking.score)) {
+            if (fn_82340BD8(current->records + 0x194, context->recordKey) != 0) {
+                record = lbl_8328D41C != ranking.score;
+            }
+        }
+        event.record = record;
+        if (isRecord != 0) {
+            *isRecord = record;
+        }
+    }
+    if (info->active != 0 && event.record != 0) {
+        GetPlayer_82436648(self, team)->changed = 1;
+    }
+    fn_8243E150(&self->context->lists[self->context->currentList], &event, 1);
+    return event.best;
 }

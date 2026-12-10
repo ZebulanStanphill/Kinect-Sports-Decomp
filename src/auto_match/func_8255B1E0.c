@@ -1,115 +1,158 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Entry_8255B1E0 {
+    int handle;
+    int loop;
+    int priority;
+    int userData;
+} Entry_8255B1E0;
 
-extern unsigned int DAT_8326b394;
-extern int fn_8251E4D0();
-extern void fn_8251E530();
-extern int fn_82555A88();
-extern int fn_825603C8();
-extern int fn_82566CA8();
-extern int fn_82566E58();
-extern int fn_82567088();
-extern int fn_82F6B0C0();
+typedef struct Queue_8255B1E0 {
+    unsigned char *begin;
+    unsigned char *end;
+    int pad8;
+    unsigned short elemSize;
+    unsigned short pad0e;
+    unsigned short count;
+} Queue_8255B1E0;
+
+typedef struct Shape_8255B1E0 {
+    unsigned char pad0[2];
+    unsigned char count;
+    unsigned char pad3[0xd];
+    char **names;
+} Shape_8255B1E0;
+
+typedef struct Sound_8255B1E0 {
+    unsigned char pad0[0xd0];
+    Shape_8255B1E0 *shape;
+} Sound_8255B1E0;
+
+typedef struct Target_8255B1E0 {
+    unsigned char pad0[0x19c];
+    void *camera;
+} Target_8255B1E0;
+
+typedef struct Res_8255B1E0 {
+    unsigned char pad0[0x8c0];
+    unsigned char *data;
+} Res_8255B1E0;
+
+typedef struct Owner_8255B1E0 {
+    unsigned char pad0[0x3e4];
+    Res_8255B1E0 *res;
+    unsigned char pad3e8[0x4c0 - 0x3e8];
+    int hasCameraShape;
+    void *player;
+    unsigned char pad4c8[0x6c4 - 0x4c8];
+    void *camera;
+} Owner_8255B1E0;
+
+typedef struct Player_8255B1E0 {
+    Owner_8255B1E0 *owner;
+    int active;
+    int pad8[2];
+    Queue_8255B1E0 queue;
+    int pad22;
+    int pad26[2];
+    unsigned char state[0x1b0 - 0x30];
+    int started;
+    unsigned char pad1b4[0x1c0 - 0x1b4];
+    unsigned char playerData[0x340 - 0x1c0];
+    unsigned int cameraShape;
+    unsigned char hasCameraShape;
+    unsigned char pad345[0x350 - 0x345];
+    float time;
+    int pad354;
+    Sound_8255B1E0 *current;
+} Player_8255B1E0;
+
+typedef struct Globals_8255B1E0 {
+    unsigned char pad0[0x24];
+    void *camera;
+} Globals_8255B1E0;
+
+extern Globals_8255B1E0 lbl_8326B370;
 extern unsigned int lbl_83282244;
-extern int memmove();
 
-/* WARNING: Inlined function: __savegprlr_21 */
+void fn_82566E58(int handle, Player_8255B1E0 *player);
+void fn_8251E530(Queue_8255B1E0 *queue, void *position);
+Entry_8255B1E0 *fn_8251E4D0(Queue_8255B1E0 *queue);
+void *memmove(void *dst, const void *src, unsigned int size);
+Sound_8255B1E0 *fn_82566CA8(Player_8255B1E0 *player, int sound, int flags, void *state, int a, int b,
+                            float volume, int c);
+void fn_825603C8(int a, void *state, int b);
+void fn_82567088(Sound_8255B1E0 *sound, void *state);
+int fn_82F6B0C0(const char *a, const char *b, unsigned int n);
+Target_8255B1E0 **fn_82555A88(void *self, const char *name);
 
-int fn_8255B1E0(undefined8 param_1,int *param_2,undefined8 param_3,int param_4,int param_5,
-               undefined8 param_6,undefined8 param_7,int param_8)
-
+Sound_8255B1E0 *fn_8255B1E0(Player_8255B1E0 *self, int sound, int loop, int priority, int b, int a,
+                            int userData, float volume, int c)
 {
-  short sVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  ulonglong uVar5;
-  uint uVar6;
-  int *piVar7;
-  uint uVar8;
-  
-  if (param_2[0xd6] != 0) {
-    fn_82566E58(*(undefined4 *)param_2[4],param_2);
-    fn_8251E530(param_2 + 4,(void *)param_2[4]);
-    param_2[0xd6] = 0;
-  }
-  sVar1 = *(short *)(param_2 + 8);
-  piVar2 = (int *)fn_8251E4D0(param_2 + 4);
-  if (sVar1 != 0) {
-    piVar2 = (int *)param_2[4];
-    memmove((uint)*(ushort *)(param_2 + 7) + (int)piVar2,piVar2,
-            (param_2[5] - (uint)*(ushort *)(param_2 + 7)) - (int)piVar2);
-  }
-  uVar5 = 1;
-  if (param_4 != 0) {
-    uVar5 = 0x11;
-  }
-  if (param_5 != 0) {
-    uVar5 = uVar5 | 0x40;
-  }
-  piVar7 = param_2 + 0xc;
-  iVar3 = fn_82566CA8(param_1,param_2,param_3,uVar5,piVar7,param_7,param_6);
-  piVar2[1] = param_4;
-  piVar2[2] = param_5;
-  piVar2[3] = param_8;
-  *piVar2 = iVar3;
-  lbl_83282244 = lbl_83282244 | 1;
-  param_2[0xd6] = iVar3;
-  if (param_2[0x6c] == 0) {
-    fn_825603C8(0,piVar7,1);
-    param_2[0x6c] = 1;
-    fn_82567088(param_2[0xd6],piVar7);
-  }
-  param_2[1] = 1;
-  uVar8 = 0;
-  *(undefined1 *)(param_2 + 0xd1) = 0;
-  param_2[0xd4] = 0;
-  uVar6 = (uint)*(byte *)(*(int *)(param_2[0xd6] + 0xd0) + 2);
-  if (uVar6 != 0) {
-    iVar3 = 0;
-    do {
-      iVar4 = fn_82F6B0C0("videoFeedCameraShape",
-                          *(void **)(*(int *)(*(int *)(param_2[0xd6] + 0xd0) + 0x10) + iVar3),0x15);
-      if (iVar4 == 0) {
-        param_2[0xd0] = uVar8;
-        *(undefined1 *)(param_2 + 0xd1) = 1;
-        break;
-      }
-      uVar8 = uVar8 + 1;
-      iVar3 = iVar3 + 0x94;
-    } while (uVar8 < uVar6);
-  }
-  iVar3 = *param_2;
-  if (*(char *)(param_2 + 0xd1) != '\0') {
-    piVar2 = (int *)fn_82555A88((ulonglong)*(uint *)(*(int *)(iVar3 + 0x3e4) + 0x8c0) + 0x98,
-                                0xffffffff821b2314);
-    if ((piVar2 != (int *)0x0) && (*piVar2 != 0)) {
-      iVar4 = *(int *)(iVar3 + 0x6c4);
-      if (*(int *)(iVar3 + 0x6c4) == 0) {
-        iVar4 = DAT_8326b394;
-      }
-      *(int *)(*piVar2 + 0x19c) = iVar4;
+    Entry_8255B1E0 *entry;
+    Queue_8255B1E0 *queue;
+    Owner_8255B1E0 *owner;
+    unsigned int count;
+    unsigned int i;
+    int flags;
+    int started;
+    Target_8255B1E0 **target;
+
+    if (self->current != 0) {
+        fn_82566E58(*(int *)self->queue.begin, self);
+        fn_8251E530(&self->queue, self->queue.begin);
+        self->current = 0;
     }
-    *(undefined4 *)(iVar3 + 0x4c0) = 1;
-  }
-  *(int **)(iVar3 + 0x4c4) = param_2 + 0x70;
-  return param_2[0xd6];
+    queue = &self->queue;
+    count = self->queue.count;
+    entry = fn_8251E4D0(queue);
+    if (count != 0) {
+        entry = (Entry_8255B1E0 *)queue->begin;
+        memmove(queue->begin + queue->elemSize, entry,
+                (queue->end - queue->elemSize) - (unsigned char *)entry);
+    }
+    flags = 1;
+    if (loop != 0) {
+        flags = 0x11;
+    }
+    if (priority != 0) {
+        flags |= 0x40;
+    }
+    sound = (int)fn_82566CA8(self, sound, flags, self->state, a, b, volume, c);
+    entry->loop = loop;
+    entry->priority = priority;
+    entry->userData = userData;
+    started = self->started;
+    entry->handle = sound;
+    flags = lbl_83282244;
+    self->current = (Sound_8255B1E0 *)sound;
+    lbl_83282244 = flags | 1;
+    if (started == 0) {
+        fn_825603C8(0, self->state, 1);
+        self->started = 1;
+        fn_82567088(self->current, self->state);
+    }
+    self->active = 1;
+    self->hasCameraShape = 0;
+    self->time = 0.0f;
+    count = self->current->shape->count;
+    for (i = 0; i < count; i++) {
+        if (fn_82F6B0C0("videoFeedCameraShape", self->current->shape->names[i * 0x25], 0x15) == 0) {
+            self->cameraShape = i;
+            self->hasCameraShape = 1;
+            break;
+        }
+    }
+    owner = self->owner;
+    if (self->hasCameraShape) {
+        target = fn_82555A88(owner->res->data + 0x98, "|videoFeedCameraReference|");
+        if (target != 0 && *target != 0) {
+            void *camera = owner->camera;
+            if (camera == 0) {
+                camera = lbl_8326B370.camera;
+            }
+            (*target)->camera = camera;
+        }
+        owner->hasCameraShape = 1;
+    }
+    owner->player = self->playerData;
+    return self->current;
 }

@@ -4,9 +4,9 @@ typedef struct Reg_82965C70 {
 } Reg_82965C70;
 
 typedef struct Val_82965C70 {
-    unsigned int flags; /* 0x00 */
+    unsigned int flags;  /* 0x00 */
     unsigned int regIdx; /* 0x04 */
-    int idx8; /* 0x08 */
+    int idx8;            /* 0x08 */
     int pad0c[5];
     double value; /* 0x20 */
     int pad28[2];
@@ -16,23 +16,23 @@ typedef struct Val_82965C70 {
 } Val_82965C70;
 
 typedef struct Ins_82965C70 {
-    unsigned int op; /* 0x00 */
+    unsigned int op;       /* 0x00 */
     unsigned int argCount; /* 0x04 */
-    unsigned int *args; /* 0x08 */
+    unsigned int *args;    /* 0x08 */
     unsigned int outCount; /* 0x0c */
-    unsigned int *outs; /* 0x10 */
+    unsigned int *outs;    /* 0x10 */
 } Ins_82965C70;
 
 typedef struct Ctx_82965C70 {
     char pad00[0x10];
-    Reg_82965C70 **regs; /* 0x10 */
-    Val_82965C70 **vals; /* 0x14 */
+    Reg_82965C70 **regs;  /* 0x10 */
+    Val_82965C70 **vals;  /* 0x14 */
     Ins_82965C70 **insns; /* 0x18 */
     char pad1c[0x5c];
     unsigned int field78; /* 0x78 */
 } Ctx_82965C70;
 
-extern unsigned int fn_82964628(Ctx_82965C70 *ctx, unsigned int a, int b, int c);
+extern unsigned int fn_82964628(Ctx_82965C70 *ctx, unsigned int a, int b, int c, double value);
 
 int fn_82965C70(Ctx_82965C70 *ctx, unsigned int valIdx, unsigned int *pVar, unsigned int *pMinGt,
                 unsigned int *pMinGe, unsigned int *pMaxLt, unsigned int *pMaxLe)
@@ -180,7 +180,7 @@ int fn_82965C70(Ctx_82965C70 *ctx, unsigned int valIdx, unsigned int *pVar, unsi
         lhs = 0;
         rhs = 0;
         if (condOp == 0x10100000) {
-            lhs = fn_82964628(ctx, ctx->field78, 0, 0);
+            lhs = fn_82964628(ctx, ctx->field78, 0, 0, 0.0);
             rhs = condDef->args[condPos];
             if (lhs == (unsigned int)-1) {
                 return (int)0x8007000e;

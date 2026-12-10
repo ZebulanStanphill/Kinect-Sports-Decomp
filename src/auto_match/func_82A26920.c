@@ -1,172 +1,133 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Node_82A26920 {
+    struct Node_82A26920 *next; /* 0x0 */
+    unsigned int off;           /* 0x4 */
+    unsigned int size;          /* 0x8 */
+} Node_82A26920;
 
-extern int NtAllocateVirtualMemory();
+typedef struct Block_82A26920 {
+    unsigned short size;     /* 0x0, in 16-byte units */
+    unsigned short prevSize; /* 0x2 */
+    unsigned char index;     /* 0x4 */
+    unsigned char flags;     /* 0x5 */
+} Block_82A26920;
 
-unsigned int fn_82A26920(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Heap_82A26920 Heap_82A26920;
+
+typedef int (*Commit_82A26920)(Heap_82A26920 *heap, void **base, unsigned long *size);
+
+struct Heap_82A26920 {
+    char pad0[0x4c];
+    Node_82A26920 *freeList; /* 0x4c */
+    char pad50[0x584 - 0x50];
+    Commit_82A26920 commit; /* 0x584 */
+    char pad588[0x590 - 0x588];
+    unsigned long flags; /* 0x590 */
+};
+
+typedef struct Pool_82A26920 {
+    char pad0[0x18];
+    Heap_82A26920 *heap;  /* 0x18 */
+    unsigned int maxSize; /* 0x1c */
+    char pad20[0x28 - 0x20];
+    Block_82A26920 *first;  /* 0x28 */
+    Block_82A26920 *end;    /* 0x2c */
+    unsigned int committed; /* 0x30 */
+    int count;              /* 0x34 */
+    Node_82A26920 *head;    /* 0x38 */
+    int pad3c;
+    Block_82A26920 *last; /* 0x40 */
+} Pool_82A26920;
+
+extern int NtAllocateVirtualMemory(void **base, unsigned long *size, unsigned long type,
+                                   unsigned long protect, unsigned long flags);
+
+Block_82A26920 *fn_82A26920(Heap_82A26920 *heap, Pool_82A26920 *pool, unsigned long *size,
+                            unsigned int address)
 {
-    __declspec(align(16)) unsigned char stack[160];
-    unsigned int r7, r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    Node_82A26920 *link = (Node_82A26920 *)&pool->head;
+    Node_82A26920 *prev = 0;
+    Node_82A26920 *n;
+    Block_82A26920 *block;
+    Block_82A26920 *scan;
+    Block_82A26920 *before;
+    void *base;
+    int status;
 
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (56))));
-    r25 = r4 + (56);
-    r26 = 0;
-    r30 = r4;
-    r28 = r5;
-    r27 = r25;
-    r29 = r26;
-    if (((r31) == (0))) goto L_82A26988;
-    r11 = (unsigned int)(*(const unsigned int *)((r5)));
-L_82A26954:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r10) < (r11))) goto L_82A26974;
-    if (((r6) == (0))) goto L_82A26994;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r10) == (r6))) goto L_82A26994;
-L_82A26974:
-    r29 = r31;
-    r27 = r31;
-    r31 = (unsigned int)(*(const unsigned int *)((r31)));
-    if (((r31) != (0))) goto L_82A26954;
-L_82A26988:
-    r3 = 0;
-L_82A2698C:
-    return r3;
-L_82A26994:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (1412))));
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r10);
-    if (((r11) == (0))) goto L_82A269BC;
-    r5 = r28;
-    ctr = r11;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = ((unsigned int (*)())ctr)();
-    goto L_82A269D8;
-L_82A269BC:
-    r5 = 0x60000000u;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (1424))));
-    r6 = 4;
-    r5 = r5 | 0x1000u;
-    r4 = r28;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)NtAllocateVirtualMemory(r3, r4, r5);
-L_82A269D8:
-    if (((int)(r3) < (int)(0))) goto L_82A26988;
-    r11 = (unsigned int)(*(const unsigned short *)((r28)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (48))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r11 = r10 - r11;
-    *(unsigned int *)(((char *)(r30) + (48))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r9) != (r11))) goto L_82A26A04;
-    *(unsigned int *)(((char *)(r30) + (28))) = (unsigned int)(r26);
-L_82A26A04:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r3 = r7;
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (5))));
-    r10 = ((r10) & 0x00000010u);
-    if (((r10) == (0))) goto L_82A26A34;
-    r10 = (unsigned int)(*(const unsigned short *)((r11)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = r10 + r11;
-    if (((r10) == (r9))) goto L_82A26AA0;
-L_82A26A34:
-    if (((r29) != (0))) goto L_82A26A44;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (40))));
-    goto L_82A26A50;
-L_82A26A44:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r11 = r10 + r11;
-L_82A26A50:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (5))));
-    r10 = ((r10) & 0x00000010u);
-    if (((r10) != (0))) goto L_82A26AA0;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-L_82A26A60:
-    r10 = (unsigned int)(*(const unsigned short *)((r11)));
-    r8 = r11;
-    r11 = r10 + r11;
-    if (((r11) >= (r9))) goto L_82A26A94;
-    r10 = (unsigned int)(*(const unsigned short *)((r11)));
-    if (((r10) == (0))) goto L_82A26A94;
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (5))));
-    r10 = ((r10) & 0x00000010u);
-    if (((r10) == (0))) goto L_82A26A60;
-    goto L_82A26AA0;
-L_82A26A94:
-    if (((r11) != (r7))) goto L_82A26988;
-    r11 = r8;
-L_82A26AA0:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (5))));
-    r10 = r10 & 0xEFu;
-    *(unsigned char *)(((char *)(r11) + (5))) = (unsigned char)(r10);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r9 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = r10 + r9;
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r8 - r10;
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r10);
-    if (((r10) != (0))) goto L_82A26B30;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    if (((r10) != (r9))) goto L_82A26AF0;
-    r10 = 16;
-    *(unsigned char *)(((char *)(r3) + (5))) = (unsigned char)(r10);
-    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r3);
-    goto L_82A26AFC;
-L_82A26AF0:
-    *(unsigned char *)(((char *)(r3) + (5))) = (unsigned char)(r26);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (40))));
-    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r10);
-L_82A26AFC:
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(unsigned int *)((r27)) = (unsigned int)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (24))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (76))));
-    *(unsigned int *)((r31)) = (unsigned int)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (24))));
-    *(unsigned int *)(((char *)(r10) + (76))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r26);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r26);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    r10 = r10 + (-1);
-    *(unsigned int *)(((char *)(r30) + (52))) = (unsigned int)(r10);
-    goto L_82A26B3C;
-L_82A26B30:
-    r10 = 16;
-    *(unsigned char *)(((char *)(r3) + (5))) = (unsigned char)(r10);
-    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r3);
-L_82A26B3C:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (4))));
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (5))));
-    r9 = ((r9) & 0x00000010u);
-    *(unsigned char *)(((char *)(r3) + (4))) = (unsigned char)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = ((r10 >> 4) & 0x0000FFFFu);
-    *(unsigned short *)((r3)) = (unsigned short)(r10);
-    r11 = (unsigned int)(*(const unsigned short *)((r11)));
-    *(unsigned short *)(((char *)(r3) + (2))) = (unsigned short)(r11);
-    if (((r9) != (0))) goto L_82A26B74;
-    r10 = (r10 & 0xFFFFu);
-    r11 = r11 + r3;
-    *(unsigned short *)(((char *)(r11) + (2))) = (unsigned short)(r10);
-L_82A26B74:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    if (((r11) != (0))) goto L_82A2698C;
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    goto L_82A26BA0;
-L_82A26B88:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    if (((r10) < (r9))) goto L_82A26B9C;
-    *(unsigned int *)(((char *)(r30) + (28))) = (unsigned int)(r10);
-L_82A26B9C:
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-L_82A26BA0:
-    if (((r11) != (0))) goto L_82A26B88;
-    goto L_82A2698C;
+    for (n = pool->head; n != 0; n = n->next) {
+        if (n->size >= *size && (address == 0 || n->off == address)) {
+            base = (void *)n->off;
+            if (heap->commit != 0) {
+                status = heap->commit(heap, &base, size);
+            } else {
+                status = NtAllocateVirtualMemory(&base, size, 0x60001000, 4, heap->flags);
+            }
+            if (status < 0) {
+                return 0;
+            }
+            pool->committed -= *size >> 16;
+            if (pool->maxSize == n->size) {
+                pool->maxSize = 0;
+            }
+            block = (Block_82A26920 *)base;
+            scan = pool->last;
+            if ((scan->flags & 0x10) == 0 || (unsigned int)((char *)scan + (scan->size << 4)) != n->off) {
+                if (prev == 0) {
+                    scan = pool->first;
+                } else {
+                    scan = (Block_82A26920 *)(prev->size + prev->off);
+                }
+                if ((scan->flags & 0x10) == 0) {
+                    do {
+                        before = scan;
+                        scan = (Block_82A26920 *)((char *)scan + (scan->size << 4));
+                        if (scan >= pool->end || scan->size == 0) {
+                            if (scan != block) {
+                                return 0;
+                            }
+                            scan = before;
+                            break;
+                        }
+                    } while ((scan->flags & 0x10) == 0);
+                }
+            }
+            scan->flags &= ~0x10;
+            n->off += *size;
+            n->size -= *size;
+            if (n->size == 0) {
+                if (n->off == (unsigned int)pool->end) {
+                    block->flags = 0x10;
+                    pool->last = block;
+                } else {
+                    block->flags = 0;
+                    pool->last = pool->first;
+                }
+                link->next = n->next;
+                n->next = pool->heap->freeList;
+                pool->heap->freeList = n;
+                n->off = 0;
+                n->size = 0;
+                pool->count--;
+            } else {
+                block->flags = 0x10;
+                pool->last = block;
+            }
+            block->index = scan->index;
+            block->size = (unsigned short)(*size >> 4);
+            block->prevSize = scan->size;
+            if ((block->flags & 0x10) == 0) {
+                ((Block_82A26920 *)((char *)block + (block->size << 4)))->prevSize = block->size;
+            }
+            if (pool->maxSize == 0) {
+                for (n = pool->head; n != 0; n = n->next) {
+                    if (n->size >= pool->maxSize) {
+                        pool->maxSize = n->size;
+                    }
+                }
+            }
+            return block;
+        }
+        prev = n;
+        link = n;
+    }
+    return 0;
 }

@@ -118,8 +118,9 @@ extern int fn_82CB2190(Decoder_82C98378 *dec, void *acTable, int blkIdx, int cbp
                        short *blkBuf, int stride);
 extern void fn_82C7AA08(void *dst, void *src, int stride, void *arg);
 
-static const int kTtblkSubpat[8] = {0, 1, 2, 3, 1, 2, 3, 0};
+static const int kTable_820FDC38[6] = {16, 0, 2, 0, 3, 1};
 static const int kTtblkTransform[8] = {0, 1, 1, 1, 2, 2, 2, 4};
+static const int kTtblkSubpat[8] = {0, 1, 2, 3, 1, 2, 3, 0};
 
 static __forceinline unsigned int ReadBit(Reader_82C98378 *reader)
 {
@@ -137,6 +138,7 @@ static __forceinline unsigned int ReadBit(Reader_82C98378 *reader)
 static __forceinline int DecodeVlc(Reader_82C98378 *reader, HuffTable_82C98378 *table)
 {
     short *entries;
+    unsigned int index;
     int entry;
 
     if (table == 0) {
@@ -145,7 +147,8 @@ static __forceinline int DecodeVlc(Reader_82C98378 *reader, HuffTable_82C98378 *
     }
 
     entries = table->entries;
-    entry = entries[reader->cache >> (64U - table->bits)];
+    index = (unsigned int)(reader->cache >> (64U - table->bits));
+    entry = entries[index];
     if (entry >= 0) {
         unsigned int len = entry & 0xf;
         int avail = reader->available;
@@ -201,6 +204,8 @@ int fn_82C98378(Decoder_82C98378 *dec, Macroblock_82C98378 *mb, unsigned char *d
     int predDir;
     short predBuf[16];
     short *blk = dec->blkBuf;
+    int row;
+    int k;
 
     if (ttmbMode != 0) {
         txType = mb->mbTransform;
@@ -243,7 +248,6 @@ int fn_82C98378(Decoder_82C98378 *dec, Macroblock_82C98378 *mb, unsigned char *d
             if ((dec->overlapFlags & 1) != 0) {
                 int stride = dec->mbWidth << 4;
                 int x = bx << 3;
-                int row;
                 for (row = 0; row < 8; row++) {
                     memcpy(dec->overlapY[i & 2] + row * stride + x, blk + row * 8, 16);
                 }
@@ -258,8 +262,8 @@ int fn_82C98378(Decoder_82C98378 *dec, Macroblock_82C98378 *mb, unsigned char *d
                 if (dec->reader->status != 0 || (unsigned int)sym >= 8) {
                     return 1;
                 }
-                subpat = kTtblkSubpat[sym];
                 txType = kTtblkTransform[sym];
+                subpat = kTtblkSubpat[sym];
             }
 
             mb->blkTransform[i] = (unsigned char)txType;
@@ -412,7 +416,6 @@ int fn_82C98378(Decoder_82C98378 *dec, Macroblock_82C98378 *mb, unsigned char *d
             }
 
             if (dec->idct8x8 == fn_82C7AA08) {
-                int k;
                 for (k = 0; k < 64; k++) {
                     ((short *)blk)[k] = (short)((int *)blk)[k];
                 }
@@ -445,7 +448,6 @@ int fn_82C98378(Decoder_82C98378 *dec, Macroblock_82C98378 *mb, unsigned char *d
         if ((dec->overlapFlags & 1) != 0) {
             int stride = dec->mbWidth << 3;
             int x = mbX << 3;
-            int row;
             for (row = 0; row < 8; row++) {
                 memcpy(dec->overlapU + row * stride + x, blk + row * 8, 16);
             }
@@ -461,8 +463,8 @@ int fn_82C98378(Decoder_82C98378 *dec, Macroblock_82C98378 *mb, unsigned char *d
             if (dec->reader->status != 0 || (unsigned int)sym >= 8) {
                 return 1;
             }
-            subpat = kTtblkSubpat[sym];
             txType = kTtblkTransform[sym];
+            subpat = kTtblkSubpat[sym];
         }
 
         mb->blkTransform[4] = (unsigned char)txType;
@@ -615,7 +617,6 @@ int fn_82C98378(Decoder_82C98378 *dec, Macroblock_82C98378 *mb, unsigned char *d
         }
 
         if (dec->idct8x8 == fn_82C7AA08) {
-            int k;
             for (k = 0; k < 64; k++) {
                 ((short *)blk)[k] = (short)((int *)blk)[k];
             }
@@ -646,7 +647,6 @@ int fn_82C98378(Decoder_82C98378 *dec, Macroblock_82C98378 *mb, unsigned char *d
         if ((dec->overlapFlags & 1) != 0) {
             int stride = dec->mbWidth << 3;
             int x = mbX << 3;
-            int row;
             for (row = 0; row < 8; row++) {
                 memcpy(dec->overlapV + row * stride + x, blk + row * 8, 16);
             }
@@ -662,8 +662,8 @@ int fn_82C98378(Decoder_82C98378 *dec, Macroblock_82C98378 *mb, unsigned char *d
             if (dec->reader->status != 0 || (unsigned int)sym >= 8) {
                 return 1;
             }
-            subpat = kTtblkSubpat[sym];
             txType = kTtblkTransform[sym];
+            subpat = kTtblkSubpat[sym];
         }
 
         mb->blkTransform[5] = (unsigned char)txType;
@@ -816,7 +816,6 @@ int fn_82C98378(Decoder_82C98378 *dec, Macroblock_82C98378 *mb, unsigned char *d
         }
 
         if (dec->idct8x8 == fn_82C7AA08) {
-            int k;
             for (k = 0; k < 64; k++) {
                 ((short *)blk)[k] = (short)((int *)blk)[k];
             }

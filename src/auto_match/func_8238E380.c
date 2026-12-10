@@ -1,142 +1,197 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Side_8238E380 {
+    char pad0[0x1c];
+    void *sound; /* 0x1c */
+    char pad20[0x4];
+    int active; /* 0x24 */
+    char pad28[0x4];
+    int player; /* 0x2c */
+    char pad30[0xf0];
+    int serving; /* 0x120 */
+    char pad124[0x1d4];
+    int pending; /* 0x2f8 */
+} Side_8238E380;
 
-extern int LZCOUNT();
-extern int fn_82278B40();
-extern int fn_822AA770();
-extern unsigned int fn_822ABA88();
-extern void fn_822AF138();
-extern void fn_822CF300();
-extern int fn_8236FB68();
-extern int fn_82372C00();
-extern int fn_82372DE8();
-extern int fn_82373530();
-extern int fn_82374108();
-extern void fn_823807F0();
-extern void fn_82490FC8();
-extern int fn_824C97F0();
-extern int fn_82508078();
+typedef struct Entry_8238E380 {
+    char pad0[0x8];
+    unsigned int sides; /* 0x8 */
+    char padC[0x14];
+    float score; /* 0x20 */
+} Entry_8238E380;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct List_8238E380 {
+    Entry_8238E380 **items; /* 0x0 */
+    char pad4[0xc];
+    int current; /* 0x10 */
+} List_8238E380;
 
-ulonglong fn_8238E380(int param_1)
+typedef struct Lists_8238E380 {
+    List_8238E380 **begin; /* 0x0 */
+    List_8238E380 **end;   /* 0x4 */
+} Lists_8238E380;
 
+typedef struct Emitter_8238E380 {
+    char pad0[0x28];
+    void *sound; /* 0x28 */
+} Emitter_8238E380;
+
+typedef struct Source_8238E380 {
+    Emitter_8238E380 *emitter;
+    int id;
+} Source_8238E380;
+
+typedef struct Sources_8238E380 {
+    Source_8238E380 *begin;
+    Source_8238E380 *end;
+} Sources_8238E380;
+
+typedef struct Audio_8238E380 {
+    char pad0[0x4];
+    Sources_8238E380 *sources; /* 0x4 */
+} Audio_8238E380;
+
+typedef struct Hud_8238E380 {
+    char pad0[0x510];
+    int dirty; /* 0x510 */
+} Hud_8238E380;
+
+typedef struct Flag_8238E380 {
+    char pad0[0x10];
+    int set; /* 0x10 */
+} Flag_8238E380;
+
+typedef struct Game_8238E380 {
+    char pad0[0x8];
+    Lists_8238E380 *teams; /* 0x008 */
+    Side_8238E380 **sides; /* 0x00c */
+    char pad10[0x80];
+    Hud_8238E380 *hud; /* 0x090 */
+    void *scene;       /* 0x094 */
+    char pad98[0xc];
+    void *voice; /* 0x0a4 */
+    char padA8[0x13c];
+    int toggle; /* 0x1e4 */
+    char pad1E8[0x1c];
+    int local; /* 0x204 */
+    char pad208[0x64];
+    int points; /* 0x26c */
+    char pad270[0x2dc];
+    Audio_8238E380 *audio; /* 0x54c */
+    char pad550[0x114];
+    void *player; /* 0x664 */
+    char pad668[0x174];
+    Flag_8238E380 *flag; /* 0x7dc */
+    char pad7E0[0x1c0];
+    char timer[0x10]; /* 0x9a0 */
+} Game_8238E380;
+
+typedef struct Self_8238E380 {
+    char pad0[0x8];
+    Game_8238E380 *game; /* 0x08 */
+    char padC[0x4];
+    Side_8238E380 *server; /* 0x10 */
+    float delay;           /* 0x14 */
+} Self_8238E380;
+
+extern void fn_82278B40(void *timer);
+extern void fn_82490FC8(void *scene);
+extern void fn_824C97F0(void *sound, const char *name);
+extern void *fn_8236FB68(int id);
+extern void fn_82508078(void *voice, void *line, int flags);
+extern void fn_82374108(Game_8238E380 *game);
+extern int fn_82373530(Game_8238E380 *game);
+extern Side_8238E380 *fn_822ABA88(Entry_8238E380 *entry, int key);
+extern void fn_822CF300(Side_8238E380 *side, int state);
+extern void fn_822AF138(Side_8238E380 *side, int state);
+extern Side_8238E380 *fn_82372C00(Game_8238E380 *game);
+extern void fn_823807F0(void *player, int flag);
+extern int fn_82372DE8(Game_8238E380 *game, int player);
+extern unsigned int fn_822AA770(void *sound);
+
+static __forceinline Entry_8238E380 *Current(List_8238E380 *list)
 {
-  undefined4 *puVar1;
-  int iVar2;
-  longlong lVar3;
-  uint uVar5;
-  void *pvVar6;
-  void *pvVar7;
-  int iVar8;
-  ulonglong uVar4;
-  int iVar9;
-  int *piVar10;
-  int *piVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  
-  iVar8 = *(int *)(param_1 + 8);
-  fn_82278B40((void *)(iVar8 + 0x9a0));
-  fn_82490FC8(*(int *)(*(int *)(param_1 + 8) + 0x94));
-  iVar12 = *(int *)(*(int *)(param_1 + 8) + 0x54c);
-  if (iVar12 != 0) {
-    puVar1 = *(undefined4 **)(iVar12 + 4);
-    piVar10 = (int *)puVar1[1];
-    for (piVar11 = (int *)*puVar1; piVar11 != piVar10; piVar11 = piVar11 + 2) {
-      fn_824C97F0(*(void **)(*piVar11 + 0x28),"Whistle");
+    return list->items[list->current];
+}
+
+void fn_8238E380(Self_8238E380 *self)
+{
+    Game_8238E380 *game;
+    Game_8238E380 *g;
+    Source_8238E380 *it;
+    Source_8238E380 *end;
+    Audio_8238E380 *audio;
+    List_8238E380 **lists;
+    List_8238E380 *home;
+    List_8238E380 *away;
+    List_8238E380 *list;
+    Side_8238E380 *server;
+    Side_8238E380 *side;
+    void *line;
+    int toggle;
+    int i;
+    unsigned int j;
+
+    game = self->game;
+    fn_82278B40(game->timer);
+    fn_82490FC8(self->game->scene);
+    audio = self->game->audio;
+    if (audio != 0) {
+        it = audio->sources->begin;
+        end = audio->sources->end;
+        for (; it != end; it++) {
+            fn_824C97F0(it->emitter->sound, "Whistle");
+        }
     }
-  }
-  iVar12 = *(int *)(param_1 + 8);
-  piVar11 = *(int **)**(int **)(iVar12 + 8);
-  piVar10 = (int *)((int *)**(int **)(iVar12 + 8))[1];
-  if ((((int)*(float *)(*(int *)(piVar11[4] * 4 + *piVar11) + 0x20) == 0) &&
-      ((int)*(float *)(*(int *)(piVar10[4] * 4 + *piVar10) + 0x20) == 0)) &&
-     (lVar3 = fn_8236FB68(9), lVar3 != 0)) {
-    fn_82508078(*(void **)(iVar12 + 0xa4),(int)lVar3,0);
-  }
-  fn_82374108(*(undefined4 *)(param_1 + 8));
-  *(undefined4 *)(param_1 + 0x14) = 0x41200000;
-  piVar11 = *(int **)(iVar8 + 8);
-  iVar12 = *(int *)(iVar8 + 0x1e4);
-  iVar2 = iVar12 * 4;
-  piVar10 = *(int **)(iVar2 + *piVar11);
-  uVar5 = fn_82373530(iVar8);
-  pvVar6 = (void *)fn_822ABA88(*(void **)(piVar10[4] * 4 + *piVar10),uVar5);
-  iVar13 = 0;
-  if ((piVar11[1] - *piVar11 & 0xfffffffcU) != 0) {
-    iVar14 = 0;
-    do {
-      uVar5 = 0;
-      piVar11 = *(int **)(**(int **)(iVar8 + 8) + iVar14);
-      if (*(int *)(*(int *)(piVar11[4] * 4 + *piVar11) + 8) != 0) {
-        do {
-          piVar10 = *(int **)(**(int **)(iVar8 + 8) + iVar14);
-          pvVar7 = (void *)fn_822ABA88(*(void **)(piVar10[4] * 4 + *piVar10),uVar5);
-          if (*(int *)((int)pvVar7 + 0x24) == 0) {
-            iVar9 = 5;
-            if (pvVar7 != pvVar6) {
-              iVar9 = 3;
+    g = self->game;
+    home = g->teams->begin[0];
+    away = g->teams->begin[1];
+    if ((int)Current(home)->score == 0 && (int)Current(away)->score == 0) {
+        line = fn_8236FB68(9);
+        if (line != 0) {
+            fn_82508078(g->voice, line, 0);
+        }
+    }
+    fn_82374108(self->game);
+    self->delay = 10.0f;
+    toggle = game->toggle;
+    list = game->teams->begin[toggle];
+    server = fn_822ABA88(Current(list), fn_82373530(game));
+    for (i = 0; i < game->teams->end - game->teams->begin; i++) {
+        list = game->teams->begin[i];
+        for (j = 0; j < Current(list)->sides; j++) {
+            side = fn_822ABA88(Current(game->teams->begin[i]), j);
+            if (side->active == 0) {
+                fn_822CF300(side, side == server ? 5 : 3);
             }
-            fn_822CF300(pvVar7,iVar9);
-          }
-          uVar5 = uVar5 + 1;
-        } while (uVar5 < *(uint *)(*(int *)(piVar11[4] * 4 + *piVar11) + 8));
-      }
-      iVar13 = iVar13 + 1;
-      iVar14 = iVar14 + 4;
-    } while (iVar13 < (*(int **)(iVar8 + 8))[1] - **(int **)(iVar8 + 8) >> 2);
-  }
-  fn_822AF138(*(void **)(iVar2 + *(int *)(iVar8 + 0xc)),5);
-  fn_822AF138(*(void **)(((uint)LZCOUNT(iVar12) >> 3 & 4) + *(int *)(iVar8 + 0xc)),4);
-  if (((*(int *)(iVar8 + 0x204) == 0) && (pvVar7 = (void *)fn_82372C00(iVar8), pvVar7 != pvVar6)) &&
-     (*(undefined4 *)((int)pvVar6 + 0x120) = 1, pvVar7 != (void *)0x0)) {
-    *(undefined4 *)((int)pvVar7 + 0x120) = 0;
-  }
-  if (*(int *)((int)pvVar6 + 0x24) != 0) {
-    *(undefined4 *)(*(int *)(iVar8 + 0x7dc) + 0x10) = 1;
-  }
-  *(undefined4 *)((int)pvVar6 + 0x2f8) = 0;
-  piVar11 = (int *)**(int **)(*(int *)(param_1 + 8) + 8);
-  piVar10 = (int *)*piVar11;
-  if (((int)*(float *)(*(int *)(piVar10[4] * 4 + *piVar10) + 0x20) == 0) &&
-     (piVar11 = (int *)piVar11[1], (int)*(float *)(*(int *)(piVar11[4] * 4 + *piVar11) + 0x20) == 0)
-     ) {
-    fn_823807F0(*(void **)(*(int *)(param_1 + 8) + 0x664),1);
-  }
-  *(int *)(iVar8 + 0x26c) = *(int *)(iVar8 + 0x26c) + 1;
-  *(void **)(param_1 + 0x10) = pvVar6;
-  *(undefined4 *)(*(int *)(*(int *)(param_1 + 8) + 0x90) + 0x510) = 1;
-  pvVar7 = *(void **)(param_1 + 8);
-  iVar8 = fn_82372DE8(pvVar7,*(uint *)((int)pvVar6 + 0x2c));
-  uVar4 = (ulonglong)iVar8;
-  if ((iVar8 != 0) &&
-     (uVar4 = fn_822AA770(*(undefined4 *)((int)pvVar6 + 0x1c)), (uVar4 & 0xffffffff) != 0)) {
-    lVar3 = fn_8236FB68(0x22);
-    uVar4 = 0;
-    if (lVar3 != 0) {
-      iVar8 = fn_82508078(*(void **)((int)pvVar7 + 0xa4),(int)lVar3,0);
-      uVar4 = (ulonglong)iVar8;
+        }
     }
-  }
-  return uVar4;
+    fn_822AF138(game->sides[toggle], 5);
+    fn_822AF138(game->sides[toggle == 0], 4);
+    if (game->local == 0) {
+        side = fn_82372C00(game);
+        if (side != server) {
+            server->serving = 1;
+            if (side != 0) {
+                side->serving = 0;
+            }
+        }
+    }
+    if (server->active != 0) {
+        game->flag->set = 1;
+    }
+    server->pending = 0;
+    g = self->game;
+    lists = g->teams->begin;
+    if ((int)Current(lists[0])->score == 0 && (int)Current(lists[1])->score == 0) {
+        fn_823807F0(g->player, 1);
+    }
+    game->points++;
+    self->server = server;
+    self->game->hud->dirty = 1;
+    g = self->game;
+    if (fn_82372DE8(g, server->player) != 0 && fn_822AA770(server->sound) != 0) {
+        line = fn_8236FB68(0x22);
+        if (line != 0) {
+            fn_82508078(g->voice, line, 0);
+        }
+    }
 }
