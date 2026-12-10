@@ -12,19 +12,21 @@ A decompilation of **Kinect Sports** for Xbox 360.
 
 ## Progress
 
-| Measure | Current |
-| --- | ---: |
-| Function ranges indexed by Jeff | 57,731 |
-| Functions with Ghidra C | 57,614 |
-| Functions with matching code | 46,482 |
-| Matched code | 6,856,496 / 15,706,236 (43.65461%) |
-| Fully linked code | 6,846,000 / 15,706,236 (43.58778%) |
-| Units with source | 59,617 |
-| Fuzzy match | 73.86131% |
+[![Matched Code](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ZebulanStanphill/Kinect-Sports-Decomp/main/progress/badges/code.json)](progress/report.json)
+[![Fully Linked](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ZebulanStanphill/Kinect-Sports-Decomp/main/progress/badges/linked.json)](progress/report.json)
+[![Matched Functions](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ZebulanStanphill/Kinect-Sports-Decomp/main/progress/badges/functions.json)](progress/report.json)
+[![Matched Data](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ZebulanStanphill/Kinect-Sports-Decomp/main/progress/badges/data.json)](progress/report.json)
+[![Fuzzy Match](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ZebulanStanphill/Kinect-Sports-Decomp/main/progress/badges/fuzzy.json)](progress/report.json)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="progress/progress-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="progress/progress.svg">
+  <img alt="Kinect Sports Decomp Progress Dashboard" src="progress/progress.svg" width="100%">
+</picture>
 
 *Matched code* counts the code of functions that compile to exactly the original instructions. *Fully linked code* counts only units in which every function matches, since only those are linked into the rebuilt game. *Fuzzy match* is objdiff's average similarity over all code, including unmatched functions.
 
-`scripts/update_progress.sh` generates these figures from a full build that includes the [Visual C++ 2010 headers](#visual-c-2010-headers). A build without them reports slightly lower figures, because the units that need them count as unmatched.
+`scripts/update_progress.sh` refreshes `progress/report.json`, appends a snapshot to `progress/history.json`, and runs `scripts/render_progress.py` to regenerate the SVG dashboard and badge JSONs automatically without modifying `README.md`. Figures come from a full build that includes the [Visual C++ 2010 headers](#visual-c-2010-headers).
 
 ## Building
 

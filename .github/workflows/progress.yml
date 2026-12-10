@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - progress/report.json
+      - progress/history.json
+      - scripts/render_progress.py
       - .github/workflows/progress.yml
   workflow_dispatch:
 
@@ -16,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check report
+      - name: Check report and render progress dashboard
         run: |
           python3 - <<'PY'
           import json
@@ -25,9 +27,16 @@ jobs:
           assert int(report['measures']['total_code']) > 0
           assert report['units']
           PY
+          python3 scripts/render_progress.py --out-dir /tmp/progress-check --history progress/history.json
+          test -s /tmp/progress-check/progress.svg
+          test -s /tmp/progress-check/progress-dark.svg
+          test -s /tmp/progress-check/badges/code.json
       - name: Upload report
         uses: actions/upload-artifact@v4
         with:
           name: 4D5308C9_report
-          path: progress/report.json
+          path: |
+            progress/report.json
+            progress/progress.svg
+            progress/progress-dark.svg
           if-no-files-found: error
