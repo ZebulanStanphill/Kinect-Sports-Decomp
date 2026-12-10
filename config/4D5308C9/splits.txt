@@ -87682,7 +87682,7 @@ auto_match/func_82835CF8.c:
 auto_match/func_82835D38.c:
 	.text       start:0x82835D38 end:0x82835D48
 
-auto_match/func_82835D48.c:
+auto_match/func_82835D48.cpp:
 	.pdata      start:0x82201880 end:0x82201888
 	.text       start:0x82835D48 end:0x82835E3C
 
@@ -87777,7 +87777,7 @@ auto_match/func_828369A8.c:
 	.pdata      start:0x82201918 end:0x82201920
 	.text       start:0x828369A8 end:0x82836B6C
 
-auto_match/func_82836B70.c:
+auto_match/func_82836B70.cpp:
 	.pdata      start:0x82201920 end:0x82201928
 	.text       start:0x82836B70 end:0x82836C84
 

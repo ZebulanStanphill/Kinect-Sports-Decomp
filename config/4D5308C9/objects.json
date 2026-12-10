@@ -143785,10 +143785,17 @@
         ]
       },
       "auto_match/func_827FE768.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "pool_aliases": {
+          "$SG1349": "??_C@_0M@FDOOEIHB@BLENDSHAPE_?$AA@",
+          "$SG1351": "??_C@_0M@FDOOEIHB@BLENDSHAPE_?$AA@+0xC",
+          "$SG1353": "??_C@_0M@FDOOEIHB@BLENDSHAPE_?$AA@+0x18"
+        },
+        "vc_include": true
       },
       "auto_match/func_827FE840.c": {
         "status": "NonMatching",
@@ -152857,11 +152864,18 @@
           "/O1"
         ]
       },
-      "auto_match/func_82835D48.c": {
-        "status": "NonMatching",
+      "auto_match/func_82835D48.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "pool_aliases": {
+          "?Print@Node_82835D48@@UAAXPAXPAV1@PBDIEH@Z": "fn_82835D48",
+          "$SG2587": "??_C@_06OKEEKIOG@?$CFs?$FL?$CFd?$FN?$AA@",
+          "$SG2589": "??_C@_06OKEEKIOG@?$CFs?$FL?$CFd?$FN?$AA@+0x8",
+          "$SG2590": "??_C@_06OKEEKIOG@?$CFs?$FL?$CFd?$FN?$AA@+0x10"
+        }
       },
       "auto_match/func_82835E40.c": {
         "status": "Matching",
@@ -153008,11 +153022,20 @@
           "/O1"
         ]
       },
-      "auto_match/func_82836B70.c": {
-        "status": "NonMatching",
+      "auto_match/func_82836B70.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "pool_aliases": {
+          "?Print@Node_82836B70@@UAAXPAXPAV1@PBDIEH@Z": "fn_82836B70",
+          "$SG2591": "??_C@_04HDOCAJNK@?$CFs?$CFs?$AA@",
+          "$SG2592": "??_C@_04HDOCAJNK@?$CFs?$CFs?$AA@+0x8",
+          "$SG2595": "??_C@_04HDOCAJNK@?$CFs?$CFs?$AA@+0xC",
+          "$SG2597": "??_C@_04HDOCAJNK@?$CFs?$CFs?$AA@+0x14",
+          "$SG2598": "??_C@_04HDOCAJNK@?$CFs?$CFs?$AA@+0x1C"
+        }
       },
       "auto_match/func_82836C88.c": {
         "status": "Matching",

@@ -1,38 +1,40 @@
-typedef unsigned char bool;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82817C98();
-extern int fn_828182C0();
+#include <string.h>
 
+typedef struct Channel_827FE768 Channel_827FE768;
 
-bool fn_827FE768(int *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+extern void fn_828182C0(void *table, const char *name, void *context, Channel_827FE768 **result);
+extern void fn_82817C98(Channel_827FE768 *channel, unsigned int *value);
 
+typedef struct Tables_827FE768 {
+    char pad0[0x38];
+    void *defaultTable;
+    void *blendShapes;
+    void *textureAnimations;
+    void *customChannels;
+} Tables_827FE768;
+
+typedef struct Object_827FE768 {
+    Tables_827FE768 *tables;
+} Object_827FE768;
+
+unsigned char fn_827FE768(Object_827FE768 *self, const char *name, unsigned int *value)
 {
-  unsigned int uVar1;
-  char *pcVar2;
-  int aiStack_30 [12];
-  char *haystack;
-  
-  haystack = (char *)param_2;
-  pcVar2 = strstr(haystack,"BLENDSHAPE_");
-  if (ZEXT48(pcVar2) == (param_2 & 0xffffffff)) {
-    fn_828182C0(*(unsigned int *)(*param_1 + 0x3c),param_2 + 0xb,0,aiStack_30);
-  }
-  pcVar2 = strstr(haystack,"TEXANIM_");
-  if (ZEXT48(pcVar2) == (param_2 & 0xffffffff)) {
-    fn_828182C0(*(unsigned int *)(*param_1 + 0x40),param_2 + 8,0,aiStack_30);
-  }
-  pcVar2 = strstr(haystack,"CUSTOMCHANNEL_");
-  if (ZEXT48(pcVar2) == (param_2 & 0xffffffff)) {
-    uVar1 = *(unsigned int *)(*param_1 + 0x44);
-    param_2 = param_2 + 0xe;
-  }
-  else {
-    uVar1 = *(unsigned int *)(*param_1 + 0x38);
-  }
-  fn_828182C0(uVar1,param_2,0,aiStack_30);
-  if (aiStack_30[0] != 0) {
-    fn_82817C98(aiStack_30[0],param_3);
-  }
-  return aiStack_30[0] != 0;
-}
+    Channel_827FE768 *channel;
 
+    if (strstr(name, "BLENDSHAPE_") == name) {
+        fn_828182C0(self->tables->blendShapes, name + 11, 0, &channel);
+    }
+    if (strstr(name, "TEXANIM_") == name) {
+        fn_828182C0(self->tables->textureAnimations, name + 8, 0, &channel);
+    }
+    if (strstr(name, "CUSTOMCHANNEL_") == name) {
+        fn_828182C0(self->tables->customChannels, name + 14, 0, &channel);
+    } else {
+        fn_828182C0(self->tables->defaultTable, name, 0, &channel);
+    }
+    if (channel != 0) {
+        fn_82817C98(channel, value);
+        return 1;
+    }
+    return 0;
+}
