@@ -551,11 +551,11 @@ def jump_tables(lst: Listing, dll: Path, plain: Optional[Tuple[Dict[str, List[by
 def operand_symbol(ops: str, known: Set[str]) -> Tuple[Optional[str], int]:
     """The relocatable symbol named in an operand list, with its addend."""
     for tok in ops.split(","):
-        m = re.match(r"^([^\s()+\-]+)(?:([+\-])((?:0x)?[0-9a-fA-F]+H?))?(?:\(\w+\))?$", tok.strip())
+        m = re.match(r"^(\$SG-?\d+|[^\s()+\-]+)(?:([+\-])((?:0x)?[0-9a-fA-F]+H?))?(?:\(\w+\))?$", tok.strip())
         if not m:
             continue
         name = m.group(1)
-        if REG.match(name) or name.startswith("$") or name.endswith("$") or re.match(r"^-?\d", name):
+        if REG.match(name) or (name.startswith("$") and not name.startswith("$SG")) or name.endswith("$") or re.match(r"^-?\d", name):
             continue
         if name not in known:
             continue
