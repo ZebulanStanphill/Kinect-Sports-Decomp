@@ -32,11 +32,13 @@ extern "C" unsigned int fn_82879100(const GameObject_82879100 *self, float scale
 {
     int result = fn_82FE6770(self->id, scale);
     if (result != 1) {
+        const char *suffix = "...)";
+        const char *prefix = "AK::SoundEngine::SetAttenuationScalingFactor( ";
         String_82879100 temporary, message, builder, report;
         fn_828648B8(&temporary, self->name);
         String_82879100 *text = fn_8223B688(&builder, &temporary);
-        text = fn_8286A3D8(text, 0, "AK::SoundEngine::SetAttenuationScalingFactor( ", 46);
-        text = fn_8223DFF0(text, "...)", 4);
+        text = fn_8286A3D8(text, 0, prefix, 46);
+        text = fn_8223DFF0(text, suffix, 4);
         fn_82240378(&message, text);
         fn_82230300(&builder, 1, 0);
         fn_82230300(&temporary, 1, 0);

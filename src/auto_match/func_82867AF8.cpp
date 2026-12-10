@@ -1,3 +1,4 @@
+#include <new>
 #include <set>
 
 extern "C" void fn_82864898(void *self);
@@ -22,6 +23,7 @@ inline bool operator<(const Element_8286A528 &left, const Element_8286A528 &righ
 
 typedef std::set<Element_8286A528> PackageSet_82867AF8;
 typedef PackageSet_82867AF8::_Mybase PackageTree_82867AF8;
+typedef PackageTree_82867AF8::_Pairib PackageInsertResult;
 
 struct PackageManager_82867AF8 {
     char padding00[0x64];
@@ -59,43 +61,57 @@ unsigned int strlen(const char *text);
 
 extern "C" unsigned int fn_82867AF8(PackageManager_82867AF8 *self, const void *name)
 {
-    unsigned int packageId;
-    String_82867AF8 filename, message, temporary, builder, report;
-
-    fn_828648B8(&temporary, name);
-    fn_8223B688(&filename, &temporary);
-    fn_82230300(&temporary, 1, 0);
-    const char *path = filename.storage.heap;
-    if (filename.capacity < 16) {
-        path = filename.storage.text;
-    }
-    int result = fn_82869A90(&self->io, path, &packageId);
-    unsigned int status;
-    if (result != 1 && result != 0x16) {
-        path = filename.storage.heap;
-        if (filename.capacity < 16) {
-            path = filename.storage.text;
-        }
-        String_82867AF8 *text = fn_82230110(&builder, "m_lowLevelIOSystem.LoadFilePackage( ");
-        text = fn_8223DFF0(text, path, strlen(path));
-        text = fn_8223DFF0(text, " )", 2);
-        fn_82240378(&message, text);
-        fn_82230300(&builder, 1, 0);
-        text = fn_8223B688(&report, &message);
-        fn_8286DA10(fn_82868378(), text, result);
-        fn_82230300(&message, 1, 0);
-        status = 0xa00a0000;
-    } else {
+    struct {
+        // Entry construction consumes the package ID before insert reuses its storage.
         union {
-            void *alignment;
-            char bytes[sizeof(Element_8286A528)];
-        } storage;
+            unsigned int packageId;
+            void *insertResult[4];
+        } package;
 
-        Element_8286A528 *entry = fn_8286ACE0(storage.bytes, &packageId, name);
-        static_cast<PackageTree_82867AF8 &>(self->packages).insert(static_cast<Element_8286A528 &&>(*entry));
-        reinterpret_cast<Element_8286A528 *>(storage.bytes)->~Element_8286A528();
-        status = 0x200a0000;
+        String_82867AF8 filename;
+        String_82867AF8 message;
+        String_82867AF8 temporary;
+        String_82867AF8 builder;
+
+        union {
+            unsigned int alignment;
+            char bytes[sizeof(Element_8286A528)];
+        } entry;
+
+        char reportAlignment[8];
+        String_82867AF8 report;
+    } scratch;
+
+    fn_828648B8(&scratch.temporary, name);
+    fn_8223B688(&scratch.filename, &scratch.temporary);
+    fn_82230300(&scratch.temporary, 1, 0);
+    const char *path = scratch.filename.storage.heap;
+    if (scratch.filename.capacity < 16) {
+        path = scratch.filename.storage.text;
     }
-    fn_82230300(&filename, 1, 0);
-    return status;
+    int result = fn_82869A90(&self->io, path, &scratch.package.packageId);
+    if (result != 1 && result != 0x16) {
+        path = scratch.filename.storage.heap;
+        if (scratch.filename.capacity < 16) {
+            path = scratch.filename.storage.text;
+        }
+        const char *suffix = " )";
+        const char *prefix = "m_lowLevelIOSystem.LoadFilePackage( ";
+        String_82867AF8 *text = fn_82230110(&scratch.builder, prefix);
+        text = fn_8223DFF0(text, path, strlen(path));
+        text = fn_8223DFF0(text, suffix, 2);
+        fn_82240378(&scratch.message, text);
+        fn_82230300(&scratch.builder, 1, 0);
+        text = fn_8223B688(&scratch.report, &scratch.message);
+        fn_8286DA10(fn_82868378(), text, result);
+        fn_82230300(&scratch.message, 1, 0);
+        fn_82230300(&scratch.filename, 1, 0);
+        return 0xa00a0000;
+    }
+    Element_8286A528 *entry = fn_8286ACE0(scratch.entry.bytes, &scratch.package.packageId, name);
+    new (scratch.package.insertResult) PackageInsertResult(
+        static_cast<PackageTree_82867AF8 &>(self->packages).insert(static_cast<Element_8286A528 &&>(*entry)));
+    reinterpret_cast<Element_8286A528 *>(scratch.entry.bytes)->~Element_8286A528();
+    fn_82230300(&scratch.filename, 1, 0);
+    return 0x200a0000;
 }

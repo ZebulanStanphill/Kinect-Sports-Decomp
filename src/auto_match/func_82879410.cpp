@@ -32,8 +32,8 @@ extern "C" unsigned int fn_82879410(GameObject_82879410 *self, float obstruction
 {
     int result = fn_82FE6D80(self->id, 0, occlusion, obstruction);
     if (result != 1) {
-        const char *prefix = "AK::SoundEngine::SetObjectObstructionAndOcclusion( ";
         const char *suffix = "...)";
+        const char *prefix = "AK::SoundEngine::SetObjectObstructionAndOcclusion( ";
         String_82879410 temporary, message, builder, report;
         fn_828648B8(&temporary, self->name);
         String_82879410 *text = fn_8223B688(&builder, &temporary);

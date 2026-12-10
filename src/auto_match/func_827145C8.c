@@ -1,5 +1,3 @@
-extern void *memcpy(void *dst, const void *src, unsigned int size);
-
 typedef struct Character_827145C8 Character_827145C8;
 
 typedef struct CharacterVtbl_827145C8 {
@@ -45,7 +43,7 @@ typedef struct Call_827145C8 {
 
 extern unsigned char fn_82695468(Call_827145C8 *call, int type);
 extern void fn_826954C0(Call_827145C8 *call, const char *name, int a, int b);
-extern void fn_8269CEE0(CharacterRef_827145C8 *out, void *weak);
+extern CharacterRef_827145C8 *fn_8269CEE0(CharacterRef_827145C8 *out, void *weak);
 extern void fn_8267C498(Character_827145C8 *character);
 extern Value_827145C8 *fn_826957D0(Call_827145C8 *call, int index);
 extern void *fn_82696AD0(Value_827145C8 *value, Environment_827145C8 *env);

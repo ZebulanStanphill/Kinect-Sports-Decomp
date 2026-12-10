@@ -86,6 +86,11 @@ extern void fn_82696330(Pair_826AC020 *p);
 extern char lbl_82196FAC[];
 extern char lbl_820071C4[];
 
+static __forceinline void SetDescriptorVtable(void **p, void *v)
+{
+    *p = v;
+}
+
 void fn_826AC020(Ctx_826AC020 *p)
 {
     Thing_826AC020 *t;
@@ -98,6 +103,7 @@ void fn_826AC020(Ctx_826AC020 *p)
     unsigned char b;
     int m;
     void *key;
+    Pair_826AC020 pr;
 
     t = p->f18;
     kind = t->kind;
@@ -171,7 +177,7 @@ void fn_826AC020(Ctx_826AC020 *p)
     key = &p->f18->f78;
     if (res == 0) {
         Desc_826AC020 d;
-        d.vt = lbl_820071C4;
+        SetDescriptorVtable(&d.vt, lbl_820071C4);
         d.obj = iface;
         d.key = key;
         d.a = a;
@@ -184,7 +190,6 @@ void fn_826AC020(Ctx_826AC020 *p)
             void *e = res->items[i];
             if (e != 0) {
                 Ref_826AC020 h;
-                Pair_826AC020 pr;
                 Obj_826AC020 *ho;
                 fn_82696D38(&h, e, p->f18, -1, 0);
                 pr.a = 0;

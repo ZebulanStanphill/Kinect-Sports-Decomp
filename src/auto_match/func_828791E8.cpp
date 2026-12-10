@@ -37,11 +37,13 @@ extern "C" unsigned int fn_828791E8(const GameObject_828791E8 *self, const void 
     int result = fn_82FE6A00(fn_828647D8(name), valueId, objectId);
     if (result != 1) {
 
+        const char *suffix = "...)";
+        const char *prefix = "AK::SoundEngine::SetSwitch( ";
         String_828791E8 temporary, message, builder, report;
         fn_828648B8(&temporary, name);
         String_828791E8 *text = fn_8223B688(&builder, &temporary);
-        text = fn_8286A3D8(text, 0, "AK::SoundEngine::SetSwitch( ", 28);
-        text = fn_8223DFF0(text, "...)", 4);
+        text = fn_8286A3D8(text, 0, prefix, 28);
+        text = fn_8223DFF0(text, suffix, 4);
         fn_82240378(&message, text);
         fn_82230300(&builder, 1, 0);
         fn_82230300(&temporary, 1, 0);

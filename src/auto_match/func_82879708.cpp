@@ -34,7 +34,8 @@ String_82879708 *fn_82336760(String_82879708 *text, const String_82879708 *suffi
 extern "C" unsigned int fn_82879708(GameObject_82879708 *self)
 {
     String_82879708 name, message, errorOriginal, original, builder, errorName, report;
-    fn_828648B8(&original, self->name);
+    const char *objectName = self->name;
+    fn_828648B8(&original, objectName);
     fn_8223B688(&name, &original);
     fn_82230300(&original, 1, 0);
     const char *path = name.storage.heap;
@@ -42,19 +43,18 @@ extern "C" unsigned int fn_82879708(GameObject_82879708 *self)
         path = name.storage.text;
     }
     int result = fn_82FE7078(self->id, path);
-    unsigned int status;
     if (result != 1) {
-        fn_828648B8(&errorOriginal, self->name);
-        path = name.storage.heap;
-        if (name.capacity < 16) {
-            path = name.storage.text;
-        }
+        fn_828648B8(&errorOriginal, objectName);
+        const char *errorPath = name.capacity >= 16 ? name.storage.heap : name.storage.text;
+        const char *suffix = " )";
+        const char *separator = ", ";
+        const char *prefix = "AK::SoundEngine::RegisterGameObj( ";
         String_82879708 *text = fn_8223B688(&builder, &errorOriginal);
-        text = fn_8286A3D8(text, 0, "AK::SoundEngine::RegisterGameObj( ", 34);
-        text = fn_8223DFF0(text, ", ", 2);
-        String_82879708 *logName = fn_82230110(&errorName, path);
+        text = fn_8286A3D8(text, 0, prefix, 34);
+        text = fn_8223DFF0(text, separator, 2);
+        String_82879708 *logName = fn_82230110(&errorName, errorPath);
         text = fn_82336760(text, logName);
-        text = fn_8223DFF0(text, " )", 2);
+        text = fn_8223DFF0(text, suffix, 2);
         fn_82240378(&message, text);
         fn_82230300(&builder, 1, 0);
         fn_82230300(&errorName, 1, 0);
@@ -62,10 +62,9 @@ extern "C" unsigned int fn_82879708(GameObject_82879708 *self)
         text = fn_8223B688(&report, &message);
         fn_8286DA10(fn_82868378(), text, result);
         fn_82230300(&message, 1, 0);
-        status = 0xa0200000;
-    } else {
-        status = 0x20200000;
+        fn_82230300(&name, 1, 0);
+        return 0xa0200000;
     }
     fn_82230300(&name, 1, 0);
-    return status;
+    return 0x20200000;
 }

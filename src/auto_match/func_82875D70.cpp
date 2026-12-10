@@ -75,15 +75,14 @@ extern "C" unsigned int fn_82875D70(BankEntryContext_c *self)
         if (errorName.capacity < 16) {
             path = errorName.storage.text;
         }
-        handler->Report(
-            "D:\\Work\\R1SDK\\Olympus_testing\\r1sdk\\sdk\\soundscape\\src\\Wwise\\WwiseBank.cpp",
-            0x248, "BankEntryContext_c::AddEntry %s - Failed\n", path);
+        handler->Report("D:\\Work\\R1SDK\\Olympus_testing\\r1sdk\\sdk\\soundscape\\src\\Wwise\\WwiseBank.cpp",
+                        0x248, "BankEntryContext_c::AddEntry %s - Failed\n", path);
         fn_82230300(&message, 1, 0);
         fn_82230300(&errorName, 1, 0);
         status = 0xa0360000;
-    } else {
-        status = 0x20360000;
+        fn_82230300(&name, 1, 0);
+        return status;
     }
     fn_82230300(&name, 1, 0);
-    return status;
+    return 0x20360000;
 }

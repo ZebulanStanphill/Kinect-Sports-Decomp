@@ -18,14 +18,14 @@ extern void fn_8285B530(Loader_8285C418 *self, Buffer_8285C418 *src, Buffer_8285
 extern void fn_8285A848(Loader_8285C418 *self, Buffer_8285C418 *buffer, int index);
 extern void fn_8285B8D8(Loader_8285C418 *self, Buffer_8285C418 *src, Buffer_8285C418 *dst);
 extern void fn_828176F0(void *image, const char *name, void **section);
-extern void fn_82817A50(void *section, void *(*copy)(void *, const void *, unsigned int),
-                        void *src, void *dst);
+extern void fn_82817A50(void *section, void *(*copy)(void *, const void *, unsigned int), void *src,
+                        void *dst);
 
 void fn_8285C418(Loader_8285C418 *self, Buffer_8285C418 *src, Buffer_8285C418 *dst)
 {
-    const char *auxiliary = ".data";
     const char *version = "04.05.05.0032";
     const char *primary = ".data";
+    const char *auxiliary = ".data";
     int i;
     if (strcmp(self->version, version) == 0) {
         fn_8285B530(self, src, dst);

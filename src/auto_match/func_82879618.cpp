@@ -36,21 +36,28 @@ extern "C" unsigned int fn_82879618(void *self, const void *name, float *value, 
     unsigned char scope = 0;
     int result = fn_82FEB060(id, emitter->gameObject, value, &scope);
     if (result != 1) {
-        const char *prefix = "AK::SoundEngine::Query::GetRTPCValue(";
         const char *suffix = "...)";
-        String_82879618 temporary, message, builder, report;
-        fn_828648B8(&temporary, name);
-        String_82879618 *text = fn_8223B688(&builder, &temporary);
+        const char *prefix = "AK::SoundEngine::Query::GetRTPCValue(";
+
+        struct {
+            String_82879618 temporary;
+            String_82879618 message;
+            String_82879618 builder;
+            String_82879618 report;
+        } logStorage;
+
+        fn_828648B8(&logStorage.temporary, name);
+        String_82879618 *text = fn_8223B688(&logStorage.builder, &logStorage.temporary);
         text = fn_8286A3D8(text, 0, prefix, 37);
         text = fn_8223DFF0(text, suffix, 4);
-        fn_82240378(&message, text);
-        fn_82230300(&builder, 1, 0);
-        fn_82230300(&temporary, 1, 0);
-        text = fn_8223B688(&report, &message);
+        fn_82240378(&logStorage.message, text);
+        fn_82230300(&logStorage.builder, 1, 0);
+        fn_82230300(&logStorage.temporary, 1, 0);
+        text = fn_8223B688(&logStorage.report, &logStorage.message);
         fn_8286DA10(fn_82868378(), text, result);
         fn_82865170();
         fn_82866418();
-        fn_82230300(&message, 1, 0);
+        fn_82230300(&logStorage.message, 1, 0);
     }
     return 0xa0220000;
 }

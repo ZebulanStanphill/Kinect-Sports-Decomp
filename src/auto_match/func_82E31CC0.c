@@ -26,15 +26,17 @@ struct Unknown_82E31CC0 {
 };
 
 #pragma pack(push, 4)
+
 typedef struct Source_82E31CC0 {
     int unk0;
     int unk4;
-    char lock[0x40];      /* 0x08 */
-    char streams[0x68];   /* 0x48 */
-    unsigned int count;   /* 0xb0 */
+    char lock[0x40];    /* 0x08 */
+    char streams[0x68]; /* 0x48 */
+    unsigned int count; /* 0xb0 */
     char padB4[0xe0];
     unsigned __int64 duration; /* 0x194 */
 } Source_82E31CC0;
+
 #pragma pack(pop)
 
 extern const Guid_82E31CC0 lbl_82153DDC;
@@ -51,10 +53,10 @@ extern long fn_82E32038(unsigned int count, Unknown_82E31CC0 **streams, Unknown_
 extern long fn_82E318B0(void *owner, Unknown_82E31CC0 *descriptor);
 extern long fn_82E62AD8(Unknown_82E31CC0 *descriptor);
 
-#define SAFE_RELEASE(p)           \
-    if ((p) != 0) {               \
-        (p)->vt->Release(p);      \
-        (p) = 0;                  \
+#define SAFE_RELEASE(p)                                                                                      \
+    if ((p) != 0) {                                                                                          \
+        (p)->vt->Release(p);                                                                                 \
+        (p) = 0;                                                                                             \
     }
 
 long fn_82E31CC0(Source_82E31CC0 *self, Unknown_82E31CC0 **out)
@@ -90,8 +92,12 @@ long fn_82E31CC0(Source_82E31CC0 *self, Unknown_82E31CC0 **out)
     }
     memset(streams, 0, count * 4);
     for (i = 0; i < self->count; i++) {
-        item = fn_82E2F3F8(self->streams, i, &entry) ? entry : 0;
-        if (item != 0) {
+        int found = fn_82E2F3F8(self->streams, i, &entry);
+        // The lookup initializes entry on both success and failure.
+        unsigned int mask = found ? -1 : 0;
+        unsigned int address = mask & (unsigned int)entry;
+        if (address != 0) {
+            item = (Unknown_82E31CC0 *)address;
             SAFE_RELEASE(media);
             hr = item->vt->QueryInterface(item, &lbl_821545BC, &media);
             if (hr < 0) {

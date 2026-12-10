@@ -36,8 +36,8 @@ extern "C" unsigned int fn_82879968(Listener_82879968 *self, unsigned int listen
         self->activeListeners = listeners;
         int result = fn_82FE6850(self->id);
         if (result != 1) {
-            const char *prefix = "AK::SoundEngine::SetActiveListeners( ";
             const char *suffix = "...)";
+            const char *prefix = "AK::SoundEngine::SetActiveListeners( ";
             String_82879968 temporary, message, builder, report;
             fn_828648B8(&temporary, self->name);
             String_82879968 *text = fn_8223B688(&builder, &temporary);

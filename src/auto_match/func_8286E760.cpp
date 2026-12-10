@@ -60,15 +60,20 @@ extern "C" bool fn_8286E760(const BankList_8286E760 *self)
                 unsigned int id = fn_828647D8(entry);
                 unsigned int timestamp = fn_82A1F2F8();
                 void *width = fn_82F62578(format, 8);
-                Stream_8286E760 output = fn_82240158(&stream, "(");
+                const char *closeBank = " )";
+                const char *separator = ":";
+                const char *waiting = " : Waiting on Load to Complete ( ";
+                const char *closeParen = ")";
+                const char *openParen = "(";
+                Stream_8286E760 output = fn_82240158(&stream, openParen);
                 output = fn_8223FCD8(output, width);
                 output = fn_82520AC8(output, timestamp);
-                output = fn_82240158(output, ")");
-                output = fn_82240158(output, " : Waiting on Load to Complete ( ");
+                output = fn_82240158(output, closeParen);
+                output = fn_82240158(output, waiting);
                 output = fn_82240158(output, bank);
-                output = fn_82240158(output, ":");
+                output = fn_82240158(output, separator);
                 output = fn_82520AC8(output, id);
-                fn_82240158(output, " )");
+                fn_82240158(output, closeBank);
                 fn_82230300(&name, 1, 0);
                 fn_82230300(&temporary, 1, 0);
             }

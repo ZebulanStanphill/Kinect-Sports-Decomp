@@ -19,11 +19,10 @@ int fn_82E4BB50(void *decoder, void *dst, int *outSize, BitmapHeader_82E25818 *o
 int fn_82E4E1C8(BitmapHeader_82E25818 *format);
 int fn_82E4BED0(void *decoder);
 void fn_82E4BEC0(void *decoder, int value);
-int fn_82E4C858(void *decoder, BitmapHeader_82E25818 *inFormat, void *src, void *dst, int *outSize,
-                int frame, BitmapHeader_82E25818 *outFormat, int arg7, int arg8, __int64 time, int arg10,
-                int arg11, int arg12, int arg13, Rect_82E25818 *rect,
-                int arg16, int a17, int a18, int a19, int a20, int notArg10, int a22, int a23, int a24,
-                int a25);
+int fn_82E4C858(void *decoder, BitmapHeader_82E25818 *inFormat, void *src, void *dst, int *outSize, int frame,
+                BitmapHeader_82E25818 *outFormat, int arg7, int arg8, __int64 time, int arg10, int arg11,
+                int arg12, int arg13, Rect_82E25818 *rect, int arg16, int a17, int a18, int a19, int a20,
+                int notArg10, int a22, int a23, int a24, int a25);
 
 int fn_82E25818(void *decoder, BitmapHeader_82E25818 *inFormat, void *src, void *dst, int *outSize,
                 BitmapHeader_82E25818 *outFormat, int arg7, unsigned char arg8, __int64 time,
@@ -77,7 +76,11 @@ int fn_82E25818(void *decoder, BitmapHeader_82E25818 *inFormat, void *src, void 
         result = fn_82E4C858(decoder, inFormat, src, dst, outSize, -1, outFormat, arg7, arg8, time, arg10,
                              arg11, arg12, arg13, 0, arg16, 0, 0, 1, 0, !arg10, 0, 0, 0, 1);
     }
-    *done = *outSize <= 1;
+    if (*outSize <= 1) {
+        *done = 1;
+    } else {
+        *done = 0;
+    }
     if (result == 0) {
         return 0;
     }

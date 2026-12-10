@@ -28,8 +28,7 @@ extern void fn_83068F30(void);
 extern void fn_830677A0(void *log, int level, const char *message);
 extern void fn_830679A8(void *log);
 extern void fn_830678C8(void *log);
-extern void fn_83064EB8(BspBuilder_83064FD8 *builder, BspTree_83064FD8 *tree, void *log,
-                        const char *message);
+extern void fn_83064EB8(BspBuilder_83064FD8 *builder, BspTree_83064FD8 *tree, void *log, const char *message);
 extern void fn_83063800(BspBuilder_83064FD8 *builder, int *polygonCount);
 
 unsigned char fn_83064FD8(BspBuilder_83064FD8 *builder, void *mesh, void *log)

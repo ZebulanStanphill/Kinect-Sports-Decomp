@@ -28,19 +28,26 @@ extern "C" unsigned int fn_82867418(void *self, const void *name)
     unsigned int state;
     int result = fn_82FEB340(fn_828647D8(name), &state);
     if (result != 1) {
-        const char *prefix = "AK::SoundEngine::Query::GetState( ";
         const char *suffix = "...)";
-        String_82867418 temporary, message, builder, report;
-        fn_828648B8(&temporary, name);
-        String_82867418 *text = fn_8223B688(&builder, &temporary);
+        const char *prefix = "AK::SoundEngine::Query::GetState( ";
+
+        struct {
+            String_82867418 temporary;
+            String_82867418 message;
+            String_82867418 builder;
+            String_82867418 report;
+        } logStorage;
+
+        fn_828648B8(&logStorage.temporary, name);
+        String_82867418 *text = fn_8223B688(&logStorage.builder, &logStorage.temporary);
         text = fn_8286A3D8(text, 0, prefix, 34);
         text = fn_8223DFF0(text, suffix, 4);
-        fn_82240378(&message, text);
-        fn_82230300(&builder, 1, 0);
-        fn_82230300(&temporary, 1, 0);
-        text = fn_8223B688(&report, &message);
+        fn_82240378(&logStorage.message, text);
+        fn_82230300(&logStorage.builder, 1, 0);
+        fn_82230300(&logStorage.temporary, 1, 0);
+        text = fn_8223B688(&logStorage.report, &logStorage.message);
         fn_8286DA10(fn_82868378(), text, result);
-        fn_82230300(&message, 1, 0);
+        fn_82230300(&logStorage.message, 1, 0);
         return 0xa00a0000;
     }
     return 0x200a0000;

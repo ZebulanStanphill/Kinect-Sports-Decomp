@@ -20,8 +20,8 @@ extern "C" unsigned int fn_8286BEF8(void *, void *, bool pause, OperationHandler
         char bytes[sizeof(AudioVariant_c)];
     } storage;
 
-    const char *resumed = "Soundscape_ObjectResumeAll";
     const char *paused = "Soundscape_ObjectPauseAll";
+    const char *resumed = "Soundscape_ObjectResumeAll";
     const char *name = pause ? paused : resumed;
     fn_82864988(storage.bytes, name);
     int result = handler->Execute(*reinterpret_cast<AudioVariant_c *>(storage.bytes));
