@@ -107150,72 +107150,9 @@ D3DX/jpeg-6b/jdapistd.c:
 	.pdata      start:0x82209370 end:0x82209388
 	.text       start:0x829ABA70 end:0x829ABD9C
 
-auto_match/func_829ABDA0.c:
-	.pdata      start:0x82209388 end:0x82209390
-	.text       start:0x829ABDA0 end:0x829ABE88
-
-auto_match/func_829ABE88.c:
-	.pdata      start:0x82209390 end:0x82209398
-	.text       start:0x829ABE88 end:0x829AC2D8
-
-auto_match/func_829AC2D8.c:
-	.pdata      start:0x82209398 end:0x822093A0
-	.text       start:0x829AC2D8 end:0x829AC68C
-
-auto_match/func_829AC690.c:
-	.pdata      start:0x822093A0 end:0x822093A8
-	.text       start:0x829AC690 end:0x829ACA2C
-
-auto_match/func_829ACA30.c:
-	.pdata      start:0x822093A8 end:0x822093B0
-	.text       start:0x829ACA30 end:0x829ACD3C
-
-auto_match/func_829ACD40.c:
-	.pdata      start:0x822093B0 end:0x822093B8
-	.text       start:0x829ACD40 end:0x829ACEA8
-
-auto_match/func_829ACEA8.c:
-	.pdata      start:0x822093B8 end:0x822093C0
-	.text       start:0x829ACEA8 end:0x829AD1B8
-
-auto_match/func_829AD1B8.c:
-	.pdata      start:0x822093C0 end:0x822093C8
-	.text       start:0x829AD1B8 end:0x829AD2C8
-
-auto_match/func_829AD2C8.c:
-	.pdata      start:0x822093C8 end:0x822093D0
-	.text       start:0x829AD2C8 end:0x829AD470
-
-auto_match/func_829AD470.c:
-	.pdata      start:0x822093D0 end:0x822093D8
-	.text       start:0x829AD470 end:0x829AD570
-
-auto_match/func_829AD570.c:
-	.pdata      start:0x822093D8 end:0x822093E0
-	.text       start:0x829AD570 end:0x829AD6F0
-
-auto_match/func_829AD6F0.c:
-	.pdata      start:0x822093E0 end:0x822093E8
-	.text       start:0x829AD6F0 end:0x829AD7D0
-
-auto_match/func_829AD7D0.c:
-	.pdata      start:0x822093E8 end:0x822093F0
-	.text       start:0x829AD7D0 end:0x829ADADC
-
-auto_match/func_829ADAE0.c:
-	.pdata      start:0x822093F0 end:0x822093F8
-	.text       start:0x829ADAE0 end:0x829ADBC4
-
-auto_match/func_829ADBC8.c:
-	.pdata      start:0x822093F8 end:0x82209400
-	.text       start:0x829ADBC8 end:0x829ADD1C
-
-auto_match/func_829ADD20.c:
-	.text       start:0x829ADD20 end:0x829ADD48
-
-auto_match/func_829ADD48.c:
-	.pdata      start:0x82209400 end:0x82209408
-	.text       start:0x829ADD48 end:0x829ADE1C
+D3DX/jpeg-6b/jdmarker.c:
+	.pdata      start:0x82209388 end:0x82209408
+	.text       start:0x829ABDA0 end:0x829ADE1C
 
 D3DX/jpeg-6b/jerror.c:
 	.pdata      start:0x82209408 end:0x82209428
@@ -107453,99 +107390,23 @@ D3DX/jpeg-6b/jdmainct.c:
 	.pdata      start:0x822097A0 end:0x822097E0
 	.text       start:0x829BAD00 end:0x829BB528
 
-auto_match/func_829BB528.c:
-	.text       start:0x829BB528 end:0x829BB598
+D3DX/jpeg-6b/jdcoefct.c:
+	.pdata      start:0x822097E0 end:0x82209818
+	.text       start:0x829BB528 end:0x829BC7D8
 
-auto_match/func_829BB598.c:
-	.text       start:0x829BB598 end:0x829BB5A4
+D3DX/jpeg-6b/jdhuff.c:
+	.rdata      start:0x82055048 end:0x820550C8
+	.pdata      start:0x82209818 end:0x82209848
+	.text       start:0x829BC7D8 end:0x829BD4C0
 
-auto_match/func_829BB5A8.c:
-	.pdata      start:0x822097E0 end:0x822097E8
-	.text       start:0x829BB5A8 end:0x829BB844
+D3DX/jpeg-6b/jdphuff.c:
+	.rdata      start:0x820550C8 end:0x82055148
+	.pdata      start:0x82209848 end:0x82209880
+	.text       start:0x829BD4C0 end:0x829BE32C
 
-auto_match/func_829BB848.c:
-	.pdata      start:0x822097E8 end:0x822097F0
-	.text       start:0x829BB848 end:0x829BBAA8
-
-auto_match/func_829BBAA8.c:
-	.pdata      start:0x822097F0 end:0x822097F8
-	.text       start:0x829BBAA8 end:0x829BBC5C
-
-auto_match/func_829BBC60.c:
-	.pdata      start:0x822097F8 end:0x82209800
-	.text       start:0x829BBC60 end:0x829BBDFC
-
-auto_match/func_829BBE00.c:
-	.pdata      start:0x82209800 end:0x82209808
-	.text       start:0x829BBE00 end:0x829BC5A8
-
-auto_match/func_829BC5A8.c:
-	.pdata      start:0x82209808 end:0x82209810
-	.text       start:0x829BC5A8 end:0x829BC638
-
-auto_match/func_829BC638.c:
-	.pdata      start:0x82209810 end:0x82209818
-	.text       start:0x829BC638 end:0x829BC7D8
-
-auto_match/func_829BC7D8.c:
-	.pdata      start:0x82209818 end:0x82209820
-	.text       start:0x829BC7D8 end:0x829BCB40
-
-auto_match/func_829BCB40.c:
-	.pdata      start:0x82209820 end:0x82209828
-	.text       start:0x829BCB40 end:0x829BCCA8
-
-auto_match/func_829BCCA8.c:
-	.pdata      start:0x82209828 end:0x82209830
-	.text       start:0x829BCCA8 end:0x829BCDCC
-
-auto_match/func_829BCDD0.c:
-	.pdata      start:0x82209830 end:0x82209838
-	.text       start:0x829BCDD0 end:0x829BD2A4
-
-auto_match/func_829BD2A8.c:
-	.pdata      start:0x82209838 end:0x82209840
-	.text       start:0x829BD2A8 end:0x829BD444
-
-auto_match/func_829BD448.c:
-	.pdata      start:0x82209840 end:0x82209848
-	.text       start:0x829BD448 end:0x829BD4C0
-
-auto_match/func_829BD4C0.c:
-	.pdata      start:0x82209848 end:0x82209850
-	.text       start:0x829BD4C0 end:0x829BD568
-
-auto_match/func_829BD568.c:
-	.pdata      start:0x82209850 end:0x82209858
-	.text       start:0x829BD568 end:0x829BD7B4
-
-auto_match/func_829BD7B8.c:
-	.pdata      start:0x82209858 end:0x82209860
-	.text       start:0x829BD7B8 end:0x829BDA14
-
-auto_match/func_829BDA18.c:
-	.pdata      start:0x82209860 end:0x82209868
-	.text       start:0x829BDA18 end:0x829BDB30
-
-auto_match/func_829BDB30.c:
-	.pdata      start:0x82209868 end:0x82209870
-	.text       start:0x829BDB30 end:0x829BDF70
-
-auto_match/func_829BDF70.c:
-	.pdata      start:0x82209870 end:0x82209878
-	.text       start:0x829BDF70 end:0x829BE258
-
-auto_match/func_829BE258.c:
-	.pdata      start:0x82209878 end:0x82209880
-	.text       start:0x829BE258 end:0x829BE32C
-
-auto_match/func_829BE330.c:
-	.pdata      start:0x82209880 end:0x82209888
-	.text       start:0x829BE330 end:0x829BE720
-
-auto_match/func_829BE720.c:
-	.pdata      start:0x82209888 end:0x82209890
-	.text       start:0x829BE720 end:0x829BE7C0
+D3DX/jpeg-6b/jddctmgr.c:
+	.pdata      start:0x82209880 end:0x82209890
+	.text       start:0x829BE330 end:0x829BE7C0
 
 D3DX/jpeg-6b/jdpostct.c:
 	.pdata      start:0x82209890 end:0x822098A8
@@ -209182,9 +209043,6 @@ data/rdata_82054B9C.c:
 
 data/rdata_82054CBC.c:
 	.rdata      start:0x82054CBC end:0x82055044
-
-data/rdata_82055048.c:
-	.rdata      start:0x82055048 end:0x82055148
 
 data/rdata_82055B80.c:
 	.rdata      start:0x82055B80 end:0x82055BE8
