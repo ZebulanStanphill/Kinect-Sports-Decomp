@@ -70613,7 +70613,7 @@ auto_match/func_82743888.cpp:
 	.pdata      start:0x821FADB8 end:0x821FADC0
 	.text       start:0x82743888 end:0x82743938
 
-auto_match/func_82743938.c:
+auto_match/func_82743938.cpp:
 	.pdata      start:0x821FADC0 end:0x821FADC8
 	.text       start:0x82743938 end:0x82743B7C
 

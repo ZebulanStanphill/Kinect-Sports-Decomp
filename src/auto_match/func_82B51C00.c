@@ -1,8 +1,8 @@
 typedef struct Block_82B51C00 {
-    unsigned int next;  /* 0x0, tagged link */
-    unsigned int prev;  /* 0x4, tagged link */
-    unsigned int count; /* 0x8 */
-    unsigned int cap;   /* 0xc */
+    unsigned int next;     /* 0x0, tagged link */
+    unsigned int prev;     /* 0x4, tagged link */
+    unsigned int count;    /* 0x8 */
+    unsigned int cap;      /* 0xc */
     unsigned int items[1]; /* 0x10 */
 } Block_82B51C00;
 
@@ -18,9 +18,9 @@ typedef struct Item_82B51C00 {
 
 typedef struct Node_82B51C00 {
     int pad0;
-    int kind;                     /* 0x4 */
-    Item_82B51C00 *item;          /* 0x8 */
-    struct Node_82B51C00 *next;   /* 0xc */
+    int kind;                   /* 0x4 */
+    Item_82B51C00 *item;        /* 0x8 */
+    struct Node_82B51C00 *next; /* 0xc */
 } Node_82B51C00;
 
 typedef struct Pool_82B51C00 {
@@ -60,7 +60,8 @@ ok:
 
 static __forceinline int IsEmpty(const Stack_82B51C00 *stack)
 {
-    return (stack->tail & 1) != 0 || (Block_82B51C00 *)(stack->tail & ~1u) == 0;
+    Block_82B51C00 *block = (stack->tail & 1) != 0 ? 0 : (Block_82B51C00 *)stack->tail;
+    return block == 0;
 }
 
 static __forceinline Item_82B51C00 *Pop(Stack_82B51C00 *stack)
