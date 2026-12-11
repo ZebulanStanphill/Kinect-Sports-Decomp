@@ -16280,7 +16280,7 @@
         "ltcg_pool": true
       },
       "auto_match/func_822987B8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -30163,11 +30163,12 @@
           "/O1"
         ]
       },
-      "auto_match/func_82340138.c": {
-        "status": "NonMatching",
+      "auto_match/func_82340138.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "vc_include": true
       },
       "auto_match/func_82340AF0.c": {
         "status": "Matching",
@@ -337254,7 +337255,7 @@
         ]
       },
       "auto_match/func_83116450.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -340497,7 +340498,7 @@
         ]
       },
       "auto_match/func_8311C780.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
