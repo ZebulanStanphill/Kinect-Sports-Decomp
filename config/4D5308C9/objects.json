@@ -229948,7 +229948,7 @@
         ]
       },
       "auto_match/func_82C51DB0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/QVMXReserve"
