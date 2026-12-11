@@ -32,12 +32,13 @@ extern "C" unsigned int fn_82879878(GameObject_82879878 *self)
 {
     int result = fn_82FE70E8(self->id);
     if (result != 1) {
+        const char *suffix = "...)";
         const char *prefix = "AK::SoundEngine::UnregisterGameObj( ";
         String_82879878 temporary, message, builder, report;
         fn_828648B8(&temporary, self->name);
         String_82879878 *text = fn_8223B688(&builder, &temporary);
         text = fn_8286A3D8(text, 0, prefix, 36);
-        text = fn_8223DFF0(text, "...)", 4);
+        text = fn_8223DFF0(text, suffix, 4);
         fn_82240378(&message, text);
         fn_82230300(&builder, 1, 0);
         fn_82230300(&temporary, 1, 0);

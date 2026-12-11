@@ -7,7 +7,10 @@ typedef __declspec(passinreg) union __vector4 {
 
 struct Vec {
     __vector4 v;
-    Vec(const Vec &o) : v(o.v) {}
+
+    Vec(const Vec &o) : v(o.v)
+    {
+    }
 };
 
 struct Player {
@@ -50,7 +53,10 @@ void fn_8253C548(Player *p, Vec v, int a);
 __declspec(noreturn) void fn_82F622A8(const char *msg);
 }
 
-inline void *operator new(unsigned int, void *p) throw() { return p; }
+inline void *operator new(unsigned int, void *p) throw()
+{
+    return p;
+}
 
 extern "C" void fn_82416D20(Self *self, Item *item)
 {

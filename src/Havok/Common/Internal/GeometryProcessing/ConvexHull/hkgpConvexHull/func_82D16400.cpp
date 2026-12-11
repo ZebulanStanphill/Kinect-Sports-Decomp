@@ -59,7 +59,8 @@ extern "C" void fn_82D16400(const hkgpConvexHullImpl *self, hkVector4 &halfExten
         if (width < bestWidth) {
             hkVector4 boxExtents;
             hkTransform boxFrame;
-            hkReal volume = fn_82D14228(self, self->m_indexed.m_data[i], boxExtents, boxFrame) * (maxDist - minDist);
+            hkReal volume =
+                fn_82D14228(self, self->m_indexed.m_data[i], boxExtents, boxFrame) * (maxDist - minDist);
             if (volume < bestVolume) {
                 bestWidth = width;
                 bestVolume = volume;
@@ -70,5 +71,6 @@ extern "C" void fn_82D16400(const hkgpConvexHullImpl *self, hkVector4 &halfExten
         }
     }
     halfExtents(2) *= 0.5f;
-    frame.getTranslation().addMul4(hkSimdReal(-halfExtents(2)), frame.getColumn(2));
+    hkVector4 &translation = frame.getTranslation();
+    translation.addMul4(hkSimdReal(-halfExtents(2)), frame.getColumn(2));
 }

@@ -7,7 +7,7 @@ struct Locale_82F6A110 {
 
 struct LocaleRef_82F6A110 {
     struct Locale_82F6A110 *info; /* 0x00 */
-    void *multibyteInfo;      /* 0x04 */
+    void *multibyteInfo;          /* 0x04 */
 };
 
 extern struct LocaleRef_82F6A110 lbl_831BBCA8;
@@ -66,6 +66,14 @@ unsigned long fn_82F6A110(const char *text, const char **end, int base, int flag
             *end = text;
         }
         return 0;
+    } else if (base == 0) {
+        if (c != '0') {
+            base = 10;
+        } else if (*p == 'x' || *p == 'X') {
+            base = 16;
+        } else {
+            base = 8;
+        }
     }
     if (base == 0) {
         if (c != '0') {
@@ -76,9 +84,11 @@ unsigned long fn_82F6A110(const char *text, const char **end, int base, int flag
             base = 8;
         }
     }
-    if (base == 16 && c == '0' && (*p == 'x' || *p == 'X')) {
-        ++p;
-        c = *p++;
+    if (base == 16) {
+        if (c == '0' && (*p == 'x' || *p == 'X')) {
+            ++p;
+            c = *p++;
+        }
     }
     limit = 0xffffffffUL / (unsigned int)base;
     for (;;) {
@@ -114,9 +124,8 @@ unsigned long fn_82F6A110(const char *text, const char **end, int base, int flag
             p = text;
         }
         value = 0;
-    } else if ((flags & 4) ||
-               (!(flags & 1) && (((flags & 2) && value > 0x80000000UL) ||
-                                 (!(flags & 2) && value > 0x7fffffffUL)))) {
+    } else if ((flags & 4) || (!(flags & 1) && (((flags & 2) && value > 0x80000000UL) ||
+                                                (!(flags & 2) && value > 0x7fffffffUL)))) {
         *_errno() = 0x22;
         if (flags & 1) {
             value = 0xffffffffUL;

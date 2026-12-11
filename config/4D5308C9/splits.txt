@@ -118016,7 +118016,7 @@ XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FFE0.c:
 	.pdata      start:0x8220DB30 end:0x8220DB38
 	.text       start:0x82A9FFE0 end:0x82AA008C
 
-XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82AA0090.c:
+XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82AA0090.cpp:
 	.pdata      start:0x8220DB38 end:0x8220DB40
 	.text       start:0x82AA0090 end:0x82AA0130
 
@@ -125607,10 +125607,10 @@ auto_match/func_82BB9FE0.c:
 auto_match/func_82BB9FF0.cpp:
 	.text       start:0x82BB9FF0 end:0x82BBA004
 
-auto_match/func_82BBA008.c:
+auto_match/func_82BBA008.cpp:
 	.text       start:0x82BBA008 end:0x82BBA050
 
-auto_match/func_82BBA050.c:
+auto_match/func_82BBA050.cpp:
 	.text       start:0x82BBA050 end:0x82BBA098
 
 auto_match/func_82BBA098.cpp:
@@ -125699,7 +125699,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC7F8.c:
 	.pdata      start:0x822114F0 end:0x822114F8
 	.text       start:0x82BBC7F8 end:0x82BBC8E4
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC8E8.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC8E8.cpp:
 	.pdata      start:0x822114F8 end:0x82211500
 	.text       start:0x82BBC8E8 end:0x82BBCB40
 
@@ -126278,7 +126278,7 @@ auto_match/func_82BC3D60.c:
 auto_match/func_82BC3D70.c:
 	.text       start:0x82BC3D70 end:0x82BC3D7C
 
-auto_match/func_82BC3D80.c:
+auto_match/func_82BC3D80.cpp:
 	.text       start:0x82BC3D80 end:0x82BC3DC8
 
 auto_match/func_82BC3DC8.c:
@@ -155732,7 +155732,7 @@ Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E14D98.c:
 	.pdata      start:0x8221BA88 end:0x8221BA90
 	.text       start:0x82E14D98 end:0x82E14DE4
 
-Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E14DE8.c:
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E14DE8.cpp:
 	.pdata      start:0x8221BA90 end:0x8221BA98
 	.text       start:0x82E14DE8 end:0x82E14EAC
 

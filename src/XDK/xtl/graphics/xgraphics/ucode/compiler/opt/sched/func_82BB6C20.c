@@ -51,7 +51,7 @@ extern const char lbl_820E0214[];
 
 extern void *fn_82B7BD28(int heap, int size);
 extern Node_82BB6C20 **fn_82BC0088(NodeList_82BB6C20 *list, unsigned int index);
-extern void fn_82BA03B8(void *list, int heap);
+extern void *fn_82BA03B8(void *list, int heap);
 
 static __forceinline Node_82BB6C20 **At(NodeList_82BB6C20 *list, unsigned int index)
 {
@@ -87,6 +87,16 @@ static __forceinline Node_82BB6C20 *ConstructNode(Node_82BB6C20 *node, unsigned 
     return node;
 }
 
+static __forceinline NodeList_82BB6C20 *MakeList(Scheduler_82BB6C20 *self, ListBlock_82BB6C20 *block)
+{
+    char *list = block->list;
+    if (list != 0) {
+        fn_82BA03B8(list, self->compiler->heap);
+        return (NodeList_82BB6C20 *)list;
+    }
+    return 0;
+}
+
 Node_82BB6C20 *fn_82BB6C20(Scheduler_82BB6C20 *self, unsigned int key)
 {
     unsigned int i;
@@ -96,7 +106,6 @@ Node_82BB6C20 *fn_82BB6C20(Scheduler_82BB6C20 *self, unsigned int key)
     Node_82BB6C20 *memory;
     Node_82BB6C20 *node;
     void *list;
-    void *result;
     NodeList_82BB6C20 *nodes;
 
     for (i = 0; i < self->nodes->size; i++) {
@@ -127,13 +136,7 @@ Node_82BB6C20 *fn_82BB6C20(Scheduler_82BB6C20 *self, unsigned int key)
     heap = self->compiler->heap;
     listBlock = (ListBlock_82BB6C20 *)fn_82B7BD28(heap, sizeof(ListBlock_82BB6C20));
     listBlock->heap = heap;
-    list = listBlock->list;
-    result = 0;
-    if (list != 0) {
-        fn_82BA03B8(list, self->compiler->heap);
-        result = list;
-    }
-    node->uses = (NodeList_82BB6C20 *)result;
+    node->uses = MakeList(self, listBlock);
     nodes = self->nodes;
     *At(nodes, nodes->size) = node;
     return node;

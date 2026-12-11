@@ -1,111 +1,126 @@
+typedef struct SectionTable SectionTable;
+typedef struct Section Section;
 
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82815400();
-extern int fn_828176F0();
-extern int fn_82817868(aiStack_50);
-extern int fn_82817870();
-extern int fn_82840000();
-extern int fn_8284E1F0();
-extern int fn_8284FD98();
+typedef struct SourceEntry {
+    char pad[4];
+    void *resource;
+    int pad8;
+    unsigned int extra;
+    char pad10[16];
+} SourceEntry;
 
+typedef struct ModelSource {
+    char pad[0x124];
+    SectionTable *sections;
+    SourceEntry *entries;
+    unsigned int count;
+} ModelSource;
 
-void fn_8284E330(unsigned int param_1,int param_2,int *param_3,undefined4 *param_4)
+typedef struct ResolvedEntry {
+    int pad;
+    void *resource;
+    unsigned int extra;
+    unsigned int flags;
+} ResolvedEntry;
 
+typedef struct Model {
+    void *data;
+    char pad[0x1c];
+    void *gpu;
+    void *gpuCached;
+    char pad28[0x24];
+    ResolvedEntry *entries;
+    unsigned int *sizes;
+} Model;
+
+typedef struct ModelCallbacks {
+    Model *(*create)(unsigned int, void *);
+    void (*initialize)(Model *, int, unsigned int);
+    void *pad08[2];
+    void *(*loadGpu)(unsigned int, void *);
+    void *pad14[3];
+    void *(*loadGpuCached)(unsigned int, void *);
+} ModelCallbacks;
+
+extern int fn_82815400(void *, void *, void **);
+extern unsigned int fn_828176F0(SectionTable *, const char *, Section **);
+extern unsigned int fn_82817868(Section *);
+extern void *fn_82817870(Section *);
+extern void fn_82840000(void *, void *, void *);
+extern void fn_8284E1F0(ModelSource *, Model *, ModelCallbacks *);
+extern unsigned int fn_8284FD98(ModelSource *);
+
+void fn_8284E330(void *context, ModelSource *source, Model **result, ModelCallbacks *callbacks)
 {
-  unsigned int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int lVar4;
-  undefined4 uVar5;
-  uint uVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  unsigned int aiStack_50;
-  
-  fn_828176F0(*(undefined4 *)(param_2 + 0x124),0xffffffff8201f514,&aiStack_50);
-  if (aiStack_50 != 0) {
-    uVar2 = fn_82817868(aiStack_50);
-    uVar3 = fn_82817870(aiStack_50);
-    if ((uVar2 & 0xffffffff) != 0) {
-      lVar4 = fn_8284FD98(param_2);
-      lVar4 = lVar4 + (uVar2 + 0xf & 0xfffffff0);
-      uVar3 = ((code)*param_4)(lVar4,uVar3);
-      *param_3 = (int)uVar3;
-      ((code)param_4[1])(uVar3,0,lVar4);
-      fn_828176F0(*(undefined4 *)(param_2 + 0x124),0xffffffff8201f51c,&aiStack_50);
-      if (aiStack_50 != 0) {
-        uVar2 = fn_82817868(aiStack_50);
-        uVar3 = fn_82817870(aiStack_50);
-        if ((uVar2 & 0xffffffff) != 0) {
-          uVar5 = ((code)param_4[4])(uVar2,uVar3);
-          *(undefined4 *)(*param_3 + 0x20) = uVar5;
-        }
-      }
-      fn_828176F0(*(undefined4 *)(param_2 + 0x124),".gpucached",&aiStack_50);
-      if (aiStack_50 != 0) {
-        uVar2 = fn_82817868(aiStack_50);
-        uVar3 = fn_82817870(aiStack_50);
-        if ((uVar2 & 0xffffffff) != 0) {
-          uVar5 = ((code)param_4[8])(uVar2,uVar3);
-          *(undefined4 *)(*param_3 + 0x24) = uVar5;
-        }
-      }
-    }
-  }
-  fn_8284E1F0(param_2,*param_3,param_4);
-  if (((*(unsigned int *)(param_2 + 300) != 0) && (*(unsigned int *)(*(int *)(param_2 + 0x128) + 4) != 0)) &&
-     (uVar6 = 0, *(unsigned int *)(param_2 + 300) != 0)) {
-    iVar7 = 0;
-    iVar8 = 0;
-    iVar9 = 0;
-    do {
-      iVar1 = *(int *)(*(int *)(param_2 + 0x128) + iVar8 + 4);
-      if (iVar1 != 0) {
-        fn_82815400(param_1,iVar1,*(int *)(*param_3 + 0x4c) + iVar9 + 4);
-        fn_82840000(*(undefined4 *)(*(int *)(param_2 + 0x128) + iVar8 + 4),
-                          *(undefined4 *)(((undefined4 *)*param_3)[0x13] + iVar9 + 4),
-                          *(undefined4 *)*param_3);
-        iVar1 = *(int *)(*(int *)(param_2 + 0x128) + iVar8 + 0xc);
-        if (iVar1 != 0) {
-          *(int *)(*(int *)(*param_3 + 0x4c) + iVar9 + 8) = iVar1;
-          *(undefined4 *)(*(int *)(*param_3 + 0x4c) + iVar9 + 0xc) = 0;
-        }
-        *(undefined4 *)(*(int *)(*param_3 + 0x50) + iVar7) =
-             *(undefined4 *)(*(int *)(*(int *)(param_2 + 0x128) + iVar8 + 4) + 0x30);
-      }
-      uVar6 = uVar6 + 1;
-      iVar9 = iVar9 + 0x10;
-      iVar8 = iVar8 + 0x20;
-      iVar7 = iVar7 + 4;
-    } while (uVar6 < *(uint *)(param_2 + 300));
-  }
-  return;
-}
+    unsigned int i, sourceOffset, resultOffset, sizeOffset;
+    unsigned int sectionSize;
+    unsigned int allocationSize;
+    void *sectionData;
+    unsigned int extra;
+    Model *model;
+    Section *section;
+    const char *data = ".data";
+    const char *gpu = ".gpu";
+    const char *gpuCached = ".gpucached";
 
+    fn_828176F0(source->sections, data, &section);
+    if (section != 0) {
+        sectionSize = fn_82817868(section);
+        sectionData = fn_82817870(section);
+        if (sectionSize != 0) {
+            allocationSize = fn_8284FD98(source);
+            allocationSize += (sectionSize + 15) & ~15U;
+            model = callbacks->create(allocationSize, sectionData);
+            *result = model;
+            callbacks->initialize(model, 0, allocationSize);
+            fn_828176F0(source->sections, gpu, &section);
+            if (section != 0) {
+                sectionSize = fn_82817868(section);
+                sectionData = fn_82817870(section);
+                if (sectionSize != 0) {
+                    (*result)->gpu = callbacks->loadGpu(sectionSize, sectionData);
+                }
+            }
+            fn_828176F0(source->sections, gpuCached, &section);
+            if (section != 0) {
+                sectionSize = fn_82817868(section);
+                sectionData = fn_82817870(section);
+                if (sectionSize != 0) {
+                    (*result)->gpuCached = callbacks->loadGpuCached(sectionSize, sectionData);
+                }
+            }
+        }
+    }
+    fn_8284E1F0(source, *result, callbacks);
+    if (source->count == 0 || source->entries[0].resource == 0)
+        return;
+
+    i = 0;
+    if (i >= source->count)
+        return;
+    sizeOffset = 0;
+    sourceOffset = 0;
+    resultOffset = 0;
+    for (; i < source->count; ++i) {
+        void *resource = ((SourceEntry *)((unsigned int)source->entries + sourceOffset))->resource;
+        if (resource != 0) {
+            fn_82815400(context, resource,
+                        &((ResolvedEntry *)((unsigned int)(*result)->entries + resultOffset))->resource);
+            fn_82840000(((SourceEntry *)((unsigned int)source->entries + sourceOffset))->resource,
+                        ((ResolvedEntry *)((unsigned int)(*result)->entries + resultOffset))->resource,
+                        (*result)->data);
+            extra = ((SourceEntry *)((unsigned int)source->entries + sourceOffset))->extra;
+            if (extra != 0) {
+                ((ResolvedEntry *)((unsigned int)(*result)->entries + resultOffset))->extra = extra;
+                ((ResolvedEntry *)((unsigned int)(*result)->entries + resultOffset))->flags = 0;
+            }
+            *(unsigned int *)((unsigned int)(*result)->sizes + sizeOffset) =
+                *(unsigned int *)((char *)((SourceEntry *)((unsigned int)source->entries + sourceOffset))
+                                      ->resource +
+                                  0x30);
+        }
+        resultOffset += sizeof(ResolvedEntry);
+        sourceOffset += sizeof(SourceEntry);
+        sizeOffset += sizeof(unsigned int);
+    }
+}

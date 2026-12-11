@@ -33,6 +33,7 @@ typedef struct Header_82831A80 {
 
 /* The 64-bit timestamp sits at offset 0x14, so the owner is 4-byte packed. */
 #pragma pack(push, 4)
+
 typedef struct SaveFile_82831A80 {
     char pad0[0x14];
     unsigned __int64 timestamp;
@@ -45,15 +46,18 @@ typedef struct SaveFile_82831A80 {
     char pad3c0[0x3C4 - 0x3C0];
     int *nameLengths;
 } SaveFile_82831A80;
+
 #pragma pack(pop)
 
 /* Fills in and writes the save file header; returns non-zero on failure. */
 int fn_82831A80(SaveFile_82831A80 *save, FILE *stream)
 {
+    const char *magic = "SAFF";
+    const char *version = "08.11.07.0040";
     unsigned int i;
 
-    strncpy(save->header.magic, "SAFF", 4);
-    strncpy(save->header.version, "08.11.07.0040", 16);
+    strncpy(save->header.magic, magic, 4);
+    strncpy(save->header.version, version, 16);
     save->header.checksum = 0;
     save->header.entryCount = save->entries->end - save->entries->begin;
     save->header.nameCount = save->names->end - save->names->begin;

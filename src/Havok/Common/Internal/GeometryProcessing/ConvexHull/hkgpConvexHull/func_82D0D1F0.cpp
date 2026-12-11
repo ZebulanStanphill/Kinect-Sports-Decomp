@@ -1,5 +1,6 @@
-// hkgpConvexHull (Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull.cpp): the three principal planes
-// of the hull through its centre of mass, ordered by the hull's width along their normals, widest first.
+// hkgpConvexHull (Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull.cpp): the three principal
+// planes of the hull through its centre of mass, ordered by the hull's width along their normals, widest
+// first.
 #include "havok/hkError.h"
 #include "havok/hkMath.h"
 #include "havok/hkOstream.h"
@@ -74,8 +75,8 @@ extern "C" void fn_82D0D1F0(const hkgpConvexHull *self, hkVector4 *planes)
     }
 
     for (int i = 0; i < 3; ++i) {
+        planes[i] = inertiaSpace.getColumn(order[i]);
         hkVector4 &plane = planes[i];
-        plane = inertiaSpace.getColumn(order[i]);
         hkReal len2 = plane.lengthSquared3();
         if (len2 != 0.0f) {
             plane.mul4(hkSimdReal(1.0f / hkMath::sqrt(len2)));

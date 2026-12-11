@@ -1,72 +1,51 @@
+typedef struct QueryLogString {
+    char storage[32];
+} QueryLogString;
 
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int *auStack_40;
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_a0;
-extern int fn_82230300();
-extern int fn_8223B688();
-extern int fn_8223DFF0();
-extern int fn_82240378();
-extern int fn_828647D8();
-extern int fn_828648B8();
-extern int fn_82868378();
-extern int fn_8286A3D8();
-extern int fn_8286DA10(int,int,int);
-extern int fn_82FEB060(int,int,int,void*);
+extern void fn_82230300(QueryLogString *, int, unsigned int);
+extern QueryLogString *fn_8223B688(QueryLogString *, const QueryLogString *);
+extern QueryLogString *fn_8223DFF0(QueryLogString *, const char *, unsigned int);
+extern void fn_82240378(QueryLogString *, QueryLogString *);
+extern unsigned int fn_828647D8(const void *);
+extern void fn_828648B8(QueryLogString *, const void *);
+extern void *fn_82868378(void);
+extern QueryLogString *fn_8286A3D8(QueryLogString *, unsigned int, const char *, unsigned int);
+extern void fn_8286DA10(void *, QueryLogString *, int);
+extern int fn_82FEB060(int, int, int, unsigned char *);
 
-
-uint fn_82867608(uint param_1,uint param_2,uint param_3)
-
+unsigned int fn_82867608(void *context, const void *name, int value)
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-  struct { char acStack_b0[16]; char auStack_a0[32],auStack_80[32],auStack_60[32],auStack_40[40]; } frame;
-  frame.acStack_b0[0] = '\0';
-  uVar1 = fn_82FEB060(fn_828647D8(param_2),0xffffffff,param_3,frame.acStack_b0);
-  if (((int)uVar1 == 1) && (frame.acStack_b0[0] != '\0')) {
-    uVar1 = 0x200a0000;
-  }
-  else {
-    fn_828648B8(frame.auStack_a0,param_2);
-    uVar2 = fn_8223B688(frame.auStack_60,frame.auStack_a0);
-    uVar2 = fn_8286A3D8(uVar2,0,"AK::SoundEngine::Query::GetRTPCValue( ",0x26);
-    uVar2 = fn_8223DFF0(uVar2,("AK::SoundEngine::Query::GetRTPCValue( " - 8),5);
-    fn_82240378(frame.auStack_80,uVar2);
-    fn_82230300(frame.auStack_60,1,0);
-    fn_82230300(frame.auStack_a0,1,0);
-    uVar2 = fn_8223B688(frame.auStack_40,frame.auStack_80);
-    fn_8286DA10(fn_82868378(),uVar2,uVar1);
-    fn_82230300(frame.auStack_80,1,0);
-    uVar1 = 0xa00a0000;
-  }
-  return uVar1;
-}
+    int result;
+    QueryLogString *text;
+    unsigned int status;
 
+    struct {
+        unsigned char valid[16];
+        QueryLogString name;
+        QueryLogString message;
+        QueryLogString builder;
+        QueryLogString report;
+        char padding[8];
+    } frame;
+
+    frame.valid[0] = 0;
+    result = fn_82FEB060(fn_828647D8(name), -1, value, frame.valid);
+    if (result == 1 && frame.valid[0] != 0) {
+        status = 0x200a0000;
+    } else {
+        const char *suffix = "... )";
+        const char *prefix = "AK::SoundEngine::Query::GetRTPCValue( ";
+        fn_828648B8(&frame.name, name);
+        text = fn_8223B688(&frame.builder, &frame.name);
+        text = fn_8286A3D8(text, 0, prefix, 38);
+        text = fn_8223DFF0(text, suffix, 5);
+        fn_82240378(&frame.message, text);
+        fn_82230300(&frame.builder, 1, 0);
+        fn_82230300(&frame.name, 1, 0);
+        text = fn_8223B688(&frame.report, &frame.message);
+        fn_8286DA10(fn_82868378(), text, result);
+        fn_82230300(&frame.message, 1, 0);
+        status = 0xa00a0000;
+    }
+    return status;
+}

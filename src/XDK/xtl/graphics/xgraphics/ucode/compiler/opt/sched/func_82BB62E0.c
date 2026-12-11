@@ -1,114 +1,129 @@
+typedef struct ScheduleNode ScheduleNode;
+typedef struct Instruction Instruction;
 
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82AB15D0();
-extern int fn_82BC0088();
-extern unsigned char fn_82BD3260();
+typedef struct InstructionVtable {
+    void *beforeCanYield[6];
+    unsigned char (*canYield)(Instruction *instruction);
+    void *beforeStartsYield[7];
+    unsigned char (*startsYield)(Instruction *instruction);
+} InstructionVtable;
 
+struct Instruction {
+    const InstructionVtable *vtable;
+    char pad04[0xe0];
+    unsigned int flags;
+};
 
-void fn_82BB62E0(int *param_1,int param_2)
+typedef struct Dependency {
+    ScheduleNode *node;
+    char pad04[0xc];
+    unsigned char kind;
+} Dependency;
 
+typedef struct DependencyList {
+    unsigned int capacity;
+    unsigned int size;
+    Dependency **entries;
+} DependencyList;
+
+struct ScheduleNode {
+    char pad00[0x1c];
+    int issueCycle;
+    char pad20[8];
+    Instruction *instruction;
+    char pad2c[8];
+    DependencyList *predecessors;
+};
+
+typedef struct ScheduleState {
+    ScheduleNode *yieldDisabler;
+    int state;
+    int yieldCycle;
+    int lastYieldCycle;
+} ScheduleState;
+
+extern void fn_82AB15D0(int level, const char *format, ...);
+extern Dependency **fn_82BC0088(DependencyList *list, unsigned int index);
+extern unsigned char fn_82BD3260(Instruction *instruction);
+
+#define SCHED_ASSERT(text, line)                                                                             \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", text,                                                     \
+                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode"                  \
+                "\\compiler\\opt\\sched.cpp",                                                                \
+                line)
+
+void fn_82BB62E0(ScheduleState *state, ScheduleNode *node)
 {
-  int iVar1;
-  unsigned char cVar4;
-  int *piVar2;
-  undefined4 *puVar3;
-  int iVar5;
-  int iVar6;
-  unsigned int uVar7;
-  
-  cVar4 = (*(unsigned char (**)(void *))(**(int **)(param_2 + 0x28) + 0x38))(*(void **)(param_2 + 0x28));
-  if (cVar4 != '\0') {
-    param_1[2] = *(int *)(param_2 + 0x1c);
-  }
-  cVar4 = (*(unsigned char (**)(void *))(**(int **)(param_2 + 0x28) + 0x18))(*(void **)(param_2 + 0x28));
-  if (cVar4 != '\0') {
-    if (param_1[1] == 1) {
-      *(uint *)(*(int *)(param_2 + 0x28) + 0xe4) =
-           *(uint *)(*(int *)(param_2 + 0x28) + 0xe4) | 0x1000;
-      param_1[2] = *(int *)(param_2 + 0x1c);
-    }
-    else if (param_1[1] == 3) {
-      fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","cur_state != SP_NOYIELD","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp",0x15e);
-    }
-    cVar4 = fn_82BD3260(*(undefined4 *)(param_2 + 0x28));
-    if (cVar4 != '\0') {
-      param_1[3] = *(int *)(param_2 + 0x1c);
-    }
-  }
-  uVar7 = 0;
-  iVar1 = *(int *)(*(int *)(param_2 + 0x34) + 4);
-  if (0 < iVar1) {
-    iVar6 = 0;
-    do {
-      iVar5 = *(int *)(param_2 + 0x34);
-      if ((uVar7 & 0xffffffff) < (unsigned int)*(uint *)(iVar5 + 4)) {
-        piVar2 = (int *)(*(int *)(iVar5 + 8) + iVar6);
-      }
-      else {
-        piVar2 = (int *)fn_82BC0088(iVar5,uVar7);
-      }
-      if (*(char *)(*piVar2 + 0x10) == '\x01') {
-        iVar5 = *(int *)(param_2 + 0x34);
-        if ((uVar7 & 0xffffffff) < (unsigned int)*(uint *)(iVar5 + 4)) {
-          puVar3 = (undefined4 *)(*(int *)(iVar5 + 8) + iVar6);
-        }
-        else {
-          puVar3 = (undefined4 *)fn_82BC0088(iVar5,uVar7);
-        }
-        iVar5 = *(int *)*puVar3;
-        if (*(int *)(iVar5 + 0x1c) >= param_1[2]) {
-          if ((param_1[1] == 3) || (param_1[1] == 2)) {
-            if ((unsigned int)*param_1 == 0) {
-              fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","yield_disabler","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp",0x16b);
-            }
-            if (*(int *)(*param_1 + 0x1c) <= *(int *)(iVar5 + 0x1c)) {
-              fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","yield_disabler->issue_cycle > pred->issue_cycle","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp",0x16c);
-            }
-            if (*(int *)(*param_1 + 0x1c) <= param_1[2]) {
-              fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","yield_disabler->issue_cycle > yield_cycle","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp",0x16d);
-            }
-            *(uint *)(*(int *)(*param_1 + 0x28) + 0xe4) =
-                 *(uint *)(*(int *)(*param_1 + 0x28) + 0xe4) | 0x1000;
-            iVar5 = *(int *)(*param_1 + 0x1c);
-          }
-          else {
-            *(uint *)(*(int *)(param_2 + 0x28) + 0xe4) =
-                 *(uint *)(*(int *)(param_2 + 0x28) + 0xe4) | 0x1000;
-            iVar5 = *(int *)(param_2 + 0x1c);
-          }
-          param_1[2] = iVar5;
-        }
-      }
-      uVar7 = uVar7 + 1;
-      iVar6 = iVar6 + 4;
-    } while ((int)uVar7 < iVar1);
-  }
-  return;
-}
+    int count;
+    unsigned char startsYield;
+    Dependency **entry;
+    Dependency **predecessor;
+    ScheduleNode *pred;
+    DependencyList *list;
+    int cycle;
+    int offset;
+    unsigned int index;
 
+    startsYield = node->instruction->vtable->startsYield(node->instruction);
+    if (startsYield) {
+        state->yieldCycle = node->issueCycle;
+    }
+    startsYield = node->instruction->vtable->canYield(node->instruction);
+    if (startsYield) {
+        if (state->state == 1) {
+            node->instruction->flags = node->instruction->flags | 0x1000;
+            state->yieldCycle = node->issueCycle;
+        } else if (state->state == 3) {
+            SCHED_ASSERT("cur_state != SP_NOYIELD", 0x15e);
+        }
+        startsYield = fn_82BD3260(node->instruction);
+        if (startsYield) {
+            state->lastYieldCycle = node->issueCycle;
+        }
+    }
+    index = 0;
+    count = node->predecessors->size;
+    if (count > 0) {
+        offset = 0;
+        do {
+            list = node->predecessors;
+            if (index < list->size) {
+                entry = (Dependency **)((char *)list->entries + offset);
+            } else {
+                entry = fn_82BC0088(list, index);
+            }
+            if ((*entry)->kind == 1) {
+                list = node->predecessors;
+                if (index < list->size) {
+                    predecessor = (Dependency **)((char *)list->entries + offset);
+                } else {
+                    predecessor = fn_82BC0088(list, index);
+                }
+                pred = (*predecessor)->node;
+                if (pred->issueCycle >= state->yieldCycle) {
+                    if (state->state == 3 || state->state == 2) {
+                        Instruction *instruction;
+                        if (state->yieldDisabler == 0) {
+                            SCHED_ASSERT("yield_disabler", 0x16b);
+                        }
+                        if (state->yieldDisabler->issueCycle <= pred->issueCycle) {
+                            SCHED_ASSERT("yield_disabler->issue_cycle > pred->issue_cycle", 0x16c);
+                        }
+                        if (state->yieldDisabler->issueCycle <= state->yieldCycle) {
+                            SCHED_ASSERT("yield_disabler->issue_cycle > yield_cycle", 0x16d);
+                        }
+                        instruction = state->yieldDisabler->instruction;
+                        instruction->flags = instruction->flags | 0x1000;
+                        cycle = state->yieldDisabler->issueCycle;
+                    } else {
+                        node->instruction->flags = node->instruction->flags | 0x1000;
+                        cycle = node->issueCycle;
+                    }
+                    state->yieldCycle = cycle;
+                }
+            }
+            index = index + 1;
+            offset = offset + 4;
+        } while ((int)index < count);
+    }
+}

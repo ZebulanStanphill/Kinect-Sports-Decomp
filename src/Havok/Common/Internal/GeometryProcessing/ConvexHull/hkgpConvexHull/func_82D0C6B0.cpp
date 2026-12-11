@@ -16,13 +16,13 @@ static HK_FORCE_INLINE const hkVector4 &gridOffset(const hkgpConvexHullImpl *imp
 {
     return *reinterpret_cast<const hkVector4 *>(&impl->m_unknown6C[0xF0 - 0x6C]);
 }
+
 static HK_FORCE_INLINE const hkVector4 &gridScale(const hkgpConvexHullImpl *impl)
 {
     return *reinterpret_cast<const hkVector4 *>(&impl->m_unknown6C[0x110 - 0x6C]);
 }
 
-template <typename T>
-static HK_FORCE_INLINE T *expandBy(hkArray<T> &a, int n)
+template <typename T> static HK_FORCE_INLINE T *expandBy(hkArray<T> &a, int n)
 {
     hkMemoryAllocator &alloc = hkContainerHeapAllocator::get(&a);
     const int oldSize = a.m_size;
@@ -31,24 +31,22 @@ static HK_FORCE_INLINE T *expandBy(hkArray<T> &a, int n)
     return a.m_data + oldSize;
 }
 
-extern "C" void fn_82D0C6B0(const hkgpConvexHull *self, Inputs_82D0C6B0 input, hkArray<hkVector4> &positionsOut)
+extern "C" void fn_82D0C6B0(const hkgpConvexHull *self, Inputs_82D0C6B0 input,
+                            hkArray<hkVector4> &positionsOut)
 {
-    const hkgpConvexHullImpl *impl = self->m_data;
-    const int numVertices = impl->m_mesh.m_vertices.m_numUsed;
     if (input == SOURCE_VERTICES) {
-        hkVector4 *out = expandBy(positionsOut, numVertices);
+        const hkgpConvexHullImpl *impl = self->m_data;
+        hkVector4 *out = expandBy(positionsOut, impl->m_mesh.m_vertices.m_numUsed);
         for (const hkgpConvexHullImpl::Vertex *v = impl->m_mesh.m_vertices.m_used; v; v = v->m_next) {
             *out++ = v->m_position;
         }
     } else {
-        hkVector4 *out = expandBy(positionsOut, numVertices);
+        const hkgpConvexHullImpl *impl = self->m_data;
+        hkVector4 *out = expandBy(positionsOut, impl->m_mesh.m_vertices.m_numUsed);
         for (const hkgpConvexHullImpl::Vertex *v = impl->m_mesh.m_vertices.m_used; v; v = v->m_next) {
             const int *coords = reinterpret_cast<const int *>(v->m_unknown20);
             hkVector4 x;
-            x(1) = (hkReal)coords[1];
-            x(2) = (hkReal)coords[2];
-            x(0) = (hkReal)coords[0];
-            x(3) = 0.0f;
+            x.set((hkReal)coords[0], (hkReal)coords[1], (hkReal)coords[2]);
             hkVector4 &p = *out++;
             p.m_quad = __vmaddfp(x.m_quad, gridScale(impl).m_quad, gridOffset(impl).m_quad);
         }

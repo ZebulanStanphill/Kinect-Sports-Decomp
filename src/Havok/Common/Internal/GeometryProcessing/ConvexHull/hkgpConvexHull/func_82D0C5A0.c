@@ -31,31 +31,24 @@ unsigned char fn_82D0C5A0(Query_82D0C5A0 *self, const __vector4 *position)
 {
     Hull_82D0C5A0 *hull = self->hull;
     __vector4 scaled = __vmulfp(__vsubfp(*position, hull->origin), hull->scale);
-    float upper = lbl_8209AA10;
-    float lower = lbl_82134640;
-    float x = scaled.lanes[0];
-    float y;
-    int ix;
-    int iy;
+    int c[2];
+    int i;
     Vertex_82D0C5A0 *vertex;
-
-    if (x > upper)
-        x = upper;
-    else if (x < lower)
-        x = lower;
-    ix = (int)((x >= 0.0f ? 0.5f : -0.5f) + x);
-    y = scaled.lanes[1];
-    if (upper < y)
-        x = upper;
-    else {
-        x = y;
-        if (y < lower)
-            x = lower;
+    for (i = 0; i < 2; i++) {
+        float s = scaled.lanes[i];
+        float v;
+        if (s > lbl_8209AA10)
+            v = lbl_8209AA10;
+        else {
+            v = s;
+            if (s < lbl_82134640)
+                v = lbl_82134640;
+        }
+        c[i] = (int)((v >= 0.0f ? 0.5f : -0.5f) + v);
     }
-    iy = (int)((x >= 0.0f ? 0.5f : -0.5f) + x);
 
     for (vertex = hull->vertices; vertex; vertex = vertex->next) {
-        unsigned char equal = ix == vertex->x && iy == vertex->y;
+        unsigned char equal = c[0] == vertex->x && c[1] == vertex->y;
         if (equal)
             return 1;
     }
