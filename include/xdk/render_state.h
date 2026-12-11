@@ -3,14 +3,18 @@
 
 /* Render states are byte offsets. The device's setter table starts at 0x40.
  * The direct dispatch below follows the setter entries in data_831BE878.
- * These callers use constant blend states. The fallback condition is inferred
+ * These callers use constant state offsets. The fallback condition is inferred
  * from the first state with a direct handler. */
 typedef struct RenderDevice RenderDevice;
 typedef void (*RenderStateSetter)(RenderDevice *, unsigned int);
 
 struct RenderDevice {
-    char pad[0x40];
+    unsigned __int64 dirty[4];
+    char pad20[0x40 - 0x20];
     RenderStateSetter setters[0x190 / 4 + 1];
+    char pad1D4[0x780 - 0x1d4];
+    float vertexConstants[256][4];
+    float pixelConstants[256][4];
 };
 
 enum {

@@ -109,8 +109,8 @@ int fn_82C439F8(Hdr_82C439F8 *h, Chnl_82C439F8 *c, int *iweights)
                 end = h->highCutOff;
             }
             for (; idx < end; idx++, coefIdx++) {
-                out[idx] = ((float)quickRand_82C439F8(&h->rand) * dither + (float)coefs[coefIdx]) *
-                           weights[idx] * scale;
+                float sample = ((float)quickRand_82C439F8(&h->rand) * dither + (float)coefs[coefIdx]);
+                out[idx] = sample * *(const float *)(idx * sizeof(*weights) + (unsigned)weights) * scale;
             }
         }
     }
