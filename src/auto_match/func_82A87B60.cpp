@@ -29,14 +29,17 @@ struct Context_82A87B60 {
 extern "C" void fn_82A87738(Context_82A87B60 *context, const Field_82A87B60 *field,
                             SwappedBlock_82A86CB0<0x200> *block, int pos, unsigned int *out);
 
-extern "C" bool fn_82A87B60(Context_82A87B60 **owner, Stream_82A87B60 *stream,
-                                     Header_82A87B60 *header, char *out, int count, int stride)
+extern "C" bool fn_82A87B60(Context_82A87B60 **owner, Stream_82A87B60 *stream, Header_82A87B60 *header,
+                            char *out, int count, int stride)
 {
-    unsigned int read;
-    Context_82A87B60 fallback;
+    struct {
+        Context_82A87B60 fallback;
+        unsigned int read;
+    } locals;
+
     unsigned char buffer[0x200];
     SwappedBlock_82A86CB0<0x200> block;
-    Context_82A87B60 *context = *owner ? *owner : &fallback;
+    Context_82A87B60 *context = *owner ? *owner : &locals.fallback;
     int bits = header->field.bits;
     int total = (header->count * bits + 0x67) >> 3;
     int pos;
@@ -57,43 +60,39 @@ extern "C" bool fn_82A87B60(Context_82A87B60 **owner, Stream_82A87B60 *stream,
     if (size >= 0x200) {
         size = 0x200;
     }
-    if (!stream->Read(buffer, size, &read)) {
+    if (!stream->Read(buffer, size, &locals.read)) {
         return false;
     }
     block.Set(buffer, size);
     remaining = count;
-    while (remaining != 0) {
-        int used;
-        int kept;
-        int wanted;
-        int extra;
+again:
+    for (; remaining != 0; remaining--) {
+        if (pos > 0x1000 - bits) {
+            break;
+        }
+        fn_82A87738(context, &header->field, &block, pos, (unsigned int *)out);
+        out += stride;
+        pos += bits;
+    }
+    if (remaining != 0) {
+        int used = pos >> 3;
+        int kept = 0x200 - used;
 
-        for (; remaining != 0; remaining--) {
-            if (pos > 0x1000 - bits) {
-                break;
-            }
-            fn_82A87738(context, &header->field, &block, pos, (unsigned int *)out);
-            out += stride;
-            pos += bits;
+        SwappedBlock_82A86CB0_detail::CopyBytes(buffer, buffer + used, kept);
+        pos &= 7;
+        size = (remaining * bits + pos + 7) >> 3;
+        if (size <= kept) {
+            size = kept;
         }
-        if (remaining != 0) {
-            used = pos >> 3;
-            kept = 0x200 - used;
-            SwappedBlock_82A86CB0_detail::CopyBytes(buffer, buffer + used, kept);
-            pos &= 7;
-            wanted = (remaining * bits + pos + 7) >> 3;
-            if (wanted <= kept) {
-                wanted = kept;
-            }
-            extra = wanted - kept;
-            if (extra >= used) {
-                extra = used;
-            }
-            if (!stream->Read(buffer + kept, extra, &read)) {
-                return false;
-            }
-            block.Set(buffer, kept + extra);
+        size -= kept;
+        if (size >= used) {
+            size = used;
         }
+        if (!stream->Read(buffer + kept, size, &locals.read)) {
+            return false;
+        }
+        block.Set(buffer, size + kept);
+        goto again;
     }
     if (stream->Tell() < (unsigned int)total) {
         stream->Skip(total - stream->Tell());

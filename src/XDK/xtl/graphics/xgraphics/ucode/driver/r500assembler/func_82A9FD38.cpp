@@ -1,10 +1,10 @@
 typedef struct TypeInfo_82A9FD38 {
-    unsigned short typeClass;     /* 0x0 */
-    unsigned short type;          /* 0x2 */
-    unsigned short rows;          /* 0x4 */
-    unsigned short columns;       /* 0x6 */
-    unsigned short elements;      /* 0x8 */
-    unsigned short structMembers; /* 0xa */
+    unsigned short typeClass;      /* 0x0 */
+    unsigned short type;           /* 0x2 */
+    unsigned short rows;           /* 0x4 */
+    unsigned short columns;        /* 0x6 */
+    unsigned short elements;       /* 0x8 */
+    unsigned short structMembers;  /* 0xa */
     unsigned int structMemberInfo; /* 0xc, offset from the table base */
 } TypeInfo_82A9FD38;
 
@@ -25,11 +25,11 @@ typedef struct Constant_82A9FD38 {
     unsigned int elements;      /* 0x20 */
     unsigned int structMembers; /* 0x24 */
     unsigned int pad28;
-    unsigned int *data;         /* 0x2c */
+    unsigned int *data; /* 0x2c */
 } Constant_82A9FD38;
 
-extern void *memcpy(void *dst, const void *src, unsigned int size);
-extern void fn_82A9FCE8(void *assembler, Constant_82A9FD38 *constant);
+extern "C" void *memcpy(void *dst, const void *src, unsigned int size);
+extern "C" void fn_82A9FCE8(void *assembler, Constant_82A9FD38 *constant);
 
 static __forceinline unsigned int RegisterCount(int registerSet, const TypeInfo_82A9FD38 *info)
 {
@@ -44,33 +44,44 @@ static __forceinline unsigned int RegisterCount(int registerSet, const TypeInfo_
     return count;
 }
 
-void fn_82A9FD38(void *assembler, const Constant_82A9FD38 *source, char *table, void *context,
-                 const TypeInfo_82A9FD38 *info)
+class Assembler_82A9FD38
 {
-    Constant_82A9FD38 constant;
+  public:
+    void ExpandConstant(const Constant_82A9FD38 *source, char *table, void *context,
+                        const TypeInfo_82A9FD38 *info);
+};
+
+void Assembler_82A9FD38::ExpandConstant(const Constant_82A9FD38 *source, char *table, void *context,
+                                        const TypeInfo_82A9FD38 *info)
+{
+    Constant_82A9FD38 constant = *source;
     unsigned int remaining;
     unsigned int i;
+    unsigned int elements = constant.elements;
 
-    memcpy(&constant, source, sizeof(constant));
-    if (constant.elements == 1 && constant.structMembers == 0) {
-        fn_82A9FCE8(assembler, &constant);
+    if (elements == 1 && constant.structMembers == 0) {
+        fn_82A9FCE8(this, &constant);
+        elements = constant.elements;
     }
-    if (constant.elements != 1) {
+    if (elements != 1) {
         remaining = constant.registerCount;
         constant.registerCount = RegisterCount(constant.registerSet, info);
-        i = constant.elements;
+        unsigned int elementCount = elements;
         constant.elements = 1;
-        for (; i != 0; i--) {
+        if (!elementCount)
+            return;
+        i = elementCount;
+        do {
             if (remaining < constant.registerCount) {
                 constant.registerCount = remaining;
             }
             remaining -= constant.registerCount;
-            fn_82A9FD38(assembler, &constant, table, context, info);
+            ExpandConstant(&constant, table, context, info);
             constant.registerIndex += constant.registerCount;
             if (constant.data != 0) {
                 constant.data += (constant.registerSet != 0 ? 4 : 1) * constant.registerCount;
             }
-        }
+        } while (--i != 0);
     } else if (constant.structMembers != 0) {
         const MemberInfo_82A9FD38 *members = (const MemberInfo_82A9FD38 *)(table + info->structMemberInfo);
         unsigned int count = constant.structMembers;
@@ -89,7 +100,7 @@ void fn_82A9FD38(void *assembler, const Constant_82A9FD38 *source, char *table, 
             constant.type = member->type;
             constant.elements = member->elements;
             constant.structMembers = member->structMembers;
-            fn_82A9FD38(assembler, &constant, table, context, member);
+            ExpandConstant(&constant, table, context, member);
             constant.registerIndex += constant.registerCount;
             if (constant.data != 0) {
                 constant.data += (constant.registerSet != 0 ? 4 : 1) * constant.registerCount;

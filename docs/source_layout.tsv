@@ -237,7 +237,7 @@ Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15738.cpp	.\Res
 Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E157A8.cpp	.\ResourceDatabase\hkResourceHandle.cpp	between-anchors	strong
 Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15830.cpp	.\ResourceDatabase\hkResourceHandle.cpp	between-anchors	strong
 Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15968.cpp	.\ResourceDatabase\hkResourceHandle.cpp	between-anchors	strong
-Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15A60.c	.\ResourceDatabase\hkResourceHandle.cpp	assert	direct
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15A60.cpp	.\ResourceDatabase\hkResourceHandle.cpp	assert	direct
 Havok/Common/Serialize/Util/hkObjectInspector/func_82E17878.c	.\Util\hkObjectInspector.cpp	assert	direct
 Havok/Common/Serialize/Util/hkStructureLayout/func_82E19DD8.c	.\Util\hkStructureLayout.cpp	assert	direct
 Havok/Physics/Collide/Dispatch/hkpCollisionDispatcher/func_82D59888.cpp	.\Dispatch\hkpCollisionDispatcher.cpp	assert	direct
@@ -820,7 +820,7 @@ XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FBB0.c	e:\xenon\x
 XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FC18.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\driver\r500assembler.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FC88.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\driver\r500assembler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FCE8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\driver\r500assembler.cpp	between-anchors	strong
-XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FD38.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\driver\r500assembler.cpp	between-anchors	strong
+XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FD38.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\driver\r500assembler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FF70.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\driver\r500assembler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FFE0.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\driver\r500assembler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82AA0090.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\driver\r500assembler.cpp	between-anchors	strong

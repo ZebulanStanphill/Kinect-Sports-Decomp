@@ -1,74 +1,56 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82D11638();
+// hkgpConvexHull edge constructor from a packed (triangle, index) pair: a bound edge is replaced by its
+// twin unless it is the master of the two, the one whose start vertex is not after its end vertex in
+// lexicographic order of the integer coordinates.
+extern int fn_82D11638(void *edge);
 
+typedef struct Vertex_82D126B8 {
+    int pad[8];
+    int x[3];
+} Vertex_82D126B8;
 
-static __forceinline unsigned select_index(unsigned i) {return i!=2 ? i+1 : 0;}
-int * fn_82D126B8(int *param_1,undefined8 param_2)
+typedef struct Triangle_82D126B8 {
+    int pad[2];
+    Vertex_82D126B8 *vertices[3];
+    unsigned int links[3];
+} Triangle_82D126B8;
 
+typedef struct Edge_82D126B8 {
+    Triangle_82D126B8 *triangle;
+    unsigned int index;
+} Edge_82D126B8;
+
+static __forceinline unsigned int nextIndex(unsigned int i)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  bool bVar4;
-  int iVar5;
-  unsigned uVar6;
-  int *piVar7;
-  
-  *(undefined8 *)param_1 = param_2;
-  iVar1 = *param_1;
-  if (iVar1 != 0) {
-    uVar6 = (unsigned)param_1[1];
-    iVar5 = 0;
-    iVar2 = *(int *)((int)((select_index(uVar6) + 2 & 0xffffffff) << 2) + iVar1);
-    piVar7 = (int *)(iVar2 + 0x20);
-    do {
-      iVar3 = *(int *)((*(int *)((int)((uVar6 + 2 & 0xffffffff) << 2) + iVar1) - iVar2) +
-                      (int)piVar7);
-      if (iVar3 < *piVar7) break;
-      if (iVar3 > *piVar7) {
-        bVar4 = false;
-        goto LAB_82d12740;
-      }
-      iVar5 = iVar5 + 1;
-      piVar7 = piVar7 + 1;
-    } while (iVar5 < 3);
-    bVar4 = true;
-LAB_82d12740:
-    if ((bVar4) ||
-       (bVar4 = false, (*(uint *)((int)((uVar6 + 5 & 0xffffffff) << 2) + iVar1) & 0xfffffffc) == 0))
-    {
-      bVar4 = true;
-    }
-    if (!bVar4) {
-      fn_82D11638(param_1);
-    }
-  }
-  return param_1;
+    return i != 2 ? i + 1 : 0;
 }
 
+static __forceinline unsigned char lessEqual(const Vertex_82D126B8 *a, const Vertex_82D126B8 *b)
+{
+    int i;
+    for (i = 0; i < 3; i++) {
+        if (a->x[i] < b->x[i]) {
+            break;
+        }
+        if (a->x[i] > b->x[i]) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static __forceinline unsigned char isMaster(const Edge_82D126B8 *e)
+{
+    return lessEqual(e->triangle->vertices[e->index], e->triangle->vertices[nextIndex(e->index)]) ||
+           (e->triangle->links[e->index] & ~3u) == 0;
+}
+
+Edge_82D126B8 *fn_82D126B8(Edge_82D126B8 *self, unsigned __int64 value)
+{
+    *(unsigned __int64 *)self = value;
+    if ((int)self->triangle != 0) {
+        if (!isMaster(self)) {
+            fn_82D11638(self);
+        }
+    }
+    return self;
+}

@@ -84963,7 +84963,7 @@ auto_match/func_82819408.c:
 auto_match/func_82819420.c:
 	.text       start:0x82819420 end:0x8281942C
 
-auto_match/func_82819430.c:
+auto_match/func_82819430.cpp:
 	.pdata      start:0x82200AC8 end:0x82200AD0
 	.text       start:0x82819430 end:0x828194A0
 
@@ -118005,7 +118005,7 @@ XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FCE8.c:
 	.pdata      start:0x8220DB20 end:0x8220DB28
 	.text       start:0x82A9FCE8 end:0x82A9FD38
 
-XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FD38.c:
+XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FD38.cpp:
 	.pdata      start:0x8220DB28 end:0x8220DB30
 	.text       start:0x82A9FD38 end:0x82A9FF70
 
@@ -155788,7 +155788,7 @@ Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15968.cpp:
 	.pdata      start:0x8221BAF8 end:0x8221BB00
 	.text       start:0x82E15968 end:0x82E15A5C
 
-Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15A60.c:
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15A60.cpp:
 	.pdata      start:0x8221BB00 end:0x8221BB08
 	.text       start:0x82E15A60 end:0x82E15C2C
 

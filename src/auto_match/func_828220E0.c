@@ -1,56 +1,40 @@
-extern unsigned int *auStack_20;
-extern int fn_82814D10();
-extern int fn_828184A8();
-extern int fn_82820EF8();
-extern int fn_82F65390();
+typedef struct FileHeader {
+    char signature[4];
+    char version[0x1c];
+    unsigned int checksum;
+} FileHeader;
 
+typedef struct File {
+    char reserved[0x1c];
+    FileHeader *header;
+    struct File *reference;
+} File;
 
-unsigned __int64 fn_828220E0(int param_1)
+extern int strncmp(const char *left, const char *right, unsigned int count);
+extern int fn_82814D10(File *file);
+extern void fn_82820EF8(void *data, unsigned int size);
+extern unsigned int fn_828184A8(const void *data, unsigned int size);
 
+int fn_828220E0(File *file)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned int uVar3;
-  unsigned int auStack_20 [2];
-  
-  iVar2 = fn_82F65390(*(unsigned int *)(param_1 + 0x1c),0xffffffff8201ebe0,4);
-  if (iVar2 == 0) {
-    iVar2 = fn_82F65390((unsigned __int64)*(unsigned int *)(param_1 + 0x1c) + 4,0xffffffff8201ebe8,0xd);
-    if (iVar2 == 0) {
-      if ((*(int *)(param_1 + 0x20) == 0) ||
-         (iVar2 = fn_82F65390((unsigned __int64)*(unsigned int *)(param_1 + 0x1c) + 4,
-                               (unsigned __int64)*(unsigned int *)(*(int *)(param_1 + 0x20) + 0x1c) + 0x14,0xd),
-         iVar2 == 0)) {
-        auStack_20[0] = *(unsigned int *)(*(int *)(param_1 + 0x1c) + 0x20);
-        iVar2 = fn_82814D10(param_1);
-        if (iVar2 != 0) {
-          fn_82820EF8(auStack_20,4);
-        }
-        *(unsigned int *)(*(int *)(param_1 + 0x1c) + 0x20) = 0;
-        uVar3 = fn_828184A8(*(unsigned int *)(param_1 + 0x1c),0x80);
-        if (uVar3 == auStack_20[0]) {
-          *(unsigned int *)(*(int *)(param_1 + 0x1c) + 0x20) = auStack_20[0];
-          iVar2 = fn_82814D10(param_1);
-          if (iVar2 != 0) {
-            fn_82820EF8(auStack_20,4);
-          }
-          uVar1 = 0;
-        }
-        else {
-          uVar1 = 4;
-        }
-      }
-      else {
-        uVar1 = 3;
-      }
-    }
-    else {
-      uVar1 = 2;
-    }
-  }
-  else {
-    uVar1 = 1;
-  }
-  return uVar1;
+    const char *signature = "CAFF";
+    const char *version = "08.11.07.0040";
+    unsigned int checksum;
+    if (strncmp(file->header->signature, signature, 4) != 0)
+        return 1;
+    if (strncmp(file->header->version, version, 13) != 0)
+        return 2;
+    if (file->reference &&
+        strncmp(file->header->version, (const char *)file->reference->header + 0x14, 13) != 0)
+        return 3;
+    checksum = file->header->checksum;
+    if (fn_82814D10(file))
+        fn_82820EF8(&checksum, sizeof(checksum));
+    file->header->checksum = 0;
+    if (fn_828184A8(file->header, 0x80) != checksum)
+        return 4;
+    file->header->checksum = checksum;
+    if (fn_82814D10(file))
+        fn_82820EF8(&checksum, sizeof(checksum));
+    return 0;
 }
-

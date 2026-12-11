@@ -1,74 +1,79 @@
 typedef struct Item_82BEFF08 {
     char pad0[0x14];
-    int pending;            /* 0x14 */
+    int pending; /* 0x14 */
 } Item_82BEFF08;
 
 typedef struct List_82BEFF08 {
-    void *head;             /* 0x0 */
+    void *head; /* 0x0 */
     void *pad4;
-    int current;            /* 0x8 */
+    int current; /* 0x8 */
 } List_82BEFF08;
 
 typedef struct Status_82BEFF08 {
     char pad0[0x8];
-    int busy;               /* 0x8 */
+    int busy; /* 0x8 */
 } Status_82BEFF08;
 
 typedef struct Target_82BEFF08 {
     char pad0[0x8];
-    int id;                 /* 0x8 */
-    int kind;               /* 0xc */
+    int id;   /* 0x8 */
+    int kind; /* 0xc */
 } Target_82BEFF08;
 
 struct Sink_82BEFF08 {
     virtual void Unknown0();
     virtual int GetId();
     char pad4[0x24 - 0x4];
-    int type;               /* 0x24 */
+    int type; /* 0x24 */
     char pad28[0x30 - 0x28];
-    int value;              /* 0x30 */
+    int value; /* 0x30 */
 };
 
 typedef struct Report_82BEFF08 {
     char pad0[0x1c];
-    int pending;            /* 0x1c */
+    int pending; /* 0x1c */
 } Report_82BEFF08;
 
 struct SinkRef_82BEFF08 {
     char pad0[0x8];
-    Sink_82BEFF08 *sink;    /* 0x8 */
+    Sink_82BEFF08 *sink; /* 0x8 */
 
-    Sink_82BEFF08 *Get() const
+    int Type() const
     {
-        return sink;
+        return sink != 0 ? sink->type : 0;
+    }
+
+    int Id() const
+    {
+        return sink != 0 ? sink->GetId() : 0;
     }
 };
 
 typedef struct Reporting_82BEFF08 {
     char pad0[0x2c];
     SinkRef_82BEFF08 sinkRef; /* 0x2c */
-    Target_82BEFF08 *target; /* 0x38 */
+    Target_82BEFF08 *target;  /* 0x38 */
     char pad3c[0x4c - 0x3c];
     Report_82BEFF08 *report; /* 0x4c */
 } Reporting_82BEFF08;
 
 typedef struct Session_82BEFF08 {
     char pad0[0x10];
-    int state;              /* 0x10 */
+    int state; /* 0x10 */
     char pad14[0x18 - 0x14];
-    void *owner;            /* 0x18 */
-    List_82BEFF08 list;     /* 0x1c */
-    void *connection;       /* 0x28 */
+    void *owner;                       /* 0x18 */
+    List_82BEFF08 list;                /* 0x1c */
+    void *connection;                  /* 0x28 */
     Reporting_82BEFF08 *reporting;     /* 0x2c */
     Reporting_82BEFF08 *nextReporting; /* 0x30 */
-    int mode;               /* 0x34 */
+    int mode;                          /* 0x34 */
     char pad38[0x3c - 0x38];
-    void *handle;           /* 0x3c */
-    unsigned char started;  /* 0x40 */
-    unsigned char active;   /* 0x41 */
-    unsigned char waiting;  /* 0x42 */
+    void *handle;          /* 0x3c */
+    unsigned char started; /* 0x40 */
+    unsigned char active;  /* 0x41 */
+    unsigned char waiting; /* 0x42 */
     char pad43[0x44 - 0x43];
-    int flags;              /* 0x44 */
+    int flags; /* 0x44 */
 } Session_82BEFF08;
 
 typedef struct Info_82BEFF08 {
@@ -132,10 +137,9 @@ int fn_82BEFF08(Session_82BEFF08 *self)
     info.id = value;
     value = target != 0 ? target->kind : 0;
     info.kind = value;
-    SinkRef_82BEFF08 *ref = &self->reporting->sinkRef;
-    value = ref->sink != 0 ? ref->sink->type : 0;
+    value = self->reporting->sinkRef.Type();
     info.type = value;
-    info.sinkId = ref->sink != 0 ? ref->sink->GetId() : 0;
+    info.sinkId = self->reporting->sinkRef.Id();
     Extra_82BEFF08 extra = {0};
     value = self->reporting->sinkRef.sink != 0 ? self->reporting->sinkRef.sink->value : 0;
     extra.value = value;

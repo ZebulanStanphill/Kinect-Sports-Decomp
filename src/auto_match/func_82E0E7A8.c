@@ -1,26 +1,27 @@
-extern int fn_82D04C78();
-extern int fn_82D056B8();
+typedef struct EnumItem {
+    int value;
+    const char *name;
+} EnumItem;
 
+typedef struct EnumItems {
+    int reserved;
+    EnumItem *items;
+    int count;
+} EnumItems;
 
-void fn_82E0E7A8(unsigned __int64 param_1,int param_2,unsigned __int64 param_3)
+extern void fn_82D056B8(void *writer, const char *format, ...);
+extern void fn_82D04C78(void *writer, const char *text);
 
+void fn_82E0E7A8(const char *name, const EnumItems *enumeration, void *writer)
 {
-  unsigned int *puVar1;
-  int iVar2;
-  int iVar3;
-  
-  fn_82D056B8(param_3,0xffffffff8214ac90,param_1);
-  iVar3 = 0;
-  if (0 < *(int *)(param_2 + 8)) {
-    iVar2 = 0;
-    do {
-      puVar1 = (unsigned int *)(*(int *)(param_2 + 4) + iVar2);
-      fn_82D056B8(param_3,0xffffffff8214accc,*puVar1,puVar1[1]);
-      iVar3 = iVar3 + 1;
-      iVar2 = iVar2 + 8;
-    } while (iVar3 < *(int *)(param_2 + 8));
-  }
-  fn_82D04C78(param_3,0xffffffff8214acdc);
-  return;
+    const char *header = "\tstatic const hkInternalClassEnumItem %sEnumItems[] =\r\n\t{\r\n";
+    const char *item = "\t\t{%d, \"%s\"},\r\n";
+    const char *end = "\t};\r\n";
+    int i;
+    fn_82D056B8(writer, header, name);
+    for (i = 0; i < enumeration->count; ++i) {
+        const EnumItem *entry = &enumeration->items[i];
+        fn_82D056B8(writer, item, entry->value, entry->name);
+    }
+    fn_82D04C78(writer, end);
 }
-

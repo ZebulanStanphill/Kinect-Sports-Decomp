@@ -1,14 +1,13 @@
-extern float fn_82D0B6F8(void *self);
-extern float fn_82D0B7C0(void *self);
-extern double fn_82F655D8(double x, double y);
-extern double lbl_821345B0;
-extern float lbl_821345AC;
+// hkgpConvexHull: the sphericity of the hull, pi^(1/3) * (6 * volume)^(2/3) / surface area
+// (4.8359756 is pi^(1/3) * 6^(2/3)).
+extern float fn_82D0B6F8(void *self);          // volume
+extern float fn_82D0B7C0(void *self);          // surface area
+extern double fn_82F655D8(double x, double y); // pow
 
 float fn_82D0B888(void *self)
 {
-    float b = fn_82D0B6F8(self);
-    float p = (float)fn_82F655D8(b, lbl_821345B0);
-    float d = fn_82D0B7C0(self);
-    float n = p * lbl_821345AC;
-    return n / d;
+    float volume = fn_82D0B6F8(self);
+    float p = (float)fn_82F655D8(volume, 2.0f / 3.0f);
+    float area = fn_82D0B7C0(self);
+    return (p * 4.835975646972656f) / area;
 }

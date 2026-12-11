@@ -1,18 +1,25 @@
-typedef struct Elem_82E14D98 { int a; int b; } Elem_82E14D98;
-typedef struct Arr_82E14D98 { Elem_82E14D98 *data; int count; } Arr_82E14D98;
+// Destroys the two string pointers of every entry of the array at +0x10 and empties it.
+typedef struct Entry_82E14D98 {
+    int name;
+    int value;
+} Entry_82E14D98;
+
+typedef struct Array_82E14D98 {
+    Entry_82E14D98 *data;
+    int size;
+} Array_82E14D98;
+
 extern void fn_82CED5B8(void *p);
 
-void fn_82E14D98(int param_1)
+void fn_82E14D98(int self)
 {
-  Arr_82E14D98 *arr = (Arr_82E14D98 *)(param_1 + 0x10);
-  int n = arr->count;
-  Elem_82E14D98 *e = arr->data;
-  if (n > 0) {
-    do {
-      fn_82CED5B8(&e->b);
-      fn_82CED5B8(e);
-      e++;
-    } while (--n);
-  }
-  arr->count = 0;
+    Array_82E14D98 *array = (Array_82E14D98 *)(self + 0x10);
+    Entry_82E14D98 *data = array->data;
+    int size = array->size;
+    int i;
+    for (i = 0; i < size; i++) {
+        fn_82CED5B8(&data[i].value);
+        fn_82CED5B8(&data[i]);
+    }
+    array->size = 0;
 }

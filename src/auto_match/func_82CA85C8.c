@@ -35,18 +35,19 @@ extern const int lbl_820FDF70[2][6];
 void fn_82CA85C8(Decoder_82CA85C8 *dec, unsigned char *srcY, unsigned char *srcU, unsigned char *srcV,
                  unsigned char *dstY, unsigned char *dstU, unsigned char *dstV)
 {
-    int index = dec->planeIndex;
-    int xStep = lbl_820FDF70[1][dec->mode + index];
-    int width = dec->planes[index].width;
-    int height = dec->planes[index].height;
-    int lumaStride = dec->planes[index].lumaStride;
-    int chromaStride = dec->planes[index].chromaStride;
+    Decoder_82CA85C8 *self = dec;
+    int index = self->planeIndex;
+    int xStep = lbl_820FDF70[1][self->mode + index];
+    int width = self->planes[index].width;
+    int height = self->planes[index].height;
+    int lumaStride = self->planes[index].lumaStride;
+    int chromaStride = self->planes[index].chromaStride;
     unsigned char *inY = srcY;
     unsigned char *inU = srcU;
     unsigned char *inV = srcV;
     unsigned char *resY = dstY;
     unsigned char *resU = dstU;
-    int yStep = lbl_820FDF70[0][dec->mode + index];
+    int yStep = lbl_820FDF70[0][self->mode + index];
     unsigned char *resV = dstV;
     int chromaWidth;
     int chromaHeight;
@@ -60,7 +61,7 @@ void fn_82CA85C8(Decoder_82CA85C8 *dec, unsigned char *srcY, unsigned char *srcU
         width = (width + 31) & ~31;
     if (yStep == 2)
         height = (height + 31) & ~31;
-    if (dec->chroma411) {
+    if (self->chroma411) {
         chromaWidth = width >> 2;
         chromaHeight = height;
     } else {
@@ -68,8 +69,8 @@ void fn_82CA85C8(Decoder_82CA85C8 *dec, unsigned char *srcY, unsigned char *srcU
         chromaHeight = height >> 1;
     }
     if (xStep == 2) {
-        dec->horizontal(srcY, srcU, srcV, dstY, dstU, dstV, width, height, chromaWidth, chromaHeight,
-                        lumaStride, chromaStride, dec->filterContext);
+        self->horizontal(srcY, srcU, srcV, dstY, dstU, dstV, width, height, chromaWidth, chromaHeight,
+                         lumaStride, chromaStride, self->filterContext);
         if (yStep == 2) {
             inY = dstY;
             inU = dstU;
@@ -81,36 +82,30 @@ void fn_82CA85C8(Decoder_82CA85C8 *dec, unsigned char *srcY, unsigned char *srcU
     }
     if (yStep == 2) {
         dec->vertical(inY, inU, inV, resY, resU, resV, width, height, chromaWidth, chromaHeight, lumaStride,
-                      chromaStride, dec->filterContext);
+                      chromaStride, self->filterContext);
     }
     row = resY;
     line = dstY;
-    for (y = 0; y < height; y += yStep) {
+    for (y = 0; y < height; y += yStep, row += yStep * lumaStride, line += dec->outLumaStride) {
         out = line;
         for (x = 0; x < width; x += xStep) {
             *out++ = row[x];
         }
-        row += yStep * lumaStride;
-        line += dec->outLumaStride;
     }
     row = resU;
     line = dstU;
-    for (y = 0; y < chromaHeight; y += yStep) {
+    for (y = 0; y < chromaHeight; y += yStep, row += yStep * chromaStride, line += self->outChromaStride) {
         out = line;
         for (x = 0; x < chromaWidth; x += xStep) {
             *out++ = row[x];
         }
-        row += yStep * chromaStride;
-        line += dec->outChromaStride;
     }
     row = resV;
     line = dstV;
-    for (y = 0; y < chromaHeight; y += yStep) {
+    for (y = 0; y < chromaHeight; y += yStep, row += yStep * chromaStride, line += self->outChromaStride) {
         out = line;
         for (x = 0; x < chromaWidth; x += xStep) {
             *out++ = row[x];
         }
-        row += yStep * chromaStride;
-        line += dec->outChromaStride;
     }
 }

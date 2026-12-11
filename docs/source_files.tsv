@@ -1007,7 +1007,7 @@ address	function	unit	original_file	evidence
 0x82E14960	fn_82E14960	Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E14960.cpp	.\ResourceDatabase\hkResourceHandle.cpp	assert
 0x82E14EB0	fn_82E14EB0	Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E14EB0.cpp	.\ResourceDatabase\hkResourceHandle.cpp	assert
 0x82E15258	fn_82E15258	Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15258.cpp	.\ResourceDatabase\hkResourceHandle.cpp	assert
-0x82E15A60	fn_82E15A60	Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15A60.c	.\ResourceDatabase\hkResourceHandle.cpp	assert
+0x82E15A60	fn_82E15A60	Havok/Common/Serialize/ResourceDatabase/hkResourceHandle/func_82E15A60.cpp	.\ResourceDatabase\hkResourceHandle.cpp	assert
 0x82E17878	fn_82E17878	Havok/Common/Serialize/Util/hkObjectInspector/func_82E17878.cpp	.\Util\hkObjectInspector.cpp	assert
 0x82E17FC8	fn_82E17FC8	Havok/Common/Serialize/Copier/hkObjectCopier/func_82E17FC8.cpp	.\Copier\hkObjectCopier.cpp	assert
 0x82E18418	fn_82E18418	Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18418.cpp	.\Copier\hkObjectCopier.cpp	assert

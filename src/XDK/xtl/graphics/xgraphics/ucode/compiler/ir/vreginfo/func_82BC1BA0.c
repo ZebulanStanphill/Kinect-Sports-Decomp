@@ -1,78 +1,82 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82B7BD28(int, int);
-extern int fn_82BAFE48(int, int);
-extern void fn_82BC0A30(int, int);
-extern void fn_82BC13C0();
-extern void fn_82BC2958(int, int, int);
-extern int fn_82BC3A28(unsigned *, unsigned *, int);
-extern int fn_82BC43D8(int, int);
-extern void fn_82BC5538(int, int);
-extern void fn_82BC5580(int, int);
-extern unsigned lbl_820E3514;
-extern int lbl_820E3600[];
+typedef struct VRegInfo VRegInfo;
 
-unsigned *fn_82BC1BA0(unsigned *param_1, int param_2, int param_3, int param_4)
+typedef struct Table {
+    char pad0[0x18];
+    void *slots[0x23]; /* 0x18 */
+    void *users;       /* 0xa4 */
+    char padA8[0x4];
+    void *registers; /* 0xac */
+} Table;
+
+typedef struct Node {
+    char pad0[0x1c];
+    void *value; /* 0x1c */
+    char pad20[0x64];
+    int opcode; /* 0x84 */
+} Node;
+
+typedef struct Compiler {
+    char pad0[0x5ac];
+    void *arena; /* 0x5ac */
+    char pad5b0[0x50];
+    void *state; /* 0x600 */
+    char pad604[0x4ac];
+    Table *table; /* 0xab0 */
+} Compiler;
+
+typedef struct SlotInfo {
+    int slot;
+    int unk04;
+} SlotInfo;
+
+struct VRegInfo {
+    const void *vt;
+};
+
+extern const char lbl_820E3514[];
+extern const SlotInfo lbl_820E3600[];
+extern void fn_82BC13C0(VRegInfo *self, int arg, int kind, Compiler *compiler);
+extern void *fn_82BAFE48(void *registers, int kind, int slot);
+extern void *fn_82B7BD28(void *arena, unsigned int size);
+extern Node *fn_82BC3A28(void *memory, VRegInfo *owner, Compiler *compiler);
+extern void fn_82BC5580(void *users, Node *node);
+extern void fn_82BC5538(void *users, Node *node);
+extern void fn_82BC2958(Node *node, int index, void *value);
+extern void fn_82BC0A30(void *value, Node *node);
+extern Node *fn_82BC43D8(int opcode, Compiler *compiler);
+
+VRegInfo *fn_82BC1BA0(VRegInfo *self, int arg, int kind, Compiler *compiler)
 {
-  int iVar1;
-  int iVar4;
-  unsigned iVar3;
-  int uVar5;
-  int uVar2;
-  unsigned *puVar7;
-  int uVar6;
+    Table *table;
+    int slot;
+    Node *node;
+    void *value;
 
-  fn_82BC13C0();
-  *param_1 = (unsigned)&lbl_820E3514;
-  iVar1 = *(int *)(param_4 + 0xab0);
-  iVar4 = (lbl_820E3600[0xa0 / 4] + 6) * 4;
-  iVar3 = *(unsigned *)(iVar4 + iVar1);
-  if (iVar3 == 0) {
-    uVar5 = fn_82BAFE48(*(int *)(iVar1 + 0xac), 0xf);
-    uVar2 = *(int *)(param_4 + 0x5ac);
-    puVar7 = (unsigned *)fn_82B7BD28(uVar2, 0x3c4);
-    *puVar7 = uVar2;
-    if (puVar7 + 1 != 0) {
-      uVar6 = fn_82BC3A28(puVar7 + 1, param_1, param_4);
+    fn_82BC13C0(self, arg, kind, compiler);
+    self->vt = lbl_820E3514;
+    table = compiler->table;
+    slot = lbl_820E3600[20].slot;
+    node = table->slots[slot];
+    if (node == 0) {
+        void *arena;
+        void **memory;
+
+        value = fn_82BAFE48(table->registers, 0xf, slot);
+        arena = compiler->arena;
+        memory = fn_82B7BD28(arena, 0x3c4);
+        *memory = arena;
+        node = memory + 1 != 0 ? fn_82BC3A28(memory + 1, self, compiler) : 0;
+        fn_82BC5580(table->users, node);
+        fn_82BC2958(node, 0, value);
+        fn_82BC0A30(value, node);
+        table->slots[slot] = node;
     } else {
-      uVar6 = 0;
+        value = node->value;
     }
-    fn_82BC5580(*(int *)(iVar1 + 0xa4), uVar6);
-    fn_82BC2958(uVar6, 0, uVar5);
-    fn_82BC0A30(uVar5, uVar6);
-    *(int *)(iVar4 + iVar1) = uVar6;
-  } else {
-    uVar5 = *(int *)(iVar3 + 0x1c);
-  }
-  uVar6 = fn_82BC43D8(0x31, param_4);
-  fn_82BC2958(uVar6, 1, uVar5);
-  fn_82BC2958(uVar6, 0, (int)param_1);
-  fn_82BC0A30((int)param_1, uVar6);
-  fn_82BC5538(*(int *)(iVar1 + 0xa4), uVar6);
-  return param_1;
+    node = fn_82BC43D8(0x31, compiler);
+    fn_82BC2958(node, 1, value);
+    fn_82BC2958(node, 0, self);
+    fn_82BC0A30(self, node);
+    fn_82BC5538(table->users, node);
+    return self;
 }

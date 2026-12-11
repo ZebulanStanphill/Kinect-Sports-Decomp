@@ -6,15 +6,22 @@ extern void fn_82865EE0(void *out, void *table, void *key, void *value);
 
 void *fn_82864ED0(void *out, void *unused, void *key, void *value)
 {
-    char k[32];
-    char v[32];
+    const char *ss = "SS";
+    const char *nonPos = "NonPos";
+    const char *reserved = "SS_IS_RESERVED";
 
-    if (fn_822BD338(key, "SS")) {
-        fn_82230110(v, "NonPos");
-        fn_82230110(k, "SS_IS_RESERVED");
-        fn_82865EE0(out, fn_82865100(), k, v);
-        fn_82230300(k, 1, 0);
-        fn_82230300(v, 1, 0);
+    struct {
+        char k[32];
+        char v[32];
+    } strings;
+
+    if (fn_822BD338(key, ss)) {
+        fn_82230110(strings.v, nonPos);
+        fn_82230110(strings.k, reserved);
+        fn_82865EE0(out, fn_82865100(), strings.k, strings.v);
+        fn_82230300(strings.k, 1, 0);
+        fn_82230300(strings.v, 1, 0);
+        return out;
     } else {
         fn_82865EE0(out, fn_82865100(), key, value);
     }
