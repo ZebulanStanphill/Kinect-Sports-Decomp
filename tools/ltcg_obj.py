@@ -718,8 +718,9 @@ def build(spec: dict) -> List[str]:
     stub_funcs = sorted(n for n, t in missing.items() if t & 0x20)
     stub_data = sorted(n for n, t in missing.items() if not t & 0x20 and n != "_fltused")
     write_stub_object(work / "ltcg_stubs.obj", stub_funcs + ["_fltused"], stub_data)
+    noescape = set(spec.get("noescape") or ())
     data_names = sorted((set(stub_data) | {n for n, typ in defined.items() if not typ & 0x20})
-                        - {"_fltused"} - {n for n in defined if n.startswith(("__C1_", "__C2_"))})
+                        - {"_fltused"} - noescape - {n for n in defined if n.startswith(("__C1_", "__C2_"))})
     alt = write_escape_unit(work / "ltcg_escape.c", data_names)
     escape = {"name": "ltcg_escape", "source": (work / "ltcg_escape.c").as_posix(),
               "cflags": ["/nologo", "/c", "/TC", "/O1"]}

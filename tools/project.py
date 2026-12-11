@@ -76,6 +76,9 @@ class Object:
             # Functions defined in the LTCG link that were COMDAT/inlined rather
             # than exported; omitted from /EXPORT so link.exe /LTCG can inline them.
             "ltcg_inline": None,
+            # Data symbols never address-taken in the program; omitted from
+            # ltcg_escape.c so link.exe /LTCG can treat them as non-escaping.
+            "ltcg_noescape": None,
             "mw_version": None,
             # {compiled symbol: original symbol}: renamed in the unit's object after
             # compiling (tools/coff_rename.py), e.g. a literal's __real@ constant to
@@ -1138,6 +1141,8 @@ def generate_build_ninja(
             }
             if obj.options.get("ltcg_inline"):
                 spec["inline"] = list(obj.options["ltcg_inline"])
+            if obj.options.get("ltcg_noescape"):
+                spec["noescape"] = list(obj.options["ltcg_noescape"])
             n.build(
                 outputs=out_path,
                 rule="ltcg",
