@@ -186116,7 +186116,10 @@
         "status": "NonMatching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "$T949": "jumptable_8204D9A0"
+        }
       },
       "auto_match/func_829929D8.c": {
         "status": "Matching",
