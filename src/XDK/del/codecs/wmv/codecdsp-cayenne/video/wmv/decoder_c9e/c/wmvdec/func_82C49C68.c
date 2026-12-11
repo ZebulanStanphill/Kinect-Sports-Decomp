@@ -58,14 +58,14 @@ void *memcpy(void *dst, const void *src, unsigned int n);
 extern int fn_82A9FA30(int dec, int a, unsigned char **ptr, int b, unsigned int *len, int *more);
 extern int fn_82C45168(Ctx_82C49C68 *ctx, unsigned char *ptr, unsigned int len);
 extern void fn_82C483D0(Ctx_82C49C68 *ctx);
-extern int fn_82C498F8(Handle_82C49C68 **h, int dec, int fourcc, float fps, float f2,
-                       int a9c, int aa0, int zero, int a4fb8, int a4fbc, int a3bc4);
+extern int fn_82C498F8(Handle_82C49C68 **h, int dec, int fourcc, float fps, float f2, int a9c, int aa0,
+                       int zero, int a4fb8, int a4fbc, int a3bc4);
 extern void fn_82C49BB0(Handle_82C49C68 *h);
 extern int fn_82C4E1D0(Sub_82C49C68 *s, unsigned char *data, unsigned int len, int more, int flag);
 extern int fn_82C563B0(int heap, unsigned char *p);
 extern unsigned char *fn_82C562F0(int heap, int size, char *tag);
 
-int fn_82C49C68(Handle_82C49C68 **param_1)
+int fn_82C49C68(Handle_82C49C68 **handle)
 {
     Ctx_82C49C68 *ctx;
     int dec;
@@ -86,13 +86,13 @@ int fn_82C49C68(Handle_82C49C68 **param_1)
 
     ptr = 0;
     more = 1;
-    if (param_1 == 0) {
+    if (handle == 0) {
         return -3;
     }
-    if ((*param_1)->magic != 0x1996011419991223ULL) {
+    if ((*handle)->magic != 0x1996011419991223ULL) {
         return -3;
     }
-    ctx = (*param_1)->ctx;
+    ctx = (*handle)->ctx;
     if (ctx->x10 != 0) {
         return -4;
     }
@@ -102,9 +102,11 @@ int fn_82C49C68(Handle_82C49C68 **param_1)
     fn_82A9FA30(dec, 0, &ptr, 4, &len, &more);
     if (more != 0) {
         do {
-            if (ctx->x3cb0 != 7) break;
+            if (ctx->x3cb0 != 7)
+                break;
             n = total + len;
-            if (n >= 0x100) break;
+            if (n >= 0x100)
+                break;
             memcpy(buf + total, ptr, len);
             total = n;
             fn_82A9FA30(ctx->xd30, 0, &ptr, 4, &len, &more);
@@ -163,45 +165,42 @@ int fn_82C49C68(Handle_82C49C68 **param_1)
     }
     ctx->x50->x18 = more;
     r = fn_82C45168(ctx, ptr, len);
-    if (r == 0) {
-        if (ctx->x3c04 == 0 && ctx->x3c48 == 0) {
-            fn_82C483D0(ctx);
-        } else {
-            s9c = ctx->x9c;
-            sa0 = ctx->xa0;
-            s58 = ctx->x58;
-            s5c = ctx->x5c;
-            s4fb8 = ctx->x4fb8;
-            s4fbc = ctx->x4fbc;
-            s3bc4 = ctx->x3bc4;
-            if (*param_1 == 0 || (c2 = (*param_1)->ctx, c2->x10 != 0) ||
-                (fps = c2->xe80) <= 0) {
-                fps = 30;
-            }
-            if (ctx->x3c48 != 0) {
-                fn_82C49BB0(*param_1);
-                *param_1 = 0;
-                r = fn_82C498F8(param_1, dec, 0x57565032, (float)fps, 0.0f,
-                                s9c, sa0, 0, s4fb8, s4fbc, s3bc4);
-            } else {
-                fn_82C49BB0(*param_1);
-                *param_1 = 0;
-                r = fn_82C498F8(param_1, dec, 0x574d5633, (float)fps, 0.0f,
-                                s9c, sa0, 0, s4fb8, s4fbc, s3bc4);
-            }
-            ctx = (*param_1)->ctx;
-            if (r == 0) {
-                ctx->x3c0c = s58;
-                ctx->x3c10 = s5c;
-                if (ctx->x3cb0 == 7) {
-                    len = len - 1;
-                    fn_82C4E1D0(ctx->x50, ptr + 1, len, more, ctx->x3cb0 == 7);
-                } else {
-                    fn_82C4E1D0(ctx->x50, ptr, len, more, ctx->x3cb0 == 7);
-                }
-                r = fn_82C45168(ctx, ptr, len);
-            }
+    if (r == 0 && (ctx->x3c04 != 0 || ctx->x3c48 != 0)) {
+        int status;
+        s9c = ctx->x9c;
+        sa0 = ctx->xa0;
+        s58 = ctx->x58;
+        s5c = ctx->x5c;
+        s4fb8 = ctx->x4fb8;
+        s4fbc = ctx->x4fbc;
+        s3bc4 = ctx->x3bc4;
+        if (*handle == 0 || (c2 = (*handle)->ctx, c2->x10 != 0) || (fps = c2->xe80) <= 0) {
+            fps = 30;
         }
+        if (ctx->x3c48 != 0) {
+            fn_82C49BB0(*handle);
+            *handle = 0;
+            status = fn_82C498F8(handle, dec, 0x57565032, (float)fps, 0.0f, s9c, sa0, 0, s4fb8, s4fbc, s3bc4);
+        } else {
+            fn_82C49BB0(*handle);
+            *handle = 0;
+            status = fn_82C498F8(handle, dec, 0x574d5633, (float)fps, 0.0f, s9c, sa0, 0, s4fb8, s4fbc, s3bc4);
+        }
+        ctx = (*handle)->ctx;
+        if (status != 0) {
+            return status;
+        }
+        ctx->x3c0c = s58;
+        ctx->x3c10 = s5c;
+        if (ctx->x3cb0 == 7) {
+            len = len - 1;
+            fn_82C4E1D0(ctx->x50, ptr + 1, len, more, ctx->x3cb0 == 7);
+        } else {
+            fn_82C4E1D0(ctx->x50, ptr, len, more, ctx->x3cb0 == 7);
+        }
+        r = fn_82C45168(ctx, ptr, len);
+    } else if (r == 0) {
+        fn_82C483D0(ctx);
     }
     return r;
 }

@@ -72676,10 +72676,31 @@
           "/O1"
         ]
       },
-      "R1SDK/red/Ghoulies/game/audio/audio_main/func_82534950.c": {
-        "status": "NonMatching",
+      "R1SDK/red/Ghoulies/game/audio/audio_main/func_82534950.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
+        ],
+        "ltcg_units": [],
+        "ltcg_noescape": [
+          "lbl_8326AF50",
+          "lbl_8327F848",
+          "lbl_8327F84C",
+          "lbl_8327F850",
+          "lbl_8327F854",
+          "lbl_8327F858",
+          "lbl_8327F85C",
+          "lbl_8327F860",
+          "lbl_8327F864",
+          "lbl_8327F868",
+          "lbl_8327F86C",
+          "lbl_8327F870",
+          "lbl_8327F874",
+          "lbl_8327F878",
+          "lbl_8327F87C",
+          "lbl_83297834",
+          "lbl_83297838",
+          "lbl_8329783C"
         ]
       },
       "R1SDK/red/Ghoulies/game/audio/audio_main/func_82534D30.c": {
@@ -72694,23 +72715,32 @@
           "/O1"
         ]
       },
-      "R1SDK/red/Ghoulies/game/audio/audio_main/func_825354B8.c": {
-        "status": "NonMatching",
+      "R1SDK/red/Ghoulies/game/audio/audio_main/func_825354B8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true,
+        "pool_aliases": {
+          "__real@00000000": "ltcg_pool_0_0f"
+        },
+        "vc_include": true
       },
-      "R1SDK/red/Ghoulies/game/audio/audio_main/func_82535780.c": {
-        "status": "NonMatching",
+      "R1SDK/red/Ghoulies/game/audio/audio_main/func_82535780.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "vc_include": true
       },
-      "R1SDK/red/Ghoulies/game/audio/audio_main/func_825359D8.c": {
-        "status": "NonMatching",
+      "R1SDK/red/Ghoulies/game/audio/audio_main/func_825359D8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/QVMXReserve"
+        ],
+        "vc_include": true
       },
       "auto_match/func_82535DB8.c": {
         "status": "Matching",
@@ -147235,10 +147265,18 @@
         ]
       },
       "auto_match/func_82815400.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "ltcg_units": [
+          "auto_match/func_82815360.c",
+          "auto_match/func_828142D8.c"
+        ],
+        "pool_aliases": {
+          "$SG-7": "??_C@_09BIMDJAKL@?4instance?$AA@"
+        }
       },
       "auto_match/func_82815578.c": {
         "status": "Matching",
@@ -147259,10 +147297,16 @@
         ]
       },
       "auto_match/func_82815798.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true,
+        "pool_aliases": {
+          "$SG-7": "??_C@_07PNMCOCIP@?4symbol?$AA@"
+        }
       },
       "auto_match/func_82815960.c": {
         "status": "Matching",
@@ -148350,10 +148394,16 @@
         ]
       },
       "auto_match/func_8281A5C8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true,
+        "pool_aliases": {
+          "$SG-59": "??_C@_01EEMJAFIK@?6?$AA@"
+        }
       },
       "auto_match/func_8281AA88.c": {
         "status": "Matching",
@@ -151868,10 +151918,17 @@
         ]
       },
       "auto_match/func_8282D970.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/Oi",
+          "/GF-"
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true,
+        "pool_aliases": {
+          "$SG-7": "??_C@_0O@HFIPEHLM@08?411?407?40040?$AA@"
+        }
       },
       "auto_match/func_8282DA48.c": {
         "status": "NonMatching",
@@ -158980,10 +159037,16 @@
         ]
       },
       "auto_match/func_82866B38.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true,
+        "pool_aliases": {
+          "$SG-16": "??_C@_0CK@DJAINCAD@RegisterPlugin?$CI?5AKEFFECTID_MCDSP@"
+        }
       },
       "auto_match/func_82866FD0.c": {
         "status": "Matching",
@@ -166724,10 +166787,14 @@
         }
       },
       "R1SDK/NetworkLibrary/NetworkLibrary/NetObj/func_828939C0.cpp": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "??0Link_828939C0@@QAA@PAX0ABULinkTarget_828939C0@@@Z": "fn_828CB3C8"
+        }
       },
       "auto_match/func_82893C48.c": {
         "status": "Matching",
@@ -178551,11 +178618,13 @@
           "/O2"
         ]
       },
-      "R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBB90.c": {
-        "status": "NonMatching",
+      "R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBB90.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
-        ]
+          "/O2",
+          "/d2inlS1000"
+        ],
+        "vc_include": true
       },
       "R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBF50.cpp": {
         "status": "Matching",
@@ -215956,7 +216025,7 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/cfg/func_82BA0968.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -217240,7 +217309,7 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/opt/sched/func_82BB8578.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -229667,7 +229736,7 @@
         "vc_include": true
       },
       "XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C496B0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -229691,7 +229760,7 @@
         ]
       },
       "XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49C68.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -241931,10 +242000,11 @@
           "/QVMXReserve"
         ]
       },
-      "Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D13C08.c": {
-        "status": "NonMatching",
+      "Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D13C08.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
+          "/O2",
+          "/QVMXReserve"
         ]
       },
       "Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D13EA0.c": {
@@ -241956,11 +242026,14 @@
         ]
       },
       "Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D14080.cpp": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/QVMXReserve"
-        ]
+        ],
+        "pool_aliases": {
+          "__vmx@0000000000000000000000007f7fffee": "lbl_82134680"
+        }
       },
       "Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D14228.c": {
         "status": "NonMatching",

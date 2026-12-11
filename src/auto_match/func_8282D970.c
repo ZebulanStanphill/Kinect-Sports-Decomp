@@ -1,41 +1,56 @@
-#define true 1
-extern int fn_828223C8();
-extern int fn_82F672D8();
+typedef struct Section_8282D970 {
+    char pad0[0x8];
+    const char *name; /* 0x8 */
+} Section_8282D970;
 
+typedef struct SectionDb_8282D970 {
+    char signature[4];           /* 0x0 */
+    char version[0x28];          /* 0x4 */
+    int symbolCount;             /* 0x2c */
+    int pad30;                   /* 0x30 */
+    int relocationCount;         /* 0x34 */
+    int pad38;                   /* 0x38 */
+    int symbolSize;              /* 0x3c */
+    int pad40;                   /* 0x40 */
+    int relocationSize;          /* 0x44 */
+    char pad48[0x8];             /* 0x48 */
+    unsigned char bigEndian;     /* 0x50 */
+    unsigned char pad51;         /* 0x51 */
+    unsigned char platform;      /* 0x52 */
+    unsigned char pad53;         /* 0x53 */
+    unsigned int nameSize;       /* 0x54 */
+    char pad58[0x2f4 - 0x58];    /* 0x58 */
+    Section_8282D970 sections;   /* 0x2f4 */
+    char pad300[0x3dc - 0x300];  /* 0x300 */
+    unsigned int targetPlatform; /* 0x3dc */
+    char pad3E0[0xd];            /* 0x3e0 */
+    unsigned char swapBytes;     /* 0x3ed */
+} SectionDb_8282D970;
 
-void fn_8282D970(int param_1)
+extern char *strncpy(char *destination, const char *source, unsigned int count);
+extern unsigned int strlen(const char *string);
+extern void fn_828223C8(Section_8282D970 *it, Section_8282D970 **next);
 
+void fn_8282D970(SectionDb_8282D970 *self)
 {
-  char cVar1;
-  int iVar2;
-  char *pcVar3;
-  int aiStack_20 [2];
-  
-  fn_82F672D8(param_1,0xffffffff8201ed64,4);
-  fn_82F672D8(param_1 + 4,0xffffffff8201ed6c,0x10);
-  pcVar3 = (char *)0x0;
-  *(unsigned int *)(param_1 + 0x2c) = 0;
-  *(unsigned int *)(param_1 + 0x3c) = 0;
-  *(unsigned int *)(param_1 + 0x34) = 0;
-  *(unsigned int *)(param_1 + 0x44) = 0;
-  *(unsigned char *)(param_1 + 0x50) = 0;
-  *(char *)(param_1 + 0x52) = (char)*(unsigned int *)(param_1 + 0x3dc);
-  if (*(char *)(param_1 + 0x3ed) != '\0') {
-    *(unsigned char *)(param_1 + 0x50) = 1;
-  }
-  iVar2 = param_1 + 0x2f4;
-  while( true ) {
-    *(char **)(param_1 + 0x54) = pcVar3;
-    fn_828223C8(iVar2,aiStack_20);
-    if (aiStack_20[0] == 0) break;
-    pcVar3 = *(char **)(aiStack_20[0] + 8);
-    do {
-      cVar1 = *pcVar3;
-      pcVar3 = pcVar3 + 1;
-    } while (cVar1 != '\0');
-    pcVar3 = pcVar3 + (*(int *)(param_1 + 0x54) - (int)*(char **)(aiStack_20[0] + 8));
-    iVar2 = aiStack_20[0];
-  }
-  return;
-}
+    Section_8282D970 *it;
+    Section_8282D970 *next;
 
+    strncpy(self->signature, "CAFF", 4);
+    strncpy(self->version, "08.11.07.0040", 0x10);
+    self->symbolCount = 0;
+    self->symbolSize = 0;
+    self->relocationCount = 0;
+    self->relocationSize = 0;
+    self->bigEndian = 0;
+    self->platform = (unsigned char)self->targetPlatform;
+    if (self->swapBytes)
+        self->bigEndian = 1;
+    self->nameSize = 0;
+    for (it = &self->sections;; it = next) {
+        fn_828223C8(it, &next);
+        if (next == 0)
+            break;
+        self->nameSize += strlen(next->name) + 1;
+    }
+}

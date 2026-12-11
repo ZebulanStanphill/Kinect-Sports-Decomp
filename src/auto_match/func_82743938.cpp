@@ -36,7 +36,7 @@ struct Call_82743938 {
     int argCount;
 };
 
-extern "C" void fn_826BC950(void);
+extern "C" double fn_826BC950(void);
 extern "C" void fn_82681898(Value_82743938 *, double);
 extern "C" Value_82743938 *fn_826957D0(Call_82743938 *, int);
 extern "C" Entry_82743938 *fn_82696958(Value_82743938 *, int);
@@ -53,8 +53,7 @@ static __forceinline double ToNumber_82743938(const Value_82743938 &value, int e
 
 extern "C" void fn_82743938(Call_82743938 *call)
 {
-    fn_826BC950();
-    ((void (*)(Value_82743938 *))fn_82681898)(call->result);
+    fn_82681898(call->result, fn_826BC950());
     if (call->argCount > 1) {
         int env;
         Entry_82743938 *p, *q;

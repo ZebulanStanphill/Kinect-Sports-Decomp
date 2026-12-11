@@ -1,136 +1,82 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Request_82815798 Request_82815798;
+typedef struct Instance_82815798 Instance_82815798;
 
-extern void fn_8265C9E0();
-extern void fn_82814B70();
-extern void fn_82814BF0();
-extern void fn_82814C50();
-extern unsigned int fn_82815268();
-extern int fn_82815630();
-extern void fn_82817160();
-extern int fn_8281FDF0();
-extern void fn_828201D0();
-extern int fn_82820880();
-extern int fn_82821728();
-extern void fn_82822210();
-extern unsigned int lbl_8320A5D4[];
-extern unsigned int lbl_8320A5D8[];
+typedef void (*Completion_82815798)(Request_82815798 *request, void *context, int status);
 
-void fn_82815798(unsigned int r3, unsigned int r4, unsigned int r5)
+struct Request_82815798 {
+    char pad0[0xc];
+    int status;                     /* 0xc */
+    unsigned int flags;             /* 0x10 */
+    Completion_82815798 completion; /* 0x14 */
+    void *context;                  /* 0x18 */
+    char pad1C[0x4];
+    void *pending; /* 0x20 */
+    char pad24[0x44];
+    int references; /* 0x68 */
+    char pad6C[0x14];
+    Instance_82815798 *instance; /* 0x80 */
+};
+
+typedef struct Device_82815798 {
+    char pad0[0x10];
+    void (*release)(void *context); /* 0x10 */
+    int active;                     /* 0x14 */
+} Device_82815798;
+
+extern int (*lbl_8320A5D4)(void *context);
+extern int lbl_8320A5D8;
+
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_82814B70(Request_82815798 *request);
+extern void fn_82814BF0(Request_82815798 *request);
+extern void fn_82814C50(Request_82815798 *request);
+extern int fn_82815268(Device_82815798 *device, Request_82815798 *request, Completion_82815798 completion);
+extern Instance_82815798 *fn_82815630(void *memory, Request_82815798 *request);
+extern void fn_82817160(Request_82815798 *request);
+extern unsigned char fn_8281FDF0(Request_82815798 *request, const char *name);
+extern void fn_828201D0(Request_82815798 *request);
+extern void fn_82820880(Request_82815798 *request);
+extern void fn_82821728(Request_82815798 *request, unsigned char a, unsigned char b);
+extern void fn_82822210(Request_82815798 *request);
+
+int fn_82815798(Device_82815798 *device, Request_82815798 *request, int failed)
 {
-    unsigned int r10, r11, r29, r30, r31;
-    unsigned int ctr;
+    void *memory;
 
-    r29 = r3;
-    r31 = r4;
-    if (((r5) == (0))) goto L_828157C0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (12))));
-    r11 = r11 | 0x200u;
-    *(unsigned int *)(((char *)(r4) + (12))) = (unsigned int)(r11);
-L_828157C0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (104))));
-    r11 = r11 + (-1);
-    *(unsigned int *)(((char *)(r31) + (104))) = (unsigned int)(r11);
-    if (((r11) != (0))) goto L_82815954;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    if (((r11) == (0))) goto L_828157F0;
-L_828157DC:
-    r4 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r3 = r29;
-    r3 = (unsigned int)fn_82815268(r3, r4, r5);
-    goto L_82815958;
-L_828157F0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    r11 = r11 | 0x400u;
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r11);
-    if (((r10) == (0))) goto L_82815810;
-    r3 = r31;
-    r3 = (unsigned int)fn_82820880(r3);
-L_82815810:
-    r3 = r31;
-    fn_82814B70(r3);
-    r5 = 1;
-    r4 = 1;
-    r3 = r31;
-    r3 = (unsigned int)fn_82821728(r3, r4, r5);
-    r3 = r31;
-    fn_82814C50(r3);
-    r3 = r31;
-    fn_82822210(r3);
-    r3 = r31;
-    r4 = r30 + (-12);
-    r3 = (unsigned int)fn_8281FDF0(r3, r4);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_8281585C;
-    r3 = r31;
-    fn_82814BF0(r3);
-L_8281585C:
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_8281FDF0(r3, r4);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_82815894;
-    r3 = 48;
-    fn_8265C9E0(r3);
-    if (((r3) == (0))) goto L_8281588C;
-    r4 = r31;
-    r3 = (unsigned int)fn_82815630(r3, r4, r5);
-    goto L_82815890;
-L_8281588C:
-    r3 = 0;
-L_82815890:
-    *(unsigned int *)(((char *)(r31) + (128))) = (unsigned int)(r3);
-L_82815894:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = ((r11) & 0x00000002u);
-    if (((r11) == (0))) goto L_828158C8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
-    if (((r11) == (0))) goto L_828158B8;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_828158B8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
-    r11 = r11 + (-1);
-    *(unsigned int *)(((char *)(r29) + (20))) = (unsigned int)(r11);
-    goto L_8281590C;
-L_828158C8:
-    r11 = (unsigned int)&lbl_8320A5D4;
-    r10 = (unsigned int)(*(const unsigned int *)((&lbl_8320A5D4)));
-    if (((r10) == (0))) goto L_828158FC;
-    r11 = (r10 & 0xFFFFFFFFu);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) == (0))) goto L_828158FC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = r11 | 0x400u;
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-L_828158FC:
-    r10 = (unsigned int)&lbl_8320A5D8;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_8320A5D8)));
-    r11 = r11 + (-1);
-    *(unsigned int *)((&lbl_8320A5D8)) = (unsigned int)(r11);
-L_8281590C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    if (((r11) != (0))) goto L_828157DC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r3 = r31;
-    r11 = r11 | 0x801u;
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r11);
-    fn_82817160(r3);
-    r3 = r31;
-    fn_828201D0(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    if (((r11) == (0))) goto L_82815954;
-    r3 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_82815954:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-L_82815958:
-    return;
+    if (failed != 0)
+        request->status |= 0x200;
+    if (--request->references == 0) {
+        if (request->status != 0)
+            return fn_82815268(device, request, request->completion);
+        request->flags |= 0x400;
+        if (request->pending != 0)
+            fn_82820880(request);
+        fn_82814B70(request);
+        fn_82821728(request, 1, 1);
+        fn_82814C50(request);
+        fn_82822210(request);
+        if (!fn_8281FDF0(request, ".instance"))
+            fn_82814BF0(request);
+        if (fn_8281FDF0(request, ".symbol")) {
+            memory = fn_8265C9E0(0x30);
+            request->instance = memory != 0 ? fn_82815630(memory, request) : 0;
+        }
+        if (request->flags & 2) {
+            if (device->release != 0)
+                device->release(request->context);
+            device->active--;
+        } else {
+            if (lbl_8320A5D4 != 0 && lbl_8320A5D4(request->context) != 0)
+                request->status |= 0x400;
+            lbl_8320A5D8--;
+        }
+        if (request->status != 0)
+            return fn_82815268(device, request, request->completion);
+        request->flags |= 0x801;
+        fn_82817160(request);
+        fn_828201D0(request);
+        if (request->completion != 0)
+            request->completion(request, request->context, request->status);
+    }
+    return request->status;
 }

@@ -41229,7 +41229,7 @@ auto_match/func_82534900.c:
 	.pdata      start:0x821EEA68 end:0x821EEA70
 	.text       start:0x82534900 end:0x8253494C
 
-R1SDK/red/Ghoulies/game/audio/audio_main/func_82534950.c:
+R1SDK/red/Ghoulies/game/audio/audio_main/func_82534950.cpp:
 	.pdata      start:0x821EEA70 end:0x821EEA78
 	.text       start:0x82534950 end:0x82534D2C
 
@@ -41241,15 +41241,15 @@ R1SDK/red/Ghoulies/game/audio/audio_main/func_82535298.cpp:
 	.pdata      start:0x821EEA80 end:0x821EEA88
 	.text       start:0x82535298 end:0x825354B8
 
-R1SDK/red/Ghoulies/game/audio/audio_main/func_825354B8.c:
+R1SDK/red/Ghoulies/game/audio/audio_main/func_825354B8.cpp:
 	.pdata      start:0x821EEA88 end:0x821EEA90
 	.text       start:0x825354B8 end:0x82535780
 
-R1SDK/red/Ghoulies/game/audio/audio_main/func_82535780.c:
+R1SDK/red/Ghoulies/game/audio/audio_main/func_82535780.cpp:
 	.pdata      start:0x821EEA90 end:0x821EEA98
 	.text       start:0x82535780 end:0x825359D4
 
-R1SDK/red/Ghoulies/game/audio/audio_main/func_825359D8.c:
+R1SDK/red/Ghoulies/game/audio/audio_main/func_825359D8.cpp:
 	.pdata      start:0x821EEA98 end:0x821EEAA0
 	.text       start:0x825359D8 end:0x82535DB4
 
@@ -102232,7 +102232,7 @@ auto_match/func_828EBA58.c:
 	.pdata      start:0x82206D80 end:0x82206D88
 	.text       start:0x828EBA58 end:0x828EBB90
 
-R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBB90.c:
+R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBB90.cpp:
 	.pdata      start:0x82206D88 end:0x82206D90
 	.text       start:0x828EBB90 end:0x828EBF4C
 
@@ -140342,7 +140342,7 @@ Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D13880
 	.pdata      start:0x82216A50 end:0x82216A58
 	.text       start:0x82D13880 end:0x82D13C04
 
-Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D13C08.c:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D13C08.cpp:
 	.pdata      start:0x82216A58 end:0x82216A60
 	.text       start:0x82D13C08 end:0x82D13E9C
 
