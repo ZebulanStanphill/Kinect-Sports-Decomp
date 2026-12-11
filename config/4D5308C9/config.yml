@@ -448,6 +448,78 @@ block_relocations:
 - source: 0x8317D144
 - source: 0x8317D148
 
+# The lookup table at 0x820097CF has a packed byte sequence across this word.
+- source: 0x82009BD4
+
+# Both copies of these packed records have a 0x83 tag followed by a 24-bit
+# value (0, 500, 1500, 2500, 3000, 4500 or 5000).
+- source: 0x8208A7A8
+- source: 0x8208A7C4
+- source: 0x8208A7E0
+- source: 0x8208A7FC
+- source: 0x8208A818
+- source: 0x8208AF00
+- source: 0x8208B098
+- source: 0x8208B0FC
+- source: 0x8208B118
+- source: 0x8208B3C8
+- source: 0x8208B42C
+- source: 0x8208B460
+- source: 0x8208B47C
+- source: 0x8208B498
+- source: 0x8208B6C8
+- source: 0x8208B828
+- source: 0x8208B88C
+- source: 0x8208BB50
+- source: 0x8208BBB4
+- source: 0x8208BE78
+- source: 0x8208BEDC
+- source: 0x8208C880
+- source: 0x8208C934
+- source: 0x8208C998
+- source: 0x8208C9FC
+- source: 0x8208CA60
+- source: 0x8208CB2C
+- source: 0x8208CBF4
+- source: 0x8208CED4
+- source: 0x8208D330
+- source: 0x8214FEF8
+- source: 0x8214FF14
+- source: 0x8214FF30
+- source: 0x8214FF4C
+- source: 0x8214FF68
+- source: 0x82150650
+- source: 0x821507E8
+- source: 0x8215084C
+- source: 0x82150868
+- source: 0x82150B18
+- source: 0x82150B7C
+- source: 0x82150BB0
+- source: 0x82150BCC
+- source: 0x82150BE8
+- source: 0x82150E18
+- source: 0x82150F78
+- source: 0x82150FDC
+- source: 0x821512A0
+- source: 0x82151304
+- source: 0x821515C8
+- source: 0x8215162C
+- source: 0x82151FD0
+- source: 0x82152084
+- source: 0x821520E8
+- source: 0x8215214C
+- source: 0x821521B0
+- source: 0x8215227C
+- source: 0x82152344
+- source: 0x82152624
+- source: 0x82152A80
+
+# Packed color, code pair and shader semantic descriptor fields.
+- source: 0x8218EC7C
+- source: 0x83160E98
+- source: 0x8316E1F4
+- source: 0x8316E2F4
+
 # A function address whose high half the code spills to the stack before the
 # low half is added, so the splitter does not pair the lis with the subi.
 add_relocations:
