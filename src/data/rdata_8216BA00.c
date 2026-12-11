@@ -129,3 +129,6 @@ const unsigned int sym_8216BBC0[9] = {
     (unsigned int)ext_8216BBE8, 0x00000000u,
     0x00000001u,
 };
+
+/* Alignment word between the function descriptor and its state map. */
+const unsigned int lbl_8216BBE4 = 0;

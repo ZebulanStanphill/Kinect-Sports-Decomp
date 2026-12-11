@@ -33,3 +33,6 @@ const unsigned int sym_8201CD08[9] = {
     (unsigned int)ext_8201CD30, 0x00000000u,
     0x00000001u,
 };
+
+/* Alignment word between the function descriptor and its state map. */
+const unsigned int lbl_8201CD2C = 0;
