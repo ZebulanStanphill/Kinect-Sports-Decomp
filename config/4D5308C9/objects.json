@@ -15462,7 +15462,10 @@
         "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "$T420": "jumptable_82194E38"
+        }
       },
       "auto_match/func_82292D50.c": {
         "status": "Matching",
@@ -37853,7 +37856,10 @@
         "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "$T519": "jumptable_82194D80"
+        }
       },
       "auto_match/func_8239C3B8.c": {
         "status": "Matching",
@@ -57103,7 +57109,10 @@
         "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "$T601": "jumptable_82194B10"
+        }
       },
       "auto_match/func_82485840.c": {
         "status": "Matching",
@@ -134450,7 +134459,10 @@
         "extra_cflags": [
           "/O1",
           "/Gy-"
-        ]
+        ],
+        "pool_aliases": {
+          "$T2064": "jumptable_820187C8"
+        }
       },
       "auto_match/func_827D3A70.c": {
         "status": "Matching",
@@ -187343,7 +187355,10 @@
         "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "$T3046": "jumptable_82054B08"
+        }
       },
       "D3DX/libpng-1.0.5/pngrutil.c": {
         "status": "Matching",
@@ -187458,7 +187473,10 @@
         "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "$T3279": "jumptable_82055C38"
+        }
       },
       "auto_match/func_829C2C00.c": {
         "status": "Matching",
@@ -187503,7 +187521,10 @@
         "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "$T3234": "jumptable_82055C50"
+        }
       },
       "auto_match/func_829C4980.c": {
         "status": "Matching",
@@ -211167,7 +211188,10 @@
         "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "$T455": "jumptable_820D85C8"
+        }
       },
       "auto_match/func_82B462A8.c": {
         "status": "NonMatching",
@@ -360792,6 +360816,12 @@
           "sym_82017F08": "__real@40273d75",
           "sym_82017F0C": "__real@3f8a8bd4"
         }
+      },
+      "data/rdata_82018802.c": {
+        "status": "Matching",
+        "extra_cflags": [
+          "/O1"
+        ]
       },
       "data/rdata_82018804.c": {
         "status": "Matching",

@@ -77555,7 +77555,7 @@ auto_match/func_827D1970.c:
 	.text       start:0x827D1970 end:0x827D1B44
 
 zlib-1.2.3/inflate.c:
-	.rdata      start:0x82017F20 end:0x82018804
+	.rdata      start:0x82017F20 end:0x82018802
 	.pdata      start:0x821FE1B8 end:0x821FE1F8
 	.text       start:0x827D1B48 end:0x827D3A6C
 
@@ -208002,6 +208002,9 @@ data/rdata_82017AE8.c:
 
 data/rdata_82017D28.c:
 	.rdata      start:0x82017D28 end:0x82017F20
+
+data/rdata_82018802.c:
+	.rdata      start:0x82018802 end:0x82018804
 
 data/rdata_82018804.c:
 	.rdata      start:0x82018804 end:0x82018A6C

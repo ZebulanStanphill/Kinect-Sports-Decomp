@@ -3027,6 +3027,7 @@ lbl_82017F18 = .rdata:0x82017F18; // type:object size:0x8 align:4 data:float
 ?distfix@?1??fixedtables@@9@9 = .rdata:0x82018720; // type:object size:0x80 data:byte
 ?order@?1??inflate@@9@9 = .rdata:0x820187A0; // type:object size:0x26 data:2byte
 jumptable_820187C8 = .rdata:0x820187C8; // type:object size:0x3A scope:local
+lbl_82018802 = .rdata:0x82018802; // type:object size:0x2
 ??_C@_0BH@LIBMMIGA@incorrect?5header?5check?$AA@ = .rdata:0x82018804; // type:object size:0x17 data:string
 ??_C@_0CE@GMIGFPBB@too?5many?5length?5or?5distance?5symb@ = .rdata:0x8201881C; // type:object size:0x24 data:string
 ??_C@_0BL@IHKGDAEE@unknown?5compression?5method?$AA@ = .rdata:0x82018840; // type:object size:0x1B data:string
