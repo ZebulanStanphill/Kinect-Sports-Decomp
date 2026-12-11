@@ -1,3 +1,4 @@
+extern char ext_821D48EC[];
 extern void ext_82D2E6F0(void);
 extern void fn_82CE3DC0(void);
 extern void fn_82CE3DC8(void);
@@ -21,7 +22,12 @@ __declspec(align(2)) const char sym_82134AB0[22] = "Clip edge with vertex";
 
 __declspec(align(4)) const char sym_82134AC8[21] = "Clip edge with edge ";
 
-__declspec(align(4)) const char sym_82134AE0[20] = "Butterflies found: ";
+__declspec(align(4)) const struct {
+    char text[20];
+    const void *locator;
+} sym_82134AE0 = {
+    "Butterflies found: ", ext_821D48EC,
+};
 
 __declspec(align(8)) const void *const sym_82134AF8[3] = {
     (const void *)ext_82D2E6F0, (const void *)fn_82CE3DC0,

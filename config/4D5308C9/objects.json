@@ -357975,7 +357975,8 @@
           "ext_8267A2B0": "?vf04@ScaleformAllocator@@UAAPAXII@Z",
           "ext_8267A2C0": "?vf08@ScaleformAllocator@@UAA_NPAXII@Z",
           "ext_821D0598": "??_R4ScaleformdbFile@@6B@",
-          "ext_821D05F8": "??_R4GTexture@@6B@"
+          "ext_821D05F8": "??_R4GTexture@@6B@",
+          "ext_821D060C": "??_R4GTextureImplNode@@6B@"
         }
       },
       "data/rdata_82005558.c": {
@@ -363221,7 +363222,9 @@
           "ext_8286BD40": "?vf10@WwiseEventContext_c@Soundscape@R1@@UAAHII@Z",
           "ext_8286BD68": "?vf14@WwiseEventContext_c@Soundscape@R1@@UAAHIII@Z",
           "ext_8286BD90": "?vf18@WwiseEventContext_c@Soundscape@R1@@UAAHII@Z",
-          "ext_8286BDB8": "?vf1C@WwiseEventContext_c@Soundscape@R1@@UAAHI@Z"
+          "ext_8286BDB8": "?vf1C@WwiseEventContext_c@Soundscape@R1@@UAAHI@Z",
+          "ext_821D2030": "??_R4WwiseEventContext_c@Soundscape@R1@@6B@",
+          "ext_821D2078": "??_R4ListenerBiasContext_c@Soundscape@R1@@6B@"
         }
       },
       "data/rdata_8202151C.c": {
@@ -363637,7 +363640,8 @@
         ],
         "pool_aliases": {
           "sym_820223E4": "??_C@_02PPNCLIJD@SS?$AA@",
-          "sym_820223EC": "??_7WwiseEmitterFireAndForgetFactory_c@Soundscape@R1@@6B@"
+          "sym_820223EC": "??_7WwiseEmitterFireAndForgetFactory_c@Soundscape@R1@@6B@",
+          "ext_821D29F4": "??_R4WwiseEmitterFireAndForgetFactory_c@Soundscape@R1@@6B@"
         }
       },
       "data/rdata_82022420.c": {
@@ -371152,7 +371156,9 @@
           "ext_820D2AC0": "??_C@_04MEMAJGDJ@name?$AA@",
           "ext_820066C0": "??_C@_09IFONHNKG@transform?$AA@",
           "ext_821D3370": "??_R4hkLocalFrameGroup@@6B@",
-          "ext_821D33C0": "??_R4hkSimpleLocalFrame@@6B@"
+          "ext_821D33C0": "??_R4hkSimpleLocalFrame@@6B@",
+          "ext_821D3244": "??_R4hkReferencedObject@@6B@",
+          "ext_821D3290": "??_R4hkReferencedObjectLock@@6B@"
         }
       },
       "data/rdata_8212FD74.c": {
@@ -371851,7 +371857,8 @@
           "ext_82CE8088": "?openWriter@hkNativeFileSystem@@UAAPAVhkStreamWriter@@PBD@Z",
           "ext_82CE7DE8": "?listDirectory@hkNativeFileSystem@@UAA?AW4hkResult@@PBDAAUDirectoryListing@hkFileSystem@@@Z",
           "ext_821D37FC": "??_R4hkDummySingleton@@6B@",
-          "ext_821D38DC": "??_R4hkMemoryStreamReader@@6B@"
+          "ext_821D38DC": "??_R4hkMemoryStreamReader@@6B@",
+          "ext_821D36C8": "??_R4hkFreeListMemorySystem@@6B@"
         }
       },
       "data/rdata_82132C9C.c": {
@@ -372125,7 +372132,8 @@
           "ext_821D3E6C": "??_R4WriterAdapter@hkSocket@@6B@",
           "ext_82CFB900": "?isOk@WriterAdapter@hkSocket@@UBA?AVhkBool@@XZ",
           "ext_82CFB890": "?write@WriterAdapter@hkSocket@@UAAHPBXH@Z",
-          "ext_82CFBA20": "??_GhkSocket@@UAAPAXI@Z"
+          "ext_82CFBA20": "??_GhkSocket@@UAAPAXI@Z",
+          "ext_821D3EC0": "??_R4hkSocket@@6B@"
         }
       },
       "data/rdata_82133C78.c": {
@@ -372206,7 +372214,9 @@
           "ext_821D4058": "??_R4hkStackTracer@@6B@",
           "ext_821D40FC": "??_R4hkFreeListAllocatorServer@@6B@",
           "ext_82D02838": "??_GhkFreeListAllocatorServer@@UAAPAXI@Z",
-          "ext_821D4144": "??_R4hkLargeBlockAllocator@@6B@"
+          "ext_821D4144": "??_R4hkLargeBlockAllocator@@6B@",
+          "ext_821D3F60": "??_R4hkCrc32StreamWriter@@6B@",
+          "ext_821D3FB4": "??_R4hkMemoryTrackStreamReader@@6B@"
         }
       },
       "data/rdata_82133F98.c": {
@@ -372246,7 +372256,8 @@
           "ext_82D05F78": "?pollForNewClient@hkBsdSocket@@UAAPAVhkSocket@@XZ",
           "ext_820D2AC0": "??_C@_04MEMAJGDJ@name?$AA@",
           "ext_821D4220": "??_R4hkMemoryMeshShape@@6B@",
-          "ext_82D07020": "??_GhkMemoryMeshShape@@UAAPAXI@Z"
+          "ext_82D07020": "??_GhkMemoryMeshShape@@UAAPAXI@Z",
+          "ext_821D4190": "??_R4hkBsdSocket@@6B@"
         }
       },
       "data/rdata_821341CC.c": {
@@ -372383,7 +372394,8 @@
           "ext_821D4768": "??_R4NearestFeaturePolicy@hkgpMesh@@6B@",
           "ext_82D2B180": "??_GNearestFeaturePolicy@hkgpMesh@@UAAPAXI@Z",
           "ext_821D47B8": "??_R4PrismPolicy@hkgpMesh@@6B@",
-          "ext_821D4804": "??_R4?$PrismShape@$00@hkgpMesh@@6B@"
+          "ext_821D4804": "??_R4?$PrismShape@$00@hkgpMesh@@6B@",
+          "ext_821D42C4": "??_R4hkgpConvexHull@@6B@"
         }
       },
       "data/rdata_8213491C.c": {
@@ -372424,7 +372436,8 @@
           "ext_82D2E610": "??_GExtrudeShape@hkgpMesh@@UAAPAXI@Z",
           "ext_82D2A660": "?getMaxIndex@IConvexShape@IConvexOverlap@hkgpMesh@@UBAHXZ",
           "ext_82D2CF10": "?getSupportingVertex@ExtrudeShape@hkgpMesh@@UBAXABVhkVector4@@AAV3@@Z",
-          "ext_82D2CF18": "?getBoundingBox@ExtrudeShape@hkgpMesh@@UBA?AVhkAabb@@XZ"
+          "ext_82D2CF18": "?getBoundingBox@ExtrudeShape@hkgpMesh@@UBA?AVhkAabb@@XZ",
+          "ext_821D48A0": "??_R4ExtrudeShape@hkgpMesh@@6B@"
         }
       },
       "data/rdata_82134A28.c": {
@@ -372442,7 +372455,8 @@
           "sym_82134AF8": "??_7?$hkgpAbstractMesh@UEdge@?$hkgpTriangulatorType@UVertexBase@hkgpTriangulatorBase@@UTriangleBase@2@U?$DefaultEdgeData@UhkContainerHeapAllocator@@@2@UhkContainerHeapAllocator@@$0?0@@UVertex@2@UTriangle@2@UhkContainerHeapAllocator@@@@6B@",
           "sym_82134B04": "??_C@_0BD@DKEOPBAH@?5invalid?5triangles?$AA@",
           "sym_82134B18": "??_C@_09MLMMAOKG@Removing?5?$AA@",
-          "ext_82D2E6F0": "??_G?$hkgpAbstractMesh@UEdge@?$hkgpTriangulatorType@UVertexBase@hkgpTriangulatorBase@@UTriangleBase@2@U?$DefaultEdgeData@UhkContainerHeapAllocator@@@2@UhkContainerHeapAllocator@@$0?0@@UVertex@2@UTriangle@2@UhkContainerHeapAllocator@@@@UAAPAXI@Z"
+          "ext_82D2E6F0": "??_G?$hkgpAbstractMesh@UEdge@?$hkgpTriangulatorType@UVertexBase@hkgpTriangulatorBase@@UTriangleBase@2@U?$DefaultEdgeData@UhkContainerHeapAllocator@@@2@UhkContainerHeapAllocator@@$0?0@@UVertex@2@UTriangle@2@UhkContainerHeapAllocator@@@@UAAPAXI@Z",
+          "ext_821D48EC": "??_R4?$hkgpAbstractMesh@UEdge@?$hkgpTriangulatorType@UVertexBase@hkgpTriangulatorBase@@UTriangleBase@2@U?$DefaultEdgeData@UhkContainerHeapAllocator@@@2@UhkContainerHeapAllocator@@$0?0@@UVertex@2@UTriangle@2@UhkContainerHeapAllocator@@@@6B@"
         }
       },
       "data/rdata_82134B30.c": {
@@ -372570,7 +372584,8 @@
           "ext_821D5044": "COL_for_hkpCollisionFilterList@@_821D5044",
           "ext_821D5030": "COL_for_hkpCollisionFilterList@@_821D5030",
           "ext_821D501C": "COL_for_hkpCollisionFilterList@@_821D501C",
-          "ext_82D394B8": "??_GhkpCollisionFilterList@@UAAPAXI@Z"
+          "ext_82D394B8": "??_GhkpCollisionFilterList@@UAAPAXI@Z",
+          "ext_821D4FB8": "COL_for_hkpCollisionFilterList@@_821D4FB8"
         }
       },
       "data/rdata_82134FB8.c": {
@@ -372690,7 +372705,12 @@
           "ext_82D39DE8": "??_GhkpConvexTransformShapeBase@@UAAPAXI@Z",
           "ext_821D53A4": "??_R4hkpConvexTranslateShape@@6B@",
           "ext_821D5404": "??_R4hkpConvexVerticesConnectivity@@6B@",
-          "ext_82D3A008": "??_GhkpConvexVerticesConnectivity@@UAAPAXI@Z"
+          "ext_82D3A008": "??_GhkpConvexVerticesConnectivity@@UAAPAXI@Z",
+          "ext_821D5160": "COL_for_hkpConvexListShape@@_821D5160",
+          "ext_821D51F0": "COL_for_hkpShapeCollection@@_821D51F0",
+          "ext_821D52D4": "COL_for_hkpConvexPieceMeshShape@@_821D52D4",
+          "ext_821D5278": "COL_for_hkpConvexPieceMeshShape@@_821D5278",
+          "ext_821D5344": "??_R4hkpConvexTransformShape@@6B@"
         }
       },
       "data/rdata_82135A10.c": {
@@ -372813,7 +372833,8 @@
           "ext_821D562C": "COL_for_hkpGroupFilter@@_821D562C",
           "ext_821D5618": "COL_for_hkpGroupFilter@@_821D5618",
           "ext_821D5604": "COL_for_hkpGroupFilter@@_821D5604",
-          "ext_821D55A0": "COL_for_hkpGroupFilter@@_821D55A0"
+          "ext_821D55A0": "COL_for_hkpGroupFilter@@_821D55A0",
+          "ext_821D5490": "??_R4hkpDefaultConvexListFilter@@6B@"
         }
       },
       "data/rdata_821363B0.c": {
@@ -372921,7 +372942,9 @@
           "ext_82134FD4": "??_C@_0M@BONGJGPP@weldingInfo?$AA@",
           "ext_821D5A8C": "COL_for_hkpSimpleMeshShape@@_821D5A8C",
           "ext_82D4D998": "?getChildShape@hkpSimpleMeshShape@@UBAPBVhkpShape@@IAAVhkpShapeBuffer@@@Z",
-          "ext_821D5A30": "COL_for_hkpSimpleMeshShape@@_821D5A30"
+          "ext_821D5A30": "COL_for_hkpSimpleMeshShape@@_821D5A30",
+          "ext_821D5808": "COL_for_hkpNullCollisionFilter@@_821D5808",
+          "ext_821D595C": "COL_for_hkpRemoveTerminalsMoppModifier@@_821D595C"
         }
       },
       "data/rdata_82136CAC.c": {
@@ -373296,7 +373319,8 @@
           "sym_82138784": "??_7hkpMeshShape@@6BhkpShapeContainer@@@",
           "sym_821387A4": "??_7hkpMeshShape@@6BhkpShape@@@",
           "ext_82D4ABA8": "?getChildShape@hkpMeshShape@@UBAPBVhkpShape@@IAAVhkpShapeBuffer@@@Z",
-          "ext_82D3A410": "??_GhkpMeshShape@@UAAPAXI@Z"
+          "ext_82D3A410": "??_GhkpMeshShape@@UAAPAXI@Z",
+          "ext_821D5FB8": "COL_for_hkpMeshShape@@_821D5FB8"
         }
       },
       "data/rdata_821387E0.c": {
@@ -373444,7 +373468,8 @@
           "ext_82D74708": "?commitPotential@hkpCollisionAgent@@UAAXG@Z",
           "ext_82D74710": "?createZombie@hkpCollisionAgent@@UAAXG@Z",
           "ext_82D55158": "?getPenetrations@?$hkpSymmetricAgent@VhkpBvTreeAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
-          "ext_82D584B0": "?getClosestPoints@?$hkpSymmetricAgent@VhkpBvTreeAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z"
+          "ext_82D584B0": "?getClosestPoints@?$hkpSymmetricAgent@VhkpBvTreeAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+          "ext_821D6740": "??_R4?$hkpSymmetricAgent@VhkpBvTreeAgent@@@@6B@"
         }
       },
       "data/rdata_82138C60.c": {
@@ -373604,7 +373629,8 @@
           "ext_821D6EF0": "??_R4?$hkpSymmetricAgentLinearCast@VhkpMultiSphereTriangleAgent@@@@6B@",
           "ext_82D61A10": "?getPenetrations@?$hkpSymmetricAgentLinearCast@VhkpMultiSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
           "ext_82D61D58": "?getClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpMultiSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
-          "ext_821D6F4C": "??_R4hkpCapsuleTriangleAgent@@6B@"
+          "ext_821D6F4C": "??_R4hkpCapsuleTriangleAgent@@6B@",
+          "ext_821D6C84": "??_R4?$hkpSymmetricAgent@VhkpConvexListAgent@@@@6B@"
         }
       },
       "data/rdata_8213932C.c": {
@@ -373705,7 +373731,9 @@
           "ext_82D6AC20": "?createZombie@hkpTransformAgent@@UAAXG@Z",
           "ext_82D6B750": "?getPenetrations@?$hkpSymmetricAgent@VhkpTransformAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
           "ext_82D6B7E0": "?getClosestPoints@?$hkpSymmetricAgent@VhkpTransformAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
-          "ext_82D6B9B0": "?linearCast@?$hkpSymmetricAgent@VhkpTransformAgent@@@@UAAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z"
+          "ext_82D6B9B0": "?linearCast@?$hkpSymmetricAgent@VhkpTransformAgent@@@@UAAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+          "ext_821D7378": "??_R4hkpTransformAgent@@6B@",
+          "ext_821D7410": "??_R4?$hkpSymmetricAgent@VhkpTransformAgent@@@@6B@"
         }
       },
       "data/rdata_8213971C.c": {
@@ -373820,7 +373848,10 @@
           "ext_82D756C0": "?cleanup@hkpGskfAgent@@UAAXAAVhkpConstraintOwner@@@Z",
           "ext_82D75710": "?removePoint@hkpGskfAgent@@UAAXG@Z",
           "ext_82D75758": "?commitPotential@hkpGskfAgent@@UAAXG@Z",
-          "ext_82D757A0": "?createZombie@hkpGskfAgent@@UAAXG@Z"
+          "ext_82D757A0": "?createZombie@hkpGskfAgent@@UAAXG@Z",
+          "ext_821D76F8": "??_R4hkpNullAgent@@6B@",
+          "ext_821D774C": "??_R4hkpGskBaseAgent@@6B@",
+          "ext_821D7760": "??_R4hkpGskfAgent@@6B@"
         }
       },
       "data/rdata_82139D40.c": {
@@ -373912,7 +373943,8 @@
           "sym_8213A2B0": "??_C@_0BB@DIMKAHNC@childRuntimeSize?$AA@",
           "sym_8213A2C4": "??_C@_0P@HENBLLPO@constraintData?$AA@",
           "ext_82D3B298": "??_GhkpShape@@UAAPAXI@Z",
-          "ext_82D932A8": "?getMotionStateAndVelocitiesAndDeactivationType@hkpMotion@@UAAXPAV1@@Z"
+          "ext_82D932A8": "?getMotionStateAndVelocitiesAndDeactivationType@hkpMotion@@UAAXPAV1@@Z",
+          "ext_821D7950": "??_R4hkpBoxMotion@@6B@"
         }
       },
       "data/rdata_8213A2D8.c": {
@@ -375757,7 +375789,10 @@
           "ext_821D9158": "??_R4Factory@hkpSimpleConstraintContactMgr@@6B@",
           "ext_821D91AC": "??_R4hkpSimpleContactConstraintData@@6B@",
           "ext_82DAC8C0": "??_GhkpSimpleContactConstraintData@@UAAPAXI@Z",
-          "ext_82DAC928": "??_GhkpSimpleConstraintContactMgr@@UAAPAXI@Z"
+          "ext_82DAC928": "??_GhkpSimpleConstraintContactMgr@@UAAPAXI@Z",
+          "ext_821D8F3C": "??_R4MtPhantomBroadPhaseListener@hkpMultiThreadedSimulation@@6B@",
+          "ext_821D8F88": "??_R4MtBroadPhaseBorderListener@hkpMultiThreadedSimulation@@6B@",
+          "ext_821D9200": "??_R4hkpSimpleConstraintContactMgr@@6B@"
         }
       },
       "data/rdata_82141D54.c": {
@@ -375918,7 +375953,8 @@
           "ext_821D9778": "COL_for_hkpCollisionCallbackUtil@@_821D9778",
           "ext_82D3B298": "??_GhkpShape@@UAAPAXI@Z",
           "ext_821D98C0": "??_R4hkpContinuousSimulation@@6B@",
-          "ext_82DBA048": "??_GhkpContinuousSimulation@@UAAPAXI@Z"
+          "ext_82DBA048": "??_GhkpContinuousSimulation@@UAAPAXI@Z",
+          "ext_821D986C": "??_R4hkpDefaultWorldMaintenanceMgr@@6B@"
         }
       },
       "data/rdata_82142448.c": {
@@ -376025,7 +376061,9 @@
           "ext_82DCA120": "??_GhkpConvexPieceStreamData@@UAAPAXI@Z",
           "ext_82012734": "??_C@_06KLHHMIGM@offset?$AA@",
           "ext_821D9C04": "??_R4hkpMoppCode@@6B@",
-          "ext_82DCA288": "??_GhkpMoppCode@@UAAPAXI@Z"
+          "ext_82DCA288": "??_GhkpMoppCode@@UAAPAXI@Z",
+          "ext_821D98D4": "COL_for_hkpEntityEntityBroadPhaseListener@@_821D98D4",
+          "ext_821D9A64": "COL_for_hkpConstraintCollisionFilter@@_821D9A64"
         }
       },
       "data/rdata_82142B90.c": {
@@ -376053,7 +376091,8 @@
           "sym_82142D64": "??_C@_0DH@PGICEGMP@?4?2Collide?2Mopp?2Machine?2hkpMoppSp@",
           "sym_82142D9C": "??_C@_0DP@EKNDFPCP@?4?2Collide?2Mopp?2Machine?2hkpMoppKD@",
           "sym_82142DDC": "??_C@_0DI@CICELODI@?4?2Collide?2Mopp?2Machine?2hkpMoppFi@",
-          "ext_82D3B298": "??_GhkpShape@@UAAPAXI@Z"
+          "ext_82D3B298": "??_GhkpShape@@UAAPAXI@Z",
+          "ext_821D9C90": "??_R4hkpDefaultToiResourceMgr@@6B@"
         }
       },
       "data/rdata_82142E14.c": {
@@ -376111,7 +376150,9 @@
           "ext_821D9E3C": "COL_for_hkpConstrainedSystemFilter@@_821D9E3C",
           "ext_821D9E28": "COL_for_hkpConstrainedSystemFilter@@_821D9E28",
           "ext_821D9E14": "COL_for_hkpConstrainedSystemFilter@@_821D9E14",
-          "ext_82DE3CC8": "??_GhkpConstrainedSystemFilter@@UAAPAXI@Z"
+          "ext_82DE3CC8": "??_GhkpConstrainedSystemFilter@@UAAPAXI@Z",
+          "ext_821D9D38": "??_R4hkpAngularDashpotAction@@6B@",
+          "ext_821D9D90": "COL_for_hkpConstrainedSystemFilter@@_821D9D90"
         }
       },
       "data/rdata_8214331C.c": {
@@ -376160,7 +376201,8 @@
           "ext_821D9F7C": "COL_for_hkpDisableEntityCollisionFilter@@_821D9F7C",
           "ext_821D9F68": "COL_for_hkpDisableEntityCollisionFilter@@_821D9F68",
           "ext_821D9F54": "COL_for_hkpDisableEntityCollisionFilter@@_821D9F54",
-          "ext_82DE3ED8": "??_GhkpDisableEntityCollisionFilter@@UAAPAXI@Z"
+          "ext_82DE3ED8": "??_GhkpDisableEntityCollisionFilter@@UAAPAXI@Z",
+          "ext_821D9ED0": "COL_for_hkpDisableEntityCollisionFilter@@_821D9ED0"
         }
       },
       "data/rdata_821434AC.c": {
@@ -376215,7 +376257,8 @@
           "sym_821436EC": "??_C@_06CAGMEIJE@KEY_F6?$AA@",
           "sym_821436F4": "??_C@_06LEBBLFH@KEY_F5?$AA@",
           "ext_82DE42B8": "??_GPhysicsSystem@hkpDisplayBindingData@@UAAPAXI@Z",
-          "ext_82DE4320": "??_GhkpDisplayBindingData@@UAAPAXI@Z"
+          "ext_82DE4320": "??_GhkpDisplayBindingData@@UAAPAXI@Z",
+          "ext_821DA058": "??_R4hkpDisplayBindingData@@6B@"
         }
       },
       "data/rdata_821436FC.c": {
@@ -376844,7 +376887,8 @@
           "sym_82145FC8": "??_C@_0BC@OFFPLNOC@viscosityFriction?$AA@",
           "ext_82DF92F0": "??_GhkpTyremarksWheel@@UAAPAXI@Z",
           "ext_82DF9358": "??_GhkpTyremarksInfo@@UAAPAXI@Z",
-          "ext_82DFA278": "?getWheelTyremarksStrips@hkpTyremarksInfo@@UBAXPBVhkpVehicleInstance@@HPAVhkVector4@@@Z"
+          "ext_82DFA278": "?getWheelTyremarksStrips@hkpTyremarksInfo@@UBAXPBVhkpVehicleInstance@@HPAVhkVector4@@@Z",
+          "ext_821DAB9C": "??_R4hkpTyremarksInfo@@6B@"
         }
       },
       "data/rdata_82145FE0.c": {
@@ -377173,7 +377217,8 @@
           "ext_82E01788": "?removeFromWorld@hkpVehicleRayCastWheelCollide@@UAAXXZ",
           "ext_82E01798": "?setCollisionFilterInfo@hkpVehicleRayCastWheelCollide@@UAAXI@Z",
           "ext_82E019A8": "?calcWheelsAABB@hkpVehicleRayCastWheelCollide@@UBAXPBVhkpVehicleInstance@@AAVhkAabb@@@Z",
-          "ext_82E01720": "?castSingleWheel@hkpVehicleRayCastWheelCollide@@UBAXABUWheelInfo@hkpVehicleInstance@@AAUhkpWorldRayCastOutput@@@Z"
+          "ext_82E01720": "?castSingleWheel@hkpVehicleRayCastWheelCollide@@UBAXABUWheelInfo@hkpVehicleInstance@@AAUhkpWorldRayCastOutput@@@Z",
+          "ext_821DB330": "??_R4hkpVehicleRayCastBatchingManager@@6B@"
         }
       },
       "data/rdata_82147820.c": {
@@ -377350,7 +377395,9 @@
           "ext_820D2B08": "??_C@_09EHMFPLPN@variables?$AA@",
           "ext_821DB700": "??_R4hkxIndexBuffer@@6B@",
           "ext_82E02A98": "??_GhkxIndexBuffer@@UAAPAXI@Z",
-          "ext_821DB750": "??_R4hkxLight@@6B@"
+          "ext_821DB750": "??_R4hkxLight@@6B@",
+          "ext_821DB65C": "??_R4hkxSparselyAnimatedEnum@@6B@",
+          "ext_821DB6B0": "??_R4hkxEnum@@6B@"
         }
       },
       "data/rdata_821486D8.c": {
@@ -378098,7 +378145,8 @@
           "ext_82E16EA8": "?addFinish@hkPackfileObjectUpdateTracker@@UAAXPAXPBD@Z",
           "ext_82E16E38": "?removeFinish@hkPackfileObjectUpdateTracker@@UAAXPAX@Z",
           "ext_82E175C8": "??_GhkChainedClassNameRegistry@@UAAPAXI@Z",
-          "ext_82E09B50": "?merge@hkDynamicClassNameRegistry@@UAAXABVhkClassNameRegistry@@@Z"
+          "ext_82E09B50": "?merge@hkDynamicClassNameRegistry@@UAAXABVhkClassNameRegistry@@@Z",
+          "ext_821DCA74": "??_R4hkChainedClassNameRegistry@@6B@"
         }
       },
       "data/rdata_8214B4B8.c": {
@@ -380849,7 +380897,8 @@
           "ext_8213075C": "??_C@_05GECEPKB@flags?$AA@",
           "ext_821DCB90": "COL_for_hkpNullBroadPhaseListener@@_821DCB90",
           "ext_82D89858": "??_GhkpPhantomBroadPhaseListener@@UAAPAXI@Z",
-          "ext_821DCBA4": "??_R4hkp3AxisSweep@@6B@"
+          "ext_821DCBA4": "??_R4hkp3AxisSweep@@6B@",
+          "ext_821DCB3C": "COL_for_hkpNullBroadPhaseListener@@_821DCB3C"
         }
       },
       "data/rdata_8218799C.c": {
@@ -427084,6 +427133,143 @@
         ]
       },
       "data/data_8329E9D8.c": {
+        "status": "Matching",
+        "extra_cflags": [
+          "/O1"
+        ]
+      },
+      "data/rdata_82019202.c": {
+        "status": "Matching",
+        "extra_cflags": [
+          "/O1"
+        ]
+      },
+      "data/rdata_8202A003.c": {
+        "status": "Matching",
+        "extra_cflags": [
+          "/O1"
+        ],
+        "pool_aliases": {
+          "ext_821CE3A8": "??_C@_03GJPGFFDI@nop?$AA@",
+          "ext_821CE3AC": "??_C@_03CNBJFNFA@mov?$AA@",
+          "ext_821CE310": "??_C@_03BDGOHNNK@add?$AA@",
+          "ext_82029C04": "??_C@_03KCMAIMAP@sub?$AA@",
+          "ext_821CE2E4": "??_C@_03FPHDAAIJ@mad?$AA@",
+          "ext_821CE30C": "??_C@_03IMIFIBCN@mul?$AA@",
+          "ext_821CE190": "??_C@_03HKCDEEHL@rcp?$AA@",
+          "ext_821CE17C": "??_C@_03HPBONGEK@rsq?$AA@",
+          "ext_821CE2C4": "??_C@_03MKGFENNH@dp3?$AA@",
+          "ext_821CE2C8": "??_C@_03IFCENLBA@dp4?$AA@",
+          "ext_821C7F28": "??_C@_03KLIPLJLL@min?$AA@",
+          "ext_821CBF70": "??_C@_03LJAEFNNE@max?$AA@",
+          "ext_82029C00": "??_C@_03KNKPKBCH@slt?$AA@",
+          "ext_821CE300": "??_C@_03PCCDGNNG@sge?$AA@",
+          "ext_821CE1B0": "??_C@_03KHJOGHMM@exp?$AA@",
+          "ext_821CE1A4": "??_C@_03MGHMBJCF@log?$AA@",
+          "ext_82029BFC": "??_C@_03KDBOCEAF@lit?$AA@",
+          "ext_821CE248": "??_C@_03HHBLCKEM@dst?$AA@",
+          "ext_82029BF8": "??_C@_03NHABKNJA@lrp?$AA@",
+          "ext_821CE2F8": "??_C@_03NJFDAMGG@frc?$AA@",
+          "ext_82029BF0": "??_C@_04MGPOBOPH@m4x4?$AA@",
+          "ext_82029BE8": "??_C@_04IJLPIIDA@m4x3?$AA@",
+          "ext_82029BE0": "??_C@_04FLCJCGEO@m3x4?$AA@",
+          "ext_82029BD8": "??_C@_04BEGILAIJ@m3x3?$AA@",
+          "ext_82029BD0": "??_C@_04NHDIBMI@m3x2?$AA@",
+          "ext_821CE6E8": "??_C@_04OMFAIDPG@call?$AA@",
+          "ext_82029BC8": "??_C@_06KBMOAPKH@callnz?$AA@",
+          "ext_821CE69C": "??_C@_04GKOOIABA@loop?$AA@",
+          "ext_821CE700": "??_C@_03BKMCPNMN@ret?$AA@",
+          "ext_821CE6CC": "??_C@_07BJAJHMEP@endloop?$AA@",
+          "ext_821CE654": "??_C@_05IDCCNNGI@label?$AA@",
+          "ext_82029BC4": "??_C@_03OJCGBBGF@dcl?$AA@",
+          "ext_8200EF68": "??_C@_03JGHBODFD@pow?$AA@",
+          "ext_82029BC0": "??_C@_03KEEPOOAF@crs?$AA@",
+          "ext_82029BBC": "??_C@_03BBNHLEBN@sgn?$AA@",
+          "ext_82029BB8": "??_C@_03ICGEAJAH@nrm?$AA@",
+          "ext_82029BB0": "??_C@_06NIOAIDEM@sincos?$AA@",
+          "ext_82029BAC": "??_C@_03HOKODIMJ@rep?$AA@",
+          "ext_82029BA4": "??_C@_06EFEEOEEO@endrep?$AA@",
+          "ext_82029B94": "??_C@_06IBKFOEOL@breakp?$AA@",
+          "ext_821CE3B0": "??_C@_04BHKABCEP@mova?$AA@",
+          "ext_82029B8C": "??_C@_06JEFIKLCO@texcrd?$AA@",
+          "ext_82029B84": "??_C@_07KMHBLLCI@texkill?$AA@",
+          "ext_82029B80": "??_C@_03JDBMONBN@tex?$AA@",
+          "ext_82029B78": "??_C@_05GBILPNCC@texld?$AA@",
+          "ext_82029B70": "??_C@_06PKDOLDOP@texldp?$AA@",
+          "ext_82029B68": "??_C@_06ICMKMDDM@texldb?$AA@",
+          "ext_82029B60": "??_C@_06OEEPMCPH@texbem?$AA@",
+          "ext_82029B58": "??_C@_07OKHFAMNG@texbeml?$AA@",
+          "ext_82029B4C": "??_C@_09IMHEICFK@texreg2ar?$AA@",
+          "ext_82029B40": "??_C@_09MCDLOMLJ@texreg2gb?$AA@",
+          "ext_82029B34": "??_C@_0L@GLHIAAFM@texm3x2pad?$AA@",
+          "ext_82029B28": "??_C@_0L@FGEGCIK@texm3x2tex?$AA@",
+          "ext_82029B1C": "??_C@_0L@FGBICJOM@texm3x3pad?$AA@",
+          "ext_82029B10": "??_C@_0L@DIAEELDK@texm3x3tex?$AA@",
+          "ext_82029B04": "??_C@_0M@EJPNKOAD@texm3x3spec?$AA@",
+          "ext_82029AF4": "??_C@_0N@KDLHKEAM@texm3x3vspec?$AA@",
+          "ext_82029AEC": "??_C@_04LNEKGJAK@expp?$AA@",
+          "ext_82029AE4": "??_C@_04GEPNNBKI@logp?$AA@",
+          "ext_82029AE0": "??_C@_03LEPADAIH@cnd?$AA@",
+          "ext_82029AD8": "??_C@_04KBPCLJCC@defi?$AA@",
+          "ext_82029AD0": "??_C@_04ECAGGAOJ@defb?$AA@",
+          "ext_82029AC4": "??_C@_0L@IELIFMKH@texreg2rgb?$AA@",
+          "ext_82029AB8": "??_C@_09FFGLJGDK@texdp3tex?$AA@",
+          "ext_82029AA8": "??_C@_0N@FKGOHOIG@texm3x2depth?$AA@",
+          "ext_82029AA0": "??_C@_06PPPBIMGK@texdp3?$AA@",
+          "ext_82029A98": "??_C@_07KBINOLHJ@texm3x3?$AA@",
+          "ext_82029A8C": "??_C@_08KEGBHNNF@texdepth?$AA@",
+          "ext_82029A88": "??_C@_03JIBIFJIL@cmp?$AA@",
+          "ext_82029A84": "??_C@_03NBNLADEK@bem?$AA@",
+          "ext_821CE2BC": "??_C@_06HMPDGJ@dp2add?$AA@",
+          "ext_82029A80": "??_C@_03NLKOGFEA@dsx?$AA@",
+          "ext_82029A7C": "??_C@_03MCLFFEAB@dsy?$AA@",
+          "ext_82029A74": "??_C@_06NEJAGELK@texldd?$AA@",
+          "ext_82029A6C": "??_C@_04PHJACMLG@setp?$AA@",
+          "ext_82029A64": "??_C@_06BMEJOOLC@texldl?$AA@",
+          "ext_82029A5C": "??_C@_05CBPKLGJM@phase?$AA@",
+          "ext_82029A54": "??_C@_04JKICOEOI@if_c?$AA@"
+        }
+      },
+      "data/rdata_820BCB20.c": {
+        "status": "Matching",
+        "extra_cflags": [
+          "/O1"
+        ]
+      },
+      "data/rdata_82111320.c": {
+        "status": "Matching",
+        "extra_cflags": [
+          "/O1"
+        ]
+      },
+      "data/rdata_82119E30.c": {
+        "status": "Matching",
+        "extra_cflags": [
+          "/O1"
+        ],
+        "pool_aliases": {
+          "ext_821D31FC": "??_R4hkBaseObject@@6B@"
+        }
+      },
+      "data/rdata_8217EB80.c": {
+        "status": "Matching",
+        "extra_cflags": [
+          "/O1"
+        ],
+        "pool_aliases": {
+          "sym_8217EB80": "??_C@_01EKENIIDA@3?$AA@"
+        }
+      },
+      "data/rdata_821826E8.c": {
+        "status": "Matching",
+        "extra_cflags": [
+          "/O1"
+        ],
+        "pool_aliases": {
+          "sym_821826E8": "??_C@_01JKBOJNNK@?$FO?$AA@"
+        }
+      },
+      "data/data_83177928.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"

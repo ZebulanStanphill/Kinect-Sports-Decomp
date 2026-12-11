@@ -246,7 +246,6 @@ extern void fn_82D7EA10(void);
 extern void fn_82DA1B98(void);
 extern void fn_82E49068(void);
 extern void fn_82EE6CC8(void);
-extern void fn_830001C8(void);
 extern void fn_830B4CB0(void);
 extern char lbl_82A4C540[];
 
@@ -1376,7 +1375,7 @@ const unsigned int lbl_8208A580[132] = {
     0x00000013u, 0x0001F400u,
     0x20002008u, 0x00000010u,
     0x00000001u, 0x00000000u,
-    0x14000000u, ((unsigned int)fn_830001C8 + 44),
+    0x14000000u, 0x830001F4u,
     0x00200020u, 0x08000000u,
     0x10000000u, 0x01000000u,
     0x00100000u, 0x001B0001u,

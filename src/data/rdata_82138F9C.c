@@ -1,3 +1,4 @@
+extern char ext_821D6C84[];
 extern void ext_82D3B298(void);
 extern void ext_82D53E98(void);
 extern void ext_82D5C340(void);
@@ -139,9 +140,11 @@ const unsigned char sym_82139068[12] = {
 
 const char sym_82139074[8] = "Stchild";
 
-const unsigned char sym_8213907C[20] = {
-    0x4C, 0x74, 0x43, 0x76, 0x73, 0x4C, 0x69, 0x73, 0x74, 0x41, 0x67, 0x65,
-    0x6E, 0x74, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+const struct {
+    char text[16];
+    const void *locator;
+} sym_8213907C = {
+    "LtCvsListAgent", ext_821D6C84,
 };
 
 const void *const sym_82139090[14] = {

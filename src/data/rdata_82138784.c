@@ -1,3 +1,4 @@
+extern char ext_821D5FB8[];
 extern void ext_82D3A410(void);
 extern void ext_82D4ABA8(void);
 extern void fn_82CE3DC0(void);
@@ -20,11 +21,11 @@ extern void fn_82D4AE30(void);
 extern void fn_82D4AF70(void);
 extern void fn_82D7E470(void);
 
-const void *const sym_82138784[7] = {
+const void *const sym_82138784[8] = {
     (const void *)fn_82D3A408, (const void *)fn_82D441E8,
     (const void *)fn_82D4A660, (const void *)fn_82D4A728,
     (const void *)fn_82D4A7F8, (const void *)ext_82D4ABA8,
-    (const void *)fn_82D39B60,
+    (const void *)fn_82D39B60, (const void *)ext_821D5FB8,
 };
 
 __declspec(align(8)) const void *const sym_821387A4[14] = {

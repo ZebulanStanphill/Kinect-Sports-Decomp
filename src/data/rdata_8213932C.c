@@ -1,3 +1,5 @@
+extern char ext_821D7410[];
+extern char ext_821D7378[];
 extern void ext_82D3B298(void);
 extern void ext_82D62638(void);
 extern void ext_82D62A48(void);
@@ -263,9 +265,11 @@ const void *const sym_82139654[14] = {
     (const void *)ext_82D74708, (const void *)ext_82D74710,
 };
 
-const unsigned char sym_8213968C[16] = {
-    0x43, 0x68, 0x69, 0x6C, 0x64, 0x41, 0x67, 0x65, 0x6E, 0x74, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00,
+const struct {
+    char text[12];
+    const void *locator;
+} sym_8213968C = {
+    "ChildAgent", ext_821D7378,
 };
 
 const void *const sym_8213969C[14] = {
@@ -278,9 +282,11 @@ const void *const sym_8213969C[14] = {
     (const void *)ext_82D6AC08, (const void *)ext_82D6AC20,
 };
 
-const unsigned char sym_821396D4[16] = {
-    0x54, 0x74, 0x54, 0x72, 0x61, 0x6E, 0x73, 0x66, 0x6F, 0x72, 0x6D, 0x00,
-    0x00, 0x00, 0x00, 0x00,
+const struct {
+    char text[12];
+    const void *locator;
+} sym_821396D4 = {
+    "TtTransform", ext_821D7410,
 };
 
 const void *const sym_821396E4[14] = {

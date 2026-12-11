@@ -1,3 +1,4 @@
+extern char ext_821D9C90[];
 extern void ext_82D3B298(void);
 extern void fn_82DDE0C8(void);
 extern void fn_82DDE120(void);
@@ -16,7 +17,12 @@ __declspec(align(4)) const unsigned char lbl_82142CE4[4] = {
     0x32, 0x2B, 0xCC, 0x76,
 };
 
-const char sym_82142CE8[25] = "hkpDefaultToiResourceMgr";
+const struct {
+    char text[28];
+    const void *locator;
+} sym_82142CE8 = {
+    "hkpDefaultToiResourceMgr", ext_821D9C90,
+};
 
 __declspec(align(8)) const void *const sym_82142D08[7] = {
     (const void *)ext_82D3B298, (const void *)fn_82DDE238,

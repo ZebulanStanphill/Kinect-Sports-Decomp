@@ -1,3 +1,4 @@
+extern char ext_821DB330[];
 extern void ext_82DF9DB0(void);
 extern void ext_82DF9F00(void);
 extern void ext_82DFA0D8(void);
@@ -73,7 +74,12 @@ __declspec(align(2)) const unsigned int lbl_82147694[6] = {
     0x00000008u, 0x00000000u,
 };
 
-const char sym_821476AC[18] = "hkpVehicleManager";
+const struct {
+    char text[20];
+    const void *locator;
+} sym_821476AC = {
+    "hkpVehicleManager", ext_821DB330,
+};
 
 __declspec(align(8)) const void *const sym_821476C4[11] = {
     (const void *)ext_82DF9DB0, (const void *)fn_82CE3DC0,

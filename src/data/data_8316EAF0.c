@@ -1,4 +1,3 @@
-extern void fn_828461E8(void);
 extern void fn_82BC4370(void);
 extern void fn_82BC43D8(void);
 extern void fn_82BC4478(void);
@@ -1547,7 +1546,7 @@ const void *lbl_83171E40[2] = {
 };
 
 unsigned int lbl_83171E48[128] = {
-    ((unsigned int)fn_828461E8 + 9372), 0x8A848E84u,
+    0x82848684u, 0x8A848E84u,
     0x92849684u, 0x9A849E84u,
     0xA284A684u, 0xAA84AE84u,
     0xB284B684u, 0xBA84BE84u,

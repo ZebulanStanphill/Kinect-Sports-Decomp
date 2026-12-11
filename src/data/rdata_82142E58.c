@@ -1,3 +1,5 @@
+extern char ext_821D9D90[];
+extern char ext_821D9D38[];
 extern void _purecall(void);
 extern void ext_82DE3A68(void);
 extern void ext_82DE3CC8(void);
@@ -93,7 +95,7 @@ const void *const sym_82142F5C[9] = {
     (const void *)fn_82CE3DC8, (const void *)_purecall,
     (const void *)ext_830B3258, (const void *)fn_82BA02A8,
     (const void *)ext_830B3010, (const void *)_purecall,
-    0,
+    (const void *)ext_821D9D38,
 };
 
 const void *const sym_82142F80[8] = {
@@ -309,7 +311,7 @@ const void *const sym_821432F8[3] = {
 
 const void *const sym_82143304[4] = {
     (const void *)ext_82DE3CC8, (const void *)fn_82DE3CB8,
-    (const void *)fn_82CE3DC8, 0,
+    (const void *)fn_82CE3DC8, (const void *)ext_821D9D90,
 };
 
 const void *const sym_82143314[2] = {

@@ -1,3 +1,4 @@
+extern char ext_821DCA74[];
 extern void ext_82D3B298(void);
 extern void ext_82E09B50(void);
 extern void ext_82E14778(void);
@@ -115,7 +116,7 @@ const void *const sym_8214B464[10] = {
     (const void *)fn_82CE3DC8, (const void *)ext_82E16EA0,
     (const void *)ext_82E16EE8, (const void *)ext_82E16F68,
     (const void *)ext_82E17058, (const void *)ext_82E16EA8,
-    (const void *)ext_82E16E38, 0,
+    (const void *)ext_82E16E38, (const void *)ext_821DCA74,
 };
 
 const void *const sym_8214B48C[11] = {

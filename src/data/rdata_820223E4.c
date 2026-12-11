@@ -1,3 +1,4 @@
+extern char ext_821D29F4[];
 extern void fn_828739F8(void);
 extern void fn_82873C30(void);
 extern void fn_82873D48(void);
@@ -12,7 +13,12 @@ extern void fn_828746C8(void);
 extern void fn_828747B0(void);
 extern void fn_82874810(void);
 
-const char sym_820223E4[3] = "SS";
+const struct {
+    char text[4];
+    const void *locator;
+} sym_820223E4 = {
+    "SS", ext_821D29F4,
+};
 
 __declspec(align(8)) const void *const sym_820223EC[13] = {
     (const void *)fn_82873C30, (const void *)fn_82873D48,

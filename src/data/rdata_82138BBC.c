@@ -1,3 +1,4 @@
+extern char ext_821D6740[];
 extern void ext_82D55158(void);
 extern void ext_82D55940(void);
 extern void ext_82D55988(void);
@@ -28,7 +29,12 @@ const void *const sym_82138BBC[14] = {
 
 const char sym_82138BF4[6] = "Agent";
 
-__declspec(align(4)) const char sym_82138BFC[10] = "AgentPtrs";
+__declspec(align(4)) const struct {
+    char text[12];
+    const void *locator;
+} sym_82138BFC = {
+    "AgentPtrs", ext_821D6740,
+};
 
 __declspec(align(8)) const void *const sym_82138C0C[14] = {
     (const void *)ext_82D55A90, (const void *)fn_82CE3DC0,

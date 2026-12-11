@@ -1,3 +1,5 @@
+extern char ext_821DB6B0[];
+extern char ext_821DB65C[];
 extern void ext_82D3B298(void);
 extern void ext_82E02128(void);
 extern void ext_82E022A0(void);
@@ -385,12 +387,12 @@ const unsigned int lbl_82148464[7] = {
 
 const void *const sym_82148480[4] = {
     (const void *)ext_82E02698, (const void *)fn_82CE3DC0,
-    (const void *)fn_82CE3DC8, 0,
+    (const void *)fn_82CE3DC8, (const void *)ext_821DB65C,
 };
 
 const void *const sym_82148490[4] = {
     (const void *)ext_82E027A0, (const void *)fn_82CE3DC0,
-    (const void *)fn_82CE3DC8, 0,
+    (const void *)fn_82CE3DC8, (const void *)ext_821DB6B0,
 };
 
 const void *const sym_821484A0[3] = {

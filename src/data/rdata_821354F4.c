@@ -1,3 +1,8 @@
+extern char ext_821D5344[];
+extern char ext_821D5278[];
+extern char ext_821D52D4[];
+extern char ext_821D51F0[];
+extern char ext_821D5160[];
 extern void _purecall(void);
 extern void ext_82D39958(void);
 extern void ext_82D39A90(void);
@@ -139,11 +144,11 @@ __declspec(align(4)) const unsigned int lbl_821355C0[31] = {
     (unsigned int)ext_821D51DC,
 };
 
-const void *const sym_8213563C[7] = {
+const void *const sym_8213563C[8] = {
     (const void *)fn_82D39A88, (const void *)fn_82D48698,
     (const void *)fn_82D483B8, (const void *)fn_82D486A0,
     (const void *)fn_82D483C0, (const void *)fn_82D486B8,
-    (const void *)fn_82D7EA10,
+    (const void *)fn_82D7EA10, (const void *)ext_821D5160,
 };
 
 __declspec(align(8)) const void *const sym_8213565C[18] = {
@@ -177,28 +182,28 @@ __declspec(align(4)) const unsigned int lbl_821356D8[19] = {
     (unsigned int)ext_821D5264,
 };
 
-const void *const sym_82135724[7] = {
+const void *const sym_82135724[8] = {
     (const void *)fn_82D39B70, (const void *)fn_82D441E8,
     (const void *)_purecall, (const void *)_purecall,
     (const void *)fn_82D441E0, (const void *)_purecall,
-    (const void *)fn_82D39B60,
+    (const void *)fn_82D39B60, (const void *)ext_821D51F0,
 };
 
-__declspec(align(8)) const void *const sym_82135744[13] = {
+__declspec(align(8)) const void *const sym_82135744[14] = {
     (const void *)ext_82D39B78, (const void *)fn_82CE3DC0,
     (const void *)fn_82D48E18, (const void *)fn_82D49230,
     (const void *)fn_82D48E00, (const void *)fn_82D7E470,
     (const void *)fn_82D43CA0, (const void *)fn_82D490B8,
     (const void *)fn_82D48E80, (const void *)fn_82D49350,
     (const void *)fn_82D43CA8, (const void *)fn_82D48E30,
-    (const void *)fn_82D48E28,
+    (const void *)fn_82D48E28, (const void *)ext_821D52D4,
 };
 
-__declspec(align(8)) const void *const sym_8213577C[7] = {
+__declspec(align(8)) const void *const sym_8213577C[8] = {
     (const void *)fn_82D39CD0, (const void *)fn_82D441E8,
     (const void *)fn_82D49538, (const void *)fn_82D49678,
     (const void *)fn_82D49968, (const void *)fn_82D496A0,
-    (const void *)fn_82D39B60,
+    (const void *)fn_82D39B60, (const void *)ext_821D5278,
 };
 
 __declspec(align(8)) const void *const sym_8213579C[13] = {
@@ -220,7 +225,7 @@ const unsigned int lbl_821357E8[7] = {
     (unsigned int)ext_821D52E8,
 };
 
-const void *const sym_82135804[18] = {
+const void *const sym_82135804[20] = {
     (const void *)ext_82D39DE8, (const void *)fn_82CE3DC0,
     (const void *)fn_82CE3DC8, (const void *)fn_82D43FA8,
     (const void *)fn_82D7E470, (const void *)fn_82D7EA10,
@@ -230,6 +235,7 @@ const void *const sym_82135804[18] = {
     (const void *)_purecall, (const void *)_purecall,
     (const void *)_purecall, (const void *)_purecall,
     (const void *)fn_82D43FA0, (const void *)fn_82D44018,
+    0, (const void *)ext_821D5344,
 };
 
 __declspec(align(16)) const void *const sym_82135854[18] = {

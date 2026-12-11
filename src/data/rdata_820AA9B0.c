@@ -1,6 +1,3 @@
-extern void fn_82515E60(void);
-extern void fn_82765D90(void);
-extern void fn_82A16490(void);
 extern char lbl_82109F3D[];
 
 const unsigned char lbl_820AA9B0[6968] = {
@@ -2278,7 +2275,7 @@ const unsigned int lbl_820AC4E8[4551] = {
     0xA63C712Au, 0xA0477029u,
     0x9A556E1Eu, 0x96626C1Eu,
     0x90716A23u, 0x8B826929u,
-    0x89926735u, ((unsigned int)fn_82A16490 + 704),
+    0x89926735u, 0x82A16750u,
     0x83AF665Du, 0x80BC6462u,
     0x80C86459u, 0x7BD36355u,
     0x7CDC6354u, 0x76F46347u,
@@ -2532,7 +2529,7 @@ const unsigned int lbl_820AC4E8[4551] = {
     0x952F6B8Au, 0x93386875u,
     0x9042655Eu, 0x914C6342u,
     0x8D5B6233u, 0x86676129u,
-    ((unsigned int)fn_82765D90 + 400), 0x7E855E26u,
+    0x82765F20u, 0x7E855E26u,
     0x78945D27u, 0x73A35C33u,
     0x6EB15A4Cu, 0x6ABF5966u,
     0x69CB587Bu, 0x68D5587Bu,
@@ -2785,7 +2782,7 @@ const unsigned int lbl_820AC4E8[4551] = {
     0x8F286C31u, 0x872B6B3Bu,
     0x82326859u, 0x81386577u,
     0x823F6196u, 0x814860ACu,
-    ((unsigned int)fn_82515E60 + 68), 0x805B5C84u,
+    0x82515EA4u, 0x805B5C84u,
     0x79685A64u, 0x7574584Bu,
     0x6D7F5636u, 0x698D552Cu,
     0x629B5325u, 0x5DA85228u,

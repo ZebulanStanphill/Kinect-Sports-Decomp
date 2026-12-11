@@ -200,8 +200,6 @@ extern void fn_82EE2930(void);
 extern void fn_82EE29C0(void);
 extern void fn_82EE6CC8(void);
 extern void fn_82F3E420(void);
-extern void fn_830001C8(void);
-extern void fn_83000570(void);
 extern char lbl_82152558[];
 extern char lbl_821525A8[];
 extern char lbl_82152628[];
@@ -275,7 +273,7 @@ const unsigned int lbl_82152BD0[120] = {
     0x0006B6C0u, 0x20002008u,
     0x00000010u, 0x00000001u,
     0x00000000u, 0x14000000u,
-    ((unsigned int)fn_83000570 + 108), 0x00200020u,
+    0x830005DCu, 0x00200020u,
     0x08000000u, 0x10000000u,
     0x01000000u, 0x00100000u,
     0x00830005u, 0xDC002000u,
@@ -300,7 +298,7 @@ const unsigned int lbl_82152BD0[120] = {
     0x00027100u, 0x20002008u,
     0x00000010u, 0x00000001u,
     0x00000000u, 0x10000000u,
-    ((unsigned int)fn_830001C8 + 44), 0x00200020u,
+    0x830001F4u, 0x00200020u,
     0x08000000u, 0x10000000u,
     0x01000000u, 0x00100000u,
     0x00830001u, 0xF4002000u,

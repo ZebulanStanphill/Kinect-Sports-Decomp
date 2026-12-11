@@ -1,3 +1,4 @@
+extern char ext_821D060C[];
 extern void _purecall(void);
 extern void ext_8267A290(void);
 extern void ext_8267A2B0(void);
@@ -93,7 +94,7 @@ const void *const sym_820053DC[14] = {
     (const void *)_purecall, (const void *)_purecall,
     (const void *)_purecall, (const void *)_purecall,
     (const void *)_purecall, (const void *)_purecall,
-    (const void *)_purecall, 0,
+    (const void *)_purecall, (const void *)ext_821D060C,
 };
 
 const void *const sym_82005414[13] = {

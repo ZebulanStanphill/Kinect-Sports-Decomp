@@ -1,5 +1,3 @@
-extern void fn_82649D98(void);
-extern void fn_8281BBB0(void);
 extern void fn_82C3D830(void);
 
 const unsigned char lbl_820F34E8[2208] = {
@@ -2080,14 +2078,14 @@ const unsigned char lbl_820F8FC0[64] = {
 
 const unsigned int lbl_820F9000[160] = {
     0x80CF9B00u, 0x8150C481u,
-    0x81CE2D80u, ((unsigned int)fn_82649D98 + 3688),
+    0x81CE2D80u, 0x8264AC00u,
     0x832CE980u, 0x8443CF80u,
     0x85F08F81u, 0x88D66600u,
     0x00000000u, 0x00000000u,
     0x00000000u, 0x00000000u,
     0x00000000u, 0x00000000u,
     0x00000000u, 0x00000000u,
-    0x81C0EC01u, ((unsigned int)fn_8281BBB0 + 80),
+    0x81C0EC01u, 0x8281BC00u,
     0x83360D81u, 0x83F6CC80u,
     0x84CA1400u, 0x85C0E380u,
     0x86E42D01u, 0x88396001u,

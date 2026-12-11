@@ -219375,3 +219375,27 @@ data/data_8329E930.c:
 
 data/data_8329E9D8.c:
 	.data       start:0x8329E9D8 end:0x8329F73C
+
+data/rdata_82019202.c:
+	.rdata      start:0x82019202 end:0x8201ABA0
+
+data/rdata_8202A003.c:
+	.rdata      start:0x8202A003 end:0x8202BD28
+
+data/rdata_820BCB20.c:
+	.rdata      start:0x820BCB20 end:0x820CC580
+
+data/rdata_82111320.c:
+	.rdata      start:0x82111320 end:0x821196E5
+
+data/rdata_82119E30.c:
+	.rdata      start:0x82119E30 end:0x8212FC60
+
+data/rdata_8217EB80.c:
+	.rdata      start:0x8217EB80 end:0x821826E8
+
+data/rdata_821826E8.c:
+	.rdata      start:0x821826E8 end:0x82186D4C
+
+data/data_83177928.c:
+	.data       start:0x83177928 end:0x8317E6C4

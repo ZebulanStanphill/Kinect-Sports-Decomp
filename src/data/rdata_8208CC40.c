@@ -1,4 +1,3 @@
-extern void fn_83000B88(void);
 extern char lbl_8208B6B0[];
 extern char lbl_8208B748[];
 extern char lbl_8208B810[];
@@ -27,7 +26,7 @@ const unsigned int lbl_8208CC40[114] = {
     0x00119400u, 0x20002002u,
     0x00000010u, 0x00000001u,
     0x00000064u, 0x18000000u,
-    ((unsigned int)fn_83000B88 + 48), 0x00200020u,
+    0x83000BB8u, 0x00200020u,
     0x08000000u, 0x10000000u,
     0x01000000u, 0x62180000u,
     0x00830005u, 0xDC002000u,

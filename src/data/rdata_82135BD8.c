@@ -1,3 +1,4 @@
+extern char ext_821D5490[];
 extern void ext_82D3A410(void);
 extern void ext_82D3B298(void);
 extern void fn_82CE3DC0(void);
@@ -110,9 +111,11 @@ const unsigned int lbl_82135CA0[36] = {
     0x00000050u, 0x00000000u,
 };
 
-const unsigned char sym_82135D30[24] = {
-    0x68, 0x6B, 0x70, 0x43, 0x79, 0x6C, 0x69, 0x6E, 0x64, 0x65, 0x72, 0x53,
-    0x68, 0x61, 0x70, 0x65, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+const struct {
+    char text[20];
+    const void *locator;
+} sym_82135D30 = {
+    "hkpCylinderShape", ext_821D5490,
 };
 
 const void *const sym_82135D48[4] = {

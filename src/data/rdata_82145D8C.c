@@ -1,3 +1,4 @@
+extern char ext_821DAB9C[];
 extern void ext_82DF92F0(void);
 extern void ext_82DF9358(void);
 extern void ext_82DFA278(void);
@@ -8,7 +9,7 @@ extern void fn_82DFA450(void);
 
 const void *const sym_82145D8C[4] = {
     (const void *)ext_82DF92F0, (const void *)fn_82CE3DC0,
-    (const void *)fn_82CE3DC8, 0,
+    (const void *)fn_82CE3DC8, (const void *)ext_821DAB9C,
 };
 
 const void *const sym_82145D9C[5] = {

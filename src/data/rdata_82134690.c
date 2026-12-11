@@ -1,3 +1,4 @@
+extern char ext_821D42C4[];
 extern void _purecall(void);
 extern void ext_82D16800(void);
 extern void ext_82D1E668(void);
@@ -44,10 +45,11 @@ extern char ext_821D4768[];
 extern char ext_821D47B8[];
 extern char ext_821D4804[];
 
-const unsigned char sym_82134690[32] = {
-    0x46, 0x61, 0x69, 0x6C, 0x65, 0x64, 0x20, 0x74, 0x6F, 0x20, 0x67, 0x65,
-    0x6E, 0x65, 0x72, 0x61, 0x74, 0x65, 0x20, 0x73, 0x61, 0x6D, 0x70, 0x6C,
-    0x65, 0x73, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+const struct {
+    char text[28];
+    const void *locator;
+} sym_82134690 = {
+    "Failed to generate samples", ext_821D42C4,
 };
 
 const void *const sym_821346B0[3] = {

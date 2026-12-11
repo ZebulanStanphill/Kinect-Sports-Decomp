@@ -1,4 +1,3 @@
-extern void fn_82A3EB70(void);
 extern void fn_82F68B30(void);
 
 const unsigned int lbl_821680C8[84] = {
@@ -8,7 +7,7 @@ const unsigned int lbl_821680C8[84] = {
     0x3FED5818u, 0xDCFBA487u,
     0x3FEC199Bu, 0xDD85529Cu,
     0x3FEAE89Fu, 0x995AD3ADu,
-    0x3FE9C491u, ((unsigned int)fn_82A3EB70 + 1312),
+    0x3FE9C491u, 0x82A3F090u,
     0x3FE8ACE5u, 0x422AA0DBu,
     0x3FE7A114u, 0x73EB0187u,
     0x3FE6A09Eu, 0x667F3BCDu,
