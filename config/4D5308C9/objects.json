@@ -231010,12 +231010,17 @@
         ]
       },
       "auto_match/func_82C7D7D8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ],
         "pool_aliases": {
-          "lbl_820FD6F8": "lbl_820FD638+0xc0"
+          "s_motionBits": "lbl_820FD5E8",
+          "s_prefixBits": "lbl_820FD5E8+0x110",
+          "s_scales": "lbl_820FD5E8+0x30",
+          "s_symbols": "lbl_820FD5E8+0x50",
+          "s_popCount": "lbl_820FD5E8+0x90",
+          "s_motionBase": "lbl_820FD5E8+0x18"
         }
       },
       "auto_match/func_82C7E4E8.c": {

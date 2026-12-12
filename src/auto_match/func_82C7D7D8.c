@@ -38,8 +38,36 @@ typedef struct MotionVector_82C7D7D8 {
 extern void fn_82C4E5E8(Reader_82C7D7D8 *reader);
 extern unsigned int fn_82C4E3B0(Reader_82C7D7D8 *reader);
 extern void fn_82C4E470(Reader_82C7D7D8 *reader, unsigned int count);
-extern const int lbl_820FD5E8[2][6];
-extern const int lbl_820FD6F8[4];
+
+/* Both motion components use this group of decoder constants. The scale,
+ * symbol and population-count tables lie between the motion and prefix tables. */
+static const int s_motionBits[6] = {
+    0, 2, 3, 4, 5, 8,
+};
+
+static const int s_motionBase[6] = {
+    0, 1, 3, 7, 15, 31,
+};
+
+static const double s_scales[4] = {
+    1.0, 0.75, 0.625, 0.5,
+};
+
+static const int s_symbols[16] = {
+    3, 5, 6, 9, 10, 12, 17, 18,
+    20, 24, 33, 34, 36, 40, 48, 0,
+};
+
+static const int s_popCount[32] = {
+    0, 1, 1, 2, 1, 2, 2, 3,
+    1, 2, 2, 3, 2, 3, 3, 4,
+    1, 2, 2, 3, 2, 3, 3, 4,
+    2, 3, 3, 4, 3, 4, 4, 5,
+};
+
+static const int s_prefixBits[4] = {
+    1, 2, 3, 6,
+};
 
 static __forceinline unsigned int ReadBits(Reader_82C7D7D8 *reader, unsigned int remaining)
 {
@@ -80,7 +108,7 @@ static __forceinline unsigned int ReadBits(Reader_82C7D7D8 *reader, unsigned int
 
 static __forceinline int DecodeVlc(Reader_82C7D7D8 *reader, HuffTable_82C7D7D8 *table)
 {
-    short *entries;
+    const short *entries;
     int entry;
 
     if (table == 0) {
@@ -129,6 +157,9 @@ static __forceinline int DecodeVlc(Reader_82C7D7D8 *reader, HuffTable_82C7D7D8 *
 
 void fn_82C7D7D8(Context_82C7D7D8 *ctx, HuffTable_82C7D7D8 *table, MotionVector_82C7D7D8 *out)
 {
+    const int *motionBase = s_motionBase;
+    const int *prefixBits = s_prefixBits;
+    const int *motionBits = s_motionBits;
     int idx;
 
     idx = DecodeVlc(ctx->reader, table);
@@ -167,7 +198,8 @@ void fn_82C7D7D8(Context_82C7D7D8 *ctx, HuffTable_82C7D7D8 *table, MotionVector_
         index = idx % 6;
         adj = (ctx->seq->halfPel != 0 && index == 5) ? 1 : 0;
         if (index > 1) {
-            int extraBits = lbl_820FD6F8[index - 2] - adj;
+            int width = prefixBits[index - 2];
+            int extraBits = width - adj;
             int prefix;
             if (ReadBits(ctx->reader, 1) != 0) {
                 prefix = 0;
@@ -178,10 +210,10 @@ void fn_82C7D7D8(Context_82C7D7D8 *ctx, HuffTable_82C7D7D8 *table, MotionVector_
             }
             val = (1 << extraBits) * prefix + ReadBits(ctx->reader, extraBits);
         } else {
-            val = ReadBits(ctx->reader, lbl_820FD5E8[0][index]);
+            val = ReadBits(ctx->reader, motionBits[index]);
         }
         sign = -(val & 1);
-        out->x = ((val >> 1) + lbl_820FD5E8[1][index]) ^ sign;
+        out->x = ((val >> 1) + motionBase[index]) ^ sign;
         out->x -= sign;
 
         index = idx / 6;
@@ -189,7 +221,8 @@ void fn_82C7D7D8(Context_82C7D7D8 *ctx, HuffTable_82C7D7D8 *table, MotionVector_
         val = 0;
         if (index > 1) {
             if ((unsigned int)(index - 2) < 4) {
-                int extraBits = lbl_820FD6F8[index - 2] - adj;
+                int width = prefixBits[index - 2];
+                int extraBits = width - adj;
                 int prefix;
                 if (ReadBits(ctx->reader, 1) != 0) {
                     prefix = 0;
@@ -202,14 +235,14 @@ void fn_82C7D7D8(Context_82C7D7D8 *ctx, HuffTable_82C7D7D8 *table, MotionVector_
             }
         } else {
             if ((unsigned int)index < 6) {
-                val = ReadBits(ctx->reader, lbl_820FD5E8[0][index] - adj);
+                val = ReadBits(ctx->reader, motionBits[index] - adj);
             } else {
                 return;
             }
         }
         if ((unsigned int)index < 6) {
             sign = -(val & 1);
-            out->y = ((val >> 1) + lbl_820FD5E8[1][index]) ^ sign;
+            out->y = ((val >> 1) + motionBase[index]) ^ sign;
             out->y -= sign;
         }
         break;
