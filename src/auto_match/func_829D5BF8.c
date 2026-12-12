@@ -59,7 +59,7 @@ extern void RtlLeaveCriticalSection(void *section);
 extern int KeSetEvent(void *event, int increment, unsigned char wait);
 extern void *memset(void *dst, int value, unsigned int size);
 extern NuiSession_829D5BF8 *fn_829D3750(NuiContext_829D5BF8 *context, unsigned int id);
-extern unsigned char fn_829D3FE8(unsigned int id, NuiContext_829D5BF8 *context, int *player);
+extern int fn_829D3FE8(unsigned int id, NuiContext_829D5BF8 *context, unsigned int *player);
 extern int fn_829D4038(NuiContext_829D5BF8 *context, NuiSession_829D5BF8 *session, int flag);
 extern int fn_829D55E0(NuiContext_829D5BF8 *context, int player);
 extern int fn_829D58D8(NuiContext_829D5BF8 *context, NuiSession_829D5BF8 *session, int player, int param3,
@@ -73,7 +73,7 @@ int fn_829D5BF8(int type, unsigned int id, int param3, int param4)
     NuiContext_829D5BF8 *context;
     NuiSession_829D5BF8 *session;
     NuiPlayer_829D5BF8 *player;
-    int playerIndex;
+    unsigned int playerIndex;
     int index;
     int hr = 0;
     int result;
@@ -82,12 +82,12 @@ int fn_829D5BF8(int type, unsigned int id, int param3, int param4)
     RtlEnterCriticalSection(lock);
     playerIndex = 0;
     context = lbl_832179FC;
-    if (!fn_829D3FE8(id, context, &playerIndex)) {
+    if (!(unsigned char)fn_829D3FE8(id, context, &playerIndex)) {
         hr = 0x83010008;
     } else {
         for (i = 0; i < 2; i++) {
             session = &context->sessions[i];
-            if (session->type != 0 && (unsigned int)session->param4 >> 31 == 0) {
+            if (session->type != 0 && (unsigned char)((unsigned int)session->param4 >> 31) == 0) {
                 result = fn_829D4038(context, session, 1);
                 if (result < 0)
                     hr = result;

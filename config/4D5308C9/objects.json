@@ -41108,10 +41108,15 @@
         }
       },
       "auto_match/func_823C09D0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [],
+        "pool_aliases": {
+          "__pool@_0": "lbl_821954B0"
+        },
+        "ltcg_pool": true
       },
       "auto_match/func_823C0C80.c": {
         "status": "NonMatching",
@@ -188778,9 +188783,12 @@
         "vc_include": true
       },
       "auto_match/func_829D5BF8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
+        ],
+        "ltcg_units": [
+          "auto_match/func_829D3FE8.c"
         ]
       },
       "auto_match/func_829D5E60.c": {
