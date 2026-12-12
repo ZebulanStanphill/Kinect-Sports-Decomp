@@ -120580,7 +120580,7 @@
         ]
       },
       "auto_match/func_82729EA0.cpp": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ],
@@ -232307,12 +232307,15 @@
         ]
       },
       "auto_match/func_82CAC4B0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ],
         "pool_aliases": {
-          "s_tab0": "lbl_82106CA4"
+          "s_runLevelBase": "lbl_82106CA4",
+          "s_codeLengths": "lbl_82106CA4-0x670",
+          "s_packedCodes": "lbl_82106CA4-0x628",
+          "s_lastRunLevelBase": "lbl_82106CA4-0x638"
         }
       },
       "auto_match/func_82CACA70.c": {
@@ -235821,7 +235824,7 @@
         ]
       },
       "auto_match/func_82CE9E40.cpp": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]

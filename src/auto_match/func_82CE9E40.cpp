@@ -37,9 +37,10 @@ static HK_FORCE_INLINE void constructCopy_82CE9E40(hkArray<T> *dst, const hkArra
     int n = src.m_size;
     T *data = n ? (T *)hkContainerHeapAllocator::get(dst).bufAlloc(n, sizeof(T)) : HK_NULL;
     int size = n;
-    dst->m_capacityAndFlags = size ? size : hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    dst->m_size = size;
+    int flags = size ? size : hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
     dst->m_data = data;
+    dst->m_size = size;
+    dst->m_capacityAndFlags = flags;
     const T *s = src.m_data;
     for (int i = 0; i < size; i++)
         data[i] = s[i];

@@ -74,7 +74,7 @@ TextFieldProto_82729EA0::TextFieldProto_82729EA0(void *env) : TextFieldBase_8272
 {
     Members_82729EA0 *members = this;
 
-    fn_8271FB80(env, members);
+    fn_8271FB80(env, this);
     InitMembers(this, env, lbl_83156588, Flags_82729EA0(1));
     fn_826A1CC8(members, env, "scroll", Value_82729EA0(10), Flags_82729EA0(2));
     fn_826A1CC8(members, env, "hscroll", Value_82729EA0(10), Flags_82729EA0(2));
@@ -88,7 +88,7 @@ TextFieldProto_82729EA0::TextFieldProto_82729EA0(void *env) : TextFieldBase_8272
     fn_826A1CC8(members, env, "mouseWheelEnabled", Value_82729EA0(10), Flags_82729EA0(2));
     fn_826A1CC8(members, env, "antiAliasType", Value_82729EA0(10), Flags_82729EA0(2));
     fn_826A1CC8(members, env, "autoSize", Value_82729EA0(10), Flags_82729EA0(2));
-    fn_826A1CC8(members, env, "condenseWhite", Value_82729EA0(10), Flags_82729EA0(2));
+    fn_826A1CC8(this, env, "condenseWhite", Value_82729EA0(10), Flags_82729EA0(2));
     fn_826A1CC8(members, env, "embedFonts", Value_82729EA0(10), Flags_82729EA0(2));
     fn_826A1CC8(members, env, "html", Value_82729EA0(10), Flags_82729EA0(2));
     fn_826A1CC8(members, env, "htmlText", Value_82729EA0(10), Flags_82729EA0(2));
