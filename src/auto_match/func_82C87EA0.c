@@ -70,8 +70,8 @@ static __forceinline unsigned int ReadBits(Reader_82C87EA0 *reader, unsigned int
 
     value += (unsigned int)(reader->cache >> (64 - remaining));
     available -= remaining;
-    reader->available = available;
     reader->cache <<= remaining;
+    reader->available = available;
     if (available < 0) {
         fn_82C4E5E8(reader);
     }
@@ -103,10 +103,24 @@ static __forceinline void SkipBits(Reader_82C87EA0 *reader, unsigned int remaini
     }
 }
 
+enum { VC1_OK = 0, VC1_ERROR = 1 };
+
+/* A repeated slice header still consumes the bits for these fields. Keep the
+ * first values and tolerate differences. Bitstream errors are checked separately. */
+#define SET_OR_CHECK(field, expr) do { \
+    if (apply) { \
+        (field) = (expr); \
+    } else if ((expr) != (field)) { \
+        status = rejectMismatch ? VC1_ERROR : VC1_OK; \
+    } \
+} while (0)
+
 int fn_82C87EA0(Decoder_82C87EA0 *decoder, int apply)
 {
     int count = 0;
     PanScanWin_82C87EA0 wins[4];
+    enum { rejectMismatch = 0 };
+    int status = VC1_OK;
     int rc;
 
     rc = fn_82C87D70(decoder, apply);
@@ -118,31 +132,17 @@ int fn_82C87EA0(Decoder_82C87EA0 *decoder, int apply)
     }
     if (decoder->interlace != 0) {
         if (decoder->pulldown != 0 && decoder->progressive == 0) {
-            if (apply) {
-                decoder->topFirst = ReadBits(decoder->reader, 1);
-                decoder->repeatFirst = ReadBits(decoder->reader, 1);
-            } else {
-                ReadBits(decoder->reader, 1);
-                ReadBits(decoder->reader, 1);
-            }
+            SET_OR_CHECK(decoder->topFirst, ReadBits(decoder->reader, 1));
+            SET_OR_CHECK(decoder->repeatFirst, ReadBits(decoder->reader, 1));
         } else {
-            if (apply) {
-                decoder->repeatFrames = ReadBits(decoder->reader, 2);
-            } else {
-                ReadBits(decoder->reader, 2);
-            }
+            SET_OR_CHECK(decoder->repeatFrames, ReadBits(decoder->reader, 2));
         }
     }
     if (decoder->panScan != 0) {
         fn_82C5CFF0(decoder, wins, &count);
     }
-    if (apply) {
-        decoder->rounding = ReadBits(decoder->reader, 1);
-        decoder->uvSampling = ReadBits(decoder->reader, 1);
-    } else {
-        ReadBits(decoder->reader, 1);
-        ReadBits(decoder->reader, 1);
-    }
+    SET_OR_CHECK(decoder->rounding, ReadBits(decoder->reader, 1));
+    SET_OR_CHECK(decoder->uvSampling, ReadBits(decoder->reader, 1));
     if (decoder->repeat != 0 && (decoder->profile == 0 || decoder->profile == 1)) {
         decoder->frameRepeat = ReadBits(decoder->reader, 2);
         if (decoder->frameRepeat == 3) {
@@ -157,7 +157,7 @@ int fn_82C87EA0(Decoder_82C87EA0 *decoder, int apply)
         if (format == 7) {
             format = ReadBits(decoder->reader, 4);
             if (format >= 14) {
-                return 1;
+                return VC1_ERROR;
             }
             rc = fn_82C5E1D8(decoder, format + 0x70, 1, apply);
         } else {
@@ -168,7 +168,7 @@ int fn_82C87EA0(Decoder_82C87EA0 *decoder, int apply)
         }
     }
     if (decoder->reader->error != 0) {
-        return 1;
+        return VC1_ERROR;
     }
     if (apply) {
         fn_82C49098(decoder->display, decoder, count, wins);
@@ -177,5 +177,5 @@ int fn_82C87EA0(Decoder_82C87EA0 *decoder, int apply)
             return rc;
         }
     }
-    return 0;
+    return status;
 }

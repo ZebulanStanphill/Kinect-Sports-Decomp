@@ -205980,7 +205980,7 @@
         ]
       },
       "auto_match/func_82AAFB78.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -230391,7 +230391,7 @@
         ]
       },
       "auto_match/func_82C60938.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -231208,10 +231208,9 @@
         ]
       },
       "auto_match/func_82C851E0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2",
-          "/QVMXReserve"
+          "/O2"
         ]
       },
       "auto_match/func_82C87D70.c": {
@@ -231221,9 +231220,9 @@
         ]
       },
       "auto_match/func_82C87EA0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O2"
         ]
       },
       "auto_match/func_82C88980.c": {
