@@ -1,10 +1,41 @@
-static int s_leftCur[5][16] = { { 1 } };
-static int s_leftNbr[5][16] = { { 1 } };
-static int s_topCur[5][16] = { { 1 } };
-static int s_topNbr[5][16] = { { 1 } };
-static int s_subblock[16] = { 1 };
+/* The four-type edge tables used by fn_82C9E1B8 end with this subblock
+ * mask. The five-type tables follow it in the same data block. All masks
+ * are addressed relative to s_leftNbr in the compiled filter. */
+static int s_4x4_subblock[16] = { 15, 95, 159, 223, 111, 127, 255, 255, 175, 255, 191, 255, 239, 255, 255, 255 };
 
+static int s_leftCur[5][16] = {
+    { 252, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 252, 253, 254, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 252, 252, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 252, 252, 253, 253, 252, 252, 253, 253, 254, 254, 255, 255, 254, 254, 255, 255 },
+    { 252, 252, 253, 253, 252, 252, 253, 253, 254, 254, 255, 255, 254, 254, 255, 255 },
+};
 
+static int s_leftNbr[5][16] = {
+    { 252, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 252, 253, 254, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 252, 255, 252, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 252, 253, 252, 253, 254, 255, 254, 255, 252, 253, 252, 253, 254, 255, 254, 255 },
+    { 252, 253, 252, 253, 254, 255, 254, 255, 252, 253, 252, 253, 254, 255, 254, 255 },
+};
+
+static int s_topCur[5][16] = {
+    { 243, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 243, 243, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 243, 247, 251, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 243, 243, 243, 243, 247, 247, 247, 247, 251, 251, 251, 251, 255, 255, 255, 255 },
+    { 243, 243, 243, 243, 247, 247, 247, 247, 251, 251, 251, 251, 255, 255, 255, 255 },
+};
+
+static int s_topNbr[5][16] = {
+    { 243, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 243, 255, 243, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 243, 247, 251, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 },
+    { 243, 247, 251, 255, 243, 247, 251, 255, 243, 247, 251, 255, 243, 247, 251, 255 },
+    { 243, 247, 251, 255, 243, 247, 251, 255, 243, 247, 251, 255, 243, 247, 251, 255 },
+};
+
+static int s_subblock[16] = { 15, 95, 159, 223, 111, 127, 255, 255, 175, 255, 191, 255, 239, 255, 255, 255 };
 typedef struct DecCtx {
     unsigned char pad0[0x88];
     int mbWidth;
@@ -27,7 +58,7 @@ void fn_82C9EA58(
     DecCtx *ctx,
     int mbX,
     int mbY,
-    unsigned int param_4,
+    unsigned int mode,
     char *curType,
     char *topType,
     char *leftType,
@@ -56,7 +87,7 @@ void fn_82C9EA58(
             if (curType[i] == 0) {
                 edge[i] = 0x0f;
             } else if (curType[i] == 1) {
-                edge[i] = -0x31;
+                edge[i] = (char)0xcf;
             } else if (curType[i] == 2) {
                 edge[i] = 0x3f;
             } else if (curType[i] == 4) {
@@ -85,7 +116,8 @@ void fn_82C9EA58(
         edge[5] &= ~0x03;
     }
 
-    if (ctx->picType != 2 && param_4 != 4) {
+    /* Suppress shared edges when both motion-vector components agree. */
+    if (ctx->picType != 2 && mode != 4) {
         int chromaIdx;
 
         if (!bTopEdge &&
@@ -100,8 +132,8 @@ void fn_82C9EA58(
             ctx->mvXLuma[lumaIdx] != 0x4000 &&
             ctx->mvXLuma[lumaIdx - 1] == ctx->mvXLuma[lumaIdx] &&
             ctx->mvYLuma[lumaIdx - 1] == ctx->mvYLuma[lumaIdx]) {
-            edge[0] &= (char)(s_leftNbr[leftType[1]][leftPat[1]] |
-                              s_leftCur[curType[0]][curPat[0]]);
+            edge[0] &= (char)(s_leftCur[curType[0]][curPat[0]] |
+                              s_leftNbr[leftType[1]][leftPat[1]]);
         }
 
         if (!bTopEdge &&
@@ -115,8 +147,8 @@ void fn_82C9EA58(
         if (ctx->mvXLuma[lumaIdx + 1] != 0x4000 &&
             ctx->mvXLuma[lumaIdx] == ctx->mvXLuma[lumaIdx + 1] &&
             ctx->mvYLuma[lumaIdx] == ctx->mvYLuma[lumaIdx + 1]) {
-            edge[1] &= (char)(s_leftCur[curType[1]][curPat[1]] |
-                              s_leftNbr[curType[0]][curPat[0]]);
+            edge[1] &= (char)(s_leftNbr[curType[0]][curPat[0]] |
+                              s_leftCur[curType[1]][curPat[1]]);
         }
 
         if (ctx->mvXLuma[lumaBotIdx] != 0x4000 &&
@@ -130,8 +162,8 @@ void fn_82C9EA58(
             ctx->mvXLuma[lumaBotIdx] != 0x4000 &&
             ctx->mvXLuma[lumaBotIdx - 1] == ctx->mvXLuma[lumaBotIdx] &&
             ctx->mvYLuma[lumaBotIdx - 1] == ctx->mvYLuma[lumaBotIdx]) {
-            edge[2] &= (char)(s_leftCur[curType[2]][curPat[2]] |
-                              s_leftNbr[leftType[3]][leftPat[3]]);
+            edge[2] &= (char)(s_leftNbr[leftType[3]][leftPat[3]] |
+                              s_leftCur[curType[2]][curPat[2]]);
         }
 
         if (ctx->mvXLuma[lumaBotIdx + 1] != 0x4000 &&
@@ -144,8 +176,8 @@ void fn_82C9EA58(
         if (ctx->mvXLuma[lumaBotIdx + 1] != 0x4000 &&
             ctx->mvXLuma[lumaBotIdx] == ctx->mvXLuma[lumaBotIdx + 1] &&
             ctx->mvYLuma[lumaBotIdx] == ctx->mvYLuma[lumaBotIdx + 1]) {
-            edge[3] &= (char)(s_leftCur[curType[3]][curPat[3]] |
-                              s_leftNbr[curType[2]][curPat[2]]);
+            edge[3] &= (char)(s_leftNbr[curType[2]][curPat[2]] |
+                              s_leftCur[curType[3]][curPat[3]]);
         }
 
         chromaIdx = ctx->mbWidth * mbY + mbX;
@@ -164,10 +196,10 @@ void fn_82C9EA58(
             ctx->mvXChroma[chromaIdx] != 0x4000 &&
             ctx->mvXChroma[chromaIdx - 1] == ctx->mvXChroma[chromaIdx] &&
             ctx->mvYChroma[chromaIdx - 1] == ctx->mvYChroma[chromaIdx]) {
-            edge[4] &= (char)(s_leftCur[curType[4]][curPat[4]] |
-                              s_leftNbr[leftType[4]][leftPat[4]]);
-            edge[5] &= (char)(s_leftCur[curType[5]][curPat[5]] |
-                              s_leftNbr[leftType[5]][leftPat[5]]);
+            edge[4] &= (char)(s_leftNbr[leftType[4]][leftPat[4]] |
+                              s_leftCur[curType[4]][curPat[4]]);
+            edge[5] &= (char)(s_leftNbr[leftType[5]][leftPat[5]] |
+                              s_leftCur[curType[5]][curPat[5]]);
         }
     }
 }

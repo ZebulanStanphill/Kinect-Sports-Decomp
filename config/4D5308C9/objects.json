@@ -231690,10 +231690,18 @@
         ]
       },
       "auto_match/func_82C9EA58.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "pool_aliases": {
+          "s_4x4_subblock": "lbl_83176F58-0x180",
+          "s_leftCur": "lbl_83176F58-0x140",
+          "s_leftNbr": "lbl_83176F58",
+          "s_topCur": "lbl_83176F58+0x140",
+          "s_topNbr": "lbl_83176F58+0x280",
+          "s_subblock": "lbl_83176F58+0x3c0"
+        }
       },
       "auto_match/func_82C9F2F0.c": {
         "status": "NonMatching",
