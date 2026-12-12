@@ -153818,12 +153818,14 @@
         ],
         "vc_include": true
       },
-      "auto_match/func_8283F970.c": {
-        "status": "NonMatching",
+      "auto_match/func_8283F970.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1",
-          "/Og-"
-        ]
+          "/Og-",
+          "/Oi"
+        ],
+        "vc_include": true
       },
       "auto_match/func_8283FF08.cpp": {
         "status": "Matching",
@@ -297832,11 +297834,34 @@
           "?find@AddressMap_82F95200@@QAA?AViterator@1@ABI@Z": "fn_82F95200"
         }
       },
-      "auto_match/func_82F94390.c": {
-        "status": "NonMatching",
+      "auto_match/func_82F94390.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/Od"
-        ]
+          "/Od",
+          "/EHs",
+          "/GS"
+        ],
+        "pool_aliases": {
+          "??0?$WeakRef_82F91510@VSgAddress_82F94060@@@@QAA@PAVSgAddress_82F94060@@@Z": "fn_82F8EF78",
+          "??0ScopedLock_82F90628@@QAA@PAVCritSec_82F93840@@@Z": "fn_82F90628",
+          "??0SgAddress_82F94060@@QAA@XZ": "fn_82F94060",
+          "??0value_type@AddressMap_82F95200@@QAA@ABIABQAVSgAddress_82F94060@@@Z": "fn_82F95360",
+          "??1?$WeakRef_82F91510@VSgAddress_82F94060@@@@UAA@XZ": "fn_82F8F000",
+          "??1ScopedLock_82F90628@@UAA@XZ": "fn_82F90680",
+          "??2@YAPAXI@Z": "fn_8265C9E0",
+          "??3@YAXPAX@Z": "fn_8265CA20",
+          "??4?$WeakRef_82F91510@VSgAddress_82F94060@@@@QAAAAV0@AAV0@@Z": "fn_82F95328",
+          "??8iterator@AddressMap_82F95200@@QBA_NABV01@@Z": "fn_82F921A0",
+          "??Citerator@AddressMap_82F95200@@QBAPAUvalue_type@1@XZ": "fn_82F952C0",
+          "?Register@SgAddress_82F94060@@QAAXUInAddr_82F94060@@PAVLogger_82F96B00@@@Z": "fn_82F94210",
+          "?end@AddressMap_82F95200@@QAA?AViterator@1@XZ": "fn_82F94750",
+          "?find@AddressMap_82F95200@@QAA?AViterator@1@ABI@Z": "fn_82F95200",
+          "?get@?$WeakRef_82F91510@VSgAddress_82F94060@@@@QAAPAVSgAddress_82F94060@@XZ": "fn_82F93A00",
+          "?insert@AddressMap_82F95200@@QAA?AUinsert_result@1@ABUvalue_type@1@@Z": "fn_82F94790",
+          "?reset@?$WeakRef_82F91510@VSgAddress_82F94060@@@@QAAXPAVSgAddress_82F94060@@@Z": "fn_82F91548",
+          "__security_check_cookie": "fn_82F6F870",
+          "__security_cookie": "lbl_831BB8F0"
+        }
       },
       "auto_match/func_82F94620.c": {
         "status": "Matching",
