@@ -1,16 +1,16 @@
 #include <sstream>
 
-/* std::string as the game lays it out (buffer, size, capacity); its out-of-line members keep their fn_ names. */
+/* std::string as the game lays it out (buffer, size, capacity); its out-of-line
+ * members keep their fn_ names. */
 class Str_8289FDC8;
-extern "C" void fn_82230180(Str_8289FDC8 *self);
 
 class Str_8289FDC8
 {
   public:
-    Str_8289FDC8(const char *text);                                                  /* fn_82230110 */
+    Str_8289FDC8(const char *text);                                                          /* fn_82230110 */
     Str_8289FDC8 &append(const Str_8289FDC8 &text, unsigned int offset, unsigned int count); /* fn_8223DEF8 */
-    Str_8289FDC8 &append(const char *text, unsigned int count);                      /* fn_8223DFF0 */
-    void assignRv(Str_8289FDC8 &&other);                                             /* fn_822402F8 */
+    Str_8289FDC8 &append(const char *text, unsigned int count);                              /* fn_8223DFF0 */
+    void assignRv(Str_8289FDC8 &&other);                                                     /* fn_822402F8 */
 
     __forceinline Str_8289FDC8(Str_8289FDC8 &&other)
     {
@@ -20,10 +20,7 @@ class Str_8289FDC8
         assignRv(static_cast<Str_8289FDC8 &&>(other));
     }
 
-    __forceinline ~Str_8289FDC8()
-    {
-        fn_82230180(this);
-    }
+    ~Str_8289FDC8();
 
     __forceinline bool empty() const
     {
@@ -56,26 +53,13 @@ extern const char lbl_82196582[];
 extern const char lbl_82196824[];
 }
 
-template <>
-__forceinline void std::basic_ios<char, std::char_traits<char> >::init(
-    std::basic_streambuf<char, std::char_traits<char> > *buffer, bool isStd)
-{
-    fn_8223CD08(this, buffer, isStd);
-}
-
-template <>
-__forceinline std::string std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::str() const
-{
-    return fn_822403C8(this);
-}
-
 struct Machine_8289FDC8 {
     int pad0[2];
-    int sessionId;           /* 0x08 */
-    int userId;              /* 0x0c */
+    int sessionId; /* 0x08 */
+    int userId;    /* 0x0c */
     char pad10[0x26 - 0x10];
-    bool isLocal;            /* 0x26 */
-    int networkId;           /* 0x28 */
+    bool isLocal;             /* 0x26 */
+    int networkId;            /* 0x28 */
     Str_8289FDC8 displayName; /* 0x2c */
 };
 
@@ -94,9 +78,9 @@ extern "C" std::string fn_8289FDC8(const Machine_8289FDC8 *self, bool colored)
                                     fn_8223B728(
                                         fn_82240158(fn_82240158(os, "<font color=blue>MACHINE</font>{"),
                                                     self->isLocal ? "Local" : "Remote"),
-                                        !self->displayName.empty()
-                                            ? Str_8289FDC8(", <font color=green>") + self->displayName + "</font>"
-                                            : Str_8289FDC8(lbl_82196582)),
+                                        !self->displayName.empty() ? Str_8289FDC8(", <font color=green>") +
+                                                                         self->displayName + "</font>"
+                                                                   : Str_8289FDC8(lbl_82196582)),
                                     ", UID="),
                                 self->userId),
                             ", SID="),
@@ -111,13 +95,12 @@ extern "C" std::string fn_8289FDC8(const Machine_8289FDC8 *self, bool colored)
                     fn_8223FBB0(
                         fn_82240158(
                             fn_8223FBB0(
-                                fn_82240158(
-                                    fn_8223B728(fn_82240158(fn_82240158(os, "MACHINE{"),
-                                                            self->isLocal ? "Local" : "Remote"),
-                                                !self->displayName.empty()
-                                                    ? Str_8289FDC8(lbl_82196824) + self->displayName
-                                                    : Str_8289FDC8(lbl_82196582)),
-                                    ", UID="),
+                                fn_82240158(fn_8223B728(fn_82240158(fn_82240158(os, "MACHINE{"),
+                                                                    self->isLocal ? "Local" : "Remote"),
+                                                        !self->displayName.empty()
+                                                            ? Str_8289FDC8(lbl_82196824) + self->displayName
+                                                            : Str_8289FDC8(lbl_82196582)),
+                                            ", UID="),
                                 self->userId),
                             ", SID="),
                         self->sessionId),
@@ -125,5 +108,5 @@ extern "C" std::string fn_8289FDC8(const Machine_8289FDC8 *self, bool colored)
                 self->networkId),
             "}");
     }
-    return os.str();
+    return fn_822403C8(os.rdbuf());
 }

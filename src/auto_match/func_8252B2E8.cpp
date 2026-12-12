@@ -58,18 +58,20 @@ extern "C" void fn_8252B2E8(void *self)
     fn_8252BAB8(self, lbl_82196288, 0, 0);
     Obj_8252B2E8 *resources = selfCopy;
     unsigned int i;
+    unsigned int off;
     if (resources->arr1) {
         i = 0;
-        while (i < selfCopy->count1) {
-            VObj_8252B2E8 **entries = resources->arr1;
-            if (entries[i]) {
-                entries[i]->Destroy();
-                entries = resources->arr1;
-                delete entries[i];
-                entries = resources->arr1;
-                entries[i] = 0;
-            }
-            i++;
+        if (i < selfCopy->count1) {
+            off = 0;
+            do {
+                if (*(VObj_8252B2E8 **)((char *)resources->arr1 + off)) {
+                    (*(VObj_8252B2E8 **)((char *)resources->arr1 + off))->Destroy();
+                    delete *(VObj_8252B2E8 **)((char *)resources->arr1 + off);
+                    *(VObj_8252B2E8 **)((char *)resources->arr1 + off) = 0;
+                }
+                i++;
+                off += 4;
+            } while (i < selfCopy->count1);
         }
         fn_82522ED8((int)selfCopy->arr1);
         selfCopy->arr1 = 0;
@@ -92,12 +94,14 @@ extern "C" void fn_8252B2E8(void *self)
     if (resources->arr3) {
         i = 0;
         if (i < selfCopy->count1) {
+            off = 0;
             do {
-                if (resources->arr3[i].b) {
-                    fn_8251FA58((int)((char *)resources->arr3[i].b - 4));
-                    resources->arr3[i].b = 0;
+                if (((Pair8_8252B2E8 *)((char *)resources->arr3 + off))->b) {
+                    fn_8251FA58((int)((char *)((Pair8_8252B2E8 *)((char *)resources->arr3 + off))->b - 4));
+                    ((Pair8_8252B2E8 *)((char *)resources->arr3 + off))->b = 0;
                 }
                 i++;
+                off += 8;
             } while (i < selfCopy->count1);
         }
         fn_82522ED8((int)selfCopy->arr3);
@@ -123,12 +127,14 @@ extern "C" void fn_8252B2E8(void *self)
     if (resources->arr5) {
         i = 0;
         if (i < selfCopy->count1) {
+            off = 0;
             do {
-                if (resources->arr5[i]) {
-                    resources->arr5[i]->Release();
-                    resources->arr5[i] = 0;
+                if (*(Res_8252B2E8 **)((char *)resources->arr5 + off)) {
+                    (*(Res_8252B2E8 **)((char *)resources->arr5 + off))->Release();
+                    *(Res_8252B2E8 **)((char *)resources->arr5 + off) = 0;
                 }
                 i++;
+                off += 4;
             } while (i < selfCopy->count1);
         }
         fn_82522ED8((int)selfCopy->arr5);
@@ -179,7 +185,7 @@ extern "C" void fn_8252B2E8(void *self)
         selfCopy->arr8 = 0;
     }
     if (selfCopy->arr9) {
-        i = 0;
+        unsigned int i = 0;
         if (i < selfCopy->count2) {
             do {
                 if (selfCopy->arr9[i].b) {

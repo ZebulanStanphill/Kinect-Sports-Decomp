@@ -9,6 +9,31 @@ struct hkVersionRegistryUpdater {
     int(HK_CALL *optionalCustomFunction)(void *objects, void *tracker);
 };
 
+template <int SIZE> static HK_FORCE_INLINE void memCpyOneAligned(void *dst, const void *src)
+{
+    hkUint32 *d = static_cast<hkUint32 *>(dst);
+    const hkUint32 *s = static_cast<const hkUint32 *>(src);
+    for (int n = 0; n != SIZE / 4; n++) {
+        d[n] = s[n];
+    }
+}
+
+template <typename T, typename A> class Arr132 : public hkArray<T, A>
+{
+  public:
+    HK_FORCE_INLINE ~Arr132()
+    {
+    }
+
+    HK_FORCE_INLINE void removeAt(int index)
+    {
+        this->m_size--;
+        if (this->m_size != index) {
+            memCpyOneAligned<sizeof(T)>(this->m_data + index, this->m_data + this->m_size);
+        }
+    }
+};
+
 extern "C" int fn_82E132A0(void *registry, const char *fromVersion, const char *toVersion,
                            hkArray<const hkVersionRegistryUpdater *, hkContainerTempAllocator> &path)
 {
@@ -17,11 +42,11 @@ extern "C" int fn_82E132A0(void *registry, const char *fromVersion, const char *
     }
 
     hkVersionRegistry *versions = static_cast<hkVersionRegistry *>(registry);
-    hkArray<int, hkContainerTempAllocator> successors;
+    Arr132<int, hkContainerTempAllocator> successors;
     successors.setSize(versions->m_updaters.getSize(), -1);
 
-    hkArray<int, hkContainerTempAllocator> remaining;
-    hkArray<int, hkContainerTempAllocator> frontier;
+    Arr132<int, hkContainerTempAllocator> remaining;
+    Arr132<int, hkContainerTempAllocator> frontier;
     for (int i = 0; i < versions->m_updaters.getSize(); ++i) {
         const hkVersionRegistryUpdater *target = versions->m_updaters[i];
         if (hkString::strCmp(toVersion, target->toVersion) == 0) {
@@ -37,7 +62,7 @@ extern "C" int fn_82E132A0(void *registry, const char *fromVersion, const char *
     }
 
     while (!frontier.isEmpty()) {
-        hkArray<int, hkContainerTempAllocator> next;
+        Arr132<int, hkContainerTempAllocator> next;
         for (int i = remaining.getSize() - 1; i >= 0; --i) {
             int candidate = remaining[i];
             for (int j = 0; j < frontier.getSize(); ++j) {
@@ -56,11 +81,7 @@ extern "C" int fn_82E132A0(void *registry, const char *fromVersion, const char *
                         return 0;
                     }
                     next.pushBack(candidate);
-                    int last = --remaining.m_size;
-                    if (last != i) {
-                        int moved = remaining[last];
-                        remaining[i] = moved;
-                    }
+                    remaining.removeAt(i);
                 }
             }
         }

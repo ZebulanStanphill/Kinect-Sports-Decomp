@@ -65,7 +65,6 @@ extern "C" void fn_8292B9E8(Accumulator_82B90378 *self, unsigned int row, unsign
     unsigned int i = 0;
     if (self->count > 0) {
         int next = current + direction;
-        int previous = current - direction;
         do {
             float bias = dither[i & 3];
             float x = (source[current].x + carryX) * 65535.0f;
@@ -78,18 +77,18 @@ extern "C" void fn_8292B9E8(Accumulator_82B90378 *self, unsigned int row, unsign
             // The pending row has one extra slot at either end.
             if (self->pending != 0) {
                 float errorX = (x - (float)qX) * (1.0f / 65535.0f);
-                self->pending[previous + 1].x += errorX * 0.1875f;
+                self->pending[(int)current - direction + 1].x += errorX * 0.1875f;
                 self->pending[current + 1].x += errorX * 0.3125f;
                 self->pending[next + 1].x += errorX * 0.0625f;
                 carryX = (float)(errorX * 0.4375);
                 float errorY = (y - (float)qY) * (1.0f / 65535.0f);
-                self->pending[previous + 1].y += errorY * 0.1875f;
+                self->pending[(int)current - direction + 1].y += errorY * 0.1875f;
                 self->pending[current + 1].y += errorY * 0.3125f;
                 Vec4_82B90378 *pending = self->pending;
                 pending[next + 1].y += errorY * 0.0625f;
                 carryY = (float)(errorY * 0.4375);
                 float errorZ = (z - (float)qZ) * (1.0f / 65535.0f);
-                self->pending[previous + 1].z += errorZ * 0.1875f;
+                self->pending[(int)current - direction + 1].z += errorZ * 0.1875f;
                 {
                     float *pZ = &self->pending[current + 1].z;
                     *pZ += errorZ * 0.3125f;
@@ -107,7 +106,6 @@ extern "C" void fn_8292B9E8(Accumulator_82B90378 *self, unsigned int row, unsign
             destination->x = (unsigned short)qX;
             destination += direction;
             current += direction;
-            previous += direction;
             next += direction;
             ++i;
         } while (i < self->count);

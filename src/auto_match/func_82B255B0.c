@@ -12,11 +12,11 @@ typedef struct Flags_82B255B0 {
 } Flags_82B255B0;
 
 typedef struct Use_82B255B0 {
-    Flags_82B255B0 flags;          /* 0x00 */
-    unsigned int pad4;             /* 0x04 */
-    struct Use_82B255B0 *next;     /* 0x08 */
-    Instruction_82B255B0 *owner;   /* 0x0c */
-    Instruction_82B255B0 *user;    /* 0x10 */
+    Flags_82B255B0 flags;        /* 0x00 */
+    unsigned int pad4;           /* 0x04 */
+    struct Use_82B255B0 *next;   /* 0x08 */
+    Instruction_82B255B0 *owner; /* 0x0c */
+    Instruction_82B255B0 *user;  /* 0x10 */
 } Use_82B255B0;
 
 typedef struct Constant_82B255B0 {
@@ -26,10 +26,20 @@ typedef struct Constant_82B255B0 {
     double maximum[4];              /* 0x28 */
 } Constant_82B255B0;
 
+typedef struct SwizzleParts_82B255B0 {
+    unsigned short flagsC;
+    unsigned short swizzle;
+} SwizzleParts_82B255B0;
+
+typedef union SwizzleWord_82B255B0 {
+    unsigned int raw;
+    SwizzleParts_82B255B0 parts;
+} SwizzleWord_82B255B0;
+
 struct Instruction_82B255B0 {
-    unsigned int link0;            /* 0x0 */
-    Use_82B255B0 *uses;            /* 0x4 */
-    unsigned int flags8a : 7;      /* 0x8 */
+    unsigned int link0;       /* 0x0 */
+    Use_82B255B0 *uses;       /* 0x4 */
+    unsigned int flags8a : 7; /* 0x8 */
     unsigned int moved : 1;
     unsigned int flags8b : 2;
     unsigned int operandCount : 3;
@@ -39,16 +49,15 @@ struct Instruction_82B255B0 {
     unsigned int flags8d : 2;
     unsigned int outputMask : 4;
     unsigned int flags8e : 1;
-    unsigned int flagsC : 16;      /* 0xC */
-    unsigned int swizzle : 16;     /* 0xE */
-    Constant_82B255B0 *constants;  /* 0x10 */
-    unsigned int reserved14;       /* 0x14 */
-    unsigned int reserved18;       /* 0x18 */
-    unsigned int type;             /* 0x1C */
-    unsigned int reserved20;       /* 0x20 */
-    unsigned int prev;             /* 0x24 */
-    unsigned int next;             /* 0x28 */
-    Use_82B255B0 *operands[4];     /* 0x2C */
+    SwizzleWord_82B255B0 swizzle; /* 0xC */
+    Constant_82B255B0 *constants; /* 0x10 */
+    unsigned int reserved14;      /* 0x14 */
+    unsigned int reserved18;      /* 0x18 */
+    unsigned int type;            /* 0x1C */
+    unsigned int reserved20;      /* 0x20 */
+    unsigned int prev;            /* 0x24 */
+    unsigned int next;            /* 0x28 */
+    Use_82B255B0 *operands[4];    /* 0x2C */
 };
 
 typedef struct Compiler_82B255B0 {
@@ -206,10 +215,13 @@ Instruction_82B255B0 *fn_82B255B0(Compiler_82B255B0 *compiler, Instruction_82B25
 
         if (bit & used) {
             copy->operands[count] = fn_82AD1978(copy, operand);
-            bits = ((instruction->swizzle >> (unsigned short)(i * 4)) & 0xF) << (count * 4);
-            mask = 0xF << (count * 4);
-            if ((copy->swizzle & mask) != bits) {
-                copy->swizzle = (copy->swizzle & ~mask) | bits;
+            {
+                unsigned int cur = copy->swizzle.raw;
+                bits = ((instruction->swizzle.parts.swizzle >> (unsigned short)(i * 4)) & 0xF) << (count * 4);
+                mask = 0xF << (count * 4);
+                if (((cur & mask) & 0xFFFF) != bits) {
+                    copy->swizzle.parts.swizzle = (unsigned short)((cur & ~mask) | bits);
+                }
             }
             if (constant != 0) {
                 fn_82B82378(copy, count, constant->minimum[i], constant->maximum[i], compiler);

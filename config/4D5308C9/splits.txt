@@ -17594,7 +17594,7 @@ auto_match/func_82350810.c:
 	.pdata      start:0x821E4928 end:0x821E4930
 	.text       start:0x82350810 end:0x82350884
 
-game/sport/sport/func_82350888.c:
+game/sport/sport/func_82350888.cpp:
 	.rdata      start:0x82195428 end:0x82195450
 	.pdata      start:0x821E4930 end:0x821E4938
 	.text       start:0x82350888 end:0x82350D88
@@ -41233,7 +41233,7 @@ R1SDK/red/Ghoulies/game/audio/audio_main/func_82534950.cpp:
 	.pdata      start:0x821EEA70 end:0x821EEA78
 	.text       start:0x82534950 end:0x82534D2C
 
-R1SDK/red/Ghoulies/game/audio/audio_main/func_82534D30.c:
+R1SDK/red/Ghoulies/game/audio/audio_main/func_82534D30.cpp:
 	.pdata      start:0x821EEA78 end:0x821EEA80
 	.text       start:0x82534D30 end:0x82535294
 
@@ -96251,11 +96251,11 @@ auto_match/func_828A0518.c:
 	.pdata      start:0x82204670 end:0x82204678
 	.text       start:0x828A0518 end:0x828A0594
 
-R1SDK/NetworkLibrary/NetworkLibrary/GenericMachine/func_828A0598.c:
+R1SDK/NetworkLibrary/NetworkLibrary/GenericMachine/func_828A0598.cpp:
 	.pdata      start:0x82204678 end:0x82204680
 	.text       start:0x828A0598 end:0x828A0634
 
-R1SDK/NetworkLibrary/NetworkLibrary/GenericMachine/func_828A0638.c:
+R1SDK/NetworkLibrary/NetworkLibrary/GenericMachine/func_828A0638.cpp:
 	.pdata      start:0x82204680 end:0x82204688
 	.text       start:0x828A0638 end:0x828A06D4
 
@@ -101686,7 +101686,7 @@ auto_match/func_828E51D0.c:
 	.pdata      start:0x82206A08 end:0x82206A10
 	.text       start:0x828E51D0 end:0x828E5334
 
-R1SDK/NetworkLibrary/NetworkLibrary/NetworkWrapperAdditional/Function/Function/func_828E5338.c:
+R1SDK/NetworkLibrary/NetworkLibrary/NetworkWrapperAdditional/Function/Function/func_828E5338.cpp:
 	.pdata      start:0x82206A10 end:0x82206A18
 	.text       start:0x828E5338 end:0x828E53D4
 
@@ -116739,7 +116739,7 @@ auto_match/func_82A88F60.c:
 	.pdata      start:0x8220D340 end:0x8220D348
 	.text       start:0x82A88F60 end:0x82A88FEC
 
-auto_match/func_82A88FF0.c:
+auto_match/func_82A88FF0.cpp:
 	.pdata      start:0x8220D348 end:0x8220D350
 	.text       start:0x82A88FF0 end:0x82A892D0
 
@@ -116755,7 +116755,7 @@ auto_match/func_82A89508.c:
 	.pdata      start:0x8220D360 end:0x8220D368
 	.text       start:0x82A89508 end:0x82A89594
 
-auto_match/func_82A89598.c:
+auto_match/func_82A89598.cpp:
 	.pdata      start:0x8220D368 end:0x8220D370
 	.text       start:0x82A89598 end:0x82A898C8
 
@@ -116775,7 +116775,7 @@ auto_match/func_82A89B90.c:
 	.pdata      start:0x8220D388 end:0x8220D390
 	.text       start:0x82A89B90 end:0x82A89C1C
 
-auto_match/func_82A89C20.c:
+auto_match/func_82A89C20.cpp:
 	.pdata      start:0x8220D390 end:0x8220D398
 	.text       start:0x82A89C20 end:0x82A89F7C
 
@@ -123420,7 +123420,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D358.c:
 	.pdata      start:0x82210488 end:0x82210490
 	.text       start:0x82B7D358 end:0x82B7D3B0
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D3B0.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D3B0.cpp:
 	.pdata      start:0x82210490 end:0x82210498
 	.text       start:0x82B7D3B0 end:0x82B7D97C
 
@@ -125156,7 +125156,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BAC8F8.c:
 	.pdata      start:0x82211178 end:0x82211180
 	.text       start:0x82BAC8F8 end:0x82BACA30
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BACA30.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BACA30.cpp:
 	.pdata      start:0x82211180 end:0x82211188
 	.text       start:0x82BACA30 end:0x82BACE0C
 
@@ -188676,7 +188676,7 @@ auto_match/func_83069600.c:
 	.pdata      start:0x822280B8 end:0x822280C0
 	.text       start:0x83069600 end:0x830697DC
 
-auto_match/func_830697E0.c:
+auto_match/func_830697E0.cpp:
 	.pdata      start:0x822280C0 end:0x822280C8
 	.text       start:0x830697E0 end:0x83069C24
 

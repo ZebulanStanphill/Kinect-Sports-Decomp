@@ -4,18 +4,18 @@ typedef struct Instr_82961A48 {
 
 typedef struct Compiler_82961A48 {
     char pad00[0xc];
-    unsigned int count;          /* 0x0c */
+    unsigned int count; /* 0x0c */
     char pad10[0x8];
-    Instr_82961A48 **instrs;     /* 0x18 */
+    Instr_82961A48 **instrs; /* 0x18 */
     char pad1C[0x50];
-    unsigned int flags6C;        /* 0x6c */
-    unsigned int flags70;        /* 0x70 */
+    unsigned int flags6C; /* 0x6c */
+    unsigned int flags70; /* 0x70 */
     char pad74[0x56];
-    unsigned short version;      /* 0xca */
-    unsigned int flagsCC;        /* 0xcc */
+    unsigned short version; /* 0xca */
+    unsigned int flagsCC;   /* 0xcc */
     char padD0[0x30];
-    unsigned int curIndex;       /* 0x100 */
-    Instr_82961A48 *cur;         /* 0x104 */
+    unsigned int curIndex; /* 0x100 */
+    Instr_82961A48 *cur;   /* 0x104 */
 } Compiler_82961A48;
 
 extern int fn_829616A8(Compiler_82961A48 *self);
@@ -62,6 +62,19 @@ static __forceinline unsigned int select_82961A48(Compiler_82961A48 *self, unsig
     unsigned int index = i;
     Instr_82961A48 *cur;
     self->curIndex = index;
+    self->cur = self->instrs[index];
+    cur = self->cur;
+    return cur->token & 0xfff00000;
+}
+
+static __forceinline unsigned int select_bp_82961A48(Compiler_82961A48 *self, unsigned int i)
+{
+    unsigned int index = i;
+    Instr_82961A48 *cur;
+    {
+        unsigned int *pIdx = &self->curIndex;
+        *pIdx = index;
+    }
     self->cur = self->instrs[index];
     cur = self->cur;
     return cur->token & 0xfff00000;
@@ -188,7 +201,7 @@ int fn_82961A48(Compiler_82961A48 *self)
         }
 
         for (i6 = 0; i6 < self->count; i6++) {
-            switch (select_82961A48(self, i6)) {
+            switch (select_bp_82961A48(self, i6)) {
             case 0x10500000:
                 hr = self->version >= 0x200 ? fn_8294C648(self) : 1;
                 break;
@@ -221,7 +234,7 @@ int fn_82961A48(Compiler_82961A48 *self)
             }
             for (j = 0; j < self->count; j++) {
                 hr = 1;
-                if (select_82961A48(self, j) == 0x70000000) {
+                if (select_bp_82961A48(self, j) == 0x70000000) {
                     fn_82959828(self);
                 }
             }

@@ -1,30 +1,37 @@
-#include "xdk/vectorintrinsics.h"
+#define __sync() __emit(0x7C0004AC)
 
-extern int KeSetEvent();
-extern unsigned int lbl_83215000[];
+extern unsigned __int64 __mftb(void);
+extern int KeSetEvent(void *, int, int);
+
+typedef struct Node_829C93E0 {
+    char pad0[0x34];
+    unsigned int flag;
+    int pad38;
+    unsigned int timestamp;
+} Node_829C93E0;
+
+typedef struct Globals_829C93E0 {
+    char pad0[0x34];
+    int event1[4];
+    int event2[4];
+    char pad54[0x22d0];
+    Node_829C93E0 *table[6];
+    int index;
+} Globals_829C93E0;
+
+extern Globals_829C93E0 lbl_83215000;
 
 void fn_829C93E0(void)
 {
-    unsigned int r3, r4, r5, r7, r8, r9, r10, r11;
+    Node_829C93E0 *node = lbl_83215000.table[lbl_83215000.index];
 
-    r11 = (unsigned int)&lbl_83215000;
-    r9 = r11 + (8996);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (9020))));
-    r8 = (r10 << 2);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r9))));
-    if (((r10) == (0))) goto L_829C9428;
-    *(unsigned int *)(((char *)(r10) + (60))) = (unsigned int)(r9);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (52))));
-    if (((r7) == (0))) goto L_829C9428;
-    r5 = 0;
-    r4 = 1;
-    r3 = r11 + (52);
-    KeSetEvent(r3, r4, r5);
-    return;
-L_829C9428:
-    r5 = 0;
-    r4 = 1;
-    r3 = r11 + (68);
-    KeSetEvent(r3, r4, r5);
-    return;
+    if (node != 0) {
+        node->timestamp = (unsigned int)__mftb();
+        __sync();
+        if (node->flag != 0) {
+            KeSetEvent(lbl_83215000.event1, 1, 0);
+            return;
+        }
+    }
+    KeSetEvent(lbl_83215000.event2, 1, 0);
 }

@@ -12,13 +12,14 @@ typedef hkPointerMap<const hkClass *, int> ClassMap_82E1A150;
 
 extern "C" {
 int fn_82CEA160(ClassMap_82E1A150 *map, hkMemoryAllocator &alloc, const hkClass *key, int value); // insert
-int fn_82CEA220(ClassMap_82E1A150 *map, const hkClass *key); // findKey
-const hkClass *fn_82CEAC28(const hkClass *klass);            // hkClass::getParent
-void fn_82CEB1B0(hkClass *klass, int size);                   // hkClass::setObjectSize
-void fn_82DB9F80(hkArray<const hkClass *, hkContainerTempAllocator> *array, hkMemoryAllocator &alloc, int index,
-                 int numToRemove, const hkClass *const *elements, int numToInsert); // _spliceInto
+int fn_82CEA220(ClassMap_82E1A150 *map, const hkClass *key);                                      // findKey
+const hkClass *fn_82CEAC28(const hkClass *klass); // hkClass::getParent
+void fn_82CEB1B0(hkClass *klass, int size);       // hkClass::setObjectSize
+void fn_82DB9F80(hkArray<const hkClass *, hkContainerTempAllocator> *array, hkMemoryAllocator &alloc,
+                 int index, int numToRemove, const hkClass *const *elements, int numToInsert); // _spliceInto
 int fn_82E19FD8(const hkClassMember *member, int type, int bytesInPointer); // the member's alignment
-int fn_82E19DD8(const hkClassMember *member, const hkStructureLayout::LayoutRules *rules, int type); // its size
+int fn_82E19DD8(const hkClassMember *member, const hkStructureLayout::LayoutRules *rules,
+                int type); // its size
 }
 
 // hkArray::insertAt(0, element): the element is passed by reference.
@@ -36,16 +37,15 @@ static HK_FORCE_INLINE void alignUp(int &offset, int align)
     }
 }
 
-extern "C" void fn_82E1A150(hkClass &klass, const hkStructureLayout::LayoutRules &rules, ClassMap_82E1A150 &done,
-                            int recurse)
+extern "C" void fn_82E1A150(hkClass &klass, const hkStructureLayout::LayoutRules &rules,
+                            ClassMap_82E1A150 &done, int recurse)
 {
     fn_82CEA160(&done, hkMemoryRouter::getInstance().heap(), &klass, 0);
     if (recurse) {
         int numMembers = klass.getNumMembers();
         for (int i = 0; i < numMembers; i++) {
             hkClassMember &member = klass.getMember(i);
-            if (member.m_class &&
-                fn_82CEA220(&done, &member.getStructClass()) > done.m_map.m_hashMod) {
+            if (member.m_class && fn_82CEA220(&done, &member.getStructClass()) > done.m_map.m_hashMod) {
                 fn_82E1A150(const_cast<hkClass &>(member.getStructClass()), rules, done, recurse);
             }
         }
@@ -70,7 +70,7 @@ extern "C" void fn_82E1A150(hkClass &klass, const hkStructureLayout::LayoutRules
         }
         for (int i = 0; i < c->getNumDeclaredMembers(); i++) {
             hkClassMember &member = const_cast<hkClassMember &>(c->getDeclaredMember(i));
-            if (offset == 0 && h != 0 && !rules.m_emptyBaseClassOptimization) {
+            if (offset == 0 && (int)(h * sizeof(hkClass *)) != 0 && !rules.m_emptyBaseClassOptimization) {
                 offset = 1;
             }
             int align = fn_82E19FD8(&member, member.m_type, rules.m_bytesInPointer);

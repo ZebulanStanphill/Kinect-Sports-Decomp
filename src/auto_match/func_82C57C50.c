@@ -69,7 +69,7 @@ int fn_82C57C50(BitReader_82C57C50 *reader, const unsigned int *table1, const in
         if (code == 1) {
             if (GetBit(reader)) {
                 if (invert) {
-                    goto fail;
+                    goto inv_fail;
                 }
                 invert = 1;
             } else {
@@ -87,7 +87,6 @@ int fn_82C57C50(BitReader_82C57C50 *reader, const unsigned int *table1, const in
         } else {
             int idx = ReadBits(reader, 4);
             if (idx == 15) {
-fail:
                 *out_val = val;
                 return 1;
             }
@@ -101,4 +100,7 @@ fail:
     }
     *out_val = val;
     return 0;
+inv_fail:
+    *out_val = val;
+    return 1;
 }

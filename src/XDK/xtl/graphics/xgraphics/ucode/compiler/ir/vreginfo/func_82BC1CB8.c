@@ -2,37 +2,37 @@ typedef struct VRegInfo_82BC1CB8 VRegInfo_82BC1CB8;
 
 typedef struct Table_82BC1CB8 {
     char pad0[0x18];
-    void *slots[0x23];   /* 0x18 */
-    void *users;         /* 0xa4 */
+    void *slots[0x23]; /* 0x18 */
+    void *users;       /* 0xa4 */
     char padA8[0x4];
-    void *registers;     /* 0xac */
+    void *registers; /* 0xac */
 } Table_82BC1CB8;
 
 typedef struct Node_82BC1CB8 {
     char pad0[0x1c];
-    void *value;         /* 0x1c */
+    void *value; /* 0x1c */
     char pad20[0x64];
-    int opcode;          /* 0x84 */
+    int opcode; /* 0x84 */
 } Node_82BC1CB8;
 
 typedef struct Compiler_82BC1CB8 {
     char pad0[0x5ac];
-    void *arena;               /* 0x5ac */
+    void *arena; /* 0x5ac */
     char pad5b0[0x50];
-    void *state;               /* 0x600 */
+    void *state; /* 0x600 */
     char pad604[0x4ac];
-    Table_82BC1CB8 *table;     /* 0xab0 */
+    Table_82BC1CB8 *table; /* 0xab0 */
 } Compiler_82BC1CB8;
 
 typedef struct OpInfo_82BC1CB8 {
     int unk00;
     int unk04;
-    int op0E;    /* 0x08 */
-    int op1E;    /* 0x0c */
-    int op0C;    /* 0x10 */
-    int op1C;    /* 0x14 */
-    int op0D;    /* 0x18 */
-    int op1D;    /* 0x1c */
+    int op0E; /* 0x08 */
+    int op1E; /* 0x0c */
+    int op0C; /* 0x10 */
+    int op1C; /* 0x14 */
+    int op0D; /* 0x18 */
+    int op1D; /* 0x1c */
 } OpInfo_82BC1CB8;
 
 typedef struct SlotInfo_82BC1CB8 {
@@ -52,7 +52,7 @@ extern unsigned int fn_82B9CD20(void *state, int *out, void (*cb)(void *, const 
                                 void *user);
 extern void fn_82B7C800(void *user, const char *format, int a, int b, int c);
 extern void fn_82AB15D0(int level, const char *format, const char *expr, const char *file, int line);
-extern void *fn_82BAFE48(void *registers, int kind);
+extern void *fn_82BAFE48(void *registers, int kind, int slot);
 extern void *fn_82B7BD28(void *arena, unsigned int size);
 extern void *fn_82BC3A28(void *memory, VRegInfo_82BC1CB8 *owner, Compiler_82BC1CB8 *compiler);
 extern void fn_82BC5580(void *users, void *node);
@@ -61,10 +61,10 @@ extern void fn_82BC2958(void *node, int index, void *value);
 extern void fn_82BC0A30(void *value, void *node);
 extern Node_82BC1CB8 *fn_82BC43D8(int opcode, Compiler_82BC1CB8 *compiler);
 
-#define VREG_ASSERT(e, line)                                                                                \
-    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e,                                                   \
-                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\ir\\" \
-                "vreginfo.cpp",                                                                          \
+#define VREG_ASSERT(e, line)                                                                                 \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e,                                                       \
+                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\ir\\"  \
+                "vreginfo.cpp",                                                                              \
                 line)
 
 VRegInfo_82BC1CB8 *fn_82BC1CB8(VRegInfo_82BC1CB8 *self, int arg, int kind, Compiler_82BC1CB8 *compiler)
@@ -101,7 +101,7 @@ VRegInfo_82BC1CB8 *fn_82BC1CB8(VRegInfo_82BC1CB8 *self, int arg, int kind, Compi
         void **memory;
         void *created;
 
-        value = fn_82BAFE48(table->registers, 0xf);
+        value = fn_82BAFE48(table->registers, 0xf, slot);
         arena = compiler->arena;
         memory = (void **)fn_82B7BD28(arena, 0x3c4);
         *memory = arena;

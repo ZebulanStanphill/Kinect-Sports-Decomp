@@ -41,8 +41,8 @@ typedef struct {
     int f3b4;
 } Inst;
 
-static const Swiz4 s_swiz_zzzz = {{2, 2, 2, 2}};
 static const Swiz4 s_swiz_yyyy = {{1, 1, 1, 1}};
+static const Swiz4 s_swiz_zzzz = {{2, 2, 2, 2}};
 
 Inst *fn_82BAA2E0(int *param_1, Inst *param_2)
 {
@@ -54,13 +54,16 @@ Inst *fn_82BAA2E0(int *param_1, Inst *param_2)
     Inst *i1, *i2, *i3, *i4, *i5, *i6;
 
     if (param_2->f50 != 0) {
-        fn_82AB15D0(
-            0, "Assertion failed: %s (%s:%u)", "lit->GetOperandType(0) == REGTYPE_TEMP",
-            "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\asm\\asm.cpp",
-            0x7db);
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "lit->GetOperandType(0) == REGTYPE_TEMP",
+                    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\"
+                    "compiler\\asm\\asm.cpp",
+                    0x7db);
     }
 
-    reg = fn_82BD09F0(*(int *)(*param_1 + 0xab0), param_2);
+    {
+        int tbl = *(int *)(*param_1 + 0xab0);
+        reg = fn_82BD09F0(tbl, param_2);
+    }
     m0 = param_2->vtbl->getMask(param_2, 0, 0);
     m1 = param_2->vtbl->getMask(param_2, 0, 1);
     m2 = param_2->vtbl->getMask(param_2, 0, 2);

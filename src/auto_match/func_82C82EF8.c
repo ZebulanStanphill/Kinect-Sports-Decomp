@@ -23,20 +23,10 @@ static __forceinline int CalcEqCnt(int v0, int v1, int v2, int v3, int v4, int v
     return eq;
 }
 
-void fn_82C82EF8(
-    Context_82C82EF8 *ctx,
-    unsigned char *p,
-    int unused2,
-    int unused3,
-    int doLeft,
-    int doRight,
-    int unused6,
-    int unused7,
-    int doMid,
-    int qp,
-    int stride
-)
+void fn_82C82EF8(Context_82C82EF8 *ctx, unsigned char *p, int unused2, int unused3, int doLeft, int doRight,
+                 int unused6, int unused7, int doMid, int qp, int stride)
 {
+    int d;
     (void)unused2;
     (void)unused3;
     (void)unused6;
@@ -85,7 +75,7 @@ void fn_82C82EF8(
                     *p6 = clamp[(3 * v7 + 2 * v6 + v5 + v4 + v3 + 4) >> 3];
                 }
             } else {
-                int d = v4 - v3;
+                d = v4 - v3;
                 if (d != 0 && AbsInt(d) < qp) {
                     d /= 4;
                     *p3 = clamp[v3 + d];
@@ -147,7 +137,7 @@ void fn_82C82EF8(
                     *p6 = clamp[(3 * v7 + 2 * v6 + v5 + v4 + v3 + 4) >> 3];
                 }
             } else {
-                int d = v4 - v3;
+                d = v4 - v3;
                 if (d != 0 && AbsInt(d) < qp) {
                     d /= 4;
                     *p3 = clamp[v3 + d];
@@ -203,7 +193,7 @@ void fn_82C82EF8(
                     *p3 = clamp[(v0 + v1 + v2 + 2 * v3 + v4 + v5 + v6 + 4) >> 3];
                 }
             } else {
-                int d = v4 - v3;
+                d = v4 - v3;
                 if (d != 0 && AbsInt(d) < qp) {
                     d /= 4;
                     *p3 = clamp[v3 + d];

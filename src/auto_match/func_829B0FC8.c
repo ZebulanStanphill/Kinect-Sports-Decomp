@@ -1,8 +1,6 @@
 /* Fits the two end points of a 6- or 8-step alpha ramp (block compression) to sixteen
    values in [0, 1]: start from the extremes, then refine both ends with Newton steps on
    the sum of squared errors. */
-extern const float lbl_8200D4C0;    /* smallest range worth refining */
-extern const float lbl_820540D4;    /* convergence threshold for the squared derivatives */
 extern const float lbl_820540D8[8]; /* weight of the high end, 8 steps */
 extern const float lbl_820540F8[8]; /* weight of the low end, 8 steps */
 extern const float lbl_82054118[6]; /* weight of the high end, 6 steps */
@@ -53,7 +51,7 @@ void fn_829B0FC8(float *outLow, float *outHigh, const float *points, unsigned in
         float d2Low;
         float d2High;
 
-        if (high - low < lbl_8200D4C0) {
+        if (high - low < (1.0f / 256.0f)) {
             break;
         }
         scale = lastStep / (high - low);
@@ -99,7 +97,7 @@ void fn_829B0FC8(float *outLow, float *outHigh, const float *points, unsigned in
             low = high;
             high = swap;
         }
-        if (dLow * dLow < lbl_820540D4 && dHigh * dHigh < lbl_820540D4) {
+        if (dLow * dLow < (1.0f / 64.0f) && dHigh * dHigh < (1.0f / 64.0f)) {
             break;
         }
     }

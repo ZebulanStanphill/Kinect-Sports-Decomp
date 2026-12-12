@@ -1,3 +1,6 @@
+typedef struct Swiz4 {
+    unsigned char c[4];
+} Swiz4;
 typedef struct Inst Inst;
 typedef struct Register Register;
 typedef struct Block Block;
@@ -15,7 +18,7 @@ struct Inst {
     char pad04[0x34];
     unsigned int operand[6];
     int type[12];
-    unsigned int destSwizzle;
+    Swiz4 destSwizzle;
     char pad84[0x1b];
     unsigned char literalW;
     char pada0[4];
@@ -91,8 +94,7 @@ extern void fn_82BC5ED8(Block *first, Block *second);
 extern void fn_82BC6408(Block *first, Block *exit, Block *branch, Block *merge);
 extern Block *fn_82BC6580(Block *block, Inst *cond, int kind, Context *ctx, Compiler *self);
 
-static __forceinline unsigned char Next(BlockList *list, unsigned int index, unsigned int offset,
-                                        Block **out)
+static __forceinline unsigned char Next(BlockList *list, unsigned int index, unsigned int offset, Block **out)
 {
     if (index > list->count) {
         return 0;
@@ -101,7 +103,7 @@ static __forceinline unsigned char Next(BlockList *list, unsigned int index, uns
     return 1;
 }
 
-extern const unsigned int lbl_820DEB1C;
+static const Swiz4 s_mask = {{0, 1, 1, 1}};
 
 void fn_82BA5480(Compiler *self)
 {
@@ -115,7 +117,7 @@ void fn_82BA5480(Compiler *self)
     Register *color;
     Block *exitBlock;
     Block *predecessor;
-    Block *item = 0;
+    Block *item;
     Block *thenBlock;
     Block *elseBlock;
     Block *branch;
@@ -138,7 +140,7 @@ void fn_82BA5480(Compiler *self)
         fn_82AB15D0(0, format, "exitBlock->NumPredecessors() == 1", file, 0x6e5);
     }
     exitBlock = self->exitBlock;
-    predecessor = 0;
+    item = 0;
     offset = 0;
     index = 1;
     while (Next(exitBlock->predecessors, index, offset, &item)) {
@@ -150,7 +152,7 @@ void fn_82BA5480(Compiler *self)
     inst = fn_82BC24F0(0x40, self->ctx);
     fn_82BC2958(inst, 0, test);
     inst->literalSource = 1;
-    inst->destSwizzle = lbl_820DEB1C;
+    inst->destSwizzle = s_mask;
     fn_82BC2958(inst, 1, depth);
     component = 0;
     do {

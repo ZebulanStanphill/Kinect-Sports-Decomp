@@ -68,10 +68,13 @@ int fn_82C73C88(Filter_82C73C88 *filter, int width, int height, int mode, int co
         filter->x = (int)params[0];
         filter->y = (int)params[1];
         filter->direction = (int)params[4];
-        goto apply;
+        break;
     case 12:
         fn_82C71518(filter, params[0], params[1], params[2]);
-        goto shortParams;
+        filter->x = (int)params[0];
+        filter->y = (int)params[1];
+        filter->direction = (int)params[3];
+        break;
     case 14:
     case 15:
     case 17:
@@ -79,7 +82,7 @@ int fn_82C73C88(Filter_82C73C88 *filter, int width, int height, int mode, int co
         filter->x = (int)params[0];
         filter->y = (int)params[1];
         filter->direction = (int)params[4];
-        goto apply;
+        break;
     case 16: {
         float upper = lbl_82005CCC;
         filter->red = ColorChannel(params[0], upper);
@@ -87,7 +90,7 @@ int fn_82C73C88(Filter_82C73C88 *filter, int width, int height, int mode, int co
         filter->blue = ColorChannel(params[2], upper);
         filter->opacity = params[3];
         filter->direction = (int)params[4];
-        goto apply;
+        break;
     }
     case 18:
         filter->x = (int)params[0];
@@ -95,13 +98,13 @@ int fn_82C73C88(Filter_82C73C88 *filter, int width, int height, int mode, int co
         filter->start = params[2];
         filter->end = params[3];
         filter->direction = (int)params[4];
-        goto apply;
+        break;
     case 20:
         fn_82C71E48(filter, params[0], params[1], params[2], params[3]);
         filter->x = (int)params[0];
         filter->y = (int)params[1];
         filter->direction = (int)params[4];
-        goto apply;
+        break;
     case 19:
     case 23:
     case 24:
@@ -111,22 +114,23 @@ int fn_82C73C88(Filter_82C73C88 *filter, int width, int height, int mode, int co
         filter->x = (int)params[0];
         filter->y = (int)params[1];
         filter->direction = (int)params[4];
-        goto apply;
+        break;
     case 30:
         fn_82C72540(filter, params[0], params[1], params[2]);
-        goto shortParams;
-    case 31:
-        fn_82C73070(filter, params[0], params[1], params[2]);
-    shortParams:
         filter->x = (int)params[0];
         filter->y = (int)params[1];
         filter->direction = (int)params[3];
-        goto apply;
+        break;
+    case 31:
+        fn_82C73070(filter, params[0], params[1], params[2]);
+        filter->x = (int)params[0];
+        filter->y = (int)params[1];
+        filter->direction = (int)params[3];
+        break;
     default:
         return -3;
     }
 
-apply:
     switch (mode) {
     case 11:
     case 12:

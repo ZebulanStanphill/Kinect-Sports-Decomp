@@ -2,7 +2,7 @@ extern double fn_82F64F30(double);
 extern double cos(double);
 extern double sin(double);
 
-extern void fn_82C1AE70(float *keys, unsigned int *values, int count);
+extern __declspec(noalias) void fn_82C1AE70(float *keys, unsigned int *values, int count);
 
 int fn_82A556B8(int nSrc, unsigned int srcMask, int nDst, unsigned int dstMask, float **matrix)
 {
@@ -20,7 +20,6 @@ int fn_82A556B8(int nSrc, unsigned int srcMask, int nDst, unsigned int dstMask, 
     int bitIdx;
     float pi;
     int lastDst;
-    float d0;
 
     speakerAngles[0] = 330.0f;
     speakerAngles[1] = 30.0f;
@@ -64,18 +63,17 @@ int fn_82A556B8(int nSrc, unsigned int srcMask, int nDst, unsigned int dstMask, 
     mask = 1;
     bitIdx = 0;
     for (i = 0; i < nSrc; i++) {
-        if ((mask & srcMask) == 0) {
-            srcOrder[i] = i;
-            do {
-                bitIdx++;
-                mask <<= 1;
-                if (bitIdx > 10) {
-                    goto fail;
-                }
-            } while ((mask & srcMask) == 0);
-        } else {
-            srcOrder[i] = i;
+        srcOrder[i] = i;
+        while ((mask & srcMask) == 0) {
+            bitIdx++;
+            mask <<= 1;
+            if (bitIdx > 10) {
+                hr = 0x80004005;
+                break;
+            }
         }
+        if (hr != 0)
+            goto exit;
         srcAngles[i] = speakerAngles[bitIdx];
         mask <<= 1;
         bitIdx++;
@@ -85,18 +83,17 @@ int fn_82A556B8(int nSrc, unsigned int srcMask, int nDst, unsigned int dstMask, 
     mask = 1;
     bitIdx = 0;
     for (i = 0; i < nDst; i++) {
-        if ((mask & dstMask) == 0) {
-            dstOrder[i] = i;
-            do {
-                bitIdx++;
-                mask <<= 1;
-                if (bitIdx > 10) {
-                    goto fail;
-                }
-            } while ((mask & dstMask) == 0);
-        } else {
-            dstOrder[i] = i;
+        dstOrder[i] = i;
+        while ((mask & dstMask) == 0) {
+            bitIdx++;
+            mask <<= 1;
+            if (bitIdx > 10) {
+                hr = 0x80004005;
+                break;
+            }
         }
+        if (hr != 0)
+            goto exit;
         dstAngles[i] = speakerAngles[bitIdx];
         mask <<= 1;
         bitIdx++;
@@ -107,7 +104,7 @@ int fn_82A556B8(int nSrc, unsigned int srcMask, int nDst, unsigned int dstMask, 
     for (i = 0; i < lastDst; i++) {
         dstDiffs[i] = dstAngles[i + 1] - dstAngles[i];
     }
-    dstDiffs[nDst - 1] = (d0 = dstAngles[0]) - dstAngles[nDst - 1] + 360.0f;
+    dstDiffs[nDst - 1] = dstAngles[0] - dstAngles[nDst - 1] + 360.0f;
 
     for (i = 0; i < nSrc; i++) {
         float angle = srcAngles[i];
@@ -118,7 +115,7 @@ int fn_82A556B8(int nSrc, unsigned int srcMask, int nDst, unsigned int dstMask, 
         float wHigh;
 
         j = 0;
-        if (angle > d0) {
+        if (angle > dstAngles[0]) {
             do {
                 if (j >= nDst) {
                     break;
@@ -167,19 +164,20 @@ int fn_82A556B8(int nSrc, unsigned int srcMask, int nDst, unsigned int dstMask, 
         for (i = 0; i < nDst; i++) {
             float sum = 0.0f;
             for (j = 0; j < nSrc; j++) {
-                sum += self[i][j];
+                float v = self[i][j];
+                sum += v;
             }
             if (maxSum < sum) {
                 maxSum = sum;
             }
         }
         if (maxSum <= 0.0f) {
-        fail:
             hr = 0x80004005;
         } else {
             for (i = 0; i < nDst; i++) {
                 for (j = 0; j < nSrc; j++) {
-                    self[i][j] = (float)(int)((self[i][j] / maxSum) * 1000.0f + 0.5f) * 0.001f;
+                    float v = self[i][j] / maxSum;
+                    self[i][j] = (float)(int)(v * 1000.0f + 0.5f) * 0.001f;
                 }
             }
         }

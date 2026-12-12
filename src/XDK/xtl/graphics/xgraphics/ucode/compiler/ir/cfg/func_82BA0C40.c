@@ -17,8 +17,8 @@ typedef struct InstVtbl {
 } InstVtbl;
 
 typedef union Swizzle {
-    unsigned int packed;
     unsigned char component[4];
+    unsigned int packed;
 } Swizzle;
 
 struct Inst {
@@ -65,8 +65,8 @@ typedef struct OpInfo {
     char pad04[0x30];
 } OpInfo;
 
-extern const unsigned int lbl_820DEB14[2];
-extern const unsigned int lbl_820DEB28;
+__declspec(align(16)) static const Swizzle s_ones = {{1, 1, 1, 1}};
+__declspec(align(16)) static const Swizzle s_zero = {{0, 0, 0, 0}};
 extern const OpInfo lbl_8316FF50[];
 extern void fn_82AB15D0(int level, const char *format, ...);
 extern Register *fn_82BAF508(RegisterFile *regs, Inst *inst, int operand);
@@ -116,9 +116,7 @@ void fn_82BA0C40(Compiler *self, Inst *inst)
 
     i = 1;
     if (i <= inst->count) {
-        const char *check = "mov->Validate()";
         unsigned char *lane = (unsigned char *)inst + offsetof(Inst, type) + sizeof(inst->type[0]);
-        int line;
 
         do {
             Register *entry;
@@ -140,9 +138,9 @@ void fn_82BA0C40(Compiler *self, Inst *inst)
             if (entry == 0) {
                 operand = *number;
                 entry = fn_82BAF560(self->regs, *type, operand);
-                reg = entry->vtbl->Create(entry, lbl_820DEB14[1], self, self->ctx);
+                reg = entry->vtbl->Create(entry, s_ones.packed, self, self->ctx);
             } else {
-                reg = entry->vtbl->Resolve(entry, lbl_820DEB14[1], self);
+                reg = entry->vtbl->Resolve(entry, s_ones.packed, self);
             }
             fn_82BC0A80(reg, i, inst);
             fn_82BC2958(inst, i, reg);
@@ -152,12 +150,11 @@ void fn_82BA0C40(Compiler *self, Inst *inst)
                 self->usesDepth = 1;
                 fn_82BC2958(mov, 0, reg);
                 fn_82BC2958(mov, 1, depth);
-                mov->swizzle[1].packed = lbl_820DEB28;
+                mov->swizzle[1] = s_zero;
                 fn_82BA0C40(self, mov);
                 fn_82BC5538(self->entryBlock, mov);
                 if (!fn_82BC2580(mov)) {
-                    line = 0x2c0;
-                    goto reportInvalid;
+                    fn_82AB15D0(0, format, "mov->Validate()", file, 0x2c0);
                 }
             } else if (reg->kind == 0x1b) {
                 depth = fn_82BA0AC8(self);
@@ -169,9 +166,7 @@ void fn_82BA0C40(Compiler *self, Inst *inst)
                 fn_82BA0C40(self, mov);
                 fn_82BC5538(self->entryBlock, mov);
                 if (!fn_82BC2580(mov)) {
-                    line = 0x2ce;
-                reportInvalid:
-                    fn_82AB15D0(0, format, check, file, line);
+                    fn_82AB15D0(0, format, "mov->Validate()", file, 0x2ce);
                 }
             }
             opInfo = &lbl_8316FF50[inst->op];

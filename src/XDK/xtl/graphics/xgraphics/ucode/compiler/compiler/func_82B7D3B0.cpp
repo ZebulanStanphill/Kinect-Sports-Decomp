@@ -1,3 +1,4 @@
+extern "C" {
 #include <setjmp.h>
 #include <string.h>
 
@@ -54,6 +55,7 @@ typedef struct {
     unsigned int f7f4;  /* 0x7f4 */
     char pad7f8[0x59];
     unsigned char f851; /* 0x851 */
+    int Compile(void *vsProg, void *psProg, void *param_4, void *param_5, unsigned int param_6);
 } Compiler;
 
 extern void *lbl_820DB540;
@@ -78,84 +80,88 @@ extern void *fn_82BA7278(void *, void *, Compiler *);
 #define COMPILER_FILE                                                                                        \
     "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\"                            \
     "compiler\\compiler.cpp"
+}
 
-int fn_82B7D3B0(Compiler *self, void *vsProg, void *psProg, void *param_4, void *param_5,
-                unsigned int param_6)
+int Compiler::Compile(void *vsProg, void *psProg, void *param_4, void *param_5, unsigned int param_6)
 {
     int err;
-    Compiler *ctx = self;
+    Compiler *ctx = this;
 
     fn_82B7C9B8();
-    fn_82B7CA68(self);
-    self->f600 = param_6;
-    self->f5d0 = fn_82B7CAE0(vsProg, psProg, self);
+    fn_82B7CA68(this);
+    this->f600 = param_6;
+    this->f5d0 = fn_82B7CAE0(vsProg, psProg, this);
 
-    if (_setjmp((void *)self->jumpBuf) == 0) {
+    if (_setjmp((double *)this->jumpBuf) == 0) {
         void *il;
         int code;
         unsigned int size;
 
         if (fn_82B69A00(ctx->f568, 8) != 0) {
-            fn_82BA02A8(self, "Using multi-channel vertex fetches.\n");
+            fn_82BA02A8(this, "Using multi-channel vertex fetches.\n");
         } else {
-            fn_82BA02A8(self, "Using multiple single-channel vertex fetches.\n");
+            fn_82BA02A8(this, "Using multiple single-channel vertex fetches.\n");
         }
         if (param_4 == 0 || param_5 == 0) {
-            self->errorCode = 0x15;
-            longjmp((void *)self->jumpBuf, 1);
+            this->errorCode = 0x15;
+            longjmp((double *)this->jumpBuf, 1);
         }
         il = fn_82BA7278(param_4, param_5, ctx);
-        fn_82B7CD90(self, il);
+        fn_82B7CD90(this, il);
         if (il != 0) {
             fn_82BA71D8(il);
             fn_82B7BEB0(*((void **)il - 1), (void **)il - 1);
         }
-        code = fn_82AB7070(vsProg, self->vsSize, self->vsCode);
+        code = fn_82AB7070(vsProg, this->vsSize, this->vsCode);
         if (code != 0) {
             fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "code == E_SSM_OK", COMPILER_FILE, 0x346);
         }
-        code = fn_82AB7070(psProg, self->psSize, self->psCode);
+        code = fn_82AB7070(psProg, this->psSize, this->psCode);
         if (code != 0) {
             fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "code == E_SSM_OK", COMPILER_FILE, 0x34a);
         }
-        size = self->vsSize;
+        size = this->vsSize;
         if (size != 0) {
-            self->f7f4 = 0;
-            if (self->f851 != 0) {
+            this->f7f4 = 0;
+            if (this->f851 != 0) {
                 Disasm dis;
-                fn_82BA02A8(self, "---- Vertex Shader\n");
+                fn_82BA02A8(this, "---- Vertex Shader\n");
                 memset(dis.buf, 0, sizeof(dis.buf));
-                dis.compiler = self;
+                dis.compiler = this;
                 dis.vtbl = &lbl_820DB540;
-                fn_82AB3A98(&dis, self->vsCode, size, 0);
+                fn_82AB3A98(&dis, this->vsCode, size, 0);
                 dis.vtbl = &lbl_821968A4;
             }
         }
-        size = self->psSize;
+        size = this->psSize;
         if (size != 0) {
-            self->f7f4 = 1;
-            if (self->f851 != 0) {
+            this->f7f4 = 1;
+            if (this->f851 != 0) {
                 Disasm dis;
-                fn_82BA02A8(self, "---- Pixel Shader\n");
+                fn_82BA02A8(this, "---- Pixel Shader\n");
                 memset(dis.buf, 0, sizeof(dis.buf));
-                dis.compiler = self;
+                dis.compiler = this;
                 dis.vtbl = &lbl_820DB540;
-                fn_82AB3A98(&dis, self->psCode, size, 0);
+                fn_82AB3A98(&dis, this->psCode, size, 0);
                 dis.vtbl = &lbl_821968A4;
             }
         }
     }
 
-    if (self->vsCode != 0) {
-        self->freeFn(self->freeCtx, self->vsCode);
+    if (this->vsCode != 0) {
+        this->freeFn(this->freeCtx, this->vsCode);
     }
-    ctx->vsSize = 0;
-    ctx->vsCode = 0;
-    if (self->psCode != 0) {
-        self->freeFn(self->freeCtx, self->psCode);
+    {
+        unsigned int *pSize = &this->vsSize;
+        void **pCode = &this->vsCode;
+        *pSize = 0;
+        *pCode = 0;
     }
-    ctx->psCode = 0;
-    ctx->psSize = 0;
+    if (this->psCode != 0) {
+        this->freeFn(this->freeCtx, this->psCode);
+    }
+    this->psSize = 0;
+    this->psCode = 0;
 
     err = ctx->errorCode;
     if (err == 0) {
@@ -166,47 +172,47 @@ int fn_82B7D3B0(Compiler *self, void *vsProg, void *psProg, void *param_4, void 
         unsigned int f794;
         unsigned int f798;
 
-        if (self->f7e9 != 0 && self->f7ea == 0 && self->f7eb == 0 && self->f7ec == 0) {
+        if (this->f7e9 != 0 && this->f7ea == 0 && this->f7eb == 0 && this->f7ec == 0) {
             mode = 2;
         }
-        if (self->f7e9 == 0 && self->f7ea == 0 && self->f7eb != 0 && self->f7ec == 0) {
+        if (this->f7e9 == 0 && this->f7ea == 0 && this->f7eb != 0 && this->f7ec == 0) {
             mode = 3;
         }
-        if (self->f7e9 == 0 && self->f7ea != 0 && self->f7eb == 0 && self->f7ec == 0) {
+        if (this->f7e9 == 0 && this->f7ea != 0 && this->f7eb == 0 && this->f7ec == 0) {
             mode = 4;
         }
-        if (self->f7e9 != 0 && self->f7ea != 0 && self->f7eb == 0 && self->f7ec == 0) {
+        if (this->f7e9 != 0 && this->f7ea != 0 && this->f7eb == 0 && this->f7ec == 0) {
             mode = 5;
         }
-        if (self->f7e9 == 0 && self->f7ea != 0 && self->f7eb != 0 && self->f7ec == 0) {
+        if (this->f7e9 == 0 && this->f7ea != 0 && this->f7eb != 0 && this->f7ec == 0) {
             mode = 6;
         }
-        if (self->f7e9 == 0 && self->f7ea == 0 && self->f7eb == 0 && self->f7ec != 0) {
+        if (this->f7e9 == 0 && this->f7ea == 0 && this->f7eb == 0 && this->f7ec != 0) {
             mode = 7;
         }
 
-        flags = self->f748 << 1;
-        if (self->f7e8 != 0) {
+        flags = this->f748 << 1;
+        if (this->f7e8 != 0) {
             flags |= 1;
         }
 
-        clamped = (self->f6f4 > self->f6f8) ? (self->f6f4 - 1) : (self->f6f8 - 1);
+        clamped = (this->f6f4 > this->f6f8) ? (this->f6f4 - 1) : (this->f6f8 - 1);
         if (clamped < 0) {
             clamped = 0;
         }
-        f794 = self->f794;
-        f798 = self->f798;
+        f794 = this->f794;
+        f798 = this->f798;
 
-        fn_82AB73B0(vsProg, 0x7ba, self->f6a4);
-        fn_82AB73B0(psProg, 0x7ba, self->f6a4);
-        fn_82AB73B0(vsProg, 0x7bb, self->f6a8);
-        fn_82AB73B0(psProg, 0x7bb, self->f6a8);
+        fn_82AB73B0(vsProg, 0x7ba, this->f6a4);
+        fn_82AB73B0(psProg, 0x7ba, this->f6a4);
+        fn_82AB73B0(vsProg, 0x7bb, this->f6a8);
+        fn_82AB73B0(psProg, 0x7bb, this->f6a8);
         fn_82AB73B0(vsProg, 0x7bc, f794);
         fn_82AB73B0(psProg, 0x7bc, f794);
         fn_82AB73B0(vsProg, 0x7bd, f798);
         fn_82AB73B0(psProg, 0x7bd, f798);
-        fn_82AB73B0(vsProg, 0x7be, self->f7ed);
-        fn_82AB73B0(psProg, 0x7be, self->f7ed);
+        fn_82AB73B0(vsProg, 0x7be, this->f7ed);
+        fn_82AB73B0(psProg, 0x7be, this->f7ed);
         fn_82AB73B0(vsProg, 0x7bf, 0);
         fn_82AB73B0(psProg, 0x7bf, 0);
         fn_82AB73B0(vsProg, 0x7c0, (unsigned int)clamped);
@@ -217,11 +223,11 @@ int fn_82B7D3B0(Compiler *self, void *vsProg, void *psProg, void *param_4, void 
         fn_82AB73B0(psProg, 0x7c2, flags);
         fn_82AB73B0(vsProg, 0x7c3, 0);
         fn_82AB73B0(psProg, 0x7c3, 0);
-        fn_82AB73B0(vsProg, 0x7c7, self->f7f0);
-        fn_82AB73B0(psProg, 0x7c7, self->f7f0);
-        fn_82AB73B0(vsProg, 0x7c5, self->f7ee);
-        fn_82AB73B0(psProg, 0x7c5, self->f7ee);
-        fn_82BA02A8(self, "\n");
+        fn_82AB73B0(vsProg, 0x7c7, this->f7f0);
+        fn_82AB73B0(psProg, 0x7c7, this->f7f0);
+        fn_82AB73B0(vsProg, 0x7c5, this->f7ee);
+        fn_82AB73B0(psProg, 0x7c5, this->f7ee);
+        fn_82BA02A8(this, "\n");
         fn_82B7C848();
     }
 

@@ -64,7 +64,10 @@ void fn_82BC5D48(Function_82BC5D48 *self)
                             0x22f);
                 succ = 0;
                 for (i = 0; GetAt_82BC5D48(block->succs, i, &succ); i++) {
-                    preds = *succ->preds;
+                    {
+                        BlockList_82BC5D48 *sp = succ->preds;
+                        preds = *sp;
+                    }
                     fn_82BC0000(&preds, block);
                     if (succ->preds->count == 0) {
                         changed = 1;

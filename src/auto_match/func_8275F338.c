@@ -96,7 +96,8 @@ void fn_8275F338(Builder_8275F338 *builder, Allocator_8275F338 *alloc, Stats_827
 {
     Builder_8275F338 *self = builder;
     unsigned int indexSize;
-    unsigned int bits = BitLength(builder->b | builder->a | builder->c);
+    unsigned int a = builder->a, b = builder->b, c = builder->c;
+    unsigned int bits = BitLength((b | a) | c);
     unsigned char *out;
     unsigned char *p;
     unsigned short *p16;
@@ -178,7 +179,10 @@ void fn_8275F338(Builder_8275F338 *builder, Allocator_8275F338 *alloc, Stats_827
         case 2:
             ((unsigned short *)p)[0] = (unsigned short)self->a;
             ((unsigned short *)p)[1] = (unsigned short)self->b;
-            ((unsigned short *)p)[2] = (unsigned short)self->c;
+            {
+                unsigned short *q11 = &((unsigned short *)p)[2];
+                *q11 = (unsigned short)self->c;
+            }
             break;
         case 4:
             ((unsigned int *)p)[0] = self->a;

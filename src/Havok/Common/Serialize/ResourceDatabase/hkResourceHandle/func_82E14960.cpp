@@ -1,6 +1,7 @@
-// hkMemoryResourceHandle::getExternalLinks(hkArray<Link> &linksOut) (vtable +0x2C): one link for each external
-// reference, with the member reached by its dotted path from the handle's object; a reference whose member is
-// not found is dropped with a warning. Keeps its fn_ name.
+// hkMemoryResourceHandle::getExternalLinks(hkArray<Link> &linksOut) (vtable +0x2C):
+// one link for each external reference, with the member reached by its dotted path from
+// the handle's object; a reference whose member is not found is dropped with a warning.
+// Keeps its fn_ name.
 #include "havok/hkArray.h"
 #include "havok/hkBase.h"
 #include "havok/hkClassMember.h"
@@ -19,9 +20,9 @@ struct hkClassMemberAccessor_82E14960 {
 };
 
 struct hkResourceHandle::Link {
-    const char *m_memberName;                          // +0x0
-    const char *m_externalId;                          // +0x4
-    hkClassMemberAccessor_82E14960 m_memberAccessor;   // +0x8
+    const char *m_memberName;                        // +0x0
+    const char *m_externalId;                        // +0x4
+    hkClassMemberAccessor_82E14960 m_memberAccessor; // +0x8
 };
 
 class hkErrStream;
@@ -33,33 +34,42 @@ const hkClass *fn_83082610(const hkRefVariant *variant);
 const hkClassMember *fn_82CEAFA8(const hkClass *self, const char *key);
 // hkClassMemberAccessor::hkClassMemberAccessor(void *object, const hkClassMember *member)
 hkClassMemberAccessor_82E14960 *fn_82CFFC68(hkClassMemberAccessor_82E14960 *self, void *object,
-                                             const hkClassMember *member);
+                                            const hkClassMember *member);
 // hkErrStream::hkErrStream(void *, int)
 hkErrStream *fn_82CEE578(hkErrStream *self, void *buf, int bufSize);
 }
 
 // hkErrStream keeps its fn_ constructor; its destructor is hkOstream's.
-class hkErrStream {
-public:
-    HK_FORCE_INLINE ~hkErrStream() { ((hkOstream *)this)->hkOstream::~hkOstream(); }
-    HK_FORCE_INLINE hkOstream &operator<<(const char *s) { return *(hkOstream *)this << s; }
+class hkErrStream
+{
+  public:
+    HK_FORCE_INLINE ~hkErrStream()
+    {
+        ((hkOstream *)this)->hkOstream::~hkOstream();
+    }
+
+    HK_FORCE_INLINE hkOstream &operator<<(const char *s)
+    {
+        return *(hkOstream *)this << s;
+    }
 
     char m_data[0xc];
 };
 
 // Havok's HK_WARN, with the source line passed explicitly.
-#define HK_WARN(id, TEXT, LINE)                                                                                \
-    {                                                                                                          \
-        char assertBuf[512];                                                                                   \
-        hkErrStream ostr;                                                                                      \
-        fn_82CEE578(&ostr, assertBuf, sizeof(assertBuf));                                                      \
-        ostr << TEXT;                                                                                          \
-        hkError::getInstance().message(hkError::MESSAGE_WARNING, id, assertBuf,                                \
-                                       ".\\ResourceDatabase\\hkResourceHandle.cpp", LINE);                    \
+#define HK_WARN(id, TEXT, LINE)                                                                              \
+    {                                                                                                        \
+        char assertBuf[512];                                                                                 \
+        hkErrStream ostr;                                                                                    \
+        fn_82CEE578(&ostr, assertBuf, sizeof(assertBuf));                                                    \
+        ostr << TEXT;                                                                                        \
+        hkError::getInstance().message(hkError::MESSAGE_WARNING, id, assertBuf,                              \
+                                       ".\\ResourceDatabase\\hkResourceHandle.cpp", LINE);                   \
     }
 
-extern "C" void fn_82E14960(hkMemoryResourceHandle *self, hkArray<hkResourceHandle::Link> &linksOut)
+extern "C" void fn_82E14960(hkMemoryResourceHandle *handle, hkArray<hkResourceHandle::Link> &linksOut)
 {
+    hkMemoryResourceHandle *self = handle;
     linksOut.m_size = 0;
     linksOut.reserve(self->m_references.getSize());
     for (int i = 0; i < self->m_references.getSize(); i++) {

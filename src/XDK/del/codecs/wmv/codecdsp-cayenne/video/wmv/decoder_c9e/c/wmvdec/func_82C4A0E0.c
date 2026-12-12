@@ -456,7 +456,6 @@ int fn_82C4A0E0(Decoder_82C4A0E0 *decoder, unsigned char *pData, unsigned int nB
             if (decoder->f_120 == 5) {
                 if (decoder->f_56a8 != 0 && decoder->f_3a04 != 0 && decoder->f_39f4 > 0) {
                     int y;
-                    int width;
                     MB_82C4A0E0 *mb;
                     if (decoder->f_d54 == 1) {
                         decoder->f_d54 = 0;
@@ -464,13 +463,15 @@ int fn_82C4A0E0(Decoder_82C4A0E0 *decoder, unsigned char *pData, unsigned int nB
                     if (decoder->f_d68 != 0) {
                         fn_82C91D80(decoder);
                         fn_82C91E80(decoder);
+                        fn_82A1DDC0(decoder->f_ec0, decoder->f_ecc, decoder->f_cc * decoder->f_d4);
+                        fn_82A1DDC0(decoder->f_ec4, decoder->f_ed0, decoder->f_d0 * decoder->f_d8);
+                        fn_82A1DDC0(decoder->f_ec8, decoder->f_ed4, decoder->f_d0 * decoder->f_d8);
                     } else {
                         fn_82C91E80(decoder);
+                        fn_82A1DDC0(decoder->f_ec0, decoder->f_ecc, decoder->f_cc * decoder->f_d4);
+                        fn_82A1DDC0(decoder->f_ec4, decoder->f_ed0, decoder->f_d0 * decoder->f_d8);
+                        fn_82A1DDC0(decoder->f_ec8, decoder->f_ed4, decoder->f_d0 * decoder->f_d8);
                     }
-                    fn_82A1DDC0(decoder->f_ec0, decoder->f_ecc, decoder->f_cc * decoder->f_d4);
-                    width = decoder->f_d0;
-                    fn_82A1DDC0(decoder->f_ec4, decoder->f_ed0, width * decoder->f_d8);
-                    fn_82A1DDC0(decoder->f_ec8, decoder->f_ed4, decoder->f_d0 * decoder->f_d8);
                     memset(decoder->f_6f0, 0, (unsigned int)decoder->f_90 * 16);
                     memset(decoder->f_6f8, 0, (unsigned int)decoder->f_90 * 4);
                     mb = decoder->f_118;
@@ -524,15 +525,18 @@ int fn_82C4A0E0(Decoder_82C4A0E0 *decoder, unsigned char *pData, unsigned int nB
                     if (decoder->f_d54 == 1) {
                         decoder->f_d54 = 0;
                     }
-                    if (decoder->f_d68 != 0) {
+                    if (decoder->f_d68 == 0) {
+                        fn_82C91E80(decoder);
+                        fn_82A1DDC0(decoder->f_ec0, decoder->f_ecc, decoder->f_cc * decoder->f_d4);
+                        fn_82A1DDC0(decoder->f_ec4, decoder->f_ed0, decoder->f_d0 * decoder->f_d8);
+                        fn_82A1DDC0(decoder->f_ec8, decoder->f_ed4, decoder->f_d0 * decoder->f_d8);
+                    } else {
                         fn_82C91D80(decoder);
                         fn_82C91E80(decoder);
-                    } else {
-                        fn_82C91E80(decoder);
+                        fn_82A1DDC0(decoder->f_ec0, decoder->f_ecc, decoder->f_cc * decoder->f_d4);
+                        fn_82A1DDC0(decoder->f_ec4, decoder->f_ed0, decoder->f_d0 * decoder->f_d8);
+                        fn_82A1DDC0(decoder->f_ec8, decoder->f_ed4, decoder->f_d0 * decoder->f_d8);
                     }
-                    fn_82A1DDC0(decoder->f_ec0, decoder->f_ecc, decoder->f_cc * decoder->f_d4);
-                    fn_82A1DDC0(decoder->f_ec4, decoder->f_ed0, decoder->f_d0 * decoder->f_d8);
-                    fn_82A1DDC0(decoder->f_ec8, decoder->f_ed4, decoder->f_d0 * decoder->f_d8);
                 }
                 h = decoder->f_8c;
                 mb = decoder->f_118;
@@ -596,7 +600,10 @@ int fn_82C4A0E0(Decoder_82C4A0E0 *decoder, unsigned char *pData, unsigned int nB
     {
         Display_82C4A0E0 *disp = decoder->display;
         decoder->f_79c = 1;
-        decoder->f_511c = 0;
+        {
+            int *pF_511c = &decoder->f_511c;
+            *pF_511c = 0;
+        }
         if (disp->f_2c8 != 0) {
             if (fn_82C45020(disp, decoder) != 0) {
                 return 1;

@@ -29,11 +29,11 @@ typedef struct SourceModifier_82B72BD0 {
 } SourceModifier_82B72BD0;
 
 typedef struct Instruction_82B72BD0 {
-    OpCode_82B72BD0 opcode;                    /* 0x00 */
-    Register_82B72BD0 destination;             /* 0x04 */
-    unsigned int destinationModifier;          /* 0x08 */
-    unsigned int destinationRelative;          /* 0x0C */
-    Register_82B72BD0 source[2];               /* 0x10 */
+    OpCode_82B72BD0 opcode;           /* 0x00 */
+    Register_82B72BD0 destination;    /* 0x04 */
+    unsigned int destinationModifier; /* 0x08 */
+    unsigned int destinationRelative; /* 0x0C */
+    Register_82B72BD0 source[2];      /* 0x10 */
     unsigned int pad18;
     SourceModifier_82B72BD0 sourceModifier[2]; /* 0x1C */
     unsigned int pad24;
@@ -44,7 +44,7 @@ extern unsigned int fn_82B6EA60(void *context);
 
 unsigned int *fn_82B72BD0(void *context, Instruction_82B72BD0 *instruction, unsigned int *out)
 {
-    unsigned short temp;
+    unsigned int temp;
     Register_82B72BD0 *destination;
 
     temp = fn_82B6EA60(context);

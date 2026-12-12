@@ -56,7 +56,12 @@ typedef struct Compiler {
 typedef void (*Report)(void *self, const char *format, ...);
 static const Swizzle madDestMask = {{0, 1, 1, 1}};
 static const Swizzle movDestMask = {{1, 0, 1, 1}};
-static const Swizzle sourceSelectors[2] = {{{2, 2, 2, 2}}, {{3, 3, 3, 3}}};
+
+static const struct {
+    Swizzle pad[2];
+    Swizzle s[2];
+} sourceSelectors = {{{{4, 4, 4, 4}}, {{0, 0, 0, 0}}}, {{{2, 2, 2, 2}}, {{3, 3, 3, 3}}}};
+
 extern void fn_82AB15D0(int level, const char *format, ...);
 extern void fn_82B7C800(void *self, const char *format, ...);
 extern unsigned char fn_82BBC7F8(LinkageInfo *self, int type, int index, int *slot);
@@ -84,13 +89,11 @@ static __forceinline unsigned char Next(BlockList *list, unsigned int index, uns
 
 void fn_82BA20F0(Compiler *self)
 {
-    struct {
-        float bias;
-        float scale;
-        int slot;
-    } locals;
+    int slot;
+    float scale;
+    float bias;
 
-    if (fn_82BBC7F8(&self->linkage, 0x20, 0, &locals.slot)) {
+    if (fn_82BBC7F8(&self->linkage, 0x20, 0, &slot)) {
         const char *file = "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode"
                            "\\compiler\\ir\\cfg.cpp";
         const char *format = "Assertion failed: %s (%s:%u)";
@@ -110,7 +113,6 @@ void fn_82BA20F0(Compiler *self)
             fn_82AB15D0(0, format, "exitBlock->NumPredecessors() == 1", file, 0x838);
         }
         list = self->exitBlock->predecessors;
-        block = (Block *)locals.slot;
         item = 0;
         index = 1;
         offset = 0;
@@ -120,14 +122,14 @@ void fn_82BA20F0(Compiler *self)
             offset++;
         }
         value = self->exitMove->value;
-        fn_82B9E1F8(self->states, 0, &locals.scale, fn_82B7C800, self->ctx);
-        fn_82B9E158(self->states, 0, &locals.bias, fn_82B7C800, self->ctx);
+        fn_82B9E1F8(self->states, 0, &scale, fn_82B7C800, self->ctx);
+        fn_82B9E158(self->states, 0, &bias, fn_82B7C800, self->ctx);
 
         mul = fn_82BC4370(0x40, self->ctx);
         mul->operand[0] = 0;
         mul->type[0] = 0x20;
         fn_82BC2958(mul, 1, value);
-        mul->swizzle[1] = sourceSelectors[1];
+        mul->swizzle[1] = sourceSelectors.s[1];
         fn_82BA0C40(self, mul);
         fn_82BC5538(block, mul);
         mulCheck = "mul->Validate()";
@@ -140,7 +142,7 @@ void fn_82BA20F0(Compiler *self)
         inst->type[0] = 0x20;
         inst->operand[1] = 0;
         inst->type[1] = 0x20;
-        fn_82BC34D8(inst, self, 2, locals.bias, locals.bias, locals.bias, locals.bias);
+        fn_82BC34D8(inst, self, 2, bias, bias, bias, bias);
         fn_82BA0C40(self, inst);
         fn_82BC5538(block, inst);
         if (!fn_82BC2580(inst)) {
@@ -155,8 +157,8 @@ void fn_82BA20F0(Compiler *self)
         inst->type[1] = 0x20;
         inst->swizzle[0] = swizzle;
         fn_82BC2958(inst, 2, value);
-        inst->swizzle[2] = sourceSelectors[0];
-        fn_82BC34D8(inst, self, 3, locals.scale, locals.scale, locals.scale, locals.scale);
+        inst->swizzle[2] = sourceSelectors.s[0];
+        fn_82BC34D8(inst, self, 3, scale, scale, scale, scale);
         fn_82BA0C40(self, inst);
         fn_82BC5538(block, inst);
         if (!fn_82BC2580(inst)) {
@@ -169,7 +171,7 @@ void fn_82BA20F0(Compiler *self)
         mov->type[0] = 0x20;
         mov->swizzle[0] = swizzle;
         fn_82BC2958(mov, 1, value);
-        mov->swizzle[1] = sourceSelectors[1];
+        mov->swizzle[1] = sourceSelectors.s[1];
         fn_82BA0C40(self, mov);
         fn_82BC5538(block, mov);
         if (!fn_82BC2580(mov)) {
