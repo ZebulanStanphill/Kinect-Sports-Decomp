@@ -1,100 +1,69 @@
-extern int fn_826E7468();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_8200D4C0;
-extern unsigned int lbl_821AAD20;
+static float kOne = 1.0f;
+static float kZero = 0.0f;
 
+typedef struct BitStream_826E80A8 {
+    const unsigned char *data;
+    unsigned int size;
+    unsigned int pos;
+    unsigned int bitPos;
+} BitStream_826E80A8;
 
-void fn_826E80A8(int *param_1,float *param_2)
+typedef struct Cxform_826E80A8 {
+    float m[4][2]; /* [channel][0] = multiply, [channel][1] = add */
+} Cxform_826E80A8;
 
+extern unsigned int fn_826E7468(BitStream_826E80A8 *stream, unsigned int bits);
+
+/* A present group has signed components of the nonzero width read from the header. */
+#define READ_COMPONENT(dst, scale)                                          \
+    do {                                                                    \
+        int value = fn_826E7468(stream, bits);                              \
+        if (value & (1u << (bits - 1))) {                                   \
+            value |= ~0u << bits;                                           \
+        }                                                                   \
+        (dst) = (float)value * (scale);                                     \
+    } while (0)
+
+void fn_826E80A8(BitStream_826E80A8 *stream, Cxform_826E80A8 *cxform)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned int uVar3;
-  float fVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  float *pfVar7;
-  unsigned int uVar8;
-  __int64 lVar9;
-  double dVar10;
-  
-  if (param_1[3] != 0) {
-    param_1[2] = param_1[2] + 1;
-  }
-  param_1[3] = 0;
-  bVar1 = *(unsigned char *)(param_1[2] + *param_1);
-  param_1[3] = 1;
-  bVar2 = *(unsigned char *)(param_1[2] + *param_1);
-  param_1[3] = 2;
-  uVar5 = fn_826E7468(param_1,4);
-  fVar4 = lbl_82002AE0;
-  uVar8 = (unsigned int)uVar5;
-  if ((bVar2 & 0x40) == 0) {
-    pfVar7 = param_2 + -2;
-    lVar9 = 4;
-    do {
-      pfVar7 = pfVar7 + 2;
-      *pfVar7 = fVar4;
-      lVar9 = lVar9 + -1;
-    } while (lVar9 != 0);
-  }
-  else {
-    uVar6 = fn_826E7468(param_1,uVar5);
-    uVar3 = 1 << (uVar8 - 1 & 0x3f);
-    if ((uVar3 & uVar6) != 0) {
-      uVar6 = -1 << (uVar8 & 0x3f) | uVar6;
-    }
-    dVar10 = (double)lbl_8200D4C0;
-    *param_2 = (float)((double)(__int64)(int)uVar6 * dVar10);
-    uVar6 = fn_826E7468(param_1,uVar5);
-    if ((uVar3 & uVar6) != 0) {
-      uVar6 = -1 << (uVar8 & 0x3f) | uVar6;
-    }
-    param_2[2] = (float)((double)(__int64)(int)uVar6 * dVar10);
-    uVar6 = fn_826E7468(param_1,uVar5);
-    if ((uVar3 & uVar6) != 0) {
-      uVar6 = -1 << (uVar8 & 0x3f) | uVar6;
-    }
-    param_2[4] = (float)((double)(__int64)(int)uVar6 * dVar10);
-    uVar6 = fn_826E7468(param_1,uVar5);
-    if ((uVar3 & uVar6) != 0) {
-      uVar6 = -1 << (uVar8 & 0x3f) | uVar6;
-    }
-    param_2[6] = (float)((double)(__int64)(int)uVar6 * dVar10);
-  }
-  fVar4 = lbl_821AAD20;
-  if ((bVar1 & 0x80) == 0) {
-    param_2 = param_2 + -1;
-    lVar9 = 4;
-    do {
-      param_2 = param_2 + 2;
-      *param_2 = fVar4;
-      lVar9 = lVar9 + -1;
-    } while (lVar9 != 0);
-  }
-  else {
-    uVar6 = fn_826E7468(param_1,uVar5);
-    uVar3 = 1 << (uVar8 - 1 & 0x3f);
-    if ((uVar3 & uVar6) != 0) {
-      uVar6 = -1 << (uVar8 & 0x3f) | uVar6;
-    }
-    param_2[1] = (float)(__int64)(int)uVar6;
-    uVar6 = fn_826E7468(param_1,uVar5);
-    if ((uVar3 & uVar6) != 0) {
-      uVar6 = -1 << (uVar8 & 0x3f) | uVar6;
-    }
-    param_2[3] = (float)(__int64)(int)uVar6;
-    uVar6 = fn_826E7468(param_1,uVar5);
-    if ((uVar3 & uVar6) != 0) {
-      uVar6 = -1 << (uVar8 & 0x3f) | uVar6;
-    }
-    param_2[5] = (float)(__int64)(int)uVar6;
-    uVar6 = fn_826E7468(param_1,uVar5);
-    if ((uVar3 & uVar6) != 0) {
-      uVar6 = -1 << (uVar8 & 0x3f) | uVar6;
-    }
-    param_2[7] = (float)(__int64)(int)uVar6;
-  }
-  return;
-}
+    unsigned int hasAdd;
+    unsigned int hasMult;
+    unsigned int bits;
+    int i;
 
+    if (stream->bitPos != 0) {
+        stream->pos++;
+    }
+
+    /* The two flags start a new byte. */
+    stream->bitPos = 0;
+    {
+        unsigned int bit = stream->data[stream->pos] & (0x80 >> stream->bitPos);
+        stream->bitPos++;
+        hasAdd = bit != 0;
+    }
+    {
+        unsigned int bit = stream->data[stream->pos] & (0x80 >> stream->bitPos);
+        stream->bitPos++;
+        hasMult = bit != 0;
+    }
+    bits = fn_826E7468(stream, 4);
+    if (hasMult) {
+        READ_COMPONENT(cxform->m[0][0], 1.0f / 256.0f);
+        READ_COMPONENT(cxform->m[1][0], 1.0f / 256.0f);
+        READ_COMPONENT(cxform->m[2][0], 1.0f / 256.0f);
+        READ_COMPONENT(cxform->m[3][0], 1.0f / 256.0f);
+    } else {
+        for (i = 0; i < 4; i++)
+            cxform->m[i][0] = kOne;
+    }
+    if (hasAdd) {
+        READ_COMPONENT(cxform->m[0][1], 1.0f);
+        READ_COMPONENT(cxform->m[1][1], 1.0f);
+        READ_COMPONENT(cxform->m[2][1], 1.0f);
+        READ_COMPONENT(cxform->m[3][1], 1.0f);
+    } else {
+        for (i = 0; i < 4; i++)
+            cxform->m[i][1] = kZero;
+    }
+}

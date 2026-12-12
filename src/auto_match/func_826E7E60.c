@@ -1,8 +1,11 @@
+static float kOne = 1.0f;
+static float kZero = 0.0f;
+
 typedef struct Stream_826E7468 {
-    unsigned char *data; /* 0x0 */
-    int unk4;            /* 0x4 */
-    unsigned int pos;    /* 0x8 */
-    unsigned int bitPos; /* 0xc */
+    const unsigned char *data; /* 0x0 */
+    unsigned int size;         /* 0x4 */
+    unsigned int pos;          /* 0x8 */
+    unsigned int bitPos;       /* 0xc */
 } Stream_826E7468;
 
 typedef struct Cxform_826E7E60 {
@@ -11,31 +14,16 @@ typedef struct Cxform_826E7E60 {
 
 extern unsigned int fn_826E7468(Stream_826E7468 *stream, unsigned int bits);
 
-static __forceinline void Align(Stream_826E7468 *stream)
-{
-    if (stream->bitPos != 0) {
-        stream->pos++;
-    }
-    stream->bitPos = 0;
-}
+/* A present group has signed components of the nonzero width read from the header. */
+#define READ_COMPONENT(dst, scale)                                          \
+    do {                                                                    \
+        int value = fn_826E7468(stream, bits);                              \
+        if (value & (1u << (bits - 1))) {                                   \
+            value |= ~0u << bits;                                           \
+        }                                                                   \
+        (dst) = (float)value * (scale);                                     \
+    } while (0)
 
-static __forceinline unsigned int ReadBit(Stream_826E7468 *stream)
-{
-    unsigned int bit = stream->data[stream->pos] & (0x80 >> stream->bitPos);
-    stream->bitPos++;
-    return bit != 0;
-}
-
-static __forceinline int ReadSInt(Stream_826E7468 *stream, unsigned int bits)
-{
-    unsigned int value = fn_826E7468(stream, bits);
-    if (value & (1 << (bits - 1))) {
-        value |= -1 << bits;
-    }
-    return (int)value;
-}
-
-/* Reads an RGB colour transform: the alpha multiply and add stay at 1. */
 void fn_826E7E60(Stream_826E7468 *stream, Cxform_826E7E60 *cxform)
 {
     unsigned int hasAdd;
@@ -43,28 +31,41 @@ void fn_826E7E60(Stream_826E7468 *stream, Cxform_826E7E60 *cxform)
     unsigned int bits;
     int i;
 
-    Align(stream);
-    hasAdd = ReadBit(stream);
-    hasMult = ReadBit(stream);
+    if (stream->bitPos != 0) {
+        stream->pos++;
+    }
+
+    /* The two flags start a new byte. */
+    stream->bitPos = 0;
+    {
+        unsigned int bit = stream->data[stream->pos] & (0x80 >> stream->bitPos);
+        stream->bitPos++;
+        hasAdd = bit != 0;
+    }
+    {
+        unsigned int bit = stream->data[stream->pos] & (0x80 >> stream->bitPos);
+        stream->bitPos++;
+        hasMult = bit != 0;
+    }
     bits = fn_826E7468(stream, 4);
     if (hasMult != 0) {
-        cxform->m[0][0] = (float)ReadSInt(stream, bits) * (1.0f / 256.0f);
-        cxform->m[1][0] = (float)ReadSInt(stream, bits) * (1.0f / 256.0f);
-        cxform->m[2][0] = (float)ReadSInt(stream, bits) * (1.0f / 256.0f);
-        cxform->m[3][0] = 1.0f;
+        READ_COMPONENT(cxform->m[0][0], 1.0f / 256.0f);
+        READ_COMPONENT(cxform->m[1][0], 1.0f / 256.0f);
+        READ_COMPONENT(cxform->m[2][0], 1.0f / 256.0f);
+        cxform->m[3][0] = kOne;
     } else {
         for (i = 0; i < 4; i++) {
-            cxform->m[i][0] = 1.0f;
+            cxform->m[i][0] = kOne;
         }
     }
     if (hasAdd != 0) {
-        cxform->m[0][1] = (float)ReadSInt(stream, bits);
-        cxform->m[1][1] = (float)ReadSInt(stream, bits);
-        cxform->m[2][1] = (float)ReadSInt(stream, bits);
-        cxform->m[3][1] = 1.0f;
+        READ_COMPONENT(cxform->m[0][1], 1.0f);
+        READ_COMPONENT(cxform->m[1][1], 1.0f);
+        READ_COMPONENT(cxform->m[2][1], 1.0f);
+        cxform->m[3][1] = kOne;
     } else {
         for (i = 0; i < 4; i++) {
-            cxform->m[i][1] = 0.0f;
+            cxform->m[i][1] = kZero;
         }
     }
 }

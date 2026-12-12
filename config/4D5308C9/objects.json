@@ -113163,18 +113163,31 @@
         ]
       },
       "auto_match/func_826E7E60.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ],
         "pool_aliases": {
-          "__real@3b800000": "lbl_8200D4C0"
-        }
+          "__pool@_0": "lbl_8200D4C0",
+          "kOne": "__real@3f800000",
+          "kZero": "__real@00000000"
+        },
+        "ltcg_units": [
+          "auto_match/func_826E7468.c"
+        ]
       },
       "auto_match/func_826E80A8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
+        ],
+        "pool_aliases": {
+          "__pool@_0": "lbl_8200D4C0",
+          "kOne": "__real@3f800000",
+          "kZero": "__real@00000000"
+        },
+        "ltcg_units": [
+          "auto_match/func_826E7468.c"
         ]
       },
       "auto_match/func_826E8340.c": {
@@ -307497,9 +307510,12 @@
         ]
       },
       "auto_match/func_82FFB358.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
+        ],
+        "ltcg_units": [
+          "auto_match/func_82FFAB30.c"
         ]
       },
       "auto_match/func_82FFB7D0.c": {
