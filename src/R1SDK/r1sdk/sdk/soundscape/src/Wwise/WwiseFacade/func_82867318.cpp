@@ -1,13 +1,8 @@
 struct String_82867318 {
-    union {
-        char text[16];
-        const char *heap;
-    } storage;
-
+    char storage[16];
     unsigned int size;
     unsigned int capacity;
     unsigned int allocator;
-    unsigned int proxy;
 };
 
 extern "C" {
@@ -27,11 +22,13 @@ extern "C" unsigned int fn_82867318(void *self, const void *group, const void *s
 {
     int result = fn_82FE85A0(fn_828647D8(group), fn_828647D8(state));
     if (result != 1) {
+        const char *suffix = "...)";
+        const char *prefix = "AK::SoundEngine::SetState( ";
         String_82867318 temporary, message, builder, report;
         fn_828648B8(&temporary, group);
         String_82867318 *text = fn_8223B688(&builder, &temporary);
-        text = fn_8286A3D8(text, 0, "AK::SoundEngine::SetState( ", 27);
-        text = fn_8223DFF0(text, "...)", 4);
+        text = fn_8286A3D8(text, 0, prefix, 27);
+        text = fn_8223DFF0(text, suffix, 4);
         fn_82240378(&message, text);
         fn_82230300(&builder, 1, 0);
         fn_82230300(&temporary, 1, 0);

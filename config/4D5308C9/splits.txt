@@ -90993,7 +90993,7 @@ R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867780.cpp:
 	.pdata      start:0x82202770 end:0x82202778
 	.text       start:0x82867780 end:0x82867828
 
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867828.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867828.cpp:
 	.pdata      start:0x82202778 end:0x82202780
 	.text       start:0x82867828 end:0x82867A98
 

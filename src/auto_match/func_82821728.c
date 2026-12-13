@@ -1,3 +1,10 @@
+#pragma pack(push, 1)
+typedef struct Record_82821728 {
+    unsigned int value;
+    unsigned char data[10];
+} Record_82821728;
+#pragma pack(pop)
+
 typedef struct Hdr_82821728 {
     char pad0[0x24];
     unsigned int n24;
@@ -29,7 +36,7 @@ typedef struct Obj_82821728 {
     unsigned int u30;
     unsigned int u34;
     unsigned int u38;
-    unsigned int u3c;
+    unsigned int *u3c;
     unsigned int u40;
     unsigned int u44;
     unsigned int u48;
@@ -50,6 +57,8 @@ extern void fn_82820EF8(void *p, int n);
 void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
 {
     Hdr_82821728 *h;
+    Hdr_82821728 **header = &p->hdr;
+    unsigned int address;
     unsigned int base;
     unsigned int v;
     unsigned int q;
@@ -69,17 +78,15 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
     if (fn_82814D10(p) != 0 && param_3 == 0) {
         i = 0;
         if (p->hdr->n51 != 0) {
-            off = 0;
             do {
-                q = off + p->u30;
+                q = i * 0x21 + p->u30;
                 fn_82820EF8((void *)(q + 0xd), 4);
                 fn_82820EF8((void *)q, 4);
                 fn_82820EF8((void *)(q + 5), 4);
                 fn_82820EF8((void *)(q + 9), 4);
                 fn_82820EF8((void *)(q + 0x1d), 4);
                 i++;
-                off += 0x21;
-            } while (i < p->hdr->n51);
+            } while (i < (*header)->n51);
         }
     }
     if (param_2 != 0) {
@@ -93,7 +100,7 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
         t = *r;
         if (t != 0) {
             v = v + 4;
-            p->u3c = v;
+            p->u3c = (unsigned int *)v;
             v = p->hdr->n24 * 4 + v;
             p->u40 = v;
             q = t + v;
@@ -108,13 +115,13 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
             fn_82820EF8(r, 4);
         }
         t = *r;
-        q += 4;
+        address = q + 4;
         if (t != 0) {
-            p->u2c = q;
-            p->u44 = q + t;
+            p->u2c = address;
+            p->u44 = address + t;
         } else {
             p->u2c = 0;
-            p->u44 = q;
+            p->u44 = address;
         }
         h = p->hdr;
         p->u48 = h->f70;
@@ -129,12 +136,10 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
             if (p->u3c != 0) {
                 i = 0;
                 if (p->hdr->n24 > 0) {
-                    off = 0;
                     do {
-                        fn_82820EF8((void *)(off + p->u3c), 4);
+                        fn_82820EF8(&p->u3c[i], 4);
                         i++;
-                        off += 4;
-                    } while (i < p->hdr->n24);
+                    } while (i < (*header)->n24);
                 }
             }
             i = 0;
@@ -147,7 +152,7 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
                     fn_82820EF8((void *)(off + p->u44 + 0x4), 4);
                     i++;
                     off += 14;
-                } while (i < p->hdr->n28);
+                } while (i < (*header)->n28);
             }
             i = 0;
             if (p->hdr->n2c > 0) {
@@ -160,7 +165,7 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
                     fn_82820EF8((void *)(p->u48 + off + 0x8), 4);
                     i++;
                     off += 20;
-                } while (i < p->hdr->n2c);
+                } while (i < (*header)->n2c);
             }
             i = 0;
             if (p->hdr->n30 > 0) {
@@ -169,7 +174,7 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
                     fn_82820EF8((void *)(p->u4c + off), 4);
                     i++;
                     off += 4;
-                } while (i < p->hdr->n30);
+                } while (i < (*header)->n30);
             }
             i = 0;
             if (p->hdr->n3c > 0) {
@@ -182,7 +187,7 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
                     fn_82820EF8((void *)(p->u50 + off + 0x8), 4);
                     i++;
                     off += 20;
-                } while (i < p->hdr->n3c);
+                } while (i < (*header)->n3c);
             }
             i = 0;
             if (p->hdr->n40 > 0) {
@@ -191,7 +196,7 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
                     fn_82820EF8((void *)(p->u54 + off), 4);
                     i++;
                     off += 4;
-                } while (i < p->hdr->n40);
+                } while (i < (*header)->n40);
             }
             i = 0;
             if (p->hdr->n34 > 0) {
@@ -202,7 +207,7 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
                     fn_82820EF8((void *)(p->u58 + off + 0x8), 4);
                     i++;
                     off += 12;
-                } while (i < p->hdr->n34);
+                } while (i < (*header)->n34);
             }
             i = 0;
             if (p->hdr->n38 > 0) {
@@ -211,7 +216,7 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
                     fn_82820EF8((void *)(p->u5c + off), 4);
                     i++;
                     off += 4;
-                } while (i < p->hdr->n38);
+                } while (i < (*header)->n38);
             }
             i = 0;
             if (p->hdr->n44 > 0) {
@@ -222,7 +227,7 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
                     fn_82820EF8((void *)(p->u60 + off + 0x8), 4);
                     i++;
                     off += 12;
-                } while (i < p->hdr->n44);
+                } while (i < (*header)->n44);
             }
             i = 0;
             if (p->hdr->n48 > 0) {
@@ -231,23 +236,24 @@ void fn_82821728(Obj_82821728 *p, unsigned char param_2, unsigned char param_3)
                     fn_82820EF8((void *)(p->u64 + off), 4);
                     i++;
                     off += 4;
-                } while (i < p->hdr->n48);
+                } while (i < (*header)->n48);
             }
         }
         i = 0;
         p->u74 = 0;
-        h = p->hdr;
         if (p->hdr->n51 != 0) {
             off = 0;
             do {
                 v = *(int *)(p->u30 + off + 5);
                 if (v != 0) {
-                    p->u74 = *(int *)(v * 0xe + p->u44 - 0xe);
+                    Record_82821728 *records = (Record_82821728 *)p->u44;
+                    /* Nonzero record IDs are one-based. */
+                    p->u74 = records[v - 1].value;
                     return;
                 }
                 i++;
                 off += 0x21;
-            } while (i < p->hdr->n51);
+            } while (i < (*header)->n51);
         }
     }
 }

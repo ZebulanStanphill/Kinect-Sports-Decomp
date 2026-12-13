@@ -150161,7 +150161,7 @@
         ]
       },
       "auto_match/func_82821728.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -159478,7 +159478,7 @@
         }
       },
       "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866978.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -159526,10 +159526,16 @@
         ]
       },
       "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867318.cpp": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true,
+        "pool_aliases": {
+          "$SG-7": "??_C@_0BM@HGMPBAIK@AK?3?3SoundEngine?3?3SetState?$CI?5?$AA@"
+        }
       },
       "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867418.cpp": {
         "status": "Matching",
@@ -159580,11 +159586,18 @@
           "/O1"
         ]
       },
-      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867828.c": {
-        "status": "NonMatching",
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867828.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/Oi",
+          "/GF-"
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true,
+        "pool_aliases": {
+          "$SG-10": "??_C@_04OAILPOAO@?4pck?$AA@"
+        }
       },
       "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867A98.cpp": {
         "status": "Matching",
@@ -185686,7 +185699,7 @@
         ]
       },
       "auto_match/func_8296EDE0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -217231,7 +217244,7 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/ssa/func_82BB3490.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -218366,10 +218379,12 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/irinst/func_82BC2800.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/irinst/func_82BC2958.c": {
         "status": "Matching",
@@ -218462,9 +218477,12 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/irinst/func_82BC33B0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
+        ],
+        "ltcg_units": [
+          "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/irinst/func_82BC2800.c"
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/irinst/func_82BC3428.c": {
@@ -268910,7 +268928,7 @@
         ]
       },
       "Havok/Common/Serialize/Copier/hkObjectCopier/func_82E17FC8.cpp": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]

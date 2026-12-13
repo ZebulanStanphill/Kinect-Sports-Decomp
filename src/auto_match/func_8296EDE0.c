@@ -11,15 +11,7 @@ typedef struct Reg_8296EDE0 {
 } Reg_8296EDE0;
 
 typedef struct Instr_8296EDE0 {
-    union {
-        unsigned int word;
-
-        struct {
-            unsigned int kind : 4;
-            unsigned int pad0 : 8;
-            unsigned int count : 20;
-        } bits;
-    } header;
+    unsigned int header;
 
     unsigned int total;
     int *sources;
@@ -37,7 +29,7 @@ typedef struct Shader_8296EDE0 {
 } Shader_8296EDE0;
 
 extern int fn_82963400(Instr_8296EDE0 *instr);
-extern void fn_829698F8(Shader_8296EDE0 *shader, int reg);
+extern int fn_829698F8(Shader_8296EDE0 *shader, unsigned int reg, int source);
 extern void fn_8296D7F0(Shader_8296EDE0 *shader);
 
 static unsigned int IsFixed(Shader_8296EDE0 *shader, int reg)
@@ -68,18 +60,17 @@ int fn_8296EDE0(Shader_8296EDE0 *shader)
     unsigned int remaining;
     unsigned int src;
     unsigned int dst;
-    unsigned int reg;
 
     for (i = 0; i < shader->regCount; i++) {
         shader->regs[i]->index = i;
     }
     for (j = 0; j < shader->instrCount; j++) {
         instr = shader->instrs[j];
-        if ((instr->header.word & 0xf0000000) < 0x10000000 ||
-            (instr->header.word & 0xf0000000) > 0x40000000) {
+        if ((instr->header & 0xf0000000) < 0x10000000 ||
+            (instr->header & 0xf0000000) > 0x40000000) {
             continue;
         }
-        count = instr->header.bits.count;
+        count = instr->header & 0xfffff;
         width = instr->total / count;
         swappable = fn_82963400(instr);
         remaining = count;
@@ -91,43 +82,50 @@ int fn_8296EDE0(Shader_8296EDE0 *shader)
                 if (instr->outputs[m] == -1 || IsFixed(shader, instr->outputs[m])) {
                     continue;
                 }
-                if (width == 1 &&
-                    RegIndex(shader, instr->sources[k]) == RegIndex(shader, instr->sources[m])) {
-                    goto duplicate;
+                if (width == 1) {
+                    int *sources = instr->sources;
+                    if (RegIndex(shader, sources[k]) == RegIndex(shader, sources[m])) {
+                        goto duplicate;
+                    }
                 }
                 if (width == 2) {
-                    if (RegIndex(shader, instr->sources[k]) == RegIndex(shader, instr->sources[m]) &&
-                        RegIndex(shader, instr->sources[count + k]) ==
-                            RegIndex(shader, instr->sources[count + m])) {
+                    int *sources = instr->sources;
+                    if (RegIndex(shader, sources[k]) == RegIndex(shader, sources[m]) &&
+                        RegIndex(shader, sources[count + k]) ==
+                            RegIndex(shader, sources[count + m])) {
                         goto duplicate;
                     }
                     if (swappable &&
-                        RegIndex(shader, instr->sources[k]) == RegIndex(shader, instr->sources[count + m]) &&
-                        RegIndex(shader, instr->sources[count + k]) == RegIndex(shader, instr->sources[m])) {
+                        RegIndex(shader, sources[k]) == RegIndex(shader, sources[count + m]) &&
+                        RegIndex(shader, sources[count + k]) == RegIndex(shader, sources[m])) {
                         goto duplicate;
                     }
                 }
-                if (width == 3 &&
-                    RegIndex(shader, instr->sources[k]) == RegIndex(shader, instr->sources[m]) &&
-                    RegIndex(shader, instr->sources[count + k]) ==
-                        RegIndex(shader, instr->sources[count + m]) &&
-                    RegIndex(shader, instr->sources[count * 2 + k]) ==
-                        RegIndex(shader, instr->sources[count * 2 + m])) {
-                    goto duplicate;
+                if (width == 3) {
+                    int *sources = instr->sources;
+                    if (RegIndex(shader, sources[k]) == RegIndex(shader, sources[m]) &&
+                        RegIndex(shader, sources[count + k]) ==
+                            RegIndex(shader, sources[count + m]) &&
+                        RegIndex(shader, sources[count * 2 + k]) ==
+                            RegIndex(shader, sources[count * 2 + m])) {
+                        goto duplicate;
+                    }
                 }
-                if (width == 4 &&
-                    RegIndex(shader, instr->sources[k]) == RegIndex(shader, instr->sources[m]) &&
-                    RegIndex(shader, instr->sources[count + k]) ==
-                        RegIndex(shader, instr->sources[count + m]) &&
-                    RegIndex(shader, instr->sources[count * 2 + k]) ==
-                        RegIndex(shader, instr->sources[count * 2 + m]) &&
-                    RegIndex(shader, instr->sources[count * 3 + k]) ==
-                        RegIndex(shader, instr->sources[count * 3 + m])) {
-                    goto duplicate;
+                if (width == 4) {
+                    int *sources = instr->sources;
+                    if (RegIndex(shader, sources[k]) == RegIndex(shader, sources[m]) &&
+                        RegIndex(shader, sources[count + k]) ==
+                            RegIndex(shader, sources[count + m]) &&
+                        RegIndex(shader, sources[count * 2 + k]) ==
+                            RegIndex(shader, sources[count * 2 + m]) &&
+                        RegIndex(shader, sources[count * 3 + k]) ==
+                            RegIndex(shader, sources[count * 3 + m])) {
+                        goto duplicate;
+                    }
                 }
                 continue;
             duplicate:
-                fn_829698F8(shader, instr->outputs[m]);
+                fn_829698F8(shader, instr->outputs[m], instr->outputs[k]);
                 remaining--;
                 instr->outputs[k] = -1;
                 break;
@@ -141,7 +139,8 @@ int fn_8296EDE0(Shader_8296EDE0 *shader)
             if (instr->outputs[src] != -1) {
                 instr->outputs[dst] = instr->outputs[src];
                 for (t = 0; t < width; t++) {
-                    instr->sources[t * count + dst] = instr->sources[t * count + src];
+                    int *sources = instr->sources;
+                    sources[t * count + dst] = sources[t * count + src];
                 }
                 dst++;
             }
@@ -153,7 +152,7 @@ int fn_8296EDE0(Shader_8296EDE0 *shader)
         }
         instr->outputCount = remaining;
         instr->total = remaining * width;
-        instr->header.bits.count = remaining;
+        instr->header = (instr->header & 0xfff00000) | (remaining & 0xfffff);
         changed = 1;
     }
     if (!changed) {

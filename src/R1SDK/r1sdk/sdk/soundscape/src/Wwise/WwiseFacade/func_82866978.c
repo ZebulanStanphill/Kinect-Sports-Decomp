@@ -40,15 +40,14 @@ extern void fn_8286DA10(void *log, void *msg, int result);
 int fn_82866978(Obj_82866978 *self)
 {
     int result;
+    char message[28], copy[28];
     InitSettings_82866978 settings = {0};
-    char a[32];
-    char e[32];
 
     fn_82FE65B0(&settings);
     settings.callback = fn_82866528;
+    settings.c = self->c;
     settings.a = self->a;
     settings.b = self->b;
-    settings.c = self->c;
     {
         PlatformSettings_82866978 platform = {0};
         fn_82FE65F0(&platform);
@@ -57,9 +56,9 @@ int fn_82866978(Obj_82866978 *self)
         result = fn_82FEAC00(&settings, &platform);
     }
     if (result != 1) {
-        fn_82230110(a, "AK::SoundEngine::Init( ... )");
-        fn_8286DA10(fn_82868378(), fn_8223B688(e, a), result);
-        fn_82230300(a, 1, 0);
+        fn_82230110(message, "AK::SoundEngine::Init( ... )");
+        fn_8286DA10(fn_82868378(), fn_8223B688(copy, message), result);
+        fn_82230300(message, 1, 0);
         return 0xa00a0000;
     }
     self->initialized = 1;

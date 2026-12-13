@@ -43,7 +43,12 @@ typedef struct Inst_82BC2800 {
 } Inst_82BC2800;
 
 extern OpInfo_82BC2800 lbl_8316FF50[];
-extern unsigned int lbl_820E3B10[];
+
+/* The swizzle constants are stored as byte selectors. The instruction copies four at a time. */
+__declspec(align(4)) static const unsigned char lbl_820E3B00[] = {0, 1, 2, 3};
+__declspec(align(4)) static const unsigned char lbl_820E3B04[] = {4, 5, 6, 7, 0, 0, 0, 0};
+__declspec(align(4)) static const unsigned char lbl_820E3B0C[] = {1, 1, 1, 1};
+__declspec(align(4)) static const unsigned char lbl_820E3B10[] = {0, 0, 0, 0, 3, 3, 3, 3};
 
 void fn_82BC2800(Inst_82BC2800 *self)
 {
@@ -52,29 +57,25 @@ void fn_82BC2800(Inst_82BC2800 *self)
     int k;
     unsigned int swzA;
     unsigned int swzB;
-    unsigned int *tbl = lbl_820E3B10;
 
     self->f34 = 0;
     self->f10 = 0;
     self->f14 = 0;
     self->f38[0] = -1;
     self->f50[0] = 0x30;
-    self->f80[0] = tbl[-2];
-    self->f3b0 = tbl[-4];
-    swzA = tbl[1];
-    swzB = tbl[0];
+    self->f80[0] = ((const unsigned int *)&lbl_820E3B04)[1];
+    self->f3b0 = ((const unsigned int *)&lbl_820E3B00)[0];
+    swzA = ((const unsigned int *)&lbl_820E3B10)[1];
+    swzB = ((const unsigned int *)&lbl_820E3B10)[0];
     self->f98[0] = 0;
     self->f9e[0] = 0;
-    {
-        int *first = &self->f1c[0];
-        *first = 0;
-    }
+    self->f1c[0] = 0;
     self->f0c = _byteswap_ulong(0);
     self->fc8[0] = 0;
     for (i = 1; i < 6; i++) {
-        self->f50[i] = 0x30;
         self->f38[i] = -1;
-        self->f80[i] = tbl[-4];
+        self->f50[i] = 0x30;
+        self->f80[i] = ((const unsigned int *)&lbl_820E3B00)[0];
         if ((unsigned char)lbl_8316FF50[self->op].b2) {
             if (i == 1) {
                 self->f80[i] = swzA;
@@ -82,8 +83,8 @@ void fn_82BC2800(Inst_82BC2800 *self)
                 self->f80[i] = swzB;
             }
         }
-        self->f9e[i] = 0;
         self->f98[i] = 0;
+        self->f9e[i] = 0;
         self->f1c[i] = 0;
         self->fc8[i] = 0;
     }
