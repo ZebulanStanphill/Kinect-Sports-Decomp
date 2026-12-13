@@ -5,8 +5,6 @@ extern int fn_82CE5410();
 extern int fn_82CE66E8();
 extern int fn_82D53618();
 extern int fn_82D71B20();
-extern unsigned int lbl_8202CF7C;
-extern unsigned int lbl_82138A1C;
 extern unsigned int lbl_8323B4A0;
 
 

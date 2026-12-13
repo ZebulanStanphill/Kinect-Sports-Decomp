@@ -14,7 +14,6 @@ extern int fn_830855B0();
 extern int fn_83085650();
 extern int fn_83097440();
 extern int fn_83097530();
-extern unsigned int lbl_82132BC4;
 extern unsigned int lbl_8323B4A0;
 extern unsigned int uStack_4b;
 extern unsigned int uStack_50;

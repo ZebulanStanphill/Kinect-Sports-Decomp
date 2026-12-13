@@ -1,4 +1,4 @@
-// Scaleform-style HashSetBase::add; see km/agents/lessons/hashfam.md.
+// Scaleform-style HashSetBase::add.
 struct Rc_826FEAA8 { int pad0; int pad4; int refs; unsigned int hash; };
 struct Value_826FEAA8 {
   Rc_826FEAA8 *p; int b;

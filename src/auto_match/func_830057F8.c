@@ -1,5 +1,3 @@
-extern float lbl_82186E6C;
-extern unsigned int lbl_821AAD20;
 
 
 float fn_830057F8(int param_1)

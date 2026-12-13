@@ -1,6 +1,5 @@
-/* LTCG match: exactly 100.0% only when linked with /LTCG against fn_82592340
-   (a void constructor that leaves r3 alone), like its sibling fn_825D9988.
-   Check: km/k try func_825D9788 --ltcg km/agents/work/func_82592340.c */
+/* Linked with /LTCG against fn_82592340 (a void constructor that preserves r3),
+   like its sibling fn_825D9988. */
 typedef void (*Func_825D9788)(void);
 typedef struct { Func_825D9788 f[13]; } Table_825D9788;
 extern void fn_82592340(Table_825D9788 *self);

@@ -1,4 +1,3 @@
-extern unsigned int lbl_821AAD20;
 
 
 void fn_828079D8(int param_1)

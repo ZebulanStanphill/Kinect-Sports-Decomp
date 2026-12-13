@@ -9,7 +9,7 @@
  * file (see CONTRIBUTING.md).
  *
  * Compiled as one unit with /O1 /Oi. Each function's declarations and
- * code sit between its @@ begin/end markers, in address order; km/try.py
+ * code sit between its @@ begin/end markers, in address order; the diff tool
  * replaces one region with a candidate to test it in place. */
 
 typedef char *va_list;

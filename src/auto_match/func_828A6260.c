@@ -1,4 +1,3 @@
-extern void fn_82197E58(void);
 typedef struct Node_828A6260 {
   struct Node_828A6260 *left;
   struct Node_828A6260 *parent;

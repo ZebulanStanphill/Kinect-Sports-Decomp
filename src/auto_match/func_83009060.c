@@ -1,7 +1,6 @@
 typedef unsigned char bool;
 #define false 0
 extern float fn_830177C8();
-extern float lbl_821AAD20;
 extern unsigned int lbl_832642FC;
 
 

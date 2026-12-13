@@ -8,7 +8,7 @@
 // vector of the library, so they keep the names fn_82668D40 and fn_82668D80;
 // operator+ (fn_82669838) is still a C unit, and erase(first, last)
 // (fn_8266AB18) is not Matching yet and is part of a set that is itself held
-// (km/conv9cs/held/func_8266A420), so they keep their names here too.
+// (fn_8266A420), so they keep their names here too.
 // objects.json renames this unit's four references ("pool_aliases").
 // size() (fn_8265CF70) and the fill insert (fn_8265CF90, the standard
 // library's _Insert_n) have no hidden result and are called as functions.

@@ -1,7 +1,5 @@
 extern unsigned __int64 __mftb(void);
 #define TBLr __mftb()
-extern unsigned int lbl_82132BC4;
-extern unsigned int lbl_82138628;
 extern unsigned int lbl_8323B4A0;
 
 

@@ -1,7 +1,6 @@
 extern unsigned int *auStack_210;
 extern int fn_826BC900();
 extern int fn_826C8C70();
-extern unsigned int lbl_82005718;
 
 
 void fn_826E9248(unsigned int param_1,float *param_2)

@@ -1,6 +1,5 @@
-/* LTCG match: exactly 100.0% only when linked with /LTCG against fn_82591810
-   (a void constructor that leaves r3 alone), like fn_825D9988 with fn_82592340.
-   Check: km/k try func_824FB738 --ltcg <source of fn_82591810> */
+/* Linked with /LTCG against fn_82591810 (a void constructor that preserves r3),
+   like fn_825D9988 with fn_82592340. */
 typedef void (*Func_824FB738)(void);
 typedef struct { Func_824FB738 f[11]; } Table_824FB738;
 extern void fn_82591810(Table_824FB738 *self);

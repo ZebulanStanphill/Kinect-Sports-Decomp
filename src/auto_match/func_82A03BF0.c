@@ -1,6 +1,5 @@
 #include "xdk/vectorintrinsics.h"
 
-extern float lbl_82015BE0; /* 1/3 */
 
 static __forceinline __vector4 Replicate(float value)
 {

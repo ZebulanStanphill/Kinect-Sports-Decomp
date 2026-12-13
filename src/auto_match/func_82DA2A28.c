@@ -1,4 +1,3 @@
-extern char lbl_82141900[];
 extern char lbl_8323E170[];
 extern int fn_82CFF8D0();
 extern int fn_82D9A4A8();

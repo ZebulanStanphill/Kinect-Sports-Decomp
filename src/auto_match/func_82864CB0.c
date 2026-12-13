@@ -4,10 +4,8 @@ extern float lbl_8201FBC4; /* -2.4 */
 extern float lbl_8201FBA0; /* -40 */
 extern float lbl_8201FBB8; /* 48 */
 extern float lbl_8201FB98; /* -60 */
-extern float lbl_820885C8; /* 40 */
 extern float lbl_8201FBB0; /* 84 */
 extern float lbl_8201FB94; /* -200 */
-extern float lbl_8201EBA4; /* 60 */
 extern float lbl_8201FBBC; /* 0.0285714 */
 extern float lbl_8201FBA8; /* 96 */
 

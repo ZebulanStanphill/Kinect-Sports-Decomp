@@ -1,4 +1,3 @@
-extern unsigned int lbl_821AAD20;
 
 
 void fn_829E5970(unsigned int *param_1)

@@ -1,5 +1,4 @@
 extern int fn_8281D460();
-extern float lbl_821AAD20;
 
 
 void fn_828625D0(int param_1,int param_2)

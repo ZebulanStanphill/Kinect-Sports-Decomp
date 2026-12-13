@@ -7,7 +7,7 @@
 // (the 4-byte vector's clear, func_8266AA68, calls the same two addresses), so
 // they keep the names fn_82668D40 and fn_82668D80. erase(first, last) is
 // fn_82666C38, which is not Matching yet and is part of a set that is itself
-// held (km/conv9cs/held/func_8266A420), so it keeps its name here too.
+// (fn_8266A420), so it keeps its name here too.
 // objects.json renames this unit's three references ("pool_aliases").
 // The class and its iterators are placeholders named after this function.
 struct Element_82666500;

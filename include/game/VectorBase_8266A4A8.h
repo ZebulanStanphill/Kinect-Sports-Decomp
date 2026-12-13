@@ -1,4 +1,4 @@
-// HELD (see km/conv9cs/plan.txt): this header names a folded function.
+// Shared empty base for a COMDAT-folded XLip std::vector helper.
 //
 // The XLip library's std::vector code was built without inlining, and the
 // linker folded the members that do not depend on the element type. One of

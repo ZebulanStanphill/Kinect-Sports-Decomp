@@ -1,5 +1,4 @@
 extern int fn_828BDDA0();
-extern float lbl_8200133C;
 extern unsigned int lbl_82025988;
 extern unsigned int lbl_82025990;
 

@@ -1,7 +1,6 @@
 #include "xdk/vectorintrinsics.h"
 
 extern unsigned char fn_8306F250(__vector4, float);
-extern double lbl_82021544;
 extern unsigned char lbl_831BCB98;
 
 unsigned int fn_8306F320(unsigned __int64 param_1,int param_2,int param_3)

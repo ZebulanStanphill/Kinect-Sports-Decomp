@@ -2,7 +2,6 @@
 
 extern "C" {
 extern float lbl_821344F4;   // 0.9999
-extern float lbl_82005340;   // -2.0
 }
 
 struct Segment_82D70188 {

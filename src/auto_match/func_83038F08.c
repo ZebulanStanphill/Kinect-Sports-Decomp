@@ -20,7 +20,6 @@ extern int fn_83033110();
 extern int fn_83033360();
 extern int fn_830337B0();
 extern float lbl_8201FBB8;
-extern float lbl_821AAD20;
 extern unsigned int lbl_831BC768;
 extern unsigned int lbl_832642E0;
 extern unsigned int lbl_832642E4;

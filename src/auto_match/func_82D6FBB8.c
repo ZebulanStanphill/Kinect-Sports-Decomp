@@ -3,7 +3,6 @@ typedef struct { const char *name; unsigned time, unused; } TimerEntry;
 typedef struct { void *pad; TimerEntry *current; void *pad2; TimerEntry *end; } TimerStream;
 extern TimerStream *KeTlsGetValue(unsigned int);
 extern unsigned int lbl_8323B4A0;
-extern char lbl_82132BC4[];
 static void timer(const char *name)
 {
   TimerStream *stream = KeTlsGetValue(lbl_8323B4A0);

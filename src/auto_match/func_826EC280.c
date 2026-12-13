@@ -1,6 +1,5 @@
 extern int fn_8277B988();
 extern float lbl_8200D8B0;
-extern unsigned int lbl_821AAD20;
 
 
 unsigned int * fn_826EC280(unsigned int *param_1)

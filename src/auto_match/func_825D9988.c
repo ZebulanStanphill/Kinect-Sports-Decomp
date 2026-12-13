@@ -1,8 +1,5 @@
-/* LTCG match: exactly 100.0% only when linked with /LTCG against fn_82592340
-   (km/agents/work/func_82592340.c, a void constructor). The compiler then knows
-   the callee leaves r3 alone, keeps the table pointer there across the call and
-   numbers the lis temporaries as the original does.
-   Check: km/k try func_825D9988 km/agents/work/func_825D9988.ltcg.c --ltcg km/agents/work/func_82592340.c */
+/* Linked with /LTCG against fn_82592340 (a void constructor) so the compiler
+   preserves r3 across the call and allocates the lis temporaries identically. */
 typedef void (*Func_825D9988)(void);
 typedef struct { Func_825D9988 f[13]; } Table_825D9988;
 extern void fn_82592340(Table_825D9988 *self);
