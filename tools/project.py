@@ -1655,6 +1655,7 @@ def generate_objdiff_config(
     }
 
     # decomp.me compiler name mapping
+    _warned_missing_compilers: set[str] = set()
     COMPILER_MAP = {
         "GC/1.0": "mwcc_233_144",
         "GC/1.1": "mwcc_233_159",
@@ -1759,7 +1760,11 @@ def generate_objdiff_config(
 
         compiler_version = COMPILER_MAP.get(obj.options["mw_version"])
         if compiler_version is None:
-            print(f"Missing scratch compiler mapping for {obj.options['mw_version']}")
+            if obj.options["mw_version"] not in _warned_missing_compilers:
+                _warned_missing_compilers.add(obj.options["mw_version"])
+                print(
+                    f"Missing scratch compiler mapping for {obj.options['mw_version']}"
+                )
         else:
             platform_prefix = obj.options["mw_version"].split("/")[0]
             platform = PLATFORM_MAP.get(platform_prefix, "gc_wii")

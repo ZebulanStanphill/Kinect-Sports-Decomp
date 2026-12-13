@@ -1,49 +1,32 @@
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_821AAD20;
-
-
-void fn_8280E890(float *param_1,float *param_2)
-
+void fn_8280E890(const float *q, float *m)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  
-  fVar7 = lbl_821AAD20;
-  fVar8 = lbl_82005344;
-  fVar1 = param_1[2];
-  fVar2 = param_1[1];
-  fVar3 = *param_1;
-  fVar4 = param_1[3];
-  fVar5 = fVar1 * lbl_82005344;
-  fVar6 = fVar2 * lbl_82005344;
-  param_2[0xc] = lbl_821AAD20;
-  param_2[0xd] = fVar7;
-  param_2[0xe] = fVar7;
-  param_2[3] = fVar7;
-  param_2[7] = fVar7;
-  param_2[0xb] = fVar7;
-  fVar9 = lbl_82002AE0;
-  param_2[0xf] = lbl_82002AE0;
-  fVar1 = fVar1 * fVar5;
-  fVar7 = fVar3 * fVar3 * fVar8;
-  fVar8 = fVar4 * fVar3 * fVar8;
-  param_2[4] = fVar3 * fVar6 - fVar4 * fVar5;
-  param_2[1] = fVar3 * fVar6 + fVar4 * fVar5;
-  param_2[9] = fVar2 * fVar5 - fVar8;
-  param_2[6] = fVar2 * fVar5 + fVar8;
-  param_2[8] = fVar3 * fVar5 + fVar4 * fVar6;
-  param_2[2] = fVar3 * fVar5 - fVar4 * fVar6;
-  param_2[5] = fVar9 - (fVar1 + fVar7);
-  *param_2 = fVar9 - (fVar1 + fVar2 * fVar6);
-  param_2[10] = fVar9 - (fVar2 * fVar6 + fVar7);
-  return;
-}
+    float x2 = q[0] * 2.0f;
+    float y2 = q[1] * 2.0f;
+    float z2 = q[2] * 2.0f;
+    float wx = q[3] * x2;
+    float wy = q[3] * y2;
+    float wz = q[3] * z2;
+    float xx = q[0] * x2;
+    float xy = q[0] * y2;
+    float xz = q[0] * z2;
+    float yy = q[1] * y2;
+    float yz = q[1] * z2;
+    float zz = q[2] * z2;
 
+    m[12] = 0.0f;
+    m[13] = 0.0f;
+    m[14] = 0.0f;
+    m[3] = 0.0f;
+    m[7] = 0.0f;
+    m[11] = 0.0f;
+    m[15] = 1.0f;
+    m[0] = 1.0f - (yy + zz);
+    m[4] = xy - wz;
+    m[8] = xz + wy;
+    m[1] = xy + wz;
+    m[5] = 1.0f - (xx + zz);
+    m[9] = yz - wx;
+    m[2] = xz - wy;
+    m[6] = yz + wx;
+    m[10] = 1.0f - (xx + yy);
+}

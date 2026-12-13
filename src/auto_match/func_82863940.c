@@ -1,55 +1,46 @@
-extern int fn_82817778();
-extern int fn_82862188();
-extern int fn_828624A8();
-extern int fn_828627A0();
+typedef struct Header {
+    char reserved[0xb];
+    char version[0x15];
+    void *offset;
+    void *size;
+    int count;
+} Header;
 
+typedef struct Table {
+    int count;
+    int reserved;
+    void *entry;
+} Table;
 
-void fn_82863940(int param_1,unsigned int *param_2)
+typedef void *(*Fill)(void *, int, unsigned int);
+typedef void *(*Copy)(void *, const void *, unsigned int);
 
+extern void *memcpy(void *, const void *, unsigned int);
+extern void *memset(void *, int, unsigned int);
+extern int strcmp(const char *, const char *);
+#pragma intrinsic(strcmp)
+
+extern void fn_82817778(void *, const char *, Fill, Copy, void *);
+extern void fn_82862188(Header *, Table *, int);
+extern void fn_828624A8(Header *, Table *);
+extern void fn_828627A0(Header *, Table *);
+
+void fn_82863940(Header *header, Table *table)
 {
-  char cVar1;
-  char cVar2;
-  char *pcVar3;
-  char *pcVar4;
-  __int64 lVar5;
-  
-  pcVar3 = "04.05.05.0032";
-  pcVar4 = (char *)(param_1 + 0xb);
-  do {
-    cVar1 = *pcVar4;
-    cVar2 = *pcVar3;
-    if (cVar1 == '\0') break;
-    pcVar4 = pcVar4 + 1;
-    pcVar3 = pcVar3 + 1;
-  } while (cVar1 == cVar2);
-  if (cVar1 != cVar2) {
-    fn_82817778(*(unsigned int *)(param_1 + 0x20),0xffffffff8201f9c8,0xffffffff82f691f0,
-                      0xffffffff82f68cc0,param_2);
-  }
-  fn_828624A8(param_1,param_2);
-  lVar5 = 0;
-  *param_2 = *(unsigned int *)(param_1 + 0x28);
-  if (0 < *(int *)(param_1 + 0x28)) {
-    do {
-      fn_82862188(param_1,param_2,lVar5);
-      pcVar3 = "04.05.05.0032";
-      pcVar4 = (char *)(param_1 + 0xb);
-      do {
-        cVar1 = *pcVar4;
-        cVar2 = *pcVar3;
-        if (cVar1 == '\0') break;
-        pcVar4 = pcVar4 + 1;
-        pcVar3 = pcVar3 + 1;
-      } while (cVar1 == cVar2);
-      if (cVar1 != cVar2) {
-        fn_82817778(*(unsigned int *)(param_1 + 0x24),0xffffffff8201f9e0,0xffffffff82f691f0,
-                          0xffffffff82f68cc0,param_2[2]);
-      }
-      fn_828627A0(param_1,param_2);
-      lVar5 = lVar5 + 1;
-    } while ((int)lVar5 < *(int *)(param_1 + 0x28));
-  }
-  fn_82862188(param_1,param_2,0);
-  return;
+    const char *firstVersion = "04.05.05.0032";
+    const char *offsetSection = ".data";
+    const char *secondVersion = "04.05.05.0032";
+    const char *sizeSection = ".data";
+    int i;
+    if (strcmp(header->version, firstVersion) != 0)
+        fn_82817778(header->offset, offsetSection, memset, memcpy, table);
+    fn_828624A8(header, table);
+    table->count = header->count;
+    for (i = 0; i < header->count; ++i) {
+        fn_82862188(header, table, i);
+        if (strcmp(header->version, secondVersion) != 0)
+            fn_82817778(header->size, sizeSection, memset, memcpy, table->entry);
+        fn_828627A0(header, table);
+    }
+    fn_82862188(header, table, 0);
 }
-
