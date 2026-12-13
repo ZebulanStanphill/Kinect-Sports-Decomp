@@ -178659,7 +178659,7 @@
         ]
       },
       "R1SDK/NetworkLibrary/NetworkLibrary/NetworkWrapperAdditional/Function/FunctionNetObj/func_828E8F80.cpp": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ],
@@ -213310,25 +213310,7 @@
           "/O1"
         ]
       },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A3E8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A5A8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A768.c": {
-        "status": "NonMatching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6AB18.c": {
+      "XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
@@ -230051,44 +230033,7 @@
           "/O2"
         ]
       },
-      "XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C494E8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ],
-        "vc_include": true
-      },
-      "XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C496B0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49870.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C498F8.c": {
-        "status": "NonMatching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49BB0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49C68.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C4A0E0.c": {
+      "XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"

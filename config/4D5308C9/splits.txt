@@ -122850,21 +122850,9 @@ auto_match/func_82B6A388.c:
 auto_match/func_82B6A390.c:
 	.text       start:0x82B6A390 end:0x82B6A3E4
 
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A3E8.c:
-	.pdata      start:0x82210028 end:0x82210030
-	.text       start:0x82B6A3E8 end:0x82B6A5A4
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A5A8.c:
-	.pdata      start:0x82210030 end:0x82210038
-	.text       start:0x82B6A5A8 end:0x82B6A764
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A768.c:
-	.pdata      start:0x82210038 end:0x82210040
-	.text       start:0x82B6A768 end:0x82B6AB14
-
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6AB18.c:
-	.pdata      start:0x82210040 end:0x82210048
-	.text       start:0x82B6AB18 end:0x82B6AC44
+XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor.c:
+	.pdata      start:0x82210028 end:0x82210048
+	.text       start:0x82B6A3E8 end:0x82B6AC44
 
 XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/hashstatecache.c:
 	.pdata      start:0x82210048 end:0x82210070
@@ -133002,33 +132990,9 @@ auto_match/func_82C493B0.c:
 	.pdata      start:0x82214480 end:0x82214488
 	.text       start:0x82C493B0 end:0x82C494E4
 
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C494E8.c:
-	.pdata      start:0x82214488 end:0x82214490
-	.text       start:0x82C494E8 end:0x82C496B0
-
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C496B0.c:
-	.pdata      start:0x82214490 end:0x82214498
-	.text       start:0x82C496B0 end:0x82C4986C
-
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49870.c:
-	.pdata      start:0x82214498 end:0x822144A0
-	.text       start:0x82C49870 end:0x82C498F8
-
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C498F8.c:
-	.pdata      start:0x822144A0 end:0x822144A8
-	.text       start:0x82C498F8 end:0x82C49BAC
-
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49BB0.c:
-	.pdata      start:0x822144A8 end:0x822144B0
-	.text       start:0x82C49BB0 end:0x82C49C64
-
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49C68.c:
-	.pdata      start:0x822144B0 end:0x822144B8
-	.text       start:0x82C49C68 end:0x82C4A0DC
-
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C4A0E0.c:
-	.pdata      start:0x822144B8 end:0x822144C0
-	.text       start:0x82C4A0E0 end:0x82C4B34C
+XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec.c:
+	.pdata      start:0x82214488 end:0x822144C0
+	.text       start:0x82C494E8 end:0x82C4B34C
 
 auto_match/func_82C4B350.c:
 	.text       start:0x82C4B350 end:0x82C4B364

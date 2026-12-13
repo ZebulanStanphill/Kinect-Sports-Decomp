@@ -513,13 +513,7 @@ Scaleform/jpeg-6b/jdsample/func_827CA500.c	Scaleform/jpeg-6b/jdsample.c	upstream
 Scaleform/jpeg-6b/jfdctflt.c	Scaleform/jpeg-6b/jfdctflt.c	upstream	direct
 Scaleform/jpeg-6b/jidctflt.c	Scaleform/jpeg-6b/jidctflt.c	upstream	direct
 Scaleform/jpeg-6b/jmemansi.c	Scaleform/jpeg-6b/jmemansi.c	upstream	direct
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C494E8.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert	direct
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C496B0.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	between-anchors	strong
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49870.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	between-anchors	strong
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C498F8.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert	direct
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49BB0.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	between-anchors	strong
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49C68.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	between-anchors	strong
-XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C4A0E0.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert	direct
+XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert	direct
 XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/emb/vopdec9_wmv9_emb/func_82C75948.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\emb\vopdec9_wmv9_emb.c	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BA8E88.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\asm\asm.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BA8F38.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\asm\asm.cpp	assert	direct
@@ -902,10 +896,7 @@ XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/programstore/func_82B6D908.c	e:\
 XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/programstore/func_82B6D938.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\programstore.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/programstore/func_82B6DB00.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\programstore.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/shaderstore.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\shaderstore.cpp	assert	direct
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A3E8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert	direct
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A5A8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert	direct
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A768.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert	direct
-XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6AB18.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert	direct
+XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepreprocessor/func_82B693B0.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepreprocessor.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledprogram/func_82B7F170.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecompiler\compiledprogram.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compiledprogram/func_82B7F298.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecompiler\compiledprogram.cpp	assert	direct

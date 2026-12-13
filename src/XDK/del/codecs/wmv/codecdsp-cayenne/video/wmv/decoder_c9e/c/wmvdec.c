@@ -1,4 +1,673 @@
+extern int fn_82C4E1D0(void *s, const unsigned char *data, unsigned int len, int more, int flag);
 #include <string.h>
+
+
+#define WMV_SOURCE_FILE                                                                                      \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\del\\codecs\\wmv\\codecdsp-cayenne"                           \
+    "\\video\\wmv\\decoder_c9e\\c\\wmvdec.c"
+
+#define WMV_ERROR(line, message)                                                                             \
+    {                                                                                                        \
+        fn_82F6E7A8("[%s:%d] ", WMV_SOURCE_FILE, (line));                                                    \
+        fn_82F6E7A8(message);                                                                                \
+        fn_82F6E7A8("\n");                                                                                   \
+    }
+
+typedef struct UserDataInfo_82C494E8 {
+    int context;                      /* 0x0 */
+    struct Decoder_82C494E8 *decoder; /* 0x4 */
+    int streamId;                     /* 0x8 */
+    int type;                         /* 0xc */
+    unsigned int size;                /* 0x10 */
+    const void *data;                 /* 0x14 */
+    int mode;                         /* 0x18 */
+    char pad1c[0x50];
+} UserDataInfo_82C494E8;
+
+typedef struct UserDataEntry_82C494E8 {
+    unsigned int size;     /* 0x0 */
+    int state;             /* 0x4 */
+    int type;              /* 0x8 */
+    unsigned char data[1]; /* 0xc */
+} UserDataEntry_82C494E8;
+
+typedef struct UserDataQueue_82C494E8 {
+    unsigned int count;                 /* 0x0 */
+    int f4;                             /* 0x4 */
+    UserDataEntry_82C494E8 *entries[1]; /* 0x8 */
+} UserDataQueue_82C494E8;
+
+typedef struct Context_82C494E8 {
+    char pad0[0xa8];
+    int allocator; /* 0xa8 */
+    char padac[0x14];
+    int (*callback)(UserDataInfo_82C494E8 *info); /* 0xc0 */
+    char padc4[0x204];
+    int queueUserData; /* 0x2c8 */
+    char pad2cc[0x5428];
+    unsigned int maxUserDataSize; /* 0x56f4 */
+    unsigned int queueCapacity;   /* 0x56f8 */
+} Context_82C494E8;
+
+typedef struct Decoder_82C494E8 {
+    char pad0[0x5610];
+    int callbackContext;       /* 0x5610 */
+    unsigned int userDataMask; /* 0x5614 */
+    char pad5618[0xa58];
+    Context_82C494E8 *context; /* 0x6070 */
+    char pad6074[0x10];
+    UserDataQueue_82C494E8 *userDataQueue; /* 0x6084 */
+    char pad6088[0x50c0];
+    int streamId; /* 0xb148 */
+} Decoder_82C494E8;
+
+extern void fn_82F6E7A8(const char *format, ...);
+extern UserDataEntry_82C494E8 *fn_82C55350(int allocator);
+
+int fn_82C494E8(Decoder_82C494E8 *decoder, int type, const void *data, unsigned int size, int mode)
+{
+    Context_82C494E8 *context;
+    UserDataEntry_82C494E8 *entry;
+    UserDataInfo_82C494E8 info;
+    unsigned int count;
+
+    context = decoder->context;
+    if (context->queueUserData != 0) {
+        if (type < 4 || type > 8) {
+            return 0;
+        }
+        /* The original reads the count before it tests the queue pointer. */
+        count = decoder->userDataQueue->count;
+        if (decoder->userDataQueue != 0 && count < context->queueCapacity) {
+            entry = fn_82C55350(context->allocator);
+            decoder->userDataQueue->entries[count] = entry;
+            if (entry != 0) {
+                decoder->userDataQueue->count = count + 1;
+                entry->size = 0;
+                entry->state = 3;
+                if (data != 0 && size != 0) {
+                    if (mode == 3 && size <= context->maxUserDataSize) {
+                        entry->size = size;
+                        entry->state = 3;
+                        entry->type = 0x123 - type;
+                        memcpy(entry->data, data, size);
+                    } else {
+                        WMV_ERROR(
+                            6814,
+                            "Code does not handle partial user data chunk or user data size is too BIG");
+                    }
+                }
+            } else {
+                WMV_ERROR(6820, "OOM");
+            }
+        } else {
+            WMV_ERROR(6825, "Missing User Data Queue or Queue size too small");
+        }
+        return 0;
+    }
+    if ((decoder->userDataMask & (1 << type)) == 0) {
+        return 0;
+    }
+    info.context = decoder->callbackContext;
+    info.decoder = decoder;
+    info.streamId = decoder->streamId;
+    info.type = type;
+    info.size = size;
+    info.data = data;
+    info.mode = mode;
+    return context->callback(&info);
+}
+
+extern unsigned fn_82C555A8(void *, int, int);
+extern unsigned fn_82C55808(void *, int, int);
+extern unsigned fn_82C55A60(void *, int, int);
+extern unsigned fn_82C55CC0(void *, int, int);
+extern unsigned fn_82C55F20(void *, int, int);
+extern void fn_82C44C58(void *);
+
+typedef struct Cfg_82C496B0 {
+    char pad0[0x10];
+    int f10;
+    int f14;
+    char pad1[0x50];
+    int f68;
+    char pad2[0x88];
+    unsigned short bpp;
+} Cfg_82C496B0;
+
+typedef struct Obj_82C496B0 {
+    char pad0[0x7c];
+    unsigned f7c;
+    unsigned f80;
+    int f84;
+    unsigned f88;
+    int f8c;
+    int f90;
+    int f94;
+    unsigned f98;
+    unsigned f9c;
+    unsigned fa0, fa4, fa8, fac;
+    char pad1[0x2c8 - 0xb0];
+    int f2c8;
+    char pad2[0x49b0 - 0x2cc];
+    int f49b0;
+    char pad3[0x56e8 - 0x49b4];
+    int f56e8;
+    char pad4[0x56f4 - 0x56ec];
+    int f56f4;
+    int f56f8;
+} Obj_82C496B0;
+
+int fn_82C496B0(Obj_82C496B0 *decoder, int allocator, Cfg_82C496B0 *config)
+{
+    unsigned r;
+    int size, hr;
+    unsigned int width, height;
+    if (decoder->f2c8 != 0) {
+        decoder->f7c = fn_82C555A8(decoder, allocator, 0xb330);
+        if (decoder->f7c != 0) {
+            width = (config->f10 + 1) & 0xfffffffe;
+            height = (config->f14 + 1) & 0xfffffffe;
+            decoder->f98 = width;
+            decoder->f9c = height;
+            if (config->f68 == 0 || config->bpp != 0xc) {
+                decoder->f88 = width;
+                decoder->f90 = height * width;
+                decoder->f8c = (int)(width + 1) >> 1;
+                decoder->f94 = (int)(height * width) >> 2;
+                size = (int)(config->bpp * height * width + 7) >> 3;
+            } else {
+                unsigned int chromaPitch, lumaPitch, chromaHeight, chromaBytes, lumaBytes;
+                chromaPitch = (((int)(width + 1) >> 1) + 0xff) & 0xffffff00u;
+                chromaHeight = (int)(height + 1) >> 1;
+                lumaPitch = (width + 0xff) & 0xffffff00u;
+                decoder->f8c = chromaPitch;
+                decoder->f88 = lumaPitch;
+                chromaBytes = chromaHeight * chromaPitch + 0xfff;
+                lumaBytes = lumaPitch * height + 0xfff;
+                lumaBytes &= ~0xfffu;
+                chromaBytes &= ~0xfffu;
+                decoder->f94 = chromaBytes;
+                decoder->f90 = lumaBytes;
+                size = 2 * chromaBytes + lumaBytes;
+            }
+            decoder->f84 = decoder->f49b0;
+            decoder->f80 = fn_82C55808(decoder, decoder->f49b0, size);
+            if (decoder->f80 != 0) {
+                decoder->fa0 = fn_82C55A60(decoder, allocator, 0x200);
+                if (decoder->fa0 != 0) {
+                    decoder->fa4 = fn_82C55F20(decoder, allocator, decoder->f56e8 + 8);
+                    if (decoder->fa4 != 0) {
+                        decoder->fa8 = fn_82C55F20(decoder, 0, decoder->f56f4 + 0x10);
+                        if (decoder->fa8 != 0) {
+                            decoder->fac = fn_82C55CC0(decoder, 0, (decoder->f56f8 + 3) * 4);
+                            if (decoder->fac != 0)
+                                goto done;
+                        }
+                    }
+                }
+            }
+        }
+        fn_82C44C58(decoder);
+        hr = (int)0x80000001;
+    } else {
+    done:
+        hr = 0;
+    }
+    return hr;
+}
+
+typedef struct Src_82C49870 {
+    char pad0[0xf0];
+    int f_f0;
+} Src_82C49870;
+
+typedef struct Ctx_82C49870 {
+    unsigned __int64 magic;
+    char sub[0xb4 - 8];
+    int f_b4;
+} Ctx_82C49870;
+
+extern int fn_82C563D8(void *sub, int a, int b);
+extern int fn_82C496B0(Ctx_82C49870 *ctx, int a, Src_82C49870 *src);
+
+int fn_82C49870(Ctx_82C49870 *ctx, int a, Src_82C49870 *src, int b, int c)
+{
+    int status;
+
+    ctx->magic = 0x1996011419991223ULL;
+    ctx->f_b4 = src->f_f0;
+    if (fn_82C563D8(ctx->sub, b, c) != 0) {
+        return -2;
+    }
+    status = fn_82C496B0(ctx, a, src);
+    return 0 != status ? -2 : 0;
+}
+
+extern void *memset(void *dst, int value, unsigned int size);
+
+#define WMV_SOURCE_FILE                                                                                      \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\del\\codecs\\wmv\\codecdsp-cayenne"                           \
+    "\\video\\wmv\\decoder_c9e\\c\\wmvdec.c"
+
+#define WMV_ERROR(line, message)                                                                             \
+    {                                                                                                        \
+        fn_82F6E7A8("[%s:%d] ", WMV_SOURCE_FILE, (line));                                                    \
+        fn_82F6E7A8(message);                                                                                \
+        fn_82F6E7A8("\n");                                                                                   \
+    }
+
+typedef struct Config_82C498F8 {
+    char pad0[0x10];
+    int width;
+    int height;
+    char pad18[0xf0 - 0x18];
+    int f_f0;
+    char padf4[0x118 - 0xf4];
+} Config_82C498F8;
+
+typedef struct Reader_82C498F8 {
+    char pad0[0x28];
+    struct Decoder_82C498F8 *decoder;
+    char pad2c[0x38 - 0x2c];
+} Reader_82C498F8;
+
+typedef struct Decoder_82C498F8 {
+    int f_0;
+    int pad4;
+    int f_8;
+    int padc;
+    int f_10;
+    char pad14[0x50 - 0x14];
+    Reader_82C498F8 *reader;
+    char pad54[0xf8c - 0x54];
+    int f_f8c;
+    char padf90[0xf98 - 0xf90];
+    int f_f98;
+    int f_f9c;
+    char padfa0[0x3bc4 - 0xfa0];
+    int f_3bc4;
+    char pad3bc8[0x3c04 - 0x3bc8];
+    int f_3c04;
+    char pad3c08[0x4fb8 - 0x3c08];
+    unsigned char *f_4fb8;
+    unsigned int f_4fbc;
+    char pad4fc0[0x5664 - 0x4fc0];
+    int f_5664;
+    int f_5668;
+    char pad566c[0x56a8 - 0x566c];
+    int f_56a8;
+    char pad56ac[0x6070 - 0x56ac];
+    struct Handle_82C498F8 *handle;
+} Decoder_82C498F8;
+
+typedef struct MemState_82C498F8 {
+    int queueUserData;
+    int f_2cc;
+    int f_2d0;
+    int f_2d4;
+    void *heap;
+    int f_2dc;
+} MemState_82C498F8;
+
+typedef struct Handle_82C498F8 {
+    unsigned __int64 magic;
+    char heap[0xc0 - 8];
+    int (*callback)();
+    char padc4[0x2c8 - 0xc4];
+    MemState_82C498F8 mem;
+    Decoder_82C498F8 *decoder;
+} Handle_82C498F8;
+
+extern char lbl_82196582[];
+extern Handle_82C498F8 *fn_82C53960(int size, int flags);
+extern int fn_82C49870(Handle_82C498F8 *handle, int a, Config_82C498F8 *cfg, int b, int c);
+extern int fn_82C7D188();
+extern void *fn_82C562F0(void *heap, int size, char *tag);
+extern void fn_82C4DDF0(Reader_82C498F8 *reader, int dec);
+extern int fn_82C48268(Decoder_82C498F8 *dec, int a, unsigned int fourcc, float fps, float f2,
+                       int width, int height, int postProc, int zero);
+extern void fn_82C483D0(Decoder_82C498F8 *dec);
+extern void fn_82F6E7A8(const char *format, ...);
+
+int fn_82C498F8(Handle_82C498F8 **phHandle, int dec, unsigned int fourcc, float fps, float f2,
+                int width, int height, int postProc, unsigned char *codecData,
+                unsigned int codecDataLen, int extraFlag)
+{
+    int isWVC1;
+    Handle_82C498F8 *handle;
+    Decoder_82C498F8 *ctx;
+    void *heap;
+    MemState_82C498F8 *mem;
+    Config_82C498F8 cfg;
+    int status;
+
+    isWVC1 = 0;
+    handle = fn_82C53960(0x304, 0);
+    if (handle != 0) {
+        memset(handle, 0, 0x304);
+        heap = handle->heap;
+        cfg.width = width;
+        cfg.height = height;
+        cfg.f_f0 = 0;
+        if (fn_82C49870(handle, 0, &cfg, 0, 0) != 0) {
+            return -9;
+        }
+    }
+    if (handle == 0) {
+        *phHandle = 0;
+        return -9;
+    }
+    mem = &handle->mem;
+    handle->mem.f_2d0 = 0;
+    mem->heap = heap;
+    mem->f_2cc = 0;
+    mem->f_2d4 = 0;
+    mem->f_2dc = 0;
+    mem->queueUserData = 0;
+    handle->callback = fn_82C7D188;
+    ctx = (Decoder_82C498F8 *)fn_82C562F0(heap, 0xb330, lbl_82196582);
+    handle->decoder = ctx;
+    if (ctx == 0) {
+        *phHandle = 0;
+        return -9;
+    }
+    memset(ctx, 0, 0xb330);
+    ctx->handle = handle;
+    ctx->f_0 = 0;
+    ctx->f_8 = 0;
+    *phHandle = handle;
+    ctx->reader = (Reader_82C498F8 *)fn_82C562F0(heap, 0x38, lbl_82196582);
+    if (ctx->reader == 0) {
+        return -9;
+    }
+    fn_82C4DDF0(ctx->reader, dec);
+    if (fourcc == 0x57564331) {
+        isWVC1 = 1;
+        fourcc = 0x574d5641;
+    } else if ((fourcc == 0x574d5633 || fourcc == 0x776d7633 ||
+                fourcc == 0x574d5650 || fourcc == 0x776d7670) &&
+               codecData != 0 && codecDataLen != 0) {
+        int flag411 = (*codecData >> 5) & 1;
+        ctx->f_f98 = flag411;
+        ctx->f_f8c = flag411;
+        ctx->f_f9c = (*codecData >> 4) & 1;
+        ctx->f_3c04 = ctx->f_f9c;
+        if (flag411 != 0) {
+            WMV_ERROR(828, "Not support 411 format");
+            return -6;
+        }
+    }
+    ctx->f_4fb8 = codecData;
+    ctx->f_4fbc = codecDataLen;
+    ctx->f_3bc4 = extraFlag;
+    ctx->reader->decoder = ctx;
+    ctx->f_5664 = width;
+    ctx->f_5668 = height;
+    ctx->f_10 = 0;
+    status = fn_82C48268(ctx, dec, fourcc, fps, f2, width, height, postProc, 0);
+    if (isWVC1) {
+        ctx->f_56a8 = 1;
+    }
+    if (status == 0) {
+        fn_82C483D0(ctx);
+    }
+    return status;
+}
+
+typedef struct Decoder_82C49BB0 {
+    void *owner;
+    char pad4[0xc];
+    int busy;
+    char pad14[0x6070 - 0x14];
+    unsigned __int64 *frame;
+} Decoder_82C49BB0;
+
+typedef struct Handle_82C49BB0 {
+    int f0;
+    int f4;
+    char heap[0x2e0 - 8];
+    Decoder_82C49BB0 *decoder;
+} Handle_82C49BB0;
+
+extern void fn_82C486C8(Decoder_82C49BB0 *dec);
+extern int fn_82C4EDE8(Decoder_82C49BB0 *dec);
+extern void fn_82C44C58(unsigned __int64 *frame);
+extern int fn_82C563B0(void *heap, void *block);
+extern void fn_82C56178(char *heap);
+extern void fn_82C53970(Handle_82C49BB0 *handle);
+extern void *memset(void *dst, int value, unsigned int size);
+
+int fn_82C49BB0(Handle_82C49BB0 *handle)
+{
+    Decoder_82C49BB0 *dec;
+    unsigned __int64 *frame;
+    int result;
+    char *heap;
+
+    if (handle == 0)
+        return -3;
+    dec = handle->decoder;
+    heap = handle->heap;
+    if (dec->busy != 0)
+        return -4;
+    fn_82C486C8(dec);
+    result = fn_82C4EDE8(dec);
+    frame = dec->frame;
+    fn_82C44C58(frame);
+    *frame = 0;
+    memset(dec, 0, 0xb330);
+    if (dec->owner == 0)
+        fn_82C563B0(heap, dec);
+    fn_82C56178(heap);
+    fn_82C53970(handle);
+    return result;
+}
+
+typedef struct Sub_82C49C68 {
+    char pad0[0x18];
+    int x18;
+} Sub_82C49C68;
+
+typedef struct Ctx_82C49C68 {
+    char pad0[0x10];
+    int x10;
+    char pad14[0x50 - 0x14];
+    Sub_82C49C68 *x50;
+    char pad54[4];
+    int x58;
+    int x5c;
+    char pad60[0x9c - 0x60];
+    int x9c;
+    int xa0;
+    char padA4[0xd30 - 0xa4];
+    int xd30;
+    char padD34[0xe80 - 0xd34];
+    int xe80;
+    char padE84[0x39f4 - 0xe84];
+    int x39f4;
+    char pad39f8[0x3bc4 - 0x39f8];
+    int x3bc4;
+    char pad3bc8[0x3c04 - 0x3bc8];
+    int x3c04;
+    int x3c08;
+    int x3c0c;
+    int x3c10;
+    char pad3c14[0x3c48 - 0x3c14];
+    int x3c48;
+    char pad3c4c[0x3cb0 - 0x3c4c];
+    int x3cb0;
+    char pad3cb4[0x4fb8 - 0x3cb4];
+    int x4fb8;
+    int x4fbc;
+    char pad4fc0[0x5650 - 0x4fc0];
+    int x5650;
+    int x5654;
+    int x5658;
+    int x565c;
+    int x5660;
+    char pad5664[0x5da0 - 0x5664];
+    int x5da0;
+    unsigned char *x5da4;
+    char pad5da8[0x6070 - 0x5da8];
+    int x6070;
+} Ctx_82C49C68;
+
+typedef struct Handle_82C49C68 {
+    unsigned __int64 magic;
+    char pad8[0x2e0 - 8];
+    Ctx_82C49C68 *ctx;
+} Handle_82C49C68;
+
+extern char lbl_82196582[];
+void *memcpy(void *dst, const void *src, unsigned int n);
+extern int fn_82A9FA30(int dec, int a, unsigned char **ptr, int b, unsigned int *len, int *more);
+extern int fn_82C45168(Ctx_82C49C68 *ctx, unsigned char *ptr, unsigned int len);
+extern void fn_82C483D0(Ctx_82C49C68 *ctx);
+extern int fn_82C498F8(Handle_82C49C68 **h, int dec, int fourcc, float fps, float f2, int a9c, int aa0,
+                       int zero, int a4fb8, int a4fbc, int a3bc4);
+extern unsigned char *fn_82C562F0(int heap, int size, char *tag);
+
+int fn_82C49C68(Handle_82C49C68 **handle)
+{
+    Ctx_82C49C68 *ctx;
+    int dec;
+    int heap;
+    int total;
+    int size;
+    int r;
+    int fps;
+    unsigned int len;
+    unsigned int n;
+    unsigned char *ptr;
+    unsigned char *p;
+    int more;
+    unsigned char b;
+    int s9c, sa0, s58, s5c, s4fb8, s4fbc, s3bc4;
+    Ctx_82C49C68 *c2;
+    unsigned char buf[256];
+
+    ptr = 0;
+    more = 1;
+    if (handle == 0) {
+        return -3;
+    }
+    if ((*handle)->magic != 0x1996011419991223ULL) {
+        return -3;
+    }
+    ctx = (*handle)->ctx;
+    if (ctx->x10 != 0) {
+        return -4;
+    }
+    dec = ctx->xd30;
+    heap = ctx->x6070 + 8;
+    total = 0;
+    fn_82A9FA30(dec, 0, &ptr, 4, &len, &more);
+    if (more != 0) {
+        do {
+            if (ctx->x3cb0 != 7)
+                break;
+            n = total + len;
+            if (n >= 0x100)
+                break;
+            memcpy(buf + total, ptr, len);
+            total = n;
+            fn_82A9FA30(ctx->xd30, 0, &ptr, 4, &len, &more);
+        } while (more != 0);
+        if (total != 0) {
+            size = total + len;
+            if (size > ctx->x5da0) {
+                if (ctx->x5da0 != 0) {
+                    fn_82C563B0(heap, ctx->x5da4);
+                }
+                p = fn_82C562F0(heap, size, lbl_82196582);
+                ctx->x5da4 = p;
+                if (p == 0) {
+                    ctx->x5da0 = 0;
+                    return -9;
+                }
+                ctx->x5da0 = size;
+            }
+            memcpy(ctx->x5da4, buf, total);
+            memcpy(ctx->x5da4 + total, ptr, len);
+            len = total + len;
+            ptr = ctx->x5da4;
+        }
+        if (more != 0 && (len == 0 || ptr == 0)) {
+            return 7;
+        }
+    }
+    ctx->x5650 = 0;
+    ctx->x5660 = 0;
+    ctx->x5654 = 0;
+    ctx->x5658 = 0;
+    if (ctx->x3cb0 == 7) {
+        b = *ptr;
+        if ((b & 2) != 0) {
+            ctx->x5660 = 1;
+            ctx->x39f4 = 0;
+        } else {
+            ctx->x5660 = 0;
+            ctx->x39f4 = 1;
+        }
+        ctx->x5650 = (b >> 2) & 1;
+        if ((b & 0x20) != 0) {
+            ctx->x565c = 1;
+        } else {
+            ctx->x565c = 0;
+        }
+        len = len - 1;
+        if (len == 0) {
+            fn_82A9FA30(ctx->xd30, 0, &ptr, 4, &len, &more);
+            fn_82C4E1D0(ctx->x50, ptr, len, more, ctx->x3cb0 == 7);
+        } else {
+            fn_82C4E1D0(ctx->x50, ptr + 1, len, more, ctx->x3cb0 == 7);
+        }
+    } else {
+        fn_82C4E1D0(ctx->x50, ptr, len, more, ctx->x3cb0 == 7);
+    }
+    ctx->x50->x18 = more;
+    r = fn_82C45168(ctx, ptr, len);
+    if (r == 0 && (ctx->x3c04 != 0 || ctx->x3c48 != 0)) {
+        int status;
+        s9c = ctx->x9c;
+        sa0 = ctx->xa0;
+        s58 = ctx->x58;
+        s5c = ctx->x5c;
+        s4fb8 = ctx->x4fb8;
+        s4fbc = ctx->x4fbc;
+        s3bc4 = ctx->x3bc4;
+        if (*handle == 0 || (c2 = (*handle)->ctx, c2->x10 != 0) || (fps = c2->xe80) <= 0) {
+            fps = 30;
+        }
+        if (ctx->x3c48 != 0) {
+            fn_82C49BB0(*handle);
+            *handle = 0;
+            status = fn_82C498F8(handle, dec, 0x57565032, (float)fps, 0.0f, s9c, sa0, 0, s4fb8, s4fbc, s3bc4);
+        } else {
+            fn_82C49BB0(*handle);
+            *handle = 0;
+            status = fn_82C498F8(handle, dec, 0x574d5633, (float)fps, 0.0f, s9c, sa0, 0, s4fb8, s4fbc, s3bc4);
+        }
+        ctx = (*handle)->ctx;
+        if (status != 0) {
+            return status;
+        }
+        ctx->x3c0c = s58;
+        ctx->x3c10 = s5c;
+        if (ctx->x3cb0 == 7) {
+            len = len - 1;
+            fn_82C4E1D0(ctx->x50, ptr + 1, len, more, ctx->x3cb0 == 7);
+        } else {
+            fn_82C4E1D0(ctx->x50, ptr, len, more, ctx->x3cb0 == 7);
+        }
+        r = fn_82C45168(ctx, ptr, len);
+    } else if (r == 0) {
+        fn_82C483D0(ctx);
+    }
+    return r;
+}
+
 
 #define WMV_SOURCE_FILE                                                                                      \
     "e:\\xenon\\xdk-main-jul10\\core\\private\\del\\codecs\\wmv\\codecdsp-cayenne"                           \
@@ -220,8 +889,6 @@ extern void fn_82C47550(Decoder_82C4A0E0 *decoder);
 extern int fn_82C5E310(Decoder_82C4A0E0 *decoder);
 extern int fn_82C7C118(Decoder_82C4A0E0 *decoder, unsigned char *pData, unsigned int nBytes,
                        unsigned char **ppData, unsigned int *pnBytes, int *pbNotEnd);
-extern void fn_82C4E1D0(Reader_82C4A0E0 *reader, unsigned char *pData, unsigned int nBytes, int bNotEnd,
-                        int bAdv);
 extern int fn_82C62ED0(Decoder_82C4A0E0 *decoder);
 extern void fn_82C5D898(Decoder_82C4A0E0 *decoder);
 extern void fn_82C52DE0(Decoder_82C4A0E0 *decoder);

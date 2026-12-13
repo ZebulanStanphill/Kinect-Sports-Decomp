@@ -593,10 +593,10 @@ address	function	unit	original_file	evidence
 0x82B69998	fn_82B69998	XDK/xtl/graphics/xgraphics/ucode/ssm/interface/ssmregistry.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\interface\ssmregistry.cpp	assert
 0x82B69A00	fn_82B69A00	XDK/xtl/graphics/xgraphics/ucode/ssm/interface/ssmregistry.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\interface\ssmregistry.cpp	assert
 0x82B69EC0	fn_82B69EC0	XDK/xtl/graphics/xgraphics/ucode/ssm/abstractstate/as_object/func_82B69EC0.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\abstractstate\as_object.cpp	assert
-0x82B6A3E8	fn_82B6A3E8	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A3E8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert
-0x82B6A5A8	fn_82B6A5A8	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A5A8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert
-0x82B6A768	fn_82B6A768	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6A768.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert
-0x82B6AB18	fn_82B6AB18	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor/func_82B6AB18.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert
+0x82B6A3E8	fn_82B6A3E8	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert
+0x82B6A5A8	fn_82B6A5A8	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert
+0x82B6A768	fn_82B6A768	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert
+0x82B6AB18	fn_82B6AB18	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/statepostprocessor.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\statepostprocessor.cpp	assert
 0x82B6AC48	fn_82B6AC48	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/hashstatecache.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\hashstatecache.cpp	assert
 0x82B6ADF8	fn_82B6ADF8	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/hashstatecache.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\hashstatecache.cpp	assert
 0x82B6AEB8	fn_82B6AEB8	XDK/xtl/graphics/xgraphics/ucode/ssm/statecache/hashstatecache.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecache\hashstatecache.cpp	assert
@@ -915,9 +915,9 @@ address	function	unit	original_file	evidence
 0x82BD2FA0	fn_82BD2FA0	XDK/xtl/graphics/xgraphics/ucode/compiler/opt/schedmodel.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\schedmodel.cpp	assert
 0x82BD35C8	fn_82BD35C8	XDK/xtl/graphics/xgraphics/ucode/compiler/il/ilformatdecode/func_82BD35C8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\il\ilformatdecode.cpp	assert
 0x82BE7B68	fn_82BE7B68	auto_match/func_82BE7B68.c	D3DX/jpeg-6b/jdcoefct.c	upstream
-0x82C494E8	fn_82C494E8	XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C494E8.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert
-0x82C498F8	fn_82C498F8	XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C498F8.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert
-0x82C4A0E0	fn_82C4A0E0	XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C4A0E0.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert
+0x82C494E8	fn_82C494E8	XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert
+0x82C498F8	fn_82C498F8	XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert
+0x82C4A0E0	fn_82C4A0E0	XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert
 0x82C75948	fn_82C75948	XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/emb/vopdec9_wmv9_emb/func_82C75948.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\emb\vopdec9_wmv9_emb.c	assert
 0x82CEE5F8	fn_82CEE5F8	Havok/Common/Base/System/Error/hkError.cpp	.\System\Error\hkError.cpp	assert
 0x82CEE700	fn_82CEE700	Havok/Common/Base/System/Error/hkError.cpp	.\System\Error\hkError.cpp	assert
