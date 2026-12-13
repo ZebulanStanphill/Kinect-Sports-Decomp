@@ -975,7 +975,7 @@
           "/O1"
         ]
       },
-      "auto_match/func_827C8EF8.c": {
+      "Scaleform/jpeg-6b/jmemansi.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
@@ -134600,12 +134600,6 @@
           "val_dc_chrominance": "lbl_82017A00"
         }
       },
-      "auto_match/func_827BF2B8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
       "Scaleform/jpeg-6b/jcapimin.c": {
         "status": "Matching",
         "extra_cflags": [
@@ -134725,66 +134719,6 @@
           "/GF"
         ]
       },
-      "auto_match/func_827C8ED8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827C8EE0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827C8EE8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827C8EF0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827C8F08.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827C8FA0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827C9038.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827C9040.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827C90E0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827C90F0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
       "Scaleform/jpeg-6b/jdmainct.c": {
         "status": "Matching",
         "extra_cflags": [
@@ -134793,19 +134727,13 @@
           "/GF"
         ]
       },
-      "auto_match/func_827C9958.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ],
-        "vc_include": true
-      },
-      "auto_match/func_827C9BB0.c": {
+      "Scaleform/jpeg-6b/jddctmgr.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1",
           "/Oi"
-        ]
+        ],
+        "vc_include": true
       },
       "Scaleform/jpeg-6b/jdpostct.c": {
         "status": "Matching",
@@ -134816,12 +134744,6 @@
         ]
       },
       "Scaleform/jpeg-6b/jdsample.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827CA648.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
@@ -134928,7 +134850,7 @@
           "/GF"
         ]
       },
-      "auto_match/func_827D10A0.c": {
+      "Scaleform/jpeg-6b/jidctflt.c": {
         "status": "Matching",
         "extra_cflags": [
           "/Ox",
@@ -134956,7 +134878,7 @@
           "/GF"
         ]
       },
-      "auto_match/func_827D1970.c": {
+      "Scaleform/jpeg-6b/jfdctflt.c": {
         "status": "Matching",
         "extra_cflags": [
           "/Ox",
@@ -134980,12 +134902,6 @@
         "pool_aliases": {
           "$T2064": "jumptable_820187C8"
         }
-      },
-      "auto_match/func_827D3A70.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
       },
       "zlib-1.2.3/zutil.c": {
         "status": "Matching",
@@ -135013,12 +134929,6 @@
         "extra_cflags": [
           "/O1",
           "/Gy-"
-        ]
-      },
-      "auto_match/func_827D46E0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "zlib-1.2.3/crc32.c": {
@@ -187979,13 +187889,7 @@
           "/O1"
         ]
       },
-      "auto_match/func_829C2110.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_829C2170.c": {
+      "D3DX/zlib-1.1.4/zutil.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
@@ -188000,7 +187904,7 @@
           "$T3279": "jumptable_82055C38"
         }
       },
-      "auto_match/func_829C2C00.c": {
+      "D3DX/jpeg-6b/jidctflt.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
@@ -188009,31 +187913,19 @@
           "__real@3fb504f3": "lbl_82175460"
         }
       },
-      "auto_match/func_829C3050.c": {
+      "D3DX/jpeg-6b/jidctfst.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_829C34E0.c": {
+      "D3DX/jpeg-6b/jidctint.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_829C3988.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "auto_match/func_829C3CC0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "auto_match/func_829C4298.c": {
+      "D3DX/jpeg-6b/jidctred.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
@@ -188048,38 +187940,14 @@
           "$T3234": "jumptable_82055C50"
         }
       },
-      "auto_match/func_829C4980.c": {
+      "D3DX/zlib-1.1.4/inftrees.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
-      },
-      "auto_match/func_829C4E20.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ],
-        "ltcg_units": [
-          "auto_match/func_829C4980.c"
-        ]
-      },
-      "auto_match/func_829C4F00.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ],
-        "ltcg_units": [
-          "auto_match/func_829C4980.c"
         ],
         "pool_aliases": {
           "cplens": "lbl_82055C68"
         }
-      },
-      "auto_match/func_829C50C0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
       },
       "D3DX/zlib-1.1.4/infutil.cpp": {
         "status": "Matching",

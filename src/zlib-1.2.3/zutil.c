@@ -29,12 +29,10 @@ const char * const z_errmsg[10] = {
 ""};
 
 
-#if 0 /* not in the game: the linker dropped it */
 const char * ZEXPORT zlibVersion()
 {
     return ZLIB_VERSION;
 }
-#endif
 
 uLong ZEXPORT zlibCompileFlags()
 {

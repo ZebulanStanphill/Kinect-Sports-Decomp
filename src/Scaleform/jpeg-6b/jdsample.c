@@ -702,3 +702,74 @@ void h2v2_fancy_upsample(DecompressInfo_827CA500 *cinfo, ComponentInfo_827CA500 
         inrow++;
     }
 }
+
+#define JERR_CCIR601_NOTIMPL 25
+#define JERR_FRACT_SAMPLE_NOTIMPL 38
+void
+fn_827CA648 (j_decompress_ptr cinfo)
+{
+  my_upsample_ptr upsample;
+  int ci;
+  jpeg_component_info * compptr;
+  boolean need_buffer, do_fancy;
+  int h_in_group, v_in_group, h_out_group, v_out_group;
+
+  upsample = (my_upsample_ptr)
+    (*cinfo->mem->alloc_small) ((j_common_ptr) cinfo, 1,
+				((size_t) sizeof(my_upsampler)));
+  cinfo->upsample = (struct jpeg_upsampler *) upsample;
+  upsample->pub.start_pass = start_pass_upsample;
+  upsample->pub.upsample = sep_upsample;
+  upsample->pub.need_context_rows = 0;
+
+  if (cinfo->CCIR601_sampling)
+    ((cinfo)->err->msg_code = (JERR_CCIR601_NOTIMPL), (*(cinfo)->err->error_exit) ((j_common_ptr) (cinfo)));
+
+  do_fancy = (boolean) (cinfo->do_fancy_upsampling && cinfo->min_DCT_scaled_size > 1);
+
+  for (ci = 0, compptr = cinfo->comp_info; ci < cinfo->num_components;
+       ci++, compptr++) {
+    h_in_group = (compptr->h_samp_factor * compptr->DCT_scaled_size) /
+		 cinfo->min_DCT_scaled_size;
+    v_in_group = (compptr->v_samp_factor * compptr->DCT_scaled_size) /
+		 cinfo->min_DCT_scaled_size;
+    h_out_group = cinfo->max_h_samp_factor;
+    v_out_group = cinfo->max_v_samp_factor;
+    upsample->rowgroup_height[ci] = v_in_group;
+    need_buffer = 1;
+    if (! compptr->component_needed) {
+      upsample->methods[ci] = noop_upsample;
+      need_buffer = 0;
+    } else if (h_in_group == h_out_group && v_in_group == v_out_group) {
+      upsample->methods[ci] = fn_827CA238;
+      need_buffer = 0;
+    } else if (h_in_group * 2 == h_out_group &&
+	       v_in_group == v_out_group) {
+      if (do_fancy && compptr->downsampled_width > 2)
+	upsample->methods[ci] = h2v1_fancy_upsample;
+      else
+	upsample->methods[ci] = h2v1_upsample;
+    } else if (h_in_group * 2 == h_out_group &&
+	       v_in_group * 2 == v_out_group) {
+      if (do_fancy && compptr->downsampled_width > 2) {
+	upsample->methods[ci] = h2v2_fancy_upsample;
+	upsample->pub.need_context_rows = 1;
+      } else
+	upsample->methods[ci] = h2v2_upsample;
+    } else if ((h_out_group % h_in_group) == 0 &&
+	       (v_out_group % v_in_group) == 0) {
+      upsample->methods[ci] = int_upsample;
+      upsample->h_expand[ci] = (UINT8) (h_out_group / h_in_group);
+      upsample->v_expand[ci] = (UINT8) (v_out_group / v_in_group);
+    } else
+      ((cinfo)->err->msg_code = (JERR_FRACT_SAMPLE_NOTIMPL),
+       (*(cinfo)->err->error_exit) ((j_common_ptr) (cinfo)));
+    if (need_buffer) {
+      upsample->color_buf[ci] = (*cinfo->mem->alloc_sarray)
+	((j_common_ptr) cinfo, 1,
+	 (JDIMENSION) jround_up((long) cinfo->output_width,
+				(long) cinfo->max_h_samp_factor),
+	 (JDIMENSION) cinfo->max_v_samp_factor);
+    }
+  }
+}

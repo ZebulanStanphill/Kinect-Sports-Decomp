@@ -319,13 +319,13 @@ address	function	unit	original_file	evidence
 0x827D36E8	syncsearch	zlib-1.2.3/inflate.c	zlib-1.2.3/inflate.c	upstream
 0x827D38A0	inflateSyncPoint	zlib-1.2.3/inflate.c	zlib-1.2.3/inflate.c	upstream
 0x827D38E0	inflateCopy	zlib-1.2.3/inflate.c	zlib-1.2.3/inflate.c	upstream
-0x827D3A70	fn_827D3A70	auto_match/func_827D3A70.c	zlib-1.2.3/crc32.c | zlib-1.2.3/zutil.c	upstream-ambiguous
+0x827D3A70	zlibVersion	zlib-1.2.3/zutil.c	zlib-1.2.3/crc32.c | zlib-1.2.3/zutil.c	upstream-ambiguous
 0x827D3A88	zError	zlib-1.2.3/zutil.c	zlib-1.2.3/zutil.c	upstream
 0x827D3AB8	inflate_fast	zlib-1.2.3/inffast.c	zlib-1.2.3/inffast.c	upstream
 0x827D3EC0	inflate_table	zlib-1.2.3/inftrees.c	zlib-1.2.3/inftrees.c	upstream
 0x827D4370	adler32	zlib-1.2.3/adler32.c	zlib-1.2.3/adler32.c	upstream
 0x827D4648	adler32_combine	zlib-1.2.3/adler32.c	zlib-1.2.3/adler32.c	upstream
-0x827D46E0	fn_827D46E0	auto_match/func_827D46E0.c	zlib-1.2.3/crc32.c | zlib-1.2.3/zutil.c	upstream-ambiguous
+0x827D46E0	get_crc_table	zlib-1.2.3/crc32.c	zlib-1.2.3/crc32.c | zlib-1.2.3/zutil.c	upstream-ambiguous
 0x827D46F0	crc32_little	zlib-1.2.3/crc32.c	zlib-1.2.3/crc32.c	upstream
 0x827D49E8	crc32_big	zlib-1.2.3/crc32.c	zlib-1.2.3/crc32.c	upstream
 0x827D4D50	gf2_matrix_times	zlib-1.2.3/crc32.c	zlib-1.2.3/crc32.c	upstream
@@ -472,8 +472,8 @@ address	function	unit	original_file	evidence
 0x829C42D8	d3dx_inflate_codes_new	D3DX/zlib-1.1.4/infcodes.cpp	D3DX/zlib-1.1.4/infcodes.c	upstream
 0x829C4338	d3dx_inflate_codes	D3DX/zlib-1.1.4/infcodes.cpp	D3DX/zlib-1.1.4/infcodes.c	upstream
 0x829C4968	d3dx_inflate_codes_free	D3DX/zlib-1.1.4/infcodes.cpp	D3DX/zlib-1.1.4/infcodes.c	upstream
-0x829C4980	d3dx_huft_build	auto_match/func_829C4980.c	D3DX/zlib-1.1.4/inftrees.c	upstream
-0x829C4E20	d3dx_inflate_trees_bits	auto_match/func_829C4E20.c	D3DX/zlib-1.1.4/inftrees.c	upstream
+0x829C4980	d3dx_huft_build	D3DX/zlib-1.1.4/inftrees.cpp	D3DX/zlib-1.1.4/inftrees.c	upstream
+0x829C4E20	d3dx_inflate_trees_bits	D3DX/zlib-1.1.4/inftrees.cpp	D3DX/zlib-1.1.4/inftrees.c	upstream
 0x829C50F0	d3dx_inflate_flush	D3DX/zlib-1.1.4/infutil.cpp	D3DX/zlib-1.1.4/infutil.c	upstream
 0x829C5258	d3dx_inflate_fast	D3DX/zlib-1.1.4/inffast.cpp	D3DX/zlib-1.1.4/inffast.c	upstream
 0x82A9FBB0	fn_82A9FBB0	XDK/xtl/graphics/xgraphics/ucode/driver/r500assembler/func_82A9FBB0.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\driver\r500assembler.cpp	assert

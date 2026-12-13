@@ -4,11 +4,17 @@ D3DX/jpeg-6b/jerror/func_829ADEA0.c	D3DX/jpeg-6b/jerror.c	upstream	direct
 D3DX/jpeg-6b/jerror/func_829ADF30.c	D3DX/jpeg-6b/jerror.c	between-anchors	strong
 D3DX/jpeg-6b/jerror/func_829AE050.c	D3DX/jpeg-6b/jerror.c	upstream	direct
 D3DX/jpeg-6b/jerror/func_829AE068.c	D3DX/jpeg-6b/jerror.c	upstream	direct
+D3DX/jpeg-6b/jidctflt.c	D3DX/jpeg-6b/jidctflt.c	upstream	direct
+D3DX/jpeg-6b/jidctfst.c	D3DX/jpeg-6b/jidctfst.c	upstream	direct
+D3DX/jpeg-6b/jidctint.c	D3DX/jpeg-6b/jidctint.c	upstream	direct
+D3DX/jpeg-6b/jidctred.c	D3DX/jpeg-6b/jidctred.c	upstream	direct
 D3DX/jpeg-6b/jmemmgr/func_829B5A80.c	D3DX/jpeg-6b/jmemmgr.c	upstream	direct
 D3DX/jpeg-6b/jmemmgr/func_829B5C58.c	D3DX/jpeg-6b/jmemmgr.c	upstream	direct
 D3DX/jpeg-6b/jmemmgr/func_829B5D78.c	D3DX/jpeg-6b/jmemmgr.c	upstream	direct
 D3DX/jpeg-6b/jmemmgr/func_829B5E58.c	D3DX/jpeg-6b/jmemmgr.c	upstream	direct
 D3DX/libpng-1.0.5/png.c	D3DX/libpng-1.0.5/png.c	upstream	direct
+D3DX/zlib-1.1.4/inftrees.cpp	D3DX/zlib-1.1.4/inftrees.c	upstream	direct
+D3DX/zlib-1.1.4/zutil.cpp	D3DX/zlib-1.1.4/zutil.c	upstream	direct
 Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass.cpp	Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass.cpp	between-anchors	strong
 Havok/Common/Base/Object/hkReferencedObjectClass.cpp	Havok/Common/Base/Object/hkReferencedObjectClass.cpp	between-anchors	strong
 Havok/Common/Base/System/Error/hkError/func_82CEE5F8.c	.\System\Error\hkError.cpp	assert	direct
@@ -479,6 +485,7 @@ R1SDK/red/Ghoulies/game/audio/audio_main/func_8260F790.c	D:\Work\R1SDK\Olympus_t
 R1SDK/red/Ghoulies/game/havok/havok_system/func_8260AD90.c	D:\Work\R1SDK\Olympus_testing\red\Ghoulies\game\havok\havok_system.cpp	assert-ltcg	strong
 Scaleform/jpeg-6b/jccoefct.c	Scaleform/jpeg-6b/jccoefct.c	upstream	direct
 Scaleform/jpeg-6b/jcdctmgr.c	Scaleform/jpeg-6b/jcdctmgr.c	upstream	direct
+Scaleform/jpeg-6b/jcparam.c	Scaleform/jpeg-6b/jcparam.c	upstream	direct
 Scaleform/jpeg-6b/jcparam/func_827BE778.c	Scaleform/jpeg-6b/jcparam.c	upstream	direct
 Scaleform/jpeg-6b/jcparam/func_827BE8A0.c	Scaleform/jpeg-6b/jcparam.c	between-anchors	strong
 Scaleform/jpeg-6b/jcparam/func_827BE8F8.c	Scaleform/jpeg-6b/jcparam.c	upstream	direct
@@ -491,7 +498,9 @@ Scaleform/jpeg-6b/jcparam/func_827BEE60.c	Scaleform/jpeg-6b/jcparam.c	upstream	d
 Scaleform/jpeg-6b/jcparam/func_827BEEA0.c	Scaleform/jpeg-6b/jcparam.c	upstream	direct
 Scaleform/jpeg-6b/jcparam/func_827BEF30.c	Scaleform/jpeg-6b/jcparam.c	upstream	direct
 Scaleform/jpeg-6b/jcparam/func_827BF240.c	Scaleform/jpeg-6b/jcparam.c	upstream	direct
+Scaleform/jpeg-6b/jddctmgr.c	Scaleform/jpeg-6b/jddctmgr.c	upstream	direct
 Scaleform/jpeg-6b/jdmaster.c	Scaleform/jpeg-6b/jdmaster.c	upstream	direct
+Scaleform/jpeg-6b/jdsample.c	Scaleform/jpeg-6b/jdsample.c	upstream	direct
 Scaleform/jpeg-6b/jdsample/func_827CA0E8.c	Scaleform/jpeg-6b/jdsample.c	upstream	direct
 Scaleform/jpeg-6b/jdsample/func_827CA100.c	Scaleform/jpeg-6b/jdsample.c	upstream	direct
 Scaleform/jpeg-6b/jdsample/func_827CA238.c	Scaleform/jpeg-6b/jdsample.c	between-anchors	strong
@@ -501,6 +510,9 @@ Scaleform/jpeg-6b/jdsample/func_827CA328.c	Scaleform/jpeg-6b/jdsample.c	upstream
 Scaleform/jpeg-6b/jdsample/func_827CA390.c	Scaleform/jpeg-6b/jdsample.c	upstream	direct
 Scaleform/jpeg-6b/jdsample/func_827CA430.c	Scaleform/jpeg-6b/jdsample.c	upstream	direct
 Scaleform/jpeg-6b/jdsample/func_827CA500.c	Scaleform/jpeg-6b/jdsample.c	upstream	direct
+Scaleform/jpeg-6b/jfdctflt.c	Scaleform/jpeg-6b/jfdctflt.c	upstream	direct
+Scaleform/jpeg-6b/jidctflt.c	Scaleform/jpeg-6b/jidctflt.c	upstream	direct
+Scaleform/jpeg-6b/jmemansi.c	Scaleform/jpeg-6b/jmemansi.c	upstream	direct
 XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C494E8.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	assert	direct
 XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C496B0.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	between-anchors	strong
 XDK/del/codecs/wmv/codecdsp-cayenne/video/wmv/decoder_c9e/c/wmvdec/func_82C49870.c	e:\xenon\xdk-main-jul10\core\private\del\codecs\wmv\codecdsp-cayenne\video\wmv\decoder_c9e\c\wmvdec.c	between-anchors	strong
@@ -1194,3 +1206,5 @@ game/ui/ui_game/ui_game_loading/ui_game_loading_incubation/func_822A1DD8.c	D:\Wo
 game/ui/ui_videotutorial/func_8228E7E8.cpp	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert-ltcg	strong
 game/ui/ui_videotutorial/func_8228F648.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert	direct
 game/ui/ui_videotutorial/func_8228F738.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\ui\ui_videotutorial.cpp	assert-ltcg	strong
+zlib-1.2.3/crc32.c	zlib-1.2.3/crc32.c	upstream	direct
+zlib-1.2.3/zutil.c	zlib-1.2.3/zutil.c	upstream	direct

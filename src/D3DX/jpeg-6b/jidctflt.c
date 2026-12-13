@@ -1,4 +1,5 @@
-/* Corresponds to libjpeg 6b jidctflt.c jpeg_idct_float (open-source IJG libjpeg 6b), D3DX's copy (boolean built as int). */
+/* Corresponds to libjpeg 6b jidctflt.c jpeg_idct_float (open-source IJG libjpeg 6b),
+ * D3DX's copy (boolean built as int). */
 typedef int boolean;
 typedef unsigned int size_t;
 typedef unsigned char JSAMPLE;
@@ -89,13 +90,23 @@ typedef enum {
 	JDITHER_FS
 } J_DITHER_MODE;
 struct jpeg_common_struct {
-  struct jpeg_error_mgr * err; struct jpeg_memory_mgr * mem; struct jpeg_progress_mgr * progress; void * client_data; boolean is_decompressor; int global_state;
+  struct jpeg_error_mgr * err;
+  struct jpeg_memory_mgr * mem;
+  struct jpeg_progress_mgr * progress;
+  void * client_data;
+  boolean is_decompressor;
+  int global_state;
 
 };
 typedef struct jpeg_common_struct * j_common_ptr;
 typedef struct jpeg_decompress_struct * j_decompress_ptr;
 struct jpeg_decompress_struct {
-  struct jpeg_error_mgr * err; struct jpeg_memory_mgr * mem; struct jpeg_progress_mgr * progress; void * client_data; boolean is_decompressor; int global_state;
+  struct jpeg_error_mgr * err;
+  struct jpeg_memory_mgr * mem;
+  struct jpeg_progress_mgr * progress;
+  void * client_data;
+  boolean is_decompressor;
+  int global_state;
 
   struct jpeg_source_mgr * src;
 

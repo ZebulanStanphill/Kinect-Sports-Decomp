@@ -499,9 +499,6 @@ auto_match/func_827AEA98.c:
 auto_match/func_827B1390.c:
 	.text       start:0x827B1390 end:0x827B13A0
 
-auto_match/func_827C8EF8.c:
-	.text       start:0x827C8EF8 end:0x827C8F08
-
 auto_match/func_827D9780.c:
 	.text       start:0x827D9780 end:0x827D9790
 
@@ -77341,12 +77338,8 @@ Scaleform/jpeg-6b/jcapistd.c:
 	.text       start:0x827BE428 end:0x827BE778
 
 Scaleform/jpeg-6b/jcparam.c:
-	.pdata      start:0x821FDAA8 end:0x821FDAD8
-	.text       start:0x827BE778 end:0x827BF2B4
-
-auto_match/func_827BF2B8.c:
-	.pdata      start:0x821FDAD8 end:0x821FDAE0
-	.text       start:0x827BF2B8 end:0x827BF3EC
+	.pdata      start:0x821FDAA8 end:0x821FDAE0
+	.text       start:0x827BE778 end:0x827BF3EC
 
 Scaleform/jpeg-6b/jcapimin.c:
 	.pdata      start:0x821FDAE0 end:0x821FDB08
@@ -77411,62 +77404,25 @@ Scaleform/jpeg-6b/jcmaster.c:
 	.pdata      start:0x821FDE50 end:0x821FDE90
 	.text       start:0x827C7FC0 end:0x827C8ED8
 
-auto_match/func_827C8ED8.c:
-	.text       start:0x827C8ED8 end:0x827C8EE0
-
-auto_match/func_827C8EE0.c:
-	.text       start:0x827C8EE0 end:0x827C8EE8
-
-auto_match/func_827C8EE8.c:
-	.text       start:0x827C8EE8 end:0x827C8EF0
-
-auto_match/func_827C8EF0.c:
-	.text       start:0x827C8EF0 end:0x827C8EF8
-
-auto_match/func_827C8F08.c:
-	.pdata      start:0x821FDE90 end:0x821FDE98
-	.text       start:0x827C8F08 end:0x827C8FA0
-
-auto_match/func_827C8FA0.c:
-	.pdata      start:0x821FDE98 end:0x821FDEA0
-	.text       start:0x827C8FA0 end:0x827C9038
-
-auto_match/func_827C9038.c:
-	.text       start:0x827C9038 end:0x827C9040
-
-auto_match/func_827C9040.c:
-	.pdata      start:0x821FDEA0 end:0x821FDEA8
-	.text       start:0x827C9040 end:0x827C90E0
-
-auto_match/func_827C90E0.c:
-	.text       start:0x827C90E0 end:0x827C90EC
-
-auto_match/func_827C90F0.c:
-	.text       start:0x827C90F0 end:0x827C90F4
+Scaleform/jpeg-6b/jmemansi.c:
+	.pdata      start:0x821FDE90 end:0x821FDEA8
+	.text       start:0x827C8ED8 end:0x827C90F4
 
 Scaleform/jpeg-6b/jdmainct.c:
 	.pdata      start:0x821FDEA8 end:0x821FDEE8
 	.text       start:0x827C90F8 end:0x827C9958
 
-auto_match/func_827C9958.c:
-	.pdata      start:0x821FDEE8 end:0x821FDEF0
-	.text       start:0x827C9958 end:0x827C9BAC
-
-auto_match/func_827C9BB0.c:
-	.pdata      start:0x821FDEF0 end:0x821FDEF8
-	.text       start:0x827C9BB0 end:0x827C9C50
+Scaleform/jpeg-6b/jddctmgr.c:
+	.pdata      start:0x821FDEE8 end:0x821FDEF8
+	.text       start:0x827C9958 end:0x827C9C50
 
 Scaleform/jpeg-6b/jdpostct.c:
 	.pdata      start:0x821FDEF8 end:0x821FDF20
 	.text       start:0x827C9C50 end:0x827CA0E8
 
 Scaleform/jpeg-6b/jdsample.c:
-	.pdata      start:0x821FDF20 end:0x821FDF48
-	.text       start:0x827CA0E8 end:0x827CA644
-
-auto_match/func_827CA648.c:
-	.pdata      start:0x821FDF48 end:0x821FDF50
-	.text       start:0x827CA648 end:0x827CA938
+	.pdata      start:0x821FDF20 end:0x821FDF50
+	.text       start:0x827CA0E8 end:0x827CA938
 
 Scaleform/jpeg-6b/jdcolor.c:
 	.pdata      start:0x821FDF50 end:0x821FDF80
@@ -77520,7 +77476,7 @@ Scaleform/jpeg-6b/jidctfst.c:
 	.pdata      start:0x821FE198 end:0x821FE1A0
 	.text       start:0x827D0CE8 end:0x827D10A0
 
-auto_match/func_827D10A0.c:
+Scaleform/jpeg-6b/jidctflt.c:
 	.pdata      start:0x821FE1A0 end:0x821FE1A8
 	.text       start:0x827D10A0 end:0x827D1500
 
@@ -77532,7 +77488,7 @@ Scaleform/jpeg-6b/jfdctfst.c:
 	.pdata      start:0x821FE1B0 end:0x821FE1B8
 	.text       start:0x827D1788 end:0x827D196C
 
-auto_match/func_827D1970.c:
+Scaleform/jpeg-6b/jfdctflt.c:
 	.text       start:0x827D1970 end:0x827D1B44
 
 zlib-1.2.3/inflate.c:
@@ -77540,11 +77496,8 @@ zlib-1.2.3/inflate.c:
 	.pdata      start:0x821FE1B8 end:0x821FE1F8
 	.text       start:0x827D1B48 end:0x827D3A6C
 
-auto_match/func_827D3A70.c:
-	.text       start:0x827D3A70 end:0x827D3A7C
-
 zlib-1.2.3/zutil.c:
-	.text       start:0x827D3A80 end:0x827D3AB8
+	.text       start:0x827D3A70 end:0x827D3AB8
 
 zlib-1.2.3/inffast.c:
 	.pdata      start:0x821FE1F8 end:0x821FE200
@@ -77559,12 +77512,9 @@ zlib-1.2.3/adler32.c:
 	.pdata      start:0x821FE208 end:0x821FE210
 	.text       start:0x827D4370 end:0x827D46DC
 
-auto_match/func_827D46E0.c:
-	.text       start:0x827D46E0 end:0x827D46EC
-
 zlib-1.2.3/crc32.c:
 	.pdata      start:0x821FE210 end:0x821FE228
-	.text       start:0x827D46F0 end:0x827D4F0C
+	.text       start:0x827D46E0 end:0x827D4F0C
 
 auto_match/func_827D4F10.cpp:
 	.pdata      start:0x821FE228 end:0x821FE230
@@ -107398,60 +107348,39 @@ D3DX/zlib-1.1.4/trees.cpp:
 	.pdata      start:0x82209958 end:0x82209998
 	.text       start:0x829C08B8 end:0x829C2110
 
-auto_match/func_829C2110.c:
+D3DX/zlib-1.1.4/zutil.cpp:
 	.pdata      start:0x82209998 end:0x822099A0
-	.text       start:0x829C2110 end:0x829C216C
-
-auto_match/func_829C2170.c:
-	.text       start:0x829C2170 end:0x829C217C
+	.text       start:0x829C2110 end:0x829C217C
 
 D3DX/zlib-1.1.4/infblock.cpp:
 	.rdata      start:0x82055BE8 end:0x82055C4C
 	.pdata      start:0x822099A0 end:0x822099C0
 	.text       start:0x829C2180 end:0x829C2BFC
 
-auto_match/func_829C2C00.c:
+D3DX/jpeg-6b/jidctflt.c:
 	.pdata      start:0x822099C0 end:0x822099C8
 	.text       start:0x829C2C00 end:0x829C3050
 
-auto_match/func_829C3050.c:
+D3DX/jpeg-6b/jidctfst.c:
 	.pdata      start:0x822099C8 end:0x822099D0
 	.text       start:0x829C3050 end:0x829C34DC
 
-auto_match/func_829C34E0.c:
+D3DX/jpeg-6b/jidctint.c:
 	.pdata      start:0x822099D0 end:0x822099D8
 	.text       start:0x829C34E0 end:0x829C3984
 
-auto_match/func_829C3988.c:
-	.pdata      start:0x822099D8 end:0x822099E0
-	.text       start:0x829C3988 end:0x829C3CBC
-
-auto_match/func_829C3CC0.c:
-	.pdata      start:0x822099E0 end:0x822099E8
-	.text       start:0x829C3CC0 end:0x829C4298
-
-auto_match/func_829C4298.c:
-	.text       start:0x829C4298 end:0x829C42D4
+D3DX/jpeg-6b/jidctred.c:
+	.pdata      start:0x822099D8 end:0x822099E8
+	.text       start:0x829C3988 end:0x829C42D4
 
 D3DX/zlib-1.1.4/infcodes.cpp:
 	.rdata      start:0x82055C50 end:0x82055C64
 	.pdata      start:0x822099E8 end:0x822099F8
 	.text       start:0x829C42D8 end:0x829C4980
 
-auto_match/func_829C4980.c:
-	.pdata      start:0x822099F8 end:0x82209A00
-	.text       start:0x829C4980 end:0x829C4E20
-
-auto_match/func_829C4E20.c:
-	.pdata      start:0x82209A00 end:0x82209A08
-	.text       start:0x829C4E20 end:0x829C4EFC
-
-auto_match/func_829C4F00.cpp:
-	.pdata      start:0x82209A08 end:0x82209A10
-	.text       start:0x829C4F00 end:0x829C50C0
-
-auto_match/func_829C50C0.c:
-	.text       start:0x829C50C0 end:0x829C50EC
+D3DX/zlib-1.1.4/inftrees.cpp:
+	.pdata      start:0x822099F8 end:0x82209A10
+	.text       start:0x829C4980 end:0x829C50EC
 
 D3DX/zlib-1.1.4/infutil.cpp:
 	.pdata      start:0x82209A10 end:0x82209A18
