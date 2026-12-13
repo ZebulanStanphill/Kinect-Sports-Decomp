@@ -77488,28 +77488,9 @@ Scaleform/jpeg-6b/jcmainct.c:
 	.pdata      start:0x821FE080 end:0x821FE090
 	.text       start:0x827CD810 end:0x827CDA3C
 
-auto_match/func_827CDA40.c:
-	.text       start:0x827CDA40 end:0x827CDA90
-
-Scaleform/jpeg-6b/jccoefct/func_827CDA90.c:
-	.pdata      start:0x821FE090 end:0x821FE098
-	.text       start:0x827CDA90 end:0x827CDCE0
-
-auto_match/func_827CDCE0.c:
-	.pdata      start:0x821FE098 end:0x821FE0A0
-	.text       start:0x827CDCE0 end:0x827CDEB0
-
-Scaleform/jpeg-6b/jccoefct/func_827CDEB0.c:
-	.pdata      start:0x821FE0A0 end:0x821FE0A8
-	.text       start:0x827CDEB0 end:0x827CE0C8
-
-Scaleform/jpeg-6b/jccoefct/func_827CE0C8.c:
-	.pdata      start:0x821FE0A8 end:0x821FE0B0
-	.text       start:0x827CE0C8 end:0x827CE1D0
-
-Scaleform/jpeg-6b/jccoefct/func_827CE1D0.c:
-	.pdata      start:0x821FE0B0 end:0x821FE0B8
-	.text       start:0x827CE1D0 end:0x827CE2E4
+Scaleform/jpeg-6b/jccoefct.c:
+	.pdata      start:0x821FE090 end:0x821FE0B8
+	.text       start:0x827CDA40 end:0x827CE2E4
 
 Scaleform/jpeg-6b/jcdctmgr.c:
 	.pdata      start:0x821FE0B8 end:0x821FE0D8
@@ -90979,98 +90960,98 @@ R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866528.cpp:
 	.pdata      start:0x822026D0 end:0x822026D8
 	.text       start:0x82866528 end:0x8286657C
 
-auto_match/func_82866580.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866580.c:
 	.pdata      start:0x822026D8 end:0x822026E0
 	.text       start:0x82866580 end:0x82866644
 
-auto_match/func_82866648.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866648.c:
 	.pdata      start:0x822026E0 end:0x822026E8
 	.text       start:0x82866648 end:0x8286668C
 
-auto_match/func_82866690.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866690.c:
 	.pdata      start:0x822026E8 end:0x822026F0
 	.text       start:0x82866690 end:0x828666DC
 
-auto_match/func_828666E0.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_828666E0.c:
 	.pdata      start:0x822026F0 end:0x822026F8
 	.text       start:0x828666E0 end:0x8286676C
 
-auto_match/func_82866770.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866770.c:
 	.pdata      start:0x822026F8 end:0x82202700
 	.text       start:0x82866770 end:0x82866798
 
-auto_match/func_82866798.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866798.c:
 	.text       start:0x82866798 end:0x828667BC
 
-auto_match/func_828667C0.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_828667C0.c:
 	.pdata      start:0x82202700 end:0x82202708
 	.text       start:0x828667C0 end:0x82866860
 
-auto_match/func_82866860.cpp:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866860.cpp:
 	.pdata      start:0x82202708 end:0x82202710
 	.text       start:0x82866860 end:0x82866978
 
-auto_match/func_82866978.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866978.c:
 	.pdata      start:0x82202710 end:0x82202718
 	.text       start:0x82866978 end:0x82866A84
 
-auto_match/func_82866A88.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866A88.c:
 	.pdata      start:0x82202718 end:0x82202720
 	.text       start:0x82866A88 end:0x82866B34
 
-auto_match/func_82866B38.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866B38.c:
 	.pdata      start:0x82202720 end:0x82202728
 	.text       start:0x82866B38 end:0x82866FD0
 
-auto_match/func_82866FD0.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866FD0.c:
 	.pdata      start:0x82202728 end:0x82202730
 	.text       start:0x82866FD0 end:0x828670DC
 
-auto_match/func_828670E0.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_828670E0.c:
 	.pdata      start:0x82202730 end:0x82202738
 	.text       start:0x828670E0 end:0x82867168
 
-auto_match/func_82867168.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867168.c:
 	.pdata      start:0x82202738 end:0x82202740
 	.text       start:0x82867168 end:0x8286720C
 
-auto_match/func_82867210.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867210.c:
 	.pdata      start:0x82202740 end:0x82202748
 	.text       start:0x82867210 end:0x82867314
 
-auto_match/func_82867318.cpp:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867318.cpp:
 	.pdata      start:0x82202748 end:0x82202750
 	.text       start:0x82867318 end:0x82867414
 
-auto_match/func_82867418.cpp:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867418.cpp:
 	.pdata      start:0x82202750 end:0x82202758
 	.text       start:0x82867418 end:0x82867508
 
-auto_match/func_82867508.cpp:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867508.cpp:
 	.pdata      start:0x82202758 end:0x82202760
 	.text       start:0x82867508 end:0x82867608
 
-auto_match/func_82867608.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867608.c:
 	.pdata      start:0x82202760 end:0x82202768
 	.text       start:0x82867608 end:0x82867718
 
-auto_match/func_82867718.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867718.c:
 	.pdata      start:0x82202768 end:0x82202770
 	.text       start:0x82867718 end:0x8286777C
 
-auto_match/func_82867780.cpp:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867780.cpp:
 	.pdata      start:0x82202770 end:0x82202778
 	.text       start:0x82867780 end:0x82867828
 
-auto_match/func_82867828.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867828.c:
 	.pdata      start:0x82202778 end:0x82202780
 	.text       start:0x82867828 end:0x82867A98
 
-auto_match/func_82867A98.cpp:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867A98.cpp:
 	.pdata      start:0x82202780 end:0x82202788
 	.text       start:0x82867A98 end:0x82867AF8
 
-auto_match/func_82867AF8.cpp:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867AF8.cpp:
 	.pdata      start:0x82202788 end:0x82202790
 	.text       start:0x82867AF8 end:0x82867C5C
 
@@ -91930,7 +91911,7 @@ R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F3A8.cpp:
 	.pdata      start:0x82202D60 end:0x82202D68
 	.text       start:0x8286F3A8 end:0x8286F594
 
-auto_match/func_8286F598.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F598.c:
 	.pdata      start:0x82202D68 end:0x82202D70
 	.text       start:0x8286F598 end:0x8286F640
 
@@ -92725,11 +92706,11 @@ R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_82875EF8.cpp:
 	.pdata      start:0x822031C8 end:0x822031D0
 	.text       start:0x82875EF8 end:0x82876074
 
-auto_match/func_82876078.cpp:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_82876078.cpp:
 	.pdata      start:0x822031D0 end:0x822031D8
 	.text       start:0x82876078 end:0x828760F8
 
-auto_match/func_828760F8.cpp:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_828760F8.cpp:
 	.pdata      start:0x822031D8 end:0x822031E0
 	.text       start:0x828760F8 end:0x82876160
 
@@ -96251,13 +96232,9 @@ auto_match/func_828A0518.c:
 	.pdata      start:0x82204670 end:0x82204678
 	.text       start:0x828A0518 end:0x828A0594
 
-R1SDK/NetworkLibrary/NetworkLibrary/GenericMachine/func_828A0598.cpp:
-	.pdata      start:0x82204678 end:0x82204680
-	.text       start:0x828A0598 end:0x828A0634
-
-R1SDK/NetworkLibrary/NetworkLibrary/GenericMachine/func_828A0638.cpp:
-	.pdata      start:0x82204680 end:0x82204688
-	.text       start:0x828A0638 end:0x828A06D4
+R1SDK/NetworkLibrary/NetworkLibrary/GenericMachine.cpp:
+	.pdata      start:0x82204678 end:0x82204688
+	.text       start:0x828A0598 end:0x828A06D4
 
 auto_match/func_828A06D8.c:
 	.pdata      start:0x82204688 end:0x82204690
@@ -101996,11 +101973,11 @@ R1SDK/NetworkLibrary/NetworkLibrary/NetworkWrapperAdditional/Function/FunctionNe
 	.pdata      start:0x82206C20 end:0x82206C28
 	.text       start:0x828E8EF8 end:0x828E8F7C
 
-auto_match/func_828E8F80.cpp:
+R1SDK/NetworkLibrary/NetworkLibrary/NetworkWrapperAdditional/Function/FunctionNetObj/func_828E8F80.cpp:
 	.pdata      start:0x82206C28 end:0x82206C30
 	.text       start:0x828E8F80 end:0x828E91A4
 
-auto_match/func_828E91A8.cpp:
+R1SDK/NetworkLibrary/NetworkLibrary/NetworkWrapperAdditional/Function/FunctionNetObj/func_828E91A8.cpp:
 	.pdata      start:0x82206C30 end:0x82206C38
 	.text       start:0x828E91A8 end:0x828E9220
 
@@ -102224,21 +102201,9 @@ auto_match/func_828EB8D0.c:
 	.pdata      start:0x82206D70 end:0x82206D78
 	.text       start:0x828EB8D0 end:0x828EB920
 
-R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EB920.cpp:
-	.pdata      start:0x82206D78 end:0x82206D80
-	.text       start:0x828EB920 end:0x828EBA58
-
-auto_match/func_828EBA58.c:
-	.pdata      start:0x82206D80 end:0x82206D88
-	.text       start:0x828EBA58 end:0x828EBB90
-
-R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBB90.cpp:
-	.pdata      start:0x82206D88 end:0x82206D90
-	.text       start:0x828EBB90 end:0x828EBF4C
-
-R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBF50.cpp:
-	.pdata      start:0x82206D90 end:0x82206D98
-	.text       start:0x828EBF50 end:0x828EC07C
+R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile.cpp:
+	.pdata      start:0x82206D78 end:0x82206D98
+	.text       start:0x828EB920 end:0x828EC07C
 
 auto_match/func_828EC080.c:
 	.pdata      start:0x82206D98 end:0x82206DA0
@@ -126475,79 +126440,9 @@ auto_match/func_82BC5580.c:
 	.pdata      start:0x82211988 end:0x82211990
 	.text       start:0x82BC5580 end:0x82BC55C4
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC55C8.c:
-	.pdata      start:0x82211990 end:0x82211998
-	.text       start:0x82BC55C8 end:0x82BC5628
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5628.c:
-	.pdata      start:0x82211998 end:0x822119A0
-	.text       start:0x82BC5628 end:0x82BC5688
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5688.c:
-	.pdata      start:0x822119A0 end:0x822119A8
-	.text       start:0x82BC5688 end:0x82BC56D0
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC56D0.c:
-	.pdata      start:0x822119A8 end:0x822119B0
-	.text       start:0x82BC56D0 end:0x82BC5758
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5758.c:
-	.pdata      start:0x822119B0 end:0x822119B8
-	.text       start:0x82BC5758 end:0x82BC59B8
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC59B8.c:
-	.text       start:0x82BC59B8 end:0x82BC59C4
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC59C8.c:
-	.text       start:0x82BC59C8 end:0x82BC5A24
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5A28.c:
-	.text       start:0x82BC5A28 end:0x82BC5A80
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5A80.c:
-	.text       start:0x82BC5A80 end:0x82BC5A98
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5A98.c:
-	.text       start:0x82BC5A98 end:0x82BC5AB0
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5AB0.c:
-	.text       start:0x82BC5AB0 end:0x82BC5ABC
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5AC0.c:
-	.text       start:0x82BC5AC0 end:0x82BC5ACC
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5AD0.c:
-	.text       start:0x82BC5AD0 end:0x82BC5AE4
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5AE8.c:
-	.text       start:0x82BC5AE8 end:0x82BC5AFC
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5B00.c:
-	.pdata      start:0x822119B8 end:0x822119C0
-	.text       start:0x82BC5B00 end:0x82BC5B38
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5B38.c:
-	.pdata      start:0x822119C0 end:0x822119C8
-	.text       start:0x82BC5B38 end:0x82BC5B70
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5B70.c:
-	.pdata      start:0x822119C8 end:0x822119D0
-	.text       start:0x82BC5B70 end:0x82BC5C58
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5C58.c:
-	.pdata      start:0x822119D0 end:0x822119D8
-	.text       start:0x82BC5C58 end:0x82BC5D44
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5D48.c:
-	.pdata      start:0x822119D8 end:0x822119E0
-	.text       start:0x82BC5D48 end:0x82BC5E74
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5E78.c:
-	.text       start:0x82BC5E78 end:0x82BC5ED4
-
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5ED8.c:
-	.pdata      start:0x822119E0 end:0x822119E8
-	.text       start:0x82BC5ED8 end:0x82BC5F60
+XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block.c:
+	.pdata      start:0x82211990 end:0x822119E8
+	.text       start:0x82BC55C8 end:0x82BC5F60
 
 auto_match/func_82BC5F60.c:
 	.pdata      start:0x822119E8 end:0x822119F0
@@ -139645,29 +139540,9 @@ auto_match/func_82D05A78.c:
 auto_match/func_82D05A80.c:
 	.text       start:0x82D05A80 end:0x82D05A88
 
-Havok/Common/Base/System/Io/Socket/Bsd/hkBsdSocket/func_82D05A88.cpp:
-	.pdata      start:0x822166F8 end:0x82216700
-	.text       start:0x82D05A88 end:0x82D05B6C
-
-auto_match/func_82D05B70.cpp:
-	.pdata      start:0x82216700 end:0x82216708
-	.text       start:0x82D05B70 end:0x82D05BD0
-
-Havok/Common/Base/System/Io/Socket/Bsd/hkBsdSocket/func_82D05BD0.cpp:
-	.pdata      start:0x82216708 end:0x82216710
-	.text       start:0x82D05BD0 end:0x82D05D24
-
-auto_match/func_82D05D28.cpp:
-	.pdata      start:0x82216710 end:0x82216718
-	.text       start:0x82D05D28 end:0x82D05DA0
-
-Havok/Common/Base/System/Io/Socket/Bsd/hkBsdSocket/func_82D05DA0.cpp:
-	.pdata      start:0x82216718 end:0x82216720
-	.text       start:0x82D05DA0 end:0x82D05F78
-
-Havok/Common/Base/System/Io/Socket/Bsd/hkBsdSocket/func_82D05F78.cpp:
-	.pdata      start:0x82216720 end:0x82216728
-	.text       start:0x82D05F78 end:0x82D061B8
+Havok/Common/Base/System/Io/Socket/Bsd/hkBsdSocket.cpp:
+	.pdata      start:0x822166F8 end:0x82216728
+	.text       start:0x82D05A88 end:0x82D061B8
 
 auto_match/func_82D061B8.cpp:
 	.pdata      start:0x82216728 end:0x82216730
@@ -140383,23 +140258,23 @@ Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16400
 	.pdata      start:0x82216AB0 end:0x82216AB8
 	.text       start:0x82D16400 end:0x82D16610
 
-auto_match/func_82D16610.c:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16610.c:
 	.pdata      start:0x82216AB8 end:0x82216AC0
 	.text       start:0x82D16610 end:0x82D166F4
 
-auto_match/func_82D166F8.c:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D166F8.c:
 	.pdata      start:0x82216AC0 end:0x82216AC8
 	.text       start:0x82D166F8 end:0x82D167FC
 
-auto_match/func_82D16800.cpp:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16800.cpp:
 	.pdata      start:0x82216AC8 end:0x82216AD0
 	.text       start:0x82D16800 end:0x82D16868
 
-auto_match/func_82D16868.cpp:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16868.cpp:
 	.pdata      start:0x82216AD0 end:0x82216AD8
 	.text       start:0x82D16868 end:0x82D16964
 
-auto_match/func_82D16968.cpp:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16968.cpp:
 	.pdata      start:0x82216AD8 end:0x82216AE0
 	.text       start:0x82D16968 end:0x82D16E48
 
@@ -140804,35 +140679,35 @@ Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27010.cpp:
 	.pdata      start:0x82216D40 end:0x82216D48
 	.text       start:0x82D27010 end:0x82D27BB0
 
-auto_match/func_82D27BB0.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27BB0.c:
 	.pdata      start:0x82216D48 end:0x82216D50
 	.text       start:0x82D27BB0 end:0x82D27BE8
 
-auto_match/func_82D27BE8.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27BE8.c:
 	.pdata      start:0x82216D50 end:0x82216D58
 	.text       start:0x82D27BE8 end:0x82D27C6C
 
-auto_match/func_82D27C70.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27C70.c:
 	.pdata      start:0x82216D58 end:0x82216D60
 	.text       start:0x82D27C70 end:0x82D27CFC
 
-auto_match/func_82D27D00.cpp:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27D00.cpp:
 	.pdata      start:0x82216D60 end:0x82216D68
 	.text       start:0x82D27D00 end:0x82D27E90
 
-auto_match/func_82D27E90.cpp:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27E90.cpp:
 	.pdata      start:0x82216D68 end:0x82216D70
 	.text       start:0x82D27E90 end:0x82D27FEC
 
-auto_match/func_82D27FF0.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27FF0.c:
 	.pdata      start:0x82216D70 end:0x82216D78
 	.text       start:0x82D27FF0 end:0x82D28488
 
-auto_match/func_82D28488.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28488.c:
 	.pdata      start:0x82216D78 end:0x82216D80
 	.text       start:0x82D28488 end:0x82D286FC
 
-auto_match/func_82D28700.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28700.c:
 	.pdata      start:0x82216D80 end:0x82216D88
 	.text       start:0x82D28700 end:0x82D28C84
 
@@ -146364,17 +146239,8 @@ auto_match/func_82D7F498.cpp:
 	.pdata      start:0x82218A50 end:0x82218A58
 	.text       start:0x82D7F498 end:0x82D7F500
 
-Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintDataClass/func_82D7F500.cpp:
-	.text       start:0x82D7F500 end:0x82D7F514
-
-Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintDataClass/func_82D7F518.c:
-	.text       start:0x82D7F518 end:0x82D7F524
-
-auto_match/func_82D7F528.cpp:
-	.text       start:0x82D7F528 end:0x82D7F558
-
-Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintDataClass/func_82D7F558.cpp:
-	.text       start:0x82D7F558 end:0x82D7F564
+Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintDataClass.cpp:
+	.text       start:0x82D7F500 end:0x82D7F564
 
 auto_match/func_82D7F568.cpp:
 	.pdata      start:0x82218A58 end:0x82218A60
@@ -156005,18 +155871,18 @@ Havok/Common/Serialize/Copier/hkObjectCopier/func_82E17FC8.cpp:
 	.pdata      start:0x8221BC58 end:0x8221BC60
 	.text       start:0x82E17FC8 end:0x82E18118
 
-auto_match/func_82E18118.cpp:
+Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18118.cpp:
 	.pdata      start:0x8221BC60 end:0x8221BC68
 	.text       start:0x82E18118 end:0x82E181D8
 
-auto_match/func_82E181D8.c:
+Havok/Common/Serialize/Copier/hkObjectCopier/func_82E181D8.c:
 	.text       start:0x82E181D8 end:0x82E18210
 
-auto_match/func_82E18210.cpp:
+Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18210.cpp:
 	.pdata      start:0x8221BC68 end:0x8221BC70
 	.text       start:0x82E18210 end:0x82E182AC
 
-auto_match/func_82E182B0.cpp:
+Havok/Common/Serialize/Copier/hkObjectCopier/func_82E182B0.cpp:
 	.pdata      start:0x8221BC70 end:0x8221BC78
 	.text       start:0x82E182B0 end:0x82E18418
 
@@ -156559,52 +156425,9 @@ auto_match/func_82E1E820.c:
 	.pdata      start:0x8221BFF8 end:0x8221C000
 	.text       start:0x82E1E820 end:0x82E1E918
 
-LogUploader/LogWriter/func_82E1E918.c:
-	.pdata      start:0x8221C000 end:0x8221C008
-	.text       start:0x82E1E918 end:0x82E1E9EC
-
-auto_match/func_82E1E9F0.c:
-	.pdata      start:0x8221C008 end:0x8221C010
-	.text       start:0x82E1E9F0 end:0x82E1EADC
-
-auto_match/func_82E1EAE0.c:
-	.text       start:0x82E1EAE0 end:0x82E1EAE4
-
-auto_match/func_82E1EAE8.c:
-	.pdata      start:0x8221C010 end:0x8221C018
-	.text       start:0x82E1EAE8 end:0x82E1EB2C
-
-auto_match/func_82E1EB30.c:
-	.pdata      start:0x8221C018 end:0x8221C020
-	.text       start:0x82E1EB30 end:0x82E1EBB8
-
-auto_match/func_82E1EBB8.c:
-	.pdata      start:0x8221C020 end:0x8221C028
-	.text       start:0x82E1EBB8 end:0x82E1EC90
-
-auto_match/func_82E1EC90.c:
-	.pdata      start:0x8221C028 end:0x8221C030
-	.text       start:0x82E1EC90 end:0x82E1EDA0
-
-auto_match/func_82E1EDA0.c:
-	.pdata      start:0x8221C030 end:0x8221C038
-	.text       start:0x82E1EDA0 end:0x82E1EE18
-
-auto_match/func_82E1EE18.c:
-	.pdata      start:0x8221C038 end:0x8221C040
-	.text       start:0x82E1EE18 end:0x82E1EE88
-
-auto_match/func_82E1EE88.c:
-	.pdata      start:0x8221C040 end:0x8221C048
-	.text       start:0x82E1EE88 end:0x82E1F00C
-
-auto_match/func_82E1F010.cpp:
-	.pdata      start:0x8221C048 end:0x8221C050
-	.text       start:0x82E1F010 end:0x82E1F268
-
-LogUploader/LogWriter/func_82E1F268.c:
-	.pdata      start:0x8221C050 end:0x8221C058
-	.text       start:0x82E1F268 end:0x82E1F2C8
+LogUploader/LogWriter.cpp:
+	.pdata      start:0x8221C000 end:0x8221C058
+	.text       start:0x82E1E918 end:0x82E1F2C8
 
 auto_match/func_82E1F2C8.c:
 	.pdata      start:0x8221C058 end:0x8221C060

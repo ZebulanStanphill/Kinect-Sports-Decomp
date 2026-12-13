@@ -134867,40 +134867,7 @@
           "/GF"
         ]
       },
-      "auto_match/func_827CDA40.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jccoefct/func_827CDA90.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_827CDCE0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jccoefct/func_827CDEB0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "Scaleform/jpeg-6b/jccoefct/func_827CE0C8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ],
-        "ltcg_units": [
-          "auto_match/func_827CDA40.c"
-        ]
-      },
-      "Scaleform/jpeg-6b/jccoefct/func_827CE1D0.c": {
+      "Scaleform/jpeg-6b/jccoefct.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
@@ -159545,49 +159512,49 @@
           "$SG2569": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@+0x50"
         }
       },
-      "auto_match/func_82866580.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866580.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82866648.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866648.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82866690.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866690.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_828666E0.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_828666E0.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82866770.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866770.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82866798.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866798.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_828667C0.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_828667C0.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82866860.cpp": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866860.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1",
@@ -159600,19 +159567,19 @@
           "$SG-7": "??_C@_0N@KKBOOIAD@English?$CIUS?$CJ?2?$AA@"
         }
       },
-      "auto_match/func_82866978.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866978.c": {
         "status": "NonMatching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82866A88.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866A88.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82866B38.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866B38.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1",
@@ -159624,37 +159591,37 @@
           "$SG-16": "??_C@_0CK@DJAINCAD@RegisterPlugin?$CI?5AKEFFECTID_MCDSP@"
         }
       },
-      "auto_match/func_82866FD0.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866FD0.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_828670E0.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_828670E0.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82867168.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867168.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82867210.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867210.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82867318.cpp": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867318.cpp": {
         "status": "NonMatching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82867418.cpp": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867418.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1",
@@ -159666,7 +159633,7 @@
           "$SG-7": "??_C@_0CD@NIOCBHNH@AK?3?3SoundEngine?3?3Query?3?3GetState@"
         }
       },
-      "auto_match/func_82867508.cpp": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867508.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1",
@@ -159679,7 +159646,7 @@
           "$SG-7": "??_C@_0CA@IHMFJIFF@AK?3?3SoundEngine?3?3SetRTPCValue?$CI?5?$AA@"
         }
       },
-      "auto_match/func_82867608.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867608.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1",
@@ -159691,32 +159658,32 @@
           "$SG-7": "??_C@_0CH@KKKJINKP@AK?3?3SoundEngine?3?3Query?3?3GetRTPCV@"
         }
       },
-      "auto_match/func_82867718.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867718.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82867780.cpp": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867780.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82867828.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867828.c": {
         "status": "NonMatching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82867A98.cpp": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867A98.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ],
         "vc_include": true
       },
-      "auto_match/func_82867AF8.cpp": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867AF8.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1",
@@ -161209,7 +161176,7 @@
           "$SG2699": "??_C@_0FC@ELJLPNMH@D?3?2Work?2R1SDK?2Olympus_testing?2r1@"
         }
       },
-      "auto_match/func_8286F598.c": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F598.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
@@ -162671,13 +162638,13 @@
           "$SG2754": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@"
         }
       },
-      "auto_match/func_82876078.cpp": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_82876078.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_828760F8.cpp": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_828760F8.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
@@ -168964,13 +168931,7 @@
           "/O2"
         ]
       },
-      "R1SDK/NetworkLibrary/NetworkLibrary/GenericMachine/func_828A0598.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "R1SDK/NetworkLibrary/NetworkLibrary/GenericMachine/func_828A0638.cpp": {
+      "R1SDK/NetworkLibrary/NetworkLibrary/GenericMachine.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
@@ -178787,14 +178748,14 @@
           "/O2"
         ]
       },
-      "auto_match/func_828E8F80.cpp": {
+      "R1SDK/NetworkLibrary/NetworkLibrary/NetworkWrapperAdditional/Function/FunctionNetObj/func_828E8F80.cpp": {
         "status": "NonMatching",
         "extra_cflags": [
           "/O2"
         ],
         "vc_include": true
       },
-      "auto_match/func_828E91A8.cpp": {
+      "R1SDK/NetworkLibrary/NetworkLibrary/NetworkWrapperAdditional/Function/FunctionNetObj/func_828E91A8.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
@@ -179187,31 +179148,11 @@
           "/O2"
         ]
       },
-      "R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EB920.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ],
-        "vc_include": true
-      },
-      "auto_match/func_828EBA58.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBB90.cpp": {
+      "R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/d2inlS1000"
-        ],
-        "vc_include": true
-      },
-      "R1SDK/NetworkLibrary/NetworkLibrary/PlayerProfile/PlayerProfile/func_828EBF50.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
         ],
         "vc_include": true
       },
@@ -219471,127 +219412,7 @@
           "/O1"
         ]
       },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC55C8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5628.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5688.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC56D0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5758.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC59B8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC59C8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5A28.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5A80.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5A98.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5AB0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5AC0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5AD0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5AE8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5B00.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5B38.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5B70.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5C58.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5D48.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5E78.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block/func_82BC5ED8.c": {
+      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/block.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
@@ -241419,37 +241240,7 @@
           "/O1"
         ]
       },
-      "Havok/Common/Base/System/Io/Socket/Bsd/hkBsdSocket/func_82D05A88.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "auto_match/func_82D05B70.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/Base/System/Io/Socket/Bsd/hkBsdSocket/func_82D05BD0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "auto_match/func_82D05D28.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/Base/System/Io/Socket/Bsd/hkBsdSocket/func_82D05DA0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Common/Base/System/Io/Socket/Bsd/hkBsdSocket/func_82D05F78.cpp": {
+      "Havok/Common/Base/System/Io/Socket/Bsd/hkBsdSocket.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
@@ -242740,32 +242531,32 @@
           "/QVMXReserve"
         ]
       },
-      "auto_match/func_82D16610.c": {
+      "Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16610.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/QVMXReserve"
         ]
       },
-      "auto_match/func_82D166F8.c": {
+      "Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D166F8.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82D16800.cpp": {
+      "Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16800.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82D16868.cpp": {
+      "Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16868.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82D16968.cpp": {
+      "Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16968.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2",
@@ -243486,53 +243277,53 @@
           "__real@38d1b717": "lbl_82002D08"
         }
       },
-      "auto_match/func_82D27BB0.c": {
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27BB0.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/QVMXReserve"
         ]
       },
-      "auto_match/func_82D27BE8.c": {
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27BE8.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/QVMXReserve"
         ]
       },
-      "auto_match/func_82D27C70.c": {
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27C70.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/QVMXReserve"
         ]
       },
-      "auto_match/func_82D27D00.cpp": {
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27D00.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/QVMXReserve"
         ]
       },
-      "auto_match/func_82D27E90.cpp": {
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27E90.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82D27FF0.c": {
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27FF0.c": {
         "status": "NonMatching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82D28488.c": {
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28488.c": {
         "status": "NonMatching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82D28700.c": {
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28700.c": {
         "status": "NonMatching",
         "extra_cflags": [
           "/O2",
@@ -252967,28 +252758,10 @@
           "/O2"
         ]
       },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintDataClass/func_82D7F500.cpp": {
+      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintDataClass.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintDataClass/func_82D7F518.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82D7F528.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O2"
-        ]
-      },
-      "Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintDataClass/func_82D7F558.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
         ]
       },
       "auto_match/func_82D7F568.cpp": {
@@ -269569,25 +269342,25 @@
           "/O2"
         ]
       },
-      "auto_match/func_82E18118.cpp": {
+      "Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18118.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82E181D8.c": {
+      "Havok/Common/Serialize/Copier/hkObjectCopier/func_82E181D8.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "auto_match/func_82E18210.cpp": {
+      "Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18210.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_82E182B0.cpp": {
+      "Havok/Common/Serialize/Copier/hkObjectCopier/func_82E182B0.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O2"
@@ -270456,73 +270229,7 @@
           "/O1"
         ]
       },
-      "LogUploader/LogWriter/func_82E1E918.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82E1E9F0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82E1EAE0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82E1EAE8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82E1EB30.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82E1EBB8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82E1EC90.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82E1EDA0.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82E1EE18.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82E1EE88.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82E1F010.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "LogUploader/LogWriter/func_82E1F268.c": {
+      "LogUploader/LogWriter.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
