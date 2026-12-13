@@ -1,395 +1,329 @@
-extern unsigned int *auStack_70;
-extern int fn_828FA8D8();
-extern int fn_828FC540();
-extern int fn_828FC5B8();
-extern int fn_828FC6C8();
-extern int fn_828FD678();
-extern int fn_828FDF80();
-extern int fn_82930318();
-extern int fn_82930478();
-extern int fn_829304E0();
-extern int fn_82930940();
-extern int fn_82934EB8();
-extern int fn_829350F0();
+typedef struct RegisterIndex {
+    unsigned int index;
+    int scalar;
+} RegisterIndex;
 
+typedef struct Node Node;
 
-void fn_828FF2C0(unsigned int *param_1,unsigned int param_2,unsigned int param_3)
+typedef union NodeValue {
+    unsigned int integer;
+    double real;
+    RegisterIndex reg;
+} NodeValue;
 
+struct Node {
+    char pad[16];
+    unsigned int type, modifier;
+    NodeValue value;
+};
+
+typedef struct Register {
+    Node node;
+    unsigned int mask, swizzle;
+    Node *address;
+} Register;
+
+typedef struct Instruction {
+    Node node;
+    char pad2[0x3c - 0x20];
+    Node *dest, *predicate, *source[4];
+    int coissue;
+} Instruction;
+
+typedef struct Stack {
+    unsigned int pad[2];
+    Node *node;
+    struct Stack *next;
+    unsigned int name;
+} Stack;
+
+typedef struct Assembler {
+    void *log;
+    unsigned int pad[3], location[9];
+    Stack *top;
+    int profile;
+    unsigned int pad3, opcode, flags, detail;
+    int failed, fatal;
+    char pad4[0x78 - 0x54];
+    unsigned int format;
+} Assembler;
+
+extern void fn_828FA8D8(void *, void *, int, const char *, ...);
+extern Node *fn_828FC540(Assembler *, Node *);
+extern unsigned int fn_828FC5B8(Assembler *, void *);
+extern unsigned int fn_828FC6C8(Assembler *, void *);
+extern Node *fn_828FD678(Assembler *, void *, Node *);
+extern void fn_828FDF80(Assembler *, Node *);
+extern void *fn_82930318(unsigned int);
+extern Node *fn_82930478(Node *, Node *);
+extern Stack *fn_829304E0(void *, Node *, Stack *, const char *);
+extern Node *fn_82930940(void *, void *);
+extern Node *fn_82934EB8(void *, void *, unsigned int, unsigned int, unsigned int);
+extern Node *fn_829350F0(void *, unsigned int, unsigned int, unsigned int, unsigned int, Node *);
+
+static __forceinline void ReportError(Assembler *a, void *loc, int id, const char *msg)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar3;
-  int iVar6;
-  unsigned int *puVar7;
-  unsigned int uVar9;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar10;
-  unsigned int *puVar11;
-  unsigned int *puVar12;
-  double dVar13;
-  unsigned int auStack_70 [28];
-  
-  uVar2 = auStack_70[1];
-  uVar9 = auStack_70[0];
-  if (param_1[0x14] != 0) {
-    return;
-  }
-  if (param_3 != 0) {
-    puVar11 = auStack_70 + param_3;
-    uVar5 = param_3;
-    do {
-      iVar6 = param_1[0xd];
-      uVar5 = uVar5 - 1;
-      puVar11 = puVar11 + -1;
-      if (iVar6 == 0) {
-        fn_828FA8D8(*param_1,param_1 + 4,0,0xffffffff82029604);
-        param_1[0x13] = 1;
-        return;
-      }
-      uVar1 = *(unsigned int *)(iVar6 + 8);
-      param_1[0xd] = *(unsigned int *)(iVar6 + 0xc);
-      *puVar11 = uVar1;
-      *(unsigned int *)(iVar6 + 8) = 0;
-      *(unsigned int *)(iVar6 + 0xc) = 0;
-    } while (uVar5 != 0);
-  }
-  uVar5 = 0;
-  switch(param_2) {
-  case 0:
-  case 6:
-    goto code_r0x828ff3bc;
-  case 1:
-  case 2:
-  case 4:
-  case 5:
-  case 10:
-  case 0x17:
-  case 0x19:
-  case 0x1d:
-  case 0x23:
-  case 0x29:
-  case 0x2a:
-  case 0x2f:
-  case 0x30:
-    uVar5 = uVar9;
-    break;
-  case 3:
-    uVar5 = fn_82930478(auStack_70[1],auStack_70[0]);
-    break;
-  case 7:
-    if (param_1[0x1e] == 0) {
-      param_1[0x1e] = *(unsigned int *)(auStack_70[0] + 0x18);
-    }
-    goto code_r0x828ff3bc;
-  case 8:
-    goto code_r0x828ff3cc;
-  case 9:
-    if (((int)param_1[0xe] < 6) || (9 < (int)param_1[0xe])) {
-      uVar8 = 0x7eb;
-      uVar10 = 0xffffffff8202ce78;
-      puVar7 = (unsigned int *)(auStack_70[0] + 0x10);
-      uVar5 = auStack_70[0];
-      goto code_r0x828ff40c;
-    }
-    *(unsigned int *)(auStack_70[0] + 0x54) = 1;
-code_r0x828ff3cc:
-    fn_828FDF80(param_1);
-    uVar5 = uVar9;
-    break;
-  case 0xb:
-    iVar6 = param_1[0xe];
-    if (((1 < iVar6) && (iVar6 < 6)) || ((0xb < iVar6 && (iVar6 < 0x10)))) {
-      *(unsigned int *)(auStack_70[1] + 0x40) = auStack_70[0];
-      uVar5 = auStack_70[1];
-      break;
-    }
-    uVar8 = 0x7ec;
-    uVar10 = 0xffffffff8202ce38;
-    puVar7 = (unsigned int *)(auStack_70[1] + 0x10);
-    uVar5 = auStack_70[1];
-    goto code_r0x828ff40c;
-  case 0xc:
-  case 0xd:
-  case 0xe:
-  case 0xf:
-  case 0x10:
-  case 0x11:
-  case 0x12:
-  case 0x13:
-  case 0x14:
-    auStack_70[0] = 0;
-    if (1 < param_3) {
-      auStack_70[1] = 0;
-      *(unsigned int *)(uVar9 + 0x3c) = uVar2;
-    }
-    uVar5 = uVar9;
-    if (2 < param_3) {
-      iVar6 = param_3 - 2;
-      puVar11 = auStack_70 + 1;
-      puVar12 = (unsigned int *)(uVar9 + 0x40);
-      do {
-        uVar2 = puVar11[1];
-        puVar11 = puVar11 + 1;
-        *puVar11 = 0;
-        puVar12 = puVar12 + 1;
-        *puVar12 = uVar2;
-        iVar6 = iVar6 + -1;
-      } while (iVar6 != 0);
-    }
-    break;
-  case 0x15:
-  case 0x16:
-    auStack_70[0] = 0;
-    uVar5 = uVar9;
-    if (1 < param_3) {
-      iVar6 = param_3 - 1;
-      puVar11 = auStack_70;
-      puVar12 = (unsigned int *)(uVar9 + 0x40);
-      do {
-        uVar2 = puVar11[1];
-        puVar11 = puVar11 + 1;
-        *puVar11 = 0;
-        puVar12 = puVar12 + 1;
-        *puVar12 = uVar2;
-        iVar6 = iVar6 + -1;
-      } while (iVar6 != 0);
-    }
-    break;
-  case 0x18:
-    if (*(int *)(auStack_70[0] + 0x1c) == 0) {
-      uVar4 = fn_828FC5B8(param_1,auStack_70[1] + 0x10);
-      *(unsigned int *)(uVar9 + 0x20) = uVar4;
-      uVar5 = uVar9;
-    }
-    else {
-      fn_828FA8D8(*param_1,param_1 + 4,0x7e6,0xffffffff8202ce10);
-      param_1[0x13] = 1;
-      *(unsigned int *)(uVar9 + 0x20) = 0xf0000;
-      uVar5 = uVar9;
-    }
-    break;
-  case 0x1a:
-    if (*(int *)(auStack_70[0] + 0x14) == 0) {
-      uVar4 = 0xd000000;
-      uVar5 = auStack_70[0];
-      goto code_r0x828ff554;
-    }
-    uVar8 = 0x7e2;
-    uVar10 = 0xffffffff8202cde8;
-    uVar5 = auStack_70[0];
-    goto code_r0x828ff654;
-  case 0x1b:
-    iVar6 = *(int *)(auStack_70[0] + 0x14);
-    if (iVar6 == 0) {
-      uVar4 = 0x1000000;
-      uVar5 = auStack_70[0];
-    }
-    else if (iVar6 == 0x2000000) {
-      uVar4 = 0x3000000;
-      uVar5 = auStack_70[0];
-    }
-    else if (iVar6 == 0x4000000) {
-      uVar4 = 0x5000000;
-      uVar5 = auStack_70[0];
-    }
-    else if (iVar6 == 0x7000000) {
-      uVar4 = 0x8000000;
-      uVar5 = auStack_70[0];
-    }
-    else {
-      if ((iVar6 == 0x9000000) || (iVar6 == 0xa000000)) {
-        uVar8 = 0x7db;
-        uVar10 = 0xffffffff8202cdb8;
-        uVar5 = auStack_70[0];
-        goto code_r0x828ff654;
-      }
-      uVar5 = uVar9;
-      if (iVar6 != 0xb000000) break;
-      uVar4 = 0xc000000;
-      uVar5 = auStack_70[0];
-    }
-code_r0x828ff554:
-    *(unsigned int *)(uVar5 + 0x14) = uVar4;
-    break;
-  case 0x1c:
-    if (*(int *)(auStack_70[0] + 0x18) == 1) {
-      if (((int)param_1[0xe] < 6) || (9 < (int)param_1[0xe])) {
-        uVar8 = 0x7ed;
-        uVar10 = 0xffffffff8202cd34;
-        uVar5 = auStack_70[1];
-      }
-      else {
-        if (*(int *)(auStack_70[1] + 0x14) == 0) {
-          uVar4 = 0x6000000;
-          uVar5 = auStack_70[1];
-          goto code_r0x828ff554;
-        }
-        uVar8 = 0x7dc;
-        uVar10 = 0xffffffff8202cd68;
-        uVar5 = auStack_70[1];
-      }
-    }
-    else {
-      uVar8 = 0x7da;
-      uVar10 = 0xffffffff8202cd98;
-      uVar5 = auStack_70[1];
-    }
-    goto code_r0x828ff654;
-  case 0x1e:
-    if (*(int *)(auStack_70[0] + 0x1c) == 0) {
-      uVar4 = fn_828FC6C8(param_1,auStack_70[1] + 0x10);
-      *(unsigned int *)(uVar9 + 0x24) = uVar4;
-      uVar5 = uVar9;
-    }
-    else {
-      fn_828FA8D8(*param_1,param_1 + 4,0x7e6,0xffffffff8202cd10);
-      param_1[0x13] = 1;
-      *(unsigned int *)(uVar9 + 0x24) = 0xe40000;
-      uVar5 = uVar9;
-    }
-    break;
-  case 0x21:
-    uVar9 = 0;
-    goto code_r0x828ff6b0;
-  case 0x22:
-    uVar9 = auStack_70[1];
-code_r0x828ff6b0:
-    uVar5 = fn_828FD678(param_1,auStack_70[0] + 0x10,uVar9);
-    goto code_r0x828ff89c;
-  case 0x24:
-    *(int *)(auStack_70[0] + 0x18) = *(int *)(auStack_70[1] + 0x18) + *(int *)(auStack_70[0] + 0x18)
-    ;
-    if (*(int *)(auStack_70[0] + 0x28) == 0) {
-      *(unsigned int *)(auStack_70[0] + 0x28) = *(unsigned int *)(auStack_70[1] + 0x28);
-      *(unsigned int *)(auStack_70[1] + 0x28) = 0;
-      uVar5 = uVar9;
-      break;
-    }
-    uVar5 = uVar9;
-    if (*(int *)(auStack_70[1] + 0x28) == 0) break;
-    uVar8 = 0x7d9;
-    uVar10 = 0xffffffff8202ccc0;
-    uVar5 = auStack_70[0];
-code_r0x828ff654:
-    puVar7 = param_1 + 4;
-code_r0x828ff40c:
-    fn_828FA8D8(*param_1,puVar7,uVar8,uVar10);
-    param_1[0x13] = 1;
-    break;
-  case 0x25:
-    uVar3 = fn_82930318(0x2c);
-    if ((uVar3 & 0xffffffff) == 0) goto code_r0x828ff898;
-    uVar4 = 0;
-    uVar9 = auStack_70[0];
-code_r0x828ff734:
-    uVar5 = fn_829350F0(uVar3,0,0,uVar4,0,uVar9);
-    goto code_r0x828ff89c;
-  case 0x26:
-    uVar3 = fn_82930318(0x2c);
-    if ((uVar3 & 0xffffffff) != 0) {
-      uVar4 = *(unsigned int *)(auStack_70[0] + 0x18);
-      uVar9 = 0;
-      goto code_r0x828ff734;
-    }
-    goto code_r0x828ff898;
-  case 0x27:
-    uVar3 = fn_82930318(0x30);
-    if ((uVar3 & 0xffffffff) == 0) {
-      uVar5 = 0;
-    }
-    else {
-      uVar5 = fn_82930940(uVar3,param_1 + 4);
-    }
-    fn_828FC540(param_1,uVar5);
-    *(unsigned int *)(uVar5 + 0x18) = 1;
-    goto code_r0x828ff79c;
-  case 0x28:
-    uVar3 = fn_82930318(0x30);
-    if ((uVar3 & 0xffffffff) == 0) {
-      uVar5 = 0;
-    }
-    else {
-      uVar5 = fn_82930940(uVar3,param_1 + 4);
-    }
-    fn_828FC540(param_1,uVar5);
-    *(unsigned int *)(uVar5 + 0x18) = 0;
-code_r0x828ff79c:
-    *(unsigned int *)(uVar5 + 0x10) = 2;
-    break;
-  case 0x2b:
-    *(int *)(auStack_70[0] + 0x18) = -*(int *)(auStack_70[0] + 0x18);
-    uVar5 = uVar9;
-    break;
-  case 0x2c:
-  case 0x2d:
-    *(unsigned int *)(auStack_70[0] + 0x10) = 5;
-    dVar13 = (double)*(unsigned int *)(auStack_70[0] + 0x18);
-    goto code_r0x828ff814;
-  case 0x2e:
-    *(unsigned int *)(auStack_70[0] + 0x10) = 5;
-    dVar13 = (double)*(unsigned int *)(auStack_70[0] + 0x18);
-    goto code_r0x828ff83c;
-  case 0x31:
-    dVar13 = *(double *)(auStack_70[0] + 0x18);
-code_r0x828ff83c:
-    dVar13 = -dVar13;
-code_r0x828ff814:
-    *(double *)(auStack_70[0] + 0x18) = dVar13;
-    uVar5 = uVar9;
-    break;
-  case 0x32:
-  case 0x33:
-  case 0x34:
-  case 0x35:
-  case 0x36:
-  case 0x37:
-  case 0x38:
-  case 0x39:
-  case 0x3a:
-  case 0x3b:
-  case 0x3c:
-    uVar3 = fn_82930318(0x60);
-    if ((uVar3 & 0xffffffff) != 0) {
-      uVar5 = fn_82934EB8(uVar3,param_1 + 4,param_1[0x10],param_1[0x11],param_1[0x12]);
-      goto code_r0x828ff89c;
-    }
-    goto code_r0x828ff898;
-  case 0x3d:
-  case 0x3e:
-  case 0x3f:
-    uVar3 = fn_82930318(0x30);
-    if ((uVar3 & 0xffffffff) != 0) {
-      uVar5 = fn_82930940(uVar3,param_1 + 4);
-      goto code_r0x828ff89c;
-    }
-code_r0x828ff898:
-    uVar5 = 0;
-code_r0x828ff89c:
-    fn_828FC540(param_1,uVar5);
-  }
-LAB_828ff8a8:
-  if (param_1[0x14] == 0) {
-    uVar3 = fn_82930318(0x14);
-    if ((uVar3 & 0xffffffff) == 0) {
-      iVar6 = 0;
-    }
-    else {
-      iVar6 = fn_829304E0(uVar3,uVar5,param_1[0xd],0xffffffff820295d0);
-    }
-    if (iVar6 == 0) {
-      fn_828FA8D8(*param_1,param_1 + 4,0,0xffffffff820295b0);
-      param_1[0x14] = 1;
-      param_1[0x13] = 1;
-    }
-    else {
-      param_1[0xd] = iVar6;
-    }
-  }
-  return;
-code_r0x828ff3bc:
-  uVar5 = 0;
-  goto LAB_828ff8a8;
+    fn_828FA8D8(a->log, loc, id, msg);
+    a->failed = 1;
 }
 
+void fn_828FF2C0(Assembler *a, unsigned int rule, unsigned int count)
+{
+    Node *args[16], *result;
+    unsigned int i;
+    void *mem;
+    Stack *stack;
+    if (a->fatal)
+        return;
+    result = 0;
+    for (i = count; i;) {
+        Stack *entry = a->top;
+        Node *node;
+        --i;
+        if (!entry) {
+            ReportError(a, a->location, 0, "internal error: stack underflow");
+            return;
+        }
+        node = entry->node;
+        a->top = entry->next;
+        args[i] = node;
+        entry->node = 0;
+        entry->next = 0;
+    }
+    /* Reduce the operands in source order, then push the result back onto the parser stack. */
+    switch (rule) {
+    case 0:
+        result = 0;
+        break;
+    case 1:
+    case 2:
+    case 4:
+        result = args[0];
+        break;
+    case 3:
+        result = fn_82930478(args[1], args[0]);
+        break;
+    case 5:
+    case 10:
+    case 23:
+    case 25:
+    case 29:
+    case 35:
+    case 41:
+    case 42:
+    case 47:
+    case 48:
+        result = args[0];
+        break;
+    case 6:
+        result = 0;
+        break;
+    case 7:
+        if (!a->format)
+            a->format = args[0]->value.integer;
+        result = 0;
+        break;
+
+    case 8:
+        result = args[0];
+        fn_828FDF80(a, result);
+        break;
+    case 9:
+        result = args[0];
+        if (a->profile >= 6 && a->profile <= 9) {
+            ((Instruction *)result)->coissue = 1;
+            fn_828FDF80(a, result);
+        } else
+            ReportError(a, &result->type, 0x7eb,
+                        "instruction coissue is not supported in this shader version");
+        break;
+    case 11:
+        result = args[1];
+        if ((a->profile >= 2 && a->profile <= 5) || (a->profile >= 12 && a->profile <= 15))
+            ((Instruction *)result)->predicate = args[0];
+        else
+            ReportError(a, &result->type, 0x7ec,
+                        "instruction predication is not supported in this shader version");
+        break;
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+        result = args[0];
+        args[0] = 0;
+        if (count > 1) {
+            ((Instruction *)result)->dest = args[1];
+            args[1] = 0;
+        }
+        for (i = 2; i < count; ++i) {
+            ((Instruction *)result)->source[i - 2] = args[i];
+            args[i] = 0;
+        }
+        break;
+    case 21:
+    case 22:
+        result = args[0];
+        args[0] = 0;
+        for (i = 1; i < count; ++i) {
+            ((Instruction *)result)->source[i - 1] = args[i];
+            args[i] = 0;
+        }
+        break;
+    case 24:
+        result = args[0];
+        if (result->value.reg.scalar) {
+            ReportError(a, a->location, 0x7e6, "scalar registers cannot be masked");
+            ((Register *)result)->mask = 0xf0000;
+        } else
+            ((Register *)result)->mask = fn_828FC5B8(a, &args[1]->type);
+        break;
+    case 26:
+        result = args[0];
+        if (result->modifier)
+            ReportError(a, a->location, 0x7e2, "not cannot be used with other modifiers");
+        else
+            result->modifier = 0xd000000;
+        break;
+    case 27:
+        result = args[0];
+        switch (result->modifier) {
+        case 0:
+            result->modifier = 0x1000000;
+            break;
+        case 0x2000000:
+            result->modifier = 0x3000000;
+            break;
+        case 0x4000000:
+            result->modifier = 0x5000000;
+            break;
+        case 0x7000000:
+            result->modifier = 0x8000000;
+            break;
+        case 0x9000000:
+        case 0xa000000:
+            ReportError(a, a->location, 0x7db, "negate and divide modifiers cannot be combined");
+            break;
+        case 0xb000000:
+            result->modifier = 0xc000000;
+            break;
+        }
+        break;
+    case 28:
+        result = args[1];
+        if (args[0]->value.integer != 1)
+            ReportError(a, a->location, 0x7da, "invalid complement expression");
+        else if (a->profile < 6 || a->profile > 9)
+            ReportError(a, a->location, 0x7ed, "complement is not supported in this shader version");
+        else if (result->modifier)
+            ReportError(a, a->location, 0x7dc, "complement cannot be used with other modifiers");
+        else
+            result->modifier = 0x6000000;
+        break;
+    case 30:
+        result = args[0];
+        if (result->value.reg.scalar) {
+            ReportError(a, a->location, 0x7e6, "scalar registers cannot be swizzled");
+            ((Register *)result)->swizzle = 0xe40000;
+        } else
+            ((Register *)result)->swizzle = fn_828FC6C8(a, &args[1]->type);
+        break;
+    case 33:
+        result = fn_828FD678(a, &args[0]->type, 0);
+        fn_828FC540(a, result);
+        break;
+    case 34:
+        result = fn_828FD678(a, &args[0]->type, args[1]);
+        fn_828FC540(a, result);
+        break;
+    case 36:
+        result = args[0];
+        result->value.integer += args[1]->value.integer;
+        if (!((Register *)result)->address) {
+            ((Register *)result)->address = ((Register *)args[1])->address;
+            ((Register *)args[1])->address = 0;
+        } else if (((Register *)args[1])->address)
+            ReportError(a, a->location, 0x7d9,
+                        "only one address register reference allowed in a relative address expression");
+        break;
+    case 37:
+        mem = fn_82930318(0x2c);
+        result = mem ? fn_829350F0(mem, 0, 0, 0, 0, args[0]) : 0;
+        fn_828FC540(a, result);
+        break;
+    case 38:
+        mem = fn_82930318(0x2c);
+        result = mem ? fn_829350F0(mem, 0, 0, args[0]->value.integer, 0, 0) : 0;
+        fn_828FC540(a, result);
+        break;
+    case 39:
+        mem = fn_82930318(0x30);
+        result = mem ? fn_82930940(mem, a->location) : 0;
+        fn_828FC540(a, result);
+        result->value.integer = 1;
+        result->type = 2;
+        break;
+    case 40:
+        mem = fn_82930318(0x30);
+        result = mem ? fn_82930940(mem, a->location) : 0;
+        fn_828FC540(a, result);
+        result->value.integer = 0;
+        result->type = 2;
+        break;
+    case 43:
+        result = args[0];
+        result->value.integer = -result->value.integer;
+        break;
+    case 44:
+    case 45:
+        result = args[0];
+        result->type = 5;
+        result->value.real = (double)result->value.integer;
+        break;
+    case 46:
+        result = args[0];
+        result->type = 5;
+        result->value.real = -(double)result->value.integer;
+        break;
+    case 49:
+        result = args[0];
+        result->value.real = -result->value.real;
+        break;
+    case 50:
+    case 51:
+    case 52:
+    case 53:
+    case 54:
+    case 55:
+    case 56:
+    case 57:
+    case 58:
+    case 59:
+    case 60:
+        mem = fn_82930318(0x60);
+        result = mem ? fn_82934EB8(mem, a->location, a->opcode, a->flags, a->detail) : 0;
+        fn_828FC540(a, result);
+        break;
+    case 61:
+    case 62:
+    case 63:
+        mem = fn_82930318(0x30);
+        result = mem ? fn_82930940(mem, a->location) : 0;
+        fn_828FC540(a, result);
+        break;
+    }
+    if (!a->fatal) {
+        mem = fn_82930318(0x14);
+        stack = mem ? fn_829304E0(mem, result, a->top, "Stack") : 0;
+        if (!stack) {
+            fn_828FA8D8(a->log, a->location, 0, "internal error: out of memory");
+            a->fatal = 1;
+            a->failed = 1;
+        } else
+            a->top = stack;
+    }
+}

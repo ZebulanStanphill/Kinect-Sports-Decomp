@@ -7,7 +7,7 @@ typedef struct Timeline_82A54648 {
 
 typedef struct Track_82A54648 {
     char pad0[0x72];
-    short index;
+    unsigned short index;
     char pad74[0x1a8 - 0x74];
     Timeline_82A54648 *timeline;
     char pad1ac[0x6f0 - 0x1ac];
@@ -41,15 +41,16 @@ int fn_82A54648(Player_82A54648 *self, int value)
     }
     for (i = 0; i < source->count; ++i) {
         Track_82A54648 *track = &source->tracks[source->indices[i]];
-        short index = track->index;
+        unsigned short index = track->index;
         int limit = source->limit;
-        if (track->timeline->positions[index] + *track->timeline->base >= limit) {
+        if (track->timeline->positions[(short)track->index] + *track->timeline->base >= limit) {
             self->pending = 1;
-            track->timeline->positions[(int)index + 1] = (short)value;
+            track->timeline->positions[(short)index + 1] = (short)value;
         } else {
-            track->timeline->positions[index + 1] = (short)value;
-            *track->timeline->base += track->timeline->positions[index];
-            if (track->timeline->positions[index + 1] + *track->timeline->base > source->limit) {
+            short position = (short)index;
+            track->timeline->positions[position + 1] = (short)value;
+            *track->timeline->base += track->timeline->positions[position];
+            if (track->timeline->positions[position + 1] + *track->timeline->base > source->limit) {
                 return (int)0x80040002;
             }
             ++track->timeline->count;

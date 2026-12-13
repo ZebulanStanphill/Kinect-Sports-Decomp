@@ -1,296 +1,326 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int lbl_821A7F10;
+extern const unsigned char lbl_821A7F10[];
 
+typedef struct {
+    unsigned int descriptor;
+    unsigned int format;
+    unsigned int size;
+    unsigned int filter;
+    unsigned int levels;
+    unsigned int address;
+} TextureState;
 
-unsigned __int64 fn_82ABD078(unsigned __int64 param_1,unsigned int param_2,unsigned int *param_3,int param_4)
+typedef struct {
+    char pad[0xb0];
+    TextureState textures[32];
+    unsigned int availableMask[8];
+    unsigned int available;
+    int hasTextures;
+    unsigned int writtenMask[8];
+    unsigned int written;
+    unsigned int sequenceCount;
+    const unsigned int *sequence;
+    unsigned int missing;
+    unsigned int used;
+    unsigned int textureRelative;
+    unsigned int constantRelative;
+    unsigned int unknownFormat;
+    unsigned int hasSequence;
+    unsigned int unused41c;
+    unsigned int fetches;
+    unsigned int activeFetches;
+    unsigned int bytes;
+    unsigned int activeBytes;
+    unsigned int samples;
+    unsigned int activeSamples;
+    unsigned int other;
+    unsigned int activeOther;
+    unsigned int cost;
+    unsigned int pad444;
+    unsigned int mode;
+    unsigned int activeTexture;
+    unsigned int texture;
+    unsigned int activeCycles;
+    unsigned int cycles;
+    int previousTexture;
+    int interleaved;
+    unsigned int activeVertex;
+    unsigned int vertex;
+    unsigned int activeVertexCycles;
+    unsigned int vertexCycles;
+} ShaderStats;
 
+typedef union {
+    unsigned int bits;
+    unsigned short halves[2];
+} InstructionWord;
+
+int fn_82ABD078(unsigned int flags, unsigned int address, const InstructionWord *instruction,
+                ShaderStats *stats)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  
-  if ((param_1 & 2) != 0) {
-    if ((*param_3 & 0x1f) == 0) {
-      if ((param_1 & 0x10) == 0) {
-        *(unsigned int *)(param_4 + 0x448) = 2;
-        if ((param_1 & 0x80) == 0) {
-          iVar6 = *(int *)(param_4 + 0x454);
-          *(int *)(param_4 + 0x434) = *(int *)(param_4 + 0x434) + 1;
-          *(int *)(param_4 + 0x44c) = *(int *)(param_4 + 0x44c) + 1;
-          *(int *)(param_4 + 0x454) = iVar6 + 1;
-          if ((*(int *)(param_4 + 0x45c) != 0) && (*(int *)(param_4 + 0x460) != 0)) {
-            *(int *)(param_4 + 0x454) = iVar6 + 2;
-          }
-        }
-        iVar6 = *(int *)(param_4 + 0x458);
-        *(int *)(param_4 + 0x430) = *(int *)(param_4 + 0x430) + 1;
-        *(int *)(param_4 + 0x450) = *(int *)(param_4 + 0x450) + 1;
-        *(int *)(param_4 + 0x458) = iVar6 + 1;
-        if ((*(int *)(param_4 + 0x45c) != 0) && (*(int *)(param_4 + 0x460) != 0)) {
-          *(int *)(param_4 + 0x458) = iVar6 + 2;
-        }
-        *(unsigned int *)(param_4 + 0x460) = 0;
-        *(unsigned int *)(param_4 + 0x45c) = 1;
-      }
-      else {
-        param_1 = param_1 & 0x80;
-        *(unsigned int *)(param_4 + 0x460) = 0;
-        *(unsigned int *)(param_4 + 0x448) = 1;
-        if (param_1 == 0) {
-          *(int *)(param_4 + 0x464) = *(int *)(param_4 + 0x464) + 1;
-          *(int *)(param_4 + 0x46c) = *(int *)(param_4 + 0x46c) + 1;
-        }
-        *(int *)(param_4 + 0x468) = *(int *)(param_4 + 0x468) + 1;
-        *(int *)(param_4 + 0x470) = *(int *)(param_4 + 0x470) + 1;
-        if (((param_3[1] & 0x3f0000) == 0) && (*(int *)(param_4 + 0x3fc) != 0)) {
-          bVar2 = false;
-          uVar4 = 0;
-          uVar3 = 0;
-          iVar6 = 0;
-          do {
-            *(unsigned int *)(param_4 + 0x418) = 1;
-            uVar1 = *(unsigned int *)(iVar6 + *(int *)(param_4 + 0x400));
-            uVar7 = uVar1 >> 0x14 & 3;
-            if (uVar7 == 1) {
-              bVar2 = true;
-              uVar4 = 0;
-            }
-            if ((uVar1 & 0xfff) == param_2) {
-              if ((!bVar2) || ((uVar4 & 3) == 0)) {
-                if (param_1 == 0) {
-                  *(int *)(param_4 + 0x424) = *(int *)(param_4 + 0x424) + 1;
-                }
-                *(int *)(param_4 + 0x420) = *(int *)(param_4 + 0x420) + 1;
-              }
-              break;
-            }
-            uVar4 = uVar4 + 1;
-            if ((uVar7 == 2) || (uVar7 == 3)) {
-              bVar2 = false;
-            }
-            uVar3 = uVar3 + 1;
-            iVar6 = iVar6 + 4;
-          } while (uVar3 < *(unsigned int *)(param_4 + 0x3fc));
-        }
-        else {
-          if ((param_3[1] & 0x40000000) == 0) {
-            if (param_1 == 0) {
-              *(int *)(param_4 + 0x424) = *(int *)(param_4 + 0x424) + 1;
-            }
-            *(int *)(param_4 + 0x420) = *(int *)(param_4 + 0x420) + 1;
-          }
-          if (param_1 == 0) {
-            *(unsigned int *)(param_4 + 0x42c) =
-                 (unsigned int)((unsigned char)(&lbl_821A7F10)[*(unsigned short *)(param_3 + 1) & 0x3f] >> 3) +
-                 *(int *)(param_4 + 0x42c);
-          }
-          *(unsigned int *)(param_4 + 0x428) =
-               (unsigned int)((unsigned char)(&lbl_821A7F10)[*(unsigned short *)(param_3 + 1) & 0x3f] >> 3) +
-               *(int *)(param_4 + 0x428);
-        }
-      }
-    }
-    else {
-      *(unsigned int *)(param_4 + 0x448) = 2;
-      if ((param_1 & 0x80) == 0) {
-        iVar6 = *(int *)(param_4 + 0x454);
-        *(int *)(param_4 + 0x44c) = *(int *)(param_4 + 0x44c) + 1;
-        *(int *)(param_4 + 0x454) = iVar6 + 1;
-        if ((*(int *)(param_4 + 0x45c) != 0) && (*(int *)(param_4 + 0x460) != 0)) {
-          *(int *)(param_4 + 0x454) = iVar6 + 2;
-        }
-      }
-      *(int *)(param_4 + 0x450) = *(int *)(param_4 + 0x450) + 1;
-      *(int *)(param_4 + 0x458) = *(int *)(param_4 + 0x458) + 1;
-      if ((*(int *)(param_4 + 0x45c) != 0) && (*(int *)(param_4 + 0x460) != 0)) {
-        *(int *)(param_4 + 0x454) = *(int *)(param_4 + 0x454) + 1;
-      }
-      *(unsigned int *)(param_4 + 0x460) = 0;
-      *(unsigned int *)(param_4 + 0x45c) = 1;
-      iVar6 = 1;
-      iVar5 = (*param_3 >> 0x14 & 0x1f) * 0x18 + param_4;
-      uVar3 = *(unsigned int *)(iVar5 + 0xb4) & 0x3f;
-      if (*(int *)(param_4 + 0x3d4) == 0) {
-        *(unsigned int *)(param_4 + 0x414) = 1;
-      }
-      else {
-        iVar6 = 1;
-        switch(uVar3) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 0xb:
-        case 0xc:
-        case 0xd:
-        case 0xe:
-        case 0xf:
-        case 0x10:
-        case 0x11:
-        case 0x12:
-        case 0x13:
-        case 0x14:
-        case 0x16:
-        case 0x17:
-        case 0x18:
-        case 0x19:
-        case 0x1b:
-        case 0x1e:
-        case 0x1f:
-        case 0x21:
-        case 0x24:
-        case 0x27:
-        case 0x28:
-        case 0x29:
-        case 0x2a:
-        case 0x2b:
-        case 0x2c:
-        case 0x2d:
-        case 0x2e:
-        case 0x2f:
-        case 0x30:
-        case 0x31:
-        case 0x3a:
-        case 0x3b:
-        case 0x3c:
-        case 0x3d:
-        case 0x3e:
-        case 0x3f:
-          iVar6 = 1;
-          break;
-        case 0x15:
-        case 0x1a:
-        case 0x1c:
-        case 0x20:
-        case 0x22:
-        case 0x25:
-        case 0x32:
-        case 0x33:
-        case 0x34:
-        case 0x35:
-        case 0x36:
-        case 0x37:
-        case 0x38:
-          iVar6 = 2;
-          break;
-        case 0x1d:
-        case 0x23:
-        case 0x26:
-          iVar6 = 4;
-          break;
-        case 0x39:
-          iVar6 = 3;
-        }
-        uVar1 = param_3[1];
-        uVar7 = uVar1 >> 0xe & 3;
-        if (uVar7 == 3) {
-          uVar7 = *(unsigned int *)(iVar5 + 0xbc) >> 0x15 & 3;
-        }
-        uVar8 = uVar1 >> 0xc & 3;
-        if (uVar8 == 3) {
-          uVar8 = *(unsigned int *)(iVar5 + 0xbc) >> 0x15 & 3;
-        }
-        if (((uVar7 == uVar8) && (uVar7 == 0)) && (uVar3 == 0x26)) {
-          iVar6 = 2;
-        }
-        uVar3 = uVar1 >> 0x12 & 7;
-        if (uVar3 == 7) {
-          uVar3 = *(unsigned int *)(iVar5 + 0xbc) >> 0x19 & 7;
-        }
-        if (uVar3 != 0) {
-          iVar6 = ((unsigned int)(1 << (uVar3 - 1 & 0x3f)) >> 1) * iVar6;
-        }
-        uVar3 = uVar1 >> 0x10 & 3;
-        if (uVar3 == 3) {
-          uVar3 = *(unsigned int *)(iVar5 + 0xbc) >> 0x17 & 3;
-        }
-        if ((uVar3 == 1) && (((*(unsigned int *)(iVar5 + 0xc0) >> 4 ^ *(unsigned int *)(iVar5 + 0xc0)) & 0x3c) != 0)
-           ) {
-          iVar6 = iVar6 << 1;
-        }
-      }
-      if ((param_1 & 0x80) == 0) {
-        *(int *)(param_4 + 0x434) = iVar6 + *(int *)(param_4 + 0x434);
-      }
-      *(int *)(param_4 + 0x430) = iVar6 + *(int *)(param_4 + 0x430);
-    }
-    goto LAB_82abd604;
-  }
-  if ((param_1 & 4) != 0) {
-    *(unsigned int *)(param_4 + 0x460) = 0;
-    *(unsigned int *)(param_4 + 0x448) = 0;
-    if ((param_1 & 0x80) == 0) {
-      *(int *)(param_4 + 0x43c) = *(int *)(param_4 + 0x43c) + 1;
-    }
-    *(int *)(param_4 + 0x438) = *(int *)(param_4 + 0x438) + 1;
-    goto LAB_82abd604;
-  }
-  if ((param_1 & 1) == 0) goto LAB_82abd604;
-  if ((param_3[1] & 0xf000) == 0xc000) {
-    *(unsigned int *)(param_4 + 0x448) = 0;
-  }
-  if (*(int *)(param_4 + 0x448) == 1) {
-    *(int *)(param_4 + 0x46c) = *(int *)(param_4 + 0x46c) + 1;
-    *(int *)(param_4 + 0x470) = *(int *)(param_4 + 0x470) + 1;
-  }
-  else if (*(int *)(param_4 + 0x448) == 2) {
-    *(unsigned int *)(param_4 + 0x460) = 1;
-  }
-  uVar3 = param_3[1] >> 0xc & 0xf;
-  if ((uVar3 == 3) || (uVar3 == 4)) {
-LAB_82abd624:
-    if ((uVar3 == 9) || (uVar3 == 0xb)) {
-LAB_82abd634:
-      if (((*param_3 & 0x2000) != 0) || ((*param_3 & 0x4000) != 0)) goto LAB_82abd5a8;
-    }
-    if ((1 << (param_3[1] >> 2 & 0x1f) & *(unsigned int *)(((param_3[1] >> 7 & 7) + 0xec) * 4 + param_4)) ==
-        0) {
-      *(unsigned int *)(param_4 + 0x404) = 1;
-    }
-    if ((1 << (param_3[1] >> 2 & 0x1f) & *(unsigned int *)(((param_3[1] >> 7 & 7) + 0xf6) * 4 + param_4)) !=
-        0) {
-      *(unsigned int *)(param_4 + 0x408) = 1;
-    }
-    iVar6 = *(int *)(param_4 + 0x440) + 2;
-  }
-  else {
-    if (uVar3 == 9) goto LAB_82abd634;
-    if (((uVar3 == 0xb) || (uVar3 == 0xd)) || (uVar3 == 0xe)) goto LAB_82abd624;
-    if ((uVar3 == 7) || (uVar3 == 8)) {
-      if ((1 << (*(unsigned short *)param_3 & 0x1f) & *(unsigned int *)(param_4 + 0x3d0)) == 0) {
-        *(unsigned int *)(param_4 + 0x404) = 1;
-      }
-      if ((1 << (*(unsigned short *)param_3 & 0x1f) & *(unsigned int *)(param_4 + 0x3f8)) != 0) {
-        *(unsigned int *)(param_4 + 0x408) = 1;
-      }
-    }
-LAB_82abd5a8:
-    iVar6 = *(int *)(param_4 + 0x440) + 1;
-  }
-  *(int *)(param_4 + 0x440) = iVar6;
-  uVar3 = param_3[1] >> 0xc & 0xf;
-  if ((((uVar3 == 9) || (uVar3 == 0xb)) && ((*param_3 & 0x2000) == 0)) && ((*param_3 & 0x4000) != 0)
-     ) {
-    *(unsigned int *)(param_4 + 0x40c) = 1;
-  }
-  if (((param_3[1] & 0xf000) == 0x8000) && ((*param_3 & 0x200000) != 0)) {
-    *(unsigned int *)(param_4 + 0x410) = 1;
-  }
-LAB_82abd604:
-  return -(unsigned __int64)(100000 < *(unsigned int *)(param_4 + 0x440)) & 0xfffffffffffffc18;
-}
+    unsigned int word;
+    int inGroup;
+    unsigned int index;
+    unsigned int position;
+    const TextureState *texture;
+    unsigned int weight;
+    unsigned int mode;
+    unsigned int other;
 
+    if ((flags & 2) != 0) {
+        if ((instruction[0].bits & 0x1f) == 0) {
+            if ((flags & 0x10) == 0) {
+                stats->mode = 2;
+                if ((flags & 0x80) == 0) {
+                    ++stats->activeSamples;
+                    ++stats->activeTexture;
+                    ++stats->activeCycles;
+                    if ((stats->previousTexture != 0) && (stats->interleaved != 0)) {
+                        ++stats->activeCycles;
+                    }
+                }
+
+                ++stats->samples;
+                ++stats->texture;
+                ++stats->cycles;
+                if ((stats->previousTexture != 0) && (stats->interleaved != 0)) {
+                    ++stats->cycles;
+                }
+                stats->interleaved = 0;
+                stats->previousTexture = 1;
+            } else {
+                flags &= 0x80;
+                stats->interleaved = 0;
+                stats->mode = 1;
+                if (flags == 0) {
+                    ++stats->activeVertex;
+                    ++stats->activeVertexCycles;
+                }
+                ++stats->vertex;
+                ++stats->vertexCycles;
+                if (((instruction[1].bits & 0x3f0000) == 0) && (stats->sequenceCount != 0)) {
+                    inGroup = 0;
+                    position = 0;
+                    for (index = 0; index < stats->sequenceCount; ++index) {
+                        stats->hasSequence = 1;
+                        word = stats->sequence[index];
+                        mode = word >> 0x14 & 3;
+                        if (mode == 1) {
+                            inGroup = 1;
+                            position = 0;
+                        }
+                        if ((word & 0xfff) == address) {
+                            if ((!inGroup) || ((position & 3) == 0)) {
+                                if (flags == 0) {
+                                    ++stats->activeFetches;
+                                }
+                                ++stats->fetches;
+                            }
+                            break;
+                        }
+                        ++position;
+                        if ((mode == 2) || (mode == 3)) {
+                            inGroup = 0;
+                        }
+                    }
+                } else {
+                    if ((instruction[1].bits & 0x40000000) == 0) {
+                        if (flags == 0) {
+                            ++stats->activeFetches;
+                        }
+                        ++stats->fetches;
+                    }
+                    if (flags == 0) {
+                        stats->activeBytes += lbl_821A7F10[instruction[1].halves[0] & 0x3f] >> 3;
+                    }
+                    stats->bytes += lbl_821A7F10[instruction[1].halves[0] & 0x3f] >> 3;
+                }
+            }
+        } else {
+            stats->mode = 2;
+            if ((flags & 0x80) == 0) {
+                ++stats->activeTexture;
+                ++stats->activeCycles;
+                if ((stats->previousTexture != 0) && (stats->interleaved != 0)) {
+                    ++stats->activeCycles;
+                }
+            }
+            ++stats->texture;
+            ++stats->cycles;
+            if ((stats->previousTexture != 0) && (stats->interleaved != 0)) {
+                ++stats->activeCycles;
+            }
+            stats->previousTexture = 1;
+            stats->interleaved = 0;
+            weight = 1;
+            texture = &stats->textures[instruction[0].bits >> 20 & 31];
+            index = texture->format & 0x3f;
+            if (stats->hasTextures != 0) {
+                switch (index) {
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                case 10:
+                case 0xb:
+                case 0xc:
+                case 0xd:
+                case 0xe:
+                case 0xf:
+                case 0x10:
+                case 0x11:
+                case 0x12:
+                case 0x13:
+                case 0x14:
+                case 0x16:
+                case 0x17:
+                case 0x18:
+                case 0x19:
+                case 0x1b:
+                case 0x1e:
+                case 0x1f:
+                case 0x21:
+                case 0x24:
+                case 0x27:
+                case 0x28:
+                case 0x29:
+                case 0x2a:
+                case 0x2b:
+                case 0x2c:
+                case 0x2d:
+                case 0x2e:
+                case 0x2f:
+                case 0x30:
+                case 0x31:
+                case 0x3a:
+                case 0x3b:
+                case 0x3c:
+                case 0x3d:
+                case 0x3e:
+                case 0x3f:
+                    weight = 1;
+                    break;
+                case 0x15:
+                case 0x1a:
+                case 0x1c:
+                case 0x20:
+                case 0x22:
+                case 0x25:
+                case 0x32:
+                case 0x33:
+                case 0x34:
+                case 0x35:
+                case 0x36:
+                case 0x37:
+                case 0x38:
+                    weight = 2;
+                    break;
+                case 0x39:
+                    weight = 3;
+                    break;
+                case 0x1d:
+                case 0x23:
+                case 0x26:
+                    weight = 4;
+                    break;
+                }
+                word = instruction[1].bits;
+                mode = word >> 0xe & 3;
+                if (mode == 3) {
+                    mode = texture->filter >> 0x15 & 3;
+                }
+                other = word >> 0xc & 3;
+                if (other == 3) {
+                    other = texture->filter >> 0x15 & 3;
+                }
+                if (((mode == other) && (mode == 0)) && (index == 0x26)) {
+                    weight = 2;
+                }
+                index = word >> 0x12 & 7;
+                if (index == 7) {
+                    index = texture->filter >> 0x19 & 7;
+                }
+                if (index != 0) {
+                    weight = ((1u << (index - 1)) >> 1) * weight;
+                }
+                index = word >> 0x10 & 3;
+                if (index == 3) {
+                    index = texture->filter >> 0x17 & 3;
+                }
+                if ((index == 1) && (((texture->levels >> 4 ^ texture->levels) & 0x3c) != 0)) {
+                    weight <<= 1;
+                }
+            } else {
+                stats->unknownFormat = 1;
+            }
+            if ((flags & 0x80) == 0) {
+                stats->activeSamples += weight;
+            }
+            stats->samples += weight;
+        }
+        goto checkLimit;
+    }
+    if ((flags & 4) != 0) {
+        stats->interleaved = 0;
+        stats->mode = 0;
+        if ((flags & 0x80) == 0) {
+            ++stats->activeOther;
+        }
+        ++stats->other;
+        goto checkLimit;
+    }
+    if ((flags & 1) == 0)
+        goto checkLimit;
+    if ((instruction[1].bits & 0xf000) == 0xc000) {
+        stats->mode = 0;
+    }
+    if (stats->mode == 1) {
+        ++stats->activeVertexCycles;
+        ++stats->vertexCycles;
+    } else if (stats->mode == 2) {
+        stats->interleaved = 1;
+    }
+    index = instruction[1].bits >> 0xc & 0xf;
+    if (index == 3 || index == 4 || index == 9 || index == 11 || index == 13 || index == 14) {
+        if ((index == 9 || index == 11) && ((instruction[0].bits & 0x2000) || (instruction[0].bits & 0x4000)))
+            weight = stats->cost + 1;
+        else {
+            if ((1u << (instruction[1].bits >> 2 & 0x1f) &
+                 stats->availableMask[instruction[1].bits >> 7 & 7]) == 0) {
+                stats->missing = 1;
+            }
+            if ((1u << (instruction[1].bits >> 2 & 0x1f) &
+                 stats->writtenMask[instruction[1].bits >> 7 & 7]) != 0) {
+                stats->used = 1;
+            }
+            weight = stats->cost + 2;
+        }
+    } else {
+        if ((index == 7) || (index == 8)) {
+            if ((1u << (instruction[0].halves[0] & 0x1f) & stats->available) == 0) {
+                stats->missing = 1;
+            }
+            if ((1u << (instruction[0].halves[0] & 0x1f) & stats->written) != 0) {
+                stats->used = 1;
+            }
+        }
+
+        weight = stats->cost + 1;
+    }
+    stats->cost = weight;
+    index = instruction[1].bits >> 0xc & 0xf;
+    if ((((index == 9) || (index == 0xb)) && ((instruction[0].bits & 0x2000) == 0)) &&
+        ((instruction[0].bits & 0x4000) != 0)) {
+        stats->textureRelative = 1;
+    }
+    if (((instruction[1].bits & 0xf000) == 0x8000) && ((instruction[0].bits & 0x200000) != 0)) {
+        stats->constantRelative = 1;
+    }
+checkLimit:
+    return stats->cost > 100000 ? -1000 : 0;
+}

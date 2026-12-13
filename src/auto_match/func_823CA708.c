@@ -13,7 +13,7 @@ typedef struct Blend_823CA708 {
 
 typedef struct Ai_823CA708 {
     unsigned char pad0[0x10];
-    int id;
+    unsigned int id;
     unsigned char pad14[0x240 - 0x14];
     void *owner;
     unsigned char pad244[0x260 - 0x244];
@@ -27,7 +27,7 @@ typedef struct Ai_823CA708 {
     int nextValue;
     unsigned char pad2A8[0x2ac - 0x2a8];
     int flag2AC;
-    int result;
+    void *result;
     Target_823CA708 *target;
     unsigned char pad2B8[0x360 - 0x2b8];
     Blend_823CA708 *blend;
@@ -38,7 +38,7 @@ typedef struct Ai_823CA708 {
 extern const float lbl_82191EA0[];
 extern float lbl_832976CC;
 
-extern int fn_82359558(void *owner, int id);
+extern void *fn_82359558(void *owner, unsigned int id);
 
 void fn_823CA708(Ai_823CA708 *self, int state)
 {
