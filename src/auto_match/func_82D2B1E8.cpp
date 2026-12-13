@@ -1,80 +1,104 @@
-struct Cfg_82D2B1E8 { int pad[4]; int f10; };
-extern "C" Cfg_82D2B1E8 *fn_82CE5410();
-struct Set_82D2B1E8;
-extern "C" void fn_82CEAB00(Set_82D2B1E8 *, int, int);
-extern "C" void fn_82CEA4B8(Set_82D2B1E8 *, int);
-extern "C" void fn_82BA02A8(Set_82D2B1E8 *);
-extern "C" int fn_82CEA220(Set_82D2B1E8 *, void *);
-extern "C" void fn_82CEA160(Set_82D2B1E8 *, int, void *, void *);
+// hkgpAbstractMesh<...>::checkTopology(bool checkClosed) for hkgpMesh's instantiation
+// (Common/Internal/GeometryProcessing/AbstractMesh/hkgpAbstractMesh.inl; keeps its fn_ name): walks every
+// edge of every triangle, checking that its start vertex and its linked triangle belong to the mesh, that
+// the edge is not degenerate, and that a link is not to the same triangle, agrees with the edge's vertices
+// and does not fold back on the same apex. With checkClosed, every vertex of the mesh must have been seen.
+// The result is 0 when the mesh is sound and the number of the failed check otherwise.
+#include "havok/hkgpMesh.h"
 
-struct Set_82D2B1E8 {
-  int a;
-  unsigned b;
-  int c;
-  Set_82D2B1E8() : a(0), b(0), c(-1) { Cfg_82D2B1E8 *g = fn_82CE5410(); fn_82CEAB00(this, g->f10, 0); }
-  ~Set_82D2B1E8() { Cfg_82D2B1E8 *g = fn_82CE5410(); fn_82CEA4B8(this, g->f10); fn_82BA02A8(this); }
-};
+extern "C" {
+int fn_82CEA220(const void *self, hkUlong key); // hkMapBase<hkUlong, hkUlong>::findKey
+void fn_82CEA160(void *self, hkMemoryAllocator *alloc, hkUlong key,
+                 hkUlong val); // hkMapBase<hkUlong, hkUlong>::insert
+}
 
-struct Vert_82D2B1E8 { Vert_82D2B1E8 *next; };
-struct Face_82D2B1E8 {
-  Face_82D2B1E8 *next;
-  int pad;
-  void *v[3];
-  unsigned nb[3];
-};
-struct Mesh_82D2B1E8 {
-  char pad[0x14];
-  Vert_82D2B1E8 *verts;
-  int count;
-  char pad1c[0x10];
-  Face_82D2B1E8 *faces;
-};
-
-extern "C" int fn_82D2B1E8(Mesh_82D2B1E8 *m, unsigned char flag)
+// hkPointerMap's members as used here.
+template <typename K, typename V> class PointerMap_82D2B1E8 : public hkPointerMap<K, V>
 {
-  Set_82D2B1E8 A;
-  Set_82D2B1E8 B;
-  Face_82D2B1E8 *f;
-  unsigned k;
-  unsigned k1;
-  for (f = m->faces; f != 0; f = f->next) {
-    for (k = 0; (int)k < 3; k = k1) {
-      unsigned nb = f->nb[k];
-      unsigned e = nb & 3;
-      unsigned e1;
-      Face_82D2B1E8 *g = (Face_82D2B1E8 *)(nb & ~3u);
-      if (fn_82CEA220(&A, f->v[k]) > A.c) {
-        void *v = f->v[k];
-        bool found = false;
-        for (Vert_82D2B1E8 *p = m->verts; p != 0; p = p->next) {
-          if (v == p) { found = true; break; }
-        }
-        if (!found) return 2;
-        Cfg_82D2B1E8 *g2 = fn_82CE5410();
-        fn_82CEA160(&A, g2->f10, v, v);
-      }
-      k1 = k + 1;
-      if (f->v[k] == f->v[(k != 2) ? k1 : 0]) return 7;
-      if (((unsigned)g) != 0) {
-        if (f == g) return 6;
-        if (fn_82CEA220(&B, g) > B.c) {
-          bool found = false;
-          for (Face_82D2B1E8 *p = m->faces; p != 0; p = p->next) {
-            if (p == g) { found = true; break; }
-          }
-          if (!found) return 3;
-          Cfg_82D2B1E8 *g2 = fn_82CE5410();
-          fn_82CEA160(&B, g2->f10, g, g);
-        }
-        e1 = e + 1;
-        if (f->v[k] != g->v[(e != 2) ? e1 : 0] || g->v[e] != f->v[(k != 2) ? k1 : 0]) return 5;
-        unsigned pk = k != 0 ? k - 1 : 2;
-        unsigned pe = e != 0 ? e - 1 : 2;
-        if (f->v[pk] == g->v[pe]) return 4;
-      }
+  public:
+    HK_FORCE_INLINE bool hasKey(K key) const
+    {
+        return fn_82CEA220(&this->m_map, hkUlong(key)) <= this->m_map.m_hashMod;
     }
-  }
-  if (flag != 0 && (int)(A.b & 0x7fffffff) != m->count)
-    return 1;
-  return 0;
+    HK_FORCE_INLINE void insert(K key, V val)
+    {
+        fn_82CEA160(&this->m_map, &hkContainerHeapAllocator::get(this), hkUlong(key), hkUlong(val));
+    }
+    HK_FORCE_INLINE int getSize() const { return this->m_map.m_numElems & 0x7fffffff; }
+};
+
+typedef hkgpMeshBase::Vertex Vertex;
+typedef hkgpMeshBase::Triangle Triangle;
+
+// The index of the side after and before side i of a triangle.
+static HK_FORCE_INLINE unsigned nextIndex(unsigned i)
+{
+    return i != 2 ? i + 1 : 0;
+}
+static HK_FORCE_INLINE unsigned prevIndex(unsigned i)
+{
+    return i == 0 ? 2 : i - 1;
+}
+
+extern "C" int fn_82D2B1E8(const hkgpMesh *mesh, bool checkClosed)
+{
+    PointerMap_82D2B1E8<const Vertex *, const Vertex *> vertexMap;
+    PointerMap_82D2B1E8<const Triangle *, const Triangle *> triangleMap;
+    unsigned i;
+    unsigned next;
+
+    for (const Triangle *t = mesh->m_triangles.m_used; t != HK_NULL; t = t->m_next) {
+        for (i = 0; int(i) < 3; i = next) {
+            hkUlong id = t->m_links[i];
+            unsigned linkIndex = id & 3;
+            const Triangle *link = reinterpret_cast<const Triangle *>(id & ~3u);
+            if (!vertexMap.hasKey(t->m_vertices[i])) {
+                const Vertex *start = t->m_vertices[i];
+                bool found = false;
+                for (const Vertex *v = mesh->m_vertices.m_used; v != HK_NULL; v = v->m_next) {
+                    if (start == v) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    return 2;
+                }
+                vertexMap.insert(start, start);
+            }
+            next = i + 1;
+            if (t->m_vertices[i] == t->m_vertices[(i != 2) ? next : 0]) {
+                return 7;
+            }
+            if (link != HK_NULL) {
+                if (t == link) {
+                    return 6;
+                }
+                if (!triangleMap.hasKey(link)) {
+                    bool found = false;
+                    for (const Triangle *u = mesh->m_triangles.m_used; u != HK_NULL; u = u->m_next) {
+                        if (u == link) {
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        return 3;
+                    }
+                    triangleMap.insert(link, link);
+                }
+                if (t->m_vertices[i] != link->m_vertices[nextIndex(linkIndex)] ||
+                    link->m_vertices[linkIndex] != t->m_vertices[(i != 2) ? next : 0]) {
+                    return 5;
+                }
+                if (t->m_vertices[prevIndex(i)] == link->m_vertices[prevIndex(linkIndex)]) {
+                    return 4;
+                }
+            }
+        }
+    }
+    if (checkClosed && vertexMap.getSize() != mesh->m_vertices.m_numUsed) {
+        return 1;
+    }
+    return 0;
 }

@@ -2,7 +2,7 @@ typedef struct Ctx_82BA3760 {
     char pad0[0x560];
     int x560;
     char pad564[0x4c];
-    int x5b0;
+    int heap;
 } Ctx_82BA3760;
 
 typedef struct Cnt_82BA3760 {
@@ -41,10 +41,10 @@ struct Node_82BA3760 {
     int next4;
     int next8;
     char padc[8];
-    int count14;
+    int inputCount;
     char pad18[0xcc];
     unsigned int flags;
-    Node_82BA3760 *arr[1];
+    Node_82BA3760 *inputs[];
 };
 
 typedef struct GroupCnt_82BA3760 {
@@ -54,16 +54,16 @@ typedef struct GroupCnt_82BA3760 {
 
 typedef struct Group_82BA3760 {
     char pad0[0x1c];
-    Node_82BA3760 *x1c;
+    Node_82BA3760 *first8;
     char pad20[4];
-    Node_82BA3760 *x24;
+    Node_82BA3760 *first4;
     char pad28[0x14];
     GroupCnt_82BA3760 *x3c;
     char pad40[0x14];
     struct Group_82BA3760 *next;
     Vec_82BA3760 *children;
     char pad5c[0x14];
-    Node_82BA3760 *x70;
+    Node_82BA3760 *tail;
     char pad74[0x10];
     unsigned int flags;
 } Group_82BA3760;
@@ -82,7 +82,7 @@ typedef struct Owner_82BA3760 {
 } Owner_82BA3760;
 
 typedef struct AllocEntry_82BA3760 {
-    Obj_82BA3760 *(*alloc)(int size, Ctx_82BA3760 *ctx);
+    Obj_82BA3760 *(*alloc)(int kind, Ctx_82BA3760 *ctx);
     int pad;
 } AllocEntry_82BA3760;
 
@@ -98,28 +98,15 @@ extern void fn_82BC5628(Group_82BA3760 *g, void *a, void *b);
 extern AllocEntry_82BA3760 lbl_820E3A58[];
 extern int lbl_8316FF50[];
 
-static __forceinline Vec_82BA3760 *NewVecA_82BA3760(Owner_82BA3760 *p)
-{
-    int heap = p->ctx->x5b0;
-    int *mem = (int *)fn_82B7BD28(heap, 0x14);
-    Vec_82BA3760 *v = (Vec_82BA3760 *)(mem + 1);
-    *mem = heap;
-    if (v != 0)
-        fn_82BA03B8(v, p->ctx->x5b0);
-    else
-        v = 0;
-    return v;
-}
-
 static __forceinline Vec_82BA3760 *NewVec_82BA3760(Owner_82BA3760 *p)
 {
-    int heap = p->ctx->x5b0;
+    int heap = p->ctx->heap;
     int *mem = (int *)fn_82B7BD28(heap, 0x14);
     Vec_82BA3760 *v = (Vec_82BA3760 *)(mem + 1);
     Vec_82BA3760 *r;
     *mem = heap;
     if (v != 0) {
-        fn_82BA03B8(v, p->ctx->x5b0);
+        fn_82BA03B8(v, p->ctx->heap);
         r = v;
     } else {
         r = 0;
@@ -127,16 +114,18 @@ static __forceinline Vec_82BA3760 *NewVec_82BA3760(Owner_82BA3760 *p)
     return r;
 }
 
-static __forceinline void *VecFront_82BA3760(Vec_82BA3760 *v)
+static __forceinline void **VecAt_82BA3760(Vec_82BA3760 *v, unsigned i)
 {
-    return v->data[0];
+    if (i < v->count)
+        return &v->data[i];
+    return (void **)fn_82BC0088(v, i);
 }
 
 static __forceinline unsigned char VecGet_82BA3760(Vec_82BA3760 *a, unsigned int i, Group_82BA3760 **out)
 {
-    if (i > a->count)
+    if (i + 1 > a->count)
         return 0;
-    *out = (Group_82BA3760 *)a->data[i - 1];
+    *out = (Group_82BA3760 *)a->data[i];
     return 1;
 }
 
@@ -144,7 +133,7 @@ static __forceinline void PushChildren_82BA3760(Vec_82BA3760 *l, Group_82BA3760 
 {
     Group_82BA3760 *c = 0;
     unsigned int i;
-    for (i = 0; VecGet_82BA3760(g->children, i + 1, &c); i++)
+    for (i = 0; VecGet_82BA3760(g->children, i, &c); i++)
         *(Group_82BA3760 **)fn_82BC0088(l, l->count) = c;
 }
 
@@ -175,55 +164,59 @@ void fn_82BA3760(Owner_82BA3760 *p)
     p->x64->xa8 = n;
 
     cur = p->root;
-    cur->flags |= 8;
-    if (cur->next != 0) {
-        child = cur->next;
-        do {
-            cur->flags |= 8;
-            if ((child->flags >> 1 & 1) || (child->flags & 1) || (child->flags >> 2 & 1))
-                break;
-            cur = child;
-            child = child->next;
-        } while (child != 0);
-        if (child != 0 && cur->x3c->count == 1) {
-            child->flags |= 8;
-            cur = child;
-            fn_82BA0FD8(p->ctx->x560, p->ctx->x5b0);
-            for (e = child->x24; e->next4 != 0; e = (Node_82BA3760 *)e->next4) {
-                if (e->vt->f18(e) || (e->flags >> 13 & 1)) {
-                    e->flags |= 0x2000;
-                    for (i = 1; i <= e->count14; i++)
-                        e->arr[i]->flags |= 0x2000;
-                }
-            }
-            e = child->x1c;
-            last = child->x70;
-            for (; e->next8 != 0; e = (Node_82BA3760 *)e->next8) {
-                if (e->flags & 1) {
-                    if (e->vt->f2c(e) == 0 && !e->vt->f24(e))
-                        break;
-                    last = e;
-                }
-            }
-            list = NewVecA_82BA3760(p);
-            for (e = child->x24; e->next4 != 0; e = (Node_82BA3760 *)e->next4)
-                *(Node_82BA3760 **)fn_82BC0088(list, list->count) = e;
-            first = 0;
-            while (list->count != 0) {
-                e = (Node_82BA3760 *)VecFront_82BA3760(list);
-                fn_82BBFFC8(list, 0);
-                if (e->flags >> 13 & 1) {
-                    if (first == 0)
-                        first = e;
-                    fn_82BBFDD0(e);
-                    fn_82BC55C8(child, last, e);
-                }
-            }
-            fn_82BC55C8(child, first ? first : last, p->x64);
-            goto done;
-        }
+    {
+        unsigned *flags = &cur->flags;
+        *flags |= 8;
     }
-    for (e = cur->x1c; e->next8 != 0; e = (Node_82BA3760 *)e->next8) {
+    child = cur->next;
+    while (child != 0) {
+        cur->flags |= 8;
+        if ((unsigned char)(child->flags >> 1 & 1) || (child->flags & 1) ||
+            (unsigned char)(child->flags >> 2 & 1))
+            break;
+        cur = child;
+        child = child->next;
+    }
+    if (child != 0 && cur->x3c->count == 1) {
+        child->flags |= 8;
+        cur = child;
+        fn_82BA0FD8(p->ctx->x560, p->ctx->heap);
+        for (e = child->first4; e->next4 != 0; e = (Node_82BA3760 *)e->next4) {
+            if (e->vt->f18(e) || (unsigned char)(e->flags >> 13 & 1)) {
+                e->flags |= 0x2000;
+                for (i = 1; i <= e->inputCount; i++) {
+                    Node_82BA3760 *input = e->inputs[i];
+                    input->flags |= 0x2000;
+                }
+            }
+        }
+        e = child->first8;
+        last = child->tail;
+        for (; e->next8 != 0; e = (Node_82BA3760 *)e->next8) {
+            if (e->flags & 1) {
+                if (e->vt->f2c(e) == 0 && !e->vt->f24(e))
+                    break;
+                last = e;
+            }
+        }
+        list = NewVec_82BA3760(p);
+        for (e = child->first4; e->next4 != 0; e = (Node_82BA3760 *)e->next4)
+            *(Node_82BA3760 **)fn_82BC0088(list, list->count) = e;
+        first = 0;
+        while (list->count != 0) {
+            e = (Node_82BA3760 *)*VecAt_82BA3760(list, 0);
+            fn_82BBFFC8(list, 0);
+            if ((unsigned char)(e->flags >> 13 & 1)) {
+                if (first == 0)
+                    first = e;
+                fn_82BBFDD0(e);
+                fn_82BC55C8(child, last, e);
+            }
+        }
+        fn_82BC55C8(child, first ? first : last, p->x64);
+        goto done;
+    }
+    for (e = cur->first8; e->next8 != 0; e = (Node_82BA3760 *)e->next8) {
         if ((e->flags & 1) && e->vt->f2c(e) == 0 && !e->vt->f24(e)) {
             fn_82BC5628(cur, e, p->x64);
             break;
@@ -236,7 +229,7 @@ done:
     list = NewVec_82BA3760(p);
     PushChildren_82BA3760(list, cur);
     while (list->count != 0) {
-        Group_82BA3760 *g = (Group_82BA3760 *)VecFront_82BA3760(list);
+        Group_82BA3760 *g = (Group_82BA3760 *)*VecAt_82BA3760(list, 0);
         fn_82BBFFC8(list, 0);
         g->flags |= 8;
         PushChildren_82BA3760(list, g);

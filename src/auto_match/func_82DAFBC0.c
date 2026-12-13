@@ -137,13 +137,15 @@ int fn_82DAFBC0(Self_82DAFBC0 *self, Query_82DAFBC0 *q)
     arr.size = 0;
     arr.cap = (int)0x8000000a;
     for (i = 0; i < self->ncolls; i++) {
-        if (self->colls[i] != 0) {
+        Coll_82DAFBC0 **colls = self->colls;
+        if (colls[i] != 0) {
             Coll_82DAFBC0 *c;
             arr.size = 0;
-            c = self->colls[i];
+            c = colls[i];
             c->vt->Gather(c, &arr);
+            j = 0;
             first = -1;
-            for (j = 0; first == -1; j++) {
+            for (; first == -1; j++) {
                 if (j >= arr.size) {
                     break;
                 }

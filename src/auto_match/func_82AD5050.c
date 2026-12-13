@@ -77,8 +77,10 @@ extern void fn_82B8F170(Node_82AD5050 *node, int *v, Node_82AD5050 *n);
 extern void fn_82B8F328(Node_82AD5050 *n, int v, void *ctx);
 extern void fn_82B8F3D8(Node_82AD5050 *node, int a, Inst_82AD5050 *inst, void *ctx);
 
-static __forceinline void listPushBack_82AD5050(Link_82AD5050 *head, Link_82AD5050 *l)
+static __forceinline void listPushBack_82AD5050(Link_82AD5050 *head, Inst_82AD5050 *owner)
 {
+    Link_82AD5050 *l = &owner->link;
+    /* List entries point at the owning instruction, including the tagged sentinel. */
     l->prev = head->prev;
     *(unsigned *)(head->prev & ~1) = (unsigned)l - 0x24;
     l->next = ((unsigned)head - 0x24) | 1;
@@ -108,14 +110,26 @@ Node_82AD5050 *fn_82AD5050(void *ctx, Node_82AD5050 *node, Inst_82AD5050 *inst, 
         nl->next = ol->next;
         ((Link_82AD5050 *)(ol->next & ~1))->prev = (unsigned)&nl->next;
         nl->prev = (unsigned)&ol->next;
-        ol->next = (unsigned)nl;
+        {
+            unsigned *pNext = &ol->next;
+            *pNext = (unsigned)nl;
+        }
 
         n->f30.b8 = node->f30.b8;
-        n->f4c.b9 = node->f4c.b9;
+        {
+            Bits4C_82AD5050 bits = node->f4c;
+            n->f4c.b9 = bits.b9;
+        }
         n->f4c.b8 = node->f4c.b8;
         n->f70 = node->f70;
-        n->f4c.b7 = node->f4c.b7;
-        n->f4c.b6 = node->f4c.b6;
+        {
+            Bits4C_82AD5050 bits = node->f4c;
+            n->f4c.b7 = bits.b7;
+        }
+        {
+            Bits4C_82AD5050 bits = node->f4c;
+            n->f4c.b6 = bits.b6;
+        }
         n->f6c = node->f6c;
         n->f48 = node->f48;
         v = 0;
@@ -134,7 +148,7 @@ Node_82AD5050 *fn_82AD5050(void *ctx, Node_82AD5050 *node, Inst_82AD5050 *inst, 
         ((Inst_82AD5050 *)(l->next & ~1))->link.prev = l->prev;
         *(unsigned *)(l->prev & ~1) = l->next;
         fn_82B8F3D8(node, 1, inst, ctx);
-        listPushBack_82AD5050(&n->head, l);
+        listPushBack_82AD5050(&n->head, (Inst_82AD5050 *)((unsigned)inst & ~1u));
 
         if (n->f60 != 0) {
             fn_82AD2128(inst, 1, n->f60, ctx);

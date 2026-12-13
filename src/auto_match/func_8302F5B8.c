@@ -32,6 +32,11 @@ typedef struct Args_8302F5B8 {
     int w;                  /* 0x64 */
 } Args_8302F5B8;
 
+typedef union DispatchStorage_8302F5B8 {
+    Args_8302F5B8 a;
+    Event_8302F5B8 ev;
+} DispatchStorage_8302F5B8;
+
 typedef struct Vec_8302F5B8 {
     unsigned int *begin;
     unsigned int *end;
@@ -90,7 +95,7 @@ typedef struct Pair_8302F5B8 {
 } Pair_8302F5B8;
 
 extern void *memcpy(void *, const void *, unsigned int);
-extern Handler_8302F5B8 *fn_82FAB9C0(char *);
+extern Handler_8302F5B8 *fn_82FAB9C0(char *, unsigned int);
 extern void fn_82FF5140(int, int);
 extern void fn_83004208(void **, void *);
 extern unsigned int fn_8300CAF0(void *, int, int, int);
@@ -139,10 +144,7 @@ int fn_8302F5B8(Obj_8302F5B8 *self, Event_8302F5B8 *p2)
     Pair_8302F5B8 pair;
     Info_8302F5B8 info;
     Ctx_8302F5B8 ctx;
-    union {
-        Args_8302F5B8 a;
-        Event_8302F5B8 ev;
-    } u;
+    DispatchStorage_8302F5B8 u;
     Vec_8302F5B8 *vec;
     Vec_8302F5B8 *prev;
     unsigned int *it;
@@ -214,7 +216,7 @@ int fn_8302F5B8(Obj_8302F5B8 *self, Event_8302F5B8 *p2)
             continue;
         if (u.ev.f7c != 0 && count != 0)
             continue;
-        obj = fn_82FAB9C0(lbl_832642E0 + 4);
+        obj = fn_82FAB9C0(lbl_832642E0 + 4, id);
         if (obj == 0)
             continue;
         if (!isOne) {
@@ -229,11 +231,7 @@ int fn_8302F5B8(Obj_8302F5B8 *self, Event_8302F5B8 *p2)
                 ctx.ptr = n;
                 if (old != 0)
                     fn_83032D88(old);
-                if (ctx.ptr == 0) {
-                    r = 0x34;
-                    goto ctx_done;
-                }
-                r = fn_83033B60(self, &ctx, &u.ev, &holder);
+                r = ctx.ptr != 0 ? fn_83033B60(self, &ctx, &u.ev, &holder) : 0x34;
                 if (r != 1)
                     goto ctx_done;
             }
