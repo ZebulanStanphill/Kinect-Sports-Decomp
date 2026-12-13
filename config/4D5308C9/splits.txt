@@ -140480,7 +140480,7 @@ auto_match/func_82D29220.c:
 	.pdata      start:0x82216D90 end:0x82216D98
 	.text       start:0x82D29220 end:0x82D2A3E0
 
-auto_match/func_82D2A3E0.c:
+auto_match/func_82D2A3E0.cpp:
 	.pdata      start:0x82216D98 end:0x82216DA0
 	.text       start:0x82D2A3E0 end:0x82D2A618
 
@@ -149499,7 +149499,7 @@ auto_match/func_82DAA408.c:
 	.pdata      start:0x822199B8 end:0x822199C0
 	.text       start:0x82DAA408 end:0x82DAA49C
 
-auto_match/func_82DAA4A0.c:
+auto_match/func_82DAA4A0.cpp:
 	.text       start:0x82DAA4A0 end:0x82DAA750
 
 auto_match/func_82DAA750.cpp:
@@ -155276,7 +155276,7 @@ auto_match/func_82E14298.cpp:
 	.pdata      start:0x8221BA20 end:0x8221BA28
 	.text       start:0x82E14298 end:0x82E14300
 
-auto_match/func_82E14300.c:
+auto_match/func_82E14300.cpp:
 	.pdata      start:0x8221BA28 end:0x8221BA30
 	.text       start:0x82E14300 end:0x82E1442C
 
@@ -155600,7 +155600,7 @@ Havok/Common/Serialize/Util/hkObjectInspector/func_82E17878.cpp:
 auto_match/func_82E17B30.c:
 	.text       start:0x82E17B30 end:0x82E17B34
 
-auto_match/func_82E17B38.c:
+auto_match/func_82E17B38.cpp:
 	.pdata      start:0x8221BC38 end:0x8221BC40
 	.text       start:0x82E17B38 end:0x82E17C80
 
@@ -189587,7 +189587,7 @@ auto_match/func_83082030.c:
 	.pdata      start:0x822287E8 end:0x822287F0
 	.text       start:0x83082030 end:0x830821E0
 
-auto_match/func_830821E0.c:
+auto_match/func_830821E0.cpp:
 	.pdata      start:0x822287F0 end:0x822287F8
 	.text       start:0x830821E0 end:0x83082330
 
@@ -189824,7 +189824,7 @@ auto_match/func_83088410.cpp:
 auto_match/func_830884F8.cpp:
 	.text       start:0x830884F8 end:0x83088514
 
-auto_match/func_83088518.c:
+auto_match/func_83088518.cpp:
 	.pdata      start:0x82228940 end:0x82228948
 	.text       start:0x83088518 end:0x830885CC
 

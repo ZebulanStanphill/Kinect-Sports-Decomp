@@ -16,7 +16,12 @@ typedef struct MState_82D02A58 {
     TreeChunk_82D02A58 *treebins[32];
 } MState_82D02A58;
 
-extern int fn_82D02880(unsigned int size);
+extern unsigned int fn_82D02880(unsigned int size);
+
+static __forceinline int treeShift(int i)
+{
+    return i == 31 ? 0 : (25 - (i >> 1));
+}
 
 void fn_82D02A58(MState_82D02A58 *m, TreeChunk_82D02A58 *x, unsigned int s)
 {
@@ -27,14 +32,14 @@ void fn_82D02A58(MState_82D02A58 *m, TreeChunk_82D02A58 *x, unsigned int s)
     h = &m->treebins[i];
     x->index = i;
     x->child[0] = x->child[1] = 0;
-    if ((m->treemap & (1 << i)) == 0) {
-        m->treemap |= (1 << i);
+    if ((m->treemap & (1u << i)) == 0) {
+        m->treemap |= (1u << i);
         *h = x;
         x->parent = (TreeChunk_82D02A58 *)h;
         x->bk = x->fd = x;
     } else {
         TreeChunk_82D02A58 *t = *h;
-        unsigned int k = s << ((i == 31 ? 0 : -1) & (25 - (i >> 1)));
+        unsigned int k = s << treeShift(i);
         for (;;) {
             if ((t->head & ~3) != s) {
                 TreeChunk_82D02A58 **c = &t->child[(k >> 31) & 1];

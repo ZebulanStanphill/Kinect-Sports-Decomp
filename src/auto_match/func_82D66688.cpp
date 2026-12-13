@@ -54,16 +54,10 @@ static HK_FORCE_INLINE void calculatePerpendicularVector(const hkVector4 &in, hk
     out(ok2) = -in(ok1);
 }
 
-extern "C" int fn_82D66688(const hkpCdBody &bodyA, const hkpCdBody &bodyB, const hkpCollisionInput &input,
-                           hkContactPoint &cpoint)
+static HK_FORCE_INLINE int closestPointInWorld(const hkpSphereShape *sphereA, const hkpCapsuleShape *capsuleB,
+                                               const hkpCollisionInput &input, hkContactPoint &cpoint,
+                                               const hkVector4 &posA, const hkVector4 *dvec)
 {
-    const hkpSphereShape *sphereA = static_cast<const hkpSphereShape *>(bodyA.getShape());
-    const hkpCapsuleShape *capsuleB = static_cast<const hkpCapsuleShape *>(bodyB.getShape());
-
-    const hkVector4 &posA = bodyA.getTransform().getTranslation();
-    hkVector4 dvec[2];
-    transformPoints(bodyB.getTransform(), capsuleB->getVertices(), 2, dvec);
-
     hkVector4 pointOnEdge;
     fn_8307FAB8(posA, dvec[0], dvec[1], pointOnEdge);
 
@@ -88,6 +82,19 @@ extern "C" int fn_82D66688(const hkpCdBody &bodyA, const hkpCdBody &bodyB, const
     }
     cpoint.m_separatingNormal.normalize3();
     cpoint.m_position.setAddMul4(posA, cpoint.m_separatingNormal, hkSimdReal(capsuleB->m_radius - dist));
-    cpoint.setDistance(dist - radiusSum);
+    cpoint.m_separatingNormal(3) = dist - radiusSum;
     return 1;
+}
+
+extern "C" int fn_82D66688(const hkpCdBody &bodyA, const hkpCdBody &bodyB, const hkpCollisionInput &input,
+                           hkContactPoint &cpoint)
+{
+    const hkpSphereShape *sphereA = static_cast<const hkpSphereShape *>(bodyA.getShape());
+    const hkpCapsuleShape *capsuleB = static_cast<const hkpCapsuleShape *>(bodyB.getShape());
+
+    const hkVector4 &posA = bodyA.getTransform().getTranslation();
+    hkVector4 dvec[2];
+    transformPoints(bodyB.getTransform(), capsuleB->getVertices(), 2, dvec);
+
+    return closestPointInWorld(sphereA, capsuleB, input, cpoint, posA, dvec);
 }

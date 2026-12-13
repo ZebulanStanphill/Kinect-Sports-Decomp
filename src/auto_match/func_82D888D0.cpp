@@ -1,7 +1,6 @@
-// hkpWorld::addAction (Physics/Dynamics/World/hkpWorld.cpp): queues the operation while critical operations
-// are locked; otherwise references the action, records it in each of its entities, adds it to the island of
-// its first movable entity (merging the other movable entities' islands into it), unlocks and fires the
-// action-added callbacks.
+// hkpWorld::addAction queues the operation while critical operations are locked.
+// Otherwise it adds the action to the entities and merges their movable islands
+// before unlocking the world and firing the action-added callbacks.
 #include "havok/hkArray.h"
 #include "havok/hkSmallArray.h"
 #include "havok/hkpAction.h"
@@ -68,7 +67,7 @@ extern "C" hkpAction *fn_82D888D0(hkpWorld *self, hkpAction *action)
             if (firstMovableEntity == HK_NULL) {
                 firstMovableEntity = entity;
                 fn_82DAFB58(island, action);
-            } else if (firstMovableEntity->m_simulationIsland != island) {
+            } else if (hkInt32(firstMovableEntity->m_simulationIsland) != hkInt32(island)) {
                 fn_82D909F0(self, firstMovableEntity, entity);
             }
         }

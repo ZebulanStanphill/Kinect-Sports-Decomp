@@ -7,15 +7,15 @@
 
 // The world operation that merges the islands of two entities (hkWorldOperation::MergeIslands, type 0xC).
 struct MergeIslandsOperation_82D90A58 {
-    hkUint8 m_type;              // +0x0
-    hkpEntity *m_entities[2];    // +0x4
+    hkUint8 m_type;           // +0x0
+    hkpEntity *m_entities[2]; // +0x4
 };
 
 typedef hkBool(HK_CALL *Less_82D90A58)(void *a, void *b);
 
 extern "C" {
-void fn_82D00FB0(void **arr, int low, int high, Less_82D90A58 less);   // hkAlgorithm::quickSortRecursive
-hkBool HK_CALL fn_82D8ED08(void *a, void *b);                          // the dirty islands' order
+void fn_82D00FB0(void **arr, int low, int high, Less_82D90A58 less); // hkAlgorithm::quickSortRecursive
+hkBool HK_CALL fn_82D8ED08(void *a, void *b);                        // the dirty islands' order
 // hkpWorldOperationUtil::internalActivateIsland and internalDeactivateIsland
 void fn_82D903E0(hkpWorld *world, hkpSimulationIsland *island, hkBool allowMerge);
 void fn_82D90658(hkpWorld *world, hkpSimulationIsland *island);
@@ -24,7 +24,7 @@ hkpSimulationIsland *fn_82D8E9D0(hkpWorld *world, hkArray<hkpSimulationIsland *>
                                  hkpSimulationIsland *island);
 // hkpWorldOperationUtil::internalMergeTwoIslands
 void fn_82D8FC48(hkpWorld *world, hkpSimulationIsland *islandA, hkpSimulationIsland *islandB);
-void fn_82D80C48(hkpWorld *world, MergeIslandsOperation_82D90A58 *operation);   // queueOperation
+void fn_82D80C48(hkpWorld *world, MergeIslandsOperation_82D90A58 *operation); // queueOperation
 void fn_82D80B90(hkpWorld *world);
 }
 
@@ -86,10 +86,12 @@ extern "C" void fn_82D90A58(hkpWorld *world)
             hkArray<hkpAction *> &actions = island->m_actions;
             int freeSlot = -1;
             int i = 0;
-            for (hkpAction **p = actions.begin(); i < actions.getSize(); i++, p++) {
-                if (*p == HK_NULL) {
-                    freeSlot = i++;
-                    break;
+            if (actions.getSize() > 0) {
+                for (hkpAction **p = actions.begin(); i < actions.getSize(); i++, p++) {
+                    if (*p == HK_NULL) {
+                        freeSlot = i++;
+                        break;
+                    }
                 }
             }
             for (; i < actions.getSize(); i++) {
@@ -112,8 +114,7 @@ extern "C" void fn_82D90A58(hkpWorld *world)
         } else if (island->m_tryToDeactivate) {
             island->m_tryToDeactivate = false;
             const int size = max2(island->m_entities.getSize(), island->m_numConstraints);
-            hkpSimulationIsland *other =
-                fn_82D8E9D0(world, &world->m_activeSimulationIslands, size, island);
+            hkpSimulationIsland *other = fn_82D8E9D0(world, &world->m_activeSimulationIslands, size, island);
             if (other != HK_NULL) {
                 mergeIslands(world, island->m_entities[0], other->m_entities[0]);
             }

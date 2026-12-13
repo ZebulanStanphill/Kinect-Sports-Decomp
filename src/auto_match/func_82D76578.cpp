@@ -1,9 +1,8 @@
-// hkpCollideTriangleUtil::calcBarycentricCoordinates (Physics/Collide/Util/hkpCollideTriangleUtil.cpp): the
-// barycentric coordinates of pos in the triangle (t0, t1, t2); a degenerate triangle uses its longest edge.
+// Compute barycentric coordinates. For a degenerate triangle, project onto its longest edge.
 #include "havok/hkVector4.h"
 
-extern "C" void fn_82D76578(const hkVector4 &pos, const hkVector4 &t0, const hkVector4 &t1, const hkVector4 &t2,
-                            hkReal *result)
+extern "C" void fn_82D76578(const hkVector4 &pos, const hkVector4 &t0, const hkVector4 &t1,
+                            const hkVector4 &t2, hkReal *result)
 {
     hkVector4 R;
     R.setSub4(t0, t1);
@@ -17,8 +16,10 @@ extern "C" void fn_82D76578(const hkVector4 &pos, const hkVector4 &t0, const hkV
         hkReal invDet = 1.0f / det;
         hkVector4 relPos;
         relPos.setSub4(t1, pos);
-        hkReal sr = relPos.dot3(R);
-        hkReal sq = relPos.dot3(Q);
+        hkSimdReal srSimd = relPos.dot3(R);
+        hkSimdReal sqSimd = relPos.dot3(Q);
+        hkReal sr = srSimd;
+        hkReal sq = sqSimd;
         hkReal a = sq * QR - sr * QQ;
         hkReal b = sr * QR - sq * RR;
         result[0] = a * invDet;

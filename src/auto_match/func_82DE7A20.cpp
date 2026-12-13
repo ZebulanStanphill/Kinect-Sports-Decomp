@@ -7,11 +7,21 @@
 #include "havok/hkpConstraintInstance.h"
 #include "havok/hkpRigidBody.h"
 
-extern "C" void fn_82D8BD00(hkpRigidBody *body, const hkMatrix3 &inertia);   // hkpRigidBody::setInertiaLocal
+extern "C" void fn_82D8BD00(hkpRigidBody *body, const hkMatrix3 &inertia); // hkpRigidBody::setInertiaLocal
 
 static HK_FORCE_INLINE hkBool isFixedOrKeyframed(const hkpRigidBody *body)
 {
-    return body->m_motion.m_type == hkpMotion::MOTION_FIXED || body->m_motion.m_type == hkpMotion::MOTION_KEYFRAMED;
+    return body->m_motion.m_type == hkpMotion::MOTION_FIXED ||
+           body->m_motion.m_type == hkpMotion::MOTION_KEYFRAMED;
+}
+
+template <typename T> static HK_FORCE_INLINE void copyElements(T *dst, const T *src, int n)
+{
+    if (n > 0) {
+        do {
+            *dst++ = *src++;
+        } while (--n);
+    }
 }
 
 // hkArray::removeAt: the last element takes the place of the removed one.
@@ -19,11 +29,12 @@ static HK_FORCE_INLINE void removeAt(hkArray<hkpConstraintInstance *> &arr, int 
 {
     arr.m_size--;
     if (arr.m_size != index) {
-        arr.m_data[index] = arr.m_data[arr.m_size];
+        copyElements(&arr[index], arr.end(), 1);
     }
 }
 
-static HK_FORCE_INLINE hkpRigidBody *otherBody(const hkpConstraintInstance *constraint, const hkpRigidBody *body)
+static HK_FORCE_INLINE hkpRigidBody *otherBody(const hkpConstraintInstance *constraint,
+                                               const hkpRigidBody *body)
 {
     if (constraint->m_entities[0] == body) {
         return (hkpRigidBody *)constraint->m_entities[1];
@@ -31,7 +42,8 @@ static HK_FORCE_INLINE hkpRigidBody *otherBody(const hkpConstraintInstance *cons
     return (hkpRigidBody *)constraint->m_entities[0];
 }
 
-extern "C" hkReal fn_82DE7A20(hkArray<hkpConstraintInstance *> &constraints, hkpRigidBody *body, hkReal factor)
+extern "C" hkReal fn_82DE7A20(hkArray<hkpConstraintInstance *> &constraints, hkpRigidBody *body,
+                              hkReal factor)
 {
     hkInplaceArray<hkpConstraintInstance *, 16> children;
     for (int i = constraints.getSize() - 1; i >= 0; i--) {
