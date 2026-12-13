@@ -1,14 +1,14 @@
 typedef struct Src_82524968 {
-    unsigned int a;          /* 0x00 */
-    unsigned int b;          /* 0x04 */
-    unsigned int c;          /* 0x08 */
-    unsigned int pad0c;      /* 0x0c */
-    float rot[4];            /* 0x10 */
-    float quat[4];           /* 0x20 */
-    float pos[4];            /* 0x30 */
-    unsigned int pad40[4];   /* 0x40 */
-    float base[4];           /* 0x50 */
-} Src_82524968;              /* 0x60 */
+    unsigned int a;        /* 0x00 */
+    unsigned int b;        /* 0x04 */
+    unsigned int c;        /* 0x08 */
+    unsigned int pad0c;    /* 0x0c */
+    float rot[4];          /* 0x10 */
+    float quat[4];         /* 0x20 */
+    float pos[4];          /* 0x30 */
+    unsigned int pad40[4]; /* 0x40 */
+    float base[4];         /* 0x50 */
+} Src_82524968;            /* 0x60 */
 
 typedef struct Skel_82524968 {
     unsigned int count;
@@ -16,30 +16,30 @@ typedef struct Skel_82524968 {
 } Skel_82524968;
 
 typedef struct Elem_82524968 {
-    float f[10];             /* 0x00 */
-    unsigned short p28;      /* 0x28 */
-    unsigned short p2a;      /* 0x2a */
-    unsigned short p2c;      /* 0x2c */
-    unsigned short p2e;      /* 0x2e */
-    unsigned short p30;      /* 0x30 */
-    unsigned char b32;       /* 0x32 */
+    float f[10];        /* 0x00 */
+    unsigned short p28; /* 0x28 */
+    unsigned short p2a; /* 0x2a */
+    unsigned short p2c; /* 0x2c */
+    unsigned short p2e; /* 0x2e */
+    unsigned short p30; /* 0x30 */
+    unsigned char b32;  /* 0x32 */
     unsigned char pad33;
-} Elem_82524968;             /* 0x34 */
+} Elem_82524968; /* 0x34 */
 
 typedef struct Anim_82524968 {
-    char name[10];           /* 0x00 */
-    unsigned char b0a;       /* 0x0a */
+    char name[10];     /* 0x00 */
+    unsigned char b0a; /* 0x0a */
     unsigned char pad0b[0xd];
-    unsigned char b18;       /* 0x18 */
+    unsigned char b18; /* 0x18 */
     unsigned char pad19;
-    short count;             /* 0x1a */
-    short s1c;               /* 0x1c */
-    short s1e;               /* 0x1e */
-    int i20;                 /* 0x20 */
-    int i24;                 /* 0x24 */
-    int i28;                 /* 0x28 */
-    Elem_82524968 *elems;    /* 0x2c */
-} Anim_82524968;             /* 0x34 */
+    short count;          /* 0x1a */
+    short s1c;            /* 0x1c */
+    short s1e;            /* 0x1e */
+    int i20;              /* 0x20 */
+    int i24;              /* 0x24 */
+    int i28;              /* 0x28 */
+    Elem_82524968 *elems; /* 0x2c */
+} Anim_82524968;          /* 0x34 */
 
 typedef struct Vec4_82524968 {
     float x, y, z, w;
@@ -47,16 +47,15 @@ typedef struct Vec4_82524968 {
 
 typedef struct Self_82524968 {
     unsigned char pad0[0xb7c];
-    Anim_82524968 *anim;     /* 0xb7c */
+    Anim_82524968 *anim; /* 0xb7c */
     unsigned char padb80[0x1950 - 0xb80];
-    Vec4_82524968 v[1];      /* 0x1950 */
+    Vec4_82524968 v[1]; /* 0x1950 */
 } Self_82524968;
 
 extern void *fn_8265C9E0(int size);
 extern void *fn_8265CA60(int size);
 extern void fn_82F664B0(void *dst, int size, const char *src);
 extern int lbl_821902F0[];
-extern float lbl_821CA45C[];
 extern Skel_82524968 **lbl_832767EC;
 
 int fn_82524968(Self_82524968 *self)
@@ -67,7 +66,6 @@ int fn_82524968(Self_82524968 *self)
     unsigned short i;
     int idx;
     unsigned int v;
-    float w;
 
     if (self->anim == 0) {
         skel = *lbl_832767EC;
@@ -83,7 +81,6 @@ int fn_82524968(Self_82524968 *self)
         self->anim->i20 = 0;
         self->anim->i24 = 0;
         self->anim->i28 = 0;
-        w = lbl_821CA45C[1];
         for (i = 0; i < skel->count; i++) {
             idx = lbl_821902F0[i];
             s = &items[i];
@@ -121,7 +118,7 @@ int fn_82524968(Self_82524968 *self)
             self->v[idx].x = s->base[0];
             self->v[idx].y = s->base[1];
             self->v[idx].z = s->base[2];
-            self->v[idx].w = w;
+            self->v[idx].w = 1.0f;
         }
     }
     return 0;

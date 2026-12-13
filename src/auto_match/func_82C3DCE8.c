@@ -1,19 +1,19 @@
 typedef struct {
     char pad0[0x22];
-    unsigned short nch;          /* 0x22 */
+    unsigned short nch; /* 0x22 */
 } Ctx_82C3DCE8;
 
 typedef struct {
-    int pad0;                    /* 0x00 */
-    int order;                   /* 0x04 */
-    int shift;                   /* 0x08 */
-    int round;                   /* 0x0c */
-    int pad10;                   /* 0x10 */
-    int offset;                  /* 0x14 */
-    short *hist;                 /* 0x18 */
-    short *coef;                 /* 0x1c */
-    int pad20;                   /* 0x20 */
-    short *ccoef;                /* 0x24 */
+    int pad0;     /* 0x00 */
+    int order;    /* 0x04 */
+    int shift;    /* 0x08 */
+    int round;    /* 0x0c */
+    int pad10;    /* 0x10 */
+    int offset;   /* 0x14 */
+    short *hist;  /* 0x18 */
+    short *coef;  /* 0x1c */
+    int pad20;    /* 0x20 */
+    short *ccoef; /* 0x24 */
 } Filt_82C3DCE8;
 
 void fn_82C3DCE8(Ctx_82C3DCE8 *c, Filt_82C3DCE8 *f, int *in, int *out, int accumulate)
@@ -27,14 +27,15 @@ void fn_82C3DCE8(Ctx_82C3DCE8 *c, Filt_82C3DCE8 *f, int *in, int *out, int accum
     short *coef;
     short *cc;
 
-    hist = f->hist + f->offset;
     coef = f->coef;
+    hist = f->hist + f->offset;
     cc = f->ccoef;
     for (ch = 0; ch < c->nch; ch++) {
         if (out[ch] == 0) {
             coef += f->order;
             cc += c->nch;
         } else {
+            int *sample;
             n = f->order >> 1;
             sum = 0;
             for (i = 0; i < n; i++) {
@@ -45,8 +46,9 @@ void fn_82C3DCE8(Ctx_82C3DCE8 *c, Filt_82C3DCE8 *f, int *in, int *out, int accum
             }
             v = (f->round + sum) >> f->shift;
             out[ch] = v;
+            sample = &in[ch];
             if (accumulate != 0) {
-                in[ch] = v + in[ch];
+                *sample = v + *sample;
             }
             coef += f->order;
             cc += c->nch;

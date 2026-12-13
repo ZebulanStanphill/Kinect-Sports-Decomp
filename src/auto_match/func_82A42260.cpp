@@ -1,104 +1,198 @@
 extern "C" int fn_82A1BB18();
-extern "C" int fn_82A3F6F0(void *);
-extern "C" int fn_82A40018(void *);
-extern "C" int fn_82A40368(void *);
-extern "C" int fn_82A403F0(void *);
-extern "C" int fn_82A406A0(void *, int);
-extern "C" int fn_82A40AD8(void *);
-extern "C" int fn_82A40BA8(void *);
-extern "C" int fn_82A411B8(void *);
-extern "C" int fn_82A412D8(void *);
-extern "C" int fn_82A41DA0(void *);
-extern "C" int fn_82A41FD0(void *);
-extern "C" int fn_82A47B28(void *, void *);
-extern "C" int fn_82A4F4E0(void *);
-extern "C" int fn_82BFE128(unsigned int, unsigned int);
+extern "C" void fn_82A3F6F0(void *);
+extern "C" void fn_82A40018(void *);
+extern "C" void fn_82A40368(void *);
+extern "C" void fn_82A403F0(void *);
+extern "C" void fn_82A406A0(void *, int);
+extern "C" void *fn_82A40AD8(void *);
+extern "C" void *fn_82A40BA8(void *);
+extern "C" void fn_82A411B8(void *);
+extern "C" void fn_82A412D8(void *);
+extern "C" void fn_82A41DA0(void *);
+extern "C" void fn_82A41FD0(void *);
+extern "C" void *fn_82A47B28(void *, void *);
+extern "C" void fn_82A4F4E0(void *);
+extern "C" int fn_82BFE128(void *, unsigned int);
 extern "C" unsigned int lbl_82089688;
 extern "C" unsigned int lbl_820896E8;
 extern "C" unsigned int lbl_820896F8;
 extern "C" unsigned int lbl_82089708;
 
-class Host_82A42260 {
-public:
-    virtual void s0(); virtual void s1();
+class Host_82A42260
+{
+  public:
+    virtual void s0();
+    virtual void s1();
     virtual void f8();
-    virtual void s3(); virtual void s4();
+    virtual void s3();
+    virtual void s4();
     virtual void f14();
 };
-class Sub_82A42260 {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
-    virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14();
-    virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18();
+
+class Sub_82A42260
+{
+  public:
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
     virtual void *f4c(int);
     virtual void f50();
 };
-struct Item_82A42260 { int pad0; Sub_82A42260 sub; char pad1[0x30 - 8]; unsigned int f30; char pad2[8]; unsigned int f3c; };
-struct Node_82A42260 { Item_82A42260 *val; Node_82A42260 *next; };
 
+struct Item_82A42260 {
+    int pad0;
+    Sub_82A42260 sub;
+    char pad1[0x3c - 8];
+    unsigned int flags;
+};
 
-extern "C" void fn_82A42260(unsigned int *param_1)
+struct Node_82A42260 {
+    Item_82A42260 *val;
+    Node_82A42260 *next;
+};
+
+struct List_82A42260 {
+    char storage[0x18];
+    Node_82A42260 *head;
+    Node_82A42260 *tail;
+    unsigned int count;
+};
+
+struct RequestId_82A42260 {
+    unsigned int value;
+};
+
+struct Group_82A42260 {
+    int pad0;
+    List_82A42260 children;
+    int pad28;
+    RequestId_82A42260 first;
+    RequestId_82A42260 second;
+};
+
+static __forceinline Node_82A42260 *findItem(List_82A42260 *list, Item_82A42260 *item)
 {
-  Item_82A42260 *iVar1;
-  Item_82A42260 *iVar2;
-  Node_82A42260 *piVar3;
-  Host_82A42260 *piVar4;
+    Node_82A42260 *node = list->head;
+    while (node) {
+        if (node->val == item)
+            return node;
+        node = node->next;
+    }
+    return 0;
+}
 
-  *param_1 = (unsigned int)&lbl_82089708;
-  param_1[1] = (unsigned int)&lbl_820896F8;
-  piVar4 = (Host_82A42260 *)(param_1 + 0xb);
-  param_1[2] = (unsigned int)&lbl_820896E8;
-  piVar4->f8();
-  fn_82A1BB18();
-  if (param_1[0x2c] != 0) {
-    fn_82A406A0(param_1, 1);
-    if (param_1[0x27] != 0) {
-      fn_82A4F4E0((void *)param_1[0x27]);
-      param_1[0x27] = 0;
-    }
-    if (param_1[100] != 0) {
-      while ((iVar1 = (Item_82A42260 *)fn_82A40AD8(param_1 + 0x2f)) != 0) {
-        if ((iVar1->f3c & 0x10) != 0) {
-          for (piVar3 = (Node_82A42260 *)param_1[0x80]; piVar3 != 0; piVar3 = piVar3->next) {
-            if (piVar3->val == iVar1) goto L1;
-          }
-          piVar3 = 0;
-L1:
-          fn_82A47B28(param_1 + 0x7a, piVar3);
+static __forceinline void releaseItem(Item_82A42260 *item)
+{
+    Sub_82A42260 *sub = &item->sub;
+    sub->f50();
+    fn_82A4F4E0(sub->f4c(0));
+}
+
+struct Owner_82A42260 {
+    void *vt;
+    void *vt4;
+    void *vt8;
+    char padC[0x20];
+    Host_82A42260 host;
+    char pad30[0x20];
+    char sub50[0x24];
+    char sub74[0x28];
+    void *allocation;
+    char padA0[0x10];
+    unsigned int active;
+    char padB4[8];
+    char pending[0xd4];
+    unsigned int pendingCount;
+    int pad194;
+    List_82A42260 items;
+    int pad1BC;
+    List_82A42260 groups;
+    int pad1E4;
+    List_82A42260 markers;
+    char pad20C[0xc];
+    List_82A42260 list218;
+    char pad23C[0x14];
+    char sub250[0x3ea0 - 0x250];
+    void *queue;
+    int queueActive;
+    char sub3EA8[0xdc];
+};
+
+extern "C" void fn_82A42260(Owner_82A42260 *self)
+{
+    Item_82A42260 *item;
+    Group_82A42260 *group;
+    Item_82A42260 *child;
+
+    Host_82A42260 *host;
+
+    self->vt = &lbl_82089708;
+    self->vt4 = &lbl_820896F8;
+    host = &self->host;
+    self->vt8 = &lbl_820896E8;
+    host->f8();
+    fn_82A1BB18();
+    if (self->active != 0) {
+        fn_82A406A0(self, 1);
+        if (self->allocation != 0) {
+            fn_82A4F4E0(self->allocation);
+            self->allocation = 0;
         }
-        { Sub_82A42260 *sp = &iVar1->sub; sp->f50(); fn_82A4F4E0(sp->f4c(0)); }
-      }
+        if (self->pendingCount != 0) {
+            while ((item = (Item_82A42260 *)fn_82A40AD8(self->pending)) != 0) {
+                if ((item->flags & 0x10) != 0) {
+                    List_82A42260 *list = &self->markers;
+                    fn_82A47B28(list, findItem(list, item));
+                }
+                releaseItem(item);
+            }
+        }
+        while ((group = (Group_82A42260 *)fn_82A40BA8(&self->groups)) != 0) {
+            fn_82BFE128(self->queue, group->first.value);
+            RequestId_82A42260 second = group->second;
+            fn_82BFE128(self->queue, second.value);
+            while ((child = (Item_82A42260 *)fn_82A40BA8(&group->children)) != 0) {
+                releaseItem(child);
+            }
+            fn_82A411B8(&group->children);
+            fn_82A4F4E0(group);
+        }
+        if (self->items.count != 0) {
+            while ((item = (Item_82A42260 *)fn_82A40BA8(&self->items)) != 0) {
+                releaseItem(item);
+            }
+        }
+        fn_82A403F0(self);
+        fn_82A40368(self);
     }
-    while ((iVar1 = (Item_82A42260 *)fn_82A40BA8(param_1 + 0x70)) != 0) {
-      fn_82BFE128(param_1[0xfa8], *(unsigned int *)((char *)iVar1 + 0x2c));
-      fn_82BFE128(param_1[0xfa8], iVar1->f30);
-      while ((iVar2 = (Item_82A42260 *)fn_82A40BA8((char *)iVar1 + 4)) != 0) {
-        { Sub_82A42260 *sp = &iVar2->sub; sp->f50(); fn_82A4F4E0(sp->f4c(0)); }
-      }
-      fn_82A411B8((char *)iVar1 + 4);
-      fn_82A4F4E0(iVar1);
-    }
-    if (param_1[0x6e] != 0) {
-      while ((iVar1 = (Item_82A42260 *)fn_82A40BA8(param_1 + 0x66)) != 0) {
-        { Sub_82A42260 *sp = &iVar1->sub; sp->f50(); fn_82A4F4E0(sp->f4c(0)); }
-      }
-    }
-    fn_82A403F0(param_1);
-    fn_82A40368(param_1);
-  }
-  *param_1 = 0;
-  piVar4->f14();
-  fn_82A41FD0(param_1 + 0xfaa);
-  fn_82A3F6F0(param_1 + 0xfa8);
-  fn_82A41DA0(param_1 + 0x94);
-  fn_82A411B8(param_1 + 0x86);
-  fn_82A411B8(param_1 + 0x7a);
-  fn_82A411B8(param_1 + 0x70);
-  fn_82A411B8(param_1 + 0x66);
-  fn_82A412D8(param_1 + 0x2f);
-  fn_82A40018(param_1 + 0x1d);
-  fn_82A40018(param_1 + 0x14);
-  fn_82A40018(piVar4);
-  param_1[2] = (unsigned int)&lbl_82089688;
+    self->vt = 0;
+    host->f14();
+    fn_82A41FD0(self->sub3EA8);
+    fn_82A3F6F0(&self->queue);
+    fn_82A41DA0(self->sub250);
+    fn_82A411B8(&self->list218);
+    fn_82A411B8(&self->markers);
+    fn_82A411B8(&self->groups);
+    fn_82A411B8(&self->items);
+    fn_82A412D8(self->pending);
+    fn_82A40018(self->sub74);
+    fn_82A40018(self->sub50);
+    fn_82A40018(host);
+    self->vt8 = &lbl_82089688;
 }

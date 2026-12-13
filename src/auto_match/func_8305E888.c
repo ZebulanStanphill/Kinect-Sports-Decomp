@@ -14,8 +14,6 @@ typedef struct Shape_8305E888 {
     Vec_8305E888 normal;
 } Shape_8305E888;
 
-extern float lbl_82005C8C;
-
 extern void fn_8305D7D0(Shape_8305E888 *s, Box_8305E888 *box);
 extern int fn_83066810(Box_8305E888 *box, Shape_8305E888 *s, float f, int flags);
 extern void fn_8305F778(void *pts, int index, Vec_8305E888 *out);
@@ -26,8 +24,7 @@ extern float fn_82810280(Vec_8305E888 *a, Vec_8305E888 *b);
 
 static __forceinline unsigned char Overlaps_8305E888(float min1, float max1, float min2, float max2)
 {
-    if ((min2 > min1 && min2 < max1) || (max2 > min1 && max2 < max1) ||
-        (min2 <= min1 && max2 >= max1)) {
+    if ((min2 > min1 && min2 < max1) || (max2 > min1 && max2 < max1) || (min2 <= min1 && max2 >= max1)) {
         return 1;
     }
     return 0;
@@ -62,7 +59,7 @@ int fn_8305E888(Shape_8305E888 *a, Shape_8305E888 *b, float f)
     fn_8305D7D0(a, &boxA);
     fn_8305D7D0(b, &boxB);
     if (fn_83066810(&boxA, b, f, 0) == 3 && fn_83066810(&boxB, a, f, 0) == 3) {
-        lowest = lbl_82005C8C;
+        lowest = -3.402823466e+38f;
         highest = 3.402823466e+38f;
         for (pass = 0; pass < 2; pass++) {
             if (pass == 0) {

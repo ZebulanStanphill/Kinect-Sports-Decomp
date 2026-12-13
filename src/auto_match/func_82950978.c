@@ -52,12 +52,10 @@ int fn_82950978(Self_82950978 *self, Obj_82950978 *obj, Obj_82950978 **list, uns
     unsigned int i;
     unsigned int j;
     unsigned int k;
-    unsigned int m;
     unsigned int v;
     unsigned int nx;
     unsigned int slot;
     Node_82950978 *n;
-    Obj_82950978 *other;
     Obj_82950978 *old;
 
     if (self->vt->Check(self, obj, 0) != 0)
@@ -66,7 +64,9 @@ int fn_82950978(Self_82950978 *self, Obj_82950978 *obj, Obj_82950978 **list, uns
     maxv = 0;
     minv = 0xffffffff;
     for (i = 0; i < obj->count2; i++) {
-        n = self->nodes[obj->list2[i]];
+        unsigned int *list2;
+        list2 = obj->list2;
+        n = self->nodes[list2[i]];
         v = n->hi;
         if (v != 0xffffffff && maxv < v)
             maxv = v;
@@ -90,17 +90,15 @@ int fn_82950978(Self_82950978 *self, Obj_82950978 *obj, Obj_82950978 **list, uns
                 }
                 if (j >= cnt)
                     goto set;
-                other = list[j];
-                m = other->count2;
-                for (k = 0; k < m; k++) {
-                    if (n->key == self->nodes[other->list2[k]]->key)
+                for (k = 0; k < list[j]->count2; k++) {
+                    if (n->key == self->nodes[list[j]->list2[k]]->key)
                         break;
                 }
-                if (k >= m)
+                if (k >= list[j]->count2)
                     goto set;
-                n = self->nodes[other->list2[k]];
+                n = self->nodes[list[j]->list2[k]];
                 continue;
-set:
+            set:
                 minv = nx - 1;
                 break;
             }
@@ -117,7 +115,7 @@ set:
         goto fail;
 
     if (self->vt->Assign(self, obj, slot) != 0) {
-fail:
+    fail:
         if (obj != 0) {
             fn_82BA02A8(obj);
             fn_829639F0(obj);

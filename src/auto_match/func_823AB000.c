@@ -19,40 +19,46 @@ typedef struct Arg_823AB000 {
     Pair_823AB000 **pair;
 } Arg_823AB000;
 
+typedef struct Self_823AB000 Self_823AB000;
+
 typedef struct VT_823AB000 {
     void *s0;
-    int (*f4)(int *self);
-    int (*f8)(int *self);
-    int (*fc)(int *self, int a, int b);
-    unsigned int (*f10)(int *self);
-    unsigned int (*f14)(int *self);
+    int (*f4)(Self_823AB000 *self);
+    int (*f8)(Self_823AB000 *self);
+    int (*fc)(Self_823AB000 *self, int a, int b);
+    unsigned int (*f10)(Self_823AB000 *self);
+    unsigned int (*f14)(Self_823AB000 *self);
 } VT_823AB000;
 
-extern void fn_823AA990(int *self, Arg_823AB000 *arg, int p3, int p4);
+struct Self_823AB000 {
+    VT_823AB000 *vt;
+    int pad[24];
+    int flags[2];
+    int state[2];
+};
 
-void fn_823AB000(int *param_1, Arg_823AB000 *param_2, int param_3, int param_4)
+extern void fn_823AA990(Self_823AB000 *self, Arg_823AB000 *arg, int index, int mode);
+
+void fn_823AB000(Self_823AB000 *self, Arg_823AB000 *arg, int index, int mode)
 {
     Pair_823AB000 *pair;
     List_823AB000 *a;
     List_823AB000 *b;
-    int xa;
-    int xb;
     int r;
+    Elem_823AB000 *ea;
+    Elem_823AB000 *eb;
 
-    pair = *param_2->pair;
+    pair = *arg->pair;
     a = pair->a;
     b = pair->b;
-    xa = (int)a->items[a->index]->x;
-    xb = (int)b->items[b->index]->x;
-    r = ((VT_823AB000 *)*param_1)->fc(param_1, xa, xb);
-    if (r != ((VT_823AB000 *)*param_1)->f4(param_1)) {
-        param_1[((VT_823AB000 *)*param_1)->f4(param_1) + 0x1b] =
-            ((VT_823AB000 *)*param_1)->f10(param_1) ^ 1;
-        param_1[((VT_823AB000 *)*param_1)->f4(param_1) + 0x19] =
-            ((VT_823AB000 *)*param_1)->f10(param_1) ^ 1;
+    ea = a->items[a->index];
+    eb = b->items[b->index];
+    r = self->vt->fc(self, (int)ea->x, (int)eb->x);
+    if (r != self->vt->f4(self)) {
+        self->state[self->vt->f4(self)] = self->vt->f10(self) ^ 1;
+        self->flags[self->vt->f4(self)] = self->vt->f10(self) ^ 1;
     } else {
-        param_1[((VT_823AB000 *)*param_1)->f8(param_1) + 0x1b] =
-            ((VT_823AB000 *)*param_1)->f14(param_1);
+        self->state[self->vt->f8(self)] = self->vt->f14(self);
     }
-    fn_823AA990(param_1, param_2, param_3, param_4);
+    fn_823AA990(self, arg, index, mode);
 }
