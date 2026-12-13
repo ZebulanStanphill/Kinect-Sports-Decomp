@@ -100,7 +100,7 @@ int fn_82E34E58(void *p1, Info_82E34E58 *info, Fmt_82E34E58 *fmt, Wave_82E34E58 
     if (!((info->x10 == 0 || info->x0 != 0) &&
           (info->x10 == 0 || !both) &&
           (info->x10 == 0 || info->x34 != 0) &&
-          (info->x10 == 0 || (unsigned int)wf->blockAlign * 8 <= info->x34 * info->x30 / 1000)))
+          (info->x10 == 0 || info->x34 * info->x30 / 1000 >= (unsigned int)wf->blockAlign * 8)))
         goto invalid;
     if (info->xc != 0 && (both || info->x0 == 0) && info->x28 <= wf->avg * 8)
         goto invalid;

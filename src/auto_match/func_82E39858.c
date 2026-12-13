@@ -32,12 +32,15 @@ typedef struct Out_82E39858 {
 } Out_82E39858;
 
 extern unsigned int fn_82C3C340(unsigned int a, unsigned int b, unsigned int c, unsigned short d);
-extern unsigned short fn_82E38B30(unsigned int a, unsigned int b, unsigned char *c, unsigned int d, P4_82E39858 *e);
-extern unsigned short fn_82E38C18(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned short f);
-extern unsigned int fn_82E38D58(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned short f);
-extern unsigned int fn_82E38DE8(unsigned int a, unsigned int b, unsigned char *c, int d, unsigned int e, unsigned short f);
+extern unsigned short fn_82E38B30(unsigned int a, unsigned int b, unsigned char *c, unsigned int d,
+                                  P4_82E39858 *e);
+extern unsigned short fn_82E38C18(unsigned int a, unsigned int b, unsigned int c, unsigned int d,
+                                  unsigned int e, unsigned short f);
+extern unsigned int fn_82E38D58(unsigned int a, unsigned int b, unsigned int c, unsigned int d,
+                                unsigned int e, unsigned short f);
+extern unsigned int fn_82E38DE8(unsigned int a, unsigned int b, unsigned char *c, int d, unsigned int e,
+                                unsigned short f);
 extern int fn_82E38E78(unsigned int a, unsigned int *b, P4_82E39858 *c, unsigned char *d, Out_82E39858 *e);
-extern float lbl_82002AE0;
 extern float lbl_82005CCC;
 
 #define MINF_82E39858(x, m) ((x) > (m) ? (m) : (x))
@@ -79,7 +82,7 @@ int fn_82E39858(unsigned int p1, int p2, unsigned int *p3, P4_82E39858 *p4,
         if (p1 <= 2) {
             o->f24 = 15;
         } else {
-            o->f24 = MINF_82E39858((float)(int)(2.0f / ((float)o->f1c / (float)p3[0])) - lbl_82002AE0,
+            o->f24 = MINF_82E39858((float)(int)(2.0f / ((float)o->f1c / (float)p3[0])) - 1.0f,
                                    lbl_82005CCC);
         }
     }
@@ -111,7 +114,7 @@ int fn_82E39858(unsigned int p1, int p2, unsigned int *p3, P4_82E39858 *p4,
     o->fc = fn_82E38C18(p3[0], p3[1], o->f18, o->f20, p1, o->f14);
     if (p4->g != 0) {
         v = o->f1c;
-        o->fc = v == 0x1000 ? 0x2000 : (unsigned short)(v << 2);
+        o->fc = (v != 0x1000) ? (unsigned short)(v << 2) : 0x2000;
     }
     o->f30 = (*(unsigned int *)(p5 + 0x15) >> 2) & 1;
     if (p4->a != 0 && p4->b == 0 && p4->f == 0) {

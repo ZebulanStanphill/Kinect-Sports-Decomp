@@ -1,160 +1,139 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int *auStack_c0;
-extern unsigned char fn_82ABF768(unsigned *,double);
-extern int fn_82AF4E80();
-extern int fn_82B86C90();
-extern int fn_82B8C058(int,unsigned,double,int,int);
-extern float lbl_82002AE0;
+typedef struct Def_82AF8FA0 Def_82AF8FA0;
+typedef struct Use_82AF8FA0 Use_82AF8FA0;
+
+struct Def_82AF8FA0 {
+    int unknown0;              /* 0x0 */
+    Use_82AF8FA0 *uses;        /* 0x4 */
+    unsigned int unknown14 : 18; /* 0x8 */
+    unsigned int opcode : 7;
+    unsigned int unknown1 : 6;
+    unsigned int folded : 1;
+    char padC[0x20];
+    Use_82AF8FA0 *operands[2]; /* 0x2c */
+};
+
+struct Use_82AF8FA0 {
+    unsigned int unknown28 : 4; /* 0x0 */
+    unsigned int count : 3;
+    unsigned int unknown13 : 12;
+    unsigned int swizzle : 8;
+    unsigned int modifier : 5;
+    int unknown4;              /* 0x4 */
+    Use_82AF8FA0 *next;        /* 0x8 */
+    Def_82AF8FA0 *def;         /* 0xc */
+    Def_82AF8FA0 *user;        /* 0x10 */
+};
+
+typedef struct Result_82AF8FA0 {
+    unsigned int unknown23 : 9;
+    unsigned int mask : 2;
+    unsigned int operand : 1;
+    unsigned int unknown0 : 20;
+} Result_82AF8FA0;
+
+extern unsigned char fn_82ABF768(Use_82AF8FA0 *source, double value);
+extern unsigned int fn_82B86C90(Def_82AF8FA0 *constant, double *values, unsigned int *types);
+extern int fn_82B8C058(void *ctx, Def_82AF8FA0 *def, float value, int zero, int arg);
+extern unsigned int fn_82AF4E80(void *ctx, Def_82AF8FA0 *user, Def_82AF8FA0 *def, int a, int b);
 extern double lbl_82005710;
-extern unsigned int lbl_821AAD20;
 
-
-int
-fn_82AF8FA0(int param_1,int param_2,uint *param_3,uint *param_4,int param_5,
-             int param_6)
-
+static int NotNull_82AF8FA0(Use_82AF8FA0 *use)
 {
-  uint uVar1;
-  uint *puVar2;
-  uint *puVar3;
-  uint uVar4;
-  uint uVar5;
-  unsigned char cVar9;
-  uint uVar7;
-  int lVar6;
-  int iVar8;
-  unsigned uVar10;
-  uint uVar11;
-  unsigned uVar12;
-  uint uVar13;
-  uint uVar14;
-  uint uVar15;
-  int *piVar16;
-  int *piVar17;
-  uint uVar18;
-  double uVar19;
-  float dVar20;
-  unsigned auStack_c0[2];
-  double adStack_b0 [4];
-  
-  uVar1 = param_3[3];
-  uVar18 = *(uint *)(param_2 + 8) >> 7 & 0x7f;
-  if (((uVar18 > 0) && ((int)uVar18 <= 2)) && ((*(uint *)(param_2 + 8) & 1) == 0)) {
-    dVar20=0.0f;
-    uVar19 = lbl_82005710;
-    if ((uVar18 == 2) && (cVar9 = fn_82ABF768(param_3,lbl_82005710), cVar9 == '\0')) {
-      dVar20 = (double)lbl_82002AE0;
+    if (use != 0) {
+        return 1;
     }
-    uVar18 = 0;
-    piVar17 = (int *)(param_2 + 0x2c);
-    piVar16 = (int *)(param_2 + 0x30);
-    do {
-      puVar2 = (uint *)*piVar17;
-      uVar15 = puVar2[3];
-      if ((((*param_3 ^ *puVar2) & 0x1f) == 0) &&
-         (((uVar15 == uVar1 ||
-           (((*(uint *)(param_2 + 8) & 0x3f80) == 0x100 &&
-            (cVar9 = fn_82ABF768(param_3,uVar19), cVar9 != '\0')))) &&
-          (puVar3 = (uint *)*piVar16, (*puVar3 & 0x1f) == 0)))) {
-        uVar4 = puVar3[3];
-        uVar7 = fn_82B86C90(uVar4,adStack_b0,auStack_c0);
-        uVar10 = 0;
-        if (uVar7 != 0) {
-          uVar11 = 0;
-          uVar13 = *puVar2 >> 0x19 & 7;
-          if (uVar13 != 0) {
-            uVar14 = 0;
-            do {
-              uVar5 = (*puVar3 >> 5 & 0xff) >> uVar14 & 3;
-              if (((1 << uVar5 & uVar7) != 0) && (dVar20 == adStack_b0[uVar5])) {
-                uVar10 = (uint)(1 << ((*puVar2 >> 5 & 0xff) >> (uVar14) & 3)) | uVar10;
-              }
-              uVar11 = uVar11 + 1;
-              uVar14 = uVar14 + 2;
-            } while (uVar11 < uVar13);
-          }
-        }
-        if (uVar15 == uVar1) {
-          uVar12 = 0;
-          uVar7 = 0;
-          uVar15 = *param_3 >> 0x19 & 7;
-          if (uVar15 != 0) {
-            uVar13 = 0;
-            do {
-              uVar7 = uVar7 + 1;
-              uVar11 = uVar13;
-              uVar13 = uVar13 + 2;
-              uVar12 = (uint)(1 << ((*param_3 >> 5 & 0xff) >> uVar11 & 3)) | uVar12;
-            } while (uVar7 < uVar15);
-          }
-          uVar12 = uVar12 & ~uVar10;
-          uVar10 = ((0x8da691691448ULL >> (uVar12 & 0x7f)) >> (uVar12 & 0x7f)) >> (uVar12 & 0x7f) &
-                   0xffffffff;
-        }
-        else {
-          uVar10 = (ulonglong)(*param_3 >> 0x19);
-        }
-        uVar10 = uVar10 & 7;
-        if (uVar10 == 0) {
-LAB_82af9214:
-          uVar15 = (uint)(uVar10 << 0x15) & 0x600000 | *param_4 & 0xff9fffff;
-          *param_4 = uVar15;
-          if ((*(uint *)(uVar4 + 8) & 0x3f80) == 16000) {
-LAB_82af9278:
-            *param_4 = (uVar18 & 1) << 0x14 | uVar15 & 0xffefffff;
-            return 1;
-          }
-          iVar8 = fn_82B8C058(param_1,uVar4,dVar20,0,param_5);
-          if (iVar8 != 4) {
-            uVar15 = *param_4;
-            goto LAB_82af9278;
-          }
-        }
-        else if (((*puVar2 >> 0x19)&7) + uVar10 <= 4) {
-          for (puVar2 = *(uint **)(param_2 + 4); puVar2 != (uint *)0x0; puVar2 = (uint *)puVar2[2])
-          {
-            uVar15 = puVar2[4];
-            if (((uVar15 != 0) && ((*(uint *)(uVar15 + 8) & 0x3f80) == 0x3700)) &&
-               ((*puVar2 & 0xe000000) != 0)) goto LAB_82af91e8;
-          }
-          uVar15 = 0;
-LAB_82af91e8:
-          if ((uVar15 == 0) ||
-             (lVar6 = fn_82AF4E80(param_1,uVar15,param_2,0,0),
-             (unsigned)(lVar6 + (uVar10-param_6)) <= 4)) goto LAB_82af9214;
-        }
-      }
-      uVar18 = uVar18 + 1;
-      piVar17 = piVar17 + 1;
-      piVar16 = piVar16 + -1;
-    } while (uVar18 < 2);
-  }
-  return 0;
+    return 0;
 }
 
+static __forceinline Def_82AF8FA0 *FindUser_82AF8FA0(Def_82AF8FA0 *def)
+{
+    Use_82AF8FA0 *use;
+
+    for (use = def->uses; NotNull_82AF8FA0(use); use = use->next) {
+        Def_82AF8FA0 *user = use->user;
+        if (user != 0 && user->opcode == 0x6e && use->count != 0) {
+            return user;
+        }
+    }
+    return 0;
+}
+
+int fn_82AF8FA0(void *ctx, Def_82AF8FA0 *def, Use_82AF8FA0 *src, Result_82AF8FA0 *out, int arg5, int arg6)
+{
+    Def_82AF8FA0 *srcDef = src->def;
+    unsigned int kind = def->opcode;
+    double values[4];
+    unsigned int types[4];
+    unsigned int i;
+
+    if ((int)kind > 0 && (int)kind <= 2 && !def->folded) {
+        float value = 0.0f;
+        double one = lbl_82005710;
+
+        if (kind == 2 && !fn_82ABF768(src, one)) {
+            value = 1.0f;
+        }
+        for (i = 0; i < 2; i++) {
+            Use_82AF8FA0 *x = def->operands[i];
+            Def_82AF8FA0 *xd = x->def;
+            Use_82AF8FA0 *y;
+            Def_82AF8FA0 *yd;
+            unsigned int avail;
+            unsigned int mask;
+            unsigned int count;
+            unsigned int j;
+
+            if (src->modifier != x->modifier) {
+                continue;
+            }
+            if (xd != srcDef && (def->opcode != 2 || !fn_82ABF768(src, one))) {
+                continue;
+            }
+            y = def->operands[1 - i];
+            if (y->modifier != 0) {
+                continue;
+            }
+            yd = y->def;
+            avail = fn_82B86C90(yd, values, types);
+            mask = 0;
+            if (avail != 0) {
+                for (j = 0; j < x->count; j++) {
+                    unsigned int c = (y->swizzle >> (j * 2)) & 3;
+                    if (((1 << c) & avail) != 0 && value == values[c]) {
+                        mask |= 1 << ((x->swizzle >> (j * 2)) & 3);
+                    }
+                }
+            }
+            if (xd == srcDef) {
+                unsigned int used = 0;
+                for (j = 0; j < src->count; j++) {
+                    used |= 1 << ((src->swizzle >> (j * 2)) & 3);
+                }
+                used &= ~mask;
+                count = (unsigned int)(0x8DA691691448ULL >> used >> used >> used) & 7;
+            } else {
+                count = src->count;
+            }
+            if (count != 0) {
+                Def_82AF8FA0 *user;
+                if (x->count + count > 4) {
+                    continue;
+                }
+                user = FindUser_82AF8FA0(def);
+                if (user != 0 && fn_82AF4E80(ctx, user, def, 0, 0) + (count - arg6) > 4) {
+                    continue;
+                }
+            }
+            out->mask = count;
+            if (yd->opcode == 0x7d) {
+                out->operand = i;
+                return 1;
+            }
+            if (fn_82B8C058(ctx, yd, value, 0, arg5) != 4) {
+                out->operand = i;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}

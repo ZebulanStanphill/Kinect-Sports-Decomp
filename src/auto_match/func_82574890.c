@@ -1,368 +1,391 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Shuts a renderer-side manager down: runs and frees its release callbacks, deletes the objects of
+ * six owner lists and eleven single owned objects, frees the items of its four item pools, releases
+ * its two device resources (unbinding each from the device first when it is still bound) and
+ * finally reports the shutdown through the global hook. */
 
-extern int _CountLeadingZeros();
-extern int fn_8251FA58();
-extern int fn_82522ED8();
-extern int fn_8262FEC8();
-extern void fn_82631578();
-extern void fn_82631920();
-extern void fn_82645838();
-extern void fn_8265CA20();
-extern unsigned int lbl_8320A898;
-extern int (*lbl_832810E4)();
+typedef struct Object_82574890 Object_82574890;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct ObjectVtable_82574890 {
+    void (*destroy)(Object_82574890 *self, int release);
+} ObjectVtable_82574890;
 
-int fn_82574890(undefined4 *param_1)
+struct Object_82574890 {
+    ObjectVtable_82574890 *vtable;
+};
 
+typedef struct ReleaseEntry_82574890 {
+    void *target;
+    int unknown04;
+    int unknown08;
+    void (*release)(void *target);
+    struct ReleaseEntry_82574890 *next;
+} ReleaseEntry_82574890;
+
+typedef struct OwnerNode_82574890 {
+    Object_82574890 *object;
+    struct OwnerNode_82574890 *next;
+} OwnerNode_82574890;
+
+typedef struct Item_82574890 {
+    char unknown000[0x1a7];
+    unsigned char bufferFromPool;
+    unsigned char bufferBorrowed;
+    char unknown1a9[0xb];
+    void *buffer;
+    char unknown1b8[0x18];
+    void *data;
+    char unknown1d4[0x10];
+    struct Item_82574890 *next;
+} Item_82574890;
+
+typedef struct ItemList_82574890 {
+    Item_82574890 *head;
+    Item_82574890 *tail;
+} ItemList_82574890;
+
+typedef struct Resource_82574890 {
+    unsigned int flags; /* low 4 bits: resource type */
+} Resource_82574890;
+
+typedef struct Device_82574890 {
+    char unknown0000[0x2ed8];
+    Resource_82574890 *bound5;
+    char unknown2edc[0x3144 - 0x2edc];
+    Resource_82574890 *bound2;
+    Resource_82574890 *bound4a;
+    char unknown314c[0x3158 - 0x314c];
+    Resource_82574890 *bound4b;
+    Resource_82574890 *bound1[16];
+    char unknown319c[0x31b0 - 0x319c];
+    Resource_82574890 *bound3[26];
+    char unknown3218[0x3244 - 0x3218];
+    Resource_82574890 *bound7;
+    Resource_82574890 *bound6;
+} Device_82574890;
+
+typedef struct Manager_82574890 {
+    void *owner;
+    char unknown04[8];
+    OwnerNode_82574890 *owners0c;
+    ReleaseEntry_82574890 *releases;
+    OwnerNode_82574890 *owners14;
+    OwnerNode_82574890 *owners18;
+    OwnerNode_82574890 *owners1c;
+    OwnerNode_82574890 *owners20;
+    OwnerNode_82574890 *owners24;
+    char unknown28[0x30];
+    Resource_82574890 *resource58;
+    Resource_82574890 *resource5c;
+    ItemList_82574890 items60;
+    ItemList_82574890 items68;
+    ItemList_82574890 items70;
+    ItemList_82574890 items78;
+    Object_82574890 *object80;
+    Object_82574890 *object84;
+    Object_82574890 *object88;
+    Object_82574890 *object8c;
+    Object_82574890 *object90;
+    Object_82574890 *object94;
+    Object_82574890 *object98;
+    Object_82574890 *object9c;
+    Object_82574890 *objecta0;
+    Object_82574890 *objecta4;
+    Object_82574890 *objecta8;
+} Manager_82574890;
+
+extern Device_82574890 *lbl_8320A898;
+extern void (*lbl_832810E4)(void *owner, Manager_82574890 *manager);
+
+extern void fn_82522ED8(void *block);
+extern void fn_8251FA58(void *block);
+extern void fn_8265CA20(void *block);
+extern void fn_82631920(Device_82574890 *device, void *value);
+extern void fn_82631578(Device_82574890 *device, void *value);
+extern void fn_82645838(Resource_82574890 *resource);
+extern void fn_8262FEC8(Resource_82574890 *resource);
+
+void fn_82574890(Manager_82574890 *self)
 {
-  bool bVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  uint *puVar5;
-  uint uVar6;
-  int iVar7;
-  undefined4 *puVar8;
-  uint uVar9;
-  uint *puVar10;
-  int *piVar11;
-  longlong lVar12;
-  
-  piVar11 = (int *)param_1[4];
-  while (piVar11 != (int *)0x0) {
-    piVar2 = (int *)piVar11[4];
-    if ((*piVar11 != 0) && ((code *)piVar11[3] != (code *)0x0)) {
-      (*(code *)piVar11[3])();
-    }
-    *piVar11 = 0;
-    piVar11[2] = 0;
-    piVar11[3] = 0;
-    fn_82522ED8(piVar11);
-    piVar11 = piVar2;
-  }
-  piVar11 = (int *)param_1[3];
-  while (piVar11 != (int *)0x0) {
-    puVar8 = (undefined4 *)*piVar11;
-    piVar2 = (int *)piVar11[1];
-    if (puVar8 != (undefined4 *)0x0) {
-      (**(code **)*puVar8)(puVar8,1);
-      *piVar11 = 0;
-    }
-    fn_82522ED8(piVar11);
-    piVar11 = piVar2;
-  }
-  param_1[3] = 0;
-  piVar11 = (int *)param_1[5];
-  while (piVar11 != (int *)0x0) {
-    puVar8 = (undefined4 *)*piVar11;
-    piVar2 = (int *)piVar11[1];
-    if (puVar8 != (undefined4 *)0x0) {
-      (**(code **)*puVar8)(puVar8,1);
-      *piVar11 = 0;
-    }
-    fn_82522ED8(piVar11);
-    piVar11 = piVar2;
-  }
-  param_1[5] = 0;
-  piVar11 = (int *)param_1[6];
-  while (piVar11 != (int *)0x0) {
-    puVar8 = (undefined4 *)*piVar11;
-    piVar2 = (int *)piVar11[1];
-    if (puVar8 != (undefined4 *)0x0) {
-      (**(code **)*puVar8)(puVar8,1);
-      *piVar11 = 0;
-    }
-    fn_82522ED8(piVar11);
-    piVar11 = piVar2;
-  }
-  param_1[6] = 0;
-  piVar11 = (int *)param_1[7];
-  while (piVar11 != (int *)0x0) {
-    puVar8 = (undefined4 *)*piVar11;
-    piVar2 = (int *)piVar11[1];
-    if (puVar8 != (undefined4 *)0x0) {
-      (**(code **)*puVar8)(puVar8,1);
-      *piVar11 = 0;
-    }
-    fn_82522ED8(piVar11);
-    piVar11 = piVar2;
-  }
-  param_1[7] = 0;
-  piVar11 = (int *)param_1[8];
-  while (piVar11 != (int *)0x0) {
-    puVar8 = (undefined4 *)*piVar11;
-    piVar2 = (int *)piVar11[1];
-    if (puVar8 != (undefined4 *)0x0) {
-      (**(code **)*puVar8)(puVar8,1);
-      *piVar11 = 0;
-    }
-    fn_82522ED8(piVar11);
-    piVar11 = piVar2;
-  }
-  param_1[8] = 0;
-  piVar11 = (int *)param_1[9];
-  while (piVar11 != (int *)0x0) {
-    puVar8 = (undefined4 *)*piVar11;
-    piVar2 = (int *)piVar11[1];
-    if (puVar8 != (undefined4 *)0x0) {
-      (**(code **)*puVar8)(puVar8,1);
-      *piVar11 = 0;
-    }
-    fn_82522ED8(piVar11);
-    piVar11 = piVar2;
-  }
-  puVar8 = (undefined4 *)param_1[0x24];
-  param_1[9] = 0;
-  if (puVar8 != (undefined4 *)0x0) {
-    (**(code **)*puVar8)(puVar8,1);
-    param_1[0x24] = 0;
-  }
-  puVar8 = (undefined4 *)param_1[0x29];
-  if (puVar8 != (undefined4 *)0x0) {
-    (**(code **)*puVar8)(puVar8,1);
-    param_1[0x29] = 0;
-  }
-  puVar8 = (undefined4 *)param_1[0x22];
-  if (puVar8 != (undefined4 *)0x0) {
-    (**(code **)*puVar8)(puVar8,1);
-    param_1[0x22] = 0;
-  }
-  puVar8 = (undefined4 *)param_1[0x20];
-  if (puVar8 != (undefined4 *)0x0) {
-    (**(code **)*puVar8)(puVar8,1);
-    param_1[0x20] = 0;
-  }
-  puVar8 = (undefined4 *)param_1[0x21];
-  if (puVar8 != (undefined4 *)0x0) {
-    (**(code **)*puVar8)(puVar8,1);
-    param_1[0x21] = 0;
-  }
-  puVar8 = (undefined4 *)param_1[0x23];
-  if (puVar8 != (undefined4 *)0x0) {
-    (**(code **)*puVar8)(puVar8,1);
-    param_1[0x23] = 0;
-  }
-  puVar8 = (undefined4 *)param_1[0x25];
-  if (puVar8 != (undefined4 *)0x0) {
-    (**(code **)*puVar8)(puVar8,1);
-    param_1[0x25] = 0;
-  }
-  puVar8 = (undefined4 *)param_1[0x26];
-  if (puVar8 != (undefined4 *)0x0) {
-    (**(code **)*puVar8)(puVar8,1);
-    param_1[0x26] = 0;
-  }
-  puVar8 = (undefined4 *)param_1[0x27];
-  if (puVar8 != (undefined4 *)0x0) {
-    (**(code **)*puVar8)(puVar8,1);
-    param_1[0x27] = 0;
-  }
-  puVar8 = (undefined4 *)param_1[0x28];
-  if (puVar8 != (undefined4 *)0x0) {
-    (**(code **)*puVar8)(puVar8,1);
-    param_1[0x28] = 0;
-  }
-  puVar8 = (undefined4 *)param_1[0x2a];
-  iVar7 = 0;
-  if (puVar8 != (undefined4 *)0x0) {
-    iVar7 = (**(code **)*puVar8)(puVar8,1);
-    param_1[0x2a] = 0;
-  }
-  uVar9 = 0;
-  do {
-    piVar11 = (int *)0x0;
-    if (uVar9 == 0) {
-      piVar11 = param_1 + 0x18;
-    }
-    else if (uVar9 == 1) {
-      piVar11 = param_1 + 0x1c;
-    }
-    else if (uVar9 < 3) {
-      piVar11 = param_1 + 0x1a;
-    }
-    else if (uVar9 == 3) {
-      piVar11 = param_1 + 0x1e;
-    }
-    iVar4 = *piVar11;
-    while (iVar4 != 0) {
-      iVar3 = *(int *)(iVar4 + 0x1e4);
-      if (*(int *)(iVar4 + 0x1b4) != 0) {
-        if (*(char *)(iVar4 + 0x1a8) == '\0') {
-          if (*(char *)(iVar4 + 0x1a7) == '\0') {
-            fn_8251FA58(*(int *)(iVar4 + 0x1b4));
-          }
-          else {
-            fn_82522ED8();
-          }
+    ReleaseEntry_82574890 *entry;
+    ReleaseEntry_82574890 *nextEntry;
+    OwnerNode_82574890 *node;
+    OwnerNode_82574890 *nextNode;
+    ItemList_82574890 *list;
+    Item_82574890 *item;
+    Item_82574890 *current;
+    Resource_82574890 *resource;
+    Device_82574890 *device;
+    unsigned int i;
+    int found;
+    int k;
+
+    entry = self->releases;
+    while (entry != 0) {
+        nextEntry = entry->next;
+        if (entry->target != 0 && entry->release != 0) {
+            entry->release(entry->target);
         }
-        *(undefined4 *)(iVar4 + 0x1b4) = 0;
-      }
-      if ((uVar9 == 0) && (*(int *)(iVar4 + 0x1d0) != 0)) {
-        fn_8265CA20(*(int *)(iVar4 + 0x1d0));
-        *(undefined4 *)(iVar4 + 0x1d0) = 0;
-      }
-      iVar7 = fn_82522ED8(iVar4);
-      iVar4 = iVar3;
+        entry->target = 0;
+        entry->unknown08 = 0;
+        entry->release = 0;
+        fn_82522ED8(entry);
+        entry = nextEntry;
     }
-    uVar9 = uVar9 + 1;
-    *piVar11 = 0;
-    piVar11[1] = 0;
-  } while (uVar9 < 4);
-  puVar5 = (uint *)param_1[0x16];
-  if (puVar5 != (uint *)0x0) {
-    uVar9 = 0;
-    uVar6 = *puVar5 & 0xf;
-    if (uVar6 - 1 < 9) {
-      if (uVar6 == 2) {
-        if (*(uint **)((int)lbl_8320A898 + 0x3144) == puVar5) goto LAB_82574e10;
-      }
-      else {
-        if (uVar6 == 3) {
-          puVar8 = (undefined4 *)((int)lbl_8320A898 + 0x31b0);
-          lVar12 = 0x1a;
-          do {
-            if ((uint *)*puVar8 == puVar5) {
-              uVar9 = 1;
-            }
-            puVar8 = puVar8 + 1;
-            lVar12 = lVar12 + -1;
-          } while (lVar12 != 0);
+
+    node = self->owners0c;
+    while (node != 0) {
+        nextNode = node->next;
+        if (node->object != 0) {
+            node->object->vtable->destroy(node->object, 1);
+            node->object = 0;
         }
-        else if (uVar6 == 4) {
-          uVar9 = (uint)(*(uint **)((int)lbl_8320A898 + 0x3148) == puVar5);
-          if (*(uint **)((int)lbl_8320A898 + 0x3158) == puVar5) {
-            uVar9 = 1;
-          }
-        }
-        else {
-          if (uVar6 == 5) {
-            iVar7 = *(int *)((int)lbl_8320A898 + 0x2ed8);
-          }
-          else if (uVar6 == 6) {
-            iVar7 = *(int *)((int)lbl_8320A898 + 0x3248);
-          }
-          else {
-            if (uVar6 != 7) {
-              if ((uVar6 == 8) || (uVar6 != 1)) {
-                uVar9 = 0;
-              }
-              else {
-                puVar8 = (undefined4 *)((int)lbl_8320A898 + 0x315c);
-                lVar12 = 0x10;
-                do {
-                  if ((uint *)*puVar8 == puVar5) {
-                    uVar9 = 1;
-                  }
-                  puVar8 = puVar8 + 1;
-                  lVar12 = lVar12 + -1;
-                } while (lVar12 != 0);
-              }
-              goto LAB_82574e08;
-            }
-            iVar7 = *(int *)((int)lbl_8320A898 + 0x3244);
-          }
-          uVar9 = ((int)puVar5 - iVar7 == 0);
-        }
-LAB_82574e08:
-        if (uVar9 != 0) {
-LAB_82574e10:
-          fn_82631920(lbl_8320A898,(void *)0x0);
-        }
-      }
+        fn_82522ED8(node);
+        node = nextNode;
     }
-    fn_82645838((void *)param_1[0x16]);
-    iVar7 = fn_8262FEC8((void *)param_1[0x16]);
-    param_1[0x16] = 0;
-  }
-  puVar5 = (uint *)param_1[0x17];
-  if (puVar5 == (uint *)0x0) goto LAB_82574f4c;
-  bVar1 = false;
-  uVar9 = *puVar5 & 0xf;
-  if (uVar9 - 1 < 9) {
-    if (uVar9 == 2) {
-      if (*(uint **)((int)lbl_8320A898 + 0x3144) == puVar5) goto LAB_82574f30;
+    self->owners0c = 0;
+
+    node = self->owners14;
+    while (node != 0) {
+        nextNode = node->next;
+        if (node->object != 0) {
+            node->object->vtable->destroy(node->object, 1);
+            node->object = 0;
+        }
+        fn_82522ED8(node);
+        node = nextNode;
     }
-    else {
-      if (uVar9 == 3) {
-        puVar8 = (undefined4 *)((int)lbl_8320A898 + 0x31b0);
-        lVar12 = 0x1a;
-        do {
-          if ((uint *)*puVar8 == puVar5) {
-            bVar1 = true;
-          }
-          puVar8 = puVar8 + 1;
-          lVar12 = lVar12 + -1;
-        } while (lVar12 != 0);
-      }
-      else if (uVar9 == 4) {
-        bVar1 = *(uint **)((int)lbl_8320A898 + 0x3148) == puVar5;
-        if (*(uint **)((int)lbl_8320A898 + 0x3158) == puVar5) {
-          bVar1 = true;
+    self->owners14 = 0;
+
+    node = self->owners18;
+    while (node != 0) {
+        nextNode = node->next;
+        if (node->object != 0) {
+            node->object->vtable->destroy(node->object, 1);
+            node->object = 0;
         }
-      }
-      else {
-        if (uVar9 == 5) {
-          puVar10 = *(uint **)((int)lbl_8320A898 + 0x2ed8);
+        fn_82522ED8(node);
+        node = nextNode;
+    }
+    self->owners18 = 0;
+
+    node = self->owners1c;
+    while (node != 0) {
+        nextNode = node->next;
+        if (node->object != 0) {
+            node->object->vtable->destroy(node->object, 1);
+            node->object = 0;
         }
-        else if (uVar9 == 6) {
-          puVar10 = *(uint **)((int)lbl_8320A898 + 0x3248);
+        fn_82522ED8(node);
+        node = nextNode;
+    }
+    self->owners1c = 0;
+
+    node = self->owners20;
+    while (node != 0) {
+        nextNode = node->next;
+        if (node->object != 0) {
+            node->object->vtable->destroy(node->object, 1);
+            node->object = 0;
         }
-        else {
-          if (uVar9 != 7) {
-            if ((uVar9 == 8) || (uVar9 != 1)) {
-              bVar1 = false;
-            }
-            else {
-              puVar8 = (undefined4 *)((int)lbl_8320A898 + 0x315c);
-              lVar12 = 0x10;
-              do {
-                if ((uint *)*puVar8 == puVar5) {
-                  bVar1 = true;
+        fn_82522ED8(node);
+        node = nextNode;
+    }
+    self->owners20 = 0;
+
+    node = self->owners24;
+    while (node != 0) {
+        nextNode = node->next;
+        if (node->object != 0) {
+            node->object->vtable->destroy(node->object, 1);
+            node->object = 0;
+        }
+        fn_82522ED8(node);
+        node = nextNode;
+    }
+    self->owners24 = 0;
+
+    if (self->object90 != 0) {
+        self->object90->vtable->destroy(self->object90, 1);
+        self->object90 = 0;
+    }
+    if (self->objecta4 != 0) {
+        self->objecta4->vtable->destroy(self->objecta4, 1);
+        self->objecta4 = 0;
+    }
+    if (self->object88 != 0) {
+        self->object88->vtable->destroy(self->object88, 1);
+        self->object88 = 0;
+    }
+    if (self->object80 != 0) {
+        self->object80->vtable->destroy(self->object80, 1);
+        self->object80 = 0;
+    }
+    if (self->object84 != 0) {
+        self->object84->vtable->destroy(self->object84, 1);
+        self->object84 = 0;
+    }
+    if (self->object8c != 0) {
+        self->object8c->vtable->destroy(self->object8c, 1);
+        self->object8c = 0;
+    }
+    if (self->object94 != 0) {
+        self->object94->vtable->destroy(self->object94, 1);
+        self->object94 = 0;
+    }
+    if (self->object98 != 0) {
+        self->object98->vtable->destroy(self->object98, 1);
+        self->object98 = 0;
+    }
+    if (self->object9c != 0) {
+        self->object9c->vtable->destroy(self->object9c, 1);
+        self->object9c = 0;
+    }
+    if (self->objecta0 != 0) {
+        self->objecta0->vtable->destroy(self->objecta0, 1);
+        self->objecta0 = 0;
+    }
+    if (self->objecta8 != 0) {
+        self->objecta8->vtable->destroy(self->objecta8, 1);
+        self->objecta8 = 0;
+    }
+
+    for (i = 0; i < 4; i++) {
+        list = 0;
+        switch (i) {
+        case 0:
+            list = &self->items60;
+            break;
+        case 1:
+            list = &self->items70;
+            break;
+        case 2:
+            list = &self->items68;
+            break;
+        case 3:
+            list = &self->items78;
+            break;
+        }
+        item = list->head;
+        while (item != 0) {
+            current = item;
+            item = item->next;
+            if (current->buffer != 0) {
+                if (!current->bufferBorrowed) {
+                    if (current->bufferFromPool) {
+                        fn_82522ED8(current->buffer);
+                    } else {
+                        fn_8251FA58(current->buffer);
+                    }
                 }
-                puVar8 = puVar8 + 1;
-                lVar12 = lVar12 + -1;
-              } while (lVar12 != 0);
+                current->buffer = 0;
             }
-            goto LAB_82574f28;
-          }
-          puVar10 = *(uint **)((int)lbl_8320A898 + 0x3244);
+            if (i == 0 && current->data != 0) {
+                fn_8265CA20(current->data);
+                current->data = 0;
+            }
+            fn_82522ED8(current);
         }
-        bVar1 = puVar5 == puVar10;
-      }
-LAB_82574f28:
-      if (bVar1) {
-LAB_82574f30:
-                    /* WARNING: Subroutine does not return */
-        fn_82631578(lbl_8320A898,0);
-      }
+        list->head = 0;
+        list->tail = 0;
     }
-  }
-  fn_82645838((void *)param_1[0x17]);
-  iVar7 = fn_8262FEC8((void *)param_1[0x17]);
-  param_1[0x17] = 0;
-LAB_82574f4c:
-  if (lbl_832810E4 != (code *)0x0) {
-    iVar7 = (*lbl_832810E4)(*param_1,param_1);
-  }
-  return iVar7;
+
+    resource = self->resource58;
+    if (resource != 0) {
+        found = 0;
+        device = lbl_8320A898;
+        switch (resource->flags & 0xf) {
+        case 1:
+            for (k = 0; k < 16; k++) {
+                if (device->bound1[k] == resource)
+                    found = 1;
+            }
+            break;
+        case 3:
+            for (k = 0; k < 26; k++) {
+                if (device->bound3[k] == resource)
+                    found = 1;
+            }
+            break;
+        case 2:
+            if (device->bound2 == resource)
+                found = 1;
+            break;
+        case 4:
+            if (device->bound4a == resource)
+                found = 1;
+            if (device->bound4b == resource)
+                found = 1;
+            break;
+        case 5:
+            found = device->bound5 == resource;
+            break;
+        case 6:
+            found = device->bound6 == resource;
+            break;
+        case 7:
+            found = device->bound7 == resource;
+            break;
+        case 8:
+        case 9:
+            found = 0;
+            break;
+        }
+        if (found)
+            fn_82631920(device, 0);
+        fn_82645838(self->resource58);
+        fn_8262FEC8(self->resource58);
+        self->resource58 = 0;
+    }
+
+    resource = self->resource5c;
+    if (resource != 0) {
+        found = 0;
+        device = lbl_8320A898;
+        switch (resource->flags & 0xf) {
+        case 1:
+            for (k = 0; k < 16; k++) {
+                if (device->bound1[k] == resource)
+                    found = 1;
+            }
+            break;
+        case 3:
+            for (k = 0; k < 26; k++) {
+                if (device->bound3[k] == resource)
+                    found = 1;
+            }
+            break;
+        case 2:
+            if (device->bound2 == resource)
+                found = 1;
+            break;
+        case 4:
+            if (device->bound4a == resource)
+                found = 1;
+            if (device->bound4b == resource)
+                found = 1;
+            break;
+        case 5:
+            found = device->bound5 == resource;
+            break;
+        case 6:
+            found = device->bound6 == resource;
+            break;
+        case 7:
+            found = device->bound7 == resource;
+            break;
+        case 8:
+        case 9:
+            found = 0;
+            break;
+        }
+        if (found)
+            fn_82631578(device, 0);
+        fn_82645838(self->resource5c);
+        fn_8262FEC8(self->resource5c);
+        self->resource5c = 0;
+    }
+
+    if (lbl_832810E4 != 0) {
+        lbl_832810E4(self->owner, self);
+    }
 }

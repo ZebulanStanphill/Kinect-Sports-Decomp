@@ -1,245 +1,238 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82B7BD28();
-extern int fn_82B7BEB0();
-extern int fn_82BA03B8();
-extern int fn_82BA0FD8();
-extern int fn_82BABD38();
-extern int fn_82BB1C88();
-extern int fn_82BB1CE0();
-extern int fn_82BC2FA8();
-extern int fn_82BD0730();
-extern int fn_82BD0F28();
-extern unsigned int lbl_820E7F9C;
+typedef struct BitSet_82BB1EB0 {
+    unsigned int count;
+    unsigned int bits;
+    unsigned int words[1];
+} BitSet_82BB1EB0;
 
+typedef struct RegClass_82BB1EB0 {
+    int id;
+    unsigned char tracked;
+    char pad5[7];
+} RegClass_82BB1EB0;
 
-void fn_82BB1EB0(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,unsigned __int64 param_5)
+typedef struct Inst_82BB1EB0 Inst_82BB1EB0;
+typedef struct InstVtbl_82BB1EB0 {
+    void *slot0[11];
+    void *(*IsBarrier)(Inst_82BB1EB0 *self);
+} InstVtbl_82BB1EB0;
 
+struct Inst_82BB1EB0 {
+    InstVtbl_82BB1EB0 *vt;
+    Inst_82BB1EB0 *prev;
+    Inst_82BB1EB0 *next;
+    int padC;
+    int value;
+    int srcCount;
+    int opcode;
+    char pad1C[0x38 - 0x1C];
+    unsigned int reg;
+    char pad3C[0x50 - 0x3C];
+    int regClass;
+    char pad54[0xE4 - 0x54];
+    unsigned int pad10 : 22;
+    unsigned int hasDest : 1;
+    unsigned int pad3 : 6;
+    unsigned int grouped : 1;
+    unsigned int masked : 1;
+    unsigned int used : 1;
+    Inst_82BB1EB0 *operands[1];
+};
+
+typedef struct Block_82BB1EB0 Block_82BB1EB0;
+struct Block_82BB1EB0 {
+    int pad0;
+    int pad4;
+    Block_82BB1EB0 *next;
+    char padC[0x1C - 0xC];
+    Inst_82BB1EB0 *first;
+    int pad20;
+    Inst_82BB1EB0 *last;
+    char pad28[0x68 - 0x28];
+    BitSet_82BB1EB0 *liveOut;
+};
+
+typedef struct Stack_82BB1EB0 {
+    int pad0;
+    unsigned int count;
+    int pad8;
+    int padC;
+    BitSet_82BB1EB0 *members;
+} Stack_82BB1EB0;
+
+typedef struct Context_82BB1EB0 {
+    char pad0[0x5B0];
+    void *heap;
+} Context_82BB1EB0;
+
+typedef struct Compiler_82BB1EB0 {
+    char pad0[0xC];
+    Context_82BB1EB0 *ctx;
+    char pad10[0x88 - 0x10];
+    Block_82BB1EB0 *blocks;
+} Compiler_82BB1EB0;
+
+extern RegClass_82BB1EB0 lbl_820E7F98[];
+
+extern void fn_82BD0F28(void *graph, int a, int b);
+extern int fn_82BD0730(void *graph, unsigned int reg, unsigned char kind);
+extern BitSet_82BB1EB0 *fn_82BA0FD8(int bits, void *heap);
+extern void *fn_82B7BD28(void *heap, unsigned int size);
+extern void fn_82B7BEB0(void *heap, void *block);
+extern void fn_82BA03B8(Stack_82BB1EB0 *stack, void *heap);
+extern unsigned char fn_82BABD38(Inst_82BB1EB0 *inst);
+extern void fn_82BB1C88(Stack_82BB1EB0 *stack, int node);
+extern int fn_82BB1CE0(Stack_82BB1EB0 *stack);
+extern unsigned char fn_82BC2FA8(Inst_82BB1EB0 *inst, int index, Inst_82BB1EB0 *group);
+
+static unsigned char IsTracked(Inst_82BB1EB0 *op)
 {
-  int iVar1;
-  int *piVar2;
-  int iVar3;
-  unsigned int *puVar6;
-  unsigned int *puVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  int iVar10;
-  char cVar11;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar12;
-  bool bVar13;
-  unsigned int *puVar14;
-  unsigned int *puVar15;
-  int *piVar16;
-  int *piVar17;
-  __int64 lVar18;
-  __int64 lVar19;
-  unsigned __int64 uVar20;
-  unsigned __int64 uVar21;
-  
-  lVar19 = 0;
-  if (0 < param_3) {
-    do {
-      lVar18 = 0;
-      if (0 < (int)lVar19) {
-        do {
-          fn_82BD0F28(param_2,lVar19,lVar18);
-          lVar18 = lVar18 + 1;
-        } while ((int)lVar18 < (int)lVar19);
-      }
-      lVar19 = lVar19 + 1;
-    } while ((int)lVar19 < param_3);
-  }
-  puVar6 = (unsigned int *)fn_82BA0FD8(param_4,*(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5b0));
-  uVar8 = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5b0);
-  puVar7 = (unsigned int *)fn_82B7BD28(uVar8,0x18);
-  puVar15 = puVar7 + 1;
-  *puVar7 = uVar8;
-  if (puVar15 == (unsigned int *)0x0) {
-    puVar15 = (unsigned int *)0x0;
-  }
-  else {
-    uVar8 = *(unsigned int *)(*(int *)(param_1 + 0xc) + 0x5b0);
-    fn_82BA03B8(puVar15,uVar8);
-    uVar8 = fn_82BA0FD8(param_4,uVar8);
-    puVar7[5] = uVar8;
-  }
-  iVar1 = *(int *)(param_1 + 0x88);
-  if (*(int *)(iVar1 + 8) != 0) {
-    do {
-      uVar12 = 0;
-      uVar9 = 0;
-      if (*puVar6 != 0) {
-        puVar14 = puVar6 + 1;
-        do {
-          uVar12 = uVar12 + 1;
-          puVar14 = puVar14 + 1;
-          *puVar14 = 0;
-          uVar9 = *puVar6;
-        } while (uVar12 < uVar9);
-      }
-      if ((param_5 & 0xff) == 0) {
-        iVar10 = *(int *)(iVar1 + 0x68);
-        uVar12 = 0;
-        if (uVar9 != 0) {
-          puVar14 = puVar6 + 2;
-          do {
-            uVar12 = uVar12 + 1;
-            *puVar14 = *(unsigned int *)((iVar10 - (int)puVar6) + (int)puVar14);
-            puVar14 = puVar14 + 1;
-          } while (uVar12 < *puVar6);
-        }
-      }
-      else {
-        uVar20 = 0;
-        if (0 < (int)param_4) {
-          do {
-            if ((*(unsigned int *)(((int)((uVar20 & 0xffffffff) >> 5) + 2) * 4 + *(int *)(iVar1 + 0x68)) >>
-                 ((unsigned int)uVar20 & 0x1f) & 1) != 0) {
-              uVar9 = fn_82BD0730(param_2,uVar20,param_5);
-              iVar10 = (uVar9 >> 5) + 2;
-              puVar6[iVar10] = 1 << (uVar9 & 0x1f) | puVar6[iVar10];
-            }
-            uVar20 = uVar20 + 1;
-          } while ((int)uVar20 < (int)param_4);
-        }
-      }
-      for (piVar2 = *(int **)(iVar1 + 0x24); piVar2[1] != 0; piVar2 = (int *)piVar2[1]) {
-        if ((piVar2 == *(int **)(iVar1 + 0x1c)) || ((*(unsigned int *)(piVar2[1] + 0xe4) >> 2 & 1) == 0)) {
-          uVar20 = 0;
-          piVar17 = piVar2;
-          do {
-            if (uVar20 != 0) break;
-            if (((piVar17[0x39] & 1U) != 0) &&
-               (iVar10 = (**(int (***)())(*piVar17 + 0x2c))(piVar17), iVar10 == 0)) {
-              if ((piVar17[4] == 0) ||
-                 ((((unsigned int)piVar17[0x39] >> 1 & 1) != 0 ||
-                  (bVar13 = true, (&lbl_820E7F9C)[piVar17[0x14] * 0xc] == '\0')))) {
-                bVar13 = false;
-              }
-              if (bVar13) {
-                iVar10 = -1;
-                uVar20 = fn_82BD0730(param_2,piVar17[0xe],param_5);
-                cVar11 = fn_82BABD38(piVar17);
-                if (cVar11 != '\0') {
-                  iVar3 = piVar17[0x3b];
-                  if (((*(int *)(iVar3 + 0x10) == 0) || ((*(unsigned int *)(iVar3 + 0xe4) >> 1 & 1) != 0))
-                     || (bVar13 = true, (&lbl_820E7F9C)[*(int *)(iVar3 + 0x50) * 0xc] == '\0')) {
-                    bVar13 = false;
-                  }
-                  if (bVar13) {
-                    iVar10 = fn_82BD0730(param_2,*(unsigned int *)(iVar3 + 0x38),param_5);
-                  }
-                }
-                if ((puVar6[(int)((uVar20 & 0xffffffff) >> 5) + 2] >> ((unsigned int)uVar20 & 0x1f) & 1) ==
-                    0) {
-                  fn_82BB1C88(puVar15,uVar20);
-                }
-                else {
-                  uVar21 = 0;
-                  if (puVar6[1] != 0) {
-                    do {
-                      if (((puVar6[(int)((uVar21 & 0xffffffff) >> 5) + 2] >> ((unsigned int)uVar21 & 0x1f) &
-                           1) != 0) &&
-                         (uVar4 = fn_82BD0730(param_2,uVar21,param_5), (int)uVar4 != iVar10))
-                      {
-                        fn_82BD0F28(param_2,uVar20,uVar4);
-                      }
-                      uVar21 = uVar21 + 1;
-                    } while ((uVar21 & 0xffffffff) < (unsigned __int64)puVar6[1]);
-                  }
-                  if (piVar17[6] == 0x32) {
-                    iVar10 = piVar17[0x3b];
-                    if (((*(int *)(iVar10 + 0x10) == 0) ||
-                        ((*(unsigned int *)(iVar10 + 0xe4) >> 1 & 1) != 0)) ||
-                       (bVar13 = true, (&lbl_820E7F9C)[*(int *)(iVar10 + 0x50) * 0xc] == '\0')) {
-                      bVar13 = false;
-                    }
-                    if (bVar13) {
-                      uVar4 = fn_82BD0730(param_2,*(unsigned int *)(iVar10 + 0x38),param_5);
-                      fn_82BD0F28(param_2,uVar20,uVar4);
-                    }
-                  }
-                }
-              }
-            }
-            puVar14 = (unsigned int *)(piVar17 + 0x39);
-            piVar17 = (int *)piVar17[2];
-            uVar20 = (~(unsigned __int64)*puVar14 & 0xffffffff) >> 2 & 1;
-          } while (piVar17 != (int *)0x0);
-          uVar20 = 0;
-          piVar17 = piVar2;
-          do {
-            if (uVar20 != 0) break;
-            if (((piVar17[0x39] & 1U) != 0) &&
-               (iVar10 = (**(int (***)())(*piVar17 + 0x2c))(piVar17), iVar10 == 0)) {
-              if ((piVar17[4] == 0) ||
-                 ((((unsigned int)piVar17[0x39] >> 1 & 1) != 0 ||
-                  (bVar13 = true, (&lbl_820E7F9C)[piVar17[0x14] * 0xc] == '\0')))) {
-                bVar13 = false;
-              }
-              if (bVar13) {
-                uVar9 = fn_82BD0730(param_2,piVar17[0xe],param_5);
-                iVar10 = (uVar9 >> 5) + 2;
-                puVar6[iVar10] = puVar6[iVar10] & ~(1 << (uVar9 & 0x1f));
-              }
-            }
-            puVar14 = (unsigned int *)(piVar17 + 0x39);
-            piVar17 = (int *)piVar17[2];
-            uVar20 = (~(unsigned __int64)*puVar14 & 0xffffffff) >> 2 & 1;
-          } while (piVar17 != (int *)0x0);
-          while (puVar15[1] != 0) {
-            uVar4 = fn_82BB1CE0(puVar15);
-            uVar20 = 0;
-            if (puVar6[1] != 0) {
-              do {
-                if ((puVar6[(int)((uVar20 & 0xffffffff) >> 5) + 2] >> ((unsigned int)uVar20 & 0x1f) & 1) !=
-                    0) {
-                  uVar5 = fn_82BD0730(param_2,uVar20,param_5);
-                  fn_82BD0F28(param_2,uVar4,uVar5);
-                }
-                uVar20 = uVar20 + 1;
-              } while ((uVar20 & 0xffffffff) < (unsigned __int64)puVar6[1]);
-            }
-          }
-          uVar20 = 0;
-          piVar17 = piVar2;
-          do {
-            if (uVar20 != 0) break;
-            if ((((piVar17[0x39] & 1U) != 0) &&
-                (iVar10 = (**(int (***)())(*piVar17 + 0x2c))(piVar17), iVar10 == 0)) &&
-               (lVar19 = 1, 0 < piVar17[5])) {
-              piVar16 = piVar17 + 0x3b;
-              do {
-                iVar10 = *piVar16;
-                if (((*(int *)(iVar10 + 0x10) == 0) || ((*(unsigned int *)(iVar10 + 0xe4) >> 1 & 1) != 0))
-                   || (bVar13 = true, (&lbl_820E7F9C)[*(int *)(iVar10 + 0x50) * 0xc] == '\0')) {
-                  bVar13 = false;
-                }
-                if ((bVar13) && (cVar11 = fn_82BC2FA8(piVar17,lVar19,piVar2), cVar11 == '\0'))
-                {
-                  uVar9 = fn_82BD0730(param_2,*(unsigned int *)(iVar10 + 0x38),param_5);
-                  iVar10 = (uVar9 >> 5) + 2;
-                  puVar6[iVar10] = 1 << (uVar9 & 0x1f) | puVar6[iVar10];
-                }
-                lVar19 = lVar19 + 1;
-                piVar16 = piVar16 + 1;
-              } while ((int)lVar19 <= piVar17[5]);
-            }
-            puVar14 = (unsigned int *)(piVar17 + 0x39);
-            piVar17 = (int *)piVar17[2];
-            uVar20 = (~(unsigned __int64)*puVar14 & 0xffffffff) >> 2 & 1;
-          } while (piVar17 != (int *)0x0);
-        }
-      }
-      iVar1 = *(int *)(iVar1 + 8);
-    } while (*(int *)(iVar1 + 8) != 0);
-  }
-  if (puVar6 != (unsigned int *)0x0) {
-    fn_82B7BEB0(puVar6[-1],puVar6 + -1);
-  }
-  return;
+    if (op->value != 0 && !(unsigned char)op->masked && lbl_820E7F98[op->regClass].tracked != 0)
+        return 1;
+    return 0;
 }
 
+static unsigned char BitTest(BitSet_82BB1EB0 *set, unsigned int n)
+{
+    return (unsigned char)((set->words[n >> 5] >> (n & 31)) & 1);
+}
+
+static void BitAdd(BitSet_82BB1EB0 *set, unsigned int n)
+{
+    set->words[n >> 5] |= 1 << (n & 31);
+}
+
+static void BitCopy(BitSet_82BB1EB0 *dst, BitSet_82BB1EB0 *src)
+{
+    unsigned int k;
+    for (k = 0; k < dst->count; k++)
+        dst->words[k] = src->words[k];
+}
+
+static void BitRemove(BitSet_82BB1EB0 *set, unsigned int n)
+{
+    set->words[n >> 5] &= ~(1 << (n & 31));
+}
+
+void fn_82BB1EB0(Compiler_82BB1EB0 *self, void *graph, int nodes, int bits, unsigned char kind)
+{
+    BitSet_82BB1EB0 *live;
+    Stack_82BB1EB0 *stack;
+    Stack_82BB1EB0 *obj;
+    Block_82BB1EB0 *block;
+    Inst_82BB1EB0 *inst;
+    Inst_82BB1EB0 *p;
+    Inst_82BB1EB0 *src;
+    void *heap;
+    void **mem;
+    unsigned char last;
+    unsigned int k;
+    int i;
+    int j;
+    int def;
+    int copy;
+    int node;
+
+    for (i = 0; i < nodes; i++)
+        for (j = 0; j < i; j++)
+            fn_82BD0F28(graph, i, j);
+
+    live = fn_82BA0FD8(bits, self->ctx->heap);
+    heap = self->ctx->heap;
+    mem = (void **)fn_82B7BD28(heap, 0x18);
+    *mem = heap;
+    obj = (Stack_82BB1EB0 *)(mem + 1);
+    if (obj != 0) {
+        heap = self->ctx->heap;
+        fn_82BA03B8(obj, heap);
+        obj->members = fn_82BA0FD8(bits, heap);
+        stack = obj;
+    } else {
+        stack = 0;
+    }
+
+    for (block = self->blocks; (int)block->next != 0; block = block->next) {
+        for (k = 0; k < live->count; k++)
+            live->words[k] = 0;
+        if (kind) {
+            for (i = 0; i < bits; i++) {
+                if (BitTest(block->liveOut, i))
+                    BitAdd(live, fn_82BD0730(graph, i, kind));
+            }
+        } else {
+            BitCopy(live, block->liveOut);
+        }
+
+        for (inst = block->last; (int)inst->prev != 0; inst = inst->prev) {
+            if (inst != block->first && (unsigned char)inst->prev->grouped)
+                continue;
+
+            last = 0;
+            p = inst;
+            do {
+                if (last)
+                    break;
+                if ((unsigned char)p->used && p->vt->IsBarrier(p) == 0 && IsTracked(p)) {
+                    copy = -1;
+                    def = fn_82BD0730(graph, p->reg, kind);
+                    if (fn_82BABD38(p) && IsTracked(p->operands[1]))
+                        copy = fn_82BD0730(graph, p->operands[1]->reg, kind);
+                    if (BitTest(live, def)) {
+                        for (k = 0; k < live->bits; k++) {
+                            if (BitTest(live, k)) {
+                                node = fn_82BD0730(graph, k, kind);
+                                if (node != copy)
+                                    fn_82BD0F28(graph, def, node);
+                            }
+                        }
+                        if (p->opcode == 0x32 && IsTracked(p->operands[1]))
+                            fn_82BD0F28(graph, def, fn_82BD0730(graph, p->operands[1]->reg, kind));
+                    } else {
+                        fn_82BB1C88(stack, def);
+                    }
+                }
+                last = !p->grouped;
+                p = p->next;
+            } while (p != 0);
+
+            last = 0;
+            p = inst;
+            do {
+                if (last)
+                    break;
+                if ((unsigned char)p->used && p->vt->IsBarrier(p) == 0 && IsTracked(p))
+                    BitRemove(live, fn_82BD0730(graph, p->reg, kind));
+                last = !p->grouped;
+                p = p->next;
+            } while (p != 0);
+
+            while (stack->count != 0) {
+                def = fn_82BB1CE0(stack);
+                for (k = 0; k < live->bits; k++) {
+                    if (BitTest(live, k))
+                        fn_82BD0F28(graph, def, fn_82BD0730(graph, k, kind));
+                }
+            }
+
+            last = 0;
+            p = inst;
+            do {
+                if (last)
+                    break;
+                if ((unsigned char)p->used && p->vt->IsBarrier(p) == 0) {
+                    for (j = 1; j <= p->srcCount; j++) {
+                        src = p->operands[j];
+                        if (IsTracked(src) && !fn_82BC2FA8(p, j, inst))
+                            BitAdd(live, fn_82BD0730(graph, src->reg, kind));
+                    }
+                }
+                last = !p->grouped;
+                p = p->next;
+            } while (p != 0);
+        }
+    }
+
+    if (live != 0) {
+        mem = (void **)live - 1;
+        fn_82B7BEB0(*mem, mem);
+    }
+}

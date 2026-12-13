@@ -1,6 +1,3 @@
-typedef unsigned char U8;
-typedef unsigned __int64 U64;
-
 void *memset(void *dst, int c, unsigned int n);
 
 typedef struct Impl1 Impl1;
@@ -88,7 +85,7 @@ typedef struct Node4_828C19A8 {
     struct Node4_828C19A8 *next;
     struct Node4_828C19A8 *prev;
     int pad[4];
-    U64 time;                   /* 0x18 */
+    unsigned __int64 time;                   /* 0x18 */
 } Node4_828C19A8;
 
 typedef struct List4_828C19A8 {
@@ -112,7 +109,7 @@ typedef struct Self_828C19A8 {
 typedef struct Alloc_828C19A8 Alloc_828C19A8;
 typedef struct AllocVt_828C19A8 {
     void *s0, *s1, *s2;
-    U64 (*getTime)(Alloc_828C19A8 *self);
+    unsigned __int64 (*getTime)(Alloc_828C19A8 *self);
     void *s4, *s5, *s6, *s7, *s8, *s9;
     void (*free)(Alloc_828C19A8 *self, void *p);
 } AllocVt_828C19A8;
@@ -121,17 +118,18 @@ struct Alloc_828C19A8 {
 };
 
 typedef struct Data_828C19A8 {
-    U64 id;
+    unsigned __int64 id;
     int v[19];
 } Data_828C19A8;
 
+/* Written only by this function and never address-taken (LTCG knows: "ltcg_noescape"). */
 extern unsigned char lbl_83159FDC;
 extern int XNotifyGetNext(void *h, unsigned int filter, unsigned int *id, unsigned int *param);
 extern void fn_822315A0(void *ctrl);
 extern Alloc_828C19A8 *fn_825089A0(void);
 extern void fn_8288B4F8(Node4_828C19A8 **it);
 extern Node4_828C19A8 **fn_828C06A0(Node4_828C19A8 **ret, List4_828C19A8 *l, Node4_828C19A8 *where);
-extern void fn_828C1430(SharedPtr_828C19A8 *ret, int *tag, unsigned int *param, Data_828C19A8 *d, Func1 *f);
+extern void fn_828C1430(SharedPtr_828C19A8 *ret, char *tag, unsigned int *param, Data_828C19A8 *d, Func1 *f);
 extern void fn_828C1658(List1_828C19A8 *l, Node1_828C19A8 *where, SharedPtr_828C19A8 *v);
 extern int fn_82A1E740(unsigned int *code, unsigned int *out, int n);
 extern unsigned int fn_82CE0D80(unsigned int user, Data_828C19A8 *d);
@@ -156,11 +154,10 @@ static __forceinline void func2Copy(Func2 *d, Func2 *s)
 {
     if (s->impl == 0) {
         d->impl = 0;
+    } else if (s->impl == (Impl2 *)s->space) {
+        d->impl = s->impl->vt->copy(s->impl, d->space);
     } else {
-        void *where = d->space;
-        if (s->impl != (Impl2 *)s->space)
-            where = 0;
-        d->impl = s->impl->vt->copy(s->impl, where);
+        d->impl = s->impl->vt->copy(s->impl, 0);
     }
 }
 
@@ -193,14 +190,17 @@ static __forceinline unsigned char stateIsActive(int s)
     return 0;
 }
 
-static __forceinline unsigned char subIsActive(Sub_828C19A8 *s)
+static __forceinline int subIsActive(Sub_828C19A8 *s)
 {
-    return stateIsActive(s->state) != 0;
+    return stateIsActive(s->state);
 }
 
+/* The int result is converted back to a bool here: the original keeps both conversions. */
 static __forceinline unsigned char objIsActive(Obj2_828C19A8 *o)
 {
-    return subIsActive(o->sub) != 0;
+    if (subIsActive(o->sub))
+        return 1;
+    return 0;
 }
 
 static __forceinline void spDestroy(SharedPtr_828C19A8 *p)
@@ -229,11 +229,8 @@ static __forceinline Node3_828C19A8 *list3Erase(List3_828C19A8 *l, Node3_828C19A
     Node3_828C19A8 *next = n->next;
     if (n != l->head) {
         Alloc_828C19A8 *a;
-        n->prev->next = n->next;
-        {
-            Node3_828C19A8 *nx = n->next;
-            nx->prev = n->prev;
-        }
+        n->prev->next = next;
+        n->next->prev = n->prev;
         a = fn_825089A0();
         a->vt->free(a, n);
         l->size--;
@@ -246,7 +243,7 @@ void fn_828C19A8(Self_828C19A8 *self)
     lbl_83159FDC = 0;
     if (self->notify != 0) {
         unsigned int param = 0xffffffff;
-        int tag;
+        char tag; /* empty tag object, passed by reference */
         unsigned int id;
         while (XNotifyGetNext(self->notify, 0x2000002, &id, &param) != 0) {
             if (param < 4) {
@@ -308,7 +305,7 @@ void fn_828C19A8(Self_828C19A8 *self)
     }
     if (self->list4.size != 0) {
         Alloc_828C19A8 *a = fn_825089A0();
-        U64 now = a->vt->getTime(a);
+        unsigned __int64 now = a->vt->getTime(a);
         Node4_828C19A8 *it = self->list4.head->next;
         while (it != self->list4.head) {
             if (now - it->time >= 5000) {

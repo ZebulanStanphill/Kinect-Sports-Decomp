@@ -1,316 +1,160 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82BA02A8();
-extern __vector4 fn_8306ECB8();
-extern void fn_83078540();
-extern int fn_83078D98();
-extern int memset();
+void *memset(void *dst, int value, unsigned int size);
 
-__vector4 fn_830791B8(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Joint_830791B8 {
+    __vector4 v00;
+    __vector4 v10;
+    __vector4 v20; /* 0x20 */
+    char pad30[0x160];
+} Joint_830791B8; /* 0x190 */
+
+typedef struct SourceBone_830791B8 {
+    int parent; /* 0x00 */
+    int pad04[3];
+    __vector4 v10; /* 0x10 */
+    __vector4 v20;
+    __vector4 v30; /* 0x30 */
+    __vector4 v40;
+    __vector4 v50; /* 0x50 */
+} SourceBone_830791B8; /* 0x60 */
+
+typedef struct Source_830791B8 {
+    unsigned int count;
+    SourceBone_830791B8 *bones;
+} Source_830791B8;
+
+typedef struct Skeleton_830791B8 {
+    __vector4 root;             /* 0x0000 */
+    Joint_830791B8 joints[72];  /* 0x0010 */
+    Joint_830791B8 *slots[25];  /* 0x7090 */
+    float scale;                /* 0x70f4 */
+    int field70F8;              /* 0x70f8 */
+    unsigned char flag;         /* 0x70fc */
+} Skeleton_830791B8;
+
+extern void fn_82BA02A8(Joint_830791B8 *joint);
+extern __vector4 fn_8306ECB8(void);
+extern void fn_83078540(Joint_830791B8 *joint, unsigned int a, unsigned int b, unsigned int c, unsigned int d,
+                        unsigned int e);
+extern void fn_83078D98(Joint_830791B8 *joint, Skeleton_830791B8 *owner, Joint_830791B8 *parent, __vector4 a,
+                        __vector4 b);
+
+static __forceinline Joint_830791B8 *GetJoint(Skeleton_830791B8 *self, int index)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v1, v2, v63;
+    if (index >= 0 && index < sizeof(self->joints) / sizeof(self->joints[0])) {
+        return &self->joints[index];
+    }
+    return 0;
+}
 
-    r30 = r3 + (16);
-    r31 = r3;
-    r27 = r4;
-    r29 = r5;
-    r28 = 71;
-    r26 = r30;
-L_830791DC:
-    r3 = r26;
-    fn_82BA02A8();
-    r28 = r28 + (-1);
-    r26 = r26 + (400);
-    if (((int)(r28) >= (int)(0))) goto L_830791DC;
-    r11 = 0;
-    *(unsigned char *)(((char *)(r31) + (28924))) = (unsigned char)(r29);
-    r5 = 28800;
-    r4 = 0;
-    *(unsigned int *)(((char *)(r31) + (28920))) = (unsigned int)(r11);
-    r3 = r30;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    v1 = fn_8306ECB8();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    r10 = 16;
-    v2 = v1;
-    r5 = 0;
-    r4 = r31;
-    r3 = r30;
-    v1 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    r3 = (unsigned int)fn_83078D98(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    r24 = 80;
-    r29 = r31 + (416);
-    r26 = 1;
-    r28 = 96;
-    r25 = r29;
-    v63 = *(const __vector4 *)(((const char *)(r11) + (80)));
-    *(__vector4 *)(r31) = v63;
-L_83079250:
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    if (((r26) >= (r11))) goto L_830792D0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r28) + (int)(r11))));
-    if (((int)(r11) < (int)(0))) goto L_83079284;
-    if (((r11) >= (72))) goto L_83079284;
-    r11 = (unsigned int)((int)r11 * (400));
-    r11 = r11 + r31;
-    r5 = r11 + (16);
-    goto L_83079288;
-L_83079284:
-    r5 = 0;
-L_83079288:
-    if (((int)(r26) < (int)(0))) goto L_8307929C;
-    r3 = r25;
-    if (((r26) < (72))) goto L_830792A0;
-L_8307929C:
-    r3 = 0;
-L_830792A0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    r10 = 48;
-    r4 = r31;
-    r11 = r28 + r11;
-    v2 = *(const __vector4 *)(((const char *)(r11) + (int)(r24)));
-    v1 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    r3 = (unsigned int)fn_83078D98(r3, r4, r5);
-    r28 = r28 + (96);
-    r26 = r26 + (1);
-    r25 = r25 + (400);
-    if (((r28) < (6912))) goto L_83079250;
-L_830792D0:
-    r8 = 0;
-    r7 = 20;
-    r6 = 8;
-    r5 = 4;
-    r4 = 0;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28816))) = (unsigned int)(r30);
-    r8 = 0;
-    r7 = 20;
-    r6 = 8;
-    r5 = 4;
-    r4 = 0;
-    r3 = r29;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28820))) = (unsigned int)(r29);
-    r30 = r31 + (2016);
-    r8 = 0;
-    r7 = 20;
-    r6 = 8;
-    r5 = 4;
-    r4 = 0;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28824))) = (unsigned int)(r30);
-    r30 = r31 + (5616);
-    r8 = 2;
-    r7 = 20;
-    r6 = 20;
-    r5 = 2;
-    r4 = 3;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28828))) = (unsigned int)(r30);
-    r30 = r31 + (7616);
-    r8 = 2;
-    r7 = 20;
-    r6 = 20;
-    r5 = 2;
-    r4 = 3;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28832))) = (unsigned int)(r30);
-    r30 = r31 + (4816);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 5;
-    r4 = 4;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28836))) = (unsigned int)(r30);
-    r30 = r31 + (8016);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 5;
-    r4 = 4;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28840))) = (unsigned int)(r30);
-    r30 = r31 + (10016);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 6;
-    r4 = 5;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28844))) = (unsigned int)(r30);
-    r30 = r31 + (13216);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 20;
-    r4 = 20;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28848))) = (unsigned int)(r30);
-    r30 = r31 + (816);
-    r8 = 1;
-    r7 = 20;
-    r6 = 20;
-    r5 = 13;
-    r4 = 12;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28852))) = (unsigned int)(r30);
-    r30 = r31 + (2416);
-    r8 = 1;
-    r7 = 20;
-    r6 = 20;
-    r5 = 14;
-    r4 = 13;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28856))) = (unsigned int)(r30);
-    r30 = r31 + (4416);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 20;
-    r4 = 20;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28860))) = (unsigned int)(r30);
-    r30 = r31 + (8416);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 20;
-    r4 = 20;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28864))) = (unsigned int)(r30);
-    r30 = r31 + (6416);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 9;
-    r4 = 8;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28868))) = (unsigned int)(r30);
-    r30 = r31 + (8816);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 9;
-    r4 = 8;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28872))) = (unsigned int)(r30);
-    r30 = r31 + (11216);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 10;
-    r4 = 9;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28876))) = (unsigned int)(r30);
-    r30 = r31 + (14416);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 20;
-    r4 = 20;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28880))) = (unsigned int)(r30);
-    r30 = r31 + (1216);
-    r8 = 1;
-    r7 = 20;
-    r6 = 20;
-    r5 = 17;
-    r4 = 16;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28884))) = (unsigned int)(r30);
-    r30 = r31 + (3216);
-    r8 = 1;
-    r7 = 20;
-    r6 = 20;
-    r5 = 18;
-    r4 = 17;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28888))) = (unsigned int)(r30);
-    r30 = r31 + (6016);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 20;
-    r4 = 20;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28892))) = (unsigned int)(r30);
-    r30 = r31 + (9216);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 20;
-    r4 = 20;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28896))) = (unsigned int)(r30);
-    r30 = r31 + (12416);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 20;
-    r4 = 20;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28904))) = (unsigned int)(r30);
-    r30 = r31 + (13616);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 20;
-    r4 = 20;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28912))) = (unsigned int)(r30);
-    r30 = r31 + (10816);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 5;
-    r4 = 4;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    *(unsigned int *)(((char *)(r31) + (28900))) = (unsigned int)(r30);
-    r30 = r31 + (12016);
-    r8 = 0;
-    r7 = 20;
-    r6 = 20;
-    r5 = 9;
-    r4 = 8;
-    r3 = r30;
-    fn_83078540(r3, r4, r5, r6, r7, r8);
-    r11 = 4048;
-    *(unsigned int *)(((char *)(r31) + (28908))) = (unsigned int)(r30);
-    r10 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    v63 = *(const __vector4 *)(((const char *)(r31) + (4048)));
-    *(__vector4 *)(r10) = v63;
-    f0 = (double)(*(const float *)((stack + (80))));
-    *(float *)(((char *)(r31) + (28916))) = (float)(f0);
-    return v1;
+static __forceinline float VectorGetX(__vector4 v)
+{
+    return v.vector4_f32[0];
+}
+
+Skeleton_830791B8 *fn_830791B8(Skeleton_830791B8 *self, Source_830791B8 *src, unsigned char flag)
+{
+    Joint_830791B8 *joint;
+    unsigned int i;
+
+    {
+        Joint_830791B8 *p = self->joints;
+        int n = 71;
+        do {
+            fn_82BA02A8(p);
+            p++;
+            n--;
+        } while (n >= 0);
+    }
+    self->flag = flag;
+    self->field70F8 = 0;
+    memset(self->joints, 0, sizeof(self->joints));
+    fn_83078D98(&self->joints[0], self, 0, src->bones[0].v10, fn_8306ECB8());
+    self->root = src->bones[0].v50;
+    for (i = 1; i < 72; i++) {
+        if (i >= src->count) {
+            break;
+        }
+        fn_83078D98(GetJoint(self, i), self, GetJoint(self, src->bones[i].parent), src->bones[i].v30,
+                    src->bones[i].v50);
+    }
+    joint = &self->joints[0];
+    fn_83078540(joint, 0, 4, 8, 20, 0);
+    self->slots[0] = joint;
+    joint = &self->joints[1];
+    fn_83078540(joint, 0, 4, 8, 20, 0);
+    self->slots[1] = joint;
+    joint = &self->joints[5];
+    fn_83078540(joint, 0, 4, 8, 20, 0);
+    self->slots[2] = joint;
+    joint = &self->joints[14];
+    fn_83078540(joint, 3, 2, 20, 20, 2);
+    self->slots[3] = joint;
+    joint = &self->joints[19];
+    fn_83078540(joint, 3, 2, 20, 20, 2);
+    self->slots[4] = joint;
+    joint = &self->joints[12];
+    fn_83078540(joint, 4, 5, 20, 20, 0);
+    self->slots[5] = joint;
+    joint = &self->joints[20];
+    fn_83078540(joint, 4, 5, 20, 20, 0);
+    self->slots[6] = joint;
+    joint = &self->joints[25];
+    fn_83078540(joint, 5, 6, 20, 20, 0);
+    self->slots[7] = joint;
+    joint = &self->joints[33];
+    fn_83078540(joint, 20, 20, 20, 20, 0);
+    self->slots[8] = joint;
+    joint = &self->joints[2];
+    fn_83078540(joint, 12, 13, 20, 20, 1);
+    self->slots[9] = joint;
+    joint = &self->joints[6];
+    fn_83078540(joint, 13, 14, 20, 20, 1);
+    self->slots[10] = joint;
+    joint = &self->joints[11];
+    fn_83078540(joint, 20, 20, 20, 20, 0);
+    self->slots[11] = joint;
+    joint = &self->joints[21];
+    fn_83078540(joint, 20, 20, 20, 20, 0);
+    self->slots[12] = joint;
+    joint = &self->joints[16];
+    fn_83078540(joint, 8, 9, 20, 20, 0);
+    self->slots[13] = joint;
+    joint = &self->joints[22];
+    fn_83078540(joint, 8, 9, 20, 20, 0);
+    self->slots[14] = joint;
+    joint = &self->joints[28];
+    fn_83078540(joint, 9, 10, 20, 20, 0);
+    self->slots[15] = joint;
+    joint = &self->joints[36];
+    fn_83078540(joint, 20, 20, 20, 20, 0);
+    self->slots[16] = joint;
+    joint = &self->joints[3];
+    fn_83078540(joint, 16, 17, 20, 20, 1);
+    self->slots[17] = joint;
+    joint = &self->joints[8];
+    fn_83078540(joint, 17, 18, 20, 20, 1);
+    self->slots[18] = joint;
+    joint = &self->joints[15];
+    fn_83078540(joint, 20, 20, 20, 20, 0);
+    self->slots[19] = joint;
+    joint = &self->joints[23];
+    fn_83078540(joint, 20, 20, 20, 20, 0);
+    self->slots[20] = joint;
+    joint = &self->joints[31];
+    fn_83078540(joint, 20, 20, 20, 20, 0);
+    self->slots[22] = joint;
+    joint = &self->joints[34];
+    fn_83078540(joint, 20, 20, 20, 20, 0);
+    self->slots[24] = joint;
+    joint = &self->joints[27];
+    fn_83078540(joint, 4, 5, 20, 20, 0);
+    self->slots[21] = joint;
+    joint = &self->joints[30];
+    fn_83078540(joint, 8, 9, 20, 20, 0);
+    self->slots[23] = joint;
+    joint = &self->joints[10];
+    self->scale = VectorGetX(joint->v20);
+    return self;
 }

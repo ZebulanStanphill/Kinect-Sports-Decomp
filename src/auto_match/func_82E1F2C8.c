@@ -58,13 +58,7 @@ extern void fn_82E20E58(Out_82E1F2C8 *o);
 extern void *fn_82E21028(void *mem, int count, unsigned char unicode);
 extern void RtlInitializeCriticalSection(void *cs);
 
-static __forceinline unsigned int StrLen_82E1F2C8(const char *s)
-{
-    const char *p = s;
-    while (*p++ != 0)
-        ;
-    return (unsigned int)(p - s - 1);
-}
+extern unsigned int strlen(const char *s);
 
 void fn_82E1F2C8(Log_82E1F2C8 *self)
 {
@@ -82,7 +76,7 @@ void fn_82E1F2C8(Log_82E1F2C8 *self)
     self->enabled = c;
     if (c != 0) {
         folder = fn_82E1DE08(cfg, "LogFolder", lbl_82196582);
-        if (StrLen_82E1F2C8(folder) != 0) {
+        if (strlen(folder) != 0) {
             fn_82E200A0(folder);
         }
         self->f3c = fn_82A1E6A0(0, 1, 1, 0);

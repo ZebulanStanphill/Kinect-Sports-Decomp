@@ -1,232 +1,143 @@
+/* Visibility test of the mip-chain presenter (called by fn_82670438): returns 1 when any node of its
+   list is on screen for player 0's camera, or for player 1's when two players are active. A node
+   counts as visible when the view origin lies inside its radius in the view plane, or when the point
+   of its circle nearest to the view axis projects inside the [-1, 1] clip square. An empty list also
+   returns 1. */
+
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_825457A0();
-extern int fn_825457D8();
-extern int fn_82560690();
+typedef struct Matrix_8266FB78 {
+    __vector4 r[4];
+} Matrix_8266FB78;
 
-void fn_8266FB78(unsigned int r3)
+typedef struct Node_8266FB78 {
+    char pad00[0x10];
+    __vector4 position;         /* 0x10 */
+    float radius;               /* 0x20 */
+    struct Node_8266FB78 *next; /* 0x24 */
+} Node_8266FB78;
+
+typedef struct Presenter_8266FB78 {
+    char pad00[0xec];
+    Node_8266FB78 *nodes; /* 0xec */
+} Presenter_8266FB78;
+
+extern Matrix_8266FB78 *fn_825457D8(int view);
+extern Matrix_8266FB78 *fn_825457A0(int view);
+extern int fn_82560690(int type);
+extern float __fres(float);
+
+/* v.xyz * m with w cleared (v77 is the reserved zero register, v67 the reserved w mask). */
+static __forceinline __vector4 TransformPoint(__vector4 v, Matrix_8266FB78 m)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    double f0, f12, f13, f30, f31;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13, v67, v77;
-    unsigned int ctr;
+    __vector4 r, zero, mask;
 
-    *(double *)((stack + (-64))) = (double)(f30);
-    *(double *)((stack + (-56))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (236))));
-    r30 = r3;
-    if (((r11) != (0))) goto L_8266FBA4;
-L_8266FB9C:
-    r3 = 1;
-    goto L_8266FF2C;
-L_8266FBA4:
-    r3 = 0;
-    r3 = (unsigned int)fn_825457D8(r3);
-    r31 = r3;
-    r3 = 0;
-    r3 = (unsigned int)fn_825457A0(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (236))));
-    r29 = 16;
-    r27 = 32;
-    r28 = 48;
-    if (((r11) == (0))) goto L_8266FD6C;
-    r10 = 8;
-    r9 = ((unsigned int)stack) + (152);
-    r8 = r31 + (-8);
-    ctr = r10;
-L_8266FBF0:
-    if (--ctr != 0) goto L_8266FBF0;
-L_8266FBFC:
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r29)));
-    r10 = ((unsigned int)stack) + (208);
-    r9 = ((unsigned int)stack) + (192);
-    v12 = v67;
-    v0 = __vspltw(v13, 0x2);
-    r8 = ((unsigned int)stack) + (176);
-    v11 = __vspltw(v13, 0x1);
-    r7 = ((unsigned int)stack) + (160);
-    v10 = __vspltw(v13, 0x0);
-    v13 = v77;
-    v9 = *(const __vector4 *)(r10);
-    r6 = ((unsigned int)stack) + (144);
-    v8 = *(const __vector4 *)(r9);
-    r10 = r11 + (32);
-    v0 = __vmaddfp(v0, v8, v9);
-    v9 = *(const __vector4 *)(r8);
-    v8 = *(const __vector4 *)(r7);
-    f0 = (double)(*(const float *)(((char *)(r11) + (32))));
-    v0 = __vsel(v0, v13, v12);
-    *(__vector4 *)(r6) = v0;
-    f13 = (double)(*(const float *)((stack + (152))));
-    if (((f13) > (f0))) goto L_8266FD60;
-    v13 = __vspltisw(0x0);
-    r9 = ((unsigned int)stack) + (128);
-    v12 = __vsldoi(v13, v0, 8);
-    v10 = __vmsum4fp(v12, v12);
-    v9 = __vrsqrtefp(v10);
-    v11 = __vcmpeqfp(v10, v13);
-    v13 = __vmulfp(v10, v9);
-    v11 = __vsel(v13, v10, v11);
-    *(__vector4 *)(r9) = v11;
-    f12 = (double)(*(const float *)((stack + (128))));
-    if (((f12) < (f0))) goto L_8266FB9C;
-    v13 = __vrefp(v11);
-    v12 = __lvlx((const void *)(r10), (int)(0));
-    v10 = *(const __vector4 *)(((const char *)(r3) + (int)(r27)));
-    r10 = ((unsigned int)stack) + (112);
-    v12 = __vspltw(v12, 0x0);
-    v11 = *(const __vector4 *)(r3);
-    v8 = *(const __vector4 *)(((const char *)(r3) + (int)(r29)));
-    r9 = ((unsigned int)stack) + (112);
-    v9 = *(const __vector4 *)(((const char *)(r3) + (int)(r28)));
-    v7 = __vmrghw(v11, v10);
-    v11 = __vmrglw(v11, v10);
-    r8 = ((unsigned int)stack) + (96);
-    v10 = __vmrghw(v8, v9);
-    r7 = ((unsigned int)stack) + (80);
-    v9 = __vmrglw(v8, v9);
-    r6 = ((unsigned int)stack) + (96);
-    v8 = __vmrghw(v7, v10);
-    v10 = __vmrglw(v7, v10);
-    v13 = __vmulfp(v0, v13);
-    v7 = __vmrghw(v11, v9);
-    v11 = __vmrglw(v11, v9);
-    v13 = __vmulfp(v13, v12);
-    v0 = __vsubfp(v0, v13);
-    *(__vector4 *)(r10) = v0;
-    *(float *)((stack + (124))) = (float)(f31);
-    *(float *)((stack + (120))) = (float)(f13);
-    v0 = *(const __vector4 *)(r9);
-    v12 = __vmsum4fp(v0, v10);
-    v13 = __vmsum4fp(v0, v8);
-    v10 = __vmsum4fp(v0, v7);
-    v0 = __vmsum4fp(v0, v11);
-    v13 = __vmrghw(v13, v10);
-    v0 = __vmrghw(v12, v0);
-    v0 = __vmrghw(v13, v0);
-    *(__vector4 *)(r8) = v0;
-    f0 = (double)(*(const float *)((stack + (108))));
-    *(float *)((stack + (80))) = (float)(f0);
-    v13 = __lvlx((const void *)(r7), (int)(0));
-    v13 = __vspltw(v13, 0x0);
-    v0 = __vmulfp(v0, v13);
-    *(__vector4 *)(r6) = v0;
-    f0 = (double)(*(const float *)((stack + (96))));
-    if (((f0) <= (f30))) goto L_8266FD60;
-    if (((f0) >= (f31))) goto L_8266FD60;
-    f0 = (double)(*(const float *)((stack + (100))));
-    if (((f0) <= (f30))) goto L_8266FD60;
-    if (((f0) < (f31))) goto L_8266FB9C;
-L_8266FD60:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    if (((r11) != (0))) goto L_8266FBFC;
-L_8266FD6C:
-    r3 = 2;
-    r3 = (unsigned int)fn_82560690(r3);
-    if (((int)(r3) <= (int)(1))) goto L_8266FF28;
-    r3 = 1;
-    r3 = (unsigned int)fn_825457D8(r3);
-    r31 = r3;
-    r3 = 1;
-    r3 = (unsigned int)fn_825457A0(r3);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (236))));
-    if (((r8) == (0))) goto L_8266FF28;
-    r11 = 8;
-    r10 = ((unsigned int)stack) + (152);
-    r9 = r31 + (-8);
-    ctr = r11;
-L_8266FDAC:
-    if (--ctr != 0) goto L_8266FDAC;
-L_8266FDB8:
-    v13 = *(const __vector4 *)(((const char *)(r8) + (int)(r29)));
-    r11 = ((unsigned int)stack) + (208);
-    r10 = ((unsigned int)stack) + (192);
-    v12 = v67;
-    v0 = __vspltw(v13, 0x2);
-    r9 = ((unsigned int)stack) + (176);
-    v11 = __vspltw(v13, 0x1);
-    r7 = ((unsigned int)stack) + (160);
-    v10 = __vspltw(v13, 0x0);
-    v13 = v77;
-    v9 = *(const __vector4 *)(r11);
-    r6 = ((unsigned int)stack) + (128);
-    v8 = *(const __vector4 *)(r10);
-    r11 = r8 + (32);
-    v0 = __vmaddfp(v0, v8, v9);
-    v9 = *(const __vector4 *)(r9);
-    v8 = *(const __vector4 *)(r7);
-    f0 = (double)(*(const float *)(((char *)(r8) + (32))));
-    v0 = __vsel(v0, v13, v12);
-    *(__vector4 *)(r6) = v0;
-    f13 = (double)(*(const float *)((stack + (136))));
-    if (((f13) > (f0))) goto L_8266FF1C;
-    v13 = __vspltisw(0x0);
-    r10 = ((unsigned int)stack) + (144);
-    v12 = __vsldoi(v13, v0, 8);
-    v10 = __vmsum4fp(v12, v12);
-    v9 = __vrsqrtefp(v10);
-    v11 = __vcmpeqfp(v10, v13);
-    v13 = __vmulfp(v10, v9);
-    v11 = __vsel(v13, v10, v11);
-    *(__vector4 *)(r10) = v11;
-    f12 = (double)(*(const float *)((stack + (144))));
-    if (((f12) < (f0))) goto L_8266FB9C;
-    v13 = __vrefp(v11);
-    v12 = __lvlx((const void *)(r11), (int)(0));
-    v10 = *(const __vector4 *)(((const char *)(r3) + (int)(r27)));
-    r11 = ((unsigned int)stack) + (112);
-    v12 = __vspltw(v12, 0x0);
-    v11 = *(const __vector4 *)(r3);
-    v8 = *(const __vector4 *)(((const char *)(r3) + (int)(r29)));
-    r10 = ((unsigned int)stack) + (112);
-    v9 = *(const __vector4 *)(((const char *)(r3) + (int)(r28)));
-    v7 = __vmrghw(v11, v10);
-    v11 = __vmrglw(v11, v10);
-    r9 = ((unsigned int)stack) + (96);
-    v10 = __vmrghw(v8, v9);
-    r7 = ((unsigned int)stack) + (96);
-    v9 = __vmrglw(v8, v9);
-    r6 = ((unsigned int)stack) + (80);
-    v8 = __vmrghw(v7, v10);
-    v10 = __vmrglw(v7, v10);
-    v13 = __vmulfp(v0, v13);
-    v7 = __vmrghw(v11, v9);
-    v11 = __vmrglw(v11, v9);
-    v13 = __vmulfp(v13, v12);
-    v0 = __vsubfp(v0, v13);
-    *(__vector4 *)(r11) = v0;
-    *(float *)((stack + (124))) = (float)(f31);
-    *(float *)((stack + (120))) = (float)(f13);
-    v0 = *(const __vector4 *)(r10);
-    v12 = __vmsum4fp(v0, v10);
-    v13 = __vmsum4fp(v0, v8);
-    v10 = __vmsum4fp(v0, v7);
-    v0 = __vmsum4fp(v0, v11);
-    v13 = __vmrghw(v13, v10);
-    v0 = __vmrghw(v12, v0);
-    v0 = __vmrghw(v13, v0);
-    *(__vector4 *)(r9) = v0;
-    f0 = (double)(*(const float *)((stack + (108))));
-    *(float *)((stack + (80))) = (float)(f0);
-    v13 = __lvlx((const void *)(r6), (int)(0));
-    v13 = __vspltw(v13, 0x0);
-    v0 = __vmulfp(v0, v13);
-    *(__vector4 *)(r7) = v0;
-    f0 = (double)(*(const float *)((stack + (96))));
-    if (((f0) <= (f30))) goto L_8266FF1C;
-    if (((f0) >= (f31))) goto L_8266FF1C;
-    f0 = (double)(*(const float *)((stack + (100))));
-    if (((f0) <= (f30))) goto L_8266FF1C;
-    if (((f0) < (f31))) goto L_8266FB9C;
-L_8266FF1C:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (36))));
-    if (((r8) != (0))) goto L_8266FDB8;
-L_8266FF28:
-    r3 = 0;
-L_8266FF2C:
-    f30 = (double)(*(const double *)((stack + (-64))));
-    f31 = (double)(*(const double *)((stack + (-56))));
-    return;
+    r = __vmaddfp(__vspltw(v, 2), m.r[2], m.r[3]);
+    r = __vmaddfp(__vspltw(v, 1), m.r[1], r);
+    r = __vmaddfp(__vspltw(v, 0), m.r[0], r);
+    zero = __VMXGetReg(77);
+    mask = __VMXGetReg(67);
+    return __vsel(r, zero, mask);
+}
+
+/* Estimated length of v.xy, replicated. */
+static __forceinline __vector4 Length2(__vector4 v)
+{
+    __vector4 zero, d, rsq, isZero;
+
+    zero = __vspltisw(0);
+    d = __vsldoi(zero, v, 8);
+    d = __vmsum4fp(d, d);
+    rsq = __vrsqrtefp(d);
+    isZero = __vcmpeqfp(d, zero);
+    return __vsel(__vmulfp(d, rsq), d, isZero);
+}
+
+static __forceinline __vector4 Replicate(float value)
+{
+    return __vspltw(__lvlx(&value, 0), 0);
+}
+
+static __forceinline __vector4 ReplicatePtr(const float *value)
+{
+    return __vspltw(__lvlx(value, 0), 0);
+}
+
+static __forceinline Matrix_8266FB78 Transpose(const Matrix_8266FB78 *m)
+{
+    Matrix_8266FB78 p;
+    Matrix_8266FB78 t;
+
+    p.r[0] = __vmrghw(m->r[0], m->r[2]);
+    p.r[1] = __vmrghw(m->r[1], m->r[3]);
+    p.r[2] = __vmrglw(m->r[0], m->r[2]);
+    p.r[3] = __vmrglw(m->r[1], m->r[3]);
+    t.r[0] = __vmrghw(p.r[0], p.r[1]);
+    t.r[1] = __vmrglw(p.r[0], p.r[1]);
+    t.r[2] = __vmrghw(p.r[2], p.r[3]);
+    t.r[3] = __vmrglw(p.r[2], p.r[3]);
+    return t;
+}
+
+/* v * m for a full 4-component vector, as four dot products with the transposed matrix. */
+static __forceinline __vector4 Transform(__vector4 v, const Matrix_8266FB78 *m)
+{
+    Matrix_8266FB78 t = Transpose(m);
+    __vector4 dot[4];
+
+    dot[0] = __vmsum4fp(v, t.r[0]);
+    dot[1] = __vmsum4fp(v, t.r[1]);
+    dot[2] = __vmsum4fp(v, t.r[2]);
+    dot[3] = __vmsum4fp(v, t.r[3]);
+    dot[0] = __vmrghw(dot[0], dot[2]);
+    dot[1] = __vmrghw(dot[1], dot[3]);
+    return __vmrghw(dot[0], dot[1]);
+}
+
+static __forceinline int AnyVisible(Presenter_8266FB78 *self, int view)
+{
+    Matrix_8266FB78 *viewMatrix = fn_825457D8(view);
+    Matrix_8266FB78 *projection = fn_825457A0(view);
+    Node_8266FB78 *node;
+
+    for (node = self->nodes; node != 0; node = node->next) {
+        __vector4 p = TransformPoint(node->position, *viewMatrix);
+        float radius = node->radius;
+        float depth = p.z;
+
+        if (depth <= radius) {
+            __vector4 length = Length2(p);
+            __vector4 edge;
+            __vector4 clip;
+
+            if (length.x < radius) {
+                return 1;
+            }
+            edge = __vsubfp(p, __vmulfp(__vmulfp(p, __vrefp(length)), ReplicatePtr(&node->radius)));
+            edge.z = depth;
+            edge.w = 1.0f;
+            clip = Transform(edge, projection);
+            clip = __vmulfp(clip, Replicate(__fres(clip.w)));
+            if (clip.x > -1.0f && clip.x < 1.0f && clip.y > -1.0f && clip.y < 1.0f) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+int fn_8266FB78(Presenter_8266FB78 *self)
+{
+    if (self->nodes == 0) {
+        return 1;
+    }
+    if (AnyVisible(self, 0)) {
+        return 1;
+    }
+    if (fn_82560690(2) > 1) {
+        if (AnyVisible(self, 1)) {
+            return 1;
+        }
+    }
+    return 0;
 }

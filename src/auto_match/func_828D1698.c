@@ -1,127 +1,101 @@
-typedef struct Obj_828D1698 {
-  char pad0[0x80];
-  unsigned char f80;
-  char pad81[3];
-  unsigned f84;
-  int f88;
-  int f8c;
-  unsigned f90;
-  char pad94[4];
-  char s98[8];
-  unsigned fa0;
-  unsigned fa4;
-  char sa8[0x1c];
-  unsigned char fc4;
-  unsigned char fc5;
-  unsigned char fc6;
-} Obj_828D1698;
-extern int fn_82230360(void *, char *, int);
-extern int fn_8224BE90(void *, char *, int, int, int, int);
-extern long long fn_823AA970(void);
-extern int *fn_8288A398(void);
-extern int fn_828E9D50(void *, long long);
-extern int fn_828E9D90(void *);
-extern int fn_828E9DA8(void *);
-extern unsigned fn_828E9FF8(void *, int);
-extern void fn_828EA180(void *, void *, int);
+typedef unsigned int size_t;
+size_t strlen(const char *text);
 
-static __forceinline int Rem(void *r)
+typedef struct BitReader_828D1698 BitReader_828D1698;
+
+typedef struct Session_828D1698 {
+    char pad0[0x38];
+    unsigned int protocol; /* 0x38 */
+} Session_828D1698;
+
+typedef struct String_828D1698 {
+    char data[0x1c];
+} String_828D1698;
+
+typedef struct Packet_828D1698 {
+    char pad0[0x80];
+    unsigned char valid;    /* 0x80 */
+    unsigned int protocol;  /* 0x84 */
+    unsigned int field88;   /* 0x88 */
+    unsigned int field8C;   /* 0x8c */
+    unsigned int field90;   /* 0x90 */
+    char pad94[4];
+    char id[8];             /* 0x98 */
+    unsigned int fieldA0;   /* 0xa0 */
+    unsigned int fieldA4;   /* 0xa4 */
+    String_828D1698 name;   /* 0xa8 */
+    unsigned char fieldC4;  /* 0xc4 */
+    unsigned char fieldC5;  /* 0xc5 */
+    unsigned char fieldC6;  /* 0xc6 */
+} Packet_828D1698;
+
+extern void *fn_82230360(String_828D1698 *self, const char *text, unsigned int length);
+extern void fn_8224BE90(BitReader_828D1698 *reader, char *buffer, int size, int a, int b, int c);
+extern unsigned int fn_823AA970(BitReader_828D1698 *reader);
+extern Session_828D1698 *fn_8288A398(void);
+extern void fn_828E9D50(BitReader_828D1698 *reader, unsigned int position);
+extern int fn_828E9D90(BitReader_828D1698 *reader);
+extern int fn_828E9DA8(BitReader_828D1698 *reader);
+extern unsigned int fn_828E9FF8(BitReader_828D1698 *reader, int bits);
+extern void fn_828EA180(BitReader_828D1698 *reader, void *out, int bytes);
+
+static __forceinline int BitsLeft(BitReader_828D1698 *reader)
 {
-  int a = fn_828E9DA8(r);
-  int b = fn_828E9D90(r);
-  return a - b;
+    return fn_828E9DA8(reader) - fn_828E9D90(reader);
 }
 
-long long fn_828D1698(Obj_828D1698 *o, void *r)
+static __forceinline unsigned int ReadBits(BitReader_828D1698 *reader, int bits)
 {
-  unsigned v, t;
-  long long l;
-  if (Rem(r) >= 0x10) {
-    v = fn_828E9FF8(r, 0x10);
-  } else {
-    v = 0;
-  }
-  o->f84 = v;
-  if (o->f84 != (unsigned)fn_8288A398()[0xe]) {
-    o->f80 = 0;
-    return fn_828E9D50(r, fn_823AA970());
-  }
-  o->f80 = 1;
-  if (Rem(r) >= 0x40) {
-    fn_828EA180(r, o->s98, 8);
-  }
-  if (Rem(r) >= 1 && fn_828E9FF8(r, 1) != 0) {
-    if (Rem(r) >= 2) {
-      o->f88 = fn_828E9FF8(r, 2) + 1;
-    } else {
-      o->f88 = 1;
+    if (BitsLeft(reader) >= bits) {
+        return fn_828E9FF8(reader, bits);
     }
-  } else {
-    o->f88 = 1;
-  }
-  if (Rem(r) >= 1 && fn_828E9FF8(r, 1) != 0) {
-    if (Rem(r) >= 2) {
-      t = fn_828E9FF8(r, 2) + 1;
-    } else {
-      t = 1;
+    return 0;
+}
+
+void fn_828D1698(Packet_828D1698 *self, BitReader_828D1698 *reader)
+{
+    self->protocol = ReadBits(reader, 16);
+    if (self->protocol != fn_8288A398()->protocol) {
+        self->valid = 0;
+        fn_828E9D50(reader, fn_823AA970(reader));
+        return;
     }
-  } else {
-    t = o->f88;
-  }
-  o->f8c = t;
-  if (Rem(r) >= 1 && fn_828E9FF8(r, 1) != 0) {
-    if (Rem(r) >= 4) {
-      o->f90 = fn_828E9FF8(r, 4);
-    } else {
-      o->f90 = 0;
+    self->valid = 1;
+    if (BitsLeft(reader) >= 64) {
+        fn_828EA180(reader, self->id, 8);
     }
-  } else {
-    o->f90 = 0;
-  }
-  if (Rem(r) >= 8) {
-    v = fn_828E9FF8(r, 8);
-  } else {
-    v = 0;
-  }
-  o->fa0 = v;
-  if (Rem(r) >= 8) {
-    v = fn_828E9FF8(r, 8);
-  } else {
-    v = 0;
-  }
-  o->fa4 = v;
-  if (Rem(r) >= 1 && fn_828E9FF8(r, 1) != 0) {
-    if (Rem(r) >= 8) {
-      o->fc4 = fn_828E9FF8(r, 8);
+    if (ReadBits(reader, 1) != 0) {
+        self->field88 = ReadBits(reader, 2) + 1;
     } else {
-      o->fc4 = 0;
+        self->field88 = 1;
     }
-  } else {
-    o->fc4 = 0;
-  }
-  if (Rem(r) >= 1 && fn_828E9FF8(r, 1) != 0) {
-    if (Rem(r) >= 8) {
-      o->fc5 = fn_828E9FF8(r, 8);
+    if (ReadBits(reader, 1) != 0) {
+        self->field8C = ReadBits(reader, 2) + 1;
     } else {
-      o->fc5 = 0;
+        self->field8C = self->field88;
     }
-  } else {
-    o->fc5 = 0;
-  }
-  if (Rem(r) > 0 && fn_828E9FF8(r, 1) != 0) {
-    char buf[256];
-    char *p;
-    fn_8224BE90(r, buf, 0x100, 1, 0, 0);
-    p = buf;
-    do { } while (*p++ != 0);
-    fn_82230360(o->sa8, buf, p - buf - 1);
-  }
-  if (Rem(r) >= 1) {
-    l = fn_828E9FF8(r, 1);
-    o->fc6 = 1 - (l == 0);
-  } else {
-    l = 0;
-    o->fc6 = 0;
-  }
-  return l;
+    if (ReadBits(reader, 1) != 0) {
+        self->field90 = ReadBits(reader, 4);
+    } else {
+        self->field90 = 0;
+    }
+    self->fieldA0 = ReadBits(reader, 8);
+    self->fieldA4 = ReadBits(reader, 8);
+    if (ReadBits(reader, 1) != 0) {
+        self->fieldC4 = (unsigned char)ReadBits(reader, 8);
+    } else {
+        self->fieldC4 = 0;
+    }
+    if (ReadBits(reader, 1) != 0) {
+        self->fieldC5 = (unsigned char)ReadBits(reader, 8);
+    } else {
+        self->fieldC5 = 0;
+    }
+    if (ReadBits(reader, 1) != 0) {
+        char buffer[256];
+
+        fn_8224BE90(reader, buffer, 256, 1, 0, 0);
+        fn_82230360(&self->name, buffer, strlen(buffer));
+    }
+    self->fieldC6 = ReadBits(reader, 1) != 0;
 }

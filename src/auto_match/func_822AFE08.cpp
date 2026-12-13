@@ -1,166 +1,280 @@
+// Constructor of one sport's team tactic state machine, a class derived from TeamTacticStateMan
+// (the base constructor names the machine "TeamTacticStateMan State Machine"). It creates the
+// machine's seven tactic states, each inside its own reference-counted block, and adds every one
+// to the machine as a shared pointer to the state base class.
+//
+// The shared pointer is the game's library one (block = vtable, use count, weak count, then the
+// object itself; fn_822315A0 drops one use). The classes below are placeholders with that layout.
+// The state classes for kinds 3 and 4 share one vtable in the game, so they are two classes that
+// inherit everything from a common one.
+//
+// LTCG lane: the unit is linked with func_82365BD8.c (the shared pointer's out-of-line copy
+// constructor). Knowing that it does not change its source lets the seven local pointers share
+// one stack slot and stay in registers for their destructors, as in the original.
 #include <new>
 
 extern "C" {
-void fn_822315A0(void *p);
-void fn_822AF0A8(void *self, int src);
-void fn_822C64E0(void *self, void *x);
-void *fn_82365BD8(void *out, void *sp);
-void *fn_8265C9E0(int size);
-extern unsigned int lbl_821AC578;
-extern unsigned int lbl_821AC654;
-extern unsigned int lbl_821AC678;
-extern unsigned int lbl_821AC69C;
-extern unsigned int lbl_821AC6B8;
-extern unsigned int lbl_821AC6DC;
-extern unsigned int lbl_821AC6F8;
-extern unsigned int lbl_821AD588;
+void fn_822315A0(void *counter);
 }
 
-struct Obj4_822AFE08 {
-    void *vt;
-    int a;
-    int kind;
-    int b;
-    int c;
-    __forceinline Obj4_822AFE08(int b_, int a_, int c_)
+class RefCount_822AFE08
+{
+  public:
+    RefCount_822AFE08() : m_uses(1), m_weaks(1) {}
+    void Release() { fn_822315A0(this); }
+
+  private:
+    virtual void Destroy() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void Reserved();
+    virtual void *GetDeleter(const void *type) const;
+
+    long m_uses;
+    long m_weaks;
+};
+
+// A reference-counted block that holds its object.
+template <class T> class RefCountObject_822AFE08 : public RefCount_822AFE08
+{
+  public:
+    template <class A, class B> RefCountObject_822AFE08(A a, B b)
     {
-        a = a_;
-        b = b_;
-        c = c_;
-        kind = 2;
-        vt = &lbl_821AC69C;
+        ::new ((void *)m_storage) T(a, b);
     }
-};
-
-struct Obj3_822AFE08 {
-    void *vt;
-    int a;
-    int kind;
-    int b;
-    __forceinline Obj3_822AFE08(int b_, int a_, int kind_, void *vt_)
+    template <class A, class B, class C> RefCountObject_822AFE08(A a, B b, C c)
     {
-        a = a_;
-        b = b_;
-        kind = kind_;
-        vt = vt_;
+        ::new ((void *)m_storage) T(a, b, c);
     }
+    T *Get() { return (T *)m_storage; }
+
+  private:
+    virtual void Destroy();
+    virtual void DeleteThis();
+
+    char m_storage[sizeof(T)];
 };
 
-struct Blk4_822AFE08 {
-    void *vt;
-    int uses;
-    int weaks;
-    int storage[5];
-};
-
-struct Blk3_822AFE08 {
-    void *vt;
-    int uses;
-    int weaks;
-    int storage[4];
-};
-
-struct Ptr_822AFE08 {
-    void *obj;
-    void *ref;
-};
-
-static __forceinline Blk4_822AFE08 *make4_822AFE08(int b, int a, int c)
+template <class T> class SharedPtr_822AFE08
 {
-    Blk4_822AFE08 *p = (Blk4_822AFE08 *)fn_8265C9E0(0x20);
-    if (p != 0) {
-        p->uses = 1;
-        p->weaks = 1;
-        p->vt = &lbl_821AD588;
-        new ((void *)p->storage) Obj4_822AFE08(b, a, c);
-        return p;
+  public:
+    SharedPtr_822AFE08() : m_ptr(0), m_rep(0) {}
+    SharedPtr_822AFE08(const SharedPtr_822AFE08 &other);
+    ~SharedPtr_822AFE08()
+    {
+        if (m_rep != 0) {
+            m_rep->Release();
+        }
     }
-    return 0;
+    void Reset(T *ptr, RefCount_822AFE08 *rep)
+    {
+        if (m_rep != 0) {
+            m_rep->Release();
+        }
+        m_rep = rep;
+        m_ptr = ptr;
+    }
+
+  private:
+    T *m_ptr;
+    RefCount_822AFE08 *m_rep;
+};
+
+template <class T, class A, class B> SharedPtr_822AFE08<T> MakeShared_822AFE08(A a, B b)
+{
+    RefCountObject_822AFE08<T> *block = new RefCountObject_822AFE08<T>(a, b);
+    SharedPtr_822AFE08<T> result;
+    result.Reset(block->Get(), block);
+    return result;
 }
 
-static __forceinline Blk3_822AFE08 *make3_822AFE08(int b, int a, int kind, void *vt)
+template <class T, class A, class B, class C> SharedPtr_822AFE08<T> MakeShared_822AFE08(A a, B b, C c)
 {
-    Blk3_822AFE08 *p = (Blk3_822AFE08 *)fn_8265C9E0(0x1c);
-    if (p != 0) {
-        p->uses = 1;
-        p->weaks = 1;
-        p->vt = &lbl_821AD588;
-        new ((void *)p->storage) Obj3_822AFE08(b, a, kind, vt);
-        return p;
-    }
-    return 0;
+    RefCountObject_822AFE08<T> *block = new RefCountObject_822AFE08<T>(a, b, c);
+    SharedPtr_822AFE08<T> result;
+    result.Reset(block->Get(), block);
+    return result;
 }
 
-extern "C" int *fn_822AFE08(int *param_1, int param_2)
+struct Team_822AFE08;
+struct Tactics_822AFE08;
+struct Opponent_822AFE08;
+
+// Base class of the tactic states. Every state overrides Update only.
+class TacticState_822AFE08
 {
-    Blk4_822AFE08 *p1;
-    Blk3_822AFE08 *p2;
-    Blk3_822AFE08 *p3;
-    Blk3_822AFE08 *p4;
-    Blk3_822AFE08 *p5;
-    Blk3_822AFE08 *p6;
-    Blk3_822AFE08 *p7;
-    Ptr_822AFE08 sp;
-    Ptr_822AFE08 tmp;
-
-    fn_822AF0A8(param_1, param_2);
-    *(void **)param_1 = &lbl_821AC578;
-
-    p1 = make4_822AFE08(param_1[0x12], param_1[0x13], **(int **)(param_2 + 0x2c));
-    sp.obj = p1->storage;
-    sp.ref = p1;
-    fn_822C64E0(param_1, fn_82365BD8(&tmp, &sp));
-
-    p2 = make3_822AFE08(param_1[0x12], param_1[0x13], 3, &lbl_821AC6DC);
-    sp.obj = p2->storage;
-    sp.ref = p2;
-    fn_822C64E0(param_1, fn_82365BD8(&tmp, &sp));
-
-    p3 = make3_822AFE08(param_1[0x12], param_1[0x13], 4, &lbl_821AC6DC);
-    sp.obj = p3->storage;
-    sp.ref = p3;
-    fn_822C64E0(param_1, fn_82365BD8(&tmp, &sp));
-
-    p4 = make3_822AFE08(param_1[0x12], param_1[0x13], 5, &lbl_821AC6F8);
-    sp.obj = p4->storage;
-    sp.ref = p4;
-    fn_822C64E0(param_1, fn_82365BD8(&tmp, &sp));
-
-    p5 = make3_822AFE08(param_1[0x12], param_1[0x13], 1, &lbl_821AC6B8);
-    sp.obj = p5->storage;
-    sp.ref = p5;
-    fn_822C64E0(param_1, fn_82365BD8(&tmp, &sp));
-
-    p6 = make3_822AFE08(param_1[0x12], param_1[0x13], 6, &lbl_821AC654);
-    sp.obj = p6->storage;
-    sp.ref = p6;
-    fn_822C64E0(param_1, fn_82365BD8(&tmp, &sp));
-
-    p7 = make3_822AFE08(param_1[0x12], param_1[0x13], 7, &lbl_821AC678);
-    sp.obj = p7->storage;
-    sp.ref = p7;
-    fn_822C64E0(param_1, fn_82365BD8(&tmp, &sp));
-
-    if (p7 != 0) {
-        fn_822315A0(p7);
+  public:
+    TacticState_822AFE08(Tactics_822AFE08 *tactics, Team_822AFE08 *team)
+        : m_team(team), m_tactics(tactics)
+    {
     }
-    if (p6 != 0) {
-        fn_822315A0(p6);
+    virtual int GetType();
+    virtual void Update();
+    virtual void Reserved2();
+    virtual void Reserved3();
+    virtual void Reserved4();
+    virtual void Reserved5();
+    virtual void Reserved6();
+
+  protected:
+    Team_822AFE08 *m_team;
+    int m_kind;
+    Tactics_822AFE08 *m_tactics;
+};
+
+class TacticState1_822AFE08 : public TacticState_822AFE08
+{
+  public:
+    TacticState1_822AFE08(Tactics_822AFE08 *tactics, Team_822AFE08 *team)
+        : TacticState_822AFE08(tactics, team)
+    {
+        m_kind = 1;
     }
-    if (p5 != 0) {
-        fn_822315A0(p5);
+    virtual void Update();
+};
+
+class TacticState2_822AFE08 : public TacticState_822AFE08
+{
+  public:
+    TacticState2_822AFE08(Tactics_822AFE08 *tactics, Team_822AFE08 *team, Opponent_822AFE08 *opponent)
+        : TacticState_822AFE08(tactics, team), m_opponent(opponent)
+    {
+        m_kind = 2;
     }
-    if (p4 != 0) {
-        fn_822315A0(p4);
+    virtual void Update();
+
+  private:
+    Opponent_822AFE08 *m_opponent;
+};
+
+class TacticStateSide_822AFE08 : public TacticState_822AFE08
+{
+  public:
+    TacticStateSide_822AFE08(Tactics_822AFE08 *tactics, Team_822AFE08 *team)
+        : TacticState_822AFE08(tactics, team)
+    {
     }
-    if (p3 != 0) {
-        fn_822315A0(p3);
+    virtual void Update();
+};
+
+class TacticState3_822AFE08 : public TacticStateSide_822AFE08
+{
+  public:
+    TacticState3_822AFE08(Tactics_822AFE08 *tactics, Team_822AFE08 *team)
+        : TacticStateSide_822AFE08(tactics, team)
+    {
+        m_kind = 3;
     }
-    if (p2 != 0) {
-        fn_822315A0(p2);
+};
+
+class TacticState4_822AFE08 : public TacticStateSide_822AFE08
+{
+  public:
+    TacticState4_822AFE08(Tactics_822AFE08 *tactics, Team_822AFE08 *team)
+        : TacticStateSide_822AFE08(tactics, team)
+    {
+        m_kind = 4;
     }
-    if (p1 != 0) {
-        fn_822315A0(p1);
+};
+
+class TacticState5_822AFE08 : public TacticState_822AFE08
+{
+  public:
+    TacticState5_822AFE08(Tactics_822AFE08 *tactics, Team_822AFE08 *team)
+        : TacticState_822AFE08(tactics, team)
+    {
+        m_kind = 5;
     }
-    return param_1;
+    virtual void Update();
+};
+
+class TacticState6_822AFE08 : public TacticState_822AFE08
+{
+  public:
+    TacticState6_822AFE08(Tactics_822AFE08 *tactics, Team_822AFE08 *team)
+        : TacticState_822AFE08(tactics, team)
+    {
+        m_kind = 6;
+    }
+    virtual void Update();
+};
+
+class TacticState7_822AFE08 : public TacticState_822AFE08
+{
+  public:
+    TacticState7_822AFE08(Tactics_822AFE08 *tactics, Team_822AFE08 *team)
+        : TacticState_822AFE08(tactics, team)
+    {
+        m_kind = 7;
+    }
+    virtual void Update();
+};
+
+struct TeamTacticSetup_822AFE08 {
+    char unknown00[0x24];
+    Tactics_822AFE08 *tactics;
+    Team_822AFE08 *team;
+    Opponent_822AFE08 **opponent;
+};
+
+// A shared pointer to the state base class as fn_822C64E0 (TeamTacticStateMan's "add state")
+// receives it: by value, so the caller copy-constructs it in place with fn_82365BD8, which like
+// every constructor returns the object it built, and the callee destroys it.
+struct StateArgument_822AFE08 {
+    TacticState_822AFE08 *state;
+    RefCount_822AFE08 *counter;
+};
+
+extern "C" {
+StateArgument_822AFE08 *fn_82365BD8(StateArgument_822AFE08 *self, const void *other);
+void fn_822C64E0(class TeamTacticStateMan *self, StateArgument_822AFE08 *state);
+}
+
+class TeamTacticStateMan
+{
+  public:
+    TeamTacticStateMan(const TeamTacticSetup_822AFE08 &setup);
+    virtual void Destroy(bool release);
+    virtual void Update();
+    template <class T> void AddState(const SharedPtr_822AFE08<T> &state)
+    {
+        StateArgument_822AFE08 argument;
+        fn_822C64E0(this, fn_82365BD8(&argument, &state));
+    }
+
+  protected:
+    char m_machine[0x44];
+    Tactics_822AFE08 *m_tactics;
+    Team_822AFE08 *m_team;
+};
+
+class SportTeamTacticStateMan_822AFE08 : public TeamTacticStateMan
+{
+  public:
+    SportTeamTacticStateMan_822AFE08(const TeamTacticSetup_822AFE08 &setup);
+};
+
+SportTeamTacticStateMan_822AFE08::SportTeamTacticStateMan_822AFE08(const TeamTacticSetup_822AFE08 &setup)
+    : TeamTacticStateMan(setup)
+{
+    SharedPtr_822AFE08<TacticState2_822AFE08> state2 =
+        MakeShared_822AFE08<TacticState2_822AFE08>(m_tactics, m_team, *setup.opponent);
+    AddState(state2);
+    SharedPtr_822AFE08<TacticState3_822AFE08> state3 =
+        MakeShared_822AFE08<TacticState3_822AFE08>(m_tactics, m_team);
+    AddState(state3);
+    SharedPtr_822AFE08<TacticState4_822AFE08> state4 =
+        MakeShared_822AFE08<TacticState4_822AFE08>(m_tactics, m_team);
+    AddState(state4);
+    SharedPtr_822AFE08<TacticState5_822AFE08> state5 =
+        MakeShared_822AFE08<TacticState5_822AFE08>(m_tactics, m_team);
+    AddState(state5);
+    SharedPtr_822AFE08<TacticState1_822AFE08> state1 =
+        MakeShared_822AFE08<TacticState1_822AFE08>(m_tactics, m_team);
+    AddState(state1);
+    SharedPtr_822AFE08<TacticState6_822AFE08> state6 =
+        MakeShared_822AFE08<TacticState6_822AFE08>(m_tactics, m_team);
+    AddState(state6);
+    SharedPtr_822AFE08<TacticState7_822AFE08> state7 =
+        MakeShared_822AFE08<TacticState7_822AFE08>(m_tactics, m_team);
+    AddState(state7);
 }

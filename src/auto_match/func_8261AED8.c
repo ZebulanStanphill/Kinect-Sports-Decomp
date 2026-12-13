@@ -1,286 +1,278 @@
+/* Ray-hit collector callback: filters a hit by shape type, surface material and ignore list, then
+   fills the collector's hit record (position, normal, surface, hit geometry, body, shape key). */
+
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_825C2E68();
-extern int fn_82D41968();
-extern unsigned int lbl_82132D10[];
-extern float ltcg_pool_0_0f;
+typedef struct Shape_8261AED8 {
+    void *vtable; /* 0x00 */
+    int pad04[2];
+    int type; /* 0x0c */
+} Shape_8261AED8;
 
-void fn_8261AED8(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Float4_8261AED8 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Float4_8261AED8;
+
+typedef struct Triangle_8261AED8 {
+    Shape_8261AED8 base; /* 0x00 */
+    char pad10[0x10];
+    Float4_8261AED8 a; /* 0x20 */
+    Float4_8261AED8 b; /* 0x30 */
+    Float4_8261AED8 c; /* 0x40 */
+} Triangle_8261AED8;
+
+typedef struct CdBody_8261AED8 {
+    Shape_8261AED8 *shape;          /* 0x00 */
+    unsigned int shapeKey;          /* 0x04 */
+    void *motion;                   /* 0x08 */
+    struct CdBody_8261AED8 *parent; /* 0x0c */
+    signed char ownerOffset;        /* 0x10 */
+    char pad11[7];
+    unsigned char type; /* 0x18 */
+} CdBody_8261AED8;
+
+typedef struct Entity_8261AED8 {
+    void *vtable; /* 0x00 */
+    int pad04[2];
+    void *userData; /* 0x0c */
+} Entity_8261AED8;
+
+typedef struct Material_8261AED8 {
+    int pad00;
+    unsigned char surface; /* 0x04 */
+    unsigned int flags;    /* 0x08 */
+} Material_8261AED8;
+
+typedef struct RayHit_8261AED8 {
+    __vector4 normal; /* 0x00 */
+    float fraction;   /* 0x10 */
+} RayHit_8261AED8;
+
+typedef struct Geometry_8261AED8 {
+    int type;  /* 0x00 */
+    int size;  /* 0x04 */
+    int count; /* 0x08 */
+    int pad0c;
+    __vector4 v[3]; /* 0x10 */
+} Geometry_8261AED8;
+
+typedef struct HitRecord_8261AED8 {
+    __vector4 position;         /* 0x00 */
+    __vector4 normal;           /* 0x10 */
+    unsigned short pad20;       /* 0x20 */
+    unsigned char valid;        /* 0x22 */
+    unsigned char surface;      /* 0x23 */
+    unsigned int flags;         /* 0x24 */
+    void *object;               /* 0x28 */
+    int part;                   /* 0x2c */
+    Geometry_8261AED8 geometry; /* 0x30 */
+    int pad70;
+    Entity_8261AED8 *entity; /* 0x74 */
+    unsigned int shapeKey;   /* 0x78 */
+} HitRecord_8261AED8;
+
+typedef struct RayCollector_8261AED8 {
+    void *vtable;               /* 0x00 */
+    float earlyOut;             /* 0x04 */
+    void **ignoredBegin;        /* 0x08 */
+    void **ignoredEnd;          /* 0x0c */
+    HitRecord_8261AED8 *record; /* 0x10 */
+    unsigned int mask;          /* 0x14 */
+    unsigned int exclude;       /* 0x18 */
+    int pad1c;
+    __vector4 from; /* 0x20 */
+    __vector4 to;   /* 0x30 */
+    int pad40;
+    int hasHit; /* 0x44 */
+} RayCollector_8261AED8;
+
+extern const __vector4 lbl_82132D10; /* (1, 1, 1, 1) */
+
+extern Material_8261AED8 *fn_82D41968(Shape_8261AED8 *mesh, unsigned int key);
+extern int fn_825C2E68(Entity_8261AED8 *entity, unsigned int key);
+
+static __forceinline Entity_8261AED8 *GetEntity(CdBody_8261AED8 *body)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v10, v11, v12, v13;
+    while (body->parent != 0) {
+        body = body->parent;
+    }
+    if (body->type == 1) {
+        return (Entity_8261AED8 *)((char *)body + body->ownerOffset);
+    }
+    return 0;
+}
 
-    r10 = (unsigned int)(*(const unsigned int *)((r4)));
-    r31 = r3;
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (12))));
-    r25 = r4;
-    r24 = r5;
-    r11 = r4;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
-    if (((r27) == (0))) goto L_8261AF1C;
-    r10 = r27;
-L_8261AF0C:
-    r11 = r10;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
-    if (((r10) != (0))) goto L_8261AF0C;
-L_8261AF1C:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (24))));
-    r28 = 0;
-    if (((r10) != (1))) goto L_8261AF3C;
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (16))));
-    r10 = (unsigned int)(signed char)r10;
-    r26 = r10 + r11;
-    goto L_8261AF40;
-L_8261AF3C:
-    r26 = r28;
-L_8261AF40:
-    r11 = r25;
-    if (((r27) == (0))) goto L_8261AF60;
-    r10 = r27;
-L_8261AF50:
-    r11 = r10;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
-    if (((r10) != (0))) goto L_8261AF50;
-L_8261AF60:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (24))));
-    if (((r10) != (1))) goto L_8261AF7C;
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (16))));
-    r10 = (unsigned int)(signed char)r10;
-    r11 = r10 + r11;
-    goto L_8261AF80;
-L_8261AF7C:
-    r11 = r28;
-L_8261AF80:
-    r29 = r28;
-    if (((r11) == (0))) goto L_8261AF90;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-L_8261AF90:
-    if (((r26) == (0))) goto L_8261B338;
-    f0 = (double)(*(const float *)(((char *)(r24) + (16))));
-    r30 = r24 + (16);
-    f13 = (double)(*(const float *)(((char *)(r31) + (4))));
-    if (((f0) >= (f13))) goto L_8261B338;
-    if (((int)(r9) <= (int)(0))) goto L_8261B338;
-    if (((int)(r9) <= (int)(2))) goto L_8261AFE0;
-    if (((r9) == (3))) goto L_8261AFF0;
-    if (((int)(r9) <= (int)(3))) goto L_8261B338;
-    if (((int)(r9) <= (int)(6))) goto L_8261AFE0;
-    if (((int)(r9) <= (int)(10))) goto L_8261B338;
-    if (((int)(r9) > (int)(12))) goto L_8261B338;
-L_8261AFE0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r29) == (0))) goto L_8261B338;
-    goto L_8261B208;
-L_8261AFF0:
-    r3 = (unsigned int)(*(const unsigned int *)((r27)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    if (((r11) != (14))) goto L_8261B338;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (4))));
-    r3 = (unsigned int)fn_82D41968(r3, r4);
-    if (((r3) == (0))) goto L_8261B338;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r10 = (r10 & r11);
-    if (((r10) == (0))) goto L_8261B338;
-    r12 = 0xFEF10000u;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r12 = r12 | 0xBFFFu;
-    r9 = (r10 & r12);
-    if (((r9) == (0))) goto L_8261B03C;
-    r9 = (r10 & r11);
-    if (((r9) != (0))) goto L_8261B338;
-L_8261B03C:
-    r12 = 0x010E0000u;
-    r12 = r12 | 0x4000u;
-    r9 = (r11 & r12);
-    if (((r9) == (0))) goto L_8261B060;
-    r12 = 0x010E0000u;
-    r11 = (r11 & ~r10);
-    r12 = r12 | 0x4000u;
-    r11 = (r11 & r12);
-    if (((r11) == (0))) goto L_8261B338;
-L_8261B060:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r29) == (0))) goto L_8261B338;
-    goto L_8261B088;
-L_8261B070:
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r29) == (r10))) goto L_8261B338;
-    if (((r26) == (r10))) goto L_8261B338;
-    r11 = r11 + (4);
-L_8261B088:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    if (((r11) < (r10))) goto L_8261B070;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = 1;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r10);
-    r6 = 64;
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (4))));
-    r4 = (unsigned int)&ltcg_pool_0_0f;
-    r5 = 40;
-    *(unsigned char *)(((char *)(r11) + (35))) = (unsigned char)(r8);
-    r8 = 32;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r3 = 36;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r7 = 16;
-    *(unsigned int *)(((char *)(r9) + (36))) = (unsigned int)(r11);
-    r9 = 48;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r22 = 52;
-    *(unsigned short *)(((char *)(r11) + (32))) = (unsigned short)(r28);
-    f0 = (double)(*(const float *)((r30)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r23 = 56;
-    r21 = (unsigned int)(*(const unsigned int *)((r25)));
-    *(float *)(((char *)(r31) + (4))) = (float)(f0);
-    r11 = r11 + (48);
-    r19 = 68;
-    r20 = 72;
-    r18 = (unsigned int)&lbl_82132D10;
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r6);
-    r18 = (unsigned int)&lbl_82132D10;
-    *(unsigned int *)((r11)) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r10);
-    v13 = __lvlx((const void *)(r21), (int)(36));
-    v11 = __lvlx((const void *)(r21), (int)(32));
-    v0 = __lvlx((const void *)(r4), (int)(0));
-    v12 = __lvlx((const void *)(r21), (int)(40));
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v11 = __vrlimi(v11, v13, 0x4, 3);
-    v13 = *(const __vector4 *)(r18);
-    v11 = __vrlimi(v11, v12, 0x3, 2);
-    *(__vector4 *)(((const char *)(r11) + (16))) = v11;
-    v11 = __lvlx((const void *)(r21), (int)(52));
-    v10 = __lvlx((const void *)(r21), (int)(48));
-    v12 = __lvlx((const void *)(r21), (int)(56));
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v10 = __vrlimi(v10, v11, 0x4, 3);
-    v10 = __vrlimi(v10, v12, 0x3, 2);
-    *(__vector4 *)(((const char *)(r11) + (32))) = v10;
-    v11 = __lvlx((const void *)(r21), (int)(68));
-    v10 = __lvlx((const void *)(r21), (int)(64));
-    v12 = __lvlx((const void *)(r21), (int)(72));
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r6);
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v10 = __vrlimi(v10, v11, 0x4, 3);
-    v10 = __vrlimi(v10, v12, 0x3, 2);
-    *(__vector4 *)(((const char *)(r11) + (48))) = v10;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    v11 = *(const __vector4 *)(((const char *)(r31) + (32)));
-    v12 = *(const __vector4 *)(((const char *)(r31) + (48)));
-    v0 = __lvlx((const void *)(r30), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    v0 = __vspltw(v0, 0x0);
-    v13 = __vsubfp(v13, v0);
-    v13 = __vmulfp(v13, v11);
-    v0 = __vmaddfp(v0, v12, v13);
-    *(__vector4 *)(r11) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    v0 = *(const __vector4 *)(r24);
-    *(__vector4 *)(((const char *)(r11) + (16))) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned char *)(((char *)(r11) + (34))) = (unsigned char)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r11) + (116))) = (unsigned int)(r26);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r11) + (40))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (12))));
-    if (((r11) == (0))) goto L_8261B1DC;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-L_8261B1D8:
-    if (((r11) == (9))) goto L_8261B300;
-L_8261B1DC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (4))));
-    *(unsigned int *)(((char *)(r11) + (120))) = (unsigned int)(r10);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (4))));
-    goto L_8261B310;
-L_8261B1F0:
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r29) == (r10))) goto L_8261B338;
-    if (((r26) == (r10))) goto L_8261B338;
-    r11 = r11 + (4);
-L_8261B208:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    if (((r11) < (r10))) goto L_8261B1F0;
-    v0 = __lvlx((const void *)(r30), (int)(0));
-    r11 = (unsigned int)&lbl_82132D10;
-    r8 = 32;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    v0 = __vspltw(v0, 0x0);
-    r11 = (unsigned int)&lbl_82132D10;
-    r9 = 48;
-    r7 = 16;
-    r5 = 4;
-    v0 = __vspltw(v0, 0x0);
-    v11 = *(const __vector4 *)(((const char *)(r31) + (32)));
-    v13 = *(const __vector4 *)(r11);
-    r10 = 1;
-    v12 = *(const __vector4 *)(((const char *)(r31) + (48)));
-    r4 = 5;
-    r3 = 64;
-    v13 = __vsubfp(v13, v0);
-    v13 = __vmulfp(v13, v11);
-    v0 = __vmaddfp(v0, v12, v13);
-    *(__vector4 *)(r6) = v0;
-    v0 = *(const __vector4 *)(r24);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(__vector4 *)(((const char *)(r11) + (16))) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned char *)(((char *)(r11) + (35))) = (unsigned char)(r28);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r11) + (36))) = (unsigned int)(r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned short *)(((char *)(r11) + (32))) = (unsigned short)(r28);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r6 = r11 + (48);
-    *(unsigned int *)(((char *)(r11) + (52))) = (unsigned int)(r9);
-    r5 = r11 + (16);
-    *(unsigned int *)(((char *)(r11) + (48))) = (unsigned int)(r4);
-    *(unsigned int *)(((char *)(r11) + (56))) = (unsigned int)(r10);
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r6) + (16))) = v0;
-    v0 = *(const __vector4 *)(r5);
-    *(unsigned int *)(((char *)(r11) + (52))) = (unsigned int)(r3);
-    *(__vector4 *)(((const char *)(r6) + (32))) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r10);
-    f0 = (double)(*(const float *)((r30)));
-    *(float *)(((char *)(r31) + (4))) = (float)(f0);
-    *(unsigned char *)(((char *)(r11) + (34))) = (unsigned char)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r11) + (116))) = (unsigned int)(r26);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r11) + (40))) = (unsigned int)(r29);
-    if (((r27) == (0))) goto L_8261B324;
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    if (((r11) == (11))) goto L_8261B300;
-    if (((r11) == (12))) goto L_8261B300;
-    goto L_8261B1D8;
-L_8261B300:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    *(unsigned int *)(((char *)(r11) + (120))) = (unsigned int)(r10);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-L_8261B310:
-    r3 = r26;
-    r3 = (unsigned int)fn_825C2E68(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r11) + (44))) = (unsigned int)(r3);
-    goto L_8261B338;
-L_8261B324:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = -1;
-    *(unsigned int *)(((char *)(r11) + (120))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r11) + (44))) = (unsigned int)(r28);
-L_8261B338:
-    return;
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
+{
+    __vector4 vx, vy, vz, vw;
+
+    vx = __lvlx(&x, 0);
+    vy = __lvlx(&y, 0);
+    vz = __lvlx(&z, 0);
+    vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 0x4, 3);
+    vz = __vrlimi(vz, vw, 0x4, 3);
+    return __vrlimi(vx, vz, 0x3, 2);
+}
+
+static __forceinline __vector4 Replicate(const float *value)
+{
+    return __vspltw(__lvlx(value, 0), 0);
+}
+
+static __forceinline __vector4 Interpolate(__vector4 a, __vector4 b, __vector4 t)
+{
+    __vector4 bt = __vspltw(t, 0);
+    __vector4 at = __vsubfp(lbl_82132D10, bt);
+
+    return __vmaddfp(bt, b, __vmulfp(at, a));
+}
+
+static __forceinline void SetLast(Geometry_8261AED8 *geometry, int index, __vector4 v)
+{
+    geometry->size = 0x40;
+    geometry->v[index] = v;
+}
+
+static __forceinline void SetPoint(Geometry_8261AED8 *geometry, const __vector4 *position,
+                                   const __vector4 *normal)
+{
+    geometry->size = 0x30;
+    geometry->count = 1;
+    geometry->type = 5;
+    geometry->v[0] = *position;
+    SetLast(geometry, 1, *normal);
+}
+
+void fn_8261AED8(RayCollector_8261AED8 *self, CdBody_8261AED8 *body, RayHit_8261AED8 *hit)
+{
+    int type = body->shape->type;
+    CdBody_8261AED8 *parent = body->parent;
+    Entity_8261AED8 *entity = GetEntity(body);
+    Entity_8261AED8 *owner = GetEntity(body);
+    void *userData = 0;
+    void **ignored;
+
+    if (owner != 0) {
+        userData = owner->userData;
+    }
+    if (entity == 0) {
+        return;
+    }
+    if (hit->fraction >= self->earlyOut) {
+        return;
+    }
+    switch (type) {
+    case 1:
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+    case 11:
+    case 12:
+        ignored = self->ignoredBegin;
+        if (userData == 0) {
+            return;
+        }
+        for (; ignored < self->ignoredEnd; ignored++) {
+            if (userData == *ignored) {
+                return;
+            }
+            if (entity == *ignored) {
+                return;
+            }
+        }
+        self->record->position = Interpolate(self->from, self->to, Replicate(&hit->fraction));
+        self->record->normal = hit->normal;
+        self->record->surface = 0;
+        self->record->flags = 4;
+        self->record->pad20 = 0;
+        SetPoint(&self->record->geometry, &self->record->position, &self->record->normal);
+        self->hasHit = 1;
+        self->earlyOut = hit->fraction;
+        self->record->valid = 1;
+        self->record->entity = entity;
+        self->record->object = userData;
+        if (parent != 0) {
+            int parentType = parent->shape->type;
+
+            if (parentType == 11 || parentType == 12 || parentType == 15) {
+                self->record->shapeKey = parent->shapeKey;
+                self->record->part = fn_825C2E68(entity, parent->shapeKey);
+            } else {
+                self->record->shapeKey = body->shapeKey;
+                self->record->part = fn_825C2E68(entity, body->shapeKey);
+            }
+        } else {
+            self->record->shapeKey = 0xffffffff;
+            self->record->part = 0;
+        }
+        break;
+    case 3: {
+        Material_8261AED8 *material;
+        unsigned int flags;
+        Triangle_8261AED8 *triangle;
+        Geometry_8261AED8 *geometry;
+
+        if (parent->shape->type != 14) {
+            return;
+        }
+        material = fn_82D41968(parent->shape, body->shapeKey);
+        if (material == 0) {
+            return;
+        }
+        flags = material->flags;
+        if ((self->mask & flags) == 0) {
+            return;
+        }
+        if ((self->exclude & ~0x010E4000) != 0 && (self->exclude & flags) != 0) {
+            return;
+        }
+        if ((flags & 0x010E4000) != 0 && (flags & ~self->exclude & 0x010E4000) == 0) {
+            return;
+        }
+        ignored = self->ignoredBegin;
+        if (userData == 0) {
+            return;
+        }
+        for (; ignored < self->ignoredEnd; ignored++) {
+            if (userData == *ignored) {
+                return;
+            }
+            if (entity == *ignored) {
+                return;
+            }
+        }
+        self->hasHit = 1;
+        self->record->surface = material->surface;
+        self->record->flags = material->flags;
+        self->record->pad20 = 0;
+        geometry = &self->record->geometry;
+        triangle = (Triangle_8261AED8 *)body->shape;
+        self->earlyOut = hit->fraction;
+        geometry->size = 0x40;
+        geometry->type = 0;
+        geometry->count = 1;
+        geometry->v[0] = VectorSet(triangle->a.x, triangle->a.y, triangle->a.z, 0.0f);
+        geometry->v[1] = VectorSet(triangle->b.x, triangle->b.y, triangle->b.z, 0.0f);
+        geometry->v[2] = VectorSet(triangle->c.x, triangle->c.y, triangle->c.z, 0.0f);
+        geometry->size = 0x40; /* the original stores the size a second time here */
+        self->record->position = Interpolate(self->from, self->to, Replicate(&hit->fraction));
+        self->record->normal = hit->normal;
+        self->record->valid = 1;
+        self->record->entity = entity;
+        self->record->object = userData;
+        if (parent->parent != 0 && parent->parent->shape->type == 9) {
+            self->record->shapeKey = parent->shapeKey;
+            self->record->part = fn_825C2E68(entity, parent->shapeKey);
+        } else {
+            self->record->shapeKey = body->shapeKey;
+            self->record->part = fn_825C2E68(entity, body->shapeKey);
+        }
+        break;
+    }
+    }
 }

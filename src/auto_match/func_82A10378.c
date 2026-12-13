@@ -1,176 +1,124 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int *auStack_90;
-extern int fn_82A1DDC0();
-extern int LDIDecompress(unsigned,const void *,unsigned,int,unsigned *);
-extern unsigned fn_82A1F470(void);
-extern int fn_82A1E650();
-extern int fn_82A29AC0();
-extern int fn_82A2A108();
+#define BLOCK_BUFFER_SIZE_82A10378 0x40000
+#define MAX_CHUNK_82A10378 0x8000
+#define E_FAIL_82A10378 0x80004005
+#define E_PENDING_82A10378 0x8000000a
+#define ERROR_IO_PENDING_82A10378 0x3e5
+#define ERROR_HANDLE_EOF_82A10378 0x26
 
+typedef struct Overlapped_82A10378 {
+    unsigned int internal;
+    unsigned int internalHigh;
+    unsigned int offset;
+    unsigned int offsetHigh;
+    void *event;
+} Overlapped_82A10378;
 
-unsigned int fn_82A10378(unsigned int param_1, unsigned int param_2, unsigned int param_3, int *param_4, uint *param_5, uint *param_6, uint *param_7, int *param_8, ushort *in_stack_00000054, int in_stack_0000005c, int in_stack_00000064, int in_stack_0000006c, int in_stack_00000074)
+extern int LDIDecompress(void *context, const void *source, unsigned int sourceSize, void *dest,
+                         unsigned int *destSize);
+extern void fn_82A1DDC0(void *dest, const void *source, unsigned int size);
+extern int fn_82A2A108(void *file, void *buffer, unsigned int size, unsigned int *read,
+                       Overlapped_82A10378 *overlapped);
+extern unsigned int fn_82A1F470(void);
+extern unsigned int fn_82A1E650(void *event, unsigned int timeout);
+extern int fn_82A29AC0(void *file, Overlapped_82A10378 *overlapped, unsigned int *read, int wait);
 
+#define MIN_82A10378(a, b) ((a) < (b) ? (a) : (b))
+
+unsigned int fn_82A10378(void *unused, void *file, void *context, unsigned char **dest,
+                         unsigned int *destLeft, unsigned int *sourceLeft, unsigned int *current,
+                         unsigned int *position, unsigned char *block, unsigned char **buffers,
+                         Overlapped_82A10378 *overlapped, unsigned int *read, unsigned int *status)
 {
-  int iVar1;
-  undefined4 uVar2;
-  undefined1 *puVar3;
-  unsigned int uVar4;
-  uint uVar5;
-  uint uVar6;
-  ushort *puVar7;
-  uint uVar8;
-  uint uVar9;
+    unsigned char *source;
+    unsigned char *next;
+    unsigned int used;
+    unsigned int left;
+    unsigned int size;
+    unsigned int chunk;
+    unsigned int got;
 
+    source = buffers[*current] + *position;
+    used = MIN_82A10378(*sourceLeft, BLOCK_BUFFER_SIZE_82A10378 - *position);
+    left = used;
+    while (left > 2) {
+        size = (source[0] << 8) | source[1];
+        if (size + 2 > left)
+            break;
+        chunk = MIN_82A10378(*destLeft, MAX_CHUNK_82A10378);
+        if (chunk == 0)
+            return E_FAIL_82A10378;
+        got = chunk;
+        if (LDIDecompress(context, source + 2, size, *dest, &got) != 0)
+            return E_FAIL_82A10378;
+        if (got != chunk)
+            return E_FAIL_82A10378;
+        *dest += chunk;
+        *destLeft -= chunk;
+        left -= size + 2;
+        source += size + 2;
+    }
+    if (left != 0)
+        fn_82A1DDC0(block, source, left);
 
-
-
-
-  uint auStack_90;
-  
-  uVar5 = *param_6;
-  uVar6 = 0x40000 - *param_8;
-  puVar7 = (ushort *)(*(int *)(*param_7 * 4 + in_stack_0000005c) + *param_8);
-  uVar8 = uVar5;
-  if (uVar6 <= uVar5) {
-    uVar5 = uVar6;
-    uVar8 = uVar6;
-  }
-  for (; (2 < uVar5 && (uVar6 = ((unsigned char *)puVar7)[0]*256u|((unsigned char *)puVar7)[1], uVar6 + 2 <= uVar5));
-      puVar7 = (ushort *)((int)puVar7 + uVar6 + 2)) {
-    uVar9 = *param_5;
-    if (uVar9 < 0x8000) {
-      if (uVar9 == 0) {
-        return 0x80004005;
-      }
-    }
-    else {
-      uVar9 = 0x8000;
-    }
-    auStack_90 = uVar9;
-    iVar1 = LDIDecompress(param_3,puVar7 + 1,uVar6,*param_4,&auStack_90);
-    if (iVar1 != 0) {
-      return 0x80004005;
-    }
-    if (auStack_90 != uVar9) {
-      return 0x80004005;
-    }
-    *param_4 = *param_4 + uVar9;
-    *param_5 = *param_5 - uVar9;
-    uVar5 = (uVar5 - uVar6) - 2;
-  }
-  if (uVar5 != 0) {
-    fn_82A1DDC0(in_stack_00000054,puVar7,uVar5);
-  }
-  uVar6 = *param_6;
-  *param_6 = uVar6 - uVar8;
-  if (0x40000 < uVar6 - uVar8) {
-    iVar1 = *param_7 * 0x14 + in_stack_00000064;
-    *(int *)(iVar1 + 8) = *(int *)(iVar1 + 8) + 0x80000;
-    iVar1 = *param_7 * 4;
-    iVar1 = fn_82A2A108(param_2,*(undefined4 *)(iVar1 + in_stack_0000005c),0x40000,
-                              iVar1 + in_stack_0000006c,*param_7 * 0x14 + in_stack_00000064);
-    if (iVar1 == 0) {
-      uVar2 = fn_82A1F470();
-      *(undefined4 *)(*param_7 * 4 + in_stack_00000074) = uVar2;
-      iVar1 = *(int *)(*param_7 * 4 + in_stack_00000074);
-      if ((iVar1 != 0x3e5) && (iVar1 != 0x26)) {
-        return 0x80004005;
-      }
-    }
-    else {
-      *(undefined4 *)(*param_7 * 4 + in_stack_00000074) = 0;
-    }
-  }
-  if (*param_6 == 0) {
-    puVar3 = (undefined1 *)0x0;
-  }
-  else {
-    uVar4 = (unsigned int)*param_7 ^ 1;
-    if (*(int *)((int)(uVar4 << 2) + in_stack_00000074) == 0x3e5) {
-      iVar1 = fn_82A1E650(*(undefined4 *)
-                            ((int)((uVar4 + (uVar4 & 0x3fffffff) * 4 & 0xffffffff) << 2) +
-                             in_stack_00000064 + 0x10),-1);
-      if (iVar1 != 0) {
-        return 0x80004005;
-      }
-      iVar1 = fn_82A29AC0(param_2,(*param_7 ^ 1) * 0x14 + in_stack_00000064,
-                                (*param_7 ^ 1) * 4 + in_stack_0000006c,0);
-      if (iVar1 == 0) {
-        return 0x80004005;
-      }
-    }
-    uVar8 = *param_7 << 2 ^ 4;
-    if (*param_6 < *(uint *)(uVar8 + in_stack_0000006c)) {
-      return 0x80004005;
-    }
-    puVar3 = *(undefined1 **)(uVar8 + in_stack_0000005c);
-  }
-  *param_8 = 0;
-  if (uVar5 != 0) {
-    if (puVar3 != (undefined1 *)0x0) {
-      if (uVar5 == 1) {
-        uVar5 = 2;
-        *(undefined1 *)((int)in_stack_00000054 + 1) = *puVar3;
-        *param_6 = *param_6 - 1;
-        *param_8 = *param_8 + 1;
-      }
-      uVar8 = ((unsigned char *)in_stack_00000054)[0]*256u|((unsigned char *)in_stack_00000054)[1];
-      if (uVar8 <= 0x8000) {
-        iVar1 = (uVar8 - uVar5) + 2;
-        fn_82A1DDC0(uVar5 + (int)in_stack_00000054,puVar3 + *param_8,iVar1);
-        *param_6 = *param_6 - iVar1;
-        *param_8 = *param_8 + iVar1;
-        uVar5 = *param_5;
-        if (uVar5 < 0x8000) {
-          if (uVar5 == 0) {
-            return 0x80004005;
-          }
+    *sourceLeft -= used;
+    if (*sourceLeft > BLOCK_BUFFER_SIZE_82A10378) {
+        overlapped[*current].offset += 2 * BLOCK_BUFFER_SIZE_82A10378;
+        if (fn_82A2A108(file, buffers[*current], BLOCK_BUFFER_SIZE_82A10378, &read[*current],
+                        &overlapped[*current]) == 0) {
+            status[*current] = fn_82A1F470();
+            if (status[*current] != ERROR_IO_PENDING_82A10378 &&
+                status[*current] != ERROR_HANDLE_EOF_82A10378)
+                return E_FAIL_82A10378;
+        } else {
+            status[*current] = 0;
         }
-        else {
-          uVar5 = 0x8000;
-        }
-        auStack_90 = uVar5;
-        iVar1 = LDIDecompress(param_3,in_stack_00000054 + 1,uVar8,*param_4,&auStack_90);
-        if ((iVar1 == 0) && (auStack_90 == uVar5)) {
-          *param_4 = *param_4 + uVar5;
-          *param_5 = *param_5 - uVar5;
-          goto LAB_82a106f4;
-        }
-      }
     }
-    return 0x80004005;
-  }
-LAB_82a106f4:
-  *param_7 = *param_7 ^ 1;
-  if (*param_6 == 0) {
-    return -(unsigned int)(*param_5 != 0) & 0x80004005;
-  }
-  return 0x8000000a;
+
+    if (*sourceLeft > 0) {
+        if (status[*current ^ 1] == ERROR_IO_PENDING_82A10378) {
+            if (fn_82A1E650(overlapped[*current ^ 1].event, 0xffffffff) != 0)
+                return E_FAIL_82A10378;
+            if (fn_82A29AC0(file, &overlapped[*current ^ 1], &read[*current ^ 1], 0) == 0)
+                return E_FAIL_82A10378;
+        }
+        if (read[*current ^ 1] > *sourceLeft)
+            return E_FAIL_82A10378;
+        next = buffers[*current ^ 1];
+    } else {
+        next = 0;
+    }
+
+    *position = 0;
+    if (left != 0) {
+        if (next == 0)
+            return E_FAIL_82A10378;
+        if (left == 1) {
+            block[1] = next[0];
+            left = 2;
+            (*sourceLeft)--;
+            (*position)++;
+        }
+        size = (block[0] << 8) | block[1];
+        if (size > MAX_CHUNK_82A10378)
+            return E_FAIL_82A10378;
+        chunk = size - left + 2;
+        fn_82A1DDC0(block + left, next + *position, chunk);
+        *sourceLeft -= chunk;
+        *position += chunk;
+        chunk = MIN_82A10378(*destLeft, MAX_CHUNK_82A10378);
+        if (chunk == 0)
+            return E_FAIL_82A10378;
+        got = chunk;
+        if (LDIDecompress(context, block + 2, size, *dest, &got) != 0)
+            return E_FAIL_82A10378;
+        if (got != chunk)
+            return E_FAIL_82A10378;
+        *dest += chunk;
+        *destLeft -= chunk;
+    }
+
+    *current ^= 1;
+    if (*sourceLeft > 0)
+        return E_PENDING_82A10378;
+    return *destLeft != 0 ? E_FAIL_82A10378 : 0;
 }
-
