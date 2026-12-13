@@ -19,14 +19,15 @@ typedef void (*PFNFFT)(void *pFFTInfo, float *data, int nLog2, int dir);
 
 extern const SinCosTable *lbl_820FB718[];
 
-int fn_82C41598(float *rgiCoef, double fltAfterScaleFactor, unsigned int *piMagnitude,
-                int cSubbandAdjusted, PFNFFT pfnFFT, void *pFFTInfo)
+int fn_82C41598(float *rgiCoef, float fltAfterScaleFactor, unsigned int *piMagnitude, int cSubbandAdjusted,
+                PFNFFT pfnFFT, void *pFFTInfo)
 {
     float *piCoefTop;
     float *piCoefBottom;
     float *piCoefBottomOut;
     float iTr;
     float iTi;
+    float iTi2;
     float iBr;
     float iBi;
     float CR;
@@ -43,6 +44,7 @@ int fn_82C41598(float *rgiCoef, double fltAfterScaleFactor, unsigned int *piMagn
     int cSB;
     int nLog2SB;
     int fPowerOf2;
+    double dScale;
 
     cSB = cSubbandAdjusted;
     iFFTSize = cSB / 2;
@@ -50,6 +52,7 @@ int fn_82C41598(float *rgiCoef, double fltAfterScaleFactor, unsigned int *piMagn
     while (((unsigned int)cSB >> nLog2SB) > 1) {
         nLog2SB++;
     }
+    dScale = fltAfterScaleFactor;
     piCoefTop = rgiCoef;
     piCoefBottom = rgiCoef + cSB - 1;
     fPowerOf2 = (iFFTSize & (iFFTSize - 1)) == 0;
@@ -57,7 +60,7 @@ int fn_82C41598(float *rgiCoef, double fltAfterScaleFactor, unsigned int *piMagn
 
     if (cSB >= 64 && cSB <= 2048 && fPowerOf2) {
         const SinCosTable *pSinCosTable = lbl_820FB718[cSB >> 7];
-        float fac = (float)fltAfterScaleFactor;
+        float fac = (float)dScale;
         CR = pSinCosTable->cos_PIby4cSB * fac;
         CI = -(pSinCosTable->sin_PIby4cSB * fac);
         CR1 = pSinCosTable->cos_3PIby4cSB * fac;
@@ -68,11 +71,11 @@ int fn_82C41598(float *rgiCoef, double fltAfterScaleFactor, unsigned int *piMagn
     } else {
         double dSB = (double)cSB;
         double dA = (-1 / dSB) * 0.78539816339744830962;
-        CR = (float)(cos(dA) * fltAfterScaleFactor);
-        CI = (float)(sin(dA) * fltAfterScaleFactor);
+        CR = (float)(cos(dA) * dScale);
+        CI = (float)(sin(dA) * dScale);
         dA = 2.35619449019234492885 / cSB;
-        CR1 = (float)(cos(dA) * fltAfterScaleFactor);
-        CI1 = (float)(sin(dA) * fltAfterScaleFactor);
+        CR1 = (float)(cos(dA) * dScale);
+        CI1 = (float)(sin(dA) * dScale);
         dA = -3.14159265358979323846 / cSB;
         STEP = (float)(sin(dA) * 2.0);
         CR2 = (float)cos(dA);
@@ -118,11 +121,11 @@ int fn_82C41598(float *rgiCoef, double fltAfterScaleFactor, unsigned int *piMagn
     CI = 0.0f;
     for (i = iFFTSize / 2; i > 0; i--) {
         iTr = piCoefTop[0];
-        iTi = piCoefTop[1];
+        iTi2 = piCoefTop[1];
         iBi = piCoefBottom[0];
         iBr = piCoefBottom[1];
-        piCoefTop[0] = iTr * CR - iTi * CI;
-        piCoefBottom[1] = (-CI) * iTr - iTi * CR;
+        piCoefTop[0] = iTr * CR - iTi2 * CI;
+        piCoefBottom[1] = (-CI) * iTr - iTi2 * CR;
         UR = CR2 - STEP * CI;
         UI = CI2 + STEP * CR;
         CR2 = CR;
