@@ -92535,142 +92535,10 @@ auto_match/func_82875710.cpp:
 	.pdata      start:0x82203160 end:0x82203168
 	.text       start:0x82875710 end:0x828757D0
 
-auto_match/func_828757D0.cpp:
-	.text       start:0x828757D0 end:0x828757E8
-
-auto_match/func_828757E8.c:
-	.text       start:0x828757E8 end:0x82875804
-
-auto_match/func_82875808.c:
-	.text       start:0x82875808 end:0x82875824
-
-auto_match/func_82875828.c:
-	.text       start:0x82875828 end:0x82875844
-
-auto_match/func_82875848.c:
-	.text       start:0x82875848 end:0x82875878
-
-auto_match/func_82875878.c:
-	.text       start:0x82875878 end:0x828758A0
-
-auto_match/func_828758A0.cpp:
-	.text       start:0x828758A0 end:0x828758A4
-
-auto_match/func_828758A8.cpp:
-	.text       start:0x828758A8 end:0x828758AC
-
-auto_match/func_828758B0.cpp:
-	.text       start:0x828758B0 end:0x828758B4
-
-auto_match/func_828758B8.cpp:
-	.text       start:0x828758B8 end:0x828758BC
-
-auto_match/func_828758C0.cpp:
-	.text       start:0x828758C0 end:0x828758C4
-
-auto_match/func_828758C8.cpp:
-	.text       start:0x828758C8 end:0x828758CC
-
-auto_match/func_828758D0.cpp:
-	.text       start:0x828758D0 end:0x828758D4
-
-auto_match/func_828758D8.cpp:
-	.text       start:0x828758D8 end:0x828758DC
-
-auto_match/func_828758E0.cpp:
-	.text       start:0x828758E0 end:0x828758EC
-
-auto_match/func_828758F0.cpp:
-	.text       start:0x828758F0 end:0x828758F4
-
-auto_match/func_828758F8.cpp:
-	.text       start:0x828758F8 end:0x828758FC
-
-auto_match/func_82875900.cpp:
-	.text       start:0x82875900 end:0x82875904
-
-auto_match/func_82875908.cpp:
-	.text       start:0x82875908 end:0x8287590C
-
-auto_match/func_82875910.cpp:
-	.text       start:0x82875910 end:0x82875914
-
-auto_match/func_82875918.c:
-	.text       start:0x82875918 end:0x82875958
-
-auto_match/func_82875958.c:
-	.text       start:0x82875958 end:0x82875978
-
-auto_match/func_82875978.cpp:
-	.text       start:0x82875978 end:0x82875980
-
-auto_match/func_82875980.cpp:
-	.pdata      start:0x82203168 end:0x82203170
-	.text       start:0x82875980 end:0x828759BC
-
-auto_match/func_828759C0.cpp:
-	.pdata      start:0x82203170 end:0x82203178
-	.text       start:0x828759C0 end:0x828759FC
-
-auto_match/func_82875A00.cpp:
-	.pdata      start:0x82203178 end:0x82203180
-	.text       start:0x82875A00 end:0x82875A50
-
-auto_match/func_82875A50.cpp:
-	.pdata      start:0x82203180 end:0x82203188
-	.text       start:0x82875A50 end:0x82875AC8
-
-auto_match/func_82875AC8.cpp:
-	.pdata      start:0x82203188 end:0x82203190
-	.text       start:0x82875AC8 end:0x82875B18
-
-auto_match/func_82875B18.cpp:
-	.pdata      start:0x82203190 end:0x82203198
-	.text       start:0x82875B18 end:0x82875B68
-
-auto_match/func_82875B68.cpp:
-	.pdata      start:0x82203198 end:0x822031A0
-	.text       start:0x82875B68 end:0x82875BB8
-
-auto_match/func_82875BB8.cpp:
-	.pdata      start:0x822031A0 end:0x822031A8
-	.text       start:0x82875BB8 end:0x82875C30
-
-auto_match/func_82875C30.cpp:
-	.pdata      start:0x822031A8 end:0x822031B0
-	.text       start:0x82875C30 end:0x82875C80
-
-auto_match/func_82875C80.cpp:
-	.pdata      start:0x822031B0 end:0x822031B8
-	.text       start:0x82875C80 end:0x82875CE4
-
-auto_match/func_82875CE8.cpp:
-	.pdata      start:0x822031B8 end:0x822031C0
-	.text       start:0x82875CE8 end:0x82875D6C
-
-auto_match/func_82875D70.cpp:
-	.pdata      start:0x822031C0 end:0x822031C8
-	.text       start:0x82875D70 end:0x82875EF4
-
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_82875EF8.cpp:
-	.pdata      start:0x822031C8 end:0x822031D0
-	.text       start:0x82875EF8 end:0x82876074
-
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_82876078.cpp:
-	.pdata      start:0x822031D0 end:0x822031D8
-	.text       start:0x82876078 end:0x828760F8
-
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_828760F8.cpp:
-	.pdata      start:0x822031D8 end:0x822031E0
-	.text       start:0x828760F8 end:0x82876160
-
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_82876160.cpp:
-	.pdata      start:0x822031E0 end:0x822031E8
-	.text       start:0x82876160 end:0x828761C0
-
-auto_match/func_828761C0.cpp:
-	.pdata      start:0x822031E8 end:0x822031F0
-	.text       start:0x828761C0 end:0x82876234
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank.cpp:
+	.rdata      start:0x82022538 end:0x8202267B
+	.pdata      start:0x82203168 end:0x822031F0
+	.text       start:0x828757D0 end:0x82876234
 
 auto_match/func_82876238.cpp:
 	.pdata      start:0x822031F0 end:0x822031F8
@@ -208333,14 +208201,11 @@ data/rdata_82022420.c:
 data/rdata_820224A4.c:
 	.rdata      start:0x820224A4 end:0x82022534
 
-data/rdata_82022538.c:
-	.rdata      start:0x82022538 end:0x8202253D
+data/rdata_8202267B.c:
+	.rdata      start:0x8202267B end:0x8202267C
 
-data/rdata_8202253D.c:
-	.rdata      start:0x8202253D end:0x82022630
-
-data/rdata_82022630.c:
-	.rdata      start:0x82022630 end:0x8202273B
+data/rdata_8202267C.c:
+	.rdata      start:0x8202267C end:0x8202273B
 
 data/rdata_8202273B.c:
 	.rdata      start:0x8202273B end:0x82022764

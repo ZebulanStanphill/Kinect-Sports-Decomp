@@ -162314,264 +162314,24 @@
         ],
         "vc_include": true
       },
-      "auto_match/func_828757D0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828757E8.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875808.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875828.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875848.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875878.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758A0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758A8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758B0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758B8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758C0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758C8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758D0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758D8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758E0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758F0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828758F8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875900.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875908.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875910.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875918.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875958.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875978.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875980.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_828759C0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875A00.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875A50.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875AC8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875B18.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875B68.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875BB8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875C30.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875C80.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875CE8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "auto_match/func_82875D70.cpp": {
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank.cpp": {
         "status": "Matching",
         "extra_cflags": [
           "/O1",
           "/GF-"
         ],
+        "vc_include": true,
         "pool_aliases": {
-          "$SG2748": "??_C@_04HBFELFIL@?4?4?4?$CJ?$AA@",
-          "$SG2750": "??_C@_04HBFELFIL@?4?4?4?$CJ?$AA@+0x8",
-          "$SG2754": "??_C@_04HBFELFIL@?4?4?4?$CJ?$AA@+0x24",
-          "$SG2755": "??_C@_04HBFELFIL@?4?4?4?$CJ?$AA@+0x50"
+          "$SG23432": "??_C@_04HBFELFIL@?4?4?4?$CJ?$AA@",
+          "$SG23485": "lbl_8202253D",
+          "$SG23434": "lbl_82022540",
+          "$SG23438": "lbl_8202255C",
+          "$SG23439": "lbl_82022588",
+          "$SG23456": "lbl_820225D4",
+          "$SG23457": "lbl_820225DC",
+          "$SG23460": "lbl_820225FC",
+          "$SG23461": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@"
         }
-      },
-      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_82875EF8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1",
-          "/GF-"
-        ],
-        "pool_aliases": {
-          "$SG2732": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0xF8",
-          "$SG2731": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0xF0",
-          "$SG2730": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0xD4",
-          "$SG2729": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0xA8",
-          "$SG2749": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x5C",
-          "$SG2750": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x54",
-          "$SG2753": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x34",
-          "$SG2754": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@"
-        }
-      },
-      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_82876078.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_828760F8.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
-      },
-      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBank/func_82876160.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ],
-        "vc_include": true
-      },
-      "auto_match/func_828761C0.cpp": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ]
       },
       "auto_match/func_82876238.cpp": {
         "status": "Matching",
@@ -364063,28 +363823,18 @@
           "ext_821D2B28": "??_R4WwiseListenerFactory_c@Soundscape@R1@@6B@"
         }
       },
-      "data/rdata_82022538.c": {
-        "status": "Matching",
-        "extra_cflags": [
-          "/O1"
-        ],
-        "pool_aliases": {
-          "sym_82022538": "??_C@_04HBFELFIL@?4?4?4?$CJ?$AA@"
-        }
-      },
-      "data/rdata_8202253D.c": {
+      "data/rdata_8202267B.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
-      "data/rdata_82022630.c": {
+      "data/rdata_8202267C.c": {
         "status": "Matching",
         "extra_cflags": [
           "/O1"
         ],
         "pool_aliases": {
-          "sym_82022630": "??_C@_0EL@KKFELMDE@D?3?2Work?2R1SDK?2Olympus_testing?2r1@",
           "sym_82022680": "??_7BankEntryContext_c@Soundscape@R1@@6B@",
           "sym_82022690": "??_7IAkLowLevelIOHook@StreamMgr@AK@@6B@",
           "sym_820226A4": "??_7IAkFileLocationResolver@StreamMgr@AK@@6B@",

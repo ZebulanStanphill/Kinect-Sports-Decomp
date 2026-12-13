@@ -28,18 +28,7 @@ extern char ext_821D2C88[];
 extern char ext_821D2CD0[];
 extern char ext_821D2CE4[];
 
-const unsigned int sym_82022630[20] = {
-    0x443A5C57u, 0x6F726B5Cu,
-    0x52315344u, 0x4B5C4F6Cu,
-    0x796D7075u, 0x735F7465u,
-    0x7374696Eu, 0x675C7231u,
-    0x73646B5Cu, 0x73646B5Cu,
-    0x736F756Eu, 0x64736361u,
-    0x70655C73u, 0x72635C57u,
-    0x77697365u, 0x5C577769u,
-    0x73654261u, 0x6E6B2E63u,
-    0x70700000u, (unsigned int)ext_821D2BC8,
-};
+const void *const lbl_8202267C = ext_821D2BC8;
 
 const void *const sym_82022680[4] = {
     (const void *)ext_82876160, (const void *)ext_82875978,

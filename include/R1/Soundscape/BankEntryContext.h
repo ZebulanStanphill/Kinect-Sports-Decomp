@@ -2,12 +2,11 @@
 // need it.
 //
 // The class name comes from RTTI. Its layout is taken from its constructor
-// (func_82875CE8) and from how the states use it; the class itself is not
-// converted yet, so this only declares what the states touch.
+// (0x82875CE8) and from how the states use it in WwiseBank.cpp.
 //
 // unk04 is an AudioVariant_c (see AudioVariant.h), which the
 // constructor copies from its argument (r4 is passed straight to the copy
-// constructor fn_82292780) and the destructor (func_828757D0) destroys.
+// constructor fn_82292780) and the destructor (0x828757D0) destroys.
 
 #ifndef R1_SOUNDSCAPE_BANKENTRYCONTEXT_H
 #define R1_SOUNDSCAPE_BANKENTRYCONTEXT_H
