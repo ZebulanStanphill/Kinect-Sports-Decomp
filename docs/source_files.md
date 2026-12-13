@@ -60,6 +60,11 @@ known; only Havok's reflection objects have edges that the code shows. The folde
 then merged into one unit named after the file, beside the folder (`jcparam/` becomes
 `jcparam.c`), and one row for that unit replaces their rows in `source_layout.tsv`.
 
+Run `python3 scripts/source_files.py --check-layout` to check that each placed unit
+has exactly one row in `source_layout.tsv` after a move, merge or language change.
+The inventory includes units marked `MISSING` when their original file is known.
+The check validates paths and coverage. The evidence for each placement still needs review.
+
 ## Limits
 
 Only functions with direct evidence are listed. A source file also holds functions that

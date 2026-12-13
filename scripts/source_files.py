@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate docs/source_files.tsv: the functions whose original source file is known.
 
-usage: python3 scripts/source_files.py
+usage: python3 scripts/source_files.py [--check-layout]
 
 Rows with evidence "assert" are rebuilt: every source path string in the game's executable
 (orig/4D5308C9/default.exe), found inside a data symbol of config/4D5308C9/symbols.txt, and
@@ -9,6 +9,7 @@ every function whose listing in build/4D5308C9/asm/ refers to that symbol (run t
 first). Rows with other evidence ("upstream", from km/libmatch.py identify) are kept from the
 existing table, with their symbol and unit names refreshed. See docs/source_files.md.
 """
+import argparse
 import bisect
 import csv
 import re
@@ -46,7 +47,40 @@ def path_strings():
                 yield base + va + off - raw, p.group()
 
 
+def check_layout():
+    """Check the inventory against configured source units, including missing sources."""
+    from unit_paths import objects
+
+    units = objects(ROOT)
+    placed = {name for name in units if not name.startswith(("auto_match/", "data/", "compiler_probe/"))}
+    layout = TABLE.with_name("source_layout.tsv")
+    with layout.open(encoding="utf-8") as f:
+        names = [row["unit"] for row in csv.DictReader(f, delimiter="\t")]
+    listed = set(names)
+    errors = []
+    if len(names) != len(listed):
+        errors.append("Duplicate units in source_layout.tsv")
+    for name in sorted(listed - placed):
+        errors.append(f"Stale layout entry: {name}")
+    for name in sorted(placed - listed):
+        errors.append(f"Missing layout entry: {name}")
+    for name in sorted(placed):
+        if units[name] != "MISSING" and not (ROOT / "src" / name).is_file():
+            errors.append(f"Missing source: {name}")
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print(f"{len(placed)} placed units, one layout entry each")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check-layout", action="store_true", help="validate source_layout.tsv without writing files"
+    )
+    if parser.parse_args().check_layout:
+        check_layout()
+        return
+
     data, text, name_at = [], {}, {}
     for line in SYMBOLS.read_text().splitlines():
         m = re.match(r"(\S+) = \.(\w+):0x([0-9A-Fa-f]+);.*?size:0x([0-9A-Fa-f]+)", line)
