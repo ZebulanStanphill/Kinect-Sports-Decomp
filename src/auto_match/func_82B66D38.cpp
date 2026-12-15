@@ -73,19 +73,19 @@ static __forceinline float Clamp(float value, float low, float high)
 
 extern "C" int fn_82B66D38(Filter_82B66D38 *filter)
 {
+    Weights_82B66D38 *vertical = 0;
     Row_82B66D38 *rows = 0;
     Row_82B66D38 *available = 0;
     Texel_82B66D38 *sourceRow = 0;
-    Weights_82B66D38 *vertical = 0;
     int result;
 
     if (filter->dest->depth != 1 || filter->source->depth != 1) {
         return 0x80004005;
     }
-    unsigned int inverted = ~filter->flags;
-    int wrapX = (inverted >> 16) & 1;
-    int wrapY = (inverted >> 17) & 1;
-    Weights_82B66D38 *horizontal = fn_82B661E0(filter->source->width, filter->dest->width, wrapX);
+    Volume_82B66D38 *source = filter->source;
+    int wrapX = (filter->flags & 0x10000) == 0;
+    int wrapY = (filter->flags & 0x20000) == 0;
+    Weights_82B66D38 *horizontal = fn_82B661E0(source->width, filter->dest->width, wrapX);
     if (horizontal != 0) {
         vertical = fn_82B661E0(filter->source->height, filter->dest->height, wrapY);
         if (vertical != 0) {
@@ -100,38 +100,43 @@ extern "C" int fn_82B66D38(Filter_82B66D38 *filter)
                 goto noMemory;
             }
             Weights_82B66D38 *verticalBegin = (Weights_82B66D38 *)vertical->weights;
-            for (Weights_82B66D38 *y = verticalBegin; y < verticalEnd; y = Next(y)) {
-                Weight_82B66D38 *limit = (Weight_82B66D38 *)Next(y);
+            Weights_82B66D38 *nextY;
+            for (Weights_82B66D38 *y = verticalBegin; y < verticalEnd; y = nextY) {
+                nextY = Next(y);
+                Weight_82B66D38 *limit = (Weight_82B66D38 *)nextY;
                 for (Weight_82B66D38 *w = y->weights; w < limit; ++w) {
                     ++rows[w->index].remaining;
                 }
             }
             unsigned int sy = 0;
-            for (Weights_82B66D38 *y = verticalBegin; y < verticalEnd; y = Next(y), ++sy) {
-                Weight_82B66D38 *limit = (Weight_82B66D38 *)Next(y);
+            for (Weights_82B66D38 *y = verticalBegin; y < verticalEnd; ++sy, y = nextY) {
+                nextY = Next(y);
+                Weight_82B66D38 *limit = (Weight_82B66D38 *)nextY;
                 for (Weight_82B66D38 *w = y->weights; w < limit; ++w) {
                     Row_82B66D38 *row = &rows[w->index];
                     if (row->pixels == 0) {
-                        if (available == 0) {
+                        if (available != 0) {
+                            row->pixels = available->pixels;
+                            available->pixels = 0;
+                            available = available->next;
+                        } else {
                             row->pixels = new Texel_82B66D38[filter->dest->width];
                             if (row->pixels == 0) {
                                 goto noMemory;
                             }
-                        } else {
-                            row->pixels = available->pixels;
-                            available->pixels = 0;
-                            available = available->next;
                         }
                         memset(row->pixels, 0, filter->dest->width * sizeof(Texel_82B66D38));
                     }
                 }
                 filter->source->vt->Get(filter->source, sy, 0, sourceRow);
                 Texel_82B66D38 *sample = sourceRow;
+                Weights_82B66D38 *nextX;
                 for (Weights_82B66D38 *x = (Weights_82B66D38 *)horizontal->weights; x < horizontalEnd;
-                     x = Next(x), ++sample) {
+                     ++sample, x = nextX) {
+                    nextX = Next(x);
                     for (Weight_82B66D38 *wy = y->weights; wy < limit; ++wy) {
                         Texel_82B66D38 *row = rows[wy->index].pixels;
-                        Weight_82B66D38 *last = (Weight_82B66D38 *)Next(x);
+                        Weight_82B66D38 *last = (Weight_82B66D38 *)nextX;
                         for (Weight_82B66D38 *wx = x->weights; wx < last; ++wx) {
                             float factor = wx->factor * wy->factor;
                             row[wx->index].r += sample->r * factor;
@@ -145,27 +150,31 @@ extern "C" int fn_82B66D38(Filter_82B66D38 *filter)
                     Row_82B66D38 *row = &rows[w->index];
                     if (--row->remaining == 0) {
                         unsigned int format = filter->source->format;
-                        if (format == 1) {
+                        switch (format) {
+                        case 1:
                             for (unsigned int i = 0; i < filter->dest->width; ++i) {
                                 row->pixels[i].r = Clamp(row->pixels[i].r, 0.0f, 1.0f);
                                 row->pixels[i].g = Clamp(row->pixels[i].g, 0.0f, 1.0f);
                                 row->pixels[i].b = Clamp(row->pixels[i].b, 0.0f, 1.0f);
                                 row->pixels[i].a = Clamp(row->pixels[i].a, 0.0f, 1.0f);
                             }
-                        } else if (format == 2) {
+                            break;
+                        case 2:
                             for (unsigned int i = 0; i < filter->dest->width; ++i) {
                                 row->pixels[i].r = Clamp(row->pixels[i].r, -1.0f, 1.0f);
                                 row->pixels[i].g = Clamp(row->pixels[i].g, -1.0f, 1.0f);
                                 row->pixels[i].b = Clamp(row->pixels[i].b, -1.0f, 1.0f);
                                 row->pixels[i].a = Clamp(row->pixels[i].a, 0.0f, 1.0f);
                             }
-                        } else if (format == 3) {
+                            break;
+                        case 3:
                             for (unsigned int i = 0; i < filter->dest->width; ++i) {
                                 row->pixels[i].r = Clamp(row->pixels[i].r, -1.0f, 1.0f);
                                 row->pixels[i].g = Clamp(row->pixels[i].g, -1.0f, 1.0f);
                                 row->pixels[i].b = Clamp(row->pixels[i].b, -1.0f, 1.0f);
                                 row->pixels[i].a = Clamp(row->pixels[i].a, -1.0f, 1.0f);
                             }
+                            break;
                         }
                         filter->dest->vt->Set(filter->dest, w->index, 0, row->pixels);
                         row->next = available;
@@ -186,6 +195,7 @@ done:
     operator delete(vertical);
     operator delete(horizontal);
     delete[] sourceRow;
+    /* The common cleanup also calls the deallocator with a null pointer in this 2D path. */
     operator delete(0);
     return result;
 }

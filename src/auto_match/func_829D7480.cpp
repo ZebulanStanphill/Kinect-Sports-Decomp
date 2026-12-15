@@ -12,6 +12,7 @@ typedef struct Slot_829D7480 {
     char padding[0x5c];
 } Slot_829D7480;
 
+extern "C" {
 extern char *lbl_832179FC;
 extern void RtlEnterCriticalSection(void *section);
 extern void RtlLeaveCriticalSection(void *section);
@@ -27,6 +28,7 @@ extern unsigned int XamReadBiometricData(unsigned __int64 handle, unsigned int *
 extern int XamWriteBiometricData(unsigned __int64 handle, unsigned int *version, unsigned int address,
                                  unsigned int *size, int flags);
 extern int XamUserNuiEnableBiometric(unsigned int user, int enabled);
+}
 
 static __forceinline unsigned char HasUser(const Slot_829D7480 *slot, unsigned int user)
 {
@@ -51,18 +53,30 @@ static __forceinline unsigned int AllocBuffer(unsigned int size)
     return value;
 }
 
-int fn_829D7480(Request_829D7480 *self, void *request)
+struct Buffer_829D7480 {
+    unsigned int address;
+
+    explicit Buffer_829D7480(unsigned int size) : address(AllocBuffer(size))
+    {
+    }
+
+    ~Buffer_829D7480()
+    {
+        if (address != 0)
+            FreeBuffer(address);
+    }
+
+  private:
+    Buffer_829D7480(const Buffer_829D7480 &);
+    Buffer_829D7480 &operator=(const Buffer_829D7480 &);
+};
+
+extern "C" int fn_829D7480(Request_829D7480 *self, void *request)
 {
     unsigned int version = 0;
-    unsigned int inputSize;
     unsigned int outputSize = 0;
-    unsigned int output;
-    unsigned int input;
-    unsigned int inputBuffer;
-    unsigned int outputBuffer;
     unsigned __int64 handle = self->handle;
     void *section = lbl_832179FC + 0x24980;
-    int status;
 
     RtlEnterCriticalSection(section);
     if (HasUser((const Slot_829D7480 *)(lbl_832179FC + 0x96c), self->userId)) {
@@ -70,47 +84,36 @@ int fn_829D7480(Request_829D7480 *self, void *request)
         return 0x800700aa;
     }
     RtlLeaveCriticalSection(section);
-    input = AllocBuffer(0x32000);
-    output = AllocBuffer(0x32000);
-    inputSize = 0x32000;
-    inputBuffer = input;
-    if (input != 0) {
-        outputBuffer = output;
-        if (outputBuffer != 0) {
-            if (XamReadBiometricData(handle, &version, inputBuffer, &inputSize, 0) == 0 && version != 0) {
-                if (++version == 0x80000000u) {
-                    version = 1;
-                }
-            } else {
-                inputSize = 0;
-                version = 1;
-            }
-            status = fn_829D7230(request, inputBuffer, inputSize, outputBuffer, &outputSize);
-            if (status >= 0) {
-                fn_82A2B1C8(handle, 0);
-                status = fn_82A2B288(handle, version, outputBuffer, outputSize, 0);
-                if (status >= 0) {
-                    status = XamUserNuiEnableBiometric(self->userIndex, 1);
-                    if (status >= 0) {
-                        int error = XamWriteBiometricData(handle, &version, outputBuffer, &outputSize, 0);
-                        if (error <= 0) {
-                            status = error;
-                        } else {
-                            status = (error & 0xffff) | 0x80070000;
-                        }
-                    }
-                }
-            }
-            FreeBuffer(outputBuffer);
-            FreeBuffer(inputBuffer);
-            return status;
-        }
-    } else if (output != 0) {
-        FreeBuffer(output);
-    }
 
-    if (inputBuffer != 0) {
-        FreeBuffer(inputBuffer);
+    Buffer_829D7480 src(0x32000);
+    Buffer_829D7480 dst(0x32000);
+    unsigned int inputSize = 0x32000;
+    if (!src.address || !dst.address)
+        return 0x8007000e;
+
+    if (XamReadBiometricData(handle, &version, src.address, &inputSize, 0) == 0 && version != 0) {
+        if (++version == 0x80000000u) {
+            version = 1;
+        }
+    } else {
+        inputSize = 0;
+        version = 1;
     }
-    return 0x8007000e;
+    int status = fn_829D7230(request, src.address, inputSize, dst.address, &outputSize);
+    if (status >= 0) {
+        fn_82A2B1C8(handle, 0);
+        status = fn_82A2B288(handle, version, dst.address, outputSize, 0);
+        if (status >= 0) {
+            status = XamUserNuiEnableBiometric(self->userIndex, 1);
+            if (status >= 0) {
+                int error = XamWriteBiometricData(handle, &version, dst.address, &outputSize, 0);
+                if (error <= 0) {
+                    status = error;
+                } else {
+                    status = (error & 0xffff) | 0x80070000;
+                }
+            }
+        }
+    }
+    return status;
 }

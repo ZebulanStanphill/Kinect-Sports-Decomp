@@ -15,15 +15,15 @@ typedef struct HuffTable_82CBCC78 {
 /* One run/level coefficient code set: the VLC table, its escape symbol, the first symbol
  * that codes the last coefficient, and the level and run tables with their escape deltas. */
 typedef struct CoefTables_82CBCC78 {
-    HuffTable_82CBCC78 *vlc;        /* 0x00 */
-    unsigned int escape;            /* 0x04 */
-    unsigned int lastStart;         /* 0x08 */
-    signed char *levelDelta;        /* 0x0c */
-    signed char *levelDeltaLast;    /* 0x10 */
-    unsigned char *runDelta;        /* 0x14 */
-    unsigned char *runDeltaLast;    /* 0x18 */
-    signed char *level;             /* 0x1c */
-    unsigned char *run;             /* 0x20 */
+    HuffTable_82CBCC78 *vlc;     /* 0x00 */
+    unsigned int escape;         /* 0x04 */
+    unsigned int lastStart;      /* 0x08 */
+    signed char *levelDelta;     /* 0x0c */
+    signed char *levelDeltaLast; /* 0x10 */
+    unsigned char *runDelta;     /* 0x14 */
+    unsigned char *runDeltaLast; /* 0x18 */
+    signed char *level;          /* 0x1c */
+    unsigned char *run;          /* 0x20 */
 } CoefTables_82CBCC78;
 
 typedef struct Decoder_82CBCC78 {
@@ -153,8 +153,8 @@ static __forceinline int DecodeVlc(Reader_82CBCC78 *reader, HuffTable_82CBCC78 *
 /* Decodes one run/level pair of an inter block and adds it to the block, or stores the
  * dequantised AC coefficient directly. Returns the symbol (at or above lastStart for the
  * block's last coefficient) or -1 on an error. */
-int fn_82CBCC78(Decoder_82CBCC78 *dec, CoefTables_82CBCC78 *tables, short *block,
-                unsigned char *scan, int direct, int *pos)
+int fn_82CBCC78(Decoder_82CBCC78 *dec, CoefTables_82CBCC78 *tables, short *block, unsigned char *scan,
+                int direct, int *pos)
 {
     Reader_82CBCC78 *reader = dec->reader;
     HuffTable_82CBCC78 *vlc = tables->vlc;
@@ -178,7 +178,10 @@ int fn_82CBCC78(Decoder_82CBCC78 *dec, CoefTables_82CBCC78 *tables, short *block
         sign = -(int)ReadBit(reader);
         level = levels[symbol];
         run = runs[symbol];
-        level += (symbol >= lastStart ? tables->levelDeltaLast : tables->levelDelta)[run];
+        if (symbol >= lastStart)
+            level += tables->levelDeltaLast[run];
+        else
+            level += tables->levelDelta[run];
         level = (level ^ sign) - sign;
     } else if (ReadBit(reader) != 0) {
         symbol = DecodeVlc(reader, vlc);
@@ -188,10 +191,10 @@ int fn_82CBCC78(Decoder_82CBCC78 *dec, CoefTables_82CBCC78 *tables, short *block
         level = levels[symbol];
         run = runs[symbol];
         sign = -(int)ReadBit(reader);
-        {
-            int offset = dec->runOffset;
-            run = (symbol >= lastStart ? tables->runDeltaLast : tables->runDelta)[level] + offset + run;
-        }
+        if (symbol >= lastStart)
+            run += tables->runDeltaLast[level] + dec->runOffset;
+        else
+            run += tables->runDelta[level] + dec->runOffset;
         level = (level ^ sign) - sign;
     } else {
         symbol = ReadBit(reader) ? lastStart : 0;
@@ -201,17 +204,13 @@ int fn_82CBCC78(Decoder_82CBCC78 *dec, CoefTables_82CBCC78 *tables, short *block
                 dec->escapeLengthsPending = 0;
             }
             run = ReadBits(dec->reader, dec->runBits);
-            if (ReadBit(dec->reader) != 0) {
-                level = -ReadBits(dec->reader, dec->levelBits);
-            } else {
-                level = ReadBits(dec->reader, dec->levelBits);
-            }
+            level = ReadBit(dec->reader) != 0 ? -ReadBits(dec->reader, dec->levelBits)
+                                              : ReadBits(dec->reader, dec->levelBits);
         } else {
             run = ReadBits(reader, 6);
             level = (signed char)ReadBits(reader, 8);
         }
     }
-
     if (reader->status != 0) {
         return -1;
     }

@@ -1,3 +1,6 @@
+extern const float ltcg_pool_0_0f;
+extern const double lbl_821954B0[];
+extern const float lbl_82193AD8[];
 typedef struct Ctrl_82409400 Ctrl_82409400;
 typedef struct Hud_82409400 Hud_82409400;
 typedef struct Player_82409400 Player_82409400;
@@ -8,16 +11,20 @@ typedef struct Limits_82409400 {
     float maximum;
 } Limits_82409400;
 
+typedef struct Meter_82409400 {
+    float maximum;
+    char pad04[4];
+    float charge;
+    float progress;
+    char pad10[0x24 - 0x10];
+    Limits_82409400 *limits;
+} Meter_82409400;
+
 struct Player_82409400 {
     char pad0[0x2c];
     int index;
     char pad30[0x4e0 - 0x30];
-    float maximum;
-    char pad4E4[4];
-    float charge;
-    float progress;
-    char pad4F0[0x504 - 0x4f0];
-    Limits_82409400 *limits;
+    Meter_82409400 meter;
     char pad508[0x5c0 - 0x508];
     unsigned int health;
     char pad5C4[0x78c - 0x5c4];
@@ -45,7 +52,8 @@ struct Match_82409400 {
 };
 
 typedef struct Entry_82409400 {
-    char pad0[0x10];
+    int score;
+    char pad4[0xc];
     float charge;
     char pad14[4];
     unsigned int health;
@@ -55,9 +63,8 @@ typedef struct Stats_82409400 {
     char pad0[0xc];
     Ctrl_82409400 *ctrl;
     char pad10[0xc];
-    Entry_82409400 entries[2];
-    int scores[2];
-    char pad5C[0x129c - 0x5c];
+    Entry_82409400 entries[3]; /* Score is one entry ahead of charge and health. */
+    char pad70[0x129c - 0x70];
     char text[0x24cc - 0x129c];
     int time;
 } Stats_82409400;
@@ -95,6 +102,36 @@ extern void fn_8229F758(Ctrl_82409400 *ctrl, float start, float seconds, float f
 double __fctid(double);
 double __fcfid(double);
 
+static __forceinline float Charge(Meter_82409400 *m)
+{
+    return m->charge / m->maximum;
+}
+
+static __forceinline float Progress(Meter_82409400 *m)
+{
+    return m->progress / m->limits->maximum;
+}
+
+static __forceinline unsigned int GetHealth(Player_82409400 *p)
+{
+    return p->health;
+}
+
+static __forceinline int GetHidden(Player_82409400 *p)
+{
+    return p->hidden;
+}
+
+static __forceinline int GetWarning(Player_82409400 *p)
+{
+    return p->warning;
+}
+
+static __forceinline int GetScore(Player_82409400 *p)
+{
+    return p->score;
+}
+
 #define GET_PLAYER(owner, slot) ((owner)->vt->slot(owner))
 
 #define UPDATE_PLAYER(slot)                                                                                  \
@@ -112,7 +149,7 @@ double __fcfid(double);
                                                                                                              \
         match = self->match;                                                                                 \
         player = GET_PLAYER(match, slot);                                                                    \
-        charge = player->charge / player->maximum;                                                           \
+        charge = Charge(&player->meter);                                                                     \
         index = GET_PLAYER(match, slot)->index;                                                              \
         stats = self->owner->hud->stats;                                                                     \
         if (stats->entries[index].charge != charge) {                                                        \
@@ -120,7 +157,7 @@ double __fcfid(double);
             stats->entries[index].charge = charge;                                                           \
         }                                                                                                    \
         match = self->match;                                                                                 \
-        health = GET_PLAYER(match, slot)->health;                                                            \
+        health = GetHealth(GET_PLAYER(match, slot));                                                         \
         index = GET_PLAYER(match, slot)->index;                                                              \
         stats = self->owner->hud->stats;                                                                     \
         if (stats->entries[index].health != health) {                                                        \
@@ -128,11 +165,11 @@ double __fcfid(double);
             stats->entries[index].health = health;                                                           \
         }                                                                                                    \
         match = self->match;                                                                                 \
-        hidden = GET_PLAYER(match, slot)->hidden;                                                            \
+        hidden = GetHidden(GET_PLAYER(match, slot));                                                         \
         index = GET_PLAYER(match, slot)->index;                                                              \
         fn_82294070(self->owner->hud->stats, index, hidden);                                                 \
         match = self->match;                                                                                 \
-        warning = GET_PLAYER(match, slot)->warning;                                                          \
+        warning = GetWarning(GET_PLAYER(match, slot));                                                       \
         index = GET_PLAYER(match, slot)->index;                                                              \
         fn_82294200(self->owner->hud->stats, index, warning);                                                \
         if (GET_PLAYER(self->match, slot)->health == 0) {                                                    \
@@ -140,20 +177,30 @@ double __fcfid(double);
             fn_82293FE8(self->owner->hud->stats, index);                                                     \
         }                                                                                                    \
         player = GET_PLAYER(self->match, slot);                                                              \
-        warning = player->progress / player->limits->maximum > 0.75f ||                                      \
+        warning = Progress(&player->meter) > lbl_82193AD8[0x28 / 4] ||                                       \
                   GET_PLAYER(self->match, slot)->warning != 0;                                               \
         index = GET_PLAYER(self->match, slot)->index;                                                        \
         fn_82294138(self->owner->hud->stats, index, warning);                                                \
         match = self->match;                                                                                 \
         vt = match->vt;                                                                                      \
-        score = vt->opponent(match, vt->slot(match))->score;                                                 \
+        score = GetScore(vt->opponent(match, vt->slot(match)));                                              \
         index = GET_PLAYER(match, slot)->index;                                                              \
         stats = self->owner->hud->stats;                                                                     \
-        if (stats->scores[index] != score) {                                                                 \
+        if (stats->entries[index + 1].score != score) {                                                      \
             fn_8229FCE8(stats->ctrl, index, score);                                                          \
-            stats->scores[index] = score;                                                                    \
+            stats->entries[index + 1].score = score;                                                         \
         }                                                                                                    \
     }
+
+static __forceinline void UpdateTime(Stats_82409400 *stats, int time)
+{
+    unsigned short buffer[0x10];
+    if (stats->time != time) {
+        fn_82528EE0(buffer, 0x10, L"%d", time);
+        fn_82299AC8(stats->text, buffer);
+        stats->time = time;
+    }
+}
 
 void fn_82409400(State_82409400 *self)
 {
@@ -161,9 +208,8 @@ void fn_82409400(State_82409400 *self)
     int active;
     Match_82409400 *match;
     Stats_82409400 *stats;
-    unsigned short buffer[0x10];
     int time;
-    const double roundingBias = 0.49999999;
+    double roundingBias;
 
     UPDATE_PLAYER(first);
     UPDATE_PLAYER(second);
@@ -177,24 +223,18 @@ void fn_82409400(State_82409400 *self)
     }
 
     match = self->match;
+    roundingBias = lbl_821954B0[0xe8 / 8];
     if (match->firstActive != 0) {
         time = (int)(float)__fcfid(__fctid(match->firstTime - roundingBias));
+        UpdateTime(self->owner->hud->stats, time);
     } else if (match->secondActive != 0) {
         time = (int)(float)__fcfid(__fctid(match->secondTime - roundingBias));
+        UpdateTime(self->owner->hud->stats, time);
     } else {
         stats = self->owner->hud->stats;
         fn_8229A000(stats->text);
         stats->time = -1;
-        goto timer;
     }
-    stats = self->owner->hud->stats;
-    if (stats->time != time) {
-        fn_82528EE0(buffer, 0x10, L"%d", time);
-        fn_82299AC8(stats->text, buffer);
-        stats->time = time;
-    }
-
-timer:
-    fn_8229F758(self->owner->hud->stats->ctrl, 0.0f, (float)__fcfid(__fctid(self->elapsed + roundingBias)),
-                0.0f, 0);
+    fn_8229F758(self->owner->hud->stats->ctrl, ltcg_pool_0_0f,
+                (float)__fcfid(__fctid(self->elapsed + roundingBias)), ltcg_pool_0_0f, 0);
 }

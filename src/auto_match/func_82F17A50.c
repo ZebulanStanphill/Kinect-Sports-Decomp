@@ -1,123 +1,127 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct Surf_82F17A50 {
-  int pad0;
-  int w;
-  int h;
-  short pad1;
-  short bpp;
-  unsigned int fmt;
-  char pad2[0x14];
-  int c[10];
-} Surf_82F17A50;
-typedef struct Res_82F17A50 { void *a; void *b; char pad[0x3918 - 8]; int f3918; char pad2[0x3928 - 0x391c]; int f3928; int f392c; int f3930; int f3934; int f3938; int pad3; int f3940; int f3944; int f3948; } Res_82F17A50;
+typedef struct Image_82F17A50 {
+    int pad0;
+    int width;  /* 0x04 */
+    int height; /* 0x08 */
+    short padc;
+    unsigned short bits; /* 0x0e */
+    unsigned int format; /* 0x10 */
+} Image_82F17A50;
 
-extern void *memcpy(void *, const void *, unsigned int);
-extern void *fn_8265C940(unsigned int, unsigned int);
-extern void fn_8265C990(void *, unsigned int);
-extern Res_82F17A50 *fn_82F17960(int *, Surf_82F17A50 *, Surf_82F17A50 *, int, int);
-extern void fn_82EDEBE8(Res_82F17A50 *, int, int, int, int);
+typedef struct Result_82F17A50 {
+    void *buf0;
+    void *buf1;
+    char pad[0x3918 - 8];
+    int e3918;
+    char pad2[0x392c - 0x391c];
+    int e392c;
+    int e3930;
+    int e3934;
+    int e3938;
+    int pad393c;
+    int e3940;
+    int e3944;
+    int e3948;
+} Result_82F17A50;
 
-static int iabs(int x) { return x < 0 ? -x : x; }
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern void fn_8265C990(void *p, unsigned int tag);
+extern Result_82F17A50 *fn_82F17960(int *status, Image_82F17A50 *a, Image_82F17A50 *b, int c, int d);
+extern void fn_82EDEBE8(Result_82F17A50 *r, int w0, int h0, int w1, int h1);
 
-Res_82F17A50 * fn_82F17A50(int *param_1, Surf_82F17A50 *param_2, Surf_82F17A50 *param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int height, int a10, int a11, int a12, int a13, int a14)
+static __forceinline int iabs_82F17A50(int x)
 {
-  Surf_82F17A50 *s1;
-  Surf_82F17A50 *s2;
-  Res_82F17A50 *piVar4;
-  unsigned int sz1;
-  unsigned int sz2;
-  int iVar7;
+    return x < 0 ? -x : x;
+}
 
-  if (param_4 < 0 || param_5 < 0 || param_8 < 0 || height < 0 || param_6 < 0 || param_7 < 0 ||
-      param_4 + param_8 > param_2->w || param_5 + height > iabs(param_2->h) ||
-      param_6 + param_8 > param_3->w || param_7 + height > iabs(param_3->h)) {
-    *param_1 = 1;
-    return 0;
-  }
-  sz1 = 0;
-  if (param_2->fmt == 0 && param_2->bpp == 8) {
-    sz1 = 0x400;
-  }
-  else if (param_2->fmt == 3) {
-    sz1 = 0xc;
-  }
-  s1 = (Surf_82F17A50 *)fn_8265C940(sz1 + 0x28, 0x248c8000);
-  if (s1 == 0) {
-    *param_1 = 2;
-    return 0;
-  }
-  memcpy(s1, param_2, sz1 + 0x28);
-  if (param_3->fmt == 0 && param_3->bpp == 8) {
-    sz2 = 0x400;
-  }
-  else {
-    sz2 = param_3->fmt == 3 ? 0xc : 0;
-  }
-  s2 = (Surf_82F17A50 *)fn_8265C940(sz2 + 0x28, 0x248c8000);
-  if (s2 == 0) {
-    *param_1 = 2;
-    fn_8265C990(s1, 0x248c8000);
-    return 0;
-  }
-  memcpy(s2, param_3, sz2 + 0x28);
-  s1->w = param_8;
-  s2->w = param_8;
-  s1->h = param_2->h > 0 ? height : -height;
-  s2->h = param_3->h > 0 ? height : -height;
-  piVar4 = fn_82F17960(param_1, s1, s2, a10, a14);
-  fn_8265C990(s1, 0x248c8000);
-  fn_8265C990(s2, 0x248c8000);
-  if (*param_1 == 0) {
-    piVar4->f392c = param_4;
-    piVar4->f3918 = 1;
-    piVar4->f3930 = param_5;
-    piVar4->f3934 = param_6;
-    piVar4->f3938 = param_7;
-    piVar4->f3940 = a11;
-    piVar4->f3944 = a12;
-    piVar4->f3948 = a13;
-    if (a11 == 0 || a12 == 0 || a13 == 0) {
-      a11 = param_2->w;
+/* Failures leave through shared labels, as the original's code shows: the paths that release one block set
+   it and jump to `release` (the pointer is copied before the tag at both), and the status is stored from
+   one `err` variable (which is what ranks `status` below `x0` among the saved registers in fn_82F17A50; the
+   two functions have the same structure). */
+Result_82F17A50 *fn_82F17A50(int *status, Image_82F17A50 *src0, Image_82F17A50 *src1, int x0, int y0, int x1,
+                             int y1, int w, int h, int c, int outW, int outH, int outD, int d)
+{
+    Image_82F17A50 *img0;
+    Image_82F17A50 *img1;
+    Result_82F17A50 *r;
+    unsigned int extra0;
+    unsigned int extra1;
+    void *block;
+    int err;
+
+    if (x0 < 0 || y0 < 0 || w < 0 || h < 0 || x1 < 0 || y1 < 0 || x0 + w > src0->width ||
+        y0 + h > iabs_82F17A50(src0->height) || x1 + w > src1->width ||
+        y1 + h > iabs_82F17A50(src1->height)) {
+        err = 1;
+        goto fail;
     }
-    fn_82EDEBE8(piVar4, a11, param_2->h, param_3->w, param_3->h);
-    return piVar4;
-  }
-  if (piVar4 != 0) {
-    if (piVar4->a != 0) {
-      fn_8265C990(piVar4->a, 0x248c8000);
-      piVar4->a = 0;
+    /* The two palette sizes are written differently: the original branches for the first and selects for
+       the second, and one shared form gives the same code for both. */
+    extra0 = 0;
+    if (src0->format == 0 && src0->bits == 8) {
+        extra0 = 0x400;
+    } else if (src0->format == 3) {
+        extra0 = 0xc;
     }
-    if (piVar4->b != 0) {
-      fn_8265C990(piVar4->b, 0x248c8000);
-      piVar4->b = 0;
+    img0 = (Image_82F17A50 *)fn_8265C940(extra0 + 0x28, 0x248c8000);
+    if (img0 == 0) {
+        err = 2;
+        goto fail;
     }
-    fn_8265C990(piVar4, 0x248c8000);
+    memcpy(img0, src0, extra0 + 0x28);
+    if (src1->format == 0 && src1->bits == 8) {
+        extra1 = 0x400;
+    } else {
+        extra1 = src1->format == 3 ? 0xc : 0;
+    }
+    img1 = (Image_82F17A50 *)fn_8265C940(extra1 + 0x28, 0x248c8000);
+    if (img1 == 0) {
+        err = 2;
+        block = img0;
+        goto fail_release;
+    }
+    memcpy(img1, src1, extra1 + 0x28);
+    img0->width = w;
+    img1->width = w;
+    img0->height = src0->height > 0 ? h : -h;
+    img1->height = src1->height > 0 ? h : -h;
+    r = fn_82F17960(status, img0, img1, c, d);
+    fn_8265C990(img0, 0x248c8000);
+    fn_8265C990(img1, 0x248c8000);
+    if (*status == 0) {
+        r->e392c = x0;
+        r->e3918 = 1;
+        r->e3930 = y0;
+        r->e3934 = x1;
+        r->e3938 = y1;
+        r->e3940 = outW;
+        r->e3944 = outH;
+        r->e3948 = outD;
+        if (outW == 0 || outH == 0 || outD == 0) {
+            outW = src0->width;
+        }
+        fn_82EDEBE8(r, outW, src0->height, src1->width, src1->height);
+        return r;
+    }
+    if (r == 0) {
+        return 0;
+    }
+    if (r->buf0 != 0) {
+        fn_8265C990(r->buf0, 0x248c8000);
+        r->buf0 = 0;
+    }
+    if (r->buf1 != 0) {
+        fn_8265C990(r->buf1, 0x248c8000);
+        r->buf1 = 0;
+    }
+    block = r;
+    goto release;
+fail_release:
+    *status = err;
+release:
+    fn_8265C990(block, 0x248c8000);
     return 0;
-  }
-  return 0;
+fail:
+    *status = err;
+    return 0;
 }

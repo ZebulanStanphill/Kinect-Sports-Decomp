@@ -1,3 +1,7 @@
+// hkpWorld::removePhantomBatch (Physics/Dynamics/World/hkpWorld.cpp): queues the removal while the
+// world's critical operations are locked; otherwise fires the removal callbacks, takes the phantoms
+// out of the broad phase and out of m_phantoms (indexOf, then removeAt, which moves the last element
+// with hkMemUtil::memCpyOneAligned) and releases them.
 #include "havok/hkArray.h"
 #include "havok/hkMemoryRouter.h"
 
@@ -78,16 +82,33 @@ void fn_830885D0(hkpTypedBroadPhaseDispatcher *dispatcher, hkpBroadPhaseHandlePa
                  int numPairs); // removePairs
 }
 
-static HK_FORCE_INLINE int indexOfPhantom(hkpWorld *world, hkpPhantom *phantom)
+// hkArray::indexOf, written as hkSmallArray::indexOf (hkSmallArray.h).
+template <typename T> static HK_FORCE_INLINE int indexOf(const hkArray<T> &a, const T &t)
 {
-    const int endIdx = world->m_phantoms.getSize();
-
-    for (int i = 0; i < endIdx; i++) {
-        if (world->m_phantoms[i] == phantom) {
-            return i;
-        }
+    int i = 0;
+    const int size = a.getSize();
+    if (size > 0) {
+        const T *p = &a[0];
+        do {
+            if (*p == t)
+                return i;
+            ++p;
+            ++i;
+        } while (i < size);
     }
     return -1;
+}
+
+// hkMemUtil::memCpyOneAligned: copies one element word by word (hkArrayBase::removeAt moves the last element
+// into the hole with it).
+template <int SIZE> static HK_FORCE_INLINE void memCpyOneAligned(void *dst, const void *src)
+{
+    hkUint32 *d = static_cast<hkUint32 *>(dst);
+    const hkUint32 *s = static_cast<const hkUint32 *>(src);
+    int i = 0;
+    do {
+        d[i] = s[i];
+    } while (++i < SIZE / int(sizeof(hkUint32)));
 }
 
 void fn_82D86660(hkpWorld *world, hkpPhantom *const *phantoms, int numPhantoms)
@@ -113,17 +134,20 @@ void fn_82D86660(hkpWorld *world, hkpPhantom *const *phantoms, int numPhantoms)
 
     if (collToRemove.getSize() != 0) {
         LocalArray_82D86660<hkpBroadPhaseHandlePair_82D86660> removedPairs(world->m_broadPhaseQuerySize);
-        reinterpret_cast<BroadPhase_82D86660 *>(world->m_broadPhase)->removeObjectBatch(collToRemove, removedPairs);
+        reinterpret_cast<BroadPhase_82D86660 *>(world->m_broadPhase)
+            ->removeObjectBatch(collToRemove, removedPairs);
         fn_830885D0(world->m_broadPhaseDispatcher, removedPairs.begin(), removedPairs.getSize());
     }
 
     for (int i = 0; i < numPhantoms; i++) {
         hkpPhantom *phantom = phantoms[i];
         phantom->m_world = HK_NULL;
-        int index = indexOfPhantom(world, phantom);
+        int index = indexOf(world->m_phantoms, phantom);
+        // hkArrayBase::removeAt
         world->m_phantoms.m_size--;
-        if (index != world->m_phantoms.m_size) {
-            world->m_phantoms.m_data[index] = world->m_phantoms.m_data[world->m_phantoms.m_size];
+        if (world->m_phantoms.m_size != index) {
+            memCpyOneAligned<sizeof(hkpPhantom *)>(world->m_phantoms.m_data + index,
+                                                   world->m_phantoms.m_data + world->m_phantoms.m_size);
         }
         if (phantom->m_memSizeAndFlags == 0) {
             phantom->deallocateInternalArrays();

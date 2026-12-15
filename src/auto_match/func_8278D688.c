@@ -2,7 +2,7 @@ typedef union Format_8278D688 {
     unsigned int word;
 
     struct {
-        unsigned char first;
+        unsigned char alpha;
         unsigned char rest[3];
     } bytes;
 } Format_8278D688;
@@ -41,15 +41,29 @@ static __forceinline unsigned char Bit0(short value)
     return value & 1;
 }
 
+static __forceinline unsigned char HasFontName(const Style_8278D688 *style)
+{
+    return (style->mask & 0x100) != 0 && fn_8268ACE8(&style->fontName) != 0;
+}
+
+static __forceinline void SetSpacing(Style_8278D688 *style, unsigned int spacing)
+{
+    if (spacing > 0x10000) {
+        style->spacing = (unsigned short)-1;
+    } else {
+        style->spacing = (unsigned short)spacing;
+    }
+    style->mask |= 8;
+}
+
+/* Keep the properties present in both styles whose values agree. */
 Style_8278D688 *fn_8278D688(Style_8278D688 *out, const Style_8278D688 *left, const Style_8278D688 *right)
 {
     Style_8278D688 merged;
     unsigned short leftMask;
     unsigned int spacing;
     unsigned int value;
-    unsigned int bit;
-    unsigned char hasName;
-    unsigned char field;
+    unsigned int color;
     int comparison;
     unsigned int leftValue;
 
@@ -58,33 +72,36 @@ Style_8278D688 *fn_8278D688(Style_8278D688 *out, const Style_8278D688 *left, con
         fn_8278D2E0(&merged, right->value & 1);
     }
     if ((Bit0(left->mask >> 5) && Bit0(right->mask >> 5)) &&
-        (bit = right->value & 2, (left->value & 2) == bit)) {
-        fn_8278D368(&merged, bit >> 1);
+        (((unsigned char)(left->value & 2) >> 1) == ((unsigned char)(right->value & 2) >> 1))) {
+        fn_8278D368(&merged, (unsigned char)(right->value & 2) >> 1);
     }
     leftMask = left->mask;
     if ((Bit0(leftMask >> 6) && Bit0(right->mask >> 6)) && (((left->value ^ right->value) & 4) == 0)) {
-        field = merged.value | 4;
-        if ((right->value & 4) == 0) {
-            field = merged.value & 0xfb;
+        if (right->value & 4) {
+            merged.value |= 4;
+        } else {
+            merged.value &= ~4;
         }
-        merged.mask = merged.mask | 0x40;
-        merged.value = field;
+        merged.mask |= 0x40;
     }
     if ((Bit0(leftMask >> 7) && Bit0(right->mask >> 7)) && (((left->value ^ right->value) & 8) == 0)) {
-        field = merged.value | 8;
-        if ((right->value & 8) == 0) {
-            field = merged.value & 0xf7;
+        if (right->value & 8) {
+            merged.value |= 8;
+        } else {
+            merged.value &= ~8;
         }
-        merged.mask = merged.mask | 0x80;
-        merged.value = field;
+        merged.mask |= 0x80;
     }
     if ((((leftMask & 1) != 0) && ((right->mask & 1) != 0)) && (left->format.word == right->format.word)) {
         merged.mask = merged.mask | 1;
-        merged.format.word = right->format.word;
+        color = right->format.word;
+        merged.format.word = color;
+    } else {
+        color = merged.format.word;
     }
     if ((Bit0(leftMask >> 10) && Bit0(right->mask >> 10)) &&
-        (left->format.bytes.first == right->format.bytes.first)) {
-        merged.format.bytes.first = right->format.bytes.first;
+        (left->format.bytes.alpha == right->format.bytes.alpha)) {
+        merged.format.word = (color & 0xffffff) | ((unsigned int)right->format.bytes.alpha << 24);
         merged.mask = merged.mask | 0x400;
     }
     if ((Bit0(leftMask >> 1) && Bit0(right->mask >> 1)) &&
@@ -95,17 +112,11 @@ Style_8278D688 *fn_8278D688(Style_8278D688 *out, const Style_8278D688 *left, con
     if (Bit0(leftMask >> 3) && Bit0(right->mask >> 3)) {
         spacing = right->spacing;
         if (left->spacing == spacing) {
-            if (0x10000 < spacing) {
-                spacing = 0xffff;
-            }
-            merged.mask = merged.mask | 8;
-            merged.spacing = spacing;
+            SetSpacing(&merged, spacing);
         }
     }
-    if ((Bit0(leftMask >> 2) && Bit0(right->mask >> 2)) &&
-        (comparison =
-             fn_8268AE50((const char *)((left->font & ~3u) + 8), (const char *)((right->font & ~3u) + 8)),
-         comparison == 0)) {
+    if (Bit0(leftMask >> 2) && Bit0(right->mask >> 2) &&
+        fn_8268AE50((const char *)((left->font & ~3u) + 8), (const char *)((right->font & ~3u) + 8)) == 0) {
         value = fn_8278C028(right);
         fn_8278CF70(&merged, value);
     }
@@ -117,27 +128,7 @@ Style_8278D688 *fn_8278D688(Style_8278D688 *out, const Style_8278D688 *left, con
             fn_8278D270(&merged, value);
         }
     }
-    if ((left->mask & 0x100) == 0) {
-    LAB_8278d9e0:
-        hasName = 0;
-    } else {
-        comparison = fn_8268ACE8(&left->fontName);
-        hasName = 1;
-        if (comparison == 0)
-            goto LAB_8278d9e0;
-    }
-    if (!hasName)
-        goto LAB_8278da58;
-    if ((right->mask & 0x100) == 0) {
-    LAB_8278da0c:
-        hasName = 0;
-    } else {
-        comparison = fn_8268ACE8(&right->fontName);
-        hasName = 1;
-        if (comparison == 0)
-            goto LAB_8278da0c;
-    }
-    if (hasName) {
+    if (HasFontName(left) && HasFontName(right)) {
         comparison = fn_8268AE50((const char *)((left->fontName & ~3u) + 8),
                                  (const char *)((right->fontName & ~3u) + 8));
         if (comparison == 0) {
@@ -145,7 +136,6 @@ Style_8278D688 *fn_8278D688(Style_8278D688 *out, const Style_8278D688 *left, con
             merged.mask = merged.mask | 0x100;
         }
     }
-LAB_8278da58:
     if (Bit0(left->mask >> 9) && Bit0(right->mask >> 9)) {
         comparison = fn_8278B458(right);
         leftValue = fn_8278B458(left);
