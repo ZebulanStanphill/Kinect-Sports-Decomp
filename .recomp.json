@@ -1,0 +1,33 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Kinect Sports",
+  "wikidata": "Q1741985",
+  "system": "Xbox 360",
+  "type": "decomp",
+  "original": {
+    "serial": "4D5308C9",
+    "sha1": "26c20db772e90201ab21c367ddb21814bebbf6b5"
+  },
+  "project": "Kinect Sports Decomp",
+  "status": "in-progress",
+  "targets": [
+    "Xbox 360"
+  ],
+  "toolchain": [
+    "jeff",
+    "objdiff"
+  ],
+  "approach": "Matching C/C++ decompilation of default.xex (Title ID 4D5308C9, Media ID 655F2429) using the Xbox 360 MSVC PowerPC compiler, jeff, and objdiff",
+  "started": "2026-09-30",
+  "maintainers": [
+    {
+      "name": "ZebulanStanphill",
+      "link": "https://github.com/ZebulanStanphill"
+    }
+  ],
+  "help": [
+    "Matching remaining game, Havok, R1SDK, and XDK functions",
+    "Recovering original types, headers, and source file boundaries"
+  ],
+  "notes": "Targets Xbox 360 default.xex (Title ID 4D5308C9, Media ID 655F2429). Builds with Python 3.10+, Ninja, jeff, and objdiff (plus optional Visual Studio 2010 headers for STL template units). Publishes objdiff progress reports via GitHub Actions."
+}
