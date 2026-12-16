@@ -50,3 +50,11 @@ Without `--vc-include`, `configure.py` prints how many units it skipped. Those u
 ## Contributing
 
 Pick a function under `src/` and compare changes with [objdiff](https://github.com/encounter/objdiff). A function whose original source file is known is in a folder named after that file, such as `src/XDK/xtl/graphics/xgraphics/ucode/ssm/util/linkedlist/`; the rest are in `src/auto_match/`. See [CONTRIBUTING.md](CONTRIBUTING.md) for build and submission instructions. [docs/credits.md](docs/credits.md) credits the tools, libraries and projects this one builds on.
+
+## License
+
+All original work produced by this project — including build scripts, tooling, documentation, metadata, and any code or definitions to the extent they are legally distinct from third-party or original rights-holder intellectual property — is licensed under the [MIT License](LICENSE).
+
+Third-party open-source libraries rebuilt from upstream source (`libjpeg`, `zlib`, `libpng`) remain under their respective licenses; see [docs/licenses/README.md](docs/licenses/README.md) and [docs/credits.md](docs/credits.md).
+
+No copyrighted game assets, original binaries, or proprietary SDK files are included in this repository. *Kinect Sports* and its original middleware/SDK components remain the property of Microsoft, Rare, and their respective rights holders.
