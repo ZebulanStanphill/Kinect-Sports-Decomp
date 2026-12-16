@@ -99,10 +99,10 @@ void fn_82F0FD50(unsigned char *p)
                     v = U32AT(0xe14);
                 }
                 U32AT(0xe14) = v;
-                se += EL[i].e;
                 sa += EL[i].a;
                 sb += EL[i].b;
                 sc += EL[i].c;
+                se += EL[i].e;
                 sd += EL[i].d;
             }
             if (U32AT(0xe10) < maxX) {
@@ -132,10 +132,10 @@ void fn_82F0FD50(unsigned char *p)
                 flag = 0;
             }
             if (best < bestScore) {
-                bestE10 = U32AT(0xe10);
                 bestScore = best;
-                bestE14 = U32AT(0xe14);
                 bestPass = pass;
+                bestE10 = U32AT(0xe10);
+                bestE14 = U32AT(0xe14);
                 if (flag != 0) {
                     swapped = 1;
                     t = U32AT(0x1e54);
@@ -157,14 +157,11 @@ void fn_82F0FD50(unsigned char *p)
     } else {
         r = *(Rec_82F0FD50 **)(p + 0x1e54);
         for (i = 0; i < U32AT(0x2d8); i++) {
-            r->flags &= ~0x10000000;
-            r->m[0] = (char)mode;
-            r->m[1] = (char)mode;
-            r->m[2] = (char)mode;
-            r->m[3] = (char)mode;
-            r->m[4] = (char)mode;
-            r->m[5] = (char)mode;
-            r++;
+            int j;
+            r[i].flags &= ~0x10000000;
+            for (j = 0; j < 6; j++) {
+                r[i].m[j] = (char)mode;
+            }
         }
         U32AT(0x61c) = 0;
     }

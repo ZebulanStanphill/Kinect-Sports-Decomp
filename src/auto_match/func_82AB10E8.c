@@ -3,22 +3,27 @@ typedef struct {
     int f4;
     int f8;
 } Info_82AB10E8;
+
 typedef struct {
     unsigned int *begin;
     unsigned int *end;
     int count;
     Info_82AB10E8 info;
 } Out_82AB10E8;
+
 typedef struct {
     int pad[4];
     Info_82AB10E8 *info;
 } Ctx_82AB10E8;
+
 typedef void (*Handler_82AB10E8)(unsigned int **src, unsigned int version, int arg, Info_82AB10E8 *info,
                                  unsigned int **dst);
+
 typedef struct {
     int arg;
     Handler_82AB10E8 fn;
 } Entry_82AB10E8;
+
 extern Entry_82AB10E8 lbl_83223550[];
 extern void fn_82A29A38(void);
 extern void fn_82AB0DA8(unsigned int *tokens, int count, Ctx_82AB10E8 *ctx);
@@ -26,17 +31,18 @@ extern int fn_82AB0F30(unsigned int **dst, Out_82AB10E8 *out);
 extern void fn_82AB0978(unsigned int version, Ctx_82AB10E8 *ctx, unsigned int **dst);
 extern void fn_82AB01F0(unsigned int **src, unsigned int version, unsigned int **dst);
 extern void fn_82AB02A0(unsigned int **src, unsigned int version, unsigned int **dst);
-extern unsigned int fn_82AB0740(unsigned int **src, unsigned int version, Ctx_82AB10E8 *ctx, unsigned int **dst,
-                                int a, int b);
-extern unsigned int fn_82AB0FC0(unsigned int version, unsigned int **dst, Out_82AB10E8 *out, Ctx_82AB10E8 *ctx);
+extern unsigned int fn_82AB0740(unsigned int **src, unsigned int version, Ctx_82AB10E8 *ctx,
+                                unsigned int **dst, int a, int b);
+extern unsigned int fn_82AB0FC0(unsigned int version, unsigned int **dst, Out_82AB10E8 *out,
+                                Ctx_82AB10E8 *ctx);
 
 static __forceinline unsigned int nz_82AB10E8(unsigned int x)
 {
     return x != 0;
 }
 
-unsigned int fn_82AB10E8(unsigned int *tokens, unsigned int size, Ctx_82AB10E8 *ctx, Out_82AB10E8 *out, int f4,
-                         int a, int b)
+unsigned int fn_82AB10E8(unsigned int *tokens, unsigned int size, Ctx_82AB10E8 *ctx, Out_82AB10E8 *out,
+                         int f4, int a, int b)
 {
     unsigned int *src;
     unsigned int *dst;
@@ -47,9 +53,9 @@ unsigned int fn_82AB10E8(unsigned int *tokens, unsigned int size, Ctx_82AB10E8 *
     unsigned int op;
     unsigned int r;
 
-    ctx->info = &out->info;
-    out->info.f4 = f4;
     src = tokens;
+    ctx->info = &out->info;
+    ctx->info->f4 = f4;
     version = *src++;
     ctx->info->version = version;
     if ((version & 0xffff0000) != 0xffff0000) {
@@ -147,7 +153,7 @@ unsigned int fn_82AB10E8(unsigned int *tokens, unsigned int size, Ctx_82AB10E8 *
             fn_82A29A38();
             return 2;
         }
-        if ((int)((dst - start) * 4) >= 0x400) {
+        if ((int)((dst - start) << 2) >= 0x400) {
             fn_82A29A38();
         }
     }

@@ -49,24 +49,29 @@ static __forceinline int ReadBits(Reader_82C66328 *reader, unsigned int remainin
     return value;
 }
 
-void fn_82C66328(Decoder_82C66328 *decoder, int *escape, const unsigned char *table, unsigned int bits)
+static __forceinline signed char DecodeVlc(Reader_82C66328 *reader, const unsigned char *table,
+                                           unsigned int bits)
 {
-    Reader_82C66328 *reader = decoder->reader;
     const unsigned char *entry = table + (unsigned int)(reader->cache >> (64 - bits)) * 2;
-    unsigned char code;
-    int len;
+    unsigned int code;
 
     fn_82C4E470(reader, entry[0]);
     code = entry[1];
     if (code == 0xff) {
         reader->error = 3;
     }
+    return code;
+}
+
+void fn_82C66328(Decoder_82C66328 *decoder, int *escape, const unsigned char *table, unsigned int bits)
+{
+    Reader_82C66328 *reader;
+    signed char len = DecodeVlc(decoder->reader, table, bits);
 
     reader = decoder->reader;
     if (reader->error != 0) {
         goto fail;
     }
-    len = (signed char)code;
     if (len != 0) {
         if (len <= 8) {
             unsigned char value = ReadBits(reader, len);

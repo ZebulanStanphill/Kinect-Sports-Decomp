@@ -94,6 +94,13 @@ unsigned int _CountLeadingZeros(unsigned int value);
 
 extern int fn_82ABDD90(int a, int op, int n, unsigned int m);
 
+static __forceinline int notNull_82B825D0(SourceNode_82B825D0 *p)
+{
+    if (p)
+        return 1;
+    return 0;
+}
+
 void fn_82B825D0(Node_82B825D0 *node, Fetch_82B825D0 *out, int arg)
 {
     Entry_82B825D0 *entry;
@@ -105,7 +112,7 @@ void fn_82B825D0(Node_82B825D0 *node, Fetch_82B825D0 *out, int arg)
     entry = (Entry_82B825D0 *)((char *)node - 0x14 +
                                fn_82ABDD90(arg, node->instr.opcode, node->instr.slots, node->instr.index));
     *out = entry->fetch;
-    for (src = node->sources; src != 0; src = src->next) {
+    for (src = node->sources; notNull_82B825D0(src); src = src->next) {
         if (src->used && src->src.kind) {
             break;
         }
