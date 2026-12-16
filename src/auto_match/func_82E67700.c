@@ -1,36 +1,36 @@
 typedef struct Config_82E67700 {
     char pad0[0x8];
-    int bits;          /* 0x08 */
-    int maxSize;       /* 0x0C */
+    int bits;    /* 0x08 */
+    int maxSize; /* 0x0C */
     char pad10[0x3C - 0x10];
-    int version;       /* 0x3C */
+    int version; /* 0x3C */
     char pad40[0xD4 - 0x40];
-    int enabled;       /* 0xD4 */
+    int enabled; /* 0xD4 */
     char padD8[0x25C - 0xD8];
-    int extended;      /* 0x25C */
+    int extended; /* 0x25C */
 } Config_82E67700;
 
 typedef struct Encoder_82E67700 {
     Config_82E67700 *config;
     char pad4[0x109C0 - 0x4];
-    int pending;       /* 0x109C0 */
+    int pending; /* 0x109C0 */
 } Encoder_82E67700;
 
 typedef struct Stream_82E67700 {
-    unsigned int base;      /* 0x00 */
+    unsigned int base; /* 0x00 */
     char pad4[0x24 - 0x4];
-    unsigned int pos;       /* 0x24 */
-    unsigned int size;      /* 0x28 */
+    unsigned int pos;  /* 0x24 */
+    unsigned int size; /* 0x28 */
     char pad2C[0x34 - 0x2C];
-    short headerBits;       /* 0x34 */
+    short headerBits; /* 0x34 */
     char pad36[0x38 - 0x36];
-    int headerSize;         /* 0x38 */
+    int headerSize; /* 0x38 */
     char pad3C[0x40 - 0x3C];
-    int capacity;           /* 0x40 */
-    int written;            /* 0x44 */
-    int bitPos;             /* 0x48 */
+    int capacity; /* 0x40 */
+    int written;  /* 0x44 */
+    int bitPos;   /* 0x48 */
     char pad4C[0x58 - 0x4C];
-    __int64 time;           /* 0x58 */
+    __int64 time; /* 0x58 */
     char pad60[0x68 - 0x60];
     unsigned int timeScale; /* 0x68 */
     char pad6C[0x74 - 0x6C];
@@ -40,14 +40,13 @@ typedef struct Stream_82E67700 {
     unsigned char sequence; /* 0x80 */
     unsigned char busy;     /* 0x81 */
     char pad82[0x84 - 0x82];
-    int flag84;             /* 0x84 */
-    int ready;              /* 0x88 */
+    int flag84; /* 0x84 */
+    int ready;  /* 0x88 */
     char pad8C[0x90 - 0x8C];
-    int flag90;             /* 0x90 */
+    int flag90; /* 0x90 */
 } Stream_82E67700;
 
-extern void fn_82E674C0(unsigned int *src, int bits, unsigned int dst, int bitOffset,
-                        unsigned int remaining, unsigned char headerBits);
+extern void fn_82E674C0(unsigned int *src, int bits, unsigned int dst, int bitOffset, unsigned int remaining);
 
 static unsigned int ToBigEndian(unsigned int value)
 {
@@ -55,8 +54,7 @@ static unsigned int ToBigEndian(unsigned int value)
     return ((unsigned int)(unsigned short)((b[0] << 8) | b[1]) << 16 | (b[2] << 8)) | b[3];
 }
 
-int fn_82E67700(Encoder_82E67700 *enc, Stream_82E67700 *s, int unused, int *size, int flush,
-                __int64 when)
+int fn_82E67700(Encoder_82E67700 *enc, Stream_82E67700 *s, int unused, int *size, int flush, __int64 when)
 {
     Config_82E67700 *config;
     unsigned int *header;
@@ -65,18 +63,19 @@ int fn_82E67700(Encoder_82E67700 *enc, Stream_82E67700 *s, int unused, int *size
     int bits;
     unsigned char headerBits;
     int total;
+    int bytes;
     int bitsField;
 
     header = s->header;
     config = enc->config;
     hr = 0;
     shift = 0;
-    bits = (s->pos - (unsigned int)header) * 8 + s->bitPos;
+    bits = (s->pos - (unsigned int)s->header) * 8 + s->bitPos;
 
     if (config->enabled != 1) {
         s->busy = 0;
-        s->flag90 = 0;
         s->ready = 1;
+        s->flag90 = 0;
         if (flush) {
             *s->out1 = 0;
             *s->out2 = 0;
@@ -119,8 +118,7 @@ int fn_82E67700(Encoder_82E67700 *enc, Stream_82E67700 *s, int unused, int *size
             goto advance;
         header = s->header;
         dst = (unsigned int)(header + (headerBits >> 5));
-        fn_82E674C0(header, bits, dst, headerBits - (headerBits >> 5) * 32, s->size - dst + s->base,
-                    headerBits);
+        fn_82E674C0(header, bits, dst, headerBits - (headerBits >> 5) * 32, s->size - dst + s->base);
     }
 
     if (flush) {
@@ -137,17 +135,20 @@ int fn_82E67700(Encoder_82E67700 *enc, Stream_82E67700 *s, int unused, int *size
             *header |= ToBigEndian((unsigned int)hr << (28 - shift));
             *header |= ToBigEndian(*size << (25 - shift - config->bits));
         } else {
+            int sz = *size;
+            int shiftBits = 26 - config->bits;
             s->headerBits = headerBits;
-            s->headerSize = *size;
-            *header |= ToBigEndian(config->maxSize << (26 - config->bits));
+            s->headerSize = sz;
+            *header |= ToBigEndian(config->maxSize << shiftBits);
         }
         s->sequence++;
     }
 
 advance:
     total = headerBits + s->bitPos;
-    s->pos += total / 8;
-    s->written += total / 8;
+    bytes = total / 8;
+    s->pos += bytes;
+    s->written += bytes;
     s->bitPos = total % 8;
     if (s->pos > s->size + s->base && flush)
         return 0x80040003;

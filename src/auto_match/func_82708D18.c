@@ -10,10 +10,12 @@ typedef struct StringNode_82708D18 {
 typedef struct Value_82708D18 {
     unsigned char type; /* 0x0 */
     char pad1[3];
+
     union {
         StringNode_82708D18 *node;
         void *object;
     } u; /* 0x4 */
+
     union {
         double number;
         int integer;
@@ -28,11 +30,11 @@ typedef struct ArrayVtbl_82708D18 {
 
 typedef struct Array_82708D18 {
     char pad0[0x8];
-    unsigned int refs;         /* 0x08 */
+    unsigned int refs; /* 0x08 */
     char padc[0x4];
-    ArrayVtbl_82708D18 *vt10;  /* 0x10 */
+    ArrayVtbl_82708D18 *vt10; /* 0x10 */
     char pad14[0x24];
-    unsigned int size;         /* 0x38 */
+    unsigned int size; /* 0x38 */
 } Array_82708D18;
 
 typedef struct Global_82708D18 {
@@ -56,11 +58,11 @@ typedef struct View_82708D18 {
 
 typedef struct Movie_82708D18 {
     char pad0[0x14];
-    void *heap;                 /* 0x14 */
+    void *heap; /* 0x14 */
     char pad18[0x50];
-    View_82708D18 *view;        /* 0x68 */
+    View_82708D18 *view; /* 0x68 */
     char pad6c[0x9e4 - 0x6c];
-    Global_82708D18 *global;    /* 0x9e4 */
+    Global_82708D18 *global; /* 0x9e4 */
 } Movie_82708D18;
 
 extern StringNode_82708D18 *fn_82694700(char *strings, const char *text);
@@ -117,8 +119,13 @@ unsigned char fn_82708D18(Movie_82708D18 *self, unsigned int type, const char *p
         array = found;
     } else {
         void *memory = fn_8267B890(self->heap, 0x48, 0);
+        Array_82708D18 *created;
 
-        array = memory != 0 ? fn_826A2AB8(memory, self->view->vt->GetASRoot(self->view)) : 0;
+        if (memory != 0)
+            created = fn_826A2AB8(memory, self->view->vt->GetASRoot(self->view));
+        else
+            created = 0;
+        array = created;
     }
     if (index + count > array->size)
         fn_826A2CB0(array, index + count);

@@ -53,7 +53,8 @@ extern int fn_82B168F8(Instruction_82AECC50 *instruction, unsigned int component
 extern int fn_82B16998(Instruction_82AECC50 *instruction, unsigned int index, int mask);
 extern Instruction_82AECC50 *fn_82B841E8(Context_82AECC50 *context, void *block, unsigned int *list,
                                          int opcode, int destinations, int sources);
-extern unsigned int fn_82B84350(Context_82AECC50 *context, void *block, unsigned int *list, unsigned int count);
+extern unsigned int fn_82B84350(Context_82AECC50 *context, void *block, unsigned int *list,
+                                unsigned int count);
 
 static __forceinline void linkInsert(unsigned int *h, unsigned int r)
 {
@@ -126,23 +127,27 @@ void fn_82AECC50(Context_82AECC50 *context, Instruction_82AECC50 *instruction, i
         created = fn_82B841E8(context, block, 0, opcode, 1, 1);
         shift = component * 2;
         select = (first->swizzle >> shift) & 3;
-        firstMove = fn_82AEB480(context, block, list, Replicate_82AECC50(context, firstType, select, first->reg));
+        firstMove =
+            fn_82AEB480(context, block, list, Replicate_82AECC50(context, firstType, select, first->reg));
         fn_82AEAB00(context, firstMove, instruction, 0, 0, 4);
         select = (second->swizzle >> shift) & 3;
         if (direct) {
             fn_82AD1978(created, fn_82AC9F80(context, firstMove, 6));
             operand = fn_82AD1918(context, secondType, select, second->reg);
         } else {
+            Operand_82AECC50 *moved;
+
             secondMove = fn_82AEB480(context, block, list,
                                      Replicate_82AECC50(context, secondType, select, second->reg));
             fn_82AEAB00(context, secondMove, instruction, 0, 0, 4);
             combined = (Instruction_82AECC50 *)fn_82B84350(context, block, list, 2);
             combined->sources[0] = fn_82AD1978(combined, fn_82AD17B0(context, firstMove));
             combined->sources[1] = fn_82AD1978(combined, fn_82AD17B0(context, secondMove));
-            operand = fn_82AD17B0(context, combined);
-            operand->kind = 2;
-            fn_82AD1270(operand, 0);
-            operand->swizzle = 0xe4;
+            moved = fn_82AD17B0(context, combined);
+            moved->kind = 2;
+            fn_82AD1270(moved, 0);
+            moved->swizzle = 0xe4;
+            operand = moved;
         }
         linkInsert(list, (unsigned int)created);
         created->sources[0] = fn_82AD1978(created, operand);

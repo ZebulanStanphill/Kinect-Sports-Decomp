@@ -23,7 +23,17 @@ struct Delegate_8229DCA8 {
     void (*destroy)(void); /* 0x10 */
 };
 
-struct Ref_8229DCA8 {
+extern "C" void fn_822315A0(void *count);
+
+// The screen's movie and a counted reference to it; the reference is released when it goes away.
+struct MovieRef_8229DCA8 {
+    __forceinline ~MovieRef_8229DCA8()
+    {
+        if (count != 0) {
+            fn_822315A0(count);
+        }
+    }
+
     void *movie; /* 0x0 */
     void *count; /* 0x4 */
 };
@@ -95,9 +105,8 @@ int fn_82F64988(unsigned short *dst, unsigned int size, const unsigned short *sr
 void fn_82520158(const char *name, void **out, int flags);
 void *fn_82279768(void *self, void **resource, Delegate_8229DCA8 *closed, int p4, int layer,
                   Function_8229DCA8 *ready, void *config, int p8, int p9, Listener_8229DCA8 *listener);
-Ref_8229DCA8 *fn_82279C58(Ref_8229DCA8 *out, void *screen);
+MovieRef_8229DCA8 fn_82279C58(void *screen);
 int fn_82673BC0(void *movie, void (*callback)(void), MessageBox_8229DCA8 *context);
-void fn_822315A0(void *count);
 void fn_82273CD8(Value_8229DCA8 *value, unsigned int type);
 void fn_82273C88(Value_8229DCA8 *value);
 void fn_82672C20(void *movie, const char *method, Value_8229DCA8 *arguments, int count);
@@ -122,11 +131,6 @@ extern "C" void fn_8229DCA8(MessageBox_8229DCA8 *self, int first, int second, co
     Value_8229DCA8 sensorWarning;
     Value_8229DCA8 sensorNotice;
     Function_8229DCA8 confirmed;
-    Ref_8229DCA8 noticeMovie;
-    Ref_8229DCA8 movie;
-    Ref_8229DCA8 errorMovie;
-    Ref_8229DCA8 warningMovie;
-    Function_8229DCA8 cancelled;
 
     self->confirm = confirm;
     self->cancel = cancel;
@@ -145,23 +149,24 @@ extern "C" void fn_8229DCA8(MessageBox_8229DCA8 *self, int first, int second, co
         fn_82F64988(self->text, 0x100, text);
         self->flags |= 0x2000;
     }
-    self->closed.object = self;
-    self->closed.invoke = fn_8229E4B0;
-    self->closed.copy = fn_82BA02A8;
-    self->closed.destroy = fn_82BA02A8;
     closed = &self->closed;
+    closed->object = self;
+    closed->invoke = fn_8229E4B0;
+    closed->copy = fn_82BA02A8;
+    closed->destroy = fn_82BA02A8;
     listener = new Listener_8229DCA8(type, first, second, title, text);
     switch (self->type) {
     case 2:
     case 3:
     case 4: {
         void *resource;
+        Function_8229DCA8 ready;
 
         fn_82520158("ui_sensormsgbox", &resource, 0);
         memory = operator new(0x130);
         if (memory != 0) {
-            cancelled.impl = 0;
-            screen = fn_82279768(memory, &resource, closed, 0, 3, &cancelled, 0, 1, 1, 0);
+            ready.impl = 0;
+            screen = fn_82279768(memory, &resource, closed, 0, 3, &ready, 0, 1, 1, 0);
         } else {
             screen = 0;
         }
@@ -189,20 +194,14 @@ extern "C" void fn_8229DCA8(MessageBox_8229DCA8 *self, int first, int second, co
     if (listener != 0) {
         listener->Destroy(1);
     }
-    fn_82673BC0(fn_82279C58(&movie, self->screen)->movie, fn_8229E458, self);
-    if (movie.count != 0) {
-        fn_822315A0(movie.count);
-    }
+    fn_82673BC0(fn_82279C58(self->screen).movie, fn_8229E458, self);
     switch (self->type) {
     case 4:
         sensorError.type = 0;
         sensorError.flags = 0;
         fn_82273CD8(&sensorError, 3);
         sensorError.number = 3.0;
-        fn_82672C20(fn_82279C58(&errorMovie, self->screen)->movie, "_root.SetMsgBox", &sensorError, 1);
-        if (errorMovie.count != 0) {
-            fn_822315A0(errorMovie.count);
-        }
+        fn_82672C20(fn_82279C58(self->screen).movie, "_root.SetMsgBox", &sensorError, 1);
         fn_82273C88(&sensorError);
         break;
     case 3:
@@ -210,10 +209,7 @@ extern "C" void fn_8229DCA8(MessageBox_8229DCA8 *self, int first, int second, co
         sensorWarning.flags = 0;
         fn_82273CD8(&sensorWarning, 3);
         sensorWarning.number = 2.0;
-        fn_82672C20(fn_82279C58(&warningMovie, self->screen)->movie, "_root.SetMsgBox", &sensorWarning, 1);
-        if (warningMovie.count != 0) {
-            fn_822315A0(warningMovie.count);
-        }
+        fn_82672C20(fn_82279C58(self->screen).movie, "_root.SetMsgBox", &sensorWarning, 1);
         fn_82273C88(&sensorWarning);
         break;
     case 2:
@@ -221,10 +217,7 @@ extern "C" void fn_8229DCA8(MessageBox_8229DCA8 *self, int first, int second, co
         sensorNotice.flags = 0;
         fn_82273CD8(&sensorNotice, 3);
         sensorNotice.number = 1.0;
-        fn_82672C20(fn_82279C58(&noticeMovie, self->screen)->movie, "_root.SetMsgBox", &sensorNotice, 1);
-        if (noticeMovie.count != 0) {
-            fn_822315A0(noticeMovie.count);
-        }
+        fn_82672C20(fn_82279C58(self->screen).movie, "_root.SetMsgBox", &sensorNotice, 1);
         fn_82273C88(&sensorNotice);
         break;
     }
@@ -237,9 +230,13 @@ extern "C" void fn_8229DCA8(MessageBox_8229DCA8 *self, int first, int second, co
         boxes->push_back(entry);
         fn_8229E8D8(boxes);
     }
-    cancelled.impl = 0;
-    confirmed.impl = 0;
-    self->prompt = fn_822847A8(lbl_820E975C, &confirmed, lbl_820E975C, &cancelled, 1, 1);
+    {
+        Function_8229DCA8 cancelled;
+
+        cancelled.impl = 0;
+        confirmed.impl = 0;
+        self->prompt = fn_822847A8(lbl_820E975C, &confirmed, lbl_820E975C, &cancelled, 1, 1);
+    }
     {
         SoundName_8229DCA8 name;
         unsigned int sound;

@@ -1,22 +1,26 @@
 typedef struct BitReader_828BA568 BitReader_828BA568;
 
 typedef struct Variant_828BA568 {
-    const void *vtable;    /* 0x00 */
-    int pad04;             /* 0x04 */
-    unsigned __int64 aux;  /* 0x08 */
+    const void *vtable;   /* 0x00 */
+    int pad04;            /* 0x04 */
+    unsigned __int64 aux; /* 0x08 */
+
     union {
         unsigned int u32;
         unsigned __int64 u64;
         double f64;
         float f32;
+
         struct {
             unsigned int length; /* 0x10 */
             void *data;          /* 0x14 */
         } text;
-    } value;               /* 0x10 */
-    unsigned int type;     /* 0x18 */
+    } value; /* 0x10 */
+
+    unsigned int type; /* 0x18 */
 } Variant_828BA568;
 
+extern void *memset(void *dst, int value, unsigned int size);
 extern const char lbl_82025404[];
 extern int lbl_8321404C;
 extern int fn_828E9D90(BitReader_828BA568 *reader);
@@ -56,7 +60,10 @@ static __forceinline unsigned __int64 Rd64(BitReader_828BA568 *reader, int bits)
 
 static __forceinline int Fits(BitReader_828BA568 *reader, int bits)
 {
-    return fn_828E9DA8(reader) - fn_828E9D90(reader) >= bits;
+    int avail = fn_828E9DA8(reader);
+    int pos = fn_828E9D90(reader);
+
+    return bits <= avail - pos;
 }
 
 Variant_828BA568 *fn_828BA568(Variant_828BA568 *self, BitReader_828BA568 *reader)
@@ -67,8 +74,7 @@ Variant_828BA568 *fn_828BA568(Variant_828BA568 *self, BitReader_828BA568 *reader
 
     self->vtable = lbl_82025404;
     self->type = Rd(reader, lbl_8321404C);
-    self->aux = 0;
-    self->value.u64 = 0;
+    memset(&self->aux, 0, 16);
     switch (self->type) {
     case 1:
         self->value.u32 = Rd(reader, 32);
@@ -91,7 +97,7 @@ Variant_828BA568 *fn_828BA568(Variant_828BA568 *self, BitReader_828BA568 *reader
         length = Rd(reader, Rd(reader, 5) + 1);
         self->value.text.length = length;
         if (length != 0) {
-            wide = fn_8265CA60(length > 0x7fffffff ? 0xffffffff : length * 2);
+            wide = fn_8265CA60(length <= 0x7fffffff ? length * 2 : 0xffffffff);
             self->value.text.data = wide;
             length = self->value.text.length * 2;
             if (Fits(reader, length * 8)) {

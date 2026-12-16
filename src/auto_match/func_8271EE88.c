@@ -27,19 +27,19 @@ typedef struct Call_8271EE88 {
     int pad0;
     Value_8271EE88 *result; /* 0x04 */
     char pad8[0x10];
-    void *env;  /* 0x18 */
-    int nargs;  /* 0x1c */
+    void *env; /* 0x18 */
+    int nargs; /* 0x1c */
 } Call_8271EE88;
 
 /* The focus traversal state the movie root fills in and updates. */
 typedef struct FocusState_8271EE88 {
-    Counted_8271EE88 *character; /* 0x00 */
-    int index;                   /* 0x04 */
-    float rect[4];               /* 0x08 */
-    unsigned short keyMods;      /* 0x18 */
-    unsigned char moved;         /* 0x1a */
+    Counted_8271EE88 *character;       /* 0x00 */
+    int index;                         /* 0x04 */
+    float rect[4];                     /* 0x08 */
+    unsigned short keyMods;            /* 0x18 */
+    unsigned char moved;               /* 0x1a */
     unsigned char includeFocusEnabled; /* 0x1b */
-    unsigned char valid;         /* 0x1c */
+    unsigned char valid;               /* 0x1c */
 } FocusState_8271EE88;
 
 extern const char lbl_82010264[]; /* "up" */
@@ -56,7 +56,8 @@ extern Counted_8271EE88 *fn_82695370(Value_8271EE88 *value, void *env);
 extern unsigned char fn_82695608(Value_8271EE88 *value, void *env);
 extern Ref_8271EE88 *fn_82711FA8(Ref_8271EE88 *out, char *root);
 extern void fn_8267C498(Counted_8271EE88 *object);
-extern void fn_82696D38(StringNode_8271EE88 **out, Value_8271EE88 *value, void *env, int precision, int flags);
+extern void fn_82696D38(StringNode_8271EE88 **out, Value_8271EE88 *value, void *env, int precision,
+                        int flags);
 extern void fn_826944C8(StringNode_8271EE88 *node);
 extern void fn_82700F80(char *root, FocusState_8271EE88 *state, unsigned char includeFocusEnabled);
 extern void fn_82701088(char *root, int keyCode, int keyMods, unsigned char *shift,
@@ -86,7 +87,6 @@ void fn_8271EE88(Call_8271EE88 *call)
     unsigned char shift;
     int keyCode;
     FocusState_8271EE88 state;
-    Value_8271EE88 *ret;
 
     fn_826959C8(result);
     result->type = 0;
@@ -114,8 +114,11 @@ void fn_8271EE88(Call_8271EE88 *call)
         includeFocusEnabled = fn_82695608(fn_826957D0(call, 2), call->env);
     else
         includeFocusEnabled = 0;
-    ret = fn_826957D0(call, 0);
-    fn_82696D38(&keyName, ret, call->env, -1, 0);
+    {
+        void *env = call->env;
+        Value_8271EE88 *ret = fn_826957D0(call, 0);
+        fn_82696D38(&keyName, ret, env, -1, 0);
+    }
     shift = 0;
     if (strcmp(keyName->text, lbl_82010264) == 0) {
         keyCode = 38;
