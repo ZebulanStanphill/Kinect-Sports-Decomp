@@ -53,7 +53,7 @@ Pick a function under `src/` and compare changes with [objdiff](https://github.c
 
 ## License
 
-All original work produced by this project — including build scripts, tooling, documentation, metadata, and any code or definitions to the extent they are legally distinct from third-party or original rights-holder intellectual property — is licensed under the [MIT License](LICENSE).
+To the extent possible under law, original work produced for this project — such as build scripts, tooling, documentation, and metadata — is dedicated to the public domain under [CC0 1.0 Universal](LICENSE). This does not claim copyright over, or grant rights in, any third-party or original rights-holder code.
 
 Third-party open-source libraries rebuilt from upstream source (`libjpeg`, `zlib`, `libpng`) remain under their respective licenses; see [docs/licenses/README.md](docs/licenses/README.md) and [docs/credits.md](docs/credits.md).
 
