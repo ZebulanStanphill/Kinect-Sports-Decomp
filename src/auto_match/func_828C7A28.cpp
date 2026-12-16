@@ -30,11 +30,21 @@ struct NetObj_828C7A28 {
 };
 
 struct UpdateVarsMsg_828C7A28 {
+    int GetType() const
+    {
+        return type;
+    }
+
     char pad0[0x10];
     int type; /* 0x10 */
 };
 
 struct NetObjNewOwner_828C7A28 {
+    int GetOwner() const
+    {
+        return owner;
+    }
+
     char pad0[0x6c];
     int owner; /* 0x6C */
     char pad70[0x10];
@@ -74,7 +84,7 @@ __forceinline std::ostream &std::basic_ostream<char, std::char_traits<char>>::op
 
 extern "C" std::string fn_828C7A28(const NetObjNewOwner_828C7A28 *self, int context)
 {
-    NetObj_828C7A28 *obj = fn_8288F1E8(self->owner, self->netObjID);
+    NetObj_828C7A28 *obj = fn_8288F1E8(self->GetOwner(), self->netObjID);
     Unit_8288B2D8 *varTypes;
     if (obj != 0) {
         varTypes = obj->GetDef()->varTypes;
@@ -103,7 +113,7 @@ extern "C" std::string fn_828C7A28(const NetObjNewOwner_828C7A28 *self, int cont
                                                                                     "NetObjNewOwner_c - "),
                                                                         " m_netObjID = "),
                                                                     fn_828B5A20(self->netObjID, context,
-                                                                                self->owner)),
+                                                                                self->GetOwner())),
                                                                 " which is object "),
                                                             obj ? obj->Describe(context)
                                                                 : std::string("(null)")),
@@ -124,8 +134,7 @@ extern "C" std::string fn_828C7A28(const NetObjNewOwner_828C7A28 *self, int cont
     for (std::vector<UpdateVarsMsg_828C7A28 *>::const_iterator it = self->updateVarsMsgs.begin();
          it != self->updateVarsMsgs.end(); ++it, ++index) {
         fn_82240158(stream, "\t");
-        UpdateVarsMsg_828C7A28 *msg = *it;
-        if (msg == 0) {
+        if (*it == 0) {
             if (varTypes != 0) {
                 fn_82240158(
                     fn_8223B728(fn_82240158(stream, "(no value for "), fn_82897BE8(varTypes->get(index))),
@@ -134,15 +143,15 @@ extern "C" std::string fn_828C7A28(const NetObjNewOwner_828C7A28 *self, int cont
                 fn_82240158(stream, "(no value)");
             }
         } else {
-            int type = msg->type;
             if (varTypes != 0) {
-                fn_82240158(
-                    fn_8223B728(fn_82240158(fn_8223FBB0(&fn_82240158(stream, "(value set with type "), type),
-                                            " for "),
-                                fn_82897BE8(varTypes->get(index))),
-                    ")");
+                fn_82240158(fn_8223B728(fn_82240158(fn_8223FBB0(&fn_82240158(stream, "(value set with type "),
+                                                                (*it)->GetType()),
+                                                    " for "),
+                                        fn_82897BE8(varTypes->get(index))),
+                            ")");
             } else {
-                fn_82240158(fn_8223FBB0(&fn_82240158(stream, "(value set with type "), type), ")");
+                fn_82240158(fn_8223FBB0(&fn_82240158(stream, "(value set with type "), (*it)->GetType()),
+                            ")");
             }
         }
         fn_82240158(stream, "\n");

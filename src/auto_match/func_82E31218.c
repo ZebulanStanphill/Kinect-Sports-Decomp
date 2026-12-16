@@ -51,73 +51,48 @@ struct Source {
     Descriptor *protection;
 };
 
-typedef union ReadResult {
-    int status;
-    unsigned short streamNumber;
-    unsigned int count;
-} ReadResult;
-
-typedef struct EnumerationCounts {
-    unsigned int streams;
-    unsigned int data;
-} EnumerationCounts;
-
 extern const char lbl_8215465C[];
 extern int fn_82E2DE78(Source *source, unsigned int *count);
 extern int fn_82E2FA90(Source *source, unsigned int index, Descriptor **out);
-extern int fn_82E2EB60(char *presentation, Descriptor *item);
-extern unsigned int *fn_82E31128(unsigned int *storage, int *status);
+extern int fn_82E2EB60(Presentation *presentation, Descriptor *item);
+extern Presentation *fn_82E31128(void *storage, int *status);
 extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
 extern void fn_82E50CB8(void *lock);
 extern void fn_82E50F10(void *lock);
 
-#define RELEASE_CLEAR(object) \
-    do { \
-        if ((object) != 0) { \
-            (object)->vtbl->Release(object); \
-            (object) = 0; \
-        } \
+#define RELEASE_CLEAR(object)                                                                                \
+    do {                                                                                                     \
+        if ((object) != 0) {                                                                                 \
+            (object)->vtbl->Release(object);                                                                 \
+            (object) = 0;                                                                                    \
+        }                                                                                                    \
     } while (0)
 
 int fn_82E31218(Source *self, void **out)
 {
-    struct {
-        ReadResult result;
-        Descriptor *stream;
-        Descriptor *streamData;
-        Descriptor *data;
-        Descriptor *dataItem;
-        Descriptor *contentData;
-        Descriptor *contentItem;
-        Descriptor *protection;
-        EnumerationCounts counts;
-    } local;
-
+    Descriptor *stream = 0;
+    Descriptor *streamCopy = 0;
+    Descriptor *data = 0;
+    Descriptor *dataCopy = 0;
     int hr = 0;
-    Presentation *presentation;
-    unsigned int *storage;
+    Descriptor *contentCopy = 0;
     Descriptor *content = 0;
+    Descriptor *protection = 0;
+    Presentation *presentation;
+    void *storage;
+    unsigned int streamCount;
+    unsigned int dataCount;
     unsigned int contentCount;
     unsigned int index;
-    Source *source = self;
 
-    local.stream = 0;
-    local.streamData = 0;
-    local.data = 0;
-    local.dataItem = 0;
-    local.result.status = 0;
-    local.contentData = 0;
-    local.contentItem = 0;
-    local.protection = 0;
     if (out == 0) {
         return 0x80070057;
     }
     *out = 0;
-    fn_82E50CB8(source->lock);
-    storage = (unsigned int *)fn_82E50BE8(0x1E8, 0, 0, 0, 0);
+    fn_82E50CB8(self->lock);
+    storage = fn_82E50BE8(0x1E8, 0, 0, 0, 0);
     if (storage != 0) {
-        presentation = (Presentation *)fn_82E31128(storage, &local.result.status);
-        hr = local.result.status;
+        presentation = fn_82E31128(storage, &hr);
     } else {
         presentation = 0;
     }
@@ -128,87 +103,84 @@ int fn_82E31218(Source *self, void **out)
     if (hr < 0) {
         goto failed;
     }
-    hr = source->vtbl->CopyAttributes(source, presentation);
+    hr = self->vtbl->CopyAttributes(self, presentation);
     if (hr < 0) {
         goto failed;
     }
-    local.counts.streams = 0;
-    hr = source->vtbl->GetStreamCount(source, &local.counts.streams);
+    streamCount = 0;
+    hr = self->vtbl->GetStreamCount(self, &streamCount);
     if (hr < 0) {
         goto failed;
     }
-    for (index = 0; index < local.counts.streams; index++) {
-        local.result.streamNumber = 0;
-        hr = source->vtbl->GetStream(source, index, &local.result.streamNumber, &local.stream);
+    for (index = 0; index < streamCount; index++) {
+        unsigned short streamNumber = 0;
+
+        hr = self->vtbl->GetStream(self, index, &streamNumber, &stream);
         if (hr < 0) {
             goto failed;
         }
-        hr = local.stream->vtbl->GetStream(local.stream, &local.streamData);
+        hr = stream->vtbl->GetStream(stream, &streamCopy);
         if (hr < 0) {
             goto failed;
         }
-        hr = presentation->vtbl->AddStream(presentation, local.streamData);
+        hr = presentation->vtbl->AddStream(presentation, streamCopy);
         if (hr < 0) {
             goto failed;
         }
-        RELEASE_CLEAR(local.stream);
-        RELEASE_CLEAR(local.streamData);
+        RELEASE_CLEAR(stream);
+        RELEASE_CLEAR(streamCopy);
     }
 
-    local.counts.data = 0;
-    hr = source->vtbl->GetDataCount(source, &local.counts.data);
+    dataCount = 0;
+    hr = self->vtbl->GetDataCount(self, &dataCount);
     if (hr < 0) {
         goto failed;
     }
-    for (index = 0; index < local.counts.data; index++) {
-        hr = source->vtbl->GetData(source, index, &local.data);
+    for (index = 0; index < dataCount; index++) {
+        hr = self->vtbl->GetData(self, index, &data);
         if (hr < 0) {
             goto failed;
         }
-        hr = local.data->vtbl->GetData(local.data, &local.dataItem);
+        hr = data->vtbl->GetData(data, &dataCopy);
         if (hr < 0) {
             goto failed;
         }
-        hr = presentation->vtbl->AddData(presentation, local.dataItem);
+        hr = presentation->vtbl->AddData(presentation, dataCopy);
         if (hr < 0) {
             goto failed;
         }
-        RELEASE_CLEAR(local.data);
-        RELEASE_CLEAR(local.dataItem);
+        RELEASE_CLEAR(data);
+        RELEASE_CLEAR(dataCopy);
     }
 
-    local.result.count = 0;
-    hr = fn_82E2DE78(source, &local.result.count);
+    contentCount = 0;
+    hr = fn_82E2DE78(self, &contentCount);
     if (hr < 0) {
         goto failed;
     }
-    contentCount = local.result.count;
     for (index = 0; index < contentCount; index++) {
-        hr = fn_82E2FA90(source, index, &local.contentItem);
-        content = local.contentItem;
+        hr = fn_82E2FA90(self, index, &content);
         if (hr < 0) {
             goto failed;
         }
-        hr = content->vtbl->GetContent(content, &local.contentData);
+        hr = content->vtbl->GetContent(content, &contentCopy);
         if (hr < 0) {
             goto failed;
         }
-        hr = fn_82E2EB60((char *)presentation, local.contentData);
+        hr = fn_82E2EB60(presentation, contentCopy);
         if (hr < 0) {
             goto failed;
         }
-        content->vtbl->Release(content);
-        content = 0;
-        local.contentItem = 0;
-        RELEASE_CLEAR(local.contentData);
+        RELEASE_CLEAR(content);
+        RELEASE_CLEAR(contentCopy);
     }
 
-    if (source->protection != 0) {
-        hr = source->protection->vtbl->GetProtection(source->protection, &local.protection);
+    if (self->protection != 0) {
+        hr = self->protection->vtbl->GetProtection(self->protection, &protection);
         if (hr < 0) {
             goto failed;
         }
-        hr = presentation->vtbl->AddProtection(presentation, local.protection);
+        hr = presentation->vtbl->AddProtection(presentation, protection);
         if (hr < 0) {
             goto failed;
         }
@@ -221,15 +193,13 @@ int fn_82E31218(Source *self, void **out)
 failed:
     presentation->vtbl->Destroy(presentation, 1);
 cleanup:
-    RELEASE_CLEAR(local.stream);
-    RELEASE_CLEAR(local.streamData);
-    RELEASE_CLEAR(local.data);
-    RELEASE_CLEAR(local.dataItem);
-    if (content != 0) {
-        content->vtbl->Release(content);
-    }
-    RELEASE_CLEAR(local.contentData);
-    RELEASE_CLEAR(local.protection);
-    fn_82E50F10(source->lock);
+    RELEASE_CLEAR(stream);
+    RELEASE_CLEAR(streamCopy);
+    RELEASE_CLEAR(data);
+    RELEASE_CLEAR(dataCopy);
+    RELEASE_CLEAR(content);
+    RELEASE_CLEAR(contentCopy);
+    RELEASE_CLEAR(protection);
+    fn_82E50F10(self->lock);
     return hr;
 }

@@ -61,8 +61,8 @@ static __forceinline float TimeForSpeed(float speed, float gravity)
     return speed / fabsf(gravity);
 }
 
-void fn_824DA1C8(__vector4 from, __vector4 to, float gravity, float drag, float apex,
-                 __vector4 *velocity, float *time)
+void fn_824DA1C8(__vector4 from, __vector4 to, float gravity, float drag, float apex, __vector4 *velocity,
+                 float *time)
 {
     __vector4 mask;
     __vector4 flat;
@@ -93,10 +93,11 @@ void fn_824DA1C8(__vector4 from, __vector4 to, float gravity, float drag, float 
     rise = Replicate(up);
     duration = TimeForSpeed(down, gravity) + TimeForSpeed(up, gravity);
     *time = duration;
-    forward = distance / duration - duration * drag * 0.5f;
+    forward = -(duration * drag * 0.5f - distance / duration);
     epsilon = __VMXGetReg(64);
     small = __vcmpgtfp(epsilon, Abs(flat));
     none = __VMXGetReg(77);
-    *velocity = __vsel(__vsel(__vmulfp(flat, __vmulfp(Replicate(forward), ReciprocalLength3(flat))), none, small),
-                       rise, mask);
+    *velocity =
+        __vsel(__vsel(__vmulfp(flat, __vmulfp(Replicate(forward), ReciprocalLength3(flat))), none, small),
+               rise, mask);
 }

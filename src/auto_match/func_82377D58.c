@@ -15,6 +15,27 @@ typedef struct State_82377D58 {
     Entries_82377D58 *entries;
 } State_82377D58;
 
+typedef struct Listener_82377D58 Listener_82377D58;
+
+typedef struct ListenerVtable_82377D58 {
+    void (*destroy)(Listener_82377D58 *);
+    void (*notify)(Listener_82377D58 *, __vector4 position, int downward, int enabled);
+} ListenerVtable_82377D58;
+
+struct Listener_82377D58 {
+    ListenerVtable_82377D58 *vtable;
+};
+
+typedef struct Callback_82377D58 {
+    char storage[0x10];
+    Listener_82377D58 *implementation;
+} Callback_82377D58;
+
+typedef struct Shot_82377D58 {
+    int trajectory;
+    char reserved[0xa0];
+} Shot_82377D58;
+
 typedef struct Ball_82377D58 {
     void *object;
     char reserved004[0x1c];
@@ -40,12 +61,16 @@ typedef struct Ball_82377D58 {
     int trajectory;
     char reserved128[0x68];
     __vector4 direction;
-    char reserved1a0[0x1f90];
+    char reserved1a0[0x1604];
+    Shot_82377D58 shots[2];
+    char reserved18ec[0x844];
     void *action;
     int hits;
     int misses;
     char reserved213c[0xc];
     int actionType;
+    char reserved214c[4];
+    Callback_82377D58 onLanding;
 } Ball_82377D58;
 
 typedef struct BallRef_82377D58 {
@@ -54,50 +79,34 @@ typedef struct BallRef_82377D58 {
 } BallRef_82377D58;
 
 extern void *fn_822ABA88(void *map, unsigned int key);
-extern BallRef_82377D58 *fn_823730C0(BallRef_82377D58 *out, State_82377D58 *self);
+extern BallRef_82377D58 *fn_823730C0(BallRef_82377D58 *out, State_82377D58 *self, int key);
 extern void fn_8237AFE8(Ball_82377D58 *ball, __vector4 position);
 extern float fn_82379A60(Ball_82377D58 *ball);
 extern void fn_822315A0(void *owner);
 extern float lbl_8218E8E8;
-
-typedef struct Listener_82377D58 Listener_82377D58;
-
-typedef struct ListenerVtable_82377D58 {
-    void (*destroy)(Listener_82377D58 *);
-    void (*notify)(Listener_82377D58 *, __vector4 position, int downward, int enabled);
-} ListenerVtable_82377D58;
-
-struct Listener_82377D58 {
-    ListenerVtable_82377D58 *vtable;
-};
-
 extern __declspec(noreturn) void fn_82F63108(void);
 
-void fn_82377D58(State_82377D58 *self, __vector4 position, __vector4 velocity,
-                 __vector4 direction, float speed, int value, int index, unsigned int key,
-                 float angle)
+void fn_82377D58(State_82377D58 *self, __vector4 position, __vector4 velocity, __vector4 direction,
+                 float speed, int ballKey, int index, unsigned int key, float angle)
 {
     BallRef_82377D58 reference;
     Ball_82377D58 *ball;
-    int *trajectory;
+    Shot_82377D58 *shot;
     Entry_82377D58 *entry;
     __vector4 launch;
     __vector4 *ballVelocity;
     float divisor;
+    float height;
     int downward;
-    void *owner;
-    struct {
-        char storage[0x10];
-        Listener_82377D58 *implementation;
-    } *listener;
+    Callback_82377D58 *listener;
     __vector4 currentPosition;
 
-    fn_823730C0(&reference, self);
+    fn_823730C0(&reference, self, ballKey);
     ball = reference.ball;
-    trajectory = (int *)((char *)ball + 0x17a4);
+    shot = ball->shots;
     if (angle >= lbl_8218E8E8)
-        trajectory = (int *)((char *)trajectory + 0xa4);
-    ball->trajectory = *trajectory;
+        shot++;
+    ball->trajectory = shot->trajectory;
     fn_8237AFE8(ball, position);
     ballVelocity = &ball->velocity;
     *ballVelocity = velocity;
@@ -112,21 +121,18 @@ void fn_82377D58(State_82377D58 *self, __vector4 position, __vector4 velocity,
     ball->actionType = 17;
     ball->automatic = 0;
     divisor = fn_82379A60(ball);
-    {
-        float height = -launch.y;
-        ball->travelTime = height / divisor;
-    }
+    height = -launch.y;
+    ball->travelTime = height / divisor;
 
     downward = ballVelocity->z < 0.0f;
-    listener = (void *)((char *)ball + 0x2150);
+    listener = &ball->onLanding;
     currentPosition = ball->position;
     if (!listener->implementation)
         fn_82F63108();
     listener->implementation->vtable->notify(listener->implementation, currentPosition, downward, 1);
-    owner = reference.owner;
     ball->landed = 1;
     ball->contact = 0;
     ball->grounded = 0;
-    if (owner)
-        fn_822315A0(owner);
+    if (reference.owner)
+        fn_822315A0(reference.owner);
 }

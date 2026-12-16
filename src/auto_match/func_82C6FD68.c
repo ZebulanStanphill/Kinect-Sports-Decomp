@@ -76,9 +76,9 @@ int fn_82C6FD68(Mask_82C6FD68 *mask, unsigned char *aY, unsigned char *aU, unsig
         start = l1 > 0 ? l1 : 0;
         n = (end - start + 1) >> 1;
         if (n > 0) {
-            pos = (end >> 1) - n + 1 + offset;
-            memcpy(dstU + pos, aU + pos, n);
-            memcpy(dstV + pos, aV + pos, n);
+            start = (end >> 1) - n + 1;
+            memcpy(dstU + start + offset, aU + start + offset, n);
+            memcpy(dstV + start + offset, aV + start + offset, n);
         }
 
         start = r0 > -1 ? r0 + 1 : 0;
@@ -109,9 +109,9 @@ int fn_82C6FD68(Mask_82C6FD68 *mask, unsigned char *aY, unsigned char *aU, unsig
         start = r1 > 0 ? r1 : 0;
         n = (end - start + 2) >> 1;
         if (n > 0) {
-            pos = (end >> 1) - n + 1 + offset;
-            memcpy(dstU + pos, bU + pos, n);
-            memcpy(dstV + pos, bV + pos, n);
+            start = (end >> 1) - n + 1;
+            memcpy(dstU + start + offset, bU + start + offset, n);
+            memcpy(dstV + start + offset, bV + start + offset, n);
         }
 
         offset += mask->width >> 1;

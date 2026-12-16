@@ -1,7 +1,5 @@
 #include <string.h>
 
-#pragma intrinsic(memcmp)
-
 struct Guid_82E5D7B8 {
     unsigned long data1;
     unsigned short data2;
@@ -136,23 +134,24 @@ extern "C" long fn_82E5D7B8(Source_82E5D7B8 *source, Factory_82E5D7B8 *factory, 
         hr = source->GetEntries(i, 0, &entryCount);
         if (hr < 0)
             goto done;
-        entries = (unsigned short *)fn_82E50BE8(entryCount <= 0x7fffffff ? entryCount * 2 : 0xffffffff, 0, 0, 0,
-                                                0);
-        if (entries == 0) {
+        entries =
+            (unsigned short *)fn_82E50BE8(entryCount <= 0x7fffffff ? entryCount * 2 : 0xffffffff, 0, 0, 0, 0);
+        if (entries != 0) {
+            hr = source->GetEntries(i, entries, &entryCount);
+            if (hr < 0)
+                goto done;
+            for (j = 0; hr >= 0 && j < entryCount; j++) {
+                hr = fn_82EE3DA8(list, &stream);
+                if (hr < 0)
+                    goto done;
+                hr = list->AddEntry(stream, entries[j]);
+            }
+            if (hr < 0)
+                goto done;
+        } else {
             hr = 0x8007000e;
             break;
         }
-        hr = source->GetEntries(i, entries, &entryCount);
-        if (hr < 0)
-            goto done;
-        for (j = 0; hr >= 0 && j < entryCount; j++) {
-            hr = fn_82EE3DA8(list, &stream);
-            if (hr < 0)
-                goto done;
-            hr = list->AddEntry(stream, entries[j]);
-        }
-        if (hr < 0)
-            goto done;
     }
     if (hr < 0)
         goto done;

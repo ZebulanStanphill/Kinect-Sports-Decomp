@@ -84,7 +84,7 @@ int fn_823D7678(Game_823D7678 *self, unsigned int id, int side)
         blocked = self->aimState == 2;
     } else {
         list = self->lists[side];
-        if (list->last - list->first != 0) {
+        if ((unsigned int)(list->last - list->first) > 0) {
             target = fn_82368C30(self);
             if (self->mode == 3 && target != 0 && target->active != 0 && target->side != side)
                 blocked = 1;

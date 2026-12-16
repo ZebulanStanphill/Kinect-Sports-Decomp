@@ -11,9 +11,14 @@ extern "C" void fn_8267C498(Item_826FB5B0 *item);
 struct Ref_826FB5B0 {
     Item_826FB5B0 *p;
 
+    operator Item_826FB5B0 *() const
+    {
+        return p;
+    }
+
     Ref_826FB5B0(const Ref_826FB5B0 &other)
     {
-        if (other.p) {
+        if (other) {
             other.p->refs++;
         }
         p = other.p;
@@ -28,7 +33,7 @@ struct Ref_826FB5B0 {
 
     __forceinline Ref_826FB5B0 &operator=(const Ref_826FB5B0 &other)
     {
-        if (other.p) {
+        if (other) {
             other.p->refs++;
         }
         if (p) {
