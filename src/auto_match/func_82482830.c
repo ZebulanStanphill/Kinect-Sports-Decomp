@@ -37,8 +37,7 @@ extern Globals_82482830 lbl_832960A0;
 extern int fn_825200A8(void *list, void *id);
 extern int fn_82281530(Profile_82482830 *profile);
 extern void fn_822848B8(void *button);
-extern void fn_82528BF8(int context, const char *key, unsigned short *buffer, int size, int arg4,
-                        int arg5);
+extern void fn_82528BF8(int context, const char *key, unsigned short *buffer, int size, int arg4, int arg5);
 extern void fn_82284A40(void *button, unsigned short *label, unsigned short *settings);
 
 static __forceinline int Session_IsInviting(Session_82482830 *session)
@@ -49,8 +48,6 @@ static __forceinline int Session_IsInviting(Session_82482830 *session)
 void fn_82482830(Prompt_82482830 *self)
 {
     Profile_82482830 *profile;
-    Session_82482830 *session;
-    const char *key;
     int found;
     int showSettings;
     int mode;
@@ -64,9 +61,8 @@ void fn_82482830(Prompt_82482830 *self)
     } else {
         mode = 0;
     }
-    session = self->session;
-    if (session) {
-        state = session->state;
+    if (self->session) {
+        state = self->session->state;
         if (state == 7 || lbl_832960A0.busy) {
             if (self->button) {
                 fn_822848B8(self->button);
@@ -75,7 +71,7 @@ void fn_82482830(Prompt_82482830 *self)
         } else if (state == 5) {
             showSettings = 0;
             mode = 2;
-        } else if (Session_IsInviting(session)) {
+        } else if (Session_IsInviting(self->session)) {
             showSettings = 0;
             mode = 3;
         } else if (state == 6 && found) {
@@ -97,23 +93,17 @@ void fn_82482830(Prompt_82482830 *self)
             switch (mode) {
             case 1:
             case 5:
-                key = "back";
+                fn_82528BF8(self->context, "back", label, 0x100, 0, 1);
                 break;
             case 2:
-                key = "cancelSearchGame";
+                fn_82528BF8(self->context, "cancelSearchGame", label, 0x100, 0, 1);
                 break;
             case 3:
-                key = "cancelInvite";
+                fn_82528BF8(self->context, "cancelInvite", label, 0x100, 0, 1);
                 break;
             case 4:
-                key = "QuitLive";
+                fn_82528BF8(self->context, "QuitLive", label, 0x100, 0, 1);
                 break;
-            default:
-                key = 0;
-                break;
-            }
-            if (key) {
-                fn_82528BF8(self->context, key, label, 0x100, 0, 1);
             }
             fn_82284A40(self->button, label, settings);
         }

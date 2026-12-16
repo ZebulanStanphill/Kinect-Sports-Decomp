@@ -19,16 +19,16 @@ typedef struct CoefTable_830C13A0 {
     const unsigned char *deltaRun;     /* 0x14 */
     const unsigned char *deltaRunLast; /* 0x18 */
     int pad1C[2];
-    const short *runLevel;             /* 0x24 */
+    const short *runLevel; /* 0x24 */
 } CoefTable_830C13A0;
 
 typedef struct Decoder_830C13A0 {
     Reader_830C13A0 *reader; /* 0x000 */
     unsigned char pad004[0x4df - 0x4];
-    unsigned char levelBits;  /* 0x4df */
-    unsigned char runBits;    /* 0x4e0 */
+    unsigned char levelBits; /* 0x4df */
+    unsigned char runBits;   /* 0x4e0 */
     unsigned char pad4E1[2];
-    unsigned char resetBits;  /* 0x4e3 */
+    unsigned char resetBits; /* 0x4e3 */
 } Decoder_830C13A0;
 
 extern void fn_82C4E5E8(Reader_830C13A0 *reader);
@@ -139,11 +139,12 @@ unsigned int fn_830C13A0(Decoder_830C13A0 *decoder, CoefTable_830C13A0 *table, i
     unsigned int firstLast = table->lastIndex + 1;
     unsigned int index;
     int run;
-    unsigned int level;
+    int level;
     unsigned int sign;
+    unsigned int result;
 
     if (mode != 0) {
-        int entry;
+        short entry;
 
         index = DecodeVlc(reader, vlc);
         if (index == escape) {
@@ -151,29 +152,28 @@ unsigned int fn_830C13A0(Decoder_830C13A0 *decoder, CoefTable_830C13A0 *table, i
         }
         sign = GetBit(reader);
         entry = runLevel[index];
-        run = entry & 0xff;
+        run = (unsigned char)entry;
+        level = entry >> 8;
         if (index >= firstLast) {
-            level = (entry >> 8) + table->deltaLevelLast[run];
+            level += table->deltaLevelLast[run];
         } else {
-            level = (entry >> 8) + table->deltaLevel[run];
+            level += table->deltaLevel[run];
         }
     } else if (GetBit(reader) != 0) {
-        int entry;
-        const unsigned char *deltaRun;
+        short entry;
 
         index = DecodeVlc(reader, vlc);
         if (index == escape) {
             return (unsigned int)-1;
         }
         entry = runLevel[index];
-        run = entry & 0xff;
+        run = (unsigned char)entry;
         level = entry >> 8;
         if (index >= firstLast) {
-            deltaRun = table->deltaRunLast;
+            run += table->deltaRunLast[level] + 1;
         } else {
-            deltaRun = table->deltaRun;
+            run += table->deltaRun[level] + 1;
         }
-        run += deltaRun[level] + 1;
         sign = GetBit(reader);
     } else {
         int value;
@@ -196,7 +196,9 @@ unsigned int fn_830C13A0(Decoder_830C13A0 *decoder, CoefTable_830C13A0 *table, i
         level = magnitude & 0xff;
     }
     if (reader->status != 0) {
-        return (unsigned int)-1;
+        result = (unsigned int)-1;
+    } else {
+        result = ((((((levelHigh << 12) | index) << 8) | level) << 1 | sign) << 7) | run;
     }
-    return ((((((levelHigh << 12) | index) << 8) | level) << 1 | sign) << 7) | run;
+    return result;
 }

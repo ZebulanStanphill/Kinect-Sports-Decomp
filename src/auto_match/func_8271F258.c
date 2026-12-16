@@ -1,7 +1,7 @@
 #include <string.h>
 
 typedef struct Value_8271F258 {
-    unsigned char type;      /* 0x00 */
+    unsigned char type; /* 0x00 */
     char pad1[3];
     unsigned char boolValue; /* 0x04 */
 } Value_8271F258;
@@ -63,12 +63,7 @@ extern int fn_82713EE8(void *self, Env_8271F258 *env, const String_8271F258 *nam
 /* Two-bit tri-state flag: 0 = unset, 1 = true, 3 = false (-1). */
 static __forceinline int getTriState(unsigned int state)
 {
-    switch (state) {
-    case 3:
-        return -1;
-    default:
-        return state;
-    }
+    return state == 3 ? -1 : (int)state;
 }
 
 static __forceinline void setBool(Value_8271F258 *value, int flag)
@@ -78,14 +73,10 @@ static __forceinline void setBool(Value_8271F258 *value, int flag)
     value->boolValue = flag;
 }
 
-static __forceinline void setTriState(Value_8271F258 *value, unsigned int state)
+static __forceinline void setUndefined(Value_8271F258 *value)
 {
-    if (getTriState(state) != 0) {
-        setBool(value, getTriState(state) == 1);
-    } else {
-        fn_826959C8(value);
-        value->type = 0;
-    }
+    fn_826959C8(value);
+    value->type = 0;
 }
 
 int fn_8271F258(void *self, Env_8271F258 *env, const String_8271F258 *name, Value_8271F258 *value)
@@ -101,23 +92,38 @@ int fn_8271F258(void *self, Env_8271F258 *env, const String_8271F258 *name, Valu
             return 1;
         }
         if (strcmp(text, lbl_82010234) == 0) {
-            setTriState(value, movie->focus.disableFocusAutoRelease);
+            if (getTriState(movie->focus.disableFocusAutoRelease) != 0)
+                setBool(value, getTriState(movie->focus.disableFocusAutoRelease) == 1);
+            else
+                setUndefined(value);
             return 1;
         }
         if (strcmp(text, lbl_8201021C) == 0) {
-            setTriState(value, movie->focus.alwaysEnableArrowKeys);
+            if (getTriState(movie->focus.alwaysEnableArrowKeys) != 0)
+                setBool(value, getTriState(movie->focus.alwaysEnableArrowKeys) == 1);
+            else
+                setUndefined(value);
             return 1;
         }
         if (strcmp(text, lbl_82010200) == 0) {
-            setTriState(value, movie->focus.alwaysEnableKeyboardPress);
+            if (getTriState(movie->focus.alwaysEnableKeyboardPress) != 0)
+                setBool(value, getTriState(movie->focus.alwaysEnableKeyboardPress) == 1);
+            else
+                setUndefined(value);
             return 1;
         }
         if (strcmp(text, lbl_820101E4) == 0) {
-            setTriState(value, movie->focus.disableFocusRolloverEvent);
+            if (getTriState(movie->focus.disableFocusRolloverEvent) != 0)
+                setBool(value, getTriState(movie->focus.disableFocusRolloverEvent) == 1);
+            else
+                setUndefined(value);
             return 1;
         }
         if (strcmp(text, lbl_820101D0) == 0) {
-            setTriState(value, movie->focus.disableFocusKeys);
+            if (getTriState(movie->focus.disableFocusKeys) != 0)
+                setBool(value, getTriState(movie->focus.disableFocusKeys) == 1);
+            else
+                setUndefined(value);
             return 1;
         }
         if (strcmp(text, lbl_820101C4) == 0) {

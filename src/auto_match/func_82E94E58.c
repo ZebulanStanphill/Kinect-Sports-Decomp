@@ -102,19 +102,18 @@ extern int *fn_82F142B0(int frame, int plane);
 
 int fn_82E94E58(Encoder_82E94E58 *enc)
 {
-    unsigned int count = enc->mbCount;
     unsigned int i;
 
-    enc->slices[0].predBuffer1 = enc->slices[0].predBuffer0 + count * 0x300;
-    enc->slices[0].predBuffer2 = enc->slices[0].predBuffer1 + count * 0x300;
-    enc->slices[0].predBuffer3 = enc->slices[0].predBuffer2 + count * 0x300;
-    enc->slices[0].infoBuffer0 = enc->slices[0].predBuffer3 + count * 0x300;
     enc->lastLumaRow = enc->lumaStride * 8 - 8;
-    enc->halfCount = count >> 1;
-    enc->slices[0].coefBuffer = enc->slices[0].dctBuffer + count * 0x600;
-    enc->slices[0].infoBuffer1 = enc->slices[0].infoBuffer0 + count * 0xc;
-    enc->slices[0].infoBuffer2 = enc->slices[0].infoBuffer1 + count * 0xc;
-    enc->slices[0].infoBuffer3 = enc->slices[0].infoBuffer2 + count * 0xc;
+    enc->halfCount = enc->mbCount >> 1;
+    enc->slices[0].predBuffer1 = enc->slices[0].predBuffer0 + enc->mbCount * 0x300;
+    enc->slices[0].predBuffer2 = enc->slices[0].predBuffer1 + enc->mbCount * 0x300;
+    enc->slices[0].predBuffer3 = enc->slices[0].predBuffer2 + enc->mbCount * 0x300;
+    enc->slices[0].infoBuffer0 = enc->slices[0].predBuffer3 + enc->mbCount * 0x300;
+    enc->slices[0].infoBuffer1 = enc->slices[0].infoBuffer0 + enc->mbCount * 0xc;
+    enc->slices[0].infoBuffer2 = enc->slices[0].infoBuffer1 + enc->mbCount * 0xc;
+    enc->slices[0].infoBuffer3 = enc->slices[0].infoBuffer2 + enc->mbCount * 0xc;
+    enc->slices[0].coefBuffer = enc->slices[0].dctBuffer + enc->mbCount * 0x600;
     for (i = 0; i < enc->sliceCount; i++) {
         enc->slices[i].colStart = i * enc->width / enc->sliceCount;
         enc->slices[i].colEnd = (i + 1) * enc->width / enc->sliceCount;

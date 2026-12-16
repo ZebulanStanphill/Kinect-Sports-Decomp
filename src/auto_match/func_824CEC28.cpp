@@ -26,7 +26,7 @@ struct Counter_824CEC28 {
 
 typedef struct Stats_824CEC28 {
     char pad0[0x924];
-    Counter_824CEC28 team;   /* 0x924 */
+    Counter_824CEC28 team; /* 0x924 */
     char pad928[0x978 - 0x928];
     Counter_824CEC28 player; /* 0x978 */
 } Stats_824CEC28;
@@ -88,7 +88,7 @@ typedef struct Spawner_824CEC28 Spawner_824CEC28;
 typedef struct SpawnerVt_824CEC28 {
     char pad[0x1c];
     Actor_824CEC28 *(*create)(Spawner_824CEC28 *self, void *session); /* 0x1c */
-    int (*getKind)(Spawner_824CEC28 *self);                          /* 0x20 */
+    int (*getKind)(Spawner_824CEC28 *self);                           /* 0x20 */
 } SpawnerVt_824CEC28;
 
 struct Spawner_824CEC28 {
@@ -112,7 +112,7 @@ extern "C" unsigned char fn_828AD740(void *session);
 extern "C" void *fn_828A12E8(void *session);
 extern "C" void *fn_8288F948(void *owner, int kind);
 extern "C" void fn_8224E928(Tree_824CEC28 *tree, void *p);
-extern "C" void fn_82248B90(Node_824CEC28 **it);
+extern "C" __declspec(noalias) void fn_82248B90(Node_824CEC28 **it);
 extern "C" void fn_8265CA20(void *p);
 extern "C" void fn_824CD0C0(Spawner_824CEC28 *self, Actor_824CEC28 *actor);
 extern "C" void fn_828904D8(Actor_824CEC28 *actor);
@@ -161,7 +161,7 @@ extern "C" void fn_824CEC28(Spawner_824CEC28 *self)
         kind = self->vt->getKind(self);
         fn_8224E928(&tree, fn_8288F948(fn_828A12E8(session), kind));
         it.ptr = tree.head->next;
-        while (tree.end() != it) {
+        while (it != tree.end()) {
             actor = it.ptr->actor;
             counter = &actor->vt->getStats(actor)->player;
             if (counter->vt->get(counter) == (unsigned int)self->playerIndex) {

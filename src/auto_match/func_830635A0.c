@@ -59,8 +59,6 @@ unsigned char fn_830635A0(Splitter_830635A0 *self, BspNode_830635A0 *root, Verti
     Vec3_830635A0 start;
     Vec3_830635A0 direction;
     BspNode_830635A0 *previous;
-    BspNode_830635A0 *nextNode;
-    int result;
     int count;
 
     start = *first;
@@ -73,69 +71,49 @@ unsigned char fn_830635A0(Splitter_830635A0 *self, BspNode_830635A0 *root, Verti
     outer.current = root;
     previous = root;
     count = 0;
-    outer.current = outer.vt->next(&outer, root);
-    if (outer.current != 0) {
-        do {
-            BspNode_830635A0 *node = outer.current;
-            Vertices_830635A0 *vertices = fn_83065E50();
-            BspNode_830635A0 *prior;
-            BspNode_830635A0 *clip;
+    while ((outer.current = outer.vt->next(&outer, previous)) != 0) {
+        BspNode_830635A0 *node = outer.current;
+        Vertices_830635A0 *vertices = fn_83065E50();
+        BspNode_830635A0 *prior;
 
-            fn_8305E0F8(vertices, source);
-            fn_8305ED48(vertices, node->plane, &start, &end);
-            if (node->front == previous) {
-                fn_8305D8F0(vertices);
-            }
+        fn_8305E0F8(vertices, source);
+        fn_8305ED48(vertices, node->plane, &start, &end);
+        if (node->front == previous) {
+            fn_8305D8F0(vertices);
+        }
 
-            inner.vt = &lbl_8217E8A0;
-            inner.root = root;
-            inner.current = root;
-            prior = root;
-            clip = inner.vt->next(&inner, prior);
-            while ((inner.current = clip) != 0) {
-                void *plane = clip->plane;
-                int side = fn_83066810(plane, vertices, self->epsilon, &onPlane);
+        inner.vt = &lbl_8217E8A0;
+        inner.root = root;
+        inner.current = root;
+        prior = root;
+        while ((inner.current = inner.vt->next(&inner, prior)) != 0) {
+            BspNode_830635A0 *clip = inner.current;
+            void *plane = clip->plane;
+            int side = fn_83066810(plane, vertices, self->epsilon, &onPlane);
 
-                if (onPlane == 0) {
-                    if (side == 3) {
-                        float epsilon = self->epsilon;
-                        Vertices_830635A0 *front;
-                        Vertices_830635A0 *back;
-
-                        if (clip->front == prior) {
-                            front = 0;
-                            back = vertices;
-                        } else {
-                            front = vertices;
-                            back = 0;
-                        }
-                        fn_8305F320(vertices, plane, front, back, epsilon);
-                    } else if ((side == 1 && clip->back == prior) || (side == 2 && clip->front == prior)) {
-                        fn_83065C40(vertices);
-                        goto next;
-                    }
-                }
-                if (fn_8305D680(vertices) < 3) {
+            if (onPlane == 0) {
+                if (side == 3) {
+                    if (clip->front == prior)
+                        fn_8305F320(vertices, plane, 0, vertices, self->epsilon);
+                    else
+                        fn_8305F320(vertices, plane, vertices, 0, self->epsilon);
+                } else if ((side == 1 && clip->back == prior) || (side == 2 && clip->front == prior)) {
                     fn_83065C40(vertices);
-                    vertices = 0;
-                    break;
+                    goto next;
                 }
-                prior = inner.current;
-                clip = inner.vt->next(&inner, prior);
             }
-            if (vertices != 0 && fn_8305D680(vertices) >= 3) {
-                count++;
+            if (fn_8305D680(vertices) < 3) {
+                fn_83065C40(vertices);
+                vertices = 0;
+                break;
             }
-        next:
-            previous = outer.current;
-            nextNode = outer.vt->next(&outer, previous);
-            outer.current = nextNode;
-        } while (outer.current != 0);
-        result = 1;
-        if (count >= 4)
-            goto done;
+            prior = inner.current;
+        }
+        if (vertices != 0 && fn_8305D680(vertices) >= 3) {
+            count++;
+        }
+    next:
+        previous = outer.current;
     }
-    result = 0;
-done:
-    return (unsigned char)result;
+    return count >= 4;
 }

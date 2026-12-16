@@ -49,9 +49,9 @@ extern void fn_8229BE10(Panel_8229C368 *self);
 extern void fn_8229C6F0(Panel_8229C368 *self, int index, int first);
 extern void fn_82672C20(void *movie, const char *path, int a, int b);
 
-static __forceinline Settings_8229C368 *GetSettingsOrCreate(Settings_8229C368 *settings)
+static __forceinline Settings_8229C368 *GetSettings(void)
 {
-    return settings ? settings : fn_82250A18();
+    return lbl_832975B0 ? lbl_832975B0 : fn_82250A18();
 }
 
 static __forceinline int CountDown(Panel_8229C368 *self, float dt)
@@ -103,7 +103,6 @@ static __forceinline int CanShow(Panel_8229C368 *self)
 void fn_8229C368(Panel_8229C368 *self, float dt)
 {
     int wasActive;
-    Settings_8229C368 *settings;
     int index;
 
     if (!CanShow(self))
@@ -132,9 +131,8 @@ void fn_8229C368(Panel_8229C368 *self, float dt)
             fn_8229BB18(self);
             fn_8229BE10(self);
             index = FindPlayer(self);
-            settings = lbl_832975B0;
             self->active = index >= 0;
-            if (GetSettingsOrCreate(settings)->enabled)
+            if (GetSettings()->enabled)
                 self->active |= CountDown(self, dt);
         }
     }

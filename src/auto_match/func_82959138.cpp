@@ -58,8 +58,8 @@ struct Owner_829576E0 {
 extern "C" int fn_829640A0(Entry_82959138 *dst, Entry_82959138 *src);
 
 extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, unsigned int mask,
-                                    unsigned int *indices, unsigned int value,
-                                    Group_82959138 *group, int force)
+                                    unsigned int *indices, unsigned int value, Group_82959138 *group,
+                                    int force)
 {
     unsigned int saved8[4];
     unsigned int savedC[4];
@@ -69,31 +69,27 @@ extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, uns
     unsigned int savedFlags[4];
     unsigned int saved48[4];
     unsigned int saved68[4];
-    Entry_82959138 **entries;
     Group_82959138 *current;
-    unsigned int *items;
-    unsigned int count;
     unsigned int first;
     unsigned int last;
     unsigned int order;
+    unsigned int index;
     unsigned int i;
     int special;
 
     if (group == 0) {
         group = self->current;
     }
-    items = group->items;
-    entries = self->entries;
-    if (entries[items[0]]->link != self->link) {
+    if (self->link != self->entries[group->items[0]]->link) {
         return 1;
     }
     current = self->current;
     special = 0;
-    if (current->count != (current->tag & 0xfffff)) {
+    if ((current->tag & 0xfffff) != current->count) {
         return 1;
     }
     for (i = 0; i < self->current->count; i++) {
-        Entry_82959138 *src = entries[indices[i]];
+        Entry_82959138 *src = self->entries[indices[i]];
         Slot_82959138 *slot = self->slots[src->link];
 
         if ((self->options & 0x2000) != 0 && (src->flags & 0x200) != 0 && kind == 0x80000) {
@@ -105,7 +101,7 @@ extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, uns
             }
             special = 1;
         }
-        if ((entries[items[i]]->flags & 0xfe00) != 0) {
+        if ((self->entries[group->items[i]]->flags & 0xfe00) != 0) {
             return 1;
         }
         if ((self->options & 0x4000000) != 0 && (slot->flags & 0x200) != 0) {
@@ -116,8 +112,7 @@ extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, uns
         }
     }
 
-    count = group->count;
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < group->count; i++) {
         Entry_82959138 *dst = self->entries[group->items[i]];
         Entry_82959138 *src = self->entries[indices[i]];
 
@@ -142,10 +137,9 @@ extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, uns
         } else {
             dst->flags = (dst->flags ^ value) | (~value & dst->flags);
         }
-        count = group->count;
     }
 
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < group->count; i++) {
         if (self->Contains(group->items[i]) == 1) {
             goto restore;
         }
@@ -154,10 +148,9 @@ extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, uns
     first = 0xffffffff;
     last = 0;
     order = 0xffffffff;
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < group->count; i++) {
         Entry_82959138 *dst = self->entries[group->items[i]];
         Entry_82959138 *src = self->entries[indices[i]];
-        unsigned int dstOrder;
 
         if (dst->first < first) {
             first = dst->first;
@@ -165,22 +158,23 @@ extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, uns
         if (dst->last > last) {
             last = dst->last;
         }
-        if (self->link == src->link && src->value8 == saved8[i] && savedC[i] == src->valueC &&
+        if (self->link == src->link && saved8[i] == src->value8 && savedC[i] == src->valueC &&
             saved10[i] == src->value10) {
-            dstOrder = dst->order;
+            if (dst->order < order) {
+                order = dst->order;
+            }
         } else {
-            dstOrder = src->order;
-        }
-        if (dstOrder < order) {
-            order = dstOrder;
+            if (src->order < order) {
+                order = src->order;
+            }
         }
     }
     if (!force && order < last && (self->options & 4) == 0) {
         goto restore;
     }
     if (!special) {
-        for (; first <= last; first++) {
-            Node_82959138 *node = self->nodes[first];
+        for (index = first; index <= last; index++) {
+            Node_82959138 *node = self->nodes[index];
             unsigned int tag = node->tag;
             unsigned int width;
             unsigned int *operand;
@@ -201,7 +195,7 @@ extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, uns
                 for (j = 0; j < width; j++) {
                     unsigned int k;
 
-                    for (k = 0; k < count; k++) {
+                    for (k = 0; k < group->count; k++) {
                         if (group->items[k] == operand[j]) {
                             matches++;
                             break;
@@ -222,10 +216,8 @@ extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, uns
                 }
             }
             if (touched) {
-                unsigned int op = tag & 0xfff00000;
-
-                if ((tag & 0xf0000000) == 0x60000000 || op == 0x10d00000 || op == 0x10e00000 ||
-                    op == 0x11000000) {
+                if ((tag & 0xf0000000) == 0x60000000 || (tag & 0xfff00000) == 0x10d00000 ||
+                    (tag & 0xfff00000) == 0x10e00000 || (tag & 0xfff00000) == 0x11000000) {
                     if ((self->options & 0x80) == 0) {
                         goto restore;
                     }
@@ -238,13 +230,13 @@ extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, uns
             goto restore;
         }
 
-        for (i = 0; i < count; i++) {
-            unsigned int index = indices[i];
+        for (i = 0; i < group->count; i++) {
+            unsigned int srcIndex = indices[i];
             Entry_82959138 *dst = self->entries[group->items[i]];
-            Entry_82959138 *src = self->entries[index];
+            Entry_82959138 *src = self->entries[srcIndex];
 
             if (src->origin == -1) {
-                dst->origin = index;
+                dst->origin = srcIndex;
             } else {
                 dst->origin = src->origin;
             }
@@ -256,7 +248,6 @@ extern "C" unsigned int fn_82959138(Owner_829576E0 *self, unsigned int kind, uns
                 dst->bits |= 4;
             }
             fn_829640A0(dst, src);
-            count = group->count;
         }
         self->current->tag = 0;
     } else {

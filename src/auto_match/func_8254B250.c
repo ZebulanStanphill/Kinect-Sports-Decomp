@@ -82,8 +82,6 @@ typedef struct Self_8254B250 {
 extern Settings_8254B250 lbl_8327FB00;
 extern void *lbl_8327F874;
 extern char lbl_82196288[];
-extern float lbl_821CA45C[];
-extern float lbl_82192730[];
 extern void fn_8254CEB8(Self_8254B250 *self);
 extern void fn_8254D770(Self_8254B250 *self);
 extern int fn_825200A8(char *name, char *other);
@@ -131,9 +129,9 @@ void fn_8254B250(Self_8254B250 *self)
     self->fec = 0;
     self->f188 = 0;
     zero = 0.0f;
-    one = lbl_821CA45C[1];
+    one = 1.0f;
     fn_8254E670(self, 0, 0, one, zero, zero, zero);
-    rest = lbl_82192730[1];
+    rest = -1.0f;
     if (self->track != 0) {
         self->f1d0 = rest;
         self->f1d4 = 0;

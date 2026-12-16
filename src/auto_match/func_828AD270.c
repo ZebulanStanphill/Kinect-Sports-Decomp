@@ -1,7 +1,7 @@
 typedef struct {
     void *table;
     unsigned char ready; /* 0x04 */
-    unsigned char pad[0x1b];
+    char pad5[0xf];
 } Request_828AD270;
 
 typedef struct {
@@ -56,45 +56,38 @@ unsigned char fn_828AD270(Match_828AD270 *self, int kind, int matchId, unsigned 
 {
     unsigned char valid;
     Interface_828AD270 *interface;
-    Vtable_828AD270 *vtable;
-    unsigned int session;
-    unsigned int mode;
 
-    struct {
-        Request_828AD270 request;
-        __declspec(align(16)) String_828AD270 message;
-        __declspec(align(16)) String_828AD270 output;
-    } setup;
+    Request_828AD270 request;
+    String_828AD270 message;
+    String_828AD270 output;
 
-    fn_828AC838(&setup.request, ticket, context);
+    fn_828AC838(&request, ticket, context);
     self->option = option;
     valid = self->state == 2 && self->interface != 0;
     valid = valid && fn_828A0B28(self) == 1;
     valid = valid && fn_828ACC40(self) != 0;
-    valid = valid && setup.request.ready == 1;
+    valid = valid && request.ready == 1;
     if (valid) {
-        fn_828ADBE0(self, privacy, ranked, 1, matchId, matchId, &setup.request, 0);
+        fn_828ADBE0(self, privacy, ranked, 1, matchId, matchId, &request, 0);
         interface = self->interface;
-        vtable = interface->vtable;
-        session = fn_82610EF0(self->session);
-        mode = fn_823AA2A8(self->session);
-        vtable->create(interface, kind, players, teams, flags, local, option, invite, privateSlots,
-                       publicSlots, mode, session, allowGuests, allowJoin);
+        interface->vtable->create(interface, kind, players, teams, flags, local, option, invite, privateSlots,
+                                  publicSlots, fn_823AA2A8(self->session), fn_82610EF0(self->session),
+                                  allowGuests, allowJoin);
         fn_828ACDB8(self, 1);
     } else {
-        fn_82230110(&setup.message, "ERROR: LiveCreateMatch() FAILED");
-        fn_828AD840(&setup.output, self, &setup.message);
-        if (setup.message.reserve >= 16)
-            fn_8265CA20(setup.message.storage.heap);
-        setup.message.length = 0;
-        setup.message.reserve = 15;
-        setup.message.storage.text[0] = 0;
-        if (setup.output.reserve >= 16)
-            fn_8265CA20(setup.output.storage.heap);
-        setup.output.reserve = 15;
-        setup.output.length = 0;
-        setup.output.storage.text[0] = 0;
+        fn_82230110(&message, "ERROR: LiveCreateMatch() FAILED");
+        fn_828AD840(&output, self, &message);
+        if (message.reserve >= 16)
+            fn_8265CA20(message.storage.heap);
+        message.length = 0;
+        message.reserve = 15;
+        message.storage.text[0] = 0;
+        if (output.reserve >= 16)
+            fn_8265CA20(output.storage.heap);
+        output.reserve = 15;
+        output.length = 0;
+        output.storage.text[0] = 0;
     }
-    fn_828AC488(&setup.request);
+    fn_828AC488(&request);
     return valid;
 }
