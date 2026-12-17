@@ -11,11 +11,13 @@ typedef struct Functor_82370D40 {
 
 typedef struct Ent_82370D40 Ent_82370D40;
 typedef struct Target_82370D40 Target_82370D40;
+
 typedef struct TargetVtbl_82370D40 {
     void *slots[8];
     void (*Apply)(Target_82370D40 *self, SharedPtr_82370D40 *sp, Ent_82370D40 *a, Ent_82370D40 *b, int index,
                   float x, float y, int extra);
 } TargetVtbl_82370D40;
+
 struct Target_82370D40 {
     TargetVtbl_82370D40 *vt;
 };
@@ -70,8 +72,8 @@ extern SharedPtr_82370D40 *fn_82365BD8(SharedPtr_82370D40 *out, SharedPtr_82370D
 extern void fn_822315A0(void *rep);
 extern void fn_82379AB8(void *table, Ent_82370D40 *a, Ent_82370D40 *b, int index, int arg, float x);
 
-void fn_82370D40(Ctx_82370D40 *ctx, SharedPtr_82370D40 *sp, Ent_82370D40 *a, Ent_82370D40 *b,
-                 int index, int arg, float x, float y, int extra, int notify)
+void fn_82370D40(Ctx_82370D40 *ctx, SharedPtr_82370D40 *sp, Ent_82370D40 *a, Ent_82370D40 *b, int index,
+                 int arg, float x, float y, int extra, int notify)
 {
     Entry_82370D40 *entry = &((Table_82370D40 *)sp->ptr)->entries[index];
     Slot_82370D40 *slot;
@@ -81,6 +83,7 @@ void fn_82370D40(Ctx_82370D40 *ctx, SharedPtr_82370D40 *sp, Ent_82370D40 *a, Ent
     SharedPtr_82370D40 tmp;
     SharedPtr_82370D40 copy;
     Target_82370D40 *target;
+    TargetVtbl_82370D40 *vtbl;
 
     slot = &entry->low;
     if (x >= lbl_8218E8E8) {
@@ -111,7 +114,8 @@ void fn_82370D40(Ctx_82370D40 *ctx, SharedPtr_82370D40 *sp, Ent_82370D40 *a, Ent
         fn_822AEA70(ctx->queue, &f);
     }
     target = (Target_82370D40 *)fn_82373AC0(&tmp, ctx)->ptr;
-    target->vt->Apply(target, fn_82365BD8(&copy, sp), a, b, index, x, y, extra);
+    vtbl = target->vt;
+    vtbl->Apply(target, fn_82365BD8(&copy, sp), a, b, index, x, y, extra);
     if (tmp.rep != 0) {
         fn_822315A0(tmp.rep);
     }

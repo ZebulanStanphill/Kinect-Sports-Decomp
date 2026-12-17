@@ -51,7 +51,7 @@ extern unsigned int fn_82A1C0F0(Request_822686B0 *);
 extern unsigned int fn_82A1E0B8(void *);
 extern unsigned int fn_82A1E740(Request_822686B0 *, unsigned int *, int);
 extern unsigned int fn_82A81B88(unsigned char, void *, void *, unsigned int);
-extern unsigned char fn_82A81CD0(unsigned int, unsigned int);
+extern int fn_82A81CD0(const char *a, const char *b);
 
 static __forceinline unsigned char Poll(Request_822686B0 *request)
 {
@@ -103,8 +103,7 @@ void fn_822686B0(Loader_822686B0 *self, float elapsed)
                     void *object;
 
                     asset->data = fn_82537B80(self->requests[i]);
-                    if (asset->data == 0 ||
-                        fn_82A81CD0((unsigned int)asset->data, (unsigned int)lbl_832760C0) != 0) {
+                    if (asset->data == 0 || fn_82A81CD0((const char *)asset->data, lbl_832760C0) != 0) {
                         fn_82A81B88(3, (void *)1, fallback, 0);
                         asset->data = fallback;
                     }

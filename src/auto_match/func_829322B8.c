@@ -79,56 +79,58 @@ Obj_829322B8 *fn_829322B8(Obj_829322B8 *src)
     if (src->p24 != 0) {
         obj->p24 = src->p24->vt->Clone(src->p24);
         if (obj->p24 == 0) {
-            return 0;
+            goto fail;
         }
     }
     if (src->p28 != 0) {
         obj->p28 = src->p28->vt->Clone(src->p28);
         if (obj->p28 == 0) {
-            return 0;
+            goto fail;
         }
     }
     if (src->p2C != 0) {
         obj->p2C = src->p2C->vt->Clone(src->p2C);
         if (obj->p2C == 0) {
-            return 0;
+            goto fail;
         }
     }
     if (src->p30 != 0) {
         obj->p30 = src->p30->vt->Clone(src->p30);
         if (obj->p30 == 0) {
-            return 0;
+            goto fail;
         }
     }
     if (src->p34 != 0) {
         obj->p34 = src->p34->vt->Clone(src->p34);
         if (obj->p34 == 0) {
-            return 0;
+            goto fail;
         }
     }
     if (src->p38 != 0) {
         obj->p38 = src->p38->vt->Clone(src->p38);
         if (obj->p38 == 0) {
-            return 0;
+            goto fail;
         }
     }
     if (src->p3C != 0) {
         obj->p3C = src->p3C->vt->Clone(src->p3C);
         if (obj->p3C == 0) {
-            return 0;
+            goto fail;
         }
     }
     if (src->p44 != 0) {
         obj->p44 = src->p44->vt->Clone(src->p44);
         if (obj->p44 == 0) {
-            return 0;
+            goto fail;
         }
     }
     if (src->p40 != 0) {
         obj->p40 = src->p40->vt->Clone(src->p40);
         if (obj->p40 == 0) {
-            return 0;
+            goto fail;
         }
     }
     return obj;
+fail:
+    return 0;
 }

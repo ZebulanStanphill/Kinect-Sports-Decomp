@@ -41,20 +41,25 @@ struct Sub_82E72098 {
     virtual int f50(Buf_82E72098 *buf, unsigned __int64 *out);
 };
 
-typedef struct {
-    void *s00;
-    void *s04;
-    int (*f08)(Obj_82E72098 *self, unsigned int *out);
-    void *s0c[10];
-    int (*f34)(Obj_82E72098 *self);
-    void *s38;
-    int (*f3c)(Obj_82E72098 *self, unsigned __int64 idx, unsigned __int64 w, unsigned int *out);
-} ObjVt_82E72098;
-
 struct Obj_82E72098 {
-    ObjVt_82E72098 *vt;
-    int pad04;
-    unsigned short f08;
+    virtual void s00();
+    virtual void s04();
+    virtual int f08(unsigned int *out);
+    virtual void s0c();
+    virtual void s10();
+    virtual void s14();
+    virtual void s18();
+    virtual void s1c();
+    virtual void s20();
+    virtual void s24();
+    virtual void s28();
+    virtual void s2c();
+    virtual void s30();
+    virtual int f34();
+    virtual void s38();
+    virtual int f3c(unsigned __int64 idx, unsigned __int64 w, unsigned int *out);
+
+    unsigned short u08;
     unsigned short pad0a;
     int pad0c[15];
     unsigned __int64 count48;
@@ -88,7 +93,7 @@ extern "C" int fn_82E72098(Obj_82E72098 *o, unsigned __int64 idx)
     }
     p = 0;
     a = 0;
-    hr = o->vt->f08(o, &a);
+    hr = o->f08(&a);
     if (hr < 0)
         goto cleanup;
     if (o->sub58->f48(a * idx, &p, 0) < 0) {
@@ -140,11 +145,11 @@ extern "C" int fn_82E72098(Obj_82E72098 *o, unsigned __int64 idx)
             goto cleanup;
     }
     w = 0;
-    hr = p->vt->f20(p, o->f08, o->vt->f34(o), &w);
+    hr = p->vt->f20(p, o->u08, o->f34(), &w);
     if (hr < 0)
         goto cleanup;
     out = 0;
-    hr = o->vt->f3c(o, idx, w, &out);
+    hr = o->f3c(idx, w, &out);
 cleanup:
     if (p != 0) {
         p->vt->Release(p);

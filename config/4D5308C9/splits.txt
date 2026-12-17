@@ -130459,7 +130459,7 @@ auto_match/func_82C053E8.c:
 	.pdata      start:0x822135C0 end:0x822135C8
 	.text       start:0x82C053E8 end:0x82C054DC
 
-auto_match/func_82C054E0.c:
+auto_match/func_82C054E0.cpp:
 	.pdata      start:0x822135C8 end:0x822135D0
 	.text       start:0x82C054E0 end:0x82C056D8
 

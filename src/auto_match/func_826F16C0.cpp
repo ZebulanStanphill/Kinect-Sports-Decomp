@@ -3,7 +3,9 @@ struct StringView_826F16C0 {
     const char *ptr;
     unsigned int len;
 
-    StringView_826F16C0(const StringView_826F16C0 &other) : ptr(other.ptr), len(other.len) {}
+    StringView_826F16C0(const StringView_826F16C0 &other) : ptr(other.ptr), len(other.len)
+    {
+    }
 
     void TrimLeft(unsigned int count)
     {
@@ -34,9 +36,10 @@ extern "C" void fn_826F0540(FormatSpec_826F16C0 *spec, StringView_826F16C0 str);
 
 extern "C" void fn_826F16C0(FormatSpec_826F16C0 *spec, StringView_826F16C0 str)
 {
-    if (str.len == 0 || str.ptr == 0)
+    const char *p;
+    if (str.len == 0 || (p = str.ptr) == 0)
         return;
-    switch (*str.ptr) {
+    switch (*p) {
     case ' ':
         spec->space = 1;
         str.TrimLeft(1);

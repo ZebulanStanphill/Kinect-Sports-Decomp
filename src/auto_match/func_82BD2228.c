@@ -21,7 +21,7 @@ typedef struct Vec_82BD2228 {
 } Vec_82BD2228;
 
 typedef struct Table_82BD2228 {
-    int size;          /* 0x0 */
+    int size;              /* 0x0 */
     Vec_82BD2228 *offsets; /* 0x4 */
     int pad8;
 } Table_82BD2228;
@@ -85,8 +85,8 @@ void fn_82BD2228(Node_82BD2228 *root, Context_82BD2228 *context, int unused2, in
                     node->size = 0;
                 }
                 node->size += root->size;
-                *fn_82BC0088(scopes, scopes->size) = node;
-                *fn_82BC0088(parents, parents->size) = root;
+                *At_82BD2228(scopes, scopes->size) = node;
+                *At_82BD2228(parents, parents->size) = root;
                 root = node;
                 node = node->child;
                 continue;

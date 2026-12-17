@@ -1,13 +1,28 @@
-typedef struct { unsigned prev; unsigned tag; unsigned val; } Link_82B004A8;
-typedef struct { int pad[2]; unsigned : 18; unsigned kind : 7; unsigned : 7; } Hdr_82B004A8;
+typedef struct {
+    unsigned prev;
+    unsigned tag;
+    unsigned val;
+} Link_82B004A8;
+
+typedef struct {
+    int pad[2];
+    unsigned : 18;
+    unsigned kind : 7;
+    unsigned : 7;
+} Hdr_82B004A8;
+
 typedef struct Node_82B004A8 {
     char pad0[4];
     struct Node_82B004A8 *next;
     char pad8[4];
     Hdr_82B004A8 *hdr;
-    unsigned int *list;
+    struct Node_82B004A8 **list;
 } Node_82B004A8;
-typedef struct { char pad[0xc]; int f0c; } Ctx_82B004A8;
+
+typedef struct {
+    char pad[0xc];
+    int f0c;
+} Ctx_82B004A8;
 
 extern Ctx_82B004A8 *fn_82ACA920(void *a, Ctx_82B004A8 *c, int v);
 extern Node_82B004A8 *fn_82AFC3B8(void *a, void *b, Ctx_82B004A8 *x, void *c, Ctx_82B004A8 *y, int z,
@@ -16,7 +31,8 @@ extern unsigned fn_82AD19D8(unsigned h, Hdr_82B004A8 *hdr, void *a);
 extern void fn_82AD20C0(unsigned h, unsigned v, void *a);
 extern unsigned fn_82B841E8(void *a, int z, int x, int k, int y, int w);
 extern void fn_82AD1978(unsigned r, Node_82B004A8 *n);
-extern unsigned char fn_82AF9DC8(void *a, void *b, Ctx_82B004A8 *c, void *d, Ctx_82B004A8 *e, unsigned h, int s);
+extern unsigned char fn_82AF9DC8(void *a, void *b, Ctx_82B004A8 *c, void *d, Ctx_82B004A8 *e, unsigned h,
+                                 int s);
 extern void fn_82B8AC10(void *a, unsigned r, int x, int y);
 
 static __forceinline void linkInsert(unsigned *h, unsigned r)
@@ -39,7 +55,7 @@ int fn_82B004A8(void *a, void *b, Ctx_82B004A8 *c3, Ctx_82B004A8 *c4, void *c5, 
     int ok;
     unsigned kind;
     unsigned char good;
-    unsigned *pp;
+    Node_82B004A8 **pp;
     Node_82B004A8 *t;
 
     x = fn_82ACA920(a, c3, c3->f0c);
@@ -64,10 +80,9 @@ int fn_82B004A8(void *a, void *b, Ctx_82B004A8 *c3, Ctx_82B004A8 *c4, void *c5, 
     }
     if (v != 0)
         fn_82AD20C0(h, v, a);
-    pp = (unsigned *)n->list;
-    for (t = (Node_82B004A8 *)*pp; t != n; t = t->next)
-        pp = (unsigned *)&t->next;
-    *pp = (unsigned)n->next;
+    for (pp = n->list; *pp != n; pp = &(*pp)->next)
+        ;
+    *pp = n->next;
     n->list = 0;
     fn_82B8AC10(a, r, 0, 1);
     return ok;

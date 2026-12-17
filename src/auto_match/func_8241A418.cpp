@@ -11,7 +11,7 @@ typedef struct Config_8241A418 {
 typedef struct Court_8241A418 {
     Config_8241A418 *config; /* 0x0 */
     char pad4[0x20c];
-    float left;  /* 0x210 */
+    float left; /* 0x210 */
     char pad214[4];
     float depth; /* 0x218 */
     char pad21C[4];
@@ -29,7 +29,7 @@ typedef struct Aim_8241A418 {
 
 typedef struct Pose_8241A418 {
     char pad0[0x10];
-    __vector4 hand; /* 0x10 */
+    __vector4 hand;  /* 0x10 */
     __vector4 elbow; /* 0x20 */
 } Pose_8241A418;
 
@@ -52,10 +52,10 @@ typedef struct Player_8241A418 {
     Rig_8241A418 *rig;   /* 0x24 */
     Body_8241A418 *body; /* 0x28 */
     char pad2C[0x14];
-    int index;           /* 0x40 */
+    int index; /* 0x40 */
     char pad44[0x218];
-    float reach;         /* 0x25c */
-    int holding;         /* 0x260 */
+    float reach; /* 0x25c */
+    int holding; /* 0x260 */
 } Player_8241A418;
 
 typedef struct Slot_8241A418 {
@@ -97,7 +97,7 @@ extern "C" void fn_8241A418(Court_8241A418 *self, Match_8241A418 *match, Player_
     Aim_8241A418 aim;
     Pose_8241A418 pose;
     Game_8241A418 *game;
-    bool gripping;
+    int gripping;
     float low;
     float high;
 
@@ -112,10 +112,11 @@ extern "C" void fn_8241A418(Court_8241A418 *self, Match_8241A418 *match, Player_
     if (match->game != 0) {
         game = (Game_8241A418 *)match->game;
         gripping = IsGripping_8241A418(game, 0) || IsGripping_8241A418(game, 1);
-        if (gripping != 0 && player->holding == 0 && player->reach == 0.0f) {
+        int &holding = player->holding;
+        if (gripping != 0 && holding == 0 && player->reach == 0.0f) {
             player->reach = player->rig->skeleton->reach;
         }
-        player->holding = gripping;
+        holding = gripping;
     }
     if ((Slot_8241A418 *)match->game != 0) {
         ((Slot_8241A418 *)match->game)[player->index].aim = aim;
