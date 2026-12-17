@@ -1,49 +1,33 @@
-#include "stdext/xmemory.h"
-
-inline void *operator new(unsigned int, void *where) throw() { return where; }
+// std::deque<T>::push_back from Visual C++ 2010's <deque>, for the game's
+// 72-byte Element_828B34A8; func_828B34A8.cpp is this deque's _Growmap, which
+// stays out of line. The element's first member has a user-defined copy
+// constructor that only sets its vtable (lbl_82024D24); the element's own copy
+// constructor is the implicit one, which copies the name array element by
+// element.
+#include <deque>
 
 extern "C" {
 extern void *lbl_82024D24[];
 }
 
-struct VPtr {
+struct Header_828B34A8 {
     void **vtbl;
     int pad;
-    VPtr(const VPtr &) : vtbl(lbl_82024D24) {}
+
+    Header_828B34A8(const Header_828B34A8 &) : vtbl(lbl_82024D24)
+    {
+    }
 };
 
-struct Elem {
-    VPtr base;
-    int x;
-    __int64 y;
+struct Element_828B34A8 {
+    Header_828B34A8 header;
+    int value;
+    __int64 stamp;
     unsigned short name[21];
 };
 
-struct Deque {
-    int proxy;
-    Elem **map;
-    unsigned int mapsize;
-    unsigned int myoff;
-    unsigned int mysize;
-};
+typedef Element_828B34A8 T;
 
-extern "C" {
-void fn_828B34A8(Deque *self, unsigned int count);
-}
+template <> void std::deque<T>::_Growmap(size_type count);
 
-#define DEQUESIZ (sizeof(Elem) <= 1 ? 16 : sizeof(Elem) <= 2 ? 8 : sizeof(Elem) <= 4 ? 4 : sizeof(Elem) <= 8 ? 2 : 1)
-
-extern "C" void fn_828B3D00(Deque *self, const Elem *val)
-{
-    if ((self->myoff + self->mysize) % DEQUESIZ == 0
-        && self->mapsize <= (self->mysize + DEQUESIZ) / DEQUESIZ)
-        fn_828B34A8(self, 1);
-    unsigned int newoff = self->myoff + self->mysize;
-    unsigned int block = newoff / DEQUESIZ;
-    if (self->mapsize <= block)
-        block -= self->mapsize;
-    if (self->map[block] == 0)
-        self->map[block] = std::_Allocate(DEQUESIZ, (Elem *)0);
-    new (self->map[block] + newoff % DEQUESIZ) Elem(*val);
-    ++self->mysize;
-}
+template void std::deque<T>::push_back(const T &value);

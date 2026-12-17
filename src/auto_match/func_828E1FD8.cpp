@@ -1,56 +1,39 @@
-#include "stdext/xmemory.h"
-
-inline void *operator new(unsigned int, void *where) throw() { return where; }
+// std::deque<T>::push_back from Visual C++ 2010's <deque>, for the game's
+// 52-byte Element_828D5B78; func_828D5B78.cpp is this deque's _Growmap, which
+// stays out of line. The element's copy constructor sets its vtable
+// (lbl_82024D24), copies its value and assigns its 21-character text.
+#include <deque>
 
 extern "C" {
 extern void *lbl_82024D24[];
 }
 
-struct Text {
+struct Text_828D5B78 {
     unsigned short c[21];
-    Text &operator=(const Text &o)
+
+    Text_828D5B78 &operator=(const Text_828D5B78 &other)
     {
         for (int i = 0; i < 21; i++)
-            c[i] = o.c[i];
+            c[i] = other.c[i];
         return *this;
     }
 };
 
-struct Elem {
+struct Element_828D5B78 {
     void **vtbl;
     int value;
-    Text text;
-    Elem(const Elem &o)
+    Text_828D5B78 text;
+
+    Element_828D5B78(const Element_828D5B78 &other)
     {
         vtbl = lbl_82024D24;
-        value = o.value;
-        text = o.text;
+        value = other.value;
+        text = other.text;
     }
 };
 
-struct Deque {
-    int alval;
-    Elem **map;
-    unsigned int mapsize;
-    unsigned int myoff;
-    unsigned int mysize;
-};
+typedef Element_828D5B78 T;
 
-extern "C" {
-void fn_828D5B78(Deque *self, unsigned int count);
-}
+template <> void std::deque<T>::_Growmap(size_type count);
 
-extern "C" void fn_828E1FD8(Deque *self, const Elem *val)
-{
-    if (self->mapsize <= self->mysize + 1)
-        fn_828D5B78(self, 1);
-    unsigned int newoff = self->myoff + self->mysize;
-    unsigned int block = newoff;
-    if (self->mapsize <= block)
-        block -= self->mapsize;
-    if (self->map[block] == 0)
-        self->map[block] = std::_Allocate(1, (Elem *)0);
-    void *vp = self->map[block];
-    ::new (vp) Elem(*val);
-    ++self->mysize;
-}
+template void std::deque<T>::push_back(const T &value);

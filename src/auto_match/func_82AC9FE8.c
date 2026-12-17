@@ -120,11 +120,11 @@ void fn_82AC9FE8(Function_82AC9FE8 *func)
 
     for (block = FirstBlock(&func->blocks); block != 0; block = NextBlock(block)) {
         if (block->instrs[0].next & 1) {
-            instr = (Instr_82AC9FE8 *)block->instrs[1].next;
             list = &block->instrs[1];
+            instr = (Instr_82AC9FE8 *)block->instrs[1].next;
         } else {
-            instr = (Instr_82AC9FE8 *)block->instrs[0].next;
             list = &block->instrs[0];
+            instr = (Instr_82AC9FE8 *)list->next;
         }
         instr = ((unsigned int)instr & 1) ? 0 : instr;
         while (instr != 0) {

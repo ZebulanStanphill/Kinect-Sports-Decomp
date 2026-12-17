@@ -34,20 +34,18 @@ extern void fn_826EBE48(void *list, int *value);
 extern void fn_82696BC8(void *result, char *value);
 extern void fn_826824B0(char *value);
 
-static __forceinline char *Create(Vm_826A35B0 *vm)
+static __forceinline int GetType(Vm_826A35B0 *vm)
 {
-    Ctx_826A35B0 *c = vm->ctx;
-    return fn_826B32D0(vm, c->type, c->key, 0, -1);
+    return vm->ctx->type;
 }
+
 void fn_826A35B0(Obj_826A35B0 *self)
 {
     Array_826A35B0 *array;
     int first;
     int last;
-    int n;
     int i;
     char *out;
-    Ctx_826A35B0 *ctx;
 
     if (fn_82695468(self, 7) == 0) {
         fn_826954C0(self, "Array", 0, 0);
@@ -76,14 +74,14 @@ void fn_826A35B0(Obj_826A35B0 *self)
             last = array->count;
         }
     }
-    out = Create(self->vm);
+    out = fn_826B32D0(self->vm, GetType(self->vm), self->vm->ctx->key, 0, -1);
     if (out != 0) {
         for (i = first; i < last; i++) {
             if (array->items[i] != 0) {
                 fn_826A2F80(out, array->items[i]);
             } else {
-                int zero = 0;
-                fn_826EBE48(out + 0x34, &zero);
+                int none = 0;
+                fn_826EBE48(out + 0x34, &none);
             }
         }
     }

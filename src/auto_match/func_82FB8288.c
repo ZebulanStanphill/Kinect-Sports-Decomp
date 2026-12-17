@@ -46,12 +46,17 @@ static __forceinline int find_82FB8288(Vec_82FB8288 *v, Key_82FB8288 *key)
     return found ? (int)&e->value : 0;
 }
 
+static __forceinline unsigned int KeySize(Key_82FB8288 *key)
+{
+    return key->end - key->begin;
+}
+
 void fn_82FB8288(Owner_82FB8288 *self, Key_82FB8288 *key, Obj_82FB8288 *factory)
 {
     Obj_82FB8288 *obj;
 
     if (find_82FB8288(&self->entries, key) == 0) {
-        obj = factory->vt->create(factory, (unsigned short)(key->end - key->begin));
+        obj = factory->vt->create(factory, (unsigned short)KeySize(key));
         if (obj != 0) {
             if (fn_83013B98(&self->entries, key, obj) == 0) {
                 obj->vt->release(obj);

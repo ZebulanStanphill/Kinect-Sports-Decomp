@@ -1,87 +1,97 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-typedef struct { char pad[0xe]; unsigned short w; } Ent_82FB8A98;
-typedef struct { unsigned short *begin; unsigned short *end; } V16_82FB8A98;
-typedef struct { int pad0[3]; int a; int b; unsigned short c; short n; V16_82FB8A98 v; } Item_82FB8A98;
-typedef struct { Ent_82FB8A98 **begin; Ent_82FB8A98 **end; } VE_82FB8A98;
-typedef struct { int pad[4]; VE_82FB8A98 v; char pad2[0x25 - 0x18]; char flag; } Grp_82FB8A98;
-typedef struct { int pad[7]; int kind; } Own_82FB8A98;
-typedef struct { int pad[2]; char *cur; } Ctx_82FB8A98;
-typedef struct { int pad; Grp_82FB8A98 *grp; } Cmd_82FB8A98;
-extern Item_82FB8A98 *fn_82FB7980(Own_82FB8A98 *);
-extern void fn_82FB8558(Ctx_82FB8A98 *, Grp_82FB8A98 *, unsigned short, VE_82FB8A98 *, Item_82FB8A98 *);
-extern void fn_82FB9530(V16_82FB8A98 *, unsigned short);
-extern void fn_8300CC80(Item_82FB8A98 *, int);
-extern void fn_8300CD08(Item_82FB8A98 *, unsigned short);
+typedef struct Entry_82FB8A98 {
+    char pad0[0xe];
+    unsigned short weight; /* 0x0e */
+} Entry_82FB8A98;
 
-void fn_82FB8A98(Ctx_82FB8A98 *param_1, Cmd_82FB8A98 *param_2)
+typedef struct EntryVec_82FB8A98 {
+    Entry_82FB8A98 **begin;
+    Entry_82FB8A98 **end;
+} EntryVec_82FB8A98;
+
+typedef struct IndexVec_82FB8A98 {
+    unsigned short *begin;
+    unsigned short *end;
+} IndexVec_82FB8A98;
+
+typedef struct Item_82FB8A98 {
+    int pad0[3];
+    int total;              /* 0x0c */
+    int remaining;          /* 0x10 */
+    unsigned short room;    /* 0x14 */
+    short count;            /* 0x16 */
+    IndexVec_82FB8A98 used; /* 0x18 */
+} Item_82FB8A98;
+
+typedef struct Group_82FB8A98 {
+    int pad0[4];
+    EntryVec_82FB8A98 entries; /* 0x10 */
+    char pad18[0x25 - 0x18];
+    unsigned char weighted; /* 0x25 */
+} Group_82FB8A98;
+
+typedef struct Owner_82FB8A98 {
+    int pad0[7];
+    int kind; /* 0x1c */
+} Owner_82FB8A98;
+
+typedef struct Command_82FB8A98 {
+    int pad0;
+    Group_82FB8A98 *group; /* 0x04 */
+} Command_82FB8A98;
+
+typedef struct Frame_82FB8A98 {
+    Owner_82FB8A98 *owner;
+    int ref;
+    Item_82FB8A98 *item;
+} Frame_82FB8A98;
+
+typedef struct Context_82FB8A98 {
+    int pad0;
+    Frame_82FB8A98 *begin; /* 0x04 */
+    Frame_82FB8A98 *end;   /* 0x08 */
+} Context_82FB8A98;
+
+extern Item_82FB8A98 *fn_82FB7980(Owner_82FB8A98 *owner);
+extern void fn_82FB8558(Context_82FB8A98 *ctx, Group_82FB8A98 *group, unsigned short index,
+                        EntryVec_82FB8A98 *entries, Item_82FB8A98 *item);
+extern void fn_82FB9530(IndexVec_82FB8A98 *used, unsigned short index);
+extern void fn_8300CC80(Item_82FB8A98 *item, int count);
+extern void fn_8300CD08(Item_82FB8A98 *item, unsigned short index);
+
+void fn_82FB8A98(Context_82FB8A98 *ctx, Command_82FB8A98 *cmd)
 {
-  Grp_82FB8A98 *g;
-  VE_82FB8A98 *ve;
-  Item_82FB8A98 *it;
-  Own_82FB8A98 *own;
-  Ent_82FB8A98 **e;
-  unsigned short idx;
-  unsigned short *p;
-  unsigned short **pe;
-  V16_82FB8A98 *v;
+    Group_82FB8A98 *group = cmd->group;
+    EntryVec_82FB8A98 *entries;
+    Entry_82FB8A98 **e;
+    unsigned short index = 0;
+    Frame_82FB8A98 *frame;
+    Item_82FB8A98 *item;
 
-  g = param_2->grp;
-  idx = 0;
-  for (e = g->v.begin; e != g->v.end && *e != (Ent_82FB8A98 *)param_2; e++) {
-    idx = idx + 1;
-  }
-  ve = &g->v;
-  own = *(Own_82FB8A98 **)(param_1->cur - 0xc);
-  if (own->kind == 1 || own->kind == 3) {
-    it = fn_82FB7980(own);
-  } else {
-    it = *(Item_82FB8A98 **)(param_1->cur - 4);
-  }
-  if (it != 0) {
-    fn_8300CD08(it, idx);
-    pe = &it->v.end;
-    v = &it->v;
-    fn_82FB9530(v, idx);
-    it->n = (short)(((int)ve->end - (int)ve->begin) >> 2);
-    fn_8300CC80(it, ((int)ve->end - (int)ve->begin) >> 2);
-    if (g->flag != 0) {
-      p = v->begin;
-      it->b = it->a;
-      if (p != it->v.end) {
-        do {
-          unsigned short u = *p;
-          p++;
-          it->b = it->b - ve->begin[u]->w;
-        } while (p != *pe);
-      }
+    for (e = group->entries.begin; e != group->entries.end && *e != (Entry_82FB8A98 *)cmd; e++)
+        index++;
+    entries = &group->entries;
+    frame = ctx->end - 1;
+    if (frame->owner->kind == 1 || frame->owner->kind == 3)
+        item = fn_82FB7980(frame->owner);
+    else
+        item = frame->item;
+    if (item != 0) {
+        IndexVec_82FB8A98 *used;
+
+        fn_8300CD08(item, index);
+        used = &item->used;
+        fn_82FB9530(used, index);
+        item->count = (short)(entries->end - entries->begin);
+        fn_8300CC80(item, entries->end - entries->begin);
+        if (group->weighted) {
+            unsigned short *p;
+
+            p = used->begin;
+            item->remaining = item->total;
+            for (; p != item->used.end; p++)
+                item->remaining -= entries->begin[*p]->weight;
+        }
+        item->room -= (short)(used->end - used->begin);
+        fn_82FB8558(ctx, group, index, entries, item);
     }
-    it->c = it->c - (short)(((int)v->end - (int)v->begin) >> 1);
-    fn_82FB8558(param_1, g, idx, ve, it);
-  }
 }

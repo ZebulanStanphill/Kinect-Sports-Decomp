@@ -1,41 +1,29 @@
-#include "stdext/xmemory.h"
+// std::deque<T>::push_back from Visual C++ 2010's <deque>, for the game's
+// 16-byte Element_82880878; func_82880878.cpp is this deque's _Growmap, which
+// stays out of line. The element's copy constructor clears its first three
+// words and then copies the source through fn_82881CE0.
+#include <deque>
 
-struct Elem;
+struct Element_82880878;
 
 extern "C" {
-void fn_82881CE0(Elem *self, const Elem *src);
+void fn_82881CE0(Element_82880878 *self, const Element_82880878 *source);
 }
 
-inline void *operator new(unsigned int, void *p) { return p; }
-
-struct Elem {
+struct Element_82880878 {
     int a;
     int b;
     int c;
     int d;
-    Elem(const Elem &o) : a(0), b(0), c(0) { fn_82881CE0(this, &o); }
+
+    Element_82880878(const Element_82880878 &other) : a(0), b(0), c(0)
+    {
+        fn_82881CE0(this, &other);
+    }
 };
 
-struct Deque {
-    int proxy;
-    Elem **map;
-    unsigned int mapsize;
-    unsigned int off;
-    unsigned int size;
-};
+typedef Element_82880878 T;
 
-extern "C" void fn_82880878(Deque *d, unsigned int count);
+template <> void std::deque<T>::_Growmap(size_type count);
 
-extern "C" void fn_82884498(Deque *d, const Elem &val)
-{
-    if ((d->off + d->size) % 1 == 0 && d->mapsize <= (d->size + 1) / 1)
-        fn_82880878(d, 1);
-    unsigned int newoff = d->off + d->size;
-    unsigned int block = newoff / 1;
-    if (d->mapsize <= block)
-        block -= d->mapsize;
-    if (d->map[block] == 0)
-        d->map[block] = std::_Allocate(1, (Elem *)0);
-    new ((void *)(d->map[block] + newoff % 1)) Elem(val);
-    ++d->size;
-}
+template void std::deque<T>::push_back(const T &value);
