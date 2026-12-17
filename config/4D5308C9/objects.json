@@ -165215,8 +165215,8 @@
           "/O2"
         ]
       },
-      "auto_match/func_828846A0.c": {
-        "status": "NonMatching",
+      "auto_match/func_828846A0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]

@@ -94052,7 +94052,7 @@ auto_match/func_82884630.c:
 	.pdata      start:0x822039C8 end:0x822039D0
 	.text       start:0x82884630 end:0x828846A0
 
-auto_match/func_828846A0.c:
+auto_match/func_828846A0.cpp:
 	.pdata      start:0x822039D0 end:0x822039D8
 	.text       start:0x828846A0 end:0x82884898
 
