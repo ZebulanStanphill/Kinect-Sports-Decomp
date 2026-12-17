@@ -21,7 +21,7 @@ extern void *fn_83049C00(void *mem, Self_8303A418 *self);
 extern void *fn_83049000(void *mem, Self_8303A418 *self);
 extern void *fn_83048518(void *mem, Self_8303A418 *self);
 extern void *fn_83047ED8(void *mem, Self_8303A418 *self);
-extern void *fn_83013958(Self_8303A418 *self);
+extern void *fn_83013958(Self_8303A418 *self, int kind, unsigned int word);
 extern void fn_82FEF6B8(Self_8303A418 *self, int code);
 
 void *fn_8303A418(Self_8303A418 *self)
@@ -29,13 +29,13 @@ void *fn_8303A418(Self_8303A418 *self)
     void *obj = 0;
     void *mem;
     int kind = self->desc->kind;
-    unsigned int w = self->desc->w1C;
+    unsigned int word = self->desc->w1C;
 
     if (kind == 2) {
         mem = fn_82FA5060(lbl_831BC770, 0x48);
         obj = mem != 0 ? fn_8304C998(mem, self) : 0;
     } else if (kind != 0) {
-        switch (w >> 16) {
+        switch (word >> 16) {
         case 0:
             break;
         case 2:
@@ -66,7 +66,7 @@ void *fn_8303A418(Self_8303A418 *self)
             }
             break;
         default:
-            obj = fn_83013958(self);
+            obj = fn_83013958(self, kind, word);
             break;
         }
     }

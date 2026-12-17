@@ -1,67 +1,97 @@
-extern char *lbl_832642E0;
-
 typedef struct Svc_83021A98 Svc_83021A98;
-typedef struct { char pad[0xc]; int mc; } Info_83021A98;
-typedef struct {
-  void *f0, *f4;
-  void (*f8)(Svc_83021A98 *);
-  void *pad[(0x70 - 0xc) / 4];
-  int (*f70)(Svc_83021A98 *, unsigned *, char *, unsigned *, int);
-} VtSvc_83021A98;
-struct Svc_83021A98 { VtSvc_83021A98 *vt; char pad[0xc]; int m10; };
-typedef struct { char pad[0x10]; int m10; unsigned m14; } Elem_83021A98;
-typedef struct { char pad[0x10]; Elem_83021A98 **begin; Elem_83021A98 **end; } Obj_83021A98;
-typedef struct { int id; int x; int idx; } Out_83021A98;
 
-extern Svc_83021A98 *fn_82FAB9C0(char *, int);
+typedef struct Info_83021A98 {
+    char pad[0xc];
+    int value;
+} Info_83021A98;
 
-int fn_83021A98(Obj_83021A98 *param_1, unsigned *param_2, char *param_3)
+typedef struct Entry_83021A98 {
+    int id;
+    int value;
+    int index;
+} Entry_83021A98;
+
+typedef struct SvcVtbl_83021A98 {
+    void *slot0;
+    void *slot4;
+    void (*release)(Svc_83021A98 *self);
+    void *pad[(0x70 - 0xc) / 4];
+    int (*enumerate)(Svc_83021A98 *self, unsigned int *capacity, Entry_83021A98 *out, unsigned int *count,
+                     int next);
+} SvcVtbl_83021A98;
+
+struct Svc_83021A98 {
+    SvcVtbl_83021A98 *vtbl;
+    char pad[0xc];
+    int info; /* Info_83021A98 *, tested as an int */
+};
+
+typedef struct Elem_83021A98 {
+    char pad[0x10];
+    int id;
+    unsigned int type;
+} Elem_83021A98;
+
+typedef struct List_83021A98 {
+    char pad[0x10];
+    Elem_83021A98 **begin;
+    Elem_83021A98 **end;
+} List_83021A98;
+
+extern char *lbl_832642E0;
+extern Svc_83021A98 *fn_82FAB9C0(char *registry, int id);
+
+int fn_83021A98(List_83021A98 *self, unsigned int *capacity, Entry_83021A98 *out)
 {
-  Elem_83021A98 **it;
-  unsigned count;
-  int j;
-  int r;
-  Elem_83021A98 *e;
-  Svc_83021A98 *p;
-  int id;
+    Elem_83021A98 **it;
+    unsigned int count;
+    int index;
+    int result;
 
-  it = param_1->begin;
-  count = 0;
-  j = 0;
-  r = 1;
-  if (it != param_1->end) {
-    do {
-      e = *it;
-      if ((e->m14 & 0xffffff00) == 0x401100) {
-        id = e->m10;
-        p = fn_82FAB9C0(lbl_832642E0 + 4, id);
-        if (p == 0) {
-          return 0x3d;
-        }
-        if (*param_2 == 0) {
-          count = count + 1;
-        } else {
-          ((Out_83021A98 *)param_3)[count].id = id;
-          ((Out_83021A98 *)param_3)[count].x = p->m10 != 0 ? ((Info_83021A98 *)p->m10)->mc : 0;
-          ((Out_83021A98 *)param_3)[count].idx = j;
-          count = count + 1;
-          if (count >= *param_2) {
-            p->vt->f8(p);
-            break;
-          }
-        }
-        j = j + 1;
-        r = p->vt->f70(p, param_2, param_3, &count, j);
-        p->vt->f8(p);
-        if (r != 1) goto done;
-      }
-      it++;
-    } while (it != param_1->end);
-  }
-  if (*param_2 == 0) {
-    r = 3;
-  }
+    it = self->begin;
+    count = 0;
+    index = 0;
+    result = 1;
+    if (it != self->end) {
+        do {
+            Elem_83021A98 *e = *it;
+            int id;
+            Svc_83021A98 *svc;
+
+            if ((e->type & 0xffffff00) != 0x401100) {
+                it++;
+                continue;
+            }
+            id = e->id;
+            svc = fn_82FAB9C0(lbl_832642E0 + 4, id);
+            if (svc == 0) {
+                return 0x3d;
+            }
+            if (*capacity == 0) {
+                count++;
+            } else {
+                out[count].id = id;
+                out[count].value = svc->info != 0 ? ((Info_83021A98 *)svc->info)->value : 0;
+                out[count].index = index;
+                count++;
+                if (count >= *capacity) {
+                    svc->vtbl->release(svc);
+                    break;
+                }
+            }
+            index++;
+            result = svc->vtbl->enumerate(svc, capacity, out, &count, index);
+            svc->vtbl->release(svc);
+            if (result != 1) {
+                goto done;
+            }
+            it++;
+        } while (it != self->end);
+    }
+    if (*capacity == 0) {
+        result = 3;
+    }
 done:
-  *param_2 = count;
-  return r;
+    *capacity = count;
+    return result;
 }

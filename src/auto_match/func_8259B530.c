@@ -1,95 +1,81 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int *auStack_50;
-extern int fn_822315A0();
-extern int fn_82517978();
-extern int fn_8259A3A8();
-extern int fn_8259AF08();
-extern int fn_8265C9E0();
-extern int fn_827D9630();
-extern int fn_827D96A0();
-extern int fn_827DE858();
-extern int fn_82811400();
-extern unsigned int iStack_5c;
-extern unsigned int lbl_821CA78C;
-typedef struct Alloc_8259B530 { int (**vt)(); } Alloc_8259B530;
-extern Alloc_8259B530 *lbl_83156AA0;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_60;
+typedef struct Pair_8259B530 {
+    unsigned first;
+    unsigned second;
+} Pair_8259B530;
 
+typedef struct Owner_8259B530 {
+    int pad0;
+    unsigned a; /* 0x04 */
+    unsigned b; /* 0x08 */
+    char padc[0x70 - 0xc];
+    int context; /* 0x70 */
+} Owner_8259B530;
 
-undefined4 * fn_8259B530(int param_1,unsigned int param_2,undefined4 *param_3)
+typedef struct Allocator_8259B530 Allocator_8259B530;
 
+typedef struct AllocatorVt_8259B530 {
+    void *pad0[3];
+    void *(*Alloc)(Allocator_8259B530 *self, unsigned size, void *tag); /* 0x0c */
+} AllocatorVt_8259B530;
+
+struct Allocator_8259B530 {
+    AllocatorVt_8259B530 *vt;
+};
+
+extern Allocator_8259B530 *lbl_83156AA0;
+extern int lbl_821CA78C;
+extern unsigned fn_827D96A0(void *key);
+extern void *fn_8259AF08(Owner_8259B530 *self, Pair_8259B530 *id);
+extern void *fn_82811400(void *out, int n);
+extern void *fn_8259A3A8(void *self, void *entry, int context, Pair_8259B530 *out, void *key, int flag);
+extern void *fn_8265C9E0(int size);
+extern int fn_82517978(Pair_8259B530 *, unsigned, unsigned, int);
+extern int fn_827DE858(void *, Pair_8259B530 *, void *);
+extern void fn_827D9630(void *self, void *key);
+extern int fn_822315A0(unsigned);
+
+unsigned *fn_8259B530(Owner_8259B530 *self, void *key, void **out)
 {
-  uint iVar1;
-  int lVar2;
-  unsigned int uVar3;
-  uint uVar4;
-  undefined4 uVar5;
-  undefined4 *puVar6;
-  struct { undefined4 first; int second; } stack_pair_60;
+    void *entry;
+    void *mem;
+    unsigned *o;
+    Pair_8259B530 p1;
+    Pair_8259B530 p2;
+    char tag[16];
 
-  struct { undefined4 first; undefined4 second; } stack_pair_58;
-
-  undefined1 auStack_50 [16];
-
-  stack_pair_60.first = fn_827D96A0(param_2);
-  lVar2 = fn_8259AF08(param_1,&stack_pair_60.first);
-  if (lVar2 != 0) {
-    iVar1 = (uint)lbl_83156AA0->vt;
-    uVar3 = fn_82811400(auStack_50,4);
-    uVar4 = ((code *)iVar1)[3](lbl_83156AA0,0x1b8,uVar3);
-    if ((uVar4) != 0) {
-      stack_pair_60.first=0;
-      uVar5=fn_8259A3A8(uVar4,lVar2,*(undefined4 *)(param_1+0x70),&stack_pair_60.first,param_2,0);
-    } else uVar5=0;
-    *param_3 = uVar5;
-    puVar6 = (undefined4 *)fn_8265C9E0(0x30);
-    if (puVar6 != (undefined4 *)0x0) {
-      stack_pair_60.first = 0;
-      stack_pair_60.second = 0;
-      fn_82517978(&stack_pair_60.first,*(undefined4 *)(param_1 + 4),*(undefined4 *)(param_1 + 8),1);
-      iVar1 = stack_pair_60.second;
-      stack_pair_58.first = 0;
-      stack_pair_58.second = 0;
-      uVar5 = *param_3;
-      fn_82517978(&stack_pair_58.first,stack_pair_60.first,stack_pair_60.second,0);
-      fn_827DE858(puVar6,&stack_pair_58.first,uVar5);
-      *puVar6 = &lbl_821CA78C;
-      fn_827D9630(puVar6 + 6,param_2);
-      if (iVar1 != 0) {
-        fn_822315A0(iVar1);
-      }
+    p1.first = fn_827D96A0(key);
+    entry = fn_8259AF08(self, &p1);
+    if (entry != 0) {
+        mem = lbl_83156AA0->vt->Alloc(lbl_83156AA0, 0x1b8, fn_82811400(tag, 4));
+        if (mem != 0) {
+            p1.first = 0;
+            mem = fn_8259A3A8(mem, entry, self->context, &p1, key, 0);
+        } else {
+            mem = 0;
+        }
+        *out = mem;
+        o = (unsigned *)fn_8265C9E0(0x30);
+        if (o != 0) {
+            unsigned s2;
+            void *made;
+            p1.first = 0;
+            p1.second = 0;
+            fn_82517978(&p1, self->a, self->b, 1);
+            s2 = p1.second;
+            p2.first = 0;
+            p2.second = 0;
+            made = *out;
+            fn_82517978(&p2, p1.first, p1.second, 0);
+            fn_827DE858(o, &p2, made);
+            o[0] = (unsigned)&lbl_821CA78C;
+            fn_827D9630(o + 6, key);
+            if (s2 != 0)
+                fn_822315A0(s2);
+        }
+        /* The value of an inlined new-expression: the object, or 0. */
+        return o ? o : 0;
+    } else {
+        *out = 0;
+        return 0;
     }
-    return puVar6 ? puVar6 : (undefined4 *)0;
-  } else {
-    *param_3 = 0;
-    return 0;
-  }
 }

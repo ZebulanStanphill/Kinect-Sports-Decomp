@@ -1,6 +1,12 @@
-typedef struct Item_8242DF40 { int a; int b; } Item_8242DF40;
+typedef struct Item_8242DF40 {
+    int a;
+    int b;
+} Item_8242DF40;
 
-typedef struct Tmp_8242DF40 { int a; void *p; } Tmp_8242DF40;
+typedef struct Tmp_8242DF40 {
+    int a;
+    void *p;
+} Tmp_8242DF40;
 
 typedef struct Elem_8242DF40 {
     char pad0[0x40];
@@ -88,11 +94,20 @@ typedef struct Bind_8242DF40 {
     Owner_8242DF40 *o;
 } Bind_8242DF40;
 
-typedef struct Func_8242DF40 {
+/* std::tr1::function as VC10 lays it out: the small-object space (aligned for a long double) holds the
+   bound callable (its vtable and the bind arguments); impl points at it. */
+typedef struct Callable_8242DF40 {
     void *vt;
     Bind_8242DF40 b;
-    int pad;
-    struct Func_8242DF40 *impl;
+} Callable_8242DF40;
+
+typedef struct Func_8242DF40 {
+    union {
+        Callable_8242DF40 callable;
+        long double align;
+    } space;
+
+    Callable_8242DF40 *impl;
 } Func_8242DF40;
 
 extern char lbl_821B9094[];
@@ -118,8 +133,10 @@ static __forceinline Elem_8242DF40 *Current_8242DF40(Holder_8242DF40 *h)
 
 static __forceinline void Mark_8242DF40(int n)
 {
-    if (n != 0 && ((Obj_8242DF40 *)n)->f1d0 == 0)
-        ((Obj_8242DF40 *)n)->f1d0 = ((Obj_8242DF40 *)n)->f1d0 + 1;
+    if (n != 0 && ((Obj_8242DF40 *)n)->f1d0 == 0) {
+        int *counter = &((Obj_8242DF40 *)n)->f1d0;
+        ++*counter;
+    }
 }
 
 void fn_8242DF40(Owner_8242DF40 *o)
@@ -129,11 +146,11 @@ void fn_8242DF40(Owner_8242DF40 *o)
     const char *name;
     Elem_8242DF40 *cur;
     Sub1DC_8242DF40 *sub;
+    Tmp_8242DF40 tmp;
     char buf1[512];
     char buf2[512];
 
     for (it = o->begin; it != o->end; it++) {
-        Tmp_8242DF40 tmp;
         s = o->s;
         fn_824325E8(*fn_82522588(&tmp, it), s->f170);
         if (tmp.p != 0)
@@ -164,12 +181,13 @@ done:
         int zero;
         Bind_8242DF40 b;
         Func_8242DF40 f;
+
         zero = 0;
         b.p = &zero;
         b.o = o;
-        f.vt = lbl_821B9094;
-        f.b = b;
-        f.impl = &f;
+        f.space.callable.vt = lbl_821B9094;
+        f.space.callable.b = b;
+        f.impl = &f.space.callable;
         fn_823599A8(o, &f);
         fn_82359C18(&f);
     }

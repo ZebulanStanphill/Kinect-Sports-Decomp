@@ -19,7 +19,25 @@ typedef struct Hash_826FB410 {
     Table_826FB410 *table;
 } Hash_826FB410;
 
-extern void fn_8267C498(RC_826FB410 *p);
+extern "C" void fn_8267C498(RC_826FB410 *p);
+
+// Reference-counted pointer: the copy that hashing the key makes.
+struct Ptr_826FB410 {
+    RC_826FB410 *p;
+
+    Ptr_826FB410(RC_826FB410 *q)
+    {
+        if (q != 0)
+            q->refCount++;
+        p = q;
+    }
+
+    ~Ptr_826FB410()
+    {
+        if (p != 0)
+            fn_8267C498(p);
+    }
+};
 
 static __forceinline void release_826FB410(RC_826FB410 **pv)
 {
@@ -27,7 +45,19 @@ static __forceinline void release_826FB410(RC_826FB410 **pv)
         fn_8267C498(*pv);
 }
 
-void fn_826FB410(Hash_826FB410 *self, RC_826FB410 **key)
+static unsigned int FixedSizeHash_826FB410(const void *data, unsigned int size)
+{
+    const unsigned char *bytes = (const unsigned char *)data;
+    int i = (int)size;
+    unsigned int h = 5381;
+    while (i > 0) {
+        i--;
+        h = (h << 16) + (h << 6) - h + bytes[i];
+    }
+    return h;
+}
+
+extern "C" void fn_826FB410(Hash_826FB410 *self, RC_826FB410 **key)
 {
     Table_826FB410 *t;
     Entry_826FB410 *e;
@@ -39,22 +69,8 @@ void fn_826FB410(Hash_826FB410 *self, RC_826FB410 **key)
     if (self->table == 0)
         return;
     {
-        RC_826FB410 *k = *key;
-        RC_826FB410 *copy;
-        const unsigned char *data;
-        unsigned int size;
-        if (k != 0)
-            k->refCount++;
-        copy = k;
-        h = 0x1505;
-        data = (const unsigned char *)&copy;
-        size = 4;
-        while (size > 0) {
-            size--;
-            h = h * 65599 + data[size];
-        }
-        if (k != 0)
-            fn_8267C498(k);
+        Ptr_826FB410 copy(*key);
+        h = FixedSizeHash_826FB410(&copy, sizeof(copy));
     }
     t = self->table;
     index = h & t->sizeMask;
@@ -76,6 +92,7 @@ void fn_826FB410(Hash_826FB410 *self, RC_826FB410 **key)
         if (e->next != -1) {
             Entry_826FB410 *en = &t->e[e->next];
             RC_826FB410 *v;
+            /* The entry's clear() and copy constructor, inlined. */
             release_826FB410(&e->value);
             e->next = -2;
             e->next = en->next;

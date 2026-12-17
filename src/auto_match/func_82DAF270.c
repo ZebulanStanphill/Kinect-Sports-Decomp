@@ -1,53 +1,96 @@
-extern void fn_82D80C58(void *); extern void fn_82D82CA8(void *, void *); extern void *fn_82CE5410(void); extern unsigned char fn_82DAFFF8(void *);
-extern void fn_82D92868(void *, void *); extern void fn_82D80C90(void *);
-typedef struct VT_82DAF270 { int pad[8]; unsigned char (*f20)(void *, int); } VT_82DAF270;
-typedef struct W_82DAF270 { VT_82DAF270 *vt; } W_82DAF270;
-typedef struct R_82DAF270 { char pad[0x18]; W_82DAF270 *w; } R_82DAF270;
-typedef struct VT2_82DAF270 { int pad[5]; void (*f14)(void *, void *, int); } VT2_82DAF270;
-typedef struct X_82DAF270 { VT2_82DAF270 *vt; } X_82DAF270;
-extern X_82DAF270 *fn_82D839C0(void *);
-typedef struct N_82DAF270 { char pad[0x25]; unsigned char b; } N_82DAF270;
-typedef struct St_82DAF270 { int a; int pad; N_82DAF270 *node; } St_82DAF270;
-typedef struct O_82DAF270 { char pad[0xb4]; unsigned f; } O_82DAF270;
-void fn_82DAF270(O_82DAF270 *o) {
-  St_82DAF270 st; unsigned saved; unsigned char b; N_82DAF270 *cur, *node; int a; unsigned char c; X_82DAF270 *x; R_82DAF270 *r;
-  fn_82D80C58(o);
-  saved = o->f;
-  fn_82D82CA8(o, &st);
-  r = (R_82DAF270 *)fn_82CE5410();
-  c = r->w->vt->f20(r->w, st.a);
-  while (c == 0) {
-    node = st.node;
-    b = (node->b >> 4) & 3;
-    if (b != 0) {
-      do {
-        a = st.a; cur = node;
-        while (b != 0) {
-          fn_82D92868(o, cur);
-          fn_82D82CA8(o, &st);
-          node = st.node;
-          if (node != cur || st.a != a) break;
-          o->f = o->f >> 1;
-          b = node->b & 0x30;
+typedef struct Node_82DAF270 {
+    char pad00[0x25];
+    unsigned char flagsHi : 2;
+    unsigned char state : 2; /* 0x25, bits 4-5 */
+    unsigned char flagsLo : 4;
+} Node_82DAF270;
+
+typedef struct Cursor_82DAF270 {
+    int key;
+    int unk04;
+    Node_82DAF270 *node;
+} Cursor_82DAF270;
+
+typedef struct Owner_82DAF270 {
+    char pad00[0xb4];
+    unsigned int budget; /* 0xb4 */
+} Owner_82DAF270;
+
+typedef struct Checker_82DAF270 Checker_82DAF270;
+
+typedef struct CheckerVtbl_82DAF270 {
+    void *slots[8];
+    unsigned char (*isDone)(Checker_82DAF270 *self, int key); /* 0x20 */
+} CheckerVtbl_82DAF270;
+
+struct Checker_82DAF270 {
+    CheckerVtbl_82DAF270 *vtbl;
+};
+
+typedef struct Router_82DAF270 {
+    char pad00[0x18];
+    Checker_82DAF270 *checker; /* 0x18 */
+} Router_82DAF270;
+
+typedef struct Handler_82DAF270 Handler_82DAF270;
+
+typedef struct HandlerVtbl_82DAF270 {
+    void *slots[5];
+    void (*handle)(Handler_82DAF270 *self, Node_82DAF270 *node, int flags); /* 0x14 */
+} HandlerVtbl_82DAF270;
+
+struct Handler_82DAF270 {
+    HandlerVtbl_82DAF270 *vtbl;
+};
+
+extern void fn_82D80C58(Owner_82DAF270 *self);
+extern void fn_82D80C90(Owner_82DAF270 *self);
+extern void fn_82D82CA8(Owner_82DAF270 *self, Cursor_82DAF270 *cursor);
+extern Router_82DAF270 *fn_82CE5410(void);
+extern unsigned char fn_82DAFFF8(Node_82DAF270 *node);
+extern void fn_82D92868(Owner_82DAF270 *self, Node_82DAF270 *node);
+extern Handler_82DAF270 *fn_82D839C0(Owner_82DAF270 *self);
+
+static __forceinline unsigned char IsDone_82DAF270(const Cursor_82DAF270 *cursor)
+{
+    Checker_82DAF270 *checker = fn_82CE5410()->checker;
+    return checker->vtbl->isDone(checker, cursor->key);
+}
+
+void fn_82DAF270(Owner_82DAF270 *self)
+{
+    Cursor_82DAF270 cursor;
+    unsigned int budget;
+
+    fn_82D80C58(self);
+    budget = self->budget;
+    fn_82D82CA8(self, &cursor);
+    while (!IsDone_82DAF270(&cursor)) {
+        while (cursor.node->state != 0) {
+            int key = cursor.key;
+            Node_82DAF270 *node = cursor.node;
+
+            while (cursor.node->state != 0) {
+                fn_82D92868(self, node);
+                fn_82D82CA8(self, &cursor);
+                if (cursor.node != node || cursor.key != key) {
+                    break;
+                }
+                self->budget >>= 1;
+            }
         }
-        b = (node->b >> 4) & 3;
-      } while (b != 0);
+        if (!IsDone_82DAF270(&cursor)) {
+            Node_82DAF270 *node = cursor.node;
+
+            if (fn_82DAFFF8(node) == 0) {
+                node->state = 1;
+            } else {
+                Handler_82DAF270 *handler = fn_82D839C0(self);
+                handler->vtbl->handle(handler, node, 0);
+                fn_82D82CA8(self, &cursor);
+            }
+        }
     }
-    r = (R_82DAF270 *)fn_82CE5410();
-    c = r->w->vt->f20(r->w, st.a);
-    if (c == 0) {
-      cur = st.node;
-      if (fn_82DAFFF8(cur) == 0) {
-        cur->b = (cur->b & 0xcf) | 0x10;
-      } else {
-        x = fn_82D839C0(o);
-        x->vt->f14(x, cur, 0);
-        fn_82D82CA8(o, &st);
-      }
-    }
-    r = (R_82DAF270 *)fn_82CE5410();
-    c = r->w->vt->f20(r->w, st.a);
-  }
-  o->f = saved;
-  fn_82D80C90(o);
+    self->budget = budget;
+    fn_82D80C90(self);
 }

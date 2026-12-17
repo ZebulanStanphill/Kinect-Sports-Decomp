@@ -1,16 +1,16 @@
 typedef struct DecoderContext_82C08958 {
     char pad000[0x20c];
-    int flags;            /* 0x20c */
+    int flags; /* 0x20c */
     char pad210[0x224 - 0x210];
-    void *activeStream;   /* 0x224 */
-    int codec;            /* 0x228 */
+    void *activeStream; /* 0x224 */
+    int codec;          /* 0x228 */
     char pad22c[0x260 - 0x22c];
-    void *session;        /* 0x260 */
+    void *session; /* 0x260 */
     char pad264[0x27c - 0x264];
-    int videoEvent;       /* 0x27c */
-    int audioEvent;       /* 0x280 */
-    int errorEvent;       /* 0x284 */
-    int endEvent;         /* 0x288 */
+    int videoEvent; /* 0x27c */
+    int audioEvent; /* 0x280 */
+    int errorEvent; /* 0x284 */
+    int endEvent;   /* 0x288 */
 } DecoderContext_82C08958;
 
 typedef struct Options_82C08958 {
@@ -19,8 +19,8 @@ typedef struct Options_82C08958 {
 } Options_82C08958;
 
 typedef struct CodecName_82C08958 {
-    int version;          /* 0x0 */
-    const char *name;     /* 0x4 */
+    int version;      /* 0x0 */
+    const char *name; /* 0x4 */
 } CodecName_82C08958;
 
 typedef struct StreamDesc_82C08958 {
@@ -87,7 +87,8 @@ int fn_82C08958(DecoderContext_82C08958 **handle, int type, int loop, int timeou
                                 hr = fn_82C105F0(context->session, 5, fn_82C075D8, context);
                                 if (hr >= 0) {
                                     context->endEvent = 5;
-                                    hr = fn_82C067C8(context, &codec, loop == 0, timeout, &desc, &options, stream);
+                                    hr = fn_82C067C8(context, &codec, loop == 0, timeout, &desc, &options,
+                                                     stream);
                                     if (hr >= 0) {
                                         return fn_82C07C18(hr);
                                     }

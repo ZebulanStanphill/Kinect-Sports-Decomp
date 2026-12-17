@@ -7,6 +7,34 @@ typedef struct Fn_82283E98 {
     VT_82283E98 *vt;
 } Fn_82283E98;
 
+typedef struct Func_82283E98 {
+    int storage[4];
+    Fn_82283E98 *impl;
+} Func_82283E98;
+
+static __inline void Tidy_82283E98(Func_82283E98 *f)
+{
+    if (f->impl != 0) {
+        f->impl->vt->destroy(f->impl, f->impl != (Fn_82283E98 *)f->storage);
+        f->impl = 0;
+    }
+}
+
+typedef struct Slot_82283E98 {
+    char pad0[0x138];
+    int f138;
+    char pad13c[0x150 - 0x13c];
+    int count;
+    int pad154;
+    Func_82283E98 func;
+    int pad16c;
+} Slot_82283E98;
+
+typedef struct Slots_82283E98 {
+    char pad0[0x10];
+    Slot_82283E98 slots[2];
+} Slots_82283E98;
+
 typedef struct Holder_82283E98 {
     char pad[0xec];
     char *p;
@@ -32,7 +60,6 @@ extern int lbl_832765B8;
 extern Holder_82283E98 lbl_832960A0;
 extern char *lbl_832975B0;
 extern State_82283E98 lbl_831D44F0;
-extern float lbl_821CC160;
 
 extern char *fn_82250A18(void);
 extern void fn_82279CA0(char *p, int a);
@@ -40,10 +67,10 @@ extern void fn_8228ED20(char *p);
 extern void fn_8229E090(char *p, int a, int b);
 extern void fn_82350888(char *p, int a);
 extern char *fn_8249ABC0(void);
-extern char *fn_824E6890(char *obj, char *p);
+extern Slots_82283E98 *fn_824E6890(char *obj, char *p);
 extern int *fn_82512C30(void);
 extern void fn_8251CF80(int a, int b, Args_82283E98 *args);
-extern void fn_8252DDF0(void *p, int i);
+extern void fn_8252DDF0(Slot_82283E98 *p, int i);
 extern void fn_82536590(int *p, int a);
 extern int fn_828647D8(void *p);
 extern void fn_82864898(void *p);
@@ -79,7 +106,7 @@ void fn_82283E98(int param_1, char *param_2)
             if (obj != 0) {
                 char *s;
                 char *q;
-                char *r;
+                Slots_82283E98 *r;
 
                 s = *(char **)(obj + 0xd54) + 0x10;
                 if (*(int *)(s + 8) == 0 && (q = *(char **)(s + 4)) != 0) {
@@ -112,33 +139,28 @@ void fn_82283E98(int param_1, char *param_2)
                 }
                 r = fn_824E6890(obj, *(char **)(obj + 0xd54) + 0x20);
                 if (r != 0) {
-                    int i = 0;
-                    char *e = r + 0x10;
-                    int *pv = (int *)(r + 0x178);
-                    do {
-                        Fn_82283E98 *p;
-                        if (*(int *)(e + 0x150) > 0) {
+                    int i;
+                    for (i = 0; i != 2; i++) {
+                        Slot_82283E98 *e = &r->slots[i];
+                        if (e->count > 0) {
                             fn_8252DDF0(e, i);
                         }
-                        *(int *)(e + 0x138) = 0;
-                        *(int *)(e + 0x150) = 0;
-                        p = (Fn_82283E98 *)*pv;
-                        if (p != 0) {
-                            p->vt->destroy(p, p != (Fn_82283E98 *)(pv - 4));
-                            *pv = 0;
-                        }
-                        i++;
-                        *pv = 0;
-                        pv += 0x5c;
-                        e += 0x170;
-                    } while (i != 2);
+                        e->f138 = 0;
+                        e->count = 0;
+                        Tidy_82283E98(&e->func);
+                        e->func.impl = 0;
+                    }
                 }
             }
         }
-        h = fn_828647D8(fn_82864988(buf, *fn_82512C30() != 0 ? "Game_Quit" : "Game_Quit_Live"));
+        if (*fn_82512C30() != 0) {
+            h = fn_828647D8(fn_82864988(buf, "Game_Quit"));
+        } else {
+            h = fn_828647D8(fn_82864988(buf, "Game_Quit_Live"));
+        }
         fn_82864898(buf);
         fn_82536590(&h, 0);
-        lbl_831D44F0.f8 = lbl_821CC160;
+        lbl_831D44F0.f8 = 0.0f;
         lbl_831D44F0.f1c = 0xff;
         lbl_831D44F0.f18 = 0;
     } else if (param_1 == 1) {
