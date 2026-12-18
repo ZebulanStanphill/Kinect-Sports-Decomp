@@ -1,146 +1,100 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82963400();
+/* Shader compiler: checks whether the second instruction can absorb the first one: same opcode, a
+   smaller width, matching destination registers, and each source column of the first found among
+   the second's columns (with the two source rows swapped too when fn_82963400 allows it). */
 
-typedef struct N_82968BC8 {
-  int pad0;
-  unsigned int f4;
-  char pad1[0xc];
-  unsigned int f14;
-  int f18;
-  char pad2[0x14];
-  unsigned int f30;
-} N_82968BC8;
+typedef struct Var_82968BC8 {
+    int pad0;
+    unsigned int type;
+    char pad8[0xc];
+    unsigned int f14;
+    int f18;
+    char pad1c[0x14];
+    unsigned int f30;
+} Var_82968BC8;
 
-typedef struct O_82968BC8 {
-  unsigned int w0;
-  unsigned int w1;
-  unsigned int *data;
-  unsigned int cnt;
-  unsigned int *list;
-} O_82968BC8;
+typedef struct Inst_82968BC8 {
+    unsigned int header;
+    unsigned int srcCount;
+    unsigned int *srcs;
+    unsigned int dstCount;
+    unsigned int *dsts;
+} Inst_82968BC8;
 
-typedef struct Ctx_82968BC8 {
-  char pad[0x14];
-  N_82968BC8 **tab;
-  O_82968BC8 **objs;
-} Ctx_82968BC8;
+typedef struct Compiler_82968BC8 {
+    char pad0[0x14];
+    Var_82968BC8 **vars;
+    Inst_82968BC8 **insts;
+} Compiler_82968BC8;
 
-int fn_82968BC8(int param_1,int param_2,Ctx_82968BC8 *param_3)
+extern int fn_82963400(Inst_82968BC8 *inst);
 
+int fn_82968BC8(unsigned int firstIndex, unsigned int secondIndex, Compiler_82968BC8 *self)
 {
-  O_82968BC8 *p1;
-  O_82968BC8 *p2;
-  N_82968BC8 *a;
-  N_82968BC8 *b;
-  unsigned int w;
-  unsigned int m;
-  unsigned int k;
-  unsigned int i;
-  unsigned int ii;
-  unsigned int jj;
-  unsigned int kk;
-  unsigned int n1;
-  unsigned int n2;
-  unsigned int step;
-  int mul;
+    Inst_82968BC8 *first = self->insts[firstIndex];
+    Inst_82968BC8 *second = self->insts[secondIndex];
+    unsigned int width;
+    unsigned int kind;
+    unsigned int step;
+    unsigned int i;
+    unsigned int j;
+    unsigned int k;
+    Var_82968BC8 *a;
+    Var_82968BC8 *b;
 
-  p1 = param_3->objs[param_1];
-  p2 = param_3->objs[param_2];
-  w = p1->w0;
-  if (((p2->w0 ^ w) & 0xfff00000) != 0) {
-    return 0;
-  }
-  m = w & 0xfffff;
-  if (m >= (p2->w0 & 0xfffff)) {
-    return 0;
-  }
-  k = w & 0xf0000000;
-  if (k < 0x10000000 || k > 0x40000000) {
-    return 0;
-  }
-  n1 = p1->cnt;
-  i = 0;
-  if (n1 != 0) {
-    do {
-      a = param_3->tab[p1->list[i]];
-      b = param_3->tab[p2->list[i]];
-      if (a->f4 != b->f4 || a->f14 != b->f14 || a->f18 != b->f18) {
+    if ((first->header & 0xfff00000) != (second->header & 0xfff00000)) {
         return 0;
-      }
-      i++;
-    } while (i < n1);
-  }
-  step = p1->w1 / m;
-  ii = 0;
-  if (n1 != 0) {
-    do {
-      jj = 0;
-      if (p2->cnt != 0) {
-        do {
-          kk = 0;
-          if (step != 0) {
-            do {
-              if (param_3->tab[p1->data[p1->cnt * kk + ii]]->f30 !=
-                  param_3->tab[p2->data[p2->cnt * kk + jj]]->f30) {
-                break;
-              }
-              kk++;
-            } while (kk < step);
-          }
-          if (kk == step) {
-            break;
-          }
-          if (fn_82963400(p1) != 0) {
-            kk = 0;
-            if (step != 0) {
-              mul = 1;
-              do {
-                if (param_3->tab[p1->data[mul * p1->cnt + ii]]->f30 !=
-                    param_3->tab[p2->data[p2->cnt * kk + jj]]->f30) {
-                  break;
+    }
+    width = first->header & 0xfffff;
+    if (width >= (second->header & 0xfffff)) {
+        return 0;
+    }
+    kind = first->header & 0xf0000000;
+    if (kind < 0x10000000) {
+        return 0;
+    }
+    if (kind > 0x40000000) {
+        return 0;
+    }
+    for (i = 0; i < first->dstCount; i++) {
+        a = self->vars[first->dsts[i]];
+        b = self->vars[second->dsts[i]];
+        if (a->type != b->type) {
+            return 0;
+        }
+        if (a->f14 != b->f14) {
+            return 0;
+        }
+        if (a->f18 != b->f18) {
+            return 0;
+        }
+    }
+    step = first->srcCount / width;
+    for (i = 0; i < first->dstCount; i++) {
+        for (j = 0; j < second->dstCount; j++) {
+            for (k = 0; k < step; k++) {
+                if (self->vars[first->srcs[first->dstCount * k + i]]->f30 !=
+                    self->vars[second->srcs[second->dstCount * k + j]]->f30) {
+                    break;
                 }
-                kk++;
-                mul--;
-              } while (kk < step);
             }
-          }
-          if (kk == step) {
-            break;
-          }
-          jj++;
-        } while (jj < p2->cnt);
-      }
-      if (jj == p2->cnt) {
-        return 0;
-      }
-      ii++;
-    } while (ii < p1->cnt);
-  }
-  return 1;
+            if (k == step) {
+                break;
+            }
+            if (fn_82963400(first) != 0) {
+                for (k = 0; k < step; k++) {
+                    if (self->vars[first->srcs[(1 - k) * first->dstCount + i]]->f30 !=
+                        self->vars[second->srcs[second->dstCount * k + j]]->f30) {
+                        break;
+                    }
+                }
+            }
+            if (k == step) {
+                break;
+            }
+        }
+        if (j == second->dstCount) {
+            return 0;
+        }
+    }
+    return 1;
 }

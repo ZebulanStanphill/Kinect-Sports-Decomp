@@ -1,131 +1,179 @@
-extern int fn_829632A0(int);
-extern int fn_82963998(int);
-extern void fn_829639F0(int);
-extern int fn_82963A30(int, int, int, int, int);
-extern int fn_82975B00(int, int, int, const char *);
-extern void fn_82BA02A8(int);
-extern void *memcpy(void *, const void *, unsigned);
+/* Shader compiler pass: folds the current one-output instruction into the
+   instruction that defines its source by giving that instruction's outputs to
+   a new instruction, sorted by output register. */
 
-int fn_8294D3A8(int param_1)
+#include <string.h>
+
+typedef struct Inst_8294D3A8 {
+    unsigned int opcode;
+    unsigned int srcCount;
+    unsigned int *srcs;
+    unsigned int dstCount;
+    unsigned int *dsts;
+    char pad14[0x28];
+    int location;
+} Inst_8294D3A8;
+
+typedef struct Var_8294D3A8 {
+    char pad0[4];
+    unsigned int reg;
+    unsigned int index;
+    unsigned int type;
+    unsigned int slot;
+    char pad14[0x28];
+    unsigned int uses;
+    char pad40[0xc];
+    unsigned int lastUse;
+    char pad50[4];
+    int def;
+    unsigned int origin;
+} Var_8294D3A8;
+
+typedef struct Reg_8294D3A8 {
+    char pad0[4];
+    unsigned int flags;
+} Reg_8294D3A8;
+
+typedef struct Compiler_8294D3A8 {
+    char pad0[0x10];
+    Reg_8294D3A8 **regs;
+    Var_8294D3A8 **vars;
+    Inst_8294D3A8 **insts;
+    char pad1C[0x50];
+    unsigned int flags;
+    char pad70[0x14];
+    unsigned int outputReg;
+    char pad88[0x78];
+    unsigned int pos;
+    Inst_8294D3A8 *cur;
+} Compiler_8294D3A8;
+
+extern void *fn_82963998(unsigned int size);
+extern Inst_8294D3A8 *fn_829632A0(void *mem);
+extern int fn_82963A30(Inst_8294D3A8 *inst, unsigned int opcode, unsigned int srcCount, unsigned int dstCount,
+                       int flags);
+extern void fn_82BA02A8(Inst_8294D3A8 *inst);
+extern void fn_829639F0(void *mem);
+extern void fn_82975B00(Compiler_8294D3A8 *self, int location, int code, const char *format, ...);
+
+int fn_8294D3A8(Compiler_8294D3A8 *self)
 {
-  unsigned *puVar1;
-  int iVar2;
-  unsigned *puVar3;
-  int iVar4;
-  int uVar5;
-  int bVar6;
-  int iVar8;
-  int lVar7;
-  unsigned uVar9;
-  unsigned uVar10;
-  unsigned uVar11;
-  unsigned uVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
+    Inst_8294D3A8 *cur = self->cur;
+    unsigned int op = cur->opcode & 0xfff00000;
+    Inst_8294D3A8 *def;
+    Inst_8294D3A8 *inst;
+    Inst_8294D3A8 *old;
+    Var_8294D3A8 *dv;
+    Var_8294D3A8 *first;
+    unsigned int dst;
+    unsigned int maxUse;
+    unsigned int i;
+    unsigned int j;
+    int defIndex;
+    int extended;
+    int hr;
+    void *mem;
 
-  puVar1 = *(unsigned **)(param_1 + 0x104);
-  uVar12 = *puVar1 & 0xfff00000;
-  if (!((uVar12 == 0x50000000 || uVar12 == 0x10500000 || uVar12 == 0x10600000 ||
-         uVar12 == 0x10300000 || uVar12 == 0x10700000) && puVar1[3] == 1))
-    return 1;
-  bVar6 = 0;
-  iVar8 = *(int *)(param_1 + 0x14);
-  iVar15 = *(int *)(*(int *)puVar1[4] * 4 + iVar8);
-  iVar14 = *(int *)(iVar15 + 0x54);
-  if (iVar14 == -1)
-    return 1;
-  uVar12 = 0;
-  uVar11 = 0;
-  puVar3 = *(unsigned **)(iVar14 * 4 + *(int *)(param_1 + 0x18));
-  if (puVar3[3] != 0) {
-    iVar13 = 0;
-    do {
-      uVar9 = *(unsigned *)(*(int *)(*(int *)(iVar13 + puVar3[4]) * 4 + iVar8) + 0x4c);
-      if (uVar12 < uVar9)
-        uVar12 = uVar9;
-      uVar11 = uVar11 + 1;
-      iVar13 = iVar13 + 4;
-    } while (uVar11 < puVar3[3]);
-  }
-  iVar13 = *(int *)(*(int *)puVar3[4] * 4 + iVar8);
-  if (*(unsigned *)(iVar13 + 4) == *(unsigned *)(iVar15 + 4) && *(unsigned *)(iVar13 + 0xc) == *(unsigned *)(iVar15 + 0xc) &&
-      *(unsigned *)(iVar13 + 8) == *(unsigned *)(iVar15 + 8) && iVar14 != *(unsigned *)(iVar15 + 0x58))
-    bVar6 = 1;
-  if (!(uVar12 <= *(unsigned *)(param_1 + 0x100) && (bVar6 || iVar14 == *(int *)(iVar15 + 0x58)) &&
-        ((*(unsigned *)(param_1 + 0x6c) & 0x40000000) == 0 ||
-         (puVar3[3] != 0 && *(int *)(*(int *)(*(int *)puVar3[4] * 4 + iVar8) + 4) != *(int *)(param_1 + 0x84))) &&
-        (*puVar3 & 0xfff00000) == 0x10000000 &&
-        (*(unsigned *)(*(int *)(*(int *)(iVar13 + 4) * 4 + *(int *)(param_1 + 0x10)) + 4) & 4) == 0))
-    return 1;
-  uVar12 = 0;
-  if (puVar3[1] > 0) {
-    iVar14 = 0;
-    do {
-      if (*(int *)(iVar14 + puVar3[2]) != *(int *)puVar1[4])
+    if (op != 0x50000000 && op != 0x10500000 && op != 0x10600000 && op != 0x10300000 && op != 0x10700000) {
         return 1;
-      uVar12 = uVar12 + 1;
-      iVar14 = iVar14 + 4;
-    } while (uVar12 < puVar3[1]);
-  }
-  if (*(unsigned *)(*(int *)(*(int *)puVar3[2] * 4 + iVar8) + 0x3c) != 0)
-    return 1;
-  iVar8 = fn_82963998(0x74);
-  iVar8 = (unsigned)iVar8 != 0 ? fn_829632A0(iVar8) : 0;
-  if (iVar8 == 0)
-    return -0x7ff8fff2;
-  lVar7 = fn_82963A30(iVar8, **(int **)(param_1 + 0x104), (*(int **)(param_1 + 0x104))[1], (bVar6 != 0) + puVar3[3], 1);
-  if (lVar7 < 0) {
-    fn_82BA02A8(iVar8);
-    fn_829639F0(iVar8);
-    return lVar7;
-  }
-  memcpy((void *)*(int *)(iVar8 + 0x10), (void *)puVar3[4], puVar3[3] << 2);
-  if (bVar6)
-    *(int *)(puVar3[3] * 4 + *(int *)(iVar8 + 0x10)) = **(int **)(*(int *)(param_1 + 0x104) + 0x10);
-  uVar12 = *(unsigned *)(iVar8 + 0xc);
-  uVar11 = 0;
-  if (uVar12 != 0) {
-    iVar14 = 0;
-    uVar9 = 1;
-    do {
-      uVar10 = uVar9;
-      iVar15 = iVar14;
-      if (uVar9 < uVar12) {
+    }
+    if (cur->dstCount != 1) {
+        return 1;
+    }
+    extended = 0;
+    dst = cur->dsts[0];
+    dv = self->vars[dst];
+    defIndex = dv->def;
+    if (defIndex == -1) {
+        return 1;
+    }
+    def = self->insts[defIndex];
+    maxUse = 0;
+    i = 0;
+    if (def->dstCount != 0) {
         do {
-          iVar15 = iVar15 + 4;
-          iVar13 = *(int *)(*(int *)(iVar14 + *(int *)(iVar8 + 0x10)) * 4 + *(int *)(param_1 + 0x14));
-          iVar4 = *(int *)(*(int *)(iVar15 + *(int *)(iVar8 + 0x10)) * 4 + *(int *)(param_1 + 0x14));
-          if (*(unsigned *)(iVar13 + 0x10) > *(unsigned *)(iVar4 + 0x10)) {
-            iVar2 = *(int *)(iVar8 + 0x10);
-            uVar5 = *(int *)(iVar15 + iVar2);
-            *(int *)(iVar15 + iVar2) = *(int *)(iVar14 + iVar2);
-            *(int *)(iVar14 + *(int *)(iVar8 + 0x10)) = uVar5;
-          }
-          if (*(int *)(iVar13 + 0x10) == *(int *)(iVar4 + 0x10)) {
-            fn_82975B00(param_1, *(int *)(*(int *)(param_1 + 0x104) + 0x3c), 0x12d6,
-                        "internal error: multiple write to same output");
-            fn_82BA02A8((int)puVar3);
-            fn_829639F0((int)puVar3);
-            return -0x7fffbffb;
-          }
-          uVar12 = *(unsigned *)(iVar8 + 0xc);
-          uVar10 = uVar10 + 1;
-        } while (uVar10 < uVar12);
-      }
-      uVar11 = uVar11 + 1;
-      uVar9 = uVar9 + 1;
-      iVar14 = iVar14 + 4;
-    } while (uVar11 < uVar12);
-  }
-  memcpy((void *)*(int *)(iVar8 + 8), (void *)*(int *)(*(int *)(param_1 + 0x104) + 8),
-              *(int *)(*(int *)(param_1 + 0x104) + 4) << 2);
-  iVar14 = *(int *)(*(int *)(param_1 + 0x100) * 4 + *(int *)(param_1 + 0x18));
-  if (iVar14 != 0) {
-    fn_82BA02A8(iVar14);
-    fn_829639F0(iVar14);
-  }
-  *(int *)(*(int *)(param_1 + 0x100) * 4 + *(int *)(param_1 + 0x18)) = iVar8;
-  *puVar3 = 0;
-  return 0;
+            unsigned int lastUse = self->vars[def->dsts[i]]->lastUse;
+
+            if (lastUse > maxUse) {
+                maxUse = lastUse;
+            }
+            i++;
+        } while (i < def->dstCount);
+    }
+    first = self->vars[def->dsts[0]];
+    if (first->reg == dv->reg && first->type == dv->type && first->index == dv->index &&
+        defIndex != dv->origin) {
+        extended = 1;
+    }
+    if (maxUse > self->pos) {
+        return 1;
+    }
+    if (!extended && defIndex != dv->origin) {
+        return 1;
+    }
+    if (self->flags & 0x40000000) {
+        if (self->insts[defIndex]->dstCount == 0 ||
+            self->vars[self->insts[defIndex]->dsts[0]]->reg == self->outputReg) {
+            return 1;
+        }
+    }
+    if ((def->opcode & 0xfff00000) != 0x10000000) {
+        return 1;
+    }
+    if (self->regs[first->reg]->flags & 4) {
+        return 1;
+    }
+    for (i = 0; i < def->srcCount; i++) {
+        if (def->srcs[i] != dst) {
+            return 1;
+        }
+    }
+    if (self->vars[def->srcs[0]]->uses != 0) {
+        return 1;
+    }
+
+    mem = fn_82963998(0x74);
+    inst = mem != 0 ? fn_829632A0(mem) : 0;
+    if (inst == 0) {
+        return 0x8007000e;
+    }
+    hr = fn_82963A30(inst, self->cur->opcode, self->cur->srcCount, def->dstCount + (extended != 0), 1);
+    if (hr < 0) {
+        fn_82BA02A8(inst);
+        fn_829639F0(inst);
+        return hr;
+    }
+    memcpy(inst->dsts, def->dsts, def->dstCount * sizeof(unsigned int));
+    if (extended) {
+        inst->dsts[def->dstCount] = self->cur->dsts[0];
+    }
+    for (i = 0; i < inst->dstCount; i++) {
+        for (j = i + 1; j < inst->dstCount; j++) {
+            Var_8294D3A8 *a = self->vars[inst->dsts[i]];
+            Var_8294D3A8 *b = self->vars[inst->dsts[j]];
+
+            if (a->slot > b->slot) {
+                unsigned int swap = inst->dsts[j];
+
+                inst->dsts[j] = inst->dsts[i];
+                inst->dsts[i] = swap;
+            }
+            if (a->slot == b->slot) {
+                fn_82975B00(self, self->cur->location, 0x12d6,
+                            "internal error: multiple write to same output");
+                fn_82BA02A8(def);
+                fn_829639F0(def);
+                return 0x80004005;
+            }
+        }
+    }
+    memcpy(inst->srcs, self->cur->srcs, self->cur->srcCount * sizeof(unsigned int));
+    old = self->insts[self->pos];
+    if (old != 0) {
+        fn_82BA02A8(old);
+        fn_829639F0(old);
+    }
+    self->insts[self->pos] = inst;
+    def->opcode = 0;
+    return 0;
 }

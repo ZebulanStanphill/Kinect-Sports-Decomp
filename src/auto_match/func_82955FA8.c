@@ -1,160 +1,153 @@
-typedef unsigned int uint;
+/* Shader compiler pass: replaces every instruction by one new instruction for each run of
+   values its iterator produces, writing through the registers the emit method returns, and
+   then removes the original instructions from the front of the list. */
 
-void *memcpy(void *dst, const void *src, unsigned int n);
+void *memcpy(void *dst, const void *src, unsigned int size);
+void *memset(void *dst, int value, unsigned int size);
+int memcmp(const void *a, const void *b, unsigned int size);
 
-typedef struct Hdr_82955FA8 {
-    unsigned int type : 12;
-    unsigned int count : 20;
-} Hdr_82955FA8;
+typedef struct Header_82955FA8 {
+    unsigned int opcode : 12;
+    unsigned int width : 20;
+} Header_82955FA8;
 
 typedef union Key_82955FA8 {
-    unsigned int u;
-    Hdr_82955FA8 h;
+    unsigned int value;
+    Header_82955FA8 header;
 } Key_82955FA8;
 
-typedef struct Item_82955FA8 {
-    Hdr_82955FA8 hdr;      /* 0x00 */
-    int f4;                /* 0x04 */
-    unsigned int *data;    /* 0x08 */
-    unsigned int c;        /* 0x0c */
-    int *idx;              /* 0x10 */
-} Item_82955FA8;
+typedef struct Inst_82955FA8 {
+    Header_82955FA8 header;
+    unsigned int srcCount;
+    unsigned int *srcs;
+    unsigned int dstCount;
+    int *dsts;
+} Inst_82955FA8;
 
-typedef struct Elem_82955FA8 {
-    int f0;
-    int f4;
-    int f8;
-    int fc;                /* 0x0c */
-    int f10;
-    int f14;               /* 0x14 */
-    int f18;               /* 0x18 */
-} Elem_82955FA8;
+typedef struct Var_82955FA8 {
+    char pad0[0xc];
+    int reg;
+    char pad10[4];
+    int usage;
+    int usageIndex;
+} Var_82955FA8;
 
-struct Obj_82955FA8;
+struct Compiler_82955FA8;
 
-typedef struct Vt_82955FA8 {
+typedef struct CompilerVtbl_82955FA8 {
     void *pad0[8];
-    int (*next)(struct Obj_82955FA8 *p, Item_82955FA8 *item, unsigned int *pos);  /* 0x20 */
-    void *pad1[76];
-    int (*emit)(struct Obj_82955FA8 *p, unsigned int i, int *ids, unsigned int cnt,
-                int *out, unsigned int k);                                       /* 0x154 */
-} Vt_82955FA8;
+    int (*Next)(struct Compiler_82955FA8 *self, Inst_82955FA8 *inst, unsigned int *pos);
+    void *pad24[76];
+    int (*Emit)(struct Compiler_82955FA8 *self, unsigned int index, int *regs, unsigned int width,
+                int *outputs, unsigned int outputCount);
+} CompilerVtbl_82955FA8;
 
-typedef struct Obj_82955FA8 {
-    Vt_82955FA8 *vt;           /* 0x00 */
-    int f4;
-    int f8;
-    unsigned int count;        /* 0x0c */
-    int f10;
-    Elem_82955FA8 **elems;     /* 0x14 */
-    Item_82955FA8 **items;     /* 0x18 */
-    int pad[77];
-    unsigned int limit;        /* 0x150 */
-} Obj_82955FA8;
+typedef struct Compiler_82955FA8 {
+    CompilerVtbl_82955FA8 *vtbl;
+    char pad4[8];
+    unsigned int instCount;
+    char pad10[4];
+    Var_82955FA8 **vars;
+    Inst_82955FA8 **insts;
+    char pad1C[0x134];
+    unsigned int firstNew;
+} Compiler_82955FA8;
 
-extern int fn_8294B7A8(Obj_82955FA8 *p);
-extern int fn_829632F0(Item_82955FA8 *dst, Item_82955FA8 *src);
-extern void fn_829639F0(Item_82955FA8 *item);
-extern int fn_829646C8(Obj_82955FA8 *p, unsigned int key, int a, int b);
-extern int fn_82964868(Obj_82955FA8 *p, Item_82955FA8 *item);
-extern void fn_82BA02A8(Item_82955FA8 *item);
+extern int fn_8294B7A8(Compiler_82955FA8 *self);
+extern int fn_829632F0(Inst_82955FA8 *dst, Inst_82955FA8 *src);
+extern void fn_829639F0(Inst_82955FA8 *inst);
+extern int fn_829646C8(Compiler_82955FA8 *self, unsigned int header, unsigned int srcCount,
+                       unsigned int dstCount);
+extern int fn_82964868(Compiler_82955FA8 *self, Inst_82955FA8 *inst);
+extern void fn_82BA02A8(Inst_82955FA8 *inst);
 
-int fn_82955FA8(Obj_82955FA8 *p)
+int fn_82955FA8(Compiler_82955FA8 *self)
 {
     int hr;
-    unsigned int n;
+    unsigned int oldCount;
     unsigned int i;
     unsigned int j;
-    unsigned int cnt;
-    unsigned int start;
-    int n4;
-    int q;
-    int d;
-    unsigned int k;
+    unsigned int width;
+    unsigned int first;
+    int size;
+    unsigned int outputCount;
     unsigned int pos;
-    unsigned int *src;
-    const unsigned char *a;
-    const unsigned char *b;
-    Item_82955FA8 *item;
-    int buf60[4];
-    int buf70[4];
-    int buf80[4];
+    unsigned int *values;
+    Inst_82955FA8 *inst;
+    int regs[4];
+    int last[4];
+    int outputs[4];
 
-    hr = fn_8294B7A8(p);
-    if (hr < 0)
+    hr = fn_8294B7A8(self);
+    if (hr < 0) {
         return hr;
-
-    n = p->count;
-    for (i = 0; i < n; i++) {
-        item = p->items[i];
-        if (item->hdr.type != 0) {
-            cnt = item->hdr.count;
-            k = 0;
-            while (p->vt->next(p, item, &pos)) {
-                if (item->hdr.type == 0x741)
+    }
+    oldCount = self->instCount;
+    for (i = 0; i < oldCount; i++) {
+        inst = self->insts[i];
+        if (inst->header.opcode != 0) {
+            width = inst->header.width;
+            outputCount = 0;
+            while (self->vtbl->Next(self, inst, &pos)) {
+                if (inst->header.opcode == 0x741) {
                     break;
-                if (i >= p->limit) {
-                    ((__int64 *)buf60)[0] = -1;
-                    ((__int64 *)buf70)[0] = -1;
-                    ((__int64 *)buf60)[1] = -1;
-                    ((__int64 *)buf70)[1] = -1;
                 }
-                start = (cnt == 1) ? 3 : 0;
-                src = item->data + pos * cnt;
-                n4 = cnt * 4;
-                a = (const unsigned char *)src;
-                b = (const unsigned char *)&buf70[start];
-                d = 0;
-                for (q = 0; q != n4; q++) {
-                    d = a[q] - b[q];
-                    if (d != 0)
-                        break;
+                if (i >= self->firstNew) {
+                    memset(regs, 0xff, sizeof(regs));
+                    memset(last, 0xff, sizeof(last));
                 }
-                if (d != 0 ||
-                    (item->c != 0 && p->elems[*item->idx]->f14 != -1)) {
+                first = width == 1 ? 3 : 0;
+                values = inst->srcs + pos * width;
+                size = width * 4;
+                if (memcmp(values, &last[first], size) != 0 ||
+                    (inst->dstCount != 0 && self->vars[*inst->dsts]->usage != -1)) {
                     Key_82955FA8 key;
-                    int idx;
-                    Item_82955FA8 *other;
-                    Elem_82955FA8 *first;
+                    int index;
+                    Inst_82955FA8 *copy;
+                    Var_82955FA8 *var;
 
-                    key.u = cnt;
-                    key.h.type = 0x100;
-                    idx = fn_829646C8(p, key.u, -1, -1);
-                    if (idx == -1)
-                        return (int)0x8007000E;
-                    other = p->items[idx];
-                    hr = fn_829632F0(other, item);
-                    if (hr < 0)
+                    key.value = width;
+                    key.header.opcode = 0x100;
+                    index = fn_829646C8(self, key.value, 0xffffffff, 0xffffffff);
+                    if (index == -1) {
+                        return 0x8007000e;
+                    }
+                    copy = self->insts[index];
+                    hr = fn_829632F0(copy, inst);
+                    if (hr < 0) {
                         return hr;
-                    hr = p->vt->emit(p, i, &buf60[start], cnt, buf80, k);
-                    if (hr < 0)
+                    }
+                    hr = self->vtbl->Emit(self, i, &regs[first], width, outputs, outputCount);
+                    if (hr < 0) {
                         return hr;
-                    first = p->elems[buf60[start]];
-                    for (j = start; j < start + cnt; j++) {
-                        Elem_82955FA8 *e = p->elems[buf60[j]];
-                        if (item->c != 0) {
-                            e->f14 = p->elems[*item->idx]->f14;
-                            e->f18 = p->elems[*item->idx]->f18;
+                    }
+                    var = self->vars[regs[first]];
+                    for (j = first; j < first + width; j++) {
+                        Var_82955FA8 *v = self->vars[regs[j]];
+
+                        if (inst->dstCount != 0) {
+                            v->usage = self->vars[*inst->dsts]->usage;
+                            v->usageIndex = self->vars[*inst->dsts]->usageIndex;
                         }
                     }
-                    buf80[k++] = first->fc;
-                    memcpy(other->idx, &buf60[start], n4);
-                    memcpy(other->data, src, n4);
-                    memcpy(&buf70[start], src, n4);
+                    outputs[outputCount++] = var->reg;
+                    memcpy(copy->dsts, &regs[first], size);
+                    memcpy(copy->srcs, values, size);
+                    memcpy(&last[first], values, size);
                 }
-                memcpy(src, &buf60[start], n4);
+                memcpy(values, &regs[first], size);
             }
-            if (fn_82964868(p, item) == -1)
-                return (int)0x8007000E;
-            fn_82BA02A8(item);
-            fn_829639F0(item);
-            p->items[i] = 0;
+            if (fn_82964868(self, inst) == -1) {
+                return 0x8007000e;
+            }
+            fn_82BA02A8(inst);
+            fn_829639F0(inst);
+            self->insts[i] = 0;
         }
     }
-
-    for (j = n; j < p->count; j++)
-        p->items[j - n] = p->items[j];
-
-    p->count -= n;
+    for (j = oldCount; j < self->instCount; j++) {
+        self->insts[j - oldCount] = self->insts[j];
+    }
+    self->instCount -= oldCount;
     return 0;
 }

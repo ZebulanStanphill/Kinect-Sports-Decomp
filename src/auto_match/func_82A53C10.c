@@ -28,14 +28,14 @@ typedef struct Ctx_82A53C10 {
 } Ctx_82A53C10;
 
 extern int fn_82A6B560(Buf_82A53C10 *buf, int frames, int *out);
-extern float lbl_82002C5C;
 
-int fn_82A53C10(Ctx_82A53C10 *p, unsigned char *src, unsigned short *count_p, unsigned char *dst)
+int fn_82A53C10(Ctx_82A53C10 *ctx, unsigned char *src, unsigned short *countPtr, unsigned char *dst)
 {
-    Obj_82A53C10 *obj = p->obj;
-    int nout = p->outChannels;
-    int count = *count_p;
-    Buf_82A53C10 *buf = p->buf;
+    Ctx_82A53C10 *self = ctx;
+    Obj_82A53C10 *obj = self->obj;
+    int nout = self->outChannels;
+    int count = *countPtr;
+    Buf_82A53C10 *buf = self->buf;
     int hr = 0;
     int nch = obj->channels;
     int frames = 0;
@@ -47,31 +47,30 @@ int fn_82A53C10(Ctx_82A53C10 *p, unsigned char *src, unsigned short *count_p, un
     float v;
     int x;
 
-    if (p->active == 0) {
+    if (self->active == 0) {
         return 0;
     }
-    if (p->forceSix != 0) {
+    if (self->forceSix != 0) {
         nch = 6;
     }
     for (i = 0; i < count; i++) {
         for (ch = 0; ch < nch; ch++) {
-            buf->data[ch * p->stride + frames] =
-                (float)obj->read(src, obj->sampleBytes, obj->fmt, ch);
+            buf->data[ch * self->stride + frames] = (float)obj->read(src, obj->sampleBytes, obj->fmt, ch);
         }
         frames++;
         src += obj->sampleBytes * nch;
-        if (frames == p->stride || i == count - 1) {
-            hr = fn_82A6B560(p->buf, frames, &n);
+        if (frames == self->stride || i == count - 1) {
+            hr = fn_82A6B560(self->buf, frames, &n);
             if (n > frames) {
                 return 0x80004005;
             }
             for (j = 0; j < n; j++) {
                 for (ch = 0; ch < nout; ch++) {
-                    v = buf->data[ch * p->stride + j];
+                    v = buf->data[ch * self->stride + j];
                     if (v < 0.0f) {
-                        x = (int)(v - lbl_82002C5C);
+                        x = (int)(v - 0.5f);
                     } else {
-                        x = (int)(v + lbl_82002C5C);
+                        x = (int)(v + 0.5f);
                     }
                     obj->write(x, dst, obj, ch);
                 }
@@ -81,6 +80,6 @@ int fn_82A53C10(Ctx_82A53C10 *p, unsigned char *src, unsigned short *count_p, un
             frames = 0;
         }
     }
-    *count_p = (unsigned short)total;
+    *countPtr = (unsigned short)total;
     return hr;
 }

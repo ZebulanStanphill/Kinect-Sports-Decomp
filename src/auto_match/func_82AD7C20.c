@@ -1,132 +1,167 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82AA6648();
-static __forceinline unsigned get_82AD7C20(unsigned tag) { return (tag & 1) ? 0 : tag; }
-static __forceinline int present_82AD7C20(unsigned tag) { if (tag) return 1; return 0; }
-static __forceinline void unlink_82AD7C20(unsigned tag) {
- unsigned *link = (unsigned *)(tag & ~1u);
- *(unsigned *)(link[1] & ~1u) = link[0];
- *(unsigned *)(link[0] & ~1u) = link[1];
-}
-static __forceinline void push_82AD7C20(unsigned *head, unsigned *entry) { *entry = head[1]; head[1] = (unsigned)entry; }
+/* Checks that no value reachable through the use lists of a node depends on the node's
+   0x2980 instruction: values the check rejects are pushed on a chunked work stack and
+   their own uses are visited in turn. */
+typedef struct Value_82AD7C20 Value_82AD7C20;
 
-extern __declspec(noreturn) void fn_82AA66A8(int, int);
-extern int fn_82ABE250();
-extern unsigned char fn_82AD3EA8(int,unsigned,unsigned,unsigned,unsigned);
-extern int fn_82AD6090();
+typedef struct Use_82AD7C20 {
+    char pad0[4];
+    Value_82AD7C20 *user; /* 0x04 */
+    char pad8[4];
+    struct Use_82AD7C20 *next; /* 0x0c */
+} Use_82AD7C20;
 
+typedef struct Child_82AD7C20 {
+    Value_82AD7C20 *first; /* 0x00 */
+    char pad4[4];
+    void *pending; /* 0x08 */
+} Child_82AD7C20;
 
-static int nn_82AD7C20(void *p) { if (p) return 1; return 0; }
-void fn_82AD7C20(int param_1,uint param_2)
+struct Value_82AD7C20 {
+    char pad0[8];
+    Use_82AD7C20 *uses;    /* 0x08 */
+    Child_82AD7C20 *child; /* 0x0c */
+    char pad10[0x24 - 0x10];
+    unsigned int instrs; /* 0x24: tagged link to the first instruction */
+};
 
+typedef struct Instr_82AD7C20 {
+    char pad0[8];
+    unsigned int flags; /* 0x08 */
+    char padc[0x28 - 0xc];
+    unsigned int next; /* 0x28: tagged link, bit 0 set = end of list */
+} Instr_82AD7C20;
+
+typedef struct Ctx_82AD7C20 {
+    char pad0[0x70];
+    int generation; /* 0x70 */
+    char pad74[0x3cc - 0x74];
+    unsigned int freeStacks[2]; /* 0x3cc */
+} Ctx_82AD7C20;
+
+extern __declspec(noreturn) void fn_82AA66A8(Ctx_82AD7C20 *ctx, int error);
+extern unsigned int *fn_82ABE250(Ctx_82AD7C20 *ctx, int size, int tag);
+extern unsigned char fn_82AD3EA8(Ctx_82AD7C20 *ctx, Value_82AD7C20 *value, Value_82AD7C20 *node,
+                                 Instr_82AD7C20 *instr, int generation);
+extern unsigned int *fn_82AD6090(unsigned int *stack, int count);
+extern void fn_82AA6648(unsigned int *stack, unsigned int *block, unsigned int size);
+
+static __forceinline int NotNull_82AD7C20(void *p)
 {
-  uint uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int iVar4;
-  uint *puVar5;
-  uint *puVar6;
-  unsigned char bVar7;
-  uint *puVar8;
-  unsigned char cVar10;
-  int iVar9;
-  uint *puVar11;
-  uint uVar12;
-  uint uVar13;
-  int lVar14;
-  uint uVar15; uint x;
-  
-  uVar13 = param_2;
-  for (;;) {
-    uint *child = *(uint **)(uVar13 + 0xc);
-    uint next;
-    if (!nn_82AD7C20(child)) break;
-    next = *child;
-    if (!next) break;
-    uVar13 = next;
-  }
-  x = *(uint *)(uVar13 + 0x24);
-  if ((x & 1) == 0 && x != 0) {
-    do {
-      uVar1 = x;
-      if ((*(uint *)(uVar1 + 8) & 0x3f80) == 0x2980) goto found;
-      x = *(uint *)((uVar1 & ~1u) + 0x28);
-    } while ((x & 1) == 0 && x != 0);
-  }
-  fn_82AA66A8(param_1,0x12c0);
-found:
-  puVar8 = (uint *)fn_82ABE250(param_1,8,6);
-  puVar5 = puVar8 + 1;
-  puVar8[1] = (uint)puVar8 | 1;
-  *puVar8 = (uint)puVar5 | 1;
-  lVar14 = *(uint *)(param_1 + 0x70) + 1;
-  *(int *)(param_1 + 0x70) = (int)lVar14;
-  uVar15 = uVar13;
-  do {
-    for (iVar2 = *(int *)(uVar15 + 8); present_82AD7C20(iVar2); iVar2 = *(int *)(iVar2 + 0xc)) {
-      uVar3 = *(undefined4 *)(iVar2 + 4);
-      cVar10 = fn_82AD3EA8(param_1,uVar3,uVar13,uVar1,lVar14);
-      if (cVar10 == '\0') {
-        if ((*puVar5 & 1) == 0) {
-          uVar15 = *puVar8 & 0xfffffffe;
-          iVar9 = uVar15 - 4;
-          if ((iVar9 == 0) || (*(uint *)(iVar9 + 8) + 1U > *(uint *)(iVar9 + 12)))
-          goto LAB_82ad7d3c;
-        }
-        else {
-LAB_82ad7d3c:
-          iVar9 = fn_82AD6090(puVar8,1);
-        }
-        iVar4 = *(int *)(iVar9 + 8);
-        *(int *)(iVar9 + 8) = iVar4 + 1;
-        *(undefined4 *)((iVar4 + 4) * 4 + iVar9) = uVar3;
-      }
+    if (p != 0) {
+        return 1;
     }
-    if (((puVar8[1] & 1) != 0) || (puVar8[1] == 0)) {
-      push_82AD7C20((unsigned *)(param_1 + 0x3cc), puVar8);
-      return;
-    }
-    puVar6 = (uint *)(*puVar8 & 0xfffffffe);
-    puVar11 = puVar6 + -1;
-    uVar12 = puVar11[2] - 1;
-    uVar15 = puVar11[puVar11[2] + 3];
-    puVar11[2] = uVar12;
-    if (uVar12 == 0) {
-      unlink_82AD7C20((unsigned)puVar11);
-      fn_82AA6648(puVar8,puVar11,(puVar11[3] + 4) * 4);
-    }
-    if (*(unsigned *)(uVar15 + 0xc) == 0 || *(unsigned *)(*(unsigned *)(uVar15 + 0xc) + 8) == 0) {
-      bVar7 = 0;
-    } else bVar7 = 1;
-    if (bVar7) {
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_1,0x12c0);
-    }
-  } while( true );
+    return 0;
 }
 
+static __forceinline Instr_82AD7C20 *FirstInstr_82AD7C20(Value_82AD7C20 *value)
+{
+    if (value->instrs & 1) {
+        return 0;
+    }
+    return (Instr_82AD7C20 *)value->instrs;
+}
+
+static __forceinline Instr_82AD7C20 *NextInstr_82AD7C20(Instr_82AD7C20 *instr)
+{
+    unsigned int next = ((Instr_82AD7C20 *)((unsigned int)instr & ~1u))->next;
+
+    if (next & 1) {
+        return 0;
+    }
+    return (Instr_82AD7C20 *)next;
+}
+
+/* the top block of the stack, or 0 while the stack is empty (low bit set) */
+static __forceinline unsigned int *Top_82AD7C20(unsigned int *head)
+{
+    if (head[1] & 1) {
+        return 0;
+    }
+    return (unsigned int *)head[1];
+}
+
+static __forceinline Value_82AD7C20 *FirstChild_82AD7C20(Value_82AD7C20 *value)
+{
+    if (value->child == 0) {
+        return 0;
+    }
+    return value->child->first;
+}
+
+void fn_82AD7C20(Ctx_82AD7C20 *ctx, Value_82AD7C20 *node)
+{
+    Instr_82AD7C20 *instr;
+    unsigned int *stack;
+    unsigned int *top;
+    unsigned int *block;
+    unsigned int *link;
+    unsigned int count;
+    Value_82AD7C20 *value;
+    Use_82AD7C20 *use;
+    unsigned char pending;
+    int generation;
+
+    while (FirstChild_82AD7C20(node) != 0) {
+        node = FirstChild_82AD7C20(node);
+    }
+    for (instr = FirstInstr_82AD7C20(node); instr != 0; instr = NextInstr_82AD7C20(instr)) {
+        if ((instr->flags & 0x3f80) == 0x2980) {
+            goto found;
+        }
+    }
+    fn_82AA66A8(ctx, 0x12c0);
+found:
+    stack = fn_82ABE250(ctx, 8, 6);
+    stack[1] = (unsigned int)stack | 1;
+    stack[0] = (unsigned int)(stack + 1) | 1;
+    generation = ++ctx->generation;
+    value = node;
+    for (;;) {
+        for (use = value->uses; NotNull_82AD7C20(use); use = use->next) {
+            value = use->user;
+            if (!fn_82AD3EA8(ctx, value, node, instr, generation)) {
+                if ((stack[1] & 1) == 0) {
+                    block = (unsigned int *)((stack[0] & ~1u) - 4);
+                    if (block != 0 && block[2] + 1 <= block[3]) {
+                        goto push;
+                    }
+                }
+                block = fn_82AD6090(stack, 1);
+            push:
+                {
+                    unsigned int *slot = (unsigned int *)(block + 4) + block[2]++;
+
+                    *slot = (unsigned int)value;
+                }
+            }
+        }
+        if (Top_82AD7C20(stack) == 0) {
+            break;
+        }
+        top = (unsigned int *)(stack[0] & ~1u);
+        block = top - 1;
+        count = top[1];
+        value = (Value_82AD7C20 *)block[count + 3];
+        block[2] = count - 1;
+        if (count - 1 == 0) {
+            link = (unsigned int *)((unsigned int)block & ~1u);
+            *(unsigned int *)(link[1] & ~1u) = link[0];
+            *(unsigned int *)(link[0] & ~1u) = link[1];
+            fn_82AA6648(stack, block, (block[3] + 4) << 2);
+        }
+        if (value->child == 0 || value->child->pending == 0) {
+            pending = 0;
+        } else {
+            pending = 1;
+        }
+        if (pending) {
+            fn_82AA66A8(ctx, 0x12c0);
+        }
+    }
+    {
+        unsigned int *freeList = ctx->freeStacks;
+
+        stack[0] = freeList[1];
+        freeList[1] = (unsigned int)stack;
+    }
+}

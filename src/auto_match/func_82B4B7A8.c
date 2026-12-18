@@ -30,8 +30,6 @@ extern void *fn_82B46830(Ctx_82B4B7A8 *ctx, const float *values, int count);
 int fn_82B4B7A8(Ctx_82B4B7A8 *ctx, const char *name, unsigned int type, unsigned int reg, const void *data)
 {
     Value_82B4B7A8 *value;
-    const float *values;
-    int count;
 
     if (name != 0) {
         return 0;
@@ -45,8 +43,8 @@ int fn_82B4B7A8(Ctx_82B4B7A8 *ctx, const char *name, unsigned int type, unsigned
             fn_82AA66A8(ctx, 0x12c1);
         }
         flag = *(const int *)data ? 1.0f : 0.0f;
-        count = 1;
-        values = &flag;
+        value->flags |= 2;
+        value->init = fn_82B46830(ctx, &flag, 1);
         break;
     }
     case 1:
@@ -54,28 +52,24 @@ int fn_82B4B7A8(Ctx_82B4B7A8 *ctx, const char *name, unsigned int type, unsigned
         if (value == 0 || value->kind != 0xb) {
             fn_82AA66A8(ctx, 0x12c1);
         }
-        count = 4;
-        values = (const float *)data;
+        value->flags |= 2;
+        value->init = fn_82B46830(ctx, (const float *)data, 4);
         break;
-    case 2: {
-        float converted[4];
-
+    case 2:
         value = fn_82B4A7C0(ctx, 0, reg + 0x140, 1, 2, 1, 4, &ctx->function->statements)->value;
         if (value == 0 || value->kind != 0xb) {
             fn_82AA66A8(ctx, 0x12c1);
         }
-        converted[3] = (float)((const int *)data)[3];
-        converted[2] = (float)((const int *)data)[2];
-        converted[1] = (float)((const int *)data)[1];
-        converted[0] = (float)((const int *)data)[0];
-        count = 4;
-        values = converted;
+        {
+            const int *ints = (const int *)data;
+            float converted[4] = {(float)ints[0], (float)ints[1], (float)ints[2], (float)ints[3]};
+
+            value->flags |= 2;
+            value->init = fn_82B46830(ctx, converted, 4);
+        }
         break;
-    }
     default:
         fn_82AA66A8(ctx, 0x12c1);
     }
-    value->flags |= 2;
-    value->init = fn_82B46830(ctx, values, count);
     return 0;
 }

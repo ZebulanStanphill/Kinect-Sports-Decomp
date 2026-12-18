@@ -19,9 +19,9 @@ void fn_82AAE2B0(unsigned int **input, unsigned int version, unsigned int unused
     unsigned int size;
     unsigned int count;
     unsigned int addressSwizzle;
-    unsigned int shifted;
+    unsigned int selectors;
     unsigned int bits;
-    unsigned int w1;
+    int position;
 
     tokens = *input;
     output = *destination;
@@ -56,16 +56,18 @@ void fn_82AAE2B0(unsigned int **input, unsigned int version, unsigned int unused
             *output++ = 0x40021;
             addressSwizzle = swizzle & 0xff0000;
             if (addressSwizzle != 0xe40000) {
-                shifted = addressSwizzle >> 16;
+                selectors = addressSwizzle >> 16;
                 *output++ = 0x440020;
-                bits = lbl_83160520[shifted & 3];
-                shifted >>= 2;
-                w1 = lbl_83160520[shifted & 3];
-                shifted >>= 2;
-                bits |= lbl_83160520[shifted & 3] << 8;
-                shifted >>= 2;
-                bits |= lbl_83160520[shifted & 3] << 12;
-                bits |= w1 << 4;
+                bits = lbl_83160520[selectors & 3];
+                position = 4;
+                selectors >>= 2;
+                bits |= lbl_83160520[selectors & 3] << position;
+                position += 4;
+                selectors >>= 2;
+                bits |= lbl_83160520[selectors & 3] << position;
+                position += 4;
+                selectors >>= 2;
+                bits |= lbl_83160520[selectors & 3] << position;
                 *output++ = bits;
             } else {
                 *output++ = 0x40020;

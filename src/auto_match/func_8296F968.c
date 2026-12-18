@@ -49,11 +49,13 @@ extern void fn_8296D7F0(Graph_8296F968 *graph);
 
 int fn_8296F968(Graph_8296F968 *graph)
 {
+    /* The original is a member function; this local copy is numbered like its this pointer. */
+    Graph_8296F968 *self = graph;
     int hr;
     unsigned int *list;
     unsigned int pass;
 
-    list = (unsigned int *)fn_8265C940(graph->numNodes * sizeof(unsigned int), 0x24810000);
+    list = (unsigned int *)fn_8265C940(self->numNodes * sizeof(unsigned int), 0x24810000);
     if (list == 0) {
         hr = 0x8007000e;
         goto done;
@@ -64,12 +66,12 @@ int fn_8296F968(Graph_8296F968 *graph)
         unsigned int i;
         unsigned int j;
 
-        fn_8296CF68(graph);
-        for (i = 0; i < graph->numNodes; i++) {
-            graph->nodes[i]->root = i;
+        fn_8296CF68(self);
+        for (i = 0; i < self->numNodes; i++) {
+            self->nodes[i]->root = i;
         }
-        for (i = 0; i < graph->numNodes; i++) {
-            Node_8296F968 *node = graph->nodes[i];
+        for (i = 0; i < self->numNodes; i++) {
+            Node_8296F968 *node = self->nodes[i];
             unsigned int flags;
             Instr_8296F968 *instr;
             unsigned int op;
@@ -78,11 +80,11 @@ int fn_8296F968(Graph_8296F968 *graph)
             if (node->parent != -1 || node->instr == -1) {
                 continue;
             }
-            flags = graph->owners[node->owner]->flags;
+            flags = self->owners[node->owner]->flags;
             if (!(flags & 2) || (flags & 0x20)) {
                 continue;
             }
-            instr = graph->instrs[node->instr];
+            instr = self->instrs[node->instr];
             op = instr->op;
             if ((op & 0xf0000000) < 0x10000000 || (op & 0xf0000000) > 0x40000000) {
                 continue;
@@ -113,7 +115,7 @@ int fn_8296F968(Graph_8296F968 *graph)
                 layout = fn_82963400(instr);
                 hash = op & 0xfff00000;
                 for (v = 0; v < numValues; v++) {
-                    hash = fn_82965528(graph, instr, v, output, layout) + hash * 0x83f;
+                    hash = fn_82965528(self, instr, v, output, layout) + hash * 0x83f;
                 }
                 node->hash = hash;
                 list[count++] = i;
@@ -121,16 +123,16 @@ int fn_8296F968(Graph_8296F968 *graph)
             }
             }
         }
-        fn_82965280(fn_82965240, list, count, graph);
+        fn_82965280(fn_82965240, list, count, self);
         for (i = 0; i < count; i++) {
-            Node_8296F968 *a = graph->nodes[list[i]];
-            Instr_8296F968 *instrA = graph->instrs[a->instr];
+            Node_8296F968 *a = self->nodes[list[i]];
+            Instr_8296F968 *instrA = self->instrs[a->instr];
 
             if (a->root != list[i]) {
                 continue;
             }
             for (j = i + 1; j < count; j++) {
-                Node_8296F968 *b = graph->nodes[list[j]];
+                Node_8296F968 *b = self->nodes[list[j]];
                 unsigned int numValues;
                 int layout;
                 unsigned int side;
@@ -140,7 +142,7 @@ int fn_8296F968(Graph_8296F968 *graph)
                 }
                 if (b->root != list[j] || a->instr == b->instr || a->owner != b->owner ||
                     a->format != b->format || a->swizzle != b->swizzle ||
-                    ((graph->instrs[b->instr]->op ^ instrA->op) & 0xfff00000) != 0) {
+                    ((self->instrs[b->instr]->op ^ instrA->op) & 0xfff00000) != 0) {
                     continue;
                 }
                 numValues = instrA->numValues / (instrA->op & 0xfffff);
@@ -148,21 +150,23 @@ int fn_8296F968(Graph_8296F968 *graph)
                 for (side = 0; side < 2; side++) {
                     unsigned int keep = side ? b->instr : a->instr;
                     unsigned int drop = side ? a->instr : b->instr;
-                    Instr_8296F968 *dropInstr = graph->instrs[drop];
-                    Instr_8296F968 *keepInstr = graph->instrs[keep];
+                    Instr_8296F968 *dropInstr = self->instrs[drop];
+                    Instr_8296F968 *keepInstr = self->instrs[keep];
                     unsigned int numDrop = dropInstr->numOutputs;
                     unsigned int k;
                     unsigned int m;
                     unsigned int v;
 
                     for (k = 0; k < dropInstr->numOutputs; k++) {
-                        if (graph->nodes[dropInstr->outputs[k]]->firstUse <= keep) {
+                        Node_8296F968 *output = self->nodes[dropInstr->outputs[k]];
+
+                        if (output->firstUse <= keep) {
                             break;
                         }
                         for (m = 0; m < keepInstr->numOutputs; m++) {
                             for (v = 0; v < numValues; v++) {
-                                if (fn_82965528(graph, keepInstr, v, m, layout) !=
-                                    fn_82965528(graph, dropInstr, v, k, layout)) {
+                                if (fn_82965528(self, keepInstr, v, m, layout) !=
+                                    fn_82965528(self, dropInstr, v, k, layout)) {
                                     break;
                                 }
                             }
@@ -175,11 +179,11 @@ int fn_8296F968(Graph_8296F968 *graph)
                         }
                     }
                     if (k >= numDrop) {
-                        for (k = 0; k < dropInstr->numOutputs; k++) {
-                            for (m = 0; m < keepInstr->numOutputs; m++) {
+                        for (m = 0; m < dropInstr->numOutputs; m++) {
+                            for (k = 0; k < keepInstr->numOutputs; k++) {
                                 for (v = 0; v < numValues; v++) {
-                                    if (fn_82965528(graph, dropInstr, v, k, layout) !=
-                                        fn_82965528(graph, keepInstr, v, m, layout)) {
+                                    if (fn_82965528(self, keepInstr, v, k, layout) !=
+                                        fn_82965528(self, dropInstr, v, m, layout)) {
                                         break;
                                     }
                                 }
@@ -187,7 +191,7 @@ int fn_8296F968(Graph_8296F968 *graph)
                                     break;
                                 }
                             }
-                            graph->nodes[dropInstr->outputs[k]]->root = keepInstr->outputs[m];
+                            self->nodes[dropInstr->outputs[m]]->root = keepInstr->outputs[k];
                         }
                         merged = 1;
                         dropInstr->op = 0;
@@ -199,13 +203,13 @@ int fn_8296F968(Graph_8296F968 *graph)
         if (!merged) {
             break;
         }
-        for (i = 0; i < graph->numNodes; i++) {
-            Node_8296F968 *node = graph->nodes[i];
-            while (node->root != graph->nodes[node->root]->root) {
-                node->root = graph->nodes[node->root]->root;
+        for (i = 0; i < self->numNodes; i++) {
+            Node_8296F968 *node = self->nodes[i];
+            while (node->root != self->nodes[node->root]->root) {
+                node->root = self->nodes[node->root]->root;
             }
         }
-        fn_8296D7F0(graph);
+        fn_8296D7F0(self);
     }
     hr = pass == 0;
 done:

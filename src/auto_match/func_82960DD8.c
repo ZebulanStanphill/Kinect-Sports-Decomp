@@ -1,162 +1,161 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_8294B7A8();
-extern int fn_8294BB48();
-extern int fn_8294C180();
-extern int fn_82952570();
-extern int fn_829581E8();
-extern int fn_82964868();
-extern int fn_82969030();
-extern int fn_82971580();
-extern int fn_82975B00();
+/* Shader compiler: expands and resolves relative-address instructions (at most 16 passes, then
+   one reporting pass) before the final optimisation steps. */
 
+typedef union Header_82960DD8 {
+    unsigned int word;
 
-int fn_82960DD8(unsigned *param_1)
+    struct {
+        unsigned int opcode : 12;
+        unsigned int count : 20;
+    } bits;
+} Header_82960DD8;
 
+typedef struct Inst_82960DD8 {
+    Header_82960DD8 header;
+    char pad4[0x38];
+    int location;
+} Inst_82960DD8;
+
+typedef struct Compiler_82960DD8 Compiler_82960DD8;
+
+typedef struct CompilerVtbl_82960DD8 {
+    char pad0[0x16c];
+    int (*Finish)(Compiler_82960DD8 *self);
+} CompilerVtbl_82960DD8;
+
+struct Compiler_82960DD8 {
+    CompilerVtbl_82960DD8 *vtbl;
+    char pad4[8];
+    unsigned int instCount;
+    char pad10[8];
+    Inst_82960DD8 **insts;
+    char pad1c[0x14];
+    unsigned int relative;
+    char pad34[0x28];
+    unsigned int expand;
+    unsigned int optimize;
+    char pad64[0xc];
+    unsigned int flags;
+    char pad74[0x8c];
+    unsigned int pos;
+    Inst_82960DD8 *cur;
+};
+
+extern int fn_8294BB48(Compiler_82960DD8 *self);
+extern void fn_8294B7A8(Compiler_82960DD8 *self);
+extern int fn_8294C180(Compiler_82960DD8 *self);
+extern int fn_82964868(Compiler_82960DD8 *self, Inst_82960DD8 *inst);
+extern int fn_82969030(Compiler_82960DD8 *self);
+extern void fn_82975B00(Compiler_82960DD8 *self, int location, int code, const char *format, ...);
+extern int fn_829581E8(Compiler_82960DD8 *self);
+extern int fn_82971580(Compiler_82960DD8 *self);
+extern int fn_82952570(Compiler_82960DD8 *self);
+
+int fn_82960DD8(Compiler_82960DD8 *self)
 {
-  uint *puVar1;
-  int bVar2;
-  int lVar3;
-  uint uVar4;
-  int iVar5;
-  uint uVar6;
-  uint uVar7;
-  
-  if (param_1[0x17] != 0) {
-    bVar2 = false;
-    param_1[0x40] = 0;
-    if (param_1[3] > 0) {
-      do {
-        puVar1 = *(uint **)(param_1[0x40] * 4 + param_1[6]);
-        param_1[0x41] = (int)puVar1;
-        if ((*puVar1 & 0xfff00000) == 0x20800000) {
-          lVar3 = fn_8294BB48(param_1);
-          if ((int)lVar3 < 0) {
-            return lVar3;
-          }
-          bVar2 = (int)((int)lVar3 == 0 | bVar2);
-        }
-        iVar5 = param_1[0x40];
-        param_1[0x40] = iVar5 + 1U;
-      } while (iVar5 + 1U < (uint)param_1[3]);
-      if (bVar2) {
-        fn_8294B7A8(param_1);
-      }
-    }
-  }
-  if (param_1[0xc] != 0) {
-    uVar4 = 0;
-    do {
-      if (uVar4 >= 16) goto LAB_82960f28;
-      uVar7 = param_1[3];
-      bVar2 = true;
-      uVar6 = 0;
-      if (uVar7 > 0) {
-        iVar5 = 0;
-        bVar2 = true;
-        do {
-          param_1[0x41] = *(int *)(iVar5 + param_1[6]);
-          lVar3 = fn_8294C180(param_1);
-          if ((int)lVar3 < 0) {
-            return lVar3;
-          }
-          bVar2 = (int)(lVar3 != 0 & bVar2);
-          lVar3 = fn_82964868(param_1,param_1[0x41]);
-          if ((int)lVar3 < 0) {
-            return lVar3;
-          }
-          uVar6 = uVar6 + 1;
-          iVar5 = iVar5 + 4;
-          *(undefined4 *)param_1[0x41] = 0;
-        } while (uVar6 < uVar7);
-      }
-      lVar3 = fn_82969030(param_1);
-      if ((int)lVar3 < 0) {
-        return lVar3;
-      }
-      uVar4 = uVar4 + 1;
-    } while (!bVar2);
-    if (uVar4 >= 16) {
-LAB_82960f28:
-      uVar4 = param_1[3];
-      bVar2 = true;
-      uVar7 = 0;
-      if (uVar4 > 0) {
-        iVar5 = 0;
-        bVar2 = true;
-        do {
-          param_1[0x41] = *(int *)(iVar5 + param_1[6]);
-          lVar3 = fn_8294C180(param_1);
-          if ((int)lVar3 < 0) {
-            return lVar3;
-          }
-          if ((int)lVar3 == 0) {
-            fn_82975B00(param_1,*(undefined4 *)(param_1[0x41] + 0x3c),0x11c9,
-                              "relative address refrences too deep");
-            bVar2 = false;
-          }
-          lVar3 = fn_82964868(param_1,param_1[0x41]);
-          if ((int)lVar3 < 0) {
-            return lVar3;
-          }
-          uVar7 = uVar7 + 1;
-          iVar5 = iVar5 + 4;
-          *(undefined4 *)param_1[0x41] = 0;
-        } while (uVar7 < uVar4);
-      }
-      lVar3 = fn_82969030(param_1);
-      if ((int)lVar3 < 0) {
-        return lVar3;
-      }
-      if (!bVar2) {
-        return -0x7fffbffb;
-      }
-    }
-  }
-  if (((param_1[0x1c] & 0x1000000U) == 0) &&
-     (lVar3 = (*(code *)(*param_1 + 0x16c))(param_1), (int)lVar3 < 0)) {
-    return lVar3;
-  }
-  if (param_1[0x18] != 0) {
-    lVar3 = fn_829581E8(param_1);
-    if ((int)lVar3 < 0) {
-      return lVar3;
-    }
-    fn_8294B7A8(param_1);
-    lVar3 = fn_82971580(param_1);
-    if ((int)lVar3 < 0) {
-      return lVar3;
-    }
-    lVar3 = fn_82952570(param_1);
-    if ((int)lVar3 < 0) {
-      return lVar3;
-    }
-  }
-  return 0;
-}
+    int hr;
+    int changed;
+    int done;
+    unsigned int pass;
+    unsigned int count;
+    unsigned int i;
 
+    if (self->expand != 0) {
+        changed = 0;
+        for (self->pos = 0; self->pos < self->instCount; self->pos++) {
+            self->cur = self->insts[self->pos];
+            if (self->cur->header.bits.opcode == 0x208) {
+                hr = fn_8294BB48(self);
+                if (hr < 0) {
+                    goto cleanup;
+                }
+                changed |= (0 == hr);
+            }
+        }
+        if (changed) {
+            fn_8294B7A8(self);
+        }
+    }
+    if (self->relative != 0) {
+        pass = 0;
+        do {
+            if (pass >= 16) {
+                break;
+            }
+            count = self->instCount;
+            done = 1;
+            for (i = 0; i < count; i++) {
+                self->cur = self->insts[i];
+                hr = fn_8294C180(self);
+                if (hr < 0) {
+                    goto cleanup;
+                }
+                if (hr == 0) {
+                    done = 0;
+                }
+                hr = fn_82964868(self, self->cur);
+                if (hr < 0) {
+                    goto cleanup;
+                }
+                self->cur->header.word = 0;
+            }
+            hr = fn_82969030(self);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            pass++;
+        } while (!done);
+        if (pass >= 16) {
+            count = self->instCount;
+            done = 1;
+            for (i = 0; i < count; i++) {
+                self->cur = self->insts[i];
+                hr = fn_8294C180(self);
+                if (hr < 0) {
+                    goto cleanup;
+                }
+                if (hr == 0) {
+                    fn_82975B00(self, self->cur->location, 0x11c9, "relative address refrences too deep");
+                    done = 0;
+                }
+                hr = fn_82964868(self, self->cur);
+                if (hr < 0) {
+                    goto cleanup;
+                }
+                self->cur->header.word = 0;
+            }
+            hr = fn_82969030(self);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            if (!done) {
+                hr = (int)0x80004005; /* E_FAIL */
+                goto cleanup;
+            }
+        }
+    }
+    if (!(self->flags & 0x1000000)) {
+        hr = self->vtbl->Finish(self);
+        if (hr < 0) {
+            goto cleanup;
+        }
+    }
+    if (self->optimize != 0) {
+        hr = fn_829581E8(self);
+        if (hr < 0) {
+            goto cleanup;
+        }
+        fn_8294B7A8(self);
+        hr = fn_82971580(self);
+        if (hr < 0) {
+            goto cleanup;
+        }
+        hr = fn_82952570(self);
+        if (hr < 0) {
+            goto cleanup;
+        }
+    }
+    hr = 0;
+cleanup:
+    return hr;
+}

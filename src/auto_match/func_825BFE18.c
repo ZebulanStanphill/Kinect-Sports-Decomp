@@ -1,168 +1,176 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82552B50();
-extern unsigned int lbl_831D4558[];
-extern unsigned int lbl_8328224C[];
-extern float ltcg_pool_0_0f;
+typedef struct Sound_825BFE18 {
+    void *emitter; /* 0x00 */
+    int param;     /* 0x04 */
+    int id;        /* 0x08 */
+} Sound_825BFE18;
 
-void fn_825BFE18(unsigned int r3)
+typedef struct Contact_825BFE18 {
+    Sound_825BFE18 hit;   /* 0x00 */
+    Sound_825BFE18 slide; /* 0x0c */
+    Sound_825BFE18 roll;  /* 0x18 */
+    int handle;           /* 0x24 */
+    float strength;       /* 0x28 */
+    char pad2C[0x40 - 0x2c];
+} Contact_825BFE18;
+
+typedef struct Touch_825BFE18 {
+    Sound_825BFE18 start; /* 0x00 */
+    Sound_825BFE18 loop;  /* 0x0c */
+    int handle;           /* 0x18 */
+    float time;           /* 0x1c */
+    float strength;       /* 0x20 */
+    unsigned char held;   /* 0x24 */
+    int active;           /* 0x28 */
+} Touch_825BFE18;
+
+typedef struct Motion_825BFE18 {
+    Sound_825BFE18 start; /* 0x00 */
+    Sound_825BFE18 loop;  /* 0x0c */
+    unsigned char moving; /* 0x18 */
+    float speed;          /* 0x1c */
+    int frames;           /* 0x20 */
+    int playing;          /* 0x24 */
+    int handle;           /* 0x28 */
+    int pad2C;
+    __vector4 position; /* 0x30 */
+    __vector4 velocity; /* 0x40 */
+    float volume;       /* 0x50 */
+    int count;          /* 0x54 */
+} Motion_825BFE18;
+
+typedef struct Owner_825BFE18 {
+    float time;                /* 0x00 */
+    int state;                 /* 0x04 */
+    float delay;               /* 0x08 */
+    float fade;                /* 0x0c */
+    float timers[3];           /* 0x10 */
+    Sound_825BFE18 effects[3]; /* 0x1c */
+    int active[3];             /* 0x40 */
+    int target;                /* 0x4c */
+    float cooldown;            /* 0x50 */
+    float amount;              /* 0x54 */
+    Sound_825BFE18 spray;      /* 0x58 */
+    int spraying;              /* 0x64 */
+    float level;               /* 0x68 */
+    Sound_825BFE18 splash;     /* 0x6c */
+    int splashing;             /* 0x78 */
+} Owner_825BFE18;
+
+typedef struct Tuning_825BFE18 {
+    char pad0[0x50];
+    float wetTime; /* 0x50 */
+} Tuning_825BFE18;
+
+typedef struct Self_825BFE18 {
+    Contact_825BFE18 *contacts; /* 0x00 */
+    Touch_825BFE18 *touches;    /* 0x04 */
+    Motion_825BFE18 *motion;    /* 0x08 */
+    Owner_825BFE18 *owner;      /* 0x0c */
+    Sound_825BFE18 ambient;     /* 0x10 */
+    Sound_825BFE18 rumble;      /* 0x1c */
+    int rumbling;               /* 0x28 */
+    int contactCount;           /* 0x2c */
+    int hitCount;               /* 0x30 */
+    char pad34[0x3c - 0x34];
+    Sound_825BFE18 voice; /* 0x3c */
+    int speaking;         /* 0x48 */
+    char pad4C[0x54 - 0x4c];
+    int idleFrames; /* 0x54 */
+    float wetness;  /* 0x58 */
+    float wetTime;  /* 0x5c */
+    float dryTime;  /* 0x60 */
+} Self_825BFE18;
+
+/* live sound counts: [0] contacts, [1] touches */
+extern int lbl_8328224C[5];
+extern Tuning_825BFE18 lbl_831D4558;
+
+extern void fn_82552B50(Sound_825BFE18 *sound, int stop);
+
+void fn_825BFE18(Self_825BFE18 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
-    __vector4 v0, v77;
-    unsigned int ctr = 0;
+    int *counts = lbl_8328224C;
+    int i;
+    __vector4 zero;
 
-    *(double *)((stack + (-56))) = (double)(f31);
-    r29 = 0;
-    r31 = r3;
-    *(unsigned int *)(((char *)(r3) + (72))) = (unsigned int)(r29);
-    r4 = 1;
-    r3 = r3 + (60);
-    fn_82552B50(r3, r4);
-    r11 = (unsigned int)&lbl_8328224C;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r27 = (unsigned int)&lbl_8328224C;
-    r28 = -1;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    if (((r11) == (0))) goto L_825BFED8;
-    r30 = r29;
-L_825BFE64:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r30 + r11;
-    f0 = (double)(*(const float *)(((char *)(r3) + (40))));
-    if (((f0) == (f31))) goto L_825BFE84;
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r11 = r11 + (-1);
-    *(unsigned int *)((r27)) = (unsigned int)(r11);
-L_825BFE84:
-    r4 = 1;
-    fn_82552B50(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = 1;
-    r11 = r30 + r11;
-    r3 = r11 + (24);
-    fn_82552B50(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = 1;
-    r11 = r30 + r11;
-    r3 = r11 + (12);
-    fn_82552B50(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = r30 + r11;
-    *(float *)(((char *)(r11) + (40))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = r30 + r11;
-    r30 = r30 + (64);
-    *(unsigned int *)(((char *)(r11) + (36))) = (unsigned int)(r28);
-    if (((int)(r30) < (int)(192))) goto L_825BFE64;
-L_825BFED8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r11) == (0))) goto L_825BFF6C;
-    r30 = r29;
-L_825BFEE8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = r30 + r11;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    if (((r11) == (0))) goto L_825BFF08;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    r11 = r11 + (-1);
-    *(unsigned int *)(((char *)(r27) + (4))) = (unsigned int)(r11);
-L_825BFF08:
-    r4 = 1;
-    fn_82552B50(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r4 = 1;
-    r11 = r30 + r11;
-    r3 = r11 + (12);
-    fn_82552B50(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = r30 + r11;
-    *(unsigned int *)(((char *)(r11) + (24))) = (unsigned int)(r28);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = r30 + r11;
-    *(float *)(((char *)(r11) + (28))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = r30 + r11;
-    *(float *)(((char *)(r11) + (32))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = r30 + r11;
-    *(unsigned int *)(((char *)(r11) + (40))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = r30 + r11;
-    r30 = r30 + (44);
-    *(unsigned char *)(((char *)(r11) + (36))) = (unsigned char)(r29);
-    if (((int)(r30) < (int)(132))) goto L_825BFEE8;
-L_825BFF6C:
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r29);
-    r4 = 1;
-    r3 = r31 + (16);
-    fn_82552B50(r3, r4);
-    r4 = 1;
-    r3 = r31 + (28);
-    fn_82552B50(r3, r4);
-    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r29);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r30) == (0))) goto L_825BFFE0;
-    r4 = 1;
-    r3 = r30;
-    fn_82552B50(r3, r4);
-    r4 = 1;
-    r3 = r30 + (12);
-    fn_82552B50(r3, r4);
-    r11 = 48;
-    r10 = 64;
-    v0 = v77;
-    *(float *)(((char *)(r30) + (28))) = (float)(f31);
-    *(unsigned char *)(((char *)(r30) + (24))) = (unsigned char)(r29);
-    *(float *)(((char *)(r30) + (80))) = (float)(f31);
-    *(unsigned int *)(((char *)(r30) + (36))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r30) + (84))) = (unsigned int)(r29);
-    *(__vector4 *)(((const char *)(r30) + (48))) = v0;
-    *(unsigned int *)(((char *)(r30) + (32))) = (unsigned int)(r29);
-    *(__vector4 *)(((const char *)(r30) + (64))) = v77;
-    *(unsigned int *)(((char *)(r30) + (40))) = (unsigned int)(r28);
-L_825BFFE0:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(float *)(((char *)(r31) + (96))) = (float)(f31);
-    if (((r30) == (0))) goto L_825C0058;
-    r9 = 3;
-    *(float *)((r30)) = (float)(f31);
-    *(float *)(((char *)(r30) + (8))) = (float)(f31);
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r29);
-    *(float *)(((char *)(r30) + (12))) = (float)(f31);
-    r10 = r30 + (60);
-    r11 = r30 + (20);
-    ctr = r9;
-L_825C0010:
-    *(float *)(((char *)(r10) + (-44))) = (float)(f31);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r11) + (16))) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r29);
-    r11 = (unsigned int)(((char *)(r11) + (12)));
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r29);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_825C0010;
-    *(float *)(((char *)(r30) + (80))) = (float)(f31);
-    *(unsigned int *)(((char *)(r30) + (76))) = (unsigned int)(r28);
-    *(float *)(((char *)(r30) + (84))) = (float)(f31);
-    r4 = 1;
-    r3 = r30 + (88);
-    fn_82552B50(r3, r4);
-    *(float *)(((char *)(r30) + (104))) = (float)(f31);
-    *(unsigned int *)(((char *)(r30) + (100))) = (unsigned int)(r29);
-    r4 = 1;
-    r3 = r30 + (108);
-    fn_82552B50(r3, r4);
-    *(unsigned int *)(((char *)(r30) + (120))) = (unsigned int)(r29);
-L_825C0058:
-    r11 = (unsigned int)&lbl_831D4558;
-    r11 = (unsigned int)&lbl_831D4558;
-    f0 = (double)(*(const float *)(((char *)(r11) + (80))));
-    *(unsigned int *)(((char *)(r31) + (84))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (92))) = (float)(f0);
-    f31 = (double)(*(const double *)((stack + (-56))));
-    return;
+    self->speaking = 0;
+    fn_82552B50(&self->voice, 1);
+    if (self->contacts != 0) {
+        for (i = 0; i < 3; i++) {
+            Contact_825BFE18 *contact = &self->contacts[i];
+
+            if (contact->strength != 0.0f) {
+                counts[0]--;
+            }
+            fn_82552B50(&contact->hit, 1);
+            fn_82552B50(&self->contacts[i].roll, 1);
+            fn_82552B50(&self->contacts[i].slide, 1);
+            self->contacts[i].strength = 0.0f;
+            self->contacts[i].handle = -1;
+        }
+    }
+    if (self->touches != 0) {
+        for (i = 0; i < 3; i++) {
+            Touch_825BFE18 *touch = &self->touches[i];
+
+            if (touch->active != 0) {
+                counts[1]--;
+            }
+            fn_82552B50(&touch->start, 1);
+            fn_82552B50(&self->touches[i].loop, 1);
+            self->touches[i].handle = -1;
+            self->touches[i].time = 0.0f;
+            self->touches[i].strength = 0.0f;
+            self->touches[i].active = 0;
+            self->touches[i].held = 0;
+        }
+    }
+    self->hitCount = 0;
+    fn_82552B50(&self->ambient, 1);
+    fn_82552B50(&self->rumble, 1);
+    self->rumbling = 0;
+    if (self->motion != 0) {
+        Motion_825BFE18 *motion = self->motion;
+
+        fn_82552B50(&motion->start, 1);
+        fn_82552B50(&motion->loop, 1);
+        zero = __VMXGetReg(77);
+        motion->speed = 0.0f;
+        motion->moving = 0;
+        motion->volume = 0.0f;
+        motion->playing = 0;
+        motion->count = 0;
+        motion->position = zero;
+        motion->frames = 0;
+        motion->velocity = __VMXGetReg(77);
+        motion->handle = -1;
+    }
+    self->dryTime = 0.0f;
+    if (self->owner != 0) {
+        Owner_825BFE18 *owner = self->owner;
+
+        owner->time = 0.0f;
+        owner->delay = 0.0f;
+        owner->state = 0;
+        owner->fade = 0.0f;
+        for (i = 0; i < 3; i++) {
+            owner->timers[i] = 0.0f;
+            owner->effects[i].emitter = 0;
+            owner->effects[i].id = -1;
+            owner->effects[i].param = 0;
+            owner->active[i] = 0;
+        }
+        owner->cooldown = 0.0f;
+        owner->target = -1;
+        owner->amount = 0.0f;
+        fn_82552B50(&owner->spray, 1);
+        owner->level = 0.0f;
+        owner->spraying = 0;
+        fn_82552B50(&owner->splash, 1);
+        owner->splashing = 0;
+    }
+    self->wetTime = lbl_831D4558.wetTime;
+    self->idleFrames = 0;
 }

@@ -1,203 +1,215 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int XMemSet();
-extern unsigned int lbl_821962C0[];
-extern unsigned int lbl_821962F0[];
-extern float ltcg_pool_0_0f;
+typedef struct Item_824CFB08 Item_824CFB08;
 
-void fn_824CFB08(unsigned int r3)
+typedef struct ItemVt_824CFB08 {
+    void *slots[9];
+    void (*Reset)(Item_824CFB08 *self); /* 0x24 */
+} ItemVt_824CFB08;
+
+struct Item_824CFB08 {
+    ItemVt_824CFB08 *vt;
+};
+
+typedef struct Ring_824CFB08 {
+    __vector4 head; /* 0x00 */
+    __vector4 tail; /* 0x10 */
+    char pad20[0x10];
+} Ring_824CFB08;
+
+typedef struct Limb_824CFB08 {
+    int bones[5]; /* 0x000 */
+    char pad14[0xc];
+    __vector4 root;       /* 0x020 */
+    __vector4 origin;     /* 0x030 */
+    __vector4 points[23]; /* 0x040 */
+    float weights[5];     /* 0x1b0 */
+    float length;         /* 0x1c4 */
+    int frames;           /* 0x1c8 */
+    float speed;          /* 0x1cc */
+    __vector4 low;        /* 0x1d0 */
+    __vector4 high;       /* 0x1e0 */
+    float time;           /* 0x1f0 */
+    int countA;           /* 0x1f4 */
+    float valueA;         /* 0x1f8 */
+    int countB;           /* 0x1fc */
+    float valueB;         /* 0x200 */
+    int countC;           /* 0x204 */
+    float valueC;         /* 0x208 */
+    float minimum;        /* 0x20c */
+    float maximum;        /* 0x210 */
+    int state;            /* 0x214 */
+    int previous;         /* 0x218 */
+    float elapsed;        /* 0x21c */
+    int hits;             /* 0x220 */
+    int misses;           /* 0x224 */
+    int streak;           /* 0x228 */
+    float score;          /* 0x22c */
+    float history[11];    /* 0x230 */
+    float average;        /* 0x25c */
+    float sums[6];        /* 0x260 */
+    float pad278;
+    float scale; /* 0x27c */
+    float bias;  /* 0x280 */
+    char pad284[0xc];
+    char filter[0x20];  /* 0x290 */
+    Ring_824CFB08 ring; /* 0x2b0 */
+    float lag;          /* 0x2e0 */
+    int start;          /* 0x2e4 */
+    int end;            /* 0x2e8 */
+    float rate;         /* 0x2ec */
+    float delta;        /* 0x2f0 */
+    char pad2F4[0xc];
+    char samples[0x1900]; /* 0x300 */
+    int sampleCount;      /* 0x1c00 */
+    int sampleIndex;      /* 0x1c04 */
+    char pad1C08[0x8];
+} Limb_824CFB08;
+
+typedef struct Obj_824CFB08 {
+    char pad0[0xfc];
+    Item_824CFB08 *result; /* 0x0fc */
+    int count;             /* 0x100 */
+    char pad104[0xc];
+    __vector4 direction; /* 0x110 */
+    __vector4 velocity;  /* 0x120 */
+    __vector4 target;    /* 0x130 */
+    __vector4 extra;     /* 0x140 */
+    float scale[3];      /* 0x150 */
+    int flags;           /* 0x15c */
+    void *impl;          /* 0x160 */
+    int state;           /* 0x164 */
+    float blend;         /* 0x168 */
+    int frames;          /* 0x16c */
+    float timer;         /* 0x170 */
+    char pad174[0xc];
+    __vector4 center;       /* 0x180 */
+    Limb_824CFB08 limbs[2]; /* 0x190 */
+    char gestures[0x50];    /* 0x39b0 */
+    int tail0;              /* 0x3a00 */
+    int tail1;              /* 0x3a04 */
+    int tail2;              /* 0x3a08 */
+} Obj_824CFB08;
+
+extern const __vector4 lbl_821962C0;
+extern const __vector4 lbl_821962F0;
+
+extern void *XMemSet(void *dest, int value, unsigned int count);
+
+void fn_824CFB08(Obj_824CFB08 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f31 = 0.0;
-    __vector4 v0, v13, v77;
-    unsigned int ctr = 0;
+    Limb_824CFB08 *limb;
+    __vector4 zero;
+    int i;
 
-    *(double *)((stack + (-88))) = (double)(f31);
-    r30 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (252))));
-    if (((r3) == (0))) goto L_824CFB38;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_824CFB38:
-    r10 = (unsigned int)&lbl_821962F0;
-    v13 = v77;
-    r11 = (unsigned int)&lbl_821962C0;
-    r10 = (unsigned int)&lbl_821962F0;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r23 = 288;
-    r24 = 304;
-    r28 = r30 + (272);
-    r27 = (unsigned int)&lbl_821962C0;
-    v0 = *(const __vector4 *)(r10);
-    r11 = 384;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r29 = 0;
-    *(float *)(((char *)(r30) + (360))) = (float)(f31);
-    *(float *)(((char *)(r30) + (368))) = (float)(f31);
-    r10 = 15;
-    *(__vector4 *)(r28) = v0;
-    *(unsigned int *)(((char *)(r30) + (14848))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r30) + (14852))) = (unsigned int)(r29);
-    *(__vector4 *)(((const char *)(r30) + (288))) = v13;
-    *(unsigned int *)(((char *)(r30) + (364))) = (unsigned int)(r29);
-    *(__vector4 *)(((const char *)(r30) + (304))) = v77;
-    v0 = *(const __vector4 *)(r27);
-    r9 = 14;
-    *(__vector4 *)(((const char *)(r30) + (384))) = v0;
-    r8 = 13;
-    r7 = 21;
-    *(unsigned int *)(((char *)(r30) + (400))) = (unsigned int)(r10);
-    r6 = 22;
-    *(unsigned int *)(((char *)(r30) + (404))) = (unsigned int)(r9);
-    r5 = 10;
-    *(unsigned int *)(((char *)(r30) + (408))) = (unsigned int)(r8);
-    r4 = 9;
-    *(unsigned int *)(((char *)(r30) + (412))) = (unsigned int)(r7);
-    r3 = 8;
-    *(unsigned int *)(((char *)(r30) + (416))) = (unsigned int)(r6);
-    r25 = 17;
-    *(unsigned int *)(((char *)(r30) + (7584))) = (unsigned int)(r5);
-    r11 = 18;
-    *(unsigned int *)(((char *)(r30) + (7588))) = (unsigned int)(r4);
-    r31 = r30 + (448);
-    *(unsigned int *)(((char *)(r30) + (7592))) = (unsigned int)(r3);
-    r26 = 2;
-    *(unsigned int *)(((char *)(r30) + (7596))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r30) + (7600))) = (unsigned int)(r11);
-L_824CFBEC:
-    r11 = -16;
-    *(float *)(((char *)(r31) + (384))) = (float)(f31);
-    r10 = 16;
-    *(float *)(((char *)(r31) + (388))) = (float)(f31);
-    r9 = 32;
-    *(float *)(((char *)(r31) + (392))) = (float)(f31);
-    r8 = 48;
-    *(float *)(((char *)(r31) + (396))) = (float)(f31);
-    r7 = 64;
-    *(float *)(((char *)(r31) + (400))) = (float)(f31);
-    *(__vector4 *)(((const char *)(r31) + (-16))) = v77;
-    r11 = 80;
-    *(__vector4 *)(((const char *)(r31) + (16))) = v77;
-    r6 = 96;
-    *(__vector4 *)(((const char *)(r31) + (32))) = v77;
-    r10 = 112;
-    r9 = 128;
-    *(__vector4 *)(((const char *)(r31) + (48))) = v77;
-    *(__vector4 *)(((const char *)(r31) + (64))) = v77;
-    r8 = 144;
-    *(__vector4 *)(((const char *)(r31) + (80))) = v77;
-    r7 = 160;
-    *(__vector4 *)(((const char *)(r31) + (96))) = v77;
-    r11 = 176;
-    *(__vector4 *)(((const char *)(r31) + (112))) = v77;
-    r6 = 192;
-    *(__vector4 *)(((const char *)(r31) + (128))) = v77;
-    r10 = 208;
-    *(__vector4 *)(((const char *)(r31) + (144))) = v77;
-    r9 = 224;
-    r8 = 240;
-    *(__vector4 *)(((const char *)(r31) + (160))) = v77;
-    *(__vector4 *)(((const char *)(r31) + (176))) = v77;
-    r7 = 256;
-    *(__vector4 *)(((const char *)(r31) + (192))) = v77;
-    r11 = 272;
-    *(__vector4 *)(((const char *)(r31) + (208))) = v77;
-    r6 = 320;
-    *(__vector4 *)(((const char *)(r31) + (224))) = v77;
-    r10 = 336;
-    *(__vector4 *)(((const char *)(r31) + (240))) = v77;
-    r9 = 352;
-    r8 = 368;
-    *(__vector4 *)(((const char *)(r31) + (256))) = v77;
-    *(__vector4 *)(((const char *)(r31) + (272))) = v77;
-    *(unsigned int *)(((char *)(r31) + (408))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (404))) = (float)(f31);
-    r7 = 416;
-    *(float *)(((char *)(r31) + (412))) = (float)(f31);
-    r11 = 432;
-    *(float *)(((char *)(r31) + (448))) = (float)(f31);
-    r5 = 32;
-    *(__vector4 *)(r31) = v77;
-    r4 = 0;
-    *(__vector4 *)(((const char *)(r31) + (int)(r23))) = v77;
-    r3 = r31 + (608);
-    *(__vector4 *)(((const char *)(r31) + (int)(r24))) = v77;
-    *(__vector4 *)(((const char *)(r31) + (320))) = v77;
-    *(__vector4 *)(((const char *)(r31) + (336))) = v77;
-    *(__vector4 *)(((const char *)(r31) + (352))) = v77;
-    *(__vector4 *)(((const char *)(r31) + (368))) = v77;
-    v0 = *(const __vector4 *)(r27);
-    *(__vector4 *)(((const char *)(r31) + (416))) = v0;
-    v0 = *(const __vector4 *)(r27);
-    *(unsigned int *)(((char *)(r31) + (452))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (456))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (460))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (464))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (468))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (472))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (484))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (476))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (488))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (492))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (496))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (480))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (500))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (508))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (504))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (512))) = (float)(f31);
-    *(float *)(((char *)(r31) + (516))) = (float)(f31);
-    *(float *)(((char *)(r31) + (520))) = (float)(f31);
-    *(float *)(((char *)(r31) + (524))) = (float)(f31);
-    *(float *)(((char *)(r31) + (528))) = (float)(f31);
-    *(float *)(((char *)(r31) + (532))) = (float)(f31);
-    *(float *)(((char *)(r31) + (536))) = (float)(f31);
-    *(float *)(((char *)(r31) + (540))) = (float)(f31);
-    *(float *)(((char *)(r31) + (544))) = (float)(f31);
-    *(float *)(((char *)(r31) + (548))) = (float)(f31);
-    *(float *)(((char *)(r31) + (552))) = (float)(f31);
-    *(__vector4 *)(((const char *)(r31) + (432))) = v0;
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r25 = r31 + (640);
-    r5 = 48;
-    r4 = 0;
-    r3 = r25;
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r11 = 656;
-    v0 = *(const __vector4 *)(r28);
-    r5 = 6400;
-    *(__vector4 *)(r25) = v0;
-    r4 = 0;
-    r3 = r31 + (720);
-    v0 = *(const __vector4 *)(r28);
-    *(unsigned int *)(((char *)(r31) + (692))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (556))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (696))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (560))) = (float)(f31);
-    *(float *)(((char *)(r31) + (564))) = (float)(f31);
-    *(float *)(((char *)(r31) + (568))) = (float)(f31);
-    *(float *)(((char *)(r31) + (572))) = (float)(f31);
-    *(float *)(((char *)(r31) + (576))) = (float)(f31);
-    *(float *)(((char *)(r31) + (580))) = (float)(f31);
-    *(float *)(((char *)(r31) + (588))) = (float)(f31);
-    *(float *)(((char *)(r31) + (592))) = (float)(f31);
-    *(float *)(((char *)(r31) + (688))) = (float)(f31);
-    *(float *)(((char *)(r31) + (700))) = (float)(f31);
-    *(float *)(((char *)(r31) + (704))) = (float)(f31);
-    *(__vector4 *)(((const char *)(r31) + (656))) = v0;
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (7120))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (7124))) = (unsigned int)(r29);
-    r26 = r26 + (-1);
-    r31 = r31 + (7184);
-    if (((r26) != (0))) goto L_824CFBEC;
-    r5 = 80;
-    r4 = 0;
-    r3 = r30 + (14768);
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    f31 = (double)(*(const double *)((stack + (-88))));
-    return;
+    if (self->result != 0) {
+        self->result->vt->Reset(self->result);
+    }
+    self->direction = lbl_821962F0;
+    self->blend = 0.0f;
+    self->timer = 0.0f;
+    self->tail0 = 0;
+    self->tail1 = 0;
+    zero = __VMXGetReg(77);
+    self->velocity = zero;
+    self->frames = 0;
+    self->target = __VMXGetReg(77);
+    self->center = lbl_821962C0;
+    self->limbs[0].bones[0] = 15;
+    self->limbs[0].bones[1] = 14;
+    self->limbs[0].bones[2] = 13;
+    self->limbs[0].bones[3] = 21;
+    self->limbs[0].bones[4] = 22;
+    self->limbs[1].bones[0] = 10;
+    self->limbs[1].bones[1] = 9;
+    self->limbs[1].bones[2] = 8;
+    self->limbs[1].bones[3] = 17;
+    self->limbs[1].bones[4] = 18;
+    for (i = 0; i < 2; i++) {
+        limb = &self->limbs[i];
+        limb->root = __VMXGetReg(77);
+        limb->origin = __VMXGetReg(77);
+        limb->points[0] = __VMXGetReg(77);
+        limb->points[1] = __VMXGetReg(77);
+        limb->points[2] = __VMXGetReg(77);
+        limb->points[3] = __VMXGetReg(77);
+        limb->points[4] = __VMXGetReg(77);
+        limb->points[5] = __VMXGetReg(77);
+        limb->points[6] = __VMXGetReg(77);
+        limb->points[7] = __VMXGetReg(77);
+        limb->points[8] = __VMXGetReg(77);
+        limb->points[9] = __VMXGetReg(77);
+        limb->points[10] = __VMXGetReg(77);
+        limb->points[11] = __VMXGetReg(77);
+        limb->points[12] = __VMXGetReg(77);
+        limb->points[13] = __VMXGetReg(77);
+        limb->points[14] = __VMXGetReg(77);
+        limb->points[15] = __VMXGetReg(77);
+        limb->points[16] = __VMXGetReg(77);
+        limb->points[17] = __VMXGetReg(77);
+        limb->points[18] = __VMXGetReg(77);
+        limb->points[19] = __VMXGetReg(77);
+        limb->points[20] = __VMXGetReg(77);
+        limb->points[21] = __VMXGetReg(77);
+        limb->points[22] = __VMXGetReg(77);
+        limb->weights[0] = 0.0f;
+        limb->weights[1] = 0.0f;
+        limb->weights[2] = 0.0f;
+        limb->weights[3] = 0.0f;
+        limb->weights[4] = 0.0f;
+        limb->length = 0.0f;
+        limb->frames = 0;
+        limb->speed = 0.0f;
+        limb->time = 0.0f;
+        limb->low = lbl_821962C0;
+        limb->high = lbl_821962C0;
+        limb->countA = 0;
+        limb->valueA = 0.0f;
+        limb->countB = 0;
+        limb->valueB = 0.0f;
+        limb->countC = 0;
+        limb->valueC = 0.0f;
+        limb->minimum = 0.0f;
+        limb->state = 0;
+        limb->previous = 0;
+        limb->elapsed = 0.0f;
+        limb->maximum = 0.0f;
+        limb->hits = 0;
+        limb->misses = 0;
+        limb->streak = 0;
+        limb->score = 0.0f;
+        limb->history[0] = 0.0f;
+        limb->history[1] = 0.0f;
+        limb->history[2] = 0.0f;
+        limb->history[3] = 0.0f;
+        limb->history[4] = 0.0f;
+        limb->history[5] = 0.0f;
+        limb->history[6] = 0.0f;
+        limb->history[7] = 0.0f;
+        limb->history[8] = 0.0f;
+        limb->history[9] = 0.0f;
+        limb->history[10] = 0.0f;
+        XMemSet(limb->filter, 0, sizeof(limb->filter));
+        XMemSet(&limb->ring, 0, sizeof(limb->ring));
+        limb->ring.head = self->direction;
+        limb->ring.tail = self->direction;
+        limb->average = 0.0f;
+        limb->sums[0] = 0.0f;
+        limb->sums[1] = 0.0f;
+        limb->sums[2] = 0.0f;
+        limb->sums[3] = 0.0f;
+        limb->sums[4] = 0.0f;
+        limb->sums[5] = 0.0f;
+        limb->scale = 0.0f;
+        limb->bias = 0.0f;
+        limb->lag = 0.0f;
+        limb->start = 0;
+        limb->end = 0;
+        limb->rate = 0.0f;
+        limb->delta = 0.0f;
+        XMemSet(limb->samples, 0, sizeof(limb->samples));
+        limb->sampleCount = 0;
+        limb->sampleIndex = 0;
+    }
+    XMemSet(self->gestures, 0, sizeof(self->gestures));
 }
