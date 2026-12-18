@@ -13,8 +13,9 @@ typedef struct Point_82A98CC0 {
 extern unsigned char lbl_821A7F10[];
 
 extern void fn_82A94F88(unsigned int format, unsigned int *blockWidth, unsigned int *blockHeight);
-extern unsigned int fn_82A94B08(unsigned int width, unsigned int height, unsigned int depth, unsigned int level,
-                                unsigned int format, int tiled, unsigned int border, Point_82A98CC0 *offset);
+extern unsigned int fn_82A94B08(unsigned int width, unsigned int height, unsigned int depth,
+                                unsigned int level, unsigned int format, int tiled, unsigned int border,
+                                Point_82A98CC0 *offset);
 extern void fn_82A98408(unsigned char *dest, unsigned int blocksWide, unsigned int blocksHigh,
                         const Point_82A98CC0 *point, void *source, unsigned int pitch, Rect_82A98CC0 *rect,
                         unsigned int blockSize);
@@ -39,6 +40,7 @@ void fn_82A98CC0(unsigned int width, unsigned int height, unsigned int level, un
     unsigned int logHeight;
     unsigned int blockSize;
     unsigned int borderSize;
+    unsigned int border;
     int x;
     int y;
     unsigned int blocksWide;
@@ -54,10 +56,11 @@ void fn_82A98CC0(unsigned int width, unsigned int height, unsigned int level, un
     logHeight = Log2Floor(blockHeight);
     blockSize = ((unsigned int)lbl_821A7F10[format] << (logWidth + logHeight)) >> 3;
     borderSize = flags & 2;
+    border = borderSize >> 1;
     if (level != 0) {
-        size = (1 << (Log2Ceil(width - borderSize) + ((flags >> 1) & 1))) >> level;
+        size = (1 << (Log2Ceil(width - borderSize) + border)) >> level;
         blocksWide = ((size > 1 ? size : 1) + blockWidth - 1) >> logWidth;
-        size = (1 << (Log2Ceil(height - borderSize) + ((flags >> 1) & 1))) >> level;
+        size = (1 << (Log2Ceil(height - borderSize) + border)) >> level;
         blocksHigh = ((size > 1 ? size : 1) + blockHeight - 1) >> logHeight;
     } else {
         blocksWide = (blockWidth + width - 1) >> logWidth;

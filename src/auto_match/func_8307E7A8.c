@@ -10,10 +10,10 @@ typedef struct Stream_8307E7A8 {
 } Stream_8307E7A8;
 
 typedef struct Entry_8307E7A8 {
-    unsigned int word0hi : 5;     /* 0x00 */
-    unsigned int outputSize : 5;  /* output buffer size in 128-byte blocks */
+    unsigned int word0hi : 5;    /* 0x00 */
+    unsigned int outputSize : 5; /* output buffer size in 128-byte blocks */
     unsigned int word0lo : 22;
-    unsigned int valid : 1;       /* 0x04 */
+    unsigned int valid : 1; /* 0x04 */
     unsigned int word1b30 : 1;
     unsigned int stereo : 1;
     unsigned int sampleRate : 2;
@@ -24,15 +24,15 @@ typedef struct Entry_8307E7A8 {
     unsigned int inputBuffer; /* 0x1c: physical address */
     unsigned int outBuffer;   /* 0x20: physical address */
     unsigned int pad24[8];
-    void *input;              /* 0x44 */
-    void *output;             /* 0x48 */
+    void *input;  /* 0x44 */
+    void *output; /* 0x48 */
     unsigned int pad4c[5];
 } Entry_8307E7A8; /* 0x60 */
 
 typedef struct Playback_8307E7A8 {
-    unsigned int count;        /* 0x0 */
-    unsigned int flags;        /* 0x4 */
-    Entry_8307E7A8 *entries;   /* 0x8 */
+    unsigned int count;      /* 0x0 */
+    unsigned int flags;      /* 0x4 */
+    Entry_8307E7A8 *entries; /* 0x8 */
     unsigned int padC;
     Entry_8307E7A8 storage[1]; /* 0x10 */
 } Playback_8307E7A8;
@@ -60,12 +60,13 @@ long fn_8307E7A8(unsigned int count, Stream_8307E7A8 *streams, unsigned int flag
     Playback_8307E7A8 *pb;
     long hr;
 
-    pb = (Playback_8307E7A8 *)memory;
-    if (pb == 0) {
+    if (memory == 0) {
         pb = (Playback_8307E7A8 *)fn_8307E9D8(lbl_832654D4, size, 0xa7820007);
         if (pb == 0) {
             return 0x8007000e;
         }
+    } else {
+        pb = (Playback_8307E7A8 *)memory;
     }
     header = (count * sizeof(Entry_8307E7A8) + 0x8f) & ~0x7f;
     dataSize = size - header;
@@ -85,7 +86,7 @@ long fn_8307E7A8(unsigned int count, Stream_8307E7A8 *streams, unsigned int flag
         } else if (streams[i].sampleRate <= 32000) {
             rate = 1;
         } else {
-            rate = (streams[i].sampleRate > 44100) + 2;
+            rate = streams[i].sampleRate > 44100 ? 3 : 2;
         }
         e->sampleRate = rate;
         e->stereo = streams[i].channels - 1;

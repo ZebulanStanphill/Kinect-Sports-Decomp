@@ -31,15 +31,15 @@ unsigned int fn_82643E10(Device_82643E10 *self, unsigned int flags, unsigned int
     unsigned int limit;
     int delta;
     unsigned int limitEpoch;
+    unsigned int cursor;
 
     if (flags & 1) {
-        start = self->cursor;
-        if (start == 0) {
-            start = self->nextStart + 0x44;
+        cursor = self->cursor;
+        if (cursor == 0) {
+            cursor = self->nextStart + 0x44;
         }
-        start += alignment;
+        start = (cursor + alignment - 1) & ~(alignment - 1);
         epoch = self->epoch;
-        start = (start - 1) & ~(alignment - 1);
         end = start + words * 4;
         if (end <= self->end) {
             limit = self->limit;

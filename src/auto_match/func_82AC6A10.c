@@ -9,16 +9,16 @@ typedef struct InstBits {
 
 typedef struct Inst {
     char pad00[8];
-    InstBits bits;              /* 0x08 */
+    InstBits bits; /* 0x08 */
     char pad0c[0x28 - 0xc];
-    unsigned int next;          /* 0x28, tagged */
+    unsigned int next; /* 0x28, tagged */
 } Inst;
 
 typedef struct Ref {
     char pad00[4];
-    unsigned int use;           /* 0x04 */
+    unsigned int use; /* 0x04 */
     char pad08[4];
-    struct Ref *next;           /* 0x0c */
+    struct Ref *next; /* 0x0c */
 } Ref;
 
 typedef struct IndexBits {
@@ -29,23 +29,24 @@ typedef struct IndexBits {
 } IndexBits;
 
 typedef struct Value Value;
+
 struct Value {
-    unsigned int head;          /* 0x00, tagged */
-    unsigned int next;          /* 0x04, tagged */
-    Ref *refs;                  /* 0x08 */
+    unsigned int head; /* 0x00, tagged */
+    unsigned int next; /* 0x04, tagged */
+    Ref *refs;         /* 0x08 */
     char pad0c[0x18 - 0xc];
-    unsigned int user;          /* 0x18, tagged */
-    unsigned int uses;          /* 0x1c, tagged */
+    unsigned int user; /* 0x18, tagged */
+    unsigned int uses; /* 0x1c, tagged */
     char pad20[8];
-    unsigned int *mask;         /* 0x28 */
+    unsigned int *mask; /* 0x28 */
     char pad2c[4];
-    IndexBits index;            /* 0x30 */
-    Value *def;                 /* 0x34 */
+    IndexBits index; /* 0x30 */
+    Value *def;      /* 0x34 */
 };
 
 typedef struct Ctx {
     char pad00[4];
-    unsigned int uses;          /* 0x04, tagged */
+    unsigned int uses; /* 0x04, tagged */
 } Ctx;
 
 extern int fn_82ABDD90(Ctx *ctx, unsigned int op, unsigned int a, unsigned int b);
@@ -96,12 +97,22 @@ static __forceinline unsigned int NextUse(unsigned int cur)
 
 static __forceinline unsigned int NextInst(unsigned int it)
 {
-    return Begin(((Inst *)(it & ~1u))->next);
+    unsigned int next = ((Inst *)(it & ~1u))->next;
+
+    if (next & 1) {
+        return 0;
+    }
+    return next;
 }
 
 static __forceinline Inst *UserOf(unsigned int cur)
 {
     return (Inst *)((((Value *)cur)->user & ~1u) - 0x28);
+}
+
+static unsigned int Top(Value *v)
+{
+    return (v->uses & 1) ? 0 : v->uses;
 }
 
 Value *fn_82AC6A10(Ctx *ctx, Value *target)
@@ -110,7 +121,6 @@ Value *fn_82AC6A10(Ctx *ctx, Value *target)
     unsigned int cur;
     unsigned int next;
     unsigned int it;
-    unsigned int list;
     unsigned int found;
     unsigned int w;
     unsigned int idx;
@@ -118,12 +128,8 @@ Value *fn_82AC6A10(Ctx *ctx, Value *target)
     Value *res;
 
     first = ctx->uses;
-    if (first & 1) {
-        cur = 0;
-    } else {
-        cur = first;
-        goto search;
-    }
+    cur = (first & 1) ? 0 : ctx->uses;
+    goto search;
 found:
     if (cur == 0) {
         goto none;
@@ -169,24 +175,15 @@ none:
         res = target->def;
     }
 check:
-    list = res->uses;
     found = 0;
-    if (list & 1) {
-        return res;
-    }
-    it = list;
-    if (!NotNull(it)) {
-        return res;
-    }
-    do {
-        if (((Inst *)it)->bits.op == 0x7e && it != ((list & 1) ? 0 : list)) {
+    for (it = Top(res); it != 0; it = NextInst(it)) {
+        if (((Inst *)it)->bits.op == 0x7e && it != Top(res)) {
             if (found != 0) {
                 return 0;
             }
             found = it;
         }
-        it = ((Inst *)(it & ~1u))->next;
-    } while (!(it & 1) && it != 0);
+    }
     if (found == 0) {
         return res;
     }

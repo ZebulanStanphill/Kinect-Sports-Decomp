@@ -11,11 +11,24 @@ struct Pointer_82E0B3A0 {
     const hkClass *klass;
 };
 
-extern "C" int fn_82CEA220(const void *self, hkUlong key);   // hkMapBase::findKey
+extern "C" int fn_82CEA220(const void *self, hkUlong key); // hkMapBase::findKey
 
 struct MapBase_82E0B3A0 {
-    HK_FORCE_INLINE int findKey(hkUlong key) const { return fn_82CEA220(this, key); }
-    HK_FORCE_INLINE bool isValid(int it) const { return it <= m_hashMod; }
+    HK_FORCE_INLINE int findKey(hkUlong key) const
+    {
+        return fn_82CEA220(this, key);
+    }
+
+    HK_FORCE_INLINE bool isValid(int it) const
+    {
+        return it <= m_hashMod;
+    }
+
+    HK_FORCE_INLINE bool hasKey(hkUlong key) const
+    {
+        return isValid(findKey(key));
+    }
+
     void *m_elem;
     int m_numElems;
     int m_hashMod;
@@ -23,17 +36,17 @@ struct MapBase_82E0B3A0 {
 
 struct PackfileObjectsCollector_82E0B3A0 {
     void *vtable;
-    hkArray<hkVariant> *m_objects;                    // +0x4
-    const MapBase_82E0B3A0 *m_trackedObjects;         // +0x8
-    MapBase_82E0B3A0 m_seen;                          // +0xc
-    int m_fileVersion;                                // +0x18
-    const char *m_contentsVersion;                    // +0x1c
-    void *m_updateFlags;                              // +0x20
+    hkArray<hkVariant> *m_objects;            // +0x4
+    const MapBase_82E0B3A0 *m_trackedObjects; // +0x8
+    MapBase_82E0B3A0 m_seen;                  // +0xc
+    int m_fileVersion;                        // +0x18
+    const char *m_contentsVersion;            // +0x1c
+    void *m_updateFlags;                      // +0x20
 };
 
 extern "C" {
-void fn_82CEA160(void *self, hkMemoryAllocator *alloc, hkUlong key, hkUlong val);   // hkMapBase::insert
-hkUlong fn_82CEA280(const void *self, hkUlong key, hkUlong def);                    // hkMapBase::getWithDefault
+void fn_82CEA160(void *self, hkMemoryAllocator *alloc, hkUlong key, hkUlong val); // hkMapBase::insert
+hkUlong fn_82CEA280(const void *self, hkUlong key, hkUlong def);                  // hkMapBase::getWithDefault
 void fn_82E129F0(const hkClass *klass, int fileVersion, const char *contentsVersion, void *updateFlags);
 void fn_82E0A578(const void *objP, const hkClass *klass, const void *trackedObjects, int flag);
 
@@ -47,13 +60,13 @@ int fn_82E0B3A0(PackfileObjectsCollector_82E0B3A0 *self, const void *objP, const
 
     hkArray<Pointer_82E0B3A0, hkContainerTempAllocator> pointersToProcess;
     const int n = containedPointers.getSize();
-    hkMemoryAllocator &temp = hkContainerTempAllocator::get(&pointersToProcess);   // reserveExactly
+    hkMemoryAllocator &temp = hkContainerTempAllocator::get(&pointersToProcess); // reserveExactly
     if (pointersToProcess.getCapacity() < n)
         hkArrayUtil::_reserve(temp, &pointersToProcess, n, sizeof(Pointer_82E0B3A0));
     for (int i = 0; i < containedPointers.getSize(); ++i) {
         Pointer_82E0B3A0 &p = containedPointers[i];
         void *ptr = *p.location;
-        if (ptr && !self->m_seen.isValid(self->m_seen.findKey(hkUlong(ptr)))) {
+        if (ptr && !self->m_seen.hasKey(hkUlong(ptr))) {
             p.klass = (const hkClass *)fn_82CEA280(self->m_trackedObjects, hkUlong(ptr), hkUlong(p.klass));
             fn_82CEA160(&self->m_seen, &hkContainerHeapAllocator::get(self), hkUlong(ptr), 1);
             fn_82E129F0(p.klass, self->m_fileVersion, self->m_contentsVersion, self->m_updateFlags);

@@ -12,8 +12,8 @@ typedef struct Context_82937598 {
 typedef struct Desc_82937598 {
     int pad00;
     int id;           /* 0x04 */
-    int f08;          /* 0x08 */
-    int f0C;          /* 0x0c */
+    unsigned int f08; /* 0x08 */
+    unsigned int f0C; /* 0x0c */
     unsigned int f10; /* 0x10 */
     unsigned int f14; /* 0x14 */
     int f18;          /* 0x18 */
@@ -26,10 +26,10 @@ typedef struct Desc_82937598 {
 typedef struct Node_82937598 {
     char *name;                            /* 0x000 */
     int id;                                /* 0x004 */
-    int f08;                               /* 0x008 */
+    unsigned int f08;                      /* 0x008 */
     unsigned int f0C;                      /* 0x00c */
     int f10;                               /* 0x010 */
-    unsigned int f14;                      /* 0x014 */
+    int f14;                               /* 0x014 */
     int f18;                               /* 0x018 */
     int f1C;                               /* 0x01c */
     int f20;                               /* 0x020 */
@@ -49,8 +49,6 @@ extern void fn_82937420(const char *path, char *name, unsigned int nameSize, cha
 
 int fn_82937598(Context_82937598 *context, Desc_82937598 *desc, const char *path, Node_82937598 *node)
 {
-    int kindOut;
-    unsigned int indexOut;
     int kind;
     unsigned int index;
     char name[0x80];
@@ -60,12 +58,10 @@ int fn_82937598(Context_82937598 *context, Desc_82937598 *desc, const char *path
     unsigned int size;
     unsigned int i;
 
-    fn_82937420(path, name, 0x80, rest, 0x80, &kindOut, &indexOut);
-    kind = kindOut;
+    fn_82937420(path, name, 0x80, rest, 0x80, &kind, &index);
     if (kind == 2) {
         fn_82936290(name, 0x80, node->name);
     }
-    index = indexOut;
     if (rest[0] != 0) {
         for (i = 0; i < node->count; i++) {
             child = node->children[i];
@@ -92,11 +88,11 @@ int fn_82937598(Context_82937598 *context, Desc_82937598 *desc, const char *path
         child->f1C = 0;
         child->f2C = 0;
         child->f20 = 1;
-        child->f0C = -1;
-        child->f08 = -1;
+        child->f0C = 0xffffffff;
+        child->f08 = 0xffffffff;
         child->id = desc->id;
-        child->f10 = 0xffffffff;
-        child->f14 = 0xffffffff;
+        child->f10 = -1;
+        child->f14 = -1;
         child->f24 = 0;
         result = fn_82937598(context, desc, rest, child);
         if (result == -1) {

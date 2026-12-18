@@ -1,7 +1,9 @@
-// hkpEndOfStepCallbackUtil (Physics/Utilities/CharacterControl? EndOfStepCallbacks): fires the end-of-step
-// callbacks between "EndOfStepCbs" timer markers. The collisions removed this step are taken out of the new and
-// the current lists; the new ones are merged in (sorted first when the order must be deterministic) or
-// appended, and every collision whose island is active fires its callback.
+// hkpEndOfStepCallbackUtil::fireEndOfStepCallbacks: fires the end-of-step callbacks between
+// "EndOfStepCbs" timer markers. The collisions removed this step are taken out of the new and the current
+// lists; the new ones are merged in (sorted first when the order must be deterministic) or appended, and
+// every collision whose island is active fires its callback. The append loop reads the new collisions
+// through a local reference and indexes the destination (`dst[i]`): with `*dst++` or plain member reads
+// the saved registers of `this` and the array swap.
 #include "havok/hkArray.h"
 #include "havok/hkMonitorStream.h"
 #include "havok/hkpSimulationIsland.h"
@@ -20,6 +22,7 @@ static HK_FORCE_INLINE void timer_82DC8CB8(const char *s)
 }
 
 class ConstraintInstance_82DC8CB8;
+
 class ContactMgr_82DC8CB8
 {
   public:
@@ -86,11 +89,7 @@ template <typename T> static HK_FORCE_INLINE T *expandBy_82DC8CB8(hkArray<T> &ar
 {
     hkMemoryAllocator &alloc = hkContainerHeapAllocator::get(&array);
     const int oldSize = array.m_size;
-    const int newSize = oldSize + n;
-    if (array.getCapacity() < newSize) {
-        const int cap2 = 2 * array.getCapacity();
-        hkArrayUtil::_reserve(alloc, &array, newSize < cap2 ? cap2 : newSize, sizeof(T));
-    }
+    array._reserve(alloc, oldSize + n);
     array.m_size += n;
     return array.m_data + oldSize;
 }
@@ -117,11 +116,12 @@ void EndOfStepCallbackUtil_82DC8CB8::fireEndOfStepCallbacks()
         quickSort_82DC8CB8(m_newCollisions.begin(), m_newCollisions.getSize(), Less_82DC8CB8());
         fn_82DC8A98(&m_newCollisions, &m_collisions);
     } else {
+        hkArray<NewCollision_82DC8CB8> &newCollisions = m_newCollisions;
         Collision_82DC8CB8 *dst = expandBy_82DC8CB8(m_collisions, m_newCollisions.getSize());
         for (int i = 0; i < m_newCollisions.getSize(); i++) {
-            *dst++ = m_newCollisions[i].m_collision;
+            dst[i] = newCollisions[i].m_collision;
         }
-        m_newCollisions.clear();
+        newCollisions.clear();
     }
 
     const int numCollisions = m_collisions.getSize();

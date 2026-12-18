@@ -7,33 +7,33 @@ struct Node_82B837F8 {
     unsigned mid : 12;
     unsigned swz : 8;
     unsigned flags : 5;
-    Node_82B837F8 *next1;   /* 0x04 */
-    Node_82B837F8 *next2;   /* 0x08 */
-    Obj_82B837F8 *owner;    /* 0x0c */
-    Obj_82B837F8 *src;      /* 0x10 */
+    Node_82B837F8 *next1; /* 0x04 */
+    Node_82B837F8 *next2; /* 0x08 */
+    Obj_82B837F8 *owner;  /* 0x0c */
+    Obj_82B837F8 *src;    /* 0x10 */
 };
 
 struct Obj_82B837F8 {
-    Node_82B837F8 *first;   /* 0x00 */
-    Node_82B837F8 *head;    /* 0x04 */
-    unsigned pad8 : 18;     /* 0x08 */
+    Node_82B837F8 *first; /* 0x00 */
+    Node_82B837F8 *head;  /* 0x04 */
+    unsigned pad8 : 18;   /* 0x08 */
     unsigned type : 7;
     unsigned low8 : 7;
     int unk0c[4];
-    int id;                 /* 0x1c */
+    int id; /* 0x1c */
 };
 
 typedef struct Ctx_82B837F8 {
     int unk00;
-    unsigned tagged;        /* 0x04 */
+    unsigned tagged; /* 0x04 */
     int unk08[8];
-    unsigned flags28;       /* 0x28 */
+    unsigned flags28; /* 0x28 */
 } Ctx_82B837F8;
 
 extern int fn_82B81A28(Obj_82B837F8 *o);
 extern unsigned char fn_82B17400(Obj_82B837F8 *o, Obj_82B837F8 *b, Ctx_82B837F8 *ctx);
-extern Obj_82B837F8 *fn_82B10120(Ctx_82B837F8 *ctx, int id, Obj_82B837F8 *b, int ch,
-                                 unsigned flags, unsigned bit);
+extern Obj_82B837F8 *fn_82B10120(Ctx_82B837F8 *ctx, int id, Obj_82B837F8 *b, int ch, unsigned flags,
+                                 unsigned bit);
 
 static __forceinline int notNull(Node_82B837F8 *p)
 {
@@ -52,8 +52,22 @@ static __forceinline unsigned char isSpecial(unsigned t)
     return t == 0x7d || t == 0x7c;
 }
 
-int fn_82B837F8(Ctx_82B837F8 *ctx, Obj_82B837F8 *a, Node_82B837F8 *node,
-                Obj_82B837F8 *b, unsigned mask, unsigned flags)
+static __forceinline unsigned char CanFold(unsigned int sourceMask, unsigned int mask)
+{
+    unsigned char result;
+    if ((sourceMask & 0x18) != 0 && (mask & 0x18) != 0)
+        return 0;
+    if ((sourceMask & 2) != 0 && (mask & 1) != 0)
+        return 0;
+    if ((sourceMask & 4) != 0 && (mask & 1) != 0)
+        result = 0;
+    else
+        result = 1;
+    return result;
+}
+
+int fn_82B837F8(Ctx_82B837F8 *ctx, Obj_82B837F8 *a, Node_82B837F8 *node, Obj_82B837F8 *b, unsigned mask,
+                unsigned flags)
 {
     Obj_82B837F8 *obj = node->src;
     unsigned kind;
@@ -103,8 +117,7 @@ int fn_82B837F8(Ctx_82B837F8 *ctx, Obj_82B837F8 *a, Node_82B837F8 *node,
         ch = (mask >> (node->swz & 3) * 2) & 3;
         if (a->type == 0x70) {
             n = a->first;
-            if ((int)n->next1 == 0 && n->owner == b && (int)(n->swz & 3) == ch &&
-                n->flags == flags)
+            if ((int)n->next1 == 0 && n->owner == b && (int)(n->swz & 3) == ch && n->flags == flags)
                 return 0;
         }
         dst = fn_82B10120(ctx, a->id, b, ch, flags, (f28 >> 14) & 1);
@@ -118,17 +131,10 @@ int fn_82B837F8(Ctx_82B837F8 *ctx, Obj_82B837F8 *a, Node_82B837F8 *node,
         dst->head = node;
         node->owner = dst;
         node->swz = 0xe4;
-        return 1;
     } else {
         unsigned s, ns, f, fl;
-        unsigned char ok;
 
-        f = node->flags;
-        if (((flags & 0x18) && (f & 0x18)) || ((flags & 2) && (f & 1)))
-            ok = 0;
-        else
-            ok = (flags & 4) == 0 || (f & 1) == 0;
-        if (!ok)
+        if (!CanFold(flags, node->flags))
             return 0;
         pp = &node->owner->head;
         for (cur = *pp; cur != node; cur = cur->next2)
@@ -138,9 +144,9 @@ int fn_82B837F8(Ctx_82B837F8 *ctx, Obj_82B837F8 *a, Node_82B837F8 *node,
         b->head = node;
         node->owner = b;
         s = node->swz;
-        ns = ((((((mask >> ((s >> 6) & 3) * 2) & 3) << 2 |
-                 ((mask >> ((s >> 4) & 3) * 2) & 3)) << 2 |
-                ((mask >> ((s >> 2) & 3) * 2) & 3)) << 2) |
+        ns = ((((((mask >> ((s >> 6) & 3) * 2) & 3) << 2 | ((mask >> ((s >> 4) & 3) * 2) & 3)) << 2 |
+                ((mask >> ((s >> 2) & 3) * 2) & 3))
+               << 2) |
               ((mask >> (s & 3) * 2) & 3));
         node->swz = ns;
         f = node->flags;
@@ -154,6 +160,6 @@ int fn_82B837F8(Ctx_82B837F8 *ctx, Obj_82B837F8 *a, Node_82B837F8 *node,
         if ((fl & 1) && (f & 2))
             f -= 2;
         node->flags = fl | f;
-        return 1;
     }
+    return 1;
 }

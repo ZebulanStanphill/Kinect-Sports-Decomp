@@ -133,14 +133,15 @@ void fn_82B37E70(Func_82B37E70 *f)
             if ((hdr->flags4c & 0x7ffff) != (bb->flags4c & 0x7ffff) - 1)
                 continue;
             for (ins = FirstInst_82B37E70(hdr); ins != 0; ins = NextInst_82B37E70(ins)) {
-                int t;
                 Operand_82B37E70 *op;
                 Use_82B37E70 **link;
                 Use_82B37E70 *use;
                 if ((ins->code & 0x3f80) != 0x3400)
                     continue;
-                t = fn_82ABDD90(f, (ins->code >> 7) & 0x7f, (ins->code >> 19) & 7, (ins->code >> 14) & 7);
-                if (*(unsigned int *)(t + ((char *)ins - 4)) & 0x200000)
+                if (*(unsigned int *)((char *)ins - 4 +
+                                      fn_82ABDD90(f, (ins->code >> 7) & 0x7f, (ins->code >> 19) & 7,
+                                                  (ins->code >> 14) & 7)) &
+                    0x200000)
                     continue;
                 op = ins->op;
                 if ((op->ref->code & 0x3f80) != 0x3e80)

@@ -1,12 +1,12 @@
 typedef struct Decoder_82F1A5F0 {
     unsigned char pad0000[0x2d0];
-    int mbWidth;              /* 0x2d0 */
+    int mbWidth; /* 0x2d0 */
     unsigned char pad02d4[0x634];
-    short *blocksY;           /* 0x908 */
-    short *blocksU;           /* 0x90c */
-    short *blocksV;           /* 0x910 */
+    short *blocksY; /* 0x908 */
+    short *blocksU; /* 0x90c */
+    short *blocksV; /* 0x910 */
     unsigned char pad0914[0x7218];
-    int predictFlags;          /* 0x7b2c */
+    int predictFlags; /* 0x7b2c */
 } Decoder_82F1A5F0;
 
 typedef struct Band_82F1A5F0 {
@@ -33,11 +33,9 @@ short fn_82F1A5F0(Decoder_82F1A5F0 *decoder, int block, int x, int y, short *coe
     int width;
     int index;
 
-    if ((double)band->scale * *coefficients * 0.0625 > 0.0) {
-        *levels = (short)(int)((double)band->scale * *coefficients * 0.0625 + 0.5);
-    } else {
-        *levels = (short)(int)((double)band->scale * *coefficients * 0.0625 - 0.5);
-    }
+    *levels = (short)((double)band->scale * *coefficients * 0.0625 > 0.0
+                          ? (int)((double)band->scale * *coefficients * 0.0625 + 0.5)
+                          : (int)((double)band->scale * *coefficients * 0.0625 - 0.5));
     table = 0;
     weights = 0;
     if ((decoder->predictFlags & 0xe) != 0 && block >= 0 && block <= 3) {
@@ -45,7 +43,8 @@ short fn_82F1A5F0(Decoder_82F1A5F0 *decoder, int block, int x, int y, short *coe
         int unused9 = 0;
 
         fn_82F085F8(decoder, decoder->predictFlags, y, x, block, &table);
-        fn_82F08690(decoder, decoder->predictFlags, y, x, block, 0x40, &weights, &unused8, &unused9, 0, 0, 0, 1);
+        fn_82F08690(decoder, decoder->predictFlags, y, x, block, 0x40, &weights, &unused8, &unused9, 0, 0, 0,
+                    1);
     }
     result = (short)fn_82F1A430(decoder, levels, coefficients, 0x40, band, table, weights);
     width = decoder->mbWidth * 2;
