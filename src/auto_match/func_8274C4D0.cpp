@@ -14,8 +14,16 @@ extern "C" void fn_826944C8(StringNode_8274C4D0 *node);
 struct String_8274C4D0 {
     StringNode_8274C4D0 *node;
 
-    String_8274C4D0(StringNode_8274C4D0 *n) : node(n) { node->refs++; }
-    String_8274C4D0(const String_8274C4D0 &other) : node(other.node) { node->refs++; }
+    String_8274C4D0(StringNode_8274C4D0 *n) : node(n)
+    {
+        node->refs++;
+    }
+
+    String_8274C4D0(const String_8274C4D0 &other) : node(other.node)
+    {
+        node->refs++;
+    }
+
     ~String_8274C4D0()
     {
         StringNode_8274C4D0 *n = node;
@@ -23,6 +31,7 @@ struct String_8274C4D0 {
         if (--n->refs == 0)
             fn_826944C8(n);
     }
+
     __forceinline String_8274C4D0 &operator=(const String_8274C4D0 &other)
     {
         StringNode_8274C4D0 *newNode = other.node;
@@ -33,6 +42,7 @@ struct String_8274C4D0 {
         node = newNode;
         return *this;
     }
+
     const char *ToCStr() const
     {
         const char *text;
@@ -78,8 +88,14 @@ struct GFxValue_8274C4D0 {
     int data;
     int fc;
 
-    GFxValue_8274C4D0() : objectInterface(0), type(0) {}
-    ~GFxValue_8274C4D0() { fn_82273C88(this); }
+    GFxValue_8274C4D0() : objectInterface(0), type(0)
+    {
+    }
+
+    ~GFxValue_8274C4D0()
+    {
+        fn_82273C88(this);
+    }
 };
 
 inline void *operator new(unsigned int, void *where)
@@ -134,8 +150,9 @@ extern "C" void fn_8274C4D0(FnCall_8274C4D0 *fn)
 
         if (fn->nargs >= 1) {
             {
+                Env_8274C4D0 *env = fn->env;
                 Value_8274C4D0 *ret = fn_826957D0(fn, 0);
-                String_8274C4D0 converted = fn_82696D38(ret, fn->env, -1, 0);
+                String_8274C4D0 converted = fn_82696D38(ret, env, -1, 0);
                 methodName = converted;
             }
             argCount = fn->nargs - 1;

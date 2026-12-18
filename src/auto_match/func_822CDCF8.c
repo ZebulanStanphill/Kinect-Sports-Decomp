@@ -11,42 +11,42 @@ __vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
 
 typedef struct Player_822CDCF8 {
     char pad0[0x48];
-    void *body;                 /* 0x48 */
+    void *body; /* 0x48 */
 } Player_822CDCF8;
 
 typedef struct Team_822CDCF8 {
-    Player_822CDCF8 **players;  /* 0x00 */
+    Player_822CDCF8 **players; /* 0x00 */
     char pad4[0xc];
-    int current;                /* 0x10 */
+    int current; /* 0x10 */
 } Team_822CDCF8;
 
 typedef struct Game_822CDCF8 {
     char pad0[0x204];
-    int overrideState;          /* 0x204 */
+    int overrideState; /* 0x204 */
     char pad208[0x5dc];
-    void *stateMap;             /* 0x7e4 */
+    void *stateMap; /* 0x7e4 */
 } Game_822CDCF8;
 
 typedef struct Self_822CDCF8 {
     char pad0[0x1c];
-    Team_822CDCF8 *team;        /* 0x01c */
+    Team_822CDCF8 *team; /* 0x01c */
     char pad20[0x8];
-    int state;                  /* 0x028 */
-    int key;                    /* 0x02c */
+    int state; /* 0x028 */
+    int key;   /* 0x02c */
     char pad30[0x190];
-    Game_822CDCF8 *game;        /* 0x1c0 */
+    Game_822CDCF8 *game; /* 0x1c0 */
     char pad1c4[0xe0];
-    int mirroredState;          /* 0x2a4 */
-    float blend;                /* 0x2a8 */
-    int blending;               /* 0x2ac */
+    int mirroredState; /* 0x2a4 */
+    float blend;       /* 0x2a8 */
+    int blending;      /* 0x2ac */
 } Self_822CDCF8;
 
 int fn_82381548(void *map, int key);
 int fn_822AC918(void *body, int state, __vector4 *position, __vector4 *direction);
 int fn_822CEEC8(Self_822CDCF8 *self);
 
-extern __vector4 lbl_8329EA10;   /* select mask: z */
-extern __vector4 lbl_8329EA30;   /* select mask: x */
+extern __vector4 lbl_8329EA10; /* select mask: z */
+extern __vector4 lbl_8329EA30; /* select mask: x */
 extern float lbl_831D76EC;
 extern const float lbl_821917A8[];
 
@@ -65,7 +65,7 @@ void fn_822CDCF8(Self_822CDCF8 *self, __vector4 *position, __vector4 *direction)
     int mapped;
 
     if (game->overrideState == 0) {
-        mirrored = state == self->mirroredState;
+        mirrored = self->mirroredState == state;
         mapped = fn_82381548(game->stateMap, self->key);
         if (mapped >= 0) {
             fn_822AC918(body, mapped != state, position, direction);

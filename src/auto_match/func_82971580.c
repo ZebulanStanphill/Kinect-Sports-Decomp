@@ -1,65 +1,90 @@
-struct It_82971580 { unsigned f0; unsigned f4; };
-struct B_82971580 { unsigned f0; unsigned f4; char p8[0x20]; int f28; char p2c[4]; int f30; char p34[0x14]; int f48; char p4c[8]; int f54; };
-struct IT_82971580 { char p0[4]; unsigned flags; char p8[0x20]; int f28; };
-struct O_82971580 { char p0[4]; unsigned nA; unsigned nB; char pc[4]; struct IT_82971580 **A; struct B_82971580 **B; };
-extern void fn_8296CF68(void *);
-extern void fn_8296D7F0(void *);
-extern void fn_82BA02A8(void *);
-extern void fn_82964180(void *);
-extern void *memset(void *, int, unsigned);
-int fn_82971580(struct O_82971580 *o)
+typedef struct TypeInfo_82971580 {
+    int pad0;
+    unsigned int flags;
+    int pad8[8];
+    int owner;
+} TypeInfo_82971580;
+
+typedef struct Value_82971580 {
+    unsigned int flags;
+    unsigned int type;
+    int pad8[8];
+    int pad28[2];
+    unsigned int slot;
+    int pad34[5];
+    unsigned int op;
+    int pad4C[2];
+    int state;
+} Value_82971580;
+
+typedef struct Program_82971580 {
+    int pad0;
+    unsigned int numTypes;
+    unsigned int numValues;
+    int padC;
+    TypeInfo_82971580 **types;
+    Value_82971580 **values;
+} Program_82971580;
+
+extern void fn_8296CF68(Program_82971580 *prog);
+extern void fn_8296D7F0(Program_82971580 *prog);
+extern void fn_82BA02A8(Value_82971580 *value);
+extern void fn_82964180(Value_82971580 *value);
+extern void *memset(void *dst, int c, unsigned int size);
+
+int fn_82971580(Program_82971580 *prog)
 {
-  int changed = 0;
-  unsigned i, k, n;
-  struct IT_82971580 *it;
-  struct B_82971580 *b;
-  unsigned v;
-  fn_8296CF68(o);
-  for (i = 0; i < o->nA; i++) {
-    it = o->A[i];
-    if ((it->flags & 0x400) != 0 && it->f28 == -1) {
-      changed = 1;
-      it->flags = it->flags & 0xfffffbff;
+    int changed = 0;
+    unsigned int i;
+    unsigned int j;
+    unsigned int slot;
+    unsigned int kept;
+    TypeInfo_82971580 *type;
+    Value_82971580 *value;
+
+    fn_8296CF68(prog);
+    for (i = 0; i < prog->numTypes; i++) {
+        type = prog->types[i];
+        if ((type->flags & 0x400) != 0 && type->owner == -1) {
+            changed = 1;
+            type->flags = type->flags & 0xfffffbff;
+        }
     }
-  }
-  k = 0;
-  for (i = 0; i < o->nB; i++) {
-    b = o->B[i];
-    if (b->f54 == -1) {
-      if ((b->f0 & 0x10000000) != 0) goto set;
-      v = o->A[b->f4]->flags;
-      if ((v & 0x300) != 0 && (v & 0x800) != 0) {
-set:
-        v = b->f0 | 0x10000000;
-        b->f54 = 1;
-        goto store;
-      }
-    } else {
-      v = b->f0 & 0xefffffff;
-store:
-      b->f0 = v;
+    slot = 0;
+    for (j = 0; j < prog->numValues; j++) {
+        value = prog->values[j];
+        if (value->state == -1) {
+            if ((value->flags & 0x10000000) != 0 || ((prog->types[value->type]->flags & 0x300) != 0 &&
+                                                     (prog->types[value->type]->flags & 0x800) != 0)) {
+                value->flags |= 0x10000000;
+                value->state = 1;
+            }
+        } else {
+            value->flags &= 0xefffffff;
+        }
+        if (value->state == -1 && value->op == -1) {
+            value->slot = -1;
+        } else {
+            value->slot = slot;
+            slot++;
+        }
     }
-    if (b->f54 == -1 && b->f48 == -1) {
-      b->f30 = -1;
-    } else {
-      b->f30 = k;
-      k++;
+    if (slot == prog->numValues) {
+        return changed == 0;
     }
-  }
-  if (k == o->nB) return changed == 0;
-  fn_8296D7F0(o);
-  n = 0;
-  for (i = 0; i < o->nB; i++) {
-    b = o->B[i];
-    if (b->f54 == -1 && b->f48 == -1) {
-      fn_82BA02A8(b);
-      fn_82964180(b);
-    } else {
-      o->B[n] = b;
-      n++;
+    fn_8296D7F0(prog);
+    kept = 0;
+    for (i = 0; i < prog->numValues; i++) {
+        value = prog->values[i];
+        if (value->state == -1 && value->op == -1) {
+            fn_82BA02A8(value);
+            fn_82964180(value);
+        } else {
+            prog->values[kept] = value;
+            kept++;
+        }
     }
-  }
-  memset(o->B + n, 0, (o->nB - n) * 4);
-  o->nB = n;
-  return 0;
+    memset(prog->values + kept, 0, (prog->numValues - kept) * 4);
+    prog->numValues = kept;
+    return 0;
 }

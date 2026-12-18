@@ -1,22 +1,22 @@
 typedef struct Region_8282C398 {
-    unsigned int size;  /* 0x00 */
+    unsigned int size; /* 0x00 */
     char pad4[0xC];
     unsigned int limit; /* 0x10 */
 } Region_8282C398;
 
 typedef struct Writer_8282C398 {
     char pad0[0x51];
-    unsigned char count;               /* 0x51 */
-    unsigned char clamp;               /* 0x52 */
+    unsigned char count; /* 0x51 */
+    unsigned char clamp; /* 0x52 */
     char pad53;
-    unsigned int headerSize;           /* 0x54 */
-    Region_8282C398 regions[2];        /* 0x58 */
+    unsigned int headerSize;    /* 0x54 */
+    Region_8282C398 regions[2]; /* 0x58 */
     char pad80[0xB8 - 0x80];
-    unsigned int headerData;           /* 0xB8 */
-    unsigned int bodyData;             /* 0xBC */
-    unsigned int extraData;            /* 0xC0 */
+    unsigned int headerData; /* 0xB8 */
+    unsigned int bodyData;   /* 0xBC */
+    unsigned int extraData;  /* 0xC0 */
     char padC4[0xCC - 0xC4];
-    unsigned int magic;                /* 0xCC */
+    unsigned int magic; /* 0xCC */
 } Writer_8282C398;
 
 typedef struct Stream_8282C398 {
@@ -26,8 +26,7 @@ typedef struct Stream_8282C398 {
     int (*seek)(void *context, unsigned int offset, int origin);
 } Stream_8282C398;
 
-extern void fn_8282F2A0(unsigned int data, unsigned int limit, unsigned int original,
-                        unsigned int *size);
+extern void fn_8282F2A0(unsigned int data, unsigned int limit, unsigned int original, unsigned int *size);
 
 int fn_8282C398(Writer_8282C398 *self, unsigned char *flags, Stream_8282C398 *stream)
 {
@@ -40,9 +39,8 @@ int fn_8282C398(Writer_8282C398 *self, unsigned char *flags, Stream_8282C398 *st
     clamp1 = self->clamp && self->regions[1].size > self->regions[1].limit;
     regions = self->regions;
 
-    if (stream->seek(stream->context, 0, 0) != 0)
-        return 3;
-    if (stream->writeWord(stream->context, self->magic) != 0)
+    /* The magic word is written only when the first seek fails; a successful seek skips it. */
+    if (stream->seek(stream->context, 0, 0) != 0 && stream->writeWord(stream->context, self->magic) != 0)
         return 3;
 
     for (i = 0; i < 2; i++) {

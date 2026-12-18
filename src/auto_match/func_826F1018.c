@@ -34,6 +34,11 @@ typedef struct String_826F1018 {
     unsigned int length;
 } String_826F1018;
 
+typedef struct Buffer_826F1018 {
+    char *data;
+    unsigned int capacity;
+} Buffer_826F1018;
+
 typedef struct Message_826F1018 Message_826F1018;
 
 struct Message_826F1018 {
@@ -49,10 +54,9 @@ struct Message_826F1018 {
 
     union {
         String_826F1018 *string;
-        char *buffer;
+        Buffer_826F1018 buffer;
     } output;
 
-    unsigned int capacity;
     ChunkArray_826F1238 chunks;
 };
 
@@ -121,12 +125,13 @@ void fn_826F1018(Message_826F1018 *self)
         break;
     }
     case 2: {
-        char *output = self->output.buffer;
+        Buffer_826F1018 *buf = &self->output.buffer;
+        char *output = buf->data;
         unsigned int size;
-        self->vt->write(self, output, self->capacity);
+        self->vt->write(self, output, buf->capacity);
         size = self->size;
-        if (self->capacity - 1 < size)
-            size = self->capacity - 1;
+        if (buf->capacity - 1 < size)
+            size = buf->capacity - 1;
         output[size] = 0;
         break;
     }

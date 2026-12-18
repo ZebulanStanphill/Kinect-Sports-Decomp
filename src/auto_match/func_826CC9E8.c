@@ -18,11 +18,11 @@ typedef struct Obj_826CC9E8 Obj_826CC9E8;
 
 typedef struct VTable_826CC9E8 {
     void *slots0[16];
-    char *(*GetData)(Obj_826CC9E8 *self);                          /* 0x40 */
+    char *(*GetData)(Obj_826CC9E8 *self); /* 0x40 */
     void *slots44[10];
-    unsigned char (*Handle)(Obj_826CC9E8 *self, void *msg);        /* 0x6c */
+    unsigned char (*Handle)(Obj_826CC9E8 *self, void *msg); /* 0x6c */
     void *slots70[18];
-    unsigned char (*IsActive)(Obj_826CC9E8 *self);                 /* 0xb8 */
+    unsigned char (*IsActive)(Obj_826CC9E8 *self); /* 0xb8 */
 } VTable_826CC9E8;
 
 struct Obj_826CC9E8 {
@@ -72,13 +72,13 @@ unsigned char fn_826CC9E8(Obj_826CC9E8 *self, Msg_826CC9E8 *msg, unsigned int *f
         ok = fn_8269D300(data, self) != 0 && (*(unsigned short *)(data + 0xb00) & 1) != 0;
         if (ok && (msg->code == 0xd || msg->code == 0x20) &&
             (self->vt->IsActive(self) != 0 || GetMode_826CC9E8(data) == 1)) {
+            ev2.b3 = 0;
             ev2.arg = 0;
             ev2.id = 0;
+            ev2.b2 = 0;
             ev2.type = 0x400;
             ev2.b0 = 0;
             ev2.b1 = -1;
-            ev2.b2 = 0;
-            ev2.b3 = 0;
             self->vt->Handle(self, &ev2);
             ev3.arg = 0;
             ev3.type = 0x800;

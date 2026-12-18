@@ -1,144 +1,153 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-typedef struct Grp_82272770 { char pad[0xc]; unsigned *begin; unsigned *end; } Grp_82272770;
-typedef struct Inner_82272770 { char pad[0x14]; int f14; char pad2[0xf0 - 0x18]; Grp_82272770 *grp; } Inner_82272770;
-typedef struct Elem_82272770 {
-  unsigned id;
-  int obj;
-  void *rel;
-  int pad1[7];
-  int arg;
-} Elem_82272770;
-typedef struct Node_82272770 {
-  struct Node_82272770 *next;
-  struct Node_82272770 *prev;
-  Elem_82272770 e;
-  char pad2[0x10b4 - 0x8 - sizeof(Elem_82272770)];
-  int busy;
-} Node_82272770;
-typedef struct List_82272770 { Node_82272770 *head; int count; } List_82272770;
-typedef struct Obj_82272770 {
-  char pad[0x4c];
-  Grp_82272770 *grp;
-  unsigned cur;
-  char pad1[0x98 - 0x54];
-  int has;
-  int pad2;
-  int ret;
-  int pad3;
-  List_82272770 list;
-  int pad4;
-  unsigned key;
-  int pad5;
-  int f;
-  int c0;
-  int c4;
-  int pad6[2];
-  int d0;
-} Obj_82272770;
-extern void fn_822315A0(void *);
-extern void fn_82271830(Obj_82272770 *, void *);
-extern void fn_82271B78(Obj_82272770 *, int, int, int, int);
-extern void fn_82271C18(Obj_82272770 *, int, unsigned, int);
-extern int fn_82279C58(void *);
-extern void fn_8227A8B8(Inner_82272770 *);
-extern void fn_8265CA20(void *);
+typedef struct Registry_82272770 {
+    char pad0[0xc];
+    void **begin; /* 0x0c */
+    void **end;   /* 0x10 */
+} Registry_82272770;
 
-int fn_82272770(Obj_82272770 *self)
+typedef struct Mode_82272770 {
+    char pad0[0x14];
+    int enabled; /* 0x14 */
+    char pad18[0xd8];
+    Registry_82272770 *registry; /* 0xf0 */
+} Mode_82272770;
+
+typedef struct SharedPtr_82272770 {
+    void *ptr;
+    void *rep;
+} SharedPtr_82272770;
+
+typedef struct Entry_82272770 {
+    unsigned int id;     /* 0x00 */
+    Mode_82272770 *mode; /* 0x04 */
+    void *modeRep;       /* 0x08 */
+    int pad0c[7];
+    int value; /* 0x28 */
+} Entry_82272770;
+
+typedef struct Node_82272770 {
+    struct Node_82272770 *next; /* 0x00 */
+    struct Node_82272770 *prev; /* 0x04 */
+    Entry_82272770 entry;       /* 0x08 */
+    char pad34[0x10b4 - 0x8 - sizeof(Entry_82272770)];
+    int busy; /* 0x10b4 */
+} Node_82272770;
+
+typedef struct List_82272770 {
+    Node_82272770 *head; /* 0x00 */
+    int count;           /* 0x04 */
+} List_82272770;
+
+typedef struct Self_82272770 {
+    char pad0[0x4c];
+    Registry_82272770 *registry; /* 0x4c */
+    void *selected;              /* 0x50 */
+    char pad54[0x44];
+    int resetPending; /* 0x98 */
+    char pad9c[4];
+    int result; /* 0xa0 */
+    char pada4[4];
+    List_82272770 entries; /* 0xa8 */
+    char padb0[4];
+    unsigned int pendingId; /* 0xb4 */
+    char padb8[4];
+    int side;     /* 0xbc */
+    int leftSide; /* 0xc0 */
+    int lastSide; /* 0xc4 */
+    char padc8[8];
+    int counter; /* 0xd0 */
+} Self_82272770;
+
+extern void fn_822315A0(void *rep);
+extern void fn_82271830(Self_82272770 *self, Entry_82272770 *entry);
+extern void fn_82271B78(Self_82272770 *self, SharedPtr_82272770 *mode, int left, int apply, int value);
+extern void fn_82271C18(Self_82272770 *self, int id, unsigned int a, int b);
+extern SharedPtr_82272770 *fn_82279C58(SharedPtr_82272770 *ret, Mode_82272770 *mode);
+extern void fn_8227A8B8(Mode_82272770 *mode);
+extern void fn_8265CA20(void *p);
+
+int fn_82272770(Self_82272770 *self)
 {
-  int ret = self->ret;
-  unsigned char found;
-  unsigned *p;
-  int one = 1;
-  if (self->has != 0) {
-    List_82272770 *l = &self->list;
-    Node_82272770 *n = l->head;
-    Elem_82272770 *e;
-    unsigned id = 0;
-    int flag = 0;
-    char tmp[1];
-    Node_82272770 *first = n->next;
-    for (;;) {
-      if (n == first) goto done;
-      n = n->prev;
-      e = &n->e;
-      if (n->busy == 0 && e->obj != 0) break;
+    int result = self->result;
+    unsigned char found;
+    int one = 1;
+
+    if (self->resetPending != 0) {
+        Node_82272770 *node = self->entries.head;
+        Entry_82272770 *entry;
+        unsigned int id = 0;
+        int enabled = 0;
+        SharedPtr_82272770 mode;
+        Node_82272770 *first = node->next;
+
+        for (;;) {
+            if (node == first) {
+                goto reset;
+            }
+            node = node->prev;
+            entry = &node->entry;
+            /* the original tests the mode pointer with a signed compare */
+            if (node->busy == 0 && (int)entry->mode != 0) {
+                break;
+            }
+        }
+        id = entry->id;
+        fn_82271B78(self, fn_82279C58(&mode, entry->mode), self->side == 0, 0, entry->value);
+        {
+            Mode_82272770 *current = entry->mode;
+
+            if ((int)current != 0) {
+                Registry_82272770 *registry = self->registry;
+
+                current->registry = registry;
+                if (registry != 0) {
+                    fn_8227A8B8(current);
+                }
+                enabled = entry->mode->enabled != 0;
+            }
+        }
+    reset:
+        self->leftSide = one;
+        self->lastSide = one;
+        self->counter = one;
+        fn_82271C18(self, 3, id, enabled);
     }
-    id = e->id;
-    fn_82271B78(self, fn_82279C58(tmp), self->f == 0, 0, e->arg);
     {
-      int o = e->obj;
-      if (o != 0) {
-        Grp_82272770 *g = self->grp;
-        ((Inner_82272770 *)o)->grp = g;
-        if (g != 0) {
-          fn_8227A8B8((Inner_82272770 *)o);
+        Registry_82272770 *registry = self->registry;
+        void *selected = self->selected;
+        void **p = registry->begin;
+        void **end = registry->end;
+
+        for (; p != end; p++) {
+            if (*p == selected) {
+                found = one;
+                goto checked;
+            }
         }
-        flag = ((Inner_82272770 *)e->obj)->f14 != 0;
-      }
+        found = 0;
     }
-done:
-    self->c0 = one;
-    self->c4 = one;
-    self->d0 = one;
-    fn_82271C18(self, 3, id, flag);
-  }
-  { Grp_82272770 *gg = self->grp; unsigned cur = self->cur;
-  unsigned *pe;
-  p = gg->begin; pe = gg->end;
-  for (; p != pe; p++) {
-    if (*p == cur) {
-      found = one;
-      goto fdone;
-    }
-  }
-  found = 0;
-  }
-fdone:
-  if (!found) {
-    Node_82272770 *it;
-    List_82272770 *l = &self->list;
-    unsigned key = self->key;
-    self->cur = 0;
-    for (it = l->head->next; it != l->head; it = it->next) {
-      if (it->e.id == key) {
-        fn_82271830(self, &it->e);
-        if (it != l->head) {
-          it->prev->next = it->next;
-          it->next->prev = it->prev;
-          if (it->e.rel != 0) fn_822315A0(it->e.rel);
-          fn_8265CA20(it);
-          l->count = l->count - 1;
+checked:
+    if (!found) {
+        Node_82272770 *it;
+        List_82272770 *entries = &self->entries;
+        unsigned int pendingId = self->pendingId;
+
+        self->selected = 0;
+        for (it = self->entries.head->next; it != self->entries.head; it = it->next) {
+            if (it->entry.id == pendingId) {
+                fn_82271830(self, &it->entry);
+                if (it != entries->head) {
+                    it->prev->next = it->next;
+                    it->next->prev = it->prev;
+                    if (it->entry.modeRep != 0) {
+                        fn_822315A0(it->entry.modeRep);
+                    }
+                    fn_8265CA20(it);
+                    entries->count = entries->count - 1;
+                }
+                break;
+            }
         }
-        break;
-      }
+        result = 2;
     }
-    ret = 2;
-  }
-  return ret;
+    return result;
 }

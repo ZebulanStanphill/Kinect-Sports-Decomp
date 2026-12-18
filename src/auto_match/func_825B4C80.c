@@ -1,141 +1,100 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_78;
-extern int fn_8251F468();
-extern int fn_8251F720();
-extern int fn_82522DF8();
-extern int fn_82526A20();
-extern int fn_82526C70();
-extern int fn_82569C38();
-extern int fn_8265BF48();
-extern int fn_82837BA0();
-extern int fn_82839198();
-extern int fn_82851580();
-extern int fn_82851760();
-extern int fn_82851858();
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
+typedef struct Material_825B4C80 {
+    char *name;     /* 0x00 */
+    void *texture;  /* 0x04 */
+    char *name2;    /* 0x08 */
+    void *texture2; /* 0x0c */
+    char pad10[0x10];
+} Material_825B4C80;
 
+typedef struct Slot_825B4C80 {
+    char pad0[0x10];
+    int missing; /* 0x10 */
+    char pad14[0xc];
+} Slot_825B4C80;
 
-void fn_825B4C80(int *param_1,int *param_2,unsigned int param_3)
+typedef struct Model_825B4C80 {
+    char pad0[0x1c];
+    unsigned int textureCount; /* 0x1c */
+    char pad20[0x98 - 0x20];
+    void **textures; /* 0x98 */
+    char pad9c[0x128 - 0x9c];
+    Material_825B4C80 *materials; /* 0x128 */
+    unsigned int materialCount;   /* 0x12c */
+} Model_825B4C80;
 
+typedef struct Owner_825B4C80 {
+    Model_825B4C80 *model;
+} Owner_825B4C80;
+
+extern int fn_82851580(int context, Model_825B4C80 *model);
+extern unsigned int fn_8265BF48(char *name, char delim);
+extern void *fn_8251F720(unsigned int *name, int flags);
+extern unsigned int fn_8251F468(unsigned int *name, void **out, int kind, void *async, void *callback,
+                                void *a, void *b, void *c);
+extern int fn_82839198(void *context, void *texture);
+extern int fn_82837BA0(const char *name, void *texture);
+extern void *fn_82522DF8(unsigned int size);
+extern int fn_82526C70(char *buf, int size, const char *fmt, ...);
+extern int fn_82851760(Model_825B4C80 *model, char *key, int index, void **out);
+extern void fn_82851858(void *node, char **out);
+extern int fn_82526A20(char *a, const char *b);
+extern void fn_82569C38(unsigned int *key, Slot_825B4C80 *target, void *async);
+
+void fn_825B4C80(Owner_825B4C80 *owner, Slot_825B4C80 **out, void *async)
 {
-  char *pcVar1;
-  undefined4 *puVar2;
-  undefined4 uVar3;
-  int iVar4;
+    unsigned int i;
 
-  int iVar6;
-  uint uVar8;
-  unsigned int uVar7;
-  int iVar9;
-  uint uStack_80;
-  undefined4 uStack_7c;
-  undefined4 auStack_78 [2];
-  undefined1 auStack_70 [32];
-  
-  fn_82851580(0,*param_1);
-  iVar4 = *param_1;
-  uVar8 = 0;
-  if (*(uint *)(iVar4 + 300) > 0) {
-    iVar6 = 0;
-    do {
-      puVar2 = (undefined4 *)(*(int *)(iVar4 + 0x128) + iVar6);
-      if (puVar2[1] == 0) {
-        uStack_80 = fn_8265BF48(*puVar2);
-        if ((param_3 & 0xffffffff) == 0) {
-          uVar3 = fn_8251F720(&uStack_80,0);
-          *(undefined4 *)(*(int *)(*param_1 + 0x128) + iVar6 + 4) = uVar3;
-        }
-        else {
-          fn_8251F468(&uStack_80,*(int *)(*param_1 + 0x128) + iVar6 + 4,3,param_3,0,0,0,0);
-        }
-        pcVar1 = *(char **)(*(int *)(*param_1 + 0x128) + iVar6 + 8);
-        if ((pcVar1 != (char *)0x0) && (*pcVar1 != '\0')) {
-          uStack_80 = fn_8265BF48(pcVar1,0);
-          if ((param_3 & 0xffffffff) == 0) {
-            uVar3 = fn_8251F720(&uStack_80,0);
-            *(undefined4 *)(*(int *)(*param_1 + 0x128) + iVar6 + 0xc) = uVar3;
-          }
-          else {
-            fn_8251F468(&uStack_80,*(int *)(*param_1 + 0x128) + iVar6 + 0xc,3,param_3,0,0,0,0)
-            ;
-          }
-        }
-      }
-      else {
-        fn_82839198(0);
-      }
-      iVar4 = *param_1;
-      uVar8 = uVar8 + 1;
-      iVar6 = iVar6 + 0x20;
-    } while (uVar8 < *(uint *)(iVar4 + 300));
-  }
-  if (*(uint *)(iVar4 + 0x1c) != 0) {
-    iVar4 = fn_82522DF8(*(int *)(iVar4 + 0x1c) << 5);
-    *param_2 = iVar4;
-    iVar4 = *param_1;
-    uVar7 = 0;
-    if (*(uint *)(iVar4 + 0x1c) > 0) {
-      iVar9 = 0;
-      iVar6 = 0;
-      do {
-        iVar4 = *(int *)(*(int *)(iVar4 + 0x98) + iVar6);
-        if ((void *)iVar4 != 0) {
-          fn_82837BA0(0,iVar4);
-        } else {
-          uStack_80 = 0;
-          fn_82526C70(auStack_70,0x20,"texturefile%d",uVar7);
-          iVar4 = fn_82851760(*param_1,auStack_70,0,&uStack_7c);
-          if (iVar4 != 0) {
-            fn_82851858(uStack_7c,&uStack_80);
-          }
-          
-          if (uStack_80 != 0) {
-            iVar4 = fn_82526A20(uStack_80,"EnvMapShared");
-            if (iVar4 != 0) {
-              auStack_78[0] = fn_8265BF48(uStack_80,0);
-              fn_82569C38(auStack_78,*param_2 + iVar9,param_3);
+    fn_82851580(0, owner->model);
+    for (i = 0; i < owner->model->materialCount; i++) {
+        unsigned int hash;
+        void *texture = owner->model->materials[i].texture;
+        if (texture == 0) {
+            char *name2;
+            hash = fn_8265BF48(owner->model->materials[i].name, 0);
+            if (async == 0) {
+                owner->model->materials[i].texture = fn_8251F720(&hash, 0);
+            } else {
+                fn_8251F468(&hash, &owner->model->materials[i].texture, 3, async, 0, 0, 0, 0);
             }
-          } else {
-            *(undefined4 *)(*param_2 + iVar9 + 0x10) = 1;
-          }
+            name2 = owner->model->materials[i].name2;
+            if (name2 != 0 && *name2 != 0) {
+                hash = fn_8265BF48(name2, 0);
+                if (async == 0) {
+                    owner->model->materials[i].texture2 = fn_8251F720(&hash, 0);
+                } else {
+                    fn_8251F468(&hash, &owner->model->materials[i].texture2, 3, async, 0, 0, 0, 0);
+                }
+            }
+        } else {
+            fn_82839198(0, texture);
         }
-        iVar4 = *param_1;
-        uVar7 = uVar7 + 1;
-        iVar6 = iVar6 + 4;
-        iVar9 = iVar9 + 0x20;
-      } while ((uVar7 & 0xffffffff) < (unsigned int)*(uint *)(iVar4 + 0x1c));
     }
-  } else {
-    *param_2 = 0;
-  }
-  return;
+    if (owner->model->textureCount != 0) {
+        *out = (Slot_825B4C80 *)fn_82522DF8(owner->model->textureCount << 5);
+        for (i = 0; i < owner->model->textureCount; i++) {
+            if (owner->model->textures[i] != 0) {
+                fn_82837BA0(0, owner->model->textures[i]);
+            } else {
+                char *found;
+                void *node;
+                unsigned int key;
+                char name[0x20];
+                found = 0;
+                fn_82526C70(name, 0x20, "texturefile%d", i);
+                if (fn_82851760(owner->model, name, 0, &node) != 0) {
+                    fn_82851858(node, &found);
+                }
+                if (found != 0) {
+                    if (fn_82526A20(found, "EnvMapShared") != 0) {
+                        key = fn_8265BF48(found, 0);
+                        fn_82569C38(&key, &(*out)[i], async);
+                    }
+                } else {
+                    (*out)[i].missing = 1;
+                }
+            }
+        }
+    } else {
+        *out = 0;
+    }
 }
-

@@ -11,17 +11,17 @@ typedef struct Span_827B36A8 {
 } Span_827B36A8;
 
 typedef struct State_827B36A8 {
-    int mode;                    /* 0x00 */
-    int unk04;                   /* 0x04 */
-    unsigned int *table;         /* 0x08 */
-    unsigned int tableCount;     /* 0x0c */
-    int unk10[5];                /* 0x10..0x23 */
-    Item_827B36A8 **items;       /* 0x24 */
-    int unk28[2];                /* 0x28..0x2f */
-    Span_827B36A8 *spans;        /* 0x30 */
-    unsigned int numSpans;       /* 0x34 */
-    int unk38[5];                /* 0x38..0x4b */
-    int base;                    /* 0x4c */
+    int mode;                /* 0x00 */
+    int unk04;               /* 0x04 */
+    unsigned int *table;     /* 0x08 */
+    unsigned int tableCount; /* 0x0c */
+    int unk10[5];            /* 0x10..0x23 */
+    Item_827B36A8 **items;   /* 0x24 */
+    int unk28[2];            /* 0x28..0x2f */
+    Span_827B36A8 *spans;    /* 0x30 */
+    unsigned int numSpans;   /* 0x34 */
+    int unk38[5];            /* 0x38..0x4b */
+    int base;                /* 0x4c */
 } State_827B36A8;
 
 extern void *memset(void *dst, int c, unsigned int n);
@@ -38,13 +38,12 @@ static __forceinline unsigned int Level_827B36A8(State_827B36A8 *s, int v)
     if (v > 0xff)
         v = 0xff;
     if (s->tableCount != 0)
-        v = s->table[v];
+        return s->table[v];
     return v;
 }
 
 void fn_827B36A8(State_827B36A8 *s, unsigned int idx, unsigned char *dst, unsigned int stride)
 {
-    Span_827B36A8 *sp;
     Item_827B36A8 **pp;
     Item_827B36A8 *it;
     unsigned int n;
@@ -53,10 +52,12 @@ void fn_827B36A8(State_827B36A8 *s, unsigned int idx, unsigned char *dst, unsign
     int sum;
 
     if (idx < s->numSpans) {
+        Span_827B36A8 *spans;
+
         acc = 0;
-        sp = &s->spans[idx];
-        n = sp->count;
-        pp = s->items + sp->start;
+        spans = s->spans;
+        pp = s->items + spans[idx].start;
+        n = spans[idx].count;
         if (n != 0) {
             do {
                 it = *pp;

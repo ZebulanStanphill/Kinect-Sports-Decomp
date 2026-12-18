@@ -16,11 +16,11 @@ typedef struct Float3_825ABCB8 {
 
 typedef struct Body_825ABCB8 {
     char pad000[0x38];
-    int locked;           /* 0x038 */
+    int locked; /* 0x038 */
     char pad03C[0x4b4];
     unsigned char ragdoll; /* 0x4F0 */
     char pad4F1[0x5f];
-    __vector4 velocity;   /* 0x550 */
+    __vector4 velocity; /* 0x550 */
 } Body_825ABCB8;
 
 typedef struct Object_825ABCB8 Object_825ABCB8;
@@ -33,14 +33,15 @@ typedef struct ObjectVtbl_825ABCB8 {
 struct Object_825ABCB8 {
     ObjectVtbl_825ABCB8 *vtbl; /* 0x000 */
     char pad004[0x7c];
-    Body_825ABCB8 *body;       /* 0x080 */
+    Body_825ABCB8 *body; /* 0x080 */
     char pad084[0xa0];
-    unsigned char moved;       /* 0x124 */
+    unsigned char moved; /* 0x124 */
 };
 
 extern "C" float fn_82809D40(float y, float x);
 extern "C" void fn_8253C548(Body_825ABCB8 *body, __vector4 *position, const Float3_825ABCB8 *angles);
-extern "C" void fn_82604A20(Body_825ABCB8 *body, __vector4 *position, __vector4 *rotation, const __vector4 *velocity);
+extern "C" void fn_82604A20(Body_825ABCB8 *body, __vector4 *position, __vector4 *rotation,
+                            const __vector4 *velocity, const __vector4 *angularVelocity);
 
 static __forceinline const __vector4 *Zero(void)
 {
@@ -98,8 +99,7 @@ extern "C" int fn_825ABCB8(Object_825ABCB8 *self, __vector4 *position, __vector4
         fn_8253C548(body, position, 0);
     }
     if (body->ragdoll) {
-        Zero();
-        fn_82604A20(body, position, rotation, Zero());
+        fn_82604A20(body, position, rotation, Zero(), Zero());
         body->velocity = __VMXGetReg(75);
     }
     self->vtbl->Refresh(self);

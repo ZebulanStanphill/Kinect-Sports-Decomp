@@ -1,24 +1,21 @@
-#include <stdint.h>
-
 int fn_82526A20(unsigned char *a, unsigned char *b)
 {
     unsigned int c1;
     unsigned int c2;
-    uintptr_t offset;
+    int offset = b - a;
 
-    offset = (uintptr_t)b - (uintptr_t)a;
-    while (1) {
+    do {
         c1 = *a;
         if (c1 > 0x20)
-            c1 = c1 & 0xdf;
-        c2 = *(const unsigned char *)(offset + (uintptr_t)a);
+            c1 &= 0xdf;
+        c2 = a[offset];
         if (c2 > 0x20)
-            c2 = c2 & 0xdf;
-        if ((unsigned char)c1 != (unsigned char)c2)
-            break;
+            c2 &= 0xdf;
+        c1 = (unsigned char)c1;
+        c2 = (unsigned char)c2;
+        if (c1 != c2)
+            return c1 - c2;
         a++;
-        if ((unsigned char)c1 == 0)
-            return 0;
-    }
-    return (unsigned char)c1 - (unsigned char)c2;
+    } while (c1 != 0);
+    return 0;
 }

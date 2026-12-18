@@ -15,6 +15,7 @@ typedef struct Request_8245C1D8 {
 } Request_8245C1D8;
 
 typedef struct Callback_8245C1D8 Callback_8245C1D8;
+
 typedef struct CallbackTable_8245C1D8 {
     void *pad00[10];
     void (*complete)(Callback_8245C1D8 *, void *, int);
@@ -152,18 +153,16 @@ void fn_8245C1D8(Exchange_8245C1D8 *self)
 
 handleState:
     switch (state) {
-    case 0:
-        {
-            Endpoint_8245C1D8 endpoint;
-            const Endpoint_8245C1D8 *source = &self->endpoint;
-            fn_8223B688(endpoint.host, source->host);
-            fn_8223B688(endpoint.path, source->path);
-            endpoint.port = self->endpoint.port;
-            memcpy(endpoint.data, source->data, sizeof(endpoint.data));
-            endpoint.flags = self->endpoint.flags;
-            fn_82459A68(request, &endpoint, self->options);
-        }
-        break;
+    case 0: {
+        Endpoint_8245C1D8 endpoint;
+        const Endpoint_8245C1D8 *source = &self->endpoint;
+        fn_8223B688(endpoint.host, source->host);
+        fn_8223B688(endpoint.path, source->path);
+        endpoint.port = self->endpoint.port;
+        memcpy(endpoint.data, source->data, sizeof(endpoint.data));
+        endpoint.flags = self->endpoint.flags;
+        fn_82459A68(request, &endpoint, self->options);
+    } break;
     case 8:
         fn_8245BF00(self);
         return;
@@ -212,10 +211,12 @@ handleState:
                 self->retries = 0;
                 RtlLeaveCriticalSection(self->lock);
             } else {
-                if (state != 17 && state != 14 && self->retries < self->retryLimit) {
-                    ++self->retries;
-                } else {
+                if (state == 17 || state == 14) {
                     fn_8245CB70(self, 1);
+                } else if (self->retries >= self->retryLimit) {
+                    fn_8245CB70(self, 1);
+                } else {
+                    ++self->retries;
                 }
             }
         }

@@ -10,6 +10,8 @@ typedef struct Type_8297F800 {
     unsigned int flags;     /* 0x4 */
 } Type_8297F800;
 
+#define MAX_8297F800(a, b) ((a) > (b) ? (a) : (b))
+
 extern const Type_8297F800 lbl_8204DD00[47];
 
 int fn_8297F800(void *context, const Operand_8297F800 *left, const Operand_8297F800 *right, int *out)
@@ -17,8 +19,6 @@ int fn_8297F800(void *context, const Operand_8297F800 *left, const Operand_8297F
     int leftType;
     int rightType;
     unsigned int precision;
-    unsigned int rightPrecision;
-    unsigned int leftPrecision;
     int rightIsOne;
     unsigned int rightFlags;
     unsigned int leftFlags;
@@ -34,9 +34,7 @@ int fn_8297F800(void *context, const Operand_8297F800 *left, const Operand_8297F
         *out = leftType;
         return 0;
     }
-    rightPrecision = lbl_8204DD00[rightType].precision;
-    leftPrecision = lbl_8204DD00[leftType].precision;
-    precision = rightPrecision < leftPrecision ? leftPrecision : rightPrecision;
+    precision = MAX_8297F800(lbl_8204DD00[leftType].precision, lbl_8204DD00[rightType].precision);
     rightFlags = lbl_8204DD00[rightType].flags;
     leftFlags = lbl_8204DD00[leftType].flags;
     flags = leftFlags & rightFlags;
@@ -118,13 +116,8 @@ int fn_8297F800(void *context, const Operand_8297F800 *left, const Operand_8297F
     } else if (flags & 0x10) {
         unsigned int i;
         for (i = 0; i < 2; ++i) {
-            int reference = leftType;
-            if (i == 0) {
-                reference = rightType;
-                result = leftType;
-            } else {
-                result = rightType;
-            }
+            int reference = i != 0 ? leftType : rightType;
+            result = i != 0 ? rightType : leftType;
             if (reference == 22) {
                 goto success;
             }

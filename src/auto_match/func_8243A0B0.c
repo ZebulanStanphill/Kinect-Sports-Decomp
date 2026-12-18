@@ -1,132 +1,211 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82437EC8(void *, int);
-extern int fn_8243B890(void);
-extern float lbl_821CC160;
-typedef struct Sub {
-  char pad[0xf8]; int f0f8; char pad1[0x114 - 0xfc]; int f114; char pad2[0x148 - 0x118];
-  unsigned f148; unsigned f14c; unsigned f150; unsigned f154; unsigned f158; char pad3[0x164 - 0x15c];
-  int f164; int f168; char pad4[0x18c - 0x16c]; float f18c;
-} Sub;
-typedef struct Obj Obj;
-typedef struct { int pad[4]; void (*f10)(Obj *); } OVT;
-struct Obj { OVT *vt; char pad[0x3c]; Sub *sub; };
-typedef struct { int p0; char pad[0x24]; int f28; int f2c; } I2;
-typedef struct { int pad; I2 *i4; } Item;
-typedef struct {
-  char pad[0x1c4]; Obj **objs; char pad1[0x1d4 - 0x1c8]; int idx; char pad2[0x1ec - 0x1d8]; unsigned f1ec;
-  char pad3[0x214 - 0x1f0]; unsigned char f214; char pad4[0x2b0 - 0x215]; int f2b0; char pad5[0x2e0 - 0x2b4]; int f2e0; int pad6; float f2e8; float f2ec;
-  char pad7[0x340 - 0x2f0]; int f340; char pad8[0x350 - 0x344]; int begin; int end;
-} Ctx;
-typedef struct { char pad[0x14]; int f14; char pad1[0x40 - 0x18]; Ctx *c; } Top;
-#define OBJ(t) ((t)->c->idx == -1 ? (Obj *)0 : (t)->c->objs[(t)->c->idx])
-void fn_8243A0B0(Top *param_1, int param_2)
+typedef struct Progress_8243A0B0 {
+    char pad000[0xf8];
+    int finished; /* 0xf8 */
+    char pad0fc[0x18];
+    int state; /* 0x114 */
+    char pad118[0x30];
+    unsigned int row;    /* 0x148 */
+    unsigned int column; /* 0x14c */
+    unsigned int pad150;
+    unsigned int rows;    /* 0x154 */
+    unsigned int columns; /* 0x158 */
+    char pad15c[8];
+    int start;   /* 0x164 */
+    int current; /* 0x168 */
+    char pad16c[0x20];
+    float time; /* 0x18c */
+} Progress_8243A0B0;
+
+typedef struct Stage_8243A0B0 Stage_8243A0B0;
+
+typedef struct StageVtbl_8243A0B0 {
+    void *pad00[4];
+    void (*Update)(Stage_8243A0B0 *self); /* 0x10 */
+} StageVtbl_8243A0B0;
+
+struct Stage_8243A0B0 {
+    StageVtbl_8243A0B0 *vtbl;
+    char pad04[0x3c];
+    Progress_8243A0B0 *progress; /* 0x40 */
+};
+
+typedef struct Target_8243A0B0 {
+    char pad000[0x118];
+    int visible; /* 0x118 */
+} Target_8243A0B0;
+
+typedef struct Marker_8243A0B0 {
+    char pad000[0x190];
+    Target_8243A0B0 **target; /* 0x190 */
+} Marker_8243A0B0;
+
+typedef struct Player_8243A0B0 {
+    char pad000[0x190];
+    Marker_8243A0B0 *marker; /* 0x190 */
+    char pad194[0x3c];
+    int hidden; /* 0x1d0 */
+} Player_8243A0B0;
+
+typedef struct Slot_8243A0B0 {
+    int player; /* Player_8243A0B0 *; the original null-tests it with a signed compare */
+    char pad04[0x24];
+    int show;  /* 0x28 */
+    int shown; /* 0x2c */
+} Slot_8243A0B0;
+
+typedef struct Racer_8243A0B0 {
+    int id;
+    Slot_8243A0B0 *slot;
+} Racer_8243A0B0;
+
+typedef struct Entry_8243A0B0 {
+    Racer_8243A0B0 *racer;
+    int lane;
+} Entry_8243A0B0;
+
+typedef struct EntryVector_8243A0B0 {
+    Entry_8243A0B0 *first;
+    Entry_8243A0B0 *last;
+} EntryVector_8243A0B0;
+
+typedef struct Game_8243A0B0 {
+    char pad000[0x1c4];
+    Stage_8243A0B0 **stages; /* 0x1c4 */
+    char pad1c8[0xc];
+    int stage; /* 0x1d4 */
+    char pad1d8[0x14];
+    int paused; /* 0x1ec */
+    char pad1f0[0x24];
+    unsigned char skip; /* 0x214 */
+    char pad215[0x9b];
+    int started; /* 0x2b0 */
+    char pad2b4[0x2c];
+    int timer; /* 0x2e0 */
+    int pad2e4;
+    float elapsed;   /* 0x2e8 */
+    float remaining; /* 0x2ec */
+    char pad2f0[0x50];
+    int selection; /* 0x340 */
+    char pad344[0xc];
+    EntryVector_8243A0B0 entries; /* 0x350 */
+} Game_8243A0B0;
+
+typedef struct Mode_8243A0B0 {
+    char pad00[0x14];
+    int kind; /* 0x14 */
+    char pad18[0x28];
+    Game_8243A0B0 *game; /* 0x40 */
+} Mode_8243A0B0;
+
+extern void fn_82437EC8(Mode_8243A0B0 *self, int event);
+extern void fn_8243B890(void);
+
+static unsigned int Size_8243A0B0(EntryVector_8243A0B0 *entries)
 {
-  unsigned uVar3;
-  unsigned char changed;
-  Obj *piVar8;
-  Ctx *c;
-  float fVar2;
-  int iVar4, iVar5, iVar6, iVar7; unsigned uVar9; unsigned char b9;
-  unsigned i;
-  int off;
-  int *pb;
-  Item *item;
-  uVar3 = param_1->c->f1ec;
-  param_1->c->f1ec = param_2;
-  changed = uVar3 != param_2;
-  if (param_2 == 0 && param_1->c->f2b0 == 0) {
-    fn_8243B890();
-    param_1->c->f2b0 = 1;
-  }
-  fVar2 = lbl_821CC160;
-  c = param_1->c;
-  if (c->idx == -1) {
-    c->idx = 0;
-    piVar8 = OBJ(param_1);
-  } else {
-    if (param_1->f14 == 7) return;
-    piVar8 = param_1->c->objs[param_1->c->idx];
-    if (changed) {
-      if (piVar8->sub->f14c + 1U < piVar8->sub->f158) b9 = 1;
-      else b9 = piVar8->sub->f148 + 1U < piVar8->sub->f154;
-      if (!b9 || c->f214 != 0) {
-        param_1->c->f214 = 0;
-        param_1->c->idx = param_1->c->idx + 1;
-        piVar8 = OBJ(param_1);
-      } else {
-        iVar6 = (int)piVar8->sub;
-        if (*(int *)(iVar6 + 0xf8) == 0 && *(int *)(iVar6 + 0x14c) + 1U < *(unsigned *)(iVar6 + 0x158)) *(int *)(iVar6 + 0x14c) = *(int *)(iVar6 + 0x14c) + 1;
-        else { piVar8->sub->f14c = 0; piVar8->sub->f148 = piVar8->sub->f148 + 1; }
-        piVar8->sub->f18c = fVar2;
-        piVar8->sub->f168 = piVar8->sub->f164;
-      }
+    return entries->last - entries->first;
+}
+
+static Stage_8243A0B0 *CurrentStage_8243A0B0(Mode_8243A0B0 *self)
+{
+    if (self->game->stage == -1) {
+        return 0;
     }
-  }
-  piVar8->vt->f10(piVar8);
-  c = param_1->c;
-  if (c->idx == -1) iVar7 = 0; else iVar7 = (int)param_1->c->objs[param_1->c->idx];
-  if (((Obj *)iVar7)->sub->f0f8 == 0) {
-    if (c->idx == -1) iVar7 = 0; else iVar7 = (int)param_1->c->objs[param_1->c->idx];
-    iVar4 = 1;
-    if (((Obj *)iVar7)->sub->f114 != 5) goto L2;
-  }
-  iVar4 = 0;
-L2:
-  pb = &c->begin;
-  i = 0;
-  if ((c->end - c->begin) >> 3 != 0) {
-    off = 0;
-    do {
-      item = *(Item **)(off + *pb);
-      iVar7 = item->i4->p0;
-      if (iVar7 != 0) {
-        uVar9 = *(unsigned *)(iVar7 + 400);
-        if (iVar4 != 0) {
-          if (uVar9 != 0) *(int *)(**(int **)(uVar9 + 400) + 0x118) = 0;
-        } else if (uVar9 != 0) *(int *)(**(int **)(uVar9 + 400) + 0x118) = 1;
-      }
-      item->i4->f28 = iVar4;
-      item = *(Item **)(param_1->c->begin + off);
-      iVar7 = item->i4->p0;
-      if (iVar7 != 0 && (iVar5 = *(int *)(iVar7 + 0x1d0)) == iVar4) {
-        if (iVar4 == 0) iVar5 = iVar5 + 1; else iVar5 = iVar5 - 1;
-        *(int *)(iVar7 + 0x1d0) = iVar5;
-      }
-      i = i + 1;
-      off = off + 8;
-      item->i4->f2c = iVar4;
-      pb = &param_1->c->begin;
-    } while (i < (unsigned)((param_1->c->end - *pb) >> 3));
-  }
-  param_1->c->f2e0 = 0;
-  param_1->c->f2e8 = fVar2;
-  param_1->c->f2ec = fVar2;
-  param_1->c->f340 = -1;
-  fn_82437EC8(param_1, 2);
+    return self->game->stages[self->game->stage];
+}
+
+void fn_8243A0B0(Mode_8243A0B0 *self, int paused)
+{
+    Game_8243A0B0 *game;
+    Stage_8243A0B0 *stage;
+    unsigned char changed;
+    int show;
+    unsigned int i;
+
+    {
+        int previous = self->game->paused;
+
+        self->game->paused = paused;
+        changed = previous != paused;
+    }
+    if (paused == 0 && self->game->started == 0) {
+        fn_8243B890();
+        self->game->started = 1;
+    }
+    game = self->game;
+    if (game->stage == -1) {
+        self->game->stage = 0;
+        stage = CurrentStage_8243A0B0(self);
+    } else {
+        if (self->kind == 7) {
+            return;
+        }
+        stage = self->game->stages[self->game->stage];
+        if (changed) {
+            unsigned char more;
+
+            if (stage->progress->column + 1 < stage->progress->columns) {
+                more = 1;
+            } else {
+                more = stage->progress->row + 1 < stage->progress->rows;
+            }
+            if (!more || game->skip != 0) {
+                self->game->skip = 0;
+                self->game->stage++;
+                stage = CurrentStage_8243A0B0(self);
+            } else {
+                Progress_8243A0B0 *progress = stage->progress;
+
+                if (progress->finished == 0 && stage->progress->column + 1 < stage->progress->columns) {
+                    progress->column++;
+                } else {
+                    stage->progress->column = 0;
+                    stage->progress->row++;
+                }
+                stage->progress->time = 0.0f;
+                stage->progress->current = stage->progress->start;
+            }
+        }
+    }
+    stage->vtbl->Update(stage);
+    game = self->game;
+    if ((game->stage == -1 ? 0 : self->game->stages[self->game->stage])->progress->finished == 0 &&
+        (game->stage == -1 ? 0 : self->game->stages[self->game->stage])->progress->state != 5) {
+        show = 1;
+    } else {
+        show = 0;
+    }
+    for (i = 0; i < Size_8243A0B0(&self->game->entries); i++) {
+        Racer_8243A0B0 *racer = self->game->entries.first[i].racer;
+        int player = racer->slot->player;
+
+        if (player != 0) {
+            Marker_8243A0B0 *marker = ((Player_8243A0B0 *)player)->marker;
+
+            if (show) {
+                if (marker != 0) {
+                    (*marker->target)->visible = 0;
+                }
+            } else if (marker != 0) {
+                (*marker->target)->visible = 1;
+            }
+        }
+        racer->slot->show = show;
+        racer = self->game->entries.first[i].racer;
+        player = racer->slot->player;
+        if (player != 0 && ((Player_8243A0B0 *)player)->hidden == show) {
+            int *hidden = &((Player_8243A0B0 *)player)->hidden;
+
+            if (show == 0) {
+                (*hidden)++;
+            } else {
+                (*hidden)--;
+            }
+        }
+        racer->slot->shown = show;
+    }
+    self->game->timer = 0;
+    self->game->elapsed = 0.0f;
+    self->game->remaining = 0.0f;
+    self->game->selection = -1;
+    fn_82437EC8(self, 2);
 }

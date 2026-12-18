@@ -5,7 +5,7 @@ extern void fn_8305D688(void *, int, void *);
 extern int fn_83066788(void *, void *, float);
 extern unsigned int _CountLeadingZeros(unsigned int);
 
-char fn_83066928(void *a, void *list, float x, unsigned char *out)
+int fn_83066928(void *a, void *list, float x, unsigned char *out)
 {
     int bal;
     int n0;
@@ -74,10 +74,7 @@ second:
     }
     if (bal == 0) {
         v = fn_82810280(a, fn_8305D618(list));
-        if (v <= 0.0f) {
-            return 2;
-        }
-        return 1;
+        return v > 0.0f ? 1 : 2;
     }
     return (_CountLeadingZeros(bal) == 0) + 1;
 }

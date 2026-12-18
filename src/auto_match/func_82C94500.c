@@ -64,8 +64,13 @@ int fn_82C94500(Decoder_82C94500 *dec, unsigned int *mbFlags, short *coefs, int 
                 dec->frameMode == 4 || dec->blockTypes[index - stride - 1] == 0x4000) {
                 topLeftValue = top[dec->topIndex - 16];
             }
-            topValue = top[dec->topIndex];
-            leftValue = left[dec->leftIndex];
+            {
+                int ti = dec->topIndex;
+                int li = dec->leftIndex;
+
+                topValue = top[ti];
+                leftValue = left[li];
+            }
             fn_82C942F0(dec, block, mbFlags, &topValue, &leftValue, &topLeftValue);
             if (abs(topLeftValue - leftValue) < abs(topLeftValue - topValue)) {
                 dir = dec->dirTop;

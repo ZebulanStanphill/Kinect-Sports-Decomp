@@ -1,44 +1,97 @@
-typedef char *va_list;
-extern void __cdecl __va_start(va_list *, ...);
-typedef struct { char pad[4]; unsigned int sink; char pad8[2]; char flag; char pad2[1]; char tail[1]; } Ent_826ADE60;
-typedef struct { char pad[0x74]; unsigned int *src; char pad2[0x28]; Ent_826ADE60 *ent; } Obj_826ADE60;
-typedef struct { const char *p; int len; } View_826ADE60;
-typedef struct { int mode; char *buf; int cap; } Desc_826ADE60;
-extern void fn_826AACB0(Desc_826ADE60 *, const char *, View_826ADE60 *, void *);
+#include <string.h>
 
-void fn_826ADE60(Obj_826ADE60 *o, const char *fmt, ...)
+typedef char *va_list;
+void __cdecl __va_start(va_list *, ...);
+#define va_start(ap, x) (__va_start(&(ap), (x)))
+
+typedef struct Sink_826ADE60 Sink_826ADE60;
+
+typedef struct SinkVtbl_826ADE60 {
+    void *slot0;
+    void (*Write)(Sink_826ADE60 *self, int level, const char *format, va_list args);
+} SinkVtbl_826ADE60;
+
+struct Sink_826ADE60 {
+    const SinkVtbl_826ADE60 *vt;
+};
+
+typedef struct Source_826ADE60 Source_826ADE60;
+
+typedef struct SourceVtbl_826ADE60 {
+    void *slots[37];
+    Sink_826ADE60 *(*GetSink)(Source_826ADE60 *self); /* 0x94 */
+} SourceVtbl_826ADE60;
+
+struct Source_826ADE60 {
+    const SourceVtbl_826ADE60 *vt;
+};
+
+typedef struct Log_826ADE60 {
+    int pad00;
+    Sink_826ADE60 *sink; /* 0x04 */
+    char pad08[2];
+    unsigned char prefix; /* 0x0a */
+    char pad0b;
+    char name[4]; /* 0x0c */
+} Log_826ADE60;
+
+typedef struct Context_826ADE60 {
+    char pad00[0x74];
+    Source_826ADE60 *source; /* 0x74 */
+    char pad78[0x28];
+    Log_826ADE60 *log; /* 0xa0 */
+} Context_826ADE60;
+
+typedef struct StringView_826ADE60 {
+    const char *data;
+    unsigned int size;
+} StringView_826ADE60;
+
+typedef struct Buffer_826ADE60 {
+    int mode;
+    char *data;
+    unsigned int capacity;
+} Buffer_826ADE60;
+
+extern void fn_826AACB0(Buffer_826ADE60 *out, const char *format, StringView_826ADE60 *arg0, char *arg1);
+
+/* Writes a formatted message to the log sink; a prefixed log first formats "message : name". */
+void fn_826ADE60(Context_826ADE60 *context, const char *format, ...)
 {
-  struct { va_list ap; int padap; View_826ADE60 view; Desc_826ADE60 desc; } L;
-  char buf[0x100];
-  Ent_826ADE60 *e;
-  unsigned int *sink;
-  const char *p;
-  __va_start(&L.ap, fmt);
-  e = o->ent;
-  if (e != 0) {
-    if (e->sink == 0)
-      return;
-    if (e->flag == 0) {
-      sink = (unsigned int *)e->sink;
-    } else {
-      p = fmt;
-      while (*p++ != 0) {
-      }
-      L.view.len = (int)(p - fmt) - 1;
-      if (fmt[L.view.len - 1] == '\n')
-        L.view.len = L.view.len - 1;
-      L.desc.mode = 2;
-      L.desc.buf = buf;
-      L.desc.cap = 0x100;
-      L.view.p = fmt;
-      fn_826AACB0(&L.desc, "{0} : {1}\n", &L.view, e->tail);
-      sink = (unsigned int *)e->sink;
-      fmt = buf;
+    va_list args;
+    StringView_826ADE60 message;
+    Buffer_826ADE60 out;
+    char buffer[0x100];
+    Log_826ADE60 *log;
+    Sink_826ADE60 *sink;
+
+    va_start(args, format);
+    log = context->log;
+    if (log != 0) {
+        if (log->sink == 0) {
+            return;
+        }
+        if (log->prefix) {
+            unsigned int size = strlen(format);
+
+            if (format[size - 1] == '\n') {
+                size--;
+            }
+            message.data = format;
+            message.size = size;
+            out.mode = 2;
+            out.data = buffer;
+            out.capacity = 0x100;
+            fn_826AACB0(&out, "{0} : {1}\n", &message, log->name);
+            log->sink->vt->Write(log->sink, 0x20, buffer, args);
+        } else {
+            log->sink->vt->Write(log->sink, 0x20, format, args);
+        }
+        return;
     }
-  } else {
-    if ((*(unsigned int (**)(unsigned int *))(*o->src + 0x94))(o->src) == 0)
-      return;
-    sink = (unsigned int *)(*(unsigned int (**)(unsigned int *))(*o->src + 0x94))(o->src);
-  }
-  (*(void (**)(unsigned int *, int, const char *, va_list))(*sink + 4))(sink, 0x20, fmt, L.ap);
+    if (context->source->vt->GetSink(context->source) == 0) {
+        return;
+    }
+    sink = context->source->vt->GetSink(context->source);
+    sink->vt->Write(sink, 0x20, format, args);
 }

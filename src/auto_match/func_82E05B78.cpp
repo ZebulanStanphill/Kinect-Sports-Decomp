@@ -30,11 +30,16 @@ extern "C" void fn_82E05A40(hkArrayBase<hkGeometry_82E05B78::Triangle> *self, hk
 template <typename T> static HK_FORCE_INLINE int indexOf(const hkArray<T> &a, const T &t)
 {
     const int size = a.getSize();
-    const T *data = &a[0];
-    for (int i = 0; i < size; ++i) {
-        if (data[i] == t) {
-            return i;
-        }
+    int i = 0;
+    if (i < size) {
+        const T *p = a.m_data;
+        do {
+            if (*p == t) {
+                return i;
+            }
+            ++i;
+            ++p;
+        } while (i < size);
     }
     return -1;
 }

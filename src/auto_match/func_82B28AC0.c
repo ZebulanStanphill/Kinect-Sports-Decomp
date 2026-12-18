@@ -1,104 +1,109 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int *auStack_68;
-extern int fn_82AD1918();
-extern int fn_82AD1978();
-extern int fn_82B25248();
-extern int fn_82B82D28();
-extern int fn_82B84350();
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
+typedef struct Node_82B28AC0 Node_82B28AC0;
 
+typedef struct NodeFlags_82B28AC0 {
+    unsigned int reserved28 : 4;
+    unsigned int sourceCount : 3;
+    unsigned int reserved13 : 12;
+    unsigned int kind : 3;
+    unsigned int swizzle : 5;
+    unsigned int modifier : 5;
+} NodeFlags_82B28AC0;
 
-void fn_82B28AC0(int param_1,uint param_2,uint *param_3,int param_4,uint param_5,uint param_6
-                  ,uint param_7)
+typedef struct Chain_82B28AC0 {
+    unsigned int next;   /* tagged address of the next node's prev slot */
+    Node_82B28AC0 *prev; /* 0x04 */
+} Chain_82B28AC0;
 
+struct Node_82B28AC0 {
+    NodeFlags_82B28AC0 flags; /* 0x00 */
+    Node_82B28AC0 *users;     /* 0x04 */
+    Node_82B28AC0 *nextUser;  /* 0x08 */
+    Node_82B28AC0 *owner;     /* 0x0c */
+    char pad10[0xc];
+    void *type; /* 0x1c */
+    char pad20[0x4];
+    Chain_82B28AC0 chain; /* 0x24 */
+    void *sources[1];     /* 0x2c */
+};
+
+typedef struct Compiler_82B28AC0 {
+    char pad0[0x28c];
+    void *pass; /* 0x28c */
+} Compiler_82B28AC0;
+
+extern void fn_82B25248(Compiler_82B28AC0 *compiler, Node_82B28AC0 *node, void *pass);
+extern Node_82B28AC0 *fn_82B84350(Compiler_82B28AC0 *compiler, void *type, int flags, unsigned int count);
+extern void fn_82B82D28(Node_82B28AC0 *node, unsigned int index, Node_82B28AC0 **source,
+                        unsigned int *swizzle, unsigned int *modifier, int a, int b, int c);
+extern void *fn_82AD1918(Compiler_82B28AC0 *compiler, Node_82B28AC0 *source, unsigned int swizzle,
+                         unsigned int modifier);
+extern void *fn_82AD1978(Node_82B28AC0 *node, void *source);
+
+static __forceinline void InsertAfter_82B28AC0(unsigned int head, unsigned int node)
 {
-  uint uVar1;
-  uint uVar3;
-  undefined4 uVar2;
-  undefined4 uVar4;
-  uint uVar5;
-  uint uVar6;
-  uint uVar7;
-  uint *puVar8;
-  uint *puVar9;
-  undefined4 *puVar10;
-  int uVar11;
-  unsigned char uVar12;
-  struct {uint last,mid,first;} tmp;
-  
-  fn_82B25248(param_1,param_3[3],*(undefined4 *)(param_1 + 0x28c));
-  uVar5 = *param_3;
-  uVar12 = (uint)(uVar5 >> 0x19) & 7;
-  if (uVar12 == 1) {
-    puVar9 = (uint *)(param_3[3] + 4);
-    for (puVar8 = (uint *)*puVar9; puVar8 != param_3; puVar8 = (uint *)puVar8[2]) {
-      puVar9 = puVar8 + 2;
-    }
-    *puVar9 = param_3[2];
-    param_3[2] = *(uint *)(param_5 + 4);
-    *(uint **)(param_5 + 4) = param_3;
-    param_3[3] = param_5;
-    *param_3 = (uint)((param_6 & 0xffffffff) << 5) & 0x360 | 0x1c80 | *param_3 & 0xfffffc80 |
-               (uint)param_7 & 0x1f;
-  }
-  else {
-    uVar3 = fn_82B84350(param_1,*(undefined4 *)(param_2 + 0x1c),0,uVar12);
-    {uint *h=(uint*)((param_2&~1u)+0x24);uint *p=(uint*)((uVar3&~1u)+0x24);uint owner=(uint)h-0x24;uint link=(uint)p-0x24;p[0]=h[0];*(uint*)(h[0]&~1u)=link;p[1]=owner;h[0]=(uint)(p+1);}
-    uVar11=0;
-    if ((uVar5 >> 0x19 & 7) != 0) {
-      puVar10 = (undefined4 *)(uVar3 + 0x2c);
-      do {
-        if ((int)uVar11 == param_4){uVar7=param_7;uVar6=param_6;uVar5=param_5;}else {
-          fn_82B82D28(param_3,uVar11,&tmp.first,&tmp.mid,&tmp.last,0,0,0);
-          uVar7 = (uint)tmp.last;
-          uVar6 = (uint)tmp.mid;
-          uVar5 = tmp.first;
-        }
-        uVar2 = fn_82AD1918(param_1,uVar5,uVar6,uVar7);
-        uVar4 = fn_82AD1978(uVar3,uVar2);
-        {uint *slot=puVar10;*slot=uVar4;}
-        uVar11 = uVar11 + 1;
-        puVar10 = puVar10 + 1;
-      } while ((uVar11 & 0xffffffff) < uVar12);
-    }
-    puVar9 = (uint *)(param_3[3] + 4);
-    for (puVar8 = (uint *)*puVar9; puVar8 != param_3; puVar8 = (uint *)puVar8[2]) {
-      puVar9 = puVar8 + 2;
-    }
-    *puVar9 = param_3[2];
-    param_3[2] = *(uint *)(uVar3 + 4);
-    *(uint **)(uVar3 + 4) = param_3;
-    param_3[3] = uVar3;
-    *param_3 = *param_3 & 0xffffe000 | 0x1c80;
-    fn_82B25248(param_1,uVar3,*(undefined4 *)(param_1 + 0x28c));
-  }
-  return;
+    Chain_82B28AC0 *headChain = (Chain_82B28AC0 *)((head & ~1u) + 0x24);
+    Chain_82B28AC0 *nodeChain = (Chain_82B28AC0 *)((node & ~1u) + 0x24);
+
+    nodeChain->next = headChain->next;
+    *(Node_82B28AC0 **)(headChain->next & ~1u) = (Node_82B28AC0 *)((char *)nodeChain - 0x24);
+    nodeChain->prev = (Node_82B28AC0 *)((char *)headChain - 0x24);
+    headChain->next = (unsigned int)&nodeChain->prev;
 }
 
+static __forceinline void SetOwner_82B28AC0(Node_82B28AC0 *node, Node_82B28AC0 *owner)
+{
+    Node_82B28AC0 **link;
+    Node_82B28AC0 *user;
+
+    link = &node->owner->users;
+    user = *link;
+    while (user != node) {
+        link = &user->nextUser;
+        user = *link;
+    }
+    *link = node->nextUser;
+    node->nextUser = owner->users;
+    owner->users = node;
+    node->owner = owner;
+}
+
+static __forceinline void SetSource_82B28AC0(Node_82B28AC0 *node, Node_82B28AC0 *owner, unsigned int swizzle,
+                                             unsigned int modifier)
+{
+    SetOwner_82B28AC0(node, owner);
+    node->flags.modifier = modifier;
+    node->flags.swizzle = swizzle | 4;
+    node->flags.kind = 7;
+}
+
+void fn_82B28AC0(Compiler_82B28AC0 *compiler, Node_82B28AC0 *parent, Node_82B28AC0 *node, int index,
+                 Node_82B28AC0 *source, unsigned int swizzle, unsigned int modifier)
+{
+    unsigned int count;
+    int i;
+    Node_82B28AC0 *merged;
+
+    fn_82B25248(compiler, node->owner, compiler->pass);
+    count = node->flags.sourceCount;
+    if (count == 1) {
+        SetSource_82B28AC0(node, source, swizzle, modifier);
+        return;
+    }
+    merged = fn_82B84350(compiler, parent->type, 0, count);
+    InsertAfter_82B28AC0((unsigned int)parent, (unsigned int)merged);
+    for (i = 0; (unsigned int)i < count; i++) {
+        if (i == index) {
+            merged->sources[i] = fn_82AD1978(merged, fn_82AD1918(compiler, source, swizzle, modifier));
+        } else {
+            unsigned int readModifier;
+            unsigned int readSwizzle;
+            Node_82B28AC0 *readSource;
+
+            fn_82B82D28(node, i, &readSource, &readSwizzle, &readModifier, 0, 0, 0);
+            merged->sources[i] =
+                fn_82AD1978(merged, fn_82AD1918(compiler, readSource, readSwizzle, readModifier));
+        }
+    }
+    SetSource_82B28AC0(node, merged, 0, 0);
+    fn_82B25248(compiler, merged, compiler->pass);
+}
