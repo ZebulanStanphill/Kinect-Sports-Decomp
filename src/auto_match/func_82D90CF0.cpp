@@ -61,8 +61,8 @@ class BroadPhase_82D90CF0 : public hkpBroadPhase
     virtual void f20();
     virtual void f24();
     virtual void f28();
-    virtual void updateAabbsUint32(hkpTypedBroadPhaseHandle **objects, const hkAabbUint32 *aabbs, int numObjects,
-                                   hkArray<hkpBroadPhaseHandlePair_82D90CF0> &addedPairs,
+    virtual void updateAabbsUint32(hkpTypedBroadPhaseHandle **objects, const hkAabbUint32 *aabbs,
+                                   int numObjects, hkArray<hkpBroadPhaseHandlePair_82D90CF0> &addedPairs,
                                    hkArray<hkpBroadPhaseHandlePair_82D90CF0> &removedPairs); // +0x2c
 };
 
@@ -74,8 +74,8 @@ struct UpdateEntityBPOperation_82D90CF0 {
 
 extern "C" {
 void fn_82D80C48(hkpWorld *world, UpdateEntityBPOperation_82D90CF0 *operation); // queueOperation
-void fn_82D80C18(hkpWorld *world);                                             // executePendingOperations
-void fn_82D80C30(hkpWorld *world);                                             // executePendingBodyOperations
+void fn_82D80C18(hkpWorld *world);                                              // executePendingOperations
+void fn_82D80C30(hkpWorld *world); // executePendingBodyOperations
 void fn_82DBA1E0(hkpProcessCollisionInput *input, hkpEntity **entities, int numEntities);
 void fn_83088640(hkArray<hkpBroadPhaseHandlePair_82D90CF0> &newPairs,
                  hkArray<hkpBroadPhaseHandlePair_82D90CF0> &delPairs); // removeDuplicates
@@ -99,8 +99,7 @@ static HK_FORCE_INLINE void unlockAndAttemptToExecutePendingOperations(hkpWorld 
 }
 
 // The collidable's integer AABB grown by its expansion bytes.
-static HK_FORCE_INLINE void getExpandedAabbUint32(const hkAabbUint32 &data,
-                                                  hkAabbUint32 &aabbOut)
+static HK_FORCE_INLINE void getExpandedAabbUint32(const hkAabbUint32 &data, hkAabbUint32 &aabbOut)
 {
     int shift = data.m_expansionShift;
     hkUint32 min0 = data.m_min[0] - (data.m_expansionMin[0] << shift);
@@ -135,19 +134,21 @@ extern "C" void fn_82D90CF0(hkpWorld *world, hkpEntity *entity)
         LocalArray_82D90CF0<hkpBroadPhaseHandlePair_82D90CF0> delPairs(world->m_broadPhaseQuerySize);
 
         const hkAabbUint32 &data = reinterpret_cast<const hkAabbUint32 &>(collidable->m_boundingVolumeData);
-        if (collidable->m_boundingVolumeData.m_min[0] > collidable->m_boundingVolumeData.m_max[0]) {
+        if (data.m_min[0] > data.m_max[0]) {
             fn_82DBA1E0(world->m_collisionInput, &entity, 1);
         }
 
         hkpTypedBroadPhaseHandle *thisObj = &collidable->m_broadPhaseHandle;
         hkAabbUint32 aabb;
         getExpandedAabbUint32(data, aabb);
-        static_cast<BroadPhase_82D90CF0 *>(world->m_broadPhase)->updateAabbsUint32(&thisObj, &aabb, 1, newPairs, delPairs);
+        static_cast<BroadPhase_82D90CF0 *>(world->m_broadPhase)
+            ->updateAabbsUint32(&thisObj, &aabb, 1, newPairs, delPairs);
 
         if (newPairs.getSize() + delPairs.getSize() > 0) {
             fn_83088640(newPairs, delPairs);
             fn_830885D0(world->m_broadPhaseDispatcher, delPairs.begin(), delPairs.getSize());
-            fn_83088518(world->m_broadPhaseDispatcher, newPairs.begin(), newPairs.getSize(), world->m_collisionFilter);
+            fn_83088518(world->m_broadPhaseDispatcher, newPairs.begin(), newPairs.getSize(),
+                        world->m_collisionFilter);
         }
     }
     unlockAndAttemptToExecutePendingOperations(world);

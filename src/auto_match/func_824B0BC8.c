@@ -1,82 +1,73 @@
 #include "xdk/vectorintrinsics.h"
 
-extern float fn_828095F8();
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+typedef struct History_824B0BC8 {
+    char pad0[0x40];
+    __vector4 direction; /* 0x40 */
+    char pad50[0x90 - 0x50];
+    float minSpeed; /* 0x90 */
+} History_824B0BC8;
 
-void fn_824B0BC8(unsigned int r3, double f1, __vector4 v1)
+typedef struct Self_824B0BC8 {
+    char pad0[0x3c];
+    History_824B0BC8 *history; /* 0x3c */
+} Self_824B0BC8;
+
+extern float fn_828095F8(float x);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r31;
-    double f0, f30, f31;
-    __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-32))) = (double)(f30);
-    *(double *)((stack + (-24))) = (double)(f31);
-    v0 = __vmsum3fp(v1, v1);
-    v13 = __vspltisw(0x1);
-    v6 = __vspltisw(0x0);
-    r11 = ((unsigned int)stack) + (80);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    f30 = f1;
-    r31 = r3;
-    v13 = __vcfsx(v13, 0x1);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    v12 = __vrsqrtefp(v0);
-    v10 = __vmulfp(v0, v13);
-    v8 = __vcmpeqfp(v0, v6);
-    v9 = __vmulfp(v12, v12);
-    v7 = __vnmsubfp(v10, v9, v13);
-    v12 = __vmaddfp(v12, v7, v12);
-    v12 = __vmulfp(v0, v12);
-    v10 = __vsel(v12, v0, v8);
-    *(__vector4 *)(r11) = v10;
-    f31 = (double)(*(const float *)((stack + (80))));
-    if (((f31) != (f0))) goto L_824B0C3C;
-    r3 = 1;
-    goto L_824B0CD8;
-L_824B0C3C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (60))));
-    r10 = 64;
-    v12 = __vrsqrtefp(v0);
-    v10 = v0;
-    v7 = __vmulfp(v0, v13);
-    r9 = ((unsigned int)stack) + (80);
-    v5 = __vcmpeqfp(v0, v6);
-    v3 = *(const __vector4 *)(((const char *)(r11) + (64)));
-    v4 = __vmsum3fp(v3, v3);
-    v9 = __vmulfp(v12, v12);
-    v0 = __vrsqrtefp(v4);
-    v11 = v4;
-    v8 = __vmulfp(v4, v13);
-    v6 = __vcmpeqfp(v4, v6);
-    v4 = __vnmsubfp(v7, v9, v13);
-    v9 = __vmulfp(v0, v0);
-    v7 = __vmaddfp(v12, v4, v12);
-    v12 = __vnmsubfp(v8, v9, v13);
-    v13 = __vmulfp(v1, v7);
-    v0 = __vmaddfp(v0, v12, v0);
-    v12 = __vsel(v13, v10, v5);
-    v0 = __vmulfp(v3, v0);
-    v13 = __vsel(v0, v11, v6);
-    v0 = __vmsum3fp(v12, v13);
-    *(__vector4 *)(r9) = v0;
-    f1 = (double)(*(const float *)((stack + (80))));
-    f1 = fn_828095F8(f1);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (60))));
-    r11 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)(((char *)(r10) + (144))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (548))));
-    f0 = (double)(float)(f1 * f0);
-    if (((f31) < (f0))) goto L_824B0CD4;
-    r3 = 1;
-    if (((f0) < (f30))) goto L_824B0CD8;
-L_824B0CD4:
-    r3 = 0;
-L_824B0CD8:
-    f30 = (double)(*(const double *)((stack + (-32))));
-    f31 = (double)(*(const double *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+/* True when the motion is fast enough and within maxAngle degrees of the recorded direction; no
+   motion at all also counts. */
+int fn_824B0BC8(Self_824B0BC8 *self, float maxAngle, __vector4 motion)
+{
+    __vector4 length;
+    __vector4 dot;
+    float speed;
+    float degrees;
+
+    length = Length3(motion);
+    speed = length.vector4_f32[0];
+    if (speed == 0.0f) {
+        return 1;
+    }
+    dot = __vmsum3fp(Normalize3(motion), Normalize3(self->history->direction));
+    degrees = fn_828095F8(dot.vector4_f32[0]) * 57.295776f;
+    if (speed >= self->history->minSpeed && degrees < maxAngle) {
+        return 1;
+    }
+    return 0;
 }

@@ -8,52 +8,52 @@ __vector4 __vmulfp(__vector4 a, __vector4 b);
 
 typedef struct Light_826100B8 {
     int pad0;
-    float enabled;          /* 0x04 */
+    float enabled; /* 0x04 */
     int pad8[2];
-    int type;               /* 0x10 */
-    float a[3];             /* 0x14 */
-    float b[3];             /* 0x20 */
-    float c[3];             /* 0x2c..: c[0] unused */
+    int type;   /* 0x10 */
+    float a[3]; /* 0x14 */
+    float b[3]; /* 0x20 */
+    float c[3]; /* 0x2c..: c[0] unused */
 } Light_826100B8;
 
 typedef struct Src_826100B8 {
     int pad0;
-    float off;              /* 0x04 */
+    float off; /* 0x04 */
     int pad8[2];
-    int type;               /* 0x10 */
-    float pos[3];           /* 0x14 */
-    float dir[3];           /* 0x20 */
-    unsigned int color0;    /* 0x2c */
-    float range;            /* 0x30 */
-    float falloff;          /* 0x34 */
-    float att[4];           /* 0x38 */
-    unsigned int color1;    /* 0x48 */
-    unsigned int color2;    /* 0x4c */
-    float intensity;        /* 0x50 */
+    int type;            /* 0x10 */
+    float pos[3];        /* 0x14 */
+    float dir[3];        /* 0x20 */
+    unsigned int color0; /* 0x2c */
+    float range;         /* 0x30 */
+    float falloff;       /* 0x34 */
+    float att[4];        /* 0x38 */
+    unsigned int color1; /* 0x48 */
+    unsigned int color2; /* 0x4c */
+    float intensity;     /* 0x50 */
 } Src_826100B8;
 
 typedef struct Dst_826100B8 {
     char pad0[0xb0];
-    int type;               /* 0xb0 */
-    float dir[3];           /* 0xb4 */
-    float att[4];           /* 0xc0 */
-    __vector4 color0;       /* 0xd0 */
-    __vector4 color1;       /* 0xe0 */
-    __vector4 color2;       /* 0xf0 */
-    float pos[3];           /* 0x100 */
+    int type;         /* 0xb0 */
+    float dir[3];     /* 0xb4 */
+    float att[4];     /* 0xc0 */
+    __vector4 color0; /* 0xd0 */
+    __vector4 color1; /* 0xe0 */
+    __vector4 color2; /* 0xf0 */
+    float pos[3];     /* 0x100 */
     int pad10c;
-    int spotType;           /* 0x110 */
-    float spotDir[3];       /* 0x114 */
-    float spotAtt[4];       /* 0x120 */
-    __vector4 spotColor0;   /* 0x130 */
-    __vector4 spotColor1;   /* 0x140 */
-    __vector4 spotColor2;   /* 0x150 */
-    float spotPos[3];       /* 0x160 */
+    int spotType;         /* 0x110 */
+    float spotDir[3];     /* 0x114 */
+    float spotAtt[4];     /* 0x120 */
+    __vector4 spotColor0; /* 0x130 */
+    __vector4 spotColor1; /* 0x140 */
+    __vector4 spotColor2; /* 0x150 */
+    float spotPos[3];     /* 0x160 */
     int pad16c[25];
-    float range;            /* 0x1d0 */
-    float zero;             /* 0x1d4 */
-    float falloff;          /* 0x1d8 */
-    int noFalloff;          /* 0x1dc */
+    float range;   /* 0x1d0 */
+    float zero;    /* 0x1d4 */
+    float falloff; /* 0x1d8 */
+    int noFalloff; /* 0x1dc */
 } Dst_826100B8;
 
 extern void fn_82552F88(unsigned int c, __vector4 *out);
@@ -71,6 +71,8 @@ void fn_826100B8(Src_826100B8 *self)
     if (self->off != 0.0f) {
         return;
     }
+    /* The original loads the scene pointer from absolute address 0x60 (`lwz r11, 0x60(r0)`), like a member
+       read at offset 0x60 through a null base; the function is only reached through a handler table. */
     dst = *(Dst_826100B8 **)(**(int **)0x60 + 0x1a8);
     fn_82552F88(self->color0, &c0);
     fn_82552F88(self->color1, &c1);

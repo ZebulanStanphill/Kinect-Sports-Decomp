@@ -28,8 +28,9 @@ typedef struct Ctx_8294BB48 {
 extern int fn_829646C8(Ctx_8294BB48 *c, unsigned int a, unsigned int b, unsigned int d);
 extern int fn_829647E8(Ctx_8294BB48 *c, Rec_8294BB48 *r);
 
-int fn_8294BB48(Ctx_8294BB48 *c)
+int fn_8294BB48(Ctx_8294BB48 *ctx)
 {
+    Ctx_8294BB48 *c = ctx;
     unsigned int hdr;
     unsigned int n;
     unsigned int i;
@@ -50,16 +51,11 @@ int fn_8294BB48(Ctx_8294BB48 *c)
     found = 0;
     pass = 0;
     do {
-        i = 0;
-        if (n != 0) {
-            do {
-                r1 = c->table[c->cur->b[i]];
-                r2 = c->table[c->cur->a[pass * n + i]];
-                if (r2->f4 != r1->f4 || r2->f8 != r1->f8 ||
-                    r2->fc != r1->fc || r2->f10 != r1->f10)
-                    break;
-                i++;
-            } while (i < n);
+        for (i = 0; i < n; i++) {
+            r1 = c->table[c->cur->b[i]];
+            r2 = ctx->table[c->cur->a[pass * n + i]];
+            if (r2->f4 != r1->f4 || r2->f8 != r1->f8 || r2->fc != r1->fc || r2->f10 != r1->f10)
+                break;
         }
         if (i != n) {
             idx = fn_829646C8(c, (n & 0xfffff) | (1 << 28), n, n);
@@ -80,8 +76,7 @@ int fn_8294BB48(Ctx_8294BB48 *c)
                     j++;
                 } while (j < n);
             }
-            while (idx > c->count ||
-                   (idx != 0 && (c->list[idx - 1]->header & 0xfff00000) == 0x20800000)) {
+            while (idx > c->count || (idx != 0 && (c->list[idx - 1]->header & 0xfff00000) == 0x20800000)) {
                 c->list[idx] = c->list[idx - 1];
                 idx--;
             }

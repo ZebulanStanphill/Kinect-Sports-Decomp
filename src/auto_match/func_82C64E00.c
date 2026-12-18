@@ -2,7 +2,7 @@ typedef struct Reader_82C64E00 {
     unsigned __int64 cache; /* 0x0 */
     int available;          /* 0x8 */
     int pad0c[2];
-    int eof;                /* 0x14 */
+    int eof; /* 0x14 */
 } Reader_82C64E00;
 
 typedef struct HuffmanEntry_82C64E00 {
@@ -14,7 +14,7 @@ typedef struct Decoder_82C64E00 {
     unsigned char pad00[0x54];
     Reader_82C64E00 *reader; /* 0x54 */
     unsigned char pad58[0x68c];
-    int *dcDifferential;     /* 0x6e4 */
+    int *dcDifferential; /* 0x6e4 */
 } Decoder_82C64E00;
 
 extern void fn_82C4E470(Reader_82C64E00 *reader, unsigned int bits);
@@ -55,29 +55,35 @@ static __forceinline unsigned int ReadBits(Reader_82C64E00 *reader, unsigned int
     return value;
 }
 
-void fn_82C64E00(Decoder_82C64E00 *decoder, int *error, const HuffmanEntry_82C64E00 *table, unsigned int lookupBits)
+static __forceinline signed char DecodeVlc(Reader_82C64E00 *reader, const HuffmanEntry_82C64E00 *table,
+                                           unsigned int lookupBits)
 {
-    Reader_82C64E00 *reader;
-    const HuffmanEntry_82C64E00 *entry;
-    unsigned char size;
-    unsigned char bits;
-    int length;
+    const HuffmanEntry_82C64E00 *entry = &table[(unsigned int)(reader->cache >> (64 - lookupBits))];
+    unsigned int size;
 
-    reader = decoder->reader;
-    entry = &table[(unsigned int)(reader->cache >> (64 - lookupBits))];
     fn_82C4E470(reader, entry->length);
     size = entry->value;
     if (size == 0xff) {
         reader->eof = 3;
     }
-    if (decoder->reader->eof != 0) {
+    return size;
+}
+
+void fn_82C64E00(Decoder_82C64E00 *decoder, int *error, const HuffmanEntry_82C64E00 *table,
+                 unsigned int lookupBits)
+{
+    Reader_82C64E00 *reader;
+    unsigned char bits;
+    signed char length = DecodeVlc(decoder->reader, table, lookupBits);
+
+    reader = decoder->reader;
+    if (reader->eof != 0) {
         goto fail;
     }
-    length = (signed char)size;
     if (length != 0) {
-        bits = (unsigned char)ReadBits(decoder->reader, length);
+        bits = (unsigned char)ReadBits(reader, length);
         if (decoder->reader->eof != 0) {
-fail:
+        fail:
             *error = 1;
             *decoder->dcDifferential = 0;
             return;

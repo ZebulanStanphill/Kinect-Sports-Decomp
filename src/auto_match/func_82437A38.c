@@ -113,15 +113,11 @@ void fn_82437A38(Screen_82437A38 *self)
     {
         State_82437A38 *state = self->state;
         if (state->multiple != 0) {
-            View_82437A38 *view = state->scene->avatar->view;
-            unsigned int player = 0;
             if (state->scene->position->split != 0) {
-                float zero = 0.0f;
-                fn_8229F758(view, zero, zero, zero, 0);
-                view = self->state->scene->avatar->view;
-                fn_8229F758(view, zero, zero, zero, 1);
+                fn_8229F758(state->scene->avatar->view, 0.0f, 0.0f, 0.0f, 0);
+                fn_8229F758(self->state->scene->avatar->view, 0.0f, 0.0f, 0.0f, 1);
             } else {
-                fn_8229F758(view, 0.0f, 0.0f, 0.0f, player);
+                fn_8229F758(state->scene->avatar->view, 0.0f, 0.0f, 0.0f, 0);
             }
         }
     }

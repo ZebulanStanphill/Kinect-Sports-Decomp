@@ -1,103 +1,104 @@
-typedef struct Mix_82A5F7B0 {
-    const float *source;
-    float *destination;
-    const float *gains;
-    const float *gainSteps;
-    unsigned int reserved;
-    unsigned int sampleCount;
-    unsigned int inputChannels;
-    unsigned int outputChannels;
-    int accumulate;
-    int mono;
-} Mix_82A5F7B0;
+typedef struct MixParams_82A5F7B0 {
+    const float *source;       /* 0x0 */
+    float *destination;        /* 0x4 */
+    const float *volumes;      /* 0x8 */
+    const float *volumeDeltas; /* 0xC */
+    unsigned int reserved10;   /* 0x10 */
+    unsigned int sampleCount;  /* 0x14 */
+    unsigned int inChannels;   /* 0x18 */
+    unsigned int outChannels;  /* 0x1C */
+    int accumulate;            /* 0x20 */
+    int singleVolume;          /* 0x24 */
+} MixParams_82A5F7B0;
 
 extern void __dcbt(int offset, const void *base);
 
-void fn_82A5F7B0(const Mix_82A5F7B0 *mix)
+void fn_82A5F7B0(const MixParams_82A5F7B0 *params)
 {
-    int mono = mix->mono;
-    const float *source = mix->source;
-    float *destination = mix->destination;
-    unsigned int sampleCount = mix->sampleCount;
-    unsigned int inputChannels = mix->inputChannels;
-    unsigned int outputChannels = mix->outputChannels;
-    int accumulate = mix->accumulate;
-    const float *gainSteps;
+    int singleVolume = params->singleVolume;
+    const float *source = params->source;
+    float *destination = params->destination;
+    unsigned int sampleCount = params->sampleCount;
+    unsigned int inChannels = params->inChannels;
+    unsigned int outChannels = params->outChannels;
+    int accumulate = params->accumulate;
+    const float *volumeDeltas;
     unsigned int frames;
+    unsigned int frame;
+    const float *vol;
+    const float *delta;
+    unsigned int inCh;
 
-    if (mono) {
-        outputChannels = 1;
-        inputChannels = 1;
+    if (singleVolume != 0) {
+        outChannels = 1;
+        inChannels = 1;
     }
-    gainSteps = mix->gainSteps;
-    if (gainSteps == 0) {
-        frames = sampleCount / inputChannels;
+    volumeDeltas = params->volumeDeltas;
+    if (volumeDeltas == 0) {
+        frames = sampleCount / inChannels;
         if (frames != 0) {
-            const float *gains = mix->gains;
+            const float *volumes = params->volumes;
+            frame = frames;
             do {
-                float *output = destination;
-                unsigned int channel;
-                const float *gain = gains;
-                channel = outputChannels;
-                if (channel != 0) {
+                if (outChannels != 0) {
                     float first = source[0];
+                    const float *srcPrefetch = source + 12;
+                    float *dstPrefetch = destination + 27;
+                    float *output = destination;
+                    unsigned int outCh = outChannels;
+                    vol = volumes;
                     do {
-                        unsigned int input;
-                        const float *sample = source;
-                        float value = *gain++ * first;
-                        if (inputChannels > 1) {
-                            input = inputChannels - 1;
-                            do {
-                                value += *++sample * *gain++;
-                            } while (--input != 0);
+                        float value = *vol++ * first;
+                        for (inCh = 1; inCh < inChannels; inCh++) {
+                            value += source[inCh] * *vol++;
                         }
-                        __dcbt(0, source + 12);
-                        __dcbt(0, destination + 27);
-                        if (accumulate)
-                            value = *output + value;
-                        *output = value;
+                        __dcbt(0, srcPrefetch);
+                        __dcbt(0, dstPrefetch);
+                        if (accumulate != 0) {
+                            *output += value;
+                        } else {
+                            *output = value;
+                        }
                         ++output;
-                    } while (--channel != 0);
+                    } while (--outCh != 0);
                 }
-                source += inputChannels;
-                destination += outputChannels;
-            } while (--frames != 0);
+                source += inChannels;
+                destination += outChannels;
+            } while (--frame != 0);
         }
     } else {
-        unsigned int frame;
-        frames = sampleCount / inputChannels;
+        frames = sampleCount / inChannels;
+        frame = 0;
         if (frames != 0) {
-            const float *gains = mix->gains;
-            for (frame = 0; frame < frames; ++frame) {
-                float *output = destination;
-                unsigned int channel;
-                const float *gain = gains;
-                float elapsed = (float)frame;
-                const float *step = gainSteps;
-                channel = outputChannels;
-                if (channel != 0) {
+            const float *volumes = params->volumes;
+            do {
+                if (outChannels != 0) {
+                    float elapsed = (float)frame;
                     float first = source[0];
+                    const float *srcPrefetch = source + 12;
+                    float *dstPrefetch = destination + 27;
+                    float *output = destination;
+                    unsigned int outCh = outChannels;
+                    delta = volumeDeltas;
+                    vol = volumes;
                     do {
-                        unsigned int input;
-                        const float *sample = source;
-                        float value = ((*step++) * elapsed + *gain++) * first;
-                        if (inputChannels > 1) {
-                            input = inputChannels - 1;
-                            do {
-                                value += ((*step++) * elapsed + *gain++) * *++sample;
-                            } while (--input != 0);
+                        float value = (*delta++ * elapsed + *vol++) * first;
+                        for (inCh = 1; inCh < inChannels; inCh++) {
+                            value += (*delta++ * elapsed + *vol++) * source[inCh];
                         }
-                        __dcbt(0, source + 12);
-                        __dcbt(0, destination + 27);
-                        if (accumulate)
-                            value = *output + value;
-                        *output = value;
+                        __dcbt(0, srcPrefetch);
+                        __dcbt(0, dstPrefetch);
+                        if (accumulate != 0) {
+                            *output += value;
+                        } else {
+                            *output = value;
+                        }
                         ++output;
-                    } while (--channel != 0);
+                    } while (--outCh != 0);
                 }
-                source += inputChannels;
-                destination += outputChannels;
-            }
+                source += inChannels;
+                destination += outChannels;
+            } while (++frame < frames);
         }
     }
 }

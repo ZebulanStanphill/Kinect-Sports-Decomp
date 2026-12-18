@@ -1,111 +1,135 @@
+// Tracker constructor: vtable, empty sample history (fn_824B0DB0), zero position, the source's
+// scale pair, origin and limits, then the fixed tuning constants and the (0, 1, 1, 0) axis mask.
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_824B0DB0();
-extern float lbl_821916FC;
-extern float lbl_821917A8;
-extern double lbl_821954B0;
-extern unsigned int lbl_821C00B8[];
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+typedef struct Float3_824AFD70 {
+    float x;
+    float y;
+    float z;
+} Float3_824AFD70;
 
-void fn_824AFD70(unsigned int r3, unsigned int r4)
+typedef struct History_824AFD70 {
+    void *first;        /* 0x00 */
+    void *end;          /* 0x04 */
+    void *begin;        /* 0x08 */
+    void *last;         /* 0x0c */
+    unsigned int count; /* 0x10 */
+} History_824AFD70;
+
+typedef struct Source_824AFD70 {
+    char pad0[0x48];
+    float scaleX;           /* 0x48 */
+    float scaleY;           /* 0x4c */
+    Float3_824AFD70 origin; /* 0x50 */
+    float rangeA;           /* 0x5c */
+    float rangeB;           /* 0x60 */
+    float rangeC;           /* 0x64 */
+    float rangeD;           /* 0x68 */
+    float rangeE;           /* 0x6c */
+} Source_824AFD70;
+
+typedef struct Tracker_824AFD70 {
+    void *vt;                 /* 0x00 */
+    History_824AFD70 history; /* 0x04 */
+    char pad18[0x8];
+    __vector4 position; /* 0x20 */
+    int samples;        /* 0x30 */
+    int enabled;        /* 0x34 */
+    float scaleX;       /* 0x38 */
+    float scaleY;       /* 0x3c */
+    __vector4 origin;   /* 0x40 */
+    float rangeA;       /* 0x50 */
+    float angleA;       /* 0x54 */
+    float rangeB;       /* 0x58 */
+    float rangeC;       /* 0x5c */
+    float rangeD;       /* 0x60 */
+    float rangeE;       /* 0x64 */
+    float factor;       /* 0x68 */
+    float angleB;       /* 0x6c */
+    float angleC;       /* 0x70 */
+    float limit;        /* 0x74 */
+    float rate;         /* 0x78 */
+    float gain;         /* 0x7c */
+    __vector4 axisMask; /* 0x80 */
+    float step;         /* 0x90 */
+    float lower;        /* 0x94 */
+    float distanceA;    /* 0x98 */
+    float distanceB;    /* 0x9c */
+    float distanceC;    /* 0xa0 */
+    float distanceD;    /* 0xa4 */
+    float blend;        /* 0xa8 */
+} Tracker_824AFD70;
+
+extern char lbl_821C00B8[];
+extern void fn_824B0DB0(History_824AFD70 *history);
+
+static __forceinline void InitHistory(History_824AFD70 *history)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v11, v12, v13, v67, v77;
+    history->first = 0;
+    history->end = 0;
+    history->begin = 0;
+    history->last = 0;
+    history->count = 0;
+    fn_824B0DB0(history);
+}
 
-    r31 = r3;
-    r11 = (unsigned int)&lbl_821C00B8;
-    r29 = 0;
-    r11 = (unsigned int)&lbl_821C00B8;
-    r3 = r3 + (4);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    r30 = r4;
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r29);
-    fn_824B0DB0(r3);
-    r10 = 32;
-    v0 = v77;
-    r9 = 1;
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r29);
-    r11 = r30 + (80);
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r9);
-    r9 = 12;
-    v13 = v77;
-    r8 = 64;
-    *(__vector4 *)(((const char *)(r31) + (32))) = v0;
-    v12 = v67;
-    f8 = (double)(*(const float *)(((char *)(r30) + (72))));
-    r10 = (unsigned int)&lbl_821917A8;
-    *(float *)(((char *)(r31) + (56))) = (float)(f8);
-    r4 = (unsigned int)&ltcg_pool_0_0f;
-    f8 = (double)(*(const float *)(((char *)(r30) + (76))));
-    r10 = (unsigned int)&lbl_821917A8;
-    *(float *)(((char *)(r31) + (60))) = (float)(f8);
-    r6 = (unsigned int)&lbl_821916FC;
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    r4 = (unsigned int)&ltcg_pool_0_0f;
-    v11 = __lvrx((const void *)(r9), (int)(r11));
-    v11 = __vsldoi(v11, v11, 4);
-    v0 = __vor(v0, v11);
-    f0 = (double)(*(const float *)(((char *)(r10) + (-428))));
-    f12 = (double)(*(const float *)(((char *)(r10) + (-912))));
-    r7 = (unsigned int)&lbl_821CA45C;
-    f11 = (double)(*(const float *)(((char *)(r10) + (9548))));
-    r5 = 4;
-    f10 = (double)(*(const float *)(((char *)(r10) + (9104))));
-    r7 = (unsigned int)&lbl_821CA45C;
-    v12 = __vsel(v0, v13, v12);
-    f9 = (double)(*(const float *)((&lbl_821916FC)));
-    f13 = (double)(*(const float *)(((char *)(r10) + (2080))));
-    r3 = (unsigned int)&lbl_821954B0;
-    r29 = 128;
-    r3 = (unsigned int)&lbl_821954B0;
-    *(__vector4 *)(((const char *)(r31) + (64))) = v12;
-    f8 = (double)(*(const float *)(((char *)(r30) + (92))));
-    *(float *)(((char *)(r31) + (80))) = (float)(f8);
-    *(float *)(((char *)(r31) + (84))) = (float)(f0);
-    f8 = (double)(*(const float *)(((char *)(r30) + (96))));
-    *(float *)(((char *)(r31) + (88))) = (float)(f8);
-    f8 = (double)(*(const float *)(((char *)(r30) + (100))));
-    *(float *)(((char *)(r31) + (92))) = (float)(f8);
-    f8 = (double)(*(const float *)(((char *)(r30) + (104))));
-    *(float *)(((char *)(r31) + (96))) = (float)(f8);
-    f8 = (double)(*(const float *)(((char *)(r30) + (108))));
-    *(float *)(((char *)(r31) + (100))) = (float)(f8);
-    *(float *)(((char *)(r31) + (108))) = (float)(f12);
-    *(float *)(((char *)(r31) + (112))) = (float)(f0);
-    *(float *)(((char *)(r31) + (116))) = (float)(f11);
-    *(float *)(((char *)(r31) + (120))) = (float)(f10);
-    *(float *)(((char *)(r31) + (124))) = (float)(f9);
-    *(float *)(((char *)(r31) + (104))) = (float)(f13);
-    v13 = __lvlx((const void *)(r4), (int)(0));
-    v0 = __lvlx((const void *)(r7), (int)(4));
-    v11 = v0;
-    v12 = v13;
-    f0 = (double)(*(const float *)(((char *)(r10) + (4616))));
-    v11 = __vrlimi(v11, v13, 0x4, 3);
-    f12 = (double)(*(const float *)(((char *)(r10) + (2860))));
-    f11 = (double)(*(const float *)(((char *)(r10) + (-13820))));
-    f10 = (double)(*(const float *)(((char *)(r10) + (3296))));
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    f9 = (double)(*(const float *)(((char *)(r10) + (3300))));
-    f8 = (double)(*(const float *)(((char *)(r10) + (24))));
-    v12 = __vrlimi(v12, v11, 0x3, 2);
-    f13 = (double)(*(const float *)(((char *)(r3) + (1236))));
-    r3 = r31;
-    *(float *)(((char *)(r31) + (144))) = (float)(f0);
-    *(float *)(((char *)(r31) + (148))) = (float)(f13);
-    *(float *)(((char *)(r31) + (152))) = (float)(f12);
-    *(float *)(((char *)(r31) + (156))) = (float)(f11);
-    *(float *)(((char *)(r31) + (160))) = (float)(f10);
-    *(float *)(((char *)(r31) + (164))) = (float)(f9);
-    *(float *)(((char *)(r31) + (168))) = (float)(f8);
-    *(__vector4 *)(((const char *)(r31) + (128))) = v12;
-    return;
+static __forceinline __vector4 LoadFloat3(const Float3_824AFD70 *src)
+{
+    __vector4 vl, vr;
+
+    vl = __lvlx(src, 0);
+    vr = __lvrx(src, 12);
+    vr = __vsldoi(vr, vr, 1 << 2);
+    return __vor(vl, vr);
+}
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
+{
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+Tracker_824AFD70 *fn_824AFD70(Tracker_824AFD70 *self, const Source_824AFD70 *source)
+{
+    __vector4 zero;
+    __vector4 mask;
+
+    self->vt = lbl_821C00B8;
+    InitHistory(&self->history);
+    zero = __VMXGetReg(77);
+    self->position = zero;
+    self->samples = 0;
+    self->enabled = 1;
+    self->scaleX = source->scaleX;
+    self->scaleY = source->scaleY;
+    zero = __VMXGetReg(77);
+    mask = __VMXGetReg(67);
+    self->origin = __vsel(LoadFloat3(&source->origin), zero, mask);
+    self->rangeA = source->rangeA;
+    self->angleA = 75.0f;
+    self->rangeB = source->rangeB;
+    self->rangeC = source->rangeC;
+    self->rangeD = source->rangeD;
+    self->rangeE = source->rangeE;
+    self->factor = 0.3f;
+    self->angleB = 45.0f;
+    self->angleC = 75.0f;
+    self->limit = 25.0f;
+    self->rate = 9.0f;
+    self->gain = 2.0f;
+    self->axisMask = VectorSet(0.0f, 1.0f, 1.0f, 0.0f);
+    self->step = 0.05f;
+    self->lower = -1.4f;
+    self->distanceA = 20.0f;
+    self->distanceB = 40.0f;
+    self->distanceC = 60.0f;
+    self->distanceD = 80.0f;
+    self->blend = 0.2f;
+    return self;
 }

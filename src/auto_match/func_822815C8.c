@@ -40,6 +40,7 @@ typedef struct Context_822815C8 {
     int refresh;              /* 0x0c */
     State_822815C8 *state;    /* 0x10 */
     Entries_822815C8 entries; /* 0x14 */
+    char pad20[4];            /* 0x20 */
     int *firstText;           /* 0x24 */
     int *secondText;          /* 0x28 */
     char pad2C[0x34];
@@ -67,6 +68,21 @@ static __forceinline Message_822815C8 *GetMessage(State_822815C8 *state)
         return state->queued;
     }
     return *(state->mode == 1 || state->mode == 0 ? &state->primary : &state->other);
+}
+
+static __forceinline int IsEmpty(Entries_822815C8 *entries)
+{
+    return entries->begin == entries->end;
+}
+
+static __forceinline Entry_822815C8 *Back(Entries_822815C8 *entries)
+{
+    return entries->end - 1;
+}
+
+static __forceinline unsigned int Size(Entries_822815C8 *entries)
+{
+    return entries->end - entries->begin;
 }
 
 void fn_822815C8(Context_822815C8 *self, float dt)
@@ -102,9 +118,9 @@ void fn_822815C8(Context_822815C8 *self, float dt)
             }
         }
     }
-    if (self->removeOld && self->entries.end != self->entries.begin) {
+    if (self->removeOld && !IsEmpty(&self->entries)) {
         unsigned int last = self->entries.end[-1].id;
-        if (fn_8226FE40(last) && (unsigned int)(self->entries.end - self->entries.begin) > 1) {
+        if (fn_8226FE40(last) && Size(&self->entries) > 1) {
             Entry_822815C8 *entry = self->entries.begin;
             while (entry < self->entries.end && entry->id != last) {
                 Shared_822815C8 empty;
@@ -114,10 +130,8 @@ void fn_822815C8(Context_822815C8 *self, float dt)
                 fn_823F2E20(&entry->value, &empty);
                 if (empty.rep) {
                     fn_822315A0(empty.rep);
-                    entry = *fn_822820E0(&next, &self->entries, entry);
-                } else {
-                    entry = *fn_822820E0(&next, &self->entries, entry);
                 }
+                entry = *fn_822820E0(&next, &self->entries, entry);
             }
         }
     }

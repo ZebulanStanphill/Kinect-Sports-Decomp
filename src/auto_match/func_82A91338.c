@@ -11,15 +11,15 @@ typedef struct Bounds_82A91338 {
 
 typedef struct Model_82A91338 {
     char pad0[0x591c];
-    int frameSize;           /* 0x591C */
+    int frameSize; /* 0x591C */
     char pad5920[0x4];
-    int frameCount;          /* 0x5924 */
+    int frameCount; /* 0x5924 */
     char pad5928[0x48];
-    unsigned int hasExtra;   /* 0x5970 */
+    unsigned int hasExtra; /* 0x5970 */
     char pad5974[0x10];
-    unsigned int dataStart;  /* 0x5984 */
-    unsigned int dataSize;   /* 0x5988 */
-    const char *data;        /* 0x598C */
+    unsigned int dataStart; /* 0x5984 */
+    unsigned int dataSize;  /* 0x5988 */
+    const char *data;       /* 0x598C */
 } Model_82A91338;
 
 extern const __vector4 lbl_820D1230;
@@ -44,11 +44,12 @@ void fn_82A91338(Model_82A91338 *model, unsigned int parts, int mode, __vector4 
     int i;
 
     {
-        __vector4 lo = lbl_820D1230;
-        __vector4 hi = lbl_820D1240;
+        Bounds_82A91338 init;
 
-        *outMin = lo;
-        *outMax = hi;
+        init.min = lbl_820D1230;
+        init.max = lbl_820D1240;
+        *outMin = init.min;
+        *outMax = init.max;
     }
     if (model->hasExtra == 0) {
         mask &= 0xefff;

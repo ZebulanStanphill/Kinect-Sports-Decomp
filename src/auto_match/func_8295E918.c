@@ -41,12 +41,11 @@ struct Dev_8295E918 {
 extern int fn_829548C8(Dev_8295E918 *);
 extern int fn_8295D0A8(Dev_8295E918 *, int);
 
-int fn_8295E918(Dev_8295E918 *param_1)
+int fn_8295E918(Dev_8295E918 *self)
 {
     unsigned int i;
     Rec_8295E918 *a;
     Rec_8295E918 *b;
-    Rec_8295E918 *c;
     int hr;
     unsigned int flags;
     int s50;
@@ -55,22 +54,21 @@ int fn_8295E918(Dev_8295E918 *param_1)
     int s5c;
     int s60;
 
-    if (param_1->f34 == 0) {
+    if (self->f34 == 0) {
         return 0x80004001;
     }
-    if (param_1->q->n != 0) {
+    if (self->q->n != 0) {
         i = 0;
-        a = param_1->tab[*param_1->q->first];
+        a = self->tab[*self->q->first];
         do {
-            b = param_1->tab[param_1->q->idx[param_1->q->n * i]];
+            b = self->tab[self->q->idx[self->q->n * i]];
             if (b->f4 != a->f4 || b->f8 != a->f8 || b->fc != a->fc || b->f10 != a->f10) {
-                hr = fn_8295D0A8(param_1, 1);
+                hr = fn_8295D0A8(self, 1);
                 if (hr < 0) {
                     return hr;
                 }
-                c = param_1->tab[b->f14];
-                flags = c->fc & 0x7ff | 0xb0001000;
-                switch (c->f10) {
+                flags = self->tab[b->f14]->fc & 0x7ff | 0xb0001000;
+                switch (self->tab[b->f14]->f10) {
                 case 0:
                     flags |= 0;
                     break;
@@ -87,36 +85,35 @@ int fn_8295E918(Dev_8295E918 *param_1)
                 if (b->f18 == 0) {
                     flags |= 0xd000000;
                 }
-                hr = param_1->vt->f140(param_1, param_1->tab[*param_1->q->first], &s50, 0, &s58);
+                hr = self->vt->f140(self, self->tab[*self->q->first], &s50, 0, &s58);
                 if (hr < 0) {
                     return hr;
                 }
-                hr = param_1->vt->f144(param_1, param_1->q->first, param_1->q->n, &s54, s58);
+                hr = self->vt->f144(self, self->q->first, self->q->n, &s54, s58);
                 if (hr < 0) {
                     return hr;
                 }
-                hr = param_1->vt->f138(param_1, s50, s54, flags);
+                hr = self->vt->f138(self, s50, s54, flags);
                 if (hr < 0) {
                     return hr;
                 }
-                hr = param_1->vt->f148(param_1, param_1->tab[param_1->q->idx[param_1->q->n * i]], &s50, &s5c);
+                hr = self->vt->f148(self, self->tab[self->q->idx[self->q->n * i]], &s50, &s5c);
                 if (hr < 0) {
                     return hr;
                 }
-                hr =
-                    param_1->vt->f14c(param_1, param_1->q->idx + param_1->q->n * i, param_1->q->n, s54, &s60);
+                hr = self->vt->f14c(self, self->q->idx + self->q->n * i, self->q->n, s54, &s60);
                 if (hr < 0) {
                     return hr;
                 }
-                hr = param_1->vt->f13c(param_1, s50, s60, s5c);
+                hr = self->vt->f13c(self, s50, s60, s5c);
                 if (hr < 0) {
                     return hr;
                 }
-                hr = param_1->vt->f134(param_1);
+                hr = self->vt->f134(self);
                 if (hr < 0) {
                     return hr;
                 }
-                hr = fn_829548C8(param_1);
+                hr = fn_829548C8(self);
                 if (hr < 0) {
                     return hr;
                 }

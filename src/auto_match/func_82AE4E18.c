@@ -13,8 +13,8 @@ extern unsigned int fn_82ABDCF8(Context_82AE4E18 *ctx);
 extern unsigned long fn_82F6A3F0(const char *text, char **end, int radix);
 
 /* Parses a register name such as "c12", "b3", "i0", "s1" or "vf0" into its register class and number. */
-void fn_82AE4E18(Context_82AE4E18 *ctx, Token_82AE4E18 *token, int type, int *outType, unsigned int *outRegister,
-                 unsigned char *outFlag)
+void fn_82AE4E18(Context_82AE4E18 *ctx, Token_82AE4E18 *token, int type, int *outType,
+                 unsigned int *outRegister, unsigned char *outFlag)
 {
     char *text = token->text;
     char *end;
@@ -77,8 +77,10 @@ void fn_82AE4E18(Context_82AE4E18 *ctx, Token_82AE4E18 *token, int type, int *ou
     if (index + base >= limit)
         base = 0x100;
     index += base;
-    if (index > 0xff)
-        index = 0x100;
-    *outRegister = index;
+    if (index > 0xff) {
+        *outRegister = 0x100;
+    } else {
+        *outRegister = index;
+    }
     *outType = type;
 }

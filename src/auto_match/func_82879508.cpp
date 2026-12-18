@@ -35,11 +35,13 @@ extern "C" unsigned int fn_82879508(void *self, const void *name, float value, G
     unsigned int nameId = fn_828647D8(name);
     int result = fn_82FE69B0(nameId, value, object->id);
     if (result != 1) {
+        const char *suffix = "...)";
+        const char *prefix = "AK::SoundEngine::SetRTPCValue( ";
         String_82879508 temporary, message, builder, report;
         fn_828648B8(&temporary, name);
         String_82879508 *text = fn_8223B688(&builder, &temporary);
-        text = fn_8286A3D8(text, 0, "AK::SoundEngine::SetRTPCValue( ", 31);
-        text = fn_8223DFF0(text, "...)", 4);
+        text = fn_8286A3D8(text, 0, prefix, 31);
+        text = fn_8223DFF0(text, suffix, 4);
         fn_82240378(&message, text);
         fn_82230300(&builder, 1, 0);
         fn_82230300(&temporary, 1, 0);

@@ -1,5 +1,3 @@
-#define CLAMP_BYTE(value) ((unsigned int)(value) > 255 ? ((value) > 0 ? 255 : 0) : (value))
-
 extern void fn_82CA9540(unsigned char *out, const unsigned char *in, int count, int *scratch, int stride);
 
 static __forceinline void FilterColumn(unsigned char *out, const unsigned char *in, int count, int *scratch,
@@ -29,7 +27,9 @@ static __forceinline void FilterColumn(unsigned char *out, const unsigned char *
 
     for (i = 0; i < count; ++i) {
         int value = samples[i] >> 4;
-        *out = (unsigned char)CLAMP_BYTE(value);
+        if ((unsigned int)value > 255)
+            value = value > 0 ? 255 : 0;
+        *out = (unsigned char)value;
         out += stride;
     }
 }
@@ -40,15 +40,12 @@ void fn_82CA9B50(unsigned char *luma, unsigned char *blue, unsigned char *red, i
     int i;
 
     for (i = 0; i < lumaColumns; i++) {
-        FilterColumn(luma, luma, lumaCount, scratch, lumaStride);
-        luma++;
+        FilterColumn(luma + i, luma + i, lumaCount, scratch, lumaStride);
     }
     for (i = 0; i < chromaColumns; i++) {
-        fn_82CA9540(blue, blue, chromaCount, scratch, chromaStride);
-        blue++;
+        fn_82CA9540(blue + i, blue + i, chromaCount, scratch, chromaStride);
     }
     for (i = 0; i < chromaColumns; i++) {
-        fn_82CA9540(red, red, chromaCount, scratch, chromaStride);
-        red++;
+        fn_82CA9540(red + i, red + i, chromaCount, scratch, chromaStride);
     }
 }

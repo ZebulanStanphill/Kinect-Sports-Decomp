@@ -8,6 +8,7 @@ typedef struct Ref_822CBBB0 {
 typedef struct Var_822CBBB0 {
     int a;
     int b;
+
     union {
         double d;
         int i;
@@ -50,6 +51,12 @@ extern void fn_822CC118(void);
 extern void fn_822CBFB8(void);
 extern void fn_822CC178(void);
 
+static __inline void InitRef(Ref_822CBBB0 *r)
+{
+    r->p = 0;
+    r->rc = 0;
+}
+
 Overhead_822CBBB0 *fn_822CBBB0(Overhead_822CBBB0 *self, const char *labelName, const char *iconName,
                                int player, int text)
 {
@@ -58,11 +65,9 @@ Overhead_822CBBB0 *fn_822CBBB0(Overhead_822CBBB0 *self, const char *labelName, c
     Ref_822CBBB0 iconRef;
     __vector4 zero;
 
-    self->icon.p = 0;
-    self->icon.rc = 0;
+    InitRef(&self->icon);
     self->iconVisible = 1;
-    self->label.p = 0;
-    self->label.rc = 0;
+    InitRef(&self->label);
     self->labelVisible = 1;
     self->player = player;
     self->f60 = 0;
@@ -76,8 +81,7 @@ Overhead_822CBBB0 *fn_822CBBB0(Overhead_822CBBB0 *self, const char *labelName, c
     zero = __VMXGetReg(77);
     self->offset = zero;
     self->labelPosition = __VMXGetReg(77);
-    fn_823F2E20(&self->label,
-                fn_8266EF20(&labelRef, fn_8266EC60(), labelName, 0, 0, 0x18280143));
+    fn_823F2E20(&self->label, fn_8266EF20(&labelRef, fn_8266EC60(), labelName, 0, 0, 0x18280143));
     if (labelRef.rc) {
         fn_822315A0(labelRef.rc);
     }

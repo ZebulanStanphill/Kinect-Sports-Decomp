@@ -1,93 +1,103 @@
-typedef struct Obj_82C4D9B8 { int pad0; unsigned int flags; int f8; char pad[0x10]; int f1c; } Obj_82C4D9B8;
-extern unsigned int fn_82C107F8(int, int, int, int);
+/* Picks the first output format the device accepts (the preferred one, then the list) and returns its
+   FourCC and bits per pixel; 0x805000b7 = format not accepted. */
+typedef struct Obj_82C4D9B8 {
+    int pad0;
+    unsigned int flags;  /* 0x04 */
+    int preferredFormat; /* 0x08 */
+    char pad0c[0x10];
+    int device; /* 0x1c */
+} Obj_82C4D9B8;
 
-unsigned int fn_82C4D9B8(Obj_82C4D9B8 *o, int a2, int *fmts, char count, unsigned int *out1, unsigned int *out2, unsigned int *out3)
+extern long fn_82C107F8(int context, int device, int usage, int format);
+
+long fn_82C4D9B8(Obj_82C4D9B8 *o, int context, int *formats, char count, unsigned int *fourCC,
+                 unsigned int *bitsPerPixel, unsigned int *fellBack)
 {
-  int uVar1;
-  unsigned int hr;
-  int fmt;
-  int i;
+    int device;
+    long hr;
+    int format;
+    int i;
 
-  uVar1 = o->f1c;
-  fmt = o->f8;
-  hr = 0;
-  if ((o->flags & 1) != 0 && fmt != 0) {
-    hr = fn_82C107F8(a2, uVar1, 0x90080, fmt);
-    if ((int)hr >= 0) {
-      goto sw;
+    device = o->device;
+    format = o->preferredFormat;
+    hr = 0;
+    if ((o->flags & 1) != 0 && format != 0) {
+        hr = fn_82C107F8(context, device, 0x90080, format);
+        if (hr >= 0) {
+            goto found;
+        }
+        if (hr != 0x805000b7) {
+            return hr;
+        }
+        *fellBack = 1;
     }
-    if (hr != 0x805000b7) {
-      return hr;
+    i = 0;
+    if (count > 0) {
+        do {
+            format = *formats;
+            hr = fn_82C107F8(context, device, 0x90080, format);
+            if (hr >= 0) {
+                break;
+            }
+            if (hr != 0x805000b7) {
+                return hr;
+            }
+            i++;
+            formats++;
+        } while (i < count);
     }
-    *out3 = 1;
-  }
-  i = 0;
-  if (0 < count) {
-    do {
-      fmt = *fmts;
-      hr = fn_82C107F8(a2, uVar1, 0x90080, fmt);
-      if ((int)hr >= 0) {
+found:
+    switch (format) {
+    case 0xc:
+        *fourCC = 0x32315659;
+        *bitsPerPixel = 0xc;
         break;
-      }
-      if (hr != 0x805000b7) {
-        return hr;
-      }
-      i = i + 1;
-      fmts = fmts + 1;
-    } while (i < count);
-  }
-sw:
-  switch (fmt) {
-  case 0xc:
-    *out1 = 0x32315659;
-    *out2 = 0xc;
-    break;
-  case 9:
-    *out1 = 0x56555949;
-    *out2 = 0xc;
-    break;
-  case 10:
-    *out1 = 0x30323449;
-    *out2 = 0xc;
-    break;
-  case 1:
-    *out1 = 0x32595559;
-    *out2 = 0x10;
-    break;
-  case 2:
-    *out1 = 0x59565955;
-    *out2 = 0x10;
-    break;
-  case 3:
-    *out1 = 0x55595659;
-    *out2 = 0x10;
-    break;
-  case 4:
-    *out1 = 0;
-    *out2 = 0x18;
-    break;
-  case 5:
-    *out1 = 0;
-    *out2 = 0x10;
-    break;
-  case 6:
-    *out1 = 3;
-    *out2 = 0x10;
-    break;
-  case 0xb:
-    *out1 = 3;
-    *out2 = 0xc;
-    break;
-  case 7:
-    *out1 = 0;
-    *out2 = 0x20;
-    break;
-  case 8:
-    *out1 = 0;
-    *out2 = 8;
-    break;
-  default:
-    return -0x7fafff49;
-  }
-  return hr;
+    case 9:
+        *fourCC = 0x56555949;
+        *bitsPerPixel = 0xc;
+        break;
+    case 10:
+        *fourCC = 0x30323449;
+        *bitsPerPixel = 0xc;
+        break;
+    case 1:
+        *fourCC = 0x32595559;
+        *bitsPerPixel = 0x10;
+        break;
+    case 2:
+        *fourCC = 0x59565955;
+        *bitsPerPixel = 0x10;
+        break;
+    case 3:
+        *fourCC = 0x55595659;
+        *bitsPerPixel = 0x10;
+        break;
+    case 4:
+        *fourCC = 0;
+        *bitsPerPixel = 0x18;
+        break;
+    case 5:
+        *fourCC = 0;
+        *bitsPerPixel = 0x10;
+        break;
+    case 6:
+        *fourCC = 3;
+        *bitsPerPixel = 0x10;
+        break;
+    case 0xb:
+        *fourCC = 3;
+        *bitsPerPixel = 0xc;
+        break;
+    case 7:
+        *fourCC = 0;
+        *bitsPerPixel = 0x20;
+        break;
+    case 8:
+        *fourCC = 0;
+        *bitsPerPixel = 8;
+        break;
+    default:
+        return 0x805000b7;
+    }
+    return hr;
 }

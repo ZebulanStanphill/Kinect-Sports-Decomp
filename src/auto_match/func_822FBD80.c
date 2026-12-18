@@ -1,113 +1,97 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restfpr_27();
-extern int fn_822B83D0();
-extern float fn_82809D40();
-extern float lbl_821916FC;
-extern float lbl_82193E2C;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+typedef struct Choice_822FBD80 {
+    int id;      /* 0x0 */
+    float angle; /* 0x4 */
+} Choice_822FBD80;
 
-double fn_822FBD80(unsigned int r3, unsigned int r4)
+typedef struct Body_822FBD80 {
+    char pad0[0x10];
+    __vector4 rotation; /* 0x10 */
+} Body_822FBD80;
+
+typedef struct Self_822FBD80 {
+    char pad0[0x54];
+    Choice_822FBD80 *choicesBegin; /* 0x54 */
+    Choice_822FBD80 *choicesEnd;   /* 0x58 */
+    char pad5c[8];
+    Body_822FBD80 *body; /* 0x64 */
+    void *table;         /* 0x68 */
+    char pad6c[0x24];
+    int current; /* 0x90 */
+} Self_822FBD80;
+
+typedef struct Target_822FBD80 {
+    char pad0[0x24];
+    float heading; /* 0x24 */
+} Target_822FBD80;
+
+extern double sqrt(double value);
+extern double fabs(double value);
+extern double __fctid(double);
+extern double __fcfid(double);
+extern float fn_82809D40(float y, float x);
+extern int fn_822B83D0(void *table, int id);
+extern const float lbl_821916FC[];
+extern const float lbl_821CA45C[];
+extern const float lbl_82193E2C;
+
+static int ne_822FBD80(const Choice_822FBD80 *a, const Choice_822FBD80 *b)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r6, r7, r8, r9, r10, r11, r12, r28, r29, r30, r31;
-    double f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f27, f28, f29, f30, f31;
-    __vector4 v0;
+    if (a != b)
+        return 1;
+    return 0;
+}
 
-    r12 = ((unsigned int)stack) + (-40);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (100))));
-    r10 = 16;
-    r9 = ((unsigned int)stack) + (80);
-    r7 = (unsigned int)&lbl_821916FC;
-    r6 = (unsigned int)&lbl_821CA45C;
-    r8 = (unsigned int)&lbl_82193E2C;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    r10 = (unsigned int)&lbl_821CA45C;
-    *(__vector4 *)(r9) = v0;
-    r11 = (unsigned int)&lbl_821954B0;
-    f12 = (double)(*(const float *)((stack + (84))));
-    r30 = r3;
-    f8 = (double)(*(const float *)((stack + (88))));
-    r31 = (unsigned int)&lbl_821954B0;
-    f11 = (double)(*(const float *)((stack + (92))));
-    r29 = r4;
-    f0 = (double)(*(const float *)((&lbl_821916FC)));
-    r28 = 0;
-    f13 = (double)(*(const float *)((stack + (80))));
-    f9 = (double)(float)(f13 * f0);
-    f4 = (double)(float)(f12 * f0);
-    f10 = (double)(*(const float *)(((char *)(r10) + (4))));
-    f5 = (double)(float)(f8 * f0);
-    f6 = (double)(*(const float *)(((char *)(r31) + (376))));
-    f0 = (double)(float)(f13 * f9);
-    f27 = (double)(*(const float *)((&lbl_82193E2C)));
-    f3 = (double)(float)(f11 * f9);
-    f9 = (double)(float)(f12 * f4);
-    f2 = (double)(float)(f5 * f13);
-    f7 = (double)(float)(f11 * f5);
-    f28 = (double)(float)(f5 * f12 - f3);
-    f13 = (double)(float)(f4 * f13);
-    f8 = (double)(float)(f8 * f5);
-    f12 = (double)(float)(f9 + f0);
-    f31 = (double)(float)(f11 * f4 + f2);
-    f30 = (double)(float)(f10 - f12);
-    f11 = (double)(float)(f31 * f31);
-    f12 = (double)(float)(f30 * f30 + f11);
-    if (((f29) <= (f6))) goto L_822FBE64;
-    f0 = (double)(float)(f8 + f0);
-    f1 = (double)(float)(f13 + f7);
-    f2 = (double)(float)(f10 - f0);
-    f1 = fn_82809D40(f1, f2);
-    f2 = f29;
-    f1 = (-f28);
-    f1 = fn_82809D40(f1, f2);
-    f2 = f30;
-    f1 = f31;
-    f1 = fn_82809D40(f1, f2);
-    goto L_822FBE8C;
-L_822FBE64:
-    f0 = (double)(float)(f8 + f9);
-    f13 = (double)(float)(f13 - f7);
-    f2 = (double)(float)(f10 - f0);
-    f1 = (-f13);
-    f1 = fn_82809D40(f1, f2);
-    f2 = f29;
-    f1 = (-f28);
-    f1 = fn_82809D40(f1, f2);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f1 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-L_822FBE8C:
-    f0 = (double)(*(const float *)(((char *)(r29) + (36))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (84))));
-    f12 = (double)(float)(f0 - f1);
-    f0 = (double)(*(const float *)(((char *)(r31) + (224))));
-    f13 = (double)(*(const double *)(((char *)(r31) + (240))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (88))));
-    f0 = (double)(float)(f12 * f0);
-    f12 = (double)(__int64)(f12);
-    f12 = ((double)(float)(f12));
-    f0 = (f0 - f12);
-    f0 = (f0 * f13);
-    f13 = ((double)(float)(f0));
-L_822FBEC0:
-    if (((r11) == (r10))) goto L_822FBEEC;
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f0 = (double)(float)(f13 - f0);
-    f0 = (f0 < 0.0 ? -f0 : f0);
-    if (((f0) >= (f27))) goto L_822FBEE4;
-    r28 = (unsigned int)(*(const unsigned int *)((r11)));
-    f27 = f0;
-L_822FBEE4:
-    r11 = r11 + (8);
-    goto L_822FBEC0;
-L_822FBEEC:
-    r4 = r28;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (104))));
-    r3 = (unsigned int)fn_822B83D0(r3, r4);
-    *(unsigned int *)(((char *)(r30) + (144))) = (unsigned int)(r3);
-    r12 = ((unsigned int)stack) + (-40);
-    r3 = (unsigned int)__restfpr_27(r3, r4);
-    return f1;
+/* The yaw of the body's rotation (quaternion to Euler, as fn_822C69F0) relative to the target heading,
+   wrapped to one turn; picks the choice whose angle is closest. */
+void fn_822FBD80(Self_822FBD80 *self, Target_822FBD80 *target)
+{
+    __vector4 q = self->body->rotation;
+    float x2 = q.vector4_f32[0] * lbl_821916FC[0];
+    float y2 = q.vector4_f32[1] * lbl_821916FC[0];
+    float z2 = q.vector4_f32[2] * lbl_821916FC[0];
+    float xx = q.vector4_f32[0] * x2;
+    float wx = q.vector4_f32[3] * x2;
+    float yy = q.vector4_f32[1] * y2;
+    float xz = q.vector4_f32[0] * z2;
+    float wz = q.vector4_f32[3] * z2;
+    float yz = q.vector4_f32[1] * z2;
+    float xy = q.vector4_f32[0] * y2;
+    float zz = q.vector4_f32[2] * z2;
+    float wy = q.vector4_f32[3] * y2;
+    float m20 = xz + wy;
+    float m21 = yz - wx;
+    float m22 = lbl_821CA45C[1] - (xx + yy);
+    float cosY = (float)sqrt(m22 * m22 + m20 * m20);
+    float yaw;
+    float turns;
+    float angle;
+    float best = lbl_82193E2C;
+    int bestId = 0;
+    Choice_822FBD80 *c;
+    Choice_822FBD80 *end;
+
+    if (cosY > 1.0e-06f) {
+        fn_82809D40(xy + wz, lbl_821CA45C[1] - (xx + zz));
+        fn_82809D40(-m21, cosY);
+        yaw = fn_82809D40(m20, m22);
+    } else {
+        fn_82809D40(-(xy - wz), lbl_821CA45C[1] - (yy + zz));
+        fn_82809D40(-m21, cosY);
+        yaw = 0.0f;
+    }
+    turns = (target->heading - yaw) * 0.15915494f;
+    angle = (float)(((double)turns - (float)__fcfid(__fctid(turns))) * 6.2831854820251465);
+    c = self->choicesBegin;
+    end = self->choicesEnd;
+    while (ne_822FBD80(c, end)) {
+        float d = (float)fabs(angle - c->angle);
+        if (d < best) {
+            bestId = c->id;
+            best = d;
+        }
+        c++;
+    }
+    self->current = fn_822B83D0(self->table, bestId);
 }

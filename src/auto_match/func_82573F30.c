@@ -26,10 +26,11 @@ extern void fn_822315A0(void *ref);
 
 void fn_82573F30(Self_82573F30 *self, void *arg)
 {
+    void *source = self->source;
     Lookup_82573F30 *lookup;
     Slots_82573F30 *slots;
 
-    lookup = fn_827D5070(self->source);
+    lookup = fn_827D5070(source);
     slots = fn_82522D98(sizeof(Slots_82573F30));
     lookup->slots = slots;
     slots->items[0] = fn_82573EE0(lookup, 0x12);
@@ -52,12 +53,15 @@ void fn_82573F30(Self_82573F30 *self, void *arg)
     slots->items[17] = fn_82573EE0(lookup, 0x1f);
     slots->items[18] = fn_82573EE0(lookup, 0x1e);
     slots->items[19] = fn_82573EE0(lookup, 0xa);
-    if (slots->items[18] != 0)
+    if (slots->items[18] != 0) {
         fn_825B4C80(slots->items[18], slots->sub50, arg);
-    if (slots->items[17] != 0)
+    }
+    if (slots->items[17] != 0) {
         fn_8251F468(slots->items[17], &slots->sub58, 3, arg, 0, 0, 0, 0);
-    else
+    } else {
         slots->sub58 = 0;
-    if (self->ref != 0)
+    }
+    if (self->ref != 0) {
         fn_822315A0(self->ref);
+    }
 }

@@ -62,7 +62,7 @@ extern "C" double fn_826972E0(Value_826A57E8 *value, Context_826A57E8 *context);
 extern "C" Array_826A57E8 *fn_826B32D0(Context_826A57E8 *, unsigned int, void *, unsigned int, int);
 extern "C" void fn_826A2D50(Array_826A57E8 *destination, Array_826A57E8 *source);
 extern "C" void fn_826A29C0(Sort_826A57E8 *, void *, unsigned int, Function_826A57E8 *, Context_826A57E8 *,
-                             unsigned int);
+                            unsigned int);
 extern "C" bool fn_826A5570(Array_826A57E8 *array, Sort_826A57E8 *sort);
 extern "C" void fn_826ADE60(Context_826A57E8 *context, const char *format, ...);
 extern "C" int fn_826A3F08(Sort_826A57E8 *sort, void *left, void *right);
@@ -82,6 +82,11 @@ static __forceinline void Release(Function_826A57E8 &function)
     if (!(function.flags & 1) && function.closure != 0) {
         fn_826824B0(function.closure);
     }
+}
+
+static __forceinline unsigned int ArrayClass(Context_826A57E8 *context)
+{
+    return context->strings->arrayClass;
 }
 
 extern "C" void fn_826A57E8(Call_826A57E8 *call)
@@ -114,13 +119,13 @@ extern "C" void fn_826A57E8(Call_826A57E8 *call)
         }
     }
 
-    Strings_826A57E8 *strings = call->context->strings;
-    Array_826A57E8 *temporary = fn_826B32D0(call->context, strings->arrayClass, strings->object, 0, -1);
+    Array_826A57E8 *temporary =
+        fn_826B32D0(call->context, ArrayClass(call->context), call->context->strings->object, 0, -1);
     if (temporary != 0) {
         fn_826A2D50(temporary, receiver);
         Sort_826A57E8 sort;
-        fn_826A29C0(&sort, static_cast<ArrayObject_826A57E8 *>(temporary), flags, &comparator,
-                     call->context, receiver->options);
+        fn_826A29C0(&sort, static_cast<ArrayObject_826A57E8 *>(temporary), flags, &comparator, call->context,
+                    receiver->options);
         if (!fn_826A5570(temporary, &sort)) {
             fn_826ADE60(call->context, kArraySortError);
         }

@@ -58,15 +58,15 @@ extern "C" int fn_83062318(Mesh_83062318 *self)
             int center = vertex->index;
             int first = fn_83060DC8(vertex, 0);
             int second = fn_83060DC8(vertex, 1);
-            const Position_83062318 *positions = self->positions;
-            const Position_83062318 *point = positions + center;
-            const Position_83062318 *const pair[] = {positions + first, positions + second};
+            const Position_83062318 *point = &self->positions[center];
+            const Position_83062318 *prev = &self->positions[first];
+            const Position_83062318 *next = &self->positions[second];
             Position_83062318 outgoing;
             Position_83062318 incoming;
             Position_83062318 cross;
 
-            fn_82810328(point, pair[0], &incoming);
-            fn_82810328(pair[1], point, &outgoing);
+            fn_82810328(point, prev, &incoming);
+            fn_82810328(next, point, &outgoing);
             fn_82810240(&incoming, &outgoing, &cross);
             if (fn_82810308(&cross) < 9.99999905104687e-09f) {
                 if (removed == 0) {

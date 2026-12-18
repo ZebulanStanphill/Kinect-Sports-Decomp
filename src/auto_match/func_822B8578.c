@@ -1,110 +1,78 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restfpr_28();
-extern int fn_827F4018();
-extern float fn_82809D40();
-extern int memcpy();
-extern float lbl_821916FC;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+typedef struct Euler_822B8578 {
+    float x;
+    float y;
+    float z;
+} Euler_822B8578;
 
-double fn_822B8578(unsigned int r3, unsigned int r4)
+typedef struct Pose_822B8578 {
+    float rotation[4];    /* 0x00: quaternion x, y, z, w */
+    float translation[3]; /* 0x10 */
+    unsigned char flags;  /* 0x1c: low three bits = valid parts */
+} Pose_822B8578;
+
+typedef struct Object_822B8578 {
+    void *vtable;
+    void *node; /* 0x04 */
+} Object_822B8578;
+
+extern double sqrt(double value);
+extern float fn_82809D40(float y, float x);
+extern const Pose_822B8578 *fn_827F4018(void *node);
+
+/* Converts a rotation quaternion to Euler angles. */
+static __forceinline Euler_822B8578 QuaternionToEuler(__vector4 q)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v12, v13;
+    Euler_822B8578 angles;
+    float x2 = q.vector4_f32[0] * 2.0f;
+    float y2 = q.vector4_f32[1] * 2.0f;
+    float z2 = q.vector4_f32[2] * 2.0f;
+    float wz = q.vector4_f32[3] * z2;
+    float xx = q.vector4_f32[0] * x2;
+    float xy = q.vector4_f32[0] * y2;
+    float xz = q.vector4_f32[0] * z2;
+    float yy = q.vector4_f32[1] * y2;
+    float yz = q.vector4_f32[1] * z2;
+    float zz = q.vector4_f32[2] * z2;
+    float wx = q.vector4_f32[3] * x2;
+    float wy = q.vector4_f32[3] * y2;
+    float m00 = 1.0f - (yy + zz);
+    float m01 = xy + wz;
+    float m10 = xy - wz;
+    float m11 = 1.0f - (xx + zz);
+    float m20 = xz + wy;
+    float m21 = yz - wx;
+    float m22 = 1.0f - (xx + yy);
+    float cosY = (float)sqrt(m22 * m22 + m20 * m20);
 
-    r12 = ((unsigned int)stack) + (-16);
-    r31 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-    r3 = (unsigned int)fn_827F4018(r3);
-    r4 = r3;
-    r3 = ((unsigned int)stack) + (80);
-    r5 = 32;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (84);
-    r10 = ((unsigned int)stack) + (80);
-    r9 = ((unsigned int)stack) + (92);
-    r8 = ((unsigned int)stack) + (88);
-    r7 = ((unsigned int)stack) + (80);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    r6 = (unsigned int)&lbl_821916FC;
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    r5 = (unsigned int)&lbl_821CA45C;
-    v13 = __vrlimi(v13, v0, 0x4, 3);
-    r4 = (unsigned int)&lbl_821954B0;
-    v12 = __lvlx((const void *)(r8), (int)(0));
-    r5 = (unsigned int)&lbl_821CA45C;
-    r4 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)((&lbl_821916FC)));
-    f12 = (double)(*(const float *)(((char *)(r5) + (4))));
-    f6 = (double)(*(const float *)(((char *)(r4) + (376))));
-    v0 = __lvlx((const void *)(r9), (int)(0));
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v13 = __vrlimi(v13, v12, 0x3, 2);
-    *(__vector4 *)(r7) = v13;
-    f11 = (double)(*(const float *)((stack + (84))));
-    f7 = (double)(*(const float *)((stack + (88))));
-    f10 = (double)(*(const float *)((stack + (92))));
-    f13 = (double)(*(const float *)((stack + (80))));
-    f9 = (double)(float)(f13 * f0);
-    f4 = (double)(float)(f11 * f0);
-    f5 = (double)(float)(f7 * f0);
-    f0 = (double)(float)(f13 * f9);
-    f3 = (double)(float)(f10 * f9);
-    f9 = (double)(float)(f11 * f4);
-    f2 = (double)(float)(f5 * f13);
-    f8 = (double)(float)(f10 * f5);
-    f28 = (double)(float)(f5 * f11 - f3);
-    f13 = (double)(float)(f4 * f13);
-    f7 = (double)(float)(f7 * f5);
-    f11 = (double)(float)(f9 + f0);
-    f31 = (double)(float)(f10 * f4 + f2);
-    f30 = (double)(float)(f12 - f11);
-    f10 = (double)(float)(f31 * f31);
-    f11 = (double)(float)(f30 * f30 + f10);
-    if (((f29) <= (f6))) goto L_822B8694;
-    f0 = (double)(float)(f7 + f0);
-    f1 = (double)(float)(f13 + f8);
-    f2 = (double)(float)(f12 - f0);
-    f1 = fn_82809D40(f1, f2);
-    *(float *)((stack + (88))) = (float)(f1);
-    f2 = f29;
-    f1 = (-f28);
-    f1 = fn_82809D40(f1, f2);
-    *(float *)((stack + (80))) = (float)(f1);
-    f2 = f30;
-    f1 = f31;
-    f1 = fn_82809D40(f1, f2);
-    *(float *)((stack + (84))) = (float)(f1);
-    goto L_822B86C8;
-L_822B8694:
-    f0 = (double)(float)(f7 + f9);
-    f13 = (double)(float)(f13 - f8);
-    f2 = (double)(float)(f12 - f0);
-    f1 = (-f13);
-    f1 = fn_82809D40(f1, f2);
-    *(float *)((stack + (88))) = (float)(f1);
-    f2 = f29;
-    f1 = (-f28);
-    f1 = fn_82809D40(f1, f2);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    *(float *)((stack + (80))) = (float)(f1);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(float *)((stack + (84))) = (float)(f0);
-L_822B86C8:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r3 = r31;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r9);
-    r12 = ((unsigned int)stack) + (-16);
-    r3 = (unsigned int)__restfpr_28(r3, r4, r5);
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+    if (cosY > 1.0e-06f) {
+        angles.z = fn_82809D40(m01, m11);
+        angles.x = fn_82809D40(-m21, cosY);
+        angles.y = fn_82809D40(m20, m22);
+    } else {
+        angles.z = fn_82809D40(-m10, m00);
+        angles.x = fn_82809D40(-m21, cosY);
+        angles.y = 0.0f;
+    }
+    return angles;
+}
+
+/* Builds a vector from four scalars (lvlx each, then merged with vrlimi). */
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
+{
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+Euler_822B8578 fn_822B8578(Object_822B8578 *self)
+{
+    Pose_822B8578 pose = *fn_827F4018(self->node);
+    return QuaternionToEuler(
+        VectorSet(pose.rotation[0], pose.rotation[1], pose.rotation[2], pose.rotation[3]));
 }

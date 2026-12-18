@@ -15,8 +15,8 @@ typedef struct Environment_826A3758 {
 
 typedef struct Array_826A3758 {
     char pad0[0x34];
-    void **items;      /* 0x34 */
-    int size;          /* 0x38 */
+    void **items; /* 0x34 */
+    int size;     /* 0x38 */
 } Array_826A3758;
 
 typedef struct Result_826A3758 {
@@ -26,8 +26,8 @@ typedef struct Result_826A3758 {
 
 typedef struct Call_826A3758 {
     int pad0;
-    Value_826A3758 *result;  /* 0x04 */
-    char *thisObject;        /* 0x08 */
+    Value_826A3758 *result; /* 0x04 */
+    char *thisObject;       /* 0x08 */
     char padc[0xc];
     Environment_826A3758 *env; /* 0x18 */
     int argCount;              /* 0x1c */
@@ -47,11 +47,9 @@ extern void fn_826A30B8(Array_826A3758 *array, int start, int count);
 extern void fn_826A1F38(Array_826A3758 *array, int index, Value_826A3758 *value);
 extern void fn_826824B0(Result_826A3758 *object);
 
-static __forceinline Result_826A3758 *NewArray(Environment_826A3758 *env)
+static __forceinline void *GetArrayClass(Environment_826A3758 *env)
 {
-    Global_826A3758 *global = env->global;
-
-    return fn_826B32D0(env, global->arrayClass, global->prototype, 0, -1);
+    return env->global->arrayClass;
 }
 
 /* Array.prototype.splice(start, deleteCount, items...) */
@@ -88,7 +86,7 @@ void fn_826A3758(Call_826A3758 *call)
         if (count + start >= array->size)
             count = array->size - start;
     }
-    removed = NewArray(call->env);
+    removed = fn_826B32D0(call->env, GetArrayClass(call->env), call->env->global->prototype, 0, -1);
     if (removed != 0) {
         int i;
 

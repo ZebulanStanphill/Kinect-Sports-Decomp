@@ -1,16 +1,17 @@
 typedef struct Request_82FF92F8 {
-    unsigned int type;      /* 0x00 */
-    unsigned int id;        /* 0x04 */
-    unsigned int extra;     /* 0x08 */
-    unsigned int pad0c;     /* 0x0c */
-    unsigned int kind;      /* 0x10 */
-    unsigned int value;     /* 0x14 */
-    unsigned char enable;   /* 0x18 */
-    unsigned int count;     /* 0x1c */
+    unsigned int type;    /* 0x00 */
+    unsigned int id;      /* 0x04 */
+    unsigned int extra;   /* 0x08 */
+    unsigned int pad0c;   /* 0x0c */
+    unsigned int kind;    /* 0x10 */
+    unsigned int value;   /* 0x14 */
+    unsigned char enable; /* 0x18 */
+    unsigned int count;   /* 0x1c */
+
     union {
         unsigned int single;
         unsigned int *list;
-    } items;                /* 0x20 */
+    } items; /* 0x20 */
 } Request_82FF92F8;
 
 extern unsigned int lbl_832642E8;
@@ -32,25 +33,17 @@ int fn_82FF92F8(char *self, Request_82FF92F8 req)
         result = fn_82FF7628(lbl_832642E8, kind, value, req.items.single, req.enable);
     } else {
         unsigned int *list = req.items.list;
-        unsigned int i = 0;
+        unsigned int i;
 
-        if (count != 0) {
-            unsigned char enable = req.enable;
-            unsigned int *p = list;
-            do {
-                result = fn_82FF7628(lbl_832642E8, kind, value, *p, enable);
-                if (result != 1) {
-                    if (i != 0) {
-                        p = list;
-                        do {
-                            fn_82FF7628(lbl_832642E8, kind, value, *p++, 0);
-                        } while (--i != 0);
-                    }
-                    break;
+        for (i = 0; i < count; i++) {
+            result = fn_82FF7628(lbl_832642E8, kind, value, list[i], req.enable);
+            if (result != 1) {
+                unsigned int j;
+                for (j = 0; j < i; j++) {
+                    fn_82FF7628(lbl_832642E8, kind, value, list[j], 0);
                 }
-                i++;
-                p++;
-            } while (i < count);
+                break;
+            }
         }
         fn_82FA5190(lbl_831BC768, list);
     }
@@ -60,11 +53,13 @@ int fn_82FF92F8(char *self, Request_82FF92F8 req)
     case 0:
     case 1:
         out = value;
-    case 6:
-    case 7:
         arg = kind;
         break;
     case 4:
+        break;
+    case 6:
+    case 7:
+        arg = kind;
         break;
     default:
         arg = kind == 1 ? value : 0;

@@ -80701,7 +80701,7 @@ auto_match/func_827F1DB0.c:
 	.pdata      start:0x821FF9F8 end:0x821FFA00
 	.text       start:0x827F1DB0 end:0x827F1E58
 
-auto_match/func_827F1E58.c:
+auto_match/func_827F1E58.cpp:
 	.text       start:0x827F1E58 end:0x827F1EDC
 
 auto_match/func_827F1EE0.c:
@@ -136054,7 +136054,7 @@ auto_match/func_82CE5990.cpp:
 auto_match/func_82CE5998.cpp:
 	.text       start:0x82CE5998 end:0x82CE5A8C
 
-auto_match/func_82CE5A90.c:
+auto_match/func_82CE5A90.cpp:
 	.pdata      start:0x822156D8 end:0x822156E0
 	.text       start:0x82CE5A90 end:0x82CE5B0C
 
@@ -142156,7 +142156,7 @@ auto_match/func_82D41B18.cpp:
 	.pdata      start:0x82217490 end:0x82217498
 	.text       start:0x82D41B18 end:0x82D41C68
 
-auto_match/func_82D41C68.c:
+auto_match/func_82D41C68.cpp:
 	.pdata      start:0x82217498 end:0x822174A0
 	.text       start:0x82D41C68 end:0x82D41D54
 
@@ -154884,7 +154884,7 @@ auto_match/func_82E0B5E0.c:
 	.pdata      start:0x8221B758 end:0x8221B760
 	.text       start:0x82E0B5E0 end:0x82E0B7B4
 
-auto_match/func_82E0B7B8.c:
+auto_match/func_82E0B7B8.cpp:
 	.pdata      start:0x8221B760 end:0x8221B768
 	.text       start:0x82E0B7B8 end:0x82E0B980
 
@@ -157539,7 +157539,7 @@ auto_match/func_82E2FB40.c:
 	.pdata      start:0x8221C840 end:0x8221C848
 	.text       start:0x82E2FB40 end:0x82E2FCE0
 
-auto_match/func_82E2FCE0.c:
+auto_match/func_82E2FCE0.cpp:
 	.pdata      start:0x8221C848 end:0x8221C850
 	.text       start:0x82E2FCE0 end:0x82E3007C
 
@@ -158387,7 +158387,7 @@ auto_match/func_82E45568.c:
 	.pdata      start:0x8221CDC0 end:0x8221CDC8
 	.text       start:0x82E45568 end:0x82E45708
 
-auto_match/func_82E45708.c:
+auto_match/func_82E45708.cpp:
 	.pdata      start:0x8221CDC8 end:0x8221CDD0
 	.text       start:0x82E45708 end:0x82E45988
 
@@ -158454,7 +158454,7 @@ auto_match/func_82E46C98.c:
 	.pdata      start:0x8221CE10 end:0x8221CE18
 	.text       start:0x82E46C98 end:0x82E46D30
 
-auto_match/func_82E46D30.c:
+auto_match/func_82E46D30.cpp:
 	.pdata      start:0x8221CE18 end:0x8221CE20
 	.text       start:0x82E46D30 end:0x82E46EF8
 

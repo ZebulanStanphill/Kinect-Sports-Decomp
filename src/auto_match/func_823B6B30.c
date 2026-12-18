@@ -56,20 +56,21 @@ static __forceinline Target_823B6B30 *GetTarget(Object_823B6B30 *self)
 
 unsigned char fn_823B6B30(Object_823B6B30 *self)
 {
+    Node_823B6B30 *end;
     Node_823B6B30 *it;
     Node_823B6B30 *node;
 
     if (self->item != 0 && fn_8288B760((Item_823B6B30 *)(self->item - 0x68))) {
-        node = self->owner->head->left;
-        it = node;
-        while (node != self->owner->head) {
+        end = self->owner->head;
+        it = end->left;
+        while ((node = it) != end) {
             Target_823B6B30 *target = GetTarget(self);
 
             if (!target->vtable->Accepts(target, node->value)) {
                 return 0;
             }
             fn_82381BC0(&it);
-            node = it;
+            end = self->owner->head;
         }
         return 1;
     }

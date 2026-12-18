@@ -81,7 +81,10 @@ int fn_82A5B898(Self_82A5B898 *self, void *src, int param)
         if (fn_82A5B680(sub, param) != 0) {
             hr = fn_82A786C8(self->f94, buf);
         } else if (isStatic) {
-            item->param = param;
+            {
+                int *pParam = &item->param;
+                *pParam = param;
+            }
             item->ctx = sub;
             item->type = 5;
             item->active = (param != 0);
@@ -93,11 +96,15 @@ int fn_82A5B898(Self_82A5B898 *self, void *src, int param)
             } else {
                 item->param = param;
                 item->ctx = sub;
-                item->type = 6;
+                {
+                    int *pType = &item->type;
+                    *pType = 6;
+                }
                 item->active = (param != 0);
                 item->buf = buf;
                 hr = fn_82A5C760(self->f14, item);
-                if (hr >= 0) goto done;
+                if (hr >= 0)
+                    goto done;
                 fn_82A4F4E0(item);
             }
             fn_82A4F4E0(buf);

@@ -1,11 +1,11 @@
 typedef struct MatchFinder_82A3AD78 {
-    unsigned char *window;    /* 0x00 */
-    unsigned int windowBase;  /* 0x04 */
-    unsigned int *heads;      /* 0x08: indexed by the two bytes at a position */
-    unsigned int *right;      /* 0x0c */
-    unsigned int *left;       /* 0x10 */
+    unsigned char *window;   /* 0x00 */
+    unsigned int windowBase; /* 0x04 */
+    unsigned int *heads;     /* 0x08: indexed by the two bytes at a position */
+    unsigned int *right;     /* 0x0c */
+    unsigned int *left;      /* 0x10 */
     char pad14[0x28];
-    unsigned int repeats[3];  /* 0x3c */
+    unsigned int repeats[3];   /* 0x3c */
     unsigned int matches[258]; /* 0x48: formatted offset for each match length */
 } MatchFinder_82A3AD78;
 
@@ -47,16 +47,12 @@ int fn_82A3AD78(MatchFinder_82A3AD78 *mf, unsigned int pos)
         len = common;
         a = ptr + len;
         b = pos + len;
-        diff = mf->window[a] - mf->window[b];
-        if (diff == 0) {
-            do {
-                a++;
-                b++;
-                if (++len >= 257) {
-                    goto fill_long;
-                }
-                diff = mf->window[a] - mf->window[b];
-            } while (diff == 0);
+        while ((diff = mf->window[a] - mf->window[b]) == 0) {
+            a++;
+            b++;
+            if (++len >= 257) {
+                goto fill_long;
+            }
         }
         if (diff < 0) {
             if (len > leftLen) {
@@ -138,7 +134,7 @@ repeats:
 clamp:
     avail = 0x7fff - (pos & 0x7fff);
     if (best > avail) {
-        best = avail < 2 ? 0 : avail;
+        return avail < 2 ? 0 : avail;
     }
     return best;
 }

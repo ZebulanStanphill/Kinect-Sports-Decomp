@@ -93,13 +93,18 @@ struct Reader_825ABED0 {
     }
 };
 
+static __forceinline void UpdateFixed(Object_825ABED0 *self, Body_825ABED0 *body)
+{
+    if (body != 0) {
+        body->fixed = fn_8288B760((int)self);
+    }
+}
+
 extern "C" void fn_825ABED0(Object_825ABED0 *self, const Update_825ABED0 *update)
 {
     Body_825ABED0 *body = self->body;
 
-    if (body != 0) {
-        body->fixed = fn_8288B760((int)self);
-    }
+    UpdateFixed(self, self->body);
     if (update->reset) {
         self->pending = 0;
     }

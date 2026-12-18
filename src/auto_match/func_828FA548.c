@@ -8,8 +8,10 @@ extern void *fn_8265C940(unsigned int size, unsigned int flags);
 extern void fn_8265C990(void *p, unsigned int flags);
 void *memcpy(void *dst, const void *src, unsigned int size);
 
-int fn_828FA548(SortedMap_828FA548 *a, unsigned int key, unsigned int *outIdx)
+/* Inserts key into the sorted key/value arrays (value 1) unless present; outIdx receives its index. */
+int fn_828FA548(SortedMap_828FA548 *map, unsigned int key, unsigned int *outIdx)
 {
+    SortedMap_828FA548 *self = map;
     unsigned int n;
     int hr;
     unsigned int lo;
@@ -20,13 +22,13 @@ int fn_828FA548(SortedMap_828FA548 *a, unsigned int key, unsigned int *outIdx)
     unsigned int k;
     void *p;
 
-    n = a->count;
+    n = self->count;
     hr = 0;
     lo = 0;
-    hi = n;
+    hi = self->count;
     mid = n >> 1;
     while (lo < hi) {
-        k = a->keys[mid];
+        k = self->keys[mid];
         if (key > k) {
             lo = mid + 1;
         } else if (key < k) {
@@ -46,29 +48,29 @@ int fn_828FA548(SortedMap_828FA548 *a, unsigned int key, unsigned int *outIdx)
         if (p == 0) {
             goto fail;
         }
-        memcpy(p, a->vals, a->count * 4);
-        fn_8265C990(a->vals, 0x24810000);
-        a->vals = (unsigned int *)p;
-        n = a->count;
+        memcpy(p, self->vals, self->count * 4);
+        fn_8265C990(self->vals, 0x24810000);
+        self->vals = (unsigned int *)p;
+        n = self->count;
         cap = n != 0 ? n * 2 : 1;
         p = fn_8265C940(cap * 4, 0x24810000);
         if (p == 0) {
-fail:
+        fail:
             hr = 0x8007000E;
             goto end;
         }
-        memcpy(p, a->keys, a->count * 4);
-        fn_8265C990(a->keys, 0x24810000);
-        a->keys = (unsigned int *)p;
+        memcpy(p, self->keys, self->count * 4);
+        fn_8265C990(self->keys, 0x24810000);
+        self->keys = (unsigned int *)p;
     }
 
-    for (i = a->count; i > mid; i--) {
-        a->keys[i] = a->keys[i - 1];
-        a->vals[i] = a->vals[i - 1];
+    for (i = self->count; i > mid; i--) {
+        map->keys[i] = self->keys[i - 1];
+        self->vals[i] = self->vals[i - 1];
     }
-    a->keys[mid] = key;
-    a->vals[mid] = 1;
-    a->count = a->count + 1;
+    self->keys[mid] = key;
+    self->vals[mid] = 1;
+    self->count = self->count + 1;
 
 found:
     if (outIdx != 0) {

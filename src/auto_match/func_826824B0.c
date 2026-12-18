@@ -74,7 +74,7 @@ void fn_826824B0(Item_826824B0 *self)
     owner = self->owner;
     if (owner->freeHead != -1) {
         int next;
-        Register(self, owner->freeHead);
+        Register(self, self->owner->freeHead);
         next = (int)*SlotAt(owner, owner->freeHead) >> 1;
         *SlotAt(owner, owner->freeHead) = self;
         self->owner->freeHead = next;

@@ -17,17 +17,17 @@ extern int fn_82AB14E0(unsigned char *p, int a, int b);
 extern int fn_82636758(void);
 extern void fn_82635A30(int obj, int v);
 extern void fn_82AA10A0(int a, int obj, int c);
-extern int fn_82AA14F8(int a, int b, unsigned char *base, unsigned int size,
-                       Obj_82AA18C8 *c, int obj, int d, int e);
+extern int fn_82AA14F8(int a, int b, unsigned char *base, unsigned int size, Obj_82AA18C8 *c, int obj, int d,
+                       int e);
 extern int fn_82AA1608(int a, int b, int c, int obj, unsigned char *buf);
 extern void fn_82635CC8(int obj, int a, int b);
 extern void fn_82AA0BB8(int a, int obj, unsigned int *b, unsigned int *c, int d);
-extern void fn_82AA1398(unsigned char *base, unsigned int size, int a,
-                        unsigned int b, unsigned int c, int obj, unsigned char *buf);
+extern void fn_82AA1398(unsigned char *base, unsigned int size, int a, unsigned int b, unsigned int c,
+                        int obj, unsigned char *buf);
 extern void fn_82635F08(int obj, int a, int b);
 
-int fn_82AA18C8(int param_1, int param_2, Obj_82AA18C8 *param_3, int param_4,
-                int *param_5, int param_6, int param_7, int *param_8)
+int fn_82AA18C8(int param_1, int param_2, Obj_82AA18C8 *param_3, int param_4, int *param_5, int param_6,
+                int param_7, int *param_8)
 {
     unsigned int *p;
     unsigned char *base;
@@ -62,7 +62,8 @@ found:
     count = len * 12 >> 2;
     q = (unsigned int *)base;
     for (i = 0; i < count; i++) {
-        q[i] = _byteswap_ulong(q[i]);
+        *q = _byteswap_ulong(*q);
+        q++;
     }
     obj = fn_82636758();
     if (obj == 0) {

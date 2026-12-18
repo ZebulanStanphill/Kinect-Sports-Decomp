@@ -1,55 +1,66 @@
-#include "xdk/vectorintrinsics.h"
+/* Lock-free pop: the head is concurrently modified (fn_82813428 swaps it with ldarx/stdcx.); an
+   empty list is refilled by fn_82813858, and a pop retries until the head snapshot still holds. */
+#define __lwsync() __emit(0x7C2004AC)
 
-extern int fn_82813428();
-extern int fn_82813858();
+typedef struct Node_82813CB8 {
+    struct Node_82813CB8 *next;
+} Node_82813CB8;
 
-void fn_82813CB8(unsigned int r3, unsigned int r4)
+typedef union Tagged_82813CB8 {
+    __int64 value;
+
+    struct {
+        Node_82813CB8 *top;
+        unsigned int count;
+    } parts;
+} Tagged_82813CB8;
+
+typedef struct Stack_82813CB8 {
+    /* volatile: other threads swap the head (fn_82813428), and the retry loop rereads it */
+    volatile __int64 head;
+    __int64 pad8;
+    __int64 barrier;
+} Stack_82813CB8;
+
+typedef struct Swap_82813CB8 {
+    Tagged_82813CB8 old;
+    Node_82813CB8 *node;
+    Stack_82813CB8 *stack;
+} Swap_82813CB8;
+
+extern void fn_82813858(Stack_82813CB8 *stack, Swap_82813CB8 *swap);
+extern unsigned char fn_82813428(Swap_82813CB8 *swap);
+
+Node_82813CB8 *fn_82813CB8(Stack_82813CB8 *stack, unsigned int size)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10, r11, r30, r31;
+    Swap_82813CB8 swap;
+    Node_82813CB8 *node;
+    unsigned char same;
+    unsigned char needSync;
 
-    r30 = r3;
-    if (((r4) > (16))) goto L_82813D60;
-L_82813CD8:
-    r11 = (unsigned int)(*(const unsigned __int64 *)((r30)));
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r30);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r31);
-    if (((r31) != (0))) goto L_82813D04;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r30;
-    r3 = (unsigned int)fn_82813858(r3, r4);
-    goto L_82813CD8;
-L_82813D04:
-    r10 = (unsigned int)(*(const unsigned __int64 *)((r30)));
-    r11 = 1;
-    if (((r31) == (0))) goto L_82813D18;
-    r11 = 0;
-L_82813D18:
-    r11 = (r11 & 0xFFu);
-    if (((r11) == (0))) goto L_82813CD8;
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r30) + (16))));
-    r11 = 1;
-    if (((r31) == (0))) goto L_82813D34;
-    r11 = 0;
-L_82813D34:
-    r11 = (r11 & 0xFFu);
-    if (((r11) == (0))) goto L_82813D40;
-L_82813D40:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82813428(r3);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_82813CD8;
-    r3 = r31;
-    goto L_82813D64;
-L_82813D60:
-    r3 = 0;
-L_82813D64:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    if (size <= 16) {
+        for (;;) {
+            swap.stack = stack;
+            swap.old.value = stack->head;
+            swap.node = swap.old.parts.top;
+            if (swap.node == 0) {
+                fn_82813858(stack, &swap);
+                continue;
+            }
+            same = swap.old.value == swap.stack->head;
+            if (!same) {
+                continue;
+            }
+            needSync = stack->barrier == 0;
+            if (needSync) {
+                __lwsync();
+            }
+            node = swap.old.parts.top;
+            swap.node = node->next;
+            if (fn_82813428(&swap)) {
+                return node;
+            }
+        }
+    }
+    return 0;
 }

@@ -24,7 +24,10 @@ struct Stream_826CDAB8 {
         return value;
     }
 
-    int Tell() const { return filePosition - bufferSize + position; }
+    int Tell() const
+    {
+        return filePosition - bufferSize + position;
+    }
 };
 
 struct TagInfo_826CDAB8 {
@@ -74,8 +77,15 @@ struct Loader_826CDAB8 {
     char pad310[4];
     Stream_826CDAB8 *altStream;
 
-    Stream_826CDAB8 *GetStream() { return altStream != 0 ? altStream : &stream; }
-    bool HasPending() { return lists[state].count > 0 || (state == 0 && pending > 0); }
+    Stream_826CDAB8 *GetStream()
+    {
+        return altStream != 0 ? altStream : &stream;
+    }
+
+    bool HasPending()
+    {
+        return lists[state].count > 0 || (state == 0 && pending > 0);
+    }
 };
 
 extern "C" {
@@ -91,7 +101,8 @@ void fn_826F4EC0(Loader_826CDAB8 *loader);
 unsigned char fn_82683D70(int type, TagLoader_826CDAB8 *loader);
 }
 
-static __forceinline void CheckExtraFrame(Sprite_826CDAB8 *sprite, Stream_826CDAB8 *stream, TagHeader_826CDAB8 *tag)
+static __forceinline void CheckExtraFrame(Sprite_826CDAB8 *sprite, Stream_826CDAB8 *stream,
+                                          TagHeader_826CDAB8 *tag)
 {
     if (sprite->loadedFrames == sprite->frameCapacity) {
         fn_826CD260(sprite->frames, sprite->frameCapacity + 1);

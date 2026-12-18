@@ -26,63 +26,65 @@ typedef struct Pair_822A2A48 {
 extern int fn_824BF8A8(void *set, Pair_822A2A48 *pair);
 extern float lbl_831CE850[2];
 
-Obj_822A2A48 * fn_822A2A48(Obj_822A2A48 *o)
+static void InitSet(Set_822A2A48 *s)
 {
-  int i;
-  Pair_822A2A48 p;
+    s->a = 0;
+    s->b = 0;
+    s->c = 0;
+}
 
-  o->f0 = 0;
-  o->s8.a = 0;
-  o->s8.b = 0;
-  o->s8.c = 0;
-  for (i = 0; i < 8; i++) {
-    o->sets[i].a = 0;
-    o->sets[i].b = 0;
-    o->sets[i].c = 0;
-  }
-  o->f2a8 = 0;
-  o->f1c = 0;
-  p.key = 0;
-  p.value = lbl_831CE850[0];
-  fn_824BF8A8(&o->sets[2], &p);
-  p.value = lbl_831CE850[0];
-  p.key = 5;
-  fn_824BF8A8(&o->sets[2], &p);
-  p.key = 7;
-  p.value = lbl_831CE850[0];
-  fn_824BF8A8(&o->sets[2], &p);
-  p.value = lbl_831CE850[0];
-  p.key = 0;
-  fn_824BF8A8(&o->sets[5], &p);
-  p.value = lbl_831CE850[0];
-  p.key = 5;
-  fn_824BF8A8(&o->sets[5], &p);
-  p.value = lbl_831CE850[1];
-  p.key = 2;
-  fn_824BF8A8(&o->sets[3], &p);
-  p.value = lbl_831CE850[1];
-  p.key = 3;
-  fn_824BF8A8(&o->sets[3], &p);
-  p.key = 4;
-  p.value = lbl_831CE850[1];
-  fn_824BF8A8(&o->sets[3], &p);
-  p.value = lbl_831CE850[0];
-  p.key = 1;
-  fn_824BF8A8(&o->sets[4], &p);
-  p.value = lbl_831CE850[0];
-  p.key = 6;
-  fn_824BF8A8(&o->sets[4], &p);
-  p.value = lbl_831CE850[0];
-  p.key = 7;
-  fn_824BF8A8(&o->sets[4], &p);
-  p.key = 1;
-  p.value = lbl_831CE850[0];
-  fn_824BF8A8(&o->sets[6], &p);
-  p.value = lbl_831CE850[0];
-  p.key = 6;
-  fn_824BF8A8(&o->sets[6], &p);
-  p.value = lbl_831CE850[0];
-  p.key = 8;
-  fn_824BF8A8(&o->sets[7], &p);
-  return o;
+Obj_822A2A48 *fn_822A2A48(Obj_822A2A48 *o)
+{
+    int i;
+    Pair_822A2A48 p;
+
+    o->f0 = 0;
+    InitSet(&o->s8);
+    for (i = 0; i < 8; i++)
+        InitSet(&o->sets[i]);
+    o->f2a8 = 0;
+    o->f1c = 0;
+    p.key = 0;
+    p.value = lbl_831CE850[0];
+    fn_824BF8A8(&o->sets[2], &p);
+    p.value = lbl_831CE850[0];
+    p.key = 5;
+    fn_824BF8A8(&o->sets[2], &p);
+    p.key = 7;
+    p.value = lbl_831CE850[0];
+    fn_824BF8A8(&o->sets[2], &p);
+    p.value = lbl_831CE850[0];
+    p.key = 0;
+    fn_824BF8A8(&o->sets[5], &p);
+    p.value = lbl_831CE850[0];
+    p.key = 5;
+    fn_824BF8A8(&o->sets[5], &p);
+    p.value = lbl_831CE850[1];
+    p.key = 2;
+    fn_824BF8A8(&o->sets[3], &p);
+    p.value = lbl_831CE850[1];
+    p.key = 3;
+    fn_824BF8A8(&o->sets[3], &p);
+    p.key = 4;
+    p.value = lbl_831CE850[1];
+    fn_824BF8A8(&o->sets[3], &p);
+    p.value = lbl_831CE850[0];
+    p.key = 1;
+    fn_824BF8A8(&o->sets[4], &p);
+    p.value = lbl_831CE850[0];
+    p.key = 6;
+    fn_824BF8A8(&o->sets[4], &p);
+    p.value = lbl_831CE850[0];
+    p.key = 7;
+    fn_824BF8A8(&o->sets[4], &p);
+    p.key = 1;
+    p.value = lbl_831CE850[0];
+    fn_824BF8A8(&o->sets[6], &p);
+    p.value = lbl_831CE850[0];
+    p.key = 6;
+    fn_824BF8A8(&o->sets[6], &p);
+    p.value = lbl_831CE850[0];
+    p.key = 8;
+    fn_824BF8A8(&o->sets[7], &p);
+    return o;
 }

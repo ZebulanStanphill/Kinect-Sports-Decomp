@@ -52,9 +52,8 @@ struct Source_82E3F220;
 
 struct SourceVtbl_82E3F220 {
     void *slots00[0x30 / 4];
-    long (*GetCount)(Source_82E3F220 *self, unsigned short *count); /* 0x30 */
-    long (*GetId)(Source_82E3F220 *self, unsigned short index, unsigned short *id,
-                  unsigned int *size); /* 0x34 */
+    long (*GetCount)(Source_82E3F220 *self, unsigned short *count);                            /* 0x30 */
+    long (*GetId)(Source_82E3F220 *self, unsigned short index, unsigned short *id, int *size); /* 0x34 */
 };
 
 struct Source_82E3F220 {
@@ -77,7 +76,8 @@ extern "C" {
 extern const Guid_82E3F220 lbl_8214C030;
 int fn_82E3BF28(HashTable_82E3E5A8 *table, StreamKey_82E3F220 *key, int *value, Position_82E3F220 *position);
 void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
-Obj_82E70378 *fn_82E70378(Obj_82E70378 *self, void *source, int id, int a, int b, int context, int option);
+Obj_82E70378 *fn_82E70378(Obj_82E70378 *self, void *source, unsigned short id, int a, int b, int context,
+                          int option);
 long fn_82E3F220(Owner_82E3F220 *self, Source_82E3F220 *source, void *a, void *b);
 }
 
@@ -86,7 +86,7 @@ long fn_82E3F220(Owner_82E3F220 *self, Source_82E3F220 *source, void *a, void *b
     long hr;
     unsigned short count;
     unsigned short id;
-    unsigned int size;
+    int size;
     int value;
     Position_82E3F220 position;
     StreamKey_82E3F220 key;

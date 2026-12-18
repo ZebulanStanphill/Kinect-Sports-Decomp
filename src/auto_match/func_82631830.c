@@ -1,10 +1,12 @@
 #include <string.h>
+
 typedef struct {
     unsigned int flags;
     unsigned int headerSize;
     unsigned int dataSize;
     unsigned int hdr;
 } Desc_82631830;
+
 typedef struct {
     unsigned int flags;
     char body[0x364];
@@ -24,11 +26,13 @@ Obj_82631830 *fn_82631830(Desc_82631830 *d)
     unsigned int dataSize;
     unsigned int hdr;
     char *src;
+    unsigned int allocSize;
     if (lbl_83275B44 != 0 && lbl_83275B44() == 0)
         return 0;
     dataSize = d->dataSize;
     src = (char *)d + d->headerSize;
-    o = (Obj_82631830 *)fn_8265C940(((d->flags & 1) ? 0x368 : 0x28) + d->headerSize, 0x24800000);
+    allocSize = ((d->flags & 1) ? 0x368 : 0x28) + d->headerSize;
+    o = (Obj_82631830 *)fn_8265C940(allocSize, 0x24800000);
     if (o == 0)
         return 0;
     hdr = d->headerSize;
