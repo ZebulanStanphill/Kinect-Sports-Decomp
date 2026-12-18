@@ -1,208 +1,245 @@
-#define true 1
-extern int fn_82AB15D0();
-extern int fn_82B9ED18();
-extern int fn_82B9EE88();
-extern int fn_82B9F018();
-extern int fn_82B9F1A8();
-extern int fn_82BA0AC8();
-extern int fn_82BA0C40();
-extern int fn_82BAFE48();
-extern int fn_82BC0088();
-extern int fn_82BC0E80();
-extern int fn_82BC24F0();
-extern int fn_82BC2580();
-extern int fn_82BC2958();
-extern int fn_82BC34D8();
-extern int fn_82BC5538();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_b0;
+typedef struct Inst Inst;
+typedef struct Register Register;
+typedef struct Block Block;
+typedef struct Heap Heap;
+typedef struct RegisterFile RegisterFile;
+typedef struct Source Source;
 
+typedef struct SourceVtbl {
+    void *slots[7];
+    void *(*GetStates)(Source *self);
+} SourceVtbl;
 
-void fn_82BA2820(int param_1)
+struct Source {
+    SourceVtbl *vtbl;
+};
 
+typedef union Swizzle {
+    unsigned int packed;
+    unsigned char component[4];
+} Swizzle;
+
+typedef struct InstVtbl {
+    void *slots[21];
+    void (*SetDestSwizzle)(Inst *self, int operand, int component, int select);
+    void (*SetSrcSwizzle)(Inst *self, int operand, int component, int select);
+} InstVtbl;
+
+struct Inst {
+    InstVtbl *vtbl;
+    char pad04[0x10];
+    int count;
+    char pad18[0x4];
+    Register *operand[13];
+    int type[12];
+    Swizzle swizzle[16];
+    char padc0[0x24];
+    unsigned int flags;
+};
+
+typedef struct InstList {
+    unsigned int capacity;
+    unsigned int count;
+    Inst **items;
+    Heap *heap;
+} InstList;
+
+struct Register {
+    void *vtbl;
+    char pad04[0x8];
+    int index;
+    char pad10[0x10];
+    int kind;
+    InstList *uses;
+};
+
+typedef struct LinkageInfo {
+    int types[16];
+    int indices[16];
+    char pad80[0x310];
+    Register *registers[16];
+} LinkageInfo;
+
+typedef struct Context {
+    char pad00[0x5d0];
+    Source *source;
+    char pad5d4[0x10];
+    int pending;
+} Context;
+
+typedef struct Compiler {
+    char pad00[0xc];
+    Context *ctx;
+    void *states;
+    char pad14[0x90];
+    Block *entryBlock;
+    Block *exitBlock;
+    RegisterFile *regs;
+    char padb0[8];
+    LinkageInfo linkage;
+} Compiler;
+
+typedef void (*Report)(void *self, const char *format, ...);
+extern void fn_82AB15D0(int level, const char *format, ...);
+extern void fn_82B7C800(void *self, const char *format, ...);
+extern int fn_82B9ED18(void *states, int index, void *out, Report report, Context *ctx);
+extern int fn_82B9EE88(void *states, int index, void *out, Report report, Context *ctx);
+extern int fn_82B9F018(void *states, int index, void *out, Report report, Context *ctx);
+extern int fn_82B9F1A8(void *states, int index, void *out, Report report, Context *ctx);
+extern Register *fn_82BA0AC8(Compiler *self);
+extern void fn_82BA0C40(Compiler *self, Inst *inst);
+extern Register *fn_82BAFE48(RegisterFile *regs, int kind, int index);
+extern Inst **fn_82BC0088(InstList *list, unsigned int index);
+extern void fn_82BC0E80(Register *reg, Inst *inst);
+extern Inst *fn_82BC24F0(int op, Context *ctx);
+extern unsigned char fn_82BC2580(Inst *inst);
+extern void fn_82BC2958(Inst *inst, int index, Register *value);
+extern void fn_82BC34D8(Inst *inst, Compiler *self, int index, float x, float y, float z, float w);
+extern void fn_82BC5538(Block *block, Inst *inst);
+extern char lbl_82196F10[];
+
+static __forceinline unsigned char Next(InstList *list, unsigned int index, unsigned int offset, Inst **inst)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int uVar8;
-  unsigned __int64 uVar6;
-  int iVar9;
-  int *piVar10;
-  char cVar11;
-  unsigned __int64 uVar7;
-  unsigned int *puVar12;
-  unsigned __int64 uVar13;
-  unsigned int uVar14;
-  unsigned __int64 uVar15;
-  int iVar16;
-  int *piVar17;
-  __int64 lVar18;
-  unsigned __int64 uVar19;
-  int *piVar20;
-  double dVar21;
-  double dVar22;
-  unsigned int uStack_b0;
-  
-  uVar8 = fn_82BA0AC8();
-  dVar21 = (double)lbl_82002AE0;
-  piVar20 = (int *)(param_1 + 0x448);
-  dVar22 = (double)lbl_821AAD20;
-  uVar19 = 0x10;
-  uStack_b0 = 0x10;
-  uVar13 = 0;
-  do {
-    iVar1 = *piVar20;
-    if ((iVar1 != 0) && (*(int *)(iVar1 + 0x20) == 0x14)) {
-      iVar2 = *(int *)(iVar1 + 0x24);
-      iVar16 = 0;
-      uVar3 = *(unsigned int *)(iVar2 + 4);
-      uVar15 = (unsigned __int64)uVar3;
-      for (uVar14 = 1; uVar14 <= *(unsigned int *)(iVar2 + 4); uVar14 = uVar14 + 1) {
-        iVar5 = *(int *)(*(int *)(iVar2 + 8) + iVar16);
-        if (((*(unsigned int *)(iVar5 + 0xe4) & 1) != 0) && (lVar18 = 1, 0 < *(int *)(iVar5 + 0x14))) {
-          piVar17 = (int *)(iVar5 + 0x20);
-          do {
-            if (iVar1 == *piVar17) {
-              iVar9 = *(int *)(param_1 + 0xc);
-              uVar4 = *(unsigned int *)(iVar1 + 0xc);
-              uVar6 = (**(int (***)())(**(int **)(iVar9 + 0x5d0) + 0x1c))();
-              iVar9 = fn_82B9EE88(*(unsigned int *)(param_1 + 0x10),uVar4,uVar6,0xffffffff82b7c800,
-                                    iVar9);
-              if (iVar9 == 1) {
-                if ((uVar13 & 0xffffffff) == 0) {
-                  piVar10 = (int *)fn_82BC24F0(0x31,*(unsigned int *)(param_1 + 0xc));
-                  *(int *)(*(int *)(param_1 + 0xc) + 0x5e4) =
-                       *(int *)(*(int *)(param_1 + 0xc) + 0x5e4) + -1;
-                  uVar13 = fn_82BAFE48(*(unsigned int *)(param_1 + 0xac),0);
-                  fn_82BC2958(piVar10,0,uVar13);
-                  fn_82BC2958(piVar10,1,uVar8);
-                  (**(int (***)())(*piVar10 + 0x58))(piVar10,1,0,2);
-                  (**(int (***)())(*piVar10 + 0x58))(piVar10,1,1,3);
-                  *(unsigned char *)((int)piVar10 + 0x9f) = 1;
-                  fn_82BA0C40(param_1,piVar10);
-                  fn_82BC5538(*(unsigned int *)(param_1 + 0xa4),piVar10);
-                  cVar11 = fn_82BC2580(piVar10);
-                  if (cVar11 == '\0') {
-                    fn_82AB15D0(0,0xffffffff820d2ea4,"mov_zero->Validate()",0xffffffff820deb50
-                                      ,0x9c5);
-                  }
-                  piVar10 = (int *)fn_82BC24F0(0x31,*(unsigned int *)(param_1 + 0xc));
-                  fn_82BC2958(piVar10,0,uVar13);
-                  fn_82BC34D8(dVar22,dVar22,dVar22,dVar21,piVar10,param_1,1);
-                  (**(int (***)())(*piVar10 + 0x54))(piVar10,0,0,1);
-                  (**(int (***)())(*piVar10 + 0x54))(piVar10,0,1,1);
-                  fn_82BA0C40(param_1,piVar10);
-                  fn_82BC5538(*(unsigned int *)(param_1 + 0xa4),piVar10);
-                  cVar11 = fn_82BC2580(piVar10);
-                  if (cVar11 == '\0') {
-                    fn_82AB15D0(0,0xffffffff820d2ea4,"mov_zero->Validate()",0xffffffff820deb50
-                                      ,0x9cf);
-                  }
-                }
-                fn_82BC2958(iVar5,lVar18,uVar13);
-                fn_82BA0C40(param_1,iVar5);
-                cVar11 = fn_82BC2580(iVar5);
-                if (cVar11 == '\0') {
-                  fn_82AB15D0(0,0xffffffff820d2ea4,"use->Validate()",0xffffffff820deb50,0x9d4)
-                  ;
-                }
-              }
-              else {
-                iVar9 = *(int *)(param_1 + 0xc);
-                uVar6 = (**(int (***)())(**(int **)(iVar9 + 0x5d0) + 0x1c))();
-                iVar9 = fn_82B9ED18(*(unsigned int *)(param_1 + 0x10),uVar4,uVar6,0xffffffff82b7c800
-                                      ,iVar9);
-                if (iVar9 == 0) {
-                  piVar10 = (int *)fn_82BC24F0(0x31,*(unsigned int *)(param_1 + 0xc));
-                  *(int *)(*(int *)(param_1 + 0xc) + 0x5e4) =
-                       *(int *)(*(int *)(param_1 + 0xc) + 0x5e4) + -1;
-                  uVar6 = fn_82BAFE48(*(unsigned int *)(param_1 + 0xac),0);
-                  fn_82BC2958(piVar10,0,uVar6);
-                  fn_82BC2958(piVar10,1,uVar8);
-                  (**(int (***)())(*piVar10 + 0x58))(piVar10,1,0,2);
-                  (**(int (***)())(*piVar10 + 0x58))(piVar10,1,1,3);
-                  *(unsigned char *)((int)piVar10 + 0x9f) = 1;
-                  fn_82BA0C40(param_1,piVar10);
-                  fn_82BC5538(*(unsigned int *)(param_1 + 0xa4),piVar10);
-                  cVar11 = fn_82BC2580(piVar10);
-                  if (cVar11 == '\0') {
-                    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820decd0,0xffffffff820deb50,
-                                      0x9e8);
-                  }
-                  piVar10 = (int *)fn_82BC24F0(0x31,*(unsigned int *)(param_1 + 0xc));
-                  fn_82BC2958(piVar10,0,uVar6);
-                  (**(int (***)())(*piVar10 + 0x54))(piVar10,0,0,1);
-                  (**(int (***)())(*piVar10 + 0x54))(piVar10,0,1,1);
-                  fn_82BC2958(piVar10,1,iVar1);
-                  iVar9 = *(int *)(param_1 + 0xc);
-                  uVar7 = (**(int (***)())(**(int **)(iVar9 + 0x5d0) + 0x1c))();
-                  iVar9 = fn_82B9F018(*(unsigned int *)(param_1 + 0x10),uVar4,uVar7,
-                                        0xffffffff82b7c800,iVar9);
-                  if (iVar9 == 1) {
-                    uVar7 = 0;
-LAB_82ba2d44:
-                    (**(int (***)())(*piVar10 + 0x58))(piVar10,1,2,uVar7);
-                    (**(int (***)())(*piVar10 + 0x58))(piVar10,1,3,3);
-                  }
-                  else {
-                    iVar9 = *(int *)(param_1 + 0xc);
-                    uVar7 = (**(int (***)())(**(int **)(iVar9 + 0x5d0) + 0x1c))();
-                    iVar9 = fn_82B9F1A8(*(unsigned int *)(param_1 + 0x10),uVar4,uVar7,
-                                          0xffffffff82b7c800,iVar9);
-                    if (iVar9 == 1) {
-                      uVar7 = 2;
-                      goto LAB_82ba2d44;
-                    }
-                    fn_82AB15D0(0,0xffffffff820d2ea4,"false",0xffffffff820deb50,0xa05);
-                  }
-                  fn_82BA0C40(param_1,piVar10);
-                  fn_82BC5538(*(unsigned int *)(param_1 + 0xa4),piVar10);
-                  cVar11 = fn_82BC2580(piVar10);
-                  if (cVar11 == '\0') {
-                    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820decd0,0xffffffff820deb50,
-                                      0xa0a);
-                  }
-                  fn_82BC2958(iVar5,lVar18,uVar6);
-                  fn_82BA0C40(param_1,iVar5);
-                  cVar11 = fn_82BC2580(iVar5);
-                  if (cVar11 == '\0') {
-                    fn_82AB15D0(0,0xffffffff820d2ea4,"use->Validate()",0xffffffff820deb50,
-                                      0xa0f);
-                  }
-                }
-              }
-            }
-            lVar18 = lVar18 + 1;
-            piVar17 = piVar17 + 1;
-          } while ((int)lVar18 <= *(int *)(iVar5 + 0x14));
-          uVar19 = (unsigned __int64)uStack_b0;
-        }
-        iVar16 = iVar16 + 4;
-      }
-      if (uVar3 != 0) {
-        iVar16 = uVar3 << 2;
-        do {
-          uVar15 = uVar15 - 1;
-          iVar16 = iVar16 + -4;
-          if ((uVar15 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar2 + 4)) {
-            puVar12 = (unsigned int *)(*(int *)(iVar2 + 8) + iVar16);
-          }
-          else {
-            puVar12 = (unsigned int *)fn_82BC0088(iVar2,uVar15);
-          }
-          fn_82BC0E80(iVar1,*puVar12);
-        } while ((int)uVar15 != 0);
-      }
+    if (index > list->count) {
+        return 0;
     }
-    uVar19 = uVar19 - 1;
-    piVar20 = piVar20 + 1;
-    uStack_b0 = (unsigned int)uVar19;
-    if (uVar19 == 0) {
-      return;
-    }
-  } while( true );
+    *inst = list->items[offset];
+    return 1;
 }
 
+static __forceinline Inst **At(InstList *list, unsigned int index)
+{
+    if (index < list->count) {
+        return &list->items[index];
+    }
+    return fn_82BC0088(list, index);
+}
+
+#define CFG_FILE                                                                                             \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\ir\\cfg.cpp"
+#define CFG_ASSERT_FAILED(expr, line) fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", expr, CFG_FILE, line)
+
+void fn_82BA2820(Compiler *self)
+{
+    Register *constant = fn_82BA0AC8(self);
+    Register *zero = 0;
+    int i;
+
+    for (i = 0; i < 16; i++) {
+        Register *reg = self->linkage.registers[i];
+        InstList *uses;
+        Inst *use;
+        unsigned int index;
+        unsigned int offset;
+        int count;
+
+        if (reg == 0 || reg->kind != 0x14) {
+            continue;
+        }
+        uses = reg->uses;
+        use = 0;
+        offset = 0;
+        index = 1;
+        count = uses->count;
+        while (Next(uses, index, offset, &use)) {
+            if (use->flags & 1) {
+                int j;
+                int regIndex;
+
+                for (j = 1; j <= use->count; j++) {
+                    if (reg != use->operand[j]) {
+                        continue;
+                    }
+                    regIndex = reg->index;
+                    if (fn_82B9EE88(self->states, regIndex,
+                                    self->ctx->source->vtbl->GetStates(self->ctx->source), fn_82B7C800,
+                                    self->ctx) == 1) {
+                        if (zero == 0) {
+                            Inst *mov;
+                            Inst *movZero = fn_82BC24F0(0x31, self->ctx);
+                            Context *ctx = self->ctx;
+
+                            zero = fn_82BAFE48(self->regs, 0, --ctx->pending);
+                            fn_82BC2958(movZero, 0, zero);
+                            fn_82BC2958(movZero, 1, constant);
+                            movZero->vtbl->SetSrcSwizzle(movZero, 1, 0, 2);
+                            movZero->vtbl->SetSrcSwizzle(movZero, 1, 1, 3);
+                            movZero->swizzle[7].component[3] = 1;
+                            fn_82BA0C40(self, movZero);
+                            fn_82BC5538(self->entryBlock, movZero);
+                            if (!fn_82BC2580(movZero)) {
+                                CFG_ASSERT_FAILED("mov_zero->Validate()", 0x9c5);
+                            }
+                            mov = fn_82BC24F0(0x31, self->ctx);
+                            fn_82BC2958(mov, 0, zero);
+                            fn_82BC34D8(mov, self, 1, 0.0f, 0.0f, 0.0f, 1.0f);
+                            mov->vtbl->SetDestSwizzle(mov, 0, 0, 1);
+                            mov->vtbl->SetDestSwizzle(mov, 0, 1, 1);
+                            fn_82BA0C40(self, mov);
+                            fn_82BC5538(self->entryBlock, mov);
+                            if (!fn_82BC2580(mov)) {
+                                CFG_ASSERT_FAILED("mov_zero->Validate()", 0x9cf);
+                            }
+                        }
+                        fn_82BC2958(use, j, zero);
+                        fn_82BA0C40(self, use);
+                        if (!fn_82BC2580(use)) {
+                            CFG_ASSERT_FAILED("use->Validate()", 0x9d4);
+                        }
+                    } else if (fn_82B9ED18(self->states, regIndex,
+                                           self->ctx->source->vtbl->GetStates(self->ctx->source), fn_82B7C800,
+                                           self->ctx) == 0) {
+                        Inst *mov = fn_82BC24F0(0x31, self->ctx);
+                        Context *ctx = self->ctx;
+                        Register *temp = fn_82BAFE48(self->regs, 0, --ctx->pending);
+
+                        fn_82BC2958(mov, 0, temp);
+                        fn_82BC2958(mov, 1, constant);
+                        mov->vtbl->SetSrcSwizzle(mov, 1, 0, 2);
+                        mov->vtbl->SetSrcSwizzle(mov, 1, 1, 3);
+                        mov->swizzle[7].component[3] = 1;
+                        fn_82BA0C40(self, mov);
+                        fn_82BC5538(self->entryBlock, mov);
+                        if (!fn_82BC2580(mov)) {
+                            CFG_ASSERT_FAILED("mov->Validate()", 0x9e8);
+                        }
+                        mov = fn_82BC24F0(0x31, self->ctx);
+                        fn_82BC2958(mov, 0, temp);
+                        mov->vtbl->SetDestSwizzle(mov, 0, 0, 1);
+                        mov->vtbl->SetDestSwizzle(mov, 0, 1, 1);
+                        fn_82BC2958(mov, 1, reg);
+                        if (fn_82B9F018(self->states, regIndex,
+                                        self->ctx->source->vtbl->GetStates(self->ctx->source), fn_82B7C800,
+                                        self->ctx) == 1) {
+                            mov->vtbl->SetSrcSwizzle(mov, 1, 2, 0);
+                            mov->vtbl->SetSrcSwizzle(mov, 1, 3, 3);
+                        } else if (fn_82B9F1A8(self->states, regIndex,
+                                               self->ctx->source->vtbl->GetStates(self->ctx->source),
+                                               fn_82B7C800, self->ctx) == 1) {
+                            mov->vtbl->SetSrcSwizzle(mov, 1, 2, 2);
+                            mov->vtbl->SetSrcSwizzle(mov, 1, 3, 3);
+                        } else {
+                            CFG_ASSERT_FAILED(lbl_82196F10, 0xa05);
+                        }
+                        fn_82BA0C40(self, mov);
+                        fn_82BC5538(self->entryBlock, mov);
+                        if (!fn_82BC2580(mov)) {
+                            CFG_ASSERT_FAILED("mov->Validate()", 0xa0a);
+                        }
+                        fn_82BC2958(use, j, temp);
+                        fn_82BA0C40(self, use);
+                        if (!fn_82BC2580(use)) {
+                            CFG_ASSERT_FAILED("use->Validate()", 0xa0f);
+                        }
+                    }
+                }
+            }
+            index++;
+            offset++;
+        }
+        while (count != 0) {
+            count--;
+            fn_82BC0E80(reg, *At(uses, count));
+        }
+    }
+}

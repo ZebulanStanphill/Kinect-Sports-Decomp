@@ -51,13 +51,13 @@ int fn_82C217D0(Reader_82C217D0 *self, unsigned int objectSize)
     unsigned int size = objectSize - 0x18;
     unsigned int used = 0;
     unsigned char *data = 0;
+    unsigned int count = 0;
     Blob_82C217D0 *blob = 0;
     unsigned int remaining;
     unsigned int tag;
     Blob_82C217D0 *newBlob;
     Blob_82C217D0 **slot;
     Extension_82C217D0 *extension;
-    unsigned int count = 0;
     unsigned int skip;
     unsigned int next;
     int hr;

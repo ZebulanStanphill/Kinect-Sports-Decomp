@@ -72,7 +72,6 @@ int fn_82C23120(Reader_82C23120 *self, unsigned int objectSize, unsigned char ty
     stream = self->stream;
     i = 0;
     data = 0;
-    source = stream->source;
     used = 0;
     count = 0;
     size = objectSize - 0x18;
@@ -80,6 +79,8 @@ int fn_82C23120(Reader_82C23120 *self, unsigned int objectSize, unsigned char ty
     value = 0;
     duration = 0;
     id = 0;
+    /* Loaded after the local initialisers, as the LTCG schedule needs. */
+    source = stream->source;
     hr = source->Begin(source, size);
     if (hr < 0)
         goto done;
@@ -133,6 +134,7 @@ done:
     skip = size - count - used;
     if (skip != 0) {
         hr = stream->source->Skip(stream->source, skip);
+        /* The original branches back to done here, so a failed skip is retried. */
         if (hr < 0)
             goto done;
         stream->position += skip;

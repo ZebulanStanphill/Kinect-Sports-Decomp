@@ -1,194 +1,264 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Adds a parameter node's volume, LFE, pitch and low-pass offsets (and those of its states, muted-map
+ * entries and RTPCs) to the caller's sound parameters, then recurses into the parent and output bus. */
 
-extern int fn_82FF2510();
-extern float fn_82FFFC20();
-extern int fn_83006E68();
-extern float fn_830177C8();
-extern int fn_8302AF48();
-extern int fn_8302AFF8();
-extern int fn_8302B0A8();
-extern int fn_8302B158();
-extern int fn_83035AC8();
-extern unsigned int lbl_832642FC;
+#define PARAM_VOLUME 0x1
+#define PARAM_PITCH 0x2
+#define PARAM_LPF 0x4
+#define PARAM_LFE 0x8
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct SoundParams_83003AB8 {
+    float volume; /* 0x00 */
+    float lfe;    /* 0x04 */
+    float pitch;  /* 0x08 */
+    float lpf;    /* 0x0c */
+} SoundParams_83003AB8;
 
-undefined8
-fn_83003AB8(void *param_1,float *param_2,ulonglong param_3,undefined8 param_4,ulonglong param_5,
-           ulonglong param_6,float *param_7,ulonglong param_8)
+typedef struct StateValues_83003AB8 {
+    char pad0[0x4];
+    float volume; /* 0x04 */
+    float lfe;    /* 0x08 */
+    float pitch;  /* 0x0c */
+    float lpf;    /* 0x10 */
+} StateValues_83003AB8;
 
+typedef struct MuteSource_83003AB8 {
+    char pad0[0x28];
+    float volume; /* 0x28 */
+    float lfe;    /* 0x2c */
+    float lpf;    /* 0x30 */
+    float pitch;  /* 0x34 */
+    char pad38[0x4];
+    unsigned char muteLevel; /* 0x3c */
+} MuteSource_83003AB8;
+
+typedef struct MuteEntry_83003AB8 {
+    unsigned int gameObject;
+    MuteSource_83003AB8 *source;
+} MuteEntry_83003AB8;
+
+typedef struct MuteArray_83003AB8 {
+    MuteEntry_83003AB8 *begin;
+    MuteEntry_83003AB8 *end;
+} MuteArray_83003AB8;
+
+typedef struct MutedMapItem_83003AB8 {
+    void *identifier;
+    unsigned int isPersistent : 1;
+    unsigned int isGlobal : 1;
+} MutedMapItem_83003AB8;
+
+typedef struct Effect_83003AB8 Effect_83003AB8;
+
+typedef struct EffectArray_83003AB8 {
+    Effect_83003AB8 **begin;
+    Effect_83003AB8 **end;
+} EffectArray_83003AB8;
+
+typedef struct Node_83003AB8 Node_83003AB8;
+
+typedef int (*GetAudioParameters_83003AB8)(Node_83003AB8 *self, SoundParams_83003AB8 *params,
+                                           unsigned int paramSelect, void *mutedMap, unsigned int gameObject,
+                                           unsigned char includeRange, float *ranges,
+                                           unsigned char doBusCheck);
+
+typedef struct NodeVtbl_83003AB8 {
+    void *slots[39];
+    GetAudioParameters_83003AB8 GetAudioParameters; /* 0x9c */
+} NodeVtbl_83003AB8;
+
+struct Node_83003AB8 {
+    NodeVtbl_83003AB8 *vtbl;
+    char pad4[0xc];
+    Node_83003AB8 *parent; /* 0x10 */
+    Node_83003AB8 *bus;    /* 0x14 */
+    char pad18[0x8];
+    StateValues_83003AB8 *states; /* 0x20 */
+    MuteSource_83003AB8 *mute;    /* 0x24 */
+    char pad28[0x4];
+    short volume; /* 0x2c */
+    short lfe;    /* 0x2e */
+    short pitch;  /* 0x30 */
+    char pad32[0xa];
+    unsigned char lpf;   /* 0x3c */
+    unsigned char flags; /* 0x3d */
+    char pad3e[0x2];
+    unsigned int rtpcBits; /* 0x40 */
+    char pad44[0x10];
+    MuteArray_83003AB8 *mutes; /* 0x54 */
+    char pad58[0x10];
+    char *ranges; /* 0x68 */
+    char pad6c[0xc];
+    EffectArray_83003AB8 *effects; /* 0x78 */
+};
+
+extern void *lbl_832642FC;
+
+extern void *fn_83006E68(Node_83003AB8 *self);
+extern int fn_8302AF48(void *state);
+extern int fn_8302AFF8(void *state);
+extern int fn_8302B0A8(void *state);
+extern int fn_8302B158(void *state);
+extern float fn_830177C8(void *rtpcMgr, Node_83003AB8 *node, int param, unsigned int gameObject);
+extern void fn_82FF2510(void *mutedMap, MutedMapItem_83003AB8 item, float level);
+extern float fn_82FFFC20(void *range);
+extern void fn_83035AC8(Effect_83003AB8 *effect, Node_83003AB8 *node, SoundParams_83003AB8 *params,
+                        unsigned int paramSelect, void *mutedMap, unsigned int gameObject);
+
+static __forceinline unsigned char IsRtpcSet(unsigned int bits, int param)
 {
-  undefined4 *puVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
-  uint *puVar5;
-  int *piVar6;
-  uint uVar7;
-  undefined4 *puVar8;
-  double dVar9;
-  float fVar10;
-  uint uStack_70;
-  
-  uVar7 = param_3;
-  if (((*(byte *)((int)param_1 + 0x3d) & 4) != 0) && (*(int *)((int)param_1 + 0x20) != 0)) {
-    iVar2 = fn_83006E68(param_1);
-    if (iVar2 == 0) {
-      if ((param_3 & 1) != 0) {
-        *param_2 = *(float *)(*(int *)((int)param_1 + 0x20) + 4) + *param_2;
-      }
-      if ((param_3 & 2) != 0) {
-        param_2[2] = *(float *)(*(int *)((int)param_1 + 0x20) + 0xc) + param_2[2];
-      }
-      if ((param_3 & 4) != 0) {
-        param_2[3] = *(float *)(*(int *)((int)param_1 + 0x20) + 0x10) + param_2[3];
-      }
-      if ((param_3 & 8) != 0) goto LAB_83003c3c;
-    }
-    else {
-      if ((param_3 & 1) != 0) {
-        iVar3 = fn_8302AF48(iVar2);
-        if (iVar3 == 1) {
-          uVar7 = param_3 & 0xfffffffe;
+    return (unsigned char)((bits >> param) & 1);
+}
+
+static __forceinline MuteSource_83003AB8 **FindMute(MuteArray_83003AB8 *mutes, unsigned int gameObject)
+{
+    MuteEntry_83003AB8 *it;
+    int exists;
+
+    for (it = mutes->begin; it != mutes->end; it++) {
+        if (it->gameObject == gameObject) {
+            break;
         }
-        *param_2 = *(float *)(*(int *)((int)param_1 + 0x20) + 4) + *param_2;
-      }
-      if ((uVar7 & 2) != 0) {
-        iVar3 = fn_8302AFF8(iVar2);
-        if (iVar3 == 1) {
-          uVar7 = uVar7 & 0xfffffffd;
+    }
+    exists = it != mutes->end;
+    return exists ? &it->source : 0;
+}
+
+int fn_83003AB8(Node_83003AB8 *self, SoundParams_83003AB8 *params, unsigned int paramSelect, void *mutedMap,
+                unsigned int gameObject, unsigned char includeRange, float *ranges, unsigned char doBusCheck)
+{
+    unsigned int origSelect = paramSelect;
+    void *state;
+    MuteSource_83003AB8 **found;
+    MuteSource_83003AB8 *source;
+    MutedMapItem_83003AB8 item;
+    Effect_83003AB8 **effect;
+    Effect_83003AB8 **effectsEnd;
+    unsigned char level;
+
+    if ((self->flags & 4) != 0 && self->states != 0) {
+        state = fn_83006E68(self);
+        if (state != 0) {
+            if ((paramSelect & PARAM_VOLUME) != 0) {
+                if (fn_8302AF48(state) == 1) {
+                    paramSelect &= ~PARAM_VOLUME;
+                }
+                params->volume += self->states->volume;
+            }
+            if ((paramSelect & PARAM_PITCH) != 0) {
+                if (fn_8302AFF8(state) == 1) {
+                    paramSelect &= ~PARAM_PITCH;
+                }
+                params->pitch += self->states->pitch;
+            }
+            if ((paramSelect & PARAM_LPF) != 0) {
+                if (fn_8302B0A8(state) == 1) {
+                    paramSelect &= ~PARAM_LPF;
+                }
+                params->lpf += self->states->lpf;
+            }
+            if ((paramSelect & PARAM_LFE) != 0) {
+                if (fn_8302B158(state) == 1) {
+                    paramSelect &= ~PARAM_LFE;
+                }
+                params->lfe += self->states->lfe;
+            }
+        } else {
+            if ((paramSelect & PARAM_VOLUME) != 0) {
+                params->volume += self->states->volume;
+            }
+            if ((paramSelect & PARAM_PITCH) != 0) {
+                params->pitch += self->states->pitch;
+            }
+            if ((paramSelect & PARAM_LPF) != 0) {
+                params->lpf += self->states->lpf;
+            }
+            if ((paramSelect & PARAM_LFE) != 0) {
+                params->lfe += self->states->lfe;
+            }
         }
-        param_2[2] = *(float *)(*(int *)((int)param_1 + 0x20) + 0xc) + param_2[2];
-      }
-      if ((uVar7 & 4) != 0) {
-        iVar3 = fn_8302B0A8(iVar2);
-        if (iVar3 == 1) {
-          uVar7 = uVar7 & 0xfffffffb;
+    }
+
+    if ((paramSelect & PARAM_VOLUME) != 0) {
+        params->volume += (float)self->volume * 0.1f;
+        if (IsRtpcSet(self->rtpcBits, 0)) {
+            params->volume += fn_830177C8(lbl_832642FC, self, 0, gameObject);
         }
-        param_2[3] = *(float *)(*(int *)((int)param_1 + 0x20) + 0x10) + param_2[3];
-      }
-      if ((uVar7 & 8) != 0) {
-        iVar2 = fn_8302B158(iVar2);
-        if (iVar2 == 1) {
-          uVar7 = uVar7 & 0xfffffff7;
+    }
+    if ((paramSelect & PARAM_PITCH) != 0) {
+        params->pitch += (float)self->pitch;
+        if (IsRtpcSet(self->rtpcBits, 2)) {
+            params->pitch += fn_830177C8(lbl_832642FC, self, 2, gameObject);
         }
-LAB_83003c3c:
-        param_2[1] = *(float *)(*(int *)((int)param_1 + 0x20) + 8) + param_2[1];
-      }
     }
-  }
-  dVar9 = 0.10000000149011612;
-  uVar4 = (uint)param_5;
-  if ((uVar7 & 1) != 0) {
-    uStack_70 = (ulonglong)*(short *)((int)param_1 + 0x2c);
-    *param_2 = (float)((double)(longlong)uStack_70 * 0.10000000149011612 + (double)*param_2);
-    if ((*(uint *)((int)param_1 + 0x40) & 1) != 0) {
-      fVar10 = fn_830177C8(lbl_832642FC,(uint)param_1,0,uVar4);
-      *param_2 = fVar10 + *param_2;
+    if ((paramSelect & PARAM_LPF) != 0) {
+        params->lpf += (float)self->lpf;
+        if (IsRtpcSet(self->rtpcBits, 3)) {
+            params->lpf += fn_830177C8(lbl_832642FC, self, 3, gameObject);
+        }
     }
-  }
-  if ((uVar7 & 2) != 0) {
-    uStack_70 = (ulonglong)*(short *)((int)param_1 + 0x30);
-    param_2[2] = (float)(longlong)uStack_70 + param_2[2];
-    if ((*(uint *)((int)param_1 + 0x40) >> 2 & 1) != 0) {
-      fVar10 = fn_830177C8(lbl_832642FC,(uint)param_1,2,uVar4);
-      param_2[2] = fVar10 + param_2[2];
+    if ((paramSelect & PARAM_LFE) != 0) {
+        params->lfe += (float)self->lfe * 0.1f;
+        if (IsRtpcSet(self->rtpcBits, 1)) {
+            params->lfe += fn_830177C8(lbl_832642FC, self, 1, gameObject);
+        }
     }
-  }
-  if ((uVar7 & 4) != 0) {
-    uStack_70 = (ulonglong)*(byte *)((int)param_1 + 0x3c);
-    param_2[3] = (float)uStack_70 + param_2[3];
-    if ((*(uint *)((int)param_1 + 0x40) >> 3 & 1) != 0) {
-      fVar10 = fn_830177C8(lbl_832642FC,(uint)param_1,3,uVar4);
-      param_2[3] = fVar10 + param_2[3];
+
+    if (self->mute != 0) {
+        params->volume += self->mute->volume;
+        params->lfe += self->mute->lfe;
+        params->lpf += self->mute->lpf;
+        params->pitch += self->mute->pitch;
+        if (self->mute->muteLevel != 0xff) {
+            item.identifier = self;
+            item.isPersistent = 1;
+            item.isGlobal = 0;
+            fn_82FF2510(mutedMap, item, (float)self->mute->muteLevel);
+        }
     }
-  }
-  if ((uVar7 & 8) != 0) {
-    uStack_70 = (ulonglong)*(short *)((int)param_1 + 0x2e);
-    param_2[1] = (float)((double)(longlong)uStack_70 * dVar9 + (double)param_2[1]);
-    if ((*(uint *)((int)param_1 + 0x40) >> 1 & 1) != 0) {
-      fVar10 = fn_830177C8(lbl_832642FC,(uint)param_1,1,uVar4);
-      param_2[1] = fVar10 + param_2[1];
+
+    if (self->mutes != 0) {
+        found = FindMute(self->mutes, gameObject);
+        if (found != 0) {
+            source = *found;
+            params->volume += source->volume;
+            params->lfe += source->lfe;
+            params->lpf += source->lpf;
+            params->pitch += source->pitch;
+            level = source->muteLevel;
+            if (level != 0xff) {
+                item.identifier = self;
+                item.isPersistent = 0;
+                item.isGlobal = 0;
+                fn_82FF2510(mutedMap, item, (float)level);
+            }
+        }
     }
-  }
-  if (*(int *)((int)param_1 + 0x24) != 0) {
-    *param_2 = *(float *)(*(int *)((int)param_1 + 0x24) + 0x28) + *param_2;
-    param_2[1] = *(float *)(*(int *)((int)param_1 + 0x24) + 0x2c) + param_2[1];
-    param_2[3] = *(float *)(*(int *)((int)param_1 + 0x24) + 0x30) + param_2[3];
-    param_2[2] = *(float *)(*(int *)((int)param_1 + 0x24) + 0x34) + param_2[2];
-    if (*(char *)(*(int *)((int)param_1 + 0x24) + 0x3c) != -1) {
-      uStack_70 = CONCAT44(param_1,(int)uStack_70) & 0xffffffff3fffffff | 0x80000000;
-      fn_82FF2510((double)*(byte *)(*(int *)((int)param_1 + 0x24) + 0x3c),param_4,uStack_70);
+
+    if (includeRange && self->ranges != 0) {
+        ranges[1] += fn_82FFFC20(self->ranges + 0xc);
+        ranges[2] += fn_82FFFC20(self->ranges + 0x14);
+        ranges[3] += fn_82FFFC20(self->ranges + 0x1c);
+        ranges[0] += fn_82FFFC20(self->ranges + 0x4);
     }
-  }
-  puVar8 = *(undefined4 **)((int)param_1 + 0x54);
-  if (puVar8 != (undefined4 *)0x0) {
-    for (puVar5 = (uint *)*puVar8;
-        (puVar5 != (uint *)puVar8[1] && ((ulonglong)*puVar5 != (param_5 & 0xffffffff)));
-        puVar5 = puVar5 + 2) {
+
+    if (doBusCheck && self->bus != 0) {
+        if (self->parent != 0) {
+            self->parent->vtbl->GetAudioParameters(self->parent, params, origSelect, mutedMap, gameObject,
+                                                   includeRange, ranges, 0);
+        }
+        self->bus->vtbl->GetAudioParameters(self->bus, params, origSelect, mutedMap, gameObject, includeRange,
+                                            ranges, 0);
+    } else if (self->parent != 0) {
+        self->parent->vtbl->GetAudioParameters(self->parent, params, origSelect, mutedMap, gameObject,
+                                               includeRange, ranges, doBusCheck);
     }
-    piVar6 = (int *)(-(uint)((uint *)puVar8[1] != puVar5) & (uint)(puVar5 + 1));
-    if (piVar6 != (int *)0x0) {
-      iVar2 = *piVar6;
-      *param_2 = *(float *)(iVar2 + 0x28) + *param_2;
-      param_2[1] = *(float *)(iVar2 + 0x2c) + param_2[1];
-      param_2[3] = *(float *)(iVar2 + 0x30) + param_2[3];
-      param_2[2] = *(float *)(iVar2 + 0x34) + param_2[2];
-      if (*(byte *)(iVar2 + 0x3c) != 0xff) {
-        uStack_70 = CONCAT44(param_1,(int)uStack_70) & 0xffffffff3fffffff;
-        fn_82FF2510((double)*(byte *)(iVar2 + 0x3c),param_4,uStack_70);
-      }
+
+    if (self->effects != 0) {
+        effect = self->effects->begin;
+        effectsEnd = self->effects->end;
+        for (; effect != effectsEnd; effect++) {
+            fn_83035AC8(*effect, self, params, origSelect, mutedMap, gameObject);
+        }
     }
-  }
-  if (((param_6 & 0xff) != 0) && (*(int *)((int)param_1 + 0x68) != 0)) {
-    fVar10 = fn_82FFFC20((void *)(*(int *)((int)param_1 + 0x68) + 0xc));
-    param_7[1] = fVar10 + param_7[1];
-    fVar10 = fn_82FFFC20((void *)(*(int *)((int)param_1 + 0x68) + 0x14));
-    param_7[2] = fVar10 + param_7[2];
-    fVar10 = fn_82FFFC20((void *)(*(int *)((int)param_1 + 0x68) + 0x1c));
-    param_7[3] = fVar10 + param_7[3];
-    fVar10 = fn_82FFFC20((void *)(*(int *)((int)param_1 + 0x68) + 4));
-    *param_7 = fVar10 + *param_7;
-  }
-  if (((param_8 & 0xff) == 0) || (*(int *)((int)param_1 + 0x14) == 0)) {
-    piVar6 = *(int **)((int)param_1 + 0x10);
-    if (piVar6 == (int *)0x0) goto LAB_83004064;
-  }
-  else {
-    piVar6 = *(int **)((int)param_1 + 0x10);
-    if (piVar6 != (int *)0x0) {
-      (**(code **)(*piVar6 + 0x9c))(piVar6,param_2,param_3,param_4,param_5,param_6,param_7,0);
-    }
-    piVar6 = *(int **)((int)param_1 + 0x14);
-    param_8 = 0;
-  }
-  (**(code **)(*piVar6 + 0x9c))(piVar6,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
-LAB_83004064:
-  puVar8 = *(undefined4 **)((int)param_1 + 0x78);
-  if (puVar8 != (undefined4 *)0x0) {
-    puVar1 = (undefined4 *)puVar8[1];
-    for (puVar8 = (undefined4 *)*puVar8; puVar8 != puVar1; puVar8 = puVar8 + 1) {
-      fn_83035AC8((void *)*puVar8,param_1,param_2,(uint)param_3,(void *)param_4,uVar4);
-    }
-  }
-  return 1;
+    return 1;
 }

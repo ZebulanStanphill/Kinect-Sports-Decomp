@@ -1,351 +1,198 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restvmx_120();
-extern int fn_82A02410(unsigned int, __vector4, __vector4);
-extern float fn_82A024A8();
-extern float lbl_8207F4FC;
-extern unsigned int lbl_8315C958[];
+typedef struct Segment {
+    __vector4 origin;
+    __vector4 direction;
+    float length;
+} Segment;
 
-__vector4 fn_82A049B0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct JointRecord {
+    __vector4 position;
+    __vector4 previousPosition;
+    char reserved20[0x10];
+    __vector4 correction;
+    __vector4 originalPosition;
+    char reserved50[0x10];
+    unsigned int flags;
+    unsigned int correctionCount;
+    char reserved68[0x7c];
+    unsigned int historyId;
+    int alternateId;
+    char reservedec[4];
+    __vector4 history[16];
+} JointRecord;
+
+typedef struct Pose {
+    char reserved0000[0x490];
+    JointRecord joint[31];
+    char reserved40a0[0x28];
+    float scale;
+} Pose;
+
+typedef struct JointRelation {
+    unsigned int relatedJoint;
+    char reserved[28];
+} JointRelation;
+
+extern int fn_82A02410(Segment *, __vector4, __vector4);
+extern float fn_82A024A8(const Segment *, const Segment *);
+extern const float lbl_8207F4FC;
+extern const JointRelation lbl_8315C958[];
+
+static __forceinline int HasPosition(__vector4 point)
 {
-    __declspec(align(16)) unsigned char stack_buf[800];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r12 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v120, v121, v122, v123, v124, v125, v126, v127;
+    return point.vector4_f32[0] != 0 || point.vector4_f32[1] != 0 || point.vector4_f32[2] != 0;
+}
 
-    *(double *)((stack + (-112))) = (double)(f29);
-    *(double *)((stack + (-104))) = (double)(f30);
-    *(double *)((stack + (-96))) = (double)(f31);
-    r12 = ((unsigned int)stack) + (-112);
-    f29 = (double)(*(const float *)(((char *)(r3) + (16584))));
-    r31 = r3;
-    r28 = r4;
-    r29 = r6;
-    r23 = r8;
-    r22 = r9;
-    if (((f29) == (f0))) goto L_82A04FB0;
-    r11 = (unsigned int)((int)r4 * (496));
-    r24 = r11 + r3;
-    r11 = ((unsigned int)stack) + (80);
-    r25 = r24 + (1168);
-    v124 = *(const __vector4 *)(r25);
-    *(__vector4 *)(r11) = v124;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A04A34;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A04A34;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A04FB0;
-L_82A04A34:
-    r11 = (unsigned int)((int)r5 * (496));
-    r9 = r11 + r31;
-    r30 = 1168;
-    r11 = ((unsigned int)stack) + (80);
-    v120 = *(const __vector4 *)(((const char *)(r9) + (1168)));
-    *(__vector4 *)(r11) = v120;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A04A70;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A04A70;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A04FB0;
-L_82A04A70:
-    r11 = (unsigned int)((int)r29 * (496));
-    r26 = r11 + r31;
-    r11 = ((unsigned int)stack) + (80);
-    r27 = r26 + (1168);
-    v125 = *(const __vector4 *)(r27);
-    *(__vector4 *)(r11) = v125;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A04AAC;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A04AAC;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A04FB0;
-L_82A04AAC:
-    r11 = (unsigned int)((int)r7 * (496));
-    r10 = r11 + r31;
-    r11 = ((unsigned int)stack) + (80);
-    v121 = *(const __vector4 *)(((const char *)(r10) + (int)(r30)));
-    *(__vector4 *)(r11) = v121;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A04AE4;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A04AE4;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A04FB0;
-L_82A04AE4:
-    r11 = 1184;
-    r8 = ((unsigned int)stack) + (80);
-    v126 = *(const __vector4 *)(((const char *)(r24) + (1184)));
-    *(__vector4 *)(r8) = v126;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A04B18;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A04B18;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A04FB0;
-L_82A04B18:
-    r8 = ((unsigned int)stack) + (80);
-    v127 = *(const __vector4 *)(((const char *)(r26) + (int)(r11)));
-    *(__vector4 *)(r8) = v127;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A04B48;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A04B48;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A04FB0;
-L_82A04B48:
-    r8 = ((unsigned int)stack) + (80);
-    v123 = *(const __vector4 *)(((const char *)(r9) + (int)(r11)));
-    *(__vector4 *)(r8) = v123;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A04B78;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A04B78;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A04FB0;
-L_82A04B78:
-    r9 = ((unsigned int)stack) + (80);
-    v122 = *(const __vector4 *)(((const char *)(r10) + (int)(r11)));
-    *(__vector4 *)(r9) = v122;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_82A04BA8;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_82A04BA8;
-    f13 = (double)(*(const float *)((stack + (88))));
-    if (((f13) == (f0))) goto L_82A04FB0;
-L_82A04BA8:
-    f12 = (double)(float)(f29 * f13);
-    if (((f12) >= (f13))) goto L_82A04BD0;
-    goto L_82A04BD4;
-L_82A04BD0:
-    f30 = f0;
-L_82A04BD4:
-    v2 = v124;
-    r3 = ((unsigned int)stack) + (112);
-    v1 = v120;
-    r3 = (unsigned int)fn_82A02410(r3, v1, v2);
-    if (((r3) == (0))) goto L_82A04FB0;
-    v2 = v125;
-    r3 = ((unsigned int)stack) + (208);
-    v1 = v121;
-    r3 = (unsigned int)fn_82A02410(r3, v1, v2);
-    if (((r3) == (0))) goto L_82A04FB0;
-    r4 = ((unsigned int)stack) + (208);
-    r3 = ((unsigned int)stack) + (112);
-    f1 = fn_82A024A8(r3, r4);
-    r11 = (unsigned int)&lbl_8207F4FC;
-    f31 = f1;
-    f0 = (double)(*(const float *)((&lbl_8207F4FC)));
-    if (((f1) > (f0))) goto L_82A04FB0;
-    v2 = v126;
-    r3 = ((unsigned int)stack) + (160);
-    v1 = v123;
-    r3 = (unsigned int)fn_82A02410(r3, v1, v2);
-    if (((r3) == (0))) goto L_82A04FB0;
-    v2 = v127;
-    r3 = ((unsigned int)stack) + (256);
-    v1 = v122;
-    r3 = (unsigned int)fn_82A02410(r3, v1, v2);
-    if (((r3) == (0))) goto L_82A04FB0;
-    r4 = ((unsigned int)stack) + (256);
-    r3 = ((unsigned int)stack) + (160);
-    f1 = fn_82A024A8(r3, r4);
-    if (((f1) > (f30))) goto L_82A04C70;
-L_82A04C70:
-    v63 = __vsubfp(v124, v126);
-    v62 = __vspltisw(0x1);
-    v61 = __vsubfp(v125, v127);
-    v60 = __vspltisw(0x0);
-    r11 = (unsigned int)&lbl_8315C958;
-    r9 = ((unsigned int)stack) + (80);
-    v0 = __vcfsx(v62, 0x1);
-    r8 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)&lbl_8315C958;
-    r7 = (r28 << 5);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r11))));
-    v59 = __vmsum3fp(v63, v63);
-    v58 = __vmsum3fp(v61, v61);
-    v13 = __vrsqrtefp(v59);
-    v10 = v59;
-    v12 = __vrsqrtefp(v58);
-    v11 = v58;
-    v6 = __vmulfp(v59, v0);
-    v8 = __vmulfp(v58, v0);
-    v4 = __vcmpeqfp(v59, v60);
-    v5 = __vcmpeqfp(v58, v60);
-    v7 = __vmulfp(v13, v13);
-    v9 = __vmulfp(v12, v12);
-    v3 = __vnmsubfp(v6, v7, v0);
-    v0 = __vnmsubfp(v8, v9, v0);
-    v13 = __vmaddfp(v13, v3, v13);
-    v0 = __vmaddfp(v12, v0, v12);
-    v13 = __vmulfp(v59, v13);
-    v0 = __vmulfp(v58, v0);
-    v12 = __vsel(v13, v10, v4);
-    v13 = __vsel(v0, v11, v5);
-    *(__vector4 *)(r9) = v12;
-    r9 = 1216;
-    *(__vector4 *)(r8) = v13;
-    f0 = (double)(*(const float *)((stack + (80))));
-    f13 = (double)(*(const float *)((stack + (96))));
-    if (((f0) >= (f13))) goto L_82A04E5C;
-    r10 = (r29 << 5);
-    v57 = *(const __vector4 *)(((const char *)(r26) + (1216)));
-    v1 = v121;
-    r3 = ((unsigned int)stack) + (208);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r11 = (unsigned int)((int)r8 * (496));
-    r7 = r11 + r31;
-    v56 = *(const __vector4 *)(((const char *)(r7) + (int)(r30)));
-    v127 = __vaddfp(v56, v57);
-    v2 = v127;
-    r3 = (unsigned int)fn_82A02410(r3, v1, v2);
-    if (((r3) == (0))) goto L_82A04FB0;
-    r4 = ((unsigned int)stack) + (208);
-    r3 = ((unsigned int)stack) + (112);
-    f1 = fn_82A024A8(r3, r4);
-    f30 = f1;
-    if (((f1) <= (f31))) goto L_82A04FB0;
-    if (((r22) == (0))) goto L_82A04E24;
-    r11 = (unsigned int)(*(const unsigned int *)((r22)));
-    if (((r11) == (-1))) goto L_82A04E24;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (1396))));
-    if (((r11) != (r10))) goto L_82A04E24;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (1400))));
-    if (((r30) == (-1))) goto L_82A04E24;
-    f0 = (double)(*(const float *)(((char *)(r31) + (5640))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (5144))));
-    if (((f0) <= (f13))) goto L_82A04E24;
-    f0 = (double)(*(const float *)(((char *)(r31) + (3656))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (3160))));
-    if (((f0) <= (f13))) goto L_82A04E24;
-    r11 = (r29 << 5);
-    v1 = v121;
-    r10 = ((unsigned int)stack) + (96);
-    r11 = r11 - r29;
-    r3 = ((unsigned int)stack) + (160);
-    r11 = r11 + r30;
-    r9 = r11 + (88);
-    r8 = (r9 << 4);
-    v126 = *(const __vector4 *)(((const char *)(r8) + (int)(r31)));
-    v2 = v126;
-    *(__vector4 *)(r10) = v126;
-    r3 = (unsigned int)fn_82A02410(r3, v1, v2);
-    if (((r3) == (0))) goto L_82A04FB0;
-    r4 = ((unsigned int)stack) + (160);
-    r3 = ((unsigned int)stack) + (112);
-    f1 = fn_82A024A8(r3, r4);
-    if (((f1) <= (f30))) goto L_82A04E24;
-    f0 = (double)(*(const float *)(((char *)(r24) + (1176))));
-    f12 = (double)(*(const float *)((stack + (104))));
-    f13 = (double)(float)(f29 * f13);
-    f11 = (double)(float)(f13 + f0);
-    if (((f11) >= (f12))) goto L_82A04E24;
-    f0 = (double)(float)(f12 - f0);
-    if (((f0) >= (f29))) goto L_82A04E24;
-    *(unsigned int *)((r22)) = (unsigned int)(r30);
-    v127 = v126;
-    goto L_82A04E44;
-L_82A04E24:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (100))));
-    r10 = 64;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (96))));
-    r8 = r11 + (1);
-    r7 = r9 | 0x1u;
-    *(unsigned int *)(((char *)(r27) + (100))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r27) + (96))) = (unsigned int)(r7);
-    *(__vector4 *)(((const char *)(r27) + (64))) = v125;
-L_82A04E44:
-    r11 = 1180;
-    r3 = r29;
-    v55 = __lvlx((const void *)(r26), (int)(1180));
-    v127 = __vrlimi(v127, v55, 0x1, 1);
-    *(__vector4 *)(r27) = v127;
-    goto L_82A04FB4;
-L_82A04E5C:
-    r11 = (r10 << 5);
-    v54 = *(const __vector4 *)(((const char *)(r24) + (int)(r9)));
-    v1 = v120;
-    r3 = ((unsigned int)stack) + (112);
-    r8 = r11 - r10;
-    r11 = (r8 << 4);
-    r7 = r11 + r31;
-    v53 = *(const __vector4 *)(((const char *)(r7) + (int)(r30)));
-    v127 = __vaddfp(v53, v54);
-    v2 = v127;
-    r3 = (unsigned int)fn_82A02410(r3, v1, v2);
-    if (((r3) == (0))) goto L_82A04FB0;
-    r4 = ((unsigned int)stack) + (208);
-    r3 = ((unsigned int)stack) + (112);
-    f1 = fn_82A024A8(r3, r4);
-    f30 = f1;
-    if (((f1) <= (f31))) goto L_82A04FB0;
-    if (((r23) == (0))) goto L_82A04F78;
-    r11 = (unsigned int)(*(const unsigned int *)((r23)));
-    if (((r11) == (-1))) goto L_82A04F78;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (1396))));
-    if (((r11) != (r10))) goto L_82A04F78;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (1400))));
-    if (((r30) == (-1))) goto L_82A04F78;
-    f0 = (double)(*(const float *)(((char *)(r31) + (5144))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (5640))));
-    if (((f0) <= (f13))) goto L_82A04F78;
-    f0 = (double)(*(const float *)(((char *)(r31) + (3160))));
-    f13 = (double)(*(const float *)(((char *)(r31) + (3656))));
-    if (((f0) <= (f13))) goto L_82A04F78;
-    r11 = (r28 << 5);
-    v1 = v120;
-    r10 = ((unsigned int)stack) + (96);
-    r11 = r11 - r28;
-    r3 = ((unsigned int)stack) + (160);
-    r11 = r11 + r30;
-    r9 = r11 + (88);
-    r8 = (r9 << 4);
-    v126 = *(const __vector4 *)(((const char *)(r8) + (int)(r31)));
-    v2 = v126;
-    *(__vector4 *)(r10) = v126;
-    r3 = (unsigned int)fn_82A02410(r3, v1, v2);
-    if (((r3) == (0))) goto L_82A04FB0;
-    r4 = ((unsigned int)stack) + (208);
-    r3 = ((unsigned int)stack) + (160);
-    f1 = fn_82A024A8(r3, r4);
-    if (((f1) <= (f30))) goto L_82A04F78;
-    f0 = (double)(*(const float *)(((char *)(r26) + (1176))));
-    f12 = (double)(*(const float *)((stack + (104))));
-    f13 = (double)(float)(f29 * f13);
-    f11 = (double)(float)(f13 + f0);
-    if (((f11) >= (f12))) goto L_82A04F78;
-    f0 = (double)(float)(f12 - f0);
-    if (((f0) >= (f29))) goto L_82A04F78;
-    *(unsigned int *)((r23)) = (unsigned int)(r30);
-    v127 = v126;
-    goto L_82A04F98;
-L_82A04F78:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (100))));
-    r10 = 64;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (96))));
-    r8 = r11 + (1);
-    r7 = r9 | 0x1u;
-    *(unsigned int *)(((char *)(r25) + (100))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r25) + (96))) = (unsigned int)(r7);
-    *(__vector4 *)(((const char *)(r25) + (64))) = v124;
-L_82A04F98:
-    r11 = 1180;
-    r3 = r28;
-    v52 = __lvlx((const void *)(r24), (int)(1180));
-    v127 = __vrlimi(v127, v52, 0x1, 1);
-    *(__vector4 *)(r25) = v127;
-    goto L_82A04FB4;
-L_82A04FB0:
-    r3 = 31;
-L_82A04FB4:
-    r12 = ((unsigned int)stack) + (-112);
-    r3 = (unsigned int)__restvmx_120(r3, r4);
-    f29 = (double)(*(const double *)((stack + (-112))));
-    f30 = (double)(*(const double *)((stack + (-104))));
-    f31 = (double)(*(const double *)((stack + (-96))));
-    return v1;
+static __forceinline __vector4 Length3(__vector4 delta)
+{
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 square = __vmsum3fp(delta, delta);
+    __vector4 reciprocal = __vrsqrtefp(square);
+    __vector4 factor = __vnmsubfp(__vmulfp(square, half), __vmulfp(reciprocal, reciprocal), half);
+
+    reciprocal = __vmaddfp(reciprocal, factor, reciprocal);
+    return __vsel(__vmulfp(square, reciprocal), square, __vcmpeqfp(square, __vspltisw(0)));
+}
+
+int fn_82A049B0(Pose *pose, unsigned int jointA, unsigned int anchorA, unsigned int jointB,
+                unsigned int anchorB, int *historyA, int *historyB)
+{
+    Segment segmentA, previousA, segmentB, previousB;
+    __vector4 positionA, positionB, fixedA, fixedB;
+    __vector4 beforeA, beforeB, beforeFixedA, beforeFixedB;
+    __vector4 selected;
+    __vector4 lengthA, lengthB;
+    float originalDistance;
+    float candidateDistance;
+    float scale = pose->scale;
+    float minimumDistance;
+    int alternate;
+    unsigned int relatedA;
+    JointRecord *movingA;
+    JointRecord *movingB;
+
+    if (scale == 0.0f)
+        return 31;
+
+    movingA = &pose->joint[jointA];
+    positionA = movingA->position;
+    if (!HasPosition(positionA))
+        return 31;
+    fixedA = pose->joint[anchorA].position;
+    if (!HasPosition(fixedA))
+        return 31;
+    movingB = &pose->joint[jointB];
+    positionB = movingB->position;
+    if (!HasPosition(positionB))
+        return 31;
+    fixedB = pose->joint[anchorB].position;
+    if (!HasPosition(fixedB))
+        return 31;
+
+    beforeA = pose->joint[jointA].previousPosition;
+    if (!HasPosition(beforeA))
+        return 31;
+    beforeB = pose->joint[jointB].previousPosition;
+    if (!HasPosition(beforeB))
+        return 31;
+    beforeFixedA = pose->joint[anchorA].previousPosition;
+    if (!HasPosition(beforeFixedA))
+        return 31;
+    beforeFixedB = pose->joint[anchorB].previousPosition;
+    if (!HasPosition(beforeFixedB))
+        return 31;
+
+    minimumDistance = scale * 2.0f < 0.9f ? 0.05f : 0.0f;
+    if (!fn_82A02410(&segmentA, fixedA, positionA))
+        return 31;
+    if (!fn_82A02410(&segmentB, fixedB, positionB))
+        return 31;
+    originalDistance = fn_82A024A8(&segmentA, &segmentB);
+    if (!(originalDistance <= lbl_8207F4FC) || !fn_82A02410(&previousA, beforeFixedA, beforeA))
+        return 31;
+    if (!fn_82A02410(&previousB, beforeFixedB, beforeB))
+        return 31;
+    if (fn_82A024A8(&previousA, &previousB) <= minimumDistance)
+        return 31;
+
+    lengthA = Length3(__vsubfp(positionA, beforeA));
+    lengthB = Length3(__vsubfp(positionB, beforeB));
+    relatedA = lbl_8315C958[jointA].relatedJoint;
+    if (lengthA.vector4_f32[0] < lengthB.vector4_f32[0]) {
+        selected =
+            __vaddfp(pose->joint[lbl_8315C958[jointB].relatedJoint].position, pose->joint[jointB].correction);
+        if (!fn_82A02410(&segmentB, fixedB, selected))
+            return 31;
+        candidateDistance = fn_82A024A8(&segmentA, &segmentB);
+        if (!(candidateDistance > originalDistance))
+            return 31;
+
+        if (historyB && *historyB != -1 && *historyB == pose->joint[jointB].historyId) {
+            alternate = pose->joint[jointB].alternateId;
+            if (alternate != -1 &&
+                pose->joint[9].position.vector4_f32[2] > pose->joint[8].position.vector4_f32[2] &&
+                pose->joint[5].position.vector4_f32[2] > pose->joint[4].position.vector4_f32[2]) {
+                __vector4 saved = pose->joint[jointB].history[alternate];
+                float base;
+                float height;
+
+                if (!fn_82A02410(&previousA, fixedB, saved))
+                    return 31;
+                if (fn_82A024A8(&segmentA, &previousA) > candidateDistance) {
+                    base = pose->joint[jointA].position.vector4_f32[2];
+                    height = saved.vector4_f32[2];
+                    if (base + scale * 0.4f < height && height - base < scale) {
+                        *historyB = alternate;
+                        selected = saved;
+                        goto updateB;
+                    }
+                }
+            }
+        }
+        movingB->correctionCount++;
+        movingB->flags |= 1;
+        movingB->originalPosition = positionB;
+
+    updateB:
+        movingB->position = __vrlimi(selected, __lvlx(&pose->joint[jointB].position.vector4_f32[3], 0), 1, 1);
+        return jointB;
+    }
+
+    selected = __vaddfp(pose->joint[relatedA].position, pose->joint[jointA].correction);
+    if (!fn_82A02410(&segmentA, fixedA, selected))
+        return 31;
+    candidateDistance = fn_82A024A8(&segmentA, &segmentB);
+    if (!(candidateDistance > originalDistance))
+        return 31;
+
+    if (historyA && *historyA != -1 && *historyA == pose->joint[jointA].historyId) {
+        alternate = pose->joint[jointA].alternateId;
+        if (alternate != -1 &&
+            pose->joint[8].position.vector4_f32[2] > pose->joint[9].position.vector4_f32[2] &&
+            pose->joint[4].position.vector4_f32[2] > pose->joint[5].position.vector4_f32[2]) {
+            __vector4 saved = pose->joint[jointA].history[alternate];
+            float base;
+            float height;
+
+            if (!fn_82A02410(&previousA, fixedA, saved))
+                return 31;
+            if (fn_82A024A8(&previousA, &segmentB) > candidateDistance) {
+                base = pose->joint[jointB].position.vector4_f32[2];
+                height = saved.vector4_f32[2];
+                if (base + scale * 0.4f < height && height - base < scale) {
+                    *historyA = alternate;
+                    selected = saved;
+                    goto updateA;
+                }
+            }
+        }
+    }
+    movingA->correctionCount++;
+    movingA->flags |= 1;
+    movingA->originalPosition = positionA;
+
+updateA:
+    movingA->position = __vrlimi(selected, __lvlx(&pose->joint[jointA].position.vector4_f32[3], 0), 1, 1);
+    return jointA;
 }
