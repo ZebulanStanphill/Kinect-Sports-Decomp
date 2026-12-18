@@ -114,65 +114,104 @@ typedef struct Screen_822533A0 {
     Binding4_822533A0 mDB0; /* 0xdb0 */
 } Screen_822533A0;
 
-extern char lbl_82196C58[];
-extern char lbl_82197EEC[];
-extern char lbl_82197EF4[];
-extern char lbl_82197F34[];
-extern char lbl_82197F54[];
-extern char lbl_82197F64[];
-extern char lbl_82197F74[];
-extern char lbl_82197F84[];
-extern char lbl_82197F94[];
-extern char lbl_82197FA4[];
-extern char lbl_82197FB4[];
-extern char lbl_82197FC4[];
-extern char lbl_82197FD4[];
-extern char lbl_82197FE4[];
-extern char lbl_82198014[];
-extern void fn_8223A0D0(void *self, const void *other);
-extern void fn_8223A4D8(void *self, const void *other);
-extern void fn_82365BD8(SharedPtr_822533A0 *self, const SharedPtr_822533A0 *other);
-extern void fn_8223A060(void *self, const void *other);
-extern void fn_82253938(void *self, const void *other);
-extern void fn_82253A28(void *self, const void *other);
-extern void fn_82253B40(void *self, const void *other);
-extern void fn_82253C58(void *self, const void *other);
-extern void fn_82253D70(void *self, const void *other);
-extern void fn_82253ED8(void *self, const void *other);
-extern void fn_822540D0(void *self, const void *other);
-extern void fn_822541F8(void *self, const void *other);
-extern void fn_822543D8(void *self, const void *other);
-extern void fn_82254628(void *self, const void *other);
-extern void fn_822547A0(void *self, const void *other);
-extern void fn_822548E8(void *self, const void *other);
-extern void fn_82254A78(void *self, const void *other);
-extern void fn_82254C08(void *self, const void *other);
-extern void fn_82254E40(void *self, const void *other);
+extern "C" char lbl_82196C58[];
+extern "C" char lbl_82197EEC[];
+extern "C" char lbl_82197EF4[];
+extern "C" char lbl_82197F34[];
+extern "C" char lbl_82197F54[];
+extern "C" char lbl_82197F64[];
+extern "C" char lbl_82197F74[];
+extern "C" char lbl_82197F84[];
+extern "C" char lbl_82197F94[];
+extern "C" char lbl_82197FA4[];
+extern "C" char lbl_82197FB4[];
+extern "C" char lbl_82197FC4[];
+extern "C" char lbl_82197FD4[];
+extern "C" char lbl_82197FE4[];
+extern "C" char lbl_82198014[];
+
+/* Each vtable address is rebuilt with lis/addi at every store in the original; a second name
+   for the same symbol keeps MSVC from holding it in a saved register. */
+namespace v2
+{
+extern "C" char lbl_82196C58[];
+extern "C" char lbl_82197F34[];
+extern "C" char lbl_82197F54[];
+extern "C" char lbl_82198014[];
+} // namespace v2
+
+namespace v3
+{
+extern "C" char lbl_82196C58[];
+extern "C" char lbl_82197F34[];
+} // namespace v3
+
+namespace v4
+{
+extern "C" char lbl_82196C58[];
+extern "C" char lbl_82197F34[];
+} // namespace v4
+
+extern "C" void fn_8223A0D0(void *self, const void *other);
+extern "C" void fn_8223A4D8(void *self, const void *other);
+extern "C" void fn_82365BD8(SharedPtr_822533A0 *self, const SharedPtr_822533A0 *other);
+extern "C" void fn_8223A060(void *self, const void *other);
+extern "C" void fn_82253938(void *self, const void *other);
+extern "C" void fn_82253A28(void *self, const void *other);
+extern "C" void fn_82253B40(void *self, const void *other);
+extern "C" void fn_82253C58(void *self, const void *other);
+extern "C" void fn_82253D70(void *self, const void *other);
+extern "C" void fn_82253ED8(void *self, const void *other);
+extern "C" void fn_822540D0(void *self, const void *other);
+extern "C" void fn_822541F8(void *self, const void *other);
+extern "C" void fn_822543D8(void *self, const void *other);
+extern "C" void fn_82254628(void *self, const void *other);
+extern "C" void fn_822547A0(void *self, const void *other);
+extern "C" void fn_822548E8(void *self, const void *other);
+extern "C" void fn_82254A78(void *self, const void *other);
+extern "C" void fn_82254C08(void *self, const void *other);
+extern "C" void fn_82254E40(void *self, const void *other);
 
 static __forceinline void CopyFunction(Function_822533A0 *self, const Function_822533A0 *other)
 {
     if (other->impl == 0) {
         self->impl = 0;
-    } else if (other->impl == (FunctionImpl_822533A0 *)&other->space) {
+    } else if (other->impl == (const FunctionImpl_822533A0 *)&other->space) {
         self->impl = other->impl->vtbl->Copy(other->impl, &self->space);
     } else {
         self->impl = other->impl->vtbl->Copy(other->impl, 0);
     }
 }
 
-static __forceinline void CopyBinding(Binding_822533A0 *self, const Binding_822533A0 *other, void *vtable)
+static __forceinline void CopyBinding(Binding_822533A0 *self, const Binding_822533A0 *other, char *base,
+                                      char *vtable, char *vtable2)
 {
     fn_8223A4D8(self, other);
-    self->vtable = lbl_82196C58;
+    self->vtable = base;
     CopyFunction(&self->onEnter, &other->onEnter);
     CopyFunction(&self->onLeave, &other->onLeave);
     self->vtable = vtable;
     fn_82365BD8(&self->refs[0], &other->refs[0]);
     fn_82365BD8(&self->refs[1], &other->refs[1]);
-    self->vtable = vtable;
+    self->vtable = vtable2;
 }
 
-Screen_822533A0 *fn_822533A0(Screen_822533A0 *self, const Screen_822533A0 *other)
+static __forceinline void CopyBinding4(Binding4_822533A0 *self, const Binding4_822533A0 *other, char *base,
+                                       char *vtable, char *vtable2)
+{
+    fn_8223A4D8(self, other);
+    self->vtable = base;
+    CopyFunction(&self->onEnter, &other->onEnter);
+    CopyFunction(&self->onLeave, &other->onLeave);
+    self->vtable = vtable;
+    fn_82365BD8(&self->refs[0], &other->refs[0]);
+    fn_82365BD8(&self->refs[1], &other->refs[1]);
+    fn_82365BD8(&self->refs[2], &other->refs[2]);
+    fn_82365BD8(&self->refs[3], &other->refs[3]);
+    self->vtable = vtable2;
+}
+
+extern "C" Screen_822533A0 *fn_822533A0(Screen_822533A0 *self, const Screen_822533A0 *other)
 {
     fn_8223A0D0(self, other);
     self->vtable = lbl_82197EEC;
@@ -186,15 +225,15 @@ Screen_822533A0 *fn_822533A0(Screen_822533A0 *self, const Screen_822533A0 *other
     fn_82253938(self->m2E8, other->m2E8);
     fn_82253938(self->m360, other->m360);
     fn_82253938(self->m3D8, other->m3D8);
-    CopyBinding(&self->m450, &other->m450, lbl_82197F34);
+    CopyBinding(&self->m450, &other->m450, lbl_82196C58, lbl_82197F34, v2::lbl_82197F34);
     fn_82253938(self->m4C8, other->m4C8);
     fn_82253B40(self->m540, other->m540);
     fn_8223A060(self->m5B0, other->m5B0);
-    CopyBinding(&self->m618, &other->m618, lbl_82197F54);
+    CopyBinding(&self->m618, &other->m618, v2::lbl_82196C58, lbl_82197F54, v2::lbl_82197F54);
     fn_822540D0(&self->m690, &other->m690);
     self->m690.vtable = lbl_82197F64;
     fn_8223A060(self->m710, other->m710);
-    CopyBinding(&self->m778, &other->m778, lbl_82197F34);
+    CopyBinding(&self->m778, &other->m778, v3::lbl_82196C58, v3::lbl_82197F34, v4::lbl_82197F34);
     fn_822541F8(&self->m7F0, &other->m7F0);
     self->m7F0.vtable = lbl_82197F74;
     fn_822543D8(&self->m890, &other->m890);
@@ -213,15 +252,6 @@ Screen_822533A0 *fn_822533A0(Screen_822533A0 *self, const Screen_822533A0 *other
     self->mC38.vtable = lbl_82197FE4;
     fn_82253C58(self->mCD0, other->mCD0);
     fn_82253D70(self->mD40, other->mD40);
-    fn_8223A4D8(&self->mDB0, &other->mDB0);
-    self->mDB0.vtable = lbl_82196C58;
-    CopyFunction(&self->mDB0.onEnter, &other->mDB0.onEnter);
-    CopyFunction(&self->mDB0.onLeave, &other->mDB0.onLeave);
-    self->mDB0.vtable = lbl_82198014;
-    fn_82365BD8(&self->mDB0.refs[0], &other->mDB0.refs[0]);
-    fn_82365BD8(&self->mDB0.refs[1], &other->mDB0.refs[1]);
-    fn_82365BD8(&self->mDB0.refs[2], &other->mDB0.refs[2]);
-    fn_82365BD8(&self->mDB0.refs[3], &other->mDB0.refs[3]);
-    self->mDB0.vtable = lbl_82198014;
+    CopyBinding4(&self->mDB0, &other->mDB0, v4::lbl_82196C58, lbl_82198014, v2::lbl_82198014);
     return self;
 }

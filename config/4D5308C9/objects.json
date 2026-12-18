@@ -9390,8 +9390,8 @@
           "/O1"
         ]
       },
-      "auto_match/func_822533A0.c": {
-        "status": "NonMatching",
+      "auto_match/func_822533A0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -23992,11 +23992,26 @@
         ],
         "vc_include": true
       },
-      "auto_match/func_822EE6E8.c": {
-        "status": "NonMatching",
+      "auto_match/func_822EE6E8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/Oi"
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "??$use_facet@V?$numpunct@D@std@@@std@@YAABV?$numpunct@D@0@ABVlocale@0@@Z": "fn_8223F468",
+          "?_Decref@facet@locale@std@@QAAPAV123@XZ": "fn_8223F5A0",
+          "?_Getffldx@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@ABAHPADAAV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@1AAVios_base@2@PAH@Z": "fn_822EE6E8",
+          "?_Hexdig@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@ABAHDDDD@Z": "fn_822EEF98",
+          "?_Inc@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@AAAXXZ": "fn_822EF000",
+          "?_Incref@facet@locale@std@@QAAXXZ": "fn_8223F508",
+          "?_Peek@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@ABADXZ": "fn_822EF060",
+          "?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAAX_NI@Z": "fn_82230300",
+          "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAAAAV12@ID@Z": "fn_8223E0E0",
+          "?equal@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@QBA_NABV12@@Z": "fn_822EF458",
+          "localeconv": "fn_82F64258"
+        }
       },
       "auto_match/func_822EEF98.c": {
         "status": "Matching",
@@ -187382,7 +187397,7 @@
         ]
       },
       "auto_match/func_829A68C8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
