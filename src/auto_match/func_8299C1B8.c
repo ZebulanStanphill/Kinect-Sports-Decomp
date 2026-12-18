@@ -113,7 +113,7 @@ int fn_8299C1B8(Shader_8299C1B8 *s, unsigned int mask, int keep)
                     unsigned int levelA;
                     unsigned int levelB;
                     int isA;
-                    int reg;
+                    unsigned int reg;
                     Item_8299C1B8 *item;
 
                     if (s->slotsA[i] == 0 && s->slotsB[i] == 0)

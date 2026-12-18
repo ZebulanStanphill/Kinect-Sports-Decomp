@@ -1,28 +1,27 @@
-// hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape(const hkpSampledHeightFieldBaseCinfo &,
-// const hkArray<float> &): base constructor (type 0 = HEIGHTFIELD_STORAGE), then m_storage = samples
-// (hkArray<float> copy: reallocate when the capacity is too small, then copy the elements).
-// Havok code: /O2. NOT MATCHED (94% at /O2): the original's 4x-unrolled float copy loop has a
-// counted main loop (subi n-4; srwi 2; addi 1; mtctr) followed by an `i < n` remainder. Our compiler
-// only gives an upward `for (int i = 0; i < n; ++i)` (the natural source, 90.8%) a compare-controlled
-// main loop (subi n-3; cmpw), and a count-down form (used below, 94%) a counted main loop with a
-// `j > 0` remainder. No /d2 backend switch changes this; it looks like a codegen difference of the
-// compiler that built the Havok libraries (every unrolled upward loop in 0x82CF-0x830F has the
-// counted form, none is matched).
+// hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape(
+// const hkpSampledHeightFieldBaseCinfo &, const hkArray<float> &): base constructor (type 0 =
+// HEIGHTFIELD_STORAGE), then m_storage = samples (hkArray<float> copy: reallocate when the capacity is
+// too small, then copy the elements).
+// The element copy is written four floats at a time, then one at a time: the original's unrolled counted
+// loop and its counted remainder.
 #include "havok/hkBase.h"
 
 struct hkpSampledHeightFieldBaseCinfo;
 
-class hkpSampledHeightFieldShape : public hkReferencedObject {
-public:
+class hkpSampledHeightFieldShape : public hkReferencedObject
+{
+  public:
     hkpSampledHeightFieldShape(const hkpSampledHeightFieldBaseCinfo &ci, int type);
-    hkUint8 m_members[0x58];   // up to +0x60
+    hkUint8 m_members[0x58]; // up to +0x60
 };
 
-class hkpStorageSampledHeightFieldShape : public hkpSampledHeightFieldShape {
-public:
-    hkpStorageSampledHeightFieldShape(const hkpSampledHeightFieldBaseCinfo &ci, const hkArray<float> &samples);
-    hkArray<float> m_storage;   // +0x60
-    hkBool m_triangleFlip;      // +0x6c
+class hkpStorageSampledHeightFieldShape : public hkpSampledHeightFieldShape
+{
+  public:
+    hkpStorageSampledHeightFieldShape(const hkpSampledHeightFieldBaseCinfo &ci,
+                                      const hkArray<float> &samples);
+    hkArray<float> m_storage; // +0x60
+    hkBool m_triangleFlip;    // +0x6c
 };
 
 hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape(const hkpSampledHeightFieldBaseCinfo &ci,
@@ -42,6 +41,24 @@ hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape(const hkpSa
     float *d = dst->m_data;
     const float *s = samples.m_data;
     int n = dst->m_size;
-    for (int i = 0, j = n; j > 0; i++, j--)
-        d[i] = s[i];
+    int k = 0;
+    if (n >= 4) {
+        unsigned int quads = ((unsigned int)(n - 4) >> 2) + 1;
+        int j = 0;
+        k = (int)(quads << 2);
+        do {
+            d[j] = s[j];
+            d[j + 1] = s[j + 1];
+            d[j + 2] = s[j + 2];
+            d[j + 3] = s[j + 3];
+            j += 4;
+        } while (--quads != 0);
+    }
+    if (k < n) {
+        unsigned int left = n - k;
+        do {
+            d[k] = s[k];
+            k++;
+        } while (--left != 0);
+    }
 }

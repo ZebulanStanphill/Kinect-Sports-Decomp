@@ -32,27 +32,31 @@ typedef struct Cursor_82FAD670 {
     Entry_82FAD670 *previous;
 } Cursor_82FAD670;
 
-static __forceinline Cursor_82FAD670 Unlink(Chain_82FAD670 *chain, Cursor_82FAD670 cursor)
+static __forceinline Entry_82FAD670 *Unlink_82FAD670(Chain_82FAD670 *chain, Cursor_82FAD670 *cursor)
 {
+    Entry_82FAD670 *removed = cursor->current;
     Cursor_82FAD670 next;
-    next.current = cursor.current->next;
-    next.previous = cursor.previous;
-    if (cursor.current == chain->head) {
+
+    next.current = removed->next;
+    next.previous = cursor->previous;
+    if (removed == chain->head) {
         chain->head = next.current;
     } else {
-        cursor.previous->next = next.current;
+        cursor->previous->next = next.current;
     }
-    if (cursor.current == chain->tail) {
-        chain->tail = cursor.previous;
+    if (removed == chain->tail) {
+        chain->tail = cursor->previous;
     }
-    return next;
+    --chain->count;
+    *cursor = next;
+    return removed;
 }
 
 void fn_82FAD670(Queue_82FAD670 *self)
 {
     Chain_82FAD670 *chain = &self->chain;
     Cursor_82FAD670 cursor = {chain->head, 0};
-    Cursor_82FAD670 next;
+    Entry_82FAD670 *removed;
 
     while (cursor.current != 0) {
         Entry_82FAD670 *entry = cursor.current;
@@ -61,7 +65,9 @@ void fn_82FAD670(Queue_82FAD670 *self)
             if (!entry->ops->ready(entry)) {
                 goto advance;
             }
-            next = Unlink(chain, cursor);
+            removed = Unlink_82FAD670(chain, &cursor);
+            removed->ops->release(removed);
+            continue;
         } else {
             if (entry->status >= 0 || entry->next == 0 || entry->next->status >= 0 ||
                 !entry->ops->ready(entry)) {
@@ -70,13 +76,10 @@ void fn_82FAD670(Queue_82FAD670 *self)
             if (entry->ordered && !entry->discard) {
                 goto advance;
             }
-            next = Unlink(chain, cursor);
+            removed = Unlink_82FAD670(chain, &cursor);
+            removed->ops->release(removed);
+            continue;
         }
-
-        cursor = next;
-        --chain->count;
-        entry->ops->release(entry);
-        continue;
 
     advance:
         cursor.previous = entry;
@@ -87,10 +90,8 @@ void fn_82FAD670(Queue_82FAD670 *self)
         Entry_82FAD670 *entry = cursor.current;
 
         if (!entry->ordered && entry->ops->ready(entry)) {
-            next = Unlink(chain, cursor);
-            --chain->count;
-            entry->ops->release(entry);
-            cursor = next;
+            removed = Unlink_82FAD670(chain, &cursor);
+            removed->ops->release(removed);
         } else {
             cursor.previous = entry;
             cursor.current = entry->next;

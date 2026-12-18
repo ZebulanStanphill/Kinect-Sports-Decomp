@@ -74,6 +74,10 @@ int fn_82F360D8(Self_82F360D8 *self, unsigned int index, IUnk_82F360D8 **out)
             } else {
                 obj = 0;
             }
+            if (obj == 0) {
+                hr = (int)0x8007000E;
+                goto fail;
+            }
         } else {
             p = (IUnk_82F360D8 *)fn_82E50BE8(0x60, 0, 0, 0, 0);
             if (p != 0) {
@@ -81,18 +85,26 @@ int fn_82F360D8(Self_82F360D8 *self, unsigned int index, IUnk_82F360D8 **out)
             } else {
                 obj = 0;
             }
+            if (obj == 0) {
+                hr = (int)0x8007000E;
+                goto fail;
+            }
         }
-        if (obj == 0) {
-            hr = (int)0x8007000E;
+        if (hr < 0) {
             goto fail;
         }
-        if (hr < 0) goto fail;
         hr = obj->vt->QueryInterface(obj, lbl_8214C740, (void **)&iface);
-        if (hr < 0) goto fail;
+        if (hr < 0) {
+            goto fail;
+        }
         hr = iface->vt->Init(iface, self->fc);
-        if (hr < 0) goto fail;
+        if (hr < 0) {
+            goto fail;
+        }
         hr = obj->vt->Init(obj, self->f4c);
-        if (hr < 0) goto fail;
+        if (hr < 0) {
+            goto fail;
+        }
         if (fn_82F35128(sub, index, obj) == 0) {
             hr = (int)0x8007000E;
             goto fail;
@@ -103,7 +115,9 @@ int fn_82F360D8(Self_82F360D8 *self, unsigned int index, IUnk_82F360D8 **out)
     p = *entry.ptr;
     *out = p;
     p->vt->AddRef(p);
-    if (hr >= 0) goto done;
+    if (hr >= 0) {
+        goto done;
+    }
 fail:
     if (*out != 0) {
         (*out)->vt->Release(*out);

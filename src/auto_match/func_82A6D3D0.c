@@ -121,9 +121,12 @@ int fn_82A6D3D0(Context_82A6D3D0 *ctx, int tileIndex)
             }
             minStart = (short)dec->frameSize;
             for (ch = 0, channel = dec->channels; ch < dec->numChannels; ch++, channel++) {
+                short *starts;
+
                 tile = &channel->tiles[tileIndex];
-                if (minStart > *tile->starts) {
-                    minStart = *tile->starts;
+                starts = tile->starts;
+                if (minStart > *starts) {
+                    minStart = *starts;
                 }
             }
             if (ctx->sameTiling == 0) {
@@ -206,7 +209,8 @@ int fn_82A6D3D0(Context_82A6D3D0 *ctx, int tileIndex)
                 if (minStart == *starts) {
                     count--;
                     if (((unsigned __int64)1 << count) & mask) {
-                        if (n >= 32) {
+                        int full = n >= 32;
+                        if (full) {
                             return 0x80040002;
                         }
                         remaining -= size;

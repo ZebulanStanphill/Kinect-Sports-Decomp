@@ -1,10 +1,12 @@
-typedef struct LongDouble12_82F87998 {
-    unsigned int hi;
-    unsigned int med;
-    unsigned int lo;
-} LongDouble12_82F87998;
+/* 96-bit mantissa accumulator: hi, med and lo words at byte offsets 0, 4 and 8 (byte-aligned, so a
+   struct copy is a memcpy call). */
+typedef struct Float96_82F87998 {
+    unsigned char bytes[12];
+} Float96_82F87998;
 
-void *memcpy(void *dst, const void *src, unsigned int size);
+#define HI_82F87998(p) (*(unsigned int *)((p)->bytes + 0))
+#define MED_82F87998(p) (*(unsigned int *)((p)->bytes + 4))
+#define LO_82F87998(p) (*(unsigned int *)((p)->bytes + 8))
 
 static __forceinline int AddWithCarry(unsigned int x, unsigned int y, unsigned int *sum)
 {
@@ -18,58 +20,57 @@ static __forceinline int AddWithCarry(unsigned int x, unsigned int y, unsigned i
     return carry;
 }
 
-static __forceinline void Add12(LongDouble12_82F87998 *x, LongDouble12_82F87998 *y)
+static __forceinline void Add12(Float96_82F87998 *x, Float96_82F87998 *y)
 {
-    if (AddWithCarry(x->lo, y->lo, &x->lo)) {
-        if (AddWithCarry(x->med, 1, &x->med)) {
-            x->hi++;
+    if (AddWithCarry(LO_82F87998(x), LO_82F87998(y), &LO_82F87998(x))) {
+        if (AddWithCarry(MED_82F87998(x), 1, &MED_82F87998(x))) {
+            HI_82F87998(x)++;
         }
     }
-    if (AddWithCarry(x->med, y->med, &x->med)) {
-        x->hi++;
+    if (AddWithCarry(MED_82F87998(x), MED_82F87998(y), &MED_82F87998(x))) {
+        HI_82F87998(x)++;
     }
-    x->hi = x->hi + y->hi;
+    HI_82F87998(x) = HI_82F87998(x) + HI_82F87998(y);
 }
 
-static __forceinline void ShiftLeft12(LongDouble12_82F87998 *p)
+static __forceinline void ShiftLeft12(Float96_82F87998 *p)
 {
-    LongDouble12_82F87998 *self = p;
-    unsigned int medCarry = (self->med & 0x80000000) ? 1 : 0;
-    unsigned int loCarry = (self->lo & 0x80000000) ? 1 : 0;
+    unsigned int loCarry = (LO_82F87998(p) & 0x80000000) ? 1 : 0;
+    unsigned int medCarry = (MED_82F87998(p) & 0x80000000) ? 1 : 0;
 
-    self->lo <<= 1;
-    self->med = (self->med << 1) | loCarry;
-    self->hi = (self->hi << 1) | medCarry;
+    LO_82F87998(p) <<= 1;
+    MED_82F87998(p) = (MED_82F87998(p) << 1) | loCarry;
+    HI_82F87998(p) = (HI_82F87998(p) << 1) | medCarry;
 }
 
-void fn_82F87998(const char *mantissa, unsigned int length, LongDouble12_82F87998 *ld)
+void fn_82F87998(const char *mantissa, unsigned int length, Float96_82F87998 *ld)
 {
-    LongDouble12_82F87998 tmp;
+    Float96_82F87998 tmp;
     unsigned short exponent = 0x404e;
 
-    ld->lo = 0;
-    ld->med = 0;
-    ld->hi = 0;
-    for (; length >= 1; length--, mantissa++) {
-        memcpy(&tmp, ld, sizeof(tmp));
+    LO_82F87998(ld) = 0;
+    MED_82F87998(ld) = 0;
+    HI_82F87998(ld) = 0;
+    for (; length != 0; length--, mantissa++) {
+        tmp = *ld;
         ShiftLeft12(ld);
         ShiftLeft12(ld);
         Add12(ld, &tmp);
         ShiftLeft12(ld);
-        tmp.lo = (unsigned int)*mantissa;
-        tmp.med = 0;
-        tmp.hi = 0;
+        LO_82F87998(&tmp) = (unsigned int)*mantissa;
+        MED_82F87998(&tmp) = 0;
+        HI_82F87998(&tmp) = 0;
         Add12(ld, &tmp);
     }
-    while (ld->hi == 0) {
-        ld->hi = ld->med >> 16;
-        ld->med = (ld->med << 16) | (ld->lo >> 16);
-        ld->lo <<= 16;
+    while (HI_82F87998(ld) == 0) {
+        HI_82F87998(ld) = MED_82F87998(ld) >> 16;
+        MED_82F87998(ld) = (MED_82F87998(ld) << 16) | (LO_82F87998(ld) >> 16);
+        LO_82F87998(ld) <<= 16;
         exponent -= 16;
     }
-    while ((ld->hi & 0x8000) == 0) {
+    while ((HI_82F87998(ld) & 0x8000) == 0) {
         ShiftLeft12(ld);
         exponent--;
     }
-    *(unsigned short *)ld = exponent;
+    *(unsigned short *)ld->bytes = exponent;
 }

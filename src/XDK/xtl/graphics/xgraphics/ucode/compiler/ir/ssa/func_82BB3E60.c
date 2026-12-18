@@ -1,130 +1,82 @@
+/* SSA phi replacement (ucode compiler, ir/ssa): replaces the phis of every instruction of the
+ * program, using five scratch sets, then reports how many temporaries it added to break cycles. */
+typedef struct Context_82BB3E60 {
+    char pad0[0x574];
+    unsigned char ssaReplaced; /* 0x574 */
+    char pad575[0x5b0 - 0x575];
+    unsigned int heap; /* 0x5b0 */
+} Context_82BB3E60;
 
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82B7BD28();
-extern int fn_82BA02A8();
-extern int fn_82BA03B8();
-extern int fn_82BA3FB0();
-extern int fn_82BB3490();
-extern int fn_82BBFE28();
-extern int fn_82BC6DC0();
+typedef struct Program_82BB3E60 {
+    char pad0[0xc];
+    Context_82BB3E60 *context; /* 0xc */
+    char pad10[0x80 - 0x10];
+    int instructions; /* 0x80 */
+} Program_82BB3E60;
 
+extern unsigned int *fn_82B7BD28(unsigned int heap, unsigned int size);
+extern void fn_82BA02A8(Context_82BB3E60 *context, const char *format, ...);
+extern void *fn_82BA03B8(void *set, unsigned int heap);
+extern int *fn_82BA3FB0(void);
+extern void fn_82BB3490(Program_82BB3E60 *self, int instruction, void *set0, void *set1, void *set2,
+                        void *set3, void *set4, int *added);
+extern int fn_82BBFE28(int *instructions);
+extern void fn_82BC6DC0(void *set, int flags);
 
-void fn_82BB3E60(int param_1)
-
+static __forceinline unsigned int *HeapAlloc_82BB3E60(Program_82BB3E60 *self, unsigned int size)
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 *puVar4;
-  int lVar3;
-  undefined4 *puVar5;
-  undefined4 *puVar6;
-  undefined4 *puVar7;
-  undefined4 *puVar8;
-  undefined4 *puVar9;
-  undefined4 *puVar10;
-  int aiStack_60;
-  
-  puVar4 = (undefined4 *)fn_82BA3FB0();
-  lVar3 = fn_82BBFE28(param_1 + 0x80);
-  uVar1 = *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x5b0);
-  puVar5 = (undefined4 *)fn_82B7BD28(uVar1,0x14);
-  puVar10 = puVar5 + 1;
-  *puVar5 = uVar1;
-  if (puVar10 == (undefined4 *)0x0) {
-    puVar10 = (undefined4 *)0x0;
-  } else {
-    fn_82BA03B8(puVar10,*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x5b0));
-  }
-  uVar1 = *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x5b0);
-  puVar5 = (undefined4 *)fn_82B7BD28(uVar1,0x14);
-  puVar6 = puVar5 + 1;
-  *puVar5 = uVar1;
-  if (puVar6 != (undefined4 *)0x0) {
-    fn_82BA03B8(puVar6,*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x5b0));
-  } else {
-    puVar6 = (undefined4 *)0x0;
-  }
-  uVar1 = *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x5b0);
-  puVar5 = (undefined4 *)fn_82B7BD28(uVar1,0x14);
-  puVar7 = puVar5 + 1;
-  *puVar5 = uVar1;
-  if (puVar7 != (undefined4 *)0x0) {
-    fn_82BA03B8(puVar7,*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x5b0));
-  } else {
-    puVar7 = (undefined4 *)0x0;
-  }
-  uVar1 = *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x5b0);
-  puVar5 = (undefined4 *)fn_82B7BD28(uVar1,0x14);
-  puVar8 = puVar5 + 1;
-  *puVar5 = uVar1;
-  if (puVar8 != (undefined4 *)0x0) {
-    fn_82BA03B8(puVar8,*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x5b0));
-  } else {
-    puVar8 = (undefined4 *)0x0;
-  }
-  uVar1 = *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x5b0);
-  puVar5 = (undefined4 *)fn_82B7BD28(uVar1,0x14);
-  puVar9 = puVar5 + 1;
-  *puVar5 = uVar1;
-  if (puVar9 != (undefined4 *)0x0) {
-    fn_82BA03B8(puVar9,*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x5b0));
-  } else {
-    puVar9 = (undefined4 *)0x0;
-  }
-  aiStack_60 = 0;
-  if (0 < (int)lVar3) {
-    do {
-      puVar4 = puVar4 + 1;
-      fn_82BB3490(param_1,*puVar4,puVar10,puVar6,puVar7,puVar8,puVar9,&aiStack_60);
-      lVar3 = lVar3 + -1;
-    } while (lVar3 != 0);
-  }
-  iVar2 = aiStack_60;
-  if (puVar9 != (undefined4 *)0x0) {
-    fn_82BC6DC0(puVar9,1);
-  }
-  if (puVar8 != (undefined4 *)0x0) {
-    fn_82BC6DC0(puVar8,1);
-  }
-  if (puVar7 != (undefined4 *)0x0) {
-    fn_82BC6DC0(puVar7,1);
-  }
-  if (puVar6 != (undefined4 *)0x0) {
-    fn_82BC6DC0(puVar6,1);
-  }
-  if (puVar10 != (undefined4 *)0x0) {
-    fn_82BC6DC0(puVar10,1);
-  }
-  *(undefined1 *)(*(int *)(param_1 + 0xc) + 0x574) = 1;
-  if (iVar2 != 0) {
-    fn_82BA02A8(*(undefined4 *)(param_1 + 0xc),"SSA : Phi Replace -> %d added temps to break cycles\n",iVar2);
-  }
-  return;
+    unsigned int heap = self->context->heap;
+    unsigned int *block = fn_82B7BD28(heap, size);
+    *block = heap;
+    return block + 1;
 }
 
+static __forceinline void *NewSet_82BB3E60(Program_82BB3E60 *self)
+{
+    void *set = HeapAlloc_82BB3E60(self, 0x14);
+    void *result;
+    if (set != 0) {
+        fn_82BA03B8(set, self->context->heap);
+        result = set;
+    } else {
+        result = 0;
+    }
+    return result;
+}
+
+void fn_82BB3E60(Program_82BB3E60 *self)
+{
+    int *list = fn_82BA3FB0();
+    int count = fn_82BBFE28(&self->instructions);
+    void *set0 = NewSet_82BB3E60(self);
+    void *set1 = NewSet_82BB3E60(self);
+    void *set2 = NewSet_82BB3E60(self);
+    void *set3 = NewSet_82BB3E60(self);
+    void *set4 = NewSet_82BB3E60(self);
+    int added = 0;
+    int i;
+
+    /* The instruction list is indexed from 1. */
+    for (i = 1; i <= count; i++) {
+        fn_82BB3490(self, list[i], set0, set1, set2, set3, set4, &added);
+    }
+    if (set4 != 0) {
+        fn_82BC6DC0(set4, 1);
+    }
+    if (set3 != 0) {
+        fn_82BC6DC0(set3, 1);
+    }
+    if (set2 != 0) {
+        fn_82BC6DC0(set2, 1);
+    }
+    if (set1 != 0) {
+        fn_82BC6DC0(set1, 1);
+    }
+    if (set0 != 0) {
+        fn_82BC6DC0(set0, 1);
+    }
+    self->context->ssaReplaced = 1;
+    if (added != 0) {
+        fn_82BA02A8(self->context, "SSA : Phi Replace -> %d added temps to break cycles\n", added);
+    }
+}

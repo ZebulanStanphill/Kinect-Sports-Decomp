@@ -36,18 +36,6 @@ static int MatchSwizzle(const unsigned int *map, const unsigned int *swizzle)
     return 1;
 }
 
-static const unsigned int *FindSwizzle(const unsigned int *map)
-{
-    unsigned int row;
-
-    for (row = 0; row < 5; row++) {
-        if (MatchSwizzle(map, lbl_8315BDF0[row])) {
-            return lbl_8315BDF0[row];
-        }
-    }
-    return 0;
-}
-
 int fn_829A1B90(Compiler_829A1B90 *self, unsigned int *regs, unsigned int count, unsigned int mask,
                 unsigned int *result)
 {
@@ -55,6 +43,7 @@ int fn_829A1B90(Compiler_829A1B90 *self, unsigned int *regs, unsigned int count,
     unsigned int map[4];
     unsigned int n;
     unsigned int i;
+    unsigned int row;
     unsigned int swizzle;
     unsigned int shift;
     const unsigned int *found;
@@ -80,15 +69,21 @@ int fn_829A1B90(Compiler_829A1B90 *self, unsigned int *regs, unsigned int count,
         map[components[i]] = self->registers[regs[i]]->component;
     }
     if (self->version == 0x104) {
-        found = FindSwizzle(map);
+        found = 0;
+        for (row = 0; row < 5; row++) {
+            if (MatchSwizzle(map, lbl_8315BDF0[row])) {
+                found = lbl_8315BDF0[row];
+                break;
+            }
+        }
         if (found == 0) {
             fn_82975B00(self, self->location->position, 0x11b5, "cannot map swizzle to ps_1_4");
             return 0x80004005;
         }
     } else if (MatchSwizzle(map, lbl_8315BDF0[3])) {
         found = lbl_8315BDF0[3];
-    } else if (!MatchSwizzle(map, lbl_8315BDF0[4]) && MatchSwizzle(map, lbl_8315BDF0[2])
-               && (mask & 0xf0000) == 0x80000) {
+    } else if (!MatchSwizzle(map, lbl_8315BDF0[4]) && MatchSwizzle(map, lbl_8315BDF0[2]) &&
+               (mask & 0xf0000) == 0x80000) {
         found = lbl_8315BDF0[2];
     } else {
         found = lbl_8315BDF0[4];

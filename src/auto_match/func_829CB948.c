@@ -62,21 +62,28 @@ extern System_829CB948 lbl_83215000;
 extern Device_829CB948 *fn_829CFAB0(int index);
 extern Device_829CB948 *fn_829CFBC0(int index);
 
+static __forceinline void AddFlags(unsigned int *flags, unsigned int bits)
+{
+    *flags |= bits;
+}
+
 int fn_829CB948(Router_829CB948 *self, Outputs_829CB948 *out)
 {
+    void **slots;
     int i;
 
     self->flags = 0;
+    slots = (void **)out; /* data[5] and formats[5]: ten pointer slots */
     for (i = 0; i < 10; i++) {
-        out->data[i] = 0;
+        slots[i] = 0;
     }
     if (lbl_83215000.useDirect != 0) {
         self->direct = fn_829CFAB0(0);
         if (self->direct != 0) {
             out->data[0] = lbl_83215000.primary->data;
             out->formats[0] = lbl_83215000.primary->format;
-            self->flags |= 0x20;
             self->primaryFormat = self->direct->format;
+            AddFlags(&self->flags, 0x20);
         } else {
             return 0;
         }
@@ -85,21 +92,21 @@ int fn_829CB948(Router_829CB948 *self, Outputs_829CB948 *out)
         if (self->primary != 0) {
             out->data[0] = lbl_83215000.primary->data;
             out->formats[0] = lbl_83215000.primary->format;
-            self->flags |= 0x80;
             self->primaryFormat = self->primary->format;
+            AddFlags(&self->flags, 0x80);
         }
     }
     self->secondary = fn_829CFBC0(1);
     if (self->secondary != 0) {
         out->data[3] = lbl_83215000.secondary->data;
         out->formats[3] = lbl_83215000.secondary->format;
-        self->flags |= 8;
         self->secondaryFormat = self->secondary->format;
+        AddFlags(&self->flags, 8);
         if (self->direct == 0) {
             out->data[0] = lbl_83215000.secondary->data;
-            self->primaryFormat = lbl_83215000.secondary->defaultFormat;
             out->formats[0] = &lbl_83215000.secondary->format;
-            self->flags |= 0x80;
+            self->primaryFormat = lbl_83215000.secondary->defaultFormat;
+            AddFlags(&self->flags, 0x80);
         }
     }
     if (lbl_83215000.extended != 0) {
@@ -110,14 +117,14 @@ int fn_829CB948(Router_829CB948 *self, Outputs_829CB948 *out)
         if (self->aux != 0) {
             out->data[1] = lbl_83215000.aux->data;
             out->formats[1] = lbl_83215000.aux->format;
-            self->flags |= 2;
             self->auxFormat = self->aux->format;
+            AddFlags(&self->flags, 2);
         }
         if (self->extra != 0) {
             out->data[2] = lbl_83215000.extra->data;
             out->formats[2] = lbl_83215000.extra->format;
-            self->flags |= 0x100;
             self->extraFormat = self->extra->format;
+            AddFlags(&self->flags, 0x100);
         }
         if (self->mixed != 0) {
             out->data[4] = lbl_83215000.mixed->data;
@@ -127,7 +134,7 @@ int fn_829CB948(Router_829CB948 *self, Outputs_829CB948 *out)
                 out->formats[1] = lbl_83215000.mixed->format;
                 self->auxFormat = lbl_83215000.mixed->defaultFormat;
             }
-            self->flags |= 6;
+            AddFlags(&self->flags, 6);
             self->mixedFormat = self->mixed->format;
         }
         if (self->aux == 0 && self->mixed == 0 &&
@@ -135,9 +142,9 @@ int fn_829CB948(Router_829CB948 *self, Outputs_829CB948 *out)
             lbl_83215000.mode == 1) {
             out->data[1] = lbl_83215000.fallback->data;
             out->formats[1] = lbl_83215000.fallback->format;
-            self->usesFallback = 1;
             self->auxFormat = 0;
-            self->flags |= 2;
+            self->usesFallback = 1;
+            AddFlags(&self->flags, 2);
         }
     }
     return self->flags != 0;

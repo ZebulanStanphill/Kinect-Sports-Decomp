@@ -1,6 +1,6 @@
-// hkpCachingShapePhantom::setPositionAndLinearCast (Physics/Dynamics/Phantom/hkpCachingShapePhantom.cpp): moves
-// the phantom to position, grows its broad-phase box by the cast path, then casts it along the path against
-// every cached collision partner, from the last to the first.
+// hkpCachingShapePhantom::setPositionAndLinearCast (Physics/Dynamics/Phantom/hkpCachingShapePhantom.cpp):
+// moves the phantom to position, grows its broad-phase box by the cast path, then casts it along the path
+// against every cached collision partner, from the last to the first.
 #include "havok/hkAabb.h"
 #include "havok/hkpCachingShapePhantom.h"
 #include "havok/hkpCollisionAgent.h"
@@ -14,7 +14,9 @@
 // hkpLinearCastCollisionInput as this unit sees it: after the cached path length it keeps the agent
 // configuration of the world's collision input (+0x68), which hkpCollisionInput.h does not declare.
 struct LinearCastCollisionInput_82D9BCA8 : public hkpCollisionInput {
-    HK_FORCE_INLINE LinearCastCollisionInput_82D9BCA8() : m_maxExtraPenetration(1.192092896e-07f) {}
+    HK_FORCE_INLINE LinearCastCollisionInput_82D9BCA8() : m_maxExtraPenetration(1.192092896e-07f)
+    {
+    }
 
     HK_FORCE_INLINE void set(const hkpProcessCollisionInput &input)
     {
@@ -28,21 +30,24 @@ struct LinearCastCollisionInput_82D9BCA8 : public hkpCollisionInput {
         m_config = input.m_config;
     }
 
+    // The path length is cached before the tolerance is set: the original loads the start-point
+    // tolerance after the path length is computed.
     HK_FORCE_INLINE void setPathAndTolerance(const hkVector4 &path, hkReal tolerance)
     {
         m_path = path;
-        m_tolerance = tolerance;
         m_cachedPathLength = path.length3();
+        m_tolerance = tolerance;
     }
 
-    hkVector4 m_path;                   // +0x50
-    hkReal m_maxExtraPenetration;       // +0x60
-    hkReal m_cachedPathLength;          // +0x64
-    hkpCollisionAgentConfig *m_config;  // +0x68
+    hkVector4 m_path;                  // +0x50
+    hkReal m_maxExtraPenetration;      // +0x60
+    hkReal m_cachedPathLength;         // +0x64
+    hkpCollisionAgentConfig *m_config; // +0x68
 };
 
-extern "C" void fn_82D9BCA8(hkpCachingShapePhantom *self, const hkVector4 &position, const hkpLinearCastInput &input,
-                            hkpCdPointCollector &castCollector, hkpCdPointCollector *startCollector)
+extern "C" void fn_82D9BCA8(hkpCachingShapePhantom *self, const hkVector4 &position,
+                            const hkpLinearCastInput &input, hkpCdPointCollector &castCollector,
+                            hkpCdPointCollector *startCollector)
 {
     self->m_motionState.getTransform().setTranslation(position);
     hkAabb aabb;
@@ -73,7 +78,7 @@ extern "C" void fn_82D9BCA8(hkpCachingShapePhantom *self, const hkVector4 &posit
     for (int i = self->m_collisionDetails.getSize() - 1; i >= 0; i--) {
         hkpCachingShapePhantom::CollisionDetail &detail = self->m_collisionDetails[i];
         detail.m_agent->linearCast(self->m_collidable, *detail.m_collidable,
-                                   reinterpret_cast<const hkpLinearCastCollisionInput &>(lcInput), castCollector,
-                                   startCollector);
+                                   reinterpret_cast<const hkpLinearCastCollisionInput &>(lcInput),
+                                   castCollector, startCollector);
     }
 }

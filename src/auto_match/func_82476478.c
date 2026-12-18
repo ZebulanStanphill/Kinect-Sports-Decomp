@@ -1,3 +1,6 @@
+/* the 0.5f is read from its pool home (lbl_8218E8E8) after every call */
+#include "pool_homes.c"
+
 typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
     float vector4_f32[4];
 } __vector4;
@@ -100,13 +103,10 @@ static __forceinline __vector4 Replicate(float s)
     return __vspltw(__lvlx(&s, 0), 0);
 }
 
-static __forceinline void Approach(float *value, float target, float rate)
+int fn_82476478(Actor_82476478 *actor, float dt, int active)
 {
-    *value = (target - *value) * rate + *value;
-}
-
-int fn_82476478(Actor_82476478 *self, float dt, int active)
-{
+    /* the local copy of the actor pointer gives the original's dt-first fadds */
+    Actor_82476478 *self = actor;
     void *anims = self->game->anims;
     Mount_82476478 *mount;
     Rider_82476478 *rider;
@@ -154,11 +154,11 @@ int fn_82476478(Actor_82476478 *self, float dt, int active)
                 fn_82476E30(self, 1, 0);
                 fn_82476DA0(self, 8);
                 players = fn_82275128();
-                if (players->left < 0.5f)
-                    players->left = 0.5f;
+                if (players->left < lbl_8218E8E8[0])
+                    players->left = lbl_8218E8E8[0];
                 players = fn_82275128();
-                if (players->right < 0.5f)
-                    players->right = 0.5f;
+                if (players->right < lbl_8218E8E8[0])
+                    players->right = lbl_8218E8E8[0];
             } else {
                 if (rider != 0)
                     rider->leaning = 0;
@@ -169,7 +169,7 @@ int fn_82476478(Actor_82476478 *self, float dt, int active)
         }
         if (self->leanAnim == -1 && self->leanAnimName != 0 && anims != 0)
             self->leanAnim = fn_82570840(anims, &self->leanAnimName, 1, 0);
-        self->lean = (0.5f - self->lean) * 0.1f + self->lean;
+        self->lean = (lbl_8218E8E8[0] - self->lean) * 0.1f + self->lean;
         fn_82477708(self, dt);
         fn_82477C80(self, dt);
     } else {

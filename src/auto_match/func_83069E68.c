@@ -1,4 +1,6 @@
-typedef struct { float x, y, z; } Vec3_83069E68;
+typedef struct {
+    float x, y, z;
+} Vec3_83069E68;
 
 typedef struct Node_83069E68 {
     void *f0;
@@ -12,11 +14,13 @@ typedef struct {
     Node_83069E68 *head;
 } List_83069E68;
 
-typedef struct { int w[18]; } Poly_83069E68;
-typedef struct { int w[12]; } Builder_83069E68;
+typedef struct {
+    int w[18];
+} Poly_83069E68;
 
-extern float lbl_82002C5C;
-extern float lbl_8200D8C4;
+typedef struct {
+    int w[12];
+} Builder_83069E68;
 
 extern void fn_83069D38(void);
 extern void fn_83064788(void *ctx, void *a, int b, void *cb, void *d);
@@ -54,7 +58,7 @@ void fn_83069E68(List_83069E68 *list, void *ctx, float f)
         void *obj = n->obj;
         int i;
         for (i = 0; i < fn_8305D680(obj); i++) {
-            float hi = f * lbl_8200D8C4 + lbl_82002C5C;
+            float hi = f * 5.0f + 0.5f;
             float lo = -hi;
             int next = i + 1;
             int j = next != fn_8305D680(obj) ? next : 0;
