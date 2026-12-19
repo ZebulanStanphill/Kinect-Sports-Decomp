@@ -24,7 +24,9 @@ A decompilation of **Kinect Sports** for Xbox 360.
   <img alt="Kinect Sports Decomp Progress Dashboard" src="progress/progress.svg" width="100%">
 </picture>
 
-*Matched code* counts the code of functions that compile to exactly the original instructions. *Fully linked code* counts only units in which every function matches, since only those are linked into the rebuilt game. *Fuzzy match* is objdiff's average similarity over all code, including unmatched functions.
+*Matched code* and *matched functions* measure instruction matches in the objdiff report. An instruction match can still refer to the wrong data, for example a different lambda type descriptor. *Fully linked code* counts code in units marked `Matching`. Run `python3 scripts/check_addends.py --all` after the build to verify their addresses against the original image.
+
+A unit can contain several functions or only data, so the complete unit count differs from the function count. *Fuzzy match* is objdiff's average similarity over all code, including unmatched functions.
 
 `scripts/update_progress.sh` refreshes `progress/report.json`, appends a snapshot to `progress/history.json`, and runs `scripts/render_progress.py` to regenerate the SVG dashboard and badge JSONs automatically without modifying `README.md`. Figures come from a full build that includes the [Visual C++ 2010 headers](#visual-c-2010-headers).
 
