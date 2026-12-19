@@ -12,6 +12,7 @@ address	class	method	symbol
 0x824925D0	Struct_824925D0	(constructor)	??0Struct_824925D0@@QAA@ABU0@@Z
 0x824C8960	Object_824C8960	(constructor)	??0Object_824C8960@@QAA@HHABV?$function@$$A6AXXZ@tr1@std@@ABV?$vector@T__vector4@@V?$allocator@T__vector4@@@std@@@3@@Z
 0x82510100	Object_82510100	(constructor)	??0Object_82510100@@QAA@HABV?$function@$$A6AXXZ@tr1@std@@ABV?$vector@UElement_82510100@@V?$allocator@UElement_82510100@@@std@@@3@@Z
+0x8254AD20	System_8254AD20	(destructor)	??1System_8254AD20@@QAA@XZ
 0x8260D340	String_8260D340	(constructor)	??0String_8260D340@@QAA@XZ
 0x82631E78	Writer_82631E78	Write	?Write@Writer_82631E78@@QAAXPBXI@Z
 0x826602D8	Tree_82660020	erase	?erase@Tree_82660020@@QAA?AUIter_82660020@@UConstIter_82660020@@0@Z
@@ -54,6 +55,7 @@ address	class	method	symbol
 0x82755C20	Object_82755C20	SetValue	?SetValue@Object_82755C20@@QAAXPAH@Z
 0x8276F7C0	V_8276F7C0	Grow	?Grow@V_8276F7C0@@QAAXI@Z
 0x8276F858	V_8276F858	Grow	?Grow@V_8276F858@@QAAXI@Z
+0x8276FF80	Hash_8276FF80	setRawCapacity	?setRawCapacity@Hash_8276FF80@@QAAXPAXI@Z
 0x82779BC8	V_82779BC8	Grow	?Grow@V_82779BC8@@QAAXI@Z
 0x8277CBD8	V_8277CBD8	Grow	?Grow@V_8277CBD8@@QAAXI@Z
 0x8277CC70	V_8277CC70	Grow	?Grow@V_8277CC70@@QAAXI@Z
