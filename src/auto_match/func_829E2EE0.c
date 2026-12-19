@@ -7,9 +7,11 @@ extern unsigned int lbl_83217B88;
 extern Obj_829E2EE0 *lbl_83217BA8[];
 void fn_829E2EE0(void)
 {
-    if (lbl_83217BA8[-1] != 0) {
-        lbl_83217BA8[-1]->vt->f(lbl_83217BA8[-1]);
-        lbl_83217BA8[-1] = 0;
+    /* The preceding object pointer has its own slot at 0x83217BA4. */
+    Obj_829E2EE0 **first = (Obj_829E2EE0 **)((unsigned int)lbl_83217BA8 - sizeof(*first));
+    if (*first != 0) {
+        (*first)->vt->f(*first);
+        *first = 0;
     }
     if (lbl_83217BA8[0] != 0) {
         lbl_83217BA8[0]->vt->f(lbl_83217BA8[0]);

@@ -1,28 +1,32 @@
-extern int lbl_832700D8[];
+extern int lbl_832700D8;
 extern unsigned int lbl_8327F940[];
 extern void fn_82547F50(unsigned int, int, void *);
 extern void fn_82631920(void *, unsigned int);
 extern void fn_82631578(void *, unsigned int);
 
-void fn_825D4F08(void *param_1, unsigned int param_2, unsigned int param_3, int param_4)
+void fn_825D4F08(void *device, unsigned int slot0, unsigned int slot2, int useAlternate)
 {
-    if (lbl_832700D8[-1] != param_2) {
-        fn_82547F50(param_2, 0, param_1);
-        lbl_832700D8[-1] = param_2;
+    /* Each pair of slots precedes the global used as its address base in the image. */
+    unsigned int *cached0 = (unsigned int *)((unsigned int)&lbl_832700D8 - 4);
+    unsigned int *cached2 = (unsigned int *)((unsigned int)&lbl_832700D8 - 8);
+
+    if (*cached0 != slot0) {
+        fn_82547F50(slot0, 0, device);
+        *cached0 = slot0;
     }
-    if (param_3 != 0 && lbl_832700D8[-2] != param_3) {
-        fn_82547F50(param_3, 2, param_1);
-        lbl_832700D8[-2] = param_3;
+    if (slot2 != 0 && *cached2 != slot2) {
+        fn_82547F50(slot2, 2, device);
+        *cached2 = slot2;
     }
-    if (param_4 != 0) {
-        if (lbl_832700D8[0] != 2) {
-            fn_82631920(param_1, lbl_8327F940[-14]);
-            fn_82631578(param_1, lbl_8327F940[18]);
-            lbl_832700D8[0] = 2;
+    if (useAlternate != 0) {
+        if (lbl_832700D8 != 2) {
+            fn_82631920(device, *(unsigned int *)((unsigned int)lbl_8327F940 - 0x38));
+            fn_82631578(device, lbl_8327F940[18]);
+            lbl_832700D8 = 2;
         }
-    } else if (lbl_832700D8[0] != 1) {
-        fn_82631920(param_1, lbl_8327F940[-15]);
-        fn_82631578(param_1, lbl_8327F940[17]);
-        lbl_832700D8[0] = 1;
+    } else if (lbl_832700D8 != 1) {
+        fn_82631920(device, *(unsigned int *)((unsigned int)lbl_8327F940 - 0x3c));
+        fn_82631578(device, lbl_8327F940[17]);
+        lbl_832700D8 = 1;
     }
 }

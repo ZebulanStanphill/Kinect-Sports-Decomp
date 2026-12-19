@@ -8,7 +8,8 @@ extern unsigned int lbl_832765BC;
 float fn_82351DC8(O_82351DC8 *o)
 {
   if ((o->m8 == 0xd || o->m8 == 0xe) && fn_8225F160()->mc == 1 && fn_8225F160()->m1c == 0) {
-    return lbl_82192438[-90];
+    /* The 10.0f constant at 0x821922D0 shares a base register with the later pool. */
+    return *(const float *)((unsigned int)lbl_82192438 - 0x168);
   }
   if (fn_8225F160()->m0 == 0 || fn_8225F160()->m0 != 1 || lbl_832765BC == 0) {
     return lbl_82192438[18];

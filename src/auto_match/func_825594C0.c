@@ -23,7 +23,8 @@ void fn_825594C0(void)
         fn_82A25E38(0xc0000020, 0, 3, 0, 0);
         if (fn_82A1C120("cache:\\", source, 64, &result.first, result.third, &result.second, target, 64) !=
             0) {
-            lbl_83281120[-1] = 1;
+            /* The status word at 0x8328111C immediately precedes the counter. */
+            *(long *)((unsigned int)lbl_83281120 - sizeof(long)) = 1;
         }
         __lwsync();
         _InterlockedIncrement(lbl_83281120);

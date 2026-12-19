@@ -50,8 +50,11 @@ struct Obj {
 
 extern "C" Obj *fn_82448010(Obj *self)
 {
-    float *low=&lbl_82193CF0[-0x687];
-    float c=0.0f,d=*low,e=low[0x68c];
+    /* Both constants use the same pool base. The lower one is at 0x821922D4. */
+    unsigned int low = (unsigned int)lbl_82193CF0 - 0x1a1c;
+    float c = 0.0f;
+    float d = *(const float *)low;
+    float e = *(const float *)(low + 0x1a30);
     self->a0 = 0;
     self->f14 = c;
     self->a4 = 0;

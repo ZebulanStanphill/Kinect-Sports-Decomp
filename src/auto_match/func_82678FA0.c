@@ -22,9 +22,8 @@ typedef struct Shaders_82678FA0 {
 
 /* Shader programs, ids 1..18 (entry id - 1). */
 extern ShaderEntry_82678FA0 lbl_83154A98[18];
-/* Shared-vertex-shader programs, ids 1..4. The word before the table (lbl_83154A6C + 4, the
-   constants slot of entry [-1]) is the vertex shader source they all use; the original reaches it
-   from this table's address. */
+/* Shared-vertex-shader programs, ids 1..4. The shared source pointer at lbl_83154A6C + 4
+   is a separate word immediately before this table in the linked image. */
 extern VertexEntry_82678FA0 lbl_83154A74[4];
 
 extern unsigned char fn_82677C90(Shaders_82678FA0 *self, int *shader, const char *source);
@@ -64,7 +63,8 @@ unsigned char fn_82678FA0(Shaders_82678FA0 *self)
         }
     }
     for (i = 1; i < 5; i++) {
-        if (!fn_82677B90(self, &self->extraShaders[i], lbl_83154A74[-1].constants)) {
+        const char *source = *(const char **)((unsigned int)lbl_83154A74 - sizeof(const char *));
+        if (!fn_82677B90(self, &self->extraShaders[i], source)) {
             ok = 0;
             break;
         }
