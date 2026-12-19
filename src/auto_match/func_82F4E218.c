@@ -1,58 +1,56 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Identity callback registered by fn_82F4E558 with a per-skeleton timer. */
+typedef struct Tracker_82F4E218 {
+    char pad0[0x2de4];
+    unsigned int identityPending;
+    char pad2de8[4];
+    char identityLock[0x1c];
+} Tracker_82F4E218;
 
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern int fn_829DA6D8();
-extern int fn_82F4DAA0();
-extern unsigned int lbl_8326183C;
+typedef struct IdentityEvent_82F4E218 {
+    int kind;
+    unsigned int trackingId;
+    int field8;
+    int port;
+    int active;
+} IdentityEvent_82F4E218;
 
-undefined8 fn_82F4E218(float *param_1,int *param_2)
+extern Tracker_82F4E218 *lbl_8326183C;
+extern const float lbl_821655B8[];
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern int fn_82F4DAA0(int, int *);
+extern int fn_829DA6D8(unsigned int trackingId, unsigned int port, unsigned int flags, void *callback,
+                       void *overlapped);
 
+static __forceinline void CompleteIdentityRequest(void)
 {
-  int iVar1;
-  
-  if ((param_2 != (int *)0x0) &&
-     ((*param_2 != 0 || ((param_1 != (float *)0x0 && (*param_1 <= 10.0)))))) {
-    if (*param_2 == 1) {
-      if ((param_2[3] != -2) || (param_2[4] == 0)) {
-        RtlEnterCriticalSection(lbl_8326183C + 0x2dec);
-        iVar1 = lbl_8326183C;
-        if (*(int *)(lbl_8326183C + 0x2de4) != 0) {
-          *(int *)(lbl_8326183C + 0x2de4) = *(int *)(lbl_8326183C + 0x2de4) + -1;
-        }
-        RtlLeaveCriticalSection(iVar1 + 0x2dec);
+    Tracker_82F4E218 *tracker;
+    RtlEnterCriticalSection(lbl_8326183C->identityLock);
+    tracker = lbl_8326183C;
+    if (tracker->identityPending != 0) {
+        tracker->identityPending--;
+    }
+    RtlLeaveCriticalSection(tracker->identityLock);
+}
+
+int fn_82F4E218(const float *timer, const IdentityEvent_82F4E218 *event)
+{
+    if (event == 0) {
         return 0;
-      }
-      iVar1 = fn_829DA6D8(param_2[1],0,1,fn_82F4DAA0,(void *)0x0);
-      if ((iVar1 != 0) && (iVar1 != -0x7ffffff6)) {
-        RtlEnterCriticalSection(lbl_8326183C + 0x2dec);
-        iVar1 = lbl_8326183C;
-        if (*(int *)(lbl_8326183C + 0x2de4) != 0) {
-          *(int *)(lbl_8326183C + 0x2de4) = *(int *)(lbl_8326183C + 0x2de4) + -1;
+    }
+    if (event->kind == 0 && (!timer || *timer > lbl_821655B8[0])) {
+        return 0;
+    }
+    if (event->kind == 1) {
+        int result;
+        if (event->port != -2 || !event->active) {
+            CompleteIdentityRequest();
+            return 0;
         }
-        RtlLeaveCriticalSection(iVar1 + 0x2dec);
-      }
+        result = fn_829DA6D8(event->trackingId, 0, 1, (void *)fn_82F4DAA0, 0);
+        if (result != 0 && result != (int)0x8000000A) {
+            CompleteIdentityRequest();
+        }
     }
     return 1;
-  }
-  return 0;
 }

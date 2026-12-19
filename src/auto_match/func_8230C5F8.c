@@ -1,77 +1,121 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include "xdk/vectorintrinsics.h"
 
-extern void fn_822C4DB0();
-extern int fn_822C72E0();
-extern unsigned char fn_8230C220();
-extern int fn_823691B0();
-extern void fn_825113E0();
+typedef struct Gate_8230C5F8 Gate_8230C5F8;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+typedef struct GateVt_8230C5F8 {
+    void *pad[15];
+    unsigned char (*enabled)(Gate_8230C5F8 *);
+} GateVt_8230C5F8;
 
-uchar fn_8230C5F8(int param_1,float param_2)
+struct Gate_8230C5F8 {
+    GateVt_8230C5F8 *vt;
+};
 
+typedef struct Object_8230C5F8 {
+    char pad[0x9c];
+    Gate_8230C5F8 gate;
+} Object_8230C5F8;
+typedef struct Provider_8230C5F8 Provider_8230C5F8;
+
+typedef struct ProviderVt_8230C5F8 {
+    void *pad[2];
+    Object_8230C5F8 *(*get)(Provider_8230C5F8 *);
+} ProviderVt_8230C5F8;
+
+struct Provider_8230C5F8 {
+    ProviderVt_8230C5F8 *vt;
+};
+
+typedef struct Mode_8230C5F8 {
+    char pad[12];
+    int active;
+} Mode_8230C5F8;
+
+typedef struct State_8230C5F8 {
+    char pad[0x18];
+    Mode_8230C5F8 *mode;
+} State_8230C5F8;
+
+typedef struct Key_8230C5F8 {
+    unsigned int first;
+    int second;
+} Key_8230C5F8;
+
+typedef struct Scene_8230C5F8 {
+    char pad[0x84];
+    Provider_8230C5F8 *provider;
+    char pad2[0x4c];
+    State_8230C5F8 *state;
+    char pad3[0x940];
+    char map[0xaa8];
+    int second;
+    unsigned int first;
+} Scene_8230C5F8;
+
+typedef struct Anim_8230C5F8 {
+    char pad[0x20];
+    void *controller;
+} Anim_8230C5F8;
+
+typedef struct Player_8230C5F8 {
+    char pad[0x28];
+    Key_8230C5F8 key;
+    char pad2[0xe4];
+    Anim_8230C5F8 *animation;
+    char *events;
+} Player_8230C5F8;
+
+typedef struct Pass_8230C5F8 {
+    char pad[12];
+    Player_8230C5F8 *player;
+    Scene_8230C5F8 *scene;
+    int reserved;
+    char event[0x20];
+    float timer;
+    int pending;
+} Pass_8230C5F8;
+
+extern int fn_823691B0(Scene_8230C5F8 *, Player_8230C5F8 *, __vector4 *, __vector4 *);
+extern void fn_822C4DB0(Player_8230C5F8 *, __vector4, __vector4);
+extern int fn_822C72E0(void *, const char *);
+extern void fn_825113E0(void *, int, void *);
+extern unsigned char fn_8230C220(void *, Key_8230C5F8 *);
+extern float ltcg_pool_0_0f;
+
+static __forceinline int Enabled(Provider_8230C5F8 *provider)
 {
-  float fVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  byte cVar5;
-  uchar uVar6;
-  bool bVar7;
-  undefined1 in_stack_ffffff68 [16];
-  undefined1 in_stack_ffffff78 [16];
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined1 auStack_40 [32];
-  
-  fn_823691B0(*(void **)(param_1 + 0x10),*(void **)(param_1 + 0xc),auStack_40,&uStack_50);
-  fn_822C4DB0(*(void **)(param_1 + 0xc),in_stack_ffffff68,in_stack_ffffff78);
-  if (*(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x10) + 0xd4) + 0x18) + 0xc) == 0) {
-    piVar2 = *(int **)(*(int *)(param_1 + 0x10) + 0x84);
-    if (piVar2 == (int *)0x0) {
-      bVar7 = true;
+    if (provider) {
+        Gate_8230C5F8 *gate = &provider->vt->get(provider)->gate;
+        return gate->vt->enabled(gate) != 0;
     }
-    else {
-      iVar4 = (**(code **)(*piVar2 + 8))();
-      cVar5 = (**(code **)(*(int *)(iVar4 + 0x9c) + 0x3c))();
-      bVar7 = cVar5 != '\0';
+    return 1;
+}
+
+unsigned char fn_8230C5F8(Pass_8230C5F8 *self, float dt)
+{
+    {
+        __vector4 position, rotation;
+        fn_823691B0(self->scene, self->player, &position, &rotation);
+        fn_822C4DB0(self->player, position, rotation);
     }
-    if (bVar7) {
-      fVar1 = (float)((double)*(float *)(param_1 + 0x38) - param_2);
-      *(float *)(param_1 + 0x38) = fVar1;
-      if (((*(int *)(param_1 + 0x3c) != 0) && (fVar1 <= 0.0)) &&
-         (iVar4 = fn_822C72E0(*(void **)(*(int *)(*(int *)(param_1 + 0xc) + 0x114) + 0x20),
-                              "pass_rightfoot_forwardright_quick"), iVar4 != 0)) {
-        iVar4 = *(int *)(param_1 + 0xc);
-        iVar3 = *(int *)(param_1 + 0x10);
-        *(undefined4 *)(param_1 + 0x3c) = 0;
-        fn_825113E0((void *)(*(int *)(iVar4 + 0x118) + 0x14),0x14,param_1 + 0x18);
-        *(undefined4 *)(iVar3 + 0x14c0) = *(undefined4 *)(iVar4 + 0x2c);
-        *(undefined4 *)(iVar3 + 0x14c4) = *(undefined4 *)(iVar4 + 0x28);
-      }
+    if (!self->scene->state->mode->active && Enabled(self->scene->provider)) {
+        self->timer -= dt;
+        if (self->pending && self->timer <= ltcg_pool_0_0f &&
+            fn_822C72E0(self->player->animation->controller, "pass_rightfoot_forwardright_quick")) {
+            Player_8230C5F8 *player = self->player;
+            Scene_8230C5F8 *scene = self->scene;
+            self->pending = 0;
+            fn_825113E0(player->events + 0x14, 0x14, self->event);
+            scene->second = player->key.second;
+            scene->first = player->key.first;
+        }
     }
-  }
-  uStack_50 = *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x28);
-  uStack_4c = *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x2c);
-  uVar6 = fn_8230C220((void *)(*(int *)(param_1 + 0x10) + 0xa18),&uStack_50);
-  return uVar6;
+    {
+        unsigned int first = self->player->key.first;
+        int second = self->player->key.second;
+        Key_8230C5F8 key;
+        key.second = second;
+        key.first = first;
+        return fn_8230C220(self->scene->map, &key);
+    }
 }

@@ -1,59 +1,65 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Interface_827AE5F0 Interface_827AE5F0;
 
-extern int fn_8267B890();
-extern int fn_826824B0();
-extern void fn_82696BC8();
-extern int fn_827AE550();
+typedef struct VTable_827AE5F0 {
+    void *pad0[2];
+    int (*type)(Interface_827AE5F0 *);
+    void *padC[13];
+    unsigned char (*flag)(Interface_827AE5F0 *);
+} VTable_827AE5F0;
 
-void fn_827AE5F0(int param_1)
+struct Interface_827AE5F0 {
+    VTable_827AE5F0 *vtable;
+};
 
+typedef struct Item_827AE5F0 {
+    char pad0[8];
+    unsigned int refs;
+    char padC[4];
+    Interface_827AE5F0 interface;
+    char pad14[0x40 - 0x14];
+} Item_827AE5F0;
+
+typedef struct Context_827AE5F0 {
+    char pad0[0x288];
+    void *heap;
+} Context_827AE5F0;
+
+typedef struct Owner_827AE5F0 {
+    char pad0[0x78];
+    Context_827AE5F0 *context;
+} Owner_827AE5F0;
+
+typedef struct Request_827AE5F0 {
+    char pad0[4];
+    char *target;
+    Interface_827AE5F0 *item;
+    char padC[0xc];
+    Owner_827AE5F0 *owner;
+} Request_827AE5F0;
+
+extern void *fn_8267B890(void *heap, int size, int flags);
+extern Item_827AE5F0 *fn_827AE550(void *memory, Owner_827AE5F0 *owner);
+extern void fn_82696BC8(char *target, Item_827AE5F0 *item);
+extern void fn_826824B0(Item_827AE5F0 *item);
+
+void fn_827AE5F0(Request_827AE5F0 *self)
 {
-  int iVar1;
-  char cVar3;
-  void *pvVar2;
-  
-  if (((*(int **)(param_1 + 8) == (int *)0x0) ||
-      (iVar1 = (**(code **)(**(int **)(param_1 + 8) + 8))(), iVar1 != 0x1f)) ||
-     (cVar3 = (**(code **)(**(int **)(param_1 + 8) + 0x40))(), cVar3 != '\0')) {
-    iVar1 = fn_8267B890(*(void **)(*(int *)(*(int *)(param_1 + 0x18) + 0x78) + 0x288),0x40);
-    if (iVar1 == 0) {
-      pvVar2 = (void *)0x0;
+    Item_827AE5F0 *item;
+    if (self->item && self->item->vtable->type(self->item) == 0x1f && !self->item->vtable->flag(self->item)) {
+        /* The interface installed by fn_827AE550 is embedded at offset 0x10. */
+        Item_827AE5F0 *existing = self->item ? (Item_827AE5F0 *)((unsigned int)self->item - 0x10) : 0;
+        if (existing) {
+            existing->refs = (existing->refs + 1) & 0x8fffffff;
+        }
+        item = existing;
+    } else {
+        /* Like fn_827AE6E8, this call explicitly passes zero in r5. */
+        void *memory = fn_8267B890(self->owner->context->heap, sizeof(Item_827AE5F0), 0);
+        Item_827AE5F0 *created = memory ? fn_827AE550(memory, self->owner) : 0;
+        item = created;
     }
-    else {
-      pvVar2 = (void *)fn_827AE550(iVar1,*(undefined4 *)(param_1 + 0x18));
+    fn_82696BC8(self->target, item);
+    if (item) {
+        fn_826824B0(item);
     }
-  }
-  else {
-    pvVar2 = (void *)(*(int *)(param_1 + 8) + -0x10);
-    if (*(int *)(param_1 + 8) == 0) {
-      pvVar2 = (void *)0x0;
-    }
-    if (pvVar2 != (void *)0x0) {
-      *(uint *)((int)pvVar2 + 8) = *(int *)((int)pvVar2 + 8) + 1U & 0x8fffffff;
-    }
-  }
-  fn_82696BC8(*(void **)(param_1 + 4),pvVar2);
-  if (pvVar2 != (void *)0x0) {
-    fn_826824B0(pvVar2);
-  }
-  return;
 }
