@@ -1,42 +1,26 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct RefereeCount_82456A08 {
+    char pad0[8];
+    unsigned int cue;
+    char padC[0x2c - 0xc];
+    float previous;
+    int lastIndex;
+} RefereeCount_82456A08;
 
-extern void fn_82456AC8();
-extern int fn_82536070();
-extern unsigned int lbl_831E5390;
+extern void *lbl_831E5390[10];
+extern double __fctid(double);
+extern double __fcfid(double);
+extern void fn_82536070(const char *groupName, void *stateValue);
+extern void fn_82456AC8(RefereeCount_82456A08 *self, unsigned int *cue);
 
-void fn_82456A08(double param_1,int param_2)
-
+void fn_82456A08(RefereeCount_82456A08 *self, float count)
 {
-  int iVar1;
-  
-  if (((double)(longlong)(*(float *)(param_2 + 0x2c) + 0.5) <= param_1) &&
-     (*(float *)(param_2 + 0x2c) != 0.0)) {
-    iVar1 = (int)param_1 + -1;
-    if (iVar1 != *(int *)(param_2 + 0x30)) {
-      fn_82536070(0xffffffff821ba9ac,*(undefined4 *)(&lbl_831E5390 + iVar1 * 4));
-      fn_82456AC8(param_2,(void *)(param_2 + 8));
-      *(int *)(param_2 + 0x30) = iVar1;
+    if (count >= (float)__fcfid(__fctid(self->previous + 0.49999999)) && self->previous != 0.0f) {
+        int index = (int)count - 1;
+        if (index != self->lastIndex) {
+            fn_82536070("boxing_referee_count", lbl_831E5390[index]);
+            fn_82456AC8(self, &self->cue);
+            self->lastIndex = index;
+        }
     }
-  }
-  *(float *)(param_2 + 0x2c) = (float)param_1;
-  return;
+    self->previous = count;
 }

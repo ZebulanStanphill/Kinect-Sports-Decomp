@@ -1,71 +1,58 @@
+// Water engine sound: the speed (length of the velocity, remapped from 0..40 to 0..100) is
+// smoothed into self->engineSpeed (taken as it is while that is still negative) and sent to the
+// sound object as "water_engine_speed".
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82535F50();
-extern float fn_82539560();
-extern int fn_825529B0();
-extern void fn_82552AD8();
-extern float lbl_821917A8;
-extern float ltcg_pool_0_0f;
+typedef struct Sound_825C1380 {
+    void *handle; /* 0x0 */
+} Sound_825C1380;
 
-double fn_825C1380(unsigned int r3, __vector4 v1, __vector4 v2)
+typedef struct Self_825C1380 {
+    char pad0[0x68];
+    float engineSpeed;    /* 0x68 */
+    Sound_825C1380 sound; /* 0x6c */
+    char pad70[0x8];
+    int enabled; /* 0x78 */
+} Self_825C1380;
+
+extern int fn_825529B0(Sound_825C1380 *sound);
+extern void fn_82535F50(void *handle, const __vector4 *position);
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+extern void fn_82552AD8(Sound_825C1380 *sound, const char *name, float value);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[272];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r9, r10, r11, r12, r30, r31;
-    double f0, f1, f2, f3, f4, f5, f12, f13;
-    __vector4 v0, v8, v9, v10, v11, v12, v127;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (120))));
-    r31 = r3;
-    r12 = 176;
-    *(__vector4 *)(stack + (176)) = v1;
-    v127 = v2;
-    if (((r11) == (0))) goto L_825C1474;
-    r30 = r3 + (108);
-    r3 = r30;
-    r3 = (unsigned int)fn_825529B0(r3);
-    if (((r3) == (0))) goto L_825C1474;
-    r4 = ((unsigned int)stack) + (176);
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    fn_82535F50(r3, r4);
-    v8 = __vmsum3fp(v127, v127);
-    v0 = __vspltisw(0x1);
-    r11 = (unsigned int)&lbl_821917A8;
-    v11 = __vspltisw(0x0);
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = (unsigned int)&lbl_821917A8;
-    r11 = ((unsigned int)stack) + (80);
-    v10 = __vcfsx(v0, 0x1);
-    f4 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f3 = (double)(*(const float *)(((char *)(r10) + (-13820))));
-    f2 = f4;
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v11);
-    v12 = __vmulfp(v8, v10);
-    v11 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v12, v11, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v12 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r11) = v12;
-    f1 = (double)(*(const float *)((stack + (80))));
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f0 = (double)(*(const float *)(((char *)(r31) + (104))));
-    if (((f0) >= (f4))) goto L_825C144C;
-    *(float *)(((char *)(r31) + (104))) = (float)(f1);
-    goto L_825C1460;
-L_825C144C:
-    f13 = (double)(*(const float *)(((char *)(r10) + (24))));
-    f12 = (double)(float)(f1 * f13);
-    f13 = (double)(*(const float *)(((char *)(r10) + (2084))));
-    f0 = (double)(float)(f0 * f13 + f12);
-    *(float *)(((char *)(r31) + (104))) = (float)(f0);
-L_825C1460:
-    f1 = (double)(*(const float *)(((char *)(r31) + (104))));
-    r3 = r30;
-    fn_82552AD8(r3, f1);
-L_825C1474:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return f1;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    mask = __vcmpeqfp(d, zero);
+    rt = __vmulfp(d, h);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+void fn_825C1380(Self_825C1380 *self, __vector4 position, __vector4 velocity)
+{
+    __vector4 length;
+    float speed;
+
+    if (self->enabled == 0 || !fn_825529B0(&self->sound)) {
+        return;
+    }
+    fn_82535F50(self->sound.handle, &position);
+    length = Length3(velocity);
+    speed = fn_82539560(length.vector4_f32[0], 0.0f, 40.0f, 0.0f, 100.0f);
+    if (self->engineSpeed < 0.0f) {
+        self->engineSpeed = speed;
+    } else {
+        self->engineSpeed = self->engineSpeed * 0.8f + speed * 0.2f;
+    }
+    fn_82552AD8(&self->sound, "water_engine_speed", self->engineSpeed);
 }

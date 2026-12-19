@@ -1,76 +1,71 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Request_82BD7B10 {
+    unsigned int status;
+    unsigned int completed;
+    unsigned int pad;
+    unsigned int length;
+} Request_82BD7B10;
 
-extern int fn_82BD7F18();
+typedef struct Node_82BD7B10 {
+    Request_82BD7B10 *request;
+    struct Node_82BD7B10 *next;
+} Node_82BD7B10;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Queue_82BD7B10 {
+    Node_82BD7B10 *done, *tail, *active, *last;
+} Queue_82BD7B10;
 
-int fn_82BD7B10(int param_1,int param_2,uint param_3)
+typedef struct Owner_82BD7B10 Owner_82BD7B10;
 
+typedef struct Callbacks_82BD7B10 {
+    void *pad[2];
+    int (*finish)(Owner_82BD7B10 *, unsigned int);
+} Callbacks_82BD7B10;
+
+struct Owner_82BD7B10 {
+    void *pad;
+    Queue_82BD7B10 *pending;
+    Queue_82BD7B10 *queues[2];
+    int state[2];
+    Callbacks_82BD7B10 *callbacks;
+};
+
+extern Node_82BD7B10 *fn_82BD7F18(Queue_82BD7B10 *queue, Node_82BD7B10 *node);
+
+static __forceinline int IsActive(Owner_82BD7B10 *self)
 {
-  code *pcVar1;
-  bool bVar2;
-  int *piVar3;
-  uint uVar4;
-  int uVar5;
-  uint uVar6;
-  
-  uVar5 = 0;
-  piVar3 = (int *)(param_1 + 0x10);
-  uVar4 = 0;
-  while ((piVar3[-2] == 0 || (*piVar3 != 1))) {
-    uVar4 = uVar4 + 1;
-    piVar3 = piVar3 + 1;
-    if (1 < uVar4) {
-      bVar2 = false;
-LAB_82bd7b5c:
-      uVar6 = param_2 - param_3;
-      if ((int)param_3 != -1) {
-        piVar3 = *(int **)(*(int *)(param_1 + 4) + 8);
-        while (((uVar6 & 0xffffffff) != 0 && (uVar6 = uVar6 - 1, piVar3 != (int *)0x0))) {
-          *(undefined4 *)*piVar3 = 0;
-          *(undefined4 *)(*piVar3 + 4) = *(undefined4 *)(*piVar3 + 0xc);
-          piVar3 = (int *)fn_82BD7F18(*(undefined4 *)(param_1 + 4));
-        }
-      }
-      if (bVar2) {
-        pcVar1 = *(code **)(*(int *)(param_1 + 0x18) + 8);
-        if (pcVar1 == (code *)0x0) {
-          uVar5 = 1;
-        }
-        else {
-          uVar5 = (*pcVar1)(param_1,param_3);
-        }
-      }
-      else {
-        piVar3 = *(int **)(*(int *)(param_1 + 4) + 8);
-        while (((param_3 & 0xffffffff) != 0 && (param_3 = param_3 - 1, piVar3 != (int *)0x0))) {
-          *(undefined4 *)*piVar3 = 0;
-          *(undefined4 *)(*piVar3 + 4) = *(undefined4 *)(*piVar3 + 0xc);
-          piVar3 = (int *)fn_82BD7F18(*(undefined4 *)(param_1 + 4));
-        }
-      }
-      return uVar5;
+    unsigned int i;
+    for (i = 0; i < 2; ++i) {
+        if (self->queues[i] && self->state[i] == 1)
+            return 1;
     }
-  }
-  bVar2 = true;
-  goto LAB_82bd7b5c;
+    return 0;
+}
+
+int fn_82BD7B10(Owner_82BD7B10 *self, unsigned int total, unsigned int remaining)
+{
+    int result = 0;
+    int active = IsActive(self);
+    unsigned int count = total - remaining;
+    if (remaining != -1) {
+        Node_82BD7B10 *node = self->pending->active;
+        while (count-- && node) {
+            node->request->status = 0;
+            node->request->completed = node->request->length;
+            node = fn_82BD7F18(self->pending, node);
+        }
+    }
+    if (active == 1) {
+        if (self->callbacks->finish)
+            result = self->callbacks->finish(self, remaining);
+        else
+            result = 1;
+    } else {
+        Node_82BD7B10 *node = self->pending->active;
+        while (remaining-- && node) {
+            node->request->status = 0;
+            node->request->completed = node->request->length;
+            node = fn_82BD7F18(self->pending, node);
+        }
+    }
+    return result;
 }

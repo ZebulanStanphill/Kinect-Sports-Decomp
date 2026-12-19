@@ -1,47 +1,37 @@
 #include "xdk/vectorintrinsics.h"
 
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+typedef struct Body_8256F148 {
+    char pad0[8];
+    float scale;
+} Body_8256F148;
 
-void fn_8256F148(unsigned int r3, unsigned int r4)
+typedef struct Plane_8256F148 {
+    char pad0[0x50];
+    const __vector4 *points;
+    char pad54[0x1c];
+    int count;
+    char pad74[0xc];
+    __vector4 normal;
+    char pad90[0x30];
+    __vector4 minimum;
+} Plane_8256F148;
+
+extern const float lbl_821954B0[];
+extern const float ltcg_pool_0_0f;
+
+void fn_8256F148(const Body_8256F148 *self, Plane_8256F148 *plane)
 {
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    __vector4 v0, v9, v10, v11, v12, v13;
-
-    r11 = (unsigned int)&lbl_821954B0;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (112))));
-    r9 = 128;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (80))));
-    r7 = (unsigned int)&lbl_821954B0;
-    r6 = 8;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r5 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = *(const __vector4 *)(((const char *)(r4) + (128)));
-    v13 = __lvlx((const void *)(r7), (int)(128));
-    r11 = 0;
-    v12 = v13;
-    v11 = __lvlx((const void *)(r3), (int)(8));
-    v10 = v13;
-    v11 = __vspltw(v11, 0x0);
-    v9 = __lvlx((const void *)(r5), (int)(0));
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v10 = __vrlimi(v10, v9, 0x4, 3);
-    v11 = __vmulfp(v0, v11);
-    v0 = v12;
-    v0 = __vrlimi(v0, v10, 0x3, 2);
-    if (((int)(r8) <= (int)(0))) goto L_8256F1CC;
-    r9 = (r8 & 0xFFFFFFFFu);
-L_8256F1A8:
-    v12 = *(const __vector4 *)(r10);
-    v13 = v0;
-    v12 = __vmsum3fp(v12, v11);
-    r11 = r11 + (1);
-    r10 = r10 + (16);
-    v0 = __vcmpgtfp(v0, v12);
-    v0 = __vsel(v13, v12, v0);
-    if (((int)(r11) < (int)(r9))) goto L_8256F1A8;
-L_8256F1CC:
-    r11 = 192;
-    *(__vector4 *)(((const char *)(r4) + (192))) = v0;
-    return;
+    const __vector4 *points = plane->points;
+    __vector4 maxValue = __lvlx(&lbl_821954B0[32], 0);
+    __vector4 zero = __lvlx(&ltcg_pool_0_0f, 0);
+    __vector4 xy = __vrlimi(maxValue, maxValue, 4, 3);
+    __vector4 zw = __vrlimi(maxValue, zero, 4, 3);
+    __vector4 minimum = __vrlimi(xy, zw, 3, 2);
+    __vector4 normal = __vmulfp(plane->normal, __vspltw(__lvlx(&self->scale, 0), 0));
+    int i;
+    for (i = 0; i < plane->count; i++) {
+        __vector4 dot = __vmsum3fp(*points++, normal);
+        minimum = __vsel(minimum, dot, __vcmpgtfp(minimum, dot));
+    }
+    plane->minimum = minimum;
 }

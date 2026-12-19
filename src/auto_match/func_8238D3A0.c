@@ -1,58 +1,76 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Item_8238D3A0 {
+    char pad0[0x2b0];
+    unsigned int enabled;
+    char pad2b4[0x2fc - 0x2b4];
+    float timer;
+} Item_8238D3A0;
 
-extern unsigned int fn_822ABA88();
+typedef struct List_8238D3A0 {
+    char pad0[8];
+    unsigned int count;
+} List_8238D3A0;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Lists_8238D3A0 {
+    List_8238D3A0 **entries;
+    char pad4[12];
+    int current;
+} Lists_8238D3A0;
 
-void fn_8238D3A0(int *param_1,uint param_2)
+typedef struct Manager_8238D3A0 {
+    char pad0[4];
+    Lists_8238D3A0 *lists;
+} Manager_8238D3A0;
 
+typedef struct Game_8238D3A0 {
+    char pad0[8];
+    Manager_8238D3A0 **manager;
+} Game_8238D3A0;
+
+typedef struct State_8238D3A0 State_8238D3A0;
+
+typedef struct Vtable_8238D3A0 {
+    char pad0[0x98];
+    int (*vf98)(State_8238D3A0 *);
+} Vtable_8238D3A0;
+
+struct State_8238D3A0 {
+    Vtable_8238D3A0 *vt;
+    char pad4[4];
+    Game_8238D3A0 *game;
+    char padC[0x20 - 0xc];
+    float elapsed;
+    unsigned int first;
+    int progress;
+};
+
+extern Item_8238D3A0 *fn_822ABA88(List_8238D3A0 *list, unsigned int index);
+extern const float lbl_82192730[];
+
+static __forceinline List_8238D3A0 *CurrentList(Game_8238D3A0 *game)
 {
-  int iVar1;
-  int *piVar2;
-  uint uVar3;
-  uint uVar4;
-  int iVar5;
-  uint uVar6;
-  double dVar7;
-  
-  iVar1 = param_1[2];
-  uVar6 = 0;
-  param_1[9] = (int)param_2;
-  param_1[10] = 0;
-  piVar2 = *(int **)(**(int **)(iVar1 + 8) + 4);
-  uVar3 = *(uint *)(*(int *)(piVar2[4] * 4 + *piVar2) + 8);
-  if (uVar3 != 0) {
-    dVar7 = -1.0;
-    do {
-      piVar2 = *(int **)(**(int **)(iVar1 + 8) + 4);
-      uVar4 = fn_822ABA88(*(void **)(piVar2[4] * 4 + *piVar2),(uint)uVar6);
-      iVar5 = (**(code **)(*param_1 + 0x98))(param_1);
-      if (iVar5 == 0) {
-        *(uint *)(uVar4 + 0x2b0) = -((uVar6 < param_2) - 1);
-      }
-      uVar6 = uVar6 + 1;
-      *(float *)(uVar4 + 0x2fc) = (float)dVar7;
-    } while ((uVar6 & 0xffffffff) < (ulonglong)uVar3);
-  }
-  param_1[8] = 0;
-  return;
+    Lists_8238D3A0 *lists = (*game->manager)->lists;
+    return lists->entries[lists->current];
+}
+
+void fn_8238D3A0(State_8238D3A0 *self, unsigned int first)
+{
+    Game_8238D3A0 *game = self->game;
+    unsigned int count;
+    unsigned int i;
+    self->first = first;
+    self->progress = 0;
+    count = CurrentList(game)->count;
+    if (count != 0) {
+        float reset = lbl_82192730[1];
+        i = 0;
+        do {
+            Item_8238D3A0 *item = fn_822ABA88(CurrentList(game), i);
+            if (!self->vt->vf98(self)) {
+                item->enabled = i >= first;
+            }
+            item->timer = reset;
+            ++i;
+        } while (i < count);
+    }
+    self->elapsed = 0.0f;
 }
