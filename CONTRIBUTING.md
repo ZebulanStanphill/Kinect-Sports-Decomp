@@ -61,6 +61,8 @@ A class is declared once. Before declaring a library class in a unit, look for i
 
 Compiling a header with `/GR` emits RTTI. Its `??_R1` names encode each base class's offset, so they should match the game's when the layout is right.
 
+A lambda's type descriptor includes the anonymous namespace hash of its translation unit. Two different closures can have the same lambda number and namespace. Keep a `typeid` getter `NonMatching` until its descriptor matches the original. Do not alias a placeholder type to the original RTTI symbol. The progress report compares instructions and may show 100% for these candidates even when the type differs. Run `python3 scripts/check_addends.py --all` to check the units marked `Matching`.
+
 Many functions without a vtable entry are still member functions. When an `add` or an indexed load or store such as `lwzx` takes its operands in the opposite order to every C spelling, or a call's arguments are set up in an unexpected order, the function is likely a member whose `this` comes first. Declare a placeholder class named after an address, such as `Vec_83037438` or `Element_8288E4B0`, define the function as its member, and rename it to the mangled name. Every `Matching` unit that refers to the old `fn_` name has to become C++ and call the member in the same change. A `NonMatching` caller can keep the old name until it is converted, since it has to become C++ to match anyway. A function that several classes share keeps its `fn_` name.
 
 Declare functions and data that have no names yet inside `extern "C"` with their configured `fn_` or `lbl_` names, so calls to them match without renaming anything.

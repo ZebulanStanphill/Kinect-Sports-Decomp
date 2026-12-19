@@ -38,7 +38,7 @@ How a symbol gets its address:
     (pooled constants, equal string literals, static functions of two files)
     passes when ONE of its addresses explains every reference a function makes
     to it. The hash of an anonymous namespace (?A0x<hash>, made from the source
-    file's path) is not part of a name, as in objdiff's demangled comparison;
+    file's path) is not part of a name, except for lambda RTTI where the hash distinguishes closure types;
   - a symbol inside a function that is being checked (the function itself, a
     `$LN` case label): the function's game address plus its offset;
   - the object's own data (not a COMDAT) under a name symbols.txt has (a
@@ -104,7 +104,11 @@ ANON = re.compile(r"\?A0x[0-9a-fA-F]{8}@")
 
 
 def plain(name):
-    """A name without its anonymous-namespace hashes (None when it has none)."""
+    """A secondary lookup key for symbols whose anonymous namespace can be ignored."""
+    # Two translation units can both have a <lambda0> in the same namespace.
+    # The descriptor includes the hash in the type name stored in the image.
+    if name.startswith("??_R0") and "<lambda" in name:
+        return None
     return ANON.sub("?A0x@", name) if "?A0x" in name else None
 
 
@@ -191,7 +195,7 @@ class Symbols:
         self.addrs = [s.addr for s in rows]
 
     def named(self, name):
-        """Every symbol of that name (anonymous-namespace hashes do not count)."""
+        """Every symbol of that name, falling back to plain() where permitted."""
         hits = self.by_name.get(name)
         if hits:
             return hits
