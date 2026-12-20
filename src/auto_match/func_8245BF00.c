@@ -1,81 +1,63 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int *auStack_2c;
-extern int fn_8245BC50();
+/* Picks the active source under the lock and hands its pending buffer to the player. */
+typedef struct Source_8245BF00 Source_8245BF00;
 
+typedef struct SourceVt_8245BF00 {
+    void *slot0;
+    void *slot4;
+    int (*Fetch)(Source_8245BF00 *self, unsigned int *data, unsigned int *size); /* 0x08 */
+    int (*IsReady)(Source_8245BF00 *self);                                       /* 0x0c */
+} SourceVt_8245BF00;
 
+struct Source_8245BF00 {
+    SourceVt_8245BF00 *vt;
+};
 
-void fn_8245BF00(int param_1)
+typedef struct Player_8245BF00 {
+    char pad0[0x568];
+    Source_8245BF00 *sources[2]; /* 0x568 */
+    Source_8245BF00 *active;     /* 0x570 */
+    int replay;                  /* 0x574 */
+    int replaying;               /* 0x578 */
+    char pad57C[0x48];
+    int lastMode; /* 0x5c4 */
+    char pad5C8[0x4];
+    unsigned int lastData; /* 0x5cc */
+    unsigned int lastSize; /* 0x5d0 */
+    char pad5D4[0x148];
+    int fetchResult; /* 0x71c */
+} Player_8245BF00;
 
+extern void RtlEnterCriticalSection(void *section);
+extern void RtlLeaveCriticalSection(void *section);
+extern void fn_8245BC50(Player_8245BF00 *self, int mode, unsigned int data, unsigned int size);
+
+void fn_8245BF00(Player_8245BF00 *self)
 {
-  int *piVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 uVar4;
-  int iVar5;
-  undefined4 *puVar6;
-  uint iStack_30;
-  undefined4 auStack_2c;
-  
-  if (*(int *)(param_1 + 0x574) != 0) {
-    *(undefined4 *)(param_1 + 0x578) = 1;
-    uVar2 = *(undefined4 *)(param_1 + 0x5d0);
-    iVar5 = *(int *)(param_1 + 0x5cc);
-    uVar4 = *(undefined4 *)(param_1 + 0x5c4);
-  } else {
-    RtlEnterCriticalSection();
-    puVar6 = (undefined4 *)(param_1 + 0x568);
-    iVar5 = 0;
-    *(undefined4 *)(param_1 + 0x570) = 0;
-    do {
-      iVar3 = (*(code *)(*(int *)*puVar6 + 0xc))((int *)*puVar6);
-      if ((iVar3 != 0) && ((*(void **)(param_1 + 0x570) == 0 || (iVar5 == 1)))) {
-        *(undefined4 *)(param_1 + 0x570) = *puVar6;
-      }
-      iVar5 = iVar5 + 1;
-      puVar6 = puVar6 + 1;
-    } while (iVar5 < 2);
-    RtlLeaveCriticalSection(param_1);
-    piVar1 = *(int **)(param_1 + 0x570);
-    if (piVar1 == (int *)0x0) {
-      return;
-    }
-    iStack_30 = 0;
-    auStack_2c = 0;
-    uVar4 = (*(code *)(*piVar1 + 8))(piVar1,&iStack_30,&auStack_2c);
-    *(undefined4 *)(param_1 + 0x71c) = uVar4;
-    if (iStack_30 == 0) {
-      return;
-    }
-    fn_8245BC50(param_1,0,iStack_30,auStack_2c);
-    return;
-  }
-  fn_8245BC50(param_1,uVar4,iVar5,uVar2);
-  return;
-}
+    int i;
+    unsigned int data;
+    unsigned int size;
 
+    if (self->replay != 0) {
+        self->replaying = 1;
+        fn_8245BC50(self, self->lastMode, self->lastData, self->lastSize);
+        return;
+    }
+    RtlEnterCriticalSection(self);
+    self->active = 0;
+    for (i = 0; i < 2; i++) {
+        if (self->sources[i]->vt->IsReady(self->sources[i]) != 0 && (self->active == 0 || i == 1)) {
+            self->active = self->sources[i];
+        }
+    }
+    RtlLeaveCriticalSection(self);
+    if (self->active == 0) {
+        return;
+    }
+    data = 0;
+    size = 0;
+    self->fetchResult = self->active->vt->Fetch(self->active, &data, &size);
+    if (data == 0) {
+        return;
+    }
+    fn_8245BC50(self, 0, data, size);
+}

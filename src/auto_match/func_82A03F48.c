@@ -1,17 +1,4 @@
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
-
-__vector4 __vspltisw(int value);
-__vector4 __vcfsx(__vector4 v, int shift);
-__vector4 __vmsum3fp(__vector4 a, __vector4 b);
-__vector4 __vrsqrtefp(__vector4 v);
-__vector4 __vmulfp(__vector4 a, __vector4 b);
-__vector4 __vsubfp(__vector4 a, __vector4 b);
-__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
-__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
-__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
-__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+#include "xdk/vectorintrinsics.h"
 
 typedef struct Path_82A03F48 Path_82A03F48;
 
@@ -44,19 +31,21 @@ __vector4 *fn_82A03F48(__vector4 *out, Path_82A03F48 *path, __vector4 previous, 
     __vector4 incoming;
     __vector4 dot;
     __vector4 smoothed;
+    __vector4 temp;
 
     outgoing = Normalize3(__vsubfp(next, current));
     incoming = Normalize3(__vsubfp(current, previous));
     dot = __vmsum3fp(outgoing, direction);
     if (dot.vector4_f32[0] < lbl_8207F4EC) {
-        *out = *fn_82A03D08(&smoothed, path, previous, current, next, direction);
-        return out;
+        smoothed = *fn_82A03D08(&temp, path, previous, current, next, direction);
+    } else {
+        dot = __vmsum3fp(incoming, outgoing);
+        if (dot.vector4_f32[0] > 0.9f) {
+            smoothed = *fn_82A03D08(&temp, path, previous, current, next, direction);
+        } else {
+            smoothed = next;
+        }
     }
-    dot = __vmsum3fp(incoming, outgoing);
-    if (dot.vector4_f32[0] > 0.9f) {
-        *out = *fn_82A03D08(&smoothed, path, previous, current, next, direction);
-        return out;
-    }
-    *out = next;
+    *out = smoothed;
     return out;
 }

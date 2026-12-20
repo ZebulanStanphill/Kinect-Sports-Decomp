@@ -1,6 +1,4 @@
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
+#include "xdk/vectorintrinsics.h"
 
 typedef struct Frame_83075790 {
     __vector4 positions[20];  /* 0x0 */
@@ -15,7 +13,6 @@ typedef struct Tracker_83075790 {
     int current;              /* 0x524 */
     int count;                /* 0x528 */
 } Tracker_83075790;
-
 
 extern __int64 fn_83075D50(void *source);
 extern __vector4 *fn_83075D30(__vector4 *out, void *source, int index);
@@ -39,13 +36,15 @@ void fn_83075790(Tracker_83075790 *self, void *source)
     previous = &self->frames[self->previous];
     current->time = fn_83075D50(source);
     for (i = 0; i < 20; i++) {
+        __vector4 *velocity = &current->velocities[i];
+
         current->positions[i] = *fn_83075D30(&position, source, i);
         if (self->count > 0) {
             scale = 1.0f / fn_8306E7E8(fn_8306E860(current->time, previous->time), 0.01666f);
-            current->velocities[i] = fn_8306ED30(current->positions[i], previous->positions[i]);
-            current->velocities[i] = fn_8306ED38(current->velocities[i], scale);
+            *velocity = fn_8306ED30(current->positions[i], previous->positions[i]);
+            *velocity = fn_8306ED38(*velocity, scale);
         } else {
-            current->velocities[i] = fn_8306ECA8();
+            *velocity = fn_8306ECA8();
         }
     }
     index = self->current;
