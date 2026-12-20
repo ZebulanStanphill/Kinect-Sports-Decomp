@@ -1,43 +1,59 @@
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_c0;
-extern unsigned int fStack_ac;
-extern unsigned int fStack_b0;
-extern unsigned int fStack_cc;
-extern unsigned int fStack_d0;
-extern int fn_822AA718();
-extern int fn_824FECB8();
-extern int fn_824FF1D8();
-extern int fn_8255C890();
-extern unsigned int lbl_821917C0;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct State_8230BAB0 {
+    char pad[8];
+    void ***lists;
+    char padc[0x284 - 0xc];
+    void *bounds[4];
+    char pad294[0x2d0 - 0x294];
+    __vector4 positions[4];
+    char pad310[0xe10 - 0x310];
+    void *source;
+} State_8230BAB0;
 
-unsigned __int64 fn_8230BAB0(int param_1)
+typedef struct Owner_8230BAB0 {
+    char pad[0xc];
 
+    struct {
+        char pad[0x2c];
+        int index;
+    } *player;
+
+    State_8230BAB0 *state;
+} Owner_8230BAB0;
+
+typedef struct Params_8230BAB0 {
+    __vector4 data[7];
+} Params_8230BAB0;
+
+extern __vector4 *fn_822AA718(__vector4 *, void *);
+extern void fn_824FECB8(void *, Params_8230BAB0 *);
+extern int fn_824FF1D8(Params_8230BAB0 *, __vector4 *, __vector4 *, __vector4, __vector4);
+extern int fn_8255C890(void *, __vector4 *, __vector4 *);
+extern const float lbl_821917A8[];
+
+int fn_8230BAB0(Owner_8230BAB0 *self)
 {
-  int iVar1;
-  float fStack_d0;
-  float fStack_cc;
-  unsigned char auStack_c0 [16];
-  float fStack_b0;
-  float fStack_ac;
-  float afStack_a0 [4];
-  unsigned char auStack_90 [128];
-  
-  fn_822AA718(&fStack_d0,
-                    *(unsigned int *)
-                     (**(int **)(*(int *)(param_1 + 0x10) + 8) +
-                     *(int *)(*(int *)(param_1 + 0xc) + 0x2c) * 4));
-  fn_824FECB8(*(unsigned int *)(*(int *)(param_1 + 0x10) + 0xe10),auStack_90);
-  iVar1 = fn_824FF1D8(auStack_90,&fStack_b0,auStack_c0);
-  if (iVar1 != 0) {
-    fn_8255C890(*(unsigned int *)
-                       ((*(int *)(*(int *)(param_1 + 0xc) + 0x2c) + 0xa1) * 4 +
-                       *(int *)(param_1 + 0x10)),afStack_a0,&fStack_d0);
-    if (((afStack_a0[0] + lbl_821917C0 < fStack_b0) && (fStack_b0 < fStack_d0 - lbl_821917C0)) &&
-       (fStack_ac < fStack_cc - lbl_821917C0)) {
-      return 1;
-    }
-  }
-  return 0;
-}
+    struct {
+        __vector4 directionOrHigh, normal, point, low;
+    } hit;
 
+    Params_8230BAB0 params;
+    State_8230BAB0 *state = self->state;
+    int index = self->player->index;
+    __vector4 position = state->positions[index];
+    fn_822AA718(&hit.directionOrHigh, (*state->lists)[index]);
+    fn_824FECB8(self->state->source, &params);
+    if (fn_824FF1D8(&params, &hit.point, &hit.normal, position, hit.directionOrHigh)) {
+        float margin;
+        fn_8255C890(self->state->bounds[self->player->index], &hit.low, &hit.directionOrHigh);
+        margin = lbl_821917A8[6];
+        hit.low.x += margin;
+        hit.directionOrHigh.x -= margin;
+        hit.directionOrHigh.y -= margin;
+        if (hit.point.x > hit.low.x && hit.point.x < hit.directionOrHigh.x &&
+            hit.point.y < hit.directionOrHigh.y)
+            return 1;
+    }
+    return 0;
+}

@@ -1,35 +1,43 @@
-extern int fn_82BA8CB8();
-extern int fn_82BC2EF0();
+typedef struct Context_82BAA230 {
+    char pad[0xab0];
 
+    struct {
+        char pad[0x824];
+        int enabled;
+    } *settings;
+} Context_82BAA230;
 
-unsigned __int64 fn_82BAA230(int *param_1,unsigned __int64 param_2)
+typedef struct State_82BAA230 {
+    Context_82BAA230 *context;
+    char pad4[0x78];
+    unsigned char seenA, seenB;
+} State_82BAA230;
 
+extern int fn_82BC2EF0(void *, Context_82BAA230 *);
+extern void fn_82BA8CB8(State_82BAA230 *, unsigned int, int);
+
+int fn_82BAA230(State_82BAA230 *self, void *arg)
 {
-  int iVar1;
-  
-  iVar1 = fn_82BC2EF0(param_2,*param_1);
-  if (iVar1 != 4) {
-    if (iVar1 < 5) {
-      return 0;
-    }
-    if (iVar1 < 7) {
-      if (*(char *)((int)param_1 + 0x7d) == '\0') {
-        if (*(int *)(*(int *)(*param_1 + 0xab0) + 0x824) == 0) {
-          fn_82BA8CB8(param_1,0,2);
+    switch (fn_82BC2EF0(arg, self->context)) {
+    case 4:
+    case 7:
+    case 8:
+        if (!self->seenA) {
+            self->seenA = 1;
+            return 1;
         }
-        *(unsigned char *)((int)param_1 + 0x7d) = 1;
-        return 1;
-      }
-      return 0;
+        break;
+    case 5:
+    case 6:
+        if (!self->seenB) {
+            if (!self->context->settings->enabled)
+                fn_82BA8CB8(self, 0, 2);
+            self->seenB = 1;
+            return 1;
+        }
+        break;
+    default:
+        return 0;
     }
-    if (8 < iVar1) {
-      return 0;
-    }
-  }
-  if (*(char *)(param_1 + 0x1f) != '\0') {
     return 0;
-  }
-  *(unsigned char *)(param_1 + 0x1f) = 1;
-  return 1;
 }
-

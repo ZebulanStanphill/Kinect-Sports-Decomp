@@ -1,39 +1,42 @@
-unsigned __int64 fn_824A5B50(int param_1,int param_2)
+typedef struct Joint_824A5B50 {
+    char pad[0x30];
+    int tracking;
+    char pad34[0xc];
+} Joint_824A5B50;
 
+typedef struct Pose_824A5B50 {
+    char pad[0x40];
+    const Joint_824A5B50 *joints;
+} Pose_824A5B50;
+
+typedef struct Check_824A5B50 {
+    char pad[0x40];
+    int legs;
+    int pad44;
+    int arms;
+} Check_824A5B50;
+
+int fn_824A5B50(const Check_824A5B50 *self, const Pose_824A5B50 *pose)
 {
-  int iVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  
-  iVar1 = *(int *)(param_2 + 0x40);
-  uVar3 = (unsigned __int64)*(unsigned int *)(iVar1 + 0xb0);
-  uVar2 = -(unsigned __int64)*(unsigned int *)(iVar1 + 0xf0) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0xf0) & 0xffffffff &
-          -uVar3 & ~uVar3 & 0xffffffff &
-          -(unsigned __int64)*(unsigned int *)(iVar1 + 0x2b0) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x2b0) & 0xffffffff &
-          -(unsigned __int64)*(unsigned int *)(iVar1 + 0x1b0) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x1b0) & 0xffffffff;
-  if (*(int *)(param_1 + 0x48) != 0) {
-    uVar2 = -uVar3 & ~uVar3 & 0xffffffff &
-            -(unsigned __int64)*(unsigned int *)(iVar1 + 0x230) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x230) & 0xffffffff
-            & -(unsigned __int64)*(unsigned int *)(iVar1 + 0x130) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x130) &
-              0xffffffff &
-              -(unsigned __int64)*(unsigned int *)(iVar1 + 0x430) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x430) &
-              0xffffffff &
-              -(unsigned __int64)*(unsigned int *)(iVar1 + 0x330) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x330) &
-              0xffffffff & uVar2;
-  }
-  if (*(int *)(param_1 + 0x40) != 0) {
-    uVar2 = -(unsigned __int64)*(unsigned int *)(iVar1 + 0x470) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x470) & 0xffffffff
-            & -(unsigned __int64)*(unsigned int *)(iVar1 + 0x370) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x370) &
-              0xffffffff &
-              -(unsigned __int64)*(unsigned int *)(iVar1 + 0x430) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x430) &
-              0xffffffff &
-              -(unsigned __int64)*(unsigned int *)(iVar1 + 0x330) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x330) &
-              0xffffffff &
-              -(unsigned __int64)*(unsigned int *)(iVar1 + 0x4b0) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x4b0) &
-              0xffffffff &
-              -(unsigned __int64)*(unsigned int *)(iVar1 + 0x3b0) & ~(unsigned __int64)*(unsigned int *)(iVar1 + 0x3b0) &
-              0xffffffff & uVar2;
-  }
-  return uVar2 >> 0x1f;
+    const Joint_824A5B50 *p = pose->joints;
+    int valid = p[6].tracking > 0;
+    valid &= p[10].tracking > 0;
+    valid &= p[2].tracking > 0;
+    valid &= p[3].tracking > 0;
+    if (self->arms) {
+        valid &= p[12].tracking > 0;
+        valid &= p[16].tracking > 0;
+        valid &= p[4].tracking > 0;
+        valid &= p[8].tracking > 0;
+        valid &= p[2].tracking > 0;
+    }
+    if (self->legs) {
+        valid &= p[14].tracking > 0;
+        valid &= p[18].tracking > 0;
+        valid &= p[12].tracking > 0;
+        valid &= p[16].tracking > 0;
+        valid &= p[13].tracking > 0;
+        valid &= p[17].tracking > 0;
+    }
+    return valid;
 }
-
