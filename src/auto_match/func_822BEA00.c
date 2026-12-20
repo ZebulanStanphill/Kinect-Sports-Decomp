@@ -1,84 +1,106 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-typedef struct { char pad[0x93c]; int f93c; } Q_822BEA00;
-typedef struct { char pad[0xf8]; unsigned f8; Q_822BEA00 *fc; int f100; } O_822BEA00;
-struct V_822BEA00;
-typedef struct { void *f0; void (*f4)(void *, int); } VT_822BEA00;
-typedef struct { VT_822BEA00 *vt; } Iface_822BEA00;
-typedef struct {
-  char pad0[0x118]; O_822BEA00 *o6d8; unsigned f6dc; unsigned f6e0; char pad1[0x158 - 0x124]; Iface_822BEA00 *f718;
-} Sub_822BEA00;
-typedef struct { char pad[0x10]; Iface_822BEA00 *obj; } T_822BEA00;
-typedef struct {
-  char pad0[0x5c0]; int f5c0; float f5c4; char pad1[0x6d0 - 0x5c8]; O_822BEA00 *o6d0; char pad2[0x6e0 - 0x6d4];
-} Head_822BEA00;
-extern int fn_82320BE0(int, int);
-extern void fn_82536008(unsigned);
-extern void fn_82536288(void *);
-extern void fn_82575DF0(int, unsigned);
-extern __declspec(noreturn) void fn_82F63108(void);
-extern float lbl_821CC160;
+typedef struct Context_822BEA00 {
+    char pad[0x93c];
+    int id;
+} Context_822BEA00;
 
-void fn_822BEA00(char *p)
+typedef struct Channel_822BEA00 {
+    char pad[0xf8];
+    unsigned int handle;
+    Context_822BEA00 *context;
+    int active;
+} Channel_822BEA00;
+
+typedef struct Impl_822BEA00 Impl_822BEA00;
+
+typedef struct ImplVt_822BEA00 {
+    void *copy;
+    void (*call)(Impl_822BEA00 *self, int arg);
+} ImplVt_822BEA00;
+
+struct Impl_822BEA00 {
+    ImplVt_822BEA00 *vt;
+};
+
+typedef struct Function_822BEA00 {
+    int storage[4];
+    Impl_822BEA00 *impl;
+} Function_822BEA00;
+
+typedef struct State_822BEA00 {
+    unsigned int value;
+    float elapsed;
+    char pad08[0x110 - 8];
+    Channel_822BEA00 *first;
+    int pad114;
+    Channel_822BEA00 *second;
+    int pad11c;
+    unsigned int handle;
+    char pad124[0x148 - 0x124];
+    Function_822BEA00 onChange;
+    int pad15c;
+    int active;
+} State_822BEA00;
+
+typedef struct Owner_822BEA00 {
+    char pad[0x5c0];
+    State_822BEA00 state;
+    char pad724[0x7a0 - 0x724];
+    int field7a0;
+    int field7a4;
+    char pad7a8[8];
+    int field7b0;
+    char pad7b4[8];
+    int field7bc;
+    char pad7c0[0x14];
+    int target;
+} Owner_822BEA00;
+
+extern int fn_82320BE0(int, int);
+extern void fn_82536008(unsigned int);
+extern void fn_82536288(void *);
+extern void fn_82575DF0(int, unsigned int);
+extern __declspec(noreturn) void fn_82F63108(void);
+
+static __forceinline void ResetChannel(Channel_822BEA00 *channel)
 {
-  O_822BEA00 *o;
-  Sub_822BEA00 *s = (Sub_822BEA00 *)(p + 0x5c0);
-  T_822BEA00 *pi;
-  *(int *)(p + 0x7b0) = 0;
-  *(int *)(p + 0x7a4) = 0;
-  *(int *)(p + 0x7a0) = 0;
-  *(int *)(p + 0x7bc) = 0;
-  o = *(O_822BEA00 **)(p + 0x6d0);
-  *(float *)(p + 0x5c4) = lbl_821CC160;
-  *(int *)(p + 0x5c0) = 0;
-  *(int *)(p + 0x720) = 0;
-  o->f100 = 0;
-  if (o->f8 != 0) {
-    fn_82575DF0(o->fc->f93c, o->f8);
-    o->f8 = 0;
-  }
-  o = s->o6d8;
-  o->f100 = 0;
-  if (o->f8 != 0) {
-    fn_82575DF0(o->fc->f93c, o->f8);
-    o->f8 = 0;
-  }
-  if (s->f6e0 != 0) {
-    fn_82536008(s->f6e0);
-    fn_82536288(&s->f6e0);
-    s->f6e0 = 0;
-  }
-  pi = (T_822BEA00 *)((char *)s + 0x148);
-  if (s->f718 == 0) {
-    fn_82F63108();
-  }
-  pi->obj->vt->f4(pi->obj, 1);
-  if (*(int *)(p + 0x7d4) != 0) {
-    fn_82320BE0(*(int *)(p + 0x7d4), 1);
-  }
+    channel->active = 0;
+    if (channel->handle) {
+        fn_82575DF0(channel->context->id, channel->handle);
+        channel->handle = 0;
+    }
+}
+
+static __forceinline void Call(Function_822BEA00 *callback, int arg)
+{
+    if (!callback->impl) {
+        fn_82F63108();
+    }
+    callback->impl->vt->call(callback->impl, arg);
+}
+
+static __forceinline void ResetState(State_822BEA00 *state)
+{
+    state->elapsed = 0.0f;
+    state->value = 0;
+    state->active = 0;
+    ResetChannel(state->first);
+    ResetChannel(state->second);
+    if (state->handle) {
+        fn_82536008(state->handle);
+        fn_82536288(&state->handle);
+        state->handle = 0;
+    }
+    Call(&state->onChange, 1);
+}
+
+void fn_822BEA00(Owner_822BEA00 *self)
+{
+    self->field7b0 = 0;
+    self->field7a4 = 0;
+    self->field7a0 = 0;
+    self->field7bc = 0;
+    ResetState(&self->state);
+    if (self->target) {
+        fn_82320BE0(self->target, 1);
+    }
 }

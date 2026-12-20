@@ -15,8 +15,9 @@ unsigned int fn_828E9FF8(BitReader_828E9FF8 *s, int n)
     }
     bitpos = s->bitpos;
     if (bitpos != 0 && bitpos + n >= 8) {
-        shift = 8 - bitpos;
-        n -= shift;
+        unsigned int consumed = 8 - bitpos;
+        shift = consumed;
+        n -= consumed;
         result = s->data[s->bytepos] >> (unsigned char)bitpos;
         s->bytepos++;
         s->bitpos = 0;
@@ -27,7 +28,7 @@ unsigned int fn_828E9FF8(BitReader_828E9FF8 *s, int n)
         n -= 8;
     }
     if (n > 0) {
-        result |= ((s->data[s->bytepos] >> (unsigned char)s->bitpos) & ~(-1 << n)) << shift;
+        result |= ((s->data[s->bytepos] >> (unsigned char)s->bitpos) & ~(~0u << n)) << shift;
         s->bitpos += n;
     }
     return result;

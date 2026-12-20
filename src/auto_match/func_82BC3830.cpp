@@ -1,22 +1,18 @@
 struct Compiler_82BC3830;
 
-class Inst_82BC3830
-{
-  public:
-    Inst_82BC3830(int opcode, Compiler_82BC3830 *compiler);
-    virtual void Execute();
-    char padding[0xc];
+struct Inst_82BC3830 {
+    void *vtable;
+    char pad04[0xc];
     int value;
 };
 
-class Op_82BC3830 : public Inst_82BC3830
-{
-  public:
-    Op_82BC3830(Compiler_82BC3830 *compiler);
-    virtual void Execute();
-};
+extern "C" char lbl_820E3F50[];
+extern "C" Inst_82BC3830 *fn_82BC33B0(Inst_82BC3830 *self, int opcode, Compiler_82BC3830 *compiler);
 
-Op_82BC3830::Op_82BC3830(Compiler_82BC3830 *compiler) : Inst_82BC3830(0x82, compiler)
+extern "C" Inst_82BC3830 *fn_82BC3830(Inst_82BC3830 *self, Compiler_82BC3830 *compiler)
 {
-    value = 0;
+    fn_82BC33B0(self, 0x82, compiler);
+    self->value = 0;
+    self->vtable = lbl_820E3F50;
+    return self;
 }

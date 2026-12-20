@@ -6,7 +6,7 @@ typedef struct Vec3_82BEEC00 {
 
 float __fsqrts(float);
 
-void fn_82BEEC00(Vec3_82BEEC00 *v)
+float fn_82BEEC00(Vec3_82BEEC00 *v)
 {
     float z = v->z;
     float y = v->y;
@@ -16,4 +16,5 @@ void fn_82BEEC00(Vec3_82BEEC00 *v)
     v->x = inv * x;
     v->y = inv * y;
     v->z = inv * z;
+    return len;
 }
