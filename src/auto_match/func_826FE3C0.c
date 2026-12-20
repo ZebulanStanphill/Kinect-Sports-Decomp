@@ -84,7 +84,10 @@ void fn_826FE3C0(Player_826FE3C0 *self, unsigned char paused)
         if (paused != 0) {
             self->pauseStart = fn_826933E8() / 1000;
         } else {
-            self->pausedTime = fn_826933E8() / 1000 - self->pauseStart + self->pausedTime;
+            {
+                unsigned __int64 d = fn_826933E8() / 1000 - self->pauseStart;
+                self->pausedTime += d;
+            }
         }
         child = self->children;
         while (child != 0) {

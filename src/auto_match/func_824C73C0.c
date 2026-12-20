@@ -1,7 +1,9 @@
 typedef struct Impl_824C73C0 Impl_824C73C0;
+
 typedef struct {
     Impl_824C73C0 *(*copy)(Impl_824C73C0 *self, void *where);
 } ImplVt_824C73C0;
+
 struct Impl_824C73C0 {
     ImplVt_824C73C0 *vt;
 };
@@ -13,10 +15,12 @@ typedef struct {
 } Func_824C73C0;
 
 typedef struct Iface_824C73C0 Iface_824C73C0;
+
 typedef struct {
     void *slots[19];
     int (*getId)(Iface_824C73C0 *self);
 } IfaceVt_824C73C0;
+
 struct Iface_824C73C0 {
     IfaceVt_824C73C0 *vt;
 };
@@ -66,17 +70,18 @@ extern int fn_8251F720(int a, int b);
 extern void fn_82554260(Sub_824C73C0 *s, int id, int one);
 extern void fn_827F2DD0(int a, Sub_824C73C0 *s, float f, int d, int e);
 extern void fn_824C7738(void);
-extern float lbl_821CC160;
 
 static __forceinline void initVec_824C73C0(Vec_824C73C0 *v)
 {
-    v->a = 0;
-    v->b = 0;
-    v->c = 0;
+    int *p = &v->a;
+    int j;
+
+    for (j = 0; j < 3; j++) {
+        p[j] = 0;
+    }
 }
 
-Obj_824C73C0 *fn_824C73C0(Obj_824C73C0 *o, Iface_824C73C0 *iface, int arg3,
-                          Func_824C73C0 *src, int p5)
+Obj_824C73C0 *fn_824C73C0(Obj_824C73C0 *o, Iface_824C73C0 *iface, int arg3, Func_824C73C0 *src, int p5)
 {
     Sub_824C73C0 *s;
     Func_824C73C0 *dst;
@@ -92,8 +97,11 @@ Obj_824C73C0 *fn_824C73C0(Obj_824C73C0 *o, Iface_824C73C0 *iface, int arg3,
     o->b1 = 0;
     o->b2 = 0;
     fn_82511350(o->thing);
-    o->h = fn_8251F720(arg3, 0);
-    o->iface = iface;
+    {
+        int *ph = &o->h;
+        *ph = fn_8251F720(arg3, 0);
+        o->iface = iface;
+    }
     dst = &o->fn;
     if (src->impl == 0) {
         dst->impl = 0;
@@ -107,7 +115,7 @@ Obj_824C73C0 *fn_824C73C0(Obj_824C73C0 *o, Iface_824C73C0 *iface, int arg3,
     o->z1f0 = 0;
     o->z1f4 = 0;
     o->m1f8 = -1;
-    fn_827F2DD0(o->first, s, lbl_821CC160, 0x12, 0);
+    fn_827F2DD0(o->first, s, 0.0f, 0x12, 0);
     for (i = 0; i < s->count; i++) {
         Item_824C73C0 *it = s->items[i];
         it->cb = (void *)fn_824C7738;

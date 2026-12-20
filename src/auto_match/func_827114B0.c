@@ -76,15 +76,16 @@ void fn_827114B0(Obj_827114B0 *param_1)
         limit = v < 0 ? 0 : v;
     }
     {
-    void *array;
-    fn_82711100(&array, param_1->ctx, obj + 0x30, delim, limit);
-    {
-        void *a = array;
-        fn_82696BC8(param_1->result, a);
+        void *array;
+        void *res;
+        void *a;
+        fn_82711100(&array, param_1->ctx, obj + 0x30, delim, limit);
+        res = param_1->result;
+        a = array;
+        fn_82696BC8(res, a);
         if (a != 0) {
             fn_826824B0(a);
         }
-    }
     }
     if (--sep->count == 0) {
         fn_826944C8(sep);

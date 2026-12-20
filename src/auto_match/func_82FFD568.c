@@ -30,6 +30,7 @@ int fn_82FFD568(char *self, Event_82FFD568 event)
 {
     int result = 1;
     unsigned int value;
+    unsigned int *values;
     unsigned int count = event.count;
     int extra;
     unsigned int notification;
@@ -38,21 +39,24 @@ int fn_82FFD568(char *self, Event_82FFD568 event)
         result = fn_82FFD050(self, event, single);
         value = single;
     } else {
-        unsigned int *values = (unsigned int *)event.value;
         unsigned int index;
-        for (index = 0; index < count; ++index) {
-            result = fn_82FFD050(self, event, values[index]);
-            if (result != 1) {
-                while (index != 0) {
-                    Object_82FFD568 *object;
-                    --index;
-                    object = fn_82FAB9C0(lbl_832642E0 + 0x674, values[index]);
-                    if (object != 0) {
-                        fn_82FFCAC8(self, object, 0);
-                        object->vtable->release(object);
+        values = (unsigned int *)event.value;
+        index = 0;
+        if (count != 0) {
+            for (; index < count; ++index) {
+                result = fn_82FFD050(self, event, values[index]);
+                if (result != 1) {
+                    while (index != 0) {
+                        Object_82FFD568 *object;
+                        --index;
+                        object = fn_82FAB9C0(lbl_832642E0 + 0x674, values[index]);
+                        if (object != 0) {
+                            fn_82FFCAC8(self, object, 0);
+                            object->vtable->release(object);
+                        }
                     }
+                    break;
                 }
-                break;
             }
         }
         fn_82FA5190(lbl_831BC768, values);

@@ -32,32 +32,22 @@ typedef struct Owner_82360A68 {
 extern Item_82360A68 *fn_822ABA88(Elem_82360A68 *e, unsigned int i);
 extern void fn_8234B0C8(void *p, int a, float f);
 extern void fn_827F5708(void *p, float f);
-extern float lbl_821CA45C[];
-extern float lbl_821CC160;
 
-void fn_82360A68(Owner_82360A68 *param_1, int param_2, int param_3)
+void fn_82360A68(Owner_82360A68 *owner, int slot, int param)
 {
-    Obj_82360A68 *obj;
-    Elem_82360A68 *e;
-    unsigned int i;
-    Item_82360A68 *item;
-    float s1;
-    float s2;
+    Obj_82360A68 *obj = (*owner->list)[slot];
+    Elem_82360A68 *elem = obj->arr[obj->idx];
+    unsigned int i = 0;
 
-    i = 0;
-    obj = (*param_1->list)[param_2];
-    e = obj->arr[obj->idx];
-    if (e->count != 0) {
-        s1 = lbl_821CC160;
-        s2 = lbl_821CA45C[1];
+    if (elem->count > 0) {
         do {
-            item = fn_822ABA88(e, i);
+            Item_82360A68 *item = fn_822ABA88(elem, i);
             if (item->sub->ptr2e4 != 0) {
-                fn_827F5708(item->sub->ptr2e4, s2);
+                fn_827F5708(item->sub->ptr2e4, 1.0f);
             }
-            fn_8234B0C8(item->sub->block, param_3, s1);
+            fn_8234B0C8(item->sub->block, param, 0.0f);
             i++;
-            e = obj->arr[obj->idx];
-        } while (i < e->count);
+            elem = obj->arr[obj->idx];
+        } while (i < elem->count);
     }
 }

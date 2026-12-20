@@ -8,27 +8,27 @@ typedef struct Node_8228EBD8 {
 } Node_8228EBD8;
 
 typedef struct Tree_8228EBD8 {
-    int alloc;                    /* 0x24 */
-    Node_8228EBD8 *head;          /* 0x28 */
-    int size;                     /* 0x2c */
+    int alloc;           /* 0x24 */
+    Node_8228EBD8 *head; /* 0x28 */
+    int size;            /* 0x2c */
 } Tree_8228EBD8;
 
 typedef struct Obj_8228EBD8 {
-    void *vt;                     /* 0x00 */
-    int pad04[5];                 /* 0x04 */
-    void *f18;                    /* 0x18 */
-    int pad1c[2];                 /* 0x1c */
-    Tree_8228EBD8 tree;           /* 0x24 */
-    int pad30;                    /* 0x30 */
-    void *f34;                    /* 0x34 */
-    void *f38;                    /* 0x38 */
-    void *f3c;                    /* 0x3c */
-    void *f40;                    /* 0x40 */
-    int pad44[8];                 /* 0x44 */
-    void *f64;                    /* 0x64 */
-    int pad68[9];                 /* 0x68 */
-    int f8c;                      /* 0x8c */
-    void *f90;                    /* 0x90 */
+    void *vt;           /* 0x00 */
+    int pad04[5];       /* 0x04 */
+    void *f18;          /* 0x18 */
+    int pad1c[2];       /* 0x1c */
+    Tree_8228EBD8 tree; /* 0x24 */
+    int pad30;          /* 0x30 */
+    void *f34;          /* 0x34 */
+    void *f38;          /* 0x38 */
+    void *f3c;          /* 0x3c */
+    void *f40;          /* 0x40 */
+    int pad44[8];       /* 0x44 */
+    void *f64;          /* 0x64 */
+    int pad68[9];       /* 0x68 */
+    int f8c;            /* 0x8c */
+    void *f90;          /* 0x90 */
 } Obj_8228EBD8;
 
 extern char lbl_821A9C90[];
@@ -42,7 +42,12 @@ extern void fn_82550380(Tree_8228EBD8 *t, Node_8228EBD8 *n);
 extern void fn_82230300(void *p, int a, int b);
 extern void fn_8265CA20(void *p);
 extern void fn_8251FA58(void *p);
-extern void fn_82290718(void *out, Tree_8228EBD8 *t, Node_8228EBD8 *first, Node_8228EBD8 *last);
+
+typedef struct It_8228EBD8 {
+    Node_8228EBD8 *p;
+} It_8228EBD8;
+
+extern void fn_82290718(void *out, Tree_8228EBD8 *t, It_8228EBD8 first, It_8228EBD8 last);
 extern void fn_822315A0(void *p);
 
 static __forceinline char *Isnil_8228EBD8(Node_8228EBD8 *n)
@@ -92,9 +97,16 @@ void fn_8228EBD8(Obj_8228EBD8 *p)
         fn_8265CA20(p->f38);
     }
     p->f38 = 0;
-    p->f3c = 0;
     p->f40 = 0;
-    fn_82290718(tmp, t, t->head->left, t->head);
+    p->f3c = 0;
+    {
+        It_8228EBD8 first;
+        It_8228EBD8 last;
+
+        last.p = t->head;
+        first.p = last.p->left;
+        fn_82290718(tmp, t, first, last);
+    }
     fn_8265CA20(t->head);
     if (p->f18 != 0) {
         fn_822315A0(p->f18);

@@ -10,14 +10,14 @@ typedef struct Pool_82A42E20 {
 } Pool_82A42E20;
 
 typedef struct PoolEntry_82A42E20 {
-    unsigned int channels;   /* 0x00 */
-    unsigned int format;     /* 0x04 */
-    unsigned int rate;       /* 0x08 */
-    Pool_82A42E20 pool;      /* 0x0c */
+    unsigned int channels; /* 0x00 */
+    unsigned int format;   /* 0x04 */
+    unsigned int rate;     /* 0x08 */
+    Pool_82A42E20 pool;    /* 0x0c */
 } PoolEntry_82A42E20;
 
 typedef struct Node_82A42E20 {
-    PoolEntry_82A42E20 *entry;   /* 0x00 */
+    PoolEntry_82A42E20 *entry;  /* 0x00 */
     struct Node_82A42E20 *next; /* 0x04 */
 } Node_82A42E20;
 
@@ -43,10 +43,10 @@ struct Lock_82A42E20 {
 
 typedef struct Engine_82A42E20 {
     int pad0;
-    Lock_82A42E20 lock;            /* 0x04 */
+    Lock_82A42E20 lock; /* 0x04 */
     char pad8[0x20];
-    Pool_82A42E20 pools[8][8];     /* 0x28 */
-    List_82A42E20 extraPools;      /* 0x3c28 */
+    Pool_82A42E20 pools[8][8]; /* 0x28 */
+    List_82A42E20 extraPools;  /* 0x3c28 */
 } Engine_82A42E20;
 
 extern char lbl_83219D50[];
@@ -63,6 +63,14 @@ extern Voice_82A42E20 *fn_82A42A28(Engine_82A42E20 *self, Pool_82A42E20 *pool, u
 extern Voice_82A42E20 *fn_82A42C48(Engine_82A42E20 *self, Pool_82A42E20 *pool, unsigned int channels,
                                    unsigned int format, unsigned int rate);
 
+static __forceinline Pool_82A42E20 *GetPool_82A42E20(PoolEntry_82A42E20 *entry)
+{
+    if (entry != 0) {
+        return &entry->pool;
+    }
+    return 0;
+}
+
 static __forceinline PoolEntry_82A42E20 *NextEntry_82A42E20(Node_82A42E20 **it)
 {
     Node_82A42E20 *node = *it;
@@ -73,8 +81,8 @@ static __forceinline PoolEntry_82A42E20 *NextEntry_82A42E20(Node_82A42E20 **it)
     return 0;
 }
 
-Voice_82A42E20 *fn_82A42E20(Engine_82A42E20 *self, int shared, unsigned int channels,
-                            unsigned int format, unsigned int rate)
+Voice_82A42E20 *fn_82A42E20(Engine_82A42E20 *self, int shared, unsigned int channels, unsigned int format,
+                            unsigned int rate)
 {
     Voice_82A42E20 *voice;
     Pool_82A42E20 *pool;
@@ -97,8 +105,7 @@ Voice_82A42E20 *fn_82A42E20(Engine_82A42E20 *self, int shared, unsigned int chan
         }
         if (pool == 0) {
             PoolEntry_82A42E20 *memory =
-                (PoolEntry_82A42E20 *)fn_82A3FF60(lbl_83219D50, sizeof(PoolEntry_82A42E20),
-                                                  0x20970003, 0);
+                (PoolEntry_82A42E20 *)fn_82A3FF60(lbl_83219D50, sizeof(PoolEntry_82A42E20), 0x20970003, 0);
             if (memory != 0) {
                 memory->channels = channels;
                 memory->format = format;
@@ -114,7 +121,7 @@ Voice_82A42E20 *fn_82A42E20(Engine_82A42E20 *self, int shared, unsigned int chan
             if (fn_82A42AB0(&self->extraPools, entry) != 0) {
                 pool = &entry->pool;
             } else {
-                fn_82A412D8(entry->pool.voices);
+                fn_82A412D8(GetPool_82A42E20(entry)->voices);
                 fn_82A4F4E0(entry);
             }
         }

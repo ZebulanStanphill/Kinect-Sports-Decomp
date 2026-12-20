@@ -1,6 +1,4 @@
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
+#include "xdk/vectorintrinsics.h"
 
 typedef struct Skeleton_824CCE58 Skeleton_824CCE58;
 
@@ -11,10 +9,6 @@ typedef struct Self_824CCE58 {
     __vector4 scaled;   /* 0x80 */
     __vector4 unscaled; /* 0x90 */
 } Self_824CCE58;
-
-__vector4 __VMXGetReg(int reg);
-
-extern const float lbl_821CA45C[2];
 
 extern __vector4 *fn_82F52188(__vector4 *out, Skeleton_824CCE58 *skeleton, int space);
 extern void fn_82F50E10(__vector4 *out, Skeleton_824CCE58 *skeleton);
@@ -31,7 +25,7 @@ __vector4 *fn_824CCE58(__vector4 *out, Self_824CCE58 *self, unsigned char scaled
         self->scaled = *fn_82F52188(&tmp, self->skeleton, 1);
     }
     fn_82F50E10(&saved, self->skeleton);
-    one = lbl_821CA45C[1];
+    one = 1.0f;
     fn_82F50D88(self->skeleton, one, one, one, 0, __VMXGetReg(75));
     {
         __vector4 tmp;

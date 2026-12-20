@@ -31,7 +31,7 @@ extern State_82559228 lbl_8327FBC0;
 extern void *fn_82A1E6A0(void *, int, int, const char *);
 extern void *fn_82A1E0C0(void *, unsigned int, void *, void *, unsigned int, void *);
 extern unsigned int fn_82559588(void *);
-extern void fn_82559368(const char *, unsigned int *, unsigned int *);
+extern void fn_82559368(const char *, unsigned int *, unsigned int *, void *);
 extern void fn_82A1E650(void *, unsigned int);
 extern unsigned int fn_8265BF48(const char *, unsigned char);
 extern void *fn_8256BF18(void);
@@ -59,7 +59,8 @@ void fn_82559228(void)
     event = fn_82A1E6A0(0, 1, 0, 0);
     lbl_8327FBC0.completeEvent = event;
     if (event != 0 && (int)event != -1) {
-        fn_82559368("AMID_BRS_XMV_incubation_test_output_xmv", &lbl_8327FBC0.job, &lbl_8327FBC0.jobStatus);
+        fn_82559368("AMID_BRS_XMV_incubation_test_output_xmv", &lbl_8327FBC0.job, &lbl_8327FBC0.jobStatus,
+                    lbl_8327FBC0.completeEvent);
         fn_82A1E650(lbl_8327FBC0.completeEvent, (unsigned int)-1);
     }
 

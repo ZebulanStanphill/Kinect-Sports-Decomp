@@ -38,7 +38,7 @@ static __forceinline void AddUnique(IdList_82304720 *list, unsigned int id)
 {
     unsigned int *end = list->items + list->count;
 
-    if (Find(list->items, end, id) == end && list->count < 16) {
+    if (Find(list->items, end, id) == list->items + list->count && list->count < 16) {
         *end = id;
         list->count++;
     }
@@ -73,11 +73,10 @@ int fn_82304720(Owner_82304720 *self, int allowAdd)
             break;
         }
     }
-    if (allowAdd != 0 && result == 3) {
-        IdList_82304720 *list;
+    if (allowAdd && result == 3) {
+        IdList_82304720 *list = &self->ids;
 
-        self->ids.count = 0;
-        list = &self->ids;
+        list->count = 0;
         if (fn_82520780(&lbl_83265A28, lbl_821917A8[6]) != 0) {
             AddUnique(list, self->idA);
             AddUnique(list, self->idB);

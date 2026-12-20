@@ -71,13 +71,9 @@ int fn_82CA6780(Decoder_82CA6780 *decoder, Output_82CA6780 *output)
         else
             output->index = decoder->group * 2 + decoder->subGroup + 255;
     } else if (decoder->useBits != 0) {
-        if (ReadBits(decoder->reader, 1) != 0) {
-            int index = decoder->alternate * 2 - 1;
-            *(char *)&output->index = index;
-        } else {
-            int index = decoder->group * 2 + decoder->subGroup - 1;
-            *(char *)&output->index = index;
-        }
+        output->index =
+            (unsigned char)(ReadBits(decoder->reader, 1) ? decoder->alternate * 2 - 1
+                                                         : decoder->group * 2 + decoder->subGroup - 1);
     } else {
         output->index = fn_82CA4F58(decoder, 0);
     }

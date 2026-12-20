@@ -16,7 +16,9 @@ typedef struct Converter_82E4E3B8 {
 void fn_82E4E3B8(unsigned char *source, unsigned char *luma, unsigned char *chromaU, unsigned char *chromaV,
                  int firstRow, int lastRow, Converter_82E4E3B8 *converter)
 {
-    int lumaPitch = converter->lumaPitch;
+    Converter_82E4E3B8 *converterCopy = converter;
+    Converter_82E4E3B8 *rowConverter = converterCopy;
+    int lumaPitch = converterCopy->lumaPitch;
     int chromaOffset = lumaPitch * firstRow / 4;
     int chromaPitch = lumaPitch / 2;
     int row;
@@ -29,19 +31,19 @@ void fn_82E4E3B8(unsigned char *source, unsigned char *luma, unsigned char *chro
     unsigned char *v;
     unsigned char sample;
 
-    source += converter->sourcePitch * firstRow + converter->sourceOffset;
-    luma += converter->lumaOffset + lumaPitch * firstRow;
-    chromaU += converter->chromaUOffset + chromaOffset;
-    chromaV += converter->chromaVOffset + chromaOffset;
+    source += converterCopy->sourcePitch * firstRow + converterCopy->sourceOffset;
+    luma += converterCopy->lumaOffset + lumaPitch * firstRow;
+    chromaU += converterCopy->chromaUOffset + chromaOffset;
+    chromaV += converterCopy->chromaVOffset + chromaOffset;
     lumaPitch *= 2;
     for (row = 0; row < lastRow - firstRow; row += 2) {
         src0 = source;
-        src1 = source + converter->sourcePitch;
+        src1 = source + converterCopy->sourcePitch;
         luma0 = luma;
-        luma1 = luma + converter->lumaPitch;
+        luma1 = converterCopy->lumaPitch + luma;
         u = chromaU;
         v = chromaV;
-        for (x = 0; x < converter->width; x += 8) {
+        for (x = 0; x < converterCopy->width; x += 8) {
             sample = src0[0];
             u[1] = sample;
             u[0] = sample;
@@ -78,7 +80,7 @@ void fn_82E4E3B8(unsigned char *source, unsigned char *luma, unsigned char *chro
             v += 4;
         }
         luma += lumaPitch;
-        source += converter->sourceRowStep;
+        source += rowConverter->sourceRowStep;
         chromaU += chromaPitch;
         chromaV += chromaPitch;
     }
