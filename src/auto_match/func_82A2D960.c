@@ -1,13 +1,17 @@
+typedef struct PageFlags_82A2D960 {
+    unsigned char valid : 1;
+    unsigned char locked : 1;
+    unsigned char alternate : 1;
+    unsigned char state : 3;
+    unsigned char kind : 2;
+} PageFlags_82A2D960;
+
 typedef struct Page_82A2D960 {
     unsigned int offset;      /* 0x0 */
     unsigned char references; /* 0x4 */
     unsigned char next;       /* 0x5 */
     unsigned char previous;   /* 0x6 */
-    unsigned char valid : 1;  /* 0x7 */
-    unsigned char locked : 1;
-    unsigned char alternate : 1;
-    unsigned char state : 3;
-    unsigned char kind : 2;
+    PageFlags_82A2D960 flags; /* 0x7 */
 } Page_82A2D960;
 
 typedef struct Cache_82A2D960 {
@@ -24,6 +28,7 @@ typedef struct Digest_82A2D960 {
     unsigned int info;        /* 0x14 */
 } Digest_82A2D960;
 
+int memcmp(const void *a, const void *b, unsigned int size);
 extern int fn_82A2D890(Cache_82A2D960 *cache, unsigned int *index, Page_82A2D960 **page);
 extern unsigned int fn_82A2C990(Cache_82A2D960 *cache, unsigned int offset, unsigned int level);
 extern int fn_82A2CE70(Cache_82A2D960 *cache, unsigned char *buffer, unsigned int size,
@@ -33,7 +38,6 @@ extern void fn_82A2B900(Cache_82A2D960 *cache, unsigned int index, unsigned int 
 extern void XeCryptSha(const void *data1, unsigned int size1, const void *data2, unsigned int size2,
                        const void *data3, unsigned int size3, void *digest, unsigned int digestSize);
 extern const unsigned int lbl_82089378[3];
-int memcmp(const void *a, const void *b, unsigned int size);
 
 int fn_82A2D960(Cache_82A2D960 *cache, unsigned int offset, unsigned int kind, Digest_82A2D960 *digest,
                 unsigned char **memory, Page_82A2D960 **page)
@@ -46,10 +50,9 @@ int fn_82A2D960(Cache_82A2D960 *cache, unsigned int offset, unsigned int kind, D
     unsigned char *data;
     unsigned int pageIndex;
     Page_82A2D960 *pageEntry;
+    PageFlags_82A2D960 *flags;
     int result;
     unsigned __int64 position;
-    unsigned int i;
-    int difference;
 
     result = fn_82A2D890(cache, &index, &entry);
     if (result < 0) {
@@ -86,13 +89,10 @@ int fn_82A2D960(Cache_82A2D960 *cache, unsigned int offset, unsigned int kind, D
     *page = pageEntry;
     fn_82A2B900(cache, pageIndex, 1);
     pageEntry->offset = offset;
-    pageEntry->kind = kind;
-    pageEntry->alternate = alternate;
-    pageEntry->valid = 1;
-    {
-        unsigned char *references = &pageEntry->references;
-
-        *references = 1;
-    }
+    flags = &pageEntry->flags;
+    flags->kind = kind;
+    flags->alternate = alternate;
+    flags->valid = 1;
+    pageEntry->references = 1;
     return 0;
 }

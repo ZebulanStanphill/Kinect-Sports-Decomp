@@ -11,23 +11,22 @@ unsigned int fn_8263C7F0(int a, int b, int c, int d, int flags, int e, int unuse
     unsigned int data;
     unsigned int size;
     unsigned int extraSize;
-    unsigned int attributes;
+    unsigned int protect;
+    int flag;
 
     if (object == 0) {
         return 0;
     }
     fn_8263BFD0(type, a, b, c, d, flags, e, 2, 0, 0, 0, object, &size, &extraSize);
-    {
-        unsigned int readOnly = (~(unsigned int)flags >> 2) & 1;
-        attributes = (readOnly + 2) * 0x10000000 | 0x8c800000;
-    }
-    data = fn_8265C940(size, attributes);
+    flag = (flags & 4) != 0;
+    protect = flag ? 2 : 3;
+    data = fn_8265C940(size, (protect << 28) | 0x8c800000);
     if (data == 0) {
         fn_8265C990(object, 0x24800000);
         return 0;
     }
     if (extraSize != 0) {
-        extra = fn_8265C940(extraSize, attributes);
+        extra = fn_8265C940(extraSize, (protect << 28) | 0x8c800000);
         if (extra == 0) {
             fn_8265C990(object, 0x24800000);
             fn_8265C990(data, 0xb1800000);

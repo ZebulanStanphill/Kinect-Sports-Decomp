@@ -3,8 +3,8 @@ unsigned char fn_82AA0258(__int64 *usedMask, unsigned char active, unsigned char
 {
     unsigned char result = conflict;
     __int64 writeMask;
-    __int64 readMaskA;
-    __int64 readMaskB;
+    __int64 readMaskB = 0;
+    __int64 readMaskA = 0;
 
     if (result) {
         *usedMask = 0;
