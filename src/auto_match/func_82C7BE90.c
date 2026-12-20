@@ -1,51 +1,51 @@
-extern int fn_82C494E8();
-extern int fn_82C562F0();
-extern int fn_82C563B0();
-extern int fn_82F68CC0();
+typedef struct Owner_82C7BE90 {
+    char pad[0x55f8];
+    int size;
+    unsigned char *data;
+    char pad5600[0x6070 - 0x5600];
 
+    struct {
+        char pad[8];
+        char allocator;
+    } *manager;
+} Owner_82C7BE90;
 
-unsigned __int64
-fn_82C7BE90(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5)
+extern const char lbl_82196582[];
+extern unsigned char *fn_82C562F0(void *, unsigned int, const char *);
+extern void fn_82C563B0(void *, void *);
+extern void fn_82C494E8(Owner_82C7BE90 *, int, const void *, unsigned int, int);
+extern void *memcpy(void *, const void *, unsigned int);
 
+int fn_82C7BE90(Owner_82C7BE90 *self, int type, const void *data, unsigned int length, int more)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  
-  if (((param_4 & 0xffffffff) != 0) || (param_5 == 0)) {
-    lVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 0x6070) + 8;
-    uVar1 = fn_82C562F0(lVar3,*(unsigned int *)(param_1 + 0x55f8) + param_4,0xffffffff82196582);
-    if ((uVar1 & 0xffffffff) == 0) {
-      return 0xfffffffffffffff7;
+    if (length || !more) {
+        void *allocator = &self->manager->allocator;
+        unsigned char *buffer = fn_82C562F0(allocator, self->size + length, lbl_82196582);
+        if (!buffer)
+            return -9;
+        if (self->size > 0) {
+            memcpy(buffer, self->data, self->size);
+            fn_82C563B0(allocator, self->data);
+        }
+        if (self->size == 0) {
+            if (!more)
+                fn_82C494E8(self, type, data, length, 3);
+            else
+                fn_82C494E8(self, type, data, length, 1);
+        } else {
+            if (!more)
+                fn_82C494E8(self, type, data, length, 2);
+            else
+                fn_82C494E8(self, type, data, length, 0);
+        }
+        memcpy(buffer + self->size, data, length);
+        self->data = buffer;
+        self->size += length;
+        if (!more) {
+            fn_82C563B0(allocator, buffer);
+            self->size = 0;
+            self->data = 0;
+        }
     }
-    if (0 < *(int *)(param_1 + 0x55f8)) {
-      fn_82F68CC0(uVar1,*(unsigned int *)(param_1 + 0x55fc));
-      fn_82C563B0(lVar3,*(unsigned int *)(param_1 + 0x55fc));
-    }
-    if (*(int *)(param_1 + 0x55f8) == 0) {
-      if (param_5 == 0) {
-        uVar2 = 3;
-      }
-      else {
-        uVar2 = 1;
-      }
-    }
-    else {
-      uVar2 = 2;
-      if (param_5 != 0) {
-        uVar2 = 0;
-      }
-    }
-    fn_82C494E8(param_1,param_2,param_3,param_4,uVar2);
-    fn_82F68CC0(*(unsigned int *)(param_1 + 0x55f8) + uVar1,param_3,param_4);
-    *(int *)(param_1 + 0x55fc) = (int)uVar1;
-    *(int *)(param_1 + 0x55f8) = *(int *)(param_1 + 0x55f8) + (int)param_4;
-    if (param_5 == 0) {
-      fn_82C563B0(lVar3,uVar1);
-      *(unsigned int *)(param_1 + 0x55f8) = 0;
-      *(unsigned int *)(param_1 + 0x55fc) = 0;
-    }
-  }
-  return 0;
+    return 0;
 }
-
