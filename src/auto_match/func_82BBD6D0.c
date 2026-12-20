@@ -1,25 +1,20 @@
-extern int fn_82BBD1C0();
+extern int fn_82BBD1C0(unsigned int format);
 
-
-void fn_82BBD6D0(unsigned int *param_1,unsigned __int64 param_2,int param_3)
-
+static __forceinline void Swap(unsigned int *a, unsigned int *b)
 {
-  unsigned int uVar1;
-  int iVar2;
-  
-  if (param_3 == 1) {
-    iVar2 = fn_82BBD1C0(param_2);
-    if (iVar2 < 3) {
-      uVar1 = param_1[iVar2 + -1];
-      param_1[iVar2 + -1] = param_1[3];
-      param_1[3] = uVar1;
-    }
-    else {
-      uVar1 = param_1[2];
-      param_1[2] = *param_1;
-      *param_1 = uVar1;
-    }
-  }
-  return;
+    unsigned int temp = *a;
+    *a = *b;
+    *b = temp;
 }
 
+/* Mode 1 requires four channel slots and a format with a nonzero channel count. */
+void fn_82BBD6D0(unsigned int *channels, unsigned int format, int mode)
+{
+    if (mode == 1) {
+        int count = fn_82BBD1C0(format);
+        if (count >= 3)
+            Swap(&channels[2], &channels[0]);
+        else
+            Swap(&channels[count - 1], &channels[3]);
+    }
+}

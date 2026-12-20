@@ -1,59 +1,45 @@
-extern int fn_82F66FC8();
-extern int fn_82F66FD0();
-extern int fn_82F70028();
+typedef struct Parser_82E442E0 {
+    unsigned int error;
+    const unsigned short *cursor, *end;
+} Parser_82E442E0;
 
+extern int fn_82F66FD0(unsigned short);
+extern int fn_82F66FC8(unsigned short);
+extern unsigned short fn_82F70028(unsigned short);
 
-unsigned __int64 fn_82E442E0(unsigned int *param_1,unsigned int *param_2,unsigned int param_3)
-
+int fn_82E442E0(Parser_82E442E0 *self, unsigned int *out, unsigned int base)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  
-  uVar1 = param_1[1];
-  *param_1 = 0;
-  if (param_2 == (unsigned int *)0x0) {
-    uVar3 = 0x80070057;
-  }
-  else {
-    uVar4 = 0;
-    uVar5 = 0;
-    if (uVar1 < (unsigned int)param_1[2]) {
-      do {
-        uVar4 = uVar5;
-        uVar5 = (unsigned int)*(unsigned short *)param_1[1];
-        iVar2 = fn_82F66FD0(uVar5);
-        if (iVar2 == 0) {
-          iVar2 = fn_82F66FC8(uVar5);
-          if (iVar2 == 0) break;
-          uVar5 = fn_82F70028(uVar5);
-          uVar5 = (uVar5 & 0xffff) - 0x37;
-        }
-        else {
-          uVar5 = uVar5 - 0x30;
-        }
-        if (param_3 <= uVar5) break;
-        uVar5 = uVar4 * param_3 + uVar5;
-        if (uVar5 < uVar4) {
-          param_1[1] = uVar1;
-          uVar3 = 0x80070216;
-          goto LAB_82e44314;
-        }
-        iVar2 = param_1[1];
-        param_1[1] = iVar2 + 2U;
-        uVar4 = uVar5;
-      } while (iVar2 + 2U < (unsigned int)param_1[2]);
+    const unsigned short *start = self->cursor;
+    unsigned int value = 0;
+    self->error = 0;
+    if (!out) {
+        self->error = 0x80070057;
+        return 0;
     }
-    if (uVar1 != param_1[1]) {
-      *param_2 = uVar4;
-      return 1;
+    while (self->cursor < self->end) {
+        unsigned short c = *self->cursor;
+        unsigned int digit, old;
+        if (fn_82F66FD0(c))
+            digit = c - '0';
+        else if (fn_82F66FC8(c))
+            digit = fn_82F70028(c) - 'A' + 10;
+        else
+            break;
+        if (digit >= base)
+            break;
+        old = value;
+        value = value * base + digit;
+        if (value < old) {
+            self->cursor = start;
+            self->error = 0x80070216;
+            return 0;
+        }
+        ++self->cursor;
     }
-    uVar3 = 0x80004005;
-  }
-LAB_82e44314:
-  *param_1 = uVar3;
-  return 0;
+    if (start == self->cursor) {
+        self->error = 0x80004005;
+        return 0;
+    }
+    *out = value;
+    return 1;
 }
-

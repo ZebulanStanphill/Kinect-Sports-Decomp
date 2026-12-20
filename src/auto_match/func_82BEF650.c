@@ -1,31 +1,42 @@
-unsigned __int64 fn_82BEF650(int param_1,int param_2)
+typedef struct Impression_82BEF650 {
+    char pad[0x58];
+    unsigned short count;
+    char pad5a[6];
+} Impression_82BEF650;
 
+typedef struct Record_82BEF650 {
+    char pad[0x20];
+    Impression_82BEF650 first, second;
+    Impression_82BEF650 *current;
+} Record_82BEF650;
+
+typedef struct Asset_82BEF650 {
+    char pad[0x14];
+    const char *name;
+    char pad18[0x20];
+    int mode;
+    Record_82BEF650 *record;
+} Asset_82BEF650;
+
+extern unsigned int fn_82BE5240(Asset_82BEF650 *, unsigned int, const char *, ...);
+
+unsigned int fn_82BEF650(Asset_82BEF650 *self, int mode)
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar1 = *(int *)(param_1 + 0x3c);
-  if (iVar1 == 0) {
-    *(unsigned int *)(param_1 + 4) = 0x197;
-    if (*(int *)(param_1 + 8) != 0x197) {
-      *(unsigned int *)(param_1 + 8) = 0x197;
+    Record_82BEF650 *r = self->record;
+    if (!r)
+        return fn_82BE5240(self, 407, "No Impression Record for mao: %s", self->name);
+    self->mode = mode;
+    switch (mode) {
+    case 1:
+        r->current = &r->first;
+        break;
+    case 2:
+        r->current = &r->second;
+        break;
+    default:
+        r->current = 0;
+        return 407;
     }
-    return 0x197;
-  }
-  *(int *)(param_1 + 0x38) = param_2;
-  if (param_2 == 1) {
-    iVar2 = 0x20;
-  }
-  else {
-    if (param_2 != 2) {
-      *(unsigned int *)(iVar1 + 0xe0) = 0;
-      return 0x197;
-    }
-    iVar2 = 0x80;
-  }
-  *(int *)(iVar1 + 0xe0) = iVar1 + iVar2;
-  iVar1 = *(int *)(*(int *)(param_1 + 0x3c) + 0xe0);
-  *(short *)(iVar1 + 0x58) = *(short *)(iVar1 + 0x58) + 1;
-  return 0;
+    ++self->record->current->count;
+    return 0;
 }
-

@@ -1,56 +1,45 @@
-extern int fn_8288B4C0();
-extern int fn_8288DD10();
-extern int fn_828A12E8();
-extern int fn_828E9D90();
-extern int fn_828E9DA8();
-extern int fn_828E9FF8();
+typedef struct Fields_828B57E8 {
+    unsigned short mode, id, value;
+    unsigned char pad, valid;
+} Fields_828B57E8;
 
+typedef struct Entry_828B57E8 {
+    char pad[0x20];
+    unsigned short width;
+} Entry_828B57E8;
 
-void fn_828B57E8(unsigned short *param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+extern void *fn_828A12E8(void *);
+extern unsigned int fn_8288B4C0(void *, void *);
+extern Entry_828B57E8 *fn_8288DD10(void *, unsigned short);
+extern int fn_828E9DA8(void *);
+extern int fn_828E9D90(void *);
+extern unsigned int fn_828E9FF8(void *, int);
 
+static __forceinline unsigned int read_828B57E8(void *stream, int width)
 {
-  unsigned short uVar1;
-  unsigned short uVar2;
-  unsigned __int64 uVar3;
-  short sVar6;
-  int iVar4;
-  int iVar5;
-  unsigned short uVar7;
-  
-  uVar3 = fn_828A12E8(param_2);
-  sVar6 = fn_8288B4C0(uVar3,param_3);
-  param_1[1] = sVar6;
-  if (sVar6 == -0x8000) {
-    *(unsigned char *)((int)param_1 + 7) = 0;
-    *param_1 = 0x8000;
-    param_1[2] = 0x8000;
-    param_1[1] = 0x8000;
-  }
-  else {
-    *(unsigned char *)((int)param_1 + 7) = 1;
-    iVar4 = fn_828E9DA8(param_3);
-    iVar5 = fn_828E9D90(param_3);
-    if (iVar4 - iVar5 < 2) {
-      uVar7 = 0;
-    }
-    else {
-      uVar7 = fn_828E9FF8(param_3,2);
-    }
-    uVar1 = param_1[1];
-    *param_1 = uVar7;
-    uVar3 = fn_828A12E8(param_2);
-    iVar4 = fn_8288DD10(uVar3,uVar1);
-    uVar2 = *(unsigned short *)(iVar4 + 0x20);
-    iVar4 = fn_828E9DA8(param_3);
-    iVar5 = fn_828E9D90(param_3);
-    if (iVar4 - iVar5 < (int)(unsigned int)uVar2) {
-      param_1[2] = 0;
-    }
-    else {
-      uVar7 = fn_828E9FF8(param_3,uVar2);
-      param_1[2] = uVar7;
-    }
-  }
-  return;
+    if (width <= fn_828E9DA8(stream) - fn_828E9D90(stream))
+        return fn_828E9FF8(stream, width);
+    return 0;
 }
 
+void fn_828B57E8(Fields_828B57E8 *self, void *owner, void *stream)
+{
+    unsigned int mode;
+    unsigned short id;
+    Entry_828B57E8 *entry;
+    id = (unsigned short)fn_8288B4C0(fn_828A12E8(owner), stream);
+    self->id = id;
+    if (id == 0x8000) {
+        self->valid = 0;
+        self->mode = 0x8000;
+        self->value = 0x8000;
+        self->id = 0x8000;
+        return;
+    }
+    self->valid = 1;
+    mode = read_828B57E8(stream, 2);
+    id = self->id;
+    self->mode = (unsigned short)mode;
+    entry = fn_8288DD10(fn_828A12E8(owner), id);
+    self->value = (unsigned short)read_828B57E8(stream, entry->width);
+}
