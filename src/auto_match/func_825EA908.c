@@ -1,29 +1,26 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Draw_825EA908 {
+    char pad0[0x80];
+    unsigned int index;
+    int field84;
+    int option;
+} Draw_825EA908;
 
-extern int fn_82622F28();
+typedef struct __declspec(align(16)) Parameters_825EA908 {
+    unsigned __int64 field0;
+    int field8;
+    unsigned int index;
+    unsigned __int64 rest[7];
+    int option;
+    int field4c;
+} Parameters_825EA908;
 
-unsigned int fn_825EA908(unsigned int r3, unsigned int r4, unsigned int r5)
+extern void fn_82622F28(void *self, Draw_825EA908 *draw, const Parameters_825EA908 *params);
+
+void fn_825EA908(void *self, Draw_825EA908 *draw, const Parameters_825EA908 *params)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r9, r10, r11;
-    unsigned int ctr;
-
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (128))));
-    if (((r11) == (0))) goto L_825EA930;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (12))));
-    r10 = r10 + (1);
-    if (((r11) != (r10))) goto L_825EA95C;
-L_825EA930:
-    r11 = 10;
-    r10 = ((unsigned int)stack) + (72);
-    r9 = r5 + (-8);
-    ctr = r11;
-L_825EA940:
-    if (--ctr != 0) goto L_825EA940;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (136))));
-    r5 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (152))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82622F28(r5);
-L_825EA95C:
-    return r3;
+    if (!draw->index || draw->index == params->index + 1) {
+        Parameters_825EA908 copy = *params;
+        copy.option = draw->option;
+        fn_82622F28(self, draw, &copy);
+    }
 }

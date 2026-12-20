@@ -98037,7 +98037,7 @@ auto_match/func_828B7BD8.cpp:
 auto_match/func_828B7D48.cpp:
 	.text       start:0x828B7D48 end:0x828B7DBC
 
-auto_match/func_828B7DC0.c:
+auto_match/func_828B7DC0.cpp:
 	.pdata      start:0x822052E0 end:0x822052E8
 	.text       start:0x828B7DC0 end:0x828B7E20
 

@@ -1,22 +1,33 @@
-unsigned __int64 fn_82C27A68(int param_1,int param_2,unsigned int *param_3)
+typedef struct Node_82C27A68 {
+    char pad[0x28];
+    struct Node_82C27A68 *next;
+} Node_82C27A68;
 
+typedef struct List_82C27A68 {
+    int field0;
+    Node_82C27A68 *tail;
+    Node_82C27A68 *head;
+} List_82C27A68;
+
+typedef struct Owner_82C27A68 {
+    char pad[0x2c];
+    List_82C27A68 *list;
+} Owner_82C27A68;
+
+int fn_82C27A68(Owner_82C27A68 *self, Node_82C27A68 *target, int *found)
 {
-  int iVar1;
-  
-  *param_3 = 0;
-  if (*(int *)(*(int *)(param_1 + 0x2c) + 4) == 0) {
-    return 0xffffffff80500009;
-  }
-  iVar1 = *(int *)(*(int *)(param_1 + 0x2c) + 8);
-  if (iVar1 != 0) {
-    while (iVar1 != param_2) {
-      iVar1 = *(int *)(iVar1 + 0x28);
-      if (iVar1 == 0) {
-        return 0;
-      }
+    Node_82C27A68 *node;
+    int result = 0;
+    *found = 0;
+    if (!self->list->tail) {
+        result = 0x80500009;
+    } else {
+        for (node = self->list->head; node; node = node->next) {
+            if (node == target) {
+                *found = 1;
+                break;
+            }
+        }
     }
-    *param_3 = 1;
-  }
-  return 0;
+    return result;
 }
-

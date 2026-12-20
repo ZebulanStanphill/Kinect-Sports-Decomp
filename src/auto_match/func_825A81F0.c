@@ -1,91 +1,97 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_825B3C30();
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+typedef struct Buffer_825A81F0 {
+    char pad[0x24];
+    unsigned int flags;
+    char pad28[0xe0 - 0x28];
+    __vector4 values[];
+} Buffer_825A81F0;
 
-void fn_825A81F0(unsigned int r3)
+typedef struct Entry_825A81F0 {
+    char pad[8];
+    Buffer_825A81F0 *buffer;
+    int padC;
+} Entry_825A81F0;
+
+typedef struct Config_825A81F0 {
+    char pad[0x40];
+    int index;
+} Config_825A81F0;
+
+typedef struct State_825A81F0 {
+    char pad[0x10];
+
+    struct {
+        char pad[4];
+
+        struct {
+            char pad[0x10];
+            float value;
+        } *data;
+    } *link;
+} State_825A81F0;
+
+typedef struct Provider_825A81F0 Provider_825A81F0;
+
+struct Provider_825A81F0 {
+    struct {
+        void *pad[7];
+        State_825A81F0 *(*get)(Provider_825A81F0 *);
+    } *vt;
+};
+
+typedef struct Item_825A81F0 {
+    char data[0x3f0];
+} Item_825A81F0;
+
+typedef struct Owner_825A81F0 {
+    char pad[0x4c];
+    Config_825A81F0 *config;
+    char pad50[0x2b0 - 0x50];
+    float value;
+    char pad2b4[0x744 - 0x2b4];
+    Entry_825A81F0 *begin, *end;
+    char pad74c[12];
+    Item_825A81F0 *first, *last;
+    char pad760[0x48];
+    int refresh;
+    char pad7ac[0x8c0 - 0x7ac];
+    Provider_825A81F0 *provider;
+} Owner_825A81F0;
+
+extern void fn_825B3C30(Item_825A81F0 *, Config_825A81F0 *);
+extern const float lbl_821954B0[];
+extern const float ltcg_pool_0_0f;
+
+static __forceinline __vector4 Bound(__vector4 v, __vector4 zero)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v11, v12, v13;
-    unsigned int ctr = 0;
+    __vector4 xy = __vrlimi(v, v, 4, 3);
+    __vector4 zw = __vrlimi(v, zero, 4, 3);
+    return __vrlimi(xy, zw, 3, 2);
+}
 
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (76))));
-    r30 = r3;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (1860))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (1864))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (64))));
-    if (((r10) >= (r11))) goto L_825A82B0;
-    r11 = r11 - r10;
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = r11 + (-1);
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    r11 = (r11 >> 4);
-    r11 = r11 + (1);
-    ctr = r11;
-    r11 = (unsigned int)&lbl_821954B0;
-    r9 = (unsigned int)&lbl_821954B0;
-L_825A823C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    if (((r11) == (0))) goto L_825A82A8;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    r6 = (r6 & 0x80000000u);
-    if (((r6) == (0))) goto L_825A82A8;
-    r6 = 128;
-    v0 = __lvlx((const void *)(r8), (int)(0));
-    r5 = r7 + (14);
-    r4 = 480;
-    r5 = (r5 << 4);
-    r3 = r7 + (16);
-    v13 = __lvlx((const void *)(r9), (int)(128));
-    v12 = v13;
-    r6 = (r3 << 4);
-    v11 = v13;
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v11 = __vrlimi(v11, v0, 0x4, 3);
-    v12 = __vrlimi(v12, v11, 0x3, 2);
-    *(__vector4 *)(((const char *)(r5) + (int)(r11))) = v12;
-    v13 = __lvlx((const void *)(r9), (int)(480));
-    v12 = v13;
-    v11 = v13;
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v11 = __vrlimi(v11, v0, 0x4, 3);
-    v12 = __vrlimi(v12, v11, 0x3, 2);
-    *(__vector4 *)(((const char *)(r6) + (int)(r11))) = v12;
-L_825A82A8:
-    r10 = r10 + (16);
-    if (--ctr != 0) goto L_825A823C;
-L_825A82B0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1960))));
-    if (((r11) == (0))) goto L_825A82F0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (2240))));
-    if (((r3) == (0))) goto L_825A82DC;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    goto L_825A82E0;
-L_825A82DC:
-    r3 = 0;
-L_825A82E0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (16))));
-    *(float *)(((char *)(r30) + (688))) = (float)(f0);
-L_825A82F0:
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1884))));
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1880))));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (76))));
-    goto L_825A8310;
-L_825A8300:
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_825B3C30(r3, r4, r5);
-    r31 = r31 + (1008);
-L_825A8310:
-    if (((r31) < (r29))) goto L_825A8300;
-    return;
+void fn_825A81F0(Owner_825A81F0 *self)
+{
+    int index = self->config->index;
+    Entry_825A81F0 *it = self->begin, *end = self->end;
+    Item_825A81F0 *p, *last;
+    Config_825A81F0 *config;
+    for (; it < end; ++it) {
+        Buffer_825A81F0 *buf = it->buffer;
+        if (buf && (buf->flags & 0x80000000)) {
+            __vector4 zero = __lvlx(&ltcg_pool_0_0f, 0);
+            buf->values[index] = Bound(__lvlx(&lbl_821954B0[32], 0), zero);
+            buf->values[index + 2] = Bound(__lvlx(&lbl_821954B0[120], 0), zero);
+        }
+    }
+    if (self->refresh) {
+        /* The original unconditionally reads the state here, so refresh requires a live provider. */
+        State_825A81F0 *state = self->provider ? self->provider->vt->get(self->provider) : 0;
+        self->value = state->link->data->value;
+    }
+    last = self->last;
+    p = self->first;
+    config = self->config;
+    for (; p < last; ++p)
+        fn_825B3C30(p, config);
 }
