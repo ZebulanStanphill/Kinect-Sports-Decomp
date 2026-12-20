@@ -4,4 +4,5 @@
 
 typedef unsigned __int64 *Iterator;
 
-template std::pair<Iterator, Iterator> std::_Unguarded_partition<Iterator>(Iterator first, Iterator last);
+template __declspec(noinline) std::pair<Iterator, Iterator>
+std::_Unguarded_partition<Iterator>(Iterator first, Iterator last);

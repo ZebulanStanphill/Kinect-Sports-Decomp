@@ -11,7 +11,7 @@ int fn_82C12DD0(void *reader, unsigned __int64 *offset, unsigned __int64 end, un
     char *data = 0;
     char *buffer;
     unsigned int size;
-    unsigned int done;
+    unsigned int done = 0;
     unsigned int chunk;
     unsigned int got;
 

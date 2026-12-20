@@ -65573,7 +65573,7 @@ auto_match/func_826F45C0.c:
 	.pdata      start:0x821F8BA8 end:0x821F8BB0
 	.text       start:0x826F45C0 end:0x826F464C
 
-auto_match/func_826F4650.c:
+auto_match/func_826F4650.cpp:
 	.pdata      start:0x821F8BB0 end:0x821F8BB8
 	.text       start:0x826F4650 end:0x826F476C
 
