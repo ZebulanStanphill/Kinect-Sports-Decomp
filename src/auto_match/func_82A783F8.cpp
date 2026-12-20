@@ -10,7 +10,7 @@ typedef struct Buffer_82A783F8 {
     char pad0[0x2c];
     WaveFormat_82A783F8 *format; /* 0x2c */
     int pad30;
-    unsigned int size;           /* 0x34 */
+    unsigned int size; /* 0x34 */
 } Buffer_82A783F8;
 
 typedef struct StreamDesc_82A783F8 {
@@ -18,8 +18,9 @@ typedef struct StreamDesc_82A783F8 {
     unsigned int count;
 } StreamDesc_82A783F8;
 
-class Voice_82A783F8 {
-public:
+class Voice_82A783F8
+{
+  public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
@@ -35,13 +36,13 @@ public:
 
 typedef struct Player_82A783F8 {
     int pad0;
-    void *table;                 /* 0x04 */
-    unsigned int convert;        /* 0x08 */
+    void *table;          /* 0x04 */
+    unsigned int convert; /* 0x08 */
     char padc[0x2c];
     char list[0x40];             /* 0x38 */
     WaveFormat_82A783F8 *format; /* 0x78 */
     char pad7c[0x80];
-    Voice_82A783F8 *voice;       /* 0xfc */
+    Voice_82A783F8 *voice; /* 0xfc */
 } Player_82A783F8;
 
 extern "C" {
@@ -55,11 +56,6 @@ extern void fn_82A76380(void *entry);
 extern void *fn_82A598F0(void *list, Buffer_82A783F8 *buffer);
 extern void fn_82A761A0(Buffer_82A783F8 *buffer);
 long fn_82A783F8(Player_82A783F8 *self, int key);
-}
-
-static __forceinline WaveFormat_82A783F8 *GetFormat(Player_82A783F8 *player)
-{
-    return player->format;
 }
 
 long fn_82A783F8(Player_82A783F8 *self, int key)
@@ -94,11 +90,9 @@ long fn_82A783F8(Player_82A783F8 *self, int key)
     hr = self->voice->Submit(1, &formatDesc, 1, &bufferDesc);
     if (hr >= 0) {
         fn_82A76380(fn_82A40BA8(list));
-        if (fn_82A598F0(list, buffer) != 0) {
-            hr = 0;
+        hr = fn_82A598F0(list, buffer) != 0 ? 0 : 0x8007000E;
+        if (hr >= 0) {
             fn_82A761A0(buffer);
-        } else {
-            return 0x8007000E;
         }
     }
     return hr;

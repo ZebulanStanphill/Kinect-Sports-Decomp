@@ -1,5 +1,7 @@
+/* Item setup: copies the owner's id and position, then locks the owner's weak reference
+   (GWeakPtr -> GPtr temporary) into the item and looks the object up in the owner's list. */
 typedef struct RefObj_82700F80 {
-    int pad0;
+    void *vtbl;
     int refCount;
 } RefObj_82700F80;
 
@@ -22,14 +24,15 @@ typedef struct Owner_82700F80 {
     RefObj_82700F80 **list;
     unsigned int count;
     char padAD4[4];
-    char source[8];
+    void *weakRef;
+    char padADC[4];
     unsigned short id;
     unsigned short padAE2;
     Vec4_82700F80 v;
 } Owner_82700F80;
 
 extern void fn_82700E40(Owner_82700F80 *owner, unsigned char mode);
-extern RefObj_82700F80 **fn_8269CEE0(RefObj_82700F80 **out, void *source);
+extern RefObj_82700F80 **fn_8269CEE0(RefObj_82700F80 **out, void **weakRef);
 extern void fn_8267C498(RefObj_82700F80 *obj);
 
 static __forceinline void SetVec_82700F80(Vec4_82700F80 *d, float x, float y, float z, float w)
@@ -53,7 +56,7 @@ static __forceinline void Assign_82700F80(Item_82700F80 *item, RefObj_82700F80 *
 
 void fn_82700F80(Owner_82700F80 *owner, Item_82700F80 *item, unsigned char mode)
 {
-    RefObj_82700F80 *tmp;
+    RefObj_82700F80 *locked;
     RefObj_82700F80 *p;
     unsigned int i;
 
@@ -64,14 +67,9 @@ void fn_82700F80(Owner_82700F80 *owner, Item_82700F80 *item, unsigned char mode)
         item->b1A = 0;
         fn_82700E40(owner, mode);
         item->index = -1;
-        p = *fn_8269CEE0(&tmp, owner->source);
-        if (p != 0) {
-            p->refCount++;
-        }
-        if (item->ref != 0) {
-            fn_8267C498(item->ref);
-        }
-        item->ref = p;
+        fn_8269CEE0(&locked, &owner->weakRef);
+        p = locked;
+        Assign_82700F80(item, p);
         if (p != 0) {
             fn_8267C498(p);
         }

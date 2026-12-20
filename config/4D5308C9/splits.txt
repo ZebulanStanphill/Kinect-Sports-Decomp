@@ -12746,7 +12746,7 @@ auto_match/func_822DD438.cpp:
 auto_match/func_822DD580.c:
 	.text       start:0x822DD580 end:0x822DD63C
 
-auto_match/func_822DD640.c:
+auto_match/func_822DD640.cpp:
 	.text       start:0x822DD640 end:0x822DD750
 
 auto_match/func_822DD750.cpp:
@@ -30266,7 +30266,7 @@ auto_match/func_82458E80.cpp:
 	.pdata      start:0x821E9E70 end:0x821E9E78
 	.text       start:0x82458E80 end:0x82458FFC
 
-auto_match/func_82459000.c:
+auto_match/func_82459000.cpp:
 	.pdata      start:0x821E9E78 end:0x821E9E80
 	.text       start:0x82459000 end:0x8245912C
 
@@ -39466,7 +39466,7 @@ auto_match/func_825169D8.c:
 	.pdata      start:0x821EDE30 end:0x821EDE38
 	.text       start:0x825169D8 end:0x82516A4C
 
-auto_match/func_82516A50.c:
+auto_match/func_82516A50.cpp:
 	.pdata      start:0x821EDE38 end:0x821EDE40
 	.text       start:0x82516A50 end:0x82516B6C
 
