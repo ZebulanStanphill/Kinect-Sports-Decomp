@@ -29,29 +29,27 @@ int fn_83019E38(List_83019E38 *l, unsigned int key, int *value)
             l->free = l->free->next;
             l->tail->next = 0;
             l->head = l->tail;
-            l->count++;
-            return 1;
         } else {
             cur = l->head;
             prev = 0;
-            do {
-                if (cur->key > key)
-                    break;
+            while (cur != 0 && cur->key <= key) {
                 prev = cur;
                 cur = cur->next;
-            } while (cur != 0);
+            }
             n = l->free;
-            if (cur == 0)
+            if (cur == 0) {
                 l->tail = n;
-            if (prev != 0)
+            }
+            if (prev != 0) {
                 prev->next = n;
-            else
+            } else {
                 l->head = n;
+            }
             l->free = l->free->next;
             n->next = cur;
-            l->count++;
-            return 1;
         }
+        l->count++;
+        return 1;
     }
     return 2;
 }

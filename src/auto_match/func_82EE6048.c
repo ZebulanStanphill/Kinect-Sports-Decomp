@@ -35,6 +35,8 @@ int fn_82EE6048(Object_82EE6048 *self, unsigned int offset, char *destination, u
     Node_82EE6048 *node;
     char *data;
     unsigned int position;
+    unsigned int remaining = size;
+
     if (!destination || !size) {
         return 0x80070057;
     }
@@ -46,27 +48,24 @@ int fn_82EE6048(Object_82EE6048 *self, unsigned int offset, char *destination, u
     node = Next_82EE6048(&self->head, &self->head);
     while (node) {
         Node_82EE6048 *current;
-        if (size == 0) {
+        if (remaining == 0) {
             break;
         }
         current = node;
         node = Next_82EE6048(&self->head, node);
         current->buffer->vtable->data(current->buffer, &data, 0);
-        if (current->size + position >= offset) {
+        if (position + current->size >= offset) {
             unsigned int skip = 0;
             unsigned int count;
             if (offset > position) {
                 skip = offset - position;
             }
-            count = current->size - skip;
-            if (size <= count) {
-                count = size;
-            }
-            memcpy(destination, data + (current->offset + skip), count);
-            destination = count + destination;
-            size -= count;
+            count = remaining <= (current->size - skip) ? remaining : (current->size - skip);
+            memcpy(destination, data + current->offset + skip, count);
+            destination += count;
+            remaining -= count;
         }
-        position = current->size + position;
+        position += current->size;
     }
     return 0;
 }
