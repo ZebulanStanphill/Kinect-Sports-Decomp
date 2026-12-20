@@ -16,46 +16,47 @@ typedef struct Vt_828871B0 {
 struct Self_828871B0 {
     Vt_828871B0 *vt;
     int pad4[5];
-    int f18;
+    unsigned int f18;
     int pad1c[7];
     Obj_828871B0 *obj;
 };
 
-extern unsigned char fn_828821A0(int p);
-extern unsigned char fn_82882218(int p);
-extern int fn_8287FD98(void);
-extern float fn_8287D518(int a, int b);
+extern unsigned char fn_828821A0(unsigned int id);
+extern unsigned char fn_82882218(unsigned int id);
+extern void *fn_8287FD98(void);
+extern float fn_8287D518(void *mgr, unsigned int id);
 
 extern float lbl_82022FD8;
 extern const unsigned int lbl_82022FDC;
 extern const unsigned int lbl_82022FE0;
 extern int lbl_82022F88;
 
+static __forceinline const unsigned int *clamp_min_828871B0(const unsigned int *v)
+{
+    return (*v < 250) ? &lbl_82022FDC : v;
+}
+
+static __forceinline const unsigned int *clamp_max_828871B0(const unsigned int *v)
+{
+    return (3000 < *v) ? &lbl_82022FE0 : v;
+}
+
 void fn_828871B0(Self_828871B0 *self, __int64 base)
 {
     int r;
-    int h;
+    unsigned int h;
     unsigned char a;
     unsigned char b;
-    unsigned int v;
-    const unsigned int *p;
 
     r = self->vt->get(self);
     h = self->f18;
     a = fn_828821A0(h);
     b = fn_82882218(h);
     if (a == 0 && b == 0) {
-        v = (unsigned int)(fn_8287D518(fn_8287FD98(), h) * lbl_82022FD8);
-        if (v < 250) {
-            p = &lbl_82022FDC;
-        } else {
-            p = &v;
-        }
-        if (*p > 3000) {
-            p = &lbl_82022FE0;
-        }
-        if (r < (int)*p) {
-            r = *p;
+        unsigned int v = (unsigned int)(fn_8287D518(fn_8287FD98(), h) * lbl_82022FD8);
+        int clamped = (int)*clamp_max_828871B0(clamp_min_828871B0(&v));
+        if (r < clamped) {
+            r = clamped;
         }
         if (r < 0) {
             r = lbl_82022F88;

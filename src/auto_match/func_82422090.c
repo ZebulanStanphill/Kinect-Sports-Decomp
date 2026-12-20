@@ -1,6 +1,4 @@
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
+#include "xdk/vectorintrinsics.h"
 
 typedef struct Game_82422090 {
     char pad000[0x9a8];
@@ -90,10 +88,10 @@ void fn_82422090(State_82422090 *self, int playSound)
             audio.tags.capacity = 0;
             {
                 Owner_82422090 *audioOwner = self->owner;
-                Game_82422090 *game = audioOwner->game;
+                int *soundPtr = &audioOwner->game->sound;
                 fn_82417FC0(audioOwner, &audio.tags);
                 {
-                    int soundId = game->sound;
+                    int soundId = *soundPtr;
                     Game_82422090 *current = audioOwner->game;
                     audio.sound = soundId;
                     bank = *current->soundBank;

@@ -1,64 +1,72 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_8279AA48(int);
-extern int fn_8279AE60(int, int);
-extern int fn_827A0A60();
+typedef struct Cfg_8272CF40 {
+    char pad0[0x68];
+    unsigned short flags;
+} Cfg_8272CF40;
 
-int fn_8272CF40(int *param_1, int param_2)
+typedef struct Doc_8272CF40 {
+    char pad0[0x114];
+    int cfg;
+} Doc_8272CF40;
+
+typedef struct Def_8272CF40 {
+    char pad0[0x50];
+    unsigned short flags;
+} Def_8272CF40;
+
+typedef struct Target_8272CF40 {
+    char pad0[0xb00];
+    unsigned int flags;
+} Target_8272CF40;
+
+typedef struct Obj_8272CF40 Obj_8272CF40;
+
+typedef struct Vt_8272CF40 {
+    void *slots[16];
+    Target_8272CF40 *(*get_target)(Obj_8272CF40 *self);
+} Vt_8272CF40;
+
+struct Obj_8272CF40 {
+    Vt_8272CF40 *vt;
+    char pad4[0x98];
+    Def_8272CF40 *def;
+    Doc_8272CF40 *doc;
+    char pada4[0x24];
+    unsigned short flags;
+};
+
+extern int fn_8279AA48(Doc_8272CF40 *doc);
+extern int fn_8279AE60(Doc_8272CF40 *doc, int scroll);
+extern int fn_827A0A60(Doc_8272CF40 *doc);
+
+int fn_8272CF40(Obj_8272CF40 *self, int delta)
 {
-  unsigned char uVar1;
-  int lVar2;
-  int iVar3;
-  int uVar4;
-  unsigned iVar5;
+    unsigned char enabled;
+    int scroll;
+    int max_scroll;
+    int clamped;
+    Target_8272CF40 *target;
 
-  if ((unsigned char)(*(unsigned short *)(param_1 + 0x32) >> 7 & 1) != 0) {
-    if (*(int *)(param_1[0x28] + 0x114) != 0) {
-      uVar1 = *(unsigned short *)(*(int *)(param_1[0x28] + 0x114) + 0x68) >> 1 & 1;
+    if ((unsigned char)((self->flags >> 7) & 1) != 0) {
+        if (self->doc->cfg != 0) {
+            enabled = (unsigned char)((((Cfg_8272CF40 *)self->doc->cfg)->flags >> 1) & 1);
+        } else {
+            enabled = (unsigned char)((self->def->flags >> 5) & 1);
+        }
+        if (enabled != 0) {
+            scroll = fn_827A0A60(self->doc);
+            scroll = scroll - delta;
+            clamped = (((unsigned int)scroll >> 31) - 1) & scroll;
+            max_scroll = fn_8279AA48(self->doc);
+            if (clamped > max_scroll) {
+                clamped = fn_8279AA48(self->doc);
+            }
+            fn_8279AE60(self->doc, clamped);
+            target = self->vt->get_target(self);
+            if (target != 0) {
+                target->flags |= 0x400;
+            }
+            return 1;
+        }
     }
-    else {
-      uVar1 = *(unsigned short *)(param_1[0x27] + 0x50) >> 5 & 1;
-    }
-    if (uVar1 != 0) {
-      lVar2 = fn_827A0A60();
-      lVar2 = lVar2 - param_2;
-      uVar4 = (((unsigned)lVar2 >> 0x1f) - 1) & lVar2;
-      iVar3 = fn_8279AA48(param_1[0x28]);
-      if (uVar4 > iVar3) {
-        uVar4 = fn_8279AA48(param_1[0x28]);
-      }
-      fn_8279AE60(param_1[0x28], uVar4);
-      iVar5 = (*(unsigned (**)(int *))(*param_1 + 0x40))(param_1);
-      if (iVar5 != 0) {
-        *(unsigned int *)(iVar5 + 0xb00) = *(unsigned int *)(iVar5 + 0xb00) | 0x400;
-      }
-      return 1;
-    }
-  }
-  return 0;
+    return 0;
 }

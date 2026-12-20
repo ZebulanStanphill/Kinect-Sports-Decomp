@@ -49,11 +49,10 @@ void fn_82DFB9C8(Solver_82DFB9C8 *self, void *unused, Info_82DFB9C8 *info, Runti
 
     for (i = 0; i < schema->count; i++) {
         if (runtime[i].active != 0) {
-            Limit_82DFB9C8 *limit = &self->limits[i];
-            Runtime_82DFB9C8 *entry = &runtime[i];
-            float x = (self->axes[i].position - entry->target) * entry->stiffness * limit->scale;
-            float error = entry->error;
-            float bound = error < 0.0f ? limit->lower : limit->upper;
+            float x =
+                (self->axes[i].position - runtime[i].target) * runtime[i].stiffness * self->limits[i].scale;
+            float error = runtime[i].error;
+            float bound = error < 0.0f ? self->limits[i].lower : self->limits[i].upper;
 
             out[i] = (x - bound * error) * invDt;
         } else {

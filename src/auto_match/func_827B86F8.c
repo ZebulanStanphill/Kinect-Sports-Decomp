@@ -1,39 +1,47 @@
-typedef struct Sub {
-    short g, h, i, j;
-} Sub;
+typedef struct Sub_827B86F8 {
+    short g;
+    short h;
+    short i;
+    short j;
+} Sub_827B86F8;
 
-typedef struct Elem {
-    int a, b, c, d, e, f;
-    Sub s;
-    short x, y;
-} Elem;
+typedef struct Elem_827B86F8 {
+    int a;
+    int b;
+    int c;
+    int d;
+    int e;
+    int f;
+    Sub_827B86F8 s;
+    short x;
+    short y;
+} Elem_827B86F8;
 
-typedef struct Block {
-    Elem e[127];
-    struct Block *next;
-} Block;
+typedef struct Block_827B86F8 {
+    Elem_827B86F8 e[127];
+    struct Block_827B86F8 *next;
+} Block_827B86F8;
 
-typedef struct Pool {
-    Block *head;
-    Block *cur;
+typedef struct Pool_827B86F8 {
+    Block_827B86F8 *head;
+    Block_827B86F8 *cur;
     unsigned int used;
-    Elem *free;
+    Elem_827B86F8 *free;
     int heap;
-} Pool;
+} Pool_827B86F8;
 
-extern Block *fn_8267BED0(int, int, int *);
+extern Block_827B86F8 *fn_8267BED0(int heap, int size, int *tag);
 
-void fn_827B86F8(Pool *pool, Elem *src)
+Elem_827B86F8 *fn_827B86F8(Pool_827B86F8 *pool, Elem_827B86F8 *src)
 {
-    Elem *e;
-    Block *b;
+    Elem_827B86F8 *e;
     unsigned int n;
     unsigned int used;
     int tag;
 
     e = pool->free;
     if (e != 0) {
-        pool->free = *(Elem **)e;
+        pool->free = *(Elem_827B86F8 **)e;
     } else {
         used = pool->used;
         if (used < 127) {
@@ -41,16 +49,18 @@ void fn_827B86F8(Pool *pool, Elem *src)
             n = used + 1;
             e += used;
         } else {
+            int heap;
             tag = 0xc3;
-            e = (Elem *)fn_8267BED0(pool->heap, 0x11e0, &tag);
-            ((Block *)e)->next = 0;
+            heap = pool->heap;
+            e = (Elem_827B86F8 *)fn_8267BED0(heap, 0x11e0, &tag);
+            ((Block_827B86F8 *)e)->next = 0;
             if (pool->cur != 0) {
-                pool->cur->next = (Block *)e;
+                pool->cur->next = (Block_827B86F8 *)e;
             } else {
-                pool->head = (Block *)e;
+                pool->head = (Block_827B86F8 *)e;
             }
             n = 1;
-            pool->cur = (Block *)e;
+            pool->cur = (Block_827B86F8 *)e;
         }
         pool->used = n;
     }
@@ -66,4 +76,5 @@ void fn_827B86F8(Pool *pool, Elem *src)
         e->x = src->x;
         e->y = t;
     }
+    return e;
 }
