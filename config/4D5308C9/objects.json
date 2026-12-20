@@ -2955,9 +2955,9 @@
         ]
       },
       "auto_match/func_82669DC0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/Od"
         ]
       },
       "auto_match/func_8267A3C0.c": {
