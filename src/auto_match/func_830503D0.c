@@ -9,29 +9,32 @@ typedef struct {
     char pad2[0x80 - 0x78];
     unsigned __int64 total;
     char pad3[0x94 - 0x88];
-    int consumed;
+    unsigned int consumed;
     char pad4[0x9c - 0x98];
     int mode;
 } Stream_830503D0;
-unsigned int fn_830503D0(Stream_830503D0 *s, unsigned __int64 *pos, int unused, unsigned int n, unsigned char active)
+
+unsigned int fn_830503D0(Stream_830503D0 *s, unsigned __int64 *pos, int unused, unsigned int n,
+                         unsigned char active)
 {
+    Stream_830503D0 *self = s;
     unsigned int size;
     unsigned __int64 cur;
     unsigned __int64 base;
-    if (active && (s->flags & 0x8000000) == 0 && (s->mode & 0x1e000000) != 0x8000000) {
-        size = s->count * s->stride;
-        base = s->base;
+    if (active && (self->flags & 0x8000000) == 0 && (self->mode & 0x1e000000) != 0x8000000) {
+        size = self->count * self->stride;
+        base = self->base;
         cur = *pos;
-        if (n + cur < size + base || (s->flags & 0x20000000) != 0) {
-            s->flags &= ~0x10000000;
+        if (n + cur < size + base || (self->flags & 0x20000000) != 0) {
+            self->flags &= ~0x10000000;
         } else {
-            s->flags |= 0x10000000;
+            self->flags |= 0x10000000;
             n = (unsigned int)base - (unsigned int)cur + size;
         }
     } else {
         n = 0;
     }
-    s->consumed = n + s->consumed;
-    s->total += n;
+    self->consumed += n;
+    self->total += n;
     return n;
 }

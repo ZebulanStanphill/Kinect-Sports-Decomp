@@ -2,91 +2,148 @@
 
 extern "C" void *memcpy(void *dst, const void *src, unsigned int n);
 
-struct __declspec(align(16)) Mapped {
+struct __declspec(align(16)) Mapped_822734A0 {
     unsigned char data[0x40];
 };
 
-struct Value {
+struct Element_82273758 {
     unsigned int first;
-    Mapped second;
-    Value(const Value &o) : first(o.first), second(o.second) {}
+    Mapped_822734A0 second;
+
+    Element_82273758(const Element_82273758 &o) : first(o.first), second(o.second)
+    {
+    }
 };
 
-struct Node {
-    Node *left;
-    Node *parent;
-    Node *right;
-    Value val;
+struct Node_822734A0 {
+    Node_822734A0 *left;
+    Node_822734A0 *parent;
+    Node_822734A0 *right;
+    Element_82273758 val;
     char color;
     char isnil;
 };
 
-struct Tree {
-    int comp;
-    Node *head;
-    unsigned int size;
+namespace std
+{
+template <class T> struct less;
+template <class T> class allocator;
+template <class K, class P, class A, bool M> class _Tset_traits;
+template <class Tr> class _Tree_val;
+template <class Tr> class _Tree;
+
+template <class Tr> class _Tree_nod
+{
+  public:
+    struct _Node;
 };
 
-struct Iter {
-    Node *ptr;
-};
+template <class Tv> class _Tree_const_iterator
+{
+  public:
+    _Tree_const_iterator(::Node_822734A0 *p) : _Ptr(p)
+    {
+    }
 
-struct PairIb {
-    Iter first;
+    bool operator==(const _Tree_const_iterator &r) const
+    {
+        return _Ptr == r._Ptr;
+    }
+
+    ::Node_822734A0 *_Ptr;
+};
+} // namespace std
+
+typedef std::_Tset_traits<Element_82273758, std::less<Element_82273758>, std::allocator<Element_82273758>,
+                          false>
+    Traits_822734A0;
+typedef std::_Tree_const_iterator<std::_Tree_val<Traits_822734A0>> Iter_822734A0;
+typedef std::_Tree<Traits_822734A0> Tree_822734A0;
+typedef std::_Tree_nod<Traits_822734A0>::_Node TNode_822734A0;
+
+struct Pair_822734A0 {
+    Iter_822734A0 first;
     bool second;
 
+    Pair_822734A0() : first(0), second(false)
+    {
+    }
+
+    Pair_822734A0(const Iter_822734A0 &a, const bool &b) : first(a), second(b)
+    {
+    }
 };
 
-extern "C" {
-Iter *fn_82273758(Iter *ret, Tree *tree, bool addleft, Node *where, Node *node);
-void fn_82273208(Iter *it);
-void fn_8265CA20(void *p);
+extern "C" Pair_822734A0 *fn_822734A0(Pair_822734A0 *ret, Tree_822734A0 *t, const Element_82273758 *val);
+
+namespace std
+{
+template <class Tr> class _Tree
+{
+  public:
+    int _Pad0;
+    ::Node_822734A0 *_Myhead;
+    unsigned int _Mysize;
+
+    _Tree_const_iterator<_Tree_val<Tr>> begin()
+    {
+        return _Tree_const_iterator<_Tree_val<Tr>>(_Myhead->left);
+    }
+
+  protected:
+    _Tree_const_iterator<_Tree_val<Tr>> _Insert(bool _Addleft, typename _Tree_nod<Tr>::_Node *_Wherenode,
+                                                typename _Tree_nod<Tr>::_Node *_Newnode);
+    friend ::Pair_822734A0 *(::fn_822734A0)(::Pair_822734A0 *, _Tree *, const ::Element_82273758 *);
+};
+} // namespace std
+
+extern "C" __declspec(noalias) void fn_82273208(Iter_822734A0 *it);
+extern "C" void fn_8265CA20(void *p);
+
+inline void *operator new(unsigned int, void *p) throw()
+{
+    return p;
 }
 
-inline void *operator new(unsigned int, void *p) throw() { return p; }
-
-extern "C" PairIb *fn_822734A0(PairIb *ret, Tree *tree, const Value *val)
+extern "C" Pair_822734A0 *fn_822734A0(Pair_822734A0 *ret, Tree_822734A0 *t, const Element_82273758 *val)
 {
-    Node *node = std::_Allocate(1, (Node *)0);
-    node->left = tree->head;
-    node->parent = tree->head;
-    node->right = tree->head;
+    Node_822734A0 *node = std::_Allocate(1, (Node_822734A0 *)0);
+    node->left = t->_Myhead;
+    node->parent = t->_Myhead;
+    node->right = t->_Myhead;
     node->color = 0;
     node->isnil = 0;
-    ::new ((void *)&node->val) Value(*val);
-    {
-        Node *trynode = tree->head->parent;
-        Node *wherenode = tree->head;
-        bool addleft = true;
-        while (!trynode->isnil) {
-            wherenode = trynode;
-            addleft = node->val.first < trynode->val.first;
-            trynode = addleft ? trynode->left : trynode->right;
-        }
-        Iter where;
-        where.ptr = wherenode;
-        Node *wp = wherenode;
-        if (!addleft)
-            ;
-        else if (wp == tree->head->left) {
-            Iter *it = fn_82273758(&where, tree, true, wherenode, node);
-            ret->first = *it;
-            ret->second = true;
-            goto done;
-        } else {
-            fn_82273208(&where);
-            wp = where.ptr;
-        }
-        if (wp->val.first < node->val.first) {
-            Iter *it = fn_82273758(&where, tree, addleft, wherenode, node);
-            ret->first = *it;
-            ret->second = true;
-        } else {
-            fn_8265CA20(node);
-            ret->first.ptr = wp;
-            ret->second = false;
-        }
+    ::new ((void *)&node->val) Element_82273758(*val);
+
+    Node_822734A0 *trynode = t->_Myhead->parent;
+    Node_822734A0 *wherenode = t->_Myhead;
+    bool addleft = true;
+
+    while (!trynode->isnil) {
+        wherenode = trynode;
+        addleft = node->val.first < trynode->val.first;
+        trynode = addleft ? trynode->left : trynode->right;
     }
+
+    Iter_822734A0 where(wherenode);
+    if (!addleft)
+        ;
+    else if (where == t->begin()) {
+        ret->first = t->_Insert(true, (TNode_822734A0 *)wherenode, (TNode_822734A0 *)node);
+        ret->second = true;
+        goto done;
+    } else
+        fn_82273208(&where);
+
+    if (where._Ptr->val.first < node->val.first) {
+        ret->first = t->_Insert(addleft, (TNode_822734A0 *)wherenode, (TNode_822734A0 *)node);
+        ret->second = true;
+        goto done;
+    }
+
+    fn_8265CA20(node);
+    ret->first = where;
+    ret->second = false;
 done:
     return ret;
 }

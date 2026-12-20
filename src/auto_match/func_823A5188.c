@@ -92,7 +92,7 @@ int fn_823A5188(Self_823A5188 *self)
             } else {
                 busy = 1;
             }
-            if (owner->level < lbl_821924E8[10] || busy == 0 || paused == 0) {
+            if (self->owner->level < lbl_821924E8[10] || busy == 0 || paused == 0) {
                 enabled = 0;
             } else {
                 enabled = 1;

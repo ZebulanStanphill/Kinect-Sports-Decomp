@@ -5,13 +5,16 @@ typedef struct Plane_8285C670 {
     float d;
 } Plane_8285C670;
 
-int fn_8285C670(Plane_8285C670 *planes, unsigned char count, float *point,
-                float eps, unsigned char *index)
+static __forceinline float Dot3(const Plane_8285C670 *a, const float *b)
+{
+    return a->x * b[0] + a->y * b[1] + a->z * b[2];
+}
+
+int fn_8285C670(Plane_8285C670 *planes, unsigned char count, float *point, float eps, unsigned char *index)
 {
     unsigned char i;
     unsigned char j;
     int result;
-    Plane_8285C670 *pl;
     float dist;
 
     i = 0;
@@ -20,8 +23,7 @@ int fn_8285C670(Plane_8285C670 *planes, unsigned char count, float *point,
     }
     result = 2;
     for (j = 0; j < count; j++) {
-        pl = &planes[i];
-        dist = pl->x * point[0] + pl->y * point[1] + pl->z * point[2] - pl->d;
+        dist = Dot3(&planes[i], point) - planes[i].d;
         if (dist > -eps) {
             result = 1;
             if (dist > eps) {

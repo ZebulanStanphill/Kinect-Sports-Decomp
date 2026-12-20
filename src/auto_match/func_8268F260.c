@@ -6,7 +6,6 @@ unsigned int fn_8268F260(unsigned int *a, unsigned int size, unsigned int align,
     unsigned int min = a[1];
     unsigned int mask;
     unsigned int total;
-    unsigned int blk;
     unsigned int res;
     unsigned int pad;
 
@@ -18,14 +17,14 @@ unsigned int fn_8268F260(unsigned int *a, unsigned int size, unsigned int align,
     }
     mask = align - 1;
     total = (size + align - 1) & ~mask;
-    blk = fn_8268F148(a, total >> a[0], mask);
-    if (blk != 0) {
-        res = (mask + blk) & ~mask;
-        for (pad = res - blk; pad != 0 && pad < 0x40; pad = mask + 1 + pad) {
+    size = fn_8268F148(a, total >> a[0], mask);
+    if (size != 0) {
+        res = (mask + size) & ~mask;
+        for (pad = res - size; pad != 0 && pad < 0x40; pad = mask + 1 + pad) {
             res = mask + 1 + res;
         }
-        *out = *(unsigned int *)(blk + 0x20);
-        fn_8268E938(a, blk, res, total);
+        *out = *(unsigned int *)(size + 0x20);
+        fn_8268E938(a, size, res, total);
         return res;
     }
     return 0;

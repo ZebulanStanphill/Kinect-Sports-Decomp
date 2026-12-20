@@ -100501,7 +100501,7 @@ auto_match/func_828D8B60.c:
 	.pdata      start:0x82206388 end:0x82206390
 	.text       start:0x828D8B60 end:0x828D8C08
 
-auto_match/func_828D8C08.c:
+auto_match/func_828D8C08.cpp:
 	.pdata      start:0x82206390 end:0x82206398
 	.text       start:0x828D8C08 end:0x828D8D98
 

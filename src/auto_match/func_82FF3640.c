@@ -1,44 +1,44 @@
 typedef struct Node_82FF3640 {
-    struct Node_82FF3640 *next;     /* 0x0 */
-    unsigned int key;               /* 0x4 */
-    float value;                    /* 0x8 */
+    struct Node_82FF3640 *next; /* 0x0 */
+    unsigned int key;           /* 0x4 */
+    float value;                /* 0x8 */
 } Node_82FF3640;
 
 typedef struct Map_82FF3640 {
-    void *heap;                       /* 0x00 */
-    Node_82FF3640 *buckets[0x1f];     /* 0x04 */
-    unsigned int count;               /* 0x80 */
+    void *heap;                   /* 0x00 */
+    Node_82FF3640 *buckets[0x1f]; /* 0x04 */
+    unsigned int count;           /* 0x80 */
 } Map_82FF3640;
 
 typedef struct MapIterator_82FF3640 {
-    Node_82FF3640 **buckets;        /* 0x0 */
-    unsigned int index;             /* 0x4 */
-    Node_82FF3640 *node;            /* 0x8 */
+    Node_82FF3640 **buckets; /* 0x0 */
+    unsigned int index;      /* 0x4 */
+    Node_82FF3640 *node;     /* 0x8 */
 } MapIterator_82FF3640;
 
 typedef struct Entry_82FF3640 {
-    unsigned int key;               /* 0x0 */
-    float value;                    /* 0x4 */
+    unsigned int key; /* 0x0 */
+    float value;      /* 0x4 */
 } Entry_82FF3640;
 
 typedef struct Vec_82FF3640 {
-    Entry_82FF3640 *begin;          /* 0x0 */
-    Entry_82FF3640 *end;            /* 0x4 */
-    unsigned int capacity;          /* 0x8 */
+    Entry_82FF3640 *begin; /* 0x0 */
+    Entry_82FF3640 *end;   /* 0x4 */
+    unsigned int capacity; /* 0x8 */
 } Vec_82FF3640;
 
 typedef struct Format_82FF3640 {
     char pad0[0x58];
-    unsigned int id;                /* 0x58 */
+    unsigned int id; /* 0x58 */
 } Format_82FF3640;
 
 typedef struct Voice_82FF3640 {
     char pad0[0x10];
-    struct Voice_82FF3640 *next;    /* 0x010 */
+    struct Voice_82FF3640 *next; /* 0x010 */
     char pad14[0x5c];
-    Format_82FF3640 *format;        /* 0x070 */
+    Format_82FF3640 *format; /* 0x070 */
     char pad74[0xcc];
-    float level;                    /* 0x140 */
+    float level; /* 0x140 */
 } Voice_82FF3640;
 
 extern void *lbl_831BC768;

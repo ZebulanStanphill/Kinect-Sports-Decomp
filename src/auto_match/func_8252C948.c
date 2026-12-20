@@ -9,9 +9,9 @@ typedef struct Instance_8252C948 {
 } Instance_8252C948;
 
 typedef struct Group_8252C948 {
-    unsigned int count;            /* 0x00 */
-    Target_8252C948 **first;       /* 0x04 */
-    Target_8252C948 **second;      /* 0x08 */
+    unsigned int count;       /* 0x00 */
+    Target_8252C948 **first;  /* 0x04 */
+    Target_8252C948 **second; /* 0x08 */
     unsigned char padc[0x18 - 0xc];
     Instance_8252C948 **instances; /* 0x18 */
     unsigned char pad1c[0x24 - 0x1c];
@@ -35,23 +35,24 @@ extern void fn_8251FA58(void *p);
 
 static __forceinline void Rebind(Bindings_8252C948 *bindings, int k, void *source)
 {
+    Bindings_8252C948 *self2 = bindings;
     unsigned int i;
     Instance_8252C948 *instance;
     void *found;
     void *node;
 
-    for (i = 0; i < bindings->groups[k].count; i++) {
+    for (i = 0; i < self2->groups[k].count; i++) {
         instance = fn_8251F720(source, 0);
         fn_82837D98(instance->handle, 0, &found);
         node = found;
         if (node != 0) {
-            if (bindings->groups[k].first[i] != 0)
-                bindings->groups[k].first[i]->node = node;
-            if (bindings->groups[k].second[i] != 0)
-                bindings->groups[k].second[i]->node = node;
-            if (bindings->groups[k].instances[i] != 0)
-                fn_8251FA58(bindings->groups[k].instances[i]);
-            bindings->groups[k].instances[i] = instance;
+            if (self2->groups[k].first[i] != 0)
+                self2->groups[k].first[i]->node = node;
+            if (self2->groups[k].second[i] != 0)
+                self2->groups[k].second[i]->node = node;
+            if (self2->groups[k].instances[i] != 0)
+                fn_8251FA58(self2->groups[k].instances[i]);
+            self2->groups[k].instances[i] = instance;
         }
     }
 }

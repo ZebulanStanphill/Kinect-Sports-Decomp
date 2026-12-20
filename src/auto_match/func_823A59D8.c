@@ -30,10 +30,12 @@ typedef struct D {
 typedef struct C C;
 
 typedef struct VObj VObj;
+
 typedef struct VObjVtbl {
     char pad[0x58];
     void (*f58)(VObj *o, C *c);
 } VObjVtbl;
+
 struct VObj {
     VObjVtbl *vt;
 };
@@ -90,7 +92,8 @@ void fn_823A59D8(A *a)
         fn_823985A8(a->b->c);
         e = a->b->c->d->e;
         if (e != 0 && e->f1d0 != 1) {
-            e->f1d0++;
+            int *p = &e->f1d0;
+            *p = *p + 1;
         }
         x = a->b->c->d->f1e4;
         if (x != 0) {

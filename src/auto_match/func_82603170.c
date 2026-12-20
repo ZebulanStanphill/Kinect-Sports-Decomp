@@ -54,10 +54,12 @@ void fn_82603170(Self_82603170 *self, __vector4 *position, Float3_82603170 *angl
     void *item;
 
     if (self != 0) {
-        if (*cache == 0 || fn_82593358(self, cache, key) == 0) {
+        if (*cache == 0) {
             item = fn_825932A8(self, key);
-        } else {
+        } else if (fn_82593358(self, cache, key) != 0) {
             item = *cache;
+        } else {
+            item = fn_825932A8(self, key);
         }
         if (item != 0) {
             Matrix_82603170 matrix;

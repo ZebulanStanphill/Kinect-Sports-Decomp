@@ -16,7 +16,7 @@ struct Inner_822F9450 {
     char pad0[0x83c];
     float *ranges; /* 0x83c */
     char pad840[4];
-    int level;     /* 0x844 */
+    int level; /* 0x844 */
 };
 
 struct Self_822F9450 {
@@ -62,7 +62,7 @@ static __forceinline float Max(float a, float b)
 extern "C" float fn_822F9450(Self_822F9450 *self)
 {
     PlayerPtr_822F9450 player = fn_822E5FA8(self->id);
-    int flip = player.ptr == 0 || fn_822E5FA8(self->id).ptr->f24 > 0.0f;
+    int flip = (player.ptr != 0) ? (fn_822E5FA8(self->id).ptr->f24 > 0.0f) : 1;
     Inner_822F9450 *inner = self->inner;
     float low = Max(lbl_831CCCF8[0], inner->ranges[inner->level + 0x23]);
     float high = Max(lbl_831CCCF8[1], inner->ranges[inner->level + 0x28]);
