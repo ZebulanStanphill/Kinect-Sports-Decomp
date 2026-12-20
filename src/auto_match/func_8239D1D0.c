@@ -1,53 +1,55 @@
-extern int fn_822ABA88();
-extern int fn_82397F88();
+#include "xdk/vectorintrinsics.h"
 
+typedef struct List_8239D1D0 {
+    int pad[2];
+    unsigned int count;
+} List_8239D1D0;
 
-void fn_8239D1D0(int param_1)
+typedef struct Group_8239D1D0 {
+    List_8239D1D0 **lists;
+    int pad[3];
+    int selected;
+} Group_8239D1D0;
 
+typedef struct Vector_8239D1D0 {
+    Group_8239D1D0 **begin, **end;
+} Vector_8239D1D0;
+
+typedef struct State_8239D1D0 {
+    int pad[2];
+    Vector_8239D1D0 *groups;
+} State_8239D1D0;
+
+typedef struct Item_8239D1D0 {
+    char pad[0x24];
+    int flag;
+    char pad28[0x80 - 0x28];
+    __vector4 current;
+    char pad90[0x290 - 0x90];
+    __vector4 saved;
+} Item_8239D1D0;
+
+extern Item_8239D1D0 *fn_822ABA88(List_8239D1D0 *, unsigned int);
+extern int fn_82397F88(State_8239D1D0 *);
+
+void fn_8239D1D0(State_8239D1D0 *self)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  
-  piVar5 = *(int **)(param_1 + 8);
-  iVar6 = 0;
-  if ((piVar5[1] - *piVar5 & 0xfffffffcU) != 0) {
-    iVar7 = 0;
-    do {
-      uVar8 = 0;
-      piVar5 = *(int **)(*piVar5 + iVar7);
-      iVar3 = *(int *)(piVar5[4] * 4 + *piVar5);
-      if (*(int *)(iVar3 + 8) != 0) {
+    Vector_8239D1D0 *groups = self->groups;
+    int i = 0;
+    if (groups->end - groups->begin > 0) {
         do {
-          iVar3 = fn_822ABA88(iVar3,uVar8);
-          if ((*(int *)(iVar3 + 0x24) == 0) || (iVar4 = fn_82397F88(param_1), iVar4 != 0)) {
-            puVar1 = (unsigned int *)(iVar3 + 0x290U & 0xfffffff0);
-            uVar9 = puVar1[1];
-            uVar10 = puVar1[2];
-            uVar11 = puVar1[3];
-            puVar2 = (unsigned int *)(iVar3 + 0x80U & 0xfffffff0);
-            *puVar2 = *puVar1;
-            puVar2[1] = uVar9;
-            puVar2[2] = uVar10;
-            puVar2[3] = uVar11;
-          }
-          uVar8 = uVar8 + 1;
-          iVar3 = *(int *)(piVar5[4] * 4 + *piVar5);
-        } while ((uVar8 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar3 + 8));
-      }
-      piVar5 = *(int **)(param_1 + 8);
-      iVar6 = iVar6 + 1;
-      iVar7 = iVar7 + 4;
-    } while (iVar6 < piVar5[1] - *piVar5 >> 2);
-  }
-  return;
+            unsigned int j = 0;
+            Group_8239D1D0 *g = groups->begin[i];
+            if (g->lists[g->selected]->count > 0) {
+                do {
+                    Item_8239D1D0 *item = fn_822ABA88(g->lists[g->selected], j);
+                    if (!item->flag || fn_82397F88(self))
+                        item->current = item->saved;
+                    ++j;
+                } while (j < g->lists[g->selected]->count);
+            }
+            groups = self->groups;
+            ++i;
+        } while (i < groups->end - groups->begin);
+    }
 }
-

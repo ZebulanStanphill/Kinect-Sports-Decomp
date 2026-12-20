@@ -1,45 +1,45 @@
 #include "xdk/vectorintrinsics.h"
 
-extern float lbl_8218EC10;
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
-
-double fn_82410670(unsigned int r3)
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11;
-    double f0, f1, f12, f13;
-    __vector4 v0, v8, v9, v10, v12, v13;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r11 = 480;
-    v0 = __vspltisw(0x1);
-    v12 = __vspltisw(0x0);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    r9 = (unsigned int)&lbl_821954B0;
-    r7 = ((unsigned int)stack) + (-16);
-    v10 = __vcfsx(v0, 0x1);
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = *(const __vector4 *)(((const char *)(r3) + (480)));
-    r11 = (unsigned int)&lbl_821954B0;
-    v8 = __vmsum3fp(v0, v0);
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r9 = (unsigned int)&lbl_8218EC10;
-    f1 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f13 = (double)(*(const float *)(((char *)(r11) + (60))));
-    f12 = (double)(*(const float *)(((char *)(r10) + (1384))));
-    f0 = (double)(*(const float *)((&lbl_8218EC10)));
-    f13 = (double)(float)(f12 * f13);
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v12);
-    v13 = __vmulfp(v8, v10);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v13, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v13 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r7) = v13;
-    f12 = (double)(*(const float *)((stack + (-16))));
-    f1 = (double)(float)(f12 / f13);
-    return f1;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+typedef struct Config_82410670 {
+    char pad[0x568];
+    float scale;
+} Config_82410670;
+
+typedef struct Owner_82410670 {
+    char pad[0x24];
+    Config_82410670 **config;
+    char pad28[0x1e0 - 0x28];
+    __vector4 direction;
+} Owner_82410670;
+
+extern const float lbl_821954B0[];
+extern const float lbl_8218EC10;
+extern const float ltcg_pool_0_0f;
+
+float fn_82410670(Owner_82410670 *self)
+{
+    float length = Length3(self->direction).vector4_f32[0];
+    float scale = (*self->config)->scale * lbl_821954B0[15];
+    float result = ltcg_pool_0_0f;
+    if (length > lbl_8218EC10 && scale > lbl_8218EC10)
+        result = length / scale;
+    return result;
 }

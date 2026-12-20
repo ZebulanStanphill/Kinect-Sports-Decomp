@@ -1,41 +1,36 @@
-extern unsigned int *auStack_110;
-extern unsigned int *auStack_90;
-extern int fn_82358FD8();
-extern int fn_82528EE0();
-extern float lbl_82192488;
+typedef struct Objective_823ABD00 {
+    char pad[0x8c];
+    float value;
+} Objective_823ABD00;
 
+typedef struct Settings_823ABD00 {
+    int header[6];
+    float values[38];
+} Settings_823ABD00;
 
-unsigned __int64 fn_823ABD00(int param_1,unsigned __int64 param_2)
+extern const Settings_823ABD00 lbl_82192438;
+extern char lbl_82196582[];
+extern unsigned short lbl_832991B8[];
+extern int fn_82358FD8(void *, unsigned short *, int, const char *);
+extern int fn_82528EE0(unsigned short *, int, const unsigned short *, ...);
 
+static __forceinline int clamp_823ABD00(int value)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned char auStack_110 [128];
-  unsigned char auStack_90 [128];
-  
-  fn_82358FD8(param_2,auStack_90,0x40,0xffffffff821b5960);
-  uVar4 = 0xffffffffU - ((int)*(float *)(param_1 + 0x8c) >> 0x1f) & (int)*(float *)(param_1 + 0x8c);
-  if ((int)uVar4 >= 0x63) {
-    uVar4 = 99;
-  }
-  uVar3 = (unsigned int)((*(float *)(param_1 + 0x8c) - (float)(__int64)(int)*(float *)(param_1 + 0x8c)) *
-                lbl_82192488);
-  uVar3 = 0xffffffffU - ((int)uVar3 >> 0x1f) & uVar3;
-  if ((int)uVar3 >= 0x63) {
-    uVar3 = 99;
-  }
-  uVar2 = 0xffffffff821b597c;
-  if ((int)uVar3 >= 10) {
-    uVar2 = 0xffffffff82196582;
-  }
-  uVar1 = 0xffffffff82196582;
-  if ((int)uVar4 <= 9) {
-    uVar1 = 0xffffffff821b597c;
-  }
-  fn_82528EE0(auStack_110,0x40,0xffffffff821b5980,uVar1,uVar4,uVar3,uVar2);
-  fn_82528EE0(0xffffffff832991b8,0x40,auStack_90,auStack_110);
-  return 0xffffffff832991b8;
+    value = value < 0 ? 0 : value;
+    return value < 99 ? value : 99;
 }
 
+unsigned short *fn_823ABD00(Objective_823ABD00 *self, void *context)
+{
+    unsigned short format[64];
+    unsigned short text[64];
+    int whole, fraction;
+
+    fn_82358FD8(context, format, 64, "tabletennistwinbatobjective");
+    whole = clamp_823ABD00((int)self->value);
+    fraction = clamp_823ABD00((int)((self->value - (int)self->value) * lbl_82192438.values[14]));
+    fn_82528EE0(text, 64, L"%s%d.%d%s", whole < 10 ? "0" : lbl_82196582, whole, fraction,
+                fraction < 10 ? "0" : lbl_82196582);
+    fn_82528EE0(lbl_832991B8, 64, format, text);
+    return lbl_832991B8;
+}

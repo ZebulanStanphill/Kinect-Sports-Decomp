@@ -1,46 +1,38 @@
-extern int fn_82381BC0();
-extern int fn_8265C9E0();
-extern int fn_82897BD0();
-extern int fn_828BE158();
-extern int fn_828C77A8();
-extern int fn_82A4AAA8();
+typedef struct Node_8288DAD8 {
+    struct Node_8288DAD8 *next;
+    int pad[3];
+    void *item;
+} Node_8288DAD8;
 
+typedef struct Manager_8288DAD8 {
+    char pad[0x230];
+    Node_8288DAD8 *head;
+} Manager_8288DAD8;
 
-void fn_8288DAD8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct State_8288DAD8 {
+    int pad[4];
+    Manager_8288DAD8 *manager;
+} State_8288DAD8;
 
+extern int fn_82A4AAA8(void *);
+extern void *fn_8265C9E0(unsigned int);
+extern void *fn_828C77A8(void *, State_8288DAD8 *, void *, void *, void *);
+extern int fn_82897BD0(void *);
+extern void fn_828BE158(Manager_8288DAD8 *, void *, int, int);
+extern void fn_82381BC0(Node_8288DAD8 **);
+
+void fn_8288DAD8(State_8288DAD8 *self, void *except, void *arg)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  int iVar6;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar7;
-  int aiStack_40;
-  
-  piVar1 = *(int **)(*(int *)(param_1 + 0x10) + 0x230);
-  aiStack_40 = *piVar1;
-  if ((int *)aiStack_40 != piVar1) {
-    do {
-      uVar7 = (unsigned __int64)*(unsigned int *)(aiStack_40 + 0x10);
-      if (uVar7 != (param_2 & 0xffffffff)) {
-        iVar6 = fn_82A4AAA8(uVar7);
-        if (iVar6 != 2) {
-          uVar3 = fn_8265C9E0(0xa8);
-          if ((uVar3 & 0xffffffff) == 0) {
-            uVar4 = 0;
-          }
-          else {
-            uVar4 = fn_828C77A8(uVar3,param_1,uVar7,param_2,param_3);
-          }
-          uVar2 = *(unsigned int *)(param_1 + 0x10);
-          uVar5 = fn_82897BD0(uVar7);
-          fn_828BE158(uVar2,uVar4,uVar5,1);
-        }
-      }
-      fn_82381BC0(&aiStack_40);
-    } while (aiStack_40 != *(int *)(*(int *)(param_1 + 0x10) + 0x230));
-  }
-  return;
+    Node_8288DAD8 *head = self->manager->head, *it = head->next;
+    if (it != head)
+        do {
+            void *item = it->item;
+            if (item != except && fn_82A4AAA8(item) != 2) {
+                void *mem = fn_8265C9E0(0xa8);
+                void *obj = mem ? fn_828C77A8(mem, self, item, except, arg) : 0;
+                Manager_8288DAD8 *manager = self->manager;
+                fn_828BE158(manager, obj, fn_82897BD0(item), 1);
+            }
+            fn_82381BC0(&it);
+        } while (it != self->manager->head);
 }
-

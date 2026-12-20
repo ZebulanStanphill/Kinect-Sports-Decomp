@@ -27141,7 +27141,7 @@ auto_match/func_8240C1F0.c:
 	.pdata      start:0x821E8958 end:0x821E8960
 	.text       start:0x8240C1F0 end:0x8240C344
 
-auto_match/func_8240C348.c:
+auto_match/func_8240C348.cpp:
 	.pdata      start:0x821E8960 end:0x821E8968
 	.text       start:0x8240C348 end:0x8240C494
 
