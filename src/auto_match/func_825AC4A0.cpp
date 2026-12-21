@@ -1,131 +1,166 @@
+// Registers an object in the global std::map from an id to a std::set of (handle, object) entries: when
+// the map has no set for the object's id yet it inserts an empty one, then it inserts the object's entry
+// into the id's set. The map and set code is what the containers' find, insert and destructors inline;
+// the out-of-line members keep their fn_ names. Exact only when compiled with 825ACD10 (the map's
+// operator[]) in the same link-time code generation set: that is what lets the result of the last insert
+// share the stack slot of the key temporary.
 #include "stdext/xmemory.h"
 
-struct X;
+struct Handle_825AC4A0;
 extern "C" {
-X *fn_828B5580(X *self, const X *src);
-void fn_828B55B0(X *self);
+Handle_825AC4A0 *fn_828B5580(Handle_825AC4A0 *self, const Handle_825AC4A0 *src);
+void fn_828B55B0(Handle_825AC4A0 *self);
 }
-struct X {
+
+struct Handle_825AC4A0 {
     void *p;
     void *rep;
-    X(const X &o) { fn_828B5580(this, &o); }
-    ~X() { fn_828B55B0(this); }
+
+    Handle_825AC4A0(const Handle_825AC4A0 &o)
+    {
+        fn_828B5580(this, &o);
+    }
+
+    ~Handle_825AC4A0()
+    {
+        fn_828B55B0(this);
+    }
 };
 
-struct Obj;
+struct Object_825AC4A0;
 
-struct Entry {
-    X x;
-    Obj *obj;
-    Entry(const X &a, Obj *o) : x(a), obj(o) {}
+struct Entry_825AC4A0 {
+    Handle_825AC4A0 x;
+    Object_825AC4A0 *obj;
+
+    Entry_825AC4A0(const Handle_825AC4A0 &a, Object_825AC4A0 *o) : x(a), obj(o)
+    {
+    }
 };
 
-struct SNode {
-    SNode *left;
-    SNode *parent;
-    SNode *right;
-    Entry val;
+struct SetNode_825AC4A0 {
+    SetNode_825AC4A0 *left;
+    SetNode_825AC4A0 *parent;
+    SetNode_825AC4A0 *right;
+    Entry_825AC4A0 val;
     char color;
     char isnil;
 };
 
-struct SIter {
-    SNode *ptr;
+struct SetIter_825AC4A0 {
+    SetNode_825AC4A0 *ptr;
 };
 
-struct Set {
+struct Set_825AC4A0 {
     int comp;
-    SNode *head;
+    SetNode_825AC4A0 *head;
     unsigned int size;
     int alval;
 };
 
-struct MPair {
+struct MapValue_825AC4A0 {
     unsigned int first;
-    Set second;
+    Set_825AC4A0 second;
 };
 
-struct MNode {
-    MNode *left;
-    MNode *parent;
-    MNode *right;
-    MPair val;
+struct MapNode_825AC4A0 {
+    MapNode_825AC4A0 *left;
+    MapNode_825AC4A0 *parent;
+    MapNode_825AC4A0 *right;
+    MapValue_825AC4A0 val;
     char color;
     char isnil;
 };
 
-struct MIter {
-    MNode *ptr;
+struct MapIter_825AC4A0 {
+    MapNode_825AC4A0 *ptr;
 };
 
-struct MPairIb {
-    MIter first;
+struct MapInserted_825AC4A0 {
+    MapIter_825AC4A0 first;
     bool second;
-    MPairIb() {}
+
+    MapInserted_825AC4A0()
+    {
+    }
 };
 
-struct SPairIb {
-    SIter first;
+struct SetInserted_825AC4A0 {
+    SetIter_825AC4A0 first;
     bool second;
-    SPairIb() {}
+
+    SetInserted_825AC4A0()
+    {
+    }
 };
 
-struct SIterR {
-    SNode *ptr;
-    SIterR() {}
+struct SetErased_825AC4A0 {
+    SetNode_825AC4A0 *ptr;
+
+    SetErased_825AC4A0()
+    {
+    }
 };
 
-struct Map {
+struct Map_825AC4A0 {
     int comp;
-    MNode *head;
+    MapNode_825AC4A0 *head;
     unsigned int size;
 };
 
-struct Info {
+struct Info_825AC4A0 {
     char pad[0x28];
     unsigned int id;
 };
 
-struct Obj {
+struct Object_825AC4A0 {
     char pad[0x10];
-    Info *info;
-    X x;
-    unsigned int GetId() { return info->id; }
+    Info_825AC4A0 *info;
+    Handle_825AC4A0 x;
+
+    unsigned int GetId()
+    {
+        return info->id;
+    }
 };
 
 extern "C" {
-Map *fn_825AA5F8(void);
-Set *fn_825ACD10(Map *m, const unsigned int &key);
-MPairIb fn_825ADF18(Map *m, MNode *node);
-SIterR fn_825AD738(Set *s, SIter first, SIter last);
-SPairIb fn_825AE1A0(Set *s, SNode *node);
-Set *fn_825AD818(Set *self, Set *other);
+Map_825AC4A0 *fn_825AA5F8(void);
+Set_825AC4A0 *fn_825ACD10(Map_825AC4A0 *m, const unsigned int &key);
+MapInserted_825AC4A0 fn_825ADF18(Map_825AC4A0 *m, MapNode_825AC4A0 *node);
+SetErased_825AC4A0 fn_825AD738(Set_825AC4A0 *s, SetIter_825AC4A0 first, SetIter_825AC4A0 last);
+SetInserted_825AC4A0 fn_825AE1A0(Set_825AC4A0 *s, SetNode_825AC4A0 *node);
+Set_825AC4A0 *fn_825AD818(Set_825AC4A0 *self, Set_825AC4A0 *other);
 void fn_8265CA20(void *p);
 }
 
-inline void *operator new(unsigned int, void *p) { return p; }
-
-static inline void SetInsert(Set *s2, const Entry &v)
+inline void *operator new(unsigned int, void *p)
 {
-    SNode *n2 = std::_Allocate(1, (SNode *)0);
+    return p;
+}
+
+// std::set::insert(value_type &&): buys a node for the value and inserts it.
+static inline void SetInsert(Set_825AC4A0 *s2, const Entry_825AC4A0 &v)
+{
+    SetNode_825AC4A0 *n2 = std::_Allocate(1, (SetNode_825AC4A0 *)0);
     n2->left = s2->head;
     n2->parent = s2->head;
     n2->right = s2->head;
     n2->color = 0;
     n2->isnil = 0;
-    ::new ((void *)&n2->val) Entry(v);
+    ::new ((void *)&n2->val) Entry_825AC4A0(v);
     fn_825AE1A0(s2, n2);
 }
 
-extern "C" void fn_825AC4A0(Obj *self)
+extern "C" void fn_825AC4A0(Object_825AC4A0 *self)
 {
-    Set s;
-    MPair v;
+    Set_825AC4A0 s;
+    MapValue_825AC4A0 v;
     unsigned int key = self->info->id;
-    MIter end = { fn_825AA5F8()->head };
-    Map *m = fn_825AA5F8();
-    MNode *p = m->head->parent;
-    MNode *w = m->head;
+    MapIter_825AC4A0 end = {fn_825AA5F8()->head};
+    Map_825AC4A0 *m = fn_825AA5F8();
+    MapNode_825AC4A0 *p = m->head->parent;
+    MapNode_825AC4A0 *w = m->head;
     while (!p->isnil) {
         if (p->val.first < key) {
             p = p->right;
@@ -134,10 +169,10 @@ extern "C" void fn_825AC4A0(Obj *self)
             p = p->left;
         }
     }
-    MIter where;
+    MapIter_825AC4A0 where;
     where.ptr = w;
-    MIter e2;
-    MIter *f;
+    MapIter_825AC4A0 e2;
+    MapIter_825AC4A0 *f;
     if (where.ptr == m->head || key < where.ptr->val.first) {
         e2.ptr = m->head;
         f = &e2;
@@ -147,7 +182,7 @@ extern "C" void fn_825AC4A0(Obj *self)
     if (f->ptr == end.ptr) {
         unsigned int k = self->info->id;
         s.size = 0;
-        s.head = std::_Allocate(1, (SNode *)0);
+        s.head = std::_Allocate(1, (SetNode_825AC4A0 *)0);
         s.head->left = s.head;
         s.head->parent = s.head;
         s.head->right = s.head;
@@ -155,33 +190,33 @@ extern "C" void fn_825AC4A0(Obj *self)
         s.head->isnil = 1;
         v.first = k;
         fn_825AD818(&v.second, &s);
-        Map *m2 = fn_825AA5F8();
-        MNode *n = std::_Allocate(1, (MNode *)0);
+        Map_825AC4A0 *m2 = fn_825AA5F8();
+        MapNode_825AC4A0 *n = std::_Allocate(1, (MapNode_825AC4A0 *)0);
         n->left = m2->head;
         n->parent = m2->head;
         n->right = m2->head;
         n->color = 0;
         n->isnil = 0;
-        MPair *pv = &n->val;
+        MapValue_825AC4A0 *pv = &n->val;
         if (pv != 0) {
             pv->first = v.first;
             fn_825AD818(&pv->second, &v.second);
         }
         fn_825ADF18(m2, n);
         {
-            SIter b, e;
+            SetIter_825AC4A0 b, e;
             b.ptr = v.second.head->left;
             e.ptr = v.second.head;
             fn_825AD738(&v.second, b, e);
             fn_8265CA20(v.second.head);
         }
         {
-            SIter b, e;
+            SetIter_825AC4A0 b, e;
             b.ptr = s.head->left;
             e.ptr = s.head;
             fn_825AD738(&s, b, e);
             fn_8265CA20(s.head);
         }
     }
-    SetInsert(fn_825ACD10(fn_825AA5F8(), self->GetId()), Entry(X(self->x), self));
+    SetInsert(fn_825ACD10(fn_825AA5F8(), self->GetId()), Entry_825AC4A0(Handle_825AC4A0(self->x), self));
 }

@@ -19,44 +19,51 @@ typedef struct Owner_82C2A538 {
     List_82C2A538 *list;
 } Owner_82C2A538;
 
-extern "C" int fn_82C10B28(int, int, void *);
+extern "C" int fn_82C10B28(int heap, int tag, void *slot);
 
+/* Unlinks node from the owner's list, then frees its payload and the node itself. Returns 0x80500009
+   when the list does not hold node. */
 extern "C" int fn_82C2A538(Owner_82C2A538 *owner, Node_82C2A538 *node)
 {
     List_82C2A538 *list = owner->list;
     Node_82C2A538 *cur = 0;
     int result;
-    if (list->last != 0) {
-        for (cur = list->first; cur != 0; cur = cur->next) {
-            if (cur == node) {
-                if (cur == list->first) {
-                    list->first = cur->next;
-                }
-                if (cur == list->last) {
-                    list->last = list->last->prev;
-                    if (list->last != 0) {
-                        list->last->next = 0;
-                    }
-                } else {
-                    if (cur->next != 0) {
-                        cur->next->prev = cur->prev;
-                    }
-                    if (cur->prev != 0) {
-                        cur->prev->next = cur->next;
-                    }
-                }
-                list->count--;
-                if (list->count == 0) {
-                    list->last = 0;
-                    list->first = 0;
-                }
-                result = fn_82C10B28(list->target, 0x1f, &cur->notification);
-                if (result >= 0) {
-                    result = fn_82C10B28(list->target, 0x1f, &cur);
-                }
-                return result;
-            }
+
+    if (list->last == 0) {
+        return 0x80500009;
+    }
+    for (cur = list->first;; cur = cur->next) {
+        if (cur == 0) {
+            return 0x80500009;
+        }
+        if (cur == node) {
+            break;
         }
     }
-    return 0x80500009;
+    if (cur == list->first) {
+        list->first = cur->next;
+    }
+    if (cur == list->last) {
+        list->last = list->last->prev;
+        if (list->last != 0) {
+            list->last->next = 0;
+        }
+    } else {
+        if (cur->next != 0) {
+            cur->next->prev = cur->prev;
+        }
+        if (cur->prev != 0) {
+            cur->prev->next = cur->next;
+        }
+    }
+    list->count--;
+    if (list->count == 0) {
+        list->last = 0;
+        list->first = 0;
+    }
+    result = fn_82C10B28(list->target, 0x1f, &cur->notification);
+    if (result >= 0) {
+        result = fn_82C10B28(list->target, 0x1f, &cur);
+    }
+    return result;
 }

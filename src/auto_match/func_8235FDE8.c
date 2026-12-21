@@ -1,9 +1,6 @@
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
-
-__vector4 __vspltw(__vector4 v, unsigned int i);
-void __stvewx(__vector4 v, void *base, int offset);
+// Creates a model from a description: owner, resource, optional parent, position and rotation,
+// then sets bit 1 in both of the new model's part flag words and returns the model.
+#include "xdk/vectorintrinsics.h"
 
 typedef struct ModelDesc_8235FDE8 {
     char pad0[0x4b];
@@ -47,7 +44,8 @@ static __forceinline void StoreFloat3(float *dst, __vector4 v)
     __stvewx(z, dst, 8);
 }
 
-void fn_8235FDE8(int owner, int *resource, unsigned int *parent, __vector4 position, __vector4 rotation)
+Model_8235FDE8 *fn_8235FDE8(int owner, int *resource, unsigned int *parent, __vector4 position,
+                            __vector4 rotation)
 {
     ModelDesc_8235FDE8 desc;
     void *source;
@@ -70,4 +68,5 @@ void fn_8235FDE8(int owner, int *resource, unsigned int *parent, __vector4 posit
     for (i = 0; i < 2; i++) {
         parts->flags[i] |= 2;
     }
+    return model;
 }

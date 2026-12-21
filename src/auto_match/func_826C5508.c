@@ -52,6 +52,7 @@ Target_826C5508 *fn_826C5508(Target_826C5508 *self, Name_826C5508 **name, unsign
     unsigned char caseSensitive = fn_8269A418() > 6;
     Name_826C5508 *key = *name;
     Context_826C5508 *context = &self->context;
+    const char *end;
 
     if ((unsigned char)(key->flags >> 31)) {
         if (caseSensitive) {
@@ -86,8 +87,10 @@ Target_826C5508 *fn_826C5508(Target_826C5508 *self, Name_826C5508 **name, unsign
         }
     }
     if (key->text[0] == '_' && allowLevels) {
-        const char *end = 0;
-        int level = fn_826F5C10(key->text, &end, caseSensitive);
+        int level;
+
+        end = 0;
+        level = fn_826F5C10(key->text, &end, caseSensitive);
 
         if (level != -1 && *end == 0) {
             return fn_826F6FA8(self->levels, level);

@@ -23,6 +23,9 @@ double __fsel(double test, double nonnegative, double negative);
 
 void fn_825B0BD0(Archive_825B0BD0 *self, Layout_825B0BD0 *layout)
 {
+    /* The layout is reached through two names; which reads go through the copy decides how the
+       compiler regroups the padded-size sums. */
+    Layout_825B0BD0 *sizes = layout;
     Section_825B0BD0 *section;
     unsigned int size;
     unsigned int alignment;
@@ -40,14 +43,14 @@ void fn_825B0BD0(Archive_825B0BD0 *self, Layout_825B0BD0 *layout)
     }
     dataOffset = (unsigned int)fn_8284FD98(self);
     dataOffset += (size + 15) & ~15u;
-    layout->dataSize = dataOffset + layout->dataSize;
+    layout->dataSize = dataOffset + sizes->dataSize;
 
     fn_828176F0(self->sections, ".gpu", &section);
     if (section != 0) {
         size = fn_82817868(section);
         alignment = fn_82817870(section);
         if (size != 0) {
-            unsigned int gpuAlignment = layout->gpuAlignment;
+            unsigned int gpuAlignment = sizes->gpuAlignment;
             mask = alignment - 1;
             chosen = __fsel((double)(gpuAlignment - alignment), (double)gpuAlignment, (double)alignment);
             layout->gpuSize += ((mask - ((mask + size) & mask)) + size);
@@ -60,7 +63,7 @@ void fn_825B0BD0(Archive_825B0BD0 *self, Layout_825B0BD0 *layout)
         alignment = fn_82817870(section);
         if (size != 0) {
             mask = alignment - 1;
-            layout->cachedSize = layout->cachedSize - ((size + mask) & mask) + mask + size;
+            sizes->cachedSize = sizes->cachedSize - ((size + mask) & mask) + mask + size;
             chosen = __fsel((double)(layout->cachedAlignment - alignment), (double)layout->cachedAlignment,
                             (double)alignment);
             layout->cachedAlignment = (unsigned int)chosen;

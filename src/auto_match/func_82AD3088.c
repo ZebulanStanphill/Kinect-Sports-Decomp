@@ -6,17 +6,12 @@ typedef struct BitSet_82AD3088 {
 typedef struct Inst_82AD3088 {
     int pad0;
     int pad4;
-    union {
-        unsigned int word;
-        struct {
-            unsigned int pad : 10;
-            unsigned int a : 3;
-            unsigned int pad2 : 2;
-            unsigned int b : 3;
-            unsigned int op : 7;
-            unsigned int rest : 7;
-        } f;
-    } u;
+    unsigned int pad8 : 10; /* 0x08 */
+    unsigned int a : 3;
+    unsigned int pad8b : 2;
+    unsigned int b : 3;
+    unsigned int op : 7;
+    unsigned int rest : 7;
 } Inst_82AD3088;
 
 typedef struct Block_82AD3088 Block_82AD3088;
@@ -25,13 +20,13 @@ struct Block_82AD3088 {
     unsigned int prev; /* 0x00: tagged address of the link that points here */
     unsigned int next; /* 0x04: tagged */
     char pad08[0x18];
-    unsigned int head;   /* 0x20 */
-    unsigned int tail;   /* 0x24 */
+    unsigned int head;     /* 0x20 */
+    unsigned int tail;     /* 0x24 */
     BitSet_82AD3088 *live; /* 0x28 */
     char pad2c[4];
-    unsigned int flags;  /* 0x30 */
+    unsigned int flags; /* 0x30 */
     char pad34[0x18];
-    unsigned int state;  /* 0x4c */
+    unsigned int state;     /* 0x4c */
     Block_82AD3088 *parent; /* 0x50 */
     char pad54[0x1c];
     Block_82AD3088 *owner; /* 0x70 */
@@ -47,7 +42,7 @@ typedef struct List_82AD3088 {
     unsigned int next;
 } List_82AD3088;
 
-extern char *fn_82ABDD90(void *ctx, unsigned int op, unsigned int a, unsigned int b);
+extern int fn_82ABDD90(void *layout, int op, unsigned int a, int b);
 
 static __forceinline Block_82AD3088 *First_82AD3088(List_82AD3088 *list)
 {
@@ -72,9 +67,14 @@ static __forceinline int IsLive_82AD3088(BitSet_82AD3088 *set, unsigned int id)
     return (set->words[id >> 5] & (1 << (id & 0x1f))) != 0;
 }
 
-static __forceinline int IsLive2_82AD3088(BitSet_82AD3088 *set, unsigned int id)
+/* Tests the live set of the block that a load instruction's source operand refers to. The block
+   lookup stays inside the bit-test expression: routing it through IsLive_82AD3088 or a local
+   swaps the operands of the indexed load. */
+static __forceinline int SourceLive_82AD3088(List_82AD3088 *list, Inst_82AD3088 *inst, unsigned int id)
 {
-    return ((1 << (id & 0x1f)) & set->words[id >> 5]) != 0;
+    return ((*(Block_82AD3088 **)((char *)inst - 0x10 + fn_82ABDD90(list, inst->op, inst->a, inst->b)))
+                ->live->words[id >> 5] &
+            (1 << (id & 0x1f))) != 0;
 }
 
 static __forceinline unsigned char IsLoad_82AD3088(unsigned int op)
@@ -97,7 +97,8 @@ void fn_82AD3088(List_82AD3088 *list, Block_82AD3088 *owner, Value_82AD3088 *val
     Inst_82AD3088 *inst;
 
     for (block = First_82AD3088(list); block != 0;) {
-        if (IsLive_82AD3088(block->live, value->id & 0x7ffff) && (exclude == 0 || !IsLive_82AD3088(block->live, exclude->id & 0x7ffff))) {
+        if (IsLive_82AD3088(block->live, value->id & 0x7ffff) &&
+            (exclude == 0 || !IsLive_82AD3088(block->live, exclude->id & 0x7ffff))) {
             if (((block->flags >> 24) & 1) == side && (unsigned char)((block->state >> 22) & 1) &&
                 ((block->state >> 23) & 1) == inner) {
                 up = block->owner;
@@ -128,11 +129,8 @@ void fn_82AD3088(List_82AD3088 *list, Block_82AD3088 *owner, Value_82AD3088 *val
             after->next = (unsigned int)node;
             where = block;
             if (!(block->tail & 1) && (inst = (Inst_82AD3088 *)((block->head & ~1u) - 0x28)) != 0 &&
-                IsLoad_82AD3088(inst->u.f.op)) {
-                unsigned int id = value->id & 0x7ffff;
-                Block_82AD3088 *src = *(Block_82AD3088 **)(fn_82ABDD90(list, inst->u.f.op, inst->u.f.a, inst->u.f.b) + ((int)inst - 0x10));
-
-                if (IsLive_82AD3088(src->live, id)) {
+                IsLoad_82AD3088(inst->op)) {
+                if (SourceLive_82AD3088(list, inst, value->id & 0x7ffff)) {
                     goto next;
                 }
                 block->flags |= 0x4000000;

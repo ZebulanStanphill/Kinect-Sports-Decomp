@@ -5,7 +5,8 @@ class Owner_82FA87C8
     virtual void Stop(int arg); /* 0x4 */
     virtual void Pause();       /* 0x8 */
     virtual void Slot3();
-    virtual void Apply(unsigned char *setting); /* 0x10 */
+    /* forwards the setting and its new value (the sibling at 0x82FA9178 passes both on) */
+    virtual void Apply(unsigned char *setting, unsigned char value); /* 0x10 */
     char pad4[0x10];
 };
 
@@ -39,7 +40,7 @@ void Sound_82FA87C8::SetLevel(int flags, float value, bool now)
         release = true;
     case 0x1000000:
         volume = (unsigned char)(lbl_8216CBEC * ((value - lbl_8216C698) * lbl_82005CCC));
-        Apply(&volume);
+        Apply(&volume, volume);
         if (now) {
             stopPending = 0;
             if (release) {
@@ -51,7 +52,7 @@ void Sound_82FA87C8::SetLevel(int flags, float value, bool now)
         release = true;
     case 0x8000000:
         pitch = (unsigned char)(lbl_8216CBEC * ((value - lbl_8216C698) * lbl_82005CCC));
-        Apply(&pitch);
+        Apply(&pitch, pitch);
         if (now) {
             pausePending = 0;
             if (release) {

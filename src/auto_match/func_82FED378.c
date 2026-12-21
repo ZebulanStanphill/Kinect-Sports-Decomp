@@ -139,8 +139,8 @@ void fn_82FED378(List_82FED378 *list)
     it.cur = list->head;
     it.prev = 0;
     while (it.cur != 0) {
-        if (it.cur->record.type == 2) {
-            Node_82FED378 *node = it.cur;
+        Node_82FED378 *node = it.cur;
+        if (node->record.type == 2) {
             fn_830245A0(list->lock);
             RemoveKeys(&lbl_831BC794, node);
             it = Erase(list, it);
@@ -148,8 +148,8 @@ void fn_82FED378(List_82FED378 *list)
             DestroyComponent(&node->component);
             fn_82FA5190(lbl_831BC770, node);
         } else {
-            it.prev = it.cur;
-            it.cur = it.cur->next;
+            it.prev = node;
+            it.cur = node->next;
         }
     }
 }

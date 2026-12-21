@@ -1,3 +1,8 @@
+/* Video encoder: applies a new frame size. Records the size and its half-macroblock flags, derives the
+   macroblock dimensions, marks for every macroblock which frame edges it touches (bit 0 left, bit 1 top,
+   bit 2 right, bit 3 bottom), sets the size dependent limits, lays out the buffers and slices for the new
+   size and rewinds the four reference planes. Returns 0, or the layout error after releasing the
+   encoder's resources. */
 typedef struct MbInfo_82E98828 {
     char pad0[0x78];
     unsigned int edges; /* 0x78 */
@@ -11,8 +16,8 @@ typedef struct RefPlane_82E98828 {
     int fc;     /* 0x0c */
     int base;   /* 0x10 */
     char pad14[0xbc - 0x14];
-    int fbc;    /* 0xbc */
-    int fc0;    /* 0xc0 */
+    int fbc; /* 0xbc */
+    int fc0; /* 0xc0 */
     char padc4[0x3c8 - 0xc4];
 } RefPlane_82E98828;
 
@@ -55,7 +60,7 @@ typedef struct Encoder_82E98828 {
     int f6df8; /* 0x6df8 */
 } Encoder_82E98828;
 
-extern void fn_82E953A0(Encoder_82E98828 *enc);
+extern void fn_82E953A0(Encoder_82E98828 *enc, int width, int height);
 extern int fn_82E94E58(Encoder_82E98828 *enc);
 extern void fn_82E871A0(Encoder_82E98828 *enc);
 
@@ -68,12 +73,13 @@ int fn_82E98828(Encoder_82E98828 *enc, int width, int height)
     int rem;
     int i;
     int hr;
+    RefPlane_82E98828 *ref;
 
     enc->width = width;
     enc->height = height;
     enc->area = width * height;
     enc->alignFlags = ((((height - 1) & 8) * 2 + ((width - 1) & 8)) ^ 0x18) >> 3;
-    fn_82E953A0(enc);
+    fn_82E953A0(enc, width, height);
     index = 0;
     for (y = 0; y < enc->mbHeight; y++) {
         for (x = 0; x < enc->mbWidth; x++) {
@@ -129,11 +135,11 @@ int fn_82E98828(Encoder_82E98828 *enc, int width, int height)
         fn_82E871A0(enc);
         return hr;
     }
-    for (i = 0; i < 4; i++) {
-        enc->refs[i].cur = enc->refs[i].base;
-        enc->refs[i].offset = 0;
-        enc->refs[i].f8 = enc->refs[i].fbc;
-        enc->refs[i].fc = enc->refs[i].fc0;
+    for (i = 0, ref = enc->refs; i < 4; i++, ref++) {
+        ref->cur = ref->base;
+        ref->offset = 0;
+        ref->f8 = ref->fbc;
+        ref->fc = ref->fc0;
     }
     return 0;
 }

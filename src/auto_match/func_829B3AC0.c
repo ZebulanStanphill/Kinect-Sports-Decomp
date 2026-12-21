@@ -1,73 +1,79 @@
-typedef struct Item_829B3AC0 {
-  int pad[0x16];
-  unsigned int f58;
-  unsigned int f5c;
-} Item_829B3AC0;
-typedef struct Flags_829B3AC0 {
-  unsigned int flags;
-} Flags_829B3AC0;
-typedef struct Ctx_829B3AC0 {
-  int pad0;
-  int pad1[4];
-  Item_829B3AC0 **items;
-  Flags_829B3AC0 **flags;
-} Ctx_829B3AC0;
-typedef struct Obj_829B3AC0 {
-  int pad0;
-  Ctx_829B3AC0 *ctx;
-  unsigned int *countsA;
-  unsigned int *startsA;
-  unsigned int *idxA;
-  int pad1[2];
-  unsigned int *countsB;
-  unsigned int *startsB;
-  unsigned int *idxB;
-  int *delta;
-  unsigned int *prefix;
-  int pad2[2];
-  unsigned int n;
-  unsigned int *ids;
-} Obj_829B3AC0;
+typedef struct Edge_829B3AC0 {
+    char pad0[0x58];
+    unsigned int node;   /* 0x58 */
+    unsigned int active; /* 0x5c */
+} Edge_829B3AC0;
 
-void fn_829B3AC0(Obj_829B3AC0 *o, unsigned int *total, unsigned int *maxv)
+typedef struct NodeInfo_829B3AC0 {
+    unsigned int flags;
+} NodeInfo_829B3AC0;
+
+typedef struct Context_829B3AC0 {
+    char pad0[0x14];
+    Edge_829B3AC0 **edges;     /* 0x14 */
+    NodeInfo_829B3AC0 **nodes; /* 0x18 */
+} Context_829B3AC0;
+
+typedef struct Graph_829B3AC0 {
+    int unk0;
+    Context_829B3AC0 *context; /* 0x04 */
+    unsigned int *inCounts;    /* 0x08 */
+    unsigned int *inStarts;    /* 0x0c */
+    unsigned int *inEdges;     /* 0x10 */
+    int pad14[2];
+    unsigned int *outCounts; /* 0x1c */
+    unsigned int *outStarts; /* 0x20 */
+    unsigned int *outEdges;  /* 0x24 */
+    int *delta;              /* 0x28 */
+    unsigned int *before;    /* 0x2c */
+    int pad30[2];
+    unsigned int orderCount; /* 0x38 */
+    unsigned int *order;     /* 0x3c */
+} Graph_829B3AC0;
+
+void fn_829B3AC0(Graph_829B3AC0 *graph, unsigned int *outSum, unsigned int *outMax)
 {
-  unsigned int acc = 0;
-  unsigned int sum = 0;
-  unsigned int mx = 0;
-  unsigned int k;
-  unsigned int id;
-  unsigned int cnt;
-  unsigned int *p;
-  Flags_829B3AC0 *f;
-  for (k = 0; k < o->n; k++) {
-    id = o->ids[k];
-    f = o->ctx->flags[id];
-    o->prefix[id] = acc;
-    o->delta[id] = 0;
-    if ((f->flags & 0xfff00000) != 0) {
-      p = o->idxA + o->startsA[id];
-      for (cnt = o->countsA[id]; cnt != 0; cnt--, p++) {
-        if (id == o->ctx->items[*p]->f58) {
-          o->delta[id] = o->delta[id] - 1;
+    unsigned int running = 0;
+    unsigned int sum = 0;
+    unsigned int peak = 0;
+    unsigned int k;
+    unsigned int id;
+    unsigned int count;
+    unsigned int j;
+    unsigned int *list;
+    NodeInfo_829B3AC0 *info;
+
+    for (k = 0; k < graph->orderCount; k++) {
+        id = graph->order[k];
+        info = graph->context->nodes[id];
+        graph->before[id] = running;
+        graph->delta[id] = 0;
+        if ((info->flags & 0xfff00000) != 0) {
+            count = graph->inCounts[id];
+            list = &graph->inEdges[graph->inStarts[id]];
+            for (j = 0; j < count; j++) {
+                if (id == graph->context->edges[list[j]]->node) {
+                    graph->delta[id]--;
+                }
+            }
+            count = graph->outCounts[id];
+            list = &graph->outEdges[graph->outStarts[id]];
+            for (j = 0; j < count; j++) {
+                if (graph->context->edges[list[j]]->active != 0) {
+                    graph->delta[id]++;
+                }
+            }
+            sum += running;
+            if (running > peak) {
+                peak = running;
+            }
+            running = graph->delta[id] + running;
         }
-      }
-      p = o->idxB + o->startsB[id];
-      for (cnt = o->countsB[id]; cnt != 0; cnt--, p++) {
-        if (o->ctx->items[*p]->f5c != 0) {
-          o->delta[id] = o->delta[id] + 1;
-        }
-      }
-      sum += acc;
-      if (mx < acc) {
-        mx = acc;
-      }
-      acc = o->delta[id] + acc;
     }
-  }
-  if (total != 0) {
-    *total = sum;
-  }
-  if (maxv != 0) {
-    *maxv = mx;
-  }
+    if (outSum != 0) {
+        *outSum = sum;
+    }
+    if (outMax != 0) {
+        *outMax = peak;
+    }
 }

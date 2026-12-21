@@ -53,12 +53,18 @@ extern void fn_824FC500(void *p);
 extern void fn_82529320(void *p, int a);
 extern void fn_8265CA20(void *p);
 extern void fn_82672C20(int a, const char *s, Local_82474FE8 *l, int n);
-extern float lbl_821CC160;
 extern Glob_82474FE8 *lbl_8327F844;
+
+static void reset_82474FE8(Glob_82474FE8 *g)
+{
+    if (g != 0) {
+        g->f0 = 0;
+        g->f4 = 0;
+    }
+}
 
 void fn_82474FE8(Self_82474FE8 *self)
 {
-    Glob_82474FE8 *g;
     Ctx_82474FE8 *ctx;
     int **obj;
     int i;
@@ -67,11 +73,7 @@ void fn_82474FE8(Self_82474FE8 *self)
     EntryB_82474FE8 *eb;
     Local_82474FE8 s;
 
-    g = lbl_8327F844;
-    if (g != 0) {
-        g->f0 = 0;
-        g->f4 = 0;
-    }
+    reset_82474FE8(lbl_8327F844);
     obj = fn_8249ABC0()->objB0;
     if (obj != 0) {
         s.a = 0;
@@ -96,9 +98,9 @@ void fn_82474FE8(Self_82474FE8 *self)
         fn_8249D278(ctx->valEC, self->id9c);
         self->id9c = -1;
     }
-    f = lbl_821CC160;
-    ea = self->a;
+    f = 0.0f;
     eb = self->b;
+    ea = self->a;
     for (i = 0; i < 2; i++) {
         void *p = ea->ptr;
         if (p != 0) {

@@ -16,7 +16,8 @@ extern char lbl_821970D0[];
 extern char lbl_821970C0[];
 }
 
-namespace derived {
+namespace derived
+{
 extern "C" char lbl_821970F0[];
 }
 
@@ -30,7 +31,7 @@ struct Field_82244CE8 {
 };
 
 struct Group_82244CE8 : Field_82244CE8 {
-    __forceinline void Init()
+    __forceinline Group_82244CE8()
     {
         fn_82240DB8(this, 1);
         size = 8;
@@ -42,43 +43,94 @@ struct Group_82244CE8 : Field_82244CE8 {
 
 struct Entry_82244CE8 {
     char data[0x68];
+
+    __forceinline Entry_82244CE8()
+    {
+        fn_8223B930(this);
+    }
 };
 
-struct List_82244CE8 {
-    Field_82244CE8 header;
-    Entry_82244CE8 entries[8];
+// The three words after the state: last entry index, entries in use and an enable flag.
+struct Range_82244CE8 {
+    int last;
+    int count;
+    int enabled;
+
+    __forceinline void Init()
+    {
+        last = 7;
+        enabled = 1;
+        count = 0;
+    }
+};
+
+struct ListHeader_82244CE8 {
+    char *vtable;
+    int state;
+    Range_82244CE8 range; // 0x08
+    char data[0x58 - 0x14];
+
+    __forceinline ListHeader_82244CE8()
+    {
+        fn_82240DB8(this, 1);
+        range.Init();
+        vtable = lbl_82197718;
+    }
 };
 
 struct FieldA_82244CE8 : Field_82244CE8 {
-    __forceinline void Init() { fn_8223BDA8(this, 1); vtable = lbl_821972AC; }
+    __forceinline FieldA_82244CE8()
+    {
+        fn_8223BDA8(this, 1);
+        vtable = lbl_821972AC;
+    }
 };
 
 struct FieldB_82244CE8 : Field_82244CE8 {
-    __forceinline void Init() { fn_8223C138(this, 1); vtable = lbl_821972BC; }
+    __forceinline FieldB_82244CE8()
+    {
+        fn_8223C138(this, 1);
+        vtable = lbl_821972BC;
+    }
 };
 
 struct FieldC_82244CE8 : Field_82244CE8 {
     char tail[8];
-    __forceinline void Init() { fn_822405D0(this, 1); vtable = lbl_821970D0; }
+
+    __forceinline FieldC_82244CE8()
+    {
+        fn_822405D0(this, 1);
+        vtable = lbl_821970D0;
+    }
 };
 
-struct FieldD_82244CE8 : Field_82244CE8 {
-    __forceinline void Init()
+struct FieldD_82244CE8 {
+    char *vtable;
+    int state;
+    int size;            // 0x08
+    unsigned char empty; // 0x0c
+    char data[0x58 - 0xd];
+
+    __forceinline FieldD_82244CE8()
     {
         fn_82240DB8(this, 3);
         size = 0;
-        *reinterpret_cast<unsigned char *>(&count) = 0;
+        empty = 0;
         vtable = lbl_821970C0;
     }
 };
 
 struct Tail_82244CE8 {
-    __forceinline void Init() { fn_82240688(this); }
+    __forceinline Tail_82244CE8()
+    {
+        fn_82240688(this);
+    }
 };
 
 struct Base_82244CE8 {
     char *vtable;
     char data[0x2fc - 4];
+
     __forceinline Base_82244CE8()
     {
         fn_82240730(this);
@@ -88,56 +140,22 @@ struct Base_82244CE8 {
 
 struct Object_82244CE8 : Base_82244CE8 {
     Group_82244CE8 firstGroup;
-    List_82244CE8 firstList;
+    ListHeader_82244CE8 firstHeader;
+    Entry_82244CE8 firstEntries[8];
     Group_82244CE8 secondGroup;
     FieldA_82244CE8 fieldA;
     FieldB_82244CE8 fieldB;
     FieldC_82244CE8 firstFieldC;
-    List_82244CE8 secondList;
+    ListHeader_82244CE8 secondHeader;
+    Entry_82244CE8 secondEntries[8];
     FieldD_82244CE8 fieldD;
     FieldC_82244CE8 secondFieldC;
     Tail_82244CE8 tail;
 
-    __forceinline Object_82244CE8();
+    __forceinline Object_82244CE8()
+    {
+    }
 };
-
-__forceinline Object_82244CE8::Object_82244CE8()
-{
-    firstGroup.Init();
-    fn_82240DB8(&firstList.header, 1);
-    firstList.header.enabled = 1;
-    firstList.header.count = 0;
-    firstList.header.size = 7;
-    firstList.header.vtable = lbl_82197718;
-    Entry_82244CE8 *entry = firstList.entries;
-    int remaining = 7;
-    do {
-        fn_8223B930(entry);
-        --remaining;
-        ++entry;
-    } while (remaining >= 0);
-
-    remaining = 7;
-    secondGroup.Init();
-    fieldA.Init();
-    fieldB.Init();
-    firstFieldC.Init();
-    fn_82240DB8(&secondList.header, 1);
-    secondList.header.size = 7;
-    secondList.header.count = 0;
-    secondList.header.enabled = 1;
-    secondList.header.vtable = lbl_82197718;
-    entry = secondList.entries;
-    do {
-        fn_8223B930(entry);
-        --remaining;
-        ++entry;
-    } while (remaining >= 0);
-
-    fieldD.Init();
-    secondFieldC.Init();
-    tail.Init();
-}
 
 extern "C" Object_82244CE8 *fn_82244CE8(Object_82244CE8 *self)
 {

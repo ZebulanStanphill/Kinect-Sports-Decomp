@@ -2,128 +2,127 @@
 
 extern "C" {
 void fn_82230300(void *str, int built, unsigned int newsize);
-void fn_82A1EFC0(void *p, int c, unsigned int n);
-extern float lbl_821922C0[];
+void *XMemSet(void *dest, int value, unsigned int size);
 }
 
-struct String {
+/* std::string layout: small buffer or heap pointer, length, capacity */
+struct String_8258BE68 {
     union {
         char buf[16];
         char *ptr;
     } bx;
+
     unsigned int size;
     unsigned int res;
 };
 
-struct Node1 {
-    Node1 *left;
-    Node1 *parent;
-    Node1 *right;
+/* red-black tree head nodes of three std::map members */
+struct MapNodeA_8258BE68 {
+    MapNodeA_8258BE68 *left;
+    MapNodeA_8258BE68 *parent;
+    MapNodeA_8258BE68 *right;
     char value[0x38 - 0xc];
     char color;
     char isnil;
 };
 
-struct Node2 {
-    Node2 *left;
-    Node2 *parent;
-    Node2 *right;
+struct MapNodeB_8258BE68 {
+    MapNodeB_8258BE68 *left;
+    MapNodeB_8258BE68 *parent;
+    MapNodeB_8258BE68 *right;
     char value[0x2c - 0xc];
     char color;
     char isnil;
 };
 
-struct Node3 {
-    Node3 *left;
-    Node3 *parent;
-    Node3 *right;
+struct MapNodeC_8258BE68 {
+    MapNodeC_8258BE68 *left;
+    MapNodeC_8258BE68 *parent;
+    MapNodeC_8258BE68 *right;
     char value[0x30 - 0xc];
     char color;
     char isnil;
 };
 
-struct Obj {
-    int x0;
+struct Owner_8258BE68 {
+    int unk0;
     char pad4[0x190 - 0x4];
-    String str;              /* 0x190 */
+    String_8258BE68 name; /* 0x190 */
     char pad1a8[0x8];
-    int comp1;               /* 0x1b0 */
-    Node1 *head1;            /* 0x1b4 */
-    unsigned int size1;      /* 0x1b8 */
+    int compareA;             /* 0x1b0 */
+    MapNodeA_8258BE68 *headA; /* 0x1b4 */
+    unsigned int sizeA;       /* 0x1b8 */
     char pad1bc[0x4];
-    int comp2;               /* 0x1c0 */
-    Node2 *head2;            /* 0x1c4 */
-    unsigned int size2;      /* 0x1c8 */
-    int al1;                 /* 0x1cc */
-    void *first1;            /* 0x1d0 */
-    void *last1;             /* 0x1d4 */
-    void *end1;              /* 0x1d8 */
+    int compareB;             /* 0x1c0 */
+    MapNodeB_8258BE68 *headB; /* 0x1c4 */
+    unsigned int sizeB;       /* 0x1c8 */
+    int allocatorA;           /* 0x1cc */
+    void *firstA;             /* 0x1d0 */
+    void *lastA;              /* 0x1d4 */
+    void *endA;               /* 0x1d8 */
     char pad1dc[0x4];
-    int comp3;               /* 0x1e0 */
-    Node3 *head3;            /* 0x1e4 */
-    unsigned int size3;      /* 0x1e8 */
-    int al2;                 /* 0x1ec */
-    void *first2;            /* 0x1f0 */
-    void *last2;             /* 0x1f4 */
-    void *end2;              /* 0x1f8 */
-    int x1fc;                /* 0x1fc */
-    int x200;                /* 0x200 */
+    int compareC;             /* 0x1e0 */
+    MapNodeC_8258BE68 *headC; /* 0x1e4 */
+    unsigned int sizeC;       /* 0x1e8 */
+    int allocatorB;           /* 0x1ec */
+    void *firstB;             /* 0x1f0 */
+    void *lastB;              /* 0x1f4 */
+    void *endB;               /* 0x1f8 */
+    int unk1FC;               /* 0x1fc */
+    int unk200;               /* 0x200 */
     char pad204[0x368 - 0x204];
-    char x368[8];            /* 0x368 */
+    char unk368[8]; /* 0x368 */
     char pad370[0xffc - 0x370];
-    int xffc;                /* 0xffc */
-    float x1000;             /* 0x1000 */
-    float x1004;             /* 0x1004 */
+    int unkFFC;    /* 0xffc */
+    float unk1000; /* 0x1000 */
+    float unk1004; /* 0x1004 */
 };
 
-extern "C" Obj *fn_8258BE68(Obj *self)
+extern "C" Owner_8258BE68 *fn_8258BE68(Owner_8258BE68 *self)
 {
-    self->x0 = 0;
-    fn_82230300(&self->str, 0, 0);
+    self->unk0 = 0;
+    fn_82230300(&self->name, 0, 0);
 
-    self->size1 = 0;
-    self->head1 = std::_Allocate(1, (Node1 *)0);
-    self->head1->left = self->head1;
-    self->head1->parent = self->head1;
-    self->head1->right = self->head1;
-    self->head1->color = 1;
-    self->head1->isnil = 1;
+    self->sizeA = 0;
+    self->headA = std::_Allocate(1, (MapNodeA_8258BE68 *)0);
+    self->headA->left = self->headA;
+    self->headA->parent = self->headA;
+    self->headA->right = self->headA;
+    self->headA->color = 1;
+    self->headA->isnil = 1;
 
-    self->size2 = 0;
-    self->head2 = std::_Allocate(1, (Node2 *)0);
-    self->head2->left = self->head2;
-    self->head2->parent = self->head2;
-    self->head2->right = self->head2;
-    self->head2->color = 1;
-    self->head2->isnil = 1;
-    self->first1 = 0;
-    self->last1 = 0;
-    self->end1 = 0;
+    self->sizeB = 0;
+    self->headB = std::_Allocate(1, (MapNodeB_8258BE68 *)0);
+    self->headB->left = self->headB;
+    self->headB->parent = self->headB;
+    self->headB->right = self->headB;
+    self->headB->color = 1;
+    self->headB->isnil = 1;
+    self->firstA = 0;
+    self->lastA = 0;
+    self->endA = 0;
 
-    self->size3 = 0;
-    self->head3 = std::_Allocate(1, (Node3 *)0);
-    self->head3->left = self->head3;
-    self->head3->parent = self->head3;
-    self->head3->right = self->head3;
-    self->head3->color = 1;
-    self->head3->isnil = 1;
-    self->first2 = 0;
-    self->last2 = 0;
-    self->end2 = 0;
+    self->sizeC = 0;
+    self->headC = std::_Allocate(1, (MapNodeC_8258BE68 *)0);
+    self->headC->left = self->headC;
+    self->headC->parent = self->headC;
+    self->headC->right = self->headC;
+    self->headC->color = 1;
+    self->headC->isnil = 1;
+    self->firstB = 0;
+    self->lastB = 0;
+    self->endB = 0;
 
-    self->x1fc = 1;
-    self->x200 = 1;
-    self->xffc = 0;
-    fn_82A1EFC0(self->x368, 0, 8);
+    self->unk1FC = 1;
+    self->unk200 = 1;
+    self->unkFFC = 0;
+    XMemSet(self->unk368, 0, sizeof(self->unk368));
     {
-        String *s = &self->str;
-        s->size = 0;
-        (s->res < 16 ? s->bx.buf : s->bx.ptr)[0] = 0;
+        String_8258BE68 *name = &self->name;
+        name->size = 0;
+        (name->res < 16 ? name->bx.buf : name->bx.ptr)[0] = 0;
     }
-    {
-        float f = lbl_821922C0[5];
-        self->x1004 = f;
-        self->x1000 = f;
-    }
+    self->unk1004 = 20.0f;
+    self->unk1000 = 20.0f;
     return self;
 }

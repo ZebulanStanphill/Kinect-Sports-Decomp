@@ -25,21 +25,23 @@ static __forceinline int Offset(Clock_82C37B50 *c, int t)
 
 static __forceinline int Drift(Clock_82C37B50 *c, int t)
 {
-    int t2;
+    int d;
     if (c->synced != 0 && c->enabled != 0) {
         if (c->source == 0) {
-            return Offset(c, t);
+            d = Offset(c, t);
+        } else {
+            int t2 = fn_82A70D38(c, t);
+            d = Offset(c, t2);
+            d += t2 - t;
         }
-        t2 = fn_82A70D38(c, t);
-        return Offset(c, t2) + (t2 - t);
+    } else if (c->synced != 0) {
+        d = fn_82A70D38(c, t) - t;
+    } else if (c->enabled != 0) {
+        d = Offset(c, t);
+    } else {
+        d = 0;
     }
-    if (c->synced != 0) {
-        return fn_82A70D38(c, t) - t;
-    }
-    if (c->enabled != 0) {
-        return Offset(c, t);
-    }
-    return 0;
+    return d;
 }
 
 void fn_82C37B50(Clock_82C37B50 *c, int t)

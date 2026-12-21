@@ -1,251 +1,283 @@
-typedef unsigned __int64 U64;
+/*
+ * Destructor of the match object with vtable lbl_821B50B0, written in C. It reports the pending
+ * result, stops the match, deletes the objects the match owns, and then destroys the members in
+ * reverse order before the base destructor (fn_82358058) runs. The members are standard
+ * containers: four pointer vectors, a vector of 32-byte entries, a list of shared pointers and
+ * two more shared pointers. fn_822315A0 drops a shared reference and fn_8265CA20 is operator
+ * delete. The classes keep placeholder names.
+ *
+ * The three zero stores that end a vector's teardown are written in the order that makes the
+ * compiler emit the original's order, which differs between the vectors.
+ */
+typedef struct Entry_82395588 {
+    unsigned __int64 words[4];
+} Entry_82395588;
 
-typedef struct Elem32_82395588 { U64 v[4]; } Elem32_82395588;
+typedef struct EntryVector_82395588 {
+    Entry_82395588 *first;
+    Entry_82395588 *last;
+    Entry_82395588 *end;
+    int allocator;
+} EntryVector_82395588;
 
-typedef struct Vec32_82395588 {
-    Elem32_82395588 *first;
-    Elem32_82395588 *last;
-    Elem32_82395588 *end;
-} Vec32_82395588;
-
-typedef struct VecP_82395588 {
+typedef struct PointerVector_82395588 {
     void *first;
     void *last;
     void *end;
-} VecP_82395588;
+    int allocator;
+} PointerVector_82395588;
 
-typedef struct VObj_82395588 VObj_82395588;
-typedef struct VTable_82395588 {
-    void (*dtor)(VObj_82395588 *self, int flags);
-} VTable_82395588;
-struct VObj_82395588 {
-    VTable_82395588 *vt;
+typedef struct SharedPointer_82395588 {
+    void *object;
+    void *refCount;
+} SharedPointer_82395588;
+
+typedef struct Clock_82395588 Clock_82395588;
+
+typedef struct ClockVtable_82395588 {
+    void (*destroy)(Clock_82395588 *self, int flags);
+} ClockVtable_82395588;
+
+struct Clock_82395588 {
+    ClockVtable_82395588 *vtable;
 };
 
-typedef struct Sub_82395588 {
-    int f0;
-    void *f4;
-    void *f8;
-} Sub_82395588;
+typedef struct Link_82395588 {
+    SharedPointer_82395588 target; /* 0x0 */
+    void *owner;                   /* 0x8 */
+} Link_82395588;
 
-typedef struct Node_82395588 {
-    struct Node_82395588 *next;
-    struct Node_82395588 *prev;
-    int f8;
-    void *fc;
-} Node_82395588;
+typedef struct ListNode_82395588 {
+    struct ListNode_82395588 *next;
+    struct ListNode_82395588 *prev;
+    SharedPointer_82395588 value;
+} ListNode_82395588;
 
 typedef struct List_82395588 {
-    Node_82395588 *head;
+    ListNode_82395588 *head;
     int size;
+    int allocators;
 } List_82395588;
 
-typedef struct Sub880_82395588 {
-    char p00[0x44];
-    void *f44;                      /* 0x8c4 */
-    char p48[0xc];
-    void *vt54;                     /* 0x8d4 */
-} Sub880_82395588;
+typedef struct Panel_82395588 {
+    char base[0x40];               /* 0x00, destroyed by fn_824C5630 */
+    SharedPointer_82395588 shared; /* 0x40 */
+    char pad48[0x54 - 0x48];
+    void *listenerVtable; /* 0x54 */
+} Panel_82395588;
 
-typedef struct Obj_82395588 {
-    void *vt;                       /* 0x000 */
-    char p004[0x174];
-    int f178;                       /* 0x178 */
-    char p17c[0x20];
-    void *f19c;                     /* 0x19c */
-    int p1a0;
-    VecP_82395588 v1a4;             /* 0x1a4 */
-    int p1b0;
-    VecP_82395588 v1b4;             /* 0x1b4 */
-    int p1c0;
-    VecP_82395588 v1c4;             /* 0x1c4 */
-    int p1d0;
-    VecP_82395588 v1d4;             /* 0x1d4 */
-    char p1e0[8];
-    Vec32_82395588 v1e8;            /* 0x1e8 */
-    char p1f4[0x18];
-    int f20c;                       /* 0x20c */
-    int p210;
-    int f214;                       /* 0x214 */
-    char p218[0x2c];
-    char f244[0x64];                /* 0x244 */
-    int f2a8;                       /* 0x2a8 */
-    char p2ac[0x30];
-    int *f2dc;                      /* 0x2dc */
-    VObj_82395588 *f2e0;            /* 0x2e0 */
-    Sub_82395588 *f2e4;             /* 0x2e4 */
-    char p2e8[0x548];
-    List_82395588 list;             /* 0x830 */
-    char p838[8];
-    void *f840;                     /* 0x840 */
-    char p844[0x3c];
-    Sub880_82395588 s880;           /* 0x880 */
-    char p8d8[0x2dc];
-    VecP_82395588 vbb4;             /* 0xbb4 */
-} Obj_82395588;
+typedef struct Match_82395588 {
+    void *vtable; /* 0x000 */
+    char pad004[0x178 - 0x4];
+    int opponents; /* 0x178 */
+    char pad17c[0x19c - 0x17c];
+    void *resource; /* 0x19c */
+    int unk1a0;
+    PointerVector_82395588 vector1a4; /* 0x1a4 */
+    PointerVector_82395588 vector1b4; /* 0x1b4 */
+    PointerVector_82395588 vector1c4; /* 0x1c4 */
+    PointerVector_82395588 vector1d4; /* 0x1d4 */
+    int unk1e4;
+    EntryVector_82395588 entries; /* 0x1e8 */
+    char pad1f8[0x20c - 0x1f8];
+    int unk20c; /* 0x20c */
+    int pad210;
+    int unk214; /* 0x214 */
+    char pad218[0x244 - 0x218];
+    char handle[0x64]; /* 0x244 */
+    int unk2a8;        /* 0x2a8 */
+    char pad2ac[0x2dc - 0x2ac];
+    int *counter;          /* 0x2dc */
+    Clock_82395588 *clock; /* 0x2e0 */
+    Link_82395588 *link;   /* 0x2e4 */
+    char pad2e8[0x830 - 0x2e8];
+    List_82395588 list;            /* 0x830 */
+    SharedPointer_82395588 shared; /* 0x83c */
+    char pad844[0x880 - 0x844];
+    Panel_82395588 panel; /* 0x880 */
+    char pad8d8[0xbb4 - 0x8d8];
+    PointerVector_82395588 vectorbb4; /* 0xbb4 */
+} Match_82395588;
 
-typedef struct Glob_82395588 {
-    int f0;
-    int f4;
-    float f8;
-    int fc;
-    int f10;
-    int f14;
-    int f18;
-    int f1c;
-} Glob_82395588;
+typedef struct Fade_82395588 {
+    char pad00[0x8];
+    float current; /* 0x08 */
+    char pad0c[0x18 - 0xc];
+    int active;         /* 0x18 */
+    unsigned int color; /* 0x1c */
+} Fade_82395588;
 
-extern void fn_822315A0(void *p);
-extern void fn_82358058(void *p);
-extern void fn_82397BA8(void *p);
-extern void fn_82399990(void);
-extern void fn_82399AD0(void);
-extern void fn_8239C468(void *p, int a);
-extern void fn_824C5630(void *p);
-extern void fn_8251FA58(void *p);
-extern void fn_82529320(void *p, int a);
-extern void fn_82552B50(void *p, int a);
-extern void fn_8265CA20(void *p);
+extern void fn_822315A0(void *refCount);
+extern void fn_82358058(Match_82395588 *match);
+extern void fn_82397BA8(Match_82395588 *match);
+extern void fn_82399990(Match_82395588 *match);
+extern void fn_82399AD0(Match_82395588 *match);
+extern void fn_8239C468(Match_82395588 *match, int which);
+extern void fn_824C5630(Panel_82395588 *panel);
+extern void fn_8251FA58(void *resource);
+extern void fn_82529320(void *owner, int flag);
+extern void fn_82552B50(char *handle, unsigned char destroy);
+extern void fn_8265CA20(void *block);
 extern char lbl_821B4200[];
 extern char lbl_821B50B0[];
-extern float lbl_821CC160;
-extern Glob_82395588 lbl_831D44F0;
+extern Fade_82395588 lbl_831D44F0;
 
-static __forceinline void Vec32_erase_82395588(Vec32_82395588 *v,
-                                               Elem32_82395588 *first,
-                                               Elem32_82395588 *last)
+/* Erases [first, last). The entries need no destructor, which leaves the second loop empty. */
+static __forceinline void EraseEntries_82395588(EntryVector_82395588 *vector, Entry_82395588 *first,
+                                                Entry_82395588 *last)
 {
     if (first != last) {
-        Elem32_82395588 *dst = first;
-        Elem32_82395588 *src = last;
-        Elem32_82395588 *end = v->last;
-        Elem32_82395588 *p;
+        Entry_82395588 *dst = first;
+        Entry_82395588 *src = last;
+        Entry_82395588 *end = vector->last;
+        Entry_82395588 *entry;
         while (src != end) {
             *dst = *src;
             dst++;
             src++;
         }
-        for (p = dst; p != v->last; p++) {
+        for (entry = dst; entry != vector->last; entry++) {
         }
-        v->last = dst;
+        vector->last = dst;
     }
 }
 
-static __forceinline void VecP_tidy_82395588(VecP_82395588 *v)
+static __forceinline void ClearEntries_82395588(EntryVector_82395588 *vector)
 {
-    if (v->first != 0) {
-        fn_8265CA20(v->first);
-    }
-    v->first = 0;
-    v->last = 0;
-    v->end = 0;
+    EraseEntries_82395588(vector, vector->first, vector->last);
 }
 
-static __forceinline void VecP_tidy2_82395588(VecP_82395588 *v)
+static __forceinline void TidyVector_82395588(PointerVector_82395588 *vector)
 {
-    if (v->first != 0) {
-        fn_8265CA20(v->first);
+    if (vector->first != 0) {
+        fn_8265CA20(vector->first);
     }
-    v->first = 0;
-    v->end = 0;
-    v->last = 0;
+    vector->first = 0;
+    vector->last = 0;
+    vector->end = 0;
 }
 
-static __forceinline void Sub880_dtor_82395588(Sub880_82395588 *t)
+static __forceinline void TidyLastVector_82395588(PointerVector_82395588 *vector)
 {
-    t->vt54 = lbl_821B4200;
-    if (t->f44 != 0) {
-        fn_822315A0(t->f44);
+    if (vector->first != 0) {
+        fn_8265CA20(vector->first);
     }
-    fn_824C5630(t);
+    vector->end = 0;
+    vector->first = 0;
+    vector->last = 0;
 }
 
-static __forceinline void List_dtor_82395588(List_82395588 *l)
+static __forceinline void TidyEntries_82395588(EntryVector_82395588 *vector)
 {
-    Node_82395588 *n;
-    Node_82395588 *nx;
-
-    n = l->head->next;
-    l->head->next = l->head;
-    l->head->prev = l->head;
-    l->size = 0;
-    while (n != l->head) {
-        nx = n->next;
-        if (n->fc != 0) {
-            fn_822315A0(n->fc);
+    if (vector->first != 0) {
+        Entry_82395588 *entry;
+        for (entry = vector->first; entry != vector->last; entry++) {
         }
-        fn_8265CA20(n);
-        n = nx;
+        fn_8265CA20(vector->first);
     }
-    fn_8265CA20(l->head);
+    vector->end = 0;
+    vector->last = 0;
+    vector->first = 0;
 }
 
-void fn_82395588(Obj_82395588 *o)
+static __forceinline void ReleaseShared_82395588(void **refCount)
 {
-    Sub_82395588 *s;
-    Vec32_82395588 *v;
-    int *p;
+    if (*refCount != 0) {
+        fn_822315A0(*refCount);
+    }
+}
 
-    o->vt = lbl_821B50B0;
-    if (o->f178 == 0) {
-        fn_82399990();
+static __forceinline void DestroyPanel_82395588(Panel_82395588 *panel)
+{
+    panel->listenerVtable = lbl_821B4200;
+    ReleaseShared_82395588(&panel->shared.refCount);
+    fn_824C5630(panel);
+}
+
+/* Empties the list and returns its first node, which still starts the chain of old nodes. */
+static __forceinline ListNode_82395588 *DetachNodes_82395588(List_82395588 *list)
+{
+    ListNode_82395588 *node;
+
+    node = list->head->next;
+    list->head->next = list->head;
+    list->head->prev = list->head;
+    list->size = 0;
+    return node;
+}
+
+static __forceinline void DestroyList_82395588(List_82395588 *list)
+{
+    ListNode_82395588 *node;
+    ListNode_82395588 *next;
+
+    node = DetachNodes_82395588(list);
+    for (; node != list->head; node = next) {
+        next = node->next;
+        if (node->value.refCount != 0) {
+            fn_822315A0(node->value.refCount);
+        }
+        fn_8265CA20(node);
+    }
+    fn_8265CA20(list->head);
+}
+
+void fn_82395588(Match_82395588 *match)
+{
+    Link_82395588 *link;
+    int *counter;
+
+    match->vtable = lbl_821B50B0;
+    if (match->opponents == 0) {
+        fn_82399990(match);
     } else {
-        fn_82399AD0();
+        fn_82399AD0(match);
     }
-    fn_8239C468(o, 1);
-    s = o->f2e4;
-    if (s != 0) {
-        if (s->f8 != 0) {
-            fn_82529320(s->f8, 0);
+    fn_8239C468(match, 1);
+    link = match->link;
+    if (link != 0) {
+        if (link->owner != 0) {
+            fn_82529320(link->owner, 0);
         }
-        if (s->f4 != 0) {
-            fn_822315A0(s->f4);
+        if (link->target.refCount != 0) {
+            fn_822315A0(link->target.refCount);
         }
-        fn_8265CA20(s);
+        fn_8265CA20(link);
     }
-    fn_82552B50(o->f244, 1);
-    *o->f2dc = 0;
-    v = &o->v1e8;
-    Vec32_erase_82395588(v, v->first, v->last);
-    if (o->f19c != 0) {
-        fn_8251FA58(o->f19c);
-        o->f19c = 0;
+    fn_82552B50(match->handle, 1);
+    *match->counter = 0;
+    ClearEntries_82395588(&match->entries);
+    if (match->resource != 0) {
+        fn_8251FA58(match->resource);
+        match->resource = 0;
     }
-    fn_82397BA8(o);
-    if (o->f2e0 != 0) {
-        o->f2e0->vt->dtor(o->f2e0, 1);
+    fn_82397BA8(match);
+    if (match->clock != 0) {
+        match->clock->vtable->destroy(match->clock, 1);
     }
-    o->f2e0 = 0;
-    o->f214 = 0;
-    o->f20c = o->f2a8;
-    p = o->f2dc;
-    if (p != 0) {
-        *p = 0;
-        fn_8265CA20(p);
+    match->clock = 0;
+    match->unk214 = 0;
+    match->unk20c = match->unk2a8;
+    counter = match->counter;
+    if (counter != 0) {
+        *counter = 0;
+        fn_8265CA20(counter);
     }
-    VecP_tidy2_82395588(&o->vbb4);
-    if (lbl_831D44F0.f18 == 0) {
-        lbl_831D44F0.f18 = 0;
-        lbl_831D44F0.f1c = 0xff;
-        lbl_831D44F0.f8 = lbl_821CC160;
+    TidyLastVector_82395588(&match->vectorbb4);
+    if (lbl_831D44F0.active == 0) {
+        lbl_831D44F0.color = 0xff;
+        lbl_831D44F0.active = 0;
+        lbl_831D44F0.current = 0.0f;
     }
-    Sub880_dtor_82395588(&o->s880);
-    if (o->f840 != 0) {
-        fn_822315A0(o->f840);
+    DestroyPanel_82395588(&match->panel);
+    if (match->shared.refCount != 0) {
+        fn_822315A0(match->shared.refCount);
     }
-    List_dtor_82395588(&o->list);
-    if (v->first != 0) {
-        Elem32_82395588 *q;
-        for (q = v->first; q != v->last; q++) {
-        }
-        fn_8265CA20(v->first);
-    }
-    v->first = 0;
-    v->end = 0;
-    v->last = 0;
-    VecP_tidy_82395588(&o->v1d4);
-    VecP_tidy_82395588(&o->v1c4);
-    VecP_tidy_82395588(&o->v1b4);
-    VecP_tidy_82395588(&o->v1a4);
-    fn_82358058(o);
+    DestroyList_82395588(&match->list);
+    TidyEntries_82395588(&match->entries);
+    TidyVector_82395588(&match->vector1d4);
+    TidyVector_82395588(&match->vector1c4);
+    TidyVector_82395588(&match->vector1b4);
+    TidyVector_82395588(&match->vector1a4);
+    fn_82358058(match);
 }

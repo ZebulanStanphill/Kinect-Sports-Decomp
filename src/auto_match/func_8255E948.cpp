@@ -1,36 +1,19 @@
-/* Compressed transform key: rotation as a half4 axis plus the float angle, then two half4 vectors. */
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
+// Packs a transform key: the normalized rotation quaternion becomes a half4 unit axis (negated
+// when w < 0) plus the angle 2 * acos(w), followed by the two other vectors as half4s.
+#include "xdk/vectorintrinsics.h"
 
-__vector4 __VMXGetReg(int n);
-__vector4 __vspltisw(int value);
-__vector4 __vspltw(__vector4 v, unsigned int i);
-__vector4 __vcfsx(__vector4 v, int shift);
-__vector4 __vmsum3fp(__vector4 a, __vector4 b);
-__vector4 __vmsum4fp(__vector4 a, __vector4 b);
-__vector4 __vrsqrtefp(__vector4 v);
-__vector4 __vmulfp(__vector4 a, __vector4 b);
-__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
-__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
-__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
-__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
-__vector4 __vxor(__vector4 a, __vector4 b);
-__vector4 __vpkd3d(__vector4 d, __vector4 v, int type, int mask, int shift);
-void __stvewx(__vector4 v, void *base, int offset);
-
-typedef struct Half4_8255E948 {
+struct Half4_8255E948 {
     unsigned short v[4];
-} Half4_8255E948;
+};
 
-typedef struct Key_8255E948 {
-    Half4_8255E948 axis;            /* 0x00 */
-    float angle;                    /* 0x08 */
-    Half4_8255E948 a;               /* 0x0c */
-    Half4_8255E948 b;               /* 0x14 */
-} Key_8255E948;
+struct Key_8255E948 {
+    Half4_8255E948 axis; /* 0x00 */
+    float angle;         /* 0x08 */
+    Half4_8255E948 a;    /* 0x0c */
+    Half4_8255E948 b;    /* 0x14 */
+};
 
-extern float fn_828095F8(float x);
+extern "C" float fn_828095F8(float x);
 
 static __forceinline __vector4 Normalize4(__vector4 v)
 {
@@ -77,10 +60,11 @@ static __forceinline void StoreHalf4(Half4_8255E948 *out, __vector4 v)
     __stvewx(__vspltw(h, 1), out, 4);
 }
 
-Key_8255E948 *fn_8255E948(Key_8255E948 *key, __vector4 rotation, __vector4 a, __vector4 b)
+extern "C" Key_8255E948 *fn_8255E948(Key_8255E948 *key, __vector4 rotation, __vector4 a, __vector4 b)
 {
     __vector4 q, axis;
     float w;
+
     union {
         __vector4 v;
         Half4_8255E948 h;

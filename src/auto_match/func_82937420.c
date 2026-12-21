@@ -1,58 +1,61 @@
-extern void fn_82936290(char *, unsigned int, const char *);
-extern int fn_82F65B18(const char *);
+/* Splits the first element off a path: ".name", "[index]" or a bare name. The size checks are
+   strsafe's StringCchCopyA in front of its worker fn_82936290; fn_82F65B18 parses the index. */
+extern void fn_82936290(char *dst, unsigned int size, const char *src);
+extern int fn_82F65B18(const char *s);
 
-void fn_82937420(const char *s, char *o1, unsigned int c1, char *o2, unsigned int c2,
-                 int *type, int *idx)
+void fn_82937420(const char *path, char *name, unsigned int nameSize, char *rest, unsigned int restSize,
+                 int *type, int *index)
 {
-  const char *p = s;
-  char c;
+    const char *p = path;
 
-  *o1 = 0;
-  *o2 = 0;
-  *type = 0;
-  *idx = 0;
-  if (*s == '.') {
-    const char *q = s + 1;
-    p = q;
-    *type = 1;
-    c = s[1];
-    while (c != '.' && c != '[' && c != 0) {
-      p++;
-      c = *p;
-    }
-    if (c1 <= 0x7fffffff) {
-      fn_82936290(o1, c1, q);
-    }
-    o1[p - s - 1] = 0;
-  } else {
-    if (*s == '[') {
-      p = s + 1;
-      *type = 2;
-      *idx = fn_82F65B18(p);
-      c = s[1];
-      while (c != ']') {
-        if (c == 0) goto done;
+    *name = 0;
+    *rest = 0;
+    *type = 0;
+    *index = 0;
+    if (*p == '.') {
+        const char *start;
+
+        *type = 1;
+        start = path + 1;
+        p = start;
+        while (*p != '.' && *p != '[' && *p != 0) {
+            p++;
+        }
+        if (nameSize <= 0x7fffffff) {
+            fn_82936290(name, nameSize, start);
+        }
+        name[p - path - 1] = 0;
+        if (restSize <= 0x7fffffff) {
+            fn_82936290(rest, restSize, p);
+        }
+    } else if (*p == '[') {
+        *type = 2;
         p++;
-        c = *p;
-      }
-      if (c != 0) {
-        p++;
-      }
+        *index = fn_82F65B18(p);
+        while (*p != ']' && *p != 0) {
+            p++;
+        }
+        if (*p != 0) {
+            p++;
+        }
+        if (nameSize <= 0x7fffffff) {
+            fn_82936290(name, nameSize, path);
+        }
+        name[p - path] = 0;
+        if (restSize <= 0x7fffffff) {
+            fn_82936290(rest, restSize, p);
+        }
     } else {
-      *type = 0;
-      c = *p;
-      while (c != '.' && c != '[' && c != 0) {
-        p++;
-        c = *p;
-      }
+        *type = 0;
+        while (*p != '.' && *p != '[' && *p != 0) {
+            p++;
+        }
+        if (nameSize <= 0x7fffffff) {
+            fn_82936290(name, nameSize, path);
+        }
+        name[p - path] = 0;
+        if (restSize <= 0x7fffffff) {
+            fn_82936290(rest, restSize, p);
+        }
     }
-done:
-    if (c1 <= 0x7fffffff) {
-      fn_82936290(o1, c1, s);
-    }
-    o1[p - s] = 0;
-  }
-  if (c2 <= 0x7fffffff) {
-    fn_82936290(o2, c2, p);
-  }
 }

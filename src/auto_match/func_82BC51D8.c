@@ -1,105 +1,165 @@
-typedef struct Blk_82BC51D8 { int pad; unsigned f4; struct Node_82BC51D8 **f8; } Blk_82BC51D8;
-typedef struct Node_82BC51D8 {
-  char pad[0x3c]; Blk_82BC51D8 *f3c;
-  char pad1[0x48 - 0x40]; unsigned f48; unsigned f4c;
-  char pad2[0x54 - 0x50]; struct Node_82BC51D8 *f54;
-} Node_82BC51D8;
-typedef struct Link_82BC51D8 { char pad[8]; int f8; char pad2[0x48 - 0xc]; unsigned f48; unsigned f4c; } Link_82BC51D8;
-typedef struct Gr_82BC51D8 { char pad[0x88]; Link_82BC51D8 *f88; char pad2[0xa4 - 0x8c]; Node_82BC51D8 *fa4; } Gr_82BC51D8;
-typedef struct Bkt_82BC51D8 { unsigned v; struct Bkt_82BC51D8 *next; } Bkt_82BC51D8;
-typedef struct Ctx_82BC51D8 { char pad[0x5b0]; unsigned f5b0; } Ctx_82BC51D8;
-typedef struct Obj_82BC51D8 {
-  unsigned *f0; unsigned *f4; unsigned *f8; unsigned *fc;
-  int pad; Bkt_82BC51D8 **f14; Node_82BC51D8 **f18; unsigned f1c; Gr_82BC51D8 *f20; Ctx_82BC51D8 *f24;
-} Obj_82BC51D8;
-extern void fn_82BC5080(Obj_82BC51D8 *, Node_82BC51D8 *);
-extern void fn_82BA08F8(Gr_82BC51D8 *, Node_82BC51D8 **, unsigned);
-extern unsigned fn_82BC5030(Obj_82BC51D8 *, unsigned);
-extern unsigned *fn_82B7BD28(unsigned, int);
-extern void fn_82BC5B00(Node_82BC51D8 *, Node_82BC51D8 *);
-extern void fn_82BC4DC8(Obj_82BC51D8 *);
+typedef struct Node_82BC51D8 Node_82BC51D8;
 
-void fn_82BC51D8(Obj_82BC51D8 *o)
+typedef struct PredList_82BC51D8 {
+    int pad0;
+    unsigned int count;    /* 0x04 */
+    Node_82BC51D8 **items; /* 0x08 */
+} PredList_82BC51D8;
+
+struct Node_82BC51D8 {
+    char pad00[8];
+    int next; /* 0x08: zero on the node that ends the list */
+    char pad0c[0x30];
+    PredList_82BC51D8 *preds; /* 0x3c */
+    char pad40[8];
+    unsigned int number;      /* 0x48 */
+    unsigned int savedNumber; /* 0x4c */
+    char pad50[4];
+    Node_82BC51D8 *idom; /* 0x54: immediate dominator */
+};
+
+typedef struct Graph_82BC51D8 {
+    char pad00[0x88];
+    Node_82BC51D8 *nodes; /* 0x88 */
+    char pad8c[0x18];
+    Node_82BC51D8 *entry; /* 0xa4 */
+} Graph_82BC51D8;
+
+typedef struct Bucket_82BC51D8 {
+    unsigned int vertex;
+    struct Bucket_82BC51D8 *next;
+} Bucket_82BC51D8;
+
+typedef struct Context_82BC51D8 {
+    char pad[0x5b0];
+    unsigned int heap; /* 0x5b0 */
+} Context_82BC51D8;
+
+/* Working arrays of the dominator computation, all indexed by depth-first number (1 = entry). */
+typedef struct DomTree_82BC51D8 {
+    unsigned int *parent;   /* 0x00 */
+    unsigned int *semi;     /* 0x04: semidominator */
+    unsigned int *dom;      /* 0x08: dominator */
+    unsigned int *ancestor; /* 0x0c: link forest */
+    int pad10;
+    Bucket_82BC51D8 **bucket;  /* 0x14: vertices waiting on a semidominator */
+    Node_82BC51D8 **vertex;    /* 0x18: number -> node */
+    unsigned int count;        /* 0x1c */
+    Graph_82BC51D8 *graph;     /* 0x20 */
+    Context_82BC51D8 *context; /* 0x24 */
+} DomTree_82BC51D8;
+
+extern void fn_82BC5080(DomTree_82BC51D8 *self, Node_82BC51D8 *node);
+extern void fn_82BA08F8(Graph_82BC51D8 *graph, Node_82BC51D8 **vertex, unsigned int count);
+extern unsigned int fn_82BC5030(DomTree_82BC51D8 *self, unsigned int v);
+extern unsigned int *fn_82B7BD28(unsigned int heap, int size);
+extern void fn_82BC5B00(Node_82BC51D8 *parent, Node_82BC51D8 *child);
+extern void fn_82BC4DC8(DomTree_82BC51D8 *self);
+
+/* Predecessor iteration: i counts from one, slot is the matching array index. */
+static __forceinline unsigned char NextPred_82BC51D8(PredList_82BC51D8 *list, unsigned int i,
+                                                     unsigned int slot, Node_82BC51D8 **out)
 {
-  Node_82BC51D8 *first;
-  Link_82BC51D8 *l;
-  unsigned n, k;
-  int noff;
-  first = o->f20->fa4;
-  if (first->f48 == 0) {
-    for (l = o->f20->f88; l->f8 != 0; l = (Link_82BC51D8 *)l->f8) l->f4c = l->f48;
-  }
-  fn_82BC5080(o, first);
-  fn_82BA08F8(o->f20, o->f18, o->f1c);
-  n = o->f1c;
-  if (n > 1) {
-    noff = n << 2;
-    do {
-      Node_82BC51D8 *nd = *(Node_82BC51D8 **)(noff + (int)o->f18);
-      Node_82BC51D8 *pred = 0;
-      Bkt_82BC51D8 *b;
-      unsigned *mem, *pb;
-      int off = 0;
-      unsigned char ok;
-      k = 1;
-      for (;;) {
-        Blk_82BC51D8 *blk = nd->f3c;
-        unsigned *tab;
-        unsigned p;
-        if (k > blk->f4) ok = 0; else { pred = *(Node_82BC51D8 **)((char *)blk->f8 + off); ok = 1; }
-        if (!ok) break;
-        tab = o->f4;
-        p = fn_82BC5030(o, pred->f48);
-        {
-          unsigned a = tab[p];
-          if (a < *(unsigned *)(noff + (int)tab)) *(unsigned *)(noff + (int)tab) = a;
+    if (i > list->count) {
+        return 0;
+    }
+    *out = list->items[slot];
+    return 1;
+}
+
+/* Heap allocation with the owning heap stored in a header word ahead of the object. */
+static __forceinline Bucket_82BC51D8 *NewBucket_82BC51D8(unsigned int heap)
+{
+    unsigned int *mem = fn_82B7BD28(heap, 0xc);
+    Bucket_82BC51D8 *b = (Bucket_82BC51D8 *)(mem + 1);
+
+    *mem = heap;
+    if (b != 0) {
+        b->vertex = 0;
+        b->next = 0;
+        return b;
+    }
+    return 0;
+}
+
+/* Immediate dominators of every numbered node, by semidominators and buckets (Lengauer-Tarjan). The
+ * nodes' own numbers are saved around the pass when the entry has none yet. */
+void fn_82BC51D8(DomTree_82BC51D8 *self)
+{
+    Node_82BC51D8 *entry = self->graph->entry;
+    Node_82BC51D8 *n;
+    unsigned int w;
+    unsigned int i;
+
+    if (entry->number == 0) {
+        for (n = self->graph->nodes; n->next != 0; n = (Node_82BC51D8 *)n->next) {
+            n->savedNumber = n->number;
         }
-        k++;
-        off += 4;
-      }
-      {
-        unsigned c = o->f24->f5b0;
-        mem = fn_82B7BD28(c, 0xc);
-        pb = mem + 1;
-        *mem = c;
-        if (pb != 0) { pb[0] = 0; pb[1] = 0; } else pb = 0;
-        b = (Bkt_82BC51D8 *)pb;
-      }
-      b->v = n;
-      b->next = o->f14[*(unsigned *)(noff + (int)o->f4)];
-      o->f14[*(unsigned *)(noff + (int)o->f4)] = b;
-      *(unsigned *)(noff + (int)o->fc) = *(unsigned *)(noff + (int)o->f0);
-      for (b = o->f14[*(unsigned *)(noff + (int)o->f0)]; b != 0; b = b->next) {
-        unsigned v = b->v;
-        unsigned p = fn_82BC5030(o, v);
-        v = v * 4;
-        if (*(unsigned *)(v + (int)o->f4) == o->f4[p]) *(unsigned *)((int)o->f8 + v) = *(unsigned *)(v + (int)o->f4);
-        else *(unsigned *)((int)o->f8 + v) = p;
-      }
-      n--;
-      noff -= 4;
-    } while (n > 1);
-  }
-  o->f8[1] = 0;
-  k = 2;
-  if (o->f1c >= 2) {
-    do {
-      if (o->f8[k] != o->f4[k]) o->f8[k] = o->f8[o->f8[k]];
-      k++;
-    } while (k <= o->f1c);
-  }
-  k = 1;
-  if (o->f1c >= 1) {
-    do {
-      Node_82BC51D8 *t;
-      if (k == 1) t = 0; else t = o->f18[o->f8[k]];
-      o->f18[k]->f54 = t;
-      if (t != 0) fn_82BC5B00(t, o->f18[k]);
-      k++;
-    } while (k <= o->f1c);
-  }
-  fn_82BC4DC8(o);
-  if (first->f4c == 0) {
-    for (l = o->f20->f88; l->f8 != 0; l = (Link_82BC51D8 *)l->f8) l->f48 = l->f4c;
-  }
+    }
+    fn_82BC5080(self, entry);
+    fn_82BA08F8(self->graph, self->vertex, self->count);
+    for (w = self->count; w > 1; w--) {
+        Node_82BC51D8 *node = self->vertex[w];
+        Node_82BC51D8 *pred = 0;
+        Bucket_82BC51D8 *b;
+        unsigned int *link;
+        unsigned int slot = 0;
+
+        /* semi[w] = the lowest semidominator reachable through a predecessor */
+        for (i = 1; NextPred_82BC51D8(node->preds, i, slot, &pred); i++, slot++) {
+            unsigned int *semi = self->semi;
+            unsigned int u = fn_82BC5030(self, pred->number);
+
+            if (semi[u] < semi[w]) {
+                unsigned int *lowest = &semi[w];
+
+                *lowest = semi[u];
+            }
+        }
+        b = NewBucket_82BC51D8(self->context->heap);
+        b->vertex = w;
+        b->next = self->bucket[self->semi[w]];
+        self->bucket[self->semi[w]] = b;
+        link = &self->ancestor[w];
+        *link = self->parent[w];
+        for (b = self->bucket[self->parent[w]]; b != 0; b = b->next) {
+            unsigned int v = b->vertex;
+            unsigned int u = fn_82BC5030(self, v);
+
+            if (self->semi[v] == self->semi[u]) {
+                unsigned int d = self->semi[v];
+
+                self->dom[v] = d;
+            } else {
+                self->dom[v] = u;
+            }
+        }
+    }
+    self->dom[1] = 0;
+    for (i = 2; i <= self->count; i++) {
+        if (self->dom[i] != self->semi[i]) {
+            self->dom[i] = self->dom[self->dom[i]];
+        }
+    }
+    for (i = 1; i <= self->count; i++) {
+        Node_82BC51D8 *idom;
+        Node_82BC51D8 *node;
+
+        if (i == 1) {
+            idom = 0;
+        } else {
+            idom = self->vertex[self->dom[i]];
+        }
+        node = self->vertex[i];
+        node->idom = idom;
+        if (idom != 0) {
+            fn_82BC5B00(idom, node);
+        }
+    }
+    fn_82BC4DC8(self);
+    if (entry->savedNumber == 0) {
+        for (n = self->graph->nodes; n->next != 0; n = (Node_82BC51D8 *)n->next) {
+            n->number = n->savedNumber;
+        }
+    }
 }

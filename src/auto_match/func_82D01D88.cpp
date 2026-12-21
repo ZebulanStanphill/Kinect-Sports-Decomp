@@ -58,9 +58,9 @@ extern "C" int fn_82D01D88(FreeList_82D01D88 *self)
         return -1;
     }
     {
-        Block_82D01D88 **cur = blocks;
+        int n = 0;
         for (Block_82D01D88 *block = self->m_activeBlocks; block != HK_NULL; block = block->m_next) {
-            *cur++ = block;
+            blocks[n++] = block;
         }
     }
     sortPointers((void **)blocks, numBlocks);

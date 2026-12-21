@@ -28,12 +28,17 @@ extern int fn_8239DBB0(int *set, Item_823A5F00 **it);
 extern int fn_823B3FE0(int h, int *out);
 extern void *memmove(void *dst, const void *src, unsigned int n);
 
+static __inline void Vec_erase(Vec_823A5F00 *v, Item_823A5F00 **where, Item_823A5F00 **from)
+{
+    memmove(where, from, (v->last - from) * sizeof(Item_823A5F00 *));
+    v->last--;
+}
+
 void fn_823A5F00(Self_823A5F00 *self)
 {
     Owner_823A5F00 *o;
     Item_823A5F00 **it;
     Item_823A5F00 **next;
-    Vec_823A5F00 *v;
     int h;
     int tmp;
 
@@ -49,9 +54,7 @@ void fn_823A5F00(Self_823A5F00 *self)
                     fn_823B3FE0(h, &tmp);
                 }
                 fn_8239DBB0(self->owner->set1a4, it);
-                v = &self->owner->v1;
-                memmove(it, next, (v->last - next) * sizeof(Item_823A5F00 *));
-                v->last--;
+                Vec_erase(&self->owner->v1, it, next);
             } else {
                 it++;
                 next++;
@@ -66,9 +69,7 @@ void fn_823A5F00(Self_823A5F00 *self)
         do {
             if (fn_823970D0(o, *it) != 0) {
                 fn_8239DBB0(self->owner->set1a4, it);
-                v = &self->owner->v2;
-                memmove(it, next, (v->last - next) * sizeof(Item_823A5F00 *));
-                v->last--;
+                Vec_erase(&self->owner->v2, it, next);
             } else {
                 it++;
                 next++;

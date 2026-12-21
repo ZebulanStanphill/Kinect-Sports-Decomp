@@ -7,6 +7,14 @@ struct Item_823B4558 {
 
 typedef std::tr1::shared_ptr<Item_823B4558> ItemPtr_823B4558;
 
+/* A table entry copied out for one read. The original keeps this copy in the stack slot of the
+   item assignment's move temporary (0x50); the compiler shares that slot only with a local that
+   has no constructor or destructor, so the copy and the release are spelled out. */
+struct ItemRef_823B4558 {
+    Item_823B4558 *ptr;
+    std::tr1::_Ref_count_base *rep;
+};
+
 struct Table_823B4558 {
     char pad0[0x10];
     unsigned int end;  /* 0x10 */
@@ -21,6 +29,7 @@ struct Owner_823B4558 {
 
 extern "C" {
 void fn_822315A0(std::tr1::_Ref_count_base *rep);
+void fn_82365BD8(ItemRef_823B4558 *self, const ItemPtr_823B4558 *other);
 unsigned __int64 fn_823B4900(void *reader, int bits, void *ok, int flags);
 unsigned int fn_8223C610(void *reader, unsigned int bits, void *ok, int flags);
 ItemPtr_823B4558 *fn_823BC468(Table_823B4558 *table, unsigned int key);
@@ -37,8 +46,6 @@ template <> __forceinline void std::tr1::_Ptr_base<Item_823B4558>::_Decref()
         fn_822315A0(_Rep);
     }
 }
-
-template <> std::tr1::shared_ptr<Item_823B4558>::shared_ptr(const shared_ptr &other);
 
 struct Self_823B4558 {
     char pad0[0x6c];
@@ -69,10 +76,15 @@ extern "C" void fn_823B4558(Self_823B4558 *self, void *reader)
     next = table->next;
     it = fn_8223C610(reader, key, 0, 0);
     while (it != end) {
+        ItemRef_823B4558 entry;
+
         fn_8223C610(reader, next, 0, 0);
-        ItemPtr_823B4558 item(*fn_823BC468(owner->table, it));
-        item->read(reader, 0);
+        fn_82365BD8(&entry, fn_823BC468(owner->table, it));
+        entry.ptr->read(reader, 0);
         it = fn_8223C610(reader, key, 0, 0);
+        if (entry.rep != 0) {
+            fn_822315A0(entry.rep);
+        }
     }
     size = fn_828E9D90(reader) - start;
     fn_828E9D60(reader, start);

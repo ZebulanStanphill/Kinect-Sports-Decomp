@@ -37,7 +37,6 @@ void fn_82AAB348(Encoder_82AAB348 *encoder, Planes_82AAB348 *planes, Enable_82AA
     int w = width / 4;
     int h = height / 4;
     int i;
-    int j;
 
     if (level < 0) {
         level = 0;
@@ -58,9 +57,12 @@ void fn_82AAB348(Encoder_82AAB348 *encoder, Planes_82AAB348 *planes, Enable_82AA
         int qw = w / 4;
         int qh = h / 4;
         int n = stride / 4;
-        for (i = 0; i < qw; i++) {
-            int *s = src + i * stride * 4;
-            int *d = dst + i * n;
+        int column;
+        int j;
+
+        for (column = 0; column < qw; column++) {
+            int *s = src + column * stride * 4;
+            int *d = dst + column * n;
             for (j = 0; j < n; j++) {
                 d[j] = (s[j * 4] + 2) >> 2;
             }

@@ -1,8 +1,11 @@
-// Havok: a cylinder shape of the given height along z, centred on the origin, with the given radius and
-// no convex padding radius.
+// hkpVehicleLinearCastWheelCollide::createWheelShape(hkReal width, hkReal radius): a cylinder shape of the
+// given height along z, centred on the origin, with the given radius and no convex padding radius.
+// A member function whose `this` is not read: its only caller, init (fn_82E00CC0), passes it in r3.
 #include "havok/hkBase.h"
 #include "havok/hkVector4.h"
 #include "havok/hkpShape.h"
+
+class hkpVehicleLinearCastWheelCollide;
 
 extern "C" const hkQuadReal lbl_82132790; // (-0, -0, -0, 0): the sign bits of x, y and z
 
@@ -22,7 +25,7 @@ class hkpCylinderShape : public hkpConvexShape
     hkVector4 m_perpendicular2;                           // +0x50
 };
 
-extern "C" hkpCylinderShape *fn_82DFFD58(hkReal height, hkReal radius)
+extern "C" hkpShape *fn_82DFFD58(hkpVehicleLinearCastWheelCollide *self, hkReal height, hkReal radius)
 {
     hkVector4 vertexB;
     vertexB.set(0.0f, 0.0f, height * 0.5f, 0.0f);

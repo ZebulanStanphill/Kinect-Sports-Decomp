@@ -1,3 +1,6 @@
+/* Camera tilt command callback (registered with XamNuiCameraTiltSetCallback). The handler leaves its
+ * status in an out parameter: 0x80004005 when another tilt operation is still in progress, 0x8000ffff
+ * for a command it does not handle. */
 typedef struct TiltStatus_829C6490 {
     unsigned int code;  /* 0x0 */
     unsigned int value; /* 0x4 */
@@ -63,6 +66,7 @@ static __forceinline void ResetRequest_829C6490(void)
     }
 }
 
+/* Reports status 6 for the operation that is still in progress and returns the failure code. */
 static __forceinline int ReportBusy_829C6490(void)
 {
     switch (lbl_83214DB0.operation) {
@@ -83,15 +87,25 @@ static __forceinline int ReportBusy_829C6490(void)
     return 0x80004005;
 }
 
-int fn_829C6490(unsigned int code, Command_829C6490 *command)
+/* Clears the request data; a new request is refused while the camera state is not idle. */
+static __forceinline int BeginRequest_829C6490(int *result)
 {
-    int hr = 0;
+    ResetRequest_829C6490();
+    if (lbl_83214DB0.state != 0) {
+        *result = ReportBusy_829C6490();
+        return 0;
+    }
+    return 1;
+}
 
+/* The caller presets *result to success; only failures are written here. */
+static __forceinline void HandleTiltCommand_829C6490(unsigned int code, Command_829C6490 *command,
+                                                     int *result)
+{
     switch (code) {
     case 0x2b00a:
-        ResetRequest_829C6490();
-        if (lbl_83214DB0.state != 0) {
-            return ReportBusy_829C6490();
+        if (!BeginRequest_829C6490(result)) {
+            return;
         }
         lbl_83214DB0.request.size = 8;
         lbl_83214DB0.request.payload = lbl_83214DB0.request.data;
@@ -101,9 +115,8 @@ int fn_829C6490(unsigned int code, Command_829C6490 *command)
         fn_829C5D98();
         break;
     case 0x2b005:
-        ResetRequest_829C6490();
-        if (lbl_83214DB0.state != 0) {
-            return ReportBusy_829C6490();
+        if (!BeginRequest_829C6490(result)) {
+            return;
         }
         lbl_83214DB0.request.size = 8;
         lbl_83214DB0.request.payload = lbl_83214DB0.request.data;
@@ -113,9 +126,8 @@ int fn_829C6490(unsigned int code, Command_829C6490 *command)
         fn_829C5D98();
         break;
     case 0x2b00b:
-        ResetRequest_829C6490();
-        if (lbl_83214DB0.state != 0) {
-            return ReportBusy_829C6490();
+        if (!BeginRequest_829C6490(result)) {
+            return;
         }
         fn_829C5BD8();
         lbl_83214DB0.operation = 1;
@@ -126,12 +138,16 @@ int fn_829C6490(unsigned int code, Command_829C6490 *command)
     case 0x2b009:
         lbl_83214DB0.state = 7;
         break;
-    case 0x2b006:
-    case 0x2b007:
-    case 0x2b008:
     default:
-        hr = 0x8000ffff;
+        *result = 0x8000ffff;
         break;
     }
+}
+
+int fn_829C6490(unsigned int code, Command_829C6490 *command)
+{
+    int hr = 0;
+
+    HandleTiltCommand_829C6490(code, command, &hr);
     return hr;
 }

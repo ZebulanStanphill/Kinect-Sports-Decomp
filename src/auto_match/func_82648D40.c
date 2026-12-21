@@ -1,92 +1,105 @@
-typedef struct Node_82648D40 {
-    int pad0;
-    int pad4;
-    unsigned int addr;
-    struct Node_82648D40 *next;
-} Node_82648D40;
+/*
+ * Drops one reference from a pooled object. At zero it gives the object's 64-byte slots back to
+ * their 4 KB pages (one bit per slot), frees every page that became empty, and frees the object.
+ */
 
-typedef struct Block_82648D40 {
-    unsigned int w0;
-    unsigned int w1;
-    int *base;
-} Block_82648D40;
+typedef struct Page_82648D40 {
+    unsigned int used[2];
+    int *slots;
+    struct Page_82648D40 *next;
+} Page_82648D40;
 
-typedef struct Obj_82648D40 {
+typedef struct Object_82648D40 {
     char *owner;
     int type;
     int tag;
-    int ref;
+    int refCount;
     int flags;
-    int pad14;
-    int pad18;
-    int *addrs[15];
-    Block_82648D40 *blocks[16];
+    int unknown14;
+    int unknown18;
+    int *slots[15];
+    Page_82648D40 *pages[16];
     unsigned int count;
-} Obj_82648D40;
+} Object_82648D40;
+
+enum {
+    TYPE_MULTI_SLOT_82648D40 = 9,
+    TYPE_SINGLE_SLOT_82648D40 = 10
+};
 
 extern void fn_8264D6C0(unsigned int start, unsigned int end, int flags);
 extern void fn_8265C990(void *p, unsigned int flags);
 
-static __forceinline void clearBit_82648D40(Block_82648D40 *blk, int *addr)
+static __forceinline void clearBit_82648D40(unsigned char *bits, unsigned int n)
 {
-    unsigned int idx = (addr - blk->base) / 16;
-    ((unsigned char *)blk)[idx >> 3] &= ~(unsigned char)(1 << (idx & 7));
+    unsigned int shift = n & 7;
+
+    n >>= 3;
+    bits[n] &= ~(1 << shift);
 }
 
-static __forceinline void release_82648D40(char *owner, Block_82648D40 *blk)
+static __forceinline unsigned int slotIndex_82648D40(Page_82648D40 *page, int *slot)
 {
-    Node_82648D40 *prev;
-    Node_82648D40 *n;
-    unsigned int a;
-    unsigned int v;
-    unsigned int s;
+    return (slot - page->slots) / 16;
+}
 
-    if (blk->w0 == 0 && blk->w1 == 0) {
-        prev = (Node_82648D40 *)(owner + 0x5510);
-        if (prev != (Node_82648D40 *)blk) {
-            while (prev->next != 0) {
-                n = prev->next;
-                if (n == (Node_82648D40 *)blk) {
-                    a = n->addr;
-                    v = (((a >> 20) + 0x200) & 0x1000) + (a & 0x1fffffff);
-                    s = v - 0x40000000;
-                    fn_8264D6C0(s, s + 0x1000, 0);
-                    fn_8265C990((void *)n->addr, 0xb1800000);
-                    prev->next = n->next;
-                    fn_8265C990(n, 0x24800000);
-                } else {
-                    prev = n;
-                }
+static __forceinline void freePage_82648D40(char *owner, Page_82648D40 *page)
+{
+    Page_82648D40 *prev;
+    Page_82648D40 *cur;
+    unsigned int addr;
+    unsigned int start;
+
+    prev = (Page_82648D40 *)(owner + 0x5510);
+    if (prev != page) {
+        while (prev->next != 0) {
+            cur = prev->next;
+            if (cur == page) {
+                addr = (unsigned int)cur->slots;
+                start = (((addr >> 20) + 0x200) & 0x1000) + (addr & 0x1fffffff) - 0x40000000;
+                fn_8264D6C0(start, start + 0x1000, 0);
+                fn_8265C990(cur->slots, 0xb1800000);
+                prev->next = cur->next;
+                fn_8265C990(cur, 0x24800000);
+            } else {
+                prev = cur;
             }
         }
     }
 }
 
-int fn_82648D40(Obj_82648D40 *p)
+int fn_82648D40(Object_82648D40 *self)
 {
-    char *owner = p->owner;
-    int n = p->ref - 1;
+    char *owner = self->owner;
+    int refCount = self->refCount - 1;
     unsigned int i;
 
-    p->ref = n;
-    if (n != 0)
-        return n;
+    self->refCount = refCount;
+    if (refCount != 0) {
+        return refCount;
+    }
 
-    if (p->type == 9) {
-        for (i = 0; i < p->count; i++) {
-            clearBit_82648D40(p->blocks[i], p->addrs[i]);
-            release_82648D40(owner, p->blocks[i]);
+    if (self->type == TYPE_MULTI_SLOT_82648D40) {
+        for (i = 0; i < self->count; i++) {
+            clearBit_82648D40((unsigned char *)self->pages[i]->used,
+                              slotIndex_82648D40(self->pages[i], self->slots[i]));
+            if (self->pages[i]->used[0] == 0 && self->pages[i]->used[1] == 0) {
+                freePage_82648D40(owner, self->pages[i]);
+            }
         }
-    } else if (p->type == 10) {
-        if (p->addrs[0] != 0) {
-            clearBit_82648D40(p->blocks[0], p->addrs[0]);
+    } else if (self->type == TYPE_SINGLE_SLOT_82648D40) {
+        if (self->slots[0] != 0) {
+            clearBit_82648D40((unsigned char *)self->pages[0]->used,
+                              slotIndex_82648D40(self->pages[0], self->slots[0]));
         }
-        release_82648D40(owner, p->blocks[0]);
-        if ((p->flags & (int)0xff000000) == 0x2000000) {
+        if (self->pages[0]->used[0] == 0 && self->pages[0]->used[1] == 0) {
+            freePage_82648D40(owner, self->pages[0]);
+        }
+        if ((self->flags & (int)0xff000000) == 0x2000000) {
             owner[0x2abf] &= 0x7f;
         }
     }
-    p->tag = 0x78787878;
-    fn_8265C990(p, 0x24800000);
+    self->tag = 0x78787878;
+    fn_8265C990(self, 0x24800000);
     return 0;
 }

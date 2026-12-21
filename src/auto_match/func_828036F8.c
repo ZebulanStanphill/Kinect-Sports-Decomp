@@ -1,44 +1,47 @@
+/* Catmull-Rom weights of the four control points at parameter t: the dot products of
+   (t^3, t^2, t, 1) with the columns of the Catmull-Rom basis, built from the constant
+   (-2.5, 1.5, -2, -0.5), its negation, 0 and 1. Each weight is splatted to all components:
+   w0 = -0.5t^3 + t^2 - 0.5t, w1 = 1.5t^3 - 2.5t^2 + 1, w2 = -1.5t^3 + 2t^2 + 0.5t and
+   w3 = 0.5t^3 - 0.5t^2. */
+
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int lbl_8201DF00[];
+#define VPACK_NORMSHORT2 1
 
-void fn_828036F8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, __vector4 v1)
+extern __vector4 lbl_8201DF00; /* (-2.5f, 1.5f, -2.0f, -0.5f) */
+
+void fn_828036F8(__vector4 *w0, __vector4 *w1, __vector4 *w2, __vector4 *w3, __vector4 t)
 {
-    unsigned int r11 = 0;
-    __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 t2, t3, zero, allOnes, unpacked, one, signMask, negK, powers;
+    __vector4 c0, c1, c2, c3;
 
-    v12 = __vmulfp(v1, v1);
-    v13 = __vspltisw(0x0);
-    r11 = (unsigned int)&lbl_8201DF00;
-    v0 = __vspltisw(-0x1);
-    v11 = v1;
-    r11 = (unsigned int)&lbl_8201DF00;
-    v10 = __vupkd3d(v13, 0x4);
-    v9 = v13;
-    v8 = __vslw(v0, v0);
-    v10 = __vspltw(v10, 0x3);
-    v0 = *(const __vector4 *)(r11);
-    v8 = __vxor(v0, v8);
-    v9 = __vrlimi(v9, v0, 0x4, 2);
-    v7 = __vpermwi(v0, 64);
-    v0 = __vspltw(v0, 0x3);
-    v6 = __vmulfp(v1, v12);
-    v11 = __vrlimi(v11, v10, 0x1, 0);
-    v5 = __vsldoi(v8, v13, 4);
-    v7 = __vrlimi(v7, v13, 0x2, 0);
-    v0 = __vsldoi(v0, v13, 4);
-    v9 = __vrlimi(v9, v8, 0x8, 3);
-    v11 = __vrlimi(v11, v12, 0x4, 0);
-    v7 = __vrlimi(v7, v10, 0x1, 0);
-    v0 = __vrlimi(v0, v10, 0x4, 0);
-    v11 = __vrlimi(v11, v6, 0x8, 0);
-    v0 = __vmsum4fp(v11, v0);
-    v13 = __vmsum4fp(v11, v7);
-    v12 = __vmsum4fp(v11, v5);
-    v11 = __vmsum4fp(v11, v9);
-    *(__vector4 *)(r3) = v0;
-    *(__vector4 *)(r4) = v13;
-    *(__vector4 *)(r5) = v12;
-    *(__vector4 *)(r6) = v11;
-    return;
+    t2 = __vmulfp(t, t);
+    zero = __vspltisw(0);
+    allOnes = __vspltisw(-1);
+    powers = t;
+    unpacked = __vupkd3d(zero, VPACK_NORMSHORT2); /* (0, 0, 0, 1) */
+    c3 = zero;
+    signMask = __vslw(allOnes, allOnes);
+    one = __vspltw(unpacked, 3);
+    /* column 0 starts as the basis constant and is built in place once the other
+       columns have read it */
+    c0 = lbl_8201DF00;
+    negK = __vxor(c0, signMask);
+    c3 = __vrlimi(c3, c0, 0x4, 2);
+    c1 = __vpermwi(c0, 64);
+    c0 = __vspltw(c0, 3);
+    t3 = __vmulfp(t, t2);
+    powers = __vrlimi(powers, one, 0x1, 0);
+    c2 = __vsldoi(negK, zero, 4);
+    c1 = __vrlimi(c1, zero, 0x2, 0);
+    c0 = __vsldoi(c0, zero, 4);
+    c3 = __vrlimi(c3, negK, 0x8, 3);
+    powers = __vrlimi(powers, t2, 0x4, 0);
+    c1 = __vrlimi(c1, one, 0x1, 0);
+    c0 = __vrlimi(c0, one, 0x4, 0);
+    powers = __vrlimi(powers, t3, 0x8, 0);
+    *w0 = __vmsum4fp(powers, c0);
+    *w1 = __vmsum4fp(powers, c1);
+    *w2 = __vmsum4fp(powers, c2);
+    *w3 = __vmsum4fp(powers, c3);
 }

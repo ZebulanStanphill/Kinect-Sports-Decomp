@@ -20,6 +20,7 @@ typedef struct StreamInfo_8304BBF0 {
 } StreamInfo_8304BBF0;
 
 typedef struct Stream_8304BBF0 Stream_8304BBF0;
+
 typedef struct StreamVtbl_8304BBF0 {
     void *pad0[3];
     void (*GetInfo)(Stream_8304BBF0 *self, StreamInfo_8304BBF0 *info);
@@ -28,6 +29,7 @@ typedef struct StreamVtbl_8304BBF0 {
     int (*Read)(Stream_8304BBF0 *self, void *state, unsigned int *avail, int flags);
     void (*Consumed)(Stream_8304BBF0 *self);
 } StreamVtbl_8304BBF0;
+
 struct Stream_8304BBF0 {
     StreamVtbl_8304BBF0 *vt;
 };
@@ -76,10 +78,16 @@ extern void *fn_82FEC7F0(unsigned int size);
 extern int fn_8304DF58(Decoder_8304BBF0 *self);
 extern void fn_8304E748(const unsigned char *src, short *dst, unsigned int frames, unsigned int blockSize,
                         unsigned int channels);
-extern void fn_8304D650(Decoder_8304BBF0 *self, Output_8304BBF0 *out, unsigned int position, unsigned char loop);
+extern void fn_8304D650(Decoder_8304BBF0 *self, Output_8304BBF0 *out, unsigned int position,
+                        unsigned char loop);
 
-void fn_8304BBF0(Decoder_8304BBF0 *self, Output_8304BBF0 *out)
+void fn_8304BBF0(Decoder_8304BBF0 *decoder, Output_8304BBF0 *output)
 {
+    // Both parameters are copied into locals that carry every access except the one store through
+    // `output` itself after the block loop. With the parameters used directly the compiler commutes the
+    // source-address add of that loop and regroups the partial-block updates.
+    Decoder_8304BBF0 *self = decoder;
+    Output_8304BBF0 *out = output;
     StreamInfo_8304BBF0 info;
     Format_8304BBF0 *format;
     unsigned int channelMask;
@@ -88,9 +96,9 @@ void fn_8304BBF0(Decoder_8304BBF0 *self, Output_8304BBF0 *out)
     unsigned int mask;
     unsigned int frames;
     unsigned int i;
-    unsigned int size;
+    unsigned char **cursor;
     unsigned short space;
-    unsigned short length;
+    unsigned int length;
     unsigned char loop;
     short *dst;
     int stride;
@@ -162,16 +170,19 @@ void fn_8304BBF0(Decoder_8304BBF0 *self, Output_8304BBF0 *out)
     frames = self->avail / self->blockSize;
     if (frames >= (unsigned int)(space >> 6))
         frames = space >> 6;
+    // Reading the input pointer through a local pointer to it reproduces the original's load order in the
+    // update after the loop.
+    cursor = &self->data;
     for (i = 0; i < channels; i++)
-        fn_8304E748(self->data + i * 0x24, dst + i, frames, self->blockSize, channels);
+        fn_8304E748(*cursor + i * 0x24, dst + i, frames, self->blockSize, channels);
 
-    out->buffer = self->buffer;
+    // The one access through the parameter itself (see the declarations).
+    output->buffer = self->buffer;
     out->frames = out->capacity =
         (unsigned int)(frames * stride - (int)out->buffer + (int)dst) / channelCount;
     out->channelMask = channelMask;
-    size = self->blockSize * frames;
-    self->avail -= size;
-    self->data += size;
+    self->data += self->blockSize * frames;
+    self->avail -= self->blockSize * frames;
     if (out->frames == 0)
         status = 0x2e;
     if (self->avail < self->blockSize) {

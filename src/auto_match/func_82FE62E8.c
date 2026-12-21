@@ -15,7 +15,7 @@ typedef struct Stream_82FE62E8 {
 } Stream_82FE62E8;
 
 typedef struct Request_82FE62E8 {
-    void *buffer;           /* 0x00 */
+    void *buffer; /* 0x00 */
     int pad4;
     int status;             /* 0x08 */
     unsigned short frames;  /* 0x0c */
@@ -24,6 +24,13 @@ typedef struct Request_82FE62E8 {
 
 extern float lbl_82006848;
 void *memset(void *dst, int value, unsigned int size);
+
+static __forceinline float ClampMin_82FE62E8(float v, float lo)
+{
+    if (v < lo)
+        v = lo;
+    return v;
+}
 
 void fn_82FE62E8(Stream_82FE62E8 *self, Request_82FE62E8 *request)
 {
@@ -38,17 +45,13 @@ void fn_82FE62E8(Stream_82FE62E8 *self, Request_82FE62E8 *request)
         count = bytes;
         memset(request->buffer, 0, bytes);
     } else {
-        time = self->clock->time + self->offset;
-        if (time < lbl_82006848)
-            time = lbl_82006848;
+        time = ClampMin_82FE62E8(self->clock->time + self->offset, lbl_82006848);
         end = (unsigned int)(self->rate * time) * self->channels * self->frameSize;
         if (self->position >= end) {
             request->status = 0x11;
             return;
         }
-        count = end - self->position;
-        if (bytes < count)
-            count = bytes;
+        count = bytes < end - self->position ? bytes : end - self->position;
         memset(request->buffer, 0, count);
         self->position += count;
         if (count < bytes)

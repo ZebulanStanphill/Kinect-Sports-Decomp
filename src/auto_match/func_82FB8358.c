@@ -1,49 +1,65 @@
-typedef struct Node_82FB8358 {
-  int pad0;
-  struct Vec_82FB8358 *vec;
-  int pad8;
-} Node_82FB8358;
-typedef struct Vec_82FB8358 {
-  char pad[0x10];
-  struct Node_82FB8358 **first;
-  struct Node_82FB8358 **last;
-} Vec_82FB8358;
-typedef struct Info_82FB8358 {
-  char pad[0x1c];
-  int kind;
-  unsigned int owner;
-} Info_82FB8358;
-typedef struct Obj_82FB8358 {
-  char pad[8];
-  int *vt;
-  char pad2[0x1c];
-  unsigned short flags;
-} Obj_82FB8358;
-typedef struct Item_82FB8358 { char pad[0xe]; unsigned short idx; } Item_82FB8358;
+typedef struct Obj_82FB8358 Obj_82FB8358;
 
-extern Item_82FB8358 *fn_82FB7980(Info_82FB8358 *);
-extern void fn_82FB8288(Obj_82FB8358 *, Info_82FB8358 *, Item_82FB8358 *);
+typedef struct Item_82FB8358 {
+    int pad0;
+    Obj_82FB8358 *parent; /* 0x04 */
+    char pad8[6];
+    unsigned short index; /* 0x0e */
+} Item_82FB8358;
 
-void fn_82FB8358(Obj_82FB8358 *param_1, Node_82FB8358 *param_2)
+struct Obj_82FB8358 {
+    char pad0[0x10];
+    Item_82FB8358 **begin; /* 0x10 */
+    Item_82FB8358 **end;   /* 0x14 */
+    char pad18[4];
+    int type;           /* 0x1c */
+    Item_82FB8358 *cur; /* 0x20 */
+};
+
+typedef struct Ref_82FB8358 {
+    short count;
+    unsigned char flags;
+} Ref_82FB8358;
+
+typedef struct Iter_82FB8358 {
+    Obj_82FB8358 *obj;
+    Ref_82FB8358 ref;
+    Item_82FB8358 *item;
+} Iter_82FB8358;
+
+typedef struct Owner_82FB8358 {
+    char pad0[8];
+    Iter_82FB8358 *stackEnd; /* 0x08: one past the top iterator */
+    char padc[0x1c];
+    unsigned short flags; /* 0x28 */
+} Owner_82FB8358;
+
+extern Item_82FB8358 *fn_82FB7980(Obj_82FB8358 *o);
+extern void fn_82FB8288(Owner_82FB8358 *owner, Obj_82FB8358 *o, Item_82FB8358 *item);
+
+/* Stores node's position among its parent's children in the top iterator's current item. */
+void fn_82FB8358(Owner_82FB8358 *owner, Item_82FB8358 *node)
 {
-  unsigned short idx = 0;
-  Node_82FB8358 **p;
-  Item_82FB8358 *item;
-  Info_82FB8358 *info;
-  for (p = param_2->vec->first; p != param_2->vec->last && *p != param_2; p++) {
-    idx = idx + 1;
-  }
-  info = *(Info_82FB8358 **)((char *)param_1->vt - 0xc);
-  if (info->kind == 1 || info->kind == 3) {
-    item = fn_82FB7980(info);
-  } else {
-    item = *(Item_82FB8358 **)((char *)param_1->vt - 4);
-  }
-  if (item != 0) {
-    info = *(Info_82FB8358 **)((char *)param_1->vt - 0xc);
-    if ((param_1->flags & 0x8000) != 0 && (unsigned int)item == info->owner) {
-      fn_82FB8288(param_1, info, item);
+    unsigned short index = 0;
+    Item_82FB8358 **p;
+    Iter_82FB8358 *top;
+    Item_82FB8358 *item;
+    Obj_82FB8358 *o;
+
+    for (p = node->parent->begin; p != node->parent->end && *p != node; p++) {
+        index = index + 1;
     }
-    item->idx = idx;
-  }
+    top = owner->stackEnd - 1;
+    if (top->obj->type == 1 || top->obj->type == 3) {
+        item = fn_82FB7980(top->obj);
+    } else {
+        item = top->item;
+    }
+    if (item != 0) {
+        o = owner->stackEnd[-1].obj;
+        if ((owner->flags & 0x8000) != 0 && item == o->cur) {
+            fn_82FB8288(owner, o, item);
+        }
+        item->index = index;
+    }
 }

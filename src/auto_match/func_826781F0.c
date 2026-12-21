@@ -10,11 +10,11 @@ typedef struct Desc_826781F0 {
 } Desc_826781F0;
 
 typedef struct Request_826781F0 {
-    int state;             /* 0x00 */
-    int owner;             /* 0x04 */
-    int result;            /* 0x08 */
-    Key_826781F0 key; /* 0x0c */
-    Desc_826781F0 primary; /* 0x2c */
+    int state;               /* 0x00 */
+    int owner;               /* 0x04 */
+    int result;              /* 0x08 */
+    Key_826781F0 key;        /* 0x0c */
+    Desc_826781F0 primary;   /* 0x2c */
     Desc_826781F0 secondary; /* 0x50 */
 } Request_826781F0;
 
@@ -49,7 +49,17 @@ void fn_826781F0(Request_826781F0 *request, int owner, const Desc_826781F0 *prim
         request->result = -1;
         request->key = *key;
         if (secondary != 0) {
-            CopyDesc(&request->secondary, secondary);
+            Desc_826781F0 *dst = &request->secondary;
+
+            request->secondary.id = secondary->id;
+            dst->values[0] = secondary->values[0];
+            dst->values[1] = secondary->values[1];
+            dst->values[2] = secondary->values[2];
+            dst->values[3] = secondary->values[3];
+            dst->values[4] = secondary->values[4];
+            dst->values[5] = secondary->values[5];
+            dst->extraA = secondary->extraA;
+            dst->extraB = secondary->extraB;
         }
     }
     request->owner = owner;

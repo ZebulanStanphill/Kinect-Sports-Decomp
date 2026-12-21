@@ -59,12 +59,14 @@ extern "C" const Guid_82E3C118 lbl_82154C98;
 extern "C" long fn_82E3B468(Owner_82E3C118 *self, Unknown_82E3C118 *source, Unknown_82E3C118 *factory,
                             Timed_82E3C118 **out);
 
-#define SAFE_RELEASE_82E3C118(p) \
-    if ((p) != 0) {              \
-        (p)->Release();          \
-        (p) = 0;                 \
+#define SAFE_RELEASE_82E3C118(p)                                                                             \
+    if ((p) != 0) {                                                                                          \
+        (p)->Release();                                                                                      \
+        (p) = 0;                                                                                             \
     }
 
+/* Link-time code generation with fn_82E3B468 visible: its out pointer does not escape, so
+   "created" keeps a register copy across the virtual calls and is reloaded only after that call. */
 extern "C" long fn_82E3C118(Owner_82E3C118 *self, List_82E3C118 *list)
 {
     Factory_82E3C118 *owner;
@@ -76,7 +78,6 @@ extern "C" long fn_82E3C118(Owner_82E3C118 *self, List_82E3C118 *list)
     Unknown_82E3C118 *source;
     Timed_82E3C118 *existing;
     unsigned int count;
-    Timed_82E3C118 *createdOut;
     unsigned long fetched;
     unsigned int index;
     unsigned __int64 createdTime;
@@ -93,7 +94,6 @@ extern "C" long fn_82E3C118(Owner_82E3C118 *self, List_82E3C118 *list)
     item = 0;
     source = 0;
     existing = 0;
-    createdOut = 0;
     hr = list->QueryInterface(&lbl_82154C58, (void **)&owner);
     if (hr < 0)
         goto done;
@@ -120,14 +120,10 @@ extern "C" long fn_82E3C118(Owner_82E3C118 *self, List_82E3C118 *list)
             continue;
         }
         SAFE_RELEASE_82E3C118(item);
-        hr = fn_82E3B468(self, source, factory, &createdOut);
-        if (hr >= 0) {
-            SAFE_RELEASE_82E3C118(source);
-            created = createdOut;
-        } else {
-            created = createdOut;
+        hr = fn_82E3B468(self, source, factory, &created);
+        if (hr < 0)
             goto done;
-        }
+        SAFE_RELEASE_82E3C118(source);
         createdTime = 0;
         hr = created->GetTime(0, &createdTime);
         if (hr < 0)
@@ -158,7 +154,6 @@ extern "C" long fn_82E3C118(Owner_82E3C118 *self, List_82E3C118 *list)
         SAFE_RELEASE_82E3C118(existing);
         created->Release();
         created = 0;
-        createdOut = 0;
     }
 done:
     SAFE_RELEASE_82E3C118(owner);
@@ -167,10 +162,7 @@ done:
     SAFE_RELEASE_82E3C118(items);
     SAFE_RELEASE_82E3C118(item);
     SAFE_RELEASE_82E3C118(source);
-    if (created != 0)
-        created->Release();
-    if (existing == 0)
-        return hr;
-    existing->Release();
+    SAFE_RELEASE_82E3C118(created);
+    SAFE_RELEASE_82E3C118(existing);
     return hr;
 }

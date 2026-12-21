@@ -1,88 +1,109 @@
-extern short *fn_82C562F0(int size, int count, char *tag);
+/* WMV/VC-1 decoder: builds (once per [n][set] slot) the lookup tables of the field motion vector
+   predictor scaling, one for the horizontal component and three for the vertical one (the plain value
+   and the two with the field parity offset), then makes them the current tables. Each entry is
+   Clip3(-range, range - 1, scaled) for a predictor value in the table's index range. */
+extern short *fn_82C562F0(int heap, int size, char *tag);
 extern int fn_830C6378(int lo, int v, int hi);
 extern char lbl_82196582[];
 
-#define I32(o) (*(int *)(p + (o)))
+typedef struct Dec_82CC0710 {
+    char pad0[0x1a4];
+    int rangeX; /* 0x1a4 */
+    int rangeY; /* 0x1a8 */
+    char pad1ac[0x54c8 - 0x1ac];
+    int set; /* 0x54c8 */
+    char pad54cc[0x553c - 0x54cc];
+    int scaleZone1X;  /* 0x553c */
+    int scaleZone1Y;  /* 0x5540 */
+    int zone1OffsetX; /* 0x5544 */
+    int zone1OffsetY; /* 0x5548 */
+    int scaleSame1;   /* 0x554c */
+    int scaleSame2;   /* 0x5550 */
+    char pad5554[0x6070 - 0x5554];
+    int heap; /* 0x6070 */
+    char pad6074[0xb254 - 0x6074];
+    short *scaleTablesX[4][2]; /* 0xb254 */
+    short *scaleTablesY[4][2]; /* 0xb274 */
+    char padb294[0xb2d4 - 0xb294];
+    short *scaleX; /* 0xb2d4 */
+    short *scaleY; /* 0xb2d8 */
+} Dec_82CC0710;
 
-int fn_82CC0710(char *p, int n)
+int fn_82CC0710(Dec_82CC0710 *dec, int n)
 {
-    short **tab;
-    int idx;
-    int size;
-    short *t;
+    int set;
+    int heap;
+    short *table;
     short *buf;
     short *mid;
-    short *t0;
-    short *t1;
-    short *t2;
+    short *plain;
+    short *offset;
     int i;
-    int m;
-    int a;
-    int b;
-    short c;
-    short d;
+    int scaled;
+    int pos;
+    int neg;
+    short posClipped;
+    short negClipped;
 
-    tab = (short **)p;
-    idx = n * 2 + I32(0x54c8);
-    size = I32(0x6070) + 8;
-    t = tab[idx + 0x2c95];
-    if (t != 0) {
-        *(short **)(p + 0xb2d4) = t;
-        *(short **)(p + 0xb2d8) = tab[idx + 0x2c9d];
+    set = dec->set;
+    heap = dec->heap + 8;
+    table = dec->scaleTablesX[n][set];
+    if (table != 0) {
+        dec->scaleX = table;
+        dec->scaleY = dec->scaleTablesY[n][set];
         return 0;
     }
-    buf = fn_82C562F0(size, 0x400, lbl_82196582);
-    tab[idx + 0x2c95] = buf;
+    buf = fn_82C562F0(heap, 0x400, lbl_82196582);
+    dec->scaleTablesX[n][set] = buf;
     if (buf == 0) {
         return -9;
     }
     mid = buf + 0x100;
     for (i = 0; i < 0x100; i++) {
-        if (i < I32(0x553c)) {
-            m = I32(0x554c) * i;
-            a = m >> 8;
-            b = -m >> 8;
+        if (i < dec->scaleZone1X) {
+            scaled = dec->scaleSame1 * i;
+            pos = scaled >> 8;
+            neg = -scaled >> 8;
         } else {
-            m = I32(0x5550) * i;
-            a = (m >> 8) + I32(0x5544);
-            b = (-m >> 8) + ~I32(0x5544) + 1;
+            scaled = dec->scaleSame2 * i;
+            pos = (scaled >> 8) + dec->zone1OffsetX;
+            neg = (-scaled >> 8) + ~dec->zone1OffsetX + 1;
         }
-        c = (short)fn_830C6378(-I32(0x1a4), a, I32(0x1a4) - 1);
-        d = (short)fn_830C6378(-I32(0x1a4), b, I32(0x1a4) - 1);
-        mid[i] = c;
-        mid[-i] = d;
+        posClipped = (short)fn_830C6378(-dec->rangeX, pos, dec->rangeX - 1);
+        negClipped = (short)fn_830C6378(-dec->rangeX, neg, dec->rangeX - 1);
+        mid[i] = posClipped;
+        mid[-i] = negClipped;
     }
-    mid[-0x100] = (short)fn_830C6378(-I32(0x1a4), -0x100, I32(0x1a4) - 1);
+    mid[-0x100] = (short)fn_830C6378(-dec->rangeX, -0x100, dec->rangeX - 1);
 
-    buf = fn_82C562F0(size, 0x300, lbl_82196582);
-    tab[idx + 0x2c9d] = buf;
+    buf = fn_82C562F0(heap, 0x300, lbl_82196582);
+    dec->scaleTablesY[n][set] = buf;
     if (buf == 0) {
         return -9;
     }
-    t0 = buf + 0x40;
-    t1 = buf + 0xc0;
-    t2 = buf + 0x140;
+    plain = buf + 0x40;
+    offset = buf + 0xc0;
     for (i = 0; i < 0x40; i++) {
-        if (i < I32(0x5540)) {
-            m = I32(0x554c) * i;
-            a = (m >> 7) & ~1;
-            b = (-m >> 7) & ~1;
+        if (i < dec->scaleZone1Y) {
+            scaled = dec->scaleSame1 * i;
+            pos = (scaled >> 7) & ~1;
+            neg = (-scaled >> 7) & ~1;
         } else {
-            m = I32(0x5550) * i;
-            a = ((m >> 7) & ~1) + I32(0x5548) * 2;
-            b = (~I32(0x5548) + 1) * 2 + ((-m >> 7) & ~1);
+            scaled = dec->scaleSame2 * i;
+            pos = ((scaled >> 7) & ~1) + dec->zone1OffsetY * 2;
+            neg = (~dec->zone1OffsetY + 1) * 2 + ((-scaled >> 7) & ~1);
         }
-        t0[i] = (short)fn_830C6378(-I32(0x1a8), a, I32(0x1a8) - 2);
-        t0[-i] = (short)fn_830C6378(-I32(0x1a8), b, I32(0x1a8) - 2);
-        t1[i] = (short)fn_830C6378(1 - I32(0x1a8), a + 1, I32(0x1a8) - 1);
-        t1[-i] = (short)fn_830C6378(1 - I32(0x1a8), b + 1, I32(0x1a8) - 1);
-        t2[i] = (short)fn_830C6378(1 - I32(0x1a8), a - 1, I32(0x1a8) - 1);
-        t2[-i] = (short)fn_830C6378(1 - I32(0x1a8), b - 1, I32(0x1a8) - 1);
+        plain[i] = (short)fn_830C6378(-dec->rangeY, pos, dec->rangeY - 2);
+        plain[-i] = (short)fn_830C6378(-dec->rangeY, neg, dec->rangeY - 2);
+        offset[i] = (short)fn_830C6378(1 - dec->rangeY, pos + 1, dec->rangeY - 1);
+        offset[-i] = (short)fn_830C6378(1 - dec->rangeY, neg + 1, dec->rangeY - 1);
+        offset[0x80 + i] = (short)fn_830C6378(1 - dec->rangeY, pos - 1, dec->rangeY - 1);
+        offset[0x80 - i] = (short)fn_830C6378(1 - dec->rangeY, neg - 1, dec->rangeY - 1);
     }
-    t0[-0x40] = (short)fn_830C6378(-I32(0x1a8), -0x80, I32(0x1a8) - 2);
-    t1[-0x40] = (short)fn_830C6378(1 - I32(0x1a8), -0x7f, I32(0x1a8) - 1);
-    t2[-0x40] = (short)fn_830C6378(1 - I32(0x1a8), -0x81, I32(0x1a8) - 1);
-    *(short **)(p + 0xb2d4) = tab[idx + 0x2c95];
-    *(short **)(p + 0xb2d8) = tab[idx + 0x2c9d];
+    plain[-0x40] = (short)fn_830C6378(-dec->rangeY, -0x80, dec->rangeY - 2);
+    offset[-0x40] = (short)fn_830C6378(1 - dec->rangeY, -0x7f, dec->rangeY - 1);
+    offset[0x40] = (short)fn_830C6378(1 - dec->rangeY, -0x81, dec->rangeY - 1);
+    dec->scaleX = dec->scaleTablesX[n][set];
+    dec->scaleY = dec->scaleTablesY[n][set];
     return 0;
 }

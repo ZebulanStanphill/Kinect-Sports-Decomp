@@ -95,7 +95,10 @@ Obj_82E404A8 *fn_82E404A8(Obj_82E404A8 *self, int *phr)
     self->f6c = 1;
     self->f44 = 0;
     self->f48 = 0;
-    { int *pF4c = &self->f4c; *pF4c = 0; }
+    {
+        int *pF4c = &self->f4c;
+        *pF4c = 0;
+    }
     self->f50 = 0;
     self->f54 = 0;
     self->f58 = 0;
@@ -116,9 +119,12 @@ Obj_82E404A8 *fn_82E404A8(Obj_82E404A8 *self, int *phr)
     self->f1a0 = 0;
     self->f19c = 0;
     TailBase_Init(&self->tail);
-    self->tail.f1ac = 0;
-    self->tail.f1b4 = 0;
-    self->tail.f1b0 = 0;
+    {
+        Tail_82E404A8 *t = &self->tail;
+        t->f1ac = 0;
+        t->f1b4 = 0;
+        t->f1b0 = 0;
+    }
     self->blk = 0;
     self->hasBlk = 0;
     fn_82E50CB8(&self->lock);

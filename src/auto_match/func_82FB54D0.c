@@ -1,25 +1,25 @@
 typedef struct Node_82FB54D0 Node_82FB54D0;
 
 struct Node_82FB54D0 {
-    int data;               /* 0x00 */
-    Node_82FB54D0 *next;    /* 0x04 */
+    int data;            /* 0x00 */
+    Node_82FB54D0 *next; /* 0x04 */
 };
 
 typedef struct Chain_82FB54D0 {
-    Node_82FB54D0 *head;    /* 0x00 */
-    Node_82FB54D0 *stop;    /* 0x04 */
+    Node_82FB54D0 *head; /* 0x00 */
+    Node_82FB54D0 *stop; /* 0x04 */
 } Chain_82FB54D0;
 
 typedef struct Position_82FB54D0 {
-    Node_82FB54D0 *current; /* 0x00 */
+    Node_82FB54D0 *current;  /* 0x00 */
     Node_82FB54D0 *previous; /* 0x04 */
 } Position_82FB54D0;
 
 typedef struct Source_82FB54D0 {
-    int offset;             /* 0x00 */
-    int base;               /* 0x04 */
+    int offset; /* 0x00 */
+    int base;   /* 0x04 */
     char pad08[4];
-    unsigned char flags;    /* 0x0c */
+    unsigned char flags; /* 0x0c */
 } Source_82FB54D0;
 
 typedef struct Handler_82FB54D0 Handler_82FB54D0;
@@ -34,21 +34,21 @@ typedef struct HandlerVtbl_82FB54D0 {
 struct Handler_82FB54D0 {
     HandlerVtbl_82FB54D0 *vt; /* 0x00 */
     char pad04[0xc];
-    unsigned char resolved;   /* 0x10 */
+    unsigned char resolved; /* 0x10 */
     char pad11[3];
-    int key;                  /* 0x14 */
+    int key; /* 0x14 */
 };
 
 typedef struct Track_82FB54D0 {
     char pad00[0xc];
-    int state;                /* 0x0c */
+    int state; /* 0x0c */
 } Track_82FB54D0;
 
 typedef struct Owner_82FB54D0 {
     char pad00[0x38];
-    void *mixer;              /* 0x38 */
+    void *mixer; /* 0x38 */
     char pad3c[0x54 - 0x3c];
-    int streams;              /* 0x54 */
+    int streams; /* 0x54 */
 } Owner_82FB54D0;
 
 extern void *fn_82FA5060(unsigned int heap, int size);
@@ -78,11 +78,11 @@ char *fn_82FB54D0(Owner_82FB54D0 *owner, Chain_82FB54D0 *chain, int stream, Sour
     Handler_82FB54D0 *handler;
     int out;
 
-    if (mem != 0) {
-        node = fn_82FB40B0(mem, start, owner, stream, flags);
-        if (node == 0) {
-            return node;
-        }
+    if (mem == 0) {
+        return 0;
+    }
+    node = fn_82FB40B0(mem, start, owner, stream, flags);
+    if (node != 0) {
         slot = fn_82FB6240(&owner->streams);
         if (slot != 0) {
             *slot = node;
@@ -92,7 +92,7 @@ char *fn_82FB54D0(Owner_82FB54D0 *owner, Chain_82FB54D0 *chain, int stream, Sour
                 track->state = 0;
             }
             head = chain->head;
-            position.current = head->next;
+            position.current = chain->head->next;
             position.previous = 0;
             while (position.current != 0) {
                 if (position.current == chain->stop) {
@@ -111,9 +111,10 @@ char *fn_82FB54D0(Owner_82FB54D0 *owner, Chain_82FB54D0 *chain, int stream, Sour
                 }
             }
             fn_82FAB710(owner->mixer, stop, handler, *(int *)(node + 0xc));
-            return node;
+        } else {
+            fn_82FB4990(node);
+            return 0;
         }
-        fn_82FB4990(node);
     }
-    return 0;
+    return node;
 }

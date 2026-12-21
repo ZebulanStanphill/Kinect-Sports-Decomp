@@ -19,84 +19,127 @@ struct VObj {
     VObj *child;
 };
 
-extern void fn_82FA9208(char *obj);
+typedef struct Range_82FB4740 {
+    char pad0[0xc];
+    int first;          /* 0x0c */
+    unsigned int count; /* 0x10 */
+} Range_82FB4740;
+
+typedef struct Target_82FB4740 {
+    char pad0[0x2c];
+    int refs; /* 0x2c */
+} Target_82FB4740;
+
+typedef struct Binding_82FB4740 {
+    char pad0[0xc];
+    Target_82FB4740 *target; /* 0x0c */
+    char pad10[0x60 - 0x10];
+    Range_82FB4740 *range; /* 0x60 */
+} Binding_82FB4740;
+
+typedef struct Port_82FB4740 {
+    char pad0[0x40];
+    Binding_82FB4740 *binding; /* 0x40 */
+} Port_82FB4740;
+
+typedef struct Source_82FB4740 {
+    VObj *obj;
+    Port_82FB4740 *port;
+} Source_82FB4740;
+
+typedef struct Result_82FB4740 {
+    char pad0[0x28];
+    int id; /* 0x28 */
+} Result_82FB4740;
+
+typedef struct Linker_82FB4740 {
+    char pad0[0x44];
+    int graph; /* 0x44 */
+} Linker_82FB4740;
+
+extern void fn_82FA9208(Target_82FB4740 *target);
 extern int fn_82FB6330(void);
-extern char *fn_82FB64A8(int a, int b, int c, unsigned int d, int e, unsigned int f,
-                         unsigned char *flag);
-extern char *fn_82FB75A8(char *obj, int v);
+extern Result_82FB4740 *fn_82FB64A8(int graphA, int graphB, int srcFirst, unsigned int srcCount, int dstFirst,
+                                    unsigned int dstCount, unsigned char *created);
+extern Port_82FB4740 *fn_82FB75A8(Target_82FB4740 *target, int id);
 
-int fn_82FB4740(char *param_1, int *param_2, VObj **param_3, char **param_4,
-                unsigned int *param_5)
+int fn_82FB4740(Linker_82FB4740 *self, Source_82FB4740 *src, VObj **dstObj, Port_82FB4740 **dstPort,
+                unsigned int *depth)
 {
-    unsigned int n;
-    int t;
-    char *e;
-    unsigned int a;
-    unsigned int c;
-    int b;
-    int d;
-    char *q;
-    char *r;
+    unsigned int level;
+    int srcBinding;
+    Range_82FB4740 *srcRange;
+    unsigned int srcCount;
+    int srcFirst;
+    Binding_82FB4740 *dstBinding;
+    Range_82FB4740 *dstRange;
+    unsigned int dstCount;
+    int dstFirst;
     VObj *o;
-    VObj *s;
-    char *ret;
-    char *obj;
-    char *res;
-    unsigned char flag;
+    VObj *child;
+    Result_82FB4740 *result;
+    Target_82FB4740 *target;
+    Port_82FB4740 *port;
+    unsigned char created;
 
-    n = *param_5 + 1;
-    *param_5 = n;
-    if (n > 0x40)
+    level = *depth + 1;
+    *depth = level;
+    if (level > 0x40)
         return fn_82FB6330();
 
-    t = *(int *)(param_2[1] + 0x40);
-    if (t != 0)
-        e = *(char **)(t + 0x60);
+    /* tested as a signed int (cmpwi), unlike the destination binding */
+    srcBinding = (int)src->port->binding;
+    if (srcBinding != 0)
+        srcRange = ((Binding_82FB4740 *)srcBinding)->range;
     else
-        e = 0;
+        srcRange = 0;
 
-    if (e != 0) {
-        a = *(unsigned int *)(e + 0x10);
-        b = *(int *)(e + 0xc);
-    } else {
-        o = (VObj *)param_2[0];
+    /* a switch, not if/else: /O2 would thread the null range straight into the else arm */
+    switch (srcRange == 0) {
+    case 1:
+        o = src->obj;
         o = o->vt->f8(o);
-        a = o->vt->f20(o);
-        if (a == 0) {
-            s = o->child;
-            a = s->vt->f20(s);
+        srcCount = o->vt->f20(o);
+        if (srcCount == 0) {
+            child = o->child;
+            srcCount = child->vt->f20(child);
         }
-        b = 0;
+        srcFirst = 0;
+        break;
+    default:
+        srcCount = srcRange->count;
+        srcFirst = srcRange->first;
+        break;
     }
 
-    q = *(char **)(*param_4 + 0x40);
-    if (q != 0) {
-        r = *(char **)(q + 0x60);
-        c = *(unsigned int *)(r + 0x10);
-        d = *(int *)(r + 0xc);
+    dstBinding = (*dstPort)->binding;
+    if (dstBinding != 0) {
+        dstRange = dstBinding->range;
+        dstCount = dstRange->count;
+        dstFirst = dstRange->first;
     } else {
-        o = *param_3;
+        o = *dstObj;
         o = o->vt->f18(o);
         if (o == 0)
             return fn_82FB6330();
         o = o->vt->f8(o);
         o = o->child;
-        c = o->vt->f20(o);
-        d = 0;
+        dstCount = o->vt->f20(o);
+        dstFirst = 0;
     }
 
-    ret = fn_82FB64A8(*(int *)(param_1 + 0x44), *(int *)(param_1 + 0x44), b, a, d, c, &flag);
-    if (flag != 0) {
-        obj = *(char **)(q + 0xc);
-        *(int *)(obj + 0x2c) = *(int *)(obj + 0x2c) + 1;
-        res = fn_82FB75A8(obj, *(int *)(ret + 0x28));
-        *param_4 = res;
-        if (res == 0) {
-            s = (VObj *)((char *)*param_3 + 4);
-            s->vt->f4(s, 0);
-            *param_3 = 0;
+    result = fn_82FB64A8(self->graph, self->graph, srcFirst, srcCount, dstFirst, dstCount, &created);
+    if (created != 0) {
+        target = dstBinding->target;
+        target->refs = target->refs + 1;
+        port = fn_82FB75A8(target, result->id);
+        *dstPort = port;
+        if (port == 0) {
+            child = (VObj *)((char *)*dstObj + 4);
+            child->vt->f4(child, 0);
+            *dstObj = 0;
         }
-        fn_82FA9208(obj);
+        fn_82FA9208(target);
     }
-    return (int)ret;
+    return (int)result;
 }

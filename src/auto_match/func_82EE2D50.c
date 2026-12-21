@@ -40,9 +40,13 @@ int fn_82EE2D50(Array_82EE2D50 *a, unsigned int n, int grow)
         return 1;
     }
     if (n <= a->capacity) {
-        if (n > a->count) {
-            memset(a->data + a->count, 0, (n - a->count) * 4);
+        if (n <= a->count) {
+            a->count = n;
+            return 1;
         }
+        memset(a->data + a->count, 0, (n - a->count) * 4);
+        a->count = n;
+        return 1;
     } else {
         unsigned int inc = a->grow;
         unsigned int newcap;
@@ -66,7 +70,7 @@ int fn_82EE2D50(Array_82EE2D50 *a, unsigned int n, int grow)
         }
         a->data = p;
         a->capacity = newcap;
+        a->count = n;
+        return 1;
     }
-    a->count = n;
-    return 1;
 }
