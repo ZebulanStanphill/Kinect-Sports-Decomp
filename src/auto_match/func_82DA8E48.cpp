@@ -30,15 +30,13 @@ static HK_FORCE_INLINE Entry_82DA8E48 &ExpandOne(hkArrayBase<Entry_82DA8E48> &li
 extern "C" Entry_82DA8E48 *fn_82DA8E48(unsigned int key, hkArrayBase<Entry_82DA8E48> &list)
 {
     int i = 0;
-    if (list.m_size > 0) {
-        Entry_82DA8E48 *e = list.m_data;
-        do {
-            if (key == e->key) {
-                return &list.m_data[i];
+    if (i < list.m_size) {
+        Entry_82DA8E48 *data = list.m_data;
+        for (; i < list.m_size; i++) {
+            if (key == data[i].key) {
+                return &data[i];
             }
-            i++;
-            e++;
-        } while (i < list.m_size);
+        }
     }
     hkMemoryAllocator &alloc = hkMemoryRouter::getInstance().heap();
     new (&ExpandOne(list, alloc)) Entry_82DA8E48();

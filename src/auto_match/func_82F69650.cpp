@@ -33,7 +33,7 @@ const _s_TryBlockMapEntry *_GetRangeOfTrysToCheck(unsigned long *frame, const _s
     }
     *end = (unsigned int)-1;
     *start = (unsigned int)-1;
-    for (i = count; i != 0; i--) {
+    for (i = count; i > 0; i--) {
         const _s_TryBlockMapEntry *entry = &info->tryBlockMap[i - 1];
 
         if (state > entry->tryHigh && state <= entry->catchHigh) {
@@ -48,13 +48,13 @@ const _s_TryBlockMapEntry *_GetRangeOfTrysToCheck(unsigned long *frame, const _s
 
         if ((outer == 0 || (entry->tryLow > outer->tryHigh && entry->tryHigh <= outer->catchHigh)) &&
             curState >= entry->tryLow && curState <= entry->tryHigh) {
-            if (*start == (unsigned int)-1) {
+            if (*start == -1) {
                 *start = i;
             }
             *end = i + 1;
         }
     }
-    if (*start == (unsigned int)-1) {
+    if (*start == -1) {
         *start = 0;
         *end = 0;
         return 0;

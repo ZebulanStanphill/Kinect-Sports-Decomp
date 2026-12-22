@@ -68,18 +68,11 @@ void fn_8249DF58(State_8249DF58 *self)
                 self->secondary->slot = -1;
             } else if (self->chooseClosest != 0) {
                 int slot = self->slot;
-                Target_8249DF58 *other = self->first;
-                Target_8249DF58 *chosen;
                 __vector4 origin = self->positions[slot];
-                __vector4 first = __vsubfp(self->firstPosition, origin);
-                __vector4 second = __vsubfp(self->secondPosition, origin);
-                chosen = other;
-                if (DistanceSquared(first) >= DistanceSquared(second)) {
-                    chosen = self->second;
-                }
-                if (chosen == self->first) {
-                    other = self->second;
-                }
+                float d1 = DistanceSquared(__vsubfp(self->firstPosition, origin));
+                float d2 = DistanceSquared(__vsubfp(self->secondPosition, origin));
+                Target_8249DF58 *chosen = d1 < d2 ? self->first : self->second;
+                Target_8249DF58 *other = chosen == self->first ? self->second : self->first;
                 chosen->slot = slot;
                 other->slot = -1;
             }

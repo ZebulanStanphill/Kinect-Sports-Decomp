@@ -1,9 +1,11 @@
+#include <string.h>
+
 typedef struct Obj_82E1D5F8 {
     int pad0;
     int pad4;
-    void *cfg;      /* 0x08 */
-    void *ctx;      /* 0x0C */
-    void *timer;    /* 0x10 */
+    void *cfg;   /* 0x08 */
+    void *ctx;   /* 0x0C */
+    void *timer; /* 0x10 */
 } Obj_82E1D5F8;
 
 extern char lbl_82196582[];
@@ -22,17 +24,6 @@ extern void fn_82E20048(void);
 extern void *fn_82E20100(const char *name, int flags);
 extern void fn_82E20490(void);
 
-static __forceinline unsigned int StrLen_82E1D5F8(const char *s)
-{
-    const char *p = s;
-    char c;
-    do {
-        c = *p;
-        p++;
-    } while (c != 0);
-    return (unsigned int)(p - s - 1);
-}
-
 void fn_82E1D5F8(Obj_82E1D5F8 *self)
 {
     const char *folder;
@@ -41,7 +32,7 @@ void fn_82E1D5F8(Obj_82E1D5F8 *self)
 
     fn_82E20490();
     folder = fn_82E1DE08(self->cfg, "VinceFolder", lbl_82196582);
-    if (StrLen_82E1D5F8(folder) != 0) {
+    if (strlen(folder) != 0) {
         fn_82E20048();
     }
     if (fn_82E1DF00(self->cfg, "LoadIniFile", 1) != 0) {

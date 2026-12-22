@@ -25,7 +25,6 @@ extern double fn_82F655D8(double, double);
 
 int fn_829DB450(float frequency, float *gain, float *scale, float *value, float *adjusted)
 {
-    const Table_829DB450 *table;
     const Band_829DB450 *bands;
     const Band_829DB450 *current;
     int count;
@@ -35,13 +34,12 @@ int fn_829DB450(float frequency, float *gain, float *scale, float *value, float 
     float selectedFrequency = frequency;
 
     if (lbl_83217B08.mode == 2) {
+        bands = lbl_83217A88.bands;
         count = lbl_83217A88.count;
-        table = &lbl_83217A88;
     } else {
+        bands = lbl_83217A08.bands;
         count = lbl_83217A08.count;
-        table = &lbl_83217A08;
     }
-    bands = table->bands;
     lbl_83217B08.selection = 2;
     if (frequency <= 0.0f || !gain || !scale || !value)
         return (int)0x80070057;
@@ -49,7 +47,7 @@ int fn_829DB450(float frequency, float *gain, float *scale, float *value, float 
     maximum = (float)fn_82F655D8(2.0, lbl_82028820);
     rate = lbl_820577E8;
     i = 0;
-    if (count > 0) {
+    if (0 < count) {
         for (current = bands; i < count; ++i, ++current) {
             if (frequency < current->limit) {
                 float selectedScale;

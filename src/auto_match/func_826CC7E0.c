@@ -18,8 +18,7 @@ struct Obj_826CC7E0;
 
 typedef struct Vtbl_826CC7E0 {
     void *slots[11];
-    Rect_826CC7E0 *(*GetBounds)(Rect_826CC7E0 *ret, struct Obj_826CC7E0 *self,
-                                Xform_826CC7E0 *xf);
+    Rect_826CC7E0 *(*GetBounds)(Rect_826CC7E0 *ret, struct Obj_826CC7E0 *self, Xform_826CC7E0 *xf);
 } Vtbl_826CC7E0;
 
 typedef struct Obj_826CC7E0 {
@@ -42,8 +41,7 @@ static __forceinline unsigned char RectEmpty_826CC7E0(const Rect_826CC7E0 *r)
     return r->x0 >= r->x1 || r->y0 >= r->y1;
 }
 
-Rect_826CC7E0 *fn_826CC7E0(Rect_826CC7E0 *out, Container_826CC7E0 *c,
-                           Xform_826CC7E0 *xf)
+Rect_826CC7E0 *fn_826CC7E0(Rect_826CC7E0 *out, Container_826CC7E0 *c, Xform_826CC7E0 *xf)
 {
     unsigned int n;
     unsigned int i;
@@ -75,31 +73,19 @@ Rect_826CC7E0 *fn_826CC7E0(Rect_826CC7E0 *out, Container_826CC7E0 *c,
             r.y1 = pr->y1;
             if (!RectEmpty_826CC7E0(&r)) {
                 if (!RectEmpty_826CC7E0(out)) {
-                    float x1;
-                    float y1;
-                    if (out->x0 <= r.x0) {
-                        r.x0 = out->x0;
-                    }
-                    x1 = out->x1;
-                    if (x1 <= r.x1) {
-                        x1 = r.x1;
-                    }
-                    if (out->y0 <= r.y0) {
-                        r.y0 = out->y0;
-                    }
-                    y1 = out->y1;
-                    if (y1 <= r.y1) {
-                        y1 = r.y1;
-                    }
+                    float x0 = out->x0 <= r.x0 ? out->x0 : r.x0;
+                    float x1 = out->x1 <= r.x1 ? r.x1 : out->x1;
+                    float y0 = out->y0 <= r.y0 ? out->y0 : r.y0;
+                    float y1 = out->y1 <= r.y1 ? r.y1 : out->y1;
+                    out->x0 = x0;
+                    out->y0 = y0;
                     out->x1 = x1;
                     out->y1 = y1;
-                    out->y0 = r.y0;
-                    out->x0 = r.x0;
                 } else {
+                    out->x0 = r.x0;
+                    out->y0 = r.y0;
                     out->x1 = r.x1;
                     out->y1 = r.y1;
-                    out->y0 = r.y0;
-                    out->x0 = r.x0;
                 }
             }
         }
