@@ -55,15 +55,24 @@ unsigned int fn_82C550B8(Pool_82C555A8 *pool);
 void *fn_82C56228(void *heap, unsigned int count, unsigned int size, const char *tag);
 void fn_82C54F48(Pool_82C555A8 *pool);
 
-static __forceinline int InitPool(Pool_82C555A8 *pool, Heap_82C555A8 *heap)
+Pool_82C555A8 *fn_82C555A8(Heap_82C555A8 *heap, int count)
 {
+    Pool_82C555A8 *pool;
     void *lock;
+    int created;
 
+    pool = (Pool_82C555A8 *)malloc(sizeof(Pool_82C555A8));
+    if (pool == 0) {
+        return 0;
+    }
+    memset(pool, 0, sizeof(Pool_82C555A8));
     if (fn_82CBBD68(&pool->items, 0x10) == 0) {
+        free(pool);
         return 0;
     }
     if (fn_82CBBD68(&pool->used, 0x10) == 0) {
         fn_82CBBD70(&pool->items);
+        free(pool);
         return 0;
     }
     lock = fn_82C53960(0x1c, 0);
@@ -71,37 +80,26 @@ static __forceinline int InitPool(Pool_82C555A8 *pool, Heap_82C555A8 *heap)
         memset(lock, 0, 0x1c);
     }
     pool->lock = lock;
-    if (lock != 0) {
-        RtlInitializeCriticalSection(lock);
-        if (pool->lock != 0) {
-            if (fn_82C561E8((char *)heap + 8, pool, fn_82C550B8, 0) != 0) {
-                return 1;
-            }
-            if (pool->lock != 0) {
-                fn_82C53970(pool->lock);
-                pool->lock = 0;
-            }
-        }
-    }
-    fn_82CBBD70(&pool->used);
-    fn_82CBBD70(&pool->items);
-    return 0;
-}
-
-Pool_82C555A8 *fn_82C555A8(Heap_82C555A8 *heap, int count)
-{
-    Pool_82C555A8 *pool;
-    int created;
-    int i;
-
-    pool = (Pool_82C555A8 *)malloc(sizeof(Pool_82C555A8));
-    if (pool == 0) {
+    if (lock == 0) {
+        fn_82CBBD70(&pool->used);
+        fn_82CBBD70(&pool->items);
+        free(pool);
         return 0;
     }
-    for (i = 0; i < 10; i++) {
-        ((int *)pool)[i] = 0;
+    RtlInitializeCriticalSection(lock);
+    if (pool->lock == 0) {
+        fn_82CBBD70(&pool->used);
+        fn_82CBBD70(&pool->items);
+        free(pool);
+        return 0;
     }
-    if (!InitPool(pool, heap)) {
+    if (fn_82C561E8((char *)heap + 8, pool, fn_82C550B8, 0) == 0) {
+        if (pool->lock != 0) {
+            fn_82C53970(pool->lock);
+            pool->lock = 0;
+        }
+        fn_82CBBD70(&pool->used);
+        fn_82CBBD70(&pool->items);
         free(pool);
         return 0;
     }

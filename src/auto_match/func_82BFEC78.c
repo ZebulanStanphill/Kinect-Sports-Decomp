@@ -1,81 +1,48 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned int undefined8;
-typedef unsigned int ulonglong;
-typedef unsigned __int64 qword;
-typedef int longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_823AA370();
-extern int fn_823AA378();
-extern int fn_828D45F8();
-extern float fn_82C00470(int);
+#include <string.h>
 
+typedef struct Info_82BFEC78 {
+    int f0;
+    int f4;
+    float f8;
+    int fc;
+} Info_82BFEC78;
 
-undefined8 fn_82BFEC78(int *param_1,undefined4 *param_2)
+extern int fn_828D45F8(unsigned int handle);
+extern int fn_823AA370(unsigned int handle);
+extern float fn_82C00470(unsigned int handle);
+extern int fn_823AA378(unsigned int handle);
 
+int fn_82BFEC78(int *self, Info_82BFEC78 *out)
 {
-  unsigned int uVar1;
-  undefined4 uVar2;
-  float dVar3;
-  int *piStack_30;
-  int *piStack_2c;
-  unsigned aiStack_28;
-  
-  piStack_2c = (int *)0x0;
-  piStack_30 = (int *)0x0;
-  *param_2 = 0;
-  param_2[1] = 0;
-  param_2[2] = 0;
-  param_2[3] = 0;
-  aiStack_28 = 0;
-  uVar1 = (*(code *)(*param_1 + 0x74))(param_1,&piStack_2c);
-  if ((int)uVar1 >= 0) {
-    if (piStack_2c != (int *)0x0) {
-      uVar1 = (*(code *)(*piStack_2c + 0x3c))(piStack_2c,0,&piStack_30,0);
-    }
-    if ((int)uVar1 >= 0) {
-      if (piStack_30 != (int *)0x0) {
-        uVar1 = (*(code *)(*piStack_30 + 0x5c))(piStack_30,&aiStack_28);
-      }
-      if (((int)uVar1 >= 0) && (aiStack_28 != 0)) {
-        uVar2 = fn_828D45F8(aiStack_28);
-        *param_2 = uVar2;
-        uVar2 = fn_823AA370(aiStack_28);
-        param_2[1] = uVar2;
-        dVar3 = fn_82C00470(aiStack_28);
-        ((float *)param_2)[2] = (float)dVar3;
-        uVar2 = fn_823AA378(aiStack_28);
-        param_2[3] = uVar2;
-      }
-    }
-  }
-  if (piStack_2c != (int *)0x0) {
-    (*(code *)(*piStack_2c + 8))(piStack_2c);
-    piStack_2c = (int *)0x0;
-  }
-  if (piStack_30 != (int *)0x0) {
-    (*(code *)(*piStack_30 + 8))(piStack_30);
-  }
-  return uVar1;
-}
+    int *obj1 = 0;
+    int *obj2 = 0;
+    unsigned int handle = 0;
+    int hr;
 
+    memset(out, 0, sizeof(*out));
+    hr = (*(int (**)())(*self + 0x74))(self, &obj1);
+    if (hr >= 0) {
+        if (obj1 != 0) {
+            hr = (*(int (**)())(*obj1 + 0x3c))(obj1, 0, &obj2, 0);
+        }
+        if (hr >= 0) {
+            if (obj2 != 0) {
+                hr = (*(int (**)())(*obj2 + 0x5c))(obj2, &handle);
+            }
+            if (hr >= 0 && handle != 0) {
+                out->f0 = fn_828D45F8(handle);
+                out->f4 = fn_823AA370(handle);
+                out->f8 = fn_82C00470(handle);
+                out->fc = fn_823AA378(handle);
+            }
+        }
+    }
+    if (obj1 != 0) {
+        (*(int (**)())(*obj1 + 8))(obj1);
+        obj1 = 0;
+    }
+    if (obj2 != 0) {
+        (*(int (**)())(*obj2 + 8))(obj2);
+    }
+    return hr;
+}

@@ -15,9 +15,14 @@ unsigned char fn_826FA080(void *context, Object_826FBAE8 *a, Object_826FBAE8 *b)
 struct Ptr_826FBAE8 {
     Object_826FBAE8 *object;
 
+    operator Object_826FBAE8 *() const
+    {
+        return object;
+    }
+
     __forceinline Ptr_826FBAE8(const Ptr_826FBAE8 &other)
     {
-        if (other.object != 0)
+        if (other)
             other.object->refCount++;
         object = other.object;
     }
@@ -30,7 +35,7 @@ struct Ptr_826FBAE8 {
 
     __forceinline Ptr_826FBAE8 &operator=(const Ptr_826FBAE8 &other)
     {
-        if (other.object != 0)
+        if (other)
             other.object->refCount++;
         if (object != 0)
             fn_8267C498(object);
@@ -54,7 +59,8 @@ static __forceinline void Swap_826FBAE8(Ptr_826FBAE8 &a, Ptr_826FBAE8 &b)
     b = tmp;
 }
 
-static __forceinline bool Less_826FBAE8_Call(Less_826FBAE8 &less, const Ptr_826FBAE8 &a, const Ptr_826FBAE8 &b)
+static __forceinline bool Less_826FBAE8_Call(Less_826FBAE8 &less, const Ptr_826FBAE8 &a,
+                                             const Ptr_826FBAE8 &b)
 {
     return fn_826FA080(&less, a.object, b.object) != 0;
 }
@@ -110,10 +116,17 @@ extern "C" void fn_826FBAE8(Array_826FBAE8 *array, unsigned int start, unsigned 
             }
             top += 2;
         } else {
+            int off;
             j = base;
             for (i = j + 1; i < limit; j = i, i++) {
-                for (; Less_826FBAE8_Call(less, array->data[j + 1], array->data[j]); j--) {
-                    Swap_826FBAE8(array->data[j + 1], array->data[j]);
+                for (;; j--) {
+                    Ptr_826FBAE8 *p;
+                    off = j << 2;
+                    p = (Ptr_826FBAE8 *)((char *)array->data + off);
+                    if (!Less_826FBAE8_Call(less, p[1], p[0]))
+                        break;
+                    p = (Ptr_826FBAE8 *)((char *)array->data + off);
+                    Swap_826FBAE8(p[1], p[0]);
                     if (j == base)
                         break;
                 }

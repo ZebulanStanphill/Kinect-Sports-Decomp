@@ -91,9 +91,8 @@ extern "C" unsigned char fn_8300B7E0(State_8300B7E0 *self, float delta, void *co
         result = (unsigned char)combined;
     }
     if (self->secondary) {
-        target = self->secondary->target;
-        if (target) {
-            unsigned char updated = target->Update(delta, context, 3, limit, update);
+        if (self->secondary->target) {
+            unsigned char updated = self->secondary->target->Update(delta, context, 3, limit, update);
             int combined = updated && result;
             result = (unsigned char)combined;
         }

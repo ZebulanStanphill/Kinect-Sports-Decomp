@@ -1,110 +1,84 @@
 #include "xdk/vectorintrinsics.h"
 
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+extern const float lbl_821CA45C[2];
+extern const float ltcg_pool_0_0f;
 
-void fn_82590C38(unsigned int r3, __vector4 v1, __vector4 v2)
+typedef struct Frame_82590C38 {
+    char pad0[0x10];
+    __vector4 position;
+    __vector4 direction;
+    __vector4 up;
+    __vector4 side;
+    char pad50[0x50];
+    __vector4 savedPosition;
+    __vector4 savedDirection;
+    __vector4 savedUp;
+    __vector4 savedSide;
+} Frame_82590C38;
+
+typedef struct Obj_82590C38 {
+    char pad[4];
+    Frame_82590C38 *frame;
+} Obj_82590C38;
+
+static __forceinline __vector4 Cross(__vector4 a, __vector4 b)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13;
+    __vector4 ayzx = __vpermwi(a, 99);
+    __vector4 bzxy = __vpermwi(b, 135);
+    __vector4 azxy = __vpermwi(a, 135);
+    __vector4 byzx = __vpermwi(b, 99);
+    __vector4 first = __vmulfp(ayzx, bzxy);
+    return __vnmsubfp(azxy, byzx, first);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = 16;
-    r9 = 160;
-    v0 = __vspltisw(0x1);
-    r8 = 32;
-    v8 = __vspltisw(0x0);
-    r7 = (unsigned int)&lbl_821CA45C;
-    r6 = 176;
-    *(__vector4 *)(((const char *)(r11) + (16))) = v1;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(__vector4 *)(((const char *)(r11) + (160))) = v1;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)&lbl_821CA45C;
-    *(__vector4 *)(((const char *)(r9) + (32))) = v2;
-    r11 = 4;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(__vector4 *)(((const char *)(r9) + (176))) = v2;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    v10 = __lvlx((const void *)(r10), (int)(4));
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = __vcfsx(v0, 0x1);
-    r10 = (unsigned int)&lbl_821954B0;
-    r9 = ((unsigned int)stack) + (-16);
-    r10 = (unsigned int)&lbl_821954B0;
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v11 = v13;
-    v10 = __vrlimi(v10, v13, 0x4, 3);
-    f0 = (double)(*(const float *)(((char *)(r10) + (452))));
-    v11 = __vrlimi(v11, v13, 0x4, 3);
-    v13 = v10;
-    v13 = __vrlimi(v13, v11, 0x3, 2);
-    v12 = __vsubfp(v2, v13);
-    v3 = __vmsum3fp(v12, v12);
-    v12 = __vrsqrtefp(v3);
-    v9 = __vmulfp(v3, v0);
-    v4 = __vcmpeqfp(v3, v8);
-    v7 = __vmulfp(v12, v12);
-    v5 = __vnmsubfp(v9, v7, v0);
-    v12 = __vmaddfp(v12, v5, v12);
-    v12 = __vmulfp(v3, v12);
-    v9 = __vsel(v12, v3, v4);
-    *(__vector4 *)(r9) = v9;
-    f13 = (double)(*(const float *)((stack + (-16))));
-    if (((f13) >= (f0))) goto L_82590CF4;
-    v11 = __vrlimi(v11, v10, 0x3, 2);
-    v13 = v11;
-L_82590CF4:
-    v12 = __vpermwi(v13, 99);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    v5 = __vpermwi(v2, 135);
-    r11 = 208;
-    v13 = __vpermwi(v13, 135);
-    r8 = 64;
-    v9 = __vpermwi(v2, 99);
-    r10 = 192;
-    r7 = 48;
-    v10 = __vmulfp(v12, v5);
-    v12 = v9;
-    v4 = __vnmsubfp(v13, v9, v10);
-    v9 = __vmsum3fp(v4, v4);
-    v13 = __vrsqrtefp(v9);
-    v11 = v9;
-    v10 = __vmulfp(v9, v0);
-    v7 = __vcmpeqfp(v9, v8);
-    v9 = __vmulfp(v13, v13);
-    v6 = __vnmsubfp(v10, v9, v0);
-    v13 = __vmaddfp(v13, v6, v13);
-    v13 = __vmulfp(v4, v13);
-    v10 = __vsel(v13, v11, v7);
-    *(__vector4 *)(((const char *)(r9) + (208))) = v10;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    v13 = *(const __vector4 *)(((const char *)(r9) + (208)));
-    *(__vector4 *)(((const char *)(r9) + (64))) = v13;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    v13 = *(const __vector4 *)(((const char *)(r9) + (208)));
-    v11 = __vpermwi(v13, 99);
-    v11 = __vmulfp(v11, v5);
-    v13 = __vpermwi(v13, 135);
-    r11 = r9;
-    v7 = __vnmsubfp(v13, v12, v11);
-    v11 = __vmsum3fp(v7, v7);
-    v13 = __vrsqrtefp(v11);
-    v12 = v11;
-    v10 = __vmulfp(v11, v0);
-    v9 = __vcmpeqfp(v11, v8);
-    v11 = __vmulfp(v13, v13);
-    v0 = __vnmsubfp(v10, v11, v0);
-    v0 = __vmaddfp(v13, v0, v13);
-    v0 = __vmulfp(v7, v0);
-    v13 = __vsel(v0, v12, v9);
-    *(__vector4 *)(((const char *)(r9) + (192))) = v13;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    v0 = *(const __vector4 *)(((const char *)(r11) + (192)));
-    *(__vector4 *)(((const char *)(r11) + (48))) = v0;
-    return;
+static __forceinline __vector4 ScaleByInverseLength(__vector4 v, __vector4 square)
+{
+    __vector4 half = __vspltisw(1);
+    __vector4 zero = __vspltisw(0);
+    __vector4 inv, halfSquare, mask, correction;
+    half = __vcfsx(half, 1);
+    inv = __vrsqrtefp(square);
+    halfSquare = __vmulfp(square, half);
+    mask = __vcmpeqfp(square, zero);
+    correction = __vnmsubfp(halfSquare, __vmulfp(inv, inv), half);
+    inv = __vmaddfp(inv, correction, inv);
+    return __vsel(__vmulfp(v, inv), square, mask);
+}
+
+static __forceinline __vector4 Normalize(__vector4 v)
+{
+    __vector4 d = __vmsum3fp(v, v);
+    return ScaleByInverseLength(v, d);
+}
+
+void fn_82590C38(Obj_82590C38 *self, __vector4 position, __vector4 direction)
+{
+    __vector4 side, up;
+    __vector4 one, zero, xy, zw, axis, delta, square, length;
+
+    self->frame->position = position;
+    self->frame->savedPosition = position;
+    self->frame->direction = direction;
+    self->frame->savedDirection = direction;
+
+    one = __lvlx(&lbl_821CA45C[1], 0);
+    zero = __lvlx(&ltcg_pool_0_0f, 0);
+    xy = __vrlimi(one, zero, 4, 3);
+    zw = __vrlimi(zero, zero, 4, 3);
+    axis = __vrlimi(xy, zw, 3, 2);
+    delta = __vsubfp(direction, axis);
+    square = __vmsum3fp(delta, delta);
+    length = ScaleByInverseLength(square, square);
+    if (length.vector4_f32[0] < 0.0001f) {
+        axis = __vrlimi(zw, xy, 3, 2);
+    }
+
+    delta = Cross(axis, direction);
+    self->frame->savedSide = Normalize(delta);
+    self->frame->side = self->frame->savedSide;
+    side = self->frame->savedSide;
+    delta = Cross(side, direction);
+    up = Normalize(delta);
+    self->frame->savedUp = up;
+    self->frame->up = self->frame->savedUp;
 }

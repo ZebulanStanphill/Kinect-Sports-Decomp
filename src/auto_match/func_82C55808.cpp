@@ -122,7 +122,8 @@ Pool_82C55808 *fn_82C55808(Heap_82C55808 *heap, int count, unsigned int size)
             pool->items.RemoveLast();
             break;
         }
-        item = fn_82C56398((char *)pool->heap + 8, pool->size, lbl_82196582);
+        char *allocator = (char *)pool->heap + 8;
+        item = fn_82C56398(allocator, pool->size, lbl_82196582);
         if (item == 0) {
             pool->used.RemoveLast();
             pool->items.RemoveLast();

@@ -11,6 +11,17 @@ enum DNameStatus_82F73D20 {
 
 extern "C" DNameNode_82F73D20 *fn_82F724D8(DNameStatus_82F73D20 st);
 
+class DName_82F73D20;
+
+extern "C" {
+DName_82F73D20 *fn_82F73680(DName_82F73D20 *self, const char *s);
+}
+
+inline DName_82F73D20 &operator+=(DName_82F73D20 &name, const char *s)
+{
+    return *fn_82F73680(&name, s);
+}
+
 class DName_82F73D20
 {
   public:
@@ -40,7 +51,13 @@ class DName_82F73D20
     }
 
     DName_82F73D20(const char *s);
-    DName_82F73D20 &operator+=(const char *s);
+
+    DName_82F73D20 operator+(const char *s) const
+    {
+        DName_82F73D20 local(*this);
+        local += s;
+        return DName_82F73D20(local);
+    }
 
     DNameStatus_82F73D20 status() const
     {
@@ -60,6 +77,7 @@ class DName_82F73D20
     unsigned int vcallThunk : 1;
 };
 
+extern "C" DName_82F73D20 fn_82F73748();
 extern "C" const char *lbl_832635C0;
 extern "C" unsigned long lbl_832635D0;
 extern "C" const char lbl_8202F48C[];
@@ -68,7 +86,6 @@ class UnDecorator_82F73D20
 {
   public:
     static DName_82F73D20 getArgumentTypes();
-    static DName_82F73D20 getArgumentList();
 
     static int doEllipsis()
     {
@@ -88,7 +105,7 @@ DName_82F73D20 UnDecorator_82F73D20::getArgumentTypes()
         return doEllipsis() ? "..." : "<ellipsis>";
 
     default: {
-        DName_82F73D20 arguments(getArgumentList());
+        DName_82F73D20 arguments(fn_82F73748());
 
         if (arguments.status() == DN_valid) {
             switch (*lbl_832635C0) {
@@ -101,8 +118,7 @@ DName_82F73D20 UnDecorator_82F73D20::getArgumentTypes()
 
             case 'Z':
                 lbl_832635C0++;
-                arguments += (doEllipsis() ? ",..." : ",<ellipsis>");
-                return arguments;
+                return arguments + (doEllipsis() ? ",..." : ",<ellipsis>");
 
             default:
                 return DN_invalid;

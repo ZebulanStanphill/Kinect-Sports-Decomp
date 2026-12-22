@@ -1,57 +1,91 @@
-#include "xdk/vectorintrinsics.h"
+// Places each of the object's three attached parts at (owner position + normalized owner
+// direction * distance), with the shared up vector, and refreshes it.
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82590C38();
+__vector4 __lvlx(const void *base, int offset);
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int shift);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __VMXGetReg(int n);
 
-__vector4 fn_823795A0(unsigned int r3, double f1)
+typedef struct Node_823795A0 Node_823795A0;
+typedef struct NodeVtbl_823795A0 {
+    void *f0;
+    void *f4;
+    void (*refresh)(Node_823795A0 *self, int flags, int arg);
+} NodeVtbl_823795A0;
+struct Node_823795A0 {
+    NodeVtbl_823795A0 *vt;
+};
+
+typedef struct Part_823795A0 {
+    char pad0[0x1b0];
+    Node_823795A0 *node;
+} Part_823795A0;
+
+typedef struct Owner_823795A0 {
+    char pad0[0x50];
+    __vector4 position;     // 0x50
+    char pad60[0x70];
+    __vector4 direction;    // 0xd0
+} Owner_823795A0;
+
+typedef struct Self_823795A0 {
+    Owner_823795A0 *owner;
+    char pad4[0x1cc];
+    Part_823795A0 *parts[3];    // 0x1d0
+} Self_823795A0;
+
+extern void fn_82590C38(Node_823795A0 *node, __vector4 position, __vector4 up);
+
+static __forceinline __vector4 Replicate(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2, v6, v7, v8, v9, v10, v11, v12, v13, v72;
-    unsigned int ctr = 0;
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
 
-    *(float *)((stack + (156))) = (float)(f1);
-    r29 = r3;
-    r31 = r3 + (464);
-    r30 = 3;
-L_823795BC:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    if (((r11) == (0))) goto L_82379648;
-    r10 = (unsigned int)(*(const unsigned int *)((r29)));
-    r9 = 208;
-    v0 = __vspltisw(0x1);
-    r8 = ((unsigned int)stack) + (156);
-    v11 = __vspltisw(0x0);
-    r7 = 80;
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (432))));
-    v2 = v72;
-    v6 = *(const __vector4 *)(((const char *)(r10) + (208)));
-    v10 = __vcfsx(v0, 0x1);
-    v7 = __vmsum3fp(v6, v6);
-    v0 = __lvlx((const void *)(r8), (int)(0));
-    v8 = *(const __vector4 *)(((const char *)(r10) + (80)));
-    r3 = r28;
-    v9 = __vspltw(v0, 0x0);
-    v0 = __vrsqrtefp(v7);
-    v13 = v7;
-    v12 = __vmulfp(v7, v10);
-    v7 = __vcmpeqfp(v7, v11);
-    v11 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v12, v11, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v6, v0);
-    v12 = __vsel(v0, v13, v7);
-    v1 = __vmaddfp(v12, v9, v8);
-    r3 = (unsigned int)fn_82590C38(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r5 = 0;
-    r4 = 24;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_82379648:
-    r30 = r30 + (-1);
-    r31 = r31 + (4);
-    if (((r30) != (0))) goto L_823795BC;
-    return v1;
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+void fn_823795A0(Self_823795A0 *self, float distance)
+{
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        Part_823795A0 *part = self->parts[i];
+        if (part != 0) {
+            Owner_823795A0 *owner = self->owner;
+            Node_823795A0 *node = part->node;
+            __vector4 up = __VMXGetReg(72);
+            fn_82590C38(
+                node,
+                __vmaddfp(Normalize3(owner->direction), Replicate(distance), owner->position),
+                up);
+            node->vt->refresh(node, 0x18, 0);
+        }
+    }
 }

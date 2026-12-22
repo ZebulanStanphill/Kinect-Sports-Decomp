@@ -4,37 +4,37 @@
 
 typedef struct Slice_82F0EC20 {
     char pad0[0x4];
-    int index;                  /* 0x4 */
+    int index; /* 0x4 */
     char pad8[0xd0 - 0x8];
-    unsigned char *mbTypes;     /* 0xd0 */
-    unsigned char *cbpLuma;     /* 0xd4 */
-    unsigned char *qpLuma;      /* 0xd8 */
-    unsigned char *cbpChroma;   /* 0xdc */
-    unsigned char *qpCb;        /* 0xe0 */
-    unsigned char *qpCr;        /* 0xe4 */
+    unsigned char *mbTypes;   /* 0xd0 */
+    unsigned char *cbpLuma;   /* 0xd4 */
+    unsigned char *qpLuma;    /* 0xd8 */
+    unsigned char *cbpChroma; /* 0xdc */
+    unsigned char *qpCb;      /* 0xe0 */
+    unsigned char *qpCr;      /* 0xe4 */
     char pade8[0x108 - 0xe8];
-    unsigned int firstRow;      /* 0x108 */
-    unsigned int endRow;        /* 0x10c */
+    unsigned int firstRow; /* 0x108 */
+    unsigned int endRow;   /* 0x10c */
 } Slice_82F0EC20;
 
 typedef struct Decoder_82F0EC20 {
     char pad0[0x2d0];
-    unsigned int mbWidth;       /* 0x2d0 */
+    unsigned int mbWidth; /* 0x2d0 */
     char pad2d4[0x564 - 0x2d4];
-    int lumaStride;             /* 0x564 */
-    int chromaStride;           /* 0x568 */
+    int lumaStride;   /* 0x564 */
+    int chromaStride; /* 0x568 */
     char pad56c[0x874 - 0x56c];
-    short *motion;              /* 0x874 */
+    short *motion; /* 0x874 */
     char pad878[0x8d8 - 0x878];
-    int *sliceStarts;           /* 0x8d8 */
+    int *sliceStarts; /* 0x8d8 */
     char pad8dc[0x8e0 - 0x8dc];
-    int independentSlices;      /* 0x8e0 */
+    int independentSlices; /* 0x8e0 */
     char pad8e4[0x4a94 - 0x8e4];
-    unsigned char *lumaPlane;   /* 0x4a94 */
-    unsigned char *cbPlane;     /* 0x4a98 */
-    unsigned char *crPlane;     /* 0x4a9c */
+    unsigned char *lumaPlane; /* 0x4a94 */
+    unsigned char *cbPlane;   /* 0x4a98 */
+    unsigned char *crPlane;   /* 0x4a9c */
     char pad4aa0[0x6de4 - 0x4aa0];
-    int fieldLine;              /* 0x6de4 */
+    int fieldLine; /* 0x6de4 */
 } Decoder_82F0EC20;
 
 void fn_82F22718(Decoder_82F0EC20 *dec, unsigned char *mbTypes, unsigned char *qpLuma, unsigned char *qpCb,
@@ -52,6 +52,8 @@ void fn_82F0EC20(Decoder_82F0EC20 *dec, Slice_82F0EC20 *slice)
         unsigned int row = slice->firstRow;
         unsigned int next = row;
         unsigned int numRows;
+        int lumaSkip;
+        int chromaSkip;
         unsigned char *luma;
         unsigned char *cb;
         unsigned char *cr;
@@ -69,6 +71,8 @@ void fn_82F0EC20(Decoder_82F0EC20 *dec, Slice_82F0EC20 *slice)
             next++;
         }
 
+        lumaSkip = 0;
+        chromaSkip = 0;
         luma = dec->lumaPlane + (dec->lumaStride >> 1) * dec->fieldLine + ((dec->lumaStride * row) << 4);
         numRows = next - row;
         cb = dec->cbPlane + (dec->chromaStride >> 1) * dec->fieldLine + ((row * dec->chromaStride) << 3);
@@ -80,9 +84,6 @@ void fn_82F0EC20(Decoder_82F0EC20 *dec, Slice_82F0EC20 *slice)
         cbpChroma = slice->cbpChroma;
         qpCr = slice->qpCr;
         while (numRows != 0) {
-            int lumaSkip;
-            int chromaSkip;
-
             if (row != 0 && dec->sliceStarts[row] == 0) {
                 lumaSkip = 0;
                 chromaSkip = 0;
@@ -108,11 +109,9 @@ void fn_82F0EC20(Decoder_82F0EC20 *dec, Slice_82F0EC20 *slice)
             cr += (dec->chromaStride * numRows) << 3;
             if (next < slice->endRow) {
                 next++;
-                if (next < slice->endRow && dec->sliceStarts[next] == 0) {
-                    do {
-                        next++;
-                    } while (next < slice->endRow && dec->sliceStarts[next] == 0);
-                }
+            }
+            while (next < slice->endRow && dec->sliceStarts[next] == 0) {
+                next++;
             }
             numRows = next - row;
         }
@@ -126,15 +125,14 @@ void fn_82F0EC20(Decoder_82F0EC20 *dec, Slice_82F0EC20 *slice)
                         dec->crPlane + (dec->chromaStride >> 1) * dec->fieldLine + dec->chromaStride * 8,
                         slice->endRow * 2 - 1, slice->mbTypes, slice->qpLuma, slice->qpCb);
         } else {
-            unsigned int row = slice->firstRow;
             fn_82F23F28(dec,
                         dec->lumaPlane + (dec->lumaStride >> 1) * dec->fieldLine +
-                            ((dec->lumaStride * row) << 4),
+                            ((slice->firstRow * dec->lumaStride) << 4),
                         dec->cbPlane + (dec->chromaStride >> 1) * dec->fieldLine +
-                            ((row * dec->chromaStride) << 3),
+                            ((slice->firstRow * dec->chromaStride) << 3),
                         dec->crPlane + (dec->chromaStride >> 1) * dec->fieldLine +
-                            ((row * dec->chromaStride) << 3),
-                        (slice->endRow - row) * 2, slice->mbTypes, slice->qpLuma, slice->qpCb);
+                            ((slice->firstRow * dec->chromaStride) << 3),
+                        (slice->endRow - slice->firstRow) * 2, slice->mbTypes, slice->qpLuma, slice->qpCb);
         }
     }
 }

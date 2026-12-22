@@ -30,7 +30,7 @@ extern Range_827A4360 *fn_827A0C20(Track_827A4360 *track);
 extern int fn_827A1F10(Track_827A4360 *track);
 extern unsigned int fn_827A0B88(Track_827A4360 *track);
 extern int fn_827A0E48(Track_827A4360 *track, unsigned int index, float value);
-extern void fn_827A3A50(Player_827A4360 *self, unsigned __int64 selection, char mode);
+extern void fn_827A3A50(Player_827A4360 *self, unsigned int selection, char mode);
 
 void fn_827A4360(Player_827A4360 *self, double now)
 {
@@ -64,6 +64,8 @@ void fn_827A4360(Player_827A4360 *self, double now)
             if (!track->count)
                 return;
             selection = fn_827A0E48(track, track->count - 1, position);
+            if (selection != self->selection)
+                fn_827A3A50(self, selection, (unsigned char)(self->flags >> 1) & 1);
         } else {
             range = fn_827A0C20(track);
             if (self->position < range->last)
@@ -75,8 +77,8 @@ void fn_827A4360(Player_827A4360 *self, double now)
                 return;
             track = self->track;
             selection = fn_827A0E48(track, index, self->position);
+            if (selection != self->selection)
+                fn_827A3A50(self, selection, (unsigned char)(self->flags >> 1) & 1);
         }
-        if (selection != self->selection)
-            fn_827A3A50(self, selection, (unsigned char)(self->flags >> 1) & 1);
     }
 }

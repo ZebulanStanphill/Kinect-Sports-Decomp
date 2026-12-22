@@ -66,21 +66,24 @@ int fn_82FFBEF8(Manager_82FFBEF8 *self, int base, Request_82FFBEF8 *request)
             Entry_82FFBEF8 *entry;
             unsigned char wasPresent;
 
-            RtlEnterCriticalSection(self->lock);
+            void *lock = self->lock;
+            void *map = self->map;
+
+            RtlEnterCriticalSection(lock);
             {
                 unsigned char existed;
-                entry = Lookup(self->map, item->key, &existed);
+                entry = Lookup(map, item->key, &existed);
                 wasPresent = existed;
                 if (wasPresent == 0 || entry->state == 0) {
                     if (entry == 0) {
-                        RtlLeaveCriticalSection(self->lock);
+                        RtlLeaveCriticalSection(lock);
                         break;
                     }
                     entry->key = item->key;
                     result = AddRange(entry, item->start + base, item->length, request);
                     if (result != 1) {
-                        fn_82FFF2F0(self->map, item->key);
-                        RtlLeaveCriticalSection(self->lock);
+                        fn_82FFF2F0(map, item->key);
+                        RtlLeaveCriticalSection(lock);
                         break;
                     }
                     if (wasPresent != 0) {
@@ -89,7 +92,7 @@ int fn_82FFBEF8(Manager_82FFBEF8 *self, int base, Request_82FFBEF8 *request)
                 } else {
                     entry->refCount++;
                 }
-                RtlLeaveCriticalSection(self->lock);
+                RtlLeaveCriticalSection(lock);
                 request->doneCount++;
             }
         }
