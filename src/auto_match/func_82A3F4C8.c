@@ -35,17 +35,13 @@ int fn_82A3F4C8(void *context, const unsigned char *lengths, unsigned char *look
     for (symbol = 0; symbol < 8; ++symbol) {
         length = lengths[symbol];
         if (length != 0) {
-            unsigned int start = codes[length];
-            unsigned short end = counts[length] + start;
+            unsigned short start = codes[length];
+            unsigned short end = counts[length] + codes[length];
             if (end > 128) {
                 return 0;
             }
-            start = (unsigned short)start;
-            if (start < end) {
-                unsigned short slot = (unsigned short)start;
-                do {
-                    lookup[slot++] = symbol;
-                } while (slot < end);
+            for (start = codes[length]; start < end; start++) {
+                lookup[start] = symbol;
             }
             codes[length] = end;
         }

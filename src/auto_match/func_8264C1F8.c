@@ -1,17 +1,3 @@
-typedef union Flags_8264C1F8 {
-    unsigned char byte;
-
-    struct {
-        unsigned char padding : 2;
-        unsigned char compareTargets : 1;
-        unsigned char useSavedTargets : 1;
-        unsigned char depthActive : 1;
-        unsigned char stencilActive : 1;
-        unsigned char unknown : 1;
-        unsigned char enabled : 1;
-    } bits;
-} Flags_8264C1F8;
-
 typedef struct TileState_8264C1F8 {
     char pad0[0x6c];
     unsigned int flags;
@@ -25,7 +11,7 @@ typedef struct Device_8264C1F8 {
     unsigned char padx[0x2ab4 - 0x3c];
     unsigned int predication;
     unsigned int predicationCount;
-    Flags_8264C1F8 flags;
+    unsigned char stateFlags;
     unsigned char pad2abd[0x304b - 0x2abd];
     unsigned char suspended;
     unsigned char pad304c[0x3148 - 0x304c];
@@ -42,11 +28,26 @@ typedef struct Device_8264C1F8 {
 
 extern unsigned int *fn_82645110(Device_8264C1F8 *);
 
+static __forceinline unsigned char TargetsUnchanged(Device_8264C1F8 *device)
+{
+    if ((device->stateFlags & 0x20) &&
+        (device->savedTargets[0] == device->targets[0] || device->targets[0] == 0) &&
+        (device->savedTargets[1] == device->targets[1] || device->targets[1] == 0) &&
+        (device->savedTargets[2] == device->targets[2] || device->targets[2] == 0) &&
+        (device->savedTargets[3] == device->targets[3] || device->targets[3] == 0) &&
+        (device->savedTargets[4] == device->targets[4] || device->targets[4] == 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+static __forceinline unsigned char UsesSavedTargets(Device_8264C1F8 *device)
+{
+    return (device->stateFlags & 0x10) ? 1 : TargetsUnchanged(device);
+}
+
 void fn_8264C1F8(Device_8264C1F8 *device, unsigned int tile, unsigned int count)
 {
-    Flags_8264C1F8 flags;
-    unsigned char targetsUnchanged;
-    unsigned int enabled;
     unsigned int *cursor;
 
     device->tileState->flags |= 0x40;
@@ -54,32 +55,14 @@ void fn_8264C1F8(Device_8264C1F8 *device, unsigned int tile, unsigned int count)
         device->tile = tile;
         device->tiling = 1;
         device->tileCount = count;
-        device->flags.byte &= 0xfe;
+        device->stateFlags &= 0xfe;
     } else {
-        flags = device->flags;
         device->tiling = 0;
-        if (flags.bits.depthActive == 0 && flags.bits.stencilActive == 0 && device->suspended == 0) {
-            if (flags.bits.useSavedTargets != 0) {
-                targetsUnchanged = 1;
-            } else {
-                targetsUnchanged =
-                    !(flags.bits.compareTargets == 0 ||
-                      (device->savedTargets[0] != device->targets[0] && device->targets[0] != 0) ||
-                      (device->savedTargets[1] != device->targets[1] && device->targets[1] != 0) ||
-                      (device->savedTargets[2] != device->targets[2] && device->targets[2] != 0) ||
-                      (device->savedTargets[3] != device->targets[3] && device->targets[3] != 0) ||
-                      (device->savedTargets[4] != device->targets[4] && device->targets[4] != 0));
-            }
-            enabled = 1;
-            if (!(unsigned char)targetsUnchanged) {
-                enabled = 0;
-            }
-        } else {
-            enabled = 0;
-        }
+        device->stateFlags =
+            (device->stateFlags & 0xfe) | ((!(device->stateFlags & 8) && !(device->stateFlags & 4) &&
+                                            !device->suspended && UsesSavedTargets(device)) &
+                                           1);
         device->tileCount = 0;
-        flags.bits.enabled = enabled;
-        device->flags = flags;
         device->tile = 0xffffffff;
     }
     cursor = device->cursor;

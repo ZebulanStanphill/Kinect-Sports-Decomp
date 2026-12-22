@@ -55,25 +55,13 @@ extern "C" const char *fn_8240D930(void *object);
 extern "C" String_825F0E10 *fn_82230110(String_825F0E10 *self, const char *text);
 extern "C" void fn_82230300(String_825F0E10 *self, int built, int newSize);
 
-struct Iter_825F0E10 {
-    Entry_825F0E10 *node;
-
-    Entry_825F0E10 *operator->() const
-    {
-        return node;
-    }
-};
-
-struct Map_825F0E10 {
-    Iter_825F0E10 find(const String_825F0E10 &name);
-    Iter_825F0E10 erase(Iter_825F0E10 where);
-};
-
 extern "C" void fn_8265C990(void *resource, void *heap);
 extern "C" void fn_8265CA20(void *p);
 extern "C" void fn_8265CAA0(void *p);
 extern "C" void fn_82648D40(void *buffer);
 extern "C" void *memmove(void *dst, const void *src, unsigned int size);
+extern "C" Entry_825F0E10 **fn_8258E3A8(Entry_825F0E10 **out, Map_825F0E10 *entries, String_825F0E10 *name);
+extern "C" void fn_8258DF98(Entry_825F0E10 **out, Map_825F0E10 *entries, Entry_825F0E10 *entry);
 
 static __forceinline unsigned int Size(List_825F0E10 *list)
 {
@@ -107,7 +95,9 @@ extern "C" void fn_825F0E10(Table_825F0E10 *self)
     for (i = 0; i < Size(&self->objects); i++) {
         if (self->handles != 0 && self->handles[i] != 0) {
             String_825F0E10 *name;
-            Iter_825F0E10 entry;
+            Entry_825F0E10 *entry;
+            Entry_825F0E10 *erased;
+            Entry_825F0E10 *found;
             void *heap;
             Map_825F0E10 *entries;
 
@@ -115,12 +105,13 @@ extern "C" void fn_825F0E10(Table_825F0E10 *self)
             heap = self->heap;
             name = fn_82230110(&nameBuf, fn_8240D930(self->objects.first[i]));
             entries = self->entries;
-            entry = entries->find(*name);
-            if (--entry->refs == 0) {
-                void *resource = entry->resource;
+            fn_8258E3A8(&entry, entries, name);
+            found = entry;
+            if (--found->refs == 0) {
+                void *resource = found->resource;
                 fn_8265C990(resource, heap);
-                entry->resource = 0;
-                entries->erase(entry);
+                found->resource = 0;
+                fn_8258DF98(&erased, entries, found);
             }
             fn_82230300(name, 1, 0);
         }

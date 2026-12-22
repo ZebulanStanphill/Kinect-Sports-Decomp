@@ -1,7 +1,3 @@
-// Best 98.93% (/O1 /d2inlS1000, aliases in the alias file). Remaining: the throw temporary sits
-// at 0x54 instead of sharing 0x58 with the weak_ptr temporary, and the weak_ptr destructor loads
-// _Rep into r11 + mr r3 instead of straight into r3. The `key` copy keeps id in r31 as the
-// original does.
 #include <memory>
 #include <map>
 
@@ -34,7 +30,8 @@ typedef std::tr1::weak_ptr<Session_c> SessionRef_82513728;
 
 extern "C" void fn_8228E658(SessionRef_82513728 *self, const std::tr1::_Ptr_base<Session_c> *other);
 
-template <> template <>
+template <>
+template <>
 __forceinline void std::tr1::_Ptr_base<Session_c>::_Resetw<Session_c>(const _Ptr_base<Session_c> &other)
 {
     fn_8228E658((SessionRef_82513728 *)this, &other);
@@ -61,9 +58,9 @@ struct SessionTypeHook_82513728 {
 };
 
 struct SessionType_82513728 : SessionTypeHook_82513728 {
-    unsigned int id;                 /* 0x10 */
-    SessionParams_82513728 params;   /* 0x14 */
-    CreateSession_82513728 create;   /* 0x40 */
+    unsigned int id;               /* 0x10 */
+    SessionParams_82513728 params; /* 0x14 */
+    CreateSession_82513728 create; /* 0x40 */
 };
 
 // Registry of session types (instance fn_825145D0 creates).
@@ -72,7 +69,7 @@ struct SessionTypes_82513728 {
     SessionTypeHook_82513728 header; /* 0x04 */
     unsigned int count;              /* 0x14 */
 
-    SessionType_82513728 *find(unsigned int id)
+    SessionTypeHook_82513728 *find(unsigned int id)
     {
         SessionTypeHook_82513728 *where = &header;
         SessionTypeHook_82513728 *node = header.parent;
@@ -84,8 +81,7 @@ struct SessionTypes_82513728 {
                 node = node->left;
             }
         }
-        return static_cast<SessionType_82513728 *>(
-            where == &header || id < static_cast<SessionType_82513728 *>(where)->id ? &header : where);
+        return where == &header || id < static_cast<SessionType_82513728 *>(where)->id ? &header : where;
     }
 };
 
@@ -114,8 +110,9 @@ std::tr1::shared_ptr<Session_c> SessionManager_82513728::CreateSession(unsigned 
 {
     unsigned int key = id;
     SessionTypes_82513728 *types = SessionTypes();
-    SessionType_82513728 *type = types->find(key);
-    if (type != &types->header) {
+    SessionTypeHook_82513728 *node = types->find(key);
+    if (node != &types->header) {
+        SessionType_82513728 *type = static_cast<SessionType_82513728 *>(node);
         Session_c *created = type->create(type->params).release();
         std::tr1::shared_ptr<Session_c> session(created, std::default_delete<Session_c>());
         sessions[id] = SessionRef_82513728(session);

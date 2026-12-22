@@ -16,7 +16,7 @@ void fn_82CA0CC8(void *decoder, unsigned char *plane, int startRow, int endRow, 
     padRows = lbl_8329F13C;
 
     if (startRow < endRow) {
-        rightEdge = leftEdge + paddedWidth;
+        rightEdge = leftPixel - lbl_8329F13C + paddedWidth;
         for (i = startRow; i < endRow; i++) {
             unsigned int leftValue = *leftPixel;
             unsigned int rightValue = *rightPixel;
@@ -29,10 +29,10 @@ void fn_82CA0CC8(void *decoder, unsigned char *plane, int startRow, int endRow, 
                 *(unsigned int *)(row + j) = leftValue;
                 *(unsigned int *)(rightEdge + j) = rightValue;
             }
-            rightEdge += stride;
             leftPixel += stride;
-            rightPixel += stride;
             row += stride;
+            rightEdge += stride;
+            rightPixel += stride;
         }
     }
     if (isChroma == 0 && stride - paddedWidth != 0x20) {

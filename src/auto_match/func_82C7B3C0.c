@@ -28,14 +28,14 @@ void fn_82C7B3C0(short *dst, int stride, const short *src, int half)
         x5 = src[1];
         x6 = src[2];
         x7 = src[3];
-        x0 = x5 * 1892 + x7 * 784;
-        x1 = (x4 + x6) * 1448;
-        x2 = x5 * 784 - x7 * 1892;
-        x3 = (x4 - x6) * 1448;
-        p[0] = (short)((x1 + x0 + 64) >> 7);
-        p[1] = (short)((x3 + x2 + 64) >> 7);
-        p[2] = (short)((x3 - x2 + 64) >> 7);
-        p[3] = (short)((x1 - x0 + 64) >> 7);
+        x0 = (x4 + x6) * 1448;
+        x1 = x5 * 1892 + x7 * 784;
+        x2 = (x4 - x6) * 1448;
+        x3 = x5 * 784 - x7 * 1892;
+        p[0] = (short)((x0 + x1 + 64) >> 7);
+        p[1] = (short)((x2 + x3 + 64) >> 7);
+        p[2] = (short)((x2 - x3 + 64) >> 7);
+        p[3] = (short)((x0 - x1 + 64) >> 7);
         src += 4;
         p += stride;
     }

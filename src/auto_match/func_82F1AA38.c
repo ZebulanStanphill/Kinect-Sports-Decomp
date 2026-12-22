@@ -1,4 +1,5 @@
 extern void *memcpy(void *, const void *, unsigned int);
+
 int fn_82F1AA38(void *ctx, short *coef, short *len, const int *zigzag)
 {
     short buf[128];
@@ -12,7 +13,9 @@ int fn_82F1AA38(void *ctx, short *coef, short *len, const int *zigzag)
         if (v == 0) {
             run++;
         } else {
-            short k = *len; buf[k] = v; *len += 2; buf[k + 1] = run;
+            buf[*len] = v;
+            buf[*len + 1] = run;
+            *len += 2;
             run = 0;
         }
     }

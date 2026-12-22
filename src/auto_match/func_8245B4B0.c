@@ -20,13 +20,13 @@ typedef struct Buffer_8245B4B0 {
 
 typedef struct Owner_8245B4B0 {
     unsigned char pad000[0x564];
-    Buffer_8245B4B0 *buf;           /* 0x564 */
-    Stream_8245B4B0 *stream0;       /* 0x568 */
-    Stream_8245B4B0 *stream1;       /* 0x56c */
+    Buffer_8245B4B0 *buf;     /* 0x564 */
+    Stream_8245B4B0 *stream0; /* 0x568 */
+    Stream_8245B4B0 *stream1; /* 0x56c */
     unsigned char pad570[0x588 - 0x570];
-    int active;                     /* 0x588 */
+    int active; /* 0x588 */
     unsigned char pad58C[0x6a4 - 0x58c];
-    int state;                      /* 0x6a4 */
+    int state; /* 0x6a4 */
 } Owner_8245B4B0;
 
 extern void RtlEnterCriticalSection(void *cs);
@@ -73,10 +73,14 @@ int fn_8245B4B0(Owner_8245B4B0 *o, const void *data, unsigned int size, int mode
     tag = 2;
     BufWrite_8245B4B0(o->buf, &tag, 1);
     BufWrite_8245B4B0(o->buf, data, size);
-    if (mode == 1) {
-        s->vt->Send(s, o->buf->data, o->buf->pos, 1, a, b);
-    } else {
-        s->vt->SendSimple(s, o->buf->data, o->buf->pos);
+    {
+        unsigned char *ptr = o->buf->data;
+        unsigned int len = o->buf->pos;
+        if (mode == 1) {
+            s->vt->Send(s, ptr, len, 1, a, b);
+        } else {
+            s->vt->SendSimple(s, ptr, len);
+        }
     }
     return 0;
 }

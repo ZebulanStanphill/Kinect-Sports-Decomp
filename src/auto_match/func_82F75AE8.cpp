@@ -9,6 +9,19 @@ enum DNameStatus_82F75AE8 {
     DN_error
 };
 
+// Expose the two operations to link-time optimization so the scoped name can reuse the keyword slot.
+class DName_82F75AE8;
+
+extern "C" {
+DName_82F75AE8 *fn_82F73228(DName_82F75AE8 *self, const DName_82F75AE8 *rd);
+DName_82F75AE8 *fn_82F73308(DName_82F75AE8 *self, const char *s);
+}
+
+inline DName_82F75AE8 &operator+=(DName_82F75AE8 &name, const DName_82F75AE8 &rd)
+{
+    return *fn_82F73228(&name, &rd);
+}
+
 class DName_82F75AE8
 {
   public:
@@ -19,9 +32,6 @@ class DName_82F75AE8
     }
 
     DName_82F75AE8(const char *s);
-
-    DName_82F75AE8 &operator=(const char *s);
-    DName_82F75AE8 &operator+=(const DName_82F75AE8 &rd);
 
   private:
     DNameNode_82F75AE8 *node;
@@ -61,15 +71,15 @@ DName_82F75AE8 UnDecorator_82F75AE8::getECSUDataType()
         return "`unknown ecsu'" + 1;
 
     case 'T':
-        ecsuName = "union ";
+        fn_82F73308(&ecsuName, "union ");
         break;
 
     case 'U':
-        ecsuName = "struct ";
+        fn_82F73308(&ecsuName, "struct ");
         break;
 
     case 'V':
-        ecsuName = "class ";
+        fn_82F73308(&ecsuName, "class ");
         break;
 
     case 'W':
@@ -78,11 +88,11 @@ DName_82F75AE8 UnDecorator_82F75AE8::getECSUDataType()
         break;
 
     case 'X':
-        ecsuName = "coclass ";
+        fn_82F73308(&ecsuName, "coclass ");
         break;
 
     case 'Y':
-        ecsuName = "cointerface ";
+        fn_82F73308(&ecsuName, "cointerface ");
         break;
     }
 
@@ -91,7 +101,7 @@ DName_82F75AE8 UnDecorator_82F75AE8::getECSUDataType()
     if (prefix)
         ecsuDataType = ecsuName;
     {
-        DName_82F75AE8 scopedName = getScopedName();
+        const DName_82F75AE8 &scopedName = getScopedName();
         ecsuDataType += scopedName;
     }
     return ecsuDataType;

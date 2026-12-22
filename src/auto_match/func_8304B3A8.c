@@ -1,139 +1,134 @@
-extern int fn_82FEC7F0();
-extern int fn_8304D650();
-extern int fn_8304E748();
+typedef struct Format_8304B3A8 {
+    char pad0[0x20];
+    unsigned int length;
+    unsigned int bits;
+} Format_8304B3A8;
 
+typedef struct Params_8304B3A8 {
+    char pad0[8];
+    unsigned int flags;
+    char padC[0x60];
+    Format_8304B3A8 *format;
+} Params_8304B3A8;
 
-void fn_8304B3A8(int param_1,unsigned int *param_2)
+typedef struct Decoder_8304B3A8 {
+    char pad0[8];
+    Params_8304B3A8 *params;
+    char padC[0x10];
+    unsigned short loopCount;
+    char pad1E[0xa];
+    unsigned char *data;
+    unsigned char *loopStart;
+    unsigned char *loopEnd;
+    unsigned int size;
+    unsigned char *base;
+    unsigned short blockSize;
+    short *buffer;
+} Decoder_8304B3A8;
 
+typedef struct Output_8304B3A8 {
+    short *buffer;
+    unsigned int channelMask;
+    int pad8;
+    unsigned short capacity;
+    unsigned short frames;
+    char pad10[8];
+    unsigned int position;
+    char pad1C[4];
+    unsigned int total;
+    unsigned int length;
+    char pad28[0x318];
+    int status;
+} Output_8304B3A8;
+
+extern void *fn_82FEC7F0(unsigned int size);
+extern void fn_8304E748(const unsigned char *src, short *dst, unsigned int frames, unsigned int blockSize,
+                        unsigned int channels);
+extern void fn_8304D650(Decoder_8304B3A8 *self, Output_8304B3A8 *out, unsigned int position,
+                        unsigned char loop);
+
+void fn_8304B3A8(Decoder_8304B3A8 *decoder, Output_8304B3A8 *output)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar11;
-  __int64 lVar12;
-  unsigned __int64 uVar13;
-  unsigned __int64 uVar14;
-  unsigned __int64 uVar15;
-  
-  uVar9 = 0;
-  iVar1 = *(int *)(*(int *)(param_1 + 8) + 0x6c);
-  uVar2 = *(unsigned int *)(iVar1 + 0x24) >> 0xe;
-  for (uVar5 = uVar2; uVar5 != 0; uVar5 = uVar5 - 1 & uVar5) {
-    uVar9 = uVar9 + 1;
-  }
-  uVar15 = (uVar9 & 0xffffffff) << 1;
-  iVar3 = (int)uVar15;
-  uVar4 = fn_82FEC7F0((uVar9 & 0x1fffff) << 0xb);
-  *(int *)(param_1 + 0x40) = (int)uVar4;
-  if ((uVar4 & 0xffffffff) == 0) {
-    param_2[0xd0] = 2;
-  }
-  else {
-    uVar7 = 0x2d;
-    uVar6 = 0x2d;
-    uVar5 = *(unsigned int *)(param_1 + 0x28);
-    uVar11 = (unsigned __int64)(*(unsigned short *)(param_2 + 3) >> 6);
-    uVar8 = 0;
-    if (uVar11 != 0) {
-      while (*(short *)(param_1 + 0x1c) != 1) {
-        trapWord(6,(unsigned __int64)*(unsigned short *)(param_1 + 0x3c),0);
-        uVar10 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x30) - (unsigned __int64)*(unsigned int *)(param_1 + 0x28) &
-                 0xffffffff) / (unsigned __int64)*(unsigned short *)(param_1 + 0x3c);
-        if ((uVar11 & 0xffffffff) < uVar10) {
-          uVar6 = uVar7;
-          if ((uVar9 & 0xffffffff) != 0) {
-            lVar12 = 0;
-            uVar10 = uVar4;
-            uVar13 = uVar9;
-            do {
-              fn_8304E748(lVar12 + (unsigned __int64)*(unsigned int *)(param_1 + 0x28),uVar10,uVar11,
-                            *(unsigned short *)(param_1 + 0x3c),uVar9);
-              uVar13 = uVar13 - 1;
-              uVar10 = uVar10 + 2;
-              lVar12 = lVar12 + 0x24;
-            } while (uVar13 != 0);
-          }
-          goto LAB_8304b5a0;
-        }
-        if ((uVar9 & 0xffffffff) != 0) {
-          lVar12 = 0;
-          uVar13 = uVar4;
-          uVar14 = uVar9;
-          do {
-            fn_8304E748(lVar12 + (unsigned __int64)*(unsigned int *)(param_1 + 0x28),uVar13,uVar10,
-                          *(unsigned short *)(param_1 + 0x3c),uVar9);
-            uVar14 = uVar14 - 1;
-            uVar13 = uVar13 + 2;
-            lVar12 = lVar12 + 0x24;
-          } while (uVar14 != 0);
-        }
-        *(unsigned int *)(param_1 + 0x28) = *(unsigned int *)(param_1 + 0x2c);
-        uVar11 = uVar11 - uVar10;
-        uVar4 = ((__int64)(int)uVar10 * (__int64)iVar3 & 0x3ffffffU) * 0x40 + uVar4;
-        if (*(short *)(param_1 + 0x1c) != 0) {
-          *(short *)(param_1 + 0x1c) = *(short *)(param_1 + 0x1c) + -1;
-        }
-        uVar8 = 1;
-        if ((uVar11 & 0xffffffff) == 0) goto LAB_8304b5c0;
-      }
-      trapWord(6,(unsigned __int64)*(unsigned short *)(param_1 + 0x3c),0);
-      uVar10 = (((unsigned __int64)*(unsigned int *)(param_1 + 0x38) + (unsigned __int64)*(unsigned int *)(param_1 + 0x34)) -
-                (unsigned __int64)*(unsigned int *)(param_1 + 0x28) & 0xffffffff) /
-               (unsigned __int64)*(unsigned short *)(param_1 + 0x3c);
-      if (uVar10 <= (uVar11 & 0xffffffff)) {
-        uVar7 = 0x11;
-        uVar11 = uVar10;
-      }
-      uVar6 = uVar7;
-      if ((uVar9 & 0xffffffff) != 0) {
-        lVar12 = 0;
-        uVar10 = uVar4;
-        uVar13 = uVar9;
-        do {
-          fn_8304E748(lVar12 + (unsigned __int64)*(unsigned int *)(param_1 + 0x28),uVar10,uVar11,
-                        *(unsigned short *)(param_1 + 0x3c),uVar9);
-          uVar13 = uVar13 - 1;
-          uVar10 = uVar10 + 2;
-          lVar12 = lVar12 + 0x24;
-        } while (uVar13 != 0);
-      }
-LAB_8304b5a0:
-      *(unsigned int *)(param_1 + 0x28) =
-           (unsigned int)*(unsigned short *)(param_1 + 0x3c) * (int)uVar11 + *(int *)(param_1 + 0x28);
-      uVar4 = ((__int64)(int)uVar11 * (__int64)iVar3 & 0x3ffffffU) * 0x40 + uVar4;
-    }
-LAB_8304b5c0:
-    uVar7 = *(unsigned int *)(param_1 + 0x40);
-    uVar15 = uVar15 & 0xfffe;
-    param_2[1] = uVar2;
-    uVar4 = uVar4 - uVar7;
-    *(unsigned short *)(param_2 + 3) = 0x400;
-    *param_2 = uVar7;
-    *(short *)((int)param_2 + 0xe) = (short)(((unsigned int)uVar4 & 0xffff) / (unsigned int)uVar15);
-    uVar9 = uVar15 & ~((uVar4 & 0xffff) * 2 - 1);
-    trapWord(6,uVar15,0);
-    uVar15 = (((unsigned __int64)uVar5 - (unsigned __int64)*(unsigned int *)(param_1 + 0x38) & 0x3ffffff) << 6) /
-             (unsigned __int64)*(unsigned short *)(param_1 + 0x3c);
-    trapWord(5,uVar9,0xffff);
-    trapWord(6,(unsigned __int64)*(unsigned short *)(param_1 + 0x3c),0);
-    fn_8304D650(param_1,param_2,uVar15,uVar8,(unsigned __int64)*(unsigned int *)(param_1 + 0x38),uVar9);
-    if ((*(unsigned int *)(*(int *)(param_1 + 8) + 8) & 0x10000) != 0) {
-      uVar2 = *(unsigned int *)(iVar1 + 0x20);
-      param_2[6] = (unsigned int)uVar15;
-      param_2[9] = uVar2;
-      trapWord(6,(unsigned __int64)*(unsigned short *)(param_1 + 0x3c),0);
-      param_2[8] = (unsigned int)((unsigned __int64)*(unsigned int *)(param_1 + 0x34) /
-                          (unsigned __int64)*(unsigned short *)(param_1 + 0x3c) << 6);
-    }
-    param_2[0xd0] = uVar6;
-  }
-  return;
-}
+    Decoder_8304B3A8 *self = decoder;
+    Output_8304B3A8 *out = output;
+    Format_8304B3A8 *format = self->params->format;
+    unsigned int channelMask = format->bits >> 14;
+    unsigned int channels = 0;
+    unsigned int mask;
+    unsigned int stride;
+    unsigned int blocks;
+    unsigned int position;
+    unsigned char *start;
+    unsigned char **cursor;
+    short *buffer;
+    short *dst;
+    unsigned char loop;
+    int status;
 
+    for (mask = channelMask; mask != 0; mask &= mask - 1)
+        channels++;
+    stride = channels * 2;
+    self->buffer = (short *)fn_82FEC7F0(stride * 1024);
+    if (self->buffer == 0) {
+        out->status = 2;
+        return;
+    }
+
+    status = 0x2d;
+    cursor = &self->data;
+    start = *cursor;
+    dst = self->buffer;
+    blocks = out->capacity >> 6;
+    loop = 0;
+    /* A loop count of zero repeats indefinitely. One selects the final pass. */
+    while (blocks != 0) {
+        unsigned int count;
+        unsigned int i;
+
+        if (self->loopCount != 1) {
+            count = (unsigned int)(self->loopEnd - *cursor) / self->blockSize;
+            if (blocks >= count) {
+                for (i = 0; i < channels; i++)
+                    fn_8304E748(*cursor + i * 0x24, dst + i, count, self->blockSize, channels);
+                self->data = self->loopStart;
+                dst = (short *)((char *)dst + count * stride * 64);
+                blocks -= count;
+                if (self->loopCount != 0)
+                    self->loopCount--;
+                loop = 1;
+                continue;
+            }
+            for (i = 0; i < channels; i++)
+                fn_8304E748(*cursor + i * 0x24, dst + i, blocks, self->blockSize, channels);
+            self->data += self->blockSize * blocks;
+            dst = (short *)((char *)dst + blocks * stride * 64);
+            break;
+        } else {
+            count = (unsigned int)(self->base + self->size - *cursor) / self->blockSize;
+            if (blocks >= count) {
+                blocks = count;
+                status = 0x11;
+            }
+            for (i = 0; i < channels; i++)
+                fn_8304E748(*cursor + i * 0x24, dst + i, blocks, self->blockSize, channels);
+            self->data += self->blockSize * blocks;
+            dst = (short *)((char *)dst + blocks * stride * 64);
+            break;
+        }
+    }
+
+    buffer = self->buffer;
+    output->buffer = buffer;
+    out->channelMask = channelMask;
+    out->capacity = 1024;
+    out->frames = (unsigned short)((unsigned int)dst - (unsigned int)buffer) / (unsigned short)stride;
+    position = ((unsigned int)(start - self->base) << 6) / self->blockSize;
+    fn_8304D650(self, out, position, loop);
+    if (self->params->flags & 0x10000) {
+        unsigned int length = format->length;
+        out->position = position;
+        out->length = length;
+        out->total = (self->size / self->blockSize) << 6;
+    }
+    out->status = status;
+}
