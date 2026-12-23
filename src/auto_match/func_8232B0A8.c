@@ -1,8 +1,5 @@
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
-
-__vector4 __VMXGetReg(int n);
+#include "xdk/vectorintrinsics.h"
+extern const float ltcg_pool_0_0f;
 
 typedef struct Emitter_8232B0A8 Emitter_8232B0A8;
 
@@ -94,7 +91,7 @@ void fn_8232B0A8(Timer_8232B0A8 *self, __vector4 position, __vector4 startPositi
         MoveAttachment((Attachment_8232B0A8 *)self->end, endPosition);
     }
     self->remaining -= dt;
-    if (self->running != 0 && self->remaining <= 0.0f && self->active > 0) {
+    if (self->running != 0 && self->remaining <= ltcg_pool_0_0f && self->active > 0) {
         fn_8232B210(self);
         Call(&self->onExpired, 1);
     }

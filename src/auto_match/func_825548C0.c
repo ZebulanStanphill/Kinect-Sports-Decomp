@@ -15,33 +15,32 @@ typedef struct Player_825548C0 {
 
 typedef struct AnimDesc_825548C0 {
     int pad00;
-    float speed;        /* 0x04 */
-    float rate;         /* 0x08 */
-    int blend;          /* 0x0c */
-    float blendTime;    /* 0x10 */
-    float start;        /* 0x14 */
-    int loop;           /* 0x18 */
-    int kind;           /* 0x1c */
-    float time;         /* 0x20 */
-    int name;           /* 0x24 */
+    float speed;     /* 0x04 */
+    float rate;      /* 0x08 */
+    int blend;       /* 0x0c */
+    float blendTime; /* 0x10 */
+    float start;     /* 0x14 */
+    int loop;        /* 0x18 */
+    int kind;        /* 0x1c */
+    float time;      /* 0x20 */
+    int name;        /* 0x24 */
     int pad28;
-    unsigned int id;    /* 0x2c */
-    int flags;          /* 0x30 */
+    unsigned int id;      /* 0x2c */
+    int flags;            /* 0x30 */
     unsigned int options; /* 0x34 */
-    int hold;           /* 0x38 */
+    int hold;             /* 0x38 */
 } AnimDesc_825548C0;
 
 typedef struct Actor_825548C0 {
     char pad000[0x190];
     Player_825548C0 **players; /* 0x190 */
     int pad194;
-    Layer_825548C0 **layers;   /* 0x198 */
-    unsigned char *states;     /* 0x19c */
+    Layer_825548C0 **layers; /* 0x198 */
+    unsigned char *states;   /* 0x19c */
 } Actor_825548C0;
 
 extern unsigned int lbl_83265A28;
-/* The link-time pooled 0.0f, read as a variable: the original keeps its address and reloads it after calls. */
-extern const float ltcg_pool_0_0f;
+static const float zero = 0.0f;
 
 extern float fn_827F6318(Clock_825548C0 *clock);
 extern void fn_827F62A8(Animation_825548C0 *animation, float time, int flags);
@@ -62,6 +61,7 @@ void fn_825548C0(Actor_825548C0 *self, unsigned int index, Animation_825548C0 *a
 {
     float start = desc->start;
     int loop = desc->loop;
+
     union {
         unsigned int bits;
         float value;
@@ -73,7 +73,7 @@ void fn_825548C0(Actor_825548C0 *self, unsigned int index, Animation_825548C0 *a
         if (clock != 0)
             start = fn_827F6318(clock);
         else
-            start = ltcg_pool_0_0f;
+            start = zero;
     } else if (start == -2.0f) {
         lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
         random.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
@@ -82,7 +82,7 @@ void fn_825548C0(Actor_825548C0 *self, unsigned int index, Animation_825548C0 *a
     fn_827F62A8(animation, start, 1);
     fn_827F6430(animation, start);
     fn_827F6308(animation, loop);
-    if (desc->rate != ltcg_pool_0_0f)
+    if (desc->rate != zero)
         fn_827F6370(animation, desc->rate);
     else
         fn_827F6210(animation, desc->speed);

@@ -4,17 +4,19 @@
 
 typedef struct Body_8240DC58 {
     char pad0[0x5b0];
-    int context;    /* 0x5b0 */
+    int context; /* 0x5b0 */
     char pad5b4[0x730 - 0x5b4];
     __vector4 push; /* 0x730 */
 } Body_8240DC58;
 
 typedef struct Pair_8240DC58 Pair_8240DC58;
+
 typedef struct PairVtbl_8240DC58 {
     void *slot0;
     Body_8240DC58 *(*GetFirst)(Pair_8240DC58 *self);
     Body_8240DC58 *(*GetSecond)(Pair_8240DC58 *self);
 } PairVtbl_8240DC58;
+
 struct Pair_8240DC58 {
     const PairVtbl_8240DC58 *vt;
 };
@@ -24,7 +26,6 @@ typedef struct Separator_8240DC58 {
     Pair_8240DC58 *pair; /* 0x24 */
 } Separator_8240DC58;
 
-extern float lbl_831E4E38;
 extern float fn_8255A070(__vector4 dir);
 extern void fn_8253FDC8(float angle, float *s, float *c); /* sin and cos */
 extern void fn_822B6D20(Body_8240DC58 *body, __vector4 position, __vector4 orientation);
@@ -71,9 +72,11 @@ void fn_8240DC58(Separator_8240DC58 *self, __vector4 first, __vector4 second)
     Body_8240DC58 *a = self->pair->vt->GetFirst(self->pair);
     Body_8240DC58 *b = self->pair->vt->GetSecond(self->pair);
 
-    heading = heading * 0.5f;
-    fn_822B6D20(a, first, RotationNormal(Normalize3(__VMXGetReg(72)), heading));
-    fn_822B6D20(b, second, RotationNormal(Normalize3(__VMXGetReg(72)), lbl_831E4E38 + heading));
+    __vector4 rotation;
+    heading *= 0.5f;
+    rotation = RotationNormal(Normalize3(__VMXGetReg(72)), heading);
+    fn_822B6D20(a, first, rotation);
+    fn_822B6D20(b, second, RotationNormal(Normalize3(__VMXGetReg(72)), heading + 1.57079637f));
     Push(a, first);
     Push(b, second);
 }

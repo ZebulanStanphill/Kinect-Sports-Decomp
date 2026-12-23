@@ -46,13 +46,15 @@ extern int fn_82FA5190(void *heap, void *block);
 static __forceinline TaskIter_83052288 EraseTask(TaskList_83052288 *list, TaskIter_83052288 where)
 {
     TaskIter_83052288 next;
+    Task_83052288 *nextNode;
 
-    next.node = where.node->next;
+    nextNode = where.node->next;
+    next.node = nextNode;
     next.prev = where.prev;
     if (where.node == list->head) {
-        list->head = next.node;
+        list->head = nextNode;
     } else {
-        where.prev->next = next.node;
+        where.prev->next = nextNode;
     }
     return next;
 }

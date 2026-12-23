@@ -39,15 +39,15 @@ typedef struct Skeleton_827F9090 {
 } Skeleton_827F9090;
 
 extern unsigned short fn_827F7210(Skeleton_827F9090 *self);
-extern unsigned int fn_827F7218(Skeleton_827F9090 *self, unsigned short index);
+extern unsigned int fn_827F7218(Skeleton_827F9090 *self, unsigned int index);
 extern void fn_827F7230(Skeleton_827F9090 *self, Matrix_827F9090 **out);
 extern void fn_827F7360(float sx, float sy, float sz, float parentScale, Matrix_827F9090 *local);
 extern void fn_827F8580(Skeleton_827F9090 *self);
-extern void fn_827F98C8(Skeleton_827F9090 *self, unsigned short index, Pose_827F9090 **out);
-extern int fn_827F99E8(Skeleton_827F9090 *self, unsigned short index);
+extern void fn_827F98C8(Skeleton_827F9090 *self, unsigned int index, Pose_827F9090 **out);
+extern int fn_827F99E8(Skeleton_827F9090 *self, unsigned int index);
 extern int fn_827F9B68(Skeleton_827F9090 *self, unsigned short index);
 extern int fn_82800A60(Skeleton_827F9090 *self);
-extern void fn_82800A48(Skeleton_827F9090 *self, unsigned short index, Matrix_827F9090 **out);
+extern void fn_82800A48(Skeleton_827F9090 *self, unsigned int index, Matrix_827F9090 **out);
 extern void fn_8280B240(Matrix_827F9090 *out, float x, float y, float z);
 extern void fn_8280CB70(Matrix_827F9090 *parent, Matrix_827F9090 *local, Matrix_827F9090 *world);
 extern void fn_8280D3A8(Matrix_827F9090 *out, float sx, float sy, float sz, float qx, float qy, float qz,
@@ -60,14 +60,14 @@ void fn_827F9090(Skeleton_827F9090 *self, unsigned int flags)
     unsigned short *overrideNodes = self->overrideNodes;
     Node_827F9090 *node = self->nodes;
     unsigned short count = fn_827F7210(self);
-    unsigned short i;
+    unsigned short i = 0;
     int overrideIndex = 0;
     Matrix_827F9090 *local;
     Matrix_827F9090 *parentWorld;
     Pose_827F9090 *pose;
     Matrix_827F9090 scratch;
 
-    for (i = 0; i < count; i++, node++) {
+    for (; i < count; i++, node++) {
         Matrix_827F9090 *world;
         unsigned int parent;
         int animated;

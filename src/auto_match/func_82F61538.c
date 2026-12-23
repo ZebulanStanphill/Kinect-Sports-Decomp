@@ -45,8 +45,8 @@ extern int fn_82BFE638(QueueDesc_82F61538 *desc, void **out);
 extern int fn_82BFE230(QueueDesc_82F61538 *desc, void **out);
 extern void *fn_8265C940(unsigned int size, unsigned int attributes);
 extern void fn_82BFE9D8(void *list, Entry_82F61538 *entry);
-extern void *fn_82A1E0C0(void *attributes, unsigned int stackSize, unsigned long (*start)(void *), void *param,
-                         unsigned int flags, unsigned long *threadId);
+extern void *fn_82A1E0C0(void *attributes, unsigned int stackSize, unsigned long (*start)(void *),
+                         void *param, unsigned int flags, unsigned long *threadId);
 extern unsigned long fn_82A1E508(void *thread, int processor);
 extern unsigned long fn_82A1E2C0(void *thread);
 extern unsigned long fn_82A1F470(void);
@@ -73,101 +73,99 @@ int fn_82F61538(Pool_82F61538 *pool, unsigned int count, unsigned int mask)
     if (count == 0) {
         return 0x82240403;
     }
-    pool->pending = 0;
     pool->count = count;
     pool->startEvent = 0;
+    pool->pending = 0;
     pool->hasFree = 0;
     hr = 0;
     pool->hasQueue = 0;
     pool->threads = 0;
     memset(pool->handles, 0, sizeof(pool->handles));
-    pool->startEvent = fn_82A1E6A0(0, 1, 0, 0);
-    if (pool->startEvent == 0) {
-        goto last_error;
-    }
-    pool->stopEvent = fn_82A1E6A0(0, 1, 0, 0);
-    if (pool->stopEvent == 0) {
-        goto last_error;
-    }
-    desc.size = 0x3c;
-    desc.f4 = 0;
-    desc.f8 = 0;
-    desc.fc = -1;
-    desc.f10 = -1;
-    desc.f14 = 0;
-    desc.f18 = 0;
-    desc.f20 = 0;
-    desc.count = pool->count;
-    desc.f28 = 0;
-    desc.f2c = 0;
-    desc.f30 = 0;
-    desc.f1c = 0x34;
-    status = fn_82BFE638(&desc, &pool->freeList);
-    if (status >= 0) {
-        pool->hasFree = 1;
-    } else {
-        goto failed;
-    }
-    desc.size = 0x14;
-    desc.f4 = 0;
-    desc.f8 = 0;
-    desc.fc = -1;
-    desc.f10 = 0;
-    desc.f14 = 0;
-    desc.f18 = 0;
-    desc.f20 = 0;
-    desc.count = pool->count;
-    desc.f28 = 0;
-    desc.f2c = 0;
-    desc.f30 = 0;
-    desc.f1c = 0x34;
-    status = fn_82BFE230(&desc, &pool->workQueue);
-    if (status < 0) {
-        goto failed;
-    }
-    pool->hasQueue = 1;
-    pool->attributes = 0x64004000;
-    pool->entries = (Entry_82F61538 *)fn_8265C940(pool->count * sizeof(Entry_82F61538), 0x64004000);
-    if (pool->entries == 0) {
-        hr = 0x82240402;
-        goto cleanup;
-    }
-    for (i = 0; i < pool->count; i++) {
-        pool->entries[i].index = i;
-        entry = &pool->entries[i];
-        entry->f4 = 0;
-        entry->f8 = 0;
-        entry->fc = 0;
-        entry->f0 = 0;
-        fn_82BFE9D8(pool->freeList, entry);
-    }
-    pool->mask = mask & 0x3f;
-    for (i = 0; i < 32; i++) {
-        if ((1 << i) & pool->mask) {
-            if (pool->threads >= 6) {
-                break;
-            }
-            pool->handles[pool->threads] = fn_82A1E0C0(0, 0, fn_82F613F8, pool, 4, &threadId);
-            if (pool->handles[pool->threads] == 0) {
-                goto last_error;
-            }
-            fn_82A1E508(pool->handles[pool->threads], i);
-            fn_82A1E2C0(pool->handles[pool->threads]);
-            pool->threads++;
+    do {
+        pool->startEvent = fn_82A1E6A0(0, 1, 0, 0);
+        if (pool->startEvent == 0) {
+            hr = HresultFromError_82F61538(fn_82A1F470());
+            break;
         }
-    }
-    goto done;
-
-last_error:
-    hr = HresultFromError_82F61538(fn_82A1F470());
-    goto check;
-failed:
-    hr = status;
+        pool->stopEvent = fn_82A1E6A0(0, 1, 0, 0);
+        if (pool->stopEvent == 0) {
+            hr = HresultFromError_82F61538(fn_82A1F470());
+            break;
+        }
+        desc.size = 0x3c;
+        desc.f4 = 0;
+        desc.f8 = 0;
+        desc.fc = -1;
+        desc.f10 = -1;
+        desc.f14 = 0;
+        desc.f18 = 0;
+        desc.f20 = 0;
+        desc.count = pool->count;
+        desc.f28 = 0;
+        desc.f2c = 0;
+        desc.f30 = 0;
+        desc.f1c = 0x34;
+        status = fn_82BFE638(&desc, &pool->freeList);
+        if (status >= 0) {
+            pool->hasFree = 1;
+        } else {
+            hr = status;
+            goto check;
+        }
+        desc.size = 0x14;
+        desc.f4 = 0;
+        desc.f8 = 0;
+        desc.fc = -1;
+        desc.f10 = 0;
+        desc.f14 = 0;
+        desc.f18 = 0;
+        desc.f20 = 0;
+        desc.count = pool->count;
+        desc.f28 = 0;
+        desc.f2c = 0;
+        desc.f30 = 0;
+        desc.f1c = 0x34;
+        status = fn_82BFE230(&desc, &pool->workQueue);
+        if (status < 0) {
+            hr = status;
+            goto check;
+        }
+        pool->hasQueue = 1;
+        pool->attributes = 0x64004000;
+        pool->entries = (Entry_82F61538 *)fn_8265C940(pool->count * sizeof(Entry_82F61538), 0x64004000);
+        if (pool->entries == 0) {
+            hr = 0x82240402;
+            break;
+        }
+        for (i = 0; i < pool->count; i++) {
+            pool->entries[i].index = i;
+            entry = &pool->entries[i];
+            entry->f4 = 0;
+            entry->f8 = 0;
+            entry->fc = 0;
+            entry->f0 = 0;
+            fn_82BFE9D8(pool->freeList, entry);
+        }
+        pool->mask = mask & 0x3f;
+        for (i = 0; i < 32; i++) {
+            if ((1 << i) & pool->mask) {
+                if (pool->threads >= 6) {
+                    break;
+                }
+                pool->handles[pool->threads] = fn_82A1E0C0(0, 0, fn_82F613F8, pool, 4, &threadId);
+                if (pool->handles[pool->threads] == 0) {
+                    hr = HresultFromError_82F61538(fn_82A1F470());
+                    break;
+                }
+                fn_82A1E508(pool->handles[pool->threads], i);
+                fn_82A1E2C0(pool->handles[pool->threads]);
+                pool->threads++;
+            }
+        }
+    } while (0);
 check:
     if (hr != 0) {
-cleanup:
         fn_82F61288(pool);
     }
-done:
     return hr;
 }

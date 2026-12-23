@@ -1,5 +1,7 @@
 typedef struct Point_82864320 {
-    float xyz[3];
+    float x;
+    float y;
+    float z;
 } Point_82864320;
 
 typedef struct Edge_82864320 {
@@ -20,17 +22,18 @@ typedef struct Path_82864320 {
 } Path_82864320;
 
 typedef struct Settings_82864320 {
-    int flagOffset; /* 0x00 */
-    int format;     /* 0x04 */
-    float scale;    /* 0x08 */
+    int flagOffset;      /* 0x00 */
+    unsigned int format; /* 0x04 */
+    float scale;         /* 0x08 */
 } Settings_82864320;
 
 extern Settings_82864320 lbl_832116B4;
-extern void fn_828622E8(char *points, unsigned short count, int format, float scale, int index,
+extern void fn_828622E8(char *points, unsigned short count, unsigned int format, float scale, int index,
                         const Point_82864320 *point);
-extern void fn_82862238(char *points, int count, unsigned int format, float scale, int index, float *out);
+extern void fn_82862238(char *points, unsigned short count, unsigned int format, float scale, int index,
+                        Point_82864320 *out);
 extern const unsigned char *fn_82862120(const Edge_82864320 *edge, int offset);
-extern int fn_82810380(const float *a, const float *b, float tolerance);
+extern int fn_82810380(const Point_82864320 *a, const Point_82864320 *b, float tolerance);
 
 void fn_82864320(Mesh_82864320 *mesh, Path_82864320 *path, unsigned short count, int start)
 {
@@ -42,7 +45,7 @@ void fn_82864320(Mesh_82864320 *mesh, Path_82864320 *path, unsigned short count,
         fn_828622E8(path->points, count, lbl_832116B4.format, lbl_832116B4.scale, 0, &edge->start);
         fn_828622E8(path->points, path->count, lbl_832116B4.format, lbl_832116B4.scale, 1, &edge->end);
         index = 2;
-        if (path->count > 2)
+        if (path->count > 2) {
             do {
                 int i;
                 for (i = 0; i < start; ++i) {
@@ -50,26 +53,26 @@ void fn_82864320(Mesh_82864320 *mesh, Path_82864320 *path, unsigned short count,
                     if (*fn_82862120(candidate, lbl_832116B4.flagOffset)) {
                         Point_82864320 previous;
                         Point_82864320 current;
-                        const Point_82864320 *next;
                         fn_82862238(path->points, path->count, lbl_832116B4.format, lbl_832116B4.scale,
-                                    index - 2, previous.xyz);
+                                    index - 2, &previous);
                         fn_82862238(path->points, path->count, lbl_832116B4.format, lbl_832116B4.scale,
-                                    index - 1, current.xyz);
-                        if (!fn_82810380(candidate->end.xyz, previous.xyz, 0.0f) &&
-                            fn_82810380(candidate->start.xyz, current.xyz, 0.0f)) {
-                            next = &candidate->end;
-                        } else if (!fn_82810380(candidate->start.xyz, previous.xyz, 0.0f) &&
-                                   fn_82810380(candidate->end.xyz, current.xyz, 0.0f)) {
-                            next = &candidate->start;
-                        } else {
-                            continue;
+                                    index - 1, &current);
+                        if (!fn_82810380(&candidate->end, &previous, 0.0f) &&
+                            fn_82810380(&candidate->start, &current, 0.0f)) {
+                            fn_828622E8(path->points, path->count, lbl_832116B4.format, lbl_832116B4.scale,
+                                        index, &candidate->end);
+                            ++index;
+                            break;
+                        } else if (!fn_82810380(&candidate->start, &previous, 0.0f) &&
+                                   fn_82810380(&candidate->end, &current, 0.0f)) {
+                            fn_828622E8(path->points, path->count, lbl_832116B4.format, lbl_832116B4.scale,
+                                        index, &candidate->start);
+                            ++index;
+                            break;
                         }
-                        fn_828622E8(path->points, path->count, lbl_832116B4.format, lbl_832116B4.scale, index,
-                                    next);
-                        ++index;
-                        break;
                     }
                 }
             } while (index < path->count);
+        }
     }
 }

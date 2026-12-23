@@ -23,9 +23,9 @@ int NtCreateFile(void **FileHandle, unsigned int DesiredAccess, ObjAttr_82A20A78
                  IoStatus_82A20A78 *IoStatusBlock, void *AllocationSize, unsigned int FileAttributes,
                  unsigned int ShareAccess, unsigned int CreateDisposition, unsigned int CreateOptions);
 int NtDeviceIoControlFile(void *FileHandle, void *Event, void *ApcRoutine, void *ApcContext,
-                          IoStatus_82A20A78 *IoStatusBlock, unsigned int IoControlCode,
-                          void *InputBuffer, unsigned int InputBufferLength,
-                          void *OutputBuffer, unsigned int OutputBufferLength);
+                          IoStatus_82A20A78 *IoStatusBlock, unsigned int IoControlCode, void *InputBuffer,
+                          unsigned int InputBufferLength, void *OutputBuffer,
+                          unsigned int OutputBufferLength);
 int NtWaitForSingleObjectEx(void *Handle, int WaitMode, int Alertable, void *Timeout);
 int NtClose(void *Handle);
 
@@ -50,8 +50,8 @@ int fn_82A20A78(void)
     name.MaximumLength = len;
     name.Length = len;
     oa.RootDirectory = 0;
-    oa.ObjectName = &name;
     oa.Attributes = 0x40;
+    oa.ObjectName = &name;
     if (NtCreateFile(&hFile, 0x100001, &oa, &iosb, 0, 0, 3, 1, 8) < 0) {
         NtClose(hEvent);
         return 1;
@@ -66,5 +66,5 @@ int fn_82A20A78(void)
     if (status < 0) {
         return 1;
     }
-    return out == 0;
+    return 0 == out;
 }

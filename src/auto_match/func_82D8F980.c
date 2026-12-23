@@ -1,58 +1,59 @@
-typedef struct Stack {
+typedef struct Stack_82D8F980 {
     char *top;
-} Stack;
+} Stack_82D8F980;
 
-typedef struct IndexList {
+typedef struct IndexList_82D8F980 {
     int *data;
-} IndexList;
+} IndexList_82D8F980;
 
-typedef struct Indexed {
-    IndexList *indices;
+typedef struct Indexed_82D8F980 {
+    IndexList_82D8F980 *indices;
     int count;
-} Indexed;
+} Indexed_82D8F980;
 
-typedef struct Entry {
+typedef struct Entry_82D8F980 {
     char pad00[0xb0];
     unsigned short weight;
     char padB2[0x38];
     unsigned short infoA;
     unsigned short infoB;
-} Entry;
+} Entry_82D8F980;
 
-typedef struct EntryArray {
-    Entry **data;
+typedef struct EntryArray_82D8F980 {
+    Entry_82D8F980 **data;
     int size;
-} EntryArray;
+} EntryArray_82D8F980;
 
-typedef struct Config {
+typedef struct Config_82D8F980 {
     char pad00[0xb4];
     int maxGroupWeight;
     char padB8[0x1d];
     unsigned char useLevels;
     char padD6[0x22f];
     unsigned char systems[2];
-} Config;
+} Config_82D8F980;
 
-typedef struct GroupArray {
+typedef struct GroupArray_82D8F980 {
     int *data;
     int size;
     int capacityAndFlags;
-} GroupArray;
+} GroupArray_82D8F980;
 
-typedef struct ByteArray {
+typedef struct ByteArray_82D8F980 {
     unsigned char *data;
-} ByteArray;
+} ByteArray_82D8F980;
 
-typedef struct LocalBuffer {
+typedef struct LocalBuffer_82D8F980 {
     int *data;
-} LocalBuffer;
+} LocalBuffer_82D8F980;
 
-extern Stack *fn_82CE5410(void);
-extern void fn_83082030(Indexed *indexed, LocalBuffer *remap, int count, GroupArray *groups);
+extern Stack_82D8F980 *fn_82CE5410(void);
+extern void fn_83082030(Indexed_82D8F980 *indexed, LocalBuffer_82D8F980 *remap, int count,
+                        GroupArray_82D8F980 *groups);
 
 static __forceinline void *AllocateStack(int size)
 {
-    Stack *stack = fn_82CE5410();
+    Stack_82D8F980 *stack = fn_82CE5410();
     char *address = stack->top;
     stack->top = address + ((size + 0x7f) & ~0x7f);
     return address;
@@ -66,16 +67,14 @@ static __forceinline int GetLevel(int info, unsigned char system)
     return (info >> 7) & 0x7f;
 }
 
-void fn_82D8F980(const Config *config, Indexed *indexed, const EntryArray *entries, GroupArray *groups,
-                 ByteArray *merged)
+void fn_82D8F980(const Config_82D8F980 *config, Indexed_82D8F980 *indexed, const EntryArray_82D8F980 *entries,
+                 GroupArray_82D8F980 *groups, ByteArray_82D8F980 *merged)
 {
     int count = groups->size;
     int *weights = (int *)AllocateStack(count * 4);
-    LocalBuffer remap;
+    LocalBuffer_82D8F980 remap;
     int i;
     int next;
-    int *slot;
-    int *weight;
     int *slots;
 
     remap.data = (int *)AllocateStack(count * 4);
@@ -86,7 +85,7 @@ void fn_82D8F980(const Config *config, Indexed *indexed, const EntryArray *entri
     if (config->useLevels) {
         const unsigned char *systems = config->systems;
         for (i = 0; i < entries->size; ++i) {
-            Entry *entry = entries->data[i];
+            Entry_82D8F980 *entry = entries->data[i];
             int group = indexed->indices->data[i];
             int levelB = GetLevel(entry->infoB, systems[1]);
             int levelA = GetLevel(entry->infoA, systems[0]);
@@ -105,48 +104,39 @@ void fn_82D8F980(const Config *config, Indexed *indexed, const EntryArray *entri
     } else {
         for (i = 0; i < entries->size; ++i) {
             int group = indexed->indices->data[i];
-            Entry *entry = entries->data[i];
+            Entry_82D8F980 *entry = entries->data[i];
             int value;
             remap.data[group] = 1;
             value = entry->weight;
             weights[group] += value >= 1 ? value : 1;
         }
     }
-    next = 0;
 
     for (i = 0; i < count; ++i) {
         if (remap.data[i] == 0) {
             weights[i] = -1;
         }
     }
+    next = 0;
     slots = remap.data;
-    slot = slots;
-    weight = weights;
-    for (i = 0; i < count; ++weight, ++slot, ++i) {
-        int total = *weight;
+    for (i = 0; i < count; ++i) {
+        int total = weights[i];
         if (total != -2) {
             int index = next++;
             merged->data[index] = 0;
-            *slot = index;
+            slots[i] = index;
             if (total >= 0) {
-                int j = i + 1;
-                if (j < count) {
-                    int *candidate = weight + 1;
-                    // Translate between slots in the two stack buffers.
-                    unsigned int offset = (unsigned int)slots - (unsigned int)weights;
-                    do {
-                        if (total + 10 >= config->maxGroupWeight) {
-                            break;
-                        }
-                        if (*candidate >= 0 && total + *candidate < config->maxGroupWeight) {
-                            total += *candidate;
-                            merged->data[index] = 1;
-                            *(int *)((unsigned int)candidate + offset) = index;
-                            *candidate = -2;
-                        }
-                        ++j;
-                        ++candidate;
-                    } while (j < count);
+                int j;
+                for (j = i + 1; j < count; ++j) {
+                    if (total + 10 >= config->maxGroupWeight) {
+                        break;
+                    }
+                    if (weights[j] >= 0 && total + weights[j] < config->maxGroupWeight) {
+                        total += weights[j];
+                        merged->data[index] = 1;
+                        slots[j] = index;
+                        weights[j] = -2;
+                    }
                 }
             }
         }

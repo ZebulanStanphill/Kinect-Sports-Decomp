@@ -40,7 +40,6 @@ int fn_82E7B958(Outer_82E7B958 *o, int stream, const unsigned short *name, Varia
     unsigned short *indices;
     unsigned char *data;
     unsigned short i;
-    int vt;
     unsigned int size;
     int hr;
 
@@ -74,9 +73,9 @@ int fn_82E7B958(Outer_82E7B958 *o, int stream, const unsigned short *name, Varia
                 fn_82E4FE40(data);
             }
             data = fn_82E50BE8(len, 0, 0, 0, 0);
-            if (data != 0) {
-            } else {
-                goto oom;
+            if (data == 0) {
+                hr = 0x8007000e;
+                goto fail;
             }
             hr = fn_82EEE8D8(VBASE(o), stream, indices[i], 0, 0, 0, 0, data, &len, 1, 0);
             if (hr < 0) {
@@ -84,55 +83,52 @@ int fn_82E7B958(Outer_82E7B958 *o, int stream, const unsigned short *name, Varia
             }
             switch (type) {
             case 0:
-                vt = 0x13;
+                hr = fn_82E7F108(&value, 0x13, data, len);
                 break;
             case 1:
-                vt = 0x1f;
+                hr = fn_82E7F108(&value, 0x1f, data, len);
                 break;
             case 2:
-                vt = 0x41;
+                hr = fn_82E7F108(&value, 0x41, data, len);
                 break;
             case 3:
-                vt = 0xb;
+                hr = fn_82E7F108(&value, 0xb, data, len);
                 break;
             case 4:
-                vt = 0x15;
+                hr = fn_82E7F108(&value, 0x15, data, len);
                 break;
             case 5:
-                vt = 0x12;
+                hr = fn_82E7F108(&value, 0x12, data, len);
                 break;
             case 6:
-                vt = 0x48;
+                hr = fn_82E7F108(&value, 0x48, data, len);
                 break;
             default:
-                goto bad_type;
-            }
-            hr = fn_82E7F108(&value, vt, data, len);
-            if (hr >= 0) {
-                if (count > 1) {
-                    if (out->vt != 0 && ((value.vt ^ out->vt) & 0xfff) != 0) {
-                        hr = fn_82E80868(out);
-                        if (hr < 0) {
-                            goto fail;
-                        }
-                    }
-                    hr = fn_82E804C0(out, &value);
-                } else {
-                    hr = fn_82E7E900(out, &value);
-                }
+                hr = 0xc00d3e8c;
+                break;
             }
             if (hr < 0) {
                 goto fail;
+            }
+            if (count > 1) {
+                if (out->vt != 0 && ((value.vt ^ out->vt) & 0xfff) != 0) {
+                    hr = fn_82E80868(out);
+                    if (hr < 0) {
+                        goto fail;
+                    }
+                }
+                hr = fn_82E804C0(out, &value);
+            } else {
+                hr = fn_82E7E900(out, &value);
+            }
+            if (hr < 0) {
+                fn_82E72FB8(&value);
+                goto cleanup;
             }
             fn_82E72FB8(&value);
         }
     }
     goto cleanup;
-oom:
-    hr = 0x8007000e;
-    goto fail;
-bad_type:
-    hr = 0xc00d3e8c;
 fail:
     fn_82E72FB8(&value);
 cleanup:

@@ -120,27 +120,18 @@ extern void fn_823B9060(Vector_823B4D40 *items);
 extern void fn_82359C18(Function_823B4D40 *function);
 extern void fn_8265CA20(void *block);
 
-static __forceinline void DestroySlot(Slot_823B4D40 *slot)
+static __forceinline void Unlink_823B4D40(Node_823B4D40 *node)
 {
-    if (slot->resource != 0) {
-        fn_822315A0(slot->resource);
+    if (node->group != 0) {
+        List_823B4D40 *group = &node->group->list;
+        while (_InterlockedCompareExchange(&group->lock, 1, 0) != 0) {
+        }
+        __lwsync();
+        node->next->prev = node->prev;
+        node->prev->next = node->next;
+        __lwsync();
+        group->lock = 0;
     }
-}
-
-static __forceinline int HandleIsNil(HandleNode_823B4D40 *node)
-{
-    if (node->isNil) {
-        return 1;
-    }
-    return 0;
-}
-
-static __forceinline int ListIsNil(ListNode_823B4D40 *node)
-{
-    if (node->isNil) {
-        return 1;
-    }
-    return 0;
 }
 
 void fn_823B4D40(Manager_823B4D40 *self)
@@ -153,7 +144,6 @@ void fn_823B4D40(Manager_823B4D40 *self)
     HandleNode_823B4D40 *handleRoot;
     ListNode_823B4D40 *list;
     ListNode_823B4D40 *listRoot;
-    List_823B4D40 *group;
     void **resource;
 
     if (lbl_8328A678.impl != 0) {
@@ -161,14 +151,22 @@ void fn_823B4D40(Manager_823B4D40 *self)
                                             lbl_8328A678.impl != (FunctionImpl_823B4D40 *)&lbl_8328A678);
     }
     lbl_8328A678.impl = 0;
-    if (self->node.group != 0) {
+    if ((int)self->node.group != 0) {
         fn_8288B638((char *)self->node.group - 0x68);
         fn_823B93C0(&self->node, 0);
     }
     if (self->slotsFirst != 0) {
         last = self->slotsLast;
-        for (slot = self->slotsFirst; slot != last; slot++) {
-            DestroySlot(slot);
+        slot = self->slotsFirst;
+        if (slot != last) {
+            void **p = &slot->resource;
+            do {
+                if (*p != 0) {
+                    fn_822315A0(*p);
+                }
+                slot++;
+                p += 4;
+            } while (slot != last);
         }
         fn_8265CA20(self->slotsFirst);
     }
@@ -213,14 +211,5 @@ void fn_823B4D40(Manager_823B4D40 *self)
     lists->size = 0;
     fn_8265CA20(lists->head);
     fn_82359C18(&self->callback);
-    if (self->node.group != 0) {
-        group = &self->node.group->list;
-        while (_InterlockedCompareExchange(&group->lock, 1, 0) != 0) {
-        }
-        __lwsync();
-        self->node.next->prev = self->node.prev;
-        self->node.prev->next = self->node.next;
-        __lwsync();
-        group->lock = 0;
-    }
+    Unlink_823B4D40(&self->node);
 }

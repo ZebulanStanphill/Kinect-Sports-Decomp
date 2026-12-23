@@ -29,9 +29,7 @@ extern "C" unsigned int fn_82F71E30(void)
         int code = *lbl_832635C0++ - 'A';
 
         te |= 0x8000;
-        te |= 0x2000;
-        if (!(code & 1))
-            te &= ~0x2000;
+        SET_FAR_IF(te, code & 1);
 
         if (code < 24) {
             SET_NORMAL(te);
@@ -64,7 +62,6 @@ extern "C" unsigned int fn_82F71E30(void)
                 return 0xffff;
             }
         }
-        return te;
     } else if (*lbl_832635C0 == '$') {
         unsigned char isEx = 0;
 
@@ -104,27 +101,23 @@ extern "C" unsigned int fn_82F71E30(void)
             te |= 0x8000;
             SET_FIELD(te, 0x1800, 0x1000);
             SET_FIELD(te, 0x300, 0x000);
-            lbl_832635C0++;
-            return te;
+            break;
         case 'B':
             te |= 0x9800;
             break;
         case 'C':
             te |= 0x7c00;
-            lbl_832635C0++;
-            return te;
+            break;
         case 'D':
             te |= 0x8000;
             SET_FIELD(te, 0x1800, 0x1000);
             SET_FIELD(te, 0x300, 0x100);
-            lbl_832635C0++;
-            return te;
+            break;
         case 'E':
             te |= 0x8000;
             SET_FIELD(te, 0x1800, 0x1000);
             SET_FIELD(te, 0x300, 0x200);
-            lbl_832635C0++;
-            return te;
+            break;
         case 'R':
             isEx = 1;
             if (*++lbl_832635C0 < '0' || *lbl_832635C0 > '5') {
@@ -159,14 +152,12 @@ extern "C" unsigned int fn_82F71E30(void)
             default:
                 return 0xffff;
             }
-            lbl_832635C0++;
-            return te;
+            break;
         }
         default:
             return 0xffff;
         }
         lbl_832635C0++;
-        return te;
     } else if (*lbl_832635C0 >= '0' && *lbl_832635C0 <= '8') {
         int code = *lbl_832635C0++ - '0';
 
@@ -175,33 +166,33 @@ extern "C" unsigned int fn_82F71E30(void)
         case 0:
             SET_STATIC(te);
             SET_PRIVATE(te);
-            return te;
+            break;
         case 1:
             SET_STATIC(te);
             SET_PROTECTED(te);
-            return te;
+            break;
         case 2:
             SET_STATIC(te);
             SET_PUBLIC(te);
-            return te;
+            break;
         case 3:
             SET_FIELD(te, 0x6000, 0x4000);
-            return te;
+            break;
         case 5:
             SET_FIELD(te, 0x7C00, 0x6000);
-            return te;
+            break;
         case 4:
             SET_FIELD(te, 0x6000, 0x2000);
-            return te;
+            break;
         case 6:
             SET_FIELD(te, 0x7C00, 0x6800);
-            return te;
+            break;
         case 7:
             SET_FIELD(te, 0x7C00, 0x7000);
-            return te;
+            break;
         case 8:
             SET_FIELD(te, 0x7C00, 0x7800);
-            return te;
+            break;
         default:
             return 0xffff;
         }
@@ -213,4 +204,5 @@ extern "C" unsigned int fn_82F71E30(void)
     } else {
         return 0xfffe;
     }
+    return te;
 }

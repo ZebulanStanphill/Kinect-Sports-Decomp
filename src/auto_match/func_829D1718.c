@@ -24,17 +24,27 @@ typedef struct Item_829D1718 {
     char pad70[0x8];
 } Item_829D1718;
 
+typedef struct KEvent_829D1718 {
+    unsigned char type;
+    char pad01[3];
+    int signalState;
+    ListEntry_829D1718 waiters;
+} KEvent_829D1718;
+
+static __forceinline void InitList_829D1718(ListEntry_829D1718 *h)
+{
+    h->next = h;
+    h->prev = h;
+}
+
 typedef struct Pool_829D1718 {
-    unsigned char type; /* 0x00: dispatcher header of the pool's event */
-    char pad01[0x3];
-    int signalState;            /* 0x04 */
-    ListEntry_829D1718 waiters; /* 0x08 */
-    void *object;               /* 0x10 */
-    unsigned int flags;         /* 0x14 */
-    unsigned int count;         /* 0x18 */
-    Item_829D1718 *items;       /* 0x1c */
-    unsigned int pending;       /* 0x20 */
-    ListEntry_829D1718 free;    /* 0x24 */
+    KEvent_829D1718 event;   /* 0x00: dispatcher header of the pool's event */
+    void *object;            /* 0x10 */
+    unsigned int flags;      /* 0x14 */
+    unsigned int count;      /* 0x18 */
+    Item_829D1718 *items;    /* 0x1c */
+    unsigned int pending;    /* 0x20 */
+    ListEntry_829D1718 free; /* 0x24 */
     char pad2C[0x4];
     ListEntry_829D1718 queued;  /* 0x30 */
     unsigned int busy;          /* 0x38 */
@@ -53,7 +63,9 @@ typedef struct State_829D1718 {
     unsigned int replies;  /* 0x2328 */
     unsigned int lock;     /* 0x232c */
     unsigned int pad2330;  /* 0x2330 */
-    unsigned int waiting;  /* 0x2334 */
+    /* volatile: cross-thread shutdown/busy flag written with __sync() in func_829CB7D8, read under
+     * spinlock in func_829CDB48, and cleared outside spinlock before __sync() here. */
+    volatile unsigned int waiting; /* 0x2334 */
 } State_829D1718;
 
 extern State_829D1718 lbl_83215000;
@@ -67,17 +79,19 @@ extern int KeSetEvent(void *event, int increment, unsigned char wait);
 extern long ObReferenceObjectByHandle(void *handle, void *type, void **object);
 extern long ObOpenObjectByPointer(void *object, void **handle);
 extern unsigned long RtlNtStatusToDosError(long status);
-extern int fn_829CFA60(Pool_829D1718 *pool);
+extern int Pool_HasPending_829D1718(Pool_829D1718 *pool);
 extern int fn_829CB7D8(int wait);
 extern void fn_82645740(void *thread);
 extern void *fn_8265C940(unsigned int size, unsigned int flags);
 extern void fn_8265C990(void *p, unsigned int flags);
 extern unsigned int fn_82A93E40(unsigned int width, unsigned int height, unsigned int depth,
-                                unsigned int levels, int format, int a, int b, unsigned int c, int d, int e,
-                                int f, Resource_829D1718 *resource, int g, int h);
+                                unsigned int levels, unsigned int format, unsigned int a, unsigned int b,
+                                unsigned int c, unsigned int d, unsigned int e, unsigned int f,
+                                Resource_829D1718 *resource, int g, int h);
 extern unsigned int fn_82A93C88(unsigned int width, unsigned int height, unsigned int depth,
                                 unsigned int levels, unsigned int format, unsigned int a, unsigned int b,
-                                unsigned int c, int d, int e, Resource_829D1718 *resource, int f, int g);
+                                unsigned int c, unsigned int d, unsigned int e, Resource_829D1718 *resource,
+                                int f, int g);
 extern void fn_82A93F70(Resource_829D1718 *resource, void *data);
 extern void fn_829CB790(Resource_829D1718 *resource);
 extern void fn_829D0440(Pool_829D1718 *pool, int wait);
@@ -96,8 +110,9 @@ long fn_829D1718(int owner, unsigned int flags, unsigned int count, void *handle
 
     pool->busy = 1;
     {
-        int pending = fn_829CFA60(pool);
-        if (fn_829CB7D8(1) != 0 || pending != 0) {
+        int pending = Pool_HasPending_829D1718(pool);
+        int busy = fn_829CB7D8(1) != 0 || pending != 0;
+        if (busy) {
             RtlLeaveCriticalSection(lbl_8315C428);
             fn_82645740(lbl_83215000.thread);
             for (;;) {
@@ -105,7 +120,7 @@ long fn_829D1718(int owner, unsigned int flags, unsigned int count, void *handle
                 int busy;
 
                 RtlEnterCriticalSection(lbl_8315C428);
-                pending = fn_829CFA60(pool);
+                pending = Pool_HasPending_829D1718(pool);
                 irql = KfAcquireSpinLock(&lbl_83215000.lock);
                 busy = lbl_83215000.requests != 0 || lbl_83215000.replies != 0;
                 KfReleaseSpinLock(&lbl_83215000.lock, irql);
@@ -121,15 +136,12 @@ long fn_829D1718(int owner, unsigned int flags, unsigned int count, void *handle
         hr = 0x83010003;
         goto Exit;
     }
-    pool->type = 1;
-    pool->signalState = 0;
-    pool->waiters.next = &pool->waiters;
-    pool->waiters.prev = &pool->waiters;
-    pool->queued.next = &pool->queued;
-    pool->queued.prev = &pool->queued;
+    pool->event.type = 1;
+    pool->event.signalState = 0;
     pool->flags = flags;
-    pool->free.next = &pool->free;
-    pool->free.prev = &pool->free;
+    InitList_829D1718(&pool->event.waiters);
+    InitList_829D1718(&pool->queued);
+    InitList_829D1718(&pool->free);
     if (handle != 0) {
         status = ObReferenceObjectByHandle(handle, 0, &pool->object);
         if (status < 0) {
@@ -143,7 +155,10 @@ long fn_829D1718(int owner, unsigned int flags, unsigned int count, void *handle
         Item_829D1718 *items;
         char *buffer;
 
-        pool->count = count + 3;
+        {
+            unsigned int *poolCount = &pool->count;
+            *poolCount = count + 3;
+        }
         items = (Item_829D1718 *)fn_8265C940((count + 3) * sizeof(Item_829D1718), 0x209c0000);
         if (items == 0) {
             hr = 0x8007000e;

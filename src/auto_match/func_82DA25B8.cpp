@@ -11,7 +11,10 @@
 // hkpLinearCastCollisionInput with the agent config after the cached path length (the header's struct ends
 // there, and a member of a class derived from it would start after its 16-byte aligned size).
 struct LinearCastCollisionInput_82DA25B8 : public hkpCollisionInput {
-    HK_FORCE_INLINE LinearCastCollisionInput_82DA25B8() { m_maxExtraPenetration = 1.192092896e-07f; }
+    HK_FORCE_INLINE LinearCastCollisionInput_82DA25B8()
+    {
+        m_maxExtraPenetration = 1.192092896e-07f;
+    }
 
     HK_FORCE_INLINE void set(const hkpProcessCollisionInput &input)
     {
@@ -32,13 +35,14 @@ struct LinearCastCollisionInput_82DA25B8 : public hkpCollisionInput {
         m_tolerance = tolerance;
     }
 
-    hkVector4 m_path;                    // +0x50
-    hkReal m_maxExtraPenetration;        // +0x60
-    hkReal m_cachedPathLength;           // +0x64
-    hkpCollisionAgentConfig *m_config;   // +0x68
+    hkVector4 m_path;                  // +0x50
+    hkReal m_maxExtraPenetration;      // +0x60
+    hkReal m_cachedPathLength;         // +0x64
+    hkpCollisionAgentConfig *m_config; // +0x68
 };
 
-void hkpSimpleShapePhantom::setPositionAndLinearCast(const hkVector4 &position, const hkpLinearCastInput &input,
+void hkpSimpleShapePhantom::setPositionAndLinearCast(const hkVector4 &position,
+                                                     const hkpLinearCastInput &input,
                                                      hkpCdPointCollector &castCollector,
                                                      hkpCdPointCollector *startCollector)
 {
@@ -46,9 +50,9 @@ void hkpSimpleShapePhantom::setPositionAndLinearCast(const hkVector4 &position, 
     hkVector4 path;
     hkAabb aabb;
     {
-        const hkReal halfTolerance = 0.5f * m_world->getCollisionInput()->m_tolerance;
-        m_collidable.getShape()->getAabb(m_motionState.getTransform(), halfTolerance + input.m_startPointTolerance,
-                                         aabb);
+        const hkpProcessCollisionInput *collisionInput = m_world->getCollisionInput();
+        hkReal tolerance = 0.5f * collisionInput->m_tolerance + input.m_startPointTolerance;
+        m_collidable.getShape()->getAabb(m_motionState.getTransform(), tolerance, aabb);
         path.setSub4(input.m_to, position);
         hkVector4 zero;
         zero.setZero4();
@@ -68,10 +72,13 @@ void hkpSimpleShapePhantom::setPositionAndLinearCast(const hkVector4 &position, 
 
     const hkpCollisionDispatcher *dispatcher = m_world->getCollisionDispatcher();
     for (int i = m_collisionDetails.m_size - 1; i >= 0; i--) {
-        const hkpCollidable *collidable = m_collisionDetails[i].m_collidable;
-        const int agentType = dispatcher->m_agent2Types[m_collidable.getShape()->getType()][collidable->getShape()->getType()];
-        hkpCollisionDispatcher::LinearCastFunc linearCastFunc = dispatcher->m_agent2Func[agentType].m_linearCastFunc;
-        linearCastFunc(m_collidable, *collidable, reinterpret_cast<const hkpLinearCastCollisionInput &>(lcInput),
-                       castCollector, startCollector);
+        hkpSimpleShapePhantom::CollisionDetail &detail = m_collisionDetails[i];
+        const int agentType = dispatcher->m_agent2Types[m_collidable.getShape()->getType()]
+                                                       [detail.m_collidable->getShape()->getType()];
+        hkpCollisionDispatcher::LinearCastFunc linearCastFunc =
+            dispatcher->m_agent2Func[agentType].m_linearCastFunc;
+        linearCastFunc(m_collidable, *detail.m_collidable,
+                       reinterpret_cast<const hkpLinearCastCollisionInput &>(lcInput), castCollector,
+                       startCollector);
     }
 }

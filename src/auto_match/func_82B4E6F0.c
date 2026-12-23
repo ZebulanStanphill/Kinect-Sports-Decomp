@@ -1,5 +1,13 @@
-typedef struct { int a; int b; } Pair_82B4E6F0;
-typedef struct { int f0; int x; int y; } Obj_82B4E6F0;
+typedef struct {
+    int a;
+    int b;
+} Pair_82B4E6F0;
+
+typedef struct {
+    int f0;
+    int x;
+    int y;
+} Obj_82B4E6F0;
 
 extern Pair_82B4E6F0 *fn_82ABE870(Obj_82B4E6F0 *o);
 extern Pair_82B4E6F0 *fn_82AF8780(Obj_82B4E6F0 *o);
@@ -34,18 +42,20 @@ void fn_82B4E6F0(void *alloc, Obj_82B4E6F0 *a, unsigned int na, Obj_82B4E6F0 *b,
             Obj_82B4E6F0 *to;
             unsigned int tn;
             Pair_82B4E6F0 tp;
-            to = a; a = b; b = to;
-            tn = na; na = nb; nb = tn;
-            tp = pa; pa = pb; pb = tp;
+            to = a;
+            a = b;
+            b = to;
+            tn = na;
+            na = nb;
+            nb = tn;
+            tp = pa;
+            pa = pb;
+            pb = tp;
         }
         size = nb * 8;
         tmp = fn_82ABE9F0(alloc, size, 0);
-        p = tmp;
         for (i = 0; i < nb; i++) {
-            Pair_82B4E6F0 *e = fn_82ABE870(b);
-            p->a = e->a;
-            p->b = e->b;
-            p++;
+            tmp[i] = *fn_82ABE870(b);
         }
         fn_82B47660(a, nb);
         for (i = 0; i < na; i++) {
