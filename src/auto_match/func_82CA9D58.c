@@ -1,10 +1,11 @@
-static __forceinline void ExpandPlane(unsigned char *column, int columns, int height, int stride,
-                                      int *scratch)
+static __forceinline void ExpandPlane(unsigned char *plane, int columns, int height, int stride, int *scratch)
 {
     int x;
     int y;
 
-    for (x = 0; x < columns; x++, column++) {
+    for (x = 0; x < columns; x++) {
+        unsigned char *column = plane + x;
+
         for (y = 0; y < height; y += 2) {
             scratch[y] = column[y * stride];
         }
