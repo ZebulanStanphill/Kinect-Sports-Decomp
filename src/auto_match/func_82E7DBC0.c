@@ -12,19 +12,23 @@ typedef struct Writer_82E7DBC0 {
 } Writer_82E7DBC0;
 
 typedef struct List_82E7DBC0 List_82E7DBC0;
+
 typedef struct ListVt_82E7DBC0 {
     void *slots[2];
     unsigned int (*Release)(List_82E7DBC0 *self);
 } ListVt_82E7DBC0;
+
 struct List_82E7DBC0 {
     ListVt_82E7DBC0 *vt;
 };
 
 typedef struct Sink_82E7DBC0 Sink_82E7DBC0;
+
 typedef struct SinkVt_82E7DBC0 {
     void *slots[26];
     int (*SetData)(Sink_82E7DBC0 *self, const void *guid, void *data, unsigned int size);
 } SinkVt_82E7DBC0;
+
 struct Sink_82E7DBC0 {
     SinkVt_82E7DBC0 *vt;
 };

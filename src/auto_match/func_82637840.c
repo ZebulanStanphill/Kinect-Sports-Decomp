@@ -57,14 +57,17 @@ static __forceinline void SetDirty(unsigned __int64 *bits, unsigned __int64 mask
 
 void fn_82637840(Device_82639DB0 *self, float x, float y, float width, float height, float minZ, float maxZ)
 {
-    Surface_82637840 *color = self->color0;
-    Surface_82637840 *surface = color;
+    Surface_82637840 *surface = self->color0;
     int maxWidth;
     int maxHeight;
     int left;
     int top;
     int right;
     int bottom;
+    int clampedRight;
+    int clampedBottom;
+    int clippedW;
+    int clippedH;
     float clippedWidth;
     float clippedHeight;
     float halfWidth;
@@ -75,7 +78,7 @@ void fn_82637840(Device_82639DB0 *self, float x, float y, float width, float hei
         if (self->flags & 0x10) {
             cached = 1;
         } else {
-            cached = (self->flags & 0x20) != 0 && (self->cachedColor0 == color || color == 0) &&
+            cached = (self->flags & 0x20) != 0 && (self->cachedColor0 == self->color0 || self->color0 == 0) &&
                      (self->cachedColor1 == self->color1 || self->color1 == 0) &&
                      (self->cachedColor2 == self->color2 || self->color2 == 0) &&
                      (self->cachedColor3 == self->color3 || self->color3 == 0) &&
@@ -94,24 +97,20 @@ void fn_82637840(Device_82639DB0 *self, float x, float y, float width, float hei
         left = (int)x;
         right = (int)width + left;
         top = (int)y;
-        if (right < maxWidth) {
-            maxWidth = right;
-        }
+        clampedRight = (right < maxWidth) ? right : maxWidth;
         bottom = (int)height + top;
-        if (bottom >= maxHeight) {
-            bottom = maxHeight;
-        }
-        right = maxWidth - left;
-        bottom -= top;
-        if (right < 0 || bottom < 0) {
-            right = 0;
-            bottom = 0;
+        clampedBottom = (bottom >= maxHeight) ? maxHeight : bottom;
+        clippedW = clampedRight - left;
+        clippedH = clampedBottom - top;
+        if (clippedW < 0 || clippedH < 0) {
+            clippedW = 0;
+            clippedH = 0;
         }
 
         self->x = x;
         self->y = y;
-        clippedWidth = (float)right;
-        clippedHeight = (float)bottom;
+        clippedWidth = (float)clippedW;
+        clippedHeight = (float)clippedH;
         self->minZ = minZ;
         self->maxZ = maxZ;
         self->height = clippedHeight;

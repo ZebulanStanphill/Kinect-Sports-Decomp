@@ -8,6 +8,20 @@ typedef struct Channels_82FE57F8 {
     unsigned short stride; /* 0x0c */
 } Channels_82FE57F8;
 
+static __forceinline void MixChannel(float *output, const float *input, int count, float gain)
+{
+    int remaining = count;
+    __vector4 scale = __vspltw(__lvlx(&gain, 0), 0);
+    __vector4 *dest = (__vector4 *)output;
+    unsigned int diff = (unsigned int)input - (unsigned int)output;
+    do {
+        const __vector4 *src = (const __vector4 *)((unsigned int)dest + diff);
+        *dest = __vmaddfp(scale, *src, *dest);
+        ++dest;
+        remaining -= 4;
+    } while (remaining != 0);
+}
+
 void fn_82FE57F8(const Channels_82FE57F8 *self, int count, int offset, float *output, unsigned int mask,
                  float gain1, float gain2)
 {
@@ -54,10 +68,6 @@ void fn_82FE57F8(const Channels_82FE57F8 *self, int count, int offset, float *ou
     while (flags != 0) {
         if ((bit & flags) != 0 || flags == 8) {
             float gain = normalization;
-            __vector4 scale;
-            unsigned int displacement;
-            __vector4 *dest;
-            int remaining;
 
             if (bit & 4) {
                 gain *= gain1;
@@ -68,17 +78,7 @@ void fn_82FE57F8(const Channels_82FE57F8 *self, int count, int offset, float *ou
             } else if (bit & 8) {
                 goto next;
             }
-            remaining = count;
-            displacement =
-                (unsigned int)(self->samples + self->stride * channel + offset) - (unsigned int)output;
-            scale = __vspltw(__lvlx(&gain, 0), 0);
-            dest = (__vector4 *)output;
-            do {
-                const __vector4 *input = (const __vector4 *)(displacement + (unsigned int)dest);
-                *dest = __vmaddfp(scale, *input, *dest);
-                ++dest;
-                remaining -= 4;
-            } while (remaining != 0);
+            MixChannel(output, self->samples + self->stride * channel + offset, count, gain);
             flags &= ~bit;
             ++channel;
         }

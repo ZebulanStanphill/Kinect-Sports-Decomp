@@ -13,6 +13,7 @@ struct Value_827522E0 {
         type = 4;
         number = n;
     }
+
     ~Value_827522E0()
     {
         fn_82696330(this);
@@ -38,11 +39,19 @@ struct FunctionObject_827522E0 : ObjectBase_827522E0, Prototype_827522E0 {
     FunctionObject_827522E0(void *env, void (*function)(void));
 };
 
+struct RefSlot_827522E0 {
+    int value;
+
+    RefSlot_827522E0() : value(0)
+    {
+    }
+};
+
 struct KeyListener_827522E0 {
     virtual void OnKeyDown(int code);
-    int refs; /* 0x38 */
+    RefSlot_827522E0 refs; /* 0x38 */
 
-    KeyListener_827522E0() : refs(0)
+    KeyListener_827522E0()
     {
     }
 };

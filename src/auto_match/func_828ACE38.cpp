@@ -1,26 +1,5 @@
 /* Network session: create the local host or join peers, then start the session tasks */
-struct String_828ACE38 {
-    char buf[0x10];
-    unsigned int size;
-    unsigned int res;
-    unsigned int pad;
-    String_828ACE38(const char *text);
-    String_828ACE38(const String_828ACE38 &other);
-    ~String_828ACE38();
-};
-
-extern "C" String_828ACE38 *fn_82230110(String_828ACE38 *self, const char *text);
-extern "C" void fn_82230180(String_828ACE38 *self);
-
-inline String_828ACE38::String_828ACE38(const char *text)
-{
-    fn_82230110(this, text);
-}
-
-inline String_828ACE38::~String_828ACE38()
-{
-    fn_82230180(this);
-}
+#include <string>
 
 struct Peer_828ACE38 {
     char pad00[0x14];
@@ -47,20 +26,20 @@ struct Session_828ACE38;
 struct HostTask_828ACE38 {
     char pad[0x68];
     HostTask_828ACE38(Session_828ACE38 *owner, void *buffer, unsigned int id, unsigned int slot,
-                      unsigned int flags, const String_828ACE38 &name);
+                      unsigned int flags, const std::string &name);
 };
 
 struct Connection_828ACE38 {
     char pad[0xd0];
-    Connection_828ACE38(Session_828ACE38 *owner, int local, void *address, int port, int index, void *key,
-                        int timeout, const String_828ACE38 &name, bool secure);
+    Connection_828ACE38(Session_828ACE38 *owner, int local, void *address, unsigned int port, int index,
+                        void *key, unsigned int timeout, const std::string &name, bool secure);
 };
 
 struct Channel_828ACE38 {
     char pad[0xc8];
     Channel_828ACE38(unsigned int title, unsigned int a, unsigned int b, unsigned int c,
                      unsigned __int64 nonce, unsigned int port, unsigned int altPort, bool hosting,
-                     bool ranked, const String_828ACE38 &name, bool open);
+                     bool ranked, const std::string &name, bool open);
 };
 
 struct Settings_828ACE38 {
@@ -91,7 +70,7 @@ unsigned int fn_828A0AA0(Session_828ACE38 *session);
 unsigned int fn_8289F350(Session_828ACE38 *session, unsigned int slot);
 Lookup_828ACE38 *fn_828A3410(Lookup_828ACE38 *result, Session_828ACE38 *session);
 unsigned int fn_8289F3A8(Session_828ACE38 *session, unsigned int id);
-String_828ACE38 fn_828AD7A0(void);
+std::string fn_828AD7A0(void);
 Task_828ACE38 *fn_8289D8D0(Session_828ACE38 *session);
 void fn_8289DAC8(void *task, int run);
 void fn_828ACDB8(Session_828ACE38 *session, int state);
@@ -133,8 +112,8 @@ extern "C" bool fn_828ACE38(Session_828ACE38 *session, bool host)
         return true;
     } else {
         Peer_828ACE38 *peer = session->peer;
-        Connection_828ACE38 *connection = new Connection_828ACE38(
-            session, 1, peer->address, -1, -1, peer->key, -1, String_828ACE38("(unknown)"), false);
+        Connection_828ACE38 *connection =
+            new Connection_828ACE38(session, 1, peer->address, -1, -1, peer->key, -1, "(unknown)", false);
         fn_8289DAC8(connection, 1);
         unsigned __int64 nonce;
         XNetRandom(&nonce, 8);
