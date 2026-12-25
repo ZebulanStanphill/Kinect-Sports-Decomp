@@ -32,6 +32,12 @@ static __forceinline __int64 ExponentOf(double value)
     return (v.u >> 52) & 0x7ff;
 }
 
+static __forceinline void SetZero(void *bits)
+{
+    fn_8232A988(bits, 0, 0, 3);
+    fn_8232A988(bits, 0, 3, 5);
+}
+
 /* Writes a non-negative float as eight bits: a three-bit exponent and a five-bit mantissa. */
 void fn_82429A78(void *self, void *stream, const float *value)
 {
@@ -42,36 +48,31 @@ void fn_82429A78(void *self, void *stream, const float *value)
     unsigned char bits[1];
 
     if (SignOf(*value) != 0) {
-        fn_8232A988(bits, 0, 0, 3);
-        mantissa = 0;
+        SetZero(bits);
     } else if (exponent == 0) {
         if (mantissa == 0) {
-            fn_8232A988(bits, 0, 0, 3);
-            mantissa = 0;
+            SetZero(bits);
         } else {
-            fn_8232A988(bits, 0, 0, 3);
-            mantissa = 0;
+            SetZero(bits);
         }
     } else {
         exponent -= 0x3fc;
         if (exponent <= 0) {
             shift = -exponent;
-            if (shift < 0x40) {
-                fn_8232A988(bits, 0, 0, 3);
-                mantissa = ((mantissa | 0x10000000000000ULL) >> (shift + 1)) >> 47;
+            if (shift >= 0x40) {
+                SetZero(bits);
             } else {
                 fn_8232A988(bits, 0, 0, 3);
-                mantissa = 0;
+                fn_8232A988(bits, ((mantissa | 0x10000000000000ULL) >> (shift + 1)) >> 47, 3, 5);
             }
         } else if ((unsigned __int64)exponent > 7) {
             fn_8232A988(bits, 7, 0, 3);
-            mantissa = 0x1f;
+            fn_8232A988(bits, 0x1f, 3, 5);
         } else {
             fn_8232A988(bits, exponent, 0, 3);
-            mantissa >>= 47;
+            fn_8232A988(bits, mantissa >> 47, 3, 5);
         }
     }
-    fn_8232A988(bits, mantissa, 3, 5);
     fn_8223C478(stream, 8, 0);
     high = fn_8223A9E0(bits, 0, 3) << 5;
     fn_828E9F18(stream, high | fn_8223A9E0(bits, 3, 5), 8);

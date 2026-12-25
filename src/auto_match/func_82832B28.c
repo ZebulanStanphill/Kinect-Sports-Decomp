@@ -26,7 +26,7 @@ typedef struct MapNode_82832B28 {
     int key;
     int pad10;
     int pad14;
-    int offset;                 /* 0x18 */
+    int offset; /* 0x18 */
 } MapNode_82832B28;
 
 typedef struct Map_82832B28 {
@@ -41,18 +41,18 @@ typedef struct MapIter_82832B28 {
 
 typedef struct Item_82832B28 {
     char pad0[0x48];
-    RootList_82832B28 *roots;   /* 0x48 */
+    RootList_82832B28 *roots; /* 0x48 */
     int pad4C;
-    Map_82832B28 *offsets;      /* 0x50 */
-    unsigned char active;       /* 0x54 */
+    Map_82832B28 *offsets; /* 0x50 */
+    unsigned char active;  /* 0x54 */
 } Item_82832B28;
 
 typedef struct Self_82832B28 {
     char pad0[0x40];
-    unsigned int pending;       /* 0x40 */
+    unsigned int pending; /* 0x40 */
     char pad44[0x2fc - 0x44];
-    char items[0x8c];           /* 0x2fc */
-    NodeTable_82832B28 *table;  /* 0x388 */
+    char items[0x8c];          /* 0x2fc */
+    NodeTable_82832B28 *table; /* 0x388 */
 } Self_82832B28;
 
 extern void fn_82832768(Self_82832B28 *self);
@@ -85,10 +85,11 @@ void fn_82832B28(Self_82832B28 *self)
                     MapNode_82832B28 *end;
                     int prevSize;
 
-                    it.ptr = (*map)->head->left;
-                    prev = it.ptr;
-                    prevSize = prev->offset;
-                    prev->offset = 0;
+                    MapNode_82832B28 *first = (*map)->head->left;
+                    prevSize = first->offset;
+                    it.ptr = first;
+                    first->offset = 0;
+                    prev = first;
                     fn_823E2D30(&it);
                     end = (*map)->head;
                     while (it.ptr != end) {

@@ -1,67 +1,78 @@
-typedef struct Str32 {
-    char b[32];
-} Str32;
+typedef struct String_822D6138 {
+    char data[32];
+} String_822D6138;
 
-typedef struct Sub {
-    char p[0xc];
-    int f0;
-    char pad[0x48];
-    char flag;
-    char pad2[3];
-    int a, b, c;
-} Sub;
+typedef struct IntParam_822D6138 {
+    char pad00[0xc];
+    int value;
+    char pad10[0x48];
+    unsigned char pending;
+    char pad59[3];
+    unsigned int minVal;
+    unsigned int maxVal;
+    unsigned int bits;
+} IntParam_822D6138;
 
-typedef struct Flag_822D6138 {
-    char pad[0xc];
+typedef struct FlagParam_822D6138 {
+    char pad00[0xc];
     unsigned char initialized;
-} Flag_822D6138;
+} FlagParam_822D6138;
 
-typedef struct Obj_822D6138 {
-    char pad[0x20c];
-    char s1[0x58];
-    Flag_822D6138 s2;
-    char pad2[0x2bc - 0x264 - sizeof(Flag_822D6138)];
-    Flag_822D6138 s3;
-    char pad3[0x314 - 0x2bc - sizeof(Flag_822D6138)];
-    Sub s4;
-} Obj;
+typedef struct State_822D6138 {
+    char pad000[0x20c];
+    char mindState[0x58];
+    FlagParam_822D6138 leftSide;
+    char pad274[0x2bc - 0x264 - sizeof(FlagParam_822D6138)];
+    FlagParam_822D6138 timeWasting;
+    char pad2cc[0x314 - 0x2bc - sizeof(FlagParam_822D6138)];
+    IntParam_822D6138 activeBallRoundCount;
+} State_822D6138;
 
-extern void fn_822CAA28(Obj *o);
-extern void fn_82230110(Str32 *, const char *);
-extern void fn_82230300(Str32 *, int, int);
-extern void fn_82897DF8(void *, Obj *, Str32 *);
-extern int fn_828EA268(int);
+extern void fn_822CAA28(State_822D6138 *self);
+extern void fn_82230110(String_822D6138 *str, const char *text);
+extern void fn_82230300(String_822D6138 *str, int built, unsigned int newSize);
+extern void fn_82897DF8(void *param, State_822D6138 *owner, String_822D6138 *name);
+extern unsigned int fn_828EA268(unsigned int range);
 
-static __forceinline void init(Sub *s, Obj *o, Str32 *nm, int n)
+static __forceinline void InitIntParam(IntParam_822D6138 *param, State_822D6138 *owner, String_822D6138 *name,
+                                       unsigned int maxVal)
 {
-    s->f0 = 0;
-    s->a = 0;
-    s->b = n;
-    s->flag = 1;
-    s->c = fn_828EA268(n);
-    fn_82897DF8(s, o, nm);
+    unsigned int bits;
+
+    param->value = 0;
+    param->minVal = 0;
+    param->maxVal = maxVal;
+    param->pending = 1;
+    bits = fn_828EA268(maxVal);
+    param->bits = bits;
+    fn_82897DF8(param, owner, name);
 }
 
-static __forceinline void initFlag(Flag_822D6138 *sub, Obj *o, Str32 *nm)
+static __forceinline void InitFlagParam(FlagParam_822D6138 *param, State_822D6138 *owner,
+                                        String_822D6138 *name)
 {
-    sub->initialized = 0;
-    fn_82897DF8(sub, o, nm);
+    param->initialized = 0;
+    fn_82897DF8(param, owner, name);
 }
 
-void fn_822D6138(Obj *o)
+void fn_822D6138(State_822D6138 *self)
 {
-    Str32 a, b, c, d;
-    fn_822CAA28(o);
-    fn_82230110(&a, "Mind State");
-    fn_82897DF8(o->s1, o, &a);
-    fn_82230300(&a, 1, 0);
-    fn_82230110(&b, "Left Side");
-    initFlag(&o->s2, o, &b);
-    fn_82230300(&b, 1, 0);
-    fn_82230110(&c, "Time Wasting");
-    initFlag(&o->s3, o, &c);
-    fn_82230300(&c, 1, 0);
-    fn_82230110(&d, "Active Ball Round Count");
-    init(&o->s4, o, &d, -1);
-    fn_82230300(&d, 1, 0);
+    String_822D6138 mindStateName;
+    String_822D6138 leftSideName;
+    String_822D6138 timeWastingName;
+    String_822D6138 roundCountName;
+
+    fn_822CAA28(self);
+    fn_82230110(&mindStateName, "Mind State");
+    fn_82897DF8(self->mindState, self, &mindStateName);
+    fn_82230300(&mindStateName, 1, 0);
+    fn_82230110(&leftSideName, "Left Side");
+    InitFlagParam(&self->leftSide, self, &leftSideName);
+    fn_82230300(&leftSideName, 1, 0);
+    fn_82230110(&timeWastingName, "Time Wasting");
+    InitFlagParam(&self->timeWasting, self, &timeWastingName);
+    fn_82230300(&timeWastingName, 1, 0);
+    fn_82230110(&roundCountName, "Active Ball Round Count");
+    InitIntParam(&self->activeBallRoundCount, self, &roundCountName, 0xffffffffu);
+    fn_82230300(&roundCountName, 1, 0);
 }

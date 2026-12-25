@@ -13,10 +13,11 @@ int fn_8281B838(const unsigned char *data, unsigned int size, unsigned char valu
             break;
         }
         if (*p != value) {
+            *runStart = p;
             goto found;
         }
-        p++;
         n--;
+        p++;
     }
     pattern = ((((value << 8) | value) << 8 | value) << 8) | value;
     while (n > 3) {
@@ -25,6 +26,7 @@ int fn_8281B838(const unsigned char *data, unsigned int size, unsigned char valu
                 p++;
                 n--;
             }
+            *runStart = p;
             goto found;
         }
         n -= 4;
@@ -32,6 +34,7 @@ int fn_8281B838(const unsigned char *data, unsigned int size, unsigned char valu
     }
     while (n != 0) {
         if (*p != value) {
+            *runStart = p;
             goto found;
         }
         n--;
@@ -39,7 +42,6 @@ int fn_8281B838(const unsigned char *data, unsigned int size, unsigned char valu
     }
     return 0;
 found:
-    *runStart = p;
     *runLength = 0;
     while (n != 0 && *p != value) {
         (*runLength)++;

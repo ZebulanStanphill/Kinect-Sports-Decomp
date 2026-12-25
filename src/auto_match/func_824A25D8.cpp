@@ -1,8 +1,5 @@
 #include <vector>
-
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
+#include "xdk/vectorintrinsics.h"
 
 struct Rect_824A25D8 {
     float left;   /* 0x0 */
@@ -34,6 +31,7 @@ extern "C" int fn_824A25D8(__vector4 point, float margin)
 {
     Area_824A25D8 *area = fn_8249ABC0()->area;
     Rect_824A25D8 rect;
+    int insideX;
     int outsideX;
     int insideZ;
 
@@ -42,7 +40,8 @@ extern "C" int fn_824A25D8(__vector4 point, float margin)
     } else {
         rect = area->bounds;
     }
-    outsideX = !(point.vector4_f32[0] >= rect.left + margin && point.vector4_f32[0] < rect.right - margin);
-    insideZ = point.vector4_f32[2] >= rect.top + margin && point.vector4_f32[2] < rect.bottom - margin;
+    insideX = point.v[0] >= rect.left + margin && point.v[0] < rect.right - margin;
+    outsideX = !insideX;
+    insideZ = point.v[2] >= rect.top + margin && point.v[2] < rect.bottom - margin;
     return outsideX || !insideZ;
 }

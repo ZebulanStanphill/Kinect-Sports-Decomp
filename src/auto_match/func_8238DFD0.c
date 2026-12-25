@@ -1,36 +1,42 @@
+typedef struct Fader_8238DFD0 {
+    float period;
+    float frequency;
+    float elapsed;
+    float value;
+    int mode;
+} Fader_8238DFD0;
+
 typedef struct Game_8238DFD0 {
     char pad0[0x218];
-    int unk218;          /* 0x218 */
+    int unk218;
     char pad21c[0x12c];
-    int unk348;          /* 0x348 */
+    int unk348;
     char pad34c[0x654];
-    float duration;      /* 0x9A0 */
-    float rate;          /* 0x9A4 */
-    float scale;         /* 0x9A8 */
-    char pad9ac[0x54];
-    int restart;         /* 0xA00 */
+    Fader_8238DFD0 fader;
+    char pad9b4[0x4c];
+    int restart;
 } Game_8238DFD0;
 
 typedef struct Hints_8238DFD0 {
     char pad0[8];
-    Game_8238DFD0 *game;   /* 0x08 */
+    Game_8238DFD0 *game;
     char padc[4];
-    int started;           /* 0x10 */
-    int shown14;           /* 0x14 */
-    int shown18;           /* 0x18 */
-    int shown1C;           /* 0x1C */
-    int shown20;           /* 0x20 */
-    int cycled;            /* 0x24 */
-    int timerSet;          /* 0x28 */
+    int started;
+    int shown14;
+    int shown18;
+    int shown1C;
+    int shown20;
+    int cycled;
+    int waiting;
 } Hints_8238DFD0;
 
 extern int fn_82372ED8(Game_8238DFD0 *game);
 extern int fn_82372DE8(Game_8238DFD0 *game, int side);
 
-static __forceinline void ResetTimer(Game_8238DFD0 *game)
+static __forceinline void StartFader(Fader_8238DFD0 *fader)
 {
-    game->scale = 1.0f;
-    game->rate = 1.0f / game->duration;
+    fader->elapsed = 1.0f;
+    fader->frequency = 1.0f / fader->period;
 }
 
 int fn_8238DFD0(Hints_8238DFD0 *self)
@@ -40,13 +46,13 @@ int fn_8238DFD0(Hints_8238DFD0 *self)
 
     if (game->restart != 0) {
         game->restart = 0;
-        ResetTimer(self->game);
-        self->timerSet = 1;
+        StartFader(&self->game->fader);
+        self->waiting = 1;
         result = 5;
     } else if (self->started == 0) {
         self->started = 1;
-        ResetTimer(game);
-        self->timerSet = 1;
+        StartFader(&game->fader);
+        self->waiting = 1;
         result = 6;
     } else if (self->shown1C == 0 && fn_82372ED8(game) != 0) {
         self->shown1C = 1;

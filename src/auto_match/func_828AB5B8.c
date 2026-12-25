@@ -32,7 +32,7 @@ extern void fn_828A1318(void *observer, Context_828AB5B8 *context);
 void fn_828AB5B8(Context_828AB5B8 *context, unsigned int value, void *key)
 {
     unsigned int *values;
-    int offset;
+    int index;
     if (value < context->range->minimum || value > context->range->maximum) {
         return;
     }
@@ -43,10 +43,10 @@ void fn_828AB5B8(Context_828AB5B8 *context, unsigned int value, void *key)
         values = context->provider->vtable->getValues(context->provider);
     else
         values = 0;
-    offset = (fn_8240D928(key) + 5) * 4;
-    if (value != *(unsigned int *)((char *)values + offset)) {
+    index = fn_8240D928(key);
+    if (value != values[index + 5]) {
         fn_8289AC08(context, 1, 0, 1, key);
-        *(unsigned int *)((char *)values + offset) = value;
+        values[index + 5] = value;
         fn_8289AC08(context, 1, 1, 1, key);
         if (fn_82897BA8(context->range) == 0)
             fn_828A1318(context->observer, context);

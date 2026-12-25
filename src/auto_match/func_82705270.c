@@ -2,41 +2,59 @@ typedef char *va_list;
 
 extern void __cdecl __va_start(va_list *, ...);
 
-typedef struct Obj Obj;
-typedef struct { char pad[0x5c]; int (*f5c)(Obj *); } VT;
-struct Obj { VT *vt; };
+typedef struct Obj_82705270 Obj_82705270;
 
-extern int fn_82682D30(int, int, void *, unsigned);
+typedef struct Vtbl_82705270 {
+    char pad[0x5c];
+    int (*getId)(Obj_82705270 *);
+} Vtbl_82705270;
+
+struct Obj_82705270 {
+    Vtbl_82705270 *vt;
+};
+
+extern int fn_82682D30(int, int, void *, unsigned int);
 extern __int64 fn_82693410(void);
 extern int fn_82696330(void *);
 extern int fn_826C7870(int, int, void *, int, va_list);
 extern int fn_82700C78(int, int, void *, void *, int, va_list);
 extern void *fn_82704A98(int, int);
 
-int fn_82705270(int param_1, int param_2, unsigned param_3, int param_4, ...)
+int fn_82705270(int self, int arg2, unsigned int arg3, int arg4, ...)
 {
-  __int64 lVar1, lVar2;
-  void *p;
-  int uVar3;
-  va_list ap;
-  char auStack_50[16];
-  if (*(unsigned *)(param_1 + 0x68) == 0)
-    return 0;
-  lVar1 = fn_82693410();
-  { int *cnt = (int *)(param_1 + 0xb88); *cnt = *cnt + 1; }
-  auStack_50[0] = 0;
-  __va_start(&ap, param_4);
-  if (*(unsigned *)(param_1 + 0xa00) == 0 || (p = fn_82704A98(param_1, param_2)) == 0) {
-    uVar3 = fn_826C7870(*(int *)(param_1 + 0x68), param_2, auStack_50, param_4, ap);
-  } else {
-    uVar3 = fn_82700C78(param_1, param_2, p, auStack_50, param_4, ap);
-  }
-  if ((uVar3 & 0xff) != 0 && param_3 != 0) {
-    Obj *o = *(Obj **)(param_1 + 0x68);
-    fn_82682D30(param_1, o->vt->f5c(o), auStack_50, param_3);
-  }
-  fn_82696330(auStack_50);
-  lVar2 = fn_82693410();
-  { __int64 d = lVar2 - lVar1; *(__int64 *)(param_1 + 0xb58) = *(__int64 *)(param_1 + 0xb58) + d; }
-  return uVar3;
+    __int64 endTime;
+    void *hook;
+    int result;
+    va_list ap;
+    char buf[16];
+    __int64 *elapsed;
+
+    if (*(unsigned int *)(self + 0x68) == 0)
+        return 0;
+    elapsed = (__int64 *)(self + 0xb58);
+    {
+        __int64 startTime = fn_82693410();
+        __va_start(&ap, arg4);
+        buf[0] = 0;
+        {
+            int *count = (int *)(self + 0xb88);
+            *count = *count + 1;
+        }
+        if (*(unsigned int *)(self + 0xa00) == 0 || (hook = fn_82704A98(self, arg2)) == 0) {
+            result = fn_826C7870(*(int *)(self + 0x68), arg2, buf, arg4, ap);
+        } else {
+            result = fn_82700C78(self, arg2, hook, buf, arg4, ap);
+        }
+        if ((result & 0xff) != 0 && arg3 != 0) {
+            Obj_82705270 *obj = *(Obj_82705270 **)(self + 0x68);
+            fn_82682D30(self, obj->vt->getId(obj), buf, arg3);
+        }
+        fn_82696330(buf);
+        endTime = fn_82693410();
+        {
+            __int64 delta = endTime - startTime;
+            *elapsed = *elapsed + delta;
+        }
+    }
+    return result;
 }

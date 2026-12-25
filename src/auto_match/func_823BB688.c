@@ -1,6 +1,6 @@
 typedef struct SP_823BB688 {
     int p;
-    void *rc;
+    unsigned int rc;
 } SP_823BB688;
 
 typedef struct Obj_823BB688 {
@@ -19,7 +19,7 @@ typedef struct Obj_823BB688 {
 extern int fn_8223C610(int a, int b, int c, int d);
 extern void fn_8223B610(int a, unsigned char *buf, int count, int d, int e);
 extern SP_823BB688 *fn_823B4800(SP_823BB688 *out);
-extern void fn_822315A0(void *p);
+extern void fn_822315A0(unsigned int p);
 extern void fn_828E9D28(Obj_823BB688 *o, unsigned char *buf, int count);
 extern void fn_823B4970(int p, Obj_823BB688 *o, int n, int d);
 extern void fn_828E9D40(int p);
@@ -40,22 +40,19 @@ void fn_823BB688(int param_1, int param_2, SP_823BB688 *param_3)
     if (param_3 != 0) {
         if (param_3->p == 0) {
             SP_823BB688 *r = fn_823B4800(&tmp);
-            void *old;
-            local.p = 0;
-            local.rc = 0;
+            int px = 0;
+            unsigned int rep = 0;
+            unsigned int old;
             if (&local != r) {
-                void *t;
-                int t2;
-                t = local.rc;
-                local.rc = r->rc;
-                r->rc = t;
-                t2 = local.p;
-                local.p = r->p;
-                r->p = t2;
+                unsigned int *pr = &r->rc;
+                rep = *pr;
+                *pr = 0;
+                px = r->p;
+                r->p = 0;
             }
             old = param_3->rc;
-            param_3->rc = local.rc;
-            param_3->p = local.p;
+            param_3->rc = rep;
+            param_3->p = px;
             if (old != 0) {
                 fn_822315A0(old);
             }

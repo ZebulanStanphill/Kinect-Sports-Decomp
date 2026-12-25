@@ -17,61 +17,46 @@ typedef struct Obj_82718548 {
 
 extern Rect_82718548 *fn_82717FE8(Rect_82718548 *out, Obj_82718548 *obj, int arg, unsigned int index);
 
-Rect_82718548 *fn_82718548(Rect_82718548 *out, Obj_82718548 *obj, int arg)
+static __forceinline unsigned char IsEmpty(float x0, float y0, float x1, float y1)
 {
-    Rect_82718548 tmp;
-    Rect_82718548 *b;
-    unsigned char have;
-    unsigned char empty;
-    unsigned int i;
-    unsigned int n;
-    float x0;
-    float y0;
-    float x1;
-    float y1;
-    float m;
+    return x1 == x0 && y1 == y0;
+}
 
-    have = 0;
-    n = obj->sub->count;
-    out->x0 = 0.0f;
-    out->y0 = 0.0f;
-    out->x1 = 0.0f;
-    out->y1 = 0.0f;
-    i = 0;
-    if (n != 0) {
-        do {
-            b = fn_82717FE8(&tmp, obj, arg, i);
-            x0 = b->x0;
-            x1 = b->x1;
-            y0 = b->y0;
-            y1 = b->y1;
-            empty = (x1 == x0 && y1 == y0);
-            if (!empty) {
-                if (have == 0) {
-                    out->y1 = y1;
-                    have = 1;
-                } else {
-                    if (out->x0 <= x0) {
-                        x0 = out->x0;
-                    }
-                    if (out->x1 > x1) {
-                        x1 = out->x1;
-                    }
-                    if (out->y0 <= y0) {
-                        y0 = out->y0;
-                    }
-                    m = out->y1;
-                    if (m <= y1) {
-                        m = y1;
-                    }
-                    out->y1 = m;
-                }
-                out->x1 = x1;
-                out->y0 = y0;
-                out->x0 = x0;
+Rect_82718548 fn_82718548(Obj_82718548 *obj, int arg)
+{
+    Rect_82718548 out;
+    Rect_82718548 tmp;
+    unsigned char have = 0;
+    unsigned int i;
+
+    out.x0 = 0.0f;
+    out.y0 = 0.0f;
+    out.x1 = 0.0f;
+    out.y1 = 0.0f;
+    for (i = 0; i < obj->sub->count; i++) {
+        Rect_82718548 *b = fn_82717FE8(&tmp, obj, arg, i);
+        float x0 = b->x0;
+        float x1 = b->x1;
+        float y0 = b->y0;
+        float y1 = b->y1;
+        if (!IsEmpty(x0, y0, x1, y1)) {
+            if (!have) {
+                out.x0 = x0;
+                out.y0 = y0;
+                out.x1 = x1;
+                out.y1 = y1;
+                have = 1;
+            } else {
+                float nx0 = (out.x0 <= x0) ? out.x0 : x0;
+                float nx1 = (out.x1 > x1) ? out.x1 : x1;
+                float ny0 = (out.y0 <= y0) ? out.y0 : y0;
+                float ny1 = (out.y1 > y1) ? out.y1 : y1;
+                out.x0 = nx0;
+                out.y0 = ny0;
+                out.x1 = nx1;
+                out.y1 = ny1;
             }
-            i++;
-        } while (i < obj->sub->count);
+        }
     }
     return out;
 }

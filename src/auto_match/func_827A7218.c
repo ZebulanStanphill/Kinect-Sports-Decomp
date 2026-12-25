@@ -20,7 +20,7 @@ typedef struct Map_827A7218 {
     Table_827A7218 *table;
 } Map_827A7218;
 
-extern unsigned char fn_827A53E8(Key_827A7218 *k);
+extern unsigned char fn_827A53E8(Key_827A7218 *a, Key_827A7218 *b);
 extern void fn_827A5B60(Key_827A7218 *k, int flag);
 extern void fn_827A6A50(Entry_827A7218 *dst, Entry_827A7218 *src);
 
@@ -50,7 +50,7 @@ void fn_827A7218(Map_827A7218 *map, Key_827A7218 *key)
     natural = cur;
     prev = -1;
     for (;;) {
-        if ((e->key.hash & mask) == (unsigned int)natural && fn_827A53E8(&e->key) != 0) {
+        if ((e->key.hash & mask) == (unsigned int)natural && fn_827A53E8(&e->key, key) != 0) {
             break;
         }
         prev = cur;

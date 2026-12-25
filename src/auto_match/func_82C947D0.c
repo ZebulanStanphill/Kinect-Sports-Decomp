@@ -1,55 +1,53 @@
-typedef struct Obj_82C947D0 {
-  char pad0[0x88];
-  int w88;
-  char pad8c[0x780 - 0x8c];
-  int w780;
-  int w784;
-  int w788;
-  int w78c;
-} Obj_82C947D0;
+typedef struct Decoder_82C947D0 {
+    char pad0[0x88];
+    int mbWidth;
+    char pad8c[0x780 - 0x8c];
+    int leftIndex;
+    int topIndex;
+    int dirLeft;
+    int dirTop;
+} Decoder_82C947D0;
 
-int fn_82C947D0(Obj_82C947D0 *o, unsigned *fl, int b, int p4, int p5, int p6,
-                int *out1, unsigned *out2, int *out0)
+int fn_82C947D0(Decoder_82C947D0 *dec, unsigned int *flags, short *base, int unused, int leftOK, int topOK,
+                int *outDir, unsigned int *outIsTop, short **outPred)
 {
-  int ok = 1;
-  int ret = 0;
-  unsigned cur = 0;
-  unsigned alt = 0;
-  int v = 0;
-  int d1, d2, t1, t2;
-  short s, x, y;
-
-  if (p6 != 0) {
-    v = o->w78c;
-    alt = b - o->w88 * 0x40;
-    cur = alt;
-  }
-  if (p5 != 0) {
-    v = o->w788;
-    cur = b - 0x20;
-    if (cur == 0) goto done;
-    if (alt != 0) {
-      x = *(short *)(cur + o->w780 * 2);
-      s = *(short *)(alt + (o->w784 - 0x10) * 2);
-      y = *(short *)(alt + o->w784 * 2);
-      d1 = s - x;
-      d2 = s - y;
-      t1 = d1 >> 31;
-      t2 = d2 >> 31;
-      if (((d1 ^ t1) - t1) < ((d2 ^ t2) - t2)) {
-        v = o->w78c;
-        cur = alt;
-      }
+    int useAc = 1;
+    int result = 0;
+    int dir = 0;
+    short *top = 0;
+    short *pred = 0;
+    if (topOK != 0) {
+        dir = dec->dirTop;
+        top = base - dec->mbWidth * 32;
+        pred = top;
     }
-  }
-  if (cur != 0) {
-    ret = 1;
-    ok = ((*fl & 0x18) != 0) ? ok : 0;
-  }
+    if (leftOK != 0) {
+        short *left = base - 16;
+        dir = dec->dirLeft;
+        pred = left;
+        if (left == 0)
+            goto done;
+        if (top != 0) {
+            short corner = top[dec->topIndex - 16];
+            int leftDiff = corner - left[dec->leftIndex];
+            int topDiff = corner - top[dec->topIndex];
+            int leftAbs = leftDiff < 0 ? -leftDiff : leftDiff;
+            int topAbs = topDiff < 0 ? -topDiff : topDiff;
+            if (leftAbs < topAbs) {
+                dir = dec->dirTop;
+                pred = top;
+            }
+        }
+    }
+    if (pred != 0) {
+        result = 1;
+        useAc = (*flags & 0x18) ? useAc : 0;
+    }
 done:
-  *out0 = cur;
-  if (!ok) v = -1;
-  *out1 = v;
-  *out2 = (o->w78c - v) == 0;
-  return ret;
+    *outPred = pred;
+    if (useAc == 0)
+        dir = -1;
+    *outDir = dir;
+    *outIsTop = (dir == dec->dirTop);
+    return result;
 }

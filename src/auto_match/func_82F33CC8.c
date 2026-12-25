@@ -33,12 +33,12 @@ int fn_82F33CC8(unsigned short vt, unsigned int cDims, SafeArray_82F33CC8 **out)
     if (out == 0) {
         return 0x80004003;
     }
-    size = (cDims + 2) * 8 + 0x10;
-    array = (SafeArray_82F33CC8 *)fn_82E50BE8(size, 0, 0, 0, 0);
+    size = (cDims + 2) * 8;
+    array = (SafeArray_82F33CC8 *)fn_82E50BE8(size + 0x10, 0, 0, 0, 0);
     if (array == 0) {
         return 0x8007000e;
     }
-    memset(array, 0, size);
+    memset(array, 0, size + 0x10);
     array = (SafeArray_82F33CC8 *)((unsigned char *)array + 0x10);
     array->cDims = (unsigned short)cDims;
     if (vt == 9 || vt == 13) {

@@ -1,5 +1,15 @@
-extern "C" void fn_822315A0(void *control);
-extern "C" void fn_82517978(void *self, void *pointer, void *control, int flags);
+namespace std
+{
+extern "C" __declspec(noreturn) void fn_82F622A8(const char *message);
+extern "C" __declspec(noreturn) void fn_82F622E0(const char *message);
+} // namespace std
+
+#define _Xlength_error fn_82F622A8
+#define _Xout_of_range fn_82F622E0
+#include <vector>
+#include <memory>
+#undef _Xlength_error
+#undef _Xout_of_range
 
 struct CRITICAL_SECTION_827D7AD0 {
     int words[7];
@@ -14,76 +24,12 @@ extern "C" int fn_827D9900(Task_827D7AD0 *task);
 extern "C" int fn_827D9928(Task_827D7AD0 *task);
 extern "C" void fn_827D9930(Task_827D7AD0 *task);
 
-struct Shared_827D7AD0 {
-    Task_827D7AD0 *pointer;
-    void *control;
-
-    Shared_827D7AD0(const Shared_827D7AD0 &other)
-    {
-        pointer = 0;
-        control = 0;
-        fn_82517978(this, other.pointer, other.control, 0);
-    }
-
-    ~Shared_827D7AD0()
-    {
-        if (control != 0)
-            fn_822315A0(control);
-    }
-};
-
-struct ConstIterator_827D7AD0 {
-    Shared_827D7AD0 *pointer;
-
-    ConstIterator_827D7AD0(Shared_827D7AD0 *pointer) : pointer(pointer)
-    {
-    }
-};
-
-struct Iterator_827D7AD0 : ConstIterator_827D7AD0 {
-    Iterator_827D7AD0(Shared_827D7AD0 *pointer) : ConstIterator_827D7AD0(pointer)
-    {
-    }
-
-    Shared_827D7AD0 &operator*() const
-    {
-        return *pointer;
-    }
-
-    Iterator_827D7AD0 &operator++()
-    {
-        ++pointer;
-        return *this;
-    }
-
-    bool operator!=(const Iterator_827D7AD0 &other) const
-    {
-        return pointer != other.pointer;
-    }
-};
-
-struct Vector_827D7AD0 {
-    Shared_827D7AD0 *first; /* 0x00 */
-    Shared_827D7AD0 *last;  /* 0x04 */
-    Shared_827D7AD0 *limit; /* 0x08 */
-
-    Iterator_827D7AD0 begin()
-    {
-        return Iterator_827D7AD0(first);
-    }
-
-    Iterator_827D7AD0 end()
-    {
-        return Iterator_827D7AD0(last);
-    }
-
-    Iterator_827D7AD0 erase(ConstIterator_827D7AD0 where);
-};
+typedef std::vector<std::tr1::shared_ptr<Task_827D7AD0>> TaskList_827D7AD0;
 
 struct Owner_827D7AD0 {
     char pad00[0xcc];
-    Vector_827D7AD0 tasks; /* 0xcc */
-    char padd8[0x1c];
+    TaskList_827D7AD0 tasks; /* 0xcc */
+    char paddc[0x18];
     CRITICAL_SECTION_827D7AD0 lock; /* 0xf4 */
 };
 
@@ -91,10 +37,10 @@ extern "C" int fn_827D7AD0(Owner_827D7AD0 *self)
 {
     int count = 0;
     RtlEnterCriticalSection(&self->lock);
-    Iterator_827D7AD0 it = self->tasks.begin();
+    TaskList_827D7AD0::iterator it = self->tasks.begin();
     while (it != self->tasks.end()) {
-        Shared_827D7AD0 task(*it);
-        Task_827D7AD0 *p = task.pointer;
+        std::tr1::shared_ptr<Task_827D7AD0> task(*it);
+        Task_827D7AD0 *p = task.get();
         if (fn_827D9900(p) == 0) {
             if (fn_827D9928(p) == 5) {
                 it = self->tasks.erase(it);

@@ -21,25 +21,23 @@ unsigned int fn_82F2A8A8(void *self, unsigned int run, int level, Table_82F2A8A8
     unsigned int absLevel;
     unsigned int limit;
     unsigned int extra;
-    Code_82F2A8A8 *codes;
 
     absLevel = abs(level);
     extra = 0;
     if (run <= table->runCount) {
         limit = table->maxLevel[run];
         if (absLevel > limit) {
-            codes = table->codes;
             if (absLevel <= limit * 2) {
                 absLevel -= limit;
-                extra = codes[table->escape].length + 1;
+                extra = table->codes[table->escape].length + 1;
             } else {
-                extra = codes[table->escape].length;
+                extra = table->codes[table->escape].length + 2;
                 goto escape;
             }
         }
     } else {
         if (absLevel > table->levelCount || run > table->maxRun[absLevel] * 2) {
-            extra = table->codes[table->escape].length;
+            extra = table->codes[table->escape].length + 2;
             goto escape;
         }
         run = run - table->maxRun[absLevel] - 1;
@@ -48,7 +46,6 @@ unsigned int fn_82F2A8A8(void *self, unsigned int run, int level, Table_82F2A8A8
     return table->codes[table->firstIndex[run] + absLevel - 1].length + extra + 1;
 
 escape:
-    extra += 2;
     if (*maxRun < run) {
         *maxRun = run;
     }

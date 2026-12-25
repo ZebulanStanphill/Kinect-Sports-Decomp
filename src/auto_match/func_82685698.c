@@ -1,52 +1,87 @@
-extern void RtlEnterCriticalSection(void *);
-extern void RtlLeaveCriticalSection(void *);
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
 
-struct Pool_82685698 { int pad[3]; int *head; };
-struct Ctx_82685698 {
-  char pad0[0x18];
-  int count;
-  struct Pool_82685698 items;
-  char pad2c[0x14];
-  struct Pool_82685698 recs;
-  char pad50[0xc];
-  char cs[0x2c];
-  int *cur;
+typedef struct Owner_82685698 {
+    char pad0[0x18];
+    int f18;
+    int f1c;
+} Owner_82685698;
+
+typedef struct Page_82685698 Page_82685698;
+
+struct Page_82685698 {
+    Page_82685698 *prev;
+    Page_82685698 *next;
+    Owner_82685698 *owner;
+    int useCount;
 };
 
-void fn_82685698(struct Ctx_82685698 *param_1, int *param_2)
-{
-  int *piVar1;
-  unsigned int iVar3;
-  int *puVar4;
-  struct Pool_82685698 *pool;
+typedef struct VObj_82685698 VObj_82685698;
 
-  piVar1 = (int *)param_2[5];
-  *(int *)(param_2[2] + 0xc) = param_2[3];
-  *(int *)(param_2[3] + 8) = param_2[2];
-  piVar1[3] = piVar1[3] - 1;
-  if (piVar1[3] == 0 && piVar1 != param_1->cur) {
-    RtlEnterCriticalSection(param_1->cs);
-    iVar3 = piVar1[2];
-    if (iVar3 != 0) {
-      *(int *)(iVar3 + 0x1c) = 0;
-      *(int *)(iVar3 + 0x18) = 0;
-    } else {
-      *(int *)(*piVar1 + 4) = piVar1[1];
-      *(int *)piVar1[1] = *piVar1;
+struct VObj_82685698 {
+    void (**vtbl)(VObj_82685698 *self, int flags);
+};
+
+typedef struct Item_82685698 Item_82685698;
+
+struct Item_82685698 {
+    Item_82685698 *prev;
+    Item_82685698 *next;
+    Item_82685698 *prev2;
+    Item_82685698 *next2;
+    VObj_82685698 *obj;
+    Page_82685698 *page;
+};
+
+typedef struct Pool_82685698 {
+    int pad[3];
+    void *head;
+} Pool_82685698;
+
+typedef struct Ctx_82685698 {
+    char pad0[0x18];
+    int count;
+    Pool_82685698 items;
+    char pad2c[0x14];
+    Pool_82685698 pages;
+    char pad50[0xc];
+    char cs[0x2c];
+    Page_82685698 *cur;
+} Ctx_82685698;
+
+static __forceinline void PoolFree(Pool_82685698 *pool, void *ptr)
+{
+    *(void **)ptr = pool->head;
+    pool->head = ptr;
+}
+
+void fn_82685698(Ctx_82685698 *self, Item_82685698 *item)
+{
+    Page_82685698 *page = item->page;
+    Owner_82685698 *owner;
+    VObj_82685698 *obj;
+
+    item->prev2->next2 = item->next2;
+    item->next2->prev2 = item->prev2;
+    if (--page->useCount == 0 && page != self->cur) {
+        RtlEnterCriticalSection(self->cs);
+        owner = page->owner;
+        if (owner != 0) {
+            owner->f1c = 0;
+            owner->f18 = 0;
+        } else {
+            page->prev->next = page->next;
+            page->next->prev = page->prev;
+        }
+        PoolFree(&self->pages, page);
+        RtlLeaveCriticalSection(self->cs);
     }
-    pool = &param_1->recs;
-    *piVar1 = (int)pool->head;
-    pool->head = piVar1;
-    RtlLeaveCriticalSection(param_1->cs);
-  }
-  param_1->count = param_1->count - 1;
-  *(int *)(*param_2 + 4) = param_2[1];
-  *(int *)param_2[1] = *param_2;
-  puVar4 = (int *)param_2[4];
-  if (puVar4 != 0) {
-    (*(void (**)(int *, int))*puVar4)(puVar4, 1);
-  }
-  pool = &param_1->items;
-  *param_2 = (int)pool->head;
-  pool->head = param_2;
+    self->count--;
+    item->prev->next = item->next;
+    item->next->prev = item->prev;
+    obj = item->obj;
+    if (obj != 0) {
+        (*obj->vtbl)(obj, 1);
+    }
+    PoolFree(&self->items, item);
 }
