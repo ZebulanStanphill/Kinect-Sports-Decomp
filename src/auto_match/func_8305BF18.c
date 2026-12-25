@@ -23,10 +23,10 @@ void fn_8305BF18(float *out, int count, double level, double shape, double amoun
         }
         value = 1.0 - fn_82F655D8(1.0 - x, 0.5);
         if (amount > 0.0) {
-            value = value / scale;
+            value = fn_82F655D8(value / scale + 1.0, 1.0 / shape - 1.0);
         } else {
-            value = value / level;
+            value = fn_82F655D8(value / level + 1.0, 1.0 / shape - 1.0);
         }
-        out[i] = (float)fn_82F655D8(value + 1.0, 1.0 / shape - 1.0);
+        out[i] = (float)value;
     }
 }

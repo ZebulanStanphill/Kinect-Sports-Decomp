@@ -12,7 +12,7 @@ typedef struct {
     WCHAR *Buffer;
 } UnicodeString_82A2D360;
 
-extern WCHAR RtlUpcaseUnicodeChar(WCHAR SourceCharacter);
+extern unsigned int RtlUpcaseUnicodeChar(unsigned int SourceCharacter);
 
 int fn_82A2D360(UnicodeString_82A2D360 *dst, unsigned int utf8, AnsiString_82A2D360 *src)
 {
@@ -74,7 +74,7 @@ int fn_82A2D360(UnicodeString_82A2D360 *dst, unsigned int utf8, AnsiString_82A2D
             if (c == '*') {
                 sawStar = 1;
             } else {
-                c = RtlUpcaseUnicodeChar((WCHAR)c);
+                c = RtlUpcaseUnicodeChar(c);
             }
             *d++ = (WCHAR)c;
         } while (p < end);

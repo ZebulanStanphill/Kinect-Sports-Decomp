@@ -1,80 +1,55 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-typedef struct Obj_82C93890 {
-  char pad0[0x88];
-  int w88;
-  char pad1[0xcc - 0x8c];
-  int stride;
-  char pad2[0x108 - 0xd0];
-  int f108;
-  char pad3[0x1cc - 0x10c];
-  int f1cc;
-  char pad4[0x6f0 - 0x1d0];
-  short *tabx;
-  short *taby;
-  char pad5[0xc70 - 0x6f8];
-  void (*cb)(unsigned char *, unsigned char *, unsigned, int, int);
-  char pad6[0xee4 - 0xc74];
-  int base;
-  char pad7[0x3cb0 - 0xee8];
-  int mode;
-} Obj_82C93890;
-extern void fn_82CB9388(Obj_82C93890 *, int *, int *, int, int);
-extern void fn_82CB9450(Obj_82C93890 *, int *, int *, int, int);
-extern void fn_82CBA440(Obj_82C93890 *, int, int, unsigned char *, int, int, int, int);
+typedef struct Decoder_82C93890 {
+    char pad0[0x88];
+    int width;
+    char pad8c[0xcc - 0x8c];
+    int stride;
+    char padd0[0x108 - 0xd0];
+    int postArg;
+    char pad10c[0x1cc - 0x10c];
+    int zeroFlag;
+    char pad1d0[0x6f0 - 0x1d0];
+    short *coeffX;
+    short *coeffY;
+    char pad6f8[0xc70 - 0x6f8];
+    void (*postProcess)(unsigned char *, unsigned char *, unsigned int, int, int);
+    char padc74[0xee4 - 0xc74];
+    int base;
+    char padee8[0x3cb0 - 0xee8];
+    int mode;
+} Decoder_82C93890;
 
-void fn_82C93890(Obj_82C93890 *s, unsigned char *dst, unsigned p3, int px, int py)
+extern void fn_82CB9388(Decoder_82C93890 *dec, int *vx, int *vy, int x, int y);
+extern void fn_82CB9450(Decoder_82C93890 *dec, int *vx, int *vy, int x, int y);
+extern void fn_82CBA440(Decoder_82C93890 *dec, int src, int strideA, unsigned char *dst, int strideB,
+                        int subX, int subY, int flag);
+
+void fn_82C93890(Decoder_82C93890 *dec, unsigned char *dst, unsigned int flags, int x, int y)
 {
-  int f1cc = s->f1cc;
-  int idx = (s->w88 * py * 2 + px) * 2;
-  if (*(unsigned short *)((char *)s->tabx + idx) == 0x4000) {
-    int i = 0;
-    do {
-      int j = 8;
-      unsigned char *p = dst + s->stride * i - 1;
-      do {
-        p++;
-        *p = 0x80;
-        j--;
-      } while (j != 0);
-      i++;
-    } while (i < 8);
-  } else {
-    int vx = *(short *)((char *)s->tabx + idx);
-    int vy = *(short *)((char *)s->taby + idx);
-    if (s->mode == 7) {
-      fn_82CB9450(s, &vx, &vy, px >> 1, py >> 1);
+    int flag = dec->zeroFlag;
+    int idx = dec->width * y * 2 + x;
+
+    if (((unsigned short *)dec->coeffX)[idx] == 0x4000) {
+        int i = 0;
+        do {
+            int j;
+            unsigned char *row = dst + dec->stride * i;
+            for (j = 0; j < 8; j++) {
+                row[j] = 0x80;
+            }
+            i++;
+        } while (i < 8);
     } else {
-      fn_82CB9388(s, &vx, &vy, px >> 1, py >> 1);
+        int vx = dec->coeffX[idx];
+        int vy = dec->coeffY[idx];
+        if (dec->mode == 7) {
+            fn_82CB9450(dec, &vx, &vy, x >> 1, y >> 1);
+        } else {
+            fn_82CB9388(dec, &vx, &vy, x >> 1, y >> 1);
+        }
+        fn_82CBA440(dec, ((vy >> 2) + y * 8) * dec->stride + dec->base + (vx >> 2) + x * 8, dec->stride, dst,
+                    dec->stride, vx & 3, vy & 3, flag);
     }
-    fn_82CBA440(s, ((vy >> 2) + py * 8) * s->stride + s->base + (vx >> 2) + px * 8, s->stride, dst, s->stride, vx & 3, vy & 3, f1cc);
-  }
-  if (p3 != 0) {
-    s->cb(dst, dst, p3, s->stride, s->f108);
-  }
+    if (flags != 0) {
+        dec->postProcess(dst, dst, flags, dec->stride, dec->postArg);
+    }
 }

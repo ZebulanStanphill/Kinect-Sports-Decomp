@@ -44,6 +44,30 @@ extern int fn_83029400(Track_83029740 *self, int key, int type, unsigned int sha
                        short x, short y);
 extern void fn_830295A8(Track_83029740 *self, int key, float time);
 
+static __forceinline unsigned short ReadU16(unsigned char **p)
+{
+    unsigned short v = *(unsigned short *)*p;
+
+    *p += 2;
+    return v;
+}
+
+static __forceinline unsigned int ReadU32(unsigned char **p)
+{
+    unsigned int v = *(unsigned int *)*p;
+
+    *p += 4;
+    return v;
+}
+
+static __forceinline float ReadFloat(unsigned char **p)
+{
+    float v = ((PackedFloat_83029740 *)*p)->value;
+
+    *p += 4;
+    return v;
+}
+
 int fn_83029740(Track_83029740 *self, unsigned char *data, unsigned int size, int unused, unsigned char flag)
 {
     Event_83029740 event;
@@ -55,14 +79,13 @@ int fn_83029740(Track_83029740 *self, unsigned char *data, unsigned int size, in
     unsigned short y;
     float time;
 
-    count = *(unsigned int *)(data += 4);
     data += 4;
+    count = ReadU32(&data);
     status = 1;
     for (i = 0; i < count && status == 1; i++) {
-        x = *(unsigned short *)data;
-        y = *(unsigned short *)(data += 2);
-        time = ((PackedFloat_83029740 *)(data += 2))->value;
-        data += 4;
+        x = ReadU16(&data);
+        y = ReadU16(&data);
+        time = ReadFloat(&data);
         result = fn_82FF9C88(&data, &size, &event);
         if (result != 1) {
             return result;
@@ -79,10 +102,12 @@ int fn_83029740(Track_83029740 *self, unsigned char *data, unsigned int size, in
     }
     result = fn_83007AE8(self, &data, &size, flag);
     if (flag == 0 && result == 1) {
-        self->f84 = *(unsigned short *)data;
-        self->f80 = *(unsigned short *)(data + 2);
-        data += 2;
-        self->f82 = *(unsigned short *)(data + 2);
+        self->f84 = ReadU16(&data);
+        self->f80 = ReadU16(&data);
+        {
+            unsigned short *pF82 = &self->f82;
+            *pF82 = ReadU16(&data);
+        }
     }
     return result;
 }

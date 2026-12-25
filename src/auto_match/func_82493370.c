@@ -78,7 +78,7 @@ typedef struct Consts_831D3300 {
 } Consts_831D3300;
 
 extern Globals_832960A0 lbl_832960A0;
-extern Consts_831D3300 lbl_831D3300;
+extern Consts_831D3300 g_consts_831D3300;
 
 extern Handle_82493370 *fn_82522588(Handle_82493370 *out, char *key);
 extern void fn_822315A0(void *ref);
@@ -95,9 +95,11 @@ int fn_82493370(Self_82493370 *self, Out_82493370 *out)
     Inner_82493370 *inner;
     void *ref;
     float v;
+    char *begin;
 
     self->count = self->count + 1;
-    limit = fn_82522588(&h1, (*self->list)->begin)->obj->limit;
+    begin = (*self->list)->begin;
+    limit = fn_82522588(&h1, begin)->obj->limit;
     ref = h1.ref;
     if (ref != 0) {
         fn_822315A0(ref);
@@ -109,11 +111,11 @@ int fn_82493370(Self_82493370 *self, Out_82493370 *out)
             float z;
             float y;
             node = fn_82522588(&h2, it)->obj->comp->node;
-            z = lbl_831D3300.color.z;
-            y = lbl_831D3300.color.y;
+            z = g_consts_831D3300.color.z;
+            y = g_consts_831D3300.color.y;
             if (node != 0) {
                 Target_82493370 *t = node->target;
-                t->x = lbl_831D3300.color.x;
+                t->x = g_consts_831D3300.color.x;
                 t->y = y;
                 t->z = z;
             }
@@ -124,9 +126,8 @@ int fn_82493370(Self_82493370 *self, Out_82493370 *out)
         fn_8248FAB0(self, out);
         v = self->value;
         out->value = v;
-        mgr = lbl_832960A0.mgr;
-        if (mgr != 0) {
-            inner = mgr->inner;
+        if (lbl_832960A0.mgr != 0) {
+            inner = lbl_832960A0.mgr->inner;
         } else {
             inner = 0;
         }

@@ -1,50 +1,76 @@
-typedef struct { unsigned p; unsigned a; unsigned c; unsigned b; unsigned d; unsigned e; unsigned pad[2]; } SA;
-typedef struct { unsigned p; unsigned len; unsigned q; unsigned r; } SB;
-typedef struct { unsigned short len; unsigned short pad; unsigned str; } Arg;
-typedef struct { char pad[4]; unsigned short ofs; unsigned short pad6; unsigned short cnt; unsigned short pada; unsigned short base; } Blk;
-typedef struct { Blk **arr; unsigned count; } Tbl;
-extern struct { char pad[0x11c]; int h; Tbl *tbl; } lbl_83219B90;
-extern int fn_82A1F648();
-extern void fn_82A204C8(unsigned, unsigned, void *);
-extern unsigned fn_82A22B20(int, unsigned, unsigned, int);
-extern int fn_82A203C0(unsigned, unsigned, unsigned, unsigned);
-extern int RtlCompareStringN(unsigned, unsigned, unsigned, unsigned, int);
+typedef struct {
+    const char *directory;
+    unsigned int directoryLength;
+    const char *name;
+    unsigned int nameLength;
+    const char *extension;
+    unsigned int extensionLength;
+} PathParts_82A22D48;
 
-int fn_82A22D48(Arg *arg)
+typedef struct {
+    unsigned short len;
+    unsigned short pad;
+    const char *str;
+} Arg_82A22D48;
+
+typedef struct {
+    char pad[4];
+    unsigned short ofs;
+    unsigned short pad6;
+    unsigned short cnt;
+    unsigned short pada;
+    unsigned short base;
+} Blk_82A22D48;
+
+typedef struct {
+    Blk_82A22D48 **arr;
+    unsigned int count;
+} Tbl_82A22D48;
+
+extern struct {
+    char pad[0x11c];
+    int h;
+    Tbl_82A22D48 *tbl;
+} lbl_83219B90;
+
+extern int fn_82A1F648(void);
+extern void fn_82A204C8(const char *, unsigned int, PathParts_82A22D48 *);
+extern unsigned int fn_82A22B20(int, const char *, unsigned int, int);
+extern int fn_82A203C0(const char *, unsigned int, const char *, unsigned int);
+extern int RtlCompareStringN(const char *, unsigned int, const char *, unsigned int, int);
+
+int fn_82A22D48(Arg_82A22D48 *arg)
 {
-  struct { SA a; SB b; } L;
-  unsigned i;
-  unsigned j;
-  unsigned pp;
-  unsigned aa;
-  unsigned bb;
-  if (fn_82A1F648() != 0) {
-    fn_82A204C8(arg->str, arg->len, &L.a);
-    bb = L.a.b;
-    aa = L.a.a;
-    pp = L.a.p;
-    if (fn_82A22B20(lbl_83219B90.h, pp, bb + aa, 1) == 0 &&
-        (L.a.d == 0 || fn_82A22B20(lbl_83219B90.h, L.a.d, L.a.e, 1) == 0)) {
-      for (i = 0; i < lbl_83219B90.tbl->count; i++) {
-        Blk *blk = lbl_83219B90.tbl->arr[i];
-        unsigned cnt = blk->cnt;
-        for (j = 0; j < cnt; j++) {
-          unsigned *w = (unsigned *)((char *)blk + blk->ofs + (j - blk->base) * 4);
-          unsigned wv = *w;
-          unsigned s = (unsigned short)wv + (unsigned)blk + 1;
-          fn_82A204C8(s, ((unsigned char *)w)[1] - 1, &L.b);
-          if (L.b.len == aa && RtlCompareStringN(s, L.b.len, pp, L.b.len, 1) == 0) {
-            if (L.b.r == 0) {
-              return 0;
+    PathParts_82A22D48 b;
+    PathParts_82A22D48 a;
+    unsigned int i;
+    unsigned int j;
+
+    if (fn_82A1F648() != 0) {
+        fn_82A204C8(arg->str, arg->len, &a);
+        if (fn_82A22B20(lbl_83219B90.h, a.directory, a.directoryLength + a.nameLength, 1) == 0 &&
+            (a.extension == 0 || fn_82A22B20(lbl_83219B90.h, a.extension, a.extensionLength, 1) == 0)) {
+            for (i = 0; i < lbl_83219B90.tbl->count; i++) {
+                Blk_82A22D48 *blk = lbl_83219B90.tbl->arr[i];
+                unsigned int cnt = blk->cnt;
+                for (j = 0; j < cnt; j++) {
+                    unsigned int *w = (unsigned int *)((char *)blk + blk->ofs + (j - blk->base) * 4);
+                    unsigned int wv = *w;
+                    const char *s = (const char *)blk + (unsigned short)wv + 1;
+                    fn_82A204C8(s, ((unsigned char *)w)[1] - 1, &b);
+                    if (b.directoryLength == a.directoryLength &&
+                        RtlCompareStringN(s, b.directoryLength, a.directory, b.directoryLength, 1) == 0) {
+                        if (b.nameLength == 0) {
+                            return 0;
+                        }
+                        if (fn_82A203C0(b.name, b.nameLength, a.name, a.nameLength) != 0) {
+                            return 0;
+                        }
+                    }
+                }
             }
-            if (fn_82A203C0(L.b.q, L.b.r, L.a.c, bb) != 0) {
-              return 0;
-            }
-          }
+            return 1;
         }
-      }
-      return 1;
     }
-  }
-  return 0;
+    return 0;
 }

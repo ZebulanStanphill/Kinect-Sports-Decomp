@@ -22,15 +22,14 @@ struct Entry_8257FC80 {
 };
 
 struct Self_8257FC80 {
-    char *base;               /* 0x00 */
-    Entry_8257FC80 e[4];      /* 0x04 */
+    char *base;          /* 0x00 */
+    Entry_8257FC80 e[4]; /* 0x04 */
 };
 
 extern "C" {
 void *fn_8265C9E0(unsigned int size);
 Obj_8257FC80 *fn_82549960(void *mem, int a, int b, int c, int d, int e);
 void fn_825A2210(char *p, void *a, void *b);
-extern float lbl_821CA45C[];
 int fn_8257FC80(Self_8257FC80 *self, int param_2, int param_3);
 }
 
@@ -70,7 +69,7 @@ int fn_8257FC80(Self_8257FC80 *self, int param_2, int param_3)
     self->e[0].f2c = param_3;
     self->e[0].f20 = 0;
     base = self->base + 0xc0;
-    self->e[0].f04 = lbl_821CA45C[1];
+    self->e[0].f04 = 1.0f;
     p->sub->Get18(buf60);
     s = self->e[0].obj->sub;
     s->Get1C(buf50);

@@ -1,78 +1,60 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-typedef struct { unsigned w0; unsigned char st; unsigned char b5; } R;
+typedef struct Result_82F72FB0 {
+    unsigned int text;
+    unsigned char status;
+    unsigned char flags;
+} Result_82F72FB0;
+
 extern int lbl_832635D0;
-extern void fn_82F72E58(R *, char *, int);
-R *fn_82F72FB0(R *r, unsigned char **pp, char delim)
+extern void fn_82F72E58(Result_82F72FB0 *res, char *str, int len);
+
+Result_82F72FB0 *fn_82F72FB0(Result_82F72FB0 *res, char **cursor, char delim)
 {
-  char c;
-  unsigned char uc;
-  unsigned char *s, *t;
-  unsigned char *p;
-  int n;
-  int st;
-  r->w0 = 0;
-  r->st = 0;
-  r->b5 = 0;
-  t = *pp;
-  if (t != 0) {
-    if (*t != 0) {
-      n = 0;
-      s = *pp;
-      do {
-        c = *(*pp);
-        if (c == delim) break;
-        uc = c;
-        if (c != 0x5f && c != 0x24 && c != 0x3c && c != 0x3e && c != 0x2d &&
-            (c < 'a' || c > 'z') && (c < 'A' || c > 'Z') && (c < '0' || c > '9') &&
-            (uc < 0x80 || uc > 0xfe) && (lbl_832635D0 & 0x10000) == 0)
-          goto bad;
-        p = *pp + 1;
-        n++;
-        *pp = p;
-      } while (*p != 0);
-      fn_82F72E58(r, (char *)s, n);
-      c = **pp;
-      if (c != 0) {
-        *pp = *pp + 1;
-        if (c == delim) return r;
-        st = 3;
-        r->w0 = 0;
-        goto done;
-      }
-      if ((*(unsigned *)&r->st & 0xff000000) != 0) return r;
+    char *start;
+    int len;
+    int status;
+    char ch;
+
+    res->text = 0;
+    res->status = 0;
+    res->flags = 0;
+    if (*cursor != 0) {
+        if (**cursor != 0) {
+            len = 0;
+            start = *cursor;
+            while (**cursor != 0) {
+                ch = **cursor;
+                if (ch == delim) {
+                    break;
+                }
+                if (ch != 0x5f && ch != 0x24 && ch != 0x3c && ch != 0x3e && ch != 0x2d &&
+                    (ch < 0x61 || ch > 0x7a) && (ch < 0x41 || ch > 0x5a) && (ch < 0x30 || ch > 0x39) &&
+                    ((unsigned char)ch < 0x80 || (unsigned char)ch > 0xfe) && (lbl_832635D0 & 0x10000) == 0) {
+                    goto invalid;
+                }
+                len++;
+                (*cursor)++;
+            }
+            fn_82F72E58(res, start, len);
+            ch = **cursor;
+            if (ch != 0) {
+                (*cursor)++;
+                if (ch == delim) {
+                    return res;
+                }
+                status = 3;
+                res->text = 0;
+                goto done;
+            }
+            if ((*(unsigned int *)&res->status & 0xff000000) != 0) {
+                return res;
+            }
+        }
+        status = 1;
+    } else {
+    invalid:
+        status = 2;
     }
-    st = 1;
-  } else {
-bad:
-    st = 2;
-  }
 done:
-  r->st = st;
-  return r;
+    res->status = (unsigned char)status;
+    return res;
 }

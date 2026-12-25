@@ -4,6 +4,7 @@ typedef struct Entry_824A03D0 {
     int cur;
     float vals[6];
 } Entry_824A03D0;
+
 typedef struct Obj_824A03D0 {
     int pad0;
     Entry_824A03D0 e[2];
@@ -12,8 +13,8 @@ typedef struct Obj_824A03D0 {
     char pad60[0x80 - 0x60];
     float f80;
 } Obj_824A03D0;
+
 extern float lbl_821CA45C[];
-extern float lbl_82192604;
 extern void *fn_8225F160(void);
 extern int fn_8225F3C0(void *p);
 extern void fn_824A0520(Obj_824A03D0 *o, int mode, int sel);
@@ -49,5 +50,5 @@ void fn_824A03D0(Obj_824A03D0 *o, int *idx)
     }
     i = *idx;
     fn_8225F3C0(fn_8225F160());
-    fn_824A0720(o, mode, o->e[i].vals[sel] > o->f80 + lbl_821CA45C[1] - lbl_82192604);
+    fn_824A0720(o, mode, o->e[i].vals[sel] > o->f80 + lbl_821CA45C[1] - 3.0f);
 }

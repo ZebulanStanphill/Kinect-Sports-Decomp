@@ -32,49 +32,58 @@ extern void fn_82652E80(Context_82647308 *self);
 extern int fn_82653640(Context_82647308 *self, void *settings);
 extern int fn_82647460(Context_82647308 *self);
 
+static __forceinline Context_82647308 *AllocContext(void)
+{
+    void *memory = fn_8265C940(0x5f80, 0x24800000);
+    Context_82647308 *self;
+
+    if (memory == 0) {
+        return 0;
+    }
+    self = (Context_82647308 *)(((unsigned int)memory + 0x83) & ~0x7f);
+    ((void **)self)[-1] = memory;
+    memset(self, 0, sizeof(*self));
+    self->refCount = 1;
+    self->initialState = lbl_831E79E8;
+    self->threadState = fn_82A1BB18();
+    self->systemProcess = KeGetCurrentProcessType() == 2;
+    self->storage = fn_8265C940(0x12c0, 0xb5800000);
+    if (self->storage == 0) {
+        fn_8265C990(((void **)self)[-1], 0x24800000);
+        return 0;
+    }
+    return self;
+}
+
 int fn_82647308(void *reserved1, int mode, void *reserved2, unsigned int flags, void *settings,
                 Context_82647308 **out)
 {
-    void *memory;
     Context_82647308 *self;
 
     *out = 0;
-    memory = fn_8265C940(0x5f80, 0x24800000);
-    if (memory != 0) {
-        self = (Context_82647308 *)(((unsigned int)memory + 0x83) & ~0x7f);
-        ((void **)self)[-1] = memory;
-        memset(self, 0, sizeof(*self));
-        self->refCount = 1;
-        self->initialState = lbl_831E79E8;
-        self->threadState = fn_82A1BB18();
-        self->systemProcess = KeGetCurrentProcessType() == 2;
-        self->storage = fn_8265C940(0x12c0, 0xb5800000);
-
-        if (self->storage == 0) {
-            fn_8265C990(((void **)self)[-1], 0x24800000);
-        } else {
-            if (mode == 2) {
-                self->flags |= 0x80;
-                fn_82643CE0(self);
-                fn_82643CE0(self);
-                self->activeSlot = -1;
-                self->pendingSlot = -1;
-                self->slot = -1;
-                fn_82658070(self);
-                fn_82652E80(self);
-            } else {
-                if ((flags & 0x100) == 0 && (flags & 0x3f000000) == 0)
-                    flags |= 0x0c000000;
-                self->options = flags;
-                if (fn_82653640(self, settings) == 0) {
-                    fn_82647460(self);
-                    goto failed;
-                }
-            }
-            *out = self;
-            return 0;
+    self = AllocContext();
+    if (self == 0) {
+        return 0x8007000e;
+    }
+    if (mode == 2) {
+        self->flags |= 0x80;
+        fn_82643CE0(self);
+        fn_82643CE0(self);
+        self->activeSlot = -1;
+        self->pendingSlot = -1;
+        self->slot = -1;
+        fn_82658070(self);
+        fn_82652E80(self);
+    } else {
+        if ((flags & 0x100) == 0 && (flags & 0x3f000000) == 0) {
+            flags |= 0x0c000000;
+        }
+        self->options = flags;
+        if (fn_82653640(self, settings) == 0) {
+            fn_82647460(self);
+            return 0x8007000e;
         }
     }
-failed:
-    return 0x8007000e;
+    *out = self;
+    return 0;
 }

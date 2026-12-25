@@ -11,12 +11,12 @@ struct Obj_8252BDB8 {
 };
 
 typedef struct Sub_8252BDB8 {
-    int unk0;                     /* 0x8bc */
-    Obj_8252BDB8 *obj;            /* 0x8c0 */
+    int unk0;          /* 0x8bc */
+    Obj_8252BDB8 *obj; /* 0x8c0 */
     char pad8[0x58];
-    int mode;                     /* 0x91c */
+    int mode; /* 0x91c */
     char pad64[0x10];
-    unsigned char flags[2];       /* 0x930 */
+    unsigned char flags[2]; /* 0x930 */
 } Sub_8252BDB8;
 
 typedef struct Self_8252BDB8 {
@@ -57,7 +57,11 @@ unsigned char fn_8252BDB8(Self_8252BDB8 *self, int arg)
     }
     s->obj = obj;
     for (i = 0; i < 2; i++) {
-        fn_8252CC80(self, s->flags[i] != 0, i);
+        if (s->flags[i] != 0) {
+            fn_8252CC80(self, 1, i);
+        } else {
+            fn_8252CC80(self, 0, i);
+        }
     }
     mode = s->mode;
     if (mode == 4) {

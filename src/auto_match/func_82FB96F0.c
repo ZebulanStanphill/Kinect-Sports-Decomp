@@ -36,10 +36,9 @@ typedef struct Obj_82FB96F0 {
 
 void *memset(void *dst, int c, unsigned int n);
 extern double fn_82F655D8(double a, double b);
-extern double lbl_82015618;
 
-int fn_82FB96F0(Obj_82FB96F0 *o, Allocator_82FB96F0 *alloc, int unused,
-                Target_82FB96F0 *target, Desc_82FB96F0 *desc)
+int fn_82FB96F0(Obj_82FB96F0 *o, Allocator_82FB96F0 *alloc, int unused, Target_82FB96F0 *target,
+                Desc_82FB96F0 *desc)
 {
     unsigned int n;
     unsigned int v;
@@ -66,6 +65,6 @@ int fn_82FB96F0(Obj_82FB96F0 *o, Allocator_82FB96F0 *alloc, int unused,
     o->target->b48 = 1;
     o->target->b49 = 1;
     o->target->b4a = 1;
-    o->f50 = (float)fn_82F655D8(lbl_82015618, o->target->f40 * 0.05f);
+    o->f50 = (float)fn_82F655D8(10.0, o->target->f40 * 0.05f);
     return 1;
 }

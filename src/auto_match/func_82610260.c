@@ -32,19 +32,6 @@ typedef struct State_82610260 {
 } State_82610260;
 
 extern State_82610260 lbl_832823B0;
-extern float lbl_82193C20[];
-
-static __forceinline void SetPos(Target_82610260 *t, float x, float y)
-{
-    t->rect.x = x;
-    t->rect.y = y;
-}
-
-static __forceinline void SetSize(Target_82610260 *t, float w, float h)
-{
-    t->rect.h = h;
-    t->rect.w = w;
-}
 
 void fn_82610260(Self_82610260 *self, int unused1, Event_82610260 *ev, int unused2, int mode)
 {
@@ -63,8 +50,19 @@ void fn_82610260(Self_82610260 *self, int unused1, Event_82610260 *ev, int unuse
         if (ev->f8 != 0.0f) {
             lbl_832823B0.count++;
         }
-        SetPos(t, ev->rect.x, ev->rect.y);
-        SetSize(t, ev->rect.w * lbl_82193C20[40], ev->rect.h * lbl_82193C20[40]);
+        {
+            float y = ev->rect.y;
+            float x = ev->rect.x;
+            t->rect.x = x;
+            t->rect.y = y;
+        }
+        {
+            float wh[2];
+            wh[0] = ev->rect.w * 0.001f;
+            wh[1] = ev->rect.h * 0.001f;
+            t->rect.w = wh[0];
+            t->rect.h = wh[1];
+        }
         t->rect.a = ev->rect.a;
         t->rect.b = ev->rect.b;
         return;
@@ -78,8 +76,18 @@ void fn_82610260(Self_82610260 *self, int unused1, Event_82610260 *ev, int unuse
         return;
     }
 restore:
-    SetPos(t, lbl_832823B0.saved.x, lbl_832823B0.saved.y);
-    SetSize(t, lbl_832823B0.saved.w * lbl_82193C20[40], lbl_832823B0.saved.h * lbl_82193C20[40]);
+    {
+        float y = lbl_832823B0.saved.y;
+        float x = lbl_832823B0.saved.x;
+        t->rect.x = x;
+        t->rect.y = y;
+    }
+    {
+        float w = lbl_832823B0.saved.w * 0.001f;
+        float h = lbl_832823B0.saved.h * 0.001f;
+        t->rect.w = w;
+        t->rect.h = h;
+    }
     t->rect.a = lbl_832823B0.saved.a;
     t->rect.b = lbl_832823B0.saved.b;
     lbl_832823B0.haveSaved = 0;
