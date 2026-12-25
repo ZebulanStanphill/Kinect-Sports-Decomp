@@ -2,9 +2,11 @@ typedef struct Fn_822C3C70 {
     void (*f)(void);
     int zero;
 } Fn_822C3C70;
+
 typedef struct Pair_822C3C70 {
     int a, b;
 } Pair_822C3C70;
+
 typedef struct Frame_822C3C70 {
     char a0[8];
     Fn_822C3C70 fn;
@@ -15,12 +17,14 @@ typedef struct Frame_822C3C70 {
     int padx[2];
     char tmp[0x20];
 } Frame_822C3C70;
+
 typedef struct Task_822C3C70 {
     char pad0[0x48];
     int *p48;
     int pad4c;
     int *p50;
 } Task_822C3C70;
+
 typedef struct Obj_822C3C70 {
     char pad0[0x20];
     int f20;
@@ -29,6 +33,7 @@ typedef struct Obj_822C3C70 {
     char fc0[0x100];
     char f1c0[0x20];
 } Obj_822C3C70;
+
 extern unsigned int fn_8251F720(void *, int);
 extern int fn_8251FBA8(unsigned int);
 extern Task_822C3C70 *fn_8265CA60(void);
@@ -60,7 +65,10 @@ int fn_822C3C70(Obj_822C3C70 *param_1, void *param_2)
         XMemCpy(task, h, t);
     }
     *(char **)((char *)task + 0x48) = (char *)l.v;
-    *(char **)((char *)task + 0x50) = (char *)l.a0;
+    {
+        int **q = (int **)((char *)task + 0x50);
+        *q = (int *)l.a0;
+    }
     **(int **)((char *)task + 0x48) = param_1->f20;
     *(int *)(*(int *)((char *)task + 0x48) + 4) = *(int *)((char *)param_1 + 0x118);
     *(int *)(*(int *)((char *)task + 0x48) + 8) = (int)param_1->f80;

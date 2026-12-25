@@ -36,85 +36,69 @@ extern int fn_8295D318(Compiler_829A7C60 *self, int op, unsigned int *dests, uns
 extern int fn_8295FA70(Compiler_829A7C60 *self, int op, unsigned int *dests, unsigned int *sources,
                        unsigned int count, unsigned int sourceCount, int a, int b);
 
-static __inline int Emit_829A7C60(Compiler_829A7C60 *self, int op)
-{
-    Instr_829A7C60 *instr = self->instr;
-
-    return fn_8295FA70(self, op, instr->dests, instr->sources, instr->count, instr->sourceCount, 0, 0);
-}
-
 int fn_829A7C60(Compiler_829A7C60 *self)
 {
-    Instr_829A7C60 *instr;
     unsigned int temps[4];
-    unsigned int count;
     unsigned int i;
     int allocated;
     int hr;
 
-    i = 0;
-    instr = self->instr;
-    count = instr->count;
-    for (; i < count; i++) {
-        if ((self->values[instr->dests[i]]->flags & 0x2000000) == 0) {
+    for (i = 0; i < self->instr->count; i++) {
+        if ((self->values[self->instr->dests[i]]->flags & 0x2000000) == 0) {
             break;
         }
     }
-    if (i < count) {
-        return Emit_829A7C60(self, 0xf);
+    if (i < self->instr->count) {
+        return fn_8295FA70(self, 0xf, self->instr->dests, self->instr->sources, self->instr->count,
+                           self->instr->sourceCount, 0, 0);
     }
-    instr = self->instr;
     if (self->version >= 0x200) {
-        return Emit_829A7C60(self, 0x4f);
+        return fn_8295FA70(self, 0x4f, self->instr->dests, self->instr->sources, self->instr->count,
+                           self->instr->sourceCount, 0, 0);
     }
-    {
-        {
-            allocated = 0;
-            if (instr->count > instr->sourceCount) {
-                hr = self->vt->AllocTemps(self, self->source, temps, 4, 0, 0);
-                if (hr < 0) {
-                    return hr;
-                }
-                hr = fn_8295D318(self, 0x4f, &temps[2], 1, self->instr->sources, 0, 0, 1, 0, 0, 0, 0);
-                if (hr < 0) {
-                    return hr;
-                }
-                for (i = 0; i < self->instr->count; i++) {
-                    temps[i] = temps[2];
-                }
-                hr = fn_8295D318(self, 1, self->instr->dests, self->instr->count, temps, 0, 0,
-                                 self->instr->count, 0, 0, 0, 0);
+    allocated = 0;
+    if (self->instr->count > self->instr->sourceCount) {
+        hr = self->vt->AllocTemps(self, self->source, temps, 4, 0, 0);
+        if (hr < 0) {
+            return hr;
+        }
+        hr = fn_8295D318(self, 0x4f, &temps[2], 1, self->instr->sources, 0, 0, 1, 0, 0, 0, 0);
+        if (hr < 0) {
+            return hr;
+        }
+        for (i = 0; i < self->instr->count; i++) {
+            temps[i] = temps[2];
+        }
+        hr = fn_8295D318(self, 1, self->instr->dests, self->instr->count, temps, 0, 0, self->instr->count, 0,
+                         0, 0, 0);
+        if (hr < 0) {
+            return hr;
+        }
+    } else {
+        for (i = 0; i < self->instr->count; i++) {
+            Instr_829A7C60 **curInstr = &self->instr;
+
+            if (self->values[(*curInstr)->dests[i]]->kind == 2) {
+                hr = fn_8295D318(self, 0x4f, &self->instr->dests[i], 1, &self->instr->sources[i], 0, 0, 1, 0,
+                                 0, 0, 0);
                 if (hr < 0) {
                     return hr;
                 }
             } else {
-                i = 0;
-                if (count != 0) {
-                    do {
-                        if (self->values[self->instr->dests[i]]->kind == 2) {
-                            hr = fn_8295D318(self, 0x4f, &self->instr->dests[i], 1, &self->instr->sources[i],
-                                             0, 0, 1, 0, 0, 0, 0);
-                        } else {
-                            if (!allocated) {
-                                hr = self->vt->AllocTemps(self, self->source, temps, 4, 0, 0);
-                                if (hr < 0) {
-                                    return hr;
-                                }
-                                allocated = 1;
-                            }
-                            hr = fn_8295D318(self, 0x4f, &temps[2], 1, &self->instr->sources[i], 0, 0, 1, 0,
-                                             0, 0, 0);
-                            if (hr < 0) {
-                                return hr;
-                            }
-                            hr = fn_8295D318(self, 1, &self->instr->dests[i], 1, &temps[2], 0, 0, 1, 0, 0, 0,
-                                             0);
-                        }
-                        if (hr < 0) {
-                            return hr;
-                        }
-                        i++;
-                    } while (i < self->instr->count);
+                if (!allocated) {
+                    hr = self->vt->AllocTemps(self, self->source, temps, 4, 0, 0);
+                    if (hr < 0) {
+                        return hr;
+                    }
+                    allocated = 1;
+                }
+                hr = fn_8295D318(self, 0x4f, &temps[2], 1, &self->instr->sources[i], 0, 0, 1, 0, 0, 0, 0);
+                if (hr < 0) {
+                    return hr;
+                }
+                hr = fn_8295D318(self, 1, &self->instr->dests[i], 1, &temps[2], 0, 0, 1, 0, 0, 0, 0);
+                if (hr < 0) {
+                    return hr;
                 }
             }
         }

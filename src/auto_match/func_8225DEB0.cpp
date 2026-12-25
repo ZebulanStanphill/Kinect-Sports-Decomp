@@ -1,79 +1,99 @@
 #include "stdext/xmemory.h"
 
-inline void *operator new(unsigned int, void *p) throw() { return p; }
+inline void *operator new(unsigned int, void *p) throw()
+{
+    return p;
+}
 
-struct Mapped {
-    int v[2];
+// The map accessed by fn_8225DD28 holds the object pointer and its cached flag.
+struct Value_8225E360;
+
+struct Entry_8225E360 {
+    Value_8225E360 *object;
+    int unk4;
 };
 
-struct Pair {
+struct Pair_8225DEB0 {
     unsigned int first;
-    Mapped second;
-    Pair(const unsigned int &k, const Mapped &m) : first(k) {second=m;}
-    Pair(const Pair &o) : first(o.first), second(o.second) {}
+    Entry_8225E360 second;
+
+    Pair_8225DEB0(unsigned int k, Entry_8225E360 m) : first(k), second(m)
+    {
+    }
 };
 
-struct Node {
-    Node *left;
-    Node *parent;
-    Node *right;
-    Pair value;
+struct Node_8225DEB0 {
+    Node_8225DEB0 *left;
+    Node_8225DEB0 *parent;
+    Node_8225DEB0 *right;
+    Pair_8225DEB0 value;
     char color;
     char isnil;
 };
 
-struct It {
-    Node *p;
-    It() {}
-    It(Node *n) : p(n) {}
+struct Iterator_8225DEB0 {
+    Node_8225DEB0 *p;
 };
 
-struct Map;
-extern "C" It fn_8225E870(Map *self, It where, Node *n);
+// The insertion result reuses the space occupied by the default entry.
+union InsertSlot_8225DEB0 {
+    Entry_8225E360 empty;
+    Iterator_8225DEB0 added;
+};
 
-struct Map {
+struct Map_8225DEB0;
+extern "C" void fn_8225E870(Iterator_8225DEB0 *out, Map_8225DEB0 *self, Iterator_8225DEB0 where,
+                            Node_8225DEB0 *n);
+
+struct Map_8225DEB0 {
     int comp;
-    Node *head;
+    Node_8225DEB0 *head;
     unsigned int size;
 
-    __forceinline Node *_Lbound(const unsigned int &key)
+    __forceinline Node_8225DEB0 *lowerBound(const unsigned int &key)
     {
-        Node *p = head->parent;
-        Node *where = head;
-        while (!p->isnil)
+        Node_8225DEB0 *p = head->parent;
+        Node_8225DEB0 *where = head;
+        while (!p->isnil) {
             if (p->value.first < key)
                 p = p->right;
             else {
                 where = p;
                 p = p->left;
             }
+        }
         return where;
     }
-    __forceinline Node *_Buynode(const Pair &v)
+
+    __forceinline Node_8225DEB0 *makeNode(unsigned int key, const Entry_8225E360 &empty)
     {
-        Node *n = std::_Allocate(1, (Node *)0);
+        Node_8225DEB0 *n = std::_Allocate(1, (Node_8225DEB0 *)0);
         n->left = head;
         n->parent = head;
         n->right = head;
         n->color = 0;
         n->isnil = 0;
-        ::new ((void *)&n->value) Pair(v);
+        ::new ((void *)&n->value) Pair_8225DEB0(key, empty);
         return n;
     }
-    __forceinline It insert(It where, const Pair &v)
+
+    __forceinline Entry_8225E360 &operator[](const unsigned int &key)
     {
-        return fn_8225E870(this, where, _Buynode(v));
-    }
-    __forceinline Mapped &operator[](const unsigned int &key)
-    {
-        It where = It(_Lbound(key));
-        if (where.p == head || key < where.p->value.first)
-            where = insert(where, Pair(key, Mapped()));
-        return where.p->value.second;
+        Iterator_8225DEB0 where = {lowerBound(key)};
+        Iterator_8225DEB0 result(where);
+        if (where.p == head || key < where.p->value.first) {
+            InsertSlot_8225DEB0 slot = {};
+
+            Node_8225DEB0 *node = makeNode(key, slot.empty);
+            ::new ((void *)&slot.added) Iterator_8225DEB0;
+            fn_8225E870(&slot.added, this, where, node);
+            result = slot.added;
+        }
+        return result.p->value.second;
     }
 };
 
-extern "C" Mapped *fn_8225DEB0(Map *self, const unsigned int *key)
+extern "C" Entry_8225E360 *fn_8225DEB0(Map_8225DEB0 *self, const unsigned int *key)
 {
     return &(*self)[*key];
 }

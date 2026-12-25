@@ -15,19 +15,23 @@ extern float fn_8280A550(float x); /* 1 / sqrt(x) */
 void fn_8280E180(const Quaternion_8280E180 *a, const Quaternion_8280E180 *b, Quaternion_8280E180 *out,
                  float t)
 {
+    float tCopy = t;
+    const Quaternion_8280E180 *self = a;
+    float ax = self->x;
+    float aw = self->w;
     float cosOmega;
     float scaleFrom;
     float scaleTo;
     float omega;
     float invSinOmega;
 
-    cosOmega = b->z * a->z + (b->y * a->y + b->x * a->x) + b->w * a->w;
-    scaleFrom = 1.0f - t;
+    cosOmega = b->z * self->z + (b->y * self->y + b->x * ax) + b->w * aw;
+    scaleFrom = 1.0f - tCopy;
     if (cosOmega < 0.0f) {
         cosOmega = -cosOmega;
-        scaleTo = -t;
+        scaleTo = -tCopy;
     } else {
-        scaleTo = t;
+        scaleTo = tCopy;
     }
     if (cosOmega < lbl_8201E038) {
         omega = fn_828095F8(cosOmega);
@@ -35,8 +39,8 @@ void fn_8280E180(const Quaternion_8280E180 *a, const Quaternion_8280E180 *b, Qua
         scaleFrom = fn_82809950(omega * scaleFrom) * invSinOmega;
         scaleTo = fn_82809950(omega * scaleTo) * invSinOmega;
     }
-    out->x = a->x * scaleFrom + b->x * scaleTo;
-    out->y = b->y * scaleTo + a->y * scaleFrom;
-    out->z = b->z * scaleTo + a->z * scaleFrom;
-    out->w = b->w * scaleTo + a->w * scaleFrom;
+    out->x = self->x * scaleFrom + b->x * scaleTo;
+    out->y = b->y * scaleTo + self->y * scaleFrom;
+    out->z = b->z * scaleTo + self->z * scaleFrom;
+    out->w = b->w * scaleTo + self->w * scaleFrom;
 }

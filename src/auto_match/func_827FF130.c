@@ -22,8 +22,6 @@ void fn_827FF130(Quat_827FF130 *out, const Quat_827FF130 *from, const Quat_827FF
     Quat_827FF130 inverseCurrent;
     Quat_827FF130 startInverse;
     Quat_827FF130 start;
-    float y;
-    float z;
     int i;
 
     if (fn_8280E318(to) > 0.0f) {
@@ -35,14 +33,13 @@ void fn_827FF130(Quat_827FF130 *out, const Quat_827FF130 *from, const Quat_827FF
     if (count != 0) {
         rotation.x = step->x;
         rotation.w = step->w;
-        y = step->y;
-        z = step->z;
         if (mirror) {
-            y = -y;
-            z = -z;
+            rotation.y = -step->y;
+            rotation.z = -step->z;
+        } else {
+            rotation.y = step->y;
+            rotation.z = step->z;
         }
-        rotation.z = z;
-        rotation.y = y;
         if (fn_8280E318(&rotation) > 0.0f) {
             fn_8280E418(&rotation, &rotation);
         } else {

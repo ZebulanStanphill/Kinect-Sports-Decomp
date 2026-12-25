@@ -13,11 +13,13 @@ struct Unknown_82E7F108 {
 typedef struct Variant_82E7F108 {
     unsigned short vt;
     unsigned short reserved[3];
+
     union {
         short boolVal;
         unsigned short *wideString;
         void *uuid;
         Unknown_82E7F108 *unknown;
+
         struct {
             unsigned long size;
             unsigned char *data;
@@ -49,7 +51,8 @@ static __inline long CopyWide_82E7F108(unsigned short *dest, unsigned long destC
 }
 
 /* Fills an empty variant of the given type from a raw byte buffer. */
-long fn_82E7F108(Variant_82E7F108 *variant, unsigned short type, const unsigned char *data, unsigned long size)
+long fn_82E7F108(Variant_82E7F108 *variant, unsigned short type, const unsigned char *data,
+                 unsigned long size)
 {
     long hr = 0;
     short boolValue = 0;
@@ -137,13 +140,14 @@ long fn_82E7F108(Variant_82E7F108 *variant, unsigned short type, const unsigned 
             hr = 0x80070057;
         }
         break;
-    default:
-        hr = 0x80070057;
-        break;
     case 31:
-        if ((size & 1) != 0 || size < 2) {
+        if ((size & 1) != 0) {
             hr = 0x80070057;
             break;
+        }
+        if (size < 2) {
+            hr = 0x80070057;
+            goto cleanup;
         }
         variant->value.wideString = fn_82E4FE08(size);
         if (variant->value.wideString == 0) {
@@ -172,6 +176,9 @@ long fn_82E7F108(Variant_82E7F108 *variant, unsigned short type, const unsigned 
             break;
         }
         variant->value.wideString[size - 1] = 0;
+        break;
+    default:
+        hr = 0x80070057;
         break;
     }
     if (hr < 0) {

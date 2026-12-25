@@ -70,6 +70,9 @@ int fn_82670288(void)
                 fn_82A1E300();
                 break;
             case 0:
+                obj->vt->Destroy(obj, 1);
+                obj = 0;
+                break;
             case 2:
                 obj->vt->Destroy(obj, 1);
                 obj = 0;

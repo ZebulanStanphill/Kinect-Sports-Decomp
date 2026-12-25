@@ -14,11 +14,11 @@ typedef struct Sampling_830C6658 {
 
 static __forceinline int Clamp(int sample, int lo, int hi)
 {
-    int below = sample - lo;
-    int outside = (sample - hi) ^ below;
-    int insideMask = outside >> 31;
-    int belowMask = below >> 31;
-    return (hi & ~(belowMask | insideMask)) | (lo & (below >> 31)) | (sample & insideMask);
+    int belowMask = sample - lo;
+    int insideMask = (sample - hi) ^ belowMask;
+    insideMask >>= 31;
+    belowMask >>= 31;
+    return (hi & ~(insideMask | belowMask)) | (lo & belowMask) | (sample & insideMask);
 }
 
 static __forceinline unsigned int Pack(int x, int y)
@@ -43,7 +43,8 @@ unsigned int fn_830C6658(const Sampling_830C6658 *self, int packed)
             x = self->colTableB[col];
         }
         if (rowIndex >= 128) {
-            y = Clamp(2 * row, -self->height, self->height - 2);
+            y = 2 * row;
+            y = Clamp(y, -self->height, self->height - 2);
         } else {
             y = self->rowTableB[rowIndex];
         }

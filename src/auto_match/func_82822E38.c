@@ -1,73 +1,77 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-typedef struct Node { struct Node *parent; struct Node *left; struct Node *right; int color; } Node;
-extern Node *lbl_8320A778;
-extern void fn_82822BE0(void);
+typedef struct Node_82822AA8 {
+    struct Node_82822AA8 *parent;
+    struct Node_82822AA8 *left;
+    struct Node_82822AA8 *right;
+    int color;
+} Node_82822AA8;
 
-void fn_82822E38(Node *p)
+enum {
+    RED_82822AA8 = 0,
+    BLACK_82822AA8 = 1
+};
+
+extern Node_82822AA8 *lbl_8320A778;
+extern void fn_82822BE0(Node_82822AA8 *x);
+
+void fn_82822E38(Node_82822AA8 *z)
 {
-  Node *nil = lbl_8320A778;
-  Node *e;
-  Node *x;
-  Node *q;
-  Node *t;
-  int c;
-  if (p->left == nil || (q = p->right) == nil) {
-    e = p;
-  } else {
-    t = q->left;
-    e = q;
-    while (t != nil) {
-      e = t;
-      t = t->left;
+    Node_82822AA8 *nil = lbl_8320A778;
+    Node_82822AA8 *y;
+    Node_82822AA8 *x;
+    Node_82822AA8 *q;
+    Node_82822AA8 *t;
+    int origColor;
+
+    if (z->left == nil || (q = z->right) == nil) {
+        y = z;
+    } else {
+        t = q->left;
+        y = q;
+        while (t != nil) {
+            y = t;
+            t = t->left;
+        }
     }
-  }
-  x = e->left;
-  if (x == nil) x = e->right;
-  x->parent = e->parent;
-  t = e->parent;
-  if (t != nil) {
-    if (e == t->left) t->left = x;
-    else t->right = x;
-  }
-  if (e != p) {
-    e->parent = p->parent;
-    t = p->parent;
-    if (p == t->left) t->left = e;
-    else if (p == t->right) t->right = e;
-    e->right = p->right;
-    p->right->parent = e;
-    e->left = p->left;
-    p->left->parent = e;
-  }
-  c = e->color;
-  if (c == 1) { e->color = p->color; fn_82822BE0(); } else e->color = p->color;
-  p->left = 0;
-  p->right = 0;
-  p->parent = 0;
+
+    if (y->left != nil) {
+        x = y->left;
+    } else {
+        x = y->right;
+    }
+
+    x->parent = y->parent;
+    t = y->parent;
+    if (t != nil) {
+        if (y == t->left) {
+            t->left = x;
+        } else {
+            t->right = x;
+        }
+    }
+
+    if (y != z) {
+        y->parent = z->parent;
+        t = z->parent;
+        if (z == t->left) {
+            t->left = y;
+        } else if (z == t->right) {
+            t->right = y;
+        }
+        y->right = z->right;
+        z->right->parent = y;
+        y->left = z->left;
+        z->left->parent = y;
+    }
+
+    origColor = y->color;
+    if (origColor == BLACK_82822AA8) {
+        y->color = z->color;
+        fn_82822BE0(x);
+    } else {
+        y->color = z->color;
+    }
+
+    z->left = 0;
+    z->right = 0;
+    z->parent = 0;
 }

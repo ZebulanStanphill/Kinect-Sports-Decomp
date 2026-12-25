@@ -54,34 +54,29 @@ extern "C" void fn_8292F280(Accumulator_82B90378 *self, unsigned int row, unsign
 {
     row += self->originX;
     slice += self->originY;
-    Vec4_82B90378 *cache = self->cache;
-    if (cache == 0) {
+    if (self->cache == 0) {
         unsigned int tmp = self->blocks << 8;
         if ((self->cache = (Vec4_82B90378 *)fn_8265C940(tmp, 0x24810000)) == 0)
             return;
     }
     unsigned int blockRow = row & ~3;
-    if (self->cachedRow != blockRow || slice != self->cachedSlice) {
-        unsigned int block = self->blockStart;
+    if (blockRow != self->cachedRow || slice != self->cachedSlice) {
         self->cachedRow = blockRow;
         self->cachedSlice = slice;
         Vec4_82B90378 *texels = self->cache;
-        unsigned int source = (blockRow >> 2) * self->rowStride + (block >> 2) * self->blockStride +
-                              self->sliceStride * slice + (unsigned int)self->destination;
-        if (block < self->blockEnd) {
-            do {
-                self->decode(texels, source);
-                texels += 16;
-                source += self->blockStride;
-                block += 4;
-            } while (block < self->blockEnd);
+        int source = (blockRow >> 2) * self->rowStride + (self->blockStart >> 2) * self->blockStride +
+                     self->sliceStride * slice + (unsigned int)self->destination;
+        for (unsigned int block = self->blockStart; block < self->blockEnd; block += 4) {
+            self->decode(texels, source);
+            texels += 16;
+            source += self->blockStride;
         }
     }
 
-    unsigned int first = self->left - self->blockStart;
-    unsigned int last = self->count + first;
+    unsigned int x = self->left - self->blockStart;
+    unsigned int end = x + self->count;
     unsigned int line = (row - self->blockOrigin) & 3;
-    for (unsigned int x = first; last > x; x++) {
+    for (; x < end; x++) {
         Vec4_82B90378 *texel = &self->cache[(((x & ~3) | line) << 2) | (x & 3)];
         Vec4_82B90378 *texelOut = out++;
         texelOut->x = texel->x;

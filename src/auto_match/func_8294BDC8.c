@@ -1,88 +1,99 @@
+typedef struct Info_8294BDC8 {
+    int f0;
+    unsigned int flags;
+} Info_8294BDC8;
+
+typedef struct Node_8294BDC8 {
+    int f0;
+    unsigned int info;
+    int f8;
+    unsigned int reg;
+    int f10;
+    int f14;
+    int f18;
+    char pad1c[0x20];
+    unsigned int f3c;
+} Node_8294BDC8;
+
+typedef struct Inst_8294BDC8 {
+    int f0;
+    int f4;
+    int *dst;
+    int fc;
+    int *src;
+} Inst_8294BDC8;
+
+typedef struct Compiler_8294BDC8 {
+    char pad0[8];
+    unsigned int nodeCount;
+    unsigned int instCount;
+    Info_8294BDC8 **infos;
+    Node_8294BDC8 **nodes;
+    Inst_8294BDC8 **insts;
+    char pad1c[0x6c];
+    unsigned int tempType;
+    char pad8c[0x74];
+    unsigned int curInstIndex;
+    Inst_8294BDC8 *curInst;
+    char pad108[0x88];
+    int modified;
+} Compiler_8294BDC8;
+
 extern double lbl_82005710;
-extern int fn_829632F0(int a, int b);
-extern int fn_829640A0(int a, int b);
-extern int fn_82964628(int o, int a, unsigned b, int c, double d);
-extern int fn_829646C8(int o, unsigned a, int b, int c);
+extern int fn_829632F0(Inst_8294BDC8 *dst, Inst_8294BDC8 *src);
+extern int fn_829640A0(Node_8294BDC8 *dst, Node_8294BDC8 *src);
+extern int fn_82964628(Compiler_8294BDC8 *o, unsigned int type, unsigned int reg, int comp, double val);
+extern int fn_829646C8(Compiler_8294BDC8 *o, unsigned int op, int dstCount, int srcCount);
 
-int fn_8294BDC8(int param_1)
+int fn_8294BDC8(Compiler_8294BDC8 *o)
 {
-  int *piVar1;
-  int iVar4;
-  int iVar10;
-  int hr;
-  int iVar5;
-  unsigned *puVar6;
-  unsigned n;
-  unsigned uVar8;
-  int c;
-  int iVar11;
-  double d;
-  int sub;
+    unsigned int reg;
+    unsigned int i;
+    int instIdx;
+    Inst_8294BDC8 *inst;
+    int hr;
+    unsigned int comp;
+    int nodeIdx;
+    double zero;
 
-  sub = *(int *)(param_1 + 0x104);
-  iVar4 = *(int *)(param_1 + 0x14);
-  iVar10 = *(int *)(param_1 + 0x10);
-  piVar1 = *(int **)(sub + 0x10);
-  iVar5 = *(int *)(*piVar1 * 4 + iVar4);
-  if ((((*(unsigned *)(*(int *)(*(int *)(iVar5 + 4) * 4 + iVar10) + 4) & 1) == 0) ||
-      (*(unsigned *)(iVar5 + 0x3c) != 0)) || (*(unsigned *)(*(int *)(piVar1[1] * 4 + iVar4) + 0x3c) != 0)) {
-    n = 0;
-    iVar5 = 0;
-    uVar8 = 0;
-    if (*(unsigned *)(param_1 + 8) > 0) {
-      do {
-        if ((*(unsigned *)(param_1 + 0x88) == *(unsigned *)(*(int *)(iVar5 + iVar4) + 4)) &&
-           (*(unsigned *)(*(int *)(iVar5 + iVar4) + 0xc) >= n)) {
-          n = *(unsigned *)(*(int *)(iVar5 + iVar4) + 0xc) + 1;
+    if ((o->infos[o->nodes[o->curInst->src[0]]->info]->flags & 1) == 0 ||
+        o->nodes[o->curInst->src[0]]->f3c != 0 || o->nodes[o->curInst->src[1]]->f3c != 0) {
+        reg = 0;
+        for (i = 0; i < o->nodeCount; i++) {
+            if (o->tempType == o->nodes[i]->info && o->nodes[i]->reg >= reg) {
+                reg = o->nodes[i]->reg + 1;
+            }
         }
-        uVar8++;
-        iVar5 += 4;
-      } while (uVar8 < *(unsigned *)(param_1 + 8));
+        instIdx = fn_829646C8(o, 0x10000004, 4, 4);
+        if (instIdx == -1) {
+            return 0x8007000e;
+        }
+        inst = o->insts[instIdx];
+        hr = fn_829632F0(inst, o->curInst);
+        if (hr < 0) {
+            return hr;
+        }
+        zero = lbl_82005710;
+        for (comp = 0; comp < 4; comp++) {
+            nodeIdx = fn_82964628(o, o->tempType, reg, comp, zero);
+            if (nodeIdx == -1) {
+                return 0x8007000e;
+            }
+            hr = fn_829640A0(o->nodes[nodeIdx], o->nodes[o->curInst->src[comp]]);
+            if (hr < 0) {
+                return hr;
+            }
+            o->nodes[nodeIdx]->f18 = o->nodes[o->curInst->src[comp]]->f18;
+            o->nodes[nodeIdx]->f14 = o->nodes[o->curInst->src[comp]]->f14;
+            inst->src[comp] = o->curInst->src[comp];
+            o->curInst->src[comp] = nodeIdx;
+            inst->dst[comp] = nodeIdx;
+        }
+        for (i = o->instCount - 2; i > o->curInstIndex; i--) {
+            o->insts[i + 1] = o->insts[i];
+        }
+        o->insts[o->curInstIndex + 1] = inst;
     }
-    iVar4 = fn_829646C8(param_1, 0x10000004, 4, 4);
-    if (iVar4 == -1) {
-      return 0x8007000e;
-    }
-    iVar4 = *(int *)(iVar4 * 4 + *(int *)(param_1 + 0x18));
-    hr = fn_829632F0(iVar4, *(int *)(param_1 + 0x104));
-    if (hr < 0) {
-      return hr;
-    }
-    c = 0;
-    uVar8 = 0;
-    d = lbl_82005710;
-    do {
-      iVar5 = fn_82964628(param_1, *(int *)(param_1 + 0x88), n, c, d);
-      if (iVar5 == -1) {
-        return 0x8007000e;
-      }
-      hr = fn_829640A0(*(int *)(iVar5 * 4 + *(int *)(param_1 + 0x14)),
-                       *(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x104) + 0x10) + uVar8) * 4 + *(int *)(param_1 + 0x14)));
-      if (hr < 0) {
-        return hr;
-      }
-      c = c + 1;
-      *(int *)(*(int *)(iVar5 * 4 + *(int *)(param_1 + 0x14)) + 0x18) =
-          *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x104) + 0x10) + uVar8) * 4 + *(int *)(param_1 + 0x14)) + 0x18);
-      *(int *)(*(int *)(iVar5 * 4 + *(int *)(param_1 + 0x14)) + 0x14) =
-          *(int *)(*(int *)(*(int *)(*(int *)(*(int *)(param_1 + 0x104) + 0x10) + uVar8) * 4 + *(int *)(param_1 + 0x14)) + 0x14);
-      *(int *)(*(int *)(iVar4 + 0x10) + uVar8) = *(int *)(*(int *)(*(int *)(param_1 + 0x104) + 0x10) + uVar8);
-      *(int *)(*(int *)(*(int *)(param_1 + 0x104) + 0x10) + uVar8) = iVar5;
-      *(int *)(*(int *)(iVar4 + 8) + uVar8) = iVar5;
-      uVar8 = uVar8 + 4;
-    } while (uVar8 < 0x10);
-    uVar8 = *(int *)(param_1 + 0xc) - 2;
-    if (uVar8 > *(unsigned *)(param_1 + 0x100)) {
-      iVar5 = uVar8 * 4;
-      do {
-        uVar8 = uVar8 - 1;
-        puVar6 = (unsigned *)(*(int *)(param_1 + 0x18) + iVar5);
-        iVar5 = iVar5 + -4;
-        puVar6[1] = *puVar6;
-      } while (uVar8 > *(unsigned *)(param_1 + 0x100));
-    }
-    *(int *)((*(int *)(param_1 + 0x100) + 1) * 4 + *(int *)(param_1 + 0x18)) = iVar4;
-  }
-  *(int *)(param_1 + 400) = 1;
-  return 0;
+    o->modified = 1;
+    return 0;
 }

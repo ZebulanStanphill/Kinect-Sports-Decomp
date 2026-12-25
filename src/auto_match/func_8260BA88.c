@@ -2,12 +2,12 @@ typedef struct Pad_8260BA88 {
     unsigned int connected; /* 0x00 */
     unsigned int active;    /* 0x04 */
     int pad08;
-    unsigned int buttons;   /* 0x0c */
-    float leftX;            /* 0x10 */
-    float leftY;            /* 0x14 */
-    float rightX;           /* 0x18 */
-    float rightY;           /* 0x1c */
-    float triggers[2];      /* 0x20 */
+    unsigned int buttons; /* 0x0c */
+    float leftX;          /* 0x10 */
+    float leftY;          /* 0x14 */
+    float rightX;         /* 0x18 */
+    float rightY;         /* 0x1c */
+    float triggers[2];    /* 0x20 */
 } Pad_8260BA88;
 
 typedef struct Input_8260BA88 {
@@ -47,6 +47,7 @@ void fn_8260BA88(Input_8260BA88 *self, const Pad_8260BA88 *pad)
     int moved;
     int pressed;
     float total;
+    float idle;
     float dt;
     float x;
     float y;
@@ -56,12 +57,12 @@ void fn_8260BA88(Input_8260BA88 *self, const Pad_8260BA88 *pad)
     latest = &self->pads[current];
     XMemCpy(latest, pad, sizeof(Pad_8260BA88));
     dt = lbl_8327F880[5];
-    buttons = latest->buttons;
+    buttons = self->pads[current].buttons;
     mask = 1;
     for (i = 0; i < 32; i++, mask <<= 1) {
         self->previousHoldTime[i] = self->holdTime[i];
         if (mask & buttons) {
-            self->holdTime[i] = self->holdTime[i] + dt;
+            self->holdTime[i] = self->previousHoldTime[i] + dt;
         } else {
             self->holdTime[i] = 0.0f;
         }
@@ -135,10 +136,15 @@ void fn_8260BA88(Input_8260BA88 *self, const Pad_8260BA88 *pad)
     }
     if (self->flags != 0) {
         self->idleTime = 0.0f;
-    } else if (self->idleTime < 999999.9f) {
-        self->idleTime += lbl_8327F880[5];
-        if (self->idleTime >= 999999.9f) {
-            self->idleTime = 999999.9f;
+    } else {
+        idle = self->idleTime;
+        if (idle < 999999.9f) {
+            dt = lbl_8327F880[5];
+            idle = idle + dt;
+            self->idleTime = idle;
+            if (!(idle < 999999.9f)) {
+                self->idleTime = 999999.9f;
+            }
         }
     }
 }

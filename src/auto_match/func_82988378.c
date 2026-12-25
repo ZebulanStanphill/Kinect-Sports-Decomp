@@ -24,8 +24,7 @@ typedef struct Context_82988378 {
     int first;  /* 0x10 */
     int second; /* 0x14 */
     char pad18[0x10];
-    int pad28;
-    int flags;                   /* 0x2c */
+    int flags[2];                /* 0x28 */
     void *type;                  /* 0x30 */
     Provider_82988378 *provider; /* 0x34 */
 } Context_82988378;
@@ -71,33 +70,29 @@ Object_82988378 *fn_82988378(Parser_82988378 *self, const Input_82988378 *input,
         return 0;
     }
     payload = input->payload;
-    if (provided == 0) {
-        if (fn_829873C0(self, 1, payload, 0, 0, self->scope, self->strict != 0, &found, 0) != 0) {
-            if (self->strict) {
-                goto fail;
-            }
-            memory = fn_82930318(0x58);
-            context = memory ? fn_82932548(memory) : 0;
-            if (!context) {
-                return 0;
-            }
-            created = 1;
-            context->second = 1;
-            {
-                int *flags = &context->flags;
-                context->pad28 = 0;
-                *flags = 0x202;
-            }
-            memory = fn_82930318(0x28);
-            context->type = memory ? fn_82931D88(memory, 0, 5, 0, 1, 1, 0x200200) : 0;
-            if (!context->type) {
-                return 0;
-            }
-        } else {
-            context = found;
+    if (!provided && fn_829873C0(self, 1, payload, 0, 0, self->scope, self->strict != 0, &found, 0) != 0) {
+        if (self->strict) {
+            goto fail;
+        }
+        memory = fn_82930318(0x58);
+        context = memory ? fn_82932548(memory) : 0;
+        if (!context) {
+            return 0;
+        }
+        created = 1;
+        context->second = 1;
+        {
+            int *p = context->flags;
+            p[0] = 0;
+            p[1] = 0x202;
+        }
+        memory = fn_82930318(0x28);
+        context->type = memory ? fn_82931D88(memory, 0, 5, 0, 1, 1, 0x200200) : 0;
+        if (!context->type) {
+            return 0;
         }
     } else {
-        context = provided;
+        context = provided ? provided : found;
     }
     memory = fn_82930318(0x50);
     object = memory ? fn_82933088(memory, 0, 0, 0, 0, 1, payload) : 0;

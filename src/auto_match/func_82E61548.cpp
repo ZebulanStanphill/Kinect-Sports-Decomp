@@ -40,7 +40,6 @@ extern "C" long fn_82E61548(void *self, Factory_82E61548 *factory, Source_82E615
     Unknown_82E61548 *object;
     Unknown_82E61548 *index;
     Unknown_82E61548 *table;
-    unsigned long total;
     unsigned long count;
     unsigned long totalSize;
     unsigned long sizes[128];
@@ -61,15 +60,17 @@ extern "C" long fn_82E61548(void *self, Factory_82E61548 *factory, Source_82E615
         goto release;
     index = object;
     object = 0;
-    total = 0;
     count = 0;
-    memset(sizes, 0, sizeof(sizes));
-    memset(extra, 0, sizeof(extra));
-    memset(flags, 0, sizeof(flags));
-    hr = fn_82E61220(self, source, &count, &total, sizes, extra, flags, 0x7f);
-    if (hr < 0)
-        goto done;
-    totalSize = total;
+    {
+        unsigned long total = 0;
+        memset(sizes, 0, sizeof(sizes));
+        memset(extra, 0, sizeof(extra));
+        memset(flags, 0, sizeof(flags));
+        hr = fn_82E61220(self, source, &count, &total, sizes, extra, flags, 0x7f);
+        if (hr < 0)
+            goto done;
+        totalSize = total;
+    }
     if (totalSize == 0) {
         hr = 1;
         goto done;
@@ -89,13 +90,17 @@ extern "C" long fn_82E61548(void *self, Factory_82E61548 *factory, Source_82E615
     keySize = 0;
     for (i = 0; i < 128; i++) {
         if (sizes[i] != 0) {
-            size = (unsigned long)((double)sizes[i] / (double)totalSize * (double)count) + extra[i] + sizes[i];
+            size =
+                (unsigned long)((double)sizes[i] / (double)totalSize * (double)count) + extra[i] + sizes[i];
             hr = fn_82EE68C0(table, (unsigned short)i, size);
             if (hr < 0)
                 goto done;
-            allSize += size;
-            if (flags[i] == 0)
+            if (flags[i] == 0) {
+                allSize += size;
                 keySize += size;
+            } else {
+                allSize += size;
+            }
         }
     }
     if (hr >= 0)
@@ -108,7 +113,9 @@ release:
         object->Release();
         object = 0;
     }
-    if (table)
+    if (table) {
         table->Release();
+        return hr;
+    }
     return hr;
 }

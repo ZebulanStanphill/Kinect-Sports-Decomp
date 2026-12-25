@@ -2,26 +2,26 @@
  * that holds nb bytes, unlinks it, splits off the remainder when it is large enough and returns the
  * chunk's memory, or 0 when no tree chunk fits. */
 typedef struct TreeChunk_82D02C78 {
-    unsigned int prevFoot;              /* 0x0 */
-    unsigned int head;                  /* 0x4 */
-    struct TreeChunk_82D02C78 *fd;      /* 0x8 */
-    struct TreeChunk_82D02C78 *bk;      /* 0xC */
+    unsigned int prevFoot;               /* 0x0 */
+    unsigned int head;                   /* 0x4 */
+    struct TreeChunk_82D02C78 *fd;       /* 0x8 */
+    struct TreeChunk_82D02C78 *bk;       /* 0xC */
     struct TreeChunk_82D02C78 *child[2]; /* 0x10 */
-    struct TreeChunk_82D02C78 *parent;  /* 0x18 */
-    unsigned int index;                 /* 0x1C */
+    struct TreeChunk_82D02C78 *parent;   /* 0x18 */
+    unsigned int index;                  /* 0x1C */
 } TreeChunk_82D02C78;
 
 typedef struct Allocator_82D02C78 {
-    void *vtable;                           /* 0x0 */
-    unsigned int smallmap;                  /* 0x4 */
-    unsigned int treemap;                   /* 0x8 */
-    unsigned int dvsize;                    /* 0xC */
-    void *top;                              /* 0x10 */
-    void *dv;                               /* 0x14 */
-    TreeChunk_82D02C78 *treebins[32];       /* 0x18 */
-    char unknown98[0xBC - 0x98];            /* 0x98 */
-    unsigned int sumAllocatedSize;          /* 0xBC */
-    unsigned int sumAllocatedWithOverhead;  /* 0xC0 */
+    void *vtable;                          /* 0x0 */
+    unsigned int smallmap;                 /* 0x4 */
+    unsigned int treemap;                  /* 0x8 */
+    unsigned int dvsize;                   /* 0xC */
+    void *top;                             /* 0x10 */
+    void *dv;                              /* 0x14 */
+    TreeChunk_82D02C78 *treebins[32];      /* 0x18 */
+    char unknown98[0xBC - 0x98];           /* 0x98 */
+    unsigned int sumAllocatedSize;         /* 0xBC */
+    unsigned int sumAllocatedWithOverhead; /* 0xC0 */
 } Allocator_82D02C78;
 
 unsigned int fn_82D02880(unsigned int size);
@@ -99,10 +99,11 @@ void *fn_82D02C78(Allocator_82D02C78 *m, unsigned int nb)
         fn_82D02B68(m, v);
         if (rsize < 256) {
             unsigned int size = rsize + nb;
+            TreeChunk_82D02C78 *next = (TreeChunk_82D02C78 *)((char *)v + size);
             v->head = size | 3;
-            ((TreeChunk_82D02C78 *)((char *)v + size))->head |= 1;
-            m->sumAllocatedSize += size;
-            m->sumAllocatedWithOverhead += size - 16;
+            next->head |= 1;
+            m->sumAllocatedSize = m->sumAllocatedSize + rsize + nb;
+            m->sumAllocatedWithOverhead += (rsize + nb) - 16;
         } else {
             v->head = nb | 3;
             m->sumAllocatedSize += nb;

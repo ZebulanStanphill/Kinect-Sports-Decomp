@@ -4,34 +4,34 @@ typedef struct RateControl_82E93CE0 {
     char pad2a4[0x560 - 0x2a4];
     int frameRate; /* 0x560 */
     char pad564[0x779c - 0x564];
-    int splitChroma;   /* 0x779c */
+    int splitChroma; /* 0x779c */
     char pad77a0[0x77a4 - 0x77a0];
-    int checkWindow;   /* 0x77a4 */
+    int checkWindow; /* 0x77a4 */
     char pad77a8[0x77c0 - 0x77a8];
-    int windowSize;    /* 0x77c0 */
+    int windowSize; /* 0x77c0 */
     char pad77c4[0x77cc - 0x77c4];
-    int windowStep;    /* 0x77cc */
+    int windowStep; /* 0x77cc */
     char pad77d0[0x77d8 - 0x77d0];
-    int frameCount;    /* 0x77d8 */
+    int frameCount; /* 0x77d8 */
     char pad77dc[0x77e0 - 0x77dc];
-    double decay;      /* 0x77e0 */
-    int useDecay;      /* 0x77e8 */
+    double decay; /* 0x77e0 */
+    int useDecay; /* 0x77e8 */
     char pad77ec[0x77f0 - 0x77ec];
-    int decayEnabled;  /* 0x77f0 */
+    int decayEnabled; /* 0x77f0 */
     char pad77f4[0x7814 - 0x77f4];
-    int changed;       /* 0x7814 */
-    int dirty;         /* 0x7818 */
-    int enabled;       /* 0x781c */
-    int qp;            /* 0x7820 */
-    int chromaQp;      /* 0x7824 */
-    int prevQp;        /* 0x7828 */
-    int prevChromaQp;  /* 0x782c */
-    double scale;      /* 0x7830 */
-    double prevScale;  /* 0x7838 */
-    int lastQp;        /* 0x7840 */
-    int lastChromaQp;  /* 0x7844 */
-    int olderQp;       /* 0x7848 */
-    int olderChromaQp; /* 0x784c */
+    int changed;         /* 0x7814 */
+    int dirty;           /* 0x7818 */
+    int enabled;         /* 0x781c */
+    int qp;              /* 0x7820 */
+    int chromaQp;        /* 0x7824 */
+    int prevQp;          /* 0x7828 */
+    int prevChromaQp;    /* 0x782c */
+    double scale;        /* 0x7830 */
+    double prevScale;    /* 0x7838 */
+    int lastQp;          /* 0x7840 */
+    int lastChromaQp;    /* 0x7844 */
+    int olderQp;         /* 0x7848 */
+    int olderChromaQp;   /* 0x784c */
     double bitsPerFrame; /* 0x7850 */
 } RateControl_82E93CE0;
 
@@ -45,18 +45,17 @@ void fn_82E93CE0(RateControl_82E93CE0 *rc, int target, int spent)
     int chromaQp;
 
     if (rc->frameType < 18 && rc->frameCount == rc->windowSize) {
-        qp = rc->qp - 2;
-        chromaQp = rc->chromaQp - 2;
-        if (qp <= 0)
-            qp = 0;
-        if (chromaQp <= 0)
-            chromaQp = 0;
+        int nextQp = rc->qp - 2;
+        int nextChromaQp = rc->chromaQp - 2;
+        qp = nextQp > 0 ? nextQp : 0;
+        chromaQp = nextChromaQp > 0 ? nextChromaQp : 0;
     } else if (rc->enabled == 0 || (rc->checkWindow != 0 && rc->frameCount < rc->windowSize)) {
         qp = 8;
         chromaQp = 8;
     } else {
         if (rc->useDecay != 0 && rc->decayEnabled != 0) {
-            ratio = ((double)target - fn_82F655D8((double)(rc->frameCount / rc->windowStep), rc->decay) * (double)spent) /
+            ratio = ((double)target -
+                     fn_82F655D8((double)(rc->frameCount / rc->windowStep), rc->decay) * (double)spent) /
                         (rc->bitsPerFrame * (double)rc->frameCount) +
                     rc->scale;
         } else {

@@ -34,7 +34,8 @@ extern void fn_8227C308(Screen_8227BDC8 *self);
 extern void fn_8227B548(Screen_8227BDC8 *self);
 extern void fn_82284A40(void *target, void *sub, int arg);
 extern int fn_82526A20(const char *a, const char *b);
-extern void fn_8227A358(Screen_8227BDC8 *self, const char *eventName);
+extern void fn_8227A358(Screen_8227BDC8 *self, const char *eventName, const Arg_8227BDC8 *arg,
+                        unsigned int type);
 
 static __forceinline int Compare(const unsigned char *p, const char *lit)
 {
@@ -56,7 +57,7 @@ static __forceinline int Compare(const unsigned char *p, const char *lit)
     return c - b;
 }
 
-void fn_8227BDC8(Screen_8227BDC8 *self, const char *eventName, const Arg_8227BDC8 *arg)
+void fn_8227BDC8(Screen_8227BDC8 *self, const char *eventName, const Arg_8227BDC8 *arg, unsigned int type)
 {
     if (Compare((const unsigned char *)eventName, "activeStateHasChanged") == 0) {
         int val = arg->value;
@@ -93,6 +94,6 @@ void fn_8227BDC8(Screen_8227BDC8 *self, const char *eventName, const Arg_8227BDC
     } else if (fn_82526A20(eventName, "badgeProgressBadgeUp") == 0) {
         self->badgeUp = 1;
     } else {
-        fn_8227A358(self, eventName);
+        fn_8227A358(self, eventName, arg, type);
     }
 }

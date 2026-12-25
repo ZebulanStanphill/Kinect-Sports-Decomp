@@ -30,26 +30,27 @@ typedef struct Instruction_82B731F8 {
 unsigned int *fn_82B731F8(Instruction_82B731F8 *instruction, unsigned int *out)
 {
     unsigned int kind = (instruction->opcode >> 16) & 7;
-    Register_82B731F8 *reg;
 
     if (kind >= 4) {
         if (kind >= 6) {
             goto done;
         }
-        reg = (Register_82B731F8 *)(out + 1);
-        ((OpCode_82B731F8 *)out)->code = 0x56;
         if (kind == 4) {
+            ((OpCode_82B731F8 *)out)->code = 0x56;
             ((OpCode_82B731F8 *)out)->control = 2;
             ((OpCode_82B731F8 *)out)->secModifierPresent = 0;
+            out++;
         } else {
+            ((OpCode_82B731F8 *)out)->code = 0x56;
             ((OpCode_82B731F8 *)out)->control = 3;
             ((OpCode_82B731F8 *)out)->secModifierPresent = 0;
+            out++;
         }
-        reg->registerNum = instruction->destination.registerNum;
-        reg->registerType = instruction->destination.registerType;
-        reg->relativeAddress = instruction->destination.relativeAddress;
-        reg->modifierPresent = instruction->destination.modifierPresent;
-        out = (unsigned int *)(reg + 1);
+        ((Register_82B731F8 *)out)->registerNum = instruction->destination.registerNum;
+        ((Register_82B731F8 *)out)->registerType = instruction->destination.registerType;
+        ((Register_82B731F8 *)out)->relativeAddress = instruction->destination.relativeAddress;
+        ((Register_82B731F8 *)out)->modifierPresent = instruction->destination.modifierPresent;
+        out++;
         if (instruction->destination.modifierPresent) {
             *out = instruction->destinationModifier;
             out++;

@@ -35,36 +35,48 @@ typedef union SourceModifier_82B70070 {
     } bits;
 } SourceModifier_82B70070;
 
+typedef struct Instruction_82B70070 {
+    unsigned int opcode;
+    Register_82B70070 destination;
+    unsigned int destinationModifier;
+    unsigned int destinationRelative;
+    Register_82B70070 source[3];
+    unsigned int sourceModifier[3];
+    unsigned int sourceRelative[3];
+} Instruction_82B70070;
+
 typedef struct Converter_82B70070 Converter_82B70070;
 extern unsigned int fn_82B6EA60(Converter_82B70070 *converter);
 
-unsigned int *fn_82B70070(Converter_82B70070 *converter, const unsigned int *instruction, unsigned int *out)
+unsigned int *fn_82B70070(Converter_82B70070 *converter, const Instruction_82B70070 *instruction,
+                          unsigned int *out)
 {
+    Register_82B70070 *reg;
     unsigned int temporary = fn_82B6EA60(converter);
-    unsigned int controlWord = instruction[0];
+    unsigned int controlWord = instruction->opcode;
     unsigned int comparison = (controlWord >> 22) & 7;
     unsigned int control = (controlWord >> 16) & 7;
-    unsigned int swizzleIndex;
+    unsigned int swizzleIndex = 0;
 
     ((OpCode_82B70070 *)out)->code = 3;
     ((OpCode_82B70070 *)out)->control = 0;
     ++out;
-    ((Register_82B70070 *)out)->bits.registerNum = temporary;
-    ((Register_82B70070 *)out)->bits.registerType = 4;
-    ((Register_82B70070 *)out)->bits.modifierPresent = 0;
-    ((Register_82B70070 *)out)->bits.relativeAddress = 0;
+    reg = (Register_82B70070 *)out;
+    reg->bits.registerNum = temporary;
+    reg->bits.registerType = 4;
+    reg->bits.modifierPresent = 0;
+    reg->bits.relativeAddress = 0;
     ++out;
-    *out = instruction[4];
+    *out = instruction->source[0].word;
     ++out;
-    if ((instruction[4] & 0x400000) != 0) {
-        *out = instruction[7];
+    if (instruction->source[0].bits.modifierPresent) {
+        *out = instruction->sourceModifier[0];
         ++out;
     }
-    if ((instruction[4] & 0x800000) != 0) {
-        *out = instruction[10];
+    if (instruction->source[0].bits.relativeAddress) {
+        *out = instruction->sourceRelative[0];
         ++out;
     }
-    swizzleIndex = 0;
     switch (comparison) {
     case 0:
         swizzleIndex = 0;
@@ -78,125 +90,133 @@ unsigned int *fn_82B70070(Converter_82B70070 *converter, const unsigned int *ins
         swizzleIndex = 1;
         break;
     }
-    ((Register_82B70070 *)out)->bits.registerNum = 0;
-    ((Register_82B70070 *)out)->bits.registerType = 1;
-    ((Register_82B70070 *)out)->bits.modifierPresent = 1;
-    ((Register_82B70070 *)out)->bits.relativeAddress = 0;
-    ((Register_82B70070 *)out)->bits.header = 1;
+    reg = (Register_82B70070 *)out;
+    reg->bits.registerNum = 0;
+    reg->bits.registerType = 1;
+    reg->bits.modifierPresent = 1;
+    reg->bits.relativeAddress = 0;
+    reg->bits.header = 1;
     ++out;
     ((SourceModifier_82B70070 *)out)->bits.swizzleX = swizzleIndex;
     ((SourceModifier_82B70070 *)out)->bits.swizzleY = swizzleIndex;
     ((SourceModifier_82B70070 *)out)->bits.swizzleZ = swizzleIndex;
     ((SourceModifier_82B70070 *)out)->bits.swizzleW = swizzleIndex;
-    if (comparison < 3) {
+    if (((controlWord >> 22) & 7) < 3) {
         ((SourceModifier_82B70070 *)out)->bits.negateX = 1;
         ((SourceModifier_82B70070 *)out)->bits.negateY = 1;
         ((SourceModifier_82B70070 *)out)->bits.negateZ = 1;
         ((SourceModifier_82B70070 *)out)->bits.negateW = 1;
     }
     ++out;
-    if (control != 0) {
-        if (control < 4) {
-            *out = instruction[0];
+    switch (control) {
+    case 1:
+    case 2:
+    case 3:
+        *out = instruction->opcode;
+        ++out;
+        *out = instruction->destination.word;
+        ++out;
+        if (instruction->destination.bits.modifierPresent) {
+            *out = instruction->destinationModifier;
             ++out;
-            *out = instruction[1];
-            ++out;
-            if ((instruction[1] & 0x400000) != 0) {
-                *out = instruction[2];
-                ++out;
-            }
-            if ((instruction[1] & 0x800000) != 0) {
-                *out = instruction[3];
-                ++out;
-            }
-            ((Register_82B70070 *)out)->bits.registerNum = temporary;
-            ((Register_82B70070 *)out)->bits.registerType = 4;
-            ((Register_82B70070 *)out)->bits.modifierPresent = 0;
-            ((Register_82B70070 *)out)->bits.relativeAddress = 0;
-            ++out;
-            *out = instruction[5];
-            ++out;
-            if ((instruction[5] & 0x400000) != 0) {
-                *out = instruction[8];
-                ++out;
-            }
-            if ((instruction[5] & 0x800000) != 0) {
-                *out = instruction[11];
-                ++out;
-            }
-            *out = instruction[6];
-            ++out;
-            if ((instruction[6] & 0x400000) != 0) {
-                *out = instruction[9];
-                ++out;
-            }
-            if ((instruction[6] & 0x800000) != 0) {
-                *out = instruction[12];
-                ++out;
-            }
-            return out;
         }
-        if (control > 5) {
-            return out;
+        if (instruction->destination.bits.relativeAddress) {
+            *out = instruction->destinationRelative;
+            ++out;
         }
+        reg = (Register_82B70070 *)out;
+        reg->bits.registerNum = temporary;
+        reg->bits.registerType = 4;
+        reg->bits.modifierPresent = 0;
+        reg->bits.relativeAddress = 0;
+        ++out;
+        *out = instruction->source[1].word;
+        ++out;
+        if (instruction->source[1].bits.modifierPresent) {
+            *out = instruction->sourceModifier[1];
+            ++out;
+        }
+        if (instruction->source[1].bits.relativeAddress) {
+            *out = instruction->sourceRelative[1];
+            ++out;
+        }
+        *out = instruction->source[2].word;
+        ++out;
+        if (instruction->source[2].bits.modifierPresent) {
+            *out = instruction->sourceModifier[2];
+            ++out;
+        }
+        if (instruction->source[2].bits.relativeAddress) {
+            *out = instruction->sourceRelative[2];
+            ++out;
+        }
+        return out;
+    case 0:
+    case 4:
+    case 5:
+        break;
+    default:
+        return out;
     }
-    ((OpCode_82B70070 *)out)->code = 13;
-    ((OpCode_82B70070 *)out)->control = control == 0 ? 1 : control == 5 ? 2 : 3;
-    ++out;
-    ((Register_82B70070 *)out)->bits.registerNum =
-        ((const Register_82B70070 *)&instruction[1])->bits.registerNum;
-    ((Register_82B70070 *)out)->bits.registerType =
-        ((const Register_82B70070 *)&instruction[1])->bits.registerType;
-    ((Register_82B70070 *)out)->bits.relativeAddress =
-        ((const Register_82B70070 *)&instruction[1])->bits.relativeAddress;
-    ((Register_82B70070 *)out)->bits.modifierPresent =
-        ((const Register_82B70070 *)&instruction[1])->bits.modifierPresent;
-    ++out;
-    if ((instruction[1] & 0x400000) != 0) {
-        *out = instruction[2];
+    if (control == 0) {
+        ((OpCode_82B70070 *)out)->code = 13;
+        ((OpCode_82B70070 *)out)->control = 1;
+        ++out;
+    } else if (control == 5) {
+        ((OpCode_82B70070 *)out)->code = 13;
+        ((OpCode_82B70070 *)out)->control = 2;
+        ++out;
+    } else {
+        ((OpCode_82B70070 *)out)->code = 13;
+        ((OpCode_82B70070 *)out)->control = 3;
         ++out;
     }
-    if ((instruction[1] & 0x800000) != 0) {
-        *out = instruction[3];
-        ++out;
-    }
-    ((Register_82B70070 *)out)->bits.registerNum = temporary;
-    ((Register_82B70070 *)out)->bits.registerType = 4;
-    ((Register_82B70070 *)out)->bits.modifierPresent = 0;
-    ((Register_82B70070 *)out)->bits.relativeAddress = 0;
+    reg = (Register_82B70070 *)out;
+    reg->bits.registerNum = instruction->destination.bits.registerNum;
+    reg->bits.registerType = instruction->destination.bits.registerType;
+    reg->bits.relativeAddress = instruction->destination.bits.relativeAddress;
+    reg->bits.modifierPresent = instruction->destination.bits.modifierPresent;
     ++out;
-    ((Register_82B70070 *)out)->bits.registerNum =
-        ((const Register_82B70070 *)&instruction[6])->bits.registerNum;
-    ((Register_82B70070 *)out)->bits.registerType =
-        ((const Register_82B70070 *)&instruction[6])->bits.registerType;
-    ((Register_82B70070 *)out)->bits.relativeAddress =
-        ((const Register_82B70070 *)&instruction[6])->bits.relativeAddress;
-    ((Register_82B70070 *)out)->bits.modifierPresent =
-        ((const Register_82B70070 *)&instruction[6])->bits.modifierPresent;
+    if (instruction->destination.bits.modifierPresent) {
+        *out = instruction->destinationModifier;
+        ++out;
+    }
+    if (instruction->destination.bits.relativeAddress) {
+        *out = instruction->destinationRelative;
+        ++out;
+    }
+    reg = (Register_82B70070 *)out;
+    reg->bits.registerNum = temporary;
+    reg->bits.registerType = 4;
+    reg->bits.modifierPresent = 0;
+    reg->bits.relativeAddress = 0;
     ++out;
-    if ((instruction[6] & 0x400000) != 0) {
-        *out = instruction[9];
-        ++out;
-    }
-    if ((instruction[6] & 0x800000) != 0) {
-        *out = instruction[12];
-        ++out;
-    }
-    ((Register_82B70070 *)out)->bits.registerNum =
-        ((const Register_82B70070 *)&instruction[5])->bits.registerNum;
-    ((Register_82B70070 *)out)->bits.registerType =
-        ((const Register_82B70070 *)&instruction[5])->bits.registerType;
-    ((Register_82B70070 *)out)->bits.relativeAddress =
-        ((const Register_82B70070 *)&instruction[5])->bits.relativeAddress;
-    ((Register_82B70070 *)out)->bits.modifierPresent =
-        ((const Register_82B70070 *)&instruction[5])->bits.modifierPresent;
+    reg = (Register_82B70070 *)out;
+    reg->bits.registerNum = instruction->source[2].bits.registerNum;
+    reg->bits.registerType = instruction->source[2].bits.registerType;
+    reg->bits.relativeAddress = instruction->source[2].bits.relativeAddress;
+    reg->bits.modifierPresent = instruction->source[2].bits.modifierPresent;
     ++out;
-    if ((instruction[5] & 0x400000) != 0) {
-        *out = instruction[8];
+    if (instruction->source[2].bits.modifierPresent) {
+        *out = instruction->sourceModifier[2];
         ++out;
     }
-    if ((instruction[5] & 0x800000) != 0) {
-        *out = instruction[11];
+    if (instruction->source[2].bits.relativeAddress) {
+        *out = instruction->sourceRelative[2];
+        ++out;
+    }
+    reg = (Register_82B70070 *)out;
+    reg->bits.registerNum = instruction->source[1].bits.registerNum;
+    reg->bits.registerType = instruction->source[1].bits.registerType;
+    reg->bits.relativeAddress = instruction->source[1].bits.relativeAddress;
+    reg->bits.modifierPresent = instruction->source[1].bits.modifierPresent;
+    ++out;
+    if (instruction->source[1].bits.modifierPresent) {
+        *out = instruction->sourceModifier[1];
+        ++out;
+    }
+    if (instruction->source[1].bits.relativeAddress) {
+        *out = instruction->sourceRelative[1];
         ++out;
     }
     return out;
