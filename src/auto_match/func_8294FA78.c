@@ -40,8 +40,19 @@ typedef struct Scratch_8294FA78 {
 extern int fn_8294AC48(Obj_8294FA78 *o, Rec_8294FA78 *rec, const unsigned int *table, unsigned int *regs,
                        unsigned int *mask, unsigned int (*swizzle)[4], unsigned int *order,
                        unsigned int count, int flag);
-extern const unsigned int lbl_82036A30[];
 extern double lbl_82005710;
+
+/* Preceding .rdata words before these two pattern tables; keeping them in front makes the
+   compiler anchor at kPatternSecond and address kPatternFirst with subi r5, r29, 0x60. */
+static const unsigned int kTable_820369C0[4] = {0u, 0u, 0u, 0u};
+static const unsigned int kPatternFirst[24] = {
+    0u,    0x74700000u, 2u,       1u, 0x10u, 0u, 0u, 0u, 1u, 0x20500000u, 2u, 0x11u,
+    0x12u, 0u,          0x80000u, 0u, 2u,    0u, 0u, 0u, 0u, 0u,          0u, 0u,
+};
+static const unsigned int kPatternSecond[24] = {
+    0u,    0x74600000u, 2u,       1u, 0x10u, 0u, 0u, 0u, 1u, 0x20500000u, 2u, 0x11u,
+    0x12u, 0u,          0x80000u, 0u, 2u,    0u, 0u, 0u, 0u, 0u,          0u, 0u,
+};
 
 int fn_8294FA78(Obj_8294FA78 *o)
 {
@@ -61,10 +72,10 @@ int fn_8294FA78(Obj_8294FA78 *o)
         s.order[2] = 2;
         second = 0;
         s.order[3] = 3;
-        hr = fn_8294AC48(o, o->rec, lbl_82036A30 - 0x18, s.regs, s.mask, s.swizzle, s.order, count, 1);
+        hr = fn_8294AC48(o, o->rec, kPatternFirst, s.regs, s.mask, s.swizzle, s.order, count, 1);
         if (hr == 1) {
             second = 1;
-            hr = fn_8294AC48(o, o->rec, lbl_82036A30, s.regs, s.mask, s.swizzle, s.order, count, 1);
+            hr = fn_8294AC48(o, o->rec, kPatternSecond, s.regs, s.mask, s.swizzle, s.order, count, 1);
         }
         if (hr != 0) {
             return hr;

@@ -43,8 +43,7 @@ void *fn_82A21B98(NamePool_82A21B98 *pool, const char *name, unsigned int length
 {
     unsigned int parsedLength = length;
     const char *parsedName = name;
-    unsigned int remaining;
-    const char *cursor;
+
     unsigned int record = ~0u;
     unsigned int extra;
     unsigned int stride;
@@ -58,16 +57,15 @@ void *fn_82A21B98(NamePool_82A21B98 *pool, const char *name, unsigned int length
     char *base = (char *)pool;
 
     fn_82A20370(&parsedName, &parsedLength, ':');
-    remaining = parsedLength;
-    cursor = parsedName;
-    if (remaining != 0 && *cursor == '\\') {
-        remaining--;
-        cursor++;
+    if (parsedLength != 0 && *parsedName == '\\') {
+        parsedLength--;
+        parsedName++;
     }
-    hash = (unsigned char)remaining;
-    while (remaining != 0) {
-        char current = *cursor++;
-        remaining--;
+    hash = (unsigned char)parsedLength;
+    while (parsedLength != 0) {
+        char current = *parsedName;
+        parsedLength--;
+        parsedName++;
         hash = (unsigned char)(tolower(current) ^ (hash * 17));
     }
 

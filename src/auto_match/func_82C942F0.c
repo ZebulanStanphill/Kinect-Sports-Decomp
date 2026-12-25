@@ -1,58 +1,55 @@
-extern unsigned int lbl_820FDD78;
+typedef struct QuantEntry_82C942F0 {
+    char pad0[0x10];
+    int scale; /* 0x10 */
+} QuantEntry_82C942F0;
 
+typedef struct Decoder_82C942F0 {
+    char pad0[0x88];
+    int mbWidth; /* 0x88 */
+    char pad8C[0x19d0 - 0x8c];
+    QuantEntry_82C942F0 *quantTable; /* 0x19d0 */
+} Decoder_82C942F0;
 
-void fn_82C942F0(int param_1,int param_2,int param_3,int *param_4,int *param_5,int *param_6)
+typedef struct Block_82C942F0 {
+    char pad0[4];
+    unsigned char qp; /* 0x4 */
+    char pad5[0x13];
+} Block_82C942F0;
 
+extern const int lbl_820FDD78[64];
+
+void fn_82C942F0(Decoder_82C942F0 *decoder, int mode, const Block_82C942F0 *block, int *top, int *left,
+                 int *topLeft)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  
-  iVar6 = *param_4;
-  iVar5 = *param_5;
-  iVar4 = *param_6;
-  if (((param_2 == 0) || (param_2 == 4)) || (param_2 == 5)) {
-    iVar3 = *(int *)(param_1 + 0x19d0);
-    iVar2 = param_3 + *(int *)(param_1 + 0x88) * -0x18;
-    iVar1 = *(int *)(&lbl_820FDD78 +
-                    (*(unsigned int *)((unsigned int)*(unsigned char *)(param_3 + 4) * 0x14 + iVar3 + 0x10) & 0x3f) * 4);
-    iVar4 = *(int *)((unsigned int)*(unsigned char *)(iVar2 + -0x14) * 0x14 + iVar3 + 0x10) * iVar1 * iVar4 + 0x20000
-            >> 0x12;
-    iVar6 = *(int *)((unsigned int)*(unsigned char *)(iVar2 + 4) * 0x14 + iVar3 + 0x10) * iVar1 * iVar6 + 0x20000 >>
-            0x12;
-    iVar5 = *(int *)((unsigned int)*(unsigned char *)(param_3 + -0x14) * 0x14 + iVar3 + 0x10) * iVar1 * iVar5 +
-            0x20000 >> 0x12;
-  }
-  else {
-    if (param_2 == 1) {
-      iVar3 = *(int *)((unsigned int)*(unsigned char *)(param_3 + *(int *)(param_1 + 0x88) * -0x18 + 4) * 0x14 +
-                       *(int *)(param_1 + 0x19d0) + 0x10) *
-              *(int *)(&lbl_820FDD78 +
-                      (*(unsigned int *)((unsigned int)*(unsigned char *)(param_3 + 4) * 0x14 + *(int *)(param_1 + 0x19d0) +
-                                0x10) & 0x3f) * 4);
-      *param_4 = iVar3 * iVar6 + 0x20000 >> 0x12;
-      *param_5 = iVar5;
-      *param_6 = iVar3 * iVar4 + 0x20000 >> 0x12;
-      return;
-    }
-    if (param_2 == 2) {
-      iVar3 = *(int *)((unsigned int)*(unsigned char *)(param_3 + -0x14) * 0x14 + *(int *)(param_1 + 0x19d0) + 0x10);
-      iVar1 = *(int *)(&lbl_820FDD78 +
-                      (*(unsigned int *)((unsigned int)*(unsigned char *)(param_3 + 4) * 0x14 + *(int *)(param_1 + 0x19d0) +
-                                0x10) & 0x3f) * 4);
-      iVar3 = iVar3 * iVar1;
-      *param_5 = iVar3 * iVar5 + 0x20000 >> 0x12;
-      *param_4 = iVar6;
-      *param_6 = iVar3 * iVar4 + 0x20000 >> 0x12;
-      return;
-    }
-  }
-  *param_4 = iVar6;
-  *param_5 = iVar5;
-  *param_6 = iVar4;
-  return;
-}
+    int topVal = *top;
+    int leftVal = *left;
+    int topLeftVal = *topLeft;
 
+    if (mode == 0 || mode == 4 || mode == 5) {
+        QuantEntry_82C942F0 *quantTable = decoder->quantTable;
+        const Block_82C942F0 *topBlock = block - decoder->mbWidth;
+        int invScale = lbl_820FDD78[quantTable[block->qp].scale & 0x3f];
+
+        topLeftVal = (quantTable[topBlock[-1].qp].scale * invScale * topLeftVal + 0x20000) >> 18;
+        topVal = (quantTable[topBlock->qp].scale * invScale * topVal + 0x20000) >> 18;
+        leftVal = (quantTable[block[-1].qp].scale * invScale * leftVal + 0x20000) >> 18;
+    } else if (mode == 1) {
+        QuantEntry_82C942F0 *quantTable = decoder->quantTable;
+        const Block_82C942F0 *topBlock = block - decoder->mbWidth;
+        int invScale = lbl_820FDD78[quantTable[block->qp].scale & 0x3f];
+        int scale = quantTable[topBlock->qp].scale * invScale;
+
+        topLeftVal = (scale * topLeftVal + 0x20000) >> 18;
+        topVal = (scale * topVal + 0x20000) >> 18;
+    } else if (mode == 2) {
+        int invScale = lbl_820FDD78[decoder->quantTable[block->qp].scale & 0x3f];
+        int leftScale = decoder->quantTable[block[-1].qp].scale;
+
+        topLeftVal = (leftScale * invScale * topLeftVal + 0x20000) >> 18;
+        leftVal = (leftScale * invScale * leftVal + 0x20000) >> 18;
+    }
+
+    *top = topVal;
+    *left = leftVal;
+    *topLeft = topLeftVal;
+}

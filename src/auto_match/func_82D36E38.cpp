@@ -5,8 +5,8 @@
 #include "havok/hkArray.h"
 
 struct Node_82D36E38 {
-    hkAabb m_volume;           // +0x0
-    hkUint32 m_indices[4];     // +0x20
+    hkAabb m_volume;       // +0x0
+    hkUint32 m_indices[4]; // +0x20
 
     HK_FORCE_INLINE void setLeaf(hkUint32 data)
     {
@@ -23,7 +23,8 @@ struct NodeStorage_82D36E38 {
 class AabbTree_82D36E38;
 extern "C" {
 // NodeStorage::grow
-void fn_82D35448(NodeStorage_82D36E38 *self, hkUint32 newSize, Node_82D36E38 **root, const hkUint32 *rootIndex);
+void fn_82D35448(NodeStorage_82D36E38 *self, hkUint32 newSize, Node_82D36E38 **root,
+                 const hkUint32 *rootIndex);
 // NodeStorage::allocate
 Node_82D36E38 *fn_82D363A0(NodeStorage_82D36E38 *self, Node_82D36E38 **root, const hkUint32 *rootIndex,
                            hkUint32 *indexOut);
@@ -38,13 +39,14 @@ void fn_82D35308(AabbTree_82D36E38 *self, Node_82D36E38 *node, int flags);
 class AabbTree_82D36E38
 {
   public:
-    void buildTopDown(const hkAabb *volumes, const hkUint32 *userData, int numLeaves, hkArray<hkUint32> &leafNodes);
+    void buildTopDown(const hkAabb *volumes, const hkUint32 *userData, int numLeaves,
+                      hkArray<hkUint32> &leafNodes);
 
-    void *m_vtable;               // +0x0
-    hkUint32 m_pad4[3];           // +0x4
-    Node_82D36E38 *m_root;        // +0x10
-    hkUint32 m_rootIndex;         // +0x14
-    int m_numLeaves;              // +0x18
+    void *m_vtable;                 // +0x0
+    hkUint32 m_pad4[3];             // +0x4
+    Node_82D36E38 *m_root;          // +0x10
+    hkUint32 m_rootIndex;           // +0x14
+    int m_numLeaves;                // +0x18
     NodeStorage_82D36E38 m_storage; // +0x1C
 };
 
@@ -63,7 +65,10 @@ void AabbTree_82D36E38::buildTopDown(const hkAabb *volumes, const hkUint32 *user
     hkArray<hkAabb> boxes;
     boxes.setSize(numLeaves);
     for (int i = 0; i < numLeaves; ++i) {
-        boxes[i] = *volumes++;
+        hkAabb &dst = boxes[i];
+        const hkAabb &src = volumes[i];
+        dst.m_max = src.m_max;
+        dst.m_min = src.m_min;
     }
     if (numLeaves == 1) {
         m_root->setLeaf(userData[0]);

@@ -1,77 +1,78 @@
-typedef struct Node_82C12198 {
+typedef struct Segment_82C12198 {
     int pad0[3];
-    unsigned int c;          /* 0x0c */
-    unsigned int d;          /* 0x10 */
-    unsigned int e;          /* 0x14 */
-    int pad18[2];            /* 0x18 */
-    __int64 t;               /* 0x20 */
-    int pad28[2];            /* 0x28 */
-    int f30;                 /* 0x30 */
-    int pad34[2];            /* 0x34 */
-    struct Node_82C12198 *next; /* 0x3c */
-} Node_82C12198;
+    unsigned int offset;           /* 0x0c */
+    unsigned int total;            /* 0x10 */
+    unsigned int length;           /* 0x14 */
+    int pad18[2];                  /* 0x18 */
+    __int64 time;                  /* 0x20 */
+    int pad28[2];                  /* 0x28 */
+    int skipped;                   /* 0x30 */
+    int pad34[2];                  /* 0x34 */
+    struct Segment_82C12198 *next; /* 0x3c */
+} Segment_82C12198;
 
-typedef struct Container_82C12198 {
+typedef struct Track_82C12198 {
     int pad0[6];
-    Node_82C12198 *head;     /* 0x18 */
-} Container_82C12198;
+    Segment_82C12198 *segments; /* 0x18 */
+} Track_82C12198;
 
-static __forceinline int Check_82C12198(Container_82C12198 *cont, int *done)
+static __forceinline int CheckComplete_82C12198(Track_82C12198 *track, int *done)
 {
-    Node_82C12198 *n;
+    Segment_82C12198 *segment;
     int hr = 0;
     int seen = 0;
     *done = 0;
-    n = cont->head;
-    if (n == 0) {
+    segment = track->segments;
+    if (segment == 0) {
         hr = (int)0x8050000B;
     } else {
         do {
-            if (n->f30 == 0 && n->c == 0 && !seen) {
+            if (segment->skipped == 0 && segment->offset == 0 && !seen) {
                 seen = 1;
             }
-            if (n->f30 == 0 && n->e + n->c == n->d && seen) {
+            if (segment->skipped == 0 && segment->length + segment->offset == segment->total && seen) {
                 *done = 1;
                 break;
             }
-            n = n->next;
-        } while (n != 0);
+            segment = segment->next;
+        } while (segment != 0);
     }
     return hr;
 }
 
-int fn_82C12198(void *self, Container_82C12198 *cont, __int64 t, int *state)
+int fn_82C12198(void *self, Track_82C12198 *track, __int64 time, int *state)
 {
     int hr = 0;
-    Node_82C12198 *n;
+    Segment_82C12198 *segment;
 
     *state = 3;
-    n = cont->head;
-    if (n == 0) {
+    segment = track->segments;
+    if (segment == 0) {
         return (int)0x8050000B;
     }
     do {
-        if (n->f30 == 0 && n->c == 0) {
+        if (segment->skipped == 0 && segment->offset == 0) {
             int done;
             hr = 0;
-            if (n->t < t) {
+            if (segment->time < time) {
                 *state = 2;
                 return hr;
             }
-            if (n->t != t) {
+            if (segment->time == time) {
+                hr = CheckComplete_82C12198(track, &done);
+                if (hr < 0) {
+                    return hr;
+                }
+                if (done) {
+                    *state = 1;
+                    return 0;
+                }
+            } else {
                 *state = 3;
                 return hr;
             }
-            hr = Check_82C12198(cont, &done);
-            if (hr < 0) {
-                return hr;
-            }
-            if (done) {
-                *state = 1;
-                return 0;
-            }
         }
-        n = n->next;
-    } while (n != 0);
+        segment = segment->next;
+    } while (segment != 0);
     return hr;
 }

@@ -33,7 +33,7 @@ extern void fn_8264F3F0(Device_82644DF0 *self, unsigned int data, unsigned int a
 
 static __forceinline unsigned int Encode(unsigned int address, int extended)
 {
-    return ((extended ? 0x8fU : 0x81U) << 24) | (address & 0xffffff);
+    return (((extended ? -0x71 : -0x7f) & 0xff) << 24) | (address & 0xffffff);
 }
 
 unsigned int *fn_82644DF0(Device_82644DF0 *self, unsigned int *out, unsigned int data, unsigned int address,
@@ -45,12 +45,12 @@ unsigned int *fn_82644DF0(Device_82644DF0 *self, unsigned int *out, unsigned int
         unsigned int packet[2];
         Buffer_82644DF0 *buffer = &self->buffer;
         const unsigned int *source = packet;
-        int remaining = 2;
+        unsigned int remaining = 2;
 
         packet[1] = data;
         packet[0] = Encode(address, extended);
         for (;;) {
-            int available = (buffer->end - buffer->cursor) & ~1;
+            unsigned int available = (unsigned int)(buffer->end - buffer->cursor) & ~1U;
             unsigned int bytes;
 
             if (available > remaining) {
@@ -67,7 +67,7 @@ unsigned int *fn_82644DF0(Device_82644DF0 *self, unsigned int *out, unsigned int
             fn_82643B08(buffer);
         }
     } else {
-        unsigned int feature;
+        int feature;
         int hasTarget;
 
         if (self->pending != 0) {
@@ -75,12 +75,17 @@ unsigned int *fn_82644DF0(Device_82644DF0 *self, unsigned int *out, unsigned int
             unsigned char irql = KfAcquireSpinLock(lock);
 
             if (self->pending != 0) {
+                unsigned int *start = out;
+
                 self->pending;
-                out[1] = (extended ? 0x8f000000U : 0x81000000U) | address;
+                {
+                    unsigned int *pOutElem = &out[1];
+                    *pOutElem = (extended ? 0x8f000000U : 0x81000000U) | address;
+                }
                 out[2] = data;
                 out[3] = 0xc0000000;
-                fn_82643C30(batch, out, out + 4);
                 out += 4;
+                fn_82643C30(batch, start, out);
                 issued = 1;
                 self->pending += count;
             }
@@ -89,7 +94,7 @@ unsigned int *fn_82644DF0(Device_82644DF0 *self, unsigned int *out, unsigned int
                 return out;
             }
         }
-        feature = (~self->flags >> 8) & 1;
+        feature = (int)((~self->flags >> 8) & 1);
         hasTarget = self->firstTarget != 0 || self->secondTarget != 0;
         if (feature && extended && hasTarget) {
             self->pending;

@@ -1,130 +1,158 @@
-typedef struct Entry_827A0C50 {
-  unsigned int hdr;
-  int p4;
-  unsigned w8;
-  int start;
-  int p10;
-  union {
-    unsigned short s;
-    int i;
-  } len;
-} Entry_827A0C50;
+typedef struct Glyph_827A0C50 {
+    unsigned short index;      /* 0x0 */
+    unsigned short advance;    /* 0x2 */
+    unsigned short length : 4; /* 0x4 */
+    unsigned short fontSize : 12;
+    unsigned short flagsHigh : 7; /* 0x6 */
+    unsigned short noLength : 1;
+    unsigned short flag7 : 1;
+    unsigned short negativeAdvance : 1;
+    unsigned short flagsLow : 6;
+} Glyph_827A0C50;
 
-typedef struct Vec_827A0C50 {
-  Entry_827A0C50 **data;
-  unsigned int count;
-} Vec_827A0C50;
+typedef struct Line_827A0C50 {
+    unsigned int isShort : 1; /* 0x0 */
+    unsigned int rest : 31;
+    int unk4;                  /* 0x4 */
+    unsigned int textPosition; /* 0x8 */
 
-typedef struct IterA_827A0C50 {
-  Vec_827A0C50 *v;
-  int p4;
-  unsigned int idx;
-  int pad[5];
-} IterA_827A0C50;
+    union {
+        struct {
+            int offsetX; /* 0xc */
+            int unk10;   /* 0x10 */
+            int width;   /* 0x14 */
+        } longForm;
 
-typedef struct Item_827A0C50 {
-  unsigned short h0;
-  unsigned short h2;
-  unsigned short h4;
-  unsigned short h6;
-} Item_827A0C50;
+        struct {
+            int offsetX;          /* 0xc */
+            int unk10;            /* 0x10 */
+            unsigned short width; /* 0x14 */
+        } shortForm;
+    } u;
+} Line_827A0C50;
 
-typedef struct IterB_827A0C50 {
-  Item_827A0C50 *cur;
-  Item_827A0C50 *end;
-  int pad[22];
-} IterB_827A0C50;
+typedef struct LineArray_827A0C50 {
+    Line_827A0C50 **data;
+    unsigned int count;
+} LineArray_827A0C50;
 
-typedef struct Obj_827A0C50 {
-  char p0[0x24];
-  char sub[0x18];
-  float a;
-  float b;
-  char p1[0xf0 - 0x44];
-  float c;
-  float d;
-} Obj_827A0C50;
+typedef struct LineIter_827A0C50 {
+    LineArray_827A0C50 *lines;
+    int unk4;
+    unsigned int index;
+    int pad[5];
+} LineIter_827A0C50;
 
-extern void fn_827A0BD0(Obj_827A0C50 *o);
-extern unsigned int fn_827A8770(void *c);
-extern void fn_827A9328(IterA_827A0C50 *out, void *c, float f);
-extern void fn_82756F70(IterB_827A0C50 *it, Entry_827A0C50 *e);
-extern void fn_827555D8(IterB_827A0C50 *it);
-extern void fn_82756488(IterB_827A0C50 *it);
+typedef struct GlyphIter_827A0C50 {
+    Glyph_827A0C50 *current;
+    Glyph_827A0C50 *end;
+    int pad[22];
+} GlyphIter_827A0C50;
 
-static __forceinline unsigned char aEnd_827A0C50(IterA_827A0C50 *it)
+typedef struct TextView_827A0C50 {
+    char pad00[0x24];
+    char lineBuffer[0x18];
+    float originX;
+    float originY;
+    char pad44[0xf0 - 0x44];
+    float viewX;
+    float viewY;
+} TextView_827A0C50;
+
+extern void fn_827A0BD0(TextView_827A0C50 *view);
+extern unsigned int fn_827A8770(void *lineBuffer);
+extern void fn_827A9328(LineIter_827A0C50 *out, void *lineBuffer, float y);
+extern void fn_82756F70(GlyphIter_827A0C50 *it, Line_827A0C50 *line);
+extern void fn_827555D8(GlyphIter_827A0C50 *it);
+extern void fn_82756488(GlyphIter_827A0C50 *it);
+
+static __forceinline unsigned char LineIsShort(Line_827A0C50 *line)
 {
-  if (it->v == 0 || it->idx >= it->v->count || (int)it->idx < 0)
-    return 1;
-  return 0;
+    return line->isShort;
 }
 
-static __forceinline unsigned char bEnd_827A0C50(IterB_827A0C50 *it)
+static __forceinline int LineOffsetX(Line_827A0C50 *line)
 {
-  if (it->cur == 0 || it->cur >= it->end)
-    return 1;
-  return 0;
+    return LineIsShort(line) ? line->u.shortForm.offsetX : line->u.longForm.offsetX;
 }
 
-int fn_827A0C50(Obj_827A0C50 *o, float x, float y)
+static __forceinline int LineWidth(Line_827A0C50 *line)
 {
-  IterA_827A0C50 a;
-  IterB_827A0C50 b;
-  Entry_827A0C50 *e;
-  void *c;
-  float fs;
-  int len;
-  int sum;
-  int count;
-  unsigned int v;
-  unsigned int sh;
+    return LineIsShort(line) ? line->u.shortForm.width : line->u.longForm.width;
+}
 
-  fn_827A0BD0(o);
-  x = x - (o->a - o->c);
-  y = y - (o->b - o->d);
-  c = o->sub;
-  fn_827A9328(&a, c, (float)fn_827A8770(c) + y);
-  if (!aEnd_827A0C50(&a)) {
-    e = a.v->data[a.idx];
-    sh = e->hdr >> 31;
-    fs = (float)e->start;
-    if (x >= fs) {
-      if (sh)
-        len = e->len.s;
-      else
-        len = e->len.i;
-      if (x <= (float)len + fs) {
-        x = x - fs;
-        sum = 0;
-        fn_82756F70(&b, e);
-        count = 0;
-        for (;;) {
-          int d;
-          int neg;
-          if (bEnd_827A0C50(&b))
-            break;
-          neg = (b.cur->h6 >> 6) & 1;
-          d = b.cur->h2;
-          if (neg)
-            d = -d;
-          sum = d + sum;
-          if ((float)sum > x)
-            break;
-          count = (b.cur->h4 >> 12) + count;
-          fn_827555D8(&b);
+static __forceinline unsigned int LineTextPosition(Line_827A0C50 *line)
+{
+    unsigned int position;
+
+    if (LineIsShort(line)) {
+        position = line->textPosition & 0xffffff;
+        if (position == 0xffffff) {
+            position = 0xffffffff;
         }
-        sh = e->hdr >> 31;
-        if (sh) {
-          v = e->w8 & 0xffffff;
-          if (v == 0xffffff)
-            v = (unsigned int)-1;
-        } else {
-          v = e->w8;
-        }
-        fn_82756488(&b);
-        return v + count;
-      }
+    } else {
+        position = line->textPosition;
     }
-  }
-  return -1;
+    return position;
+}
+
+static __forceinline unsigned char LineIterFinished(LineIter_827A0C50 *it)
+{
+    return it->lines == 0 || it->index >= it->lines->count || (int)it->index < 0;
+}
+
+static __forceinline unsigned char GlyphIterFinished(GlyphIter_827A0C50 *it)
+{
+    return it->current == 0 || it->current >= it->end;
+}
+
+static __forceinline unsigned char GlyphAdvanceIsNegative(Glyph_827A0C50 *glyph)
+{
+    return glyph->negativeAdvance;
+}
+
+static __forceinline int GlyphAdvance(Glyph_827A0C50 *glyph)
+{
+    return !GlyphAdvanceIsNegative(glyph) ? glyph->advance : -glyph->advance;
+}
+
+int fn_827A0C50(TextView_827A0C50 *view, float x, float y)
+{
+    LineIter_827A0C50 lineIt;
+    GlyphIter_827A0C50 glyphIt;
+    Line_827A0C50 *line;
+    void *lineBuffer;
+    float startX;
+    int sum;
+    int count;
+    unsigned int position;
+
+    fn_827A0BD0(view);
+    x = x - (view->originX - view->viewX);
+    y = y - (view->originY - view->viewY);
+    lineBuffer = view->lineBuffer;
+    fn_827A9328(&lineIt, lineBuffer, (float)fn_827A8770(lineBuffer) + y);
+    if (!LineIterFinished(&lineIt)) {
+        line = lineIt.lines->data[lineIt.index];
+        startX = (float)LineOffsetX(line);
+        if (x >= startX && x <= (float)LineWidth(line) + startX) {
+            x = x - startX;
+            sum = 0;
+            fn_82756F70(&glyphIt, line);
+            count = 0;
+            while (!GlyphIterFinished(&glyphIt)) {
+                Glyph_827A0C50 *glyph = glyphIt.current;
+                sum += GlyphAdvance(glyph);
+                if ((float)sum > x) {
+                    break;
+                }
+                count += glyph->length;
+                fn_827555D8(&glyphIt);
+            }
+            position = LineTextPosition(line);
+            fn_82756488(&glyphIt);
+            return position + count;
+        }
+    }
+    return -1;
 }

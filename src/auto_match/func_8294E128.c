@@ -27,8 +27,19 @@ extern int fn_8294AC48(Obj_8294E128 *o, Rec_8294E128 *rec, const unsigned int *t
                        unsigned int *mask, unsigned int (*swizzle)[4], unsigned int *order,
                        unsigned int count, int flag);
 extern int fn_82964628(Obj_8294E128 *o, int a, int b, int c, double f);
-extern const unsigned int lbl_82036690[];
 extern double lbl_82005710;
+
+/* Preceding .rdata words before these two pattern tables; keeping them in front makes the
+   compiler anchor at kPatternSecond and address kPatternFirst with subi r5, r29, 0x80. */
+static const unsigned int kTable_82036600[4] = {0u, 0u, 0u, 0u};
+static const unsigned int kPatternFirst[32] = {
+    0u, 0x73500000u, 2u, 1u,    2u,    0u, 0u, 0u, 1u, 0x20500000u, 2u, 0x10u, 0x11u, 0u, 0x80000u, 0u,
+    2u, 0x20500000u, 2u, 0x12u, 0x13u, 0u, 0u, 0u, 3u, 0u,          0u, 0u,    0u,    0u, 0u,       0u,
+};
+static const unsigned int kPatternSecond[32] = {
+    0u, 0x73600000u, 2u, 1u,    2u,    0u, 0u, 0u, 1u, 0x20500000u, 2u, 0x10u, 0x11u, 0u, 0x80000u, 0u,
+    2u, 0x20500000u, 2u, 0x12u, 0x13u, 0u, 0u, 0u, 3u, 0u,          0u, 0u,    0u,    0u, 0u,       0u,
+};
 
 int fn_8294E128(Obj_8294E128 *o)
 {
@@ -48,10 +59,10 @@ int fn_8294E128(Obj_8294E128 *o)
         s.order[2] = 2;
         second = 0;
         s.order[3] = 3;
-        hr = fn_8294AC48(o, o->rec, lbl_82036690 - 0x20, s.regs, s.mask, s.swizzle, s.order, count, 1);
+        hr = fn_8294AC48(o, o->rec, kPatternFirst, s.regs, s.mask, s.swizzle, s.order, count, 1);
         if (hr == 1) {
             second = 1;
-            hr = fn_8294AC48(o, o->rec, lbl_82036690, s.regs, s.mask, s.swizzle, s.order, count, 1);
+            hr = fn_8294AC48(o, o->rec, kPatternSecond, s.regs, s.mask, s.swizzle, s.order, count, 1);
         }
         if (hr != 0) {
             return hr;

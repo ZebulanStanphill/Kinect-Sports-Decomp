@@ -11019,7 +11019,7 @@ auto_match/func_822B8578.c:
 	.pdata      start:0x821E1B18 end:0x821E1B20
 	.text       start:0x822B8578 end:0x822B8700
 
-auto_match/func_822B8768.c:
+auto_match/func_822B8768.cpp:
 	.pdata      start:0x821E1B28 end:0x821E1B30
 	.text       start:0x822B8768 end:0x822B8960
 
@@ -55282,7 +55282,7 @@ auto_match/func_82673440.cpp:
 	.pdata      start:0x821F48B8 end:0x821F48C0
 	.text       start:0x82673440 end:0x826735AC
 
-auto_match/func_826735B0.c:
+auto_match/func_826735B0.cpp:
 	.pdata      start:0x821F48C0 end:0x821F48C8
 	.text       start:0x826735B0 end:0x826737C8
 
@@ -69247,7 +69247,7 @@ auto_match/func_8272BB58.cpp:
 	.pdata      start:0x821FA490 end:0x821FA498
 	.text       start:0x8272BB58 end:0x8272BC28
 
-auto_match/func_8272BC28.c:
+auto_match/func_8272BC28.cpp:
 	.pdata      start:0x821FA498 end:0x821FA4A0
 	.text       start:0x8272BC28 end:0x8272C06C
 
@@ -119700,7 +119700,7 @@ auto_match/func_82ADF910.c:
 	.pdata      start:0x8220EB58 end:0x8220EB60
 	.text       start:0x82ADF910 end:0x82ADFFA4
 
-auto_match/func_82ADFFA8.c:
+auto_match/func_82ADFFA8.cpp:
 	.pdata      start:0x8220EB60 end:0x8220EB68
 	.text       start:0x82ADFFA8 end:0x82AE0148
 
@@ -143616,7 +143616,7 @@ auto_match/func_82D58828.cpp:
 	.pdata      start:0x82217D00 end:0x82217D08
 	.text       start:0x82D58828 end:0x82D58904
 
-auto_match/func_82D58908.c:
+auto_match/func_82D58908.cpp:
 	.pdata      start:0x82217D08 end:0x82217D10
 	.text       start:0x82D58908 end:0x82D58B20
 
@@ -160098,7 +160098,7 @@ auto_match/func_82E5E288.c:
 	.pdata      start:0x8221D830 end:0x8221D838
 	.text       start:0x82E5E288 end:0x82E5E390
 
-auto_match/func_82E5E390.c:
+auto_match/func_82E5E390.cpp:
 	.pdata      start:0x8221D838 end:0x8221D840
 	.text       start:0x82E5E390 end:0x82E5E624
 
@@ -173086,7 +173086,7 @@ auto_match/func_82F977C0.c:
 auto_match/func_82F97B60.c:
 	.text       start:0x82F97B60 end:0x82F97B80
 
-auto_match/func_82F97B80.c:
+auto_match/func_82F97B80.cpp:
 	.pdata      start:0x82222BC0 end:0x82222BC8
 	.text       start:0x82F97B80 end:0x82F97D80
 
@@ -173240,7 +173240,7 @@ auto_match/func_82F99C48.c:
 auto_match/func_82F99FF0.c:
 	.text       start:0x82F99FF0 end:0x82F9A010
 
-auto_match/func_82F9A010.c:
+auto_match/func_82F9A010.cpp:
 	.pdata      start:0x82222C88 end:0x82222C90
 	.text       start:0x82F9A010 end:0x82F9A210
 
@@ -181033,7 +181033,7 @@ auto_match/func_83018588.c:
 	.pdata      start:0x82225A18 end:0x82225A20
 	.text       start:0x83018588 end:0x830187E4
 
-auto_match/func_830187E8.c:
+auto_match/func_830187E8.cpp:
 	.pdata      start:0x82225A20 end:0x82225A28
 	.text       start:0x830187E8 end:0x830189E4
 
@@ -187712,7 +187712,7 @@ auto_match/func_83063D30.c:
 	.pdata      start:0x82227E08 end:0x82227E10
 	.text       start:0x83063D30 end:0x83063DA0
 
-auto_match/func_83063DA0.c:
+auto_match/func_83063DA0.cpp:
 	.pdata      start:0x82227E10 end:0x82227E18
 	.text       start:0x83063DA0 end:0x83063FB4
 

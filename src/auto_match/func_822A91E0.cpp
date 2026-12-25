@@ -5,11 +5,14 @@
 #include <vector>
 
 extern "C" {
-void fn_8265CA20(void *ptr);
+bool fn_8223AAC0(std::tr1::_Ref_count_base *rep);
+void fn_822315A0(std::tr1::_Ref_count_base *rep);
 }
 
-namespace R1 {
-namespace Soundscape {
+namespace R1
+{
+namespace Soundscape
+{
 class AudioVariant_c
 {
   public:
@@ -19,49 +22,30 @@ class AudioVariant_c
 
     char data[0x30];
 };
-}
-}
+} // namespace Soundscape
+} // namespace R1
 
 struct Listener_822A91E0;
-struct RefCount_822A91E0;
 
-extern "C" {
-bool fn_8223AAC0(RefCount_822A91E0 *rep);   // takes a reference unless the count is already zero
-void fn_822315A0(RefCount_822A91E0 *rep);   // drops a reference
+template <> __forceinline void std::tr1::_Ptr_base<Listener_822A91E0>::_Decref()
+{
+    if (_Rep != 0) {
+        fn_822315A0(_Rep);
+    }
 }
 
-// A strong reference to a listener; assigning one only keeps the listener if it is still alive.
-struct ListenerRef_822A91E0 {
-    Listener_822A91E0 *ptr;
-    RefCount_822A91E0 *rep;
+template <>
+__forceinline void std::tr1::_Ptr_base<Listener_822A91E0>::_Reset(Listener_822A91E0 *otherPtr,
+                                                                  std::tr1::_Ref_count_base *otherRep,
+                                                                  bool doThrow)
+{
+    if (otherRep != 0 && fn_8223AAC0(otherRep)) {
+        _Reset0(otherPtr, otherRep);
+    } else if (doThrow) {
+        std::tr1::bad_weak_ptr()._Raise();
+    }
+}
 
-    ListenerRef_822A91E0 &operator=(const ListenerRef_822A91E0 &other)
-    {
-        Reset(other.ptr, other.rep);
-        return *this;
-    }
-    void Reset(Listener_822A91E0 *otherPtr, RefCount_822A91E0 *otherRep)
-    {
-        Listener_822A91E0 *newPtr = 0;
-        RefCount_822A91E0 *newRep = 0;
-        if (otherRep != 0 && fn_8223AAC0(otherRep)) {
-            newRep = otherRep;
-            newPtr = otherPtr;
-        }
-        RefCount_822A91E0 *oldRep = rep;
-        ptr = newPtr;
-        rep = newRep;
-        if (oldRep != 0) {
-            fn_822315A0(oldRep);
-        }
-    }
-    ~ListenerRef_822A91E0()
-    {
-        if (rep != 0) {
-            fn_822315A0(rep);
-        }
-    }
-};
 struct Playback_822A91E0 {
     virtual ~Playback_822A91E0();
 };
@@ -77,7 +61,7 @@ struct PlaybackPtr_822A91E0 {
 };
 
 struct ListenerEntry_822A91E0 {
-    ListenerRef_822A91E0 listener;
+    std::tr1::shared_ptr<Listener_822A91E0> listener;
     int f8;
     int fc;
 };
@@ -89,7 +73,7 @@ struct Range_822A91E0 {
 
 struct Owner_822A91E0 {
     char pad0[0x84c];
-    unsigned int variantId;   // 0x84c
+    unsigned int variantId; // 0x84c
 };
 
 struct Lock_822A91E0;
@@ -105,16 +89,6 @@ void fn_822A8BC0(void *sound, const R1::Soundscape::AudioVariant_c *name);
 }
 
 template <> void std::basic_string<char>::_Tidy(bool built, size_type newSize);
-
-template <> void std::allocator<ListenerEntry_822A91E0>::deallocate(pointer ptr, size_type)
-{
-    fn_8265CA20(ptr);
-}
-
-template <> void std::allocator<Range_822A91E0>::deallocate(pointer ptr, size_type)
-{
-    fn_8265CA20(ptr);
-}
 
 static inline SoundManager_822A91E0 *GetSoundManager()
 {
@@ -155,17 +129,17 @@ class Sound_822A91E0
         }
     }
 
-    Owner_822A91E0 *m_owner;                           // 0x4
-    std::string m_name;                                // 0x8
-    int m_f24;                                         // 0x24
-    Lock_822A91E0 *m_lock;                             // 0x28
-    PlaybackPtr_822A91E0 m_playback;                   // 0x2c
+    Owner_822A91E0 *m_owner;         // 0x4
+    std::string m_name;              // 0x8
+    int m_f24;                       // 0x24
+    Lock_822A91E0 *m_lock;           // 0x28
+    PlaybackPtr_822A91E0 m_playback; // 0x2c
     char pad30[0x44 - 0x30];
-    std::string m_bank;                                // 0x44
+    std::string m_bank; // 0x44
     char pad60[0x70 - 0x60];
-    std::string m_event;                               // 0x70
-    std::vector<ListenerEntry_822A91E0> m_listeners;   // 0x8c
-    std::vector<Range_822A91E0> m_ranges;              // 0x9c
+    std::string m_event;                             // 0x70
+    std::vector<ListenerEntry_822A91E0> m_listeners; // 0x8c
+    std::vector<Range_822A91E0> m_ranges;            // 0x9c
 };
 
 extern "C" void fn_822A91E0(Sound_822A91E0 *self)

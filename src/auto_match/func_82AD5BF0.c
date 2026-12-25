@@ -10,16 +10,17 @@ typedef struct Instr_82AD5BF0 {
     unsigned int flags;  /* 0x08 */
     Def_82AD5BF0 *def;   /* 0x0c */
     char pad10[4];
-    unsigned int src1;   /* 0x14: tagged */
+    unsigned int src1; /* 0x14: tagged */
     char pad18[4];
-    unsigned int mode;   /* 0x1c */
+    unsigned int mode; /* 0x1c */
     char pad20[4];
-    unsigned int src0;   /* 0x24: tagged */
-    unsigned int next;   /* 0x28: tagged */
+    unsigned int src0;             /* 0x24: tagged */
+    unsigned int next;             /* 0x28: tagged */
     struct Instr_82AD5BF0 *target; /* 0x2c */
 } Instr_82AD5BF0;
 
-extern int fn_82AD3B30(void *ctx, void *block, void *instr, unsigned char *flag, Instr_82AD5BF0 **first, Instr_82AD5BF0 **second);
+extern int fn_82AD3B30(void *ctx, void *block, void *instr, unsigned char *flag, Instr_82AD5BF0 **first,
+                       Instr_82AD5BF0 **second);
 
 static __forceinline unsigned char IsPending(Instr_82AD5BF0 *instr)
 {
@@ -129,10 +130,7 @@ unsigned char fn_82AD5BF0(void *ctx, Instr_82AD5BF0 *block, void *instr, int *ki
             return 1;
         }
     } else if (kind == 3) {
-        if (first != (Instr_82AD5BF0 *)value) {
-            return 0;
-        }
-        if (Anchor(second) != (Instr_82AD5BF0 *)value) {
+        if (first != (Instr_82AD5BF0 *)value || Anchor(second) != (Instr_82AD5BF0 *)value) {
             return 0;
         }
     }

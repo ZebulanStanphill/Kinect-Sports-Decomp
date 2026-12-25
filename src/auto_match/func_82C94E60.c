@@ -1,37 +1,50 @@
-typedef struct Ctx { char pad[0x88]; unsigned f88; char pad2[0x780-0x8c]; int f780, f784, f788, f78c; } Ctx;
-int fn_82C94E60(Ctx *c, unsigned *flags, int base, int doB, int doA, int *outV, unsigned *outEq, int *outP)
+typedef struct Decoder_82C94E60 {
+    char pad[0x88];
+    int mbWidth;
+    char pad2[0x780 - 0x8c];
+    int leftIndex, topIndex, dirLeft, dirTop;
+} Decoder_82C94E60;
+
+int fn_82C94E60(Decoder_82C94E60 *dec, unsigned int *flags, short *base, int leftOK, int topOK, int *outDir,
+                unsigned int *outIsTop, short **outPred)
 {
-  int ok = 1;
-  int result = 0;
-  unsigned sel = 0;
-  int v = 0;
-  unsigned cand = 0;
-  if (doA != 0) {
-    v = c->f78c;
-    cand = base - c->f88 * 0x20;
-    sel = cand;
-  }
-  if (doB != 0) {
-    v = c->f788;
-    sel = base - 0x20;
-    if (sel == 0) goto done;
-    if (cand != 0) {
-      short a = ((short *)cand)[c->f784 - 0x10];
-      int d1 = a - ((short *)sel)[c->f780];
-      int d2 = a - ((short *)cand)[c->f784];
-      int a1 = d1 < 0 ? -d1 : d1;
-      int a2 = d2 < 0 ? -d2 : d2;
-      if (a1 < a2) { v = c->f78c; sel = cand; }
+    int useAc = 1;
+    int result = 0;
+    short *top = 0;
+    short *pred = 0;
+    int dir = 0;
+    if (topOK != 0) {
+        dir = dec->dirTop;
+        top = base - dec->mbWidth * 16;
+        pred = top;
     }
-  }
-  if (sel != 0) {
-    result = 1;
-    ok = (*flags & 0x18) ? ok : 0;
-  }
+    if (leftOK != 0) {
+        short *left = base - 16;
+        dir = dec->dirLeft;
+        pred = left;
+        if (left == 0)
+            goto done;
+        if (top != 0) {
+            short corner = top[dec->topIndex - 16];
+            int leftDiff = corner - left[dec->leftIndex];
+            int topDiff = corner - top[dec->topIndex];
+            int leftAbs = leftDiff < 0 ? -leftDiff : leftDiff;
+            int topAbs = topDiff < 0 ? -topDiff : topDiff;
+            if (leftAbs < topAbs) {
+                dir = dec->dirTop;
+                pred = top;
+            }
+        }
+    }
+    if (pred != 0) {
+        result = 1;
+        useAc = (*flags & 0x18) ? useAc : 0;
+    }
 done:
-  *outP = sel;
-  if (ok == 0) v = -1;
-  *outEq = (v == c->f78c);
-  *outV = v;
-  return result;
+    *outPred = pred;
+    if (useAc == 0)
+        dir = -1;
+    *outIsTop = (dir == dec->dirTop);
+    *outDir = dir;
+    return result;
 }

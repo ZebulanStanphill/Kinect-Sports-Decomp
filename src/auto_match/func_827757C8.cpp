@@ -5,28 +5,26 @@ inline void *operator new(unsigned int, void *p)
     return p;
 }
 
-struct Pair_827757C8 {
-    unsigned int a, b, c;
+struct V8_827757C8 {
+    int w[2];
+};
 
-    Pair_827757C8()
-    {
-    }
-
-    Pair_827757C8(const Pair_827757C8 &o) : a(o.a), b(o.b), c(o.c)
-    {
-    }
+struct V16_827757C8 {
+    int w[4];
 };
 
 struct Value_827757C8 {
-    Pair_827757C8 first;
-    Pair_827757C8 second;
+    V8_827757C8 a;
+    V16_827757C8 b;
 
     Value_827757C8()
     {
     }
 
-    Value_827757C8(const Value_827757C8 &o) : first(o.first), second(o.second)
+    Value_827757C8(const Value_827757C8 &o)
     {
+        a = o.a;
+        b = o.b;
     }
 };
 
@@ -39,7 +37,8 @@ struct Entry_827757C8 {
     {
     }
 
-    Entry_827757C8(const Entry_827757C8 &e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value)
+    Entry_827757C8(const Entry_827757C8 &e)
+        : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value)
     {
     }
 
