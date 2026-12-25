@@ -62,8 +62,8 @@ int fn_82EE63E8(Chunk_82EE63E8 *p, unsigned *out)
     }
     for (i = 0; i < cnt; ++i) {
         Rec_82EE63E8 rec;
-        rec.c = 0;
         rec.a = 0;
+        rec.c = 0;
         hr = fn_82E57738(&rec.a, r);
         if (hr < 0)
             return hr;

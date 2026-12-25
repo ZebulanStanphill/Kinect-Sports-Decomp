@@ -9,16 +9,21 @@ typedef struct FreeList_8258B170 {
     Cell_8258B170 **tail;
 } FreeList_8258B170;
 
+typedef struct Pool_8258B170 {
+    int pad00;
+    int recycled;
+    char pad08[0x30];
+    FreeList_8258B170 freeCells;
+} Pool_8258B170;
+
 typedef struct Grid_8258B170 {
     char pad00[0x18];
     int yStride;
     int zStride;
-    char pad28[0x10];
+    char pad20[0x10];
     Cell_8258B170 **cells;
-    char pad3c[8];
-    int recycled;
-    char pad48[0x30];
-    FreeList_8258B170 freeCells;
+    int pad34;
+    Pool_8258B170 pool;
 } Grid_8258B170;
 
 typedef struct SpatialIndex_8258B170 {
@@ -31,6 +36,22 @@ typedef struct Item_8258B170 {
     int firstCell;
     int lastCell;
 } Item_8258B170;
+
+static __forceinline void FreeList_Push(FreeList_8258B170 *list, void **entries)
+{
+    if (list->tail == 0) {
+        list->tail = (Cell_8258B170 **)entries;
+    }
+    *entries = list->head;
+    list->head = (Cell_8258B170 **)entries;
+}
+
+static __forceinline void Pool_Release(Pool_8258B170 *pool, Cell_8258B170 *cell)
+{
+    ++pool->recycled;
+    cell->freeCount = 0;
+    FreeList_Push(&pool->freeCells, cell->entries);
+}
 
 void fn_8258B170(SpatialIndex_8258B170 *self, Item_8258B170 *item, const int *minimum, const int *maximum)
 {
@@ -48,7 +69,6 @@ void fn_8258B170(SpatialIndex_8258B170 *self, Item_8258B170 *item, const int *mi
     Cell_8258B170 **cells = grid->cells;
     int yStride = grid->yStride;
     int zStride = grid->zStride;
-    int yCount;
     int zCount;
     int zOffset;
     Cell_8258B170 **link;
@@ -63,43 +83,31 @@ void fn_8258B170(SpatialIndex_8258B170 *self, Item_8258B170 *item, const int *mi
             zOffset = z * zStride;
             zCount = highZ - z + 1;
             do {
-                if (lowY <= highY) {
-                    Cell_8258B170 **slot = cells + (lowY * yStride + zOffset + lowX);
-                    yCount = highY - lowY + 1;
-                    do {
-                        for (x = lowX; x <= highX; ++x) {
-                            link = &slot[x - lowX];
-                            for (cell = *link; cell != 0; cell = *link) {
-                                entries = cell->entries;
-                                entry = entries;
-                                i = 0;
-                                do {
-                                    void *value = *entry;
-                                    ++i;
-                                    if (value == item) {
-                                        cell->entries[i - 1] = 0;
-                                        ++cell->freeCount;
-                                        break;
-                                    }
-                                    ++entry;
-                                } while (i < 30);
-                                if (cell->freeCount == 30) {
-                                    FreeList_8258B170 *freeCells = &grid->freeCells;
-                                    *link = cell->next;
-                                    ++grid->recycled;
-                                    cell->freeCount = 0;
-                                    if (freeCells->tail == 0) {
-                                        freeCells->tail = (Cell_8258B170 **)entries;
-                                    }
-                                    *entries = freeCells->head;
-                                    freeCells->head = (Cell_8258B170 **)entries;
+                for (y = lowY; y <= highY; ++y) {
+                    Cell_8258B170 **slot = cells + (y * yStride + zOffset + lowX);
+                    for (x = lowX; x <= highX; ++x) {
+                        link = &slot[x - lowX];
+                        for (cell = *link; cell != 0; link = &cell->next, cell = cell->next) {
+                            entries = cell->entries;
+                            entry = entries;
+                            i = 0;
+                            do {
+                                void *value = *entry;
+                                ++i;
+                                if (value == item) {
+                                    cell->entries[i - 1] = 0;
+                                    ++cell->freeCount;
                                     break;
                                 }
-                                link = &cell->next;
+                                ++entry;
+                            } while (i < 30);
+                            if (cell->freeCount == 30) {
+                                *link = cell->next;
+                                Pool_Release(&grid->pool, cell);
+                                break;
                             }
                         }
-                        slot += yStride;
-                    } while (--yCount);
+                    }
                 }
                 zOffset += zStride;
             } while (--zCount);

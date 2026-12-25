@@ -48,9 +48,6 @@ int fn_82C2E4A0(Decoder_82C2E4A0 *dec, Channel_82C2E4A0 *ch, unsigned char useA)
     int idx;
     int k;
     float gain;
-    int *scale;
-    int maxScale;
-    int step;
     int *offsets;
     int numBands;
 
@@ -60,22 +57,18 @@ int fn_82C2E4A0(Decoder_82C2E4A0 *dec, Channel_82C2E4A0 *ch, unsigned char useA)
     if (hr < 0) {
         goto exit;
     }
-    lines = ch->numLines;
     offsets = dec->bandOffsets;
     numBands = dec->numBands;
-    if (lines >= dec->maxLines) {
-        lines = dec->maxLines;
-    }
+    lines = (ch->numLines < dec->maxLines) ? ch->numLines : dec->maxLines;
     for (band = 0; band < numBands; band++) {
         start = offsets[band];
-        end = lines;
-        if (lines >= offsets[band + 1]) {
-            end = offsets[band + 1];
+        end = (lines < offsets[band + 1]) ? lines : offsets[band + 1];
+        if (useA) {
+            idx = (ch->maxScale - ch->scaleA[band]) * ch->scaleStep;
+        } else {
+            idx = (ch->maxScale - ch->scaleB[band]) * ch->scaleStep;
         }
-        maxScale = ch->maxScale;
-        step = ch->scaleStep;
-        idx = useA ? ch->scaleA[band] : ch->scaleB[band];
-        gain = gain_(ch->globalGain - (maxScale - idx) * step + dec->gainOffset);
+        gain = gain_(ch->globalGain - idx + dec->gainOffset);
         for (k = start; k < end; k++) {
             coefs[k] *= gain;
         }

@@ -3,13 +3,14 @@ extern int fn_82A1BB18(void);
 extern void fn_82E58CA8(void *, int, int);
 extern void fn_82A1F2F8(void);
 extern void fn_82F65320(void);
-extern void fn_82E660E0(void);
+extern void fn_82E660E0(void *);
 extern void fn_82E58A90(void *);
 extern void fn_82E2D9C0(void *);
 }
 
-class Item_82EE8A38 {
-public:
+class Item_82EE8A38
+{
+  public:
     virtual void v0();
     virtual void v1();
     virtual void Release();
@@ -17,15 +18,17 @@ public:
     void *f18;
 };
 
-class IA_82EE8A38 {
-public:
+class IA_82EE8A38
+{
+  public:
     virtual void v0();
     virtual void Open();
     virtual void Close();
 };
 
-class IB_82EE8A38 {
-public:
+class IB_82EE8A38
+{
+  public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -85,12 +88,13 @@ extern "C" int fn_82EE8A38(Obj_82EE8A38 *o)
             if (item->f18 != 0) {
                 o->f1c->Put(item);
             } else {
-                fn_82E660E0();
+                fn_82E660E0(item);
             }
             item->Release();
             item = 0;
         }
-        if (o->f18 != 0) goto done;
+        if (o->f18 != 0)
+            goto done;
         o->f1c->Step(&st);
     } while (o->f18 == 0);
 done:

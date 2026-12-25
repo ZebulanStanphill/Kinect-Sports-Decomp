@@ -62,8 +62,8 @@ typedef struct Found_82A2E9B0 {
 extern int fn_82A2E6A8(Volume_82A2E9B0 *volume, File_82A2E9B0 *file, unsigned int offset, int *block,
                        unsigned int *location, int flags);
 extern int fn_82A2E058(Volume_82A2E9B0 *volume, int block, char **page);
-extern unsigned char fn_82A2D578(UnicodeString_82A2E9B0 *pattern, unsigned char *nameStart,
-                                 unsigned int nameSize, unsigned int unicode);
+extern unsigned int fn_82A2D578(UnicodeString_82A2E9B0 *pattern, unsigned char *nameStart,
+                                unsigned int nameSize, unsigned int unicode);
 extern int RtlCompareStringN(char *first, unsigned int firstLength, char *second, unsigned int secondLength,
                              unsigned char caseInsensitive);
 
@@ -81,7 +81,6 @@ int fn_82A2E9B0(Volume_82A2E9B0 *volume, Directory_82A2E9B0 *directory, String_8
     unsigned int offset;
     unsigned int end;
     char *page;
-    char *mapped;
     Entry_82A2E9B0 *entry;
     Entry_82A2E9B0 *pageEnd;
     unsigned int freeOffset;
@@ -118,8 +117,7 @@ int fn_82A2E9B0(Volume_82A2E9B0 *volume, Directory_82A2E9B0 *directory, String_8
             if (status < 0) {
                 break;
             }
-            status = fn_82A2E058(volume, block, &mapped);
-            page = mapped;
+            status = fn_82A2E058(volume, block, &page);
             if (status < 0) {
                 break;
             }

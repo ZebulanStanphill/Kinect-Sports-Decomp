@@ -1,88 +1,113 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-struct Chain_830118C0;
-typedef struct { char pad[8]; struct Info_830118C0 *info; char pad2[0x34-0xc]; unsigned id; } Mid_830118C0;
-typedef struct Info_830118C0 { char pad[0x10]; void *f10; unsigned f14; } Info_830118C0;
-typedef struct Chain_830118C0 { struct Chain_830118C0 *next; int pad; Mid_830118C0 *mid; } Chain_830118C0;
-typedef struct { Chain_830118C0 *pad[0x14]; Chain_830118C0 *f50; } Owner_830118C0;
-typedef struct { unsigned *begin; unsigned *end; } Vec_830118C0;
+typedef struct Info_830118C0 {
+    char pad[0x10];
+    void *key;
+    unsigned int flags;
+} Info_830118C0;
+
+typedef struct Mid_830118C0 {
+    char pad[8];
+    Info_830118C0 *info;
+    char pad2[0x34 - 0xc];
+    unsigned int id;
+} Mid_830118C0;
+
+typedef struct Chain_830118C0 {
+    struct Chain_830118C0 *next;
+    int pad;
+    Mid_830118C0 *mid;
+} Chain_830118C0;
+
+typedef struct Owner_830118C0 {
+    Chain_830118C0 *pad[0x14];
+    Chain_830118C0 *head;
+} Owner_830118C0;
+
+typedef struct Vec_830118C0 {
+    unsigned int *begin;
+    unsigned int *end;
+} Vec_830118C0;
+
 struct Node_830118C0;
-typedef struct { void *p0; void *p4; void (*f8)(struct Node_830118C0 *); } Vt_830118C0;
-typedef struct Node_830118C0 { Vt_830118C0 *vt; int pad4; int pad8; unsigned id; struct Node_830118C0 *next; struct Node_830118C0 *child; } Node_830118C0;
-extern Node_830118C0 *fn_82FAB9C0(char *, void *);
-extern void fn_83033048(Info_830118C0 *);
+
+typedef struct NodeVt_830118C0 {
+    void *p0;
+    void *p4;
+    void (*release)(struct Node_830118C0 *);
+} NodeVt_830118C0;
+
+typedef struct Node_830118C0 {
+    NodeVt_830118C0 *vt;
+    int pad4;
+    int pad8;
+    unsigned int id;
+    struct Node_830118C0 *next;
+    struct Node_830118C0 *child;
+} Node_830118C0;
+
+extern Node_830118C0 *fn_82FAB9C0(char *table, void *key);
+extern void fn_83033048(Info_830118C0 *info);
 extern char *lbl_832642E0;
 
-void fn_830118C0(Owner_830118C0 *p, unsigned param2, Vec_830118C0 *vec)
+static __forceinline unsigned char IsExcepted(Info_830118C0 *info, Vec_830118C0 *vec)
 {
-/*D*/
-  Chain_830118C0 *c;
-  Info_830118C0 *info;
-  unsigned *e;
-  Node_830118C0 *n;
-  unsigned *b;
-  unsigned char found;
-  Node_830118C0 *ch;
-  unsigned *q;
-  Node_830118C0 *obj;
-/*E*/
+    unsigned char hasChild = 0;
+    Node_830118C0 *child = 0;
+    Node_830118C0 *obj;
+    Node_830118C0 *node;
+    unsigned int *q;
 
-  for (c = p->f50; c != 0; c = c->next) {
-    info = c->mid->info;
-    if (param2 != 0 && c->mid->id != param2) continue;
-    if (vec != 0) {
-      found = 0;
-      ch = 0;
-      if (info->f10 != 0 && (obj = fn_82FAB9C0(lbl_832642E0 + 4, info->f10)) != 0) {
-        e = vec->end;
-        b = vec->begin;
-        n = obj;
-        do {
-          for (q = b; q != e; q++) {
-            if (*q == n->id) goto hit;
-          }
-          if (!found && (ch = n->child, ch != 0)) found = 1;
-          n = n->next;
-        } while (n != 0);
-        for (; ch != 0; ch = ch->child) {
-          for (q = b; q != e; q++) {
-            if (*q == ch->id) goto hit;
-          }
+    if (info->key != 0) {
+        obj = fn_82FAB9C0(lbl_832642E0 + 4, info->key);
+        node = obj;
+        if (obj != 0) {
+            while (node != 0) {
+                for (q = vec->begin; q != vec->end; q++) {
+                    if (*q == node->id) {
+                        obj->vt->release(obj);
+                        return 1;
+                    }
+                }
+                if (!hasChild) {
+                    child = node->child;
+                    if (child != 0) {
+                        hasChild = 1;
+                    }
+                    node = node->next;
+                } else {
+                    node = node->next;
+                }
+            }
+            for (; child != 0; child = child->child) {
+                for (q = vec->begin; q != vec->end; q++) {
+                    if (*q == child->id) {
+                        obj->vt->release(obj);
+                        return 1;
+                    }
+                }
+            }
+            obj->vt->release(obj);
         }
-        obj->vt->f8(obj);
-      }
     }
-    found = 0;
-    goto check;
-hit:
-    obj->vt->f8(obj);
-    found = 1;
-check:
-    if (!found && (info->f14 & 0xffffff00) == 0x501100) fn_83033048(info);
-  }
+    return 0;
+}
+
+void fn_830118C0(Owner_830118C0 *self, unsigned int filterId, Vec_830118C0 *vec)
+{
+    Chain_830118C0 *c;
+
+    for (c = self->head; c != 0; c = c->next) {
+        Info_830118C0 *info = c->mid->info;
+        unsigned char excepted;
+        if (filterId != 0 && c->mid->id != filterId) {
+            continue;
+        }
+        if (vec != 0) {
+            excepted = IsExcepted(info, vec);
+        } else {
+            excepted = 0;
+        }
+        if (!excepted && (info->flags & 0xffffff00) == 0x501100) {
+            fn_83033048(info);
+        }
+    }
 }

@@ -14,31 +14,32 @@ extern int fn_82A20370(const char **cursor, unsigned int *remaining, char delimi
 extern int RtlCompareStringN(const char *first, unsigned int firstSize, const char *second,
                              unsigned int secondSize, unsigned char ignoreCase);
 
-static __forceinline void StripLeadingSlash(const char **name, unsigned int *length)
+static __forceinline unsigned char HashName(const char *name, unsigned int length)
 {
-    if (*length && **name == '\\') {
-        --*length;
-        ++*name;
+    const char *cursor = name;
+    unsigned int remaining = length;
+    unsigned char hash;
+
+    fn_82A20370(&cursor, &remaining, ':');
+    if (remaining != 0 && *cursor == '\\') {
+        remaining--;
+        cursor++;
     }
+    hash = (unsigned char)remaining;
+    while (remaining != 0) {
+        char c = *cursor;
+        remaining--;
+        cursor++;
+        hash = (unsigned char)(tolower(c) ^ (hash * 17));
+    }
+    return hash;
 }
 
 unsigned int fn_82A21DC0(const Table_82A21DC0 *self, unsigned int first, const char *name,
                          unsigned int length, int folding)
 {
-    const char *key = name;
-    unsigned int keyLength = length;
-    unsigned char hash;
+    unsigned char hash = HashName(name, length);
     unsigned int i;
-
-    fn_82A20370(&key, &keyLength, ':');
-    {
-        const char *cursor = key;
-        unsigned int remaining = keyLength;
-        StripLeadingSlash(&cursor, &remaining);
-        hash = (unsigned char)remaining;
-        for (; remaining; --remaining)
-            hash = (unsigned char)(tolower(*cursor++) ^ (hash * 17));
-    }
 
     for (i = first; i < self->limit; ++i) {
         const unsigned int *entry =
@@ -47,32 +48,36 @@ unsigned int fn_82A21DC0(const Table_82A21DC0 *self, unsigned int first, const c
         if (*(const unsigned char *)record == hash) {
             const char *candidate = record + 1;
             unsigned int candidateLength = ((const unsigned char *)entry)[1] - 1;
-            int diff;
 
             if (folding) {
-                const char *a = name;
-                unsigned int aLength = length;
-                const char *b = candidate;
                 unsigned int bLength = candidateLength;
+                const char *b = candidate;
+                unsigned int aLength = length;
+                const char *a = name;
+
                 if (length == candidateLength &&
-                    !RtlCompareStringN(name, length, candidate, candidateLength, 1))
+                    RtlCompareStringN(name, length, candidate, candidateLength, 1) == 0)
                     return i;
                 fn_82A20370(&a, &aLength, ':');
                 fn_82A20370(&b, &bLength, ':');
-                {
-                    StripLeadingSlash(&a, &aLength);
-                    StripLeadingSlash(&b, &bLength);
-                    if (aLength != bLength)
-                        continue;
-                    diff = RtlCompareStringN(a, aLength, b, bLength, 1);
+                if (aLength != 0 && *a == '\\') {
+                    aLength--;
+                    a++;
                 }
+                if (bLength != 0 && *b == '\\') {
+                    bLength--;
+                    b++;
+                }
+                if (aLength != bLength)
+                    continue;
+                if (RtlCompareStringN(a, aLength, b, bLength, 1) == 0)
+                    return i;
             } else {
                 if (length != candidateLength)
                     continue;
-                diff = memcmp(name, candidate, length);
+                if (memcmp(name, candidate, length) == 0)
+                    return i;
             }
-            if (!diff)
-                return i;
         }
     }
     return (unsigned int)-1;

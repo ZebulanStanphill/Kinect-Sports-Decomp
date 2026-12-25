@@ -28,7 +28,8 @@ extern "C" void fn_82D92F30(hkpConstraintOwner *self, hkpConstraintInstance *con
 
 static HK_FORCE_INLINE hkpModifierConstraintAtom *findLastModifier(hkpConstraintInstance *instance)
 {
-    hkpModifierConstraintAtom *modifier = instance->m_constraintModifiers;
+    hkpModifierConstraintAtom **head = &instance->m_constraintModifiers;
+    hkpModifierConstraintAtom *modifier = *head;
     if (!modifier) {
         return HK_NULL;
     }
@@ -87,7 +88,7 @@ extern "C" void fn_82DBBF60(hkpConstraintInstance *instance, hkpConstraintOwner 
 
         usedFlags &= instance->m_entities[0]->m_responseModifierFlags |
                      instance->m_entities[1]->m_responseModifierFlags;
-        int additionalSchemaSize = lbl_82142544[usedFlags & 7];
+        hkUint16 additionalSchemaSize = lbl_82142544[usedFlags & 7];
         constraintOwner.m_constraintInfo.m_sizeOfSchemas -= additionalSchemaSize;
         reinterpret_cast<ConstraintInternal_82DBBF60 *>(instance->m_internal)->m_sizeOfSchemas -=
             additionalSchemaSize;

@@ -1,73 +1,112 @@
-// Open-addressing hash set add with a cached hash (Scaleform-style HashSetCachedBase::add).
-extern "C" void fn_8276B628(void *m, void *a, int n);
+// Open-addressing hash set add with a cached hash (Scaleform HashSetCachedBase::add
+// for GHashNode<KerningPair, float>).
+extern "C" void fn_8276B628(void *m, void *a, unsigned int n);
 
-inline void *operator new(unsigned int, void *p) throw() { return p; }
+inline void *operator new(unsigned int, void *p) throw()
+{
+    return p;
+}
 
-struct Raw_8276D5E8 { int w[2]; };
+struct KerningPair_8276D5E8 {
+    unsigned short char0;
+    unsigned short char1;
+};
+
 struct Value_8276D5E8 {
-  unsigned short a, b; float c;
-  Value_8276D5E8() {}
-  Value_8276D5E8(const Value_8276D5E8 &s) : a(s.a), b(s.b), c(s.c) {}
-  void set(const Value_8276D5E8 &k) { *(Raw_8276D5E8 *)this = *(const Raw_8276D5E8 *)&k; }
-};
-struct Entry_8276D5E8 {
-  int NextInChain;
-  unsigned int HashValue;
-  Value_8276D5E8 Value;
-  Entry_8276D5E8(const Value_8276D5E8 &k, int next) : NextInChain(next) { Value_8276D5E8 *v = &Value; v->a = k.a; v->b = k.b; v->c = k.c; }
-  Entry_8276D5E8(const Entry_8276D5E8 &e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) {}
-  bool IsEmpty() const { return NextInChain == -2; }
-  unsigned int GetCachedHash(unsigned int mask) const { return HashValue; }
-  void SetCachedHash(unsigned int h) { HashValue = h; }
+    KerningPair_8276D5E8 first;
+    float second;
+
+    Value_8276D5E8()
+    {
+    }
+
+    Value_8276D5E8(const Value_8276D5E8 &other) : first(other.first), second(other.second)
+    {
+    }
 };
 
-struct Table_8276D5E8 { unsigned int EntryCount; unsigned int SizeMask; };
+struct Entry_8276D5E8 {
+    int nextInChain;
+    unsigned int hashValue;
+    Value_8276D5E8 value;
+
+    Entry_8276D5E8(const Value_8276D5E8 &key, int next) : nextInChain(next), value(key)
+    {
+    }
+
+    Entry_8276D5E8(const Entry_8276D5E8 &entry)
+        : nextInChain(entry.nextInChain), hashValue(entry.hashValue), value(entry.value)
+    {
+    }
+
+    bool isEmpty() const
+    {
+        return nextInChain == -2;
+    }
+};
+
+struct Table_8276D5E8 {
+    unsigned int entryCount;
+    unsigned int sizeMask;
+};
 
 struct Hash_8276D5E8 {
-  Table_8276D5E8 *pTable;
-  Entry_8276D5E8 &E(unsigned int index) { return ((Entry_8276D5E8 *)(pTable + 1))[index]; }
-  void setRawCapacity(void *a, unsigned int n) { fn_8276B628(this, a, n); }
-  void CheckExpand(void *a) {
-    if (pTable == 0)
-      setRawCapacity(a, 8);
-    else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4)
-      setRawCapacity(a, (pTable->SizeMask + 1) * 2);
-  }
+    Table_8276D5E8 *table;
+
+    Entry_8276D5E8 &entryAt(unsigned int index)
+    {
+        return ((Entry_8276D5E8 *)(table + 1))[index];
+    }
+
+    void setRawCapacity(void *allocator, unsigned int newSize)
+    {
+        fn_8276B628(this, allocator, newSize);
+    }
+
+    void checkExpand(void *allocator)
+    {
+        if (table == 0) {
+            setRawCapacity(allocator, 8);
+        } else if (table->entryCount * 5 > (table->sizeMask + 1) * 4) {
+            setRawCapacity(allocator, (table->sizeMask + 1) * 2);
+        }
+    }
 };
 
-extern "C" void fn_8276D5E8(Hash_8276D5E8 *m, void *a, const Value_8276D5E8 &key, unsigned int hashValue)
+extern "C" void fn_8276D5E8(Hash_8276D5E8 *self, void *allocator, const Value_8276D5E8 &key,
+                            unsigned int hashValue)
 {
-  m->CheckExpand(a);
-  hashValue &= m->pTable->SizeMask;
-  m->pTable->EntryCount++;
-  int index = hashValue;
-  Entry_8276D5E8 *naturalEntry = &m->E(index);
-  if (naturalEntry->IsEmpty()) {
-    new (naturalEntry) Entry_8276D5E8(key, -1);
-  } else {
-    int blankIndex = index;
-    do {
-      blankIndex = (blankIndex + 1) & m->pTable->SizeMask;
-    } while (!m->E(blankIndex).IsEmpty());
-    Entry_8276D5E8 *blankEntry = &m->E(blankIndex);
-    if (naturalEntry->GetCachedHash(m->pTable->SizeMask) == (unsigned int)index) {
-      new (blankEntry) Entry_8276D5E8(*naturalEntry);
-      naturalEntry->Value.set(key);
-      naturalEntry->NextInChain = blankIndex;
+    self->checkExpand(allocator);
+    hashValue &= self->table->sizeMask;
+    self->table->entryCount++;
+    int index = hashValue;
+    Entry_8276D5E8 *naturalEntry = &self->entryAt(index);
+    if (naturalEntry->isEmpty()) {
+        new (naturalEntry) Entry_8276D5E8(key, -1);
     } else {
-      int collidedIndex = naturalEntry->GetCachedHash(m->pTable->SizeMask);
-      for (;;) {
-        Entry_8276D5E8 *e = &m->E(collidedIndex);
-        if (e->NextInChain == index) {
-          new (blankEntry) Entry_8276D5E8(*naturalEntry);
-          e->NextInChain = blankIndex;
-          break;
+        int blankIndex = index;
+        do {
+            blankIndex = (blankIndex + 1) & self->table->sizeMask;
+        } while (!self->entryAt(blankIndex).isEmpty());
+        Entry_8276D5E8 *blankEntry = &self->entryAt(blankIndex);
+        if (naturalEntry->hashValue == (unsigned int)index) {
+            new (blankEntry) Entry_8276D5E8(*naturalEntry);
+            naturalEntry->value = key;
+            naturalEntry->nextInChain = blankIndex;
+        } else {
+            int collidedIndex = naturalEntry->hashValue;
+            for (;;) {
+                Entry_8276D5E8 *entry = &self->entryAt(collidedIndex);
+                if (entry->nextInChain == index) {
+                    new (blankEntry) Entry_8276D5E8(*naturalEntry);
+                    entry->nextInChain = blankIndex;
+                    break;
+                }
+                collidedIndex = entry->nextInChain;
+            }
+            naturalEntry->value = key;
+            naturalEntry->nextInChain = -1;
         }
-        collidedIndex = e->NextInChain;
-      }
-      naturalEntry->Value.set(key);
-      naturalEntry->NextInChain = -1;
     }
-  }
-  naturalEntry->SetCachedHash(hashValue);
+    naturalEntry->hashValue = hashValue;
 }

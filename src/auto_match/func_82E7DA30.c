@@ -1,27 +1,33 @@
 typedef struct Unk_82E7DA30 Unk_82E7DA30;
+
 typedef struct UnkVtbl_82E7DA30 {
     void *slot0;
     void *slot1;
     unsigned long (*Release)(Unk_82E7DA30 *self);
 } UnkVtbl_82E7DA30;
+
 struct Unk_82E7DA30 {
     UnkVtbl_82E7DA30 *vt;
 };
 
 typedef struct Source_82E7DA30 Source_82E7DA30;
+
 typedef struct SourceVtbl_82E7DA30 {
     void *slot0[4];
     long (*Get)(Source_82E7DA30 *self, const void *id, int flags, Unk_82E7DA30 **out);
 } SourceVtbl_82E7DA30;
+
 struct Source_82E7DA30 {
     SourceVtbl_82E7DA30 *vt;
 };
 
 typedef struct Target_82E7DA30 Target_82E7DA30;
+
 typedef struct TargetVtbl_82E7DA30 {
     void *slot0[26];
     long (*SetValue)(Target_82E7DA30 *self, const void *id, void *data, unsigned int size);
 } TargetVtbl_82E7DA30;
+
 struct Target_82E7DA30 {
     TargetVtbl_82E7DA30 *vt;
 };
@@ -76,20 +82,26 @@ long fn_82E7DA30(Self_82E7DA30 *self, Target_82E7DA30 *target)
         hr = 0;
     } else {
         hr = fn_82E57A78(list, &count);
-        if (hr < 0) goto done;
+        if (hr < 0)
+            goto done;
         hr = fn_82EF1A70(&builder.blob, count);
-        if (hr < 0) goto done;
+        if (hr < 0)
+            goto done;
         for (i = 0; i < count; i++) {
             hr = fn_82E58808(list, i, &str);
-            if (hr < 0) goto done;
+            if (hr < 0)
+                goto done;
             hr = fn_82E7BF78(str, 0x104, &len);
-            if (hr < 0) goto done;
+            if (hr < 0)
+                goto done;
             size = len + 2;
             len = size;
             hr = fn_82EF1A70(&builder.blob, size);
-            if (hr < 0) goto done;
+            if (hr < 0)
+                goto done;
             hr = fn_82EF0F88(&builder.blob, str, size);
-            if (hr < 0) goto done;
+            if (hr < 0)
+                goto done;
         }
         hr = target->vt->SetValue(target, lbl_8214C130, builder.blob.data, builder.blob.size);
     }

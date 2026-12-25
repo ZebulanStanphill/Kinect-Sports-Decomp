@@ -1,4 +1,5 @@
 #include "stdext/xmemory.h"
+#include <string.h>
 
 extern "C" {
 void *fn_8251F720(const char *path, int flags);
@@ -10,16 +11,6 @@ void fn_82240378(void *s, void *other);
 void fn_82230300(void *s, int tidy, int keep);
 void fn_82326E10(void *ret, void *map, void *node);
 }
-
-static unsigned int slen(const char *s)
-{
-    const char *e = s;
-    while (*e++)
-        ;
-    return e - s - 1;
-}
-
-inline void *operator new(unsigned int, void *p) { return p; }
 
 struct String {
     int data[7];
@@ -67,7 +58,7 @@ extern "C" void fn_8228F108(Owner *self, const char *path)
         Rec *r = buf;
         Rec *end = buf + fn_8251FBA8(buf) / sizeof(Rec);
         for (; r < end; r++) {
-            if (slen(r->name) != 0) {
+            if (strlen(r->name) != 0) {
                 String s;
                 Pair p;
                 fn_82230110(&s, r->name);

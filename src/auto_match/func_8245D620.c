@@ -17,8 +17,10 @@ extern unsigned char *fn_82522D98(unsigned int);
 extern void fn_82522ED8(void *);
 extern void fn_82A1DDC0(void *, const void *, unsigned int);
 
-unsigned int fn_8245D620(Source_8245D620 *self, unsigned char **data, unsigned int *size)
+unsigned int fn_8245D620(Source_8245D620 *param, unsigned char **data, unsigned int *size)
 {
+    /* Local copy of the first parameter is numbered like the original's this pointer. */
+    Source_8245D620 *self = param;
     unsigned int zero = 0;
     unsigned int result = zero;
     unsigned int published = 1;
@@ -39,7 +41,6 @@ unsigned int fn_8245D620(Source_8245D620 *self, unsigned char **data, unsigned i
         if (self->suffix != 0 && self->suffixSize > 0) {
             unsigned int totalSize;
             unsigned char *buffer;
-            unsigned char *suffix;
             unsigned char *trailer;
             unsigned int header[7];
             unsigned int i;
@@ -50,24 +51,26 @@ unsigned int fn_8245D620(Source_8245D620 *self, unsigned char **data, unsigned i
                 self->combined = (unsigned char *)zero;
             }
             self->combinedSize = zero;
-            totalSize = self->suffixSize + self->dataSize + sizeof(header);
-            buffer = fn_82522D98(totalSize);
-            self->combined = buffer;
-            if (buffer == 0) {
+            totalSize = self->dataSize + self->suffixSize + sizeof(header);
+            self->combined = fn_82522D98(totalSize);
+            if (self->combined == 0) {
                 result = 0xe;
             } else {
+                unsigned char *cursor;
+
                 self->combinedSize = totalSize;
                 header[4] = published;
-                header[5] = 2;
                 header[6] = 0x53505356;
+                header[5] = 2;
+                cursor = self->combined;
                 header[1] = self->dataSize;
-                header[0] = buffer - self->combined;
-                fn_82A1DDC0(buffer, self->data, self->dataSize);
-                suffix = self->dataSize + buffer;
+                header[0] = cursor - self->combined;
+                fn_82A1DDC0(cursor, self->data, self->dataSize);
+                cursor = self->dataSize + cursor;
                 header[3] = self->suffixSize;
-                header[2] = suffix - self->combined;
-                fn_82A1DDC0(suffix, self->suffix, self->suffixSize);
-                trailer = suffix + self->suffixSize;
+                header[2] = cursor - self->combined;
+                fn_82A1DDC0(cursor, self->suffix, self->suffixSize);
+                trailer = cursor + param->suffixSize;
                 for (i = 0; i < 7; ++i) {
                     trailer[3] = field[0];
                     trailer[2] = field[1];

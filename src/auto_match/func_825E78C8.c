@@ -1,103 +1,85 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82522ED8();
+typedef struct Array_825E78C8 {
+    void *data;         /* 0x00 */
+    void *current;      /* 0x04 */
+    unsigned int pad08; /* 0x08 */
+    unsigned int pad0c; /* 0x0c */
+    unsigned int count; /* 0x10 */
+} Array_825E78C8;
 
+typedef struct Node_825E78C8 {
+    int key;                           /* 0x00 */
+    char pad04[0x30];                  /* 0x04 */
+    Array_825E78C8 items;              /* 0x34 */
+    struct Node_825E78C8 *forward[16]; /* 0x48 */
+} Node_825E78C8;
 
-int fn_825E78C8(uint *param_1,int param_2)
+typedef struct Pool_825E78C8 {
+    char pad00[0x0c];
+    int count;          /* 0x0c */
+    Node_825E78C8 **sp; /* 0x10 */
+} Pool_825E78C8;
 
+typedef struct SkipList_825E78C8 {
+    int level;            /* 0x00 */
+    int count;            /* 0x04 */
+    Node_825E78C8 header; /* 0x08 */
+    char pad90[4];        /* 0x90 */
+    Pool_825E78C8 *pool;  /* 0x94 */
+} SkipList_825E78C8;
+
+extern void fn_82522ED8(void *ptr);
+
+static __forceinline void ClearArray(Array_825E78C8 *items)
 {
-  uint *puVar1;
-  int uVar2;
-  uint *puVar3;
-  int uVar4;
-  uint *puVar5;
-  int iVar6;
-  uint *puVar7;
-  uint uVar8;
-  int lVar9;
-  int iVar10;
-  int aiStack_a8 [16];
-  
-  uVar8 = *param_1;
-  uVar4 = uVar8;
-  puVar3 = param_1 + 2;
-  puVar5 = puVar3;
-  if ((int)uVar8 >= 0) {
-    lVar9 = (uVar4 + 0x12) * 4;
-    do {
-      iVar6 = (int)lVar9;
-      puVar7 = *(uint **)(iVar6 + (int)puVar5);
-      while ((puVar1 = puVar7, puVar1 != puVar3)) {
-        if((int)*puVar1>=param_2)break;puVar5 = puVar1;
-        puVar7 = *(uint **)(iVar6 + (int)puVar1);
-      }
-      *(uint **)((int)aiStack_a8-0x48 + iVar6) = puVar5;
-      uVar4 = uVar4 - 1;
-      lVar9 = lVar9 + -4;
-    } while (uVar4 >= 0);
-  }
-  puVar5 = (uint *)puVar5[0x12];
-  if ((puVar5 == puVar3) || ((int)*puVar5 != (int)param_2)) {
-    uVar2 = 0;
-  }
-  else {
-    iVar6 = 0;
-    if ((int)uVar8 >= 0) {
-      iVar10 = 0x48;
-      do {
-        puVar7 = (uint *)(*(int *)((int)aiStack_a8-0x48 + iVar10) + iVar10);
-        if ((uint *)*puVar7 != puVar5) break;
-        {unsigned value=*(uint *)(iVar10+(int)puVar5);
-        iVar6 = iVar6 + 1;
-        iVar10 = iVar10 + 4;
-        *puVar7 = value;}
-      } while (iVar6 <= (int)*param_1);
+    if (items->data != 0) {
+        unsigned int j;
+        for (j = 0; j < items->count; ++j) {
+        }
+        items->current = items->data;
+        items->count = 0;
+        fn_82522ED8(items->data);
     }
-    while ((0 < (int)*param_1 && ((uint *)param_1[*param_1 + 0x14] == puVar3))) {
-      *param_1 = *param_1 - 1;
-    }
-    param_1[1] = param_1[1] - 1;
-    {uint *v=puVar5+0xd; if (v[0] != 0) {
-      uVar8 = 0;
-      if (v[4] != 0) {
-        do {
-          uVar8 = uVar8 + 1;
-        } while (uVar8 < v[4]);
-      }
-      v[1] = v[0];
-      v[4] = 0;
-      fn_82522ED8(v[0]);
-    }}
-    uVar8 = param_1[0x25];
-    uVar2 = 1;
-    *(uint **)(*(int *)(uVar8 + 0xc) * 4 + *(int *)(uVar8 + 0x10)) = puVar5;
-    *(int *)(uVar8 + 0xc) = *(int *)(uVar8 + 0xc) + 1;
-  }
-  return uVar2;
 }
 
+int fn_825E78C8(SkipList_825E78C8 *self, int key)
+{
+    Node_825E78C8 *update[16];
+    Node_825E78C8 *header = &self->header;
+    Node_825E78C8 *curr = header;
+    int i;
+    Node_825E78C8 *node;
+
+    for (i = self->level; i >= 0; --i) {
+        while (curr->forward[i] != header && curr->forward[i]->key < key) {
+            curr = curr->forward[i];
+        }
+        update[i] = curr;
+    }
+
+    node = curr->forward[0];
+    if (node == header || node->key != key) {
+        return 0;
+    }
+
+    for (i = 0; i <= self->level; ++i) {
+        Node_825E78C8 **slot = &update[i]->forward[i];
+        if (*slot != node) {
+            break;
+        }
+        *slot = node->forward[i];
+    }
+
+    while (self->level > 0 && self->header.forward[self->level] == header) {
+        self->level--;
+    }
+    self->count--;
+
+    ClearArray(&node->items);
+
+    {
+        Pool_825E78C8 *pool = self->pool;
+        pool->sp[pool->count] = node;
+        pool->count++;
+    }
+    return 1;
+}

@@ -48,7 +48,7 @@ typedef struct Material_82543440 {
 
 extern void fn_826397C8(Device_82543440 *device, int sampler, unsigned int anisotropy);
 extern void fn_82639380(Device_82543440 *device, int sampler, unsigned int filter);
-extern void fn_82639528(Device_82543440 *device, int sampler);
+extern void fn_82639528(Device_82543440 *device, int sampler, unsigned int filter);
 extern void fn_8263CBB0(Device_82543440 *device, int sampler, void *resource, unsigned __int64 dirty);
 
 static __forceinline void SetAddressU(Device_82543440 *device, int index, unsigned int value)
@@ -82,7 +82,6 @@ void fn_82543440(Device_82543440 **device, Material_82543440 *material, Bindings
     Binding_82543440 *binding;
     Texture_82543440 *texture;
     unsigned int frame;
-    void *resource;
     Frames_82543440 *frames;
 
     for (i = 0; i < bindings->count; i++) {
@@ -94,10 +93,11 @@ void fn_82543440(Device_82543440 **device, Material_82543440 *material, Bindings
         if (binding->anisotropy > 1) {
             fn_826397C8(*device, binding->sampler, binding->anisotropy);
             fn_82639380(*device, binding->sampler, 4);
+            fn_82639528(*device, binding->sampler, 4);
         } else {
             fn_82639380(*device, binding->sampler, 1);
+            fn_82639528(*device, binding->sampler, 1);
         }
-        fn_82639528(*device, binding->sampler);
         if (texture->type != 4) {
             fn_8263CBB0(*device, binding->sampler, texture->resource,
                         0x8000000000000000ULL >> (unsigned int)(binding->sampler + 32));

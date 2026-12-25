@@ -1,14 +1,14 @@
 typedef struct Spot_8235D350 {
-    char name[0x40];  /* 0x00 */
-    int type;         /* 0x40 */
-    int away;         /* 0x44 */
-    int home;         /* 0x48 */
+    char name[0x40]; /* 0x00 */
+    int type;        /* 0x40 */
+    int away;        /* 0x44 */
+    int home;        /* 0x48 */
 } Spot_8235D350;
 
 typedef struct Game_8235D350 {
     char pad0[0x1ba4];
-    Spot_8235D350 *spots;    /* 0x1ba4 */
-    unsigned int spotCount;  /* 0x1ba8 */
+    Spot_8235D350 *spots;   /* 0x1ba4 */
+    unsigned int spotCount; /* 0x1ba8 */
 } Game_8235D350;
 
 typedef struct Indices_8235D350 {
@@ -63,10 +63,15 @@ const char *fn_8235D350(Game_8235D350 *game, int type, int side, int useIndex, i
         }
         return "";
     }
-    if (useIndex != 0) {
-        name = spots[matches.first[index]].name;
-    } else {
-        name = spots[matches.first[RandomIndex_8235D350(size)]].name;
+    {
+        unsigned int picked;
+
+        if (useIndex != 0) {
+            picked = matches.first[index];
+        } else {
+            picked = matches.first[RandomIndex_8235D350(size)];
+        }
+        name = spots[picked].name;
     }
     if (matches.first != 0) {
         fn_8265CA20(matches.first);

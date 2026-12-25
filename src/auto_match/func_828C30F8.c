@@ -64,6 +64,7 @@ It_828C30F8 *fn_828C30F8(It_828C30F8 *out, Tree_828C30F8 *t, Node_828C30F8 *nn, 
         n = (unsigned char)addleft ? n->left : n->right;
     }
     tmp = where;
+    w2 = where;
     if ((unsigned char)addleft) {
         if (where == t->head->left) {
             r = helper_Insert_828C2EF8(&tmp, t, 1, where, nn);
@@ -72,17 +73,17 @@ It_828C30F8 *fn_828C30F8(It_828C30F8 *out, Tree_828C30F8 *t, Node_828C30F8 *nn, 
             return out;
         }
         fn_828C1F70(&tmp);
+        w2 = tmp;
     }
-    w2 = tmp;
     if (cmp(&w2->key, k) < 0) {
         r = helper_Insert_828C2EF8(&tmp, t, addleft, where, nn);
         out->node = r->node;
         out->inserted = 1;
-    } else {
-        fn_828A7378((char *)t + 0xd, k);
-        fn_8265CA20(nn);
-        out->node = w2;
-        out->inserted = 0;
+        return out;
     }
+    fn_828A7378((char *)t + 0xd, k);
+    fn_8265CA20(nn);
+    out->node = w2;
+    out->inserted = 0;
     return out;
 }

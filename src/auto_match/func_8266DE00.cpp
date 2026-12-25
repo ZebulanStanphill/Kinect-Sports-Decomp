@@ -22,17 +22,39 @@ void fn_8266C630(Renderer_8266DE00 *self);
 }
 
 struct Item_8266DE00 {
-    unsigned int IsReady() { return fn_8266F580(this); }
-    void *GetTarget() { return fn_8266F688(this); }
-    int IsEnabled() { return fn_8266F680(this); }
-    int IsHidden() { return fn_8266F6A0(this); }
-    unsigned int GetLayers() { return fn_8266F6B0(this); }
-    void Draw(Device_8266DE00 *device) { fn_82670438(this, device); }
+    unsigned int IsReady()
+    {
+        return fn_8266F580(this);
+    }
+
+    void *GetTarget()
+    {
+        return fn_8266F688(this);
+    }
+
+    int IsEnabled()
+    {
+        return fn_8266F680(this);
+    }
+
+    int IsHidden()
+    {
+        return fn_8266F6A0(this);
+    }
+
+    unsigned int GetLayers()
+    {
+        return fn_8266F6B0(this);
+    }
+
+    void Draw(Device_8266DE00 *device)
+    {
+        fn_82670438(this, device);
+    }
 };
 
 // The shared_ptr release is out of line (fn_822315A0).
-template <>
-__forceinline void std::tr1::_Ptr_base<Item_8266DE00>::_Decref()
+template <> __forceinline void std::tr1::_Ptr_base<Item_8266DE00>::_Decref()
 {
     if (_Rep != 0) {
         fn_822315A0(_Rep);
@@ -40,8 +62,7 @@ __forceinline void std::tr1::_Ptr_base<Item_8266DE00>::_Decref()
 }
 
 // weak_ptr::lock is out of line (fn_8266D9F0).
-template <>
-std::tr1::shared_ptr<Item_8266DE00> std::tr1::weak_ptr<Item_8266DE00>::lock() const;
+template <> std::tr1::shared_ptr<Item_8266DE00> std::tr1::weak_ptr<Item_8266DE00>::lock() const;
 
 struct Entry_8266DE00 {
     std::tr1::weak_ptr<Item_8266DE00> item;
@@ -49,10 +70,12 @@ struct Entry_8266DE00 {
 };
 
 struct Context_8266DE00;
+
 struct ContextVtbl_8266DE00 {
     void *slots[42];
     void (*SetDevice)(Context_8266DE00 *self, Device_8266DE00 *device);
 };
+
 struct Context_8266DE00 {
     ContextVtbl_8266DE00 *vt;
 };
@@ -80,14 +103,16 @@ extern "C" void fn_8266DE00(Renderer_8266DE00 *self, int enabledOnly, void *targ
     fn_8266C540(self);
     for (std::vector<Entry_8266DE00>::iterator it = self->entries.begin(); it != self->entries.end(); ++it) {
         std::tr1::shared_ptr<Item_8266DE00> item = it->item.lock();
-        Item_8266DE00 *p = item.get();
-        if (p != 0 && p->IsReady()) {
-            void *itemTarget = p->GetTarget();
-            if (enabledOnly == 0 || p->IsEnabled() != 0) {
-                if (itemTarget == 0 || itemTarget == target || target == 0) {
-                    if (p->IsHidden() == 0 && (p->GetLayers() & self->layerMask) == 0) {
-                        drawn = 1;
-                        p->Draw(*current);
+        if (item.get() != 0) {
+            Item_8266DE00 *p = item.get();
+            if (p->IsReady()) {
+                void *itemTarget = p->GetTarget();
+                if (enabledOnly == 0 || p->IsEnabled() != 0) {
+                    if (itemTarget == 0 || itemTarget == target || target == 0) {
+                        if (p->IsHidden() == 0 && (self->layerMask & p->GetLayers()) == 0) {
+                            drawn = 1;
+                            p->Draw(*current);
+                        }
                     }
                 }
             }
