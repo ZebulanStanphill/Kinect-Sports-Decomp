@@ -27,26 +27,35 @@ typedef struct Name_8286E460 {
 extern unsigned char fn_828647C0(Elem_8286E460 *e, int name);
 extern void fn_82864898(Name_8286E460 *n);
 extern int fn_82864988(Name_8286E460 *n, const char *s);
-extern void fn_82865170();
-extern void fn_82866418();
+extern void fn_82865170(void);
+extern void fn_82866418(void);
+
+static __forceinline Elem_8286E460 *FindBank_8286E460(Elem_8286E460 *first, Elem_8286E460 *last, int key)
+{
+    for (; first != last; ++first) {
+        if (fn_828647C0(first, key))
+            break;
+    }
+    return first;
+}
 
 unsigned int fn_8286E460(Obj_8286E460 *self, Vec_8286E460 *v, int arg)
 {
-    Elem_8286E460 *it = v->begin;
-    Elem_8286E460 *end = v->end;
+    Elem_8286E460 *found;
     unsigned char failed = 0;
     Name_8286E460 name;
-    int key;
-    unsigned int hr;
+    Elem_8286E460 *first = v->begin;
+    Elem_8286E460 *last = v->end;
+    int key = fn_82864988(&name, "Init.bnk");
 
-    key = fn_82864988(&name, "Init.bnk");
-    for (; it != end; it++) {
-        if (fn_828647C0(it, key) != 0)
-            break;
-    }
+    found = FindBank_8286E460(first, last, key);
     fn_82864898(&name);
 
-    if (it == v->end || it == v->begin) {
+    if (found != v->end && found != v->begin)
+        return 0xA0100000;
+
+    {
+        Elem_8286E460 *it;
         for (it = v->begin; it != v->end; it++) {
             if (self->vt->Load(self, it, arg) < 0) {
                 fn_82865170();
@@ -54,11 +63,6 @@ unsigned int fn_8286E460(Obj_8286E460 *self, Vec_8286E460 *v, int arg)
                 failed = 1;
             }
         }
-        hr = 0xA0100000;
-        if (failed != 1)
-            hr = 0x20100000;
-    } else {
-        hr = 0xA0100000;
     }
-    return hr;
+    return (failed == 1) ? 0xA0100000 : 0x20100000;
 }

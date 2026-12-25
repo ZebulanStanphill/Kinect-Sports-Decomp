@@ -38,9 +38,9 @@ extern const float lbl_821CA45C[2];
 
 extern unsigned int strlen(const char *text);
 
-static __forceinline const char *EffectName(const String_824C9D48 *name)
+static __forceinline const char *EffectName(unsigned int capacity, const String_824C9D48 *name)
 {
-    if (name->capacity >= 16) {
+    if (capacity >= 16) {
         return name->text.heap;
     }
     return name->text.local;
@@ -65,7 +65,7 @@ void fn_824C9D48(Player_824C9D48 *self, const char *name)
         Range_824C9D48 *range;
         Range_824C9D48 *last;
         fn_82230360(&self->name, name, strlen(name));
-        fn_824C7510(self->audio, EffectName(&effect->name));
+        fn_824C7510(self->audio, EffectName(effect->name.capacity, &effect->name));
         last = effect->end;
         range = effect->begin;
         if (range != last) {

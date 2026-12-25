@@ -49,12 +49,13 @@ struct Params_827770E8 {
 
 class StateImpl_82777818;
 
-extern "C" void fn_82776D18(StateImpl_82777818 *self, const Params_827770E8 *params);
+extern "C" void fn_82776D18(StateImpl_82777818 *self, const Params_827770E8 *params,
+                            unsigned char useHeapFlags);
 
 class StateImpl_82777818 : public GFxState
 {
   public:
-    StateImpl_82777818(unsigned char enabled);
+    StateImpl_82777818(unsigned char enabled, unsigned char useHeapFlags);
     virtual ~StateImpl_82777818();
     Params_827770E8 params; // 0x0c
     unsigned char enabled;  // 0x28
@@ -67,10 +68,10 @@ class StateImpl_82777818 : public GFxState
     void *owned;   // 0x44
 };
 
-StateImpl_82777818::StateImpl_82777818(unsigned char enabled)
+StateImpl_82777818::StateImpl_82777818(unsigned char enabled, unsigned char useHeapFlags)
     : GFxState(0x12), enabled(enabled), scale(1.0f), field34(0x200), field38(0.28f), field3C(0.055f),
       field40(1), owned(0)
 {
     Params_827770E8 defaults;
-    fn_82776D18(this, &defaults);
+    fn_82776D18(this, &defaults, useHeapFlags);
 }

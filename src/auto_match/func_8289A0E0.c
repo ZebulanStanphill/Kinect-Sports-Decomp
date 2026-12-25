@@ -53,12 +53,13 @@ unsigned char fn_8289A0E0(Object_8289A0E0 *self)
     if (info != 0) {
         if (info->state != 0) {
             if (info->state[0x26] != 0) {
-                return 1;
+                result = 1;
+            } else {
+                result = fn_82898540(self) == 0 && fn_82898C40(info->subC, 0, self->sub4, 0) != 0;
             }
-            result = fn_82898540(self) == 0 && fn_82898C40(info->subC, 0, self->sub4, 0) != 0;
         }
     } else if (GetSecondary(self) != 0) {
-        return 1;
+        result = 1;
     }
     return result;
 }

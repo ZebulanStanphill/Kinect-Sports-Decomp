@@ -21,6 +21,7 @@ typedef struct Desc_83028D68 {
 } Desc_83028D68;
 
 struct Obj_83028D68;
+
 typedef struct ObjVt_83028D68 {
     char pad0[0x100];
     int (*Apply)(struct Obj_83028D68 *self, Desc_83028D68 *desc, Info_83028D68 *key, int arg, int flag);
@@ -31,6 +32,7 @@ typedef struct Obj_83028D68 {
 } Obj_83028D68;
 
 struct Self_83028D68;
+
 typedef struct SelfVt_83028D68 {
     char pad0[0x114];
     float (*GetValue)(struct Self_83028D68 *self, int arg);
@@ -43,14 +45,14 @@ typedef struct Self_83028D68 {
     Entry_83028D68 *end;
 } Self_83028D68;
 
-extern Obj_83028D68 *fn_83005980();
+extern Obj_83028D68 *fn_83005980(Self_83028D68 *self);
 
 int fn_83028D68(Self_83028D68 *self, Desc_83028D68 *desc, Info_83028D68 *key, int arg)
 {
     Obj_83028D68 *obj;
     Entry_83028D68 *e;
 
-    obj = fn_83005980();
+    obj = fn_83005980(self);
     if (obj == 0) {
         return 2;
     }

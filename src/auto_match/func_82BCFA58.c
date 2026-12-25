@@ -1,66 +1,66 @@
-typedef struct {unsigned pad:30,bit1:1,bit0:1;} Flags_82BCFA58;
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82BD3690();
+typedef struct Bits_82BCFA58 {
+    unsigned int count;
+    unsigned int pad;
+    unsigned int words[1];
+} Bits_82BCFA58;
 
+typedef struct Item_82BCFA58 Item_82BCFA58;
 
-void fn_82BCFA58(int param_1,int param_2,int param_3)
+typedef struct ItemVtbl_82BCFA58 {
+    void *f0;
+    void (*f4)(Item_82BCFA58 *self, int flag);
+} ItemVtbl_82BCFA58;
 
+struct Item_82BCFA58 {
+    ItemVtbl_82BCFA58 *vtbl;
+};
+
+typedef struct Node_82BCFA58 {
+    char pad0[0x10];
+    int f10;
+    int count;
+    char pad18[0x20 - 0x18];
+    Item_82BCFA58 *items[49];
+    unsigned int flags_hi : 30;
+    unsigned int flag1 : 1;
+    unsigned int flag0 : 1;
+} Node_82BCFA58;
+
+typedef struct Ctx_82BCFA58 {
+    char pad0[0xb0];
+    Bits_82BCFA58 *bits;
+} Ctx_82BCFA58;
+
+extern int fn_82BD3690(Node_82BCFA58 *node, int idx);
+
+static __forceinline int TestBit(Bits_82BCFA58 *bs, unsigned int idx)
 {
-  int iVar1;
-  int iVar2;
-  uint uVar3;
-  int lVar4;
-  int uVar5;
-  
-  iVar1 = (int)param_2;
-  uVar5 = *(int *)(iVar1 + 0x14);
-  if (uVar5 > 0) {
-    lVar4 = (uVar5 + 7 & 0x3fffffff) * 4 + param_2;
-    do {
-      uVar3 = fn_82BD3690(param_2,uVar5);
-      if ((int)uVar3 >= 0) {
-        iVar2 = ((uVar3 >> 5) + 2) * 4;
-        if ((*(uint *)(iVar2 + param_3) >> (uVar3 & 0x1f) & 1) == 0) {
-          *(uint *)(iVar2 + *(int *)(param_1 + 0xb0)) =
-               1 << (uVar3 & 0x1f) | *(uint *)(iVar2 + *(int *)(param_1 + 0xb0));
-          (*(code *)(*(int *)*(undefined4 *)lVar4 + 4))((int *)*(undefined4 *)lVar4,1);
-        }
-      }
-      uVar5 = uVar5 - 1;
-      lVar4 = lVar4 + -4;
-    } while (0 < (int)uVar5);
-  }
-  if (((0 < *(int *)(iVar1 + 0x10)) && ((unsigned char)((Flags_82BCFA58*)(iVar1+0xe4))->bit1 == 0)) &&
-     (uVar3 = fn_82BD3690(param_2,0), (int)uVar3 >= 0)) {
-    iVar1 = ((uVar3 >> 5) + 2) * 4;
-    *(uint *)(iVar1 + param_3) = 1 << (uVar3 & 0x1f) | *(uint *)(iVar1 + param_3);
-  }
-  return;
+    return (bs->words[idx >> 5] >> (idx & 0x1f)) & 1;
 }
 
+static __forceinline void SetBit(Bits_82BCFA58 *bs, unsigned int idx)
+{
+    bs->words[idx >> 5] |= 1u << (idx & 0x1f);
+}
+
+void fn_82BCFA58(Ctx_82BCFA58 *ctx, Node_82BCFA58 *node, Bits_82BCFA58 *seen)
+{
+    int i;
+    int bit;
+
+    for (i = node->count; i > 0; i--) {
+        bit = fn_82BD3690(node, i);
+        if (bit >= 0) {
+            if (!TestBit(seen, (unsigned int)bit)) {
+                SetBit(ctx->bits, (unsigned int)bit);
+                node->items[i - 1]->vtbl->f4(node->items[i - 1], 1);
+            }
+        }
+    }
+    if (node->f10 > 0 && (unsigned char)node->flag1 == 0) {
+        bit = fn_82BD3690(node, 0);
+        if (bit >= 0) {
+            SetBit(seen, (unsigned int)bit);
+        }
+    }
+}

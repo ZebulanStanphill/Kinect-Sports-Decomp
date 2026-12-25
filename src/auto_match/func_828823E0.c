@@ -5,7 +5,7 @@ typedef struct InAddr_828823E0 {
 typedef struct Link_828823E0 {
     InAddr_828823E0 address; /* 0x00 */
     char pad04[0x8];
-    char xnaddr[0x24];       /* 0x0c */
+    char xnaddr[0x24]; /* 0x0c */
 } Link_828823E0;
 
 typedef struct Peer_828823E0 {
@@ -36,7 +36,7 @@ static __forceinline Peer_828823E0 *FindPeer(int key)
     Node_828823E0 *it;
 
     fn_8289F160(&it, &lbl_83212A00, &key);
-    if (lbl_83212A00.head == it) {
+    if (it == lbl_83212A00.head) {
         return 0;
     }
     return it->peer;

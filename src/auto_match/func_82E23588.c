@@ -1,3 +1,8 @@
+typedef struct Pcr_82E23588 {
+    char pad[0x100];
+    void *currentThread;
+} Pcr_82E23588;
+
 typedef struct Event_82E23588 {
     int header;
     int state;
@@ -30,10 +35,7 @@ extern void KeInitializeApc(void *apc, void *thread, void (*kernelRoutine)(int),
 extern void fn_82E23528(int apc);
 extern void fn_82E23560(unsigned int *request);
 
-static __forceinline void *CurrentThread_82E23588(void)
-{
-    return *(void **)(__gregister_get(13) + 0x100);
-}
+#define KeGetCurrentThread() (((Pcr_82E23588 *)(unsigned int)__gregister_get(13))->currentThread)
 
 int fn_82E23588(Completion_82E23588 *self, Request_82E23588 *request, int context)
 {
@@ -53,8 +55,8 @@ int fn_82E23588(Completion_82E23588 *self, Request_82E23588 *request, int contex
         void *apc = ExAllocatePoolWithTag(0x28, 0x70617350);
         self->apc = apc;
         if (apc != 0) {
-            ObReferenceObject(CurrentThread_82E23588());
-            KeInitializeApc(self->apc, CurrentThread_82E23588(), fn_82E23528, fn_82E23528, fn_82E23560, 1,
+            ObReferenceObject(KeGetCurrentThread());
+            KeInitializeApc(self->apc, KeGetCurrentThread(), fn_82E23528, fn_82E23528, fn_82E23560, 1,
                             request);
             self->request = request;
             return 0;

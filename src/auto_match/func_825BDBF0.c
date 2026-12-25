@@ -1,13 +1,14 @@
-typedef struct {
+typedef struct SP_825BDBF0 {
     int first;
     unsigned int second;
 } SP_825BDBF0;
-typedef struct {
+
+typedef struct It_825BDBF0 {
     unsigned int first;
     unsigned int second;
 } It_825BDBF0;
 
-typedef struct {
+typedef struct Obj_825BDBF0 {
     char pad0[4];
     int ptr4;
     int rep8;
@@ -42,14 +43,28 @@ void fn_825BDBF0(Obj_825BDBF0 *self, int key, int value, SP_825BDBF0 *in, int *o
                 *out = v;
                 fn_82517978(&it, self->ptr4, self->rep8, 1);
                 fn_823F2E20(result, &it);
-                if (it.second != 0)
+                if (it.second != 0) {
                     fn_822315A0(it.second);
+                }
+                if (in->second != 0) {
+                    fn_822315A0(in->second);
+                }
+                return;
             } else {
                 *out = value;
                 fn_82517A50(result, in);
+                if (in->second != 0) {
+                    fn_822315A0(in->second);
+                }
+                return;
             }
         }
+        if (in->second != 0) {
+            fn_822315A0(in->second);
+        }
+        return;
     }
-    if (in->second != 0)
+    if (in->second != 0) {
         fn_822315A0(in->second);
+    }
 }

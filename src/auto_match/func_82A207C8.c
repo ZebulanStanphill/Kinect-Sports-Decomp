@@ -1,12 +1,12 @@
 typedef struct Heap_82A207C8 {
-    unsigned short count;      /* 0x00 */
-    unsigned short capacity;   /* 0x02 */
-    unsigned short size;       /* 0x04 */
-    unsigned short blockSize;  /* 0x06 */
-    unsigned short blocks;     /* 0x08 */
-    unsigned short free;       /* 0x0a */
-    unsigned short dataOffset; /* 0x0c */
-    unsigned short footer;     /* 0x0e */
+    unsigned int count : 16;      /* 0x00 */
+    unsigned int capacity : 16;   /* 0x02 */
+    unsigned int size : 16;       /* 0x04 */
+    unsigned int blockSize : 16;  /* 0x06 */
+    unsigned int blocks : 16;     /* 0x08 */
+    unsigned int free : 16;       /* 0x0a */
+    unsigned int dataOffset : 16; /* 0x0c */
+    unsigned int footer : 16;     /* 0x0e */
 } Heap_82A207C8;
 
 extern void *memset(void *dst, int value, unsigned int size);
