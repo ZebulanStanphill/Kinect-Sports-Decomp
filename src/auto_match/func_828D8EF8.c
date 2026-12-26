@@ -2,9 +2,9 @@ typedef struct Object_828D8EF8 Object_828D8EF8;
 
 typedef struct ObjectVtbl_828D8EF8 {
     void (*destroy)(Object_828D8EF8 *object, int flags); /* 0x00 */
-    void *slot04;                                         /* 0x04 */
-    void *slot08;                                         /* 0x08 */
-    Object_828D8EF8 *(*create)(Object_828D8EF8 *object);  /* 0x0c */
+    void *slot04;                                        /* 0x04 */
+    void *slot08;                                        /* 0x08 */
+    Object_828D8EF8 *(*create)(Object_828D8EF8 *object); /* 0x0c */
 } ObjectVtbl_828D8EF8;
 
 struct Object_828D8EF8 {
@@ -21,7 +21,7 @@ extern void fn_828B1468(Request_828D8EF8 *request, int state);
 extern unsigned int fn_828B0488(Request_828D8EF8 *request);
 extern Object_828D8EF8 *fn_8289EEE0(void *session);
 extern void fn_828A31C0(void *session, Object_828D8EF8 *source, unsigned int id);
-extern int fn_82A4AAA8(void);
+extern int fn_82A4AAA8(Object_828D8EF8 *object);
 extern void fn_828AECC0(Object_828D8EF8 *object, int mode);
 
 void fn_828D8EF8(Request_828D8EF8 *request)
@@ -43,7 +43,7 @@ void fn_828D8EF8(Request_828D8EF8 *request)
     source = fn_8289EEE0(self->session);
     fn_828A31C0(self->session, source, id);
     object = source->vtable->create(source);
-    if (fn_82A4AAA8() != 2) {
+    if (fn_82A4AAA8(object) != 2) {
         fn_828AECC0(object, 2);
     }
     if (object != 0) {

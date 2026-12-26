@@ -1,51 +1,71 @@
-extern void fn_82233640(void *);
-extern void fn_8223B8C8(void *);
-extern void fn_8223B930(void *);
-extern void fn_82240688(void *);
-extern void fn_82240DB8(void *, int);
+extern void fn_82233640(void *obj);
+extern void fn_8223B8C8(void *sub);
+extern void fn_8223B930(void *sub);
+extern void fn_82240688(void *sub);
+extern void fn_82240DB8(void *sub, int count);
 extern char lbl_82198138[];
 extern char lbl_82198148[];
 extern char lbl_821981C0[];
-extern float lbl_821CC160;
 
-typedef struct A { void *vt; int pad; int n; float f; char rest[0x264-0x20c-0x10]; } A;
-typedef struct B { void *vt; int pad; int n; int z; int one; char rest[0x544-0x4ec-0x14]; } B;
-typedef struct Obj {
-  void *vt;
-  char pad[0x20c-4];
-  A a;
-  char c1[0x58]; char c2[0x58]; char c3[0x58]; char c4[0x58]; char c5[0x58];
-  char d1[0x68]; char d2[0x68];
-  B b;
-  char d3[0x68];
-  char e[4];
-} Obj;
+typedef struct SubA_822552B0 {
+    void *vt;
+    int pad;
+    int count;
+    float value;
+    char rest[0x264 - 0x20c - 0x10];
+} SubA_822552B0;
 
-Obj *fn_822552B0(Obj *o)
+typedef struct SubB_822552B0 {
+    void *vt;
+    int pad;
+    int count;
+    int zero;
+    int one;
+    char rest[0x544 - 0x4ec - 0x14];
+} SubB_822552B0;
+
+typedef struct Obj_822552B0 {
+    void *vt;
+    char pad[0x20c - 4];
+    SubA_822552B0 subA;
+    char slot1[0x58];
+    char slot2[0x58];
+    char slot3[0x58];
+    char slot4[0x58];
+    char slot5[0x58];
+    char item1[0x68];
+    char item2[0x68];
+    SubB_822552B0 subB;
+    char item3[0x68];
+    char tail[4];
+} Obj_822552B0;
+
+Obj_822552B0 *fn_822552B0(Obj_822552B0 *obj)
 {
-  A *a;
-  B *b;
-  fn_82233640(o);
-  o->vt = lbl_82198148;
-  a = &o->a;
-  fn_82240DB8(a, 1);
-  o->a.vt = lbl_821981C0;
-  o->a.f = lbl_821CC160;
-  a->n = 5;
-  fn_82240688(o->c1);
-  fn_82240688(o->c2);
-  fn_82240688(o->c3);
-  fn_82240688(o->c4);
-  fn_82240688(o->c5);
-  fn_8223B930(o->d1);
-  fn_8223B930(o->d2);
-  b = &o->b;
-  fn_82240DB8(b, 1);
-  b->n = 7;
-  b->one = 1;
-  b->z = 0;
-  o->b.vt = lbl_82198138;
-  fn_8223B930(o->d3);
-  fn_8223B8C8(o->e);
-  return o;
+    SubA_822552B0 *a;
+    SubB_822552B0 *b;
+
+    fn_82233640(obj);
+    obj->vt = lbl_82198148;
+    a = &obj->subA;
+    fn_82240DB8(a, 1);
+    a->count = 5;
+    a->value = 0.0f;
+    obj->subA.vt = lbl_821981C0;
+    fn_82240688(obj->slot1);
+    fn_82240688(obj->slot2);
+    fn_82240688(obj->slot3);
+    fn_82240688(obj->slot4);
+    fn_82240688(obj->slot5);
+    fn_8223B930(obj->item1);
+    fn_8223B930(obj->item2);
+    b = &obj->subB;
+    fn_82240DB8(b, 1);
+    b->count = 7;
+    b->one = 1;
+    b->zero = 0;
+    obj->subB.vt = lbl_82198138;
+    fn_8223B930(obj->item3);
+    fn_8223B8C8(obj->tail);
+    return obj;
 }

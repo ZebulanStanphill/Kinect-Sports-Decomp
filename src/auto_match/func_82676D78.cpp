@@ -1,12 +1,63 @@
-extern "C" { void RtlEnterCriticalSection(void *); void RtlLeaveCriticalSection(void *); void fn_82676C10(void *,unsigned *); void fn_8267A1C0(unsigned *); void fn_8267AAC0(void *); }
-struct Links_82676D78 { Links_82676D78 *prev,*next;
- __forceinline void unlink() { if(next) {prev->next=next;next->prev=prev;prev=0;next=0;} }
+// GRareTextureXbox360Impl destructor: releases the D3D texture handle (under the renderer's
+// pending-release lock if attached), unlinks from the renderer's texture list under its lock,
+// and calls the GTextureImplNode base destructor.
+extern "C" {
+void RtlEnterCriticalSection(void *cs);
+void RtlLeaveCriticalSection(void *cs);
+void fn_82676C10(void *list, unsigned int *handle);
+void fn_8267A1C0(unsigned int *handle);
+void fn_8267AAC0(void *self);
+}
+
+struct ListNode_82676D78 {
+    ListNode_82676D78 *prev;
+    ListNode_82676D78 *next;
+
+    __forceinline void Remove()
+    {
+        prev->next = next;
+        next->prev = prev;
+        prev = 0;
+        next = 0;
+    }
 };
-class GRareTextureXbox360Impl { public: virtual void slot0(); unsigned f4; Links_82676D78 links; unsigned pad10[3]; char *owner; unsigned pad20[2]; unsigned handle;
- __forceinline ~GRareTextureXbox360Impl() {
-  if(handle) { char *o=owner; if(o) { RtlEnterCriticalSection(o+0x2204);fn_82676C10(o+0x21f8,&handle);RtlLeaveCriticalSection(o+0x2204); } else fn_8267A1C0(&handle); }
-  if(owner) { char *lock=owner+0x15c;RtlEnterCriticalSection(lock); Links_82676D78 *l=&links; if(l->next) { links.prev->next=links.next; links.next->prev=links.prev; l->prev=0; links.next=0; } RtlLeaveCriticalSection(lock); }
-  fn_8267AAC0(this);
- }
+
+class GRareTextureXbox360Impl
+{
+  public:
+    virtual void Slot0();
+    unsigned int refCount;
+    ListNode_82676D78 node;
+    unsigned int pad10[3];
+    char *renderer;
+    unsigned int pad20[2];
+    unsigned int handle;
+
+    __forceinline ~GRareTextureXbox360Impl()
+    {
+        if (handle != 0) {
+            char *r = renderer;
+            if (r != 0) {
+                RtlEnterCriticalSection(r + 0x2204);
+                fn_82676C10(r + 0x21f8, &handle);
+                RtlLeaveCriticalSection(r + 0x2204);
+            } else {
+                fn_8267A1C0(&handle);
+            }
+        }
+        if (renderer != 0) {
+            char *lock = renderer + 0x15c;
+            RtlEnterCriticalSection(lock);
+            if (node.next != 0) {
+                node.Remove();
+            }
+            RtlLeaveCriticalSection(lock);
+        }
+        fn_8267AAC0(this);
+    }
 };
-extern "C" void fn_82676D78(GRareTextureXbox360Impl *s) { s->GRareTextureXbox360Impl::~GRareTextureXbox360Impl(); }
+
+extern "C" void fn_82676D78(GRareTextureXbox360Impl *self)
+{
+    self->GRareTextureXbox360Impl::~GRareTextureXbox360Impl();
+}

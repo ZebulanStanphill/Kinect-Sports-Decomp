@@ -44,4 +44,5 @@ template <> __forceinline void std::vector<T>::reserve(size_type count)
     fn_82456810(this, count);
 }
 
-template void std::vector<T>::push_back(const T &);
+// The callback registration functions call this specialization out of line under LTCG.
+template __declspec(noinline) void std::vector<T>::push_back(const T &);

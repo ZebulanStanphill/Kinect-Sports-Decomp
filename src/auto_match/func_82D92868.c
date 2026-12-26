@@ -25,14 +25,16 @@ extern void fn_82D907E8(Owner_82D92868 *owner, Elem_82D92868 *elem);
 
 void fn_82D92868(Owner_82D92868 *self, Elem_82D92868 *elem)
 {
+    unsigned char rawLevel;
     unsigned int level;
     ElemArray_82D92868 *array;
     int start;
     int i;
     char mode;
 
-    level = elem->level;
-    array = level != 0 ? &self->upper : &self->lower;
+    rawLevel = elem->level;
+    level = rawLevel;
+    array = rawLevel != 0 ? &self->upper : &self->lower;
     elem->state = 0;
     start = array->size;
     fn_82D91828(elem, self, array, 0);

@@ -1,35 +1,31 @@
 #include "stdext/xmemory.h"
-
-typedef __declspec(passinreg) __declspec(align(16)) union __vector4 {
-    float f[4];
-    unsigned int u[4];
-} __vector4;
+#include "xdk/vectorintrinsics.h"
 
 extern "C" {
-    void fn_823D0140();
-    extern void *lbl_821B78DC[];
-    void fn_8227CB30(void *, void *);
-    void fn_82359C18(void *);
-    char *fn_823F05B8(void *, void *);
-    void fn_823831D8(void *);
+void fn_823D0140();
+extern void *lbl_821B78DC[];
+void fn_8227CB30(void *, void *);
+void fn_82359C18(void *);
+char *fn_823F05B8(void *, void *);
+void fn_823831D8(void *);
 }
 
-struct Mfp {
+struct Mfp_823EBD08 {
     void (*f)();
     int adjust;
 };
 
-struct Key {
+struct Key_823EBD08 {
     void *a;
     unsigned int b;
 };
 
-struct S76 {
+struct S76_823EBD08 {
     unsigned char d[76];
 };
 
-struct __declspec(align(16)) Bind {
-    Mfp m;
+struct __declspec(align(16)) Bind_823EBD08 {
+    Mfp_823EBD08 m;
     void *self;
     int pad;
     void *a;
@@ -42,29 +38,29 @@ struct __declspec(align(16)) Bind {
     int pd;
     __vector4 x;
     __vector4 y;
-    S76 blob;
+    S76_823EBD08 blob;
 };
 
-struct Impl {
+struct Impl_823EBD08 {
     void *vt;
-    Bind f;
+    Bind_823EBD08 f;
 };
 
-struct Function {
+struct Function_823EBD08 {
     char buffer[16];
-    Impl *p;
+    Impl_823EBD08 *p;
     int pad;
 };
 
-struct Owner {
+struct Owner_823EBD08 {
     char *a, *b;
 };
 
-extern "C" void fn_823EBD08(Owner *self, void *a, unsigned int b,
-                            unsigned int c, unsigned int d,
-                            __vector4 x, __vector4 y, const S76 *blob) {
-    Mfp m = {fn_823D0140, 0};
-    Bind bd;
+extern "C" void fn_823EBD08(Owner_823EBD08 *self, void *a, unsigned int b, unsigned int c, unsigned int d,
+                            __vector4 x, __vector4 y, const S76_823EBD08 *blob)
+{
+    Mfp_823EBD08 m = {fn_823D0140, 0};
+    Bind_823EBD08 bd;
     bd.m = m;
     bd.self = self->b;
     bd.a = a;
@@ -75,14 +71,12 @@ extern "C" void fn_823EBD08(Owner *self, void *a, unsigned int b,
     bd.y = y;
     bd.blob = *blob;
 
-    Impl *p = std::_Allocate(1, (Impl *)0);
+    Impl_823EBD08 *p = std::_Allocate(1, (Impl_823EBD08 *)0);
     p->vt = lbl_821B78DC;
     p->f = bd;
 
-    Key key;
-    key.a = a;
-    key.b = b;
-    Function fun;
+    Key_823EBD08 key = {a, b};
+    Function_823EBD08 fun;
     fun.p = p;
     char *entry = fn_823F05B8(self->b + 0xa08, &key);
     fn_8227CB30(entry + 0x18, &fun);

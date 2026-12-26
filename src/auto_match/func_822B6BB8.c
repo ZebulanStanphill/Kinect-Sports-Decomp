@@ -5,10 +5,12 @@ typedef struct Matrix_822B6BB8 {
 } Matrix_822B6BB8;
 
 typedef struct Handler_822B6BB8 Handler_822B6BB8;
+
 typedef struct HandlerVtable_822B6BB8 {
     void *reserved[5];
     int (*Find)(Handler_822B6BB8 *self, int key);
 } HandlerVtable_822B6BB8;
+
 struct Handler_822B6BB8 {
     HandlerVtable_822B6BB8 *vtable;
 };
@@ -38,35 +40,32 @@ typedef struct Self_822B6BB8 {
 extern const Matrix_822B6BB8 lbl_8329EAD0;
 extern Matrix_822B6BB8 *fn_8255E530(Matrix_822B6BB8 *result, Owner_822B6BB8 *owner, int id);
 
+static __forceinline int HasSlot(Self_822B6BB8 *self)
+{
+    Owner_822B6BB8 *owner = self->owner;
+
+    return owner->node != 0 && owner->table != 0 && owner->table->slots[owner->node->index + 0x20] != 0;
+}
+
 static __forceinline int FindKey(Owner_822B6BB8 *owner, int key)
 {
-    Table_822B6BB8 *handlerTable = owner->table;
     Table_822B6BB8 *table = owner->table;
-    int id;
     Handler_822B6BB8 *h;
 
-    if (table == 0 || (h = handlerTable->handler) == 0) {
-        id = -1;
-    } else {
-        return h->vtable->Find(h, key);
+    if (table == 0 || (h = table->handler) == 0) {
+        return -1;
     }
-    return id;
+    return h->vtable->Find(h, key);
 }
 
 Matrix_822B6BB8 *fn_822B6BB8(Matrix_822B6BB8 *result, Self_822B6BB8 *self, int key)
 {
-    Owner_822B6BB8 *owner = self->owner;
+    if (HasSlot(self)) {
+        int id = FindKey(self->owner, key);
 
-    if (owner->node != 0) {
-        Table_822B6BB8 *table = owner->table;
-
-        if (table != 0 && table->slots[owner->node->index + 0x20] != 0) {
-            int id = FindKey(owner, key);
-
-            if (id >= 0) {
-                fn_8255E530(result, self->owner, id);
-                return result;
-            }
+        if (id >= 0) {
+            fn_8255E530(result, self->owner, id);
+            return result;
         }
     }
     *result = lbl_8329EAD0;

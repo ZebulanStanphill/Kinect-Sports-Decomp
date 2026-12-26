@@ -1,5 +1,7 @@
 // The constructor of the class whose vtable is lbl_82196410 (its deleting destructor is
 // func_82230BB8). The set at 0x124 is constructed by the out-of-line _Tree_val constructor.
+#include <string.h>
+
 namespace std
 {
 extern "C" __declspec(noreturn) void fn_82F622A8(const char *message);
@@ -65,7 +67,5 @@ Owner_8288AF40::Owner_8288AF40(unsigned int a, unsigned int c, unsigned int b, c
     }
     m_flag = 0;
     m_2c = 0;
-    for (i = 0; i < 9; i++) {
-        m_words[i] = 0;
-    }
+    memset(m_words, 0, sizeof(m_words));
 }

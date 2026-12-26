@@ -4,6 +4,7 @@
 // placeholder the push_back unit (func_82456688) uses for the callback type: a
 // std::tr1::function-like object whose implementation lives in its own storage
 // or on the heap.
+#include <stddef.h>
 #include <memory>
 #include <vector>
 
@@ -70,24 +71,22 @@ struct Owner_824563F0 {
 
 typedef std::tr1::shared_ptr<Pointee_82456688> SharedPtr;
 
+static __forceinline Block_824563F0 *init_block(Block_824563F0 *block, const Pointee_82456688 &callback)
+{
+    block->uses = 1;
+    block->weaks = 1;
+    block->vt = lbl_821AFB20;
+    new (&block->obj) Pointee_82456688(callback);
+    return block;
+}
+
 extern "C" SharedPtr *fn_824563F0(SharedPtr *result, Owner_824563F0 *owner, Pointee_82456688 callback)
 {
-    Block_824563F0 *block = (Block_824563F0 *)fn_8265C9E0(sizeof(Block_824563F0));
-    if (block != 0) {
-        block->uses = 1;
-        block->weaks = 1;
-        block->vt = lbl_821AFB20;
-        Pointee_82456688 *obj = &block->obj;
-        if (obj) {
-            new (obj) Pointee_82456688(callback);
-        }
-    } else {
-        block = 0;
-    }
+    Block_824563F0 *mem = (Block_824563F0 *)fn_8265C9E0(sizeof(Block_824563F0));
+    Block_824563F0 *block = mem ? init_block(mem, callback) : 0;
     SharedPtrLayout_824563F0 *raw = (SharedPtrLayout_824563F0 *)result;
-    Pointee_82456688 *p = &block->obj;
     raw->rep = block;
-    raw->ptr = p;
+    raw->ptr = (Pointee_82456688 *)((unsigned int)block + offsetof(Block_824563F0, obj));
     WeakPtr listener(*result);
     owner->listeners.push_back(listener);
     return result;

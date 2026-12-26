@@ -27,6 +27,7 @@ struct ActionRef_825A6A78 {
         ptr = p;
         return *this;
     }
+
     operator Action_825A6A78 *() const
     {
         return ptr;
@@ -71,8 +72,9 @@ extern "C" void fn_825A6A78(Object_825A6A78 *self)
 
     if (scene != 0 && body != 0 && body->world != 0 && body->motionType != 5) {
         self->action = new Action_825A6A78(self->body);
-        Action_825A6A78 *action = self->action;
-        if (action != 0) {
+        ActionRef_825A6A78 *ref = &self->action;
+        if (ref->ptr != 0) {
+            Action_825A6A78 *action = ref->ptr;
             Physics_825A6A78 *physics = &scene->physics;
             for (Action_825A6A78 **it = physics->pending.begin; it < physics->pending.end; it++) {
                 if (*it == action) {

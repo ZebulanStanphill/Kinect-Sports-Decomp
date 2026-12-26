@@ -4,6 +4,7 @@
 // placeholder the push_back unit (func_82456688) uses for the callback type: a
 // std::tr1::function-like object whose implementation lives in its own storage
 // or on the heap.
+#include <stddef.h>
 #include <memory>
 #include <vector>
 
@@ -11,16 +12,12 @@ struct Pointee_82456688;
 
 typedef std::tr1::_Ptr_base<Pointee_82456688> PtrBase;
 typedef std::tr1::weak_ptr<Pointee_82456688> WeakPtr;
+typedef std::tr1::shared_ptr<Pointee_82456688> SharedPtr;
 
 extern "C" {
 void fn_8228E658(PtrBase *self, const PtrBase *other);
 void *fn_8265C9E0(unsigned int size);
 extern char lbl_821AFB20[];
-}
-
-template <> template <> __forceinline void PtrBase::_Resetw(const PtrBase &other)
-{
-    fn_8228E658(this, &other);
 }
 
 template <> void std::vector<WeakPtr>::push_back(const WeakPtr &value);
@@ -29,11 +26,13 @@ struct CallbackImpl_82321370 {
     virtual CallbackImpl_82321370 *_Copy(void *where) const = 0;
 };
 
+union CallbackStorage_82321370 {
+    char space[0x10];
+    double align;
+};
+
 struct Pointee_82456688 {
-    union {
-        char space[0x10];
-        double align;
-    };
+    CallbackStorage_82321370 storage;
     CallbackImpl_82321370 *impl;
 
     __forceinline Pointee_82456688(const Pointee_82456688 &other)
@@ -41,11 +40,15 @@ struct Pointee_82456688 {
         if (other.impl == 0)
             impl = 0;
         else if (other.local())
-            impl = other.impl->_Copy(&space);
+            impl = other.impl->_Copy(&storage.space);
         else
             impl = other.impl->_Copy(0);
     }
-    __forceinline bool local() const { return (void *)impl == (void *)&space; }
+
+    __forceinline bool local() const
+    {
+        return (void *)impl == (void *)&storage.space;
+    }
 };
 
 struct Block_82321370 {
@@ -61,28 +64,31 @@ struct SharedPtrLayout_82321370 {
     Block_82321370 *rep;
 };
 
+template <> template <> __forceinline void PtrBase::_Resetw(const PtrBase &other)
+{
+    fn_8228E658(this, &other);
+}
+
 struct Owner_82321370 {
     std::vector<WeakPtr> listeners;
 };
 
-typedef std::tr1::shared_ptr<Pointee_82456688> SharedPtr;
+static __forceinline Block_82321370 *init_block(Block_82321370 *block, const Pointee_82456688 &callback)
+{
+    block->uses = 1;
+    block->weaks = 1;
+    block->vt = lbl_821AFB20;
+    new (&block->obj) Pointee_82456688(callback);
+    return block;
+}
 
 extern "C" SharedPtr *fn_82321370(SharedPtr *result, Owner_82321370 *owner, const Pointee_82456688 &callback)
 {
-    Block_82321370 *block = (Block_82321370 *)fn_8265C9E0(sizeof(Block_82321370));
-    if (block != 0) {
-        block->uses = 1;
-        block->weaks = 1;
-        block->vt = lbl_821AFB20;
-        Pointee_82456688 *obj = &block->obj;
-        new (obj) Pointee_82456688(callback);
-    } else {
-        block = 0;
-    }
+    Block_82321370 *mem = (Block_82321370 *)fn_8265C9E0(sizeof(Block_82321370));
+    Block_82321370 *block = mem ? init_block(mem, callback) : 0;
     SharedPtrLayout_82321370 *raw = (SharedPtrLayout_82321370 *)result;
-    Pointee_82456688 *p = &block->obj;
     raw->rep = block;
-    raw->ptr = p;
+    raw->ptr = (Pointee_82456688 *)((unsigned int)block + offsetof(Block_82321370, obj));
     WeakPtr listener(*result);
     owner->listeners.push_back(listener);
     return result;

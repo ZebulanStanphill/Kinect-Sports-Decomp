@@ -12,8 +12,10 @@ typedef struct Track_82631738 {
 typedef struct Channel_82631738 {
     unsigned int dataOffset; /* 0x0 */
     char pad4[0x18 - 0x4];
-    unsigned int first; /* 0x18 */
-    unsigned int count; /* 0x1c */
+    unsigned int first;      /* 0x18 */
+    unsigned int count;      /* 0x1c */
+    unsigned int pad20;      /* 0x20 */
+    unsigned int indices[]; /* 0x24 */
 } Channel_82631738;
 
 typedef struct ChannelRef_82631738 {
@@ -58,16 +60,16 @@ void fn_82631738(Clip_82631738 *self, char *data)
         Channel_82631738 *channel =
             (Channel_82631738 *)((char *)&self->header + self->header.channels[i].offset);
         Key_82631738 *keys = (Key_82631738 *)(self->data + channel->dataOffset);
-        unsigned int *indices = (unsigned int *)channel + channel->first + 9;
+        unsigned int *indices = &channel->indices[channel->first];
         unsigned int keyCount = channel->count;
         Track_82631738 *track = &self->tracks[i];
+        Key_82631738 *dst = track->keys;
 
         for (j = 0; j < keyCount; j++) {
             Key_82631738 *src = &keys[indices[j] & 0xfff];
-            Key_82631738 *dst = &track->keys[j];
 
-            if (dst != src) {
-                memcpy(dst, src, sizeof(Key_82631738));
+            if (&dst[j] != src) {
+                memcpy(&dst[j], src, sizeof(Key_82631738));
             }
         }
         track->state = -1;

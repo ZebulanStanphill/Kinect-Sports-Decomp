@@ -10,26 +10,26 @@ typedef struct Matrix_82573650 {
 
 typedef struct Marker_82573650 {
     char name[0x110];
-    float angle;                    /* 0x110 */
-    Float3_82573650 position;       /* 0x114 */
+    float angle;              /* 0x110 */
+    Float3_82573650 position; /* 0x114 */
     char pad120[0xc];
-    int bone;                       /* 0x12c */
+    int bone; /* 0x12c */
     char pad130[0x148 - 0x130];
 } Marker_82573650;
 
 typedef struct Markers_82573650 {
     unsigned int count;
-    Marker_82573650 items[1];
+    Marker_82573650 items[];
 } Markers_82573650;
 
 typedef struct Self_82573650 {
     char pad0[0x18];
-    Markers_82573650 *markers;      /* 0x18 */
+    Markers_82573650 *markers; /* 0x18 */
 } Self_82573650;
 
 typedef struct Model_82573650 {
     char pad0[0x44];
-    int skeleton;                   /* 0x44 */
+    int skeleton; /* 0x44 */
 } Model_82573650;
 
 extern int strncmp(const char *a, const char *b, unsigned int n);
@@ -56,18 +56,18 @@ static __forceinline __vector4 LoadFloat3W0(const Float3_82573650 *src)
     return __vsel(v, zero, mask);
 }
 
-static __forceinline __vector4 TransformCoord(__vector4 v, const Matrix_82573650 *m)
+static __forceinline __vector4 TransformCoord(__vector4 v, Matrix_82573650 m)
 {
     __vector4 x, y, z, r, zero, mask;
 
     z = __vspltw(v, 2);
     y = __vspltw(v, 1);
     x = __vspltw(v, 0);
-    mask = __VMXGetReg(67);
+    r = __vmaddfp(m.r[2], z, m.r[3]);
+    r = __vmaddfp(y, m.r[1], r);
+    r = __vmaddfp(x, m.r[0], r);
     zero = __VMXGetReg(77);
-    r = __vmaddfp(z, m->r[2], m->r[3]);
-    r = __vmaddfp(y, m->r[1], r);
-    r = __vmaddfp(x, m->r[0], r);
+    mask = __VMXGetReg(67);
     return __vsel(r, zero, mask);
 }
 
@@ -93,10 +93,10 @@ Marker_82573650 *fn_82573650(Self_82573650 *self, void **skeletons, Model_825736
             if (it->bone != -1) {
                 Matrix_82573650 m;
                 fn_82532C90(&m, skeletons[model != 0 ? model->skeleton : 0], it->bone);
-                *position = TransformCoord(*position, &m);
+                *position = TransformCoord(*position, m);
             }
             if (transform != 0)
-                *position = TransformCoord(*position, transform);
+                *position = TransformCoord(*position, *transform);
             return it;
         }
     }
