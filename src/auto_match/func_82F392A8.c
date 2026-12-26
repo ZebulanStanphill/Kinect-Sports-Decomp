@@ -1,3 +1,5 @@
+#include <string.h>
+
 typedef unsigned __int64 U64;
 
 typedef struct Obj_82F392A8 Obj_82F392A8;
@@ -8,7 +10,7 @@ typedef struct ObjVtbl_82F392A8 {
     void *s4;
     int (*GetSize)(Obj_82F392A8 *self, int a, U64 *size);
     void *s6;
-    int (*Read)(Obj_82F392A8 *self, unsigned int dst, unsigned int len, unsigned int *got);
+    int (*Read)(Obj_82F392A8 *self, unsigned char *dst, unsigned int len, unsigned int *got);
 } ObjVtbl_82F392A8;
 
 struct Obj_82F392A8 {
@@ -39,12 +41,13 @@ extern int fn_82F39000(Self_82F392A8 *self);
 extern int fn_82F40450(Obj_82F392A8 *obj, int a);
 extern unsigned char lbl_820ED0A8[];
 
-int fn_82F392A8(Self_82F392A8 *self, unsigned int dst, unsigned int len, unsigned int *outLen)
+int fn_82F392A8(Self_82F392A8 *self, unsigned char *dst, unsigned int len, unsigned int *outLen)
 {
     int hr;
     unsigned int count;
     unsigned int i;
     unsigned int total;
+    unsigned char *cur;
     Obj_82F392A8 **pp;
     Obj_82F392A8 *obj;
     unsigned int got;
@@ -68,10 +71,8 @@ int fn_82F392A8(Self_82F392A8 *self, unsigned int dst, unsigned int len, unsigne
     }
     count = self->count;
     total = 0;
+    cur = dst;
     for (i = 0; i < count; i++) {
-        const unsigned char *p;
-        const unsigned char *q;
-        int d;
         unsigned int n;
 
         fn_82F377E8(self->list, i, &pp);
@@ -92,21 +93,11 @@ int fn_82F392A8(Self_82F392A8 *self, unsigned int dst, unsigned int len, unsigne
         if (size >= 0x100000000ULL) {
             return (int)0xC00D3A9A;
         }
-        hr = obj->vt->Read(obj, dst, len - total, &got);
+        hr = obj->vt->Read(obj, cur, len - total, &got);
         if (hr < 0) {
             break;
         }
-        p = lbl_820ED0A8;
-        q = guid;
-        do {
-            d = *p - *q;
-            if (d != 0) {
-                break;
-            }
-            p++;
-            q++;
-        } while (p != lbl_820ED0A8 + 16);
-        if (d == 0) {
+        if (memcmp(lbl_820ED0A8, guid, 16) == 0) {
             hr = fn_82F40450(obj, 0);
             if (hr < 0) {
                 break;
@@ -114,7 +105,7 @@ int fn_82F392A8(Self_82F392A8 *self, unsigned int dst, unsigned int len, unsigne
         }
         n = (unsigned int)size;
         total += n;
-        dst += n;
+        cur += n;
     }
     *outLen = total;
     return hr;

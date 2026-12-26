@@ -1,12 +1,14 @@
-class Unknown_82E75568 {
-public:
+class Unknown_82E75568
+{
+  public:
     virtual long QueryInterface(const void *iid, void **out) = 0;
     virtual unsigned long AddRef() = 0;
     virtual unsigned long Release() = 0;
 };
 
-class MediaType_82E75568 : public Unknown_82E75568 {
-public:
+class MediaType_82E75568 : public Unknown_82E75568
+{
+  public:
     virtual void Slot03() = 0;
     virtual void Slot04() = 0;
     virtual void Slot05() = 0;
@@ -40,7 +42,7 @@ public:
     virtual void Slot33() = 0;
     virtual void Slot34() = 0;
     virtual void Slot35() = 0;
-    virtual long GetAttributes(Unknown_82E75568 **attributes) = 0;    // 0x90
+    virtual long GetAttributes(Unknown_82E75568 **attributes) = 0; // 0x90
 };
 
 extern "C" void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
@@ -49,19 +51,28 @@ extern "C" void fn_82E4FE40(void *memory);
 struct Helper_82E75568 {
     Helper_82E75568(long *hr);
     ~Helper_82E75568();
-    static void *operator new(unsigned int size) { return fn_82E50BE8(size, 0, 0, 0, 0); }
-    static void operator delete(void *memory) { fn_82E4FE40(memory); }
+
+    static void *operator new(unsigned int size)
+    {
+        return fn_82E50BE8(size, 0, 0, 0, 0);
+    }
+
+    static void operator delete(void *memory)
+    {
+        fn_82E4FE40(memory);
+    }
+
     char data[0xec];
 };
 
 struct Decoder_82E75568 {
     char pad0[0x18];
-    unsigned int bitrate;               // 0x18
+    unsigned int bitrate; // 0x18
     char pad1c[0x5c - 0x1c];
-    void *buffer;                       // 0x5c
+    void *buffer; // 0x5c
     char pad60[8];
-    __int64 frameDuration;              // 0x68
-    Helper_82E75568 *helper;            // 0x70
+    __int64 frameDuration;   // 0x68
+    Helper_82E75568 *helper; // 0x70
 };
 
 extern "C" char lbl_82153588[];
@@ -79,7 +90,6 @@ extern "C" long fn_82E75568(Decoder_82E75568 *self, MediaType_82E75568 *type)
     unsigned int size;
     void *data;
     unsigned __int64 duration;
-    __int64 frameDuration;
 
     if (type == 0)
         return (long)0x80070057;
@@ -98,15 +108,14 @@ extern "C" long fn_82E75568(Decoder_82E75568 *self, MediaType_82E75568 *type)
     }
     if (duration == 0) {
         if (self->bitrate > 0x249f0)
-            frameDuration = 0xa2c2a;
+            self->frameDuration = 0xa2c2a;
         else
-            frameDuration = 0x51615;
+            self->frameDuration = 0x51615;
     } else {
-        frameDuration = duration;
+        self->frameDuration = duration;
     }
-    self->frameDuration = frameDuration;
     if (self->buffer != 0) {
-        hr = fn_82EEAF48(self->buffer, (unsigned int)(10000000 / frameDuration) * 0x88 + self->bitrate);
+        hr = fn_82EEAF48(self->buffer, (unsigned int)(10000000 / self->frameDuration) * 0x88 + self->bitrate);
         if (hr < 0)
             goto done;
     }

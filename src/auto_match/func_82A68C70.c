@@ -2,7 +2,7 @@ typedef struct Output_82A68C70 Output_82A68C70;
 
 typedef struct OutputMethods_82A68C70 {
     void *unused[2];
-    int (*write)(Output_82A68C70 *self, int index, unsigned int context, float *data,
+    int (*write)(Output_82A68C70 *self, int index, void *context, float *data,
                  unsigned int size);                                               /* 0x08 */
     int (*read)(Output_82A68C70 *self, int index, float *data, unsigned int size); /* 0x0c */
 } OutputMethods_82A68C70;
@@ -25,7 +25,7 @@ extern char lbl_83219D50[];
 extern void *memcpy(void *dst, const void *src, unsigned int size);
 extern void *fn_82A3FF60(void *heap, unsigned int size, unsigned int tag, int flags);
 /* Ends in a tail call of output->methods->write and so returns its result. */
-extern int fn_82A43408(Weights_82A68C70 *self, unsigned int context);
+extern int fn_82A43408(Weights_82A68C70 *self, void *context);
 
 static __forceinline float *AllocFloats_82A68C70(unsigned int count)
 {
@@ -33,16 +33,18 @@ static __forceinline float *AllocFloats_82A68C70(unsigned int count)
                                 0x20970005, 0);
 }
 
-int fn_82A68C70(Weights_82A68C70 *self, float scale, const float *weights)
+int fn_82A68C70(Weights_82A68C70 *arg, float scale, const float *weights)
 {
-    int result;
+    Weights_82A68C70 *self = arg;
+    int hr;
     unsigned int i;
     float *data;
 
     self->scale = scale;
     data = AllocFloats_82A68C70(self->width);
     self->weights = data;
-    if (data != 0) {
+    hr = data ? 0 : 0x8007000e;
+    if (hr >= 0) {
         if (weights != 0) {
             memcpy(data, weights, self->width * sizeof(float));
         } else {
@@ -50,28 +52,23 @@ int fn_82A68C70(Weights_82A68C70 *self, float scale, const float *weights)
                 self->weights[i] = 1.0f;
             }
         }
-        data = AllocFloats_82A68C70(self->width * self->height);
+        data = AllocFloats_82A68C70(self->height * self->width);
         self->input = data;
-        if (data != 0) {
-            data = (float *)fn_82A3FF60(lbl_83219D50, (self->width * self->height + 3) * sizeof(float),
+        hr = data ? 0 : 0x8007000e;
+        if (hr >= 0) {
+            data = (float *)fn_82A3FF60(lbl_83219D50, (self->height * self->width + 3) * sizeof(float),
                                         0x20970005, 0);
             self->buffer = data;
-            if (data != 0) {
-                result = 0;
+            hr = data ? 0 : 0x8007000e;
+            if (hr >= 0) {
                 self->output->methods->read(self->output, 0, data,
-                                            (self->width * self->height + 3) * sizeof(float));
-                memcpy(self->input, self->buffer + 3, self->width * self->height * sizeof(float));
+                                            (self->height * self->width + 3) * sizeof(float));
+                memcpy(self->input, self->buffer + 3, self->height * self->width * sizeof(float));
                 if (self->scale != 1.0f || weights != 0) {
-                    result = fn_82A43408(self, 0x1337f001);
+                    hr = fn_82A43408(self, (void *)0x1337f001);
                 }
-            } else {
-                result = 0x8007000e;
             }
-        } else {
-            result = 0x8007000e;
         }
-    } else {
-        result = 0x8007000e;
     }
-    return result;
+    return hr;
 }

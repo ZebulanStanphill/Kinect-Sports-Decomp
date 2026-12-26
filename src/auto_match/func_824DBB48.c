@@ -6,26 +6,30 @@ extern void fn_8265CA20(void *p);
 extern void fn_82670C10(void *p);
 extern char lbl_82197048[];
 
+typedef struct Elem_824DBB48 {
+    char pad[0xd0];
+} Elem_824DBB48;
+
 typedef struct Ring_824DBB48 {
-    char *begin;
-    char *end;
-    char *cur;
-    int pad;
+    Elem_824DBB48 *begin;
+    Elem_824DBB48 *end;
+    Elem_824DBB48 *cur;
+    Elem_824DBB48 *last;
     unsigned int count;
 } Ring_824DBB48;
+
+static __forceinline void Ring_increment(Ring_824DBB48 *q, Elem_824DBB48 **p)
+{
+    if (++(*p) == q->end) {
+        *p = q->begin;
+    }
+}
 
 static __forceinline void Ring_dtor(Ring_824DBB48 *q)
 {
     unsigned int i;
-    char *c;
-    i = 0;
-    while (i < q->count) {
-        i++;
-        c = q->cur + 0xd0;
-        q->cur = c;
-        if (c == q->end) {
-            q->cur = q->begin;
-        }
+
+    for (i = 0; i < q->count; ++i, Ring_increment(q, &q->cur)) {
     }
     if (q->begin != 0) {
         fn_8265CA20(q->begin);

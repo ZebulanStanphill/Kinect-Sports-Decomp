@@ -1,7 +1,65 @@
 #include "game/SwappedBlock_82A86CB0.h"
+
 extern template struct SwappedBlock_82A86CB0<44>;
-struct Src_82A8EBF8;struct Vt_82A8EBF8 {void *p;unsigned char (*open)(Src_82A8EBF8 *);void *p8,*pc;unsigned char (*read)(Src_82A8EBF8 *,void *,int,void *);};struct Src_82A8EBF8 {Vt_82A8EBF8 *vt;};
-extern "C" {void fn_82A8C620(void *,int,int,void *);void fn_82A8C770(void *,void *,void *,int);}
-struct F_82A8EBF8 {float v;};
-struct Def_82A8EBF8 {F_82A8EBF8 x;float y;int z; F_82A8EBF8 w;};
-extern "C" int fn_82A8EBF8(Def_82A8EBF8 **pp,Src_82A8EBF8 *src,char *out) {struct {Def_82A8EBF8 def;unsigned char buf[48];SwappedBlock_82A86CB0<44> block;}L;Def_82A8EBF8 *p,*t=*pp; F_82A8EBF8 tv; tv.v=0.00001f; L.def.x=tv; L.def.w=L.def.x; L.def.x=tv; L.def.y=L.def.w.v; p=t ? t : &L.def;if(!src->vt->open(src)||!src->vt->read(src,L.buf,41,&L.def))return 0;L.block.Set(L.buf,41);fn_82A8C620(&L.block,0,32,out);char *q=out+4;fn_82A8C770(p,q,&L.block,32);fn_82A8C770((char *)p+4,q+52,&L.block,178);return 1;}
+
+struct Stream_82A8EBF8 {
+    virtual void v0();
+    virtual bool IsOpen();
+    virtual void v8();
+    virtual void vc();
+    virtual bool Read(void *buffer, unsigned int size, void *bytesRead);
+};
+
+struct Range_82A8EBF8 {
+    float epsilon;
+
+    Range_82A8EBF8() : epsilon(1e-5f)
+    {
+    }
+};
+
+struct Pair_82A8EBF8 {
+    Range_82A8EBF8 first;
+    Range_82A8EBF8 second;
+
+    Pair_82A8EBF8(Range_82A8EBF8 a = Range_82A8EBF8(), Range_82A8EBF8 b = Range_82A8EBF8())
+        : first(a), second(b)
+    {
+    }
+};
+
+struct Def_82A8EBF8 {
+    float x;
+    float y;
+
+    Def_82A8EBF8(Pair_82A8EBF8 pair = Pair_82A8EBF8()) : x(pair.first.epsilon), y(pair.second.epsilon)
+    {
+    }
+};
+
+extern "C" {
+void fn_82A8C620(void *block, int bit, int count, void *out);
+void fn_82A8C770(float *def, char *out, void *block, int bit);
+
+int fn_82A8EBF8(Def_82A8EBF8 **defs, Stream_82A8EBF8 *stream, char *out)
+{
+    Def_82A8EBF8 *def;
+    Def_82A8EBF8 *given = *defs;
+    Def_82A8EBF8 local;
+    unsigned char buf[41];
+    SwappedBlock_82A86CB0<44> block;
+
+    def = given ? given : &local;
+    // Read uses the same stack address as the fallback definition. The field decoder
+    // fn_82A8C770 ignores its first argument, so it never reads the overwritten value.
+    if (!stream->IsOpen() || !stream->Read(buf, sizeof(buf), &local)) {
+        return 0;
+    }
+    block.Set(buf, sizeof(buf));
+    fn_82A8C620(&block, 0, 32, out);
+    char *fields = out + 4;
+    fn_82A8C770(&def->x, fields, &block, 32);
+    fn_82A8C770(&def->y, fields + 52, &block, 178);
+    return 1;
+}
+}

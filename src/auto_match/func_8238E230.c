@@ -56,6 +56,13 @@ extern void fn_82508078(void *audio, void *cue, int flags);
 extern void *fn_82535298(Handle_8238E230 *h, void *context, void *a, void *b);
 extern void fn_82536288(Handle_8238E230 *h);
 
+static __forceinline void CopyHandle_8238E230(Handle_8238E230 *dst, const Handle_8238E230 *src)
+{
+    const Handle_8238E230 *source = src;
+
+    dst->p = source->p;
+}
+
 void fn_8238E230(Timer_8238E230 *self, float dt)
 {
     float remaining = self->remaining - dt;
@@ -87,7 +94,7 @@ void fn_8238E230(Timer_8238E230 *self, float dt)
             fn_82373428(self->sport, 0);
             self->triggered = 1;
             self->remaining = lbl_831CA1A4[1];
-            sound = self->sound;
+            CopyHandle_8238E230(&sound, &self->sound);
             sound.p = fn_82535298(&sound, *self->sport->audioContext, lbl_83296BC0, lbl_83296BD0);
             fn_82536288(&sound);
             fn_8229AC50(self->sport->replay);

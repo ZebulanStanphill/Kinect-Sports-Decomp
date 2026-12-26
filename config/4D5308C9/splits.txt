@@ -15214,7 +15214,7 @@ auto_match/func_82315568.c:
 	.pdata      start:0x821E3898 end:0x821E38A0
 	.text       start:0x82315568 end:0x823155B4
 
-auto_match/func_823155B8.c:
+auto_match/func_823155B8.cpp:
 	.pdata      start:0x821E38A0 end:0x821E38A8
 	.text       start:0x823155B8 end:0x82315684
 
@@ -27013,7 +27013,7 @@ auto_match/func_82409D38.c:
 	.pdata      start:0x821E88A0 end:0x821E88A8
 	.text       start:0x82409D38 end:0x82409E10
 
-auto_match/func_82409E10.c:
+auto_match/func_82409E10.cpp:
 	.pdata      start:0x821E88A8 end:0x821E88B0
 	.text       start:0x82409E10 end:0x82409EF0
 
@@ -31006,7 +31006,7 @@ auto_match/func_82466A20.c:
 	.pdata      start:0x821EA3A8 end:0x821EA3B0
 	.text       start:0x82466A20 end:0x824671FC
 
-auto_match/func_82467200.c:
+auto_match/func_82467200.cpp:
 	.pdata      start:0x821EA3B0 end:0x821EA3B8
 	.text       start:0x82467200 end:0x82467378
 
@@ -60295,7 +60295,7 @@ auto_match/func_826A8AA8.c:
 	.pdata      start:0x821F6808 end:0x821F6810
 	.text       start:0x826A8AA8 end:0x826A8C78
 
-auto_match/func_826A8C78.c:
+auto_match/func_826A8C78.cpp:
 	.pdata      start:0x821F6810 end:0x821F6818
 	.text       start:0x826A8C78 end:0x826A8D88
 
@@ -60953,7 +60953,7 @@ auto_match/func_826B11C8.cpp:
 	.pdata      start:0x821F6C90 end:0x821F6C98
 	.text       start:0x826B11C8 end:0x826B132C
 
-auto_match/func_826B1330.c:
+auto_match/func_826B1330.cpp:
 	.pdata      start:0x821F6C98 end:0x821F6CA0
 	.text       start:0x826B1330 end:0x826B14D8
 
@@ -63880,7 +63880,7 @@ auto_match/func_826DD3D0.c:
 	.pdata      start:0x821F8030 end:0x821F8038
 	.text       start:0x826DD3D0 end:0x826DD6F4
 
-auto_match/func_826DD6F8.c:
+auto_match/func_826DD6F8.cpp:
 	.pdata      start:0x821F8038 end:0x821F8040
 	.text       start:0x826DD6F8 end:0x826DD844
 
@@ -75595,7 +75595,7 @@ auto_match/func_8279A190.c:
 	.pdata      start:0x821FCDA8 end:0x821FCDB0
 	.text       start:0x8279A190 end:0x8279A22C
 
-auto_match/func_8279A230.c:
+auto_match/func_8279A230.cpp:
 	.pdata      start:0x821FCDB0 end:0x821FCDB8
 	.text       start:0x8279A230 end:0x8279A300
 
@@ -94044,7 +94044,7 @@ auto_match/func_82884498.cpp:
 	.pdata      start:0x822039B8 end:0x822039C0
 	.text       start:0x82884498 end:0x82884568
 
-auto_match/func_82884568.c:
+auto_match/func_82884568.cpp:
 	.pdata      start:0x822039C0 end:0x822039C8
 	.text       start:0x82884568 end:0x82884630
 
@@ -150357,7 +150357,7 @@ Havok/Physics/Dynamics/World/Simulation/Continuous/hkpContinuousSimulation/func_
 	.pdata      start:0x82219E98 end:0x82219EA0
 	.text       start:0x82DB61C8 end:0x82DB6394
 
-auto_match/func_82DB6398.c:
+auto_match/func_82DB6398.cpp:
 	.pdata      start:0x82219EA0 end:0x82219EA8
 	.text       start:0x82DB6398 end:0x82DB6508
 

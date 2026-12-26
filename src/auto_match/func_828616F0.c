@@ -1,67 +1,84 @@
+typedef struct Vec3_828616F0 {
+    float x;
+    float y;
+    float z;
+} Vec3_828616F0;
+
+typedef struct Plane_828616F0 {
+    Vec3_828616F0 normal;
+    float d;
+} Plane_828616F0;
+
+typedef struct Frustum_828616F0 {
+    Vec3_828616F0 points[6];
+    Plane_828616F0 planes[6];
+} Frustum_828616F0;
+
+typedef struct Cone_828616F0 {
+    float fov;
+    float aspect;
+    float nearZ;
+    float farZ;
+} Cone_828616F0;
+
 extern void fn_8280A668(float angle, float *sine, float *cosine);
-extern void fn_82861078(float (*points)[3], void *output, unsigned char firstMask, unsigned char secondMask,
-                        const void *transform);
+extern void fn_82861078(Frustum_828616F0 *in, const float *matrix, unsigned char vertexMask,
+                        unsigned char planeMask, Frustum_828616F0 *out);
 
-void fn_828616F0(const float *shape, void *output, const void *transform)
+void fn_828616F0(const Cone_828616F0 *cone, const float *matrix, Frustum_828616F0 *out)
 {
-    float sine;
-    float cosine;
-    float points[14][3];
-    float scale;
-    float width;
-    float nearHeight;
-    float farHeight;
-    float depth;
+    Frustum_828616F0 local;
+    float s;
+    float c;
+    float tanHalf;
+    float halfH;
+    float halfW;
+    float angle;
 
-    float angle = shape[0] * 0.5f;
+    angle = cone->fov * 0.5f;
     angle *= 0.01745329238474369f;
-    fn_8280A668(angle, &sine, &cosine);
-    scale = sine / cosine;
-    width = shape[1];
+    fn_8280A668(angle, &s, &c);
+    tanHalf = s / c;
+    halfH = cone->farZ * tanHalf;
+    halfW = cone->aspect * cone->farZ * tanHalf;
 
-    points[4][0] = 0.0f;
-    points[4][1] = 0.0f;
-    points[4][2] = 0.0f;
-    points[5][0] = 0.0f;
-    points[5][1] = 0.0f;
-    points[6][1] = 0.0f;
-    points[7][2] = 0.0f;
-    points[8][2] = 0.0f;
-    points[10][0] = 0.0f;
-    points[11][1] = 0.0f;
-    points[11][2] = 0.0f;
-    points[12][2] = 0.0f;
-    points[13][0] = 0.0f;
+    local.points[0].x = -halfW;
+    local.points[0].y = halfH;
+    local.points[0].z = -cone->farZ;
+    local.points[1].x = halfW;
+    local.points[1].y = halfH;
+    local.points[1].z = -cone->farZ;
+    local.points[2].x = -halfW;
+    local.points[2].y = -halfH;
+    local.points[2].z = -cone->farZ;
+    local.points[3].x = halfW;
+    local.points[3].y = -halfH;
+    local.points[3].z = -cone->farZ;
+    local.points[4].x = 0.0f;
+    local.points[4].y = 0.0f;
+    local.points[4].z = 0.0f;
+    local.points[5].x = 0.0f;
+    local.points[5].y = 0.0f;
+    local.points[5].z = -cone->nearZ;
 
-    depth = shape[3];
-    farHeight = width * depth;
-    points[7][1] = depth;
-    points[9][0] = depth;
-    nearHeight = depth * scale;
+    local.planes[0].normal.x = -cone->farZ;
+    local.planes[0].normal.y = 0.0f;
+    local.planes[0].normal.z = halfW;
+    local.planes[1].normal.x = cone->farZ;
+    local.planes[1].normal.y = 0.0f;
+    local.planes[1].normal.z = halfW;
+    local.planes[2].normal.x = 0.0f;
+    local.planes[2].normal.y = cone->farZ;
+    local.planes[2].normal.z = halfH;
+    local.planes[3].normal.x = 0.0f;
+    local.planes[3].normal.y = -cone->farZ;
+    local.planes[3].normal.z = halfH;
+    local.planes[4].normal.x = 0.0f;
+    local.planes[4].normal.y = 0.0f;
+    local.planes[4].normal.z = -cone->farZ;
+    local.planes[5].normal.x = 0.0f;
+    local.planes[5].normal.y = 0.0f;
+    local.planes[5].normal.z = cone->nearZ;
 
-    points[0][2] = -depth;
-    points[1][2] = -depth;
-    points[2][2] = -depth;
-    points[3][2] = -depth;
-    points[6][0] = -depth;
-    points[10][1] = -depth;
-    points[12][0] = -depth;
-
-    farHeight *= scale;
-    points[0][1] = nearHeight;
-    points[1][1] = nearHeight;
-    points[9][1] = nearHeight;
-    points[10][2] = nearHeight;
-    points[5][2] = -shape[2];
-    points[13][1] = shape[2];
-    points[1][0] = farHeight;
-    points[3][0] = farHeight;
-    points[6][2] = farHeight;
-    points[8][0] = farHeight;
-    points[2][1] = -nearHeight;
-    points[3][1] = -nearHeight;
-    points[0][0] = -farHeight;
-    points[2][0] = -farHeight;
-
-    fn_82861078(points, output, 0xfc, 0xfc, transform);
+    fn_82861078(&local, matrix, 0xfc, 0xfc, out);
 }

@@ -1,46 +1,45 @@
-extern unsigned _CountLeadingZeros(unsigned);
-extern int fn_8305D680(int);
-extern void fn_8305D688(int, int, char *);
-extern int fn_83066788(int, char *, float);
-extern int fn_8305D618(int);
-extern float fn_82810280(int, int);
+extern unsigned _CountLeadingZeros(unsigned value);
+extern int fn_8305D680(void *poly);
+extern void fn_8305D688(void *poly, int index, char *pointOut);
+extern int fn_83066788(void *plane, char *point, float epsilon);
+extern void *fn_8305D618(void *poly);
+extern float fn_82810280(void *plane, void *normal);
 
-char fn_83066810(int param_1, int param_2, float param_3, unsigned char *param_4)
+int fn_83066810(void *plane, void *poly, float epsilon, unsigned char *coplanarOut)
 {
-  char buf[0x10];
-  int cnt = 0;
-  int i;
-  int r;
-  char c;
-  if (param_4 != 0) {
-    *param_4 = 0;
-  }
-  i = 0;
-  if (fn_8305D680(param_2) > 0) {
-    do {
-      fn_8305D688(param_2, i, buf);
-      r = fn_83066788(param_1, buf, param_3);
-      if (r == 1) {
-        if (cnt > 0) return 3;
-        cnt--;
-      } else if (r == 0) {
-        if (cnt < 0) return 3;
-        cnt++;
-      }
-      i++;
-    } while (i < fn_8305D680(param_2));
-  }
-  if (param_4 != 0) {
-    *param_4 = cnt == 0;
-  }
-  if (cnt == 0) {
-    float d = fn_82810280(param_1, fn_8305D618(param_2));
-    c = 1;
-    if (d <= 0.0f) {
-      c = 2;
+    char point[0x10];
+    int balance = 0;
+    int i;
+    int side;
+
+    if (coplanarOut != 0) {
+        *coplanarOut = 0;
     }
-  } else {
-    c = (_CountLeadingZeros(cnt) == 0) + 1;
-  }
-  return c;
+    i = 0;
+    if (fn_8305D680(poly) > 0) {
+        do {
+            fn_8305D688(poly, i, point);
+            side = fn_83066788(plane, point, epsilon);
+            if (side == 1) {
+                if (balance > 0) {
+                    return 3;
+                }
+                balance--;
+            } else if (side == 0) {
+                if (balance < 0) {
+                    return 3;
+                }
+                balance++;
+            }
+            i++;
+        } while (i < fn_8305D680(poly));
+    }
+    if (coplanarOut != 0) {
+        *coplanarOut = balance == 0;
+    }
+    if (balance == 0) {
+        float dot = fn_82810280(plane, fn_8305D618(poly));
+        return dot > 0.0f ? 1 : 2;
+    }
+    return (_CountLeadingZeros(balance) == 0) + 1;
 }

@@ -25,11 +25,10 @@ typedef struct Burst_8226C410 {
     unsigned int mask;   /* 0x18 */
 } Burst_8226C410;
 
-extern const float lbl_821CA45C[2];
 extern unsigned int lbl_83265A28;
 extern float fn_8280A580(float value);
 
-static __forceinline float Random(float one)
+static __forceinline float Random(void)
 {
     union {
         unsigned int bits;
@@ -38,17 +37,17 @@ static __forceinline float Random(float one)
 
     lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
     u.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
-    return u.value - one;
+    return u.value - 1.0f;
 }
 
-static __forceinline float RandomScaled(float one, float scale)
+static __forceinline float RandomScaled(float scale)
 {
-    return Random(one) * scale;
+    return Random() * scale;
 }
 
-static __forceinline float RandomRange(float one, float low, float high)
+static __forceinline float RandomRange(float low, float high)
 {
-    return (high - low) * Random(one) + low;
+    return (high - low) * Random() + low;
 }
 
 void fn_8226C410(Emitter_8226C410 *self, Burst_8226C410 *burst)
@@ -56,16 +55,15 @@ void fn_8226C410(Emitter_8226C410 *self, Burst_8226C410 *burst)
     int i = 0;
 
     if (0 < self->count) {
-        float one = lbl_821CA45C[1];
         do {
             if (self->particles[i].mask & burst->mask) {
                 float *size;
                 self->particles[i].angle = fn_8280A580(self->particles[i].angle);
                 self->particles[i].target = self->particles[i].angle + burst->angleOffset;
-                self->particles[i].size = RandomScaled(one, burst->sizeScale);
+                self->particles[i].size = RandomScaled(burst->sizeScale);
                 size = &self->particles[i].size;
                 *size = *size * *size;
-                self->particles[i].brightness = RandomRange(one, burst->minBrightness, one);
+                self->particles[i].brightness = RandomRange(burst->minBrightness, 1.0f);
                 self->particles[i].active = 0;
             }
             i++;

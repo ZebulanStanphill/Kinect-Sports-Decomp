@@ -1,5 +1,8 @@
 typedef struct Desc_82AA9058 {
-    char pad00[0x24];
+    char pad00[0x14];
+    unsigned short channelMask; /* 0x14 */
+    unsigned short format;       /* 0x16 */
+    char pad18[0x24 - 0x18];
     int sampleCount; /* 0x24 */
     char pad28[0x34 - 0x28];
     unsigned short channelCount; /* 0x34 */
@@ -30,30 +33,32 @@ void fn_82AA9A38(Desc_82AA9058 *desc, int channelStride, int *samples, int offse
         int isPaired;
         int isMasked;
         int copy;
-        int *in;
         int *p;
         short *out;
         int i;
 
         fn_82AA9058(desc, channel, &isLast, &isPaired, &isMasked);
         copy = isLast != 0 ? copyLast : copyPlain;
-        if (isMasked != 0)
+        if (isMasked != 0) {
             copy = 1;
-        in = samples + offset + channel * channelStride;
+        }
+        p = samples + offset + channel * channelStride;
         out = outputs[channel];
-        p = in;
         if (copy != 0) {
-            for (i = 0; i < count; i++)
-                out[i] = (short)in[i * step];
+            for (i = 0; i < count; i++) {
+                *out++ = (short)*p;
+                p += step;
+            }
         } else {
             for (i = 0; i < count; i++) {
                 int value = (*p + 8) >> 4;
-                if (value > maxValue)
+                if (value > maxValue) {
                     value = maxValue;
-                else if (value < minValue)
+                } else if (value < minValue) {
                     value = minValue;
+                }
                 p += step;
-                out[i] = (short)value;
+                *out++ = (short)value;
             }
         }
     }

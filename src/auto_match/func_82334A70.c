@@ -1,8 +1,4 @@
-typedef struct Q_82334A70 { char pad[0xad0]; float f; char pad2[0x1ec - 0x0 + 0x20 - 0x1ec + 0x0]; } Q_82334A70_unused;
 typedef struct Z_82334A70 { char pad[0x24]; int v; } Z_82334A70;
-typedef struct Q2_82334A70 {
-  char pad[0xd4]; Z_82334A70 *z;
-} Q2_82334A70;
 typedef struct Pl_82334A70 {
   struct Q3_82334A70 *q;
 } Pl_82334A70;
@@ -41,50 +37,49 @@ extern void fn_8229A000(int);
 extern unsigned char fn_822BD338(int, void *);
 extern void fn_823353B8(Obj_82334A70 *, Pl_82334A70 *);
 extern void fn_823354E0(Obj_82334A70 *, Pl_82334A70 *);
-extern float lbl_821CC160;
 
-void fn_82334A70(Obj_82334A70 *param_1)
+void fn_82334A70(Obj_82334A70 *self)
 {
-  M_82334A70 *m = param_1->mgr;
+  M_82334A70 *m = self->mgr;
   Pl_82334A70 *pl = m->pl;
   float f;
-  float fv;
-  int v;
   Q3_82334A70 *q;
-  if (param_1->f18c == 0) {
-    if (m->r->on != 0 && param_1->mode == 0) {
-      q = (Q3_82334A70 *)pl->q;
-      f = param_1->t - q->f;
-      if (param_1->lo <= f && param_1->hi > f && pl == q->owner) {
+  if (self->f18c == 0) {
+    if (m->r->on != 0 && self->mode == 0) {
+      q = pl->q;
+      f = self->t - q->f;
+      if (self->lo <= f && self->hi > f && pl == q->owner) {
         fn_8229A000(q->z->v);
       }
     }
-    if (param_1->t >= param_1->hi) {
-      return;
+    if (self->hi > self->t) {
+      m = self->mgr;
+      if (m->r->on != 0 && self->mode == 0) {
+        fn_823354E0(self, m->pl);
+        return;
+      }
+      m->a290 = 1;
+      self->mgr->a294 = 1;
+      fn_823353B8(self, pl);
+      self->a214 = 0;
+      self->state = 9;
+      self->hi = 0.0f;
+      self->lo = 0.0f;
     }
-    m = param_1->mgr;
-    if (m->r->on != 0 && param_1->mode == 0) {
-      fn_823354E0(param_1, m->pl);
-      return;
-    }
-    m->a290 = 1;
-    param_1->mgr->a294 = 1;
-    fn_823353B8(param_1, pl);
-    param_1->a214 = 0;
-    param_1->state = 9;
   }
   else {
-    if (fn_822BD338(m->s->v + 4, (char *)param_1 + 0x134) != 0) {
+    if (fn_822BD338(m->s->v + 4, (char *)self + 0x134) != 0) {
       return;
     }
-    param_1->a210 = 0;
-    v = 8;
-    if (param_1->mode != 1) {
-      v = 1;
+    self->a210 = 0;
+    if (self->mode == 1) {
+      self->state = 8;
+      self->hi = 0.0f;
+      self->lo = 0.0f;
+    } else {
+      self->state = 1;
+      self->hi = 0.0f;
+      self->lo = 0.0f;
     }
-    param_1->state = v;
   }
-  fv = lbl_821CC160;
-  param_1->hi = fv;
-  param_1->lo = fv;
 }

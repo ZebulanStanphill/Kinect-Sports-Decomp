@@ -38,10 +38,12 @@ Owner_826230E8 *fn_826230E8(Owner_826230E8 *self, int value)
     Device_826230E8 *mem;
     Device_826230E8 *dev;
     char *regs;
+    Device_826230E8 **devSlot = &self->dev;
+
     self->value = value;
     self->regs = 0;
     self->f8 = 0;
-    self->dev = 0;
+    *devSlot = 0;
     self->f10 = 0;
     self->f14 = 0;
     self->f18 = 0;
@@ -60,8 +62,9 @@ Owner_826230E8 *fn_826230E8(Owner_826230E8 *self, int value)
         mem->size = 0x2000;
         dev = mem;
     }
-    self->dev = dev;
+    *devSlot = dev;
+    regs = self->regs;
     __eieio();
-    *(int *)(self->regs + 0x2a88) = 0;
+    *(int *)(regs + 0x2a88) = 0;
     return self;
 }

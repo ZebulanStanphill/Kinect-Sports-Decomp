@@ -19,44 +19,60 @@ struct Iface_82BD3FC0 {
     virtual void v17();
     virtual void v18();
     virtual void v19();
-    virtual int f50(int, int);
+    virtual int f50(int a, int b);
 };
-struct Node_82BD3FC0;
-struct Ent_82BD3FC0 { int f0; int f4; int pad[1]; int fc; };
-struct Node_82BD3FC0 { Ent_82BD3FC0 *e; Node_82BD3FC0 *next; };
+
+struct Entry_82BD3FC0 {
+    int f0;
+    int f4;
+    int pad8;
+    int fc;
+};
+
+struct Node_82BD3FC0 {
+    Entry_82BD3FC0 *entry;
+    Node_82BD3FC0 *next;
+};
+
 struct Obj_82BD3FC0 {
-    int pad[9];
-    int mode;
+    int pad0[9];
+    int mode; /* 0x24 */
     int pad28[3];
-    Node_82BD3FC0 *list;
+    Node_82BD3FC0 *list; /* 0x34 */
     int pad38;
-    Iface_82BD3FC0 *iface;
-    int f40;
-    int f44;
+    Iface_82BD3FC0 *iface; /* 0x3c */
+    int active;            /* 0x40 */
+    int dirty;             /* 0x44 */
 };
-extern "C" int fn_82BD75E8();
 
-extern "C" void fn_82BD3FC0(Obj_82BD3FC0 *p)
+extern "C" int fn_82BD75E8(void);
+
+extern "C" int fn_82BD3FC0(Obj_82BD3FC0 *self)
 {
-    Node_82BD3FC0 *n;
-    Iface_82BD3FC0 *i;
+    Node_82BD3FC0 *node;
+    Iface_82BD3FC0 *iface;
+    int hr;
 
-    if (fn_82BD75E8() >= 0) {
-        if (p->mode == 0) {
-            for (n = p->list; n != 0; n = n->next) {
-                n->e->f0 = 0;
-                n->e->f4 = n->e->fc;
+    hr = fn_82BD75E8();
+    if (hr >= 0) {
+        if (self->mode == 0) {
+            for (node = self->list; node != 0; node = node->next) {
+                node->entry->f0 = 0;
+                node->entry->f4 = node->entry->fc;
             }
         }
-        if (p->mode == 1) {
-            i = p->iface;
-            if (i != 0) {
-                p->f44 = 1;
-                if (p->f40 != 0) {
-                    if (i->f50(0, 0) >= 0)
-                        p->f40 = 0;
+        if (self->mode == 1) {
+            iface = self->iface;
+            if (iface != 0) {
+                self->dirty = 1;
+                if (self->active != 0) {
+                    hr = iface->f50(0, 0);
+                    if (hr >= 0) {
+                        self->active = 0;
+                    }
                 }
             }
         }
     }
+    return hr;
 }

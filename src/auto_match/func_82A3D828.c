@@ -12,15 +12,18 @@ typedef struct Huffman_82A3D828 {
 
 extern void fn_82A3D700(Huffman_82A3D828 *s, short avail, unsigned short *freq, unsigned short *sorted);
 
-void fn_82A3D828(Huffman_82A3D828 *s, int count, unsigned short *freq, char *len,
+void fn_82A3D828(Huffman_82A3D828 *sParam, int count, unsigned short *freq, char *len,
                  unsigned short *code, unsigned char makeCodes)
 {
+    Huffman_82A3D828 *s = sParam;
     unsigned short next[18];
     short i;
+    short avail;
     int n;
 
     for (;;) {
         s->numSymbols = count;
+        avail = (short)s->numSymbols;
         s->freq = freq;
         s->len = len;
         s->depth = 0;
@@ -46,7 +49,7 @@ void fn_82A3D828(Huffman_82A3D828 *s, int count, unsigned short *freq, char *len
         }
         break;
     }
-    fn_82A3D700(s, (short)count, freq, code);
+    fn_82A3D700(s, avail, freq, code);
     if (makeCodes) {
         next[0] = 0;
         next[1] = 0;

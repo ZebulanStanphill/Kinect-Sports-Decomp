@@ -13,24 +13,28 @@ typedef struct Elem50_83089260 {
 typedef struct Batch_83089260 {
     unsigned char kind;
     char pad1[0x1f];
+
     union {
         struct {
             int count;
             Elem30_83089260 *items;
             int total;
         } k4;
+
         struct {
             int pad20;
             int count;
             Elem20_83089260 *items;
             int total;
         } k1;
+
         struct {
             int pad20[4];
             int count;
             Elem50_83089260 *items;
             int total;
         } k3;
+
         struct {
             int pad20[5];
             int count;
@@ -38,21 +42,24 @@ typedef struct Batch_83089260 {
             int total;
         } k0;
     } u;
+
     int tail[16];
 } Batch_83089260;
 
 int fn_83089260(void *self, void *unused, Batch_83089260 *source, Batch_83089260 *taken)
 {
-    int *d = (int *)taken;
-    int *s = (int *)source;
-    int i;
+    const unsigned int *s = (const unsigned int *)source;
+    unsigned int *d = (unsigned int *)taken;
+    int i = (int)sizeof(Batch_83089260) / 16;
 
-    for (i = 0; i < 32; i += 4) {
-        d[i] = s[i];
-        d[i + 1] = s[i + 1];
-        d[i + 2] = s[i + 2];
-        d[i + 3] = s[i + 3];
-    }
+    do {
+        d[0] = s[0];
+        d[1] = s[1];
+        d[2] = s[2];
+        d[3] = s[3];
+        d += 4;
+        s += 4;
+    } while (--i);
     switch (source->kind) {
     case 3:
         if (source->u.k3.total > source->u.k3.count) {

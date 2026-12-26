@@ -1,49 +1,50 @@
+typedef struct Ref_828C6B68 {
+    int v[2];
+} Ref_828C6B68;
+
+typedef struct Bits_828C6B68 Bits_828C6B68;
+
 typedef struct Obj_828C6B68 {
     char pad0[0x18];
-    int f18;
+    int id;
     char pad1c[0x6c - 0x1c];
-    int f6c;
+    void *owner;
     char pad70[0x80 - 0x70];
-    char f80[8];
-    char f88[0x10];
-    char f98;
+    Ref_828C6B68 ref;
+    char ctx[0x10];
+    unsigned char hasRef;
     char pad99[7];
-    char fa0;
+    unsigned char value;
 } Obj_828C6B68;
 
-typedef struct Buf_828C6B68 {
-    int v[2];
-} Buf_828C6B68;
+extern void fn_8288F730(void *owner, Ref_828C6B68 *r, int id, Bits_828C6B68 *b, void *ctx);
+extern Ref_828C6B68 *fn_828B5580(Ref_828C6B68 *d, Ref_828C6B68 *s);
+extern void fn_828B57E8(Ref_828C6B68 *r, void *owner, Bits_828C6B68 *b);
+extern int fn_828E9D90(Bits_828C6B68 *b);
+extern int fn_828E9DA8(Bits_828C6B68 *b);
+extern unsigned int fn_828E9FF8(Bits_828C6B68 *b, int n);
 
-extern int fn_8288F730(int a, int b, int c, void *r, void *d);
-extern int fn_828B5580(Buf_828C6B68 *out, void *src);
-extern int fn_828B57E8(void *dst, int a, void *r);
-extern int fn_828E9D90(void *r);
-extern int fn_828E9DA8(void *r);
-extern int fn_828E9FF8(void *r, int n);
-
-static __forceinline int ReadBits_828C6B68(void *r, int n)
+static __forceinline unsigned int ReadBits_828C6B68(Bits_828C6B68 *b, int n)
 {
-    if (fn_828E9DA8(r) - fn_828E9D90(r) >= n) {
-        return fn_828E9FF8(r, n);
+    if (fn_828E9DA8(b) - fn_828E9D90(b) >= n) {
+        return fn_828E9FF8(b, n);
     }
     return 0;
 }
 
-void fn_828C6B68(Obj_828C6B68 *p, void *r)
+void fn_828C6B68(Obj_828C6B68 *o, Bits_828C6B68 *b)
 {
-    int c;
-    int a;
-    int b;
-    Buf_828C6B68 buf;
+    Ref_828C6B68 tmp;
 
-    p->f98 = ReadBits_828C6B68(r, 1) != 0;
-    fn_828B57E8(p->f80, p->f6c, r);
-    if (p->f98 != 0) {
-        p->fa0 = (char)ReadBits_828C6B68(r, 8);
-        c = p->f18;
-        a = p->f6c;
-        b = fn_828B5580(&buf, p->f80);
-        fn_8288F730(a, b, c, r, p->f88);
+    o->hasRef = ReadBits_828C6B68(b, 1) != 0;
+    fn_828B57E8(&o->ref, o->owner, b);
+    if (o->hasRef) {
+        int id;
+        void *ow;
+
+        o->value = (unsigned char)ReadBits_828C6B68(b, 8);
+        id = o->id;
+        ow = o->owner;
+        fn_8288F730(ow, fn_828B5580(&tmp, &o->ref), id, b, o->ctx);
     }
 }

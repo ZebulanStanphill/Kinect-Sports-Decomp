@@ -1,32 +1,38 @@
-typedef struct {
-  char *data;       /* 0 */
-  unsigned len;     /* 4 */
-  char *inl;        /* 8 */
-  unsigned cap;     /* 0xc */
+typedef struct WStr_82773958 {
+    unsigned short *data;
+    unsigned int len;
+    unsigned short *inl;
+    unsigned int cap;
 } WStr_82773958;
-extern unsigned char *fn_8267B890(void *, unsigned, int);
-extern void fn_8267BE38(void *);
-extern void *memcpy(void *, const void *, unsigned);
+
+extern unsigned short *fn_8267B890(void *alloc, unsigned int size, int flags);
+extern void fn_8267BE38(void *ptr);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
 extern void *lbl_831E7E64;
 
-int fn_82773958(WStr_82773958 *s, unsigned n)
+unsigned char fn_82773958(WStr_82773958 *str, unsigned int newLen)
 {
-  unsigned char *p;
-  if (n > s->len && n >= s->cap) {
-    p = fn_8267B890(lbl_831E7E64, n * 2 + 2, 0);
-    if (p != 0) {
-    if (s->data != 0) {
-      memcpy(p, s->data, (s->len + 1) * 2);
+    unsigned short *buf;
+
+    if (newLen > str->len && newLen >= str->cap) {
+        buf = fn_8267B890(lbl_831E7E64, (newLen + 1) * sizeof(*buf), 0);
+        if (buf != 0) {
+            if (str->data != 0) {
+                memcpy(buf, str->data, (str->len + 1) * sizeof(*buf));
+            }
+            buf[newLen] = 0;
+            if (str->data != str->inl && str->data != 0) {
+                fn_8267BE38(str->data);
+            }
+            str->data = buf;
+            str->len = newLen;
+            return 1;
+        } else {
+            return 0;
+        }
+    } else if (str->data != 0) {
+        str->data[newLen] = 0;
     }
-    *(unsigned short *)(p + n * 2) = 0;
-    if (s->data != s->inl && s->data != 0) {
-      fn_8267BE38(s->data);
-    }
-    s->data = (char *)p;
-    } else return 0;
-  } else if (s->data != 0) {
-    *(unsigned short *)(s->data + n * 2) = 0;
-  }
-  s->len = n;
-  return 1;
+    str->len = newLen;
+    return 1;
 }

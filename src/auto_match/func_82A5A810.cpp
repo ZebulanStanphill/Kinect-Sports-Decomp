@@ -50,7 +50,7 @@ extern "C" void fn_82A5A810(Session_82A5A810 *self, int mode, Device_82A5A810 *d
     }
     self->state = 2;
     self->pendingState = 2;
-    self->startTime = self->lastTime = __mftb();
+    self->lastTime = self->startTime = __mftb();
     memset(self->requests, 0, 0x50);
     self->requestCount = 0;
     if (fn_82A5A540(self, 1, 0xf, mode, 1, 0) >= 0) {
