@@ -32,7 +32,12 @@ struct Manager_829E2D10 {
 
 extern "C" Globals_829E2D10 lbl_83217B9C;
 extern "C" Manager_829E2D10 *lbl_83217B88;
-extern "C" unsigned int lbl_832179FC;
+struct HeapOwner_829E2D10 {
+    char pad0[0x8f4cc];
+    int heap;
+};
+
+extern "C" HeapOwner_829E2D10 *lbl_832179FC;
 extern "C" void *fn_82A28568(int heap, int flags, unsigned int size);
 extern "C" Service_829E2D10 *fn_829E4FE8(void);
 extern "C" Service_829E2D10 *fn_829E5050(void);
@@ -50,9 +55,11 @@ __forceinline void operator delete(void *p, int heap)
 extern "C" int fn_829E2D10(void)
 {
     int hr;
+    Service_829E2D10 *first = fn_829E4FE8();
+    ServiceVtbl_829E2D10 *vt = first->vt;
 
-    lbl_83217B9C.first = fn_829E4FE8();
-    hr = lbl_83217B9C.first->vt->initialize(lbl_83217B9C.first);
+    lbl_83217B9C.first = first;
+    hr = vt->initialize(first);
     if (hr < 0)
         return hr;
     lbl_83217B9C.second = fn_829E5050();
@@ -60,7 +67,7 @@ extern "C" int fn_829E2D10(void)
     if (hr < 0)
         return hr;
     hr = fn_829E1C28();
-    lbl_83217B88 = new (*(int *)(lbl_832179FC + 0x8f4cc)) Manager_829E2D10(lbl_83217B9C.context);
+    lbl_83217B88 = new (lbl_832179FC->heap) Manager_829E2D10(lbl_83217B9C.context);
     if (lbl_83217B88 == 0)
         hr = 0x8007000e;
     return hr;

@@ -29,7 +29,7 @@ typedef struct Buf_8236F568 {
 
 extern void *fn_8265C9E0(unsigned int size);
 extern void fn_82536690(void *list, Triple_8236F568 **item);
-extern void *fn_8251F720(int name, int flags);
+extern void *fn_8251F720(unsigned int *name, int flags);
 extern unsigned int fn_8251FBA8(void *s);
 extern Buf_8236F568 *fn_8265CA60(unsigned int size);
 extern void XMemCpy(void *dst, void *src, unsigned int n);
@@ -38,11 +38,11 @@ extern void fn_8265CAA0(void *p);
 extern int fn_8235A170(void);
 extern int fn_822B7900(int ctx, Buf_8236F568 *buf);
 
-int fn_8236F568(Obj_8236F568 *self, int name, int index)
+int fn_8236F568(Obj_8236F568 *self, unsigned int *name, int index)
 {
     Locals_8236F568 l;
     Triple_8236F568 *p;
-    Buf_8236F568 *buf = 0;
+    Buf_8236F568 *buf;
     void *s;
     int result;
 
@@ -56,6 +56,8 @@ int fn_8236F568(Obj_8236F568 *self, int name, int index)
         l.triple = 0;
     }
     fn_82536690(self->list, &l.triple);
+    /* The original requires a valid resource. It writes the copied buffer unconditionally. */
+    buf = 0;
     s = fn_8251F720(name, 0);
     if (s != 0) {
         unsigned int n = fn_8251FBA8(s);
@@ -65,14 +67,21 @@ int fn_8236F568(Obj_8236F568 *self, int name, int index)
     {
         Triple_8236F568 *t = l.triple;
         Obj_8236F568 **o = &l.owner;
+        int *entryDst = &buf->entry;
+
         l.owner = self;
-        buf->entry = self->table->entries[index];
-        buf->owner = o;
+        *entryDst = self->table->entries[index];
         buf->triple = t;
+        {
+            Obj_8236F568 ***ownerDst = &buf->owner;
+
+            *ownerDst = o;
+        }
     }
     result = fn_822B7900(fn_8235A170(), buf);
     fn_8265CAA0(buf);
-    if (s != 0)
+    if (s != 0) {
         fn_8251FA58(s);
+    }
     return result;
 }

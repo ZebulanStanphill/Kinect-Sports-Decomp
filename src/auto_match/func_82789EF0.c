@@ -1,39 +1,60 @@
-typedef struct { unsigned int *data; unsigned int size; } Vec;
-typedef struct O O;
-typedef struct { O *o; unsigned int *cnt; } Ref;
-typedef struct { char pad[0x18]; unsigned int f18; int f1c; int f20; int f24; char pad2[0x3c - 0x28]; } E;
-struct O { char p0[0x10]; unsigned int count; char p14[0xc]; unsigned int n2; char p24[8]; E **chunks; Vec v; };
-extern void fn_82788EB0(Vec *, unsigned int, int);
-extern void fn_82789240(Vec *, int, unsigned int, Ref);
-extern int fn_827899E0(O *, unsigned int);
-void fn_82789EF0(O *o)
+typedef struct Vec_82789EF0 {
+    unsigned int *data;
+    unsigned int size;
+} Vec_82789EF0;
+
+typedef struct Mesh_82789EF0 Mesh_82789EF0;
+
+typedef struct SortCtx_82789EF0 {
+    Mesh_82789EF0 *mesh;
+    unsigned int *count;
+} SortCtx_82789EF0;
+
+typedef struct Entry_82789EF0 {
+    char pad0[0x18];
+    unsigned int base;
+    int idx0;
+    int idx1;
+    int idx2;
+    char pad28[0x3c - 0x28];
+} Entry_82789EF0;
+
+struct Mesh_82789EF0 {
+    char pad0[0x10];
+    unsigned int count;
+    char pad14[0xc];
+    unsigned int entryCount;
+    char pad24[8];
+    Entry_82789EF0 **chunks;
+    Vec_82789EF0 order;
+};
+
+extern void fn_82788EB0(Vec_82789EF0 *vec, unsigned int count, int flags);
+extern void fn_82789240(Vec_82789EF0 *vec, int start, unsigned int end, SortCtx_82789EF0 ctx);
+extern int fn_827899E0(Mesh_82789EF0 *mesh, unsigned int index);
+
+void fn_82789EF0(Mesh_82789EF0 *self)
 {
-  unsigned int i, n;
-  Ref r;
-  n = o->count;
-  fn_82788EB0(&o->v, n, 0);
-  o->v.size = n;
-  i = 0;
-  if (o->count > 0) {
-    int off = 0;
-    do {
-      *(unsigned int *)((char *)o->v.data + off) = i;
-      i++;
-      off += 4;
-    } while (i < o->count);
-  }
-  r.o = o;
-  r.cnt = &o->count;
-  fn_82789240(&o->v, 0, o->v.size, r);
-  i = 0;
-  if (o->n2 > 0) {
-    do {
-      E *e = (E *)((char *)o->chunks[i >> 8] + (i & 0xff) * 0x3c);
-      unsigned int base = e->f18;
-      e->f1c = fn_827899E0(o, base);
-      e->f20 = fn_827899E0(o, base + 1);
-      e->f24 = fn_827899E0(o, base + 2);
-      i++;
-    } while (i < o->n2);
-  }
+    unsigned int i;
+    unsigned int count;
+    SortCtx_82789EF0 ctx;
+    Vec_82789EF0 *order = &self->order;
+
+    count = self->count;
+    fn_82788EB0(order, count, 0);
+    order->size = count;
+    for (i = 0; i < self->count; i++) {
+        order->data[i] = i;
+    }
+    ctx.mesh = self;
+    ctx.count = &self->count;
+    fn_82789240(order, 0, order->size, ctx);
+    for (i = 0; i < self->entryCount; i++) {
+        Entry_82789EF0 *entry = &self->chunks[i >> 8][i & 0xff];
+        unsigned int base = entry->base;
+
+        entry->idx0 = fn_827899E0(self, base);
+        entry->idx1 = fn_827899E0(self, base + 1);
+        entry->idx2 = fn_827899E0(self, base + 2);
+    }
 }

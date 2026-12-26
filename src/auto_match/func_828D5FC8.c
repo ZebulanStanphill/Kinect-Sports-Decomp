@@ -26,7 +26,6 @@ void fn_828D5FC8(Owner_828D5FC8 *self)
     unsigned int i;
     void *obj;
     void *mgr;
-    void *key;
 
     for (e = self->begin; e != self->end; e += 0x1c) {
         for (i = 0; i < fn_8240D928(e); i++) {
@@ -45,15 +44,13 @@ void fn_828D5FC8(Owner_828D5FC8 *self)
                     fn_828E1FA0(e, i);
                     if (fn_828DC720(obj) != 0) {
                         mgr = self->f4;
-                        key = fn_82897BD0(fn_828E1EB0(e, i));
-                        fn_828BE158(mgr, obj, key, 1);
+                        fn_828BE158(mgr, obj, fn_82897BD0(fn_828E1EB0(e, i)), 1);
                         obj = 0;
                     }
                 }
                 if (obj != 0) {
                     mgr = self->f4;
-                    key = fn_82897BD0(fn_828E1EB0(e, i));
-                    fn_828BE158(mgr, obj, key, 1);
+                    fn_828BE158(mgr, obj, fn_82897BD0(fn_828E1EB0(e, i)), 1);
                 }
             }
         }

@@ -39,9 +39,14 @@ Packet_82483590 *fn_82486B08(Packet_82483590 *packet);
 void XMemCpy(void *dst, const void *src, unsigned int size);
 }
 
-static Player_82483590 *At(std::vector<Player_82483590 *> &players, unsigned int index)
+static __forceinline Player_82483590 *GetLocal(Lobby_82483590 *lobby, unsigned int index)
 {
-    return index < players.size() ? players[index] : 0;
+    return index < lobby->locals.size() ? lobby->locals[index] : 0;
+}
+
+static __forceinline Player_82483590 *GetRemote(Lobby_82483590 *lobby, unsigned int index)
+{
+    return index < lobby->remotes.size() ? lobby->remotes[index] : 0;
 }
 
 extern "C" void fn_82483590(Game_82483590 *game)
@@ -57,21 +62,22 @@ extern "C" void fn_82483590(Game_82483590 *game)
     localCount = lobby->locals.size();
     remoteCount = lobby->remotes.size();
     for (i = 0; i < 4; i++) {
-        XMemCpy(&game->session->packets[i], fn_82486B08(&packet), sizeof(Packet_82483590));
+        Packet_82483590 *src = fn_82486B08(&packet);
+        XMemCpy(&game->session->packets[i], src, sizeof(Packet_82483590));
         fn_82230300(packet.name, 1, 0);
     }
     switch (game->session->mode) {
     case 0:
     case 2:
-        fn_82483888(game, At(lobby->locals, 0), 0);
-        fn_82483888(game, At(lobby->remotes, 0), 1);
+        fn_82483888(game, GetLocal(lobby, 0), 0);
+        fn_82483888(game, GetRemote(lobby, 0), 1);
         break;
     case 1:
         for (j = 0; j < localCount; j++) {
-            fn_82483888(game, At(lobby->locals, j), j);
+            fn_82483888(game, GetLocal(lobby, j), j);
         }
         for (j = 0; j < remoteCount; j++) {
-            fn_82483888(game, At(lobby->remotes, j), j + 2);
+            fn_82483888(game, GetRemote(lobby, j), j + 2);
         }
         break;
     }

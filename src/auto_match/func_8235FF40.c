@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "xdk/vectorintrinsics.h"
 
 typedef struct Model_8235FF40 {
@@ -27,27 +28,28 @@ typedef struct Set_8235FF40 {
 extern const __vector4 lbl_821962C0;
 extern const __vector4 lbl_82196750;
 
-extern Model_8235FF40 *fn_8235FDE8(void *scene, void *source, int flags, __vector4 position,
-                                   __vector4 scale);
+extern Model_8235FF40 *fn_8235FDE8(void *scene, void *source, int flags, __vector4 position, __vector4 scale);
 
 void fn_8235FF40(Set_8235FF40 *self, void *scene)
 {
     unsigned int i;
     void **extra;
-    Part_8235FF40 *part;
+    unsigned char *cursor;
 
     self->state = 0;
-    self->extraCount = 0;
     self->fadeTarget = 0.0f;
-    self->fade = 0.0f;
     self->timer = 0;
+    self->fade = 0.0f;
+    self->extraCount = 0;
     for (i = 0; i < 24; i++) {
         self->models[i] = 0;
     }
-    part = self->parts;
+    i = 0;
+    cursor = (unsigned char *)self + offsetof(Set_8235FF40, parts);
     extra = self->extras;
-    for (i = 0; i < 24; i++, part++, extra++) {
+    for (; i < 24; i++, cursor += sizeof(Part_8235FF40), extra++) {
         if (i < 13) {
+            Part_8235FF40 *part = (Part_8235FF40 *)cursor;
             if (part->mesh != 0) {
                 self->models[i] = fn_8235FDE8(scene, part, 0, lbl_821962C0, lbl_82196750);
                 self->models[i]->active = 1;

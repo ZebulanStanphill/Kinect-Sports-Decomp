@@ -1,68 +1,50 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int *auStack_30;
-extern int fn_826338A0();
+typedef struct Mode_82634000 {
+    unsigned int pad0 : 26;
+    unsigned int index : 6;
+} Mode_82634000;
 
+typedef struct Entry_82634000 {
+    unsigned int pad0 : 4;
+    unsigned int base : 12;
+    unsigned int clr : 4;
+    unsigned int pad1 : 12;
+} Entry_82634000;
 
-void fn_82634000(unsigned char param_1,unsigned char param_2,uint param_3,uint param_4,uint *param_5,
-                  int *param_6)
+typedef struct Table_82634000 {
+    Entry_82634000 *entries;  /* 0x00 */
+    int pad04;                /* 0x04 */
+    unsigned int *output;     /* 0x08 */
+    int pad0c;                /* 0x0c */
+    unsigned char map[16][4]; /* 0x10 */
+    unsigned short counts[];  /* 0x50 */
+} Table_82634000;
 
+extern int fn_826338A0(Mode_82634000 *src, unsigned int *outMask);
+
+void fn_82634000(unsigned char flag0, unsigned char flag1, unsigned int unused, unsigned int value,
+                 Mode_82634000 *src, Table_82634000 *table)
 {
-  byte bVar1;
-  uint uVar2;
-  int iVar3;
-  int iVar4;
-  uint uVar5;
-  int lVar6;
-  uint auStack_30,mask;
-  
-  if ((param_1 == '\0') && (param_2 == '\0')) {
-    iVar4 = fn_826338A0(param_5,&auStack_30);
-    if (iVar4 != 0) {
-      mask=auStack_30;
-      uVar2 = *param_5 & 0x3f;
-      uVar5 = 0;
-      for(lVar6=0;lVar6<4;++lVar6) {
-        if ((1 << (uVar5) & mask) != 0) {
-          bVar1 = *(byte *)((uVar2 + 4) * 4 + uVar5 + (int)param_6);
-          if (bVar1 != 0xff) {
-            iVar3 = (bVar1 + 0x28) * 2;
-            iVar4 = *param_6;
-            *(uint *)(((*(ushort *)((uint)bVar1 * 4 + iVar4) & 0xfff) +
-                      (uint)*(ushort *)(iVar3 + (int)param_6)) * 4 + param_6[2]) = param_4 & 0xfff;
-            *(short *)(iVar3 + (int)param_6) = *(short *)(iVar3 + (int)param_6) + 1;
-            mask = mask & ~(*(uint *)((uint)bVar1 * 4 + iVar4) >> 0xc & 0xf);
-          }
-        }
-        uVar5 = uVar5 + 1;
-      }
-    }
-  }
-  return;
-}
+    unsigned int outMask;
+    unsigned int mask;
+    unsigned int key;
+    unsigned int i;
 
+    (void)unused;
+    if (flag0 == 0 && flag1 == 0 && fn_826338A0(src, &outMask) != 0) {
+        key = src->index;
+        mask = outMask;
+        for (i = 0; i < 4; i++) {
+            unsigned int m = mask;
+            if ((m & (1u << i)) != 0) {
+                unsigned char slot = table->map[key][i];
+                if (slot != 0xff) {
+                    Entry_82634000 *entries = table->entries;
+                    table->output[table->entries[slot].base + table->counts[slot]] = value & 0xfff;
+                    table->counts[slot]++;
+                    m &= ~entries[slot].clr;
+                }
+            }
+            mask = m;
+        }
+    }
+}

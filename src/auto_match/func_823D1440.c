@@ -56,39 +56,40 @@ extern void fn_82359698(Game_823D1440 *self, int state);
 extern void fn_8236B8B0(Game_823D1440 *self, int team, int reason);
 extern void fn_8236B4F0(Game_823D1440 *self, float value);
 
-static __forceinline void Increment(int *value)
+static __forceinline Player_823D1440 *GetCurrent(Game_823D1440 *self, int team)
 {
-    (*value)++;
+    Team_823D1440 *t = self->teamList->teams[team];
+    return t->members[t->current];
+}
+
+static __forceinline void SetFocus(Game_823D1440 *self, int player, int target)
+{
+    self->focusTarget = target;
+    self->focusPlayer = player;
 }
 
 void fn_823D1440(Game_823D1440 *self, unsigned char direct, int team, int index, __vector4 position)
 {
     Team_823D1440 *current = self->teamList->teams[team];
-    Team_823D1440 *other;
-    Player_823D1440 *player;
-    int state;
 
     fn_823693A0(self, fn_822ABA88(current->members[current->current], index));
-    Increment(&self->stats[team].timeouts);
+    {
+        TeamStats_823D1440 *stats = self->stats;
+        stats[team].timeouts++;
+    }
     self->delay = 0.5f;
     self->delayState = 0;
     if (self->silent == 0) {
         fn_82508078(self->audio, "timewasting", 0);
     }
     fn_823CC298(self->clock, 1);
-    other = self->teamList->teams[team == 0];
-    player = other->members[other->current];
     if (direct) {
-        int id = player->id;
-
-        self->focusTarget = -1;
-        self->focusPlayer = id;
-        state = 10;
+        SetFocus(self, GetCurrent(self, team == 0)->id, -1);
+        fn_82359698(self, 10);
     } else {
-        fn_8236B008(self, player->id, position);
-        state = 9;
+        fn_8236B008(self, GetCurrent(self, team == 0)->id, position);
+        fn_82359698(self, 9);
     }
-    fn_82359698(self, state);
     fn_8236B8B0(self, team, 8);
     self->elapsed = 0.0f;
     if (self->rules->paused == 0) {

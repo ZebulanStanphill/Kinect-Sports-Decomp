@@ -20,10 +20,9 @@ float fn_82C2E0E0(Filter_82C2E0E0 *filter, float x, float y)
 {
     float speed = MAX(ABS(x), ABS(y));
     float target;
-    float input;
-    float keep;
+    int aboveThreshold = speed >= filter->threshold;
 
-    if (speed >= filter->threshold) {
+    if (aboveThreshold) {
         float d = speed - filter->offset;
 
         target = (filter->curve * d * d + filter->limit) / speed;
@@ -37,18 +36,11 @@ float fn_82C2E0E0(Filter_82C2E0E0 *filter, float x, float y)
         }
     }
     if (target <= filter->value) {
-        input = filter->riseInput;
-        keep = filter->riseKeep;
+        filter->value = filter->riseInput * target + filter->riseKeep * filter->value;
     } else {
-        keep = filter->fallKeep;
-        input = filter->fallInput;
+        filter->value = filter->fallInput * target + filter->fallKeep * filter->value;
     }
-    {
-        float *value = &filter->value;
-
-        *value = keep * filter->value + input * target;
-    }
-    if (filter->value * speed > filter->limit) {
+    if (speed * filter->value > filter->limit) {
         filter->value = filter->limit / speed;
     }
     return filter->value;

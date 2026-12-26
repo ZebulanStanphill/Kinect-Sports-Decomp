@@ -16,6 +16,16 @@ typedef struct Item_82714F60 {
     unsigned int refs;
 } Item_82714F60;
 
+typedef struct Owner_82714F60 {
+    char pad0[0x288];
+    void *heap;
+} Owner_82714F60;
+
+typedef struct Context_82714F60 {
+    char pad0[0x78];
+    Owner_82714F60 *owner;
+} Context_82714F60;
+
 typedef struct Self_82714F60 {
     int f0;
     int f4;
@@ -23,7 +33,7 @@ typedef struct Self_82714F60 {
     int fC;
     int f10;
     int f14;
-    char *ctx;
+    Context_82714F60 *ctx;
     int count;
 } Self_82714F60;
 
@@ -31,9 +41,9 @@ extern void *fn_8267B890(void *heap, int size, int flags);
 extern void fn_826824B0(Item_82714F60 *item);
 extern int fn_826957D0(Self_82714F60 *self, int a);
 extern void fn_82696BC8(int owner, Item_82714F60 *item);
-extern int fn_826AE1D8(char *ctx, int a);
+extern int fn_826AE1D8(Context_82714F60 *ctx, int a);
 extern void fn_82714530(Item_82714F60 *item, int a);
-extern Item_82714F60 *fn_82714C58(void *mem, char *ctx, int a);
+extern Item_82714F60 *fn_82714C58(void *mem, Context_82714F60 *ctx, int a);
 
 void fn_82714F60(Self_82714F60 *self)
 {
@@ -55,8 +65,11 @@ void fn_82714F60(Self_82714F60 *self)
         item = found;
         fn_82714530(item, arg);
     } else {
-        mem = fn_8267B890(*(void **)(*(char **)(self->ctx + 0x78) + 0x288), 0x34, 0);
-        item = mem != 0 ? fn_82714C58(mem, self->ctx, arg) : 0;
+        Item_82714F60 *created;
+
+        mem = fn_8267B890(self->ctx->owner->heap, 0x34, 0);
+        created = mem != 0 ? fn_82714C58(mem, self->ctx, arg) : 0;
+        item = created;
     }
     fn_82696BC8(self->f4, item);
     if (item != 0) {

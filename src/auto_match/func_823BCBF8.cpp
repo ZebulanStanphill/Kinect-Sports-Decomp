@@ -1,91 +1,94 @@
 #include "xdk/vectorintrinsics.h"
 
-extern "C" void *fn_8265C9E0(unsigned int size); // operator new
+struct Item_823BCBF8;
 
-struct Node_823BCBF8;
+struct Vtable_823BCBF8 {
+    void *(*destroy)(Item_823BCBF8 *, unsigned int);
+};
 
-typedef void (*Destroy_823BCBF8)(Node_823BCBF8 *self, int flags);
+struct Item_823BCBF8 {
+    const Vtable_823BCBF8 *vtable;
+    void *owner;
+};
+
+struct Config_823BCBF8 {
+    Item_823BCBF8 item;
+    int first;
+    int second;
+    int third;
+    int fourth;
+    int fifth;
+    int sixth;
+};
+
+struct Object_823BCBF8 {
+    const void *vtable;
+    unsigned int state;
+    char pad08[8];
+    __vector4 value;
+    Item_823BCBF8 *config;
+    Item_823BCBF8 *extra;
+};
 
 extern "C" {
-extern char lbl_821B5EC4[];
-extern Destroy_823BCBF8 lbl_82196C88[];
-extern Destroy_823BCBF8 lbl_821B5EDC[];
+void *fn_8265C9E0(unsigned int size);
+extern const Vtable_823BCBF8 lbl_82196C88;
+extern const Vtable_823BCBF8 lbl_821B5EDC;
+extern const char lbl_821B5EC4[];
 }
 
-struct Node_823BCBF8 {
-    Destroy_823BCBF8 *vt;
-    int refs;
-
-    __forceinline Node_823BCBF8()
-    {
-        refs = 0;
-    }
-
-    static void *operator new(unsigned int n)
-    {
-        return fn_8265C9E0(n);
-    }
-};
-
-struct Pair_823BCBF8 {
-    int lo;
-    int hi;
-
-    __forceinline Pair_823BCBF8(int l, int h) : lo(l), hi(h)
-    {
-    }
-};
-
-struct Range_823BCBF8 : Node_823BCBF8 {
-    Pair_823BCBF8 a;
-    Pair_823BCBF8 b;
-    struct {
-        int lo;
-        int hi;
-    } c;
-
-    __forceinline Range_823BCBF8(int lo, int hi) : a(lo, hi), b(lo, hi)
-    {
-        vt = lbl_82196C88;
-        c.lo = lo;
-        c.hi = hi;
-    }
-};
-
-struct Controller_823BCBF8 : Node_823BCBF8 {
-    __forceinline Controller_823BCBF8()
-    {
-        vt = lbl_821B5EDC;
-    }
-};
-
-struct Owner_823BCBF8 {
-    char *vt;
-    int flags;
-    char pad08[0x8];
-    __vector4 value;           /* 0x10 */
-    Node_823BCBF8 *range;      /* 0x20 */
-    Node_823BCBF8 *controller; /* 0x24 */
-};
-
-static __forceinline void Reset(Node_823BCBF8 **slot, Node_823BCBF8 *node)
+extern "C" Object_823BCBF8 *fn_823BCBF8(Object_823BCBF8 *self, __vector4 value, int lo, int hi)
 {
-    if (node != *slot) {
-        if (*slot != 0) {
-            (*slot)->vt[0](*slot, 1);
-        }
-        *slot = node;
-    }
-}
+    Config_823BCBF8 *config;
+    Item_823BCBF8 *extra;
+    Item_823BCBF8 *next;
+    Item_823BCBF8 *previous;
 
-extern "C" Owner_823BCBF8 *fn_823BCBF8(Owner_823BCBF8 *self, __vector4 value, int lo, int hi)
-{
-    self->flags = 0;
-    self->vt = lbl_821B5EC4;
+    self->state = 0;
+    self->vtable = lbl_821B5EC4;
     self->value = value;
-    self->range = 0;
-    self->controller = 0;
-    Reset(&self->range, new Range_823BCBF8(lo, hi));
-    Reset(&self->controller, new Controller_823BCBF8());
+    self->config = 0;
+    self->extra = 0;
+
+    config = (Config_823BCBF8 *)fn_8265C9E0(sizeof(*config));
+    if (config != 0) {
+        {
+            void **owner = &config->item.owner;
+            *owner = 0;
+        }
+        config->first = lo;
+        config->second = hi;
+        config->third = lo;
+        config->item.vtable = &lbl_82196C88;
+        config->fourth = hi;
+        config->fifth = lo;
+        config->sixth = hi;
+        next = &config->item;
+    } else {
+        next = 0;
+    }
+    previous = self->config;
+    if (next != previous) {
+        if (previous != 0) {
+            previous->vtable->destroy(previous, 1);
+        }
+        self->config = next;
+    }
+
+    extra = (Item_823BCBF8 *)fn_8265C9E0(sizeof(*extra));
+    if (extra != 0) {
+        extra->owner = 0;
+        extra->vtable = &lbl_821B5EDC;
+        next = extra;
+    } else {
+        next = 0;
+    }
+    previous = self->extra;
+    if (next != previous) {
+        if (previous != 0) {
+            previous->vtable->destroy(previous, 1);
+        }
+        self->extra = next;
+    }
     return self;
 }

@@ -24,17 +24,14 @@ typedef struct Owner_82599958 {
 extern void fn_825FBB80(List_82599958 *list, int index);
 extern int fn_82602708(Mgr_82599958 *mgr, Item_82599958 *item, float v);
 extern void fn_82602D20(Mgr_82599958 *mgr, Item_82599958 *item);
-extern float lbl_821CC160;
 extern float lbl_8327F880[];
 
 void fn_82599958(Owner_82599958 *p)
 {
-    float c;
     int i;
     int j;
     float v;
 
-    c = lbl_821CC160;
     for (i = 0; i < 6; i++) {
         List_82599958 *list = p->lists[i];
         Mgr_82599958 *mgr = p->mgr;
@@ -43,8 +40,8 @@ void fn_82599958(Owner_82599958 *p)
             if (item != 0) {
                 fn_82602D20(mgr, item);
                 if (item->state == 7) {
-                    if (mgr->f838 > c) {
-                        v = c;
+                    if (mgr->f838 > 0.0f) {
+                        v = 0.0f;
                     } else {
                         v = mgr->f820 * lbl_8327F880[5];
                     }

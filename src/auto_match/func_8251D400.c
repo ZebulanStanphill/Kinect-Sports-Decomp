@@ -1,120 +1,122 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82488FB8();
-extern int fn_82544F40();
-extern int fn_82549660();
-extern int fn_82558B08();
-extern int fn_8256A938();
-extern int fn_8256AA98();
-extern int fn_82597398();
-extern int fn_825979A8();
-extern int fn_82598898();
-extern int fn_825989D8();
-extern int fn_82599418();
-extern int fn_827D5650();
-extern int fn_827D5740();
-extern int fn_827D57E8();
+typedef void (*Callback_8251D400)(void *);
+typedef struct Device_8251D400 Device_8251D400;
+
+typedef struct DeviceVtable_8251D400 {
+    void *unused[9];
+    unsigned char (*ready)(Device_8251D400 *);
+} DeviceVtable_8251D400;
+
+struct Device_8251D400 {
+    DeviceVtable_8251D400 *vt;
+};
+
+typedef struct Slot_8251D400 {
+    unsigned int index;
+    char *user;
+    unsigned int state;
+    unsigned int fc;
+    unsigned int f10;
+    unsigned int f14;
+    unsigned int f18;
+    unsigned int f1c;
+    unsigned int f20[4];
+} Slot_8251D400;
+
+typedef struct ProfileManager_8251D400 {
+    unsigned int pad0[10];
+    Slot_8251D400 slots[4]; /* 0x28 */
+    void *pending;          /* 0xe8 */
+    Slot_8251D400 *active;  /* 0xec */
+    unsigned int padf0[3];
+    Callback_8251D400 onDestroy;   /* 0xfc */
+    Callback_8251D400 onAllClosed; /* 0x100 */
+} ProfileManager_8251D400;
+
+extern void fn_82488FB8(void *);
+extern void fn_82544F40(void);
+extern void fn_82549660(int, int);
+extern void fn_82558B08(void);
+extern void fn_8256A938(void);
+extern void fn_8256AA98(void);
+extern void fn_82597398(void *, void *);
+extern void fn_825979A8(void *);
+extern void fn_82598898(void);
+extern void fn_825989D8(void);
+extern void fn_82599418(void);
+extern int fn_827D5650(unsigned int);
+extern int fn_827D5740(unsigned int);
+extern unsigned char fn_827D57E8(unsigned int);
 extern unsigned int lbl_83265A24;
-extern unsigned lbl_8327F644[];
-extern unsigned int *lbl_8327F84C;
-extern unsigned lbl_832960A0[];
+extern unsigned int lbl_8327F644[];
+extern Device_8251D400 *lbl_8327F84C;
+extern ProfileManager_8251D400 lbl_832960A0;
 
-
-
-
-
-void fn_8251D400(undefined4 *param_1)
-
+static __forceinline unsigned int ClearActiveMgr(unsigned int cur)
 {
-  int iVar1;
-  unsigned char cVar2;
-  unsigned *piVar3;
-  int lVar4;
-  
-  lbl_8327F644[13] = -(uint)(lbl_8327F644[13] == 0) & lbl_8327F644[13];
-  fn_82597398(param_1[1] + 0x2e8,param_1[1]);
-  fn_825979A8(param_1[1]);
-  if (lbl_832960A0[59] != 0) {
-    iVar1 = *(int *)(lbl_832960A0[59]+4);
-  } else { iVar1=0;
-  }
-  lbl_832960A0[59] = (undefined4 *)(-(uint)(iVar1 != param_1[1]) & (uint)lbl_832960A0[59]);
-  if (((code)lbl_832960A0[63]) != (code *)0x0) {
-    (*((code)lbl_832960A0[63]))(param_1[1]);
-  }
-  param_1[1] = 0;
-  lVar4 = 4;
-  iVar1 = 0;
-  piVar3 = (lbl_832960A0+11);
-  lbl_832960A0[59] = (undefined4 *)(-(uint)(param_1 != lbl_832960A0[59]) & (uint)lbl_832960A0[59]);
-  do {
-    if (*piVar3 != 0) {
-      iVar1 = iVar1 + 1;
-    }
-    piVar3 = piVar3 + 0xc;
-    lVar4 = lVar4 + -1;
-  } while (lVar4 != 0);
-  if (iVar1 == 0) {
-    fn_825989D8();
-    if (((code)lbl_832960A0[64]) != (code *)0x0) {
-      (*((code)lbl_832960A0[64]))(param_1[1]);
-    }
-    fn_82544F40();
-    fn_8256A938();
-    fn_8256AA98();
-    fn_82549660(0x200000,1);
-    do {
-      iVar1 = fn_827D5740(lbl_83265A24);
-      if (iVar1 != 0) {
-        iVar1 = fn_827D5650(lbl_83265A24);
-        if (((iVar1 != 0) && (cVar2 = fn_827D57E8(lbl_83265A24), cVar2 != '\0')) &&
-           (cVar2 = (*(code *)(*lbl_8327F84C + 0x24))(lbl_8327F84C), cVar2 == '\x01')) goto LAB_8251d580;
-      }
-      fn_82599418();
-      fn_82558B08();
-    } while( true );
-  }
-  fn_82544F40();
-  fn_8256A938();
-  fn_8256AA98();
-LAB_8251d594:
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  fn_82488FB8(param_1 + 8);
-  return;
-LAB_8251d580:
-  fn_82598898();
-  goto LAB_8251d594;
+    return cur & (unsigned int)((cur == 0) ? -1 : 0);
 }
 
+static __forceinline Slot_8251D400 *KeepUnlessSameUser(Slot_8251D400 *active, char *user)
+{
+    char *cur = active != 0 ? active->user : 0;
+    return user != cur ? active : 0;
+}
+
+static __forceinline Slot_8251D400 *KeepUnlessRemoved(Slot_8251D400 *current, Slot_8251D400 *removed)
+{
+    return current != removed ? current : 0;
+}
+
+void fn_8251D400(Slot_8251D400 *slot)
+{
+    unsigned int count;
+    int i;
+
+    lbl_8327F644[13] = ClearActiveMgr(lbl_8327F644[13]);
+    fn_82597398(slot->user + 0x2e8, slot->user);
+    fn_825979A8(slot->user);
+    lbl_832960A0.active = KeepUnlessSameUser(lbl_832960A0.active, slot->user);
+    if (lbl_832960A0.onDestroy != 0) {
+        lbl_832960A0.onDestroy(slot->user);
+    }
+    slot->user = 0;
+    lbl_832960A0.active = KeepUnlessRemoved(lbl_832960A0.active, slot);
+    count = 0;
+    for (i = 0; i < 4; i++) {
+        if (lbl_832960A0.slots[i].user != 0) {
+            count++;
+        }
+    }
+    if (count == 0) {
+        fn_825989D8();
+        if (lbl_832960A0.onAllClosed != 0) {
+            lbl_832960A0.onAllClosed(slot->user);
+        }
+        fn_82544F40();
+        fn_8256A938();
+        fn_8256AA98();
+        fn_82549660(0x200000, 1);
+        for (;;) {
+            if (fn_827D5740(lbl_83265A24) != 0 && fn_827D5650(lbl_83265A24) != 0 &&
+                fn_827D57E8(lbl_83265A24) != 0 && lbl_8327F84C->vt->ready(lbl_8327F84C) == 1) {
+                fn_82598898();
+                break;
+            }
+            fn_82599418();
+            fn_82558B08();
+        }
+    } else {
+        fn_82544F40();
+        fn_8256A938();
+        fn_8256AA98();
+    }
+    slot->index = 0;
+    slot->user = 0;
+    slot->state = 0;
+    slot->fc = 0;
+    slot->f10 = 0;
+    slot->f14 = 0;
+    slot->f18 = 0;
+    slot->f1c = 0;
+    fn_82488FB8(slot->f20);
+}

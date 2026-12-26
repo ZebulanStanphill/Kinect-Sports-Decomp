@@ -1,39 +1,43 @@
 typedef struct Ring_823119C8 {
-    char *first;
-    char *last;
-    char *x;
-    char *endcap;
+    int *first;
+    int *last;
+    int *x;
+    int *endcap;
 } Ring_823119C8;
 
 typedef struct Iter_823119C8 {
     Ring_823119C8 *c;
-    char *cur;
+    int *cur;
 } Iter_823119C8;
+
+static __forceinline int *ring_add_823119C8(Ring_823119C8 *c, int *p, int n)
+{
+    return p + (n < (c->last - p) ? n : n - (c->last - c->first));
+}
+
+static __forceinline int *ring_sub_823119C8(Ring_823119C8 *c, int *p, int n)
+{
+    return p - (n > (p - c->first) ? n - (c->last - c->first) : n);
+}
 
 Iter_823119C8 *fn_823119C8(Iter_823119C8 *it, int n)
 {
     if (n > 0) {
         Ring_823119C8 *c = it->c;
-        char *cur = it->cur;
-        if (n >= c->last - cur >> 2)
-            n -= c->last - c->first >> 2;
-        cur += n * 4;
-        it->cur = cur;
-        if (c->endcap == cur)
+        it->cur = ring_add_823119C8(c, it->cur, n);
+        if (it->cur == c->endcap) {
             it->cur = 0;
+        }
     } else if (n < 0) {
-        int m = -n;
+        int m = (int)(0u - (unsigned int)n);
         if (m > 0) {
-            char *cur = it->cur;
-            char *first;
-            if (cur == 0)
+            int *cur = it->cur;
+            if (cur == 0) {
                 cur = it->c->endcap;
-            first = it->c->first;
-            if (m > (cur - first >> 2))
-                m -= it->c->last - first >> 2;
-            it->cur = cur - m * 4;
+            }
+            it->cur = ring_sub_823119C8(it->c, cur, m);
         } else if (m < 0) {
-            fn_823119C8(it, -m);
+            fn_823119C8(it, (int)(0u - (unsigned int)m));
         }
     }
     return it;
