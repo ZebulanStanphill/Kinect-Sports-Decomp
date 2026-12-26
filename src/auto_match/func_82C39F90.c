@@ -23,47 +23,41 @@ typedef struct Stream_82C39F90 {
     int lower; /* 0x194 */
 } Stream_82C39F90;
 
-extern double fn_82C39F10(float *samples, int count);
+extern float fn_82C39F10(float *samples, int count);
 extern float __fsqrts(float value);
-
-static __forceinline int IsEnabled(Stream_82C39F90 *stream, int channel)
-{
-    if (stream->channels[channel].enabled)
-        return 1;
-    return 0;
-}
 
 void fn_82C39F90(Stream_82C39F90 **owner)
 {
     Stream_82C39F90 *stream = *owner;
     int channel;
     for (channel = 0; channel < stream->channelCount; ++channel) {
-        if (IsEnabled(stream, channel)) {
+        Channel_82C39F90 *channels;
+        channels = stream->channels;
+        if (channels[channel].enabled) {
             float energy[25];
-            Channel_82C39F90 *entry;
             unsigned char count = 0;
-            int index = stream->start;
+            int index;
             unsigned char *valid;
             float *output;
             float *samples;
             unsigned char *flag;
             int i;
-            entry = &stream->channels[channel];
-            valid = entry->valid;
-            output = entry->output;
-            samples = entry->samples;
+            valid = stream->channels[channel].valid;
+            output = stream->channels[channel].output;
+            samples = stream->channels[channel].samples;
+            index = stream->start;
             flag = index + valid;
             for (;;) {
-                int *bounds = &stream->bounds[index];
+                int *boundsBase = stream->bounds;
+                int lower = stream->lower;
+                int *bounds = &boundsBase[index];
                 int bound = *bounds;
-                int first = stream->lower > bound ? stream->lower : bound;
+                int first = lower > bound ? lower : bound;
                 int upper = stream->upper;
                 int last;
                 if (first >= upper)
                     break;
-                last = bounds[1];
-                if (upper < last)
-                    last = upper;
+                last = upper < bounds[1] ? upper : bounds[1];
                 if (*flag == 1)
                     energy[count++] = (float)fn_82C39F10(samples + first, last - first);
                 ++index;

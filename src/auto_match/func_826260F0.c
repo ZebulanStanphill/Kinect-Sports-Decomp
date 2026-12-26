@@ -40,13 +40,15 @@ void fn_826260F0(Particle_826260F0 *self)
     __vector4 velocity;
     __vector4 normal;
     __vector4 dot;
+    LastHit_826260F0 *hit = &lbl_83274B10;
 
-    if (lbl_83274B10.flags & 8) {
+    if (hit->flags & 8) {
         self->velocity = __vmulfp(self->velocity, __vspltw(__lvlx(&self->damping, 0), 0));
     }
     if (self->flags & 4) {
         float spin;
-        float speed = (self->spin[1] + self->spin[2] + self->spin[0]) * lbl_8218E8E8;
+        float speed = (self->spin[2] + self->spin[1]) + self->spin[0];
+        speed *= lbl_8218E8E8;
 
         self->spin[0] = RandomRange_826260F0(-speed, speed);
         self->spin[1] = RandomRange_826260F0(-speed, speed);
@@ -54,12 +56,14 @@ void fn_826260F0(Particle_826260F0 *self)
         self->flags |= 0x40;
         self->spin[2] = spin;
     } else {
+        float spinDamping = self->spinDamping;
+
         self->spin[0] = self->spinDamping * self->spin[0];
-        self->spin[1] = self->spin[1] * self->spinDamping;
-        self->spin[2] = self->spin[2] * self->spinDamping;
+        self->spin[1] = spinDamping * self->spin[1];
+        self->spin[2] = self->spin[2] * spinDamping;
     }
     velocity = self->velocity;
-    normal = lbl_83274B10.normal;
+    normal = hit->normal;
     dot = __vmsum3fp(velocity, normal);
     dot = __vaddfp(dot, dot);
     self->velocity = __vnmsubfp(dot, normal, velocity);

@@ -1,6 +1,10 @@
 struct State_82359C70;
 struct Machine_82359C70;
 
+struct StateId_82359C70 {
+    unsigned int id;
+};
+
 struct Ref_82359C70 {
     State_82359C70 *object;
     int *count;
@@ -18,62 +22,62 @@ struct Source_82359C70 {
     virtual void Unknown0();
     virtual void Unknown1();
     virtual void Unknown2();
-    virtual unsigned int GetState(unsigned int fallback);
+    virtual unsigned int GetState(StateId_82359C70 fallback);
 };
 
 struct Holder_82359C70 {
     int unknown[2];
-    Source_82359C70 *source;
+    int source;
 };
-
 
 extern "C" {
 void fn_822315A0(int *count);
-Ref_82359C70 *fn_82359DB8(Ref_82359C70 *out, Machine_82359C70 *self, unsigned int state);
+Ref_82359C70 *fn_82359DB8(Ref_82359C70 *out, Machine_82359C70 *self, StateId_82359C70 state);
 }
 
 struct Machine_82359C70 {
     virtual void Unknown0();
     virtual void Unknown1();
-    virtual void OnStateChanged(unsigned int from, unsigned int to);
+    virtual void OnStateChanged(StateId_82359C70 from, StateId_82359C70 to);
     virtual void OnUpdate(float dt);
     int unknown4[4];
-    unsigned int current;
-    unsigned int next;
+    StateId_82359C70 current;
+    StateId_82359C70 next;
     int unknown1c[7];
     float timer;
     Holder_82359C70 *holder;
-
-    __forceinline Source_82359C70 *GetSource() { return holder->source; }
-    __forceinline unsigned int GetCurrent() { return current; }
-    __forceinline void SetState(unsigned int state)
-    {
-        OnStateChanged(GetCurrent(), state);
-        next = state;
-        current = state;
-        timer = 0.0f;
-    }
 };
 
 extern "C" void fn_82359C70(Machine_82359C70 *self, float dt)
 {
-    unsigned int next = self->next;
-    unsigned int state = self->GetSource() ? self->GetSource()->GetState(next) : next;
-    self->timer += dt;
-    if (state != self->GetCurrent())
-        self->SetState(state);
-    unsigned int current = self->current;
-    if (current != 0) {
-        Ref_82359C70 ref;
-        if (self->next == current || self->next == 0) {
-            fn_82359DB8(&ref, self, self->GetCurrent());
-            ref.object->Enter(dt);
-        } else {
-            fn_82359DB8(&ref, self, self->GetCurrent());
-            ref.object->Update(dt);
+    int src = self->holder->source;
+    StateId_82359C70 pending = self->next;
+    StateId_82359C70 state;
+    state.id = src != 0 ? ((Source_82359C70 *)src)->GetState(pending) : pending.id;
+
+    self->timer = self->timer + dt;
+    if (state.id != self->current.id) {
+        self->OnStateChanged(self->current, state);
+        self->next = state;
+        self->current = state;
+        self->timer = 0.0f;
+    }
+    {
+        StateId_82359C70 cur = self->current;
+        if (cur.id != 0) {
+            Ref_82359C70 ref;
+            int entering = self->next.id == self->current.id || self->next.id == 0;
+            if (entering) {
+                fn_82359DB8(&ref, self, self->current);
+                ref.object->Enter(dt);
+            } else {
+                fn_82359DB8(&ref, self, self->current);
+                ref.object->Update(dt);
+            }
+            if (ref.count != 0) {
+                fn_822315A0(ref.count);
+            }
         }
-        if (ref.count != 0)
-            fn_822315A0(ref.count);
     }
     self->OnUpdate(dt);
 }

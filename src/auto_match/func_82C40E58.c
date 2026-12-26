@@ -30,6 +30,7 @@ extern void fn_82C40DC8(Decoder_82C40E58 *self, int *position, int end, short **
 
 int fn_82C40E58(Decoder_82C40E58 *self, short **outputs, short *counts)
 {
+    int status = 0;
     short channel;
     int start;
     int position;
@@ -47,15 +48,17 @@ int fn_82C40E58(Decoder_82C40E58 *self, short **outputs, short *counts)
         counter = &counts[channel];
         start = self->position;
         input = self->channelData[channel].samples;
+        output = outputs[channel];
         end = *counter + start;
         *counter = 0;
-        output = outputs[channel];
         position = start;
         available = self->available[channel];
         if (start < available) {
             count = available < end ? available : end;
-            if (available > self->limit)
-                return 0x80004005;
+            if (available > self->limit) {
+                status = 0x80004005;
+                goto done;
+            }
             switch (self->format) {
             case 0x3d:
                 fn_82C40DC8(self, &position, count, &counter, &output, &input, stride);
@@ -73,8 +76,10 @@ int fn_82C40E58(Decoder_82C40E58 *self, short **outputs, short *counts)
         }
     }
     produced = counts[0];
+    /* The original still counts through all channels at 0x82C40F70. */
     for (channel = 0; channel < self->channels; channel++) {
     }
     self->position = produced + self->position;
-    return 0;
+done:
+    return status;
 }

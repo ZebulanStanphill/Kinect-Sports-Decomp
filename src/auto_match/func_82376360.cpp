@@ -1,4 +1,3 @@
-#include <new>
 #include <set>
 
 struct Element_8224ED20 {
@@ -20,7 +19,7 @@ struct Entry_82376360 {
 
 struct SharedRef_82376360 {
     Entry_82376360 *object; /* 0x0 */
-    void *rep; /* 0x4 */
+    void *rep;              /* 0x4 */
 
     SharedRef_82376360(char *table, unsigned int key);
     ~SharedRef_82376360();
@@ -92,28 +91,20 @@ static __forceinline Settings_82376360 *GetSettings(void)
     return lbl_832975B0 != 0 ? lbl_832975B0 : fn_82250A18();
 }
 
-static __forceinline void Clear_82376360(Tree_82376360 *tree, void *result)
-{
-    new (result) Tree_82376360::iterator(tree->erase(tree->begin(), tree->end()));
-}
-
 extern "C" void fn_82376360(Owner_82376360 *self)
 {
-    Node_82376360 *it;
-    void *extra;
-    unsigned int currentId = 0;
-
     if (GetSettings()->enabled && self->gamer != 0 && fn_828ACCE8(self->gamer)) {
         char storage[16];
         Tree_82376360 &tree = *(Tree_82376360 *)storage;
         fn_8224E928(&tree, fn_8288F948(fn_828A12E8(self->gamer), 10));
-        it = (*(Node_82376360 **)((char *)&tree + 4))->next;
+        Node_82376360 *it = (*(Node_82376360 **)((char *)&tree + 4))->next;
         while (it != *(Node_82376360 **)((char *)&tree + 4)) {
             Player_82376360 *player = it->player;
             Session_82376360 *session = player->session;
             if (session != 0 && !fn_8288B760(player)) {
                 SharedRef_82376360 ref(session->registry->table, session->registry->key);
-                extra = 0;
+                void *extra = 0;
+                unsigned int currentId;
                 unsigned int id = ref.object ? ref.object->id : 0;
                 fn_822D5C30(player, &currentId, &extra);
                 if (id != currentId && currentId != 0) {
@@ -125,7 +116,7 @@ extern "C" void fn_82376360(Owner_82376360 *self)
             }
             fn_82248B90(&it);
         }
-        Clear_82376360(&tree, &currentId);
+        tree.erase(tree.begin(), tree.end());
         fn_8265CA20(*(void **)((char *)&tree + 4));
     }
 }

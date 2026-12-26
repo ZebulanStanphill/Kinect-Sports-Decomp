@@ -1,35 +1,29 @@
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
-
-__vector4 __vspltisw(int value);
-__vector4 __vcfsx(__vector4 v, int shift);
-__vector4 __vsubfp(__vector4 a, __vector4 b);
-__vector4 __vmsum3fp(__vector4 a, __vector4 b);
-__vector4 __vrsqrtefp(__vector4 v);
-__vector4 __vmulfp(__vector4 a, __vector4 b);
-__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
-__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
-__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
-__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+#include "xdk/vectorintrinsics.h"
 
 typedef struct Target_824C9080 {
     char pad0[0x50];
-    __vector4 position;         /* 0x50 */
+    __vector4 position;
 } Target_824C9080;
 
 typedef struct Self_824C9080 {
-    Target_824C9080 *target;    /* 0x00 */
+    Target_824C9080 *target;
     char pad4[0x1c];
-    __vector4 *points;          /* 0x20 */
+    __vector4 *points;
     char pad24[0x10];
-    int first;                  /* 0x34 */
-    int second;                 /* 0x38 */
+    int first;
+    int second;
 } Self_824C9080;
 
 static __forceinline __vector4 Length3(__vector4 v)
 {
-    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+    __vector4 d;
+    __vector4 h;
+    __vector4 rsq;
+    __vector4 rt;
+    __vector4 mask;
+    __vector4 rcp;
+    __vector4 zero;
+    __vector4 result;
 
     d = __vmsum3fp(v, v);
     h = __vspltisw(1);
@@ -47,7 +41,14 @@ static __forceinline __vector4 Length3(__vector4 v)
 
 static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+    __vector4 d;
+    __vector4 h;
+    __vector4 rsq;
+    __vector4 rt;
+    __vector4 mask;
+    __vector4 rcp;
+    __vector4 zero;
+    __vector4 result;
 
     d = __vmsum3fp(v, v);
     h = __vspltisw(1);
@@ -65,18 +66,26 @@ static __forceinline __vector4 Normalize3(__vector4 v)
 
 int fn_824C9080(Self_824C9080 *self, float range)
 {
-    __vector4 l, la, lb, d;
+    __vector4 l;
+    __vector4 la;
+    __vector4 lb;
+    __vector4 d;
     const __vector4 *pts = self->points;
+    __vector4 firstPoint = pts[self->first];
 
-    l = Length3(__vsubfp(pts[self->first], self->target->position));
-    if (l.vector4_f32[0] <= range)
+    l = Length3(__vsubfp(firstPoint, self->target->position));
+    if (l.vector4_f32[0] <= range) {
         return 1;
-    la = Length3(__vsubfp(self->target->position, pts[self->first]));
+    }
+    la = Length3(__vsubfp(self->target->position, firstPoint));
     lb = Length3(__vsubfp(self->target->position, pts[self->second]));
-    if (la.vector4_f32[0] >= lb.vector4_f32[0])
+    if (la.vector4_f32[0] >= lb.vector4_f32[0]) {
         return 0;
-    d = __vmsum3fp(Normalize3(__vsubfp(pts[self->first], self->target->position)), Normalize3(__vsubfp(pts[self->second], self->target->position)));
-    if (d.vector4_f32[0] > 0.0f)
+    }
+    d = __vmsum3fp(Normalize3(__vsubfp(firstPoint, self->target->position)),
+                   Normalize3(__vsubfp(pts[self->second], self->target->position)));
+    if (d.vector4_f32[0] > 0.0f) {
         return 1;
+    }
     return 0;
 }

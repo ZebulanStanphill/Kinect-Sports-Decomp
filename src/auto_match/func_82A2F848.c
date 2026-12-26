@@ -1,3 +1,20 @@
+typedef struct AnsiString_82A2D360 {
+    unsigned short Length;
+    unsigned short MaximumLength;
+    unsigned char *Buffer;
+} AnsiString_82A2D360;
+
+typedef struct UnicodeString_82A2D360 {
+    unsigned short Length;
+    unsigned short MaximumLength;
+    unsigned short *Buffer;
+} UnicodeString_82A2D360;
+
+typedef struct Search_82A2D490 {
+    unsigned int offset;
+    UnicodeString_82A2D360 pattern;
+} Search_82A2D490;
+
 typedef struct Info_82A2F848 {
     unsigned char data[0x28];
     unsigned char flags;
@@ -12,9 +29,9 @@ extern void RtlEnterCriticalSection(void *cs);
 extern void RtlLeaveCriticalSection(void *cs);
 extern void IoCompleteRequest(void *irp, int boost);
 extern __int64 fn_82A2C868(unsigned int v);
-extern int fn_82A2D490(void *obj, int arg, int z, int **out);
+extern int fn_82A2D490(void *obj, AnsiString_82A2D360 *name, unsigned int utf8, Search_82A2D490 **out);
 extern void fn_82A2E458(void *obj, Info_82A2F848 *info);
-extern int fn_82A2E9B0(void *dev, void *obj, int z, int *buf, Info_82A2F848 *info);
+extern int fn_82A2E9B0(void *dev, void *obj, int z, Search_82A2D490 *buf, Info_82A2F848 *info);
 extern void *memcpy(void *dst, const void *src, unsigned int n);
 
 void fn_82A2F848(char *dev, char *irp)
@@ -23,7 +40,7 @@ void fn_82A2F848(char *dev, char *irp)
     char *b = *(char **)(a + 0x18);
     char *c = *(char **)(b + 8);
     int status;
-    int *p;
+    Search_82A2D490 *p;
     unsigned int created;
     Info_82A2F848 info;
     char *out;
@@ -44,18 +61,19 @@ void fn_82A2F848(char *dev, char *irp)
             if (*(unsigned char *)(b + 2) & 0x10) {
                 status = (int)0xC0000128;
             } else {
-                p = *(int **)(b + 0xc);
+                p = *(Search_82A2D490 **)(b + 0xc);
                 if (p == 0) {
-                    status = fn_82A2D490(b, *(int *)(a + 8), 0, &p);
-                    if (status < 0)
+                    status = fn_82A2D490(b, *(AnsiString_82A2D360 **)(a + 8), 0, &p);
+                    if (status < 0) {
                         goto done;
-                    *(int **)(b + 0xc) = p;
+                    }
+                    *(Search_82A2D490 **)(b + 0xc) = p;
                     created = 1;
                 } else {
                     created = 0;
                 }
                 if (*(unsigned char *)(a + 2) & 1) {
-                    *p = 0;
+                    p->offset = 0;
                 }
                 status = fn_82A2E9B0(dev, c, 0, p, &info);
                 if (status < 0) {
@@ -73,7 +91,10 @@ void fn_82A2F848(char *dev, char *irp)
                     t = fn_82A2C868(info.x3c);
                     fl = info.flags;
                     *(__int64 *)(out + 0x18) = t;
-                    *(__int64 *)(out + 0x10) = t;
+                    {
+                        __int64 *lastAccess = (__int64 *)(out + 0x10);
+                        *lastAccess = t;
+                    }
                     *(__int64 *)(out + 0x20) = t;
                     if (fl & 0x80) {
                         *(unsigned __int64 *)(out + 0x28) = 0;
@@ -98,7 +119,7 @@ void fn_82A2F848(char *dev, char *irp)
                     last = info.x40;
                     *(unsigned int *)(out + 0x3c) = len;
                     *(unsigned int *)(irp + 0x14) = n + 0x40;
-                    *p = last + 0x40;
+                    p->offset = last + 0x40;
                 }
             }
         }

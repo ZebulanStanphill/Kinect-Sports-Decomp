@@ -75,7 +75,7 @@ int fn_83050938(Session_83050938 *self, const Settings_83050938 *settings, void 
             return 2;
         }
         next = blocks;
-        end = (Block_83050938 *)((char *)blocks + size);
+        end = blocks + count;
         do {
             if (self->freeBlocks == 0) {
                 self->freeBlocks = next;
@@ -88,8 +88,8 @@ int fn_83050938(Session_83050938 *self, const Settings_83050938 *settings, void 
         } while (next < end);
         return fn_830562D0(self, settings->output);
     }
-    if (settings->length == 0) {
-        return fn_830562D0(self, settings->output);
+    if (settings->length > 0) {
+        return 2;
     }
-    return 2;
+    return fn_830562D0(self, settings->output);
 }

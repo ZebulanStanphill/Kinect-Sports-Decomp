@@ -13,6 +13,7 @@ typedef struct Value_82889888 {
     void *owned;
     int capacity;
     int state;
+    int pad28;
     unsigned int source;
     unsigned int target;
     unsigned int flags;
@@ -40,8 +41,13 @@ typedef struct Iterator_82889888 {
     Node_82889888 *node;
 } Iterator_82889888;
 
-extern unsigned int lbl_83159A50;
-extern const unsigned char lbl_83159A70[0x100];
+typedef struct Globals_82889888 {
+    unsigned int lastSequence;
+    char pad04[0x64];
+    int disabled;
+} Globals_82889888;
+
+extern Globals_82889888 lbl_83159A50;
 extern unsigned short lbl_83213E58;
 extern void *fn_8265CA60(unsigned int size);
 extern void fn_8265CA20(void *memory);
@@ -59,7 +65,7 @@ void fn_82889888(Table_82889888 *table, const Packet_82889888 *packet, unsigned 
                  unsigned int target, unsigned int flags, unsigned char encoded, unsigned char channel,
                  unsigned __int64 timestamp)
 {
-    if (*(const int *)(lbl_83159A70 + 0x48) == 0) {
+    if (lbl_83159A50.disabled == 0) {
         unsigned short key;
         Value_82889888 value;
         unsigned int size;
@@ -93,7 +99,10 @@ void fn_82889888(Table_82889888 *table, const Packet_82889888 *packet, unsigned 
         value.timestamp = timestamp;
         sequence = lbl_83213E58;
         key = sequence;
-        lbl_83213E58 = sequence == 0xffff ? 0 : sequence + 1;
+        if (sequence == 0xffff)
+            lbl_83213E58 = 0;
+        else
+            lbl_83213E58 = sequence + 1;
 
         fn_82888AD8(fn_82889760(table, &key), &value);
         if (table->size == 1)
@@ -106,7 +115,7 @@ void fn_82889888(Table_82889888 *table, const Packet_82889888 *packet, unsigned 
             fn_8265CAA0(oldest->payload);
             fn_82888E40(&iterator, table, oldest);
         }
-        lbl_83159A50 = sequence;
+        lbl_83159A50.lastSequence = sequence;
         if (value.owned)
             fn_8265CA20(value.owned);
     }

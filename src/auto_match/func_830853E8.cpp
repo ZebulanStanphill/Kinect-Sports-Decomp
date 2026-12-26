@@ -3,6 +3,7 @@
 // under the tree's top split, rebasing a branch's child offset to its new place, and sets the tree's depth
 // to the deepest subtree's. The names are invented.
 #include "havok/hkBase.h"
+#include <string.h>
 
 // One 8-byte kd-tree node. A branch has the high bit of m_data set; bits 2..30 then hold the byte offset of
 // its children from the node, and bits 0 and 1 its split axis.
@@ -25,7 +26,7 @@ static HK_FORCE_INLINE void copyNode(KdTreeNode_830853E8 *nodes, int dstIndex, i
     } else {
         const KdTreeNode_830853E8 *children = reinterpret_cast<const KdTreeNode_830853E8 *>(
             reinterpret_cast<const char *>(src) + (src->m_data & 0x7ffffffc));
-        nodes[dstIndex] = *src;
+        memcpy(&nodes[dstIndex], src, sizeof(KdTreeNode_830853E8));
         nodes[dstIndex].m_data =
             (int(children - &nodes[dstIndex]) * 8) | (nodes[dstIndex].m_data & 0x80000003);
     }

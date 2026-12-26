@@ -1,24 +1,29 @@
+#include <string.h>
+
 struct Guid_82E3ECE0 {
     unsigned int words[4];
 };
 
 struct Key_82E3E5A8 {
-    Guid_82E3ECE0 type;
-    unsigned short tag;
+    unsigned int id;      /* 0x0 */
+    unsigned int data[3]; /* 0x4 */
+    unsigned short tag;   /* 0x10 */
     unsigned short pad12;
 };
+
+struct Node_82E3E5A8;
 
 class HashTable_82E3E5A8
 {
   public:
-    long Insert(const Key_82E3E5A8 *, const int *);
+    long Insert(const Key_82E3E5A8 *key, const int *value);
 
   private:
-    void **buckets;
-    unsigned int bucketBits;
-    int count;
+    Node_82E3E5A8 **buckets; /* 0x0 */
+    unsigned int bucketBits; /* 0x4 */
+    int count;               /* 0x8 */
     int padc;
-    char pool[0x10];
+    char pool[0x10]; /* 0x10 */
 };
 
 class Source_82E3ECE0
@@ -58,8 +63,9 @@ struct Owner_82E3ECE0 {
 
 extern "C" {
 extern const Guid_82E3ECE0 lbl_8202E618;
-void *fn_82E50BE8(unsigned int, int, int, int, int);
-Item_82E3ECE0 *fn_82E6FEB8(void *, void *, int, int, int, int, int);
+void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+Item_82E3ECE0 *fn_82E6FEB8(void *memory, Source_82E3ECE0 *source, unsigned short tag, unsigned int context,
+                           int options, int configuration, unsigned int shared);
 }
 
 extern "C" long fn_82E3ECE0(Owner_82E3ECE0 *self, Source_82E3ECE0 *source, unsigned int context, int options)
@@ -80,45 +86,37 @@ extern "C" long fn_82E3ECE0(Owner_82E3ECE0 *self, Source_82E3ECE0 *source, unsig
         if (status < 0) {
             goto done;
         }
-        if (type == 3) {
-            Key_82E3E5A8 key;
-            key.type = lbl_8202E618;
-            key.tag = tag;
-            void *memory = fn_82E50BE8(0x70, 0, 0, 0, 0);
-            if (memory != 0) {
-                item = fn_82E6FEB8(memory, source, tag, context, options, self->configuration,
-                                   self->options & 4);
-            } else {
-                item = 0;
-            }
-            int value = (int)item;
-            if (item == 0) {
-                goto allocationFailed;
-            }
+        if (type != 3) {
+            status = 1;
+            break;
+        }
+        Key_82E3E5A8 key;
+        memcpy(&key, &lbl_8202E618, sizeof(Guid_82E3ECE0));
+        key.tag = tag;
+        void *memory = fn_82E50BE8(0x70, 0, 0, 0, 0);
+        if (memory != 0) {
+            item = fn_82E6FEB8(memory, source, tag, context, options, self->configuration, self->options & 4);
+        } else {
+            item = 0;
+        }
+        int value = (int)item;
+        if (item != 0) {
             status = self->items.Insert(&key, &value);
             if (status < 0) {
                 goto cleanup;
             }
             item = 0;
         } else {
-            goto wrongType;
+            status = 0x8007000e;
+            break;
         }
     }
-    goto countDone;
-wrongType:
-    status = 1;
-    goto loaded;
-allocationFailed:
-    status = 0x8007000e;
-countDone:
-    if (status < 0) {
-        goto done;
-    }
-loaded:
-    self->state |= 2;
-cleanup:
-    if (item != 0) {
-        item->Destroy(1);
+    if (status >= 0) {
+        self->state |= 2;
+    cleanup:
+        if (item != 0) {
+            item->Destroy(1);
+        }
     }
 done:
     return status;

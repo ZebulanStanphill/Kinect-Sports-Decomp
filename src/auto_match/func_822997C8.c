@@ -14,22 +14,21 @@ typedef struct Name_822997C8 {
 } Name_822997C8;
 
 typedef struct Obj_822997C8 {
-    void *ptr;              /* 0x0000 */
-    Ctrl_822997C8 *ctrl;    /* 0x0004 */
-    int id;                 /* 0x0008 */
+    void *ptr;           /* 0x0000 */
+    Ctrl_822997C8 *ctrl; /* 0x0004 */
+    int id;              /* 0x0008 */
     char pad_000C[0x1200];
-    int f120C;              /* 0x120C */
-    int f1210;              /* 0x1210 */
-    int f1214;              /* 0x1214 */
-    int f1218;              /* 0x1218 */
-    float f121C;            /* 0x121C */
-    int f1220;              /* 0x1220 */
-    int f1224;              /* 0x1224 */
-    int f1228;              /* 0x1228 */
-    int f122C;              /* 0x122C */
+    int f120C;   /* 0x120C */
+    int f1210;   /* 0x1210 */
+    int f1214;   /* 0x1214 */
+    int f1218;   /* 0x1218 */
+    float f121C; /* 0x121C */
+    int f1220;   /* 0x1220 */
+    int f1224;   /* 0x1224 */
+    int f1228;   /* 0x1228 */
+    int f122C;   /* 0x122C */
 } Obj_822997C8;
 
-extern float lbl_821CC160;
 extern int lbl_83276534;
 extern SharedPtr_822997C8 lbl_832845F8;
 
@@ -39,7 +38,8 @@ extern void fn_82517978(SharedPtr_822997C8 *dst, void *ptr, Ctrl_822997C8 *ctrl,
 extern void fn_82520158(const char *name, Name_822997C8 *out, int flag);
 extern void fn_8256E1D8(SharedPtr_822997C8 *dst, void *ptr, Ctrl_822997C8 *ctrl);
 extern void *fn_8266EC60(void);
-extern SharedPtr_822997C8 *fn_8266EE08(SharedPtr_822997C8 *out, void *mgr, Name_822997C8 *name, int a, int b, int c);
+extern SharedPtr_822997C8 *fn_8266EE08(SharedPtr_822997C8 *out, void *mgr, Name_822997C8 *name, int a, int b,
+                                       int c);
 extern void fn_8266F6A8(void *p, int v);
 extern void fn_82673A28(void *p, void (*cb)(void), void *ctx);
 extern void fn_82673BC0(void *p, void (*cb)(void), void *ctx);
@@ -48,8 +48,9 @@ extern void fn_8229A4C8(void);
 
 static __forceinline unsigned char isExpired_822997C8(SharedPtr_822997C8 *w)
 {
-    if (w->ctrl == 0 || w->ctrl->uses == 0)
+    if (w->ctrl == 0 || w->ctrl->uses == 0) {
         return 1;
+    }
     return 0;
 }
 
@@ -58,7 +59,7 @@ Obj_822997C8 *fn_822997C8(Obj_822997C8 *o)
     int id = lbl_83276534;
     o->ptr = 0;
     o->ctrl = 0;
-    o->f121C = lbl_821CC160;
+    o->f121C = 0.0f;
     o->f120C = 0;
     o->f1210 = 6;
     o->id = id;

@@ -13,9 +13,9 @@ struct Source_822B26F8 {
     virtual void slot11();
     virtual void slot12();
     virtual void slot13();
-    virtual void readShort(unsigned char *buffer);
+    virtual void readWithParam(unsigned char *buffer, unsigned int param);
     virtual void slot15();
-    virtual void readLong(unsigned char *buffer);
+    virtual void readDefault(unsigned char *buffer);
 };
 
 typedef struct Reader_822B26F8 {
@@ -34,22 +34,23 @@ extern "C" void fn_828E9D28(Reader_822B26F8 *r, unsigned char *p, int n);
 extern "C" unsigned int fn_8223C610(Reader_822B26F8 *r, unsigned int bits, int a, int b);
 extern "C" void fn_8265CA20(void *p);
 
-extern "C" unsigned int fn_822B26F8(Source_822B26F8 *param_1, unsigned int param_2, unsigned int param_3)
+extern "C" unsigned int fn_822B26F8(Source_822B26F8 *source, unsigned int fieldIndex, unsigned int param)
 {
     unsigned char buf[16];
     Reader_822B26F8 r;
+    unsigned int offset;
     unsigned int bytes;
     unsigned int rem;
     unsigned int width;
-    unsigned int v;
+    unsigned int value;
 
-    unsigned int offset = lbl_821AC910[param_2];
+    offset = lbl_821AC910[fieldIndex];
     bytes = offset >> 3;
     rem = offset & 7;
-    if ((unsigned int)param_3 != 0) {
-        param_1->readShort(buf);
+    if (param != 0) {
+        source->readWithParam(buf, param);
     } else {
-        param_1->readLong(buf);
+        source->readDefault(buf);
     }
     r.alloc = 0;
     r.ptr = buf + bytes;
@@ -60,13 +61,13 @@ extern "C" unsigned int fn_822B26F8(Source_822B26F8 *param_1, unsigned int param
     if (rem != 0) {
         fn_8223C610(&r, rem, 0, 0);
     }
-    v = 0;
-    width = lbl_821AC8D4[param_2];
+    value = 0;
+    width = lbl_821AC8D4[fieldIndex];
     if (width != 0) {
-        v = fn_8223C610(&r, width, 0, 0);
+        value = fn_8223C610(&r, width, 0, 0);
     }
     if (r.alloc != 0) {
         fn_8265CA20(r.alloc);
     }
-    return v;
+    return value;
 }

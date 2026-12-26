@@ -29,6 +29,7 @@ int fn_82563688(Clock_82563688 *clock, void *owner, const Event_82563688 *event,
     int ended;
     unsigned int flags;
 
+    /* The initial type must be valid. The callback can change it before the flags lookup. */
     if (event->version != lbl_8218E688[event->type].version)
         return 0;
 
@@ -43,12 +44,9 @@ int fn_82563688(Clock_82563688 *clock, void *owner, const Event_82563688 *event,
             notify(event, owner, fn_827F6318(clock), context, 2);
     }
 
-    if (event->end != 0.0f && fn_8255FB38(clock, event->end)) {
-        ended = 1;
-        if (notify != 0)
-            notify(event, owner, fn_827F6318(clock), context, 1);
-    } else {
-        ended = 0;
-    }
+    ended = event->end != 0.0f && fn_8255FB38(clock, event->end);
+    if (ended && notify != 0)
+        notify(event, owner, fn_827F6318(clock), context, 1);
+
     return began || ended;
 }

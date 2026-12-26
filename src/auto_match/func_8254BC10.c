@@ -1,6 +1,4 @@
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
+#include "xdk/vectorintrinsics.h"
 
 typedef struct Entry_8254BC10 {
     int a;
@@ -22,14 +20,14 @@ typedef struct Board_8254BC10 {
     char pad0[0x18];
     Entries_8254BC10 entries; /* 0x18 */
     char pad24[0xc4 - 0x24];
-    int *cells;                   /* 0xc4 */
-    void *layout;                 /* 0xc8 */
+    int *cells;   /* 0xc4 */
+    void *layout; /* 0xc8 */
 } Board_8254BC10;
 
-extern void fn_8254BAB8(Board_8254BC10 *board, void *layout, int mode, float scale, int arg4, int arg5,
-                        __vector4 origin, __vector4 extent);
+extern void fn_8254BAB8(Board_8254BC10 *board, void *layout, int mode, __vector4 origin, float scale,
+                        __vector4 extent, int arg4, int arg5);
 
-void fn_8254BC10(Board_8254BC10 *self, int mode, float scale, __vector4 origin, __vector4 extent)
+void fn_8254BC10(Board_8254BC10 *self, int mode, __vector4 origin, float scale, __vector4 extent)
 {
     unsigned int i;
     int j;
@@ -40,6 +38,6 @@ void fn_8254BC10(Board_8254BC10 *self, int mode, float scale, __vector4 origin, 
             self->cells[i * 14 + j + 8] = 0;
         }
     }
-    fn_8254BAB8(self, self->layout, mode, scale, 1, 1, origin, extent);
-    fn_8254BAB8(self, self->layout, mode, scale, 1, 0, origin, extent);
+    fn_8254BAB8(self, self->layout, mode, origin, scale, extent, 1, 1);
+    fn_8254BAB8(self, self->layout, mode, origin, scale, extent, 1, 0);
 }

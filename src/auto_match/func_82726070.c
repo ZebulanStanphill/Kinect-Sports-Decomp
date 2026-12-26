@@ -8,13 +8,17 @@ typedef struct Rect_82726070 {
     float y2;
 } Rect_82726070;
 
+typedef struct Handle_82726070 {
+    int type;
+    int resource;
+} Handle_82726070;
+
 typedef struct Object_82726070 {
     void *vtable;
     int refCount;
     int m8;
     int flags;
-    int m10;
-    int m14;
+    Handle_82726070 font;
     int m18;
     Rect_82726070 bounds;
     float alpha;
@@ -45,10 +49,10 @@ Object_82726070 *fn_82726070(Object_82726070 *self)
     }
     self->vtable = lbl_82010C70;
     {
-        int *p = &self->m10;
-        *p = 0;
+        Handle_82726070 *font = &self->font;
+        font->type = 0;
+        font->resource = 0;
     }
-    self->m14 = 0;
     self->m18 = 0;
     Rect_Clear(&self->bounds);
     self->m34 = 0;

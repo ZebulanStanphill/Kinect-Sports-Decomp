@@ -1,26 +1,7 @@
 /* Intersection of the segment a-b with a vertical cylinder (circle in the x/z plane)
    around center: returns 0 (miss), 1 (one point, stored in out0) or 2 (entry and exit
    points in out0/out1). The parameters t of the hits are clamped to [0, 1]. */
-typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
-    float vector4_f32[4];
-} __vector4;
-
-__vector4 __lvlx(const void *base, int offset);
-__vector4 __vspltw(__vector4 v, unsigned int i);
-__vector4 __vspltisw(int value);
-__vector4 __vcfsx(__vector4 v, int shift);
-__vector4 __vmsum3fp(__vector4 a, __vector4 b);
-__vector4 __vrsqrtefp(__vector4 v);
-__vector4 __vmulfp(__vector4 a, __vector4 b);
-__vector4 __vsubfp(__vector4 a, __vector4 b);
-__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
-__vector4 __vnmsubfp(__vector4 a, __vector4 c, __vector4 b);
-__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
-__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
-
-extern double sqrt(double);
-extern const float lbl_821CA45C[];
-extern const float lbl_82193C20[];
+#include "xdk/vectorintrinsics.h"
 
 static __forceinline __vector4 Normalize3(__vector4 v)
 {
@@ -45,44 +26,46 @@ static __forceinline __vector4 Replicate(const float *p)
     return __vspltw(__lvlx(p, 0), 0);
 }
 
-static __forceinline __vector4 Lerp(__vector4 a, __vector4 b, float t)
+static __forceinline __vector4 Lerp(__vector4 a, __vector4 b, const float *t)
 {
-    return __vmaddfp(__vsubfp(b, a), __vspltw(__lvlx(&t, 0), 0), a);
+    return __vmaddfp(__vsubfp(b, a), Replicate(t), a);
 }
 
 int fn_823DC7D0(const __vector4 *a, const __vector4 *b, const __vector4 *center, float radius,
                 __vector4 *out0, __vector4 *out1)
 {
-    __vector4 f, d, n;
-    float lenSq, c, proj, disc, root, inv, t0, t1, one, eps;
+    __vector4 ac = __vsubfp(*a, *center);
+    __vector4 d = __vsubfp(__vsubfp(*b, *center), ac);
+    float lengthSq = d.vector4_f32[0] * d.vector4_f32[0] + d.vector4_f32[2] * d.vector4_f32[2];
 
-    f = __vsubfp(*a, *center);
-    d = __vsubfp(__vsubfp(*b, *center), f);
-    lenSq = d.vector4_f32[0] * d.vector4_f32[0] + d.vector4_f32[2] * d.vector4_f32[2];
-    if (lenSq != 0.0f) {
-        n = Normalize3(d);
-        c = f.vector4_f32[0] * f.vector4_f32[0] + f.vector4_f32[2] * f.vector4_f32[2] - radius * radius;
-        proj = f.vector4_f32[0] * n.vector4_f32[0] + f.vector4_f32[2] * n.vector4_f32[2];
-        disc = proj * proj - c;
-        if (disc > 0.0f) {
-            root = (float)sqrt(disc);
-            one = lbl_821CA45C[1];
-            inv = one / (float)sqrt(lenSq);
-            t1 = (root - proj) * inv;
-            t0 = (-proj - root) * inv;
-            if ((t0 >= 0.0f || t1 >= 0.0f) && (t0 <= one || t1 <= one)) {
-                if (t0 < 0.0f)
+    if (lengthSq != 0.0f) {
+        __vector4 n = Normalize3(d);
+        float bb = n.vector4_f32[0] * ac.vector4_f32[0] + n.vector4_f32[2] * ac.vector4_f32[2];
+        float c =
+            ac.vector4_f32[0] * ac.vector4_f32[0] + ac.vector4_f32[2] * ac.vector4_f32[2] - radius * radius;
+        float t0;
+        float t1;
+
+        if ((bb * bb - c) > 0.0f) {
+            float s = __fsqrts(bb * bb - c);
+            float inv = 1.0f / __fsqrts(lengthSq);
+
+            t1 = (s - bb) * inv;
+            t0 = (-bb - s) * inv;
+            if ((t0 >= 0.0f || t1 >= 0.0f) && (t0 <= 1.0f || t1 <= 1.0f)) {
+                if (t0 < 0.0f) {
                     t0 = 0.0f;
-                if (t1 > one)
-                    t1 = one;
-                eps = lbl_82193C20[40];
-                if (t0 >= t1 - eps && t0 <= t1 + eps) {
-                    *out0 = Lerp(*a, *b, t0);
+                }
+                if (t1 > 1.0f) {
+                    t1 = 1.0f;
+                }
+                if (t0 >= t1 - 0.001f && t0 <= t1 + 0.001f) {
+                    *out0 = Lerp(*a, *b, &t0);
                     return 1;
                 }
                 {
-                    __vector4 p0 = Lerp(*a, *b, t0);
-                    __vector4 p1 = Lerp(*a, *b, t1);
+                    __vector4 p0 = Lerp(*a, *b, &t0);
+                    __vector4 p1 = Lerp(*a, *b, &t1);
                     *out0 = p0;
                     *out1 = p1;
                 }

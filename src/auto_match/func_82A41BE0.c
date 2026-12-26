@@ -1,75 +1,92 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-typedef struct Vt_82A41BE0 { char p0[8]; void (*f8)(void *); int (*fc)(void *, int, int, void *); char p10[4]; void (*f14)(void *); } Vt_82A41BE0;
-typedef struct If_82A41BE0 { Vt_82A41BE0 *vt; } If_82A41BE0;
-typedef struct Obj_82A41BE0 { char p0[4]; char f4[0x28]; If_82A41BE0 sub; char p30[0x80]; If_82A41BE0 *fb0; } Obj_82A41BE0;
-extern void fn_82A40238(int *);
-extern void fn_82A40368(void *);
-extern int fn_82A40750(void *, int, void *);
-extern int fn_82A42808(void *);
-extern int fn_82A428C8(void *, void *);
-extern int fn_82A48BD8(void *, int);
+typedef struct Lock_82A41BE0 Lock_82A41BE0;
 
-int fn_82A41BE0(char *param_1, int param_2, int param_3)
+typedef struct LockVt_82A41BE0 {
+    void *pad0[2];
+    void (*lock)(Lock_82A41BE0 *self);
+    void *padC[2];
+    void (*unlock)(Lock_82A41BE0 *self);
+} LockVt_82A41BE0;
+
+struct Lock_82A41BE0 {
+    LockVt_82A41BE0 *vt;
+};
+
+typedef struct Dev_82A41BE0 Dev_82A41BE0;
+
+typedef struct DevVt_82A41BE0 {
+    void *pad0[3];
+    int (*init)(Dev_82A41BE0 *self, int a, int b, void *c);
+} DevVt_82A41BE0;
+
+struct Dev_82A41BE0 {
+    DevVt_82A41BE0 *vt;
+};
+
+typedef struct Obj_82A41BE0 {
+    unsigned char pad0[4];
+    unsigned char cfg[0x28];
+    Lock_82A41BE0 lock;
+    unsigned char pad30[0x70];
+    int flagA0;
+    int flagA4;
+    unsigned char padA8[8];
+    Dev_82A41BE0 *dev;
+    int fB4;
+    int fB8;
+    unsigned char padBC[0x158];
+    int arg214;
+    unsigned char pad218[0x38];
+    unsigned char sub250[0x3c50];
+    unsigned char sub3EA0[4];
+} Obj_82A41BE0;
+
+extern void fn_82A40238(int *hr);
+extern void fn_82A40368(Obj_82A41BE0 *self);
+extern int fn_82A40750(Obj_82A41BE0 *self, int flags, int *out);
+extern int fn_82A42808(Dev_82A41BE0 **out);
+extern int fn_82A428C8(void *sub, Dev_82A41BE0 *dev);
+extern int fn_82A48BD8(void *sub, int count);
+
+int fn_82A41BE0(Obj_82A41BE0 *self, int unused, int arg)
 {
-  If_82A41BE0 *sub = (If_82A41BE0 *)(param_1 + 0x2c);
-  If_82A41BE0 **pi = (If_82A41BE0 **)(param_1 + 0xb0);
-  int hr; int t;
-  sub->vt->f8(sub);
-  *(int *)(param_1 + 0x214) = param_3;
-  t = 0;
-  if (*pi == 0) {
-    t = fn_82A42808(pi);
-  }
-  hr = t;
-  if (hr >= 0) {
-    hr = (*pi)->vt->fc(*pi, 2, 0x177, param_1 + 4);
-    if (hr >= 0) {
-      hr = fn_82A428C8(param_1 + 0x250, *pi);
-      if (hr >= 0) {
-        hr = fn_82A40750(param_1, 0, param_1 + 0xb8);
-        if (hr >= 0) {
-          hr = fn_82A40750(param_1, 0, param_1 + 0xb4);
-          if (hr >= 0) {
-            hr = fn_82A48BD8(param_1 + 0x3ea0, 8);
-            if (hr >= 0) {
-              *(int *)(param_1 + 0xa0) = 1;
-              *(int *)(param_1 + 0xa4) = 1;
-              goto done;
-            }
-          }
-        }
-      }
+    Lock_82A41BE0 *lock = &self->lock;
+    Dev_82A41BE0 **devPtr;
+    unsigned int dev;
+    int hr;
+    int initHr;
+
+    lock->vt->lock(lock);
+    dev = (unsigned int)self->dev;
+    devPtr = &self->dev;
+    self->arg214 = arg;
+    initHr = 0;
+    if (dev == 0u) {
+        initHr = fn_82A42808(devPtr);
     }
-  }
-  fn_82A40368(param_1);
+    hr = initHr;
+    if (hr >= 0) {
+        hr = (*devPtr)->vt->init(*devPtr, 2, 0x177, self->cfg);
+        if (hr >= 0) {
+            hr = fn_82A428C8(self->sub250, *devPtr);
+            if (hr >= 0) {
+                hr = fn_82A40750(self, 0, &self->fB8);
+                if (hr >= 0) {
+                    hr = fn_82A40750(self, 0, &self->fB4);
+                    if (hr >= 0) {
+                        hr = fn_82A48BD8(self->sub3EA0, 8);
+                        if (hr >= 0) {
+                            self->flagA0 = 1;
+                            self->flagA4 = 1;
+                            goto done;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    fn_82A40368(self);
 done:
-  sub->vt->f14(sub);
-  fn_82A40238(&hr);
-  return hr;
+    lock->vt->unlock(lock);
+    fn_82A40238(&hr);
+    return hr;
 }

@@ -49,24 +49,20 @@ void fn_82B0FF30(int a, Pool_82B0FF30 *src, Pool_82B0FF30 *dst)
 
     link = &src->head;
     n = dst->n;
-    while (p = *link, notNull(p)) {
+    while (notNull(p = *link)) {
         if (p->f10 != 0) {
             cnt = p->count;
             mask = p->mask;
             for (i = 0; i < cnt; i++) {
-                k = 0;
                 e = src->entries[(mask >> (i * 2)) & 3];
-                if (n != 0) {
-                    for (k = 0; k < n; k++) {
-                        if (e->key == dst->entries[k]->key &&
-                            ((e->w0 ^ dst->entries[k]->w0) & 0x60) == 0)
-                            break;
-                    }
+                for (k = 0; k < n; k++) {
+                    if (e->key == dst->entries[k]->key && ((e->w0 ^ dst->entries[k]->w0) & 0x60) == 0)
+                        break;
                 }
                 mask = (mask & ~(3 << (i * 2))) | (k << (i * 2));
             }
             pp = &p->owner->head;
-            for (q = *pp; q != p; q = q->next)
+            while ((q = *pp) != p)
                 pp = &q->next;
             *pp = p->next;
             p->next = dst->head;
