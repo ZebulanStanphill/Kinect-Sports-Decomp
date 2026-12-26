@@ -32,9 +32,13 @@ struct Result_822BDD90 {
 
 typedef void (*Callback_822BDD90)(void *, void *);
 
+struct Fn_822BDD90 {
+    Callback_822BDD90 f;
+    unsigned int zero;
+};
+
 struct __declspec(align(8)) CallbackData_822BDD90 {
-    Callback_822BDD90 callback;
-    unsigned int flags;
+    Fn_822BDD90 fn;
     Actor_822BDD90 *actor;
     char storage[12];
 };
@@ -44,11 +48,11 @@ struct Handler_822BDD90 {
     __declspec(align(8)) CallbackData_822BDD90 target;
 };
 
-void *operator new[](unsigned int size);
-
 extern "C" {
 const void *fn_8251F720(const void *key, unsigned int flags);
 unsigned int fn_8251FBA8(const void *asset);
+void *fn_8265CA60(unsigned int size);
+void fn_8265CAA0(void *ptr);
 void fn_8251FA58(const void *asset);
 void *XMemCpy(void *dst, const void *src, unsigned int size);
 void *fn_8235A120(void);
@@ -63,13 +67,12 @@ void fn_822DBD60(Handler_822BDD90 *handler);
 
 extern "C" Result_822BDD90 *fn_822BDD90(Actor_822BDD90 *actor, const void *key)
 {
-    CallbackData_822BDD90 target;
     Params_822BDD90 params;
     Asset_822BDD90 *asset = 0;
     const void *source = fn_8251F720(key, 0);
     if (source != 0) {
         unsigned int size = fn_8251FBA8(source);
-        asset = reinterpret_cast<Asset_822BDD90 *>(new unsigned char[size]);
+        asset = reinterpret_cast<Asset_822BDD90 *>(fn_8265CA60(size));
         XMemCpy(asset, source, size);
     }
 
@@ -82,25 +85,32 @@ extern "C" Result_822BDD90 *fn_822BDD90(Actor_822BDD90 *actor, const void *key)
     asset->owner = actor;
     Result_822BDD90 *result = fn_822B7900(fn_8235A120(), asset);
 
-    target.callback = fn_822BFC40;
-    target.flags = 0;
-    target.actor = actor;
-
-    Handler_822BDD90 handler;
-    CallbackData_822BDD90 temporary = target;
-    unsigned char stored;
-    if (fn_82D7E470(&temporary) == 0) {
-        handler.target = temporary;
-        stored = 1;
-    } else {
-        stored = 0;
+    CallbackData_822BDD90 temporary;
+    {
+        Fn_822BDD90 fn;
+        CallbackData_822BDD90 target;
+        fn.zero = 0;
+        fn.f = fn_822BFC40;
+        target.fn = fn;
+        target.actor = actor;
+        temporary = target;
     }
-    handler.table = stored ? (reinterpret_cast<unsigned int>(lbl_831D7F34) | 1) : 0;
-    Handler_822BDD90 copy;
-    void *callbacks = result->callbacks;
-    fn_822C9BF8(callbacks, &actor->callbackTarget, fn_823B3808(&copy, &handler));
-    fn_822DBD60(&handler);
-    delete[] reinterpret_cast<unsigned char *>(asset);
+    {
+        Handler_822BDD90 handler;
+        unsigned char stored;
+        if (fn_82D7E470(&temporary) == 0) {
+            handler.target = temporary;
+            stored = 1;
+        } else {
+            stored = 0;
+        }
+        handler.table = stored ? (reinterpret_cast<unsigned int>(lbl_831D7F34) | 1) : 0;
+        Handler_822BDD90 copy;
+        void *callbacks = result->callbacks;
+        fn_822C9BF8(callbacks, &actor->callbackTarget, fn_823B3808(&copy, &handler));
+        fn_822DBD60(&handler);
+    }
+    fn_8265CAA0(asset);
     if (source != 0)
         fn_8251FA58(source);
     return result;

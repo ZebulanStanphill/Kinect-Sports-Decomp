@@ -51,7 +51,10 @@ Object_823BCD98 *fn_823BCD98(Object_823BCD98 *self, __vector4 value, unsigned in
 
     config = (Config_823BCD98 *)fn_8265C9E0(sizeof(*config));
     if (config != 0) {
-        config->item.owner = 0;
+        {
+            void **owner = &config->item.owner;
+            *owner = 0;
+        }
         config->first = first;
         config->second = second;
         config->third = third;

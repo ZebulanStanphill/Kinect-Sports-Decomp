@@ -4,7 +4,7 @@ typedef struct Obj_82746120 {
 } Obj_82746120;
 
 typedef struct Rect_82746120 {
-    double v[4];
+    double left, top, right, bottom;
 } Rect_82746120;
 
 typedef struct Self_82746120 {
@@ -48,17 +48,20 @@ void fn_82746120(Self_82746120 *self)
         fn_826954C0(self, "Rectangle", 0, 0);
     } else {
         int target = self->f8 ? (int)(self->f8 - 0x10) : 0;
-        r.v[0] = lbl_82005710;
-        r.v[1] = lbl_82005710;
-        r.v[2] = lbl_82005710;
-        r.v[3] = lbl_82005710;
+        r.left = lbl_82005710;
+        r.top = lbl_82005710;
+        {
+            double *right = &r.right;
+            *right = lbl_82005710;
+        }
+        r.bottom = lbl_82005710;
         fn_827459D8(target, self->f18, &r);
         db = fn_826972E0(&b, self->f18);
         da = fn_826972E0(&a, self->f18);
-        r.v[1] = r.v[1] - db;
-        r.v[0] = r.v[0] - da;
-        r.v[2] = r.v[2] + da;
-        r.v[3] = db + r.v[3];
+        r.top = r.top - db;
+        r.left = r.left - da;
+        r.right = r.right + da;
+        r.bottom = db + r.bottom;
         fn_827451A8(target, self->f18, &r);
     }
     fn_82696330(&b);

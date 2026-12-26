@@ -1,6 +1,8 @@
-namespace std {
+namespace std
+{
 extern "C" __declspec(noreturn) void fn_82F622A8(const char *message);
 }
+
 #define _Xlength_error fn_82F622A8
 #include <list>
 #undef _Xlength_error
@@ -23,12 +25,24 @@ struct Group_828BE070 {
     Members_828BE070 *members; /* 0x6c */
 };
 
+extern "C" void *fn_8288C2E0(void *list, std::allocator<void *> alloc);
+extern "C" void fn_8265CA20(void *ptr);
 extern "C" void fn_828B22F0(List *list);
 extern "C" void fn_828BDB28(List *self, List::const_iterator where, List &right, List::const_iterator first,
                             List::const_iterator last, unsigned int count);
 extern "C" void fn_82886720(void *target, void *arg);
 
-template <> std::_List_val<void *, std::allocator<void *> >::_List_val(std::allocator<void *>);
+template <>
+__forceinline std::_List_val<void *, std::allocator<void *>>::_List_val(std::allocator<void *> alloc)
+    : _Mybase(alloc)
+{
+    fn_8288C2E0(this, alloc);
+}
+
+template <> __forceinline void std::allocator<List::_Node>::deallocate(pointer ptr, size_type)
+{
+    fn_8265CA20(ptr);
+}
 
 template <> __forceinline void List::clear()
 {
@@ -36,8 +50,8 @@ template <> __forceinline void List::clear()
 }
 
 template <>
-__forceinline void List::_Splice_same(const_iterator where, List &right, const_iterator first, const_iterator last,
-                                      size_type count)
+__forceinline void List::_Splice_same(const_iterator where, List &right, const_iterator first,
+                                      const_iterator last, size_type count)
 {
     fn_828BDB28(this, where, right, first, last, count);
 }
@@ -45,14 +59,11 @@ __forceinline void List::_Splice_same(const_iterator where, List &right, const_i
 extern "C" void fn_828BE070(Group_828BE070 *self, void *arg)
 {
     List list;
-
     Members_828BE070 *members = self->members;
 
     list = members->registry.Collect(self, arg);
     if (!list.empty()) {
-        List::iterator end = list.end();
-
-        for (List::iterator it = list.begin(); it != end; ++it) {
+        for (List::iterator it = list.begin(); it != list.end(); ++it) {
             fn_82886720(*it, arg);
         }
     } else {

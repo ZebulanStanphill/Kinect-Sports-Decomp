@@ -23,18 +23,7 @@ typedef struct Self_82907868 {
 
 extern void *fn_8265C940(unsigned int size, unsigned int flags);
 extern void fn_8265C990(void *p, unsigned int flags);
-extern int fn_82904370(Self_82907868 *self, int a, unsigned int code, int *dst,
-                       int *src, int *aux, int z);
-
-static __forceinline void Fill_82907868(int *p, int v, unsigned int n)
-{
-    unsigned int j;
-    if (n != 0) {
-        for (j = 0; j < n; j++) {
-            p[j] = v;
-        }
-    }
-}
+extern int fn_82904370(Self_82907868 *self, int a, unsigned int code, int *dst, int *src, int *aux, int z);
 
 int fn_82907868(Self_82907868 *self, int a, int *src, unsigned int n)
 {
@@ -56,8 +45,12 @@ int fn_82907868(Self_82907868 *self, int a, int *src, unsigned int n)
         for (j = 0; j < n; j++) {
             arr[0][j] = self->fill;
         }
-        Fill_82907868(arr[1], -1, n);
-        Fill_82907868(arr[2], -1, n);
+        for (j = 0; j < n; j++) {
+            arr[1][j] = -1;
+        }
+        for (j = 0; j < n; j++) {
+            arr[2][j] = -1;
+        }
         hr = fn_82904370(self, a, (n & 0xfffff) | 0x20500000, arr[1], src, arr[0], 0);
         if (hr >= 0) {
             hr = fn_82904370(self, a, (n & 0xfffff) | 0x11000000, arr[2], arr[1], 0, 0);

@@ -1,6 +1,4 @@
 extern void XMemSet(void *dest, int value, unsigned int count);
-extern const float lbl_8201467C;
-extern const float lbl_8208E080;
 
 typedef struct Source_83039B20 {
     union {
@@ -34,11 +32,11 @@ void fn_83039B20(Source_83039B20 *src, Output_83039B20 *out)
     XMemSet(out, 0, 0x18);
     if (src->format == 4 || src->format == 5 || src->format == 6 || src->format == 7) {
         for (i = 0; i < src->count; i++) {
-            out->values[i] = (float)src->data.bytes[i] * lbl_8208E080 - 1.0f;
+            out->values[i] = (float)src->data.bytes[i] * (1.0f / 128.0f) - 1.0f;
         }
     } else if (src->format == 0 || src->format == 1 || src->format == 2 || src->format == 3) {
         for (i = 0; i < src->count; i++) {
-            out->values[i] = (float)src->data.shorts[i] * lbl_8201467C;
+            out->values[i] = (float)src->data.shorts[i] * (1.0f / 32768.0f);
         }
     } else if (src->format == 8 || src->format == 9 || src->format == 10 || src->format == 11) {
         for (i = 0; i < src->count; i++) {

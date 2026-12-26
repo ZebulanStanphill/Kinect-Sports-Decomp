@@ -1,40 +1,36 @@
-typedef struct Hdr_82AEA0D8 {
-  unsigned int pad0;
-  unsigned int pad4;
-  unsigned int w8;
-  unsigned int pad0c;
-  unsigned int pad10;
-  unsigned int w14;
-} Hdr_82AEA0D8;
+typedef struct Node_82AEA0D8 {
+    char pad00[0x08];
+    unsigned int pad08 : 18;
+    unsigned int kind : 7;
+    unsigned int low : 7;
+    char pad0c[0x08];
+    unsigned int flags;
+    char pad18[0x10];
+    struct Node_82AEA0D8 *next;
+} Node_82AEA0D8;
 
-typedef struct Tail_82AEA0D8 {
-  char pad0[0x28];
-  Hdr_82AEA0D8 *link;
-} Tail_82AEA0D8;
-
-static __forceinline unsigned char inRange_82AEA0D8(unsigned int t, unsigned int lo, unsigned int hi)
+static __forceinline unsigned char InRange_82AEA0D8(unsigned int kind, unsigned int lo, unsigned int hi)
 {
-  if (t >= lo && t <= hi)
+    if (kind < lo || kind > hi) {
+        return 0;
+    }
     return 1;
-  return 0;
 }
 
-unsigned char fn_82AEA0D8(Hdr_82AEA0D8 **pp)
+unsigned char fn_82AEA0D8(Node_82AEA0D8 **self)
 {
-  Hdr_82AEA0D8 *h = *pp;
-  unsigned int t = h->w8 >> 7 & 0x7f;
-  Hdr_82AEA0D8 *o;
-  unsigned char r;
-  unsigned char ok;
-
-  if (inRange_82AEA0D8(t, 1, 0x1f)) {
-    ok = inRange_82AEA0D8(t, 1, 0x52);
-    if (ok == 0)
-      return 0;
-    o = ((Tail_82AEA0D8 *)((unsigned int)h & 0xfffffffe))->link;
-    r = (((unsigned int)o & 1) == 0 && o != 0 && ((o->w14 ^ h->w14) & 0x1fff) == 0
-        && inRange_82AEA0D8(o->w8 >> 7 & 0x7f, 0x20, 0x52)) ? 0 : 1;
-    return r;
-  }
-  return 0;
+    Node_82AEA0D8 *node = *self;
+    unsigned int kind = node->kind;
+    Node_82AEA0D8 *next;
+    if (InRange_82AEA0D8(kind, 1, 0x1f)) {
+        unsigned char ok = InRange_82AEA0D8(kind, 1, 0x52);
+        if ((ok != 0) & 0xff) {
+            next = ((Node_82AEA0D8 *)((unsigned int)node & ~1u))->next;
+            return (((unsigned int)next & 1) == 0 && next != 0 &&
+                    ((next->flags ^ node->flags) & 0x1fff) == 0 && InRange_82AEA0D8(next->kind, 0x20, 0x52))
+                       ? 0
+                       : 1;
+        }
+    }
+    return 0;
 }

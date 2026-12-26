@@ -26,7 +26,8 @@ unsigned char fn_826F8298(File_82704EB0 *file, unsigned int *result, int *extra)
 void fn_826959C8(unsigned char *type);
 void fn_8267C4F0(File_82704EB0 *file);
 void fn_826D7220(Request_82704EB0 *request);
-void fn_82704528(void *owner, Loader_82704EB0 *self, Source_82704EB0 *source, unsigned int *result, int extra);
+void fn_82704528(void *owner, Loader_82704EB0 *self, Source_82704EB0 *source, unsigned int *result,
+                 int extra);
 }
 
 static __forceinline void Release(unsigned int tagged)

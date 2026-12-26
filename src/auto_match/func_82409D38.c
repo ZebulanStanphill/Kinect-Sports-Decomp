@@ -49,12 +49,12 @@ extern void fn_82359C18(Callback_82409D38 *callback);
 extern void fn_82409F90(Owner_82409D38 *self, int state);
 extern void fn_824557C0(void *tasks, Callback_82409D38 *callback);
 
-static __forceinline unsigned char IsActive(Session_82409D38 *session)
+static __forceinline int IsActive(Session_82409D38 *session)
 {
-    if (session->active != 0) {
-        return 1;
+    if (session == 0) {
+        return 0;
     }
-    return 0;
+    return session->active != 0;
 }
 
 void fn_82409D38(Owner_82409D38 *self)
@@ -74,7 +74,7 @@ void fn_82409D38(Owner_82409D38 *self)
         Session_82409D38 *session = self->network->session;
         int state;
 
-        if (session != 0 && IsActive(session)) {
+        if (IsActive(session)) {
             state = 1;
         } else {
             Callback_82409D38 callback;

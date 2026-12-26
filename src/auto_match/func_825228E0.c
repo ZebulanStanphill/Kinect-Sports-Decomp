@@ -14,10 +14,21 @@ typedef struct Entry_825228E0 {
     int order;
 } Entry_825228E0;
 
+/* The mutex at Manager+0x08 has four volatile fields.
+   fn_82522A48 and fn_82522B10 pass &self->lock to
+   fn_8259C5D8/fn_8259C738. They use interlocked operations on owner, recursion
+   and waiters. fn_8259C7E8 installs event with _InterlockedCompareExchange. */
+typedef struct Mutex_825228E0 {
+    volatile long owner;
+    volatile long recursion;
+    volatile long event;
+    volatile long waiters;
+} Mutex_825228E0;
+
 typedef struct Manager_825228E0 {
     int initialized;
     int unused;
-    int state[4];
+    Mutex_825228E0 lock;
     Entry_825228E0 entries[32];
 } Manager_825228E0;
 
@@ -47,15 +58,14 @@ void fn_825228E0(Manager_825228E0 *self)
             unsigned int reserve = config->reserve;
             int slot = config->slot;
             unsigned int commit = config->commit;
-            char *slotBase = (char *)self + slot * sizeof(Entry_825228E0);
-            Entry_825228E0 *entry = (Entry_825228E0 *)(slotBase + 0x18);
+            Entry_825228E0 *entry = &self->entries[slot];
             char *dest;
             const char *source = lbl_82196582;
             char *end;
             char c;
 
             XMemSet(entry, 0, 0x34);
-            *(void **)(slotBase + 0x3c) = fn_82A265A8(0, reserve, commit);
+            self->entries[slot].handle = fn_82A265A8(0, reserve, commit);
             dest = entry->name;
             end = dest + sizeof(entry->name);
             do {
@@ -70,10 +80,11 @@ void fn_825228E0(Manager_825228E0 *self)
             }
             entry->slot = slot;
             entry->first = 0;
+            /* The original writes the default kind before overriding it for this slot. */
             SetEntryKind(&entry->kind, 4);
             entry->last = 0;
-            SetEntryKind((int *)(slotBase + 0x40), 8);
-            *(int *)(slotBase + 0x4c) = order;
+            SetEntryKind(&self->entries[slot].kind, 8);
+            self->entries[slot].order = order;
         }
         ++order;
         if (config->slot == 0) {
@@ -85,9 +96,9 @@ void fn_825228E0(Manager_825228E0 *self)
     for (i = 0; i < 32; ++i) {
         lbl_8326B7D0[i] = 1;
     }
-    self->state[0] = 0;
-    self->state[1] = 0;
-    self->state[2] = 0;
-    self->state[3] = 0;
+    self->lock.owner = 0;
+    self->lock.recursion = 0;
+    self->lock.event = 0;
+    self->lock.waiters = 0;
     self->initialized = 1;
 }

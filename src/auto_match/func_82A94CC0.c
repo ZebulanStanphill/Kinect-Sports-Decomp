@@ -26,18 +26,17 @@ void fn_82A94CC0(unsigned int width, const Region_82A94CC0 *rect, unsigned int p
             unsigned int rowMask = (y & 8) << rowShift;
             unsigned int rowBase = (y & 1) << 4;
             unsigned int tileRow = (y >> 5) * tilesPerRow;
-            unsigned int row = rowMask + rowBase;
             unsigned int microRow = (y & 6) << 2;
+            unsigned int row = rowMask + rowBase;
             unsigned int bank = (y & 16) << 7;
-            unsigned int columnBit = (y >> 2) & 2;
+            unsigned int columnBit = (y & 8) >> 2;
             unsigned int x = left;
             if (x < right) {
-                unsigned int column = columnBit << 3;
                 do {
                     unsigned int micro = ((x & 7) + microRow) << logPitch;
                     unsigned int macro = ((x >> 5) + tileRow) << tileShift;
                     unsigned int total = macro + ((micro & ~15u) << 1) + (micro & 15) + row;
-                    unsigned int lane = (((x & ~7u) + column) << 3) & 0xc0;
+                    unsigned int lane = (((x >> 3) + columnBit) & 3) << 6;
                     unsigned int offset =
                         ((((total & ~511u) << 1) + (total & 0x1c0)) << 2) + lane + (total & 63) + bank;
                     offset >>= logPitch;

@@ -2,12 +2,18 @@
 
 typedef struct Player_82369798 {
     char pad0[0x50];
-    __vector4 position;  /* 0x50 */
+    __vector4 position; /* 0x50 */
     char pad60[0xbd0 - 0x60];
     __vector4 direction; /* 0xbd0 */
 } Player_82369798;
 
+typedef struct Pose_82369798 {
+    __vector4 position;
+    __vector4 direction;
+} Pose_82369798;
+
 extern const float lbl_8218E8E8;
+extern const float ltcg_pool_0_0f;
 extern __vector4 lbl_8329EA20;
 extern __vector4 *fn_822B6A58(__vector4 *out, void *source, int index);
 extern __vector4 *fn_823696E8(__vector4 *out, void *source);
@@ -17,16 +23,17 @@ static __forceinline __vector4 Replicate(const float *value)
     return __vspltw(__lvlx(value, 0), 0);
 }
 
-static __forceinline __vector4 Set(float x, float y, float z, float w)
+static __forceinline Pose_82369798 GetPose(Player_82369798 *player)
 {
-    __vector4 vx = __lvlx(&x, 0);
-    __vector4 vy = __lvlx(&y, 0);
-    __vector4 vz = __lvlx(&z, 0);
-    __vector4 vw = __lvlx(&w, 0);
+    Pose_82369798 pose;
+    pose.position = player->position;
+    pose.direction = player->direction;
+    return pose;
+}
 
-    vx = __vrlimi(vx, vy, 4, 3);
-    vz = __vrlimi(vz, vw, 4, 3);
-    return __vrlimi(vx, vz, 3, 2);
+static __forceinline __vector4 Lerp(__vector4 a, __vector4 b, const float *t)
+{
+    return __vmaddfp(__vsubfp(b, a), Replicate(t), a);
 }
 
 int fn_82369798(Player_82369798 *player, void *source, int mode, __vector4 *position, __vector4 *direction)
@@ -36,24 +43,33 @@ int fn_82369798(Player_82369798 *player, void *source, int mode, __vector4 *posi
     __vector4 root;
     __vector4 mask;
     __vector4 height;
-    __vector4 half;
     __vector4 heading;
-    __vector4 start;
-    __vector4 facing;
 
     if (player != 0) {
-        start = player->position;
-        facing = player->direction;
-        *position = start;
-        *direction = facing;
+        {
+            Pose_82369798 pose = GetPose(player);
+            *position = pose.position;
+            *direction = pose.direction;
+        }
         switch (mode) {
         case 1:
             fn_823696E8(&far, source);
             height = Replicate(&position->vector4_f32[1]);
-            heading = Set(0.0f, direction->vector4_f32[1], 0.0f, 0.0f);
             mask = lbl_8329EA20;
-            *position = __vsel(far, height, mask);
-            *direction = heading;
+            {
+                __vector4 vy = __lvlx(&direction->vector4_f32[1], 0);
+                __vector4 v0;
+                __vector4 vx;
+                __vector4 vz;
+                *position = __vsel(far, height, mask);
+                v0 = __lvlx(&ltcg_pool_0_0f, 0);
+                vx = v0;
+                vz = v0;
+                vx = __vrlimi(vx, vy, 4, 3);
+                vz = __vrlimi(vz, v0, 4, 3);
+                heading = __vrlimi(vx, vz, 3, 2);
+                *direction = heading;
+            }
             break;
         case 2:
             root = *fn_823696E8(&root, source);
@@ -63,10 +79,9 @@ int fn_82369798(Player_82369798 *player, void *source, int mode, __vector4 *posi
         case 3:
             fn_822B6A58(&far, source, 13);
             fn_822B6A58(&near, source, 12);
-            half = Replicate(&lbl_8218E8E8);
-            near = __vsubfp(near, far);
+            near = Lerp(far, near, &lbl_8218E8E8);
             *direction = __VMXGetReg(77);
-            *position = __vmaddfp(near, half, far);
+            *position = near;
             break;
         case 5:
             fn_822B6A58(&near, source, 33);

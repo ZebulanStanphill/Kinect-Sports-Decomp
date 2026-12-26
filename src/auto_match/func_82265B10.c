@@ -34,8 +34,12 @@ typedef struct State_82265B10 {
     int result;
     int next;
     char padding518[0xc];
-    void *selection;
-    void *owner;
+
+    union {
+        int active;
+        PtrBase_82517978 ptr;
+    } selection;
+
     char padding52c[0xc];
     int failed;
     char padding53c[0xf0];
@@ -58,11 +62,6 @@ extern void fn_8266F2D0(Movie_82265B10 *movie, PtrBase_82517978 *selection, int 
                         int *map);
 extern unsigned int lbl_83265A28;
 extern const float ltcg_pool_0_0f;
-
-static __forceinline void SetPhase(int *phase, int value)
-{
-    *phase = value;
-}
 
 void fn_82265B10(State_82265B10 *self, float dt)
 {
@@ -97,12 +96,16 @@ void fn_82265B10(State_82265B10 *self, float dt)
             fn_8252D370(self->ui);
             fn_8252D6E0((char *)self->ui, self->layout);
             fn_82266AE8((int)self);
-            SetPhase(&self->phase, 3);
-            if (self->selection) {
+            {
+                int *phase = &self->phase;
+                *phase = 3;
+            }
+            if (self->selection.active) {
                 movie = self->ui->movie;
                 if (movie) {
                     PtrBase_82517978 selection = {0, 0};
-                    fn_82517978(&selection, self->selection, self->owner, 0);
+                    PtrBase_82517978 *src = &self->selection.ptr;
+                    fn_82517978(&selection, src->pointer, src->owner, 0);
                     fn_8266F2D0(movie, &selection, 0, ltcg_pool_0_0f, 0);
                 }
             }

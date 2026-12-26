@@ -56,6 +56,15 @@ typedef struct Result_82382CB0 {
 } Result_82382CB0;
 
 extern unsigned int lbl_83276558;
+
+/* The split labels this 216-byte tuning block as a VMX constant. The effect scale is at +0x64. */
+typedef struct EffectTuning_82382CB0 {
+    char pad0[0x64];
+    float scale;
+    char pad68[0xd8 - 0x68];
+} EffectTuning_82382CB0;
+
+extern EffectTuning_82382CB0 Tuning_831D1BD0;
 extern void fn_822315A0(void *count);
 extern Result_82382CB0 *fn_822ABA88(void *entry, unsigned int key);
 extern void fn_822B9390(void *controller, void *target, unsigned int flags);
@@ -82,9 +91,11 @@ void fn_82382CB0(Owner_82382CB0 *self, unsigned int index, unsigned int player)
             fn_822315A0(probe.count);
         if (hasEffect) {
             Effect_82382CB0 *item = fn_82383000(&effect, self)->object;
+            float scale = Tuning_831D1BD0.scale;
+
             item->enabled = 1;
-            item->first = 1.1f;
-            item->second = 1.1f;
+            item->first = scale;
+            item->second = scale;
             if (effect.count)
                 fn_822315A0(effect.count);
         }
@@ -95,8 +106,10 @@ void fn_82382CB0(Owner_82382CB0 *self, unsigned int index, unsigned int player)
         key = fn_82373530(sport);
         result = fn_822ABA88(config->entries[config->index], key);
         state = (int)result->group;
-        if (state != 0)
-            state = result->group->candidate ? result->group->candidate->state : 1;
+        if (state != 0) {
+            Candidate_82382CB0 *candidate = ((Group_82382CB0 *)state)->candidate;
+            state = candidate ? candidate->state : 1;
+        }
         fn_822B9390(result->controller, target->target, 0x20 + (state == 0));
         target->enabled = 1;
         target->state = 0;

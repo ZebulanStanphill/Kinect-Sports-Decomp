@@ -1,73 +1,75 @@
 typedef struct Item_82960C48 {
-  unsigned w0;
-  unsigned id;
-  char pad8[0x4];
-  unsigned fc;
-  char pad10[0x5c];
-  unsigned type;
+    unsigned int flags;
+    unsigned int id;
+    char pad8[0x4];
+    unsigned int index;
+    char pad10[0x5c];
+    unsigned int type;
 } Item_82960C48;
-typedef struct { char pad[4]; unsigned flags; } Id_82960C48;
-typedef struct {
-  char pad0[8];
-  unsigned count;
-  char padc[4];
-  Id_82960C48 **ids;
-  Item_82960C48 **items;
+
+typedef struct Id_82960C48 {
+    char pad[4];
+    unsigned int flags;
+} Id_82960C48;
+
+typedef struct Obj_82960C48 {
+    char pad0[8];
+    unsigned int count;
+    char padc[4];
+    Id_82960C48 **ids;
+    Item_82960C48 **items;
 } Obj_82960C48;
 
 int fn_82960C48(Obj_82960C48 *o)
 {
-  int a = -1;
-  int b = -1;
-  unsigned i, j;
-  unsigned t, cur, w;
-  int mx;
-  Item_82960C48 *x;
+    int firstType11 = -1;
+    int firstType12 = -1;
+    unsigned int i;
+    unsigned int j;
+    unsigned int type;
+    unsigned int currentIndex;
+    unsigned int flags;
+    int maxIndex;
 
-  i = 0;
-  if (o->count > 0) {
-    do {
-      if ((o->ids[o->items[i]->id]->flags & 0x10) != 0) {
-        t = o->items[i]->type;
-        if (t == 0x11 || t == 0x12) {
-          w = o->items[i]->w0;
-          o->items[i]->w0 = w & 0x40000000;
-          if ((w & 0x40000000) == 0) {
-            t = o->items[i]->type;
-            if (t == 0x11) {
-              if (a != -1)
-                goto next;
-              a = i;
-            }
-            if (t == 0x12) {
-              if (b != -1) {
-                o->items[i]->fc = o->items[b]->fc;
-                goto next;
-              }
-              b = i;
-            }
-            mx = -1;
-            cur = o->items[i]->fc;
-            j = 0;
-            if (o->count > 0) {
-              do {
-                x = o->items[j];
-                if (o->items[i]->id == x->id && (o->ids[x->id]->flags & 0x10) != 0 && x->fc > cur) {
-                  if (mx <= (int)x->fc)
-                    mx = x->fc;
-                  o->items[j]->fc = o->items[j]->fc - 1;
+    for (i = 0; i < o->count; i++) {
+        if ((o->ids[o->items[i]->id]->flags & 0x10) != 0) {
+            type = o->items[i]->type;
+            if (type == 0x11 || type == 0x12) {
+                flags = o->items[i]->flags;
+                o->items[i]->flags = flags & 0x40000000;
+                if ((flags & 0x40000000) == 0) {
+                    type = o->items[i]->type;
+                    if (type == 0x11) {
+                        if (firstType11 != -1) {
+                            continue;
+                        }
+                        firstType11 = i;
+                    }
+                    if (type == 0x12) {
+                        if (firstType12 != -1) {
+                            o->items[i]->index = o->items[firstType12]->index;
+                            continue;
+                        }
+                        firstType12 = i;
+                    }
+                    maxIndex = -1;
+                    currentIndex = o->items[i]->index;
+                    for (j = 0; j < o->count; j++) {
+                        if (o->items[i]->id == o->items[j]->id &&
+                            (o->ids[o->items[j]->id]->flags & 0x10) != 0 &&
+                            o->items[j]->index > currentIndex) {
+                            if (maxIndex <= (int)o->items[j]->index) {
+                                maxIndex = o->items[j]->index;
+                            }
+                            o->items[j]->index--;
+                        }
+                    }
+                    if (maxIndex != -1) {
+                        o->items[i]->index = maxIndex;
+                    }
                 }
-                j = j + 1;
-              } while (j < o->count);
-              if (mx != -1)
-                o->items[i]->fc = mx;
             }
-          }
         }
-      }
-    next:
-      i = i + 1;
-    } while (i < o->count);
-  }
-  return 0;
+    }
+    return 0;
 }

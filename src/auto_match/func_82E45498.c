@@ -26,8 +26,7 @@ extern Obj_82E45498 *fn_82E451C8(void *mem, int *hr);
 
 int fn_82E45498(void **out)
 {
-    int hr;
-    int ctorHr = 0;
+    int hr = 0;
     void *mem;
     Obj_82E45498 *p;
 
@@ -37,8 +36,7 @@ int fn_82E45498(void **out)
     *out = 0;
     mem = fn_82E50BE8(0x108, 0, 0, 0, 0);
     if (mem != 0) {
-        p = fn_82E451C8(mem, &ctorHr);
-        hr = ctorHr;
+        p = fn_82E451C8(mem, &hr);
     } else {
         p = 0;
     }

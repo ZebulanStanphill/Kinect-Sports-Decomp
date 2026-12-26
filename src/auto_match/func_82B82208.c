@@ -44,7 +44,7 @@ void fn_82B82208(Instruction_82B82208 *self, unsigned int component, double *low
     FloatBits_82B82208 negative;
     FloatBits_82B82208 positive;
     double value;
-    int offset;
+    unsigned int flags;
 
     if (opcode == 0x7d) {
         value = fn_82B167E0(self, component);
@@ -71,15 +71,17 @@ void fn_82B82208(Instruction_82B82208 *self, unsigned int component, double *low
         return;
     }
     if (opcode == 0x7c) {
-        offset = fn_82ABDD90(((Page_82B82208 *)((unsigned int)self & ~0xfff))->context->shader, self->opcode,
-                             self->count, self->index);
-        if ((*(unsigned int *)((char *)self + offset - 8) & 0x60000000) == 0x20000000) {
+        if ((*(unsigned int *)((char *)self - 8 +
+                               fn_82ABDD90(((Page_82B82208 *)((unsigned int)self & ~0xfff))->context->shader,
+                                           self->opcode, self->count, self->index)) &
+             0x60000000) == 0x20000000) {
             *low = 0.0;
             *high = 1.0;
             return;
         }
     }
-    if ((unsigned char)fn_82B80F70((self->swizzle >> (component * 4)) & 0xf, low, high)) {
+    flags = (self->swizzle >> (component * 4)) & 0xf;
+    if ((unsigned char)fn_82B80F70(flags, low, high)) {
         return;
     }
     negative.bits = 0xff800000;

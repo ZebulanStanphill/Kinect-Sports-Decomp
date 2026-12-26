@@ -1,47 +1,101 @@
-typedef struct Ent { unsigned key; void **val; } Ent;
-typedef struct Bkt { Ent *first, *last; int pad; } Bkt;
-typedef struct Cb { int a; int p; } Cb;
-typedef struct Obj { Cb *cbf, *cbl; int pad; Bkt b[1]; } Obj;
-typedef struct VO { void (**vt)(struct VO *); } VO;
-extern void fn_83036908(int, unsigned, unsigned);
-extern void fn_8300D940(Obj *);
-extern void _blkmov(void *, void *, unsigned);
+typedef struct Object_8300DEB0 Object_8300DEB0;
+
+typedef struct Vtable_8300DEB0 {
+    void *slot0;
+    void (*release)(Object_8300DEB0 *, char *);
+    void *unused[8];
+    void (*stop)(Object_8300DEB0 *);
+} Vtable_8300DEB0;
+
+struct Object_8300DEB0 {
+    Vtable_8300DEB0 *vt;
+};
+
+typedef struct Entry_8300DEB0 {
+    unsigned int key;
+    Object_8300DEB0 *val;
+} Entry_8300DEB0;
+
+typedef struct Bucket_8300DEB0 {
+    Entry_8300DEB0 *first;
+    Entry_8300DEB0 *last;
+    int pad;
+} Bucket_8300DEB0;
+
+typedef struct Callback_8300DEB0 {
+    int a;
+    int p;
+} Callback_8300DEB0;
+
+typedef struct Manager_8300DEB0 {
+    Callback_8300DEB0 *callbacksBegin;
+    Callback_8300DEB0 *callbacksEnd;
+    int pad;
+    Bucket_8300DEB0 buckets[256];
+} Manager_8300DEB0;
+
+extern void fn_83036908(int, unsigned int, unsigned int);
+extern void fn_8300D940(Manager_8300DEB0 *);
 extern char lbl_831BC7FC[];
-static VO **sel(Ent *e, int ok) { return ok ? (VO **)&e->val : 0; }
-static VO **find(Bkt *b, unsigned key)
+
+static __forceinline Object_8300DEB0 **selectVal(Entry_8300DEB0 *entry, int found)
 {
-  Ent *e = b->first;
-  Ent *end = b->last;
-  int d;
-  while (e != end && e->key != key) e++;
-  d = (unsigned)end - (unsigned)e;
-  return sel(e, d != 0);
+    return found ? &entry->val : 0;
 }
-void fn_8300DEB0(Obj *o, unsigned a, unsigned lo, unsigned hi)
+
+static __forceinline Object_8300DEB0 **findVal(Bucket_8300DEB0 *bucket, unsigned int key)
 {
-  unsigned key = (hi << 16) | lo;
-  Bkt *b = &o->b[(a & 0xff)];
-  VO **v = find(b, key);
-  if (v != 0) {
-    Cb *c;
-    for (c = o->cbf; c != o->cbl; c++) fn_83036908(c->p, a, key);
-    if (*v != 0) {
-      (*v)->vt[10](*v);
-      ((void (*)(VO *, char *))(*v)->vt[1])(*v, lbl_831BC7FC);
-      *v = 0;
+    Entry_8300DEB0 *entry = bucket->first;
+    Entry_8300DEB0 *end = bucket->last;
+    while (entry != end && entry->key != key) {
+        entry++;
     }
-    {
-      Ent *end = b->last;
-      Ent *e = b->first;
-      if (e != end) {
-        while (e != end && e->key != key) e++;
-        if (e != end) {
-          Ent *l = end - 1;
-          if (e < l) _blkmov(e, e + 1, ((((unsigned)((char *)l - (char *)e) - 1) >> 3) + 1) * 8);
-          b->last = b->last - 1;
+    return selectVal(entry, entry != end);
+}
+
+static __forceinline Entry_8300DEB0 *findEntry(Bucket_8300DEB0 *bucket, unsigned int key)
+{
+    Entry_8300DEB0 *entry = bucket->first;
+    Entry_8300DEB0 *end = bucket->last;
+    if (entry != end) {
+        do {
+            if (entry->key == key) {
+                break;
+            }
+            entry++;
+        } while (entry != end);
+    }
+    return entry;
+}
+
+static __forceinline void eraseKey(Bucket_8300DEB0 *bucket, unsigned int key)
+{
+    Entry_8300DEB0 *entry = findEntry(bucket, key);
+    Entry_8300DEB0 *end = bucket->last;
+    if (entry != end) {
+        for (; entry < end - 1; entry++) {
+            *entry = entry[1];
         }
-      }
+        bucket->last--;
     }
-    fn_8300D940(o);
-  }
+}
+
+void fn_8300DEB0(Manager_8300DEB0 *mgr, unsigned int group, unsigned int lo, unsigned int hi)
+{
+    unsigned int key = (hi << 16) | lo;
+    Bucket_8300DEB0 *bucket = &mgr->buckets[group & 0xff];
+    Object_8300DEB0 **val = findVal(bucket, key);
+    if (val != 0) {
+        Callback_8300DEB0 *cb;
+        for (cb = mgr->callbacksBegin; cb != mgr->callbacksEnd; cb++) {
+            fn_83036908(cb->p, group, key);
+        }
+        if (*val != 0) {
+            (*val)->vt->stop(*val);
+            (*val)->vt->release(*val, lbl_831BC7FC);
+            *val = 0;
+        }
+        eraseKey(bucket, key);
+        fn_8300D940(mgr);
+    }
 }

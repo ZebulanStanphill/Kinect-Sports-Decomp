@@ -8,7 +8,7 @@ extern void *fn_8265C940(unsigned int size, unsigned int tag);
 extern void fn_8265C990(void *p, unsigned int tag);
 extern int fn_82A3F7B8(void *p, int a, int b, int c);
 
-int fn_82A3F8D0(Obj_82A3F8D0 *o, int a, int b)
+static __forceinline int AllocObj(Obj_82A3F8D0 *o, int a, int b)
 {
     int hr;
 
@@ -32,6 +32,13 @@ int fn_82A3F8D0(Obj_82A3F8D0 *o, int a, int b)
             fn_8265C990(o->p, 0x24970000);
         }
     }
+    return hr;
+}
+
+int fn_82A3F8D0(Obj_82A3F8D0 *o, int a, int b)
+{
+    int hr = AllocObj(o, a, b);
+
     if (hr < 0) {
         o->p = 0;
         o->f4 = 0;
