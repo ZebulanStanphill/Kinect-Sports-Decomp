@@ -206250,7 +206250,8 @@
       "auto_match/file_82AA66A8.c": {
         "status": "NonMatching",
         "extra_cflags": [
-          "/O1"
+          "/O1",
+          "/Oi"
         ]
       },
       "auto_match/func_82AA71F8.c": {
@@ -207508,7 +207509,7 @@
         ]
       },
       "auto_match/func_82AC5698.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -214687,10 +214688,13 @@
         ]
       },
       "auto_match/func_82B82D28.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "__real@0000000000000000": "lbl_82005710"
+        }
       },
       "auto_match/func_82B83188.c": {
         "status": "NonMatching",
@@ -215068,7 +215072,7 @@
         ]
       },
       "auto_match/func_82B8AC10.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -216351,28 +216355,29 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compilertossm/func_82B9CF38.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compilertossm/func_82B9D1D8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compilertossm/func_82B9D3D8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compilertossm/func_82B9D5A8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": []
       },
       "XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/compilertossm/func_82B9D720.c": {
         "status": "Matching",
@@ -216657,7 +216662,7 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/cp_common/func_82B9FB10.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -216813,7 +216818,7 @@
         }
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/cfg/func_82BA0FD8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -216837,10 +216842,12 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/cfg/func_82BA13E0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/cfg/func_82BA1980.c": {
         "status": "Matching",
@@ -216974,10 +216981,16 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/cfg/func_82BA4998.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true,
+        "pool_aliases": {
+          "fogOne": "__real@3f800000",
+          "fogLogBase": "__real@4000000000000000"
+        }
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/cfg/func_82BA5480.c": {
         "status": "Matching",
@@ -217796,8 +217809,10 @@
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/ssa/func_82BB2D60.c": {
         "status": "NonMatching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/Oi"
+        ],
+        "vc_include": true
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/ssa/func_82BB3148.c": {
         "status": "Matching",
@@ -218260,11 +218275,14 @@
           "/O1"
         ]
       },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBBE08.c": {
-        "status": "NonMatching",
+      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBBE08.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "?SetComponent@LinkageInfo_82BBBE08@@QAAXHHHHH@Z": "fn_82BBBE08"
+        }
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBBFB8.c": {
         "status": "Matching",
@@ -218317,11 +218335,14 @@
           "/O1"
         ]
       },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC618.c": {
-        "status": "NonMatching",
+      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC618.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "?SwapInterpolators@LinkageInfo_82BBC618@@QAAXPAUProgram_82BBC618@@II@Z": "fn_82BBC618"
+        }
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC7F8.c": {
         "status": "Matching",
@@ -218338,11 +218359,19 @@
           "?RemoveInterpolator@LinkageInfo_82BBC8E8@@QAAXPAUProgram_82BBC8E8@@HH@Z": "fn_82BBC8E8"
         }
       },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBCB40.c": {
-        "status": "NonMatching",
+      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBCB40.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "ltcg_units": [
+          "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC038.c",
+          "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC618.cpp"
+        ],
+        "pool_aliases": {
+          "?Assign@LinkageInfo_82BBC618@@QAAHPAUProgram_82BBC618@@HHH@Z": "fn_82BBCB40",
+          "?SwapInterpolators@LinkageInfo_82BBC618@@QAAXPAUProgram_82BBC618@@II@Z": "fn_82BBC618"
+        }
       },
       "auto_match/func_82BBD0F0.c": {
         "status": "Matching",
@@ -218767,13 +218796,13 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vreginfo/func_82BC0F08.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vreginfo/func_82BC10C0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -218826,8 +218855,8 @@
           "/O1"
         ]
       },
-      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vreginfo/func_82BC1750.c": {
-        "status": "NonMatching",
+      "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vreginfo/func_82BC1750.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -218979,7 +219008,7 @@
         ]
       },
       "XDK/xtl/graphics/xgraphics/ucode/compiler/ir/irinst/func_82BC29D0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]

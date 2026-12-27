@@ -1,141 +1,108 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Instruction_82AA0958 {
+    unsigned int word0, word1, word2;
+} Instruction_82AA0958;
 
-extern void fn_82A29A38();
+typedef union ControlFlow_82AA0958 {
+    struct {
+        unsigned int low, high;
+    };
+    struct {
+        unsigned int srcLow : 4, sequence : 12, : 1, count : 3, address : 12;
+        unsigned int : 16, opcode : 4, invalid : 1, : 9, srcHigh : 2;
+    };
+} ControlFlow_82AA0958;
 
-/* WARNING: Inlined function: __savegprlr_17 */
+typedef void (*Visitor_82AA0958)(void *instruction, unsigned char body, unsigned int fetch,
+                                 unsigned int flag, unsigned int index, void *context);
 
-void fn_82AA0958(ulonglong param_1,ulonglong param_2,code *param_3,undefined8 param_4,char param_5,
-                char param_6)
+extern void fn_82A29A38(void);
 
+static __forceinline void Unpack(ControlFlow_82AA0958 *pair, const Instruction_82AA0958 *src)
 {
-  unsigned int stack0x00000000 = 0;
+    pair[0].low = src->word0;
+    pair[0].high = src->word1 & 0xffff;
+    pair[1].low = (src->word2 << 16) | (src->word1 >> 16);
+    pair[1].high = src->word2 >> 16;
+}
 
-  undefined4 uVar1;
-  undefined4 uVar2;
-  uint uVar3;
-  undefined4 uVar4;
-  int iVar5;
-  int iVar6;
-  undefined4 *puVar7;
-  uint *puVar8;
-  ulonglong uVar9;
-  ulonglong uVar10;
-  uint uVar11;
-  bool bVar12;
-  longlong lVar13;
-  ulonglong uVar14;
-  ulonglong uVar15;
-  uint uVar16;
-  ulonglong uVar17;
-  ulonglong uVar18;
-  ulonglong uVar19;
-  ulonglong uVar20;
-  ulonglong uVar21;
-  uint uStack_b0;
-  uint auStack_90 [4];
-  
-  iVar6 = (int)param_1;
-  if (param_5 != '\0') {
-    uVar18 = 0xffffffffffffffff;
-    uVar20 = 0;
-    if ((param_2 & 0xffffffff) != 0) {
-      do {
-        if ((uVar18 & 0xffffffff) <= (uVar20 & 0xffffffff)) break;
-        uVar14 = (uVar20 & 0xffffffff) / 6;
-        iVar5 = (int)(uVar14 >> 1) * 0xc;
-        uVar4 = *(undefined4 *)(iVar5 + iVar6);
-        puVar7 = (undefined4 *)(iVar5 + iVar6);
-        lVar13 = (uVar14 & 1) * 8 + (ZEXT48(&stack0x00000000) - 0xa0);
-        uVar1 = puVar7[1];
-        uVar2 = puVar7[2];
-        puVar8 = (uint *)lVar13;
-        if (((1 << (puVar8[1] >> 0xc & 0xf) & 0x607eU) != 0) && ((int)uVar18 == -1)) {
-          uVar18 = ((ulonglong)*puVar8 & 0xfff) * 0xc;
+static __forceinline void Pack(Instruction_82AA0958 *dst, const ControlFlow_82AA0958 *pair)
+{
+    dst->word0 = pair[0].low;
+    dst->word1 = (pair[1].low << 16) | (pair[0].high & 0xffff);
+    dst->word2 = (pair[1].high << 16) | (pair[1].low >> 16);
+}
+
+void fn_82AA0958(Instruction_82AA0958 *code, unsigned int size, Visitor_82AA0958 visit, void *context,
+                 unsigned char visitControlFlow, unsigned char visitBody)
+{
+    /* Two 48-bit control-flow instructions share a single 96-bit slot. */
+    if (visitControlFlow) {
+        unsigned int offset;
+        unsigned int limit = -1;
+        for (offset = 0; offset < size && offset < limit; offset += 6) {
+            unsigned int index = offset / 6;
+            Instruction_82AA0958 *packed = &code[index / 2];
+            ControlFlow_82AA0958 pair[2];
+            ControlFlow_82AA0958 *cf = &pair[index & 1];
+            Unpack(pair, packed);
+            if (((1u << cf->opcode) & 0x607e) && limit == -1)
+                limit = cf->address * 12;
+            visit(cf, 0, 0, 0, index, context);
+            Pack(packed, pair);
         }
-        (*param_3)(lVar13,0,0,0,uVar14,param_4);
-        uVar20 = uVar20 + 6;
-        puVar7[1] = uVar1;
-        puVar7[2] = uVar2;
-        *puVar7 = uVar4;
-      } while ((uVar20 & 0xffffffff) < (param_2 & 0xffffffff));
     }
-  }
-  if (param_6 != '\0') {
-    uVar20 = (ulonglong)uStack_b0;
-    uVar18 = 0xffffffffffffffff;
-    do {
-      uVar16 = 0xffffffff;
-      bVar12 = false;
-      uVar14 = param_1;
-      if ((param_1 + param_2 & 0xffffffff) <= (param_1 & 0xffffffff)) {
-        return;
-      }
-      do {
-        uVar16 = uVar16 + 1;
-        uVar15 = (longlong)((int)uVar16 >> 1) + (ulonglong)((int)uVar16 < 0 && (uVar16 & 1) != 0);
-        if ((uVar15 & 0xffffffff) == (uVar18 & 0xffffffff)) break;
-        puVar8 = (uint *)((int)uVar15 * 0xc + iVar6);
-        uVar11 = uVar16 * 8 & 8;
-        auStack_90[0] = *puVar8;
-        auStack_90[1] = puVar8[1] & 0xffff;
-        auStack_90[2] = puVar8[2] << 0x10 | puVar8[1] >> 0x10;
-        auStack_90[3] = puVar8[2] >> 0x10;
-        uVar3 = *(uint *)((int)auStack_90 + uVar11 + 4);
-        if ((uVar3 & 0x800) != 0) {
-          fn_82A29A38();
-        }
-        if ((1 << (uVar3 >> 0xc & 0xf) & 0x607eU) != 0) {
-          uVar11 = *(uint *)((int)auStack_90 + uVar11);
-          uVar15 = (ulonglong)uVar11 & 0xfff;
-          if ((int)uVar18 == -1) {
-            uVar18 = uVar15;
-            uVar20 = uVar15;
-          }
-          uVar17 = (ulonglong)(uVar11 >> 0xc) & 7;
-          uVar19 = (ulonglong)(uVar11 >> 0x10) & 0xfff;
-          uVar21 = ((ulonglong)uVar3 & 3) << 4 | (ulonglong)(uVar11 >> 0x1c);
-          lVar13 = uVar15 * 0xc + param_1;
-          if ((uVar11 >> 0xc & 7) != 0) {
-            do {
-              uVar9 = uVar19 & 1;
-              uVar10 = uVar21 & 1;
-              uVar21 = uVar21 >> 1;
-              uVar19 = uVar19 >> 2;
-              if ((uVar15 & 0xffffffff) == (uVar20 & 0xffffffff)) {
-                (*param_3)(lVar13,1,uVar9,uVar10,uVar15,param_4);
-                uVar20 = uVar15 + 1;
-              }
-              else if ((uVar20 & 0xffffffff) < (uVar15 & 0xffffffff)) {
-                bVar12 = true;
-              }
-              uVar17 = uVar17 - 1;
-              lVar13 = lVar13 + 0xc;
-              uVar15 = uVar15 + 1;
-            } while (uVar17 != 0);
-          }
-        }
-        uVar14 = uVar14 + 6;
-      } while ((uVar14 & 0xffffffff) < (param_1 + param_2 & 0xffffffff));
-    } while (bVar12);
-  }
-  return;
+
+    /* Revisit out-of-order clauses until the body has been visited in address order. */
+    if (visitBody) {
+        unsigned int first = -1;
+        unsigned int next; /* Set with first at the first execution clause. */
+        int again;
+        do {
+            int index = -1;
+            unsigned char *cursor;
+            again = 0;
+            for (cursor = (unsigned char *)code; cursor < (unsigned char *)code + size; cursor += 6) {
+                ControlFlow_82AA0958 pair[2];
+                ControlFlow_82AA0958 *cf;
+                int slot = ++index / 2;
+                if (slot == first)
+                    break;
+                {
+                    Instruction_82AA0958 packed = code[slot];
+                    pair[0].high = packed.word1 & 0xffff;
+                    pair[1].low = (packed.word2 << 16) | (packed.word1 >> 16);
+                    pair[1].high = packed.word2 >> 16;
+                    pair[0].low = packed.word0;
+                }
+                cf = &pair[index & 1];
+                if (cf->invalid)
+                    fn_82A29A38();
+                if ((1u << cf->opcode) & 0x607e) {
+                    unsigned int address = cf->address;
+                    unsigned int count, sequence, flags;
+                    Instruction_82AA0958 *inst;
+                    if (first == -1) {
+                        first = address;
+                        next = address;
+                    }
+                    count = cf->count;
+                    sequence = cf->sequence;
+                    flags = (cf->srcHigh << 4) | cf->srcLow;
+                    inst = &code[address];
+                    for (; count; count--, inst++, address++) {
+                        unsigned int fetch = sequence & 1;
+                        unsigned int flag = flags & 1;
+                        flags >>= 1;
+                        sequence >>= 2;
+                        if (address == next) {
+                            visit(inst, 1, fetch, flag, address, context);
+                            next = address + 1;
+                        } else if (address > next) {
+                            again = 1;
+                        }
+                    }
+                }
+            }
+        } while (again);
+    }
 }

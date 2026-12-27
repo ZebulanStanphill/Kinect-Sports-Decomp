@@ -1,209 +1,124 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_58;
-extern int fn_82BB1A80();
-extern int fn_82BC2958();
-extern int fn_82BB0150();
-extern int fn_82BB1AE0();
-extern int fn_82BB1AC0();
-extern int fn_82BB1AA0();
-extern int fn_82BB01B0();
-extern int fn_82BB0190();
-extern int fn_82BB0170();
-extern int fn_82BA05E8();
-extern int fn_82BC2958();
-extern unsigned int iStack_54;
-extern unsigned int lbl_820E35F8;
-extern unsigned int lbl_820E3B00;
-extern unsigned int stack0x00000028;
-extern unsigned int stack0x00000030;
-extern unsigned int stack0x00000038;
-extern unsigned int stack0x00000040;
-extern unsigned int uStack00000028;
-extern unsigned int uStack00000030;
-extern unsigned int uStack00000038;
-extern unsigned int uStack00000040;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
+#include "xdk/ucode_ir.h"
 
+extern const XdkKonst lbl_820E35F8;
+extern const XdkSwizzle lbl_820E3B00;
+extern const char lbl_82196F10[]; /* "false" */
+extern void fn_82AB15D0(void *obj, const char *fmt, ...);
+extern void fn_82BA05E8(XdkIRInst *self, int arg, void *input);
+extern void fn_82BC2958(XdkIRInst *self, int arg, void *reg);
+extern void *fn_82BB0150(void *table, XdkKonst x);
+extern void *fn_82BB0170(void *table, XdkKonst x, XdkKonst y);
+extern void *fn_82BB0190(void *table, XdkKonst x, XdkKonst y, XdkKonst z);
+extern void *fn_82BB01B0(void *table, XdkKonst x, XdkKonst y,
+                         XdkKonst z, XdkKonst w);
+extern void *fn_82BB1A80(void *table, XdkKonst x);
+extern void *fn_82BB1AA0(void *table, XdkKonst x, XdkKonst y);
+extern void *fn_82BB1AC0(void *table, XdkKonst x, XdkKonst y, XdkKonst z);
+extern void *fn_82BB1AE0(void *table, XdkKonst x, XdkKonst y,
+                         XdkKonst z, XdkKonst w);
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+#define IRINST_FILE \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\ir\\irinst.cpp"
 
-void fn_82BC29D0(int param_1,int param_2,int param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-                  unsigned __int64 param_6,unsigned __int64 param_7)
-
+static __forceinline unsigned char Equal(const XdkKonst *a, const XdkKonst *b)
 {
-  unsigned char uVar1;
-  int *piVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  __int64 lVar5;
-  int *piVar6;
-  int iVar7;
-  __int64 lVar8;
-  int iVar9;
-  int iVar10;
-  unsigned char **ppuVar11;
-  unsigned char **ppuVar12;
-  unsigned __int64 uVar13;
-  bool bVar14;
-  __int64 lVar15;
-  unsigned __int64 uStack00000028;
-  unsigned __int64 uStack00000030;
-  unsigned __int64 uStack00000038;
-  unsigned __int64 uStack00000040;
-  struct { unsigned int first; unsigned int second; } stack_pair_60;
+    return a->by_name == b->by_name && a->value == b->value;
+}
 
-  unsigned char auStack_58 [4];
-  int iStack_54;
-  unsigned char *puStack_50;
-  unsigned char *puStack_4c;
-  unsigned char *puStack_48;
-  unsigned char *puStack_44;
-  unsigned char *puStack_40;
-  unsigned char *puStack_3c;
-  unsigned char *puStack_38;
-  unsigned char *puStack_34;
+static __forceinline unsigned char Less(const XdkKonst *a, const XdkKonst *b)
+{
+    if (a->by_name != b->by_name)
+        return a->by_name < b->by_name;
+    return a->value < b->value;
+}
 
-  stack_pair_60.second = lbl_820E3B00;
-  puStack_38 = (unsigned char *)&stack0x00000038;
-  puStack_40 = (unsigned char *)&stack0x00000028;
-  puStack_3c = (unsigned char *)&stack0x00000030;
-  puStack_50 = &lbl_820E35F8;
-  puStack_34 = (unsigned char *)&stack0x00000040;
-  lVar8 = 0;
-  iVar9 = 0;
-  stack_pair_60.first = lbl_820E3B00;
-  piVar6 = &iStack_54;
-  puStack_4c = &lbl_820E35F8;
-  ppuVar11 = &puStack_40;
-  puStack_48 = &lbl_820E35F8;
-  puStack_44 = &lbl_820E35F8;
-  do {
-    iVar10 = 0;
-    iVar7 = (int)lVar8;
-    if (-1 < iVar7) {
-      ppuVar12 = &puStack_50;
-      do {
-        piVar2 = (int *)*ppuVar11;
-        if (iVar10 == iVar7) {
-          piVar6 = piVar6 + 1;
-          *piVar6 = (int)piVar2;
-          *(char *)((int)&stack_pair_60.first + iVar9) = (char)lVar8;
-          lVar8 = lVar8 + 1;
-          break;
+void fn_82BC29D0(XdkIRInst *self, XdkCFG *shader, int arg,
+                 XdkKonst x, XdkKonst y, XdkKonst z, XdkKonst w)
+{
+    XdkSwizzle index = lbl_820E3B00;
+    const XdkKonst *values[4] = {&x, &y, &z, &w};
+    const XdkKonst *unique[4] = {&lbl_820E35F8, &lbl_820E35F8, &lbl_820E35F8, &lbl_820E35F8};
+    XdkSwizzle order, output;
+    XdkSwizzle inverse;
+    int count = 0;
+    int i, j;
+    void *result;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j <= count; j++) {
+            if (j == count) {
+                unique[count] = values[i];
+                index.channel[i] = count++;
+                break;
+            }
+            if (Equal(unique[j], values[i])) {
+                index.channel[i] = j;
+                break;
+            }
         }
-        if ((*(int *)*ppuVar12 != *piVar2) ||
-           (bVar14 = true, *(int *)((int)*ppuVar12 + 4) != piVar2[1])) {
-          bVar14 = false;
-        }
-        if (bVar14) {
-          *(char *)((int)&stack_pair_60.first + iVar9) = (char)iVar10;
-          break;
-        }
-        iVar10 = iVar10 + 1;
-        ppuVar12 = ppuVar12 + 1;
-      } while (iVar10 <= iVar7);
     }
-    iVar9 = iVar9 + 1;
-    ppuVar11 = ppuVar11 + 1;
-    if (3 < iVar9) {
-      iVar9 = (int)lVar8;
-      lVar15 = lVar8;
-      lVar5 = lVar8;
-      if (0 < iVar9) {
-        do {
-          iVar10 = 0;
-          iVar7 = (int)(lVar5 + -1);
-          if (0 < iVar7) {
-            ppuVar12 = &puStack_50;
-            do {
-              puVar3 = (unsigned int *)ppuVar12[1];
-              puVar4 = (unsigned int *)*ppuVar12;
-              if (*puVar4 == *puVar3) {
-                bVar14 = puVar3[1] <= puVar4[1];
-              }
-              else {
-                bVar14 = *puVar3 <= *puVar4;
-              }
-              if (!bVar14) {
-                *ppuVar12 = (unsigned char *)puVar3;
-                ppuVar12[1] = (unsigned char *)puVar4;
-                uVar1 = auStack_58[iVar10 + -3];
-                auStack_58[iVar10 + -3] = auStack_58[iVar10 + -4];
-                auStack_58[iVar10 + -4] = uVar1;
-              }
-              iVar10 = iVar10 + 1;
-              ppuVar12 = ppuVar12 + 1;
-            } while (iVar10 < iVar7);
-          }
-          lVar15 = lVar15 + -1;
-          lVar5 = lVar5 + -1;
-        } while (lVar15 != 0);
-      }
-      iVar7 = 0;
-      if (0 < iVar9) {
-        do {
-          auStack_58[(unsigned char)auStack_58[iVar7 + -4]] = (char)iVar7;
-          lVar8 = lVar8 + -1;
-          iVar7 = iVar7 + 1;
-        } while (lVar8 != 0);
-      }
-      iVar7 = 0;
-      lVar8 = 4;
-      do {
-        auStack_58[iVar7 + -4] = auStack_58[*(unsigned char *)((int)&stack_pair_60.first + iVar7)];
-        iVar7 = iVar7 + 1;
-        lVar8 = lVar8 + -1;
-      } while (lVar8 != 0);
-      uVar13 = 0;
-      uStack00000028 = param_4;
-      uStack00000030 = param_5;
-      uStack00000038 = param_6;
-      uStack00000040 = param_7;
-      if (*(char *)(*(int *)(param_1 + 0x3b8) + 0x571) == '\0') {
-        if (iVar9 == 1) {
-          uVar13 = fn_82BB01B0(*(unsigned int *)(param_2 + 0xac),lbl_820E35F8);
+
+    /* Sort the unique keys in descending order and retain the original lane mapping. */
+    order = lbl_820E3B00;
+    for (i = 0; i < count; i++) {
+        for (j = 0; j < count - i - 1; j++) {
+            if (Less(unique[j], unique[j + 1])) {
+                const XdkKonst *tmp = unique[j + 1];
+                unsigned char lane;
+                unique[j + 1] = unique[j];
+                unique[j] = tmp;
+                lane = order.channel[j + 1];
+                order.channel[j + 1] = order.channel[j];
+                order.channel[j] = lane;
+            }
         }
-        else if (iVar9 == 2) {
-          uVar13 = fn_82BB0190(*(unsigned int *)(param_2 + 0xac),lbl_820E35F8,lbl_820E35F8);
-        }
-        else if (iVar9 == 3) {
-          uVar13 = fn_82BB0170(*(unsigned int *)(param_2 + 0xac),lbl_820E35F8,lbl_820E35F8,
-                                   lbl_820E35F8);
-        }
-        else if (iVar9 == 4) {
-          uVar13 = fn_82BA05E8(*(unsigned int *)(param_2 + 0xac),lbl_820E35F8,lbl_820E35F8,
-                                   lbl_820E35F8,lbl_820E35F8);
-        }
-        else {
-          fn_82BB1A80(0,0xffffffff820d2ea4,0xffffffff82196f10,0xffffffff820e3b18,0x19a);
-        }
-        fn_82BC2958(param_1,param_3,uVar13);
-      }
-      else {
-        if (iVar9 == 1) {
-          uVar13 = fn_82BB0150(*(unsigned int *)(param_2 + 0xac),lbl_820E35F8);
-        }
-        else if (iVar9 == 2) {
-          uVar13 = fn_82BB1AE0(*(unsigned int *)(param_2 + 0xac),lbl_820E35F8,lbl_820E35F8);
-        }
-        else if (iVar9 == 3) {
-          uVar13 = fn_82BB1AC0(*(unsigned int *)(param_2 + 0xac),lbl_820E35F8,lbl_820E35F8,
-                                   lbl_820E35F8);
-        }
-        else if (iVar9 == 4) {
-          uVar13 = fn_82BB1AA0(*(unsigned int *)(param_2 + 0xac),lbl_820E35F8,lbl_820E35F8,
-                                   lbl_820E35F8,lbl_820E35F8);
-        }
-        else {
-          fn_82BB1A80(0,0xffffffff820d2ea4,0xffffffff82196f10,0xffffffff820e3b18,0x181);
-        }
-        fn_82BC2958(param_1,param_3,uVar13);
-      }
-      *(unsigned int *)((param_3 + 0x20) * 4 + param_1) = stack_pair_60.second;
-      return;
     }
-  } while( true );
+
+    for (i = 0; i < count; i++)
+        inverse.channel[order.channel[i]] = i;
+    for (i = 0; i < 4; i++)
+        output.channel[i] = inverse.channel[index.channel[i]];
+
+    if (self->ctx->inSsaForm) {
+        result = 0;
+        switch (count) {
+        case 1:
+            result = fn_82BB0150(shader->regs, *unique[0]);
+            break;
+        case 2:
+            result = fn_82BB0170(shader->regs, *unique[0], *unique[1]);
+            break;
+        case 3:
+            result = fn_82BB0190(shader->regs, *unique[0], *unique[1], *unique[2]);
+            break;
+        case 4:
+            result = fn_82BB01B0(shader->regs, *unique[0], *unique[1], *unique[2], *unique[3]);
+            break;
+        default:
+            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", lbl_82196F10, IRINST_FILE, 0x181);
+            break;
+        }
+        fn_82BA05E8(self, arg, result);
+    } else {
+        result = 0;
+        switch (count) {
+        case 1:
+            result = fn_82BB1A80(shader->regs, *unique[0]);
+            break;
+        case 2:
+            result = fn_82BB1AA0(shader->regs, *unique[0], *unique[1]);
+            break;
+        case 3:
+            result = fn_82BB1AC0(shader->regs, *unique[0], *unique[1], *unique[2]);
+            break;
+        case 4:
+            result = fn_82BB1AE0(shader->regs, *unique[0], *unique[1], *unique[2], *unique[3]);
+            break;
+        default:
+            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", lbl_82196F10, IRINST_FILE, 0x19a);
+            break;
+        }
+        fn_82BC2958(self, arg, result);
+    }
+    self->swizzle[arg] = output;
 }

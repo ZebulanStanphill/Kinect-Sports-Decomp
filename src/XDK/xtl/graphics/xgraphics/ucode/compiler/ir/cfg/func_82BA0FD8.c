@@ -1,31 +1,28 @@
-typedef struct {
-  unsigned int count;
-  int nbits;
-  unsigned int words[1];
-} Bits_82BA0FD8;
+#include "xdk/ucode_ir.h"
+
+typedef struct Heap_82BA0FD8 Heap_82BA0FD8;
 
 typedef struct {
-  int alloc;
-  Bits_82BA0FD8 b;
-} Hdr_82BA0FD8;
+    Heap_82BA0FD8 *heap;
+    XdkBits bits;
+} Allocation_82BA0FD8;
 
-extern void *fn_82B7BD28(int alloc, unsigned int size);
+extern void *fn_82B7BD28(Heap_82BA0FD8 *heap, unsigned int size);
 
-unsigned int *fn_82BA0FD8(int nbits, int alloc)
+XdkBits *fn_82BA0FD8(unsigned int nbits, Heap_82BA0FD8 *heap)
 {
-  unsigned int n;
-  unsigned int i;
-  Hdr_82BA0FD8 *h;
-  Bits_82BA0FD8 *b;
+    unsigned int n = (nbits + 31) >> 5;
+    unsigned int i;
+    Allocation_82BA0FD8 *allocation;
+    XdkBits *bits;
 
-  n = (unsigned int)(nbits + 0x1f) >> 5;
-  h = (Hdr_82BA0FD8 *)fn_82B7BD28(alloc, (n + 3) * 4);
-  h->alloc = alloc;
-  h->b.nbits = nbits;
-  h->b.count = n;
-  b = &h->b;
-  for (i = 0; i < b->count; i++) {
-    b->words[i] = 0;
-  }
-  return (unsigned int *)b;
+    allocation = (Allocation_82BA0FD8 *)fn_82B7BD28(heap, (n + 3) * sizeof(unsigned int));
+    allocation->heap = heap;
+    bits = &allocation->bits;
+    bits->nbits = nbits;
+    bits->count = n;
+    for (i = 0; i < bits->count; i++) {
+        bits->words[i] = 0;
+    }
+    return bits;
 }

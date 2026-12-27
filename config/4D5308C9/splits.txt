@@ -125406,7 +125406,7 @@ auto_match/func_82BBBD28.c:
 	.pdata      start:0x822114A0 end:0x822114A8
 	.text       start:0x82BBBD28 end:0x82BBBE08
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBBE08.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBBE08.cpp:
 	.pdata      start:0x822114A8 end:0x822114B0
 	.text       start:0x82BBBE08 end:0x82BBBFB4
 
@@ -125441,7 +125441,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC4C0.c:
 	.pdata      start:0x822114E0 end:0x822114E8
 	.text       start:0x82BBC4C0 end:0x82BBC614
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC618.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC618.cpp:
 	.pdata      start:0x822114E8 end:0x822114F0
 	.text       start:0x82BBC618 end:0x82BBC7F4
 
@@ -125453,7 +125453,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC8E8.cpp:
 	.pdata      start:0x822114F8 end:0x82211500
 	.text       start:0x82BBC8E8 end:0x82BBCB40
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBCB40.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBCB40.cpp:
 	.pdata      start:0x82211500 end:0x82211508
 	.text       start:0x82BBCB40 end:0x82BBD0F0
 
@@ -125740,7 +125740,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vreginfo/func_82BC16A8.c:
 	.pdata      start:0x82211690 end:0x82211698
 	.text       start:0x82BC16A8 end:0x82BC174C
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vreginfo/func_82BC1750.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vreginfo/func_82BC1750.cpp:
 	.pdata      start:0x82211698 end:0x822116A0
 	.text       start:0x82BC1750 end:0x82BC1B9C
 

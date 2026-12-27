@@ -8,13 +8,99 @@
  * variadic function is defined in the same unit, as it was in the original
  * file (see CONTRIBUTING.md).
  *
- * Compiled as one unit with /O1. Each function's declarations and
+ * The allocator initialization in fn_82AA6F30 needs /O1 /Oi. Each function's declarations and
  * code sit between its @@ begin/end markers, in address order; the diff tool
  * replaces one region with a candidate to test it in place. */
 
 typedef char *va_list;
-#define true 1
-typedef int (*code)();
+
+typedef struct Links_82AA6798 {
+    unsigned int prev;
+    unsigned int next;
+} Links_82AA6798;
+
+typedef struct Page_82AA6868 {
+    struct Arena_82AA6798 *owner;
+    struct Page_82AA6868 *next;
+    unsigned char data[0xff8];
+} Page_82AA6868;
+
+typedef struct Arena_82AA6798 {
+    void *freeLists[33];
+    Page_82AA6868 *first;
+    Page_82AA6868 *last;
+    Page_82AA6868 *current;
+    unsigned char *cursor;
+    struct Compiler_82AA6940 *compiler;
+    Links_82AA6798 blocks;
+} Arena_82AA6798;
+
+typedef void (*Diagnostic_82AA6940)(void *, int, int, int, const char *);
+
+typedef struct Options_82AA7010 {
+    unsigned int flags;
+    char pad04[0x0c];
+    unsigned int tempRegisterLimit;
+    void *debugInfo;
+    char pad18[8];
+    unsigned int pixel[2];
+    unsigned int vertex[2];
+    unsigned int pixelExtra;
+    unsigned int vertexExtra;
+    char pad38[0xc];
+} Options_82AA7010;
+
+typedef struct Compiler_82AA6940 {
+    Links_82AA6798 list;
+    char pad08[0x20];
+    unsigned int flags;
+    unsigned int passFlags;
+    unsigned int version;
+    unsigned int compileFlags;
+    Options_82AA7010 *options;
+    char pad3c[0x38];
+    unsigned int passCount;
+    char pad78[0x230];
+    unsigned int state2A8[2];
+    char pad2b0[8];
+    unsigned int state2B8[4];
+    char pad2c8[0x38];
+    void *resource;
+    unsigned int *object;
+    unsigned int messages;
+    unsigned int filteredMessages;
+    char *message;
+    int index;
+    unsigned int tempRegisterLimit;
+    char pad31c[4];
+    unsigned int stageOptions[3];
+    Arena_82AA6798 persistent;
+    Arena_82AA6798 scratch;
+    char pad46c[4];
+    unsigned char recovery[0x540]; /* setjmp target starts at 0x470 */
+    int status;
+    char pad9b4[4];
+    void *callbackData;
+    Diagnostic_82AA6940 callback;
+} Compiler_82AA6940;
+
+typedef struct Session_82AA6DC0 {
+    unsigned int flags;
+    Compiler_82AA6940 *compiler;
+    unsigned char initialized;
+} Session_82AA6DC0;
+
+typedef struct Buffer_82AA6A30 Buffer_82AA6A30;
+typedef struct BufferVTable_82AA6A30 {
+    void *unknown[2];
+    unsigned int (*release)(Buffer_82AA6A30 *);
+    void *(*data)(Buffer_82AA6A30 *);
+    unsigned int (*size)(Buffer_82AA6A30 *);
+} BufferVTable_82AA6A30;
+
+struct Buffer_82AA6A30 {
+    const BufferVTable_82AA6A30 *vt;
+};
 
 /* @@ end of shared declarations */
 
@@ -65,24 +151,28 @@ unsigned int * fn_82AA6740(unsigned int *param_1,unsigned int param_2)
 /* @@ end fn_82AA6740 */
 
 /* @@ begin fn_82AA6798 */
-extern int fn_8265C990();
+extern int fn_8265C990(unsigned int, unsigned int);
 
-
-void fn_82AA6798(int param_1)
-
+static __forceinline unsigned int FirstBlock(Links_82AA6798 *head)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  
-  while( true ) {
-    uVar1 = *(unsigned int *)(param_1 + 0x9c);
-    if (((uVar1 & 1) != 0) || (uVar1 == 0)) break;
-    puVar2 = (unsigned int *)(uVar1 & 0xfffffffe);
-    *(unsigned int *)(puVar2[1] & 0xfffffffe) = *puVar2;
-    *(unsigned int *)(*puVar2 & 0xfffffffe) = puVar2[1];
-    fn_8265C990(uVar1,0x618d0000);
-  }
-  return;
+    if (head->next & 1) {
+        return 0;
+    }
+    return head->next;
+}
+
+void fn_82AA6798(int address)
+{
+    Arena_82AA6798 *arena = (Arena_82AA6798 *)address;
+    Links_82AA6798 *head = &arena->blocks;
+    unsigned int next;
+
+    while ((next = FirstBlock(head)) != 0) {
+        Links_82AA6798 *node = (Links_82AA6798 *)(next & ~1u);
+        *(unsigned int *)(node->next & ~1u) = node->prev;
+        *(unsigned int *)(node->prev & ~1u) = node->next;
+        fn_8265C990(next, 0x618d0000);
+    }
 }
 /* @@ end fn_82AA6798 */
 
@@ -109,28 +199,29 @@ void fn_82AA6808(int param_1)
 /* @@ end fn_82AA6808 */
 
 /* @@ begin fn_82AA6868 */
-extern int fn_82F691F0();
+extern void *memset(void *, int, unsigned int);
+extern void fn_82AA6798(int);
 
-
-void fn_82AA6868(int param_1)
-
+void fn_82AA6868(Arena_82AA6798 *arena)
 {
-  if ((unsigned __int64)*(unsigned int *)(param_1 + 0x84) == 0) {
-    *(int *)(param_1 + 0x90) = *(int *)(param_1 + 0x84) + 8;
-    *(int *)(param_1 + 0x8c) = *(int *)(param_1 + 0x84);
-                    /* WARNING: Subroutine does not return */
-    fn_82F691F0(param_1,0,0x84);
-  }
-                    /* WARNING: Subroutine does not return */
-  fn_82F691F0((unsigned __int64)*(unsigned int *)(param_1 + 0x84) + 8,0,0xff8);
+    Page_82AA6868 *page;
+
+    for (page = arena->first; page; page = page->next) {
+        memset(page->data, 0, sizeof(page->data));
+    }
+    arena->current = arena->first;
+    arena->cursor = arena->first->data;
+    memset(arena->freeLists, 0, sizeof(arena->freeLists));
+    fn_82AA6798((int)arena);
 }
 /* @@ end fn_82AA6868 */
 
 /* @@ begin fn_82AA68E0 */
+/* Both fn_82AA6F30 and fn_82ABDF50 use the new page returned in r3. */
 extern int *fn_8265C940(int size, unsigned int flags);
 extern __declspec(noreturn) void fn_82AA66A8(int ctx, int code, ...);
 
-void fn_82AA68E0(int param_1)
+int *fn_82AA68E0(int param_1)
 {
     int *p;
 
@@ -140,190 +231,349 @@ void fn_82AA68E0(int param_1)
     }
     p[0] = param_1;
     p[1] = 0;
+    return p;
 }
 /* @@ end fn_82AA68E0 */
 
 /* @@ begin fn_82AA6940 */
-extern int fn_82635978();
-extern int fn_8265C990();
-extern unsigned int * fn_82AA6740();
-extern void fn_82AA6808();
-extern unsigned int iStack00000014;
+extern unsigned int *fn_82AA6740(unsigned int *, unsigned int);
+extern int fn_82635978(void *);
+extern void fn_82AA6808(int);
+extern int fn_8265C990(unsigned int, unsigned int);
 
-
-void fn_82AA6940(int param_1)
-
+void fn_82AA6940(Compiler_82AA6940 *self, int status)
 {
-  int iStack00000014;
-  
-  iStack00000014 = param_1;
-  if (*(int *)(param_1 + 0x304) != 0) {
-    fn_82AA6740(*(int *)(param_1 + 0x304),1);
-    *(unsigned int *)(param_1 + 0x304) = 0;
-  }
-  if (*(int *)(param_1 + 0x300) != 0) {
-    fn_82635978();
-    *(unsigned int *)(param_1 + 0x300) = 0;
-  }
-  fn_82AA6808(param_1 + 0x32c);
-  fn_82AA6808(param_1 + 0x3cc);
-  fn_8265C990(*(unsigned int *)(param_1 + 0x310),0x24810000);
-  *(unsigned int *)(param_1 + 0x310) = 0;
-  return;
+    __try {
+        if (self->object) {
+            unsigned int *object = self->object;
+            fn_82AA6740(object, 1);
+            self->object = 0;
+        }
+    } __except (1) {
+    }
+    __try {
+        if (self->resource) {
+            void *resource = self->resource;
+            fn_82635978(resource);
+            self->resource = 0;
+        }
+    } __except (1) {
+    }
+    fn_82AA6808((int)&self->persistent);
+    fn_82AA6808((int)&self->scratch);
+    fn_8265C990((unsigned int)self->message, 0x24810000);
+    self->message = 0;
 }
 /* @@ end fn_82AA6940 */
 
-/* @@ begin fn_82AA6DC0 */
-extern int fn_828FCDD8();
-extern void fn_82AA6940();
-extern unsigned int iStack_1c;
+/* @@ begin fn_82AA6A30 */
+typedef int (*Report_82AA6A30)(void *, const char *, unsigned int);
 
+extern void fn_82B1C348(Compiler_82AA6940 *);
+extern void fn_82B20C60(Compiler_82AA6940 *);
+extern void fn_82B404A0(Compiler_82AA6940 *);
+extern void fn_82AA6868(Arena_82AA6798 *);
+extern void fn_82B14FE8(Compiler_82AA6940 *);
+extern void fn_82B0B0E8(Compiler_82AA6940 *);
+extern void fn_82AF07F0(Compiler_82AA6940 *);
+extern void fn_82AEEA68(Compiler_82AA6940 *);
+extern void fn_82AE78E0(Compiler_82AA6940 *);
+extern void fn_82AE4660(Compiler_82AA6940 *);
+extern void fn_82AD5E58(Compiler_82AA6940 *);
+extern unsigned char fn_82AD09D8(Compiler_82AA6940 *);
+extern void fn_82ACF9D0(Compiler_82AA6940 *);
+extern void fn_82ABEB48(Compiler_82AA6940 *);
+extern void fn_82ACA270(Compiler_82AA6940 *);
+extern void fn_82AC9D58(Compiler_82AA6940 *);
+extern void fn_82AC70D0(Compiler_82AA6940 *);
+extern void fn_82AC23E8(Compiler_82AA6940 *, unsigned int, unsigned int,
+                        Buffer_82AA6A30 **, Buffer_82AA6A30 **);
+extern int fn_82AC6378(void *);
+extern int fn_82AC6380(void *);
+extern int fn_82ABF760(void *, const char *, unsigned int);
+extern int fn_82D7E470(void *, unsigned int, unsigned int, int, Report_82AA6A30, void *);
+extern int fn_82AA6350(Compiler_82AA6940 *, Buffer_82AA6A30 **, unsigned int, Report_82AA6A30, void *);
+extern int fn_8265C990(unsigned int, unsigned int);
+extern int fn_82F6E7A8(const char *, ...);
+extern void fn_82AA65B0(Compiler_82AA6940 *, int, ...);
+extern __declspec(noreturn) void fn_82AA66A8(int ctx, int code, ...);
 
-int fn_82AA6DC0(int *param_1)
-
+static __forceinline void ResetPassData(Compiler_82AA6940 *self)
 {
-  int iVar1;
-  int *piStack00000014;
-  int iStack_1c;
-  
-  iVar1 = param_1[1];
-  if ((*(unsigned int *)(iVar1 + 0x28) & 0x10000000) != 0) {
-    if (*param_1 != *(int *)(iVar1 + 0x34)) {
-      *param_1 = *(int *)(iVar1 + 0x34);
-      piStack00000014 = param_1;
-      fn_82AA6940(iVar1,0xffffffff80004005);
-      fn_828FCDD8(iVar1);
-      piStack00000014[1] = 0;
-      *(unsigned char *)(piStack00000014 + 2) = 0;
-      return 0;
+    if (self->passCount) {
+        self->state2A8[0] = 0;
+        self->state2A8[1] = 0;
+        self->state2B8[0] = 0;
+        self->state2B8[1] = 0;
+        self->state2B8[2] = 0;
+        self->state2B8[3] = 0;
     }
-    *(unsigned int *)(iVar1 + 0x9b0) = 0x8000ffff;
-  }
-  iStack_1c = *(int *)(iVar1 + 0x9b0);
-  if (-1 < iStack_1c) {
-    iStack_1c = -0x7fff0001;
-  }
-  return iStack_1c;
+}
+
+static __forceinline unsigned char NeedsPass(Compiler_82AA6940 *self)
+{
+    return (self->passFlags & 0x10) && !(self->passFlags & 0x20);
+}
+
+void fn_82AA6A30(Compiler_82AA6940 *self, unsigned int version, unsigned int flags,
+                 Buffer_82AA6A30 **shader, Buffer_82AA6A30 **extra, Options_82AA7010 *options)
+{
+    unsigned int validationFlags;
+    Buffer_82AA6A30 *buffer;
+    unsigned int size;
+    int status;
+
+    if (self->flags & 0x50000) {
+        fn_82B1C348(self);
+    }
+    if (self->passFlags & 0x1800000) {
+        fn_82B20C60(self);
+    }
+    fn_82B404A0(self);
+    fn_82AA6868(&self->scratch);
+    fn_82B14FE8(self);
+    fn_82AA6868(&self->scratch);
+    fn_82B0B0E8(self);
+    fn_82AA6868(&self->scratch);
+    ResetPassData(self);
+    fn_82AF07F0(self);
+    fn_82AA6868(&self->scratch);
+    fn_82AEEA68(self);
+    fn_82AA6868(&self->scratch);
+    fn_82AE78E0(self);
+    fn_82AA6868(&self->scratch);
+    if (self->passCount) {
+        fn_82AE4660(self);
+    }
+    if (self->passFlags & 0x8000) {
+        fn_82AD5E58(self);
+    }
+    if (fn_82AD09D8(self)) {
+        fn_82ACF9D0(self);
+    }
+    self->passFlags |= 0x80;
+    if (self->passFlags & 4) {
+        if (self->passCount) {
+            self->flags |= 0x1000;
+        }
+        fn_82ABEB48(self);
+    }
+    if (NeedsPass(self)) {
+        fn_82ACA270(self);
+    }
+    fn_82AC9D58(self);
+    fn_82AC70D0(self);
+    fn_82AA6868(&self->scratch);
+    ResetPassData(self);
+    fn_82AC23E8(self, version, flags, shader, extra);
+
+    if (self->compileFlags & 2) {
+        return;
+    }
+    if (self->passFlags & 0x2000) {
+        if ((self->version & 0xffff0000) != 0xffff0000) {
+            status = fn_82AC6378((*shader)->vt->data(*shader));
+        } else {
+            status = fn_82AC6380((*shader)->vt->data(*shader));
+        }
+        if (status != 0) {
+            return;
+        }
+    }
+    validationFlags = (self->tempRegisterLimit & 0x7f) << 10;
+    if (self->compileFlags & 0x80000) {
+        validationFlags |= 0x40000;
+    }
+    buffer = *shader;
+    size = buffer->vt->size(buffer);
+    status = fn_82D7E470(buffer->vt->data(buffer), size, validationFlags, 0, fn_82ABF760, self);
+    if (status >= 0 || (self->filteredMessages && self->messages <= self->filteredMessages)) {
+        return;
+    }
+    if (self->message) {
+        fn_82F6E7A8("%s\n", self->message);
+        fn_8265C990((unsigned int)self->message, 0x24810000);
+        self->message = 0;
+        ++self->messages;
+    }
+    status = fn_82AA6350(self, shader, validationFlags, fn_82ABF760, self);
+    if (status >= 0) {
+        return;
+    }
+    if (self->message) {
+        fn_82F6E7A8("%s\n", self->message);
+        ++self->messages;
+    }
+    if (self->passFlags & 0x10000) {
+        fn_82AA65B0(self, 0xddf);
+    } else {
+        (*shader)->vt->release(*shader);
+        *shader = 0;
+        if (extra && *extra) {
+            (*extra)->vt->release(*extra);
+            *extra = 0;
+        }
+        fn_82AA66A8((int)self, 0xddf);
+    }
+}
+/* @@ end fn_82AA6A30 */
+
+/* @@ begin fn_82AA6DC0 */
+extern void fn_82AA6940(Compiler_82AA6940 *, int);
+extern void fn_828FCDD8(void *);
+
+int fn_82AA6DC0(Session_82AA6DC0 *session)
+{
+    Compiler_82AA6940 *self = session->compiler;
+    int status;
+
+    if (self->flags & 0x10000000) {
+        if (session->flags == self->compileFlags) {
+            self->status = (int)0x8000ffff;
+            return self->status;
+        }
+        session->flags = self->compileFlags;
+        fn_82AA6940(self, (int)0x80004005);
+        fn_828FCDD8(self);
+        session->compiler = 0;
+        session->initialized = 0;
+        return 0;
+    }
+    status = self->status;
+    return status < 0 ? status : (int)0x8000ffff;
 }
 /* @@ end fn_82AA6DC0 */
 
 /* @@ begin fn_82AA6EA0 */
-extern int fn_828FCDD8();
-extern void fn_82AA6940();
-extern unsigned int iStack00000014;
-extern unsigned int uStack0000001c;
+extern void fn_82AA6940(Compiler_82AA6940 *, int);
+extern void fn_828FCDD8(void *);
 
-
-unsigned int fn_82AA6EA0(int param_1,unsigned int param_2)
-
+int fn_82AA6EA0(Session_82AA6DC0 *session, int status)
 {
-  int iStack00000014;
-  unsigned int uStack0000001c;
-  
-  iStack00000014 = param_1;
-  uStack0000001c = param_2;
-  if (*(char *)(param_1 + 8) != '\0') {
-    fn_82AA6940(*(unsigned int *)(param_1 + 4),param_2);
-  }
-  if (*(int *)(iStack00000014 + 4) != 0) {
-    fn_828FCDD8(*(unsigned int *)(iStack00000014 + 4));
-  }
-  return uStack0000001c;
+    if (session->initialized) {
+        __try {
+            fn_82AA6940(session->compiler, status);
+        } __except (1) {
+        }
+    }
+    if (session->compiler) {
+        fn_828FCDD8(session->compiler);
+    }
+    return status;
 }
 /* @@ end fn_82AA6EA0 */
 
 /* @@ begin fn_82AA6F30 */
-extern int fn_82BA02A8();
-extern int fn_82F691F0();
+extern void *memset(void *, int, unsigned int);
+extern void fn_82BA02A8(void);
+extern int *fn_82AA68E0(int);
+extern void fn_82B414D0(void);
 
-
-void fn_82AA6F30(unsigned int *param_1)
-
+static __forceinline void InitializeLinks(Links_82AA6798 *head)
 {
-  fn_82BA02A8();
-  *param_1 = (unsigned int)(param_1 + 1) | 1;
-  param_1[1] = (unsigned int)param_1 | 1;
-                    /* WARNING: Subroutine does not return */
-  fn_82F691F0(param_1 + 0xcb,0,0x84);
+    head->prev = (unsigned int)&head->next | 1;
+    head->next = (unsigned int)&head->prev | 1;
+}
+
+static __forceinline void InitializeArena(Arena_82AA6798 *arena, Compiler_82AA6940 *owner)
+{
+    memset(arena->freeLists, 0, sizeof(arena->freeLists));
+    arena->compiler = owner;
+    InitializeLinks(&arena->blocks);
+}
+
+static __forceinline void AllocateFirstPage(Arena_82AA6798 *arena)
+{
+    Page_82AA6868 *page = (Page_82AA6868 *)fn_82AA68E0((int)arena);
+    arena->first = page;
+    arena->last = page;
+    arena->current = page;
+    arena->cursor = page->data;
+}
+
+void fn_82AA6F30(Compiler_82AA6940 *self, void *callbackData, Diagnostic_82AA6940 callback)
+{
+    fn_82BA02A8();
+    InitializeLinks(&self->list);
+    InitializeArena(&self->persistent, self);
+    InitializeArena(&self->scratch, self);
+    AllocateFirstPage(&self->persistent);
+    AllocateFirstPage(&self->scratch);
+    self->flags = 0;
+    self->index = -1;
+    fn_82B414D0();
 }
 /* @@ end fn_82AA6F30 */
 
 /* @@ begin fn_82AA7010 */
-extern int fn_82A9F198();
 extern __declspec(noreturn) void fn_82AA66A8(int ctx, int code, ...);
-extern void fn_82AA6868();
-extern int fn_82AA6A30();
-extern int fn_82B43380();
-extern int fn_82B44EB0();
-extern int fn_82B5EA40();
-extern int fn_82B61D78();
+extern void fn_82A9F7D8(void *, const char *, unsigned int);
+extern void *fn_82B61D78(Compiler_82AA6940 *, void *, void *);
+extern void fn_82B5EA40(Compiler_82AA6940 *, void *, void *);
+extern void fn_82B44EB0(Compiler_82AA6940 *);
+extern void fn_82B43380(Compiler_82AA6940 *);
+extern void fn_82AA6868(Arena_82AA6798 *);
+extern void fn_82AA6A30(Compiler_82AA6940 *, unsigned int, unsigned int,
+                        Buffer_82AA6A30 **, Buffer_82AA6A30 **, Options_82AA7010 *);
 
-
-void fn_82AA7010(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4,unsigned __int64 param_5,
-                  unsigned __int64 param_6,unsigned __int64 param_7)
-
+static __forceinline unsigned int UntaggedLink(unsigned int link)
 {
-  __int64 lVar1;
-  unsigned int uVar2;
-  unsigned int in_stack_00000054;
-  unsigned int in_stack_0000005c;
-  unsigned int *in_stack_00000064;
-  
-  if (param_4 != 0) {
-    *(unsigned int *)(param_1 + 0x28) = *(unsigned int *)(param_1 + 0x28) | 0x800;
-  }
-  *(int *)(param_1 + 0x34) = (int)param_3;
-  *(int *)(param_1 + 0x30) = (int)param_2;
-  *(unsigned int **)(param_1 + 0x38) = in_stack_00000064;
-  if (in_stack_00000064 != (unsigned int *)0x0) {
-    uVar2 = in_stack_00000064[4];
-    *(unsigned int *)(param_1 + 0x318) = uVar2;
-    if (0x40 < uVar2) {
-      fn_82AA66A8(param_1,0xe05,0x40);
+    return (link & 1) == 0 ? link : 0;
+}
+
+void fn_82AA7010(Compiler_82AA6940 *self, unsigned int version, unsigned int flags, int enabled,
+                 void *input, const char *entryName, void *parameters, void *bindings,
+                 Buffer_82AA6A30 **shader, Buffer_82AA6A30 **extra, Options_82AA7010 *options)
+{
+    void *entry;
+    Links_82AA6798 *first;
+    unsigned int next;
+
+    if (enabled) {
+        self->flags |= 0x800;
     }
-    if ((param_2 & 0xffff0000) == 0xffff0000) {
-      *(unsigned int *)(param_1 + 800) = in_stack_00000064[8];
-      *(unsigned int *)(param_1 + 0x324) = in_stack_00000064[9];
-      uVar2 = in_stack_00000064[0xc];
+    self->compileFlags = flags;
+    self->version = version;
+    self->options = options;
+    if (options) {
+        self->tempRegisterLimit = options->tempRegisterLimit;
+        if (self->tempRegisterLimit > 64) {
+            fn_82AA66A8((int)self, 0xe05, 64, self->tempRegisterLimit);
+        }
+        if ((version & 0xffff0000) == 0xffff0000) {
+            self->stageOptions[0] = options->pixel[0];
+            self->stageOptions[1] = options->pixel[1];
+            self->stageOptions[2] = options->pixelExtra;
+        } else {
+            self->stageOptions[0] = options->vertex[0];
+            self->stageOptions[1] = options->vertex[1];
+            self->stageOptions[2] = options->vertexExtra;
+        }
+        if (options->flags & 0x80) {
+            self->passFlags |= 0x1000;
+        }
     }
-    else {
-      *(unsigned int *)(param_1 + 800) = in_stack_00000064[10];
-      *(unsigned int *)(param_1 + 0x324) = in_stack_00000064[0xb];
-      uVar2 = in_stack_00000064[0xd];
+    if (self->options && (self->options->flags & 2)) {
+        fn_82A9F7D8(self->options->debugInfo, entryName, version);
     }
-    *(unsigned int *)(param_1 + 0x328) = uVar2;
-    if ((*in_stack_00000064 & 0x80) != 0) {
-      *(unsigned int *)(param_1 + 0x2c) = *(unsigned int *)(param_1 + 0x2c) | 0x1000;
+    if ((self->version & 0xffff0000) != 0xffff0000 && (!self->options || (self->options->flags & 0x20))) {
+        self->passFlags |= 0x10;
     }
-    if ((in_stack_00000064 != (unsigned int *)0x0) && ((*in_stack_00000064 & 2) != 0)) {
-      fn_82A9F198(in_stack_00000064[5],param_6,param_2);
+    if ((self->version & 0xffff0000) == 0xffff0000 && self->options && (self->options->flags & 0x40)) {
+        self->passFlags |= 0x40;
     }
-  }
-  uVar2 = *(unsigned int *)(param_1 + 0x30) & 0xffff0000;
-  if (uVar2 != 0xffff0000) {
-    if ((*(unsigned int **)(param_1 + 0x38) == (unsigned int *)0x0) || ((**(unsigned int **)(param_1 + 0x38) & 0x20) != 0))
-    {
-      *(unsigned int *)(param_1 + 0x2c) = *(unsigned int *)(param_1 + 0x2c) | 0x10;
+    entry = fn_82B61D78(self, input, parameters);
+    if (!entry) {
+        fn_82AA66A8((int)self, 0xdad, entryName);
     }
-    if (uVar2 != 0xffff0000) goto LAB_82aa7160;
-  }
-  if ((*(unsigned int **)(param_1 + 0x38) != (unsigned int *)0x0) && ((**(unsigned int **)(param_1 + 0x38) & 0x40) != 0)) {
-    *(unsigned int *)(param_1 + 0x2c) = *(unsigned int *)(param_1 + 0x2c) | 0x40;
-  }
-LAB_82aa7160:
-  lVar1 = fn_82B61D78(param_1,param_5,param_7);
-  if (lVar1 == 0) {
-    fn_82AA66A8(param_1,0xdad,param_6);
-  }
-  fn_82B5EA40();
-  fn_82B44EB0(param_1);
-  uVar2 = *(unsigned int *)((-(unsigned int)((*(unsigned int *)(param_1 + 4) & 1) == 0) & *(unsigned int *)(param_1 + 4) &
-                    0xfffffffe) + 4);
-  if (((uVar2 & 1) == 0) && (uVar2 != 0)) {
-    fn_82B43380(param_1);
-  }
-  fn_82AA6868(param_1 + 0x3cc);
-  fn_82AA6A30(param_1,param_2,param_3,in_stack_00000054,in_stack_0000005c,in_stack_00000064);
-  return;
+    fn_82B5EA40(self, entry, bindings);
+    fn_82B44EB0(self);
+    first = (Links_82AA6798 *)(UntaggedLink(self->list.next) & ~1u);
+    next = first->next;
+    if (!(next & 1) && next) {
+        fn_82B43380(self);
+    }
+    fn_82AA6868(&self->scratch);
+    fn_82AA6A30(self, version, flags, shader, extra, options);
 }
 /* @@ end fn_82AA7010 */

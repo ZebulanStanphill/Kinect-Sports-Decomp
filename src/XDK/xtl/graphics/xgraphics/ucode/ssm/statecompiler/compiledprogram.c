@@ -1,3 +1,5 @@
+#include "xdk/ucode_ssm.h"
+
 extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
 #define CP_ASSERT(e, line)                                                                                   \
     if (!(e))                                                                                                \
@@ -5,20 +7,6 @@ extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char
                 "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\"                                  \
                 "xgraphics\\ucode\\ssm\\statecompiler\\compiledprogram.cpp",                                 \
                 line)
-
-typedef struct CompiledProgram_82B7F170 {
-    void *ctx;
-    void *(*AllocateSysMem)(void *ctx, unsigned int size);
-    void (*FreeSysMem)(void *ctx, void *p);
-    char padC[0x18 - 0xc];
-    void *buffers[6];
-    void *pCS_ps;
-    void *pCS_vs;
-    void *pCode0;
-    void *pCode1;
-    char pad40[0x48 - 0x40];
-    unsigned int refCount;
-} CompiledProgram_82B7F170;
 
 extern void fn_82AB6BC8(void *pCS);
 extern void *memset(void *, int, unsigned int);
@@ -46,29 +34,12 @@ typedef struct TranslationBuffers_82B7F370 {
     "xgraphics\\ucode\\ssm\\statecompiler\\compiledprogram.cpp"
 #define NUM_RS_BLOCKS_IN_PROGRAM 6
 
-typedef struct CompiledProgram_82B7F488 {
-    unsigned int pad[6];
-    void *blocks[NUM_RS_BLOCKS_IN_PROGRAM]; /* 0x18 */
-} CompiledProgram_82B7F488;
-
 typedef struct PatchDescription_82B7F5B8 {
     int kind;       /* 0x00: 0 = vertex fetch */
     int element;    /* 0x04 */
     int offset;     /* 0x08: byte offset of the instruction in the program */
     int baseOffset; /* 0x0c */
 } PatchDescription_82B7F5B8;
-
-typedef struct FetchInfo_82B7F5B8 {
-    int signedFormat; /* 0x00 */
-    int normalize;    /* 0x04 */
-    int roundIndex;   /* 0x08 */
-    int fractional;   /* 0x0c */
-    int exponentSign; /* 0x10 */
-    int format;       /* 0x14 */
-    int exponent;     /* 0x18 */
-    int stride;       /* 0x1c: bytes */
-    int offset;       /* 0x20: bytes */
-} FetchInfo_82B7F5B8;
 
 typedef struct VertexFetch_82B7F5B8 {
     unsigned int pad0 : 19;
@@ -96,34 +67,18 @@ typedef struct Program_82B7F5B8 {
     unsigned char code[1];
 } Program_82B7F5B8;
 
-extern int fn_82B9D1D8(void *patches, int element, int a, const char **swizzle, void *context, int b, int c);
-extern int fn_82B9CF38(void *patches, int element, FetchInfo_82B7F5B8 *info, void *context, int a, int b);
-
-typedef struct Program_82B7F730 {
-    void *allocatorContext;                  /* 0x00 */
-    void *(*allocate)(void *, unsigned int); /* 0x04 */
-    unsigned int reserved;                   /* 0x08 */
-    void *patchContext;                      /* 0x0c */
-} Program_82B7F730;
+extern int fn_82B9D1D8(XdkASObject *, int, int, const char **, XdkSsmRegistry *, XdkSsmPrintFn, void *);
+extern int fn_82B9CF38(XdkASObject *, int, XdkSsmFetchInfo *, XdkSsmRegistry *, XdkSsmPrintFn, void *);
 
 extern void *fn_82AB7358(void *);
 extern unsigned int fn_82AB60F0(void *);
 extern unsigned int *fn_82AB7198(void *);
 extern void *fn_82AB63F8(void *);
 extern void *fn_82AB66F8(void *, void *);
-extern int *fn_82AB67A8(void *);
+extern void *fn_82AB67A8(void *);
 extern void *memcpy(void *, const void *, unsigned int);
 #define IL_SHADER_VERTEX 0
 #define IL_SHADER_PIXEL 1
-
-typedef struct CompiledProgram_82B7F830 {
-    void *ctx;
-    void *(*AllocateSysMem)(void *ctx, unsigned int size);
-    void (*FreeSysMem)(void *ctx, void *p);
-    char padC[0x30 - 0xc];
-    void *pCS_ps;
-    void *pCS_vs;
-} CompiledProgram_82B7F830;
 
 extern int fn_82AB78A0(void *pCS, int a, int b, unsigned int *pConstIndex, unsigned int *pConstSlot);
 #define CP_FILE                                                                                              \
@@ -133,58 +88,23 @@ extern int fn_82AB78A0(void *pCS, int a, int b, unsigned int *pConstIndex, unsig
     if (!(e))                                                                                                \
     fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e, CP_FILE, line)
 
-typedef struct CompiledProgram_82B7F8E0 {
-    unsigned char pad[0x30];
-    void *pPixelShader;  /* 0x30 */
-    void *pVertexShader; /* 0x34 */
-} CompiledProgram_82B7F8E0;
-
 extern int fn_82AB7AB0(void *pCS, int a, int b, float f);
 #define CP_ASSERT_82B7F990(e, line)                                                                          \
     if (!(e))                                                                                                \
     fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e, CP_FILE, line)
 
-typedef struct CompiledProgram_82B7F990 {
-    char pad[0x30];
-    void *pCS_ps;
-    void *pCS_vs;
-} CompiledProgram_82B7F990;
-
 extern int fn_82AB7B80(void *pCS, void *a, void *b);
 extern int fn_82AB7070();
-
-typedef struct CompiledProgram_82B7FAF0 {
-    char pad[0x30];
-    void *pCS_ps; /* 0x30 */
-    void *pCS_vs; /* 0x34 */
-} CompiledProgram_82B7FAF0;
 
 extern void fn_82AB7CB8(void *pCS, int a, int b, int c, int d, int e, int f, int g, int h, int i);
 typedef void *(*AllocFn_82B7FBF8)(void *context, unsigned int size);
 typedef void (*FreeFn_82B7FBF8)(void *context, void *p);
 
-typedef struct CompiledProgram_82B7FBF8 {
-    void *context;
-    AllocFn_82B7FBF8 AllocateSysMem;
-    FreeFn_82B7FBF8 FreeSysMem;
-    void *pRegistry;
-    void *f10;
-    int type;
-    void *rs[6];
-    void *pCS1;
-    void *pCS0;
-    int f38;
-    int f3c;
-    int f40;
-    int f44;
-    int f48;
-} CompiledProgram_82B7FBF8;
-
 extern void *fn_82AB69F0(void *context, AllocFn_82B7FBF8 AllocateSysMem, FreeFn_82B7FBF8 FreeSysMem,
                          void *pRegistry, void *pOListFactory, void *pIntListFactory, void *pObjListFactory,
                          int f24);
 extern void fn_82AB6E00(void *pCS, int kind);
-extern void fn_82B7DE00(CompiledProgram_82B7FBF8 *pCP);
+extern void fn_82B7DE00(XdkSsmCompiledProgram *pCP);
 
 typedef struct StatePair_82B7FE30 {
     int state;
@@ -197,36 +117,10 @@ extern void fn_82B9FA18(void *pCP, int state, int value);
 #define CP_FMT "Assertion failed: %s (%s:%u)"
 #define CP_ASSERT_82B7FEE0(e, n) ((e) ? (void)0 : fn_82AB15D0(0, CP_FMT, #e, CP_PATH CP_FILE_82B7FEE0, n))
 
-typedef struct CompiledProgram_82B7FEE0 {
-    void *ctx;
-    void *(*AllocateSysMem)(void *ctx, unsigned int size);
-    void (*FreeSysMem)(void *ctx, void *p);
-    char padC[0x30 - 0xc];
-    void *pCS_ps;
-    int f34;
-    void *f38;
-} CompiledProgram_82B7FEE0;
-
 extern void fn_82AB6F30(void *pCS, int *eShaderType);
 extern void *fn_82AB74F8(void *pCS);
 
-typedef struct CompiledProgram_82B7FFE8 {
-    void *ctx;
-    void *(*AllocateSysMem)(void *ctx, unsigned int size);
-    void (*FreeSysMem)(void *ctx, void *p);
-    char padC[0x34 - 0xc];
-    void *pCS_vs;
-    int f38;
-    void *f3c;
-} CompiledProgram_82B7FFE8;
-
-typedef struct CompiledProgram_82B7FE30 {
-    unsigned int unk0[12];
-    void *pCS_ps; /* 0x30 */
-    void *pCS_vs; /* 0x34 */
-} CompiledProgram_82B7FE30;
-
-int fn_82B7F170(CompiledProgram_82B7F170 *pCP)
+int fn_82B7F170(XdkSsmCompiledProgram *pCP)
 {
     void *ctx;
     int i;
@@ -234,25 +128,25 @@ int fn_82B7F170(CompiledProgram_82B7F170 *pCP)
     CP_ASSERT(pCP, 0xcb);
     CP_ASSERT(pCP->refCount > 0, 0xcc);
     if (--pCP->refCount == 0) {
-        ctx = pCP->ctx;
-        if (pCP->pCode0 != 0) {
-            pCP->FreeSysMem(ctx, pCP->pCode0);
+        ctx = pCP->context;
+        if (pCP->code0 != 0) {
+            pCP->freeFn(ctx, pCP->code0);
         }
-        if (pCP->pCode1 != 0) {
-            pCP->FreeSysMem(ctx, pCP->pCode1);
+        if (pCP->code1 != 0) {
+            pCP->freeFn(ctx, pCP->code1);
         }
-        if (pCP->pCS_ps != 0) {
-            fn_82AB6BC8(pCP->pCS_ps);
+        if (pCP->pixelShader != 0) {
+            fn_82AB6BC8(pCP->pixelShader);
         }
-        if (pCP->pCS_vs != 0) {
-            fn_82AB6BC8(pCP->pCS_vs);
+        if (pCP->vertexShader != 0) {
+            fn_82AB6BC8(pCP->vertexShader);
         }
         for (i = 0; i < 6; i++) {
-            if (pCP->buffers[i] != 0) {
-                pCP->FreeSysMem(ctx, pCP->buffers[i]);
+            if (pCP->rs[i] != 0) {
+                pCP->freeFn(ctx, pCP->rs[i]);
             }
         }
-        pCP->FreeSysMem(ctx, pCP);
+        pCP->freeFn(ctx, pCP);
     }
     return 0;
 }
@@ -312,11 +206,11 @@ unsigned int fn_82B7F430(unsigned int param_1)
     return *(unsigned int *)(param_1 + 0x34);
 }
 
-void *fn_82B7F488(CompiledProgram_82B7F488 *pCP, unsigned int index)
+void *fn_82B7F488(XdkSsmCompiledProgram *pCP, unsigned int index)
 {
     CP_ASSERT(pCP, 0x25c);
     CP_ASSERT(index < NUM_RS_BLOCKS_IN_PROGRAM, 0x25e);
-    return pCP->blocks[index];
+    return pCP->rs[index];
 }
 
 int fn_82B7F508(char mask)
@@ -348,15 +242,15 @@ int fn_82B7F508(char mask)
 /* Applies a vertex fetch patch description to a copied microcode program: the fetch constant's format,
    flags, stride and offset are written into the fetch instruction's bit fields, followed by the four
    destination swizzle selects. */
-void fn_82B7F5B8(const PatchDescription_82B7F5B8 *description, Program_82B7F5B8 *program, void *patches,
-                 void *context)
+void fn_82B7F5B8(const PatchDescription_82B7F5B8 *description, Program_82B7F5B8 *program,
+                 XdkASObject *patches, XdkSsmRegistry *settings)
 {
     const char *swizzle = 0;
-    FetchInfo_82B7F5B8 info;
+    XdkSsmFetchInfo info;
     VertexFetch_82B7F5B8 *fetch;
 
-    fn_82B9D1D8(patches, description->element, 0, &swizzle, context, 0, 0);
-    fn_82B9CF38(patches, description->element, &info, context, 0, 0);
+    fn_82B9D1D8(patches, description->element, 0, &swizzle, settings, 0, 0);
+    fn_82B9CF38(patches, description->element, &info, settings, 0, 0);
     fetch = (VertexFetch_82B7F5B8 *)(program->code + description->offset);
     fetch->signedFormat = info.signedFormat;
     fetch->normalize = info.normalize;
@@ -373,7 +267,7 @@ void fn_82B7F5B8(const PatchDescription_82B7F5B8 *description, Program_82B7F5B8 
     fetch->swizzleW = fn_82B7F508(swizzle[3]);
 }
 
-void *fn_82B7F730(Program_82B7F730 *self, void *source, void *patches)
+void *fn_82B7F730(XdkSsmCompiledProgram *self, void *source, void *patches)
 {
     void *list = fn_82AB7358(source);
     void *result;
@@ -381,17 +275,17 @@ void *fn_82B7F730(Program_82B7F730 *self, void *source, void *patches)
         unsigned int *program = fn_82AB7198(source);
         unsigned int size = (program[0] + 2) * 4;
         void *item;
-        result = self->allocate(self->allocatorContext, size);
+        result = self->allocFn(self->context, size);
         memcpy(result, program, size);
         for (item = fn_82AB63F8(list); item != 0; item = fn_82AB66F8(list, item)) {
-            int *description = fn_82AB67A8(item);
-            if (*description != 0) {
+            const PatchDescription_82B7F5B8 *description = fn_82AB67A8(item);
+            if (description->kind != 0) {
                 fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "!\"Unknown Patch Description\"",
                             "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\"
                             "ucode\\ssm\\statecompiler\\compiledprogram.cpp",
                             0x34a);
             } else {
-                fn_82B7F5B8(description, result, patches, self->patchContext);
+                fn_82B7F5B8(description, result, patches, self->settings);
             }
         }
         return result;
@@ -399,40 +293,40 @@ void *fn_82B7F730(Program_82B7F730 *self, void *source, void *patches)
     return 0;
 }
 
-int fn_82B7F830(CompiledProgram_82B7F830 *pCP, int eShaderType, int a, int b, unsigned int *pConstIndex,
+int fn_82B7F830(XdkSsmCompiledProgram *pCP, int eShaderType, int a, int b, unsigned int *pConstIndex,
                 unsigned int *pConstSlot)
 {
     CP_ASSERT(pCP, 0x443);
     if (eShaderType == IL_SHADER_VERTEX)
-        return fn_82AB78A0(pCP->pCS_vs, a, b, pConstIndex, pConstSlot);
+        return fn_82AB78A0(pCP->vertexShader, a, b, pConstIndex, pConstSlot);
     CP_ASSERT(eShaderType == IL_SHADER_PIXEL, 0x44d);
-    return fn_82AB78A0(pCP->pCS_ps, a, b, pConstIndex, pConstSlot);
+    return fn_82AB78A0(pCP->pixelShader, a, b, pConstIndex, pConstSlot);
 }
 
-int fn_82B7F8E0(CompiledProgram_82B7F8E0 *pCP, int eShaderType, int a, int b, float f)
+int fn_82B7F8E0(XdkSsmCompiledProgram *pCP, int eShaderType, int a, int b, float f)
 {
     int sRet;
 
     CP_ASSERT_82B7F8E0(pCP, 0x482);
     if (eShaderType == IL_SHADER_VERTEX) {
-        sRet = fn_82AB7AB0(pCP->pVertexShader, a, b, f);
+        sRet = fn_82AB7AB0(pCP->vertexShader, a, b, f);
     } else {
         CP_ASSERT_82B7F8E0(eShaderType == IL_SHADER_PIXEL, 0x48c);
-        sRet = fn_82AB7AB0(pCP->pPixelShader, a, b, f);
+        sRet = fn_82AB7AB0(pCP->pixelShader, a, b, f);
     }
     return sRet;
 }
 
-int fn_82B7F990(CompiledProgram_82B7F990 *pCP, int eShaderType, void *a, void *b)
+int fn_82B7F990(XdkSsmCompiledProgram *pCP, int eShaderType, void *a, void *b)
 {
     int sRet;
 
     CP_ASSERT_82B7F990(pCP, 0x504);
     if (eShaderType == IL_SHADER_VERTEX) {
-        sRet = fn_82AB7B80(pCP->pCS_vs, a, b);
+        sRet = fn_82AB7B80(pCP->vertexShader, a, b);
     } else {
         CP_ASSERT_82B7F990(eShaderType == IL_SHADER_PIXEL, 0x50d);
-        sRet = fn_82AB7B80(pCP->pCS_ps, a, b);
+        sRet = fn_82AB7B80(pCP->pixelShader, a, b);
     }
     return sRet;
 }
@@ -463,47 +357,47 @@ unsigned __int64 fn_82B7FA90(unsigned int param_1, unsigned __int64 param_2, uns
     return 0;
 }
 
-int fn_82B7FAF0(CompiledProgram_82B7FAF0 *pCP, int eShaderType, int a, int b, int c, int d, int e, int f,
+int fn_82B7FAF0(XdkSsmCompiledProgram *pCP, int eShaderType, int a, int b, int c, int d, int e, int f,
                 int g, int h, int i)
 {
     CP_ASSERT(pCP, 0x5e5);
     if (eShaderType == IL_SHADER_VERTEX) {
-        fn_82AB7CB8(pCP->pCS_vs, a, b, c, d, e, f, g, h, i);
+        fn_82AB7CB8(pCP->vertexShader, a, b, c, d, e, f, g, h, i);
     } else {
         CP_ASSERT(eShaderType == IL_SHADER_PIXEL, 0x5ef);
-        fn_82AB7CB8(pCP->pCS_ps, a, b, c, d, e, f, g, h, i);
+        fn_82AB7CB8(pCP->pixelShader, a, b, c, d, e, f, g, h, i);
     }
     return 0;
 }
 
-CompiledProgram_82B7FBF8 *fn_82B7FBF8(void *context, AllocFn_82B7FBF8 AllocateSysMem,
-                                      FreeFn_82B7FBF8 FreeSysMem, void *f10, void *pRegistry,
-                                      void *pOListFactory, void *pIntListFactory, void *pObjListFactory,
-                                      int type)
+XdkSsmCompiledProgram *fn_82B7FBF8(void *context, AllocFn_82B7FBF8 AllocateSysMem,
+                                   FreeFn_82B7FBF8 FreeSysMem, void *f10, void *pRegistry,
+                                   void *pOListFactory, void *pIntListFactory, void *pObjListFactory,
+                                   int type)
 {
-    CompiledProgram_82B7FBF8 *pCP;
+    XdkSsmCompiledProgram *pCP;
     unsigned int i;
 
     CP_ASSERT(AllocateSysMem, 0x4e);
     CP_ASSERT(FreeSysMem, 0x4f);
     CP_ASSERT(pRegistry, 0x50);
     CP_ASSERT(pOListFactory, 0x51);
-    pCP = (CompiledProgram_82B7FBF8 *)AllocateSysMem(context, sizeof(CompiledProgram_82B7FBF8));
+    pCP = (XdkSsmCompiledProgram *)AllocateSysMem(context, sizeof(*pCP));
     if (pCP == 0) {
         CP_ASSERT(pCP, 0x57);
         return 0;
     }
     pCP->context = context;
-    pCP->AllocateSysMem = AllocateSysMem;
-    pCP->FreeSysMem = FreeSysMem;
-    pCP->pRegistry = pRegistry;
-    pCP->f10 = f10;
+    pCP->allocFn = AllocateSysMem;
+    pCP->freeFn = FreeSysMem;
+    pCP->settings = pRegistry;
+    pCP->unk10 = f10;
     pCP->type = type;
-    pCP->f40 = 0;
-    pCP->f44 = 0;
-    pCP->f48 = 1;
+    pCP->compiled = 0;
+    pCP->unk44 = 0;
+    pCP->refCount = 1;
     for (i = 0; i < 6; i++) {
-        pCP->rs[i] = AllocateSysMem(context, 0xa0);
+        pCP->rs[i] = AllocateSysMem(context, sizeof(*pCP->rs[i]));
         CP_ASSERT(pCP->rs[i], 0x77);
         if (pCP->rs[i] == 0) {
             fn_82B7F170(pCP);
@@ -512,23 +406,23 @@ CompiledProgram_82B7FBF8 *fn_82B7FBF8(void *context, AllocFn_82B7FBF8 AllocateSy
     }
     fn_82B7DE00(pCP);
     if (type != 2) {
-        pCP->pCS0 = fn_82AB69F0(context, AllocateSysMem, FreeSysMem, pRegistry, pOListFactory,
-                                pIntListFactory, pObjListFactory, 0);
-        if (pCP->pCS0 == 0) {
+        pCP->vertexShader = fn_82AB69F0(context, AllocateSysMem, FreeSysMem, pRegistry, pOListFactory,
+                                        pIntListFactory, pObjListFactory, 0);
+        if (pCP->vertexShader == 0) {
             fn_82B7F170(pCP);
             return 0;
         }
-        fn_82AB6E00(pCP->pCS0, 0);
+        fn_82AB6E00(pCP->vertexShader, 0);
     }
-    pCP->pCS1 = fn_82AB69F0(context, AllocateSysMem, FreeSysMem, pRegistry, pOListFactory, pIntListFactory,
-                            pObjListFactory, 0);
-    if (pCP->pCS1 == 0) {
+    pCP->pixelShader = fn_82AB69F0(context, AllocateSysMem, FreeSysMem, pRegistry, pOListFactory,
+                                   pIntListFactory, pObjListFactory, 0);
+    if (pCP->pixelShader == 0) {
         fn_82B7F170(pCP);
         return 0;
     }
-    fn_82AB6E00(pCP->pCS1, 1);
-    pCP->f38 = 0;
-    pCP->f3c = 0;
+    fn_82AB6E00(pCP->pixelShader, 1);
+    pCP->code0 = 0;
+    pCP->code1 = 0;
     return pCP;
 }
 
@@ -545,7 +439,7 @@ void fn_82B7FE30(void *pCP, void *pStateList)
     }
 }
 
-void fn_82B7FEE0(CompiledProgram_82B7FEE0 *pCP, void *pCS_ps, void *a)
+void fn_82B7FEE0(XdkSsmCompiledProgram *pCP, void *pCS_ps, void *a)
 {
     int eShaderType = 0;
 
@@ -553,16 +447,16 @@ void fn_82B7FEE0(CompiledProgram_82B7FEE0 *pCP, void *pCS_ps, void *a)
     CP_ASSERT_82B7FEE0(pCS_ps, 0x37b);
     fn_82AB6F30(pCS_ps, &eShaderType);
     CP_ASSERT_82B7FEE0(eShaderType == IL_SHADER_PIXEL, 0x380);
-    fn_82AB6BC8(pCP->pCS_ps);
-    pCP->pCS_ps = pCS_ps;
-    if (pCP->f38 != 0) {
-        pCP->FreeSysMem(pCP->ctx, pCP->f38);
+    fn_82AB6BC8(pCP->pixelShader);
+    pCP->pixelShader = pCS_ps;
+    if (pCP->code0 != 0) {
+        pCP->freeFn(pCP->context, pCP->code0);
     }
     fn_82B7FE30(pCP, fn_82AB74F8(pCS_ps));
-    pCP->f38 = fn_82B7F730(pCP, pCS_ps, a);
+    pCP->code0 = fn_82B7F730(pCP, pCS_ps, a);
 }
 
-void fn_82B7FFE8(CompiledProgram_82B7FFE8 *pCP, void *pCS_vs, void *a)
+void fn_82B7FFE8(XdkSsmCompiledProgram *pCP, void *pCS_vs, void *a)
 {
     int eShaderType = 1;
 
@@ -570,25 +464,27 @@ void fn_82B7FFE8(CompiledProgram_82B7FFE8 *pCP, void *pCS_vs, void *a)
     CP_ASSERT(pCS_vs, 0x3b7);
     fn_82AB6F30(pCS_vs, &eShaderType);
     CP_ASSERT(eShaderType == IL_SHADER_VERTEX, 0x3bc);
-    fn_82AB6BC8(pCP->pCS_vs);
-    pCP->pCS_vs = pCS_vs;
-    if (pCP->f3c != 0) {
-        pCP->FreeSysMem(pCP->ctx, pCP->f3c);
+    fn_82AB6BC8(pCP->vertexShader);
+    pCP->vertexShader = pCS_vs;
+    if (pCP->code1 != 0) {
+        pCP->freeFn(pCP->context, pCP->code1);
     }
     fn_82B7FE30(pCP, fn_82AB74F8(pCS_vs));
-    pCP->f3c = fn_82B7F730(pCP, pCS_vs, a);
+    pCP->code1 = fn_82B7F730(pCP, pCS_vs, a);
 }
 
-void fn_82B800F0(CompiledProgram_82B7FE30 *pCP)
+void fn_82B800F0(XdkSsmCompiledProgram *pCP)
 {
     CP_ASSERT(pCP, 0x3ea);
-    CP_ASSERT(pCP->pCS_ps, 1003);
-    fn_82B7FE30(pCP, fn_82AB74F8(pCP->pCS_ps));
+    if (!pCP->pixelShader)
+        fn_82AB15D0(0, CP_FMT, "pCP->pCS_ps", CP_FILE, 1003);
+    fn_82B7FE30(pCP, fn_82AB74F8(pCP->pixelShader));
 }
 
-void fn_82B80178(CompiledProgram_82B7FE30 *pCP)
+void fn_82B80178(XdkSsmCompiledProgram *pCP)
 {
     CP_ASSERT(pCP, 0x408);
-    CP_ASSERT(pCP->pCS_vs, 1033);
-    fn_82B7FE30(pCP, fn_82AB74F8(pCP->pCS_vs));
+    if (!pCP->vertexShader)
+        fn_82AB15D0(0, CP_FMT, "pCP->pCS_vs", CP_FILE, 1033);
+    fn_82B7FE30(pCP, fn_82AB74F8(pCP->vertexShader));
 }

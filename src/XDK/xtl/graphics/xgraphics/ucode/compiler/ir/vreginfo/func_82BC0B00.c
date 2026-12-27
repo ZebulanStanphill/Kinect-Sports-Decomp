@@ -1,148 +1,193 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct VReg_82BC0B00 VReg_82BC0B00;
+typedef struct Block_82BC0B00 Block_82BC0B00;
 
-extern int fn_82AB15D0();
-extern unsigned int fn_82B7BD28();
-extern void fn_82BA05E8();
-extern void fn_82BB31A0();
-extern unsigned int fn_82BC0088();
-extern void fn_82BC0810();
-extern void fn_82BC0A30();
-extern void fn_82BC34D8();
-extern int fn_82BC3A28();
-extern int fn_82BC43D8();
-extern int fn_82BC6160();
+typedef struct Compiler_82BC0B00 {
+    char pad0[0x5ac];
+    void *arena;
+    void *valueArena;
+    char pad5b4[0x4fc];
+    void *graph;
+} Compiler_82BC0B00;
 
-/* WARNING: Inlined function: __savegprlr_23 */
+typedef struct Node_82BC0B00 {
+    char pad0[0x1c];
+    VReg_82BC0B00 *args[6];
+    char pad34[4];
+    int indices[6];
+    int types[6];
+    char pad68[0x78];
+    int id;
+    unsigned int flags;
+} Node_82BC0B00;
 
-undefined4 * fn_82BC0B00(int *param_1,int *param_2,int param_3)
+typedef struct Value_82BC0B00 {
+    int channels[4];
+    Node_82BC0B00 *node;
+    char pad14[0xf0];
+    Compiler_82BC0B00 *compiler;
+    unsigned char flag;
+} Value_82BC0B00;
 
+typedef struct Entry_82BC0B00 {
+    Value_82BC0B00 *value;
+    int key;
+    struct Entry_82BC0B00 *next;
+} Entry_82BC0B00;
+
+typedef struct List_82BC0B00 {
+    Compiler_82BC0B00 *compiler;
+    Entry_82BC0B00 *head;
+} List_82BC0B00;
+
+typedef struct Vector_82BC0B00 {
+    unsigned int capacity;
+    unsigned int size;
+    Node_82BC0B00 **data;
+    void *arena;
+} Vector_82BC0B00;
+
+typedef struct VRegVtbl_82BC0B00 {
+    void *slots[4];
+    unsigned char (*needsConstant)(VReg_82BC0B00 *);
+    void *slot14;
+    unsigned char (*canImport)(VReg_82BC0B00 *);
+} VRegVtbl_82BC0B00;
+
+struct VReg_82BC0B00 {
+    VRegVtbl_82BC0B00 *vt;
+    unsigned char flag;
+    unsigned char assigned;
+    char pad6[0xa];
+    int index;
+    char pad14[0xc];
+    int type;
+    Vector_82BC0B00 *uses;
+    Vector_82BC0B00 *defs;
+    List_82BC0B00 *values;
+};
+
+typedef struct BlockVtbl_82BC0B00 {
+    void *slots[10];
+    void (*insert)(Block_82BC0B00 *, Node_82BC0B00 *);
+} BlockVtbl_82BC0B00;
+
+struct Block_82BC0B00 {
+    BlockVtbl_82BC0B00 *vt;
+    char pad4[0x2c];
+    int key;
+};
+
+extern void fn_82AB15D0(int, const char *, const char *, const char *, int);
+extern const char lbl_82196F10[];
+extern void **fn_82B7BD28(void *, unsigned int);
+extern Node_82BC0B00 *fn_82BC43D8(int, Compiler_82BC0B00 *);
+extern void fn_82BC34D8(Node_82BC0B00 *, void *, int, float, float, float, float);
+extern Node_82BC0B00 **fn_82BC0088(Vector_82BC0B00 *, unsigned int);
+extern void fn_82BA05E8(Node_82BC0B00 *, int, Node_82BC0B00 *);
+extern void fn_82BB31A0(Value_82BC0B00 *);
+extern void fn_82BC0810(List_82BC0B00 *, int, Value_82BC0B00 *);
+extern Node_82BC0B00 *fn_82BC3A28(void *, VReg_82BC0B00 *, Compiler_82BC0B00 *);
+extern void fn_82BC0A30(VReg_82BC0B00 *, Node_82BC0B00 *);
+extern void fn_82BC6160(Block_82BC0B00 *, VReg_82BC0B00 *, Value_82BC0B00 *);
+
+static __forceinline Value_82BC0B00 *InitValue(Value_82BC0B00 *value, Node_82BC0B00 *node,
+                                              Compiler_82BC0B00 *compiler)
 {
-  void *pvVar1;
-  int iVar2;
-  void *pvVar3;
-  char cVar7;
-  void *pvVar4;
-  undefined4 *puVar5;
-  undefined4 *puVar6;
-  
-  if (*(undefined4 **)(param_1[0xb] + 4) == (undefined4 *)0x0) {
-    cVar7 = (**(code **)(*param_1 + 0x10))(param_1);
-    if (cVar7 == '\0') {
-      cVar7 = (**(code **)(*param_1 + 0x18))(param_1);
-      if (cVar7 == '\0') {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff82196f10,0xffffffff820e33a8,0xec);
-      }
-      pvVar4 = *(void **)(param_3 + 0x5ac);
-      puVar5 = (undefined4 *)fn_82B7BD28(pvVar4,0x3c4);
-      *puVar5 = pvVar4;
-      if ((longlong)(int)puVar5 + 4 == 0) {
-        pvVar4 = (void *)0x0;
-      }
-      else {
-        pvVar4 = (void *)fn_82BC3A28((longlong)(int)puVar5 + 4,param_1,param_3);
-      }
+    value->node = node;
+    value->compiler = compiler;
+    value->flag = 0;
+    value->channels[0] = 3;
+    value->channels[1] = 3;
+    value->channels[2] = 3;
+    value->channels[3] = 3;
+    return value;
+}
+
+static __forceinline Value_82BC0B00 *NewValue(Node_82BC0B00 *node, Compiler_82BC0B00 *compiler)
+{
+    void *arena = compiler->valueArena;
+    void **memory = fn_82B7BD28(arena, 0x110);
+    Value_82BC0B00 *value;
+
+    *memory = arena;
+    value = memory + 1 ? InitValue((Value_82BC0B00 *)(memory + 1), node, compiler) : 0;
+    fn_82BB31A0(value);
+    return value;
+}
+
+static __forceinline Entry_82BC0B00 *Head(List_82BC0B00 *list)
+{
+    return list->head;
+}
+
+static __forceinline void SetValue(VReg_82BC0B00 *reg, int key, Value_82BC0B00 *value)
+{
+    List_82BC0B00 *list = reg->values;
+    if (!list->head) {
+        fn_82BC0810(list, key, value);
+        return;
     }
-    else {
-      pvVar4 = (void *)fn_82BC43D8(0x31,param_3);
-      fn_82BC34D8(pvVar4,*(void **)(param_3 + 0xab0),(void *)0x1,0.0,0.0,0.0,1.0);
-      *(undefined4 *)((int)pvVar4 + 0x38) = *(undefined4 *)((int)pvVar4 + 0xe0);
-      pvVar1 = *(void **)(*(int *)((int)pvVar4 + 0x20) + 0x28);
-      if (*(int *)((int)pvVar1 + 4) == 0) {
-        puVar5 = (undefined4 *)fn_82BC0088(pvVar1,0);
-      }
-      else {
-        puVar5 = *(undefined4 **)((int)pvVar1 + 8);
-      }
-      pvVar1 = (void *)*puVar5;
-      fn_82BA05E8(pvVar4,1,pvVar1);
-      iVar2 = *(int *)((int)pvVar1 + 0x1c);
-      if (*(int *)(*(int *)(iVar2 + 0x2c) + 4) == 0) {
-        pvVar3 = *(void **)(param_3 + 0x5b0);
-        puVar5 = (undefined4 *)fn_82B7BD28(pvVar3,0x110);
-        puVar6 = puVar5 + 1;
-        *puVar5 = pvVar3;
-        if (puVar6 == (undefined4 *)0x0) {
-          puVar6 = (undefined4 *)0x0;
+    if (key == reg->values->head->key) {
+        reg->values->head->value = value;
+        return;
+    }
+    fn_82BC0810(list, key, value);
+}
+
+Value_82BC0B00 *fn_82BC0B00(VReg_82BC0B00 *self, Block_82BC0B00 *block, Compiler_82BC0B00 *compiler)
+{
+    Node_82BC0B00 *node;
+    Value_82BC0B00 *value;
+
+    if (self->values->head)
+        return Head(self->values)->value;
+
+    if (self->vt->needsConstant(self)) {
+        Vector_82BC0B00 *defs;
+        Node_82BC0B00 *source;
+        VReg_82BC0B00 *reg;
+
+        node = fn_82BC43D8(0x31, compiler);
+        fn_82BC34D8(node, compiler->graph, 1, 0.0f, 0.0f, 0.0f, 1.0f);
+        node->indices[0] = node->id;
+        defs = node->args[1]->defs;
+        source = *(defs->size > 0 ? defs->data : fn_82BC0088(defs, 0));
+        fn_82BA05E8(node, 1, source);
+        reg = source->args[0];
+        if (!reg->values->head) {
+            value = NewValue(source, compiler);
+            SetValue(reg, block->key, value);
         }
-        else {
-          puVar5[5] = pvVar1;
-          puVar5[0x42] = param_3;
-          *(undefined1 *)(puVar5 + 0x43) = 0;
-          *puVar6 = 3;
-          puVar5[2] = 3;
-          puVar5[3] = 3;
-          puVar5[4] = 3;
+    } else {
+        void *arena;
+        void **memory;
+
+        if (!self->vt->canImport(self)) {
+            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", lbl_82196F10,
+                        "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\"
+                        "compiler\\ir\\vreginfo.cpp", 0xec);
         }
-        fn_82BB31A0(puVar6);
-        pvVar1 = *(void **)(iVar2 + 0x2c);
-        puVar5 = *(undefined4 **)((int)pvVar1 + 4);
-        if ((puVar5 == (undefined4 *)0x0) || (param_2[0xc] != puVar5[1])) {
-          fn_82BC0810(pvVar1,param_2[0xc],(int)puVar6);
-        }
-        else {
-          *puVar5 = puVar6;
-        }
-      }
+        arena = compiler->arena;
+        memory = fn_82B7BD28(arena, 0x3c4);
+        *memory = arena;
+        node = memory + 1 ? fn_82BC3A28(memory + 1, self, compiler) : 0;
     }
-    *(int **)((int)pvVar4 + 0x1c) = param_1;
-    fn_82BC0A30((int)param_1,(uint)pvVar4);
-    (**(code **)(*param_2 + 0x28))(param_2,pvVar4);
-    if (*(char *)((int)param_1 + 5) == '\0') {
-      cVar7 = (**(code **)(*param_1 + 0x10))(param_1);
-      if (cVar7 != '\0') {
-        *(undefined4 *)((int)pvVar4 + 0x50) = 0;
-        *(undefined4 *)((int)pvVar4 + 0x38) = *(undefined4 *)((int)pvVar4 + 0xe0);
-      }
+    node->args[0] = self;
+    fn_82BC0A30(self, node);
+    block->vt->insert(block, node);
+    if (self->assigned) {
+        int type = self->type;
+        int index = self->index;
+        node->indices[0] = index;
+        node->flags |= 0x40;
+        node->types[0] = type;
+    } else if (self->vt->needsConstant(self)) {
+        node->types[0] = 0;
+        node->indices[0] = node->id;
     }
-    else {
-      iVar2 = param_1[4];
-      *(int *)((int)pvVar4 + 0x50) = param_1[8];
-      *(int *)((int)pvVar4 + 0x38) = iVar2;
-      *(uint *)((int)pvVar4 + 0xe4) = *(uint *)((int)pvVar4 + 0xe4) | 0x40;
-    }
-    if (*(char *)(param_1 + 1) != '\0') {
-      *(uint *)((int)pvVar4 + 0xe4) = *(uint *)((int)pvVar4 + 0xe4) | 0x20;
-    }
-    pvVar1 = *(void **)(param_3 + 0x5b0);
-    puVar6 = (undefined4 *)fn_82B7BD28(pvVar1,0x110);
-    puVar5 = puVar6 + 1;
-    *puVar6 = pvVar1;
-    if (puVar5 == (undefined4 *)0x0) {
-      puVar5 = (undefined4 *)0x0;
-    }
-    else {
-      puVar6[5] = pvVar4;
-      puVar6[0x42] = param_3;
-      *(undefined1 *)(puVar6 + 0x43) = 0;
-      *puVar5 = 3;
-      puVar6[2] = 3;
-      puVar6[3] = 3;
-      puVar6[4] = 3;
-    }
-    fn_82BB31A0(puVar5);
-    fn_82BC6160(param_2,param_1,puVar5);
-  }
-  else {
-    puVar5 = (undefined4 *)**(undefined4 **)(param_1[0xb] + 4);
-  }
-  return puVar5;
+    if (self->flag)
+        node->flags |= 0x20;
+    value = NewValue(node, compiler);
+    fn_82BC6160(block, self, value);
+    return value;
 }

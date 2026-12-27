@@ -1,106 +1,49 @@
-typedef unsigned char bool;
-#define true 1
-extern int Sleep();
-extern int fn_82AB46B0();
-extern int iRam83223528;
-extern unsigned int uRam8322352c;
-extern unsigned __int64 storeWordConditionalIndexed();
+long _InterlockedCompareExchange(long volatile *target, long exchange, long compare);
+long _InterlockedExchange(long volatile *target, long value);
 
+typedef struct CriticalSection_82AA0330 {
+    unsigned char bytes[0x1c];
+} CriticalSection_82AA0330;
 
-unsigned __int64 fn_82AA0330(unsigned __int64 param_1,unsigned __int64 param_2)
+typedef struct LockState_82AA0330 {
+    /* The volatile count is reloaded at +0x188 immediately after the store at +0x184. */
+    volatile int refCount; /* +0x00 */
+    long lock;             /* +0x04 */
+    int pad8;
+} LockState_82AA0330;
 
+extern CriticalSection_82AA0330 lbl_83223504;
+extern LockState_82AA0330 lbl_83223528;
+extern void RtlInitializeCriticalSection(CriticalSection_82AA0330 *section);
+extern void RtlEnterCriticalSection(CriticalSection_82AA0330 *section);
+extern void RtlLeaveCriticalSection(CriticalSection_82AA0330 *section);
+extern void Sleep(unsigned int milliseconds);
+extern int fn_82AB46B0(void *owner, void *handle);
+
+/* The lock at 0x8322352c is lbl_83223528.lock. The code addresses it relative to
+   the critical section at 0x83223504, using a shared 32-bit image base. */
+#define LOCK_WORD ((long *)((unsigned int)&lbl_83223504 + 0x28))
+
+int fn_82AA0330(void *owner, void *handle)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  char in_RESERVE;
-  unsigned char in_cr0;
-  
-  do {
-    uVar2 = (unsigned __int64)uRam8322352c;
-    if (uRam8322352c != 0) {
-      if (in_RESERVE != '\0') {
-        uRam8322352c = storeWordConditionalIndexed(uVar2,0,0xffffffff8322352c);
-        in_cr0 = 2;
-      }
-      break;
-    }
-    if (in_RESERVE != '\0') {
-      uRam8322352c = storeWordConditionalIndexed(1,0,0xffffffff8322352c);
-      in_cr0 = 2;
-    }
-  } while (!(bool)(in_cr0 >> 1 & 1));
-LAB_82aa03c8:
-  if ((int)uVar2 == 1) {
-    Sleep(1);
-    do {
-      uVar2 = (unsigned __int64)uRam8322352c;
-      if (uRam8322352c != 0) {
-        if (in_RESERVE != '\0') {
-          uRam8322352c = storeWordConditionalIndexed(uVar2,0,0xffffffff8322352c);
-          in_cr0 = 2;
-        }
-        break;
-      }
-      if (in_RESERVE != '\0') {
-        uRam8322352c = storeWordConditionalIndexed(1,0,0xffffffff8322352c);
-        in_cr0 = 2;
-      }
-    } while (!(bool)(in_cr0 >> 1 & 1));
-    goto LAB_82aa03c8;
-  }
-  if (iRam83223528 == 0) {
-    RtlInitializeCriticalSection(0xffffffff83223504);
-  }
-  iRam83223528 = iRam83223528 + 1;
-  do {
-    if (in_RESERVE != '\0') {
-      uRam8322352c = storeWordConditionalIndexed(0,0,0xffffffff8322352c);
-      in_cr0 = 2;
-    }
-  } while (!(bool)(in_cr0 >> 1 & 1));
-  RtlEnterCriticalSection(0xffffffff83223504);
-  uVar1 = fn_82AB46B0(param_1,param_2);
-  RtlLeaveCriticalSection(0xffffffff83223504);
-  do {
-    uVar2 = (unsigned __int64)uRam8322352c;
-    if (uRam8322352c != 0) {
-      if (in_RESERVE != '\0') {
-        uRam8322352c = storeWordConditionalIndexed(uVar2,0,0xffffffff8322352c);
-        in_cr0 = 2;
-      }
-      break;
-    }
-    if (in_RESERVE != '\0') {
-      uRam8322352c = storeWordConditionalIndexed(1,0,0xffffffff8322352c);
-      in_cr0 = 2;
-    }
-  } while (!(bool)(in_cr0 >> 1 & 1));
-  do {
-    if ((int)uVar2 != 1) {
-      iRam83223528 = iRam83223528 + -1;
-      do {
-        if (in_RESERVE != '\0') {
-          uRam8322352c = storeWordConditionalIndexed(0,0,0xffffffff8322352c);
-          in_cr0 = 2;
-        }
-      } while (!(bool)(in_cr0 >> 1 & 1));
-      return uVar1;
-    }
-    Sleep(1);
-    do {
-      uVar2 = (unsigned __int64)uRam8322352c;
-      if (uRam8322352c != 0) {
-        if (in_RESERVE != '\0') {
-          uRam8322352c = storeWordConditionalIndexed(uVar2,0,0xffffffff8322352c);
-          in_cr0 = 2;
-        }
-        break;
-      }
-      if (in_RESERVE != '\0') {
-        uRam8322352c = storeWordConditionalIndexed(1,0,0xffffffff8322352c);
-        in_cr0 = 2;
-      }
-    } while (!(bool)(in_cr0 >> 1 & 1));
-  } while( true );
-}
+    int result;
 
+    while (_InterlockedCompareExchange(LOCK_WORD, 1, 0) == 1) {
+        Sleep(1);
+    }
+    if (lbl_83223528.refCount == 0) {
+        RtlInitializeCriticalSection(&lbl_83223504);
+    }
+    lbl_83223528.refCount++;
+    _InterlockedExchange(LOCK_WORD, 0);
+    RtlEnterCriticalSection(&lbl_83223504);
+    result = fn_82AB46B0(owner, handle);
+    RtlLeaveCriticalSection(&lbl_83223504);
+    while (_InterlockedCompareExchange(LOCK_WORD, 1, 0) == 1) {
+        Sleep(1);
+    }
+    lbl_83223528.refCount--;
+    (void)lbl_83223528.refCount;
+    _InterlockedExchange(LOCK_WORD, 0);
+    return result;
+}

@@ -1,32 +1,33 @@
-/* Counts the registers a shader constant of the given type occupies: arrays recurse on one
-   element, structures add up their members, and a vector of floats or bools packs four
-   components per register. */
+/* Arrays recurse on a single element. Structures sum the register counts of their members.
+   Register sets 1 and 2 pack four components per register. */
 typedef struct TypeInfo_82AA05D8 {
-    unsigned short typeClass;     /* 0x00 */
-    unsigned short type;          /* 0x02 */
-    unsigned short rows;          /* 0x04 */
-    unsigned short columns;       /* 0x06 */
-    unsigned short elements;      /* 0x08 */
-    unsigned short memberCount;   /* 0x0A */
-    unsigned int memberInfo;      /* 0x0C */
+    unsigned short typeClass;   /* 0x00 */
+    unsigned short type;        /* 0x02 */
+    unsigned short rows;        /* 0x04 */
+    unsigned short columns;     /* 0x06 */
+    unsigned short elements;    /* 0x08 */
+    unsigned short memberCount; /* 0x0A */
+    unsigned int memberInfo;    /* 0x0C */
 } TypeInfo_82AA05D8;
 
 typedef struct MemberInfo_82AA05D8 {
-    unsigned int name;     /* 0x00 */
-    unsigned int typeInfo; /* 0x04 */
+    unsigned int name;          /* 0x00 */
+    unsigned int typeInfo;      /* 0x04 */
 } MemberInfo_82AA05D8;
 
 typedef struct Desc_82AA05D8 {
-    int unknown00;
-    int registerSet;          /* 0x04 */
-    int unknown08[2];
-    unsigned int typeClass;   /* 0x10 */
-    unsigned int type;        /* 0x14 */
-    unsigned int rows;        /* 0x18 */
-    unsigned int columns;     /* 0x1C */
-    unsigned int elements;    /* 0x20 */
-    unsigned int memberCount; /* 0x24 */
-    int unknown28[2];
+    const char *name;           /* 0x00 */
+    int registerSet;            /* 0x04 */
+    unsigned int registerIndex; /* 0x08 */
+    unsigned int registerCount; /* 0x0c */
+    unsigned int typeClass;     /* 0x10 */
+    unsigned int type;          /* 0x14 */
+    unsigned int rows;          /* 0x18 */
+    unsigned int columns;       /* 0x1C */
+    unsigned int elements;      /* 0x20 */
+    unsigned int memberCount;   /* 0x24 */
+    unsigned int unknown28;     /* 0x28 */
+    unsigned int *data;         /* 0x2c */
 } Desc_82AA05D8;
 
 void *memcpy(void *dst, const void *src, unsigned int size);

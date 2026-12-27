@@ -1,102 +1,72 @@
+/* Initialize the six render-state buffers of a compiled program. The second word
+ * encodes the number of eight-dword blocks minus one. */
+extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
 
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82AB15D0();
+#define CP_FILE                                                                                              \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\"                       \
+    "statecompiler\\cp_compiler.cpp"
+#define CP_ASSERT(e, line)                                                                                   \
+    if (!(e))                                                                                                \
+    fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e, CP_FILE, line)
 
+typedef struct RegSet_82B7DE00 {
+    unsigned int dwDataSizeInDwords; /* 0x0 */
+    unsigned int dwBlockCount;       /* 0x4 */
+    unsigned int data[38];           /* 0x8 */
+} RegSet_82B7DE00;
 
-void fn_82B7DE00(int param_1)
+typedef struct Packet_82B7DE00 {
+    char pad0[0x18];
+    RegSet_82B7DE00 *rs[6]; /* 0x18 */
+} Packet_82B7DE00;
 
+#define CP_SET_SIZE(n, size, line)                                                                           \
+    pCP->rs[n]->dwDataSizeInDwords = (size);                                                                 \
+    CP_ASSERT((pCP->rs[n]->dwDataSizeInDwords / 8) < 16, line);                                              \
+    pCP->rs[n]->dwBlockCount = ((pCP->rs[n]->dwDataSizeInDwords - 1) / 8) & 0xf
+
+void fn_82B7DE00(Packet_82B7DE00 *pCP)
 {
-  undefined4 *puVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  
-  puVar1 = *(undefined4 **)(param_1 + 0x18)+2;
-  iVar2 = *(int *)(param_1 + 0x28)+8;
-  iVar3 = *(int *)(param_1 + 0x1c)+8;
-  iVar4 = *(int *)(param_1 + 0x20);
-  puVar1[-2] = 0x10;
-  if (0x80 <= (**(uint **)(param_1 + 0x18) & 0xfffffff8)) {
-    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","(pCP->rs[0]->dwDataSizeInDwords / 8) < 16","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\statecompiler\\cp_compiler.cpp",0x1ea);
-  }
-  (*(int **)(param_1 + 0x18))[1] = **(int **)(param_1 + 0x18) - 1U >> 3 & 0xf;
-  puVar1[0] = 0x20;
-  puVar1[14] = 0;
-  puVar1[15] = 0x20002000;
-  puVar1[5] = puVar1[5] & 0xfc00f000 | 0x60000;
-  puVar1[2] = puVar1[2] & 0xfffef000;
-  puVar1[3] = puVar1[3] & 0xfc00f000 | 0x60000;
-  puVar1[1] = puVar1[1] & 0xfc00f000 | 0x60000;
-  puVar1[4] = puVar1[4] & 0xfc00f000 | 0x60000;
-  **(undefined4 **)(param_1 + 0x1c) = 5;
-  if (0x80 <= (**(uint **)(param_1 + 0x1c) & 0xfffffff8)) {
-    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","(pCP->rs[1]->dwDataSizeInDwords / 8) < 16","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\statecompiler\\cp_compiler.cpp",0x204);
-  }
-  (*(int **)(param_1 + 0x1c))[1] = **(int **)(param_1 + 0x1c) - 1U >> 3 & 0xf;
-  *(undefined4 *)(iVar3 + 0) = 0x10010104;
-  *(undefined4 *)(iVar3 + 8) = 0xffff;
-  **(undefined4 **)(param_1 + 0x20) = 0xc;
-  if (0x80 <= (**(uint **)(param_1 + 0x20) & 0xfffffff8)) {
-    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","(pCP->rs[2]->dwDataSizeInDwords / 8) < 16","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\statecompiler\\cp_compiler.cpp",0x216);
-  }
-  (*(int **)(param_1 + 0x20))[1] = **(int **)(param_1 + 0x20) - 1U >> 3 & 0xf;
-  *(undefined4 *)(iVar4 + 0xc) = 0x40004;
-  *(undefined4 *)(iVar4 + 0x2c) = 0x40004;
-  *(undefined4 *)(iVar4 + 0x30) = 0x40004;
-  *(undefined4 *)(iVar4 + 0x34) = 0x40004;
-  *(undefined4 *)(iVar4 + 0x14) = 0x40004;
-  *(undefined4 *)(iVar4 + 8) = 0;
-  *(undefined4 *)(iVar4 + 0x28) = 4;
-  *(undefined4 *)(iVar4 + 0x18) = 0x10000;
-  *(undefined4 *)(iVar4 + 0x10) = 7;
-  *(uint *)(iVar4 + 0x1c) = *(uint *)(iVar4 + 0x1c) & 0xfe7fffff;
-  **(undefined4 **)(param_1 + 0x24) = 0x14;
-  if (0x80 <= (**(uint **)(param_1 + 0x24) & 0xfffffff8)) {
-    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","(pCP->rs[3]->dwDataSizeInDwords / 8) < 16","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\statecompiler\\cp_compiler.cpp",0x232);
-  }
-  (*(int **)(param_1 + 0x24))[1] = **(int **)(param_1 + 0x24) - 1U >> 3 & 0xf;
-  **(undefined4 **)(param_1 + 0x28) = 0x26;
-  if (0x80 <= (**(uint **)(param_1 + 0x28) & 0xfffffff8)) {
-    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","(pCP->rs[4]->dwDataSizeInDwords / 8) < 16","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\statecompiler\\cp_compiler.cpp",0x23a);
-  }
-  (*(int **)(param_1 + 0x28))[1] = **(int **)(param_1 + 0x28) - 1U >> 3 & 0xf;
-  *(undefined4 *)(iVar2 + 72) = 0xffffffff;
-  *(undefined4 *)(iVar2 + 92) = 0x10;
-  *(undefined4 *)(iVar2 + 88) = 0xe;
-  *(undefined4 *)(iVar2 + 104) = 0x20;
-  *(uint *)(iVar2 + 32) = *(uint *)(iVar2 + 32) & 0xffe00e00 | 0xff000;
-  *(uint *)(iVar2 + 28) = *(uint *)(iVar2 + 28) & 0xffe00e00 | 0xff100;
-  **(undefined4 **)(param_1 + 0x2c) = 0x20;
-  if (0x80 <= (**(uint **)(param_1 + 0x2c) & 0xfffffff8)) {
-    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","(pCP->rs[5]->dwDataSizeInDwords / 8) < 16","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\statecompiler\\cp_compiler.cpp",0x25d);
-  }
-  (*(int **)(param_1 + 0x2c))[1] = **(int **)(param_1 + 0x2c) - 1U >> 3 & 0xf;
-  return;
-}
+    unsigned int *rs0 = pCP->rs[0]->data;
+    unsigned int *rs4 = pCP->rs[4]->data;
+    RegSet_82B7DE00 *rs1 = pCP->rs[1];
+    RegSet_82B7DE00 *rs2 = pCP->rs[2];
 
+    CP_SET_SIZE(0, 0x10, 0x1ea);
+    rs0[15] = 0x20002000;
+    rs0[0] = 0x20;
+    rs0[14] = 0;
+    rs0[3] = (rs0[3] & 0xfc00f000) | 0x60000;
+    rs0[2] = rs0[2] & 0xfffef000;
+    rs0[1] = (rs0[1] & 0xfc00f000) | 0x60000;
+    rs0[4] = (rs0[4] & 0xfc00f000) | 0x60000;
+    rs0[5] = (rs0[5] & 0xfc00f000) | 0x60000;
+
+    CP_SET_SIZE(1, 5, 0x204);
+    rs1->data[0] = 0x10010104;
+    rs1->data[2] = 0xffff;
+
+    CP_SET_SIZE(2, 0xc, 0x216);
+    rs2->data[1] = 0x40004;
+    rs2->data[9] = 0x40004;
+    rs2->data[10] = 0x40004;
+    rs2->data[11] = 0x40004;
+    rs2->data[3] = 0x40004;
+    rs2->data[8] = 4;
+    rs2->data[0] = 0;
+    rs2->data[4] = 0x10000;
+    rs2->data[2] = 7;
+    rs2->data[5] = rs2->data[5] & 0xfe7fffff;
+
+    CP_SET_SIZE(3, 0x14, 0x232);
+
+    CP_SET_SIZE(4, 0x26, 0x23a);
+    rs4[18] = 0xffffffff;
+    rs4[23] = 0x10;
+    rs4[7] = (rs4[7] & 0xffe00e00) | 0xff100;
+    rs4[8] = (rs4[8] & 0xffe00e00) | 0xff000;
+    rs4[22] = 0xe;
+    rs4[26] = 0x20;
+
+    CP_SET_SIZE(5, 0x20, 0x25d);
+}
