@@ -718,7 +718,7 @@ address	function	unit	original_file	evidence
 0x82B7C640	fn_82B7C640	XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C640.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert
 0x82B7C760	fn_82B7C760	XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C760.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert
 0x82B7D3B0	fn_82B7D3B0	XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D3B0.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert
-0x82B7D980	fn_82B7D980	XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D980.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert
+0x82B7D980	fn_82B7D980	XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D980.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert
 0x82B7DE00	fn_82B7DE00	XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/cp_compiler/func_82B7DE00.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecompiler\cp_compiler.cpp	assert
 0x82B7E130	fn_82B7E130	XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/cp_compiler/func_82B7E130.c	E:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\AbstractState\AS_Interface.h	assert
 0x82B7E3A0	fn_82B7E3A0	XDK/xtl/graphics/xgraphics/ucode/ssm/statecompiler/cp_compiler/func_82B7E3A0.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\ssm\statecompiler\cp_compiler.cpp	assert
@@ -909,7 +909,7 @@ address	function	unit	original_file	evidence
 0x82BB9DD0	fn_82BB9DD0	XDK/xtl/graphics/xgraphics/ucode/compiler/opt/sched/func_82BB9DD0.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\sched.cpp	assert
 0x82BBA368	fn_82BBA368	XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA368.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert
 0x82BBAAE0	fn_82BBAAE0	XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBAAE0.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert
-0x82BBB1A8	fn_82BBB1A8	XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBB1A8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert
+0x82BBB1A8	fn_82BBB1A8	XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBB1A8.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert
 0x82BBB7D8	fn_82BBB7D8	XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBB7D8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert
 0x82BBBE08	fn_82BBBE08	XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBBE08.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\ir\linkageinfo.cpp	assert
 0x82BBC0A8	fn_82BBC0A8	XDK/xtl/graphics/xgraphics/ucode/compiler/ir/linkageinfo/func_82BBC0A8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\ir\linkageinfo.cpp	assert

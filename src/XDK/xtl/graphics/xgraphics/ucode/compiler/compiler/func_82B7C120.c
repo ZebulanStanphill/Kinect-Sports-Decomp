@@ -1,15 +1,24 @@
-typedef struct Emitter_82B7C120 Emitter_82B7C120;
-typedef struct {
-    void *slot0;
-    void *slot4;
-    void *slot8;
-    void (*emit)(Emitter_82B7C120 *self, int negate, int flags, int a, int b, int c);
-} EmitterVtbl_82B7C120;
-struct Emitter_82B7C120 {
-    EmitterVtbl_82B7C120 *vt;
+typedef struct ShaderDevice ShaderDevice;
+
+typedef struct ShaderDeviceVtbl {
+    void *slots[3];
+    void (*assignConstant)(ShaderDevice *self, int negate, int type, int index, unsigned int *constIndex,
+                           unsigned int *constSlot);
+} ShaderDeviceVtbl;
+
+struct ShaderDevice {
+    ShaderDeviceVtbl *vt;
 };
 
-void fn_82B7C120(Emitter_82B7C120 *self, int a, unsigned char enable, int b, int c)
+void fn_82B7C120(ShaderDevice *self, int index, unsigned char enable, unsigned int *constIndex,
+                 unsigned int *constSlot)
 {
-    self->vt->emit(self, enable == 0, 0, a, b, c);
+    int negate;
+
+    if (enable) {
+        negate = 0;
+    } else {
+        negate = 1;
+    }
+    self->vt->assignConstant(self, negate, 0, index, constIndex, constSlot);
 }

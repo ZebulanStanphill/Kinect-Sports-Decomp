@@ -1,21 +1,51 @@
-typedef struct Node { unsigned int pad0, pad1, count, cap; unsigned int items[1]; } Node;
-typedef struct Cont { unsigned int tail, head; } Cont;
-typedef struct Obj { char pad[0x28c]; Cont *c; } Obj;
-typedef struct Item { unsigned int a, b; unsigned int pad : 5; unsigned int flag : 1; unsigned int rest : 26; } Item;
-extern Node *fn_82AD6090(Cont *c, int n);
+#include "xdk/ucode_ir.h"
 
-void fn_82AFA378(Obj *o, Item *it)
+typedef struct Chunk_82AFA378 {
+    XdkUcodeLinks links;
+    unsigned int count;
+    unsigned int capacity;
+    XdkUcodeInstr *items[1];
+} Chunk_82AFA378;
+
+typedef struct Queue_82AFA378 {
+    unsigned int tail;
+    unsigned int head;
+} Queue_82AFA378;
+
+typedef struct Mark_82AFA378 {
+    unsigned int high : 5;
+    unsigned int queued : 1;
+    unsigned int low : 26;
+} Mark_82AFA378;
+
+typedef struct Context_82AFA378 {
+    char pad00[0x28c];
+    Queue_82AFA378 *queue;
+} Context_82AFA378;
+
+extern Chunk_82AFA378 *fn_82AD6090(Queue_82AFA378 *queue, unsigned int count);
+
+void fn_82AFA378(Context_82AFA378 *ctx, XdkUcodeInstr *inst)
 {
-  Cont *c;
-  Node *n;
-  if ((unsigned char)it->flag) return;
-  it->flag = 1;
-  c = o->c;
-  if ((c->head & 1) == 0) {
-    n = (Node *)((c->tail & 0xfffffffe) - 4);
-    if (n != 0 && n->count + 1 <= n->cap) goto ok;
-  }
-  n = fn_82AD6090(c, 1);
-ok:
-  { unsigned int i = n->count; n->count = i + 1; ((unsigned int *)n)[i + 4] = (unsigned int)it; }
+    Queue_82AFA378 *queue;
+    Chunk_82AFA378 *chunk;
+    Mark_82AFA378 *flags = (Mark_82AFA378 *)&inst->flags;
+
+    if ((unsigned char)flags->queued)
+        return;
+    flags->queued = 1;
+    queue = ctx->queue;
+    if (!(queue->head & 1)) {
+        chunk = (Chunk_82AFA378 *)((queue->tail & ~1u) - 4);
+        if (chunk && chunk->count + 1 <= chunk->capacity)
+            goto append;
+    }
+    chunk = fn_82AD6090(queue, 1);
+append:
+    {
+        unsigned int index = chunk->count;
+        XdkUcodeInstr **slot = &chunk->items[index];
+        chunk->count++;
+        *slot = inst;
+    }
 }

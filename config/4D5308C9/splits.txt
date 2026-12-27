@@ -123098,7 +123098,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C530.c:
 	.pdata      start:0x82210410 end:0x82210418
 	.text       start:0x82B7C530 end:0x82B7C5A4
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C5A8.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C5A8.cpp:
 	.pdata      start:0x82210418 end:0x82210420
 	.text       start:0x82B7C5A8 end:0x82B7C63C
 
@@ -123174,7 +123174,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D3B0.cpp:
 	.pdata      start:0x82210490 end:0x82210498
 	.text       start:0x82B7D3B0 end:0x82B7D97C
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D980.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D980.cpp:
 	.pdata      start:0x82210498 end:0x822104A0
 	.text       start:0x82B7D980 end:0x82B7DDFC
 
@@ -125386,7 +125386,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBAAE0.cpp:
 	.pdata      start:0x82211478 end:0x82211480
 	.text       start:0x82BBAAE0 end:0x82BBB1A8
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBB1A8.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBB1A8.cpp:
 	.pdata      start:0x82211480 end:0x82211488
 	.text       start:0x82BBB1A8 end:0x82BBB770
 

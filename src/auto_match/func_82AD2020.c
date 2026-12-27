@@ -1,42 +1,34 @@
-typedef struct Node_82AD2020 {
-  char pad0[8];
-  unsigned int bits;
-} Node_82AD2020;
+#include "xdk/ucode_ir.h"
 
-typedef struct Ent_82AD2020 {
-  char pad0[0x18];
-  unsigned int a;
-  unsigned int af;
-  unsigned int b;
-  unsigned int bf;
-} Ent_82AD2020;
+typedef struct Context_82AD2020 {
+    char pad00[0x28];
+    unsigned int flags;
+} Context_82AD2020;
 
-typedef struct Ctx_82AD2020 {
-  char pad0[0x28];
-  unsigned int flags;
-} Ctx_82AD2020;
+typedef struct Block_82AD2020 {
+    char pad00[0x18];
+    XdkUcodeLinks first;
+    XdkUcodeLinks second;
+} Block_82AD2020;
 
-Node_82AD2020 *fn_82AD2020(Ctx_82AD2020 *ctx, Ent_82AD2020 *ent)
+XdkUcodeInstr *fn_82AD2020(Context_82AD2020 *ctx, Block_82AD2020 *block)
 {
-  unsigned int v;
-  unsigned int n;
-  unsigned int t;
-  unsigned char ok;
-
-  if ((ctx->flags & 0x80000) == 0) {
-    if ((ent->bf & 1) != 0) return 0;
-    v = ent->b;
-  } else {
-    if ((ent->af & 1) != 0) return 0;
-    v = ent->a;
-  }
-  n = (v & 0xfffffffe) - 0x28;
-  if (n == 0) return 0;
-  t = (((Node_82AD2020 *)n)->bits >> 7) & 0x7f;
-  if (t == 0x56 || t == 0x57 || t == 0x59 || t == 0x5a || t == 0x54 || t == 0x55) {
-    ok = 1;
-  } else {
-    ok = 0;
-  }
-  return ok ? (Node_82AD2020 *)n : 0;
+    XdkUcodeInstr *inst;
+    if (!(ctx->flags & 0x80000)) {
+        if (block->second.prev & 1)
+            return 0;
+        inst = (XdkUcodeInstr *)((block->second.next & ~1u) - 0x28);
+    } else {
+        if (block->first.prev & 1)
+            return 0;
+        inst = (XdkUcodeInstr *)((block->first.next & ~1u) - 0x28);
+    }
+    if (inst) {
+        unsigned int op = inst->flags.opcode;
+        unsigned char valid =
+            op == 0x56 || op == 0x57 || op == 0x59 || op == 0x5a || op == 0x54 || op == 0x55;
+        if (!valid)
+            inst = 0;
+    }
+    return inst;
 }

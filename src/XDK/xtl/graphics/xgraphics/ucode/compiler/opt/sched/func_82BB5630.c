@@ -1,262 +1,130 @@
-#include "xdk/vectorintrinsics.h"
+#include "xdk/ucode_ir.h"
 
-extern int fn_82AB15D0();
-extern void fn_82BA02A8();
-extern void fn_82BA05E8();
-extern int fn_82BC24F0();
-extern void fn_82BC31C8();
-extern void fn_82BC5628();
-extern int fn_82BD2C30();
-extern unsigned int lbl_820E7F98[];
+typedef struct Scheduler_82BB5630 {
+    XdkIRContext *context;
+    XdkCFG *cfg;
+    char pad08[0x84];
+    int badConstants;
+    int fixupMoves;
+} Scheduler_82BB5630;
 
-void fn_82BB5630(unsigned int r3)
+typedef struct VRegProps_82BB5630 {
+    char pad00[6];
+    unsigned char constType;
+    char pad07[5];
+} VRegProps_82BB5630;
+
+typedef struct InstVtbl_82BB5630 {
+    void *slot0;
+    int (*operationInputs)(XdkIRInst *);
+} InstVtbl_82BB5630;
+
+extern const VRegProps_82BB5630 lbl_820E7F98[];
+extern void fn_82BA02A8(XdkIRContext *, const char *, ...);
+extern void fn_82BA05E8(XdkIRInst *, int, XdkIRInst *);
+extern XdkIRInst *fn_82BC24F0(int, XdkIRContext *);
+extern void fn_82BC31C8(XdkIRInst *, int, int, int);
+extern void fn_82BC5628(XdkBasicBlock *, XdkIRInst *, XdkIRInst *);
+extern int fn_82BD2C30(XdkIRInst *, unsigned char *);
+extern void fn_82AB15D0(void *, const char *, const char *, const char *, int);
+#define SCHED_FILE                                                                                           \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics"                                                \
+    "\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
+#define SCHED_ASSERT(test, expr, line)                                                                       \
+    do {                                                                                                     \
+        if (!(test))                                                                                         \
+            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", expr, SCHED_FILE, line);                          \
+    } while (0)
+
+static __forceinline int OperationInputs(XdkIRInst *inst)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r9 = 0, r10 = 0, r11 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    return ((InstVtbl_82BB5630 *)inst->vt)->operationInputs(inst);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r23 = r3;
-    r18 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (136))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r18) + (8))));
-    if (((r11) == (0))) goto L_82BB5A38;
-    r11 = (unsigned int)&lbl_820E7F98;
-    r21 = 0;
-    r22 = (unsigned int)&lbl_820E7F98;
-L_82BB5690:
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r18) + (28))));
-    goto L_82BB5A1C;
-L_82BB5698:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (228))));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82BB5A18;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r3 = (unsigned int)fn_82BD2C30(r3, r4);
-    if (((r3) != (-1))) goto L_82BB5A18;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (140))));
-    r3 = 49;
-    r4 = (unsigned int)(*(const unsigned int *)((r23)));
-    r28 = r21;
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r23) + (140))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82BC24F0(r3, r4);
-    r30 = r3;
-    r3 = r31;
-    r27 = 1;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (224))));
-    *(unsigned int *)(((char *)(r30) + (80))) = (unsigned int)(r21);
-    *(unsigned int *)(((char *)(r30) + (56))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((int)(r3) < (int)(1))) goto L_82BB57EC;
-    r26 = r31 + (132);
-L_82BB5708:
-    r11 = (r28 & 0xFFu);
-    if (((r11) != (0))) goto L_82BB57EC;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (104))));
-    r11 = r22 + (6);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (80))));
-    r10 = (unsigned int)((int)r10 * (12));
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r11))));
-    if (((r11) == (0))) goto L_82BB57C8;
-    r5 = r30;
-    r4 = r27;
-    r3 = r31;
-    fn_82BA05E8(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r3 = (unsigned int)fn_82BD2C30(r3, r4);
-    r5 = r29;
-    if (((r3) == (-1))) goto L_82BB57BC;
-    r4 = 1;
-    r3 = r30;
-    fn_82BA05E8(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)((r26)));
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (85))));
-    r5 = (unsigned int)(*(const unsigned char *)((stack + (84))));
-    if (((r5) != (r11))) goto L_82BB57A4;
-    r9 = (unsigned int)(*(const unsigned char *)((stack + (86))));
-    if (((r11) != (r9))) goto L_82BB57A4;
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (87))));
-    if (((r9) != (r11))) goto L_82BB57A4;
-    *(unsigned int *)(((char *)(r30) + (132))) = (unsigned int)(r10);
-    r6 = 0;
-    r4 = r5;
-    r3 = r30;
-    fn_82BC31C8(r3, r4, r5, r6);
-L_82BB57A4:
-    r5 = r30;
-    r4 = r31;
-    r3 = r18;
-    fn_82BC5628(r3, r4, r5);
-    r28 = 1;
-    goto L_82BB57C8;
-L_82BB57BC:
-    r4 = r27;
-    r3 = r31;
-    fn_82BA05E8(r3, r4, r5);
-L_82BB57C8:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r31;
-    r27 = r27 + (1);
-    r26 = r26 + (4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((int)(r27) <= (int)(r3))) goto L_82BB5708;
-L_82BB57EC:
-    r11 = (r28 & 0xFFu);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (144))));
-    if (((r11) == (0))) goto L_82BB5804;
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r23) + (144))) = (unsigned int)(r11);
-    goto L_82BB5A18;
-L_82BB5804:
-    r11 = r11 + (2);
-    r3 = r31;
-    *(unsigned int *)(((char *)(r23) + (144))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((int)(r3) > (int)(2))) goto L_82BB5840;
-    r6 = r24;
-    r5 = r16;
-    r4 = r25;
-    r7 = 614;
-    r3 = 0;
-    r3 = (unsigned int)fn_82AB15D0(r3, r4, r5);
-L_82BB5840:
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (236))));
-    if (((r29) != (0))) goto L_82BB5864;
-    r6 = r24;
-    r5 = r19;
-    r4 = r25;
-    r7 = 617;
-    r3 = 0;
-    r3 = (unsigned int)fn_82AB15D0(r3, r4, r5);
-L_82BB5864:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (80))));
-    r10 = r22 + (6);
-    r11 = (unsigned int)((int)r11 * (12));
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r10))));
-    if (((r11) != (0))) goto L_82BB5894;
-    r6 = r24;
-    r5 = r20;
-    r4 = r25;
-    r7 = 618;
-    r3 = 0;
-    r3 = (unsigned int)fn_82AB15D0(r3, r4, r5);
-L_82BB5894:
-    r5 = r30;
-    r4 = 1;
-    r3 = r31;
-    fn_82BA05E8(r3, r4, r5);
-    r5 = r29;
-    r4 = 1;
-    r3 = r30;
-    fn_82BA05E8(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (132))));
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (85))));
-    r5 = (unsigned int)(*(const unsigned char *)((stack + (84))));
-    if (((r5) != (r11))) goto L_82BB58F8;
-    r9 = (unsigned int)(*(const unsigned char *)((stack + (86))));
-    if (((r11) != (r9))) goto L_82BB58F8;
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (87))));
-    if (((r9) != (r11))) goto L_82BB58F8;
-    *(unsigned int *)(((char *)(r30) + (132))) = (unsigned int)(r10);
-    r6 = 0;
-    r4 = r5;
-    r3 = r30;
-    fn_82BC31C8(r3, r4, r5, r6);
-L_82BB58F8:
-    r5 = r30;
-    r4 = r31;
-    r3 = r18;
-    fn_82BC5628(r3, r4, r5);
-    r3 = 49;
-    r4 = (unsigned int)(*(const unsigned int *)((r23)));
-    r3 = (unsigned int)fn_82BC24F0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (224))));
-    *(unsigned int *)(((char *)(r3) + (80))) = (unsigned int)(r21);
-    r30 = r3;
-    *(unsigned int *)(((char *)(r3) + (56))) = (unsigned int)(r11);
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (240))));
-    if (((r29) != (0))) goto L_82BB5948;
-    r6 = r24;
-    r5 = r19;
-    r4 = r25;
-    r7 = 634;
-    r3 = 0;
-    r3 = (unsigned int)fn_82AB15D0(r3, r4, r5);
-L_82BB5948:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (80))));
-    r10 = r22 + (6);
-    r11 = (unsigned int)((int)r11 * (12));
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r10))));
-    if (((r11) != (0))) goto L_82BB5978;
-    r6 = r24;
-    r5 = r20;
-    r4 = r25;
-    r7 = 635;
-    r3 = 0;
-    r3 = (unsigned int)fn_82AB15D0(r3, r4, r5);
-L_82BB5978:
-    r5 = r30;
-    r4 = 2;
-    r3 = r31;
-    fn_82BA05E8(r3, r4, r5);
-    r5 = r29;
-    r4 = 1;
-    r3 = r30;
-    fn_82BA05E8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (136))));
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned char *)((stack + (85))));
-    r5 = (unsigned int)(*(const unsigned char *)((stack + (84))));
-    if (((r5) != (r10))) goto L_82BB59DC;
-    r10 = (unsigned int)(*(const unsigned char *)((stack + (86))));
-    if (((r5) != (r10))) goto L_82BB59DC;
-    r10 = (unsigned int)(*(const unsigned char *)((stack + (87))));
-    if (((r5) != (r10))) goto L_82BB59DC;
-    *(unsigned int *)(((char *)(r30) + (132))) = (unsigned int)(r11);
-    r6 = 0;
-    r4 = r5;
-    r3 = r30;
-    fn_82BC31C8(r3, r4, r5, r6);
-L_82BB59DC:
-    r5 = r30;
-    r4 = r31;
-    r3 = r18;
-    fn_82BC5628(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r31;
-    r3 = (unsigned int)fn_82BD2C30(r3, r4);
-    if (((r3) != (-1))) goto L_82BB5A18;
-    r6 = r24;
-    r5 = r17;
-    r4 = r25;
-    r7 = 645;
-    r3 = 0;
-    r3 = (unsigned int)fn_82AB15D0(r3, r4, r5);
-L_82BB5A18:
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-L_82BB5A1C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r11) != (0))) goto L_82BB5698;
-    r18 = (unsigned int)(*(const unsigned int *)(((char *)(r18) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r18) + (8))));
-    if (((r11) != (0))) goto L_82BB5690;
-L_82BB5A38:
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (144))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (140))));
-    r3 = (unsigned int)(*(const unsigned int *)((r23)));
-    fn_82BA02A8();
-    return;
+static __forceinline XdkIRInst *NewMove(Scheduler_82BB5630 *self)
+{
+    XdkIRInst *move = fn_82BC24F0(49, self->context);
+    move->type[0] = 0;
+    move->operand[0] = move->id;
+    return move;
+}
+
+static __forceinline void CopySplat(XdkIRInst *move, XdkSwizzle s)
+{
+    if (s.channel[0] == s.channel[1] && s.channel[1] == s.channel[2] && s.channel[2] == s.channel[3]) {
+        move->swizzle[1] = s;
+        fn_82BC31C8(move, s.channel[0], s.channel[0], 0);
+    }
+}
+
+#define CHECK_CONSTANT(parm, line)                                                                           \
+    SCHED_ASSERT(parm, "orig_parm", line);                                                                   \
+    SCHED_ASSERT(lbl_820E7F98[parm->type[0]].constType,                                                      \
+                 "vreg_props_table[orig_parm->GetOperandType(0)].const_type != 0", line + 1)
+
+void fn_82BB5630(Scheduler_82BB5630 *self)
+{
+    XdkBasicBlock *block;
+    XdkIRInst *inst;
+    unsigned char absOnConst;
+    for (block = self->cfg->blockList[2]; (int)block->next; block = block->next) {
+        for (inst = block->instList[2]; (int)inst->next; inst = inst->next) {
+            XdkIRInst *move, *parm;
+            int i;
+            unsigned char fixed;
+            XdkSwizzle s;
+
+            if (!(inst->flags & 1) || fn_82BD2C30(inst, &absOnConst) != -1)
+                continue;
+
+            ++self->badConstants;
+            fixed = 0;
+            move = NewMove(self);
+            for (i = 1; i <= OperationInputs(inst) && !fixed; ++i) {
+                parm = inst->inputs[i];
+                if (lbl_820E7F98[parm->type[0]].constType) {
+                    fn_82BA05E8(inst, i, move);
+                    if (fn_82BD2C30(inst, &absOnConst) != -1) {
+                        fn_82BA05E8(move, 1, parm);
+                        CopySplat(move, inst->swizzle[i]);
+                        fn_82BC5628(block, inst, move);
+                        fixed = 1;
+                    } else {
+                        fn_82BA05E8(inst, i, parm);
+                    }
+                }
+            }
+
+            if (fixed) {
+                ++self->fixupMoves;
+                continue;
+            }
+
+            self->fixupMoves += 2;
+            SCHED_ASSERT(OperationInputs(inst) > 2, "inst->OperationInputs() > 2", 614);
+            parm = inst->inputs[1];
+            CHECK_CONSTANT(parm, 617);
+            fn_82BA05E8(inst, 1, move);
+            fn_82BA05E8(move, 1, parm);
+            CopySplat(move, inst->swizzle[1]);
+            fn_82BC5628(block, inst, move);
+
+            move = NewMove(self);
+            parm = inst->inputs[2];
+            CHECK_CONSTANT(parm, 634);
+            fn_82BA05E8(inst, 2, move);
+            fn_82BA05E8(move, 1, parm);
+            s = inst->swizzle[2];
+            if (s.channel[0] == s.channel[1] && s.channel[0] == s.channel[2] &&
+                s.channel[0] == s.channel[3]) {
+                move->swizzle[1] = s;
+                fn_82BC31C8(move, s.channel[0], s.channel[0], 0);
+            }
+            fn_82BC5628(block, inst, move);
+            SCHED_ASSERT(fn_82BD2C30(inst, &absOnConst) != -1,
+                         "R400ConstantModel::InstConstantState(inst, abs_on_const) != -1", 645);
+        }
+    }
+    fn_82BA02A8(self->context, "Scheduler : Bad constant combinations %d fix-up moves %d\n",
+                self->badConstants, self->fixupMoves);
 }

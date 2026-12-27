@@ -1,31 +1,47 @@
-typedef struct Ctx_82B7C6B0 {
-  char pad[0x564];
-  unsigned char f564;
-  char pad2[0x59c - 0x565];
-  void (*f59c)(void *, void *);
-  int pad3;
-  void *f5a4;
-} Ctx_82B7C6B0;
-typedef struct Src_82B7C6B0 { int pad; void *f4; void *f8; } Src_82B7C6B0;
-typedef struct Item_82B7C6B0 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; } Item_82B7C6B0;
-extern void *fn_82BA02A8(Ctx_82B7C6B0 *ctx, const char *fmt, ...);
-extern Item_82B7C6B0 *fn_82B7C438(void *p, int n);
-extern void fn_82AB7FD0(void *a, void *b);
+#include "xdk/ucode_ir.h"
 
-void fn_82B7C6B0(Src_82B7C6B0 *s, int a, int b, Ctx_82B7C6B0 *ctx, int c)
+typedef struct ShaderDevice {
+    void *vt;
+    void *vertexShader;
+    void *pixelShader;
+} ShaderDevice;
+
+typedef struct VertexPatch {
+    int type;
+    int stream;
+    int byteOffset;
+    int word0c;
+    int component[4];
+} VertexPatch;
+
+extern void XdkCompilerPrint(void *ctx, const char *format, ...);
+extern VertexPatch *fn_82B7C438(XdkIRContext *ctx, unsigned int size);
+extern int fn_82AB7FD0(void *shader, const VertexPatch *patch);
+
+static __forceinline void LogVertexPatch(XdkIRContext *ctx, int stream, int byteOffset)
 {
-  Item_82B7C6B0 *it;
-  void *dst;
-  it = fn_82B7C438(fn_82BA02A8(ctx, "VertexPatch : stream %d offset (bytes) %d\n", a, b), 0x20);
-  it->f4 = a;
-  it->f0 = 0;
-  it->f8 = b;
-  it->fc = c;
-  it->f10 = 0;
-  it->f14 = 1;
-  it->f18 = 2;
-  it->f1c = 3;
-  if (ctx->f564 != 0) dst = s->f4; else dst = s->f8;
-  fn_82AB7FD0(dst, it);
-  ctx->f59c(ctx->f5a4, it);
+    XdkCompilerPrint(ctx, "VertexPatch : stream %d offset (bytes) %d\n", stream, byteOffset);
+}
+
+void fn_82B7C6B0(ShaderDevice *self, int stream, int byteOffset, XdkIRContext *ctx, int word0c)
+{
+    VertexPatch *patch;
+
+    LogVertexPatch(ctx, stream, byteOffset);
+    patch = fn_82B7C438(ctx, sizeof(*patch));
+    patch->type = 0;
+    patch->stream = stream;
+    patch->byteOffset = byteOffset;
+    patch->word0c = word0c;
+    patch->component[0] = 0;
+    patch->component[1] = 1;
+    patch->component[2] = 2;
+    patch->component[3] = 3;
+
+    if (ctx->inVertexShader) {
+        fn_82AB7FD0(self->vertexShader, patch);
+    } else {
+        fn_82AB7FD0(self->pixelShader, patch);
+    }
+    ctx->freeFn(ctx->allocContext, patch);
 }

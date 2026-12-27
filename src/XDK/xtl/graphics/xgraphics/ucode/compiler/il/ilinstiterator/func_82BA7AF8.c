@@ -1,532 +1,473 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AB15D0();
-extern int fn_82B7BD28();
-extern int fn_82B7BEB0();
-extern int fn_82BA7310();
-extern int fn_82BA73F0();
-extern int fn_82BA7458();
-extern int fn_82BA74A8();
-extern int fn_82BA76A0();
-extern int fn_82BA76F0();
-extern int fn_82BA7740();
-extern int fn_82BA7790();
-extern int fn_82BA7800();
-extern int fn_82BC0088();
-extern int fn_82BC7368();
-extern int longjmp();
-extern unsigned int lbl_820DEF90;
+#include "xdk/ucode_ir.h"
 
+typedef struct ILCompilerLimits {
+    char pad00[0x10];
+    int maxCallDepth;
+} ILCompilerLimits;
 
-unsigned __int64 fn_82BA7AF8(int *param_1)
+typedef struct ILBool {
+    int index;
+    unsigned char value;
+    struct ILBool *next;
+} ILBool;
 
+typedef struct ILBytes {
+    unsigned char a, b, c, d;
+} ILBytes;
+
+typedef union ILToken {
+    unsigned int word;
+    struct {
+        unsigned short high;
+        unsigned short low;
+    } parts;
+    struct {
+        unsigned char flags, type, major, minor;
+    } version;
+    struct {
+        unsigned int high : 16;
+        unsigned int low : 16;
+    } bits;
+    struct {
+        unsigned int high : 16;
+        int index : 16;
+    } reg;
+    ILBytes bytes;
+} ILToken;
+
+typedef struct ILInstIterator {
+    XdkIRContext *compiler;
+    ILToken *header;
+    ILToken *version;
+    ILBool *head;
+    ILBool *tail;
+    ILToken *cur;
+    ILToken *tokens;
+    ILToken *first;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
+    int unk30;
+    int steps;
+    int depth;
+    XdkPtrList *calls;
+    XdkPtrList *buffers;
+    XdkPtrList *conditions;
+} ILInstIterator;
+
+extern void fn_82AB15D0(int level, const char *format, ...);
+extern void *fn_82B7BD28(void *arena, int size);
+extern const char lbl_82196F10[];
+
+#define ASSERT_FORMAT "Assertion failed: %s (%s:%u)"
+#define IL_FILE "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics" \
+                "\\ucode\\compiler\\il\\ilinstiterator.cpp"
+
+extern void fn_82B7BEB0(void *arena, void *p);
+extern void fn_82BA7310(int *values, int value);
+extern int fn_82BA73F0(const ILToken *p);
+extern unsigned char fn_82BA7458(const ILToken *p);
+extern void fn_82BA74A8(ILInstIterator *self);
+extern void fn_82BA76A0(ILInstIterator *self, unsigned short index, unsigned char value);
+extern unsigned char fn_82BA76F0(const ILToken *p);
+extern unsigned char fn_82BA7740(const ILToken *p);
+extern unsigned char fn_82BA7790(const ILToken *p);
+extern unsigned char fn_82BA7800(const ILToken *p);
+extern void **fn_82BC0088(XdkPtrList *list, unsigned int index);
+extern void *fn_82BC7368(XdkPtrList *list);
+extern __declspec(noreturn) void longjmp(void *buf, int value);
+
+extern const unsigned int ilOpcodeMask[];
+
+static __forceinline int Opcode(const ILToken *p)
 {
-  bool bVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  bool bVar4;
-  char cVar13;
-  int iVar7;
-  int *piVar8;
-  unsigned int *puVar9;
-  unsigned int *puVar10;
-  unsigned int *puVar11;
-  unsigned int *puVar12;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned int uVar14;
-  unsigned int *puVar15;
-  unsigned int uVar16;
-  int *piVar17;
-  unsigned int *puVar18;
-  unsigned int *puVar19;
-  unsigned char *puVar20;
-  __int64 lVar21;
-  unsigned int *puStack_a0;
-  
-  uVar16 = *(unsigned int *)param_1[5];
-  param_1[0xd] = param_1[0xd] + 1;
-  uVar16 = -(unsigned int)((uVar16 & 0xffff) < 100) & uVar16 & 0xffff;
-  if ((1 << (uVar16 & 0x1f) & *(unsigned int *)(&lbl_820DEF90 + ((int)uVar16 >> 5) * 4)) == 0) {
-    return 1;
-  }
-  while( true ) {
-    puVar9 = (unsigned int *)param_1[5];
-    puVar15 = puVar9 + 1;
-    if ((short)*puVar9 != 0xf) {
-      puVar15 = (unsigned int *)0x0;
-    }
-    if (puVar15 == (unsigned int *)0x0) break;
-    param_1[5] = (int)(puVar9 + 2);
-    param_1[5] = (int)(puVar9 + 2 + (*puVar15 & 0xffff));
-  }
-LAB_82ba7be8:
-  cVar13 = fn_82BA76F0(puVar9);
-  if (((((cVar13 != '\0') || (uVar16 = *puVar9 & 0xffff, (-(unsigned int)(uVar16 < 100) & uVar16) == 0x53))
-       || (cVar13 = fn_82BA7740(puVar9), cVar13 != '\0')) ||
-      (((-(unsigned int)(uVar16 < 100) & uVar16) == 0x84 || (cVar13 = fn_82BA7458(puVar9), cVar13 != '\0')
-       ))) || (((-(unsigned int)(uVar16 < 100) & uVar16) == 0x27 ||
-               (((-(unsigned int)(uVar16 < 100) & uVar16) == 0x29 ||
-                ((-(unsigned int)(uVar16 < 100) & uVar16) == 0x1d)))))) {
-    bVar4 = false;
-    uVar16 = -(unsigned int)((*puVar9 & 0xffff) < 100) & *puVar9 & 0xffff;
-    if (uVar16 < 0x35) {
-      if (uVar16 == 0x34) {
-LAB_82ba892c:
-        puVar10 = (unsigned int *)fn_82BC0088(param_1[0x11],*(unsigned int *)(param_1[0x11] + 4));
-        *puVar10 = 0;
-LAB_82ba893c:
-        bVar4 = true;
-      }
-      else if (uVar16 == 8) {
-        iVar7 = *param_1;
-        if (*(int *)(*(int *)(iVar7 + 0x550) + 0x10) < param_1[0xe]) {
-          *(unsigned int *)(iVar7 + 0x554) = 0x1b;
-                    /* WARNING: Subroutine does not return */
-          longjmp(iVar7 + 0x10,1);
-        }
-        uVar16 = fn_82BA73F0(puVar9);
-        puVar10 = (unsigned int *)fn_82BC0088(param_1[0xf],*(unsigned int *)(param_1[0xf] + 4));
-        *puVar10 = puVar9;
-        param_1[5] = param_1[7];
-        param_1[0xe] = param_1[0xe] + 1;
-        while( true ) {
-          puVar9 = (unsigned int *)param_1[5];
-          uVar14 = *puVar9 & 0xffff;
-          if ((-(unsigned int)(uVar14 < 100) & uVar14) == 0x28) break;
-          if ((-(unsigned int)(uVar14 < 100) & uVar14) == 0x32) {
-            param_1[5] = (int)(puVar9 + 1);
-            uVar14 = puVar9[1];
-            param_1[5] = (int)(puVar9 + 2);
-            if ((uVar14 & 0xffff) == uVar16) break;
-          }
-          fn_82BA74A8(param_1);
-        }
-      }
-      else if (uVar16 == 9) {
-        iVar7 = *param_1;
-        if (*(int *)(*(int *)(iVar7 + 0x550) + 0x10) < param_1[0xe]) {
-          *(unsigned int *)(iVar7 + 0x554) = 0x1b;
-                    /* WARNING: Subroutine does not return */
-          longjmp(iVar7 + 0x10,1);
-        }
-        piVar8 = *(int **)(param_1[3] + 8);
-        piVar17 = piVar8;
-        do {
-          if (*piVar17 == (int)(short)puVar9[1]) {
-            uVar16 = (unsigned int)*(unsigned char *)(piVar17 + 1);
-            goto LAB_82ba7f24;
-          }
-        } while ((piVar17 != (int *)param_1[4]) &&
-                (piVar17 = (int *)piVar17[2], piVar17 != (int *)0x0));
-        uVar16 = 0xffffffff;
-LAB_82ba7f24:
-        do {
-          if (*piVar8 == (int)(short)puVar9[1]) {
-            uVar14 = (unsigned int)*(unsigned char *)(piVar8 + 1);
-            goto LAB_82ba7f5c;
-          }
-        } while ((piVar8 != (int *)param_1[4]) && (piVar8 = (int *)piVar8[2], piVar8 != (int *)0x0))
-        ;
-        uVar14 = 0xffffffff;
-LAB_82ba7f5c:
-        if (uVar14 == 0xffffffff) {
-          iVar7 = param_1[5];
-          piVar8 = (int *)fn_82BC0088(param_1[0xf],*(unsigned int *)(param_1[0xf] + 4));
-          *piVar8 = iVar7;
-          param_1[5] = param_1[5] + 4;
-          puVar9 = (unsigned int *)fn_82B7BD28(*(unsigned int *)(*param_1 + 0x5b0),0x18);
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(param_1[0x10],*(unsigned int *)(param_1[0x10] + 4));
-          *puVar10 = puVar9;
-          *(unsigned char *)puVar9 = 0;
-          *(unsigned char *)((int)puVar9 + 1) = 0;
-          puVar15 = puVar9 + 2;
-          *(unsigned char *)((int)puVar9 + 2) = 0;
-          *(unsigned char *)((int)puVar9 + 3) = 0;
-          *puVar9 = *puVar9 | 0x35;
-          puVar20 = (unsigned char *)param_1[5];
-          *(unsigned char *)(puVar9 + 1) = *puVar20;
-          *(unsigned char *)((int)puVar9 + 5) = puVar20[1];
-          *(unsigned char *)((int)puVar9 + 6) = puVar20[2];
-          *(unsigned char *)((int)puVar9 + 7) = puVar20[3];
-          param_1[5] = param_1[5] + 4;
-          *(unsigned char *)puVar15 = 0;
-          *(unsigned char *)((int)puVar9 + 9) = 0;
-          *(unsigned char *)((int)puVar9 + 10) = 0;
-          *(unsigned char *)((int)puVar9 + 0xb) = 0;
-          *puVar15 = *puVar15 | 8;
-          puVar20 = (unsigned char *)param_1[5];
-          *(unsigned char *)(puVar9 + 3) = *puVar20;
-          *(unsigned char *)((int)puVar9 + 0xd) = puVar20[1];
-          *(unsigned char *)((int)puVar9 + 0xe) = puVar20[2];
-          *(unsigned char *)((int)puVar9 + 0xf) = puVar20[3];
-          puVar15 = puVar9 + 4;
-          param_1[5] = param_1[5] + 4;
-          *(unsigned char *)puVar15 = 0;
-          *(unsigned char *)((int)puVar9 + 0x11) = 0;
-          *(unsigned char *)((int)puVar9 + 0x12) = 0;
-          *(unsigned char *)((int)puVar9 + 0x13) = 0;
-          *puVar15 = *puVar15 | 0x29;
-          *(unsigned char *)(puVar9 + 5) = 0;
-          *(unsigned char *)((int)puVar9 + 0x15) = 0;
-          *(unsigned char *)((int)puVar9 + 0x16) = 0;
-          *(unsigned char *)((int)puVar9 + 0x17) = 0;
-          puVar9[5] = puVar9[5] | 0x53;
-        }
-        else {
-          if (uVar16 != 1) goto LAB_82ba7ec4;
-          iVar7 = param_1[5];
-          piVar8 = (int *)fn_82BC0088(param_1[0xf],*(unsigned int *)(param_1[0xf] + 4));
-          *piVar8 = iVar7;
-          param_1[5] = param_1[5] + 8;
-          puVar9 = (unsigned int *)fn_82B7BD28(*(unsigned int *)(*param_1 + 0x5b0),0xc);
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(param_1[0x10],*(unsigned int *)(param_1[0x10] + 4));
-          *puVar10 = puVar9;
-          *(unsigned char *)puVar9 = 0;
-          *(unsigned char *)((int)puVar9 + 1) = 0;
-          *(unsigned char *)((int)puVar9 + 2) = 0;
-          *(unsigned char *)((int)puVar9 + 3) = 0;
-          *puVar9 = *puVar9 | 8;
-          puVar20 = (unsigned char *)param_1[5];
-          *(unsigned char *)(puVar9 + 1) = *puVar20;
-          *(unsigned char *)((int)puVar9 + 5) = puVar20[1];
-          *(unsigned char *)((int)puVar9 + 6) = puVar20[2];
-          *(unsigned char *)((int)puVar9 + 7) = puVar20[3];
-          param_1[5] = param_1[5] + 4;
-          *(unsigned char *)(puVar9 + 2) = 0;
-          *(unsigned char *)((int)puVar9 + 9) = 0;
-          *(unsigned char *)((int)puVar9 + 10) = 0;
-          *(unsigned char *)((int)puVar9 + 0xb) = 0;
-          puVar9[2] = puVar9[2] | 0x53;
-        }
-        param_1[5] = (int)puVar9;
-      }
-      else if (uVar16 == 0x1d) {
-        fn_82BA76A0(param_1,puVar9[1] & 0xffff,puVar9[2] != 0);
-LAB_82ba7ec4:
-        fn_82BA74A8(param_1);
-      }
-      else if (uVar16 == 0x27) {
-        uVar16 = *(unsigned int *)(param_1[0x11] + 4);
-        uVar14 = uVar16 - 1;
-        if (uVar14 < uVar16) {
-          piVar8 = (int *)(uVar14 * 4 + *(int *)(param_1[0x11] + 8));
-        }
-        else {
-          piVar8 = (int *)0x0;
-        }
-        if (*piVar8 == 0) goto LAB_82ba893c;
-        if (*piVar8 != 1) goto LAB_82ba7ec4;
-        iVar7 = 0;
-        while ((iVar7 != 0 ||
-               ((-(unsigned int)((*(unsigned int *)param_1[5] & 0xffff) < 100) & *(unsigned int *)param_1[5] & 0xffff) !=
-                0x29))) {
-          puVar9 = (unsigned int *)param_1[5];
-          cVar13 = fn_82BA7458(puVar9);
-          if (cVar13 == '\0') {
-            uVar16 = *puVar9 & 0xffff;
-            if ((-(unsigned int)(uVar16 < 100) & uVar16) == 0x29) {
-              iVar7 = iVar7 + -1;
-            }
-          }
-          else {
-            iVar7 = iVar7 + 1;
-          }
-          fn_82BA74A8(param_1);
-        }
-      }
-      else {
-        if (uVar16 == 0x29) {
-          iVar7 = fn_82BC7368(param_1[0x11]);
-          if (iVar7 == 0) goto LAB_82ba893c;
-          goto LAB_82ba7ec4;
-        }
-        if (uVar16 == 0x32) {
-          param_1[5] = (int)(puVar9 + 2);
-          do {
-            uVar16 = *(unsigned int *)param_1[5] & 0xffff;
-            param_1[5] = (int)((unsigned int *)param_1[5] + 1);
-          } while ((-(unsigned int)(uVar16 < 100) & uVar16) != 0x53);
-        }
-      }
-    }
-    else if (uVar16 == 0x35) {
-      piVar8 = *(int **)(param_1[3] + 8);
-      piVar17 = piVar8;
-      do {
-        if (*piVar17 == (int)(short)puVar9[1]) {
-          uVar16 = (unsigned int)*(unsigned char *)(piVar17 + 1);
-          goto LAB_82ba87dc;
-        }
-      } while ((piVar17 != (int *)param_1[4]) &&
-              (piVar17 = (int *)piVar17[2], piVar17 != (int *)0x0));
-      uVar16 = 0xffffffff;
-LAB_82ba87dc:
-      do {
-        if (*piVar8 == (int)(short)puVar9[1]) {
-          uVar14 = (unsigned int)*(unsigned char *)(piVar8 + 1);
-          goto LAB_82ba8814;
-        }
-      } while ((piVar8 != (int *)param_1[4]) && (piVar8 = (int *)piVar8[2], piVar8 != (int *)0x0));
-      uVar14 = 0xffffffff;
-LAB_82ba8814:
-      if (uVar14 == 0xffffffff) goto LAB_82ba892c;
-      fn_82BA74A8(param_1);
-      iVar7 = param_1[0x11];
-      if (uVar16 == 1) {
-        puVar10 = (unsigned int *)fn_82BC0088(iVar7,*(unsigned int *)(iVar7 + 4));
-        *puVar10 = 1;
-      }
-      else {
-        puVar10 = (unsigned int *)fn_82BC0088(iVar7,*(unsigned int *)(iVar7 + 4));
-        iVar7 = 0;
-        *puVar10 = 2;
-        while ((iVar7 != 0 ||
-               ((uVar16 = *(unsigned int *)param_1[5] & 0xffff, (-(unsigned int)(uVar16 < 100) & uVar16) != 0x27 &&
-                ((-(unsigned int)(uVar16 < 100) & uVar16) != 0x29))))) {
-          puVar9 = (unsigned int *)param_1[5];
-          cVar13 = fn_82BA7458(puVar9);
-          if (cVar13 == '\0') {
-            uVar16 = *puVar9 & 0xffff;
-            if ((-(unsigned int)(uVar16 < 100) & uVar16) == 0x29) {
-              iVar7 = iVar7 + -1;
-            }
-          }
-          else {
-            iVar7 = iVar7 + 1;
-          }
-          fn_82BA74A8(param_1);
-        }
-      }
-    }
-    else {
-      if (uVar16 == 0x53) {
-        if (param_1[0xf] == 0) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df0a0,0xffffffff820defa8,0x31a);
-        }
-        puVar9 = (unsigned int *)fn_82BC7368(param_1[0xf]);
-        param_1[5] = (int)puVar9;
-        uVar16 = *puVar9;
-        param_1[5] = (int)(puVar9 + 1);
-        uVar3 = (unsigned __int64)uVar16 & 0xffff;
-        uVar16 = -(unsigned int)(uVar3 < 100) & (unsigned int)uVar3;
-        if (uVar16 == 8) {
-          if (param_1[0xe] < 1) {
-            fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df0b0,0xffffffff820defa8,0x321,
-                              uVar3 - 100);
-          }
-          param_1[0xe] = param_1[0xe] + -1;
-        }
-        else if (uVar16 == 9) {
-          param_1[5] = (int)(puVar9 + 2);
-        }
-        else {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff82196f10,0xffffffff820defa8,0x326,
-                            uVar3 - 100);
-        }
-        puVar9 = (unsigned int *)(param_1[5] + 4);
-        goto LAB_82ba8974;
-      }
-      if (uVar16 == 0x71) {
-        uVar16 = fn_82BA73F0(puVar9);
-        puVar9 = puVar9 + 2;
-        param_1[5] = (int)puVar9;
-        while (cVar13 = fn_82BA7790(puVar9), cVar13 == '\0') {
-          puVar9 = (unsigned int *)param_1[5];
-          if ((-(unsigned int)((*puVar9 & 0xffff) < 100) & *puVar9 & 0xffff) == 0x84) {
-            param_1[5] = (int)(puVar9 + 1);
-            uVar14 = puVar9[1];
-            param_1[5] = (int)(puVar9 + 2);
-            if ((uVar14 & 0xffff) == uVar16) break;
-          }
-          cVar13 = fn_82BA7800(param_1[5]);
-          if (cVar13 != '\0') {
-            iVar7 = 0;
-            do {
-              fn_82BA74A8(param_1);
-              iVar2 = param_1[5];
-              cVar13 = fn_82BA7800(iVar2);
-              if (cVar13 != '\0') {
-                iVar7 = iVar7 + -1;
-              }
-              cVar13 = fn_82BA7790(iVar2);
-              if (cVar13 != '\0') {
-                iVar7 = iVar7 + 1;
-              }
-            } while (iVar7 < 1);
-          }
-          fn_82BA74A8(param_1);
-          puVar9 = (unsigned int *)param_1[5];
-        }
-      }
-      else {
-        if (uVar16 == 0x72) {
-          iVar7 = *param_1;
-          if (*(int *)(*(int *)(iVar7 + 0x550) + 0x10) < param_1[0xe]) {
-            *(unsigned int *)(iVar7 + 0x554) = 0x1b;
-                    /* WARNING: Subroutine does not return */
-            longjmp(iVar7 + 0x10,1);
-          }
-          puVar11 = (unsigned int *)fn_82B7BD28(*(unsigned int *)(iVar7 + 0x5b0),20000);
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(param_1[0x10],*(unsigned int *)(param_1[0x10] + 4));
-          *puVar10 = puVar11;
-          iVar7 = param_1[5];
-          uVar6 = fn_82BA73F0(iVar7);
-          param_1[5] = iVar7 + 4;
-          *(unsigned char *)puVar11 = 0;
-          puVar15 = puVar11 + 2;
-          *(unsigned char *)((int)puVar11 + 1) = 0;
-          *(unsigned char *)((int)puVar11 + 2) = 0;
-          *(unsigned char *)((int)puVar11 + 3) = 0;
-          *puVar11 = *puVar11 | 0x35;
-          puVar20 = (unsigned char *)param_1[5];
-          *(unsigned char *)(puVar11 + 1) = *puVar20;
-          *(unsigned char *)((int)puVar11 + 5) = puVar20[1];
-          *(unsigned char *)((int)puVar11 + 6) = puVar20[2];
-          *(unsigned char *)((int)puVar11 + 7) = puVar20[3];
-          param_1[5] = param_1[5] + 8;
-          puVar12 = (unsigned int *)fn_82B7BD28(*(unsigned int *)(*param_1 + 0x5b0),0x100);
-          lVar21 = 0x40;
-          puVar9 = puVar12 + -1;
-          do {
-            puVar9 = puVar9 + 1;
-            *puVar9 = 0xffffffff;
-            lVar21 = lVar21 + -1;
-          } while (lVar21 != 0);
-          fn_82BA7310(puVar12,uVar6);
-          puVar9 = (unsigned int *)param_1[5];
-          do {
-            puVar18 = (unsigned int *)param_1[5];
-            cVar13 = fn_82BA7740(puVar18);
-            if (cVar13 != '\0') {
-              uVar16 = *puVar18;
-              uVar5 = fn_82BA73F0(puVar18);
-              param_1[5] = (int)(puVar18 + 1);
-              if ((-(unsigned int)((uVar16 & 0xffff) < 100) & uVar16 & 0xffff) == 0x72) {
-                param_1[5] = (int)(puVar18 + 2);
-              }
-              param_1[5] = param_1[5] + 4;
-              fn_82BA7310(puVar12,uVar5);
-            }
-            puVar18 = (unsigned int *)param_1[5];
-            if ((-(unsigned int)((*puVar18 & 0xffff) < 100) & *puVar18 & 0xffff) == 0x84) {
-              uVar16 = puVar18[1] & 0xffff;
-              if (uVar16 == (unsigned int)uVar6) {
-                puStack_a0 = puVar18;
-              }
-              uVar14 = 0xffffffff;
-              iVar7 = 0;
-              puVar18 = puVar12;
-              do {
-                if ((*puVar18 != 0xffffffff) &&
-                   (bVar1 = uVar14 != 0xffffffff, uVar14 = *puVar18, bVar1)) {
-                  uVar14 = 0xffffffff;
-                  break;
-                }
-                iVar7 = iVar7 + 1;
-                puVar18 = puVar18 + 1;
-              } while (iVar7 < 0x40);
-              if (uVar14 == uVar16) goto LAB_82ba8498;
-              iVar7 = 0;
-              puVar18 = puVar12;
-              do {
-                if (*puVar18 == uVar16) {
-                  puVar12[iVar7] = 0xffffffff;
-                  break;
-                }
-                iVar7 = iVar7 + 1;
-                puVar18 = puVar18 + 1;
-              } while (iVar7 < 0x40);
-            }
-            fn_82BA74A8(param_1);
-          } while( true );
-        }
-        if (uVar16 == 0x84) goto LAB_82ba7ec4;
-      }
-    }
-    goto LAB_82ba8940;
-  }
-  goto LAB_82ba8984;
-LAB_82ba8498:
-  iVar7 = param_1[5];
-  param_1[5] = (int)puVar9;
-  puVar18 = (unsigned int *)(iVar7 + 8);
-  while (puVar9 != puVar18) {
-    puVar19 = (unsigned int *)param_1[5];
-    fn_82BA74A8(param_1);
-    for (; puVar9 = (unsigned int *)param_1[5], puVar19 != puVar9; puVar19 = puVar19 + 1) {
-      *(unsigned char *)puVar15 = *(unsigned char *)puVar19;
-      *(unsigned char *)((int)puVar15 + 1) = *(unsigned char *)((int)puVar19 + 1);
-      *(unsigned char *)((int)puVar15 + 2) = *(unsigned char *)((int)puVar19 + 2);
-      *(char *)((int)puVar15 + 3) = (char)*puVar19;
-      puVar15 = puVar15 + 1;
-    }
-  }
-  if (puVar18 != puStack_a0) {
-    *(unsigned char *)puVar15 = 0;
-    *(unsigned char *)((int)puVar15 + 1) = 0;
-    *(unsigned char *)((int)puVar15 + 2) = 0;
-    *(unsigned char *)((int)puVar15 + 3) = 0;
-    *puVar15 = *puVar15 | 0x27;
-    puVar15 = puVar15 + 1;
-    param_1[5] = (int)puStack_a0;
-    fn_82BA74A8(param_1);
-    while ((unsigned int *)param_1[5] != puVar18) {
-      puVar20 = (unsigned char *)param_1[5];
-      fn_82BA74A8(param_1);
-      for (; puVar20 != (unsigned char *)param_1[5]; puVar20 = puVar20 + 4) {
-        *(unsigned char *)puVar15 = *puVar20;
-        *(unsigned char *)((int)puVar15 + 1) = puVar20[1];
-        *(unsigned char *)((int)puVar15 + 2) = puVar20[2];
-        *(unsigned char *)((int)puVar15 + 3) = puVar20[3];
-        puVar15 = puVar15 + 1;
-      }
-    }
-  }
-  *(unsigned char *)puVar15 = 0;
-  *(unsigned char *)((int)puVar15 + 1) = 0;
-  *(unsigned char *)((int)puVar15 + 2) = 0;
-  *(unsigned char *)((int)puVar15 + 3) = 0;
-  *puVar15 = *puVar15 | 0x29;
-  *(unsigned char *)(puVar15 + 1) = 0;
-  *(unsigned char *)((int)puVar15 + 5) = 0;
-  *(unsigned char *)((int)puVar15 + 6) = 0;
-  *(unsigned char *)((int)puVar15 + 7) = 0;
-  puVar15[1] = puVar15[1] | 0x53;
-  param_1[5] = (int)puVar18;
-  puVar10 = (unsigned int *)fn_82BC0088(param_1[0xf],*(unsigned int *)(param_1[0xf] + 4));
-  *puVar10 = puVar18;
-  param_1[5] = (int)puVar11;
-  fn_82B7BEB0(*(unsigned int *)(*param_1 + 0x5b0),puVar12);
-LAB_82ba8940:
-  while( true ) {
-    puVar9 = (unsigned int *)param_1[5];
-    puVar15 = puVar9 + 1;
-    if ((short)*puVar9 != 0xf) {
-      puVar15 = (unsigned int *)0x0;
-    }
-    if (puVar15 == (unsigned int *)0x0) break;
-    param_1[5] = (int)(puVar9 + 2);
-    puVar9 = puVar9 + 2 + (*puVar15 & 0xffff);
-LAB_82ba8974:
-    param_1[5] = (int)puVar9;
-  }
-  if (bVar4) {
-LAB_82ba8984:
-    uVar16 = *puVar9 & 0xffff;
-    if (((-(unsigned int)(uVar16 < 100) & uVar16) != 0x28) && ((-(unsigned int)(uVar16 < 100) & uVar16) != 0x2b)) {
-      return 1;
-    }
-    while (*(int *)(param_1[0x10] + 4) != 0) {
-      uVar6 = fn_82BC7368(param_1[0x10]);
-      fn_82B7BEB0(*(unsigned int *)(*param_1 + 0x5b0),uVar6);
-    }
+    int op = p->bits.low;
+    /* The iterator clamps unknown opcodes even for the extended branch cases. */
+    if ((op < 100) & 1)
+        return op;
     return 0;
-  }
-  goto LAB_82ba7be8;
 }
 
+static __forceinline ILToken *GetComment(ILToken *p)
+{
+    if (p->parts.low == 15)
+        return p + 1;
+    return 0;
+}
+
+static __forceinline ILToken *SkipComments(ILInstIterator *self)
+{
+    for (;;) {
+        ILToken *p = self->cur;
+        ILToken *header = GetComment(p);
+        if (!header)
+            return p;
+        self->cur += 2;
+        self->cur += header->bits.low;
+    }
+}
+
+static __forceinline int Lookup(ILInstIterator *self, int index)
+{
+    ILBool *entry = self->head->next;
+    do {
+        if (entry->index == index)
+            return entry->value;
+        if (entry == self->tail)
+            break;
+        entry = entry->next;
+    } while (entry);
+    return -1;
+}
+
+static __forceinline void CheckDepth(ILInstIterator *self)
+{
+    XdkIRContext *compiler = self->compiler;
+    if (self->depth > ((ILCompilerLimits *)compiler->limits)->maxCallDepth) {
+        compiler->errorCode = 27;
+        longjmp(compiler->jumpBuf, 1);
+    }
+}
+
+static __forceinline void Push(XdkPtrList *list, void *value)
+{
+    *fn_82BC0088(list, list->count) = value;
+}
+
+static __forceinline ILToken *NewBuffer(ILInstIterator *self, int count)
+{
+    ILToken *buffer = fn_82B7BD28(self->compiler->scratchArena, count * sizeof(ILToken));
+    Push(self->buffers, buffer);
+    return buffer;
+}
+
+extern void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+/* Construct generated instructions in the byte stream before setting the opcode. */
+static __forceinline void Emit(ILBytes *dest, int op)
+{
+    memset(dest, 0, sizeof(*dest));
+    ((ILToken *)dest)->word |= op;
+}
+
+static __forceinline void CopyToken(ILToken *dest, const ILToken *src)
+{
+    dest->bytes = src->bytes;
+}
+
+static __forceinline int OnlyLabel(const int *labels)
+{
+    int i, value = -1;
+    for (i = 0; i < 64; i++) {
+        if (labels[i] != -1) {
+            if (value != -1)
+                return -1;
+            value = labels[i];
+        }
+    }
+    return value;
+}
+
+static __forceinline void ExpandBranch(ILInstIterator *self)
+{
+    ILToken *out = fn_82B7BD28(self->compiler->scratchArena, 5000 * sizeof(ILToken));
+    ILToken *buffer = out;
+    ILToken *start, *end, *target;
+    ILToken *branch;
+    int label;
+    int *labels;
+    int i;
+
+    Push(self->buffers, buffer);
+    branch = self->cur;
+    label = fn_82BA73F0(self->cur);
+    self->cur = branch + 1;
+    Emit((ILBytes *)out++, 0x35);
+    CopyToken(out++, self->cur);
+    self->cur += 2;
+    labels = fn_82B7BD28(self->compiler->scratchArena, 64 * sizeof(int));
+    for (i = 0; i < 64; i++)
+        labels[i] = -1;
+    fn_82BA7310(labels, label);
+    /* Track nested branches until the last outstanding label is reached.
+       The initial label must have set target before this loop can finish. */
+    start = self->cur;
+    for (;;) {
+        ILToken *p = self->cur;
+        if (fn_82BA7740(p)) {
+            int op = Opcode(p);
+            int id = fn_82BA73F0(p);
+            self->cur = p + 1;
+            if (op == 0x72)
+                self->cur++;
+            self->cur++;
+            fn_82BA7310(labels, id);
+        }
+        if (Opcode(self->cur) == 0x84) {
+            int id = self->cur[1].bits.low;
+            if (id == label)
+                target = self->cur;
+            if (OnlyLabel(labels) == id)
+                break;
+            for (i = 0; i < 64; i++) {
+                if (labels[i] == id) {
+                    labels[i] = -1;
+                    break;
+                }
+            }
+        }
+        fn_82BA74A8(self);
+    }
+    /* Copy the fall-through range and emit the taken path as an else clause. */
+    end = self->cur + 2;
+    self->cur = start;
+    while (self->cur != end) {
+        ILToken *p = self->cur;
+        fn_82BA74A8(self);
+        while (p != self->cur)
+            CopyToken(out++, p++);
+    }
+    if (end != target) {
+        Emit((ILBytes *)out++, 0x27);
+        self->cur = target;
+        fn_82BA74A8(self);
+        while (self->cur != end) {
+            ILToken *p = self->cur;
+            fn_82BA74A8(self);
+            while (p != self->cur)
+                CopyToken(out++, p++);
+        }
+    }
+    Emit((ILBytes *)out++, 0x29);
+    Emit((ILBytes *)out, 0x53);
+    self->cur = end;
+    Push(self->calls, end);
+    self->cur = buffer;
+    fn_82B7BEB0(self->compiler->scratchArena, labels);
+}
+
+static __forceinline void SkipConditional(ILInstIterator *self, int stopAtElse)
+{
+    int level = 0;
+    while (level || ((!stopAtElse || Opcode(self->cur) != 0x27) && Opcode(self->cur) != 0x29)) {
+        ILToken *inst = self->cur;
+        if (fn_82BA7458(inst))
+            level++;
+        else if (Opcode(inst) == 0x29)
+            level--;
+        fn_82BA74A8(self);
+    }
+}
+
+static __forceinline int IsControl(ILToken *inst)
+{
+    ILToken token;
+    if (fn_82BA76F0(inst))
+        return 1;
+    token.word = inst->word;
+    return Opcode(&token) == 0x53 || fn_82BA7740(inst) || Opcode(&token) == 0x84 ||
+           fn_82BA7458(inst) || Opcode(&token) == 0x27 || Opcode(&token) == 0x29 ||
+           Opcode(&token) == 0x1d;
+}
+
+unsigned char fn_82BA7AF8(ILInstIterator *self)
+{
+    ILToken *inst;
+    int op;
+    unsigned char done;
+
+    op = Opcode(self->cur);
+    self->steps++;
+    if (!(ilOpcodeMask[op / 32] & (1u << (op & 31))))
+        return 1;
+
+    inst = SkipComments(self);
+    while (IsControl(inst)) {
+        done = 0;
+        switch (Opcode(inst)) {
+        case 8: {
+            int label;
+            CheckDepth(self);
+            label = fn_82BA73F0(inst);
+            Push(self->calls, inst);
+            self->cur = self->first;
+            self->depth++;
+            while (Opcode(self->cur) != 0x28) {
+                if (Opcode(self->cur) == 0x32) {
+                    int id;
+                    self->cur++;
+                    id = self->cur->bits.low;
+                    if (id == label) {
+                        self->cur++;
+                        break;
+                    }
+                    self->cur++;
+                }
+                fn_82BA74A8(self);
+            }
+            break;
+        }
+        case 9: {
+            int index;
+            unsigned char value;
+            ILToken *buffer, *out;
+            CheckDepth(self);
+            index = inst[1].reg.index;
+            value = Lookup(self, index) == 1;
+            if (Lookup(self, index) != -1) {
+                if (value) {
+                    Push(self->calls, self->cur);
+                    self->cur += 2;
+                    out = fn_82B7BD28(self->compiler->scratchArena, 3 * sizeof(ILToken));
+                    buffer = out;
+                    Push(self->buffers, buffer);
+                    Emit((ILBytes *)out++, 8);
+                    CopyToken(out++, self->cur);
+                    self->cur++;
+                    Emit((ILBytes *)out, 0x53);
+                    self->cur = buffer;
+                } else {
+                    fn_82BA74A8(self);
+                }
+            } else {
+                Push(self->calls, self->cur);
+                self->cur++;
+                buffer = NewBuffer(self, 6);
+                out = buffer;
+                Emit((ILBytes *)out++, 0x35);
+                CopyToken(out++, self->cur);
+                self->cur++;
+                Emit((ILBytes *)out++, 8);
+                CopyToken(out++, self->cur);
+                self->cur++;
+                Emit((ILBytes *)out++, 0x29);
+                Emit((ILBytes *)out, 0x53);
+                self->cur = buffer;
+            }
+            break;
+        }
+        case 0x1d: {
+            ILToken operand;
+            operand.word = inst[1].word;
+            fn_82BA76A0(self, operand.bits.low, inst[2].word != 0);
+            fn_82BA74A8(self);
+            break;
+        }
+        case 0x27: {
+            XdkPtrList *list = self->conditions;
+            unsigned int i = list->count - 1;
+            int *state = i < list->count ? (int *)&list->items[i] : 0;
+            if (*state == 0)
+                done = 1;
+            else if (*state == 1)
+                SkipConditional(self, 0);
+            else
+                fn_82BA74A8(self);
+            break;
+        }
+        case 0x29:
+            if ((int)fn_82BC7368(self->conditions) == 0)
+                done = 1;
+            else
+                fn_82BA74A8(self);
+            break;
+        case 0x32:
+            self->cur = inst + 2;
+            for (;;) {
+                ILToken *p = self->cur;
+                if (Opcode(p) == 0x53) {
+                    self->cur = p + 1;
+                    break;
+                }
+                self->cur = p + 1;
+            }
+            break;
+        case 0x34:
+            Push(self->conditions, 0);
+            done = 1;
+            break;
+        case 0x35: {
+            int index = inst[1].reg.index;
+            unsigned char value = Lookup(self, index) == 1;
+            if (Lookup(self, index) != -1) {
+                fn_82BA74A8(self);
+                if (!value) {
+                    Push(self->conditions, (void *)2);
+                    SkipConditional(self, 1);
+                } else {
+                    Push(self->conditions, (void *)1);
+                }
+            } else {
+                Push(self->conditions, 0);
+                done = 1;
+            }
+            break;
+        }
+        case 0x53:
+            if (!self->calls)
+                fn_82AB15D0(0, ASSERT_FORMAT, "stkOfIters != 0", IL_FILE, 794);
+            self->cur = fn_82BC7368(self->calls);
+            op = Opcode(self->cur);
+            self->cur++;
+            if (op == 8) {
+                if (self->depth <= 0)
+                    fn_82AB15D0(0, ASSERT_FORMAT, "call_depth > 0", IL_FILE, 801);
+                self->depth--;
+            } else if (op == 9) {
+                self->cur++;
+            } else {
+                fn_82AB15D0(0, ASSERT_FORMAT, lbl_82196F10, IL_FILE, 806);
+            }
+            self->cur++;
+            break;
+        case 0x71: {
+            int label = fn_82BA73F0(inst);
+            self->cur = inst + 2;
+            while (!fn_82BA7790(self->cur)) {
+                if (Opcode(self->cur) == 0x84) {
+                    int id;
+                    self->cur++;
+                    id = self->cur->bits.low;
+                    self->cur++;
+                    if (id == label)
+                        break;
+                }
+                if (fn_82BA7800(self->cur)) {
+                    int level = 0;
+                    do {
+                        ILToken *p;
+                        fn_82BA74A8(self);
+                        p = self->cur;
+                        if (fn_82BA7800(p))
+                            level--;
+                        if (fn_82BA7790(p))
+                            level++;
+                    } while (level <= 0);
+                }
+                fn_82BA74A8(self);
+            }
+            break;
+        }
+        case 0x72:
+            CheckDepth(self);
+            ExpandBranch(self);
+            break;
+        case 0x84:
+            fn_82BA74A8(self);
+            break;
+        }
+        inst = SkipComments(self);
+        if (done)
+            break;
+    }
+    if (Opcode(inst) == 0x28 || Opcode(inst) == 0x2b) {
+        while (self->buffers->count) {
+            void *buffer = fn_82BC7368(self->buffers);
+            fn_82B7BEB0(self->compiler->scratchArena, buffer);
+        }
+        return 0;
+    }
+    return 1;
+}

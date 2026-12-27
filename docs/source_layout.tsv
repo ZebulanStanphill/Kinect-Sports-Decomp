@@ -1083,7 +1083,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C3E8.c	e:\xenon\xdk-
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C438.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C490.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C530.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	between-anchors	strong
-XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C5A8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	between-anchors	strong
+XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C5A8.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C640.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C6B0.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C760.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert	direct
@@ -1103,7 +1103,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7CD20.c	e:\xenon\xdk-
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7CD90.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D358.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D3B0.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert	direct
-XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D980.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert	direct
+XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7D980.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/il/ilformatdecode/func_82BD35C8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\il\ilformatdecode.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/il/ilinstiterator/func_82BA7310.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\il\ilinstiterator.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/il/ilinstiterator/func_82BA7370.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\il\ilinstiterator.cpp	between-anchors	strong
@@ -1275,7 +1275,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA368.c	e:\xenon\xdk-m
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA760.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA888.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBAAE0.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert	direct
-XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBB1A8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert	direct
+XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBB1A8.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBB770.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBB7D8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/sched/func_82BB4FB0.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\sched.cpp	assert	direct

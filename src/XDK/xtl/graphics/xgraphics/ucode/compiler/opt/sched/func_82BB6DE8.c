@@ -1,593 +1,396 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_c0;
-extern int fn_82AB15D0();
-extern int fn_82B7BD28();
-extern int fn_82B7BEB0();
-extern int fn_82BA03B8();
-extern int fn_82BAF3D8();
-extern int fn_82BB5E00();
-extern int fn_82BB6C20();
-extern int fn_82BBFD48();
-extern int fn_82BBFDF0();
-extern int fn_82BBFE50();
-extern int fn_82BC0088();
-extern int fn_82BC0340();
-extern int fn_82BC0400();
-extern int fn_82BC04C0();
-extern int fn_82BC05A8();
-extern int fn_82BD3228();
-extern int fn_82BD3260();
-extern int fn_82BD32C0();
-extern int fn_82BD32F8();
-extern int fn_82BD3338();
-extern unsigned int iStack_b8;
-extern unsigned int lbl_820E0214;
-extern unsigned int lbl_820E7F9C;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_e4;
+#include "xdk/ucode_ir.h"
 
+typedef XdkIRInst Inst;
+typedef struct Node_82BB6DE8 Node_82BB6DE8;
 
-void fn_82BB6DE8(int *param_1,int param_2)
+typedef struct Dep_82BB6DE8 {
+    Node_82BB6DE8 *pred;
+    Node_82BB6DE8 *succ;
+    int kind;
+    int dist;
+    unsigned char special;
+} Dep_82BB6DE8;
 
+struct Node_82BB6DE8 {
+    const void *vt;
+    Node_82BB6DE8 *prev;
+    Node_82BB6DE8 *next;
+    int earliest;
+    float priority;
+    int latencyBefore;
+    int latencyAfter;
+    int issueCycle;
+    int readyCycle;
+    int topdownCount;
+    Inst *inst;
+    int index;
+    XdkPtrList *outputs;
+    XdkPtrList *inputs;
+    unsigned char localTemp;
+    int useRefCount;
+    Node_82BB6DE8 *nextMove;
+};
+
+typedef struct NodeList_82BB6DE8 {
+    void *vt;
+    Node_82BB6DE8 *prev;
+    Node_82BB6DE8 *next;
+    void *tail[3];
+} NodeList_82BB6DE8;
+
+typedef struct Scheduler_82BB6DE8 {
+    XdkIRContext *context;
+    XdkCFG *cfg;
+    void *target;
+    void *slots;
+    XdkBasicBlock *block;
+    XdkPtrList *externalNodes;
+    XdkPtrList *nodes;
+} Scheduler_82BB6DE8;
+
+extern const void *lbl_820E0214[];
+extern void **fn_82B7BD28(void *, unsigned int);
+extern void fn_82BA03B8(XdkPtrList *, void *);
+extern void **fn_82BC0088(XdkPtrList *, unsigned int);
+extern int fn_82BD3338(Inst *, Inst *, int, int, int);
+extern void fn_82AB15D0(void *, const char *, const char *, const char *, int);
+#define SCHED_FILE                                                                                           \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics"                                                \
+    "\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
+#define SCHED_ASSERT(test, expr, line)                                                                       \
+    do {                                                                                                     \
+        if (!(test))                                                                                         \
+            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", expr, SCHED_FILE, line);                          \
+    } while (0)
+
+static __forceinline void *Allocate(void *heap, unsigned int size)
 {
-  bool bVar1;
-  bool bVar2;
-  char cVar13;
-  int iVar3;
-  unsigned char uVar14;
-  int iVar4;
-  unsigned int *puVar5;
-  int *piVar6;
-  int iVar7;
-  int *piVar8;
-  unsigned int uVar9;
-  unsigned int *puVar10;
-  int *piVar11;
-  int *piVar12;
-  unsigned int uVar15;
-  int iVar16;
-  __int64 lVar17;
-  unsigned __int64 uVar18;
-  unsigned int *puVar19;
-  __int64 lVar20;
-  unsigned __int64 uVar21;
-  int iVar22;
-  char *pcVar23;
-  double dVar24;
-  unsigned int uStack_e4;
-  unsigned char auStack_c0 [8];
-  int iStack_b8;
-  
-  bVar2 = false;
-  uVar15 = *(unsigned int *)(*param_1 + 0x858);
-  uVar21 = 0;
-  param_1[4] = param_2;
-  uStack_e4 = 0;
-  uVar15 = -(unsigned int)((uVar15 >> 9 & 1) != 0) & 0x7fffffff;
-  fn_82BBFDF0(auStack_c0);
-  piVar6 = *(int **)(param_1[4] + 0x1c);
-  if (piVar6[2] != 0) {
-    dVar24 = (double)lbl_821AAD20;
-    do {
-      if ((piVar6[0x39] & 1U) != 0) {
-        piVar6[0x39] = piVar6[0x39] & 0xffffefff;
-        cVar13 = (**(int (***)())(*piVar6 + 0x24))(piVar6);
-        if ((cVar13 == '\0') && (cVar13 = (**(int (***)())(*piVar6 + 0x28))(piVar6), cVar13 == '\0')) {
-          iVar3 = (**(int (***)())(*piVar6 + 0x2c))(piVar6);
-          if (iVar3 == 0) {
-            cVar13 = fn_82BD3228(piVar6);
-            if (((cVar13 != '\0') || (cVar13 = fn_82BD32F8(piVar6), cVar13 != '\0')) ||
-               (cVar13 = fn_82BD32C0(piVar6), cVar13 != '\0')) {
-              bVar2 = true;
-            }
-            piVar6[0xdf] = (int)uVar21;
-            uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-            puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x48);
-            puVar19 = puVar5 + 1;
-            *puVar5 = uVar9;
-            if (puVar19 == (unsigned int *)0x0) {
-              puVar19 = (unsigned int *)0x0;
-            }
-            else {
-              puVar5[5] = (float)dVar24;
-              puVar5[0xb] = piVar6;
-              puVar5[2] = 0;
-              puVar5[3] = 0;
-              *puVar19 = &lbl_820E0214;
-              puVar5[8] = 0xffffffff;
-              puVar5[9] = 0;
-              puVar5[10] = 0;
-              puVar5[0xc] = (int)uVar21;
-              puVar5[0xd] = 0;
-              puVar5[0xe] = 0;
-              *(unsigned char *)(puVar5 + 0xf) = 0;
-              puVar5[0x10] = 0;
-              puVar5[0x11] = 0;
-              puVar5[4] = 0;
-              puVar5[6] = 0;
-              puVar5[7] = 0;
-            }
-            uVar14 = fn_82BB5E00(piVar6);
-            *(unsigned char *)(puVar19 + 0xe) = uVar14;
-            uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-            puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x14);
-            puVar10 = puVar5 + 1;
-            *puVar5 = uVar9;
-            if (puVar10 == (unsigned int *)0x0) {
-              puVar10 = (unsigned int *)0x0;
-            }
-            else {
-              fn_82BA03B8(puVar10,*(unsigned int *)(*param_1 + 0x5b0));
-            }
-            puVar19[0xd] = puVar10;
-            uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-            puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x14);
-            puVar10 = puVar5 + 1;
-            *puVar5 = uVar9;
-            if (puVar10 == (unsigned int *)0x0) {
-              puVar10 = (unsigned int *)0x0;
-            }
-            else {
-              fn_82BA03B8(puVar10,*(unsigned int *)(*param_1 + 0x5b0));
-            }
-            puVar19[0xc] = puVar10;
-            lVar17 = 1;
-            if (0 < piVar6[5]) {
-              piVar8 = piVar6 + 0x3b;
-              do {
-                pcVar23 = "Assertion failed: %s (%s:%u)";
-                if (*piVar8 == 0) {
-                  fn_82AB15D0(0,pcVar23,"inst->GetParm(j)",
-                                    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                    ,0x389);
-                }
-                piVar11 = (int *)*piVar8;
-                uVar18 = (**(int (***)())(*piVar11 + 0x2c))(piVar11);
-                if (((uVar18 & 0xffffffff) == 0) && (piVar11[0xed] == param_1[4])) {
-                  if ((int)uVar21 <= piVar11[0xdf]) {
-                    fn_82AB15D0(uVar18,pcVar23,0xffffffff820e04f8,
-                                      "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                      ,0x392);
-                  }
-                  if ((unsigned int)piVar11[0xdf] < *(unsigned int *)(param_1[6] + 4)) {
-                    piVar12 = (int *)(*(int *)(param_1[6] + 8) + piVar11[0xdf] * 4);
-                  }
-                  else {
-                    piVar12 = (int *)fn_82BC0088();
-                  }
-                  iVar3 = *piVar12;
-                  if (*(int **)(iVar3 + 0x28) != piVar11) {
-                    fn_82AB15D0(0,pcVar23,0xffffffff820e051c,
-                                      "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                      ,0x394);
-                  }
-                }
-                else {
-                  iVar3 = fn_82BB6C20(param_1,piVar11);
-                }
-                uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-                puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-                *puVar5 = uVar9;
-                puVar5[1] = iVar3;
-                puVar5[2] = puVar19;
-                puVar5[3] = 0;
-                uVar9 = fn_82BD3338(piVar11,piVar6,0,lVar17,0);
-                puVar5[4] = uVar9;
-                cVar13 = (**(int (***)())(*piVar6 + 0x34))(piVar6);
-                iVar16 = (int)lVar17;
-                if ((cVar13 == '\0') &&
-                   (iVar4 = (**(int (***)())(*piVar6 + 4))(piVar6), iVar16 <= iVar4)) {
-                  cVar13 = (**(int (***)())(*piVar11 + 0x48))(piVar11);
-                  piVar12 = piVar11;
-                  if (cVar13 != '\0') {
-                    piVar12 = (int *)piVar11[0x3b];
-                  }
-                  uVar14 = fn_82BD3260(piVar12);
-                  *(unsigned char *)(puVar5 + 5) = uVar14;
-                }
-                else {
-                  *(unsigned char *)(puVar5 + 5) = 0;
-                }
-                puVar10 = (unsigned int *)
-                          fn_82BC0088(*(int *)(iVar3 + 0x30),
-                                            *(unsigned int *)(*(int *)(iVar3 + 0x30) + 4));
-                *puVar10 = puVar5 + 1;
-                puVar10 = (unsigned int *)
-                          fn_82BC0088(puVar19[0xd],*(unsigned int *)(puVar19[0xd] + 4));
-                *puVar10 = puVar5 + 1;
-                cVar13 = (**(int (***)())(*piVar6 + 0x48))(piVar6);
-                if (((cVar13 != '\0') && (((unsigned int)piVar6[0x39] >> 9 & 1) != 0)) &&
-                   (iVar16 == piVar6[5])) {
-                  if (iVar16 < 2) {
-                    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)",0xffffffff820e0538,
-                                      "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                      ,0x3b0);
-                  }
-                  iVar16 = piVar6[0x3b];
-                  if ((int)uVar21 <= *(int *)(iVar16 + 0x37c)) {
-                    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)",0xffffffff820e0540,
-                                      "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                      ,0x3b3);
-                  }
-                  if (*(unsigned int *)(iVar16 + 0x37c) < *(unsigned int *)(param_1[6] + 4)) {
-                    piVar12 = (int *)(*(int *)(param_1[6] + 8) + *(unsigned int *)(iVar16 + 0x37c) * 4);
-                  }
-                  else {
-                    piVar12 = (int *)fn_82BC0088();
-                  }
-                  iVar4 = *piVar12;
-                  if (*(int *)(iVar4 + 0x28) != iVar16) {
-                    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)",0xffffffff820e0564,
-                                      "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                      ,0x3b5);
-                  }
-                  uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-                  puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-                  *puVar5 = uVar9;
-                  puVar5[1] = iVar3;
-                  puVar5[2] = iVar4;
-                  puVar5[3] = 4;
-                  uVar9 = fn_82BD3338(piVar11,iVar16,0,0,4);
-                  puVar5[4] = uVar9;
-                  puVar10 = (unsigned int *)
-                            fn_82BC0088(*(int *)(iVar3 + 0x30),
-                                              *(unsigned int *)(*(int *)(iVar3 + 0x30) + 4));
-                  *puVar10 = puVar5 + 1;
-                  puVar10 = (unsigned int *)
-                            fn_82BC0088(*(int *)(iVar4 + 0x34),
-                                              *(unsigned int *)(*(int *)(iVar4 + 0x34) + 4));
-                  *puVar10 = puVar5 + 1;
-                  uVar21 = (unsigned __int64)uStack_e4;
-                }
-                lVar17 = lVar17 + 1;
-                piVar8 = piVar8 + 1;
-              } while ((int)lVar17 <= piVar6[5]);
-            }
-            cVar13 = (**(int (***)())(*piVar6 + 0x38))(piVar6);
-            if (cVar13 != '\0') {
-              fn_82BBFE50(auStack_c0,puVar19);
-            }
-            if ((unsigned int)uVar21 == uVar15) {
-              uVar21 = uVar21 - 1;
-              if (-1 < (__int64)uVar21) {
-                lVar17 = (uVar21 & 0x3fffffff) << 2;
-                do {
-                  iVar3 = param_1[6];
-                  if ((uVar21 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar3 + 4)) {
-                    piVar8 = (int *)(*(int *)(iVar3 + 8) + (int)lVar17);
-                  }
-                  else {
-                    piVar8 = (int *)fn_82BC0088(iVar3,uVar21);
-                  }
-                  iVar3 = *piVar8;
-                  iVar16 = *(int *)(iVar3 + 0x28);
-                  if ((*(unsigned int *)(iVar16 + 0xe4) >> 1 & 1) == 0) {
-                    uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-                    puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-                    *puVar5 = uVar9;
-                    puVar5[1] = iVar3;
-                    puVar5[2] = puVar19;
-                    puVar5[3] = 1;
-                    uVar9 = fn_82BD3338(iVar16,piVar6,0,0,1);
-                    puVar5[4] = uVar9;
-                    *(unsigned char *)(puVar5 + 5) = 0;
-                    puVar10 = (unsigned int *)
-                              fn_82BC0088(*(int *)(iVar3 + 0x30),
-                                                *(unsigned int *)(*(int *)(iVar3 + 0x30) + 4));
-                    *puVar10 = puVar5 + 1;
-                    puVar10 = (unsigned int *)
-                              fn_82BC0088(puVar19[0xd],*(unsigned int *)(puVar19[0xd] + 4));
-                    *puVar10 = puVar5 + 1;
-                  }
-                  uVar21 = uVar21 - 1;
-                  lVar17 = lVar17 + -4;
-                } while (-1 < (__int64)uVar21);
-              }
-            }
-            else if ((int)uVar15 < (int)(unsigned int)uVar21) {
-              if (uStack_e4 - 1 < *(unsigned int *)(param_1[6] + 4)) {
-                piVar8 = (int *)((uStack_e4 - 1) * 4 + *(int *)(param_1[6] + 8));
-              }
-              else {
-                piVar8 = (int *)fn_82BC0088();
-              }
-              iVar3 = *piVar8;
-              piVar8 = *(int **)(iVar3 + 0x28);
-              cVar13 = (**(int (***)())(*piVar8 + 0x38))(piVar8);
-              if (cVar13 == '\0') {
-                uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-                puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-                *puVar5 = uVar9;
-                puVar5[1] = iVar3;
-                puVar5[2] = puVar19;
-                puVar5[3] = 1;
-                uVar9 = fn_82BD3338(piVar8,piVar6,0,0,1);
-                puVar5[4] = uVar9;
-                *(unsigned char *)(puVar5 + 5) = 0;
-                puVar10 = (unsigned int *)
-                          fn_82BC0088(*(int *)(iVar3 + 0x30),
-                                            *(unsigned int *)(*(int *)(iVar3 + 0x30) + 4));
-                *puVar10 = puVar5 + 1;
-                puVar10 = (unsigned int *)
-                          fn_82BC0088(puVar19[0xd],*(unsigned int *)(puVar19[0xd] + 4));
-                *puVar10 = puVar5 + 1;
-              }
-            }
-            puVar5 = (unsigned int *)fn_82BC0088(param_1[6],*(unsigned int *)(param_1[6] + 4));
-            uStack_e4 = uStack_e4 + 1;
-            *puVar5 = puVar19;
-            uVar21 = (unsigned __int64)uStack_e4;
-          }
-          else {
-            cVar13 = fn_82BB5E00();
-            if (cVar13 != '\0') {
-              fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","!inst->DefIsLocalTemp()",
-                                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                ,0x372);
-            }
-            if (((piVar6[4] == 0) || (((unsigned int)piVar6[0x39] >> 1 & 1) != 0)) ||
-               (bVar1 = true, (&lbl_820E7F9C)[piVar6[0x14] * 0xc] == '\0')) {
-              bVar1 = false;
-            }
-            if ((bVar1) && (((unsigned int)piVar6[0x39] >> 6 & 1) == 0)) {
-              iVar3 = piVar6[0x14];
-              iVar16 = *(int *)(*param_1 + 0x5f4) + 1;
-              *(int *)(*param_1 + 0x5f4) = iVar16;
-              piVar6[0xe] = iVar16;
-              piVar6[0x14] = iVar3;
-            }
-          }
-        }
-      }
-      piVar6 = (int *)piVar6[2];
-    } while (piVar6[2] != 0);
-  }
-  if (uVar21 != *(unsigned int *)(param_1[6] + 4)) {
-    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)",0xffffffff820e04d4,
-                      "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                      ,0x3f2);
-  }
-  if (bVar2) {
-    uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-    puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x1c);
-    puVar19 = puVar5 + 1;
-    *puVar5 = uVar9;
-    if (puVar19 == (unsigned int *)0x0) {
-      puVar19 = (unsigned int *)0x0;
-    }
-    else {
-      fn_82BAF3D8(puVar19,*(unsigned int *)(*param_1 + 0x5b0),0xffffffff82bb5470,0xffffffff82bb54a0,
-                    0x10);
-    }
-    uVar18 = uVar21 - 1;
-    iVar3 = 0;
-    if (-1 < (__int64)uVar18) {
-      lVar17 = (uVar18 & 0x3fffffff) << 2;
-      iVar16 = 0;
-      while( true ) {
-        iVar4 = param_1[6];
-        if ((uVar18 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(iVar4 + 4)) {
-          piVar6 = (int *)(*(int *)(iVar4 + 8) + (int)lVar17);
-        }
-        else {
-          piVar6 = (int *)fn_82BC0088(iVar4,uVar18);
-        }
-        iVar4 = *piVar6;
-        piVar6 = *(int **)(iVar4 + 0x28);
-        cVar13 = fn_82BD3228(piVar6);
-        if (cVar13 != '\0') {
-          iVar7 = fn_82BC0340(puVar19,piVar6);
-          if (iVar7 != 0) {
-            if ((int)uVar21 <= *(int *)(iVar7 + 0x37c)) {
-              fn_82AB15D0(0,"Assertion failed: %s (%s:%u)",0xffffffff820e0494,
-                                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                ,0x424);
-            }
-            if (*(unsigned int *)(iVar7 + 0x37c) < *(unsigned int *)(param_1[6] + 4)) {
-              piVar8 = (int *)(*(int *)(param_1[6] + 8) + *(unsigned int *)(iVar7 + 0x37c) * 4);
-            }
-            else {
-              piVar8 = (int *)fn_82BC0088();
-            }
-            iVar22 = *piVar8;
-            if (*(int *)(iVar22 + 0x28) != iVar7) {
-              fn_82AB15D0(0,"Assertion failed: %s (%s:%u)",0xffffffff820e04b8,
-                                "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                ,0x426);
-            }
-            uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-            puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-            *puVar5 = uVar9;
-            puVar5[1] = iVar4;
-            puVar5[2] = iVar22;
-            puVar5[3] = 1;
-            uVar9 = fn_82BD3338(piVar6,iVar7,0,0,1);
-            puVar5[4] = uVar9;
-            *(unsigned char *)(puVar5 + 5) = 0;
-            puVar10 = (unsigned int *)
-                      fn_82BC0088(*(int *)(iVar4 + 0x30),
-                                        *(unsigned int *)(*(int *)(iVar4 + 0x30) + 4));
-            *puVar10 = puVar5 + 1;
-            puVar10 = (unsigned int *)
-                      fn_82BC0088(*(int *)(iVar22 + 0x34),
-                                        *(unsigned int *)(*(int *)(iVar22 + 0x34) + 4));
-            *puVar10 = puVar5 + 1;
-            fn_82BC04C0(puVar19,iVar7);
-          }
-          fn_82BC0400(puVar19,piVar6);
-        }
-        cVar13 = fn_82BD32C0(piVar6);
-        iVar7 = iVar3;
-        if ((cVar13 != '\0') && (iVar7 = iVar4, iVar3 != 0)) {
-          uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-          puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-          *puVar5 = uVar9;
-          puVar5[1] = iVar4;
-          puVar5[2] = iVar3;
-          puVar5[3] = 3;
-          uVar9 = fn_82BD3338(piVar6,*(unsigned int *)(iVar3 + 0x28),0,0,3);
-          puVar5[4] = uVar9;
-          *(unsigned char *)(puVar5 + 5) = 0;
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(*(int *)(iVar4 + 0x30),
-                                      *(unsigned int *)(*(int *)(iVar4 + 0x30) + 4));
-          *puVar10 = puVar5 + 1;
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(*(int *)(iVar3 + 0x34),
-                                      *(unsigned int *)(*(int *)(iVar3 + 0x34) + 4));
-          *puVar10 = puVar5 + 1;
-        }
-        iVar3 = iVar7;
-        cVar13 = fn_82BD32F8(piVar6);
-        iVar7 = iVar16;
-        if ((cVar13 != '\0') && (iVar7 = iVar4, iVar16 != 0)) {
-          uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-          puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-          *puVar5 = uVar9;
-          puVar5[1] = iVar4;
-          puVar5[2] = iVar16;
-          puVar5[3] = 3;
-          uVar9 = fn_82BD3338(piVar6,*(unsigned int *)(iVar16 + 0x28),0,0,3);
-          puVar5[4] = uVar9;
-          *(unsigned char *)(puVar5 + 5) = 0;
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(*(int *)(iVar4 + 0x30),
-                                      *(unsigned int *)(*(int *)(iVar4 + 0x30) + 4));
-          *puVar10 = puVar5 + 1;
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(*(int *)(iVar16 + 0x34),
-                                      *(unsigned int *)(*(int *)(iVar16 + 0x34) + 4));
-          *puVar10 = puVar5 + 1;
-        }
-        lVar20 = 1;
-        if (0 < piVar6[5]) {
-          piVar8 = piVar6 + 0x3b;
-          do {
-            cVar13 = fn_82BD3228(*piVar8);
-            if (((cVar13 != '\0') &&
-                (piVar11 = (int *)fn_82BC0340(puVar19,*piVar8), piVar11 != (int *)0x0)) &&
-               (piVar11 != piVar6)) {
-              if ((int)uStack_e4 <= piVar11[0xdf]) {
-                fn_82AB15D0(0,"Assertion failed: %s (%s:%u)",0xffffffff820e0494,
-                                  "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                  ,0x45c);
-              }
-              if ((unsigned int)piVar11[0xdf] < *(unsigned int *)(param_1[6] + 4)) {
-                piVar12 = (int *)(*(int *)(param_1[6] + 8) + piVar11[0xdf] * 4);
-              }
-              else {
-                piVar12 = (int *)fn_82BC0088();
-              }
-              iVar16 = *piVar12;
-              if (*(int **)(iVar16 + 0x28) != piVar11) {
-                fn_82AB15D0(0,"Assertion failed: %s (%s:%u)",0xffffffff820e04b8,
-                                  "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
-                                  ,0x45e);
-              }
-              uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-              puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-              *puVar5 = uVar9;
-              puVar5[1] = iVar4;
-              puVar5[2] = iVar16;
-              puVar5[3] = 2;
-              uVar9 = fn_82BD3338(piVar6,piVar11,lVar20,0,2);
-              puVar5[4] = uVar9;
-              *(unsigned char *)(puVar5 + 5) = 0;
-              puVar10 = (unsigned int *)
-                        fn_82BC0088(*(int *)(iVar4 + 0x30),
-                                          *(unsigned int *)(*(int *)(iVar4 + 0x30) + 4));
-              *puVar10 = puVar5 + 1;
-              puVar10 = (unsigned int *)
-                        fn_82BC0088(*(int *)(iVar16 + 0x34),
-                                          *(unsigned int *)(*(int *)(iVar16 + 0x34) + 4));
-              *puVar10 = puVar5 + 1;
-            }
-            lVar20 = lVar20 + 1;
-            piVar8 = piVar8 + 1;
-          } while ((int)lVar20 <= piVar6[5]);
-        }
-        cVar13 = (**(int (***)())(*piVar6 + 0x18))(piVar6);
-        if ((cVar13 != '\0') && (iVar7 != 0)) {
-          uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-          puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-          *puVar5 = uVar9;
-          puVar5[3] = 3;
-          puVar5[1] = iVar4;
-          puVar5[2] = iVar7;
-          uVar9 = fn_82BD3338(piVar6,*(unsigned int *)(iVar7 + 0x28),0,0,3);
-          puVar5[4] = uVar9;
-          *(unsigned char *)(puVar5 + 5) = 0;
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(*(int *)(iVar4 + 0x30),
-                                      *(unsigned int *)(*(int *)(iVar4 + 0x30) + 4));
-          *puVar10 = puVar5 + 1;
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(*(int *)(iVar7 + 0x34),
-                                      *(unsigned int *)(*(int *)(iVar7 + 0x34) + 4));
-          *puVar10 = puVar5 + 1;
-        }
-        cVar13 = (**(int (***)())(*piVar6 + 0x14))(piVar6);
-        if ((cVar13 != '\0') && (iVar3 != 0)) {
-          uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-          puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-          *puVar5 = uVar9;
-          puVar5[1] = iVar4;
-          puVar5[2] = iVar3;
-          puVar5[3] = 3;
-          uVar9 = fn_82BD3338(piVar6,*(unsigned int *)(iVar3 + 0x28),0,0,3);
-          puVar5[4] = uVar9;
-          *(unsigned char *)(puVar5 + 5) = 0;
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(*(int *)(iVar4 + 0x30),
-                                      *(unsigned int *)(*(int *)(iVar4 + 0x30) + 4));
-          *puVar10 = puVar5 + 1;
-          puVar10 = (unsigned int *)
-                    fn_82BC0088(*(int *)(iVar3 + 0x34),
-                                      *(unsigned int *)(*(int *)(iVar3 + 0x34) + 4));
-          *puVar10 = puVar5 + 1;
-        }
-        cVar13 = fn_82BD3260(piVar6);
-        if ((cVar13 != '\0') && (cVar13 = fn_82BBFD48(auStack_c0), cVar13 == '\0')) {
-          piVar8 = (int *)(iStack_b8 + 8);
-          iVar16 = *piVar8;
-          iVar22 = iStack_b8;
-          while (iVar16 != 0) {
-            uVar9 = *(unsigned int *)(*param_1 + 0x5b0);
-            puVar5 = (unsigned int *)fn_82B7BD28(uVar9,0x18);
-            *puVar5 = uVar9;
-            puVar5[1] = iVar4;
-            puVar5[2] = iVar22;
-            puVar5[3] = 3;
-            uVar9 = fn_82BD3338(piVar6,*(unsigned int *)(iVar22 + 0x28),0,0,3);
-            puVar5[4] = uVar9;
-            *(unsigned char *)(puVar5 + 5) = 0;
-            puVar10 = (unsigned int *)
-                      fn_82BC0088(*(int *)(iVar4 + 0x30),
-                                        *(unsigned int *)(*(int *)(iVar4 + 0x30) + 4));
-            *puVar10 = puVar5 + 1;
-            puVar10 = (unsigned int *)
-                      fn_82BC0088(*(int *)(iVar22 + 0x34),
-                                        *(unsigned int *)(*(int *)(iVar22 + 0x34) + 4));
-            *puVar10 = puVar5 + 1;
-            iVar22 = *piVar8;
-            piVar8 = (int *)(iVar22 + 8);
-            iVar16 = *(int *)(iVar22 + 8);
-          }
-        }
-        uVar18 = uVar18 - 1;
-        lVar17 = lVar17 + -4;
-        if ((__int64)uVar18 < 0) break;
-        uVar21 = (unsigned __int64)uStack_e4;
-        iVar16 = iVar7;
-      }
-    }
-    if (puVar19 != (unsigned int *)0x0) {
-      fn_82BC05A8(puVar19);
-      fn_82B7BEB0(puVar19[-1],puVar19 + -1);
-    }
-  }
-  return;
+    void **p = fn_82B7BD28(heap, size + sizeof(void *));
+    *p = heap;
+    return p + 1;
 }
 
+static __forceinline Node_82BB6DE8 *NewNode(Scheduler_82BB6DE8 *self, Inst *inst, int index)
+{
+    Node_82BB6DE8 *node = Allocate(self->context->scratchArena, sizeof(Node_82BB6DE8));
+    if (node) {
+        node->prev = 0;
+        node->next = 0;
+        node->vt = lbl_820E0214;
+        node->priority = 0.0f;
+        node->issueCycle = -1;
+        node->readyCycle = 0;
+        node->topdownCount = 0;
+        node->inst = inst;
+        node->index = index;
+        node->outputs = 0;
+        node->inputs = 0;
+        node->localTemp = 0;
+        node->useRefCount = 0;
+        node->nextMove = 0;
+        node->earliest = 0;
+        node->latencyBefore = 0;
+        node->latencyAfter = 0;
+        return node;
+    }
+    return 0;
+}
+
+static __forceinline XdkPtrList *NewList(Scheduler_82BB6DE8 *self)
+{
+    XdkPtrList *list = Allocate(self->context->scratchArena, sizeof(XdkPtrList));
+    if (list) {
+        fn_82BA03B8(list, self->context->scratchArena);
+        return list;
+    }
+    return 0;
+}
+
+static __forceinline void **At(XdkPtrList *list, unsigned int index)
+{
+    return index < list->count ? &list->items[index] : fn_82BC0088(list, index);
+}
+
+static __forceinline void Append(XdkPtrList *list, void *item)
+{
+    *At(list, list->count) = item;
+}
+
+typedef struct InstFlags_82BB6DE8 {
+    unsigned int high : 22;
+    unsigned int partial : 1;
+    unsigned int pad7 : 2;
+    unsigned int active : 1;
+    unsigned int global : 1;
+    unsigned int pad2 : 3;
+    unsigned int flag1 : 1;
+    unsigned int valid : 1;
+} InstFlags_82BB6DE8;
+
+#define FLAGS(inst) (*(InstFlags_82BB6DE8 *)&(inst)->flags)
+
+typedef struct InstVtbl_82BB6DE8 {
+    void *slot00;
+    int (*operationInputs)(Inst *);
+    void *slots08[3];
+    unsigned char (*test14)(Inst *);
+    unsigned char (*test18)(Inst *);
+    void *slots1c[2];
+    unsigned char (*test24)(Inst *);
+    unsigned char (*test28)(Inst *);
+    void *(*phi)(Inst *);
+    void *slot30;
+    unsigned char (*test34)(Inst *);
+    unsigned char (*test38)(Inst *);
+    void *slots3c[3];
+    unsigned char (*test48)(Inst *);
+} InstVtbl_82BB6DE8;
+
+#define VT(inst) ((InstVtbl_82BB6DE8 *)(inst)->vt)
+
+typedef struct VRegProps_82BB6DE8 {
+    char pad00[4];
+    unsigned char temp;
+    char pad05[7];
+} VRegProps_82BB6DE8;
+
+typedef int (*CompareReg)(Inst *, Inst *);
+typedef int (*HashReg)(Inst *);
+
+typedef struct RegTable_82BB6DE8 {
+    unsigned int size;
+    unsigned int count;
+    XdkPtrList **buckets;
+    CompareReg compare;
+    HashReg hash;
+    void *heap;
+} RegTable_82BB6DE8;
+
+extern const VRegProps_82BB6DE8 lbl_820E7F98[];
+extern void fn_82B7BEB0(void *, void *);
+extern void fn_82BAF3D8(RegTable_82BB6DE8 *, void *, CompareReg, HashReg, int);
+extern int fn_82BB5470(Inst *, Inst *);
+extern int fn_82BB54A0(Inst *);
+extern unsigned char fn_82BB5E00(Inst *);
+extern Node_82BB6DE8 *fn_82BB6C20(Scheduler_82BB6DE8 *, Inst *);
+extern unsigned char fn_82BBFD48(NodeList_82BB6DE8 *);
+extern void fn_82BBFDF0(NodeList_82BB6DE8 *);
+extern void fn_82BBFE50(NodeList_82BB6DE8 *, Node_82BB6DE8 *);
+extern Inst *fn_82BC0340(RegTable_82BB6DE8 *, Inst *);
+extern void fn_82BC0400(RegTable_82BB6DE8 *, Inst *);
+extern void fn_82BC04C0(RegTable_82BB6DE8 *, Inst *);
+extern void fn_82BC05A8(RegTable_82BB6DE8 *);
+extern unsigned char fn_82BD3228(Inst *);
+extern unsigned char fn_82BD3260(Inst *);
+extern unsigned char fn_82BD32C0(Inst *);
+extern unsigned char fn_82BD32F8(Inst *);
+
+static __forceinline unsigned char IsTemp(Inst *inst)
+{
+    return inst->destCount != 0 && !(unsigned char)FLAGS(inst).flag1 && lbl_820E7F98[inst->type[0]].temp != 0;
+}
+
+static __forceinline RegTable_82BB6DE8 *NewRegTable(Scheduler_82BB6DE8 *self)
+{
+    RegTable_82BB6DE8 *table = Allocate(self->context->scratchArena, sizeof(RegTable_82BB6DE8));
+    if (table) {
+        fn_82BAF3D8(table, self->context->scratchArena, fn_82BB5470, fn_82BB54A0, 16);
+        return table;
+    }
+    return 0;
+}
+
+static __forceinline void Link(Node_82BB6DE8 *pred, Node_82BB6DE8 *succ, Dep_82BB6DE8 *dep)
+{
+    Append(pred->outputs, dep);
+    Append(succ->inputs, dep);
+}
+
+static __forceinline void AddOrder(Scheduler_82BB6DE8 *self, Node_82BB6DE8 *pred, Node_82BB6DE8 *succ,
+                                   Inst *from, Inst *to, int operand, int kind)
+{
+    Dep_82BB6DE8 *dep = Allocate(self->context->scratchArena, sizeof(Dep_82BB6DE8));
+    dep->pred = pred;
+    dep->succ = succ;
+    dep->kind = kind;
+    dep->dist = fn_82BD3338(from, to, operand, 0, kind);
+    dep->special = 0;
+    Link(pred, succ, dep);
+}
+
+static __forceinline void AddConstraint(Scheduler_82BB6DE8 *self, Node_82BB6DE8 *pred, Node_82BB6DE8 *succ,
+                                        Inst *from)
+{
+    Dep_82BB6DE8 *dep = Allocate(self->context->scratchArena, sizeof(Dep_82BB6DE8));
+    dep->pred = pred;
+    dep->succ = succ;
+    dep->kind = 3;
+    dep->dist = fn_82BD3338(from, succ->inst, 0, 0, 3);
+    dep->special = 0;
+    Link(pred, succ, dep);
+}
+
+void fn_82BB6DE8(Scheduler_82BB6DE8 *self, XdkBasicBlock *block)
+{
+    int limit = (unsigned char)self->context->optFlags.flag9 ? 0x7fffffff : 0;
+    unsigned char needOrder = 0;
+    int count = 0;
+    NodeList_82BB6DE8 pending;
+    Inst *inst;
+    int i;
+
+    self->block = block;
+    fn_82BBFDF0(&pending);
+    /* Number local instructions and link each use to its definition. */
+    for (inst = self->block->instList[2]; (int)inst->next; inst = inst->next) {
+        Node_82BB6DE8 *sn;
+        int j;
+        if (!(inst->flags & 1))
+            continue;
+        inst->flags &= ~0x1000;
+        if (VT(inst)->test24(inst) || VT(inst)->test28(inst))
+            continue;
+        if (VT(inst)->phi(inst)) {
+            SCHED_ASSERT(!fn_82BB5E00(inst), "!inst->DefIsLocalTemp()", 882);
+            if (IsTemp(inst) && !(unsigned char)FLAGS(inst).active) {
+                int type = inst->type[0];
+                inst->operand[0] = ++self->context->lastRegNum;
+                inst->type[0] = type;
+            }
+            continue;
+        }
+        if (fn_82BD3228(inst) || fn_82BD32F8(inst) || fn_82BD32C0(inst))
+            needOrder = 1;
+        inst->stamp = count;
+        sn = NewNode(self, inst, count);
+        sn->localTemp = fn_82BB5E00(inst);
+        sn->inputs = NewList(self);
+        sn->outputs = NewList(self);
+        for (j = 1; j <= inst->srcCount; ++j) {
+            Inst *predInst;
+            Node_82BB6DE8 *pred;
+            Dep_82BB6DE8 *dep;
+            SCHED_ASSERT((int)inst->inputs[j], "inst->GetParm(j)", 905);
+            predInst = inst->inputs[j];
+            if (!VT(predInst)->phi(predInst) && predInst->owningBlock == self->block) {
+                SCHED_ASSERT(predInst->stamp < count, "pred_inst->GetVisited() < num_nodes", 914);
+                pred = *At(self->nodes, predInst->stamp);
+                SCHED_ASSERT(pred->inst == predInst, "pred_sn->inst == pred_inst", 916);
+            } else {
+                pred = fn_82BB6C20(self, predInst);
+            }
+            dep = Allocate(self->context->scratchArena, sizeof(Dep_82BB6DE8));
+            dep->pred = pred;
+            dep->succ = sn;
+            dep->kind = 0;
+            dep->dist = fn_82BD3338(predInst, inst, 0, j, 0);
+            if (!VT(inst)->test34(inst) && j <= VT(inst)->operationInputs(inst)) {
+                Inst *source = predInst;
+                if (VT(predInst)->test48(predInst))
+                    source = predInst->inputs[1];
+                dep->special = fn_82BD3260(source);
+            } else {
+                dep->special = 0;
+            }
+            Link(pred, sn, dep);
+            if (VT(inst)->test48(inst) && (unsigned char)FLAGS(inst).partial && j == inst->srcCount) {
+                Inst *src;
+                Node_82BB6DE8 *srcNode;
+                Dep_82BB6DE8 *extra;
+                SCHED_ASSERT(j > 1, "j > 1", 944);
+                src = inst->inputs[1];
+                SCHED_ASSERT(src->stamp < count, "src_parm->GetVisited() < num_nodes", 947);
+                srcNode = *At(self->nodes, src->stamp);
+                SCHED_ASSERT(srcNode->inst == src, "src_sn->inst == src_parm", 949);
+                extra = Allocate(self->context->scratchArena, sizeof(Dep_82BB6DE8));
+                extra->pred = pred;
+                extra->succ = srcNode;
+                extra->kind = 4;
+                extra->dist = fn_82BD3338(predInst, src, 0, 0, 4);
+                *fn_82BC0088(pred->outputs, pred->outputs->count) = extra;
+                Append(srcNode->inputs, extra);
+            }
+        }
+        if (VT(inst)->test38(inst))
+            fn_82BBFE50(&pending, sn);
+        if (count == limit) {
+            for (i = count - 1; i >= 0; --i) {
+                Node_82BB6DE8 *pred = *At(self->nodes, i);
+                Inst *from = pred->inst;
+                if (!(unsigned char)FLAGS(from).flag1)
+                    AddOrder(self, pred, sn, from, inst, 0, 1);
+            }
+        } else if (count > limit) {
+            XdkPtrList *nodes = self->nodes;
+            unsigned int last = count - 1;
+            Node_82BB6DE8 *pred = *(last < nodes->count ? nodes->items + last : fn_82BC0088(nodes, last));
+            Inst *from = pred->inst;
+            if (!VT(from)->test38(from))
+                AddOrder(self, pred, sn, from, inst, 0, 1);
+        }
+        Append(self->nodes, sn);
+        ++count;
+    }
+
+    SCHED_ASSERT(count == self->nodes->count, "num_nodes == local_nodes->Size()", 1010);
+    /* Track later writes in reverse order to add output and anti-dependencies. */
+    if (needOrder) {
+        RegTable_82BB6DE8 *table = NewRegTable(self);
+        Node_82BB6DE8 *nextA = 0;
+        Node_82BB6DE8 *nextB = 0;
+        for (i = count - 1; i >= 0; --i) {
+            Node_82BB6DE8 *sn = *At(self->nodes, i);
+            Inst *current = sn->inst;
+            int j;
+            if (fn_82BD3228(current)) {
+                Inst *out = fn_82BC0340(table, current);
+                if (out) {
+                    Node_82BB6DE8 *succ;
+                    SCHED_ASSERT(out->stamp < count, "succ_inst->GetVisited() < num_nodes", 1060);
+                    succ = *At(self->nodes, out->stamp);
+                    SCHED_ASSERT(succ->inst == out, "succ_sn->inst == succ_inst", 1062);
+                    AddOrder(self, sn, succ, current, out, 0, 1);
+                    fn_82BC04C0(table, out);
+                }
+                fn_82BC0400(table, current);
+            }
+            if (fn_82BD32C0(current)) {
+                if (nextA)
+                    AddConstraint(self, sn, nextA, current);
+                nextA = sn;
+            }
+            if (fn_82BD32F8(current)) {
+                if (nextB)
+                    AddConstraint(self, sn, nextB, current);
+                nextB = sn;
+            }
+            for (j = 1; j <= current->srcCount; ++j) {
+                if (fn_82BD3228(current->inputs[j])) {
+                    Inst *out = fn_82BC0340(table, current->inputs[j]);
+                    if (out && out != current) {
+                        Node_82BB6DE8 *succ;
+                        SCHED_ASSERT(out->stamp < count, "succ_inst->GetVisited() < num_nodes", 1116);
+                        succ = *At(self->nodes, out->stamp);
+                        SCHED_ASSERT(succ->inst == out, "succ_sn->inst == succ_inst", 1118);
+                        AddOrder(self, sn, succ, current, out, j, 2);
+                    }
+                }
+            }
+            if (VT(current)->test18(current) && nextB)
+                AddConstraint(self, sn, nextB, current);
+            if (VT(current)->test14(current) && nextA)
+                AddConstraint(self, sn, nextA, current);
+            if (fn_82BD3260(current) && !fn_82BBFD48(&pending)) {
+                Node_82BB6DE8 *succ;
+                for (succ = pending.next; (int)succ->next; succ = succ->next)
+                    AddConstraint(self, sn, succ, current);
+            }
+        }
+        if (table) {
+            void **header;
+            fn_82BC05A8(table);
+            header = (void **)table - 1;
+            fn_82B7BEB0(*header, header);
+        }
+    }
+}

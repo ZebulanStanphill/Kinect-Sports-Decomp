@@ -1,52 +1,41 @@
-extern void _blkmov(void *dest, const void *src, unsigned int size);
-
+/* A field of at most 32 bits can straddle two source words. */
 void fn_82A8C620(const unsigned int *src, unsigned int bit, unsigned int length, unsigned char *out)
 {
     if (length < 1) {
-        out[0] = 0;
-        out[1] = 0;
-        out[2] = 0;
-        out[3] = 0;
+        int i;
+        for (i = 0; i < 4; ++i)
+            out[i] = 0;
     } else {
         unsigned int words[2];
+        const unsigned int *input = src + (bit >> 5);
         unsigned int shift = bit & 31;
-        int lastWord = (shift + length - 1) >> 5;
-        int count = lastWord + 1;
+        int count = ((shift + length - 1) >> 5) + 1;
         unsigned int last = (bit + length - 1) & 31;
-        unsigned int *cursor = words;
-        int index;
-        unsigned char *bytes = (unsigned char *)words;
+        unsigned int *cursor;
+        int i;
 
-        if (count - 1 >= 0) {
-            int copied = (count - 1) + 1;
-            _blkmov(words, src + (bit >> 5), copied * sizeof(*words));
-            cursor = words + copied;
+        src = input;
+        cursor = words;
+        for (i = count - 1; i >= 0; --i) {
+            *cursor++ = *src++;
         }
-        {
-            int missing = 1 - count;
-            if (missing >= 0) {
-                for (index = missing + 1; index != 0; --index) {
-                    *cursor++ = 0;
-                }
-            }
+        for (i = 1 - count; i >= 0; --i) {
+            *cursor++ = 0;
         }
         if (last < 31) {
             words[count - 1] &= ~(~0u << (last + 1));
         }
         cursor = words;
-        index = count - 2;
-        if (index >= 0) {
-            ++index;
-            do {
-                unsigned int carry = (unsigned int)((unsigned __int64)cursor[1] << (32 - shift));
-                *cursor = carry | (*cursor >> shift);
-                ++cursor;
-            } while (--index != 0);
+        for (i = count - 2; i >= 0; --i) {
+            *cursor = (cursor[1] << (32 - shift)) | (*cursor >> shift);
+            ++cursor;
         }
         *cursor >>= shift;
-        out[3] = bytes[3];
-        out[0] = bytes[0];
-        out[1] = bytes[1];
-        out[2] = bytes[2];
+        {
+            unsigned char *bytes = (unsigned char *)words;
+            for (i = 0; i < 4; ++i) {
+                out[i] = bytes[i];
+            }
+        }
     }
 }

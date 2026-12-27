@@ -4,6 +4,10 @@ extern int fn_82BC6A18(int opcode);
 
 typedef union ILToken_82BA74A8 {
     unsigned int token;
+    struct {
+        unsigned int upper : 16;
+        unsigned int count : 16;
+    } bits;
 
     struct {
         unsigned short high;
@@ -19,7 +23,7 @@ typedef struct ILInstIterator_82BA74A8 {
 static __forceinline int GetOpcode_82BA74A8(const ILToken_82BA74A8 *p)
 {
     int op = p->token & 0xffff;
-    /* The `& 1` is needed for the game's `clrlwi` of the test's result (as in func_82BA7790). */
+    /* The validity flag occupies a single bit. */
     return (op < 100) & 1 ? op : 0;
 }
 
@@ -56,7 +60,7 @@ void fn_82BA74A8(ILInstIterator_82BA74A8 *self)
         header = GetHeader_82BA74A8(inst, 0xf);
         self->cur++;
         self->cur++;
-        for (n = 0; n < header->words.low; n++) {
+        for (n = 0; n < header->bits.count; n++) {
             self->cur++;
         }
         break;
@@ -64,7 +68,7 @@ void fn_82BA74A8(ILInstIterator_82BA74A8 *self)
         header = GetHeader_82BA74A8(inst, 0x4f);
         self->cur++;
         self->cur++;
-        for (n = 0; n < header->words.low; n++) {
+        for (n = 0; n < header->bits.count; n++) {
             self->cur++;
         }
         break;

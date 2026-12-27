@@ -1,155 +1,195 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include "xdk/ucode_ir.h"
 
-extern int fn_82AA66A8();
-extern int fn_82ABDD90();
-extern int fn_82AC6560();
-extern int fn_82AE60E8();
-extern int memcpy();
-extern int memset();
+typedef struct Context_82B843F0 Context_82B843F0;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Metadata_82B843F0 {
+    int kind;
+    struct Metadata_82B843F0 *next;
+} Metadata_82B843F0;
 
-undefined4 * fn_82B843F0(int param_1,int param_2)
+/* The clone path also accesses the write mask and metadata inside the instruction header. */
+typedef struct Instr_82B843F0 {
+    XdkUcodeUse *uses;
+    XdkUcodeUse *users;
+    XdkUcodeInstrFlags bits;
+    short pad0c;
+    unsigned short writeMask;
+    Metadata_82B843F0 *metadata;
+    int pad14[2];
+    XdkUcodeBlock *block;
+    XdkUcodeInstr *nextFree;
+    XdkUcodeLinks links;
+    XdkUcodeUse *args[1];
+} Instr_82B843F0;
 
+typedef struct {
+    unsigned int pad0 : 2;
+    unsigned int mark : 1;
+    unsigned int flags : 14;
+    unsigned int index : 15;
+} LinkBits_82B843F0;
+
+typedef struct Link_82B843F0 {
+    LinkBits_82B843F0 info;
+    Instr_82B843F0 *next;
+} Link_82B843F0;
+
+typedef struct {
+    int unk0;
+    int count;
+    int *data;
+} Table_82B843F0;
+
+typedef struct {
+    int first;
+    int count;
+} List_82B843F0;
+
+typedef struct {
+    int pad0[5];
+    List_82B843F0 *list;
+} ListTailA_82B843F0;
+
+typedef struct {
+    int pad0[4];
+    List_82B843F0 *list;
+} ListTailB_82B843F0;
+
+struct Context_82B843F0 {
+    char pad0[0x28];
+    unsigned int pad28 : 17;
+    unsigned int noClone : 1;
+    unsigned int pad28b : 14;
+    char pad2c[0x68 - 0x2c];
+    Instr_82B843F0 **tail;
+};
+
+extern int fn_82ABDD90(Context_82B843F0 *ctx, unsigned int opcode, unsigned int operandCount,
+                       unsigned int extraCount);
+extern void *fn_82AC6560(Context_82B843F0 *ctx, int size, int kind);
+extern void *fn_82AE60E8(Context_82B843F0 *ctx, unsigned int size, int flags);
+__declspec(noreturn) extern void fn_82AA66A8(Context_82B843F0 *ctx, int code, ...);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void *memset(void *dst, int value, unsigned int size);
+
+static __forceinline Link_82B843F0 *GetLink(Instr_82B843F0 *inst, int size)
 {
-  uint uVar1;
-  int *piVar2;
-  undefined4 *puVar3;
-  uint uVar4;
-  uint uVar5;
-  bool bVar6;
-  bool bVar7;
-  longlong lVar8;
-  undefined4 *puVar10;
-  undefined4 uVar11;
-  int iVar12;
-  undefined4 *puVar13;
-  longlong lVar14;
-  undefined8 uVar15;
-  int iVar9;
-  
-  uVar1 = *(uint *)(param_2 + 8);
-  iVar9 = fn_82ABDD90(param_1,uVar1 >> 7 & 0x7f,uVar1 >> 0x13 & 7,uVar1 >> 0xe & 7);
-  lVar8 = (longlong)iVar9;
-  lVar14 = lVar8;
-  if ((*(uint *)(param_2 + 8) & 0x3f80) == 0x3800) {
-    lVar14 = lVar8 + 4;
-  }
-  puVar10 = (undefined4 *)fn_82AC6560(param_1,lVar14,0x23);
-  if ((*(uint *)(param_2 + 8) & 0x3f80) == 0x3800) {
-    puVar10 = puVar10 + 1;
-  }
-  memcpy(puVar10,param_2,lVar8);
-  bVar7 = false;
-  puVar10[1] = 0;
-  puVar10[2] = puVar10[2] & 0xffbfffff;
-  *puVar10 = 0;
-  *(undefined2 *)((int)puVar10 + 0xe) = 0;
-  puVar10[8] = 0;
-  if (((~(ulonglong)*(uint *)(param_1 + 0x28) & 0xffffffff) >> 0xe & 1) != 0) {
-    bVar6 = false;
-    for (piVar2 = *(int **)(param_2 + 0x10); piVar2 != (int *)0x0; piVar2 = (int *)piVar2[1]) {
-      if (*piVar2 != 0) {
-        bVar6 = true;
-      }
+    return (Link_82B843F0 *)((char *)inst + size) - 1;
+}
+
+Instr_82B843F0 *fn_82B843F0(Context_82B843F0 *ctx, Instr_82B843F0 *src)
+{
+    Instr_82B843F0 *dst;
+    int size;
+    int allocSize;
+    unsigned char isList;
+    unsigned int opcode;
+    int count;
+    List_82B843F0 *copy;
+
+    size = fn_82ABDD90(ctx, src->bits.opcode, src->bits.operandCount, src->bits.extraCount);
+    allocSize = size;
+    if (src->bits.opcode == 0x70) {
+        allocSize = size + 4;
     }
-    if (bVar6) {
-      puVar10[4] = 0;
-      for (piVar2 = *(int **)(param_2 + 0x10); piVar2 != (int *)0x0; piVar2 = (int *)piVar2[1]) {
-        if (*piVar2 == 0) {
-          uVar15 = 0xc;
+    dst = fn_82AC6560(ctx, allocSize, 0x23);
+    if (src->bits.opcode == 0x70) {
+        dst = (Instr_82B843F0 *)((char *)dst + 4);
+    }
+    memcpy(dst, src, size);
+    dst->users = 0;
+    dst->bits.pad22 &= ~1u;
+    dst->uses = 0;
+    dst->writeMask = 0;
+    dst->nextFree = 0;
+    if (~ctx->noClone & 1) {
+        unsigned char needsCopy = 0;
+        Metadata_82B843F0 *record;
+        for (record = src->metadata; record != 0; record = record->next) {
+            if (record->kind != 0) {
+                needsCopy = 1;
+            }
         }
-        else {
-          if (*piVar2 != 1) {
-            puVar10 = (undefined4 *)fn_82AA66A8(param_1,0x12c0);
-            return puVar10;
-          }
-          uVar15 = 0x48;
+        if (needsCopy) {
+            dst->metadata = 0;
+            for (record = src->metadata; record != 0; record = record->next) {
+                int recordSize;
+                Metadata_82B843F0 *clone;
+                switch (record->kind) {
+                case 0:
+                    recordSize = 0xc;
+                    break;
+                case 1:
+                    recordSize = 0x48;
+                    break;
+                default:
+                    fn_82AA66A8(ctx, 0x12c0);
+                }
+                clone = fn_82AC6560(ctx, recordSize, 0);
+                memcpy(clone, record, recordSize);
+                clone->next = dst->metadata;
+                dst->metadata = clone;
+            }
         }
-        iVar9 = fn_82AC6560(param_1,uVar15,0);
-        memcpy(iVar9,piVar2,uVar15);
-        *(undefined4 *)(iVar9 + 4) = puVar10[4];
-        puVar10[4] = iVar9;
-      }
     }
-  }
-  memset(puVar10 + 0xb,0,*(uint *)(param_2 + 8) >> 0x11 & 0x1c);
-  uVar1 = *(uint *)(param_2 + 8) >> 7 & 0x7f;
-  if (uVar1 == 0x70) {
-    iVar9 = fn_82ABDD90(param_1,0x70,0,1);
-    param_2 = iVar9 + param_2;
-    **(undefined4 **)(param_1 + 0x68) = puVar10;
-    *(int *)(param_1 + 0x68) = (int)puVar10 + iVar9 + -4;
-    *(undefined4 *)((int)puVar10 + iVar9 + -4) = 0;
-    uVar1 = *(uint *)((int)puVar10 + iVar9 + -8);
-    uVar4 = *(uint *)(param_2 + -8) & 0x7fff;
-    *(uint *)((int)puVar10 + iVar9 + -8) = uVar4 | uVar1 & 0xffff8000;
-    uVar5 = *(uint *)(param_2 + -8) & 0x1fff8000;
-    *(uint *)((int)puVar10 + iVar9 + -8) = uVar5 | uVar4 | uVar1 & 0xe0000000;
-    *(uint *)((int)puVar10 + iVar9 + -8) =
-         uVar5 | uVar4 | uVar1 & 0xc0000000 | *(uint *)(param_2 + -8) & 0x20000000;
-  }
-  else if (uVar1 == 0x77) {
-    iVar9 = fn_82ABDD90(param_1,0x77,0,0);
-    uVar11 = fn_82AE60E8(param_1,*(int *)((int)puVar10 + iVar9 + -8) << 2,0);
-    *(undefined4 *)((int)puVar10 + iVar9 + -4) = uVar11;
-  }
-  else {
-    if (((uVar1 == 0x61) || (uVar1 == 99)) || (uVar1 == 100)) {
-      bVar7 = true;
+    memset(dst->args, 0, src->bits.operandCount * sizeof(*dst->args));
+    opcode = src->bits.opcode;
+    if (opcode == 0x70) {
+        Link_82B843F0 *dstLink;
+        Link_82B843F0 *srcLink;
+        LinkBits_82B843F0 info;
+        int tailSize = fn_82ABDD90(ctx, 0x70, 0, 1);
+        dstLink = GetLink(dst, tailSize);
+        srcLink = GetLink(src, tailSize);
+        *ctx->tail = dst;
+        ctx->tail = &dstLink->next;
+        dstLink->next = 0;
+        dstLink->info.index = srcLink->info.index;
+        info = dstLink->info;
+        info.flags = GetLink(src, tailSize)->info.flags;
+        dstLink->info = info;
+        info.mark = GetLink(src, tailSize)->info.mark;
+        dstLink->info = info;
+    } else if (opcode == 0x77) {
+        Table_82B843F0 *table;
+        size = fn_82ABDD90(ctx, 0x77, 0, 0);
+        table = (Table_82B843F0 *)((char *)dst + size) - 1;
+        table->data = fn_82AE60E8(ctx, table->count * 4, 0);
+    } else {
+        isList = 0;
+        if (opcode == 0x61 || opcode == 0x63 || opcode == 0x64) {
+            isList = 1;
+        }
+        if (isList) {
+            ListTailA_82B843F0 *tail;
+            size = fn_82ABDD90(ctx, src->bits.opcode, src->bits.operandCount, src->bits.extraCount);
+            tail = (ListTailA_82B843F0 *)((char *)src + size) - 1;
+            if (tail->list == 0) {
+                return dst;
+            }
+            count = tail->list->count;
+            copy = fn_82AE60E8(ctx, (count + 2) * 4, 0);
+            copy->first = tail->list->first;
+            copy->count = count;
+            size = fn_82ABDD90(ctx, dst->bits.opcode, dst->bits.operandCount, dst->bits.extraCount);
+            *(List_82B843F0 **)((char *)dst + size - 4) = copy;
+        } else {
+            ListTailB_82B843F0 *tail;
+            if (opcode != 0x60) {
+                return dst;
+            }
+            size = fn_82ABDD90(ctx, src->bits.opcode, src->bits.operandCount, src->bits.extraCount);
+            tail = (ListTailB_82B843F0 *)((char *)src + size) - 1;
+            if (tail->list == 0) {
+                return dst;
+            }
+            count = tail->list->count;
+            copy = fn_82AE60E8(ctx, (count + 2) * 4, 0);
+            copy->first = tail->list->first;
+            copy->count = count;
+            size = fn_82ABDD90(ctx, dst->bits.opcode, dst->bits.operandCount, dst->bits.extraCount);
+            *(List_82B843F0 **)((char *)dst + size - 4) = copy;
+        }
     }
-    if (bVar7) {
-      uVar1 = *(uint *)(param_2 + 8);
-      iVar12 = fn_82ABDD90(param_1,uVar1 >> 7 & 0x7f,uVar1 >> 0x13 & 7,uVar1 >> 0xe & 7);
-      iVar12 = iVar12 + param_2 + -0x18;
-      iVar9 = *(int *)(iVar12 + 0x14);
-      if (iVar9 == 0) {
-        return puVar10;
-      }
-      iVar9 = *(int *)(iVar9 + 4);
-      puVar13 = (undefined4 *)fn_82AE60E8(param_1,(iVar9 + 2) * 4,0);
-      puVar3 = *(undefined4 **)(iVar12 + 0x14);
-    }
-    else {
-      if (uVar1 != 0x60) {
-        return puVar10;
-      }
-      uVar1 = *(uint *)(param_2 + 8);
-      iVar12 = fn_82ABDD90(param_1,uVar1 >> 7 & 0x7f,uVar1 >> 0x13 & 7,uVar1 >> 0xe & 7);
-      iVar12 = iVar12 + param_2 + -0x14;
-      iVar9 = *(int *)(iVar12 + 0x10);
-      if (iVar9 == 0) {
-        return puVar10;
-      }
-      iVar9 = *(int *)(iVar9 + 4);
-      puVar13 = (undefined4 *)fn_82AE60E8(param_1,(iVar9 + 2) * 4,0);
-      puVar3 = *(undefined4 **)(iVar12 + 0x10);
-    }
-    uVar11 = *puVar3;
-    puVar13[1] = iVar9;
-    *puVar13 = uVar11;
-    uVar1 = puVar10[2];
-    iVar9 = fn_82ABDD90(param_1,uVar1 >> 7 & 0x7f,uVar1 >> 0x13 & 7,uVar1 >> 0xe & 7);
-    *(undefined4 **)((int)puVar10 + iVar9 + -4) = puVar13;
-  }
-  return puVar10;
+    return dst;
 }

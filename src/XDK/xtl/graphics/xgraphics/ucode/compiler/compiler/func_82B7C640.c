@@ -1,45 +1,33 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82AB15D0();
-extern int fn_82AB7940();
+#include "xdk/ucode_ir.h"
+#include "xdk/ucode_ssm.h"
 
+typedef struct ShaderDevice {
+    void *vt;
+    void *vertexShader;
+    void *pixelShader;
+    void *pad0c;
+    XdkIRContext *ctx;
+} ShaderDevice;
 
-void fn_82B7C640(int param_1)
+extern int fn_82AB7940(void *shader, XdkASObject *states, int type, int index, unsigned int *constIndex,
+                       unsigned int *constSlot);
+extern void fn_82AB15D0(int level, const char *fmt, ...);
 
+void fn_82B7C640(ShaderDevice *self, int negate, int type, int index, unsigned int *constIndex,
+                 unsigned int *constSlot)
 {
-  undefined4 uVar1;
-  int iVar2;
-  
-  unsigned arg = *(unsigned *)(*(int *)(param_1+0x10)+0x600);
-  iVar2 = fn_82AB7940(*(char *)(*(int *)(param_1 + 0x10) + 0x564) ? *(unsigned *)(param_1+4) : *(unsigned *)(param_1+8), arg);
-  if (iVar2 != 0) {
-    fn_82AB15D0(0,"Assertion failed: %s (%s:%u)","sRet == E_SSM_OK","e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\compiler.cpp",0x231);
-  }
-  return;
-}
+    int result;
+    XdkASObject *states = self->ctx->states;
 
+    if (self->ctx->inVertexShader) {
+        result = fn_82AB7940(self->vertexShader, states, type, index, constIndex, constSlot);
+    } else {
+        result = fn_82AB7940(self->pixelShader, states, type, index, constIndex, constSlot);
+    }
+    if (result != 0) {
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "sRet == E_SSM_OK",
+                    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics"
+                    "\\ucode\\compiler\\compiler.cpp",
+                    0x231);
+    }
+}

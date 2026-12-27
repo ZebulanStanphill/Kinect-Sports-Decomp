@@ -48,16 +48,93 @@ struct XdkStateProvider {
     XdkStateProviderVtbl *vt;
 };
 
-/* Compiler context prefix used for SSA and temporary register allocation. */
+typedef struct XdkLinkageInfo XdkLinkageInfo;
+
+typedef struct XdkPassTimer {
+    unsigned __int64 cycles;
+    unsigned int calls;
+    const char *name;
+    unsigned char active;
+} XdkPassTimer;
+
+typedef struct XdkPassMemory {
+    const char *name;
+    unsigned int scratch;
+    unsigned int graph;
+    unsigned int compiler;
+    unsigned char active;
+} XdkPassMemory;
+
+/* Xenon bitfields start at the most significant bit. */
+typedef struct XdkOptFlags {
+    unsigned int pad10 : 22;
+    unsigned int flag9 : 1;
+    unsigned int balance : 1;
+    unsigned int pad6 : 2;
+    unsigned int peephole2 : 1;
+    unsigned int peephole1 : 1;
+    unsigned int pad0 : 4;
+} XdkOptFlags;
+
 typedef struct XdkIRContext {
-    char pad00[0x571];
+    char pad00[0x10];
+    unsigned char jumpBuf[0x540];
+    void *limits;
+    int errorCode;
+    char pad558[0xc];
+    unsigned char inVertexShader;
+    char pad565[3];
+    void *registry;
+    char pad56c[5];
     unsigned char inSsaForm;
-    char pad572[0x5ac - 0x572];
+    char pad572[0x59c - 0x572];
+    void (*freeFn)(void *, void *);
+    void *(*allocFn)(void *, unsigned int);
+    void *allocContext;
+    void *compilerArena;
     void *heap;
-    char pad5b0[0x20];
+    void *scratchArena;
+    char pad5b4[0x1c];
     XdkStateProvider *device;
-    char pad5d4[0x10];
+    char pad5d4[4];
+    char *logBuffer;
+    int logLength;
+    int logCount;
     int nextTemp;
+    char pad5e8[0xc];
+    int lastRegNum;
+    char pad5f8[8];
+    void *states;
+    unsigned int codeSizes[20];
+    void *codePtrs[20];
+    int lastRegisters[20];
+    int counts6f4[20];
+    unsigned int counts744[20];
+    unsigned int usages794[20];
+    XdkLinkageInfo *linkage;
+    unsigned char depth;
+    unsigned char pointSize;
+    unsigned char flag7ea;
+    unsigned char flag7eb;
+    unsigned char flag7ec;
+    unsigned char flag7ed;
+    unsigned char flag7ee;
+    char pad7ef;
+    unsigned int pendingSlot;
+    int shaderIndex;
+    char pad7f8[0x851 - 0x7f8];
+    unsigned char disassemble;
+    char pad852[6];
+    union {
+        unsigned int optOptions;
+        XdkOptFlags optFlags;
+    };
+    char pad85c[4];
+    XdkPassTimer timer[16];
+    XdkPassMemory memory[9];
+    char padA94[0x1c];
+    XdkCFG *cfg;
+    char padAb4[0xc];
 } XdkIRContext;
 
 typedef struct XdkIRInstVtbl {
@@ -159,7 +236,7 @@ struct XdkVRegInfo {
     void *ssaStack;
 };
 
-typedef struct XdkLinkageInfo {
+struct XdkLinkageInfo {
     int requiredType[16];
     int requiredIndex[16];
     int requiredComponent[16][4];
@@ -176,7 +253,7 @@ typedef struct XdkLinkageInfo {
     unsigned char realtime;
     char pad752[2];
     XdkIRContext *compiler;
-} XdkLinkageInfo;
+};
 
 struct XdkCFG {
     unsigned char flag00;
@@ -217,7 +294,9 @@ struct XdkCFG {
     int word820;
     int word824;
     int exportMode;
-    char pad82c[0x2c];
+    char pad82c[0x18];
+    unsigned char hasInterpArray;
+    char pad845[0x13];
     XdkBits *inputs;
     XdkBits *outputs;
     unsigned char inVertexShader;

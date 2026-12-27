@@ -1,56 +1,56 @@
-typedef struct InterpInfo_82B7BFE0 {
-    int interp; /* 0x00 */
-    int usage; /* 0x04 */
-} InterpInfo_82B7BFE0;
+#include "xdk/ucode_ir.h"
 
-typedef struct Target_82B7BFE0 {
-    char reserved000[0x564];
-    unsigned char isPixelShader; /* 0x564 */
-} Target_82B7BFE0;
+typedef struct ShaderDevice {
+    void *vt;
+    void *vertexShader;
+    void *pixelShader;
+    void *pad0c;
+    XdkIRContext *ctx;
+} ShaderDevice;
 
-typedef struct Compiler_82B7BFE0 {
-    int reserved00;
-    void *pixelShader; /* 0x04 */
-    void *vertexShader; /* 0x08 */
-    int reserved0c;
-    Target_82B7BFE0 *target; /* 0x10 */
-} Compiler_82B7BFE0;
+extern const int lbl_820DB240[][2];
+extern void fn_82AB15D0(int level, const char *format, ...);
+extern void fn_82AB7CB8(void *shader, unsigned int index, int usage, int flags, XdkSwizzle swizzle,
+                        int enabled, int interp, int *components, int *indices, int *modes);
 
-extern int fn_82AB15D0(int level, const char *format, const char *expression, const char *file, int line);
-extern void fn_82AB7CB8(void *shader, int a, int usage, int c, int mask, int isDefault, int interp, int *modes,
-                        int h, int i);
-extern InterpInfo_82B7BFE0 lbl_820DB240[];
+#define COMPILER_FILE \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\compiler.cpp"
 
-void fn_82B7BFE0(Compiler_82B7BFE0 *self, int a, int interp_usage, int c, int explicitDefault, int *modes, int h,
-                 int i)
+void fn_82B7BFE0(ShaderDevice *self, unsigned int index, int interp_usage, int flags, int disabled,
+                 int *components, int *indices, int *modes)
 {
-    void *shader;
+    int enabled;
     int eUsage;
-    int index;
+    int i;
+    XdkSwizzle mask;
+    void *shader;
 
-    if (self->target->isPixelShader) {
-        shader = self->pixelShader;
-    } else {
-        shader = self->vertexShader;
+    shader = self->ctx->inVertexShader ? self->vertexShader : self->pixelShader;
+    if (interp_usage != lbl_820DB240[interp_usage][0]) {
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)",
+                    "interp_usage == r400interp_to_interp_type[interp_usage][0]", COMPILER_FILE, 0x1ee);
     }
-    if (interp_usage != lbl_820DB240[interp_usage].interp) {
-        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "interp_usage == r400interp_to_interp_type[interp_usage][0]",
-                    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\compiler.cpp",
-                    0x1ee);
-    }
-    eUsage = lbl_820DB240[interp_usage].usage;
+
+    eUsage = lbl_820DB240[interp_usage][1];
     if (interp_usage == 0x21) {
-        for (index = 0; index < 4; index++) {
-            if (modes[index] == 0x15 || modes[index] == 0x16) {
-                eUsage = lbl_820DB240[modes[index]].usage;
+        for (i = 0; i < 4; ++i) {
+            if (components[i] == 0x15 || components[i] == 0x16) {
+                eUsage = lbl_820DB240[components[i]][1];
                 break;
             }
         }
     }
     if (eUsage <= 0) {
-        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "eUsage > 0",
-                    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\compiler.cpp",
-                    0x1fb);
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)",
+                    "eUsage > 0", COMPILER_FILE, 0x1fb);
     }
-    fn_82AB7CB8(shader, a, eUsage, c, 0x1010101, explicitDefault == 0, interp_usage, modes, h, i);
+
+    mask.word = 0x01010101;
+    if (disabled) {
+        enabled = 0;
+    } else {
+        enabled = 1;
+    }
+    fn_82AB7CB8(shader, index, eUsage, flags, mask, enabled, interp_usage,
+                components, indices, modes);
 }

@@ -4,6 +4,75 @@
 typedef struct XdkASObject XdkASObject;
 typedef void (*XdkSsmPrintFn)(void *ctx, const char *fmt, ...);
 
+typedef struct XdkASMapInfo {
+    unsigned int stateCount;
+    unsigned int arrayStateCount;
+    unsigned int bitCount;
+    unsigned int word0c;
+    void *arrayStateMap;
+    unsigned int word14;
+} XdkASMapInfo;
+
+typedef struct XdkASCounts {
+    unsigned int vectors;
+    unsigned int integers;
+    unsigned int booleans;
+} XdkASCounts;
+
+typedef struct XdkASConstInfo {
+    XdkASCounts count[2];
+    unsigned int words18[6];
+    XdkASCounts bitCount[2];
+} XdkASConstInfo;
+
+typedef struct XdkASBuffer {
+    void *base;
+    void *aligned;
+    void *address;
+    void *alignedAddress;
+    void *handle;
+} XdkASBuffer;
+
+typedef struct XdkASDeviceInfo {
+    unsigned int words00[4];
+    void *context;
+    void *(*alloc)(void *, unsigned int);
+    void (*release)(void *, void *);
+    void (*allocBuffer)(void *, unsigned int, int, XdkASBuffer *);
+    void (*freeBuffer)(void *, XdkASBuffer *);
+    unsigned int words24[9];
+} XdkASDeviceInfo;
+
+typedef struct XdkASObjectInfo {
+    unsigned int words[8];
+} XdkASObjectInfo;
+
+typedef struct XdkASBufferSlot {
+    unsigned int words[3];
+    XdkASBuffer buffer;
+} XdkASBufferSlot;
+
+struct XdkASObject {
+    void *owner;
+    unsigned int flags;
+    unsigned int *states;
+    unsigned int *dirty;
+    unsigned int dirtyFlags;
+    void *vectors[2];
+    void *integers[2];
+    void *booleans[2];
+    void *dirtyConsts[2][3];
+    XdkASMapInfo map;
+    XdkASConstInfo constants;
+    XdkASDeviceInfo device;
+    XdkASObjectInfo object;
+    void *cache;
+    void *cacheData;
+    void *translationBuffers;
+    void *cacheEntry;
+    XdkASBufferSlot slots[5];
+};
+
 typedef struct XdkSsmRegistry {
     void *context;
     void (*freeFn)(void *ctx, void *p);

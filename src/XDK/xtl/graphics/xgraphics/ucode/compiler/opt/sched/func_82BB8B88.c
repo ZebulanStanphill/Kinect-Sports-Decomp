@@ -1,364 +1,371 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include "xdk/ucode_ir.h"
 
-extern unsigned int DAT_8316ff54;
-extern int fn_82AB15D0();
-extern unsigned int fn_82B7BD28();
-extern int fn_82BA03B8();
-extern int fn_82BA0450();
-extern void fn_82BA05E8();
-extern unsigned char fn_82BB4F18();
-extern void fn_82BB5308();
-extern int fn_82BB5CB0();
-extern unsigned char fn_82BB6200();
-extern int fn_82BB8248();
-extern unsigned char fn_82BBFD48();
-extern void fn_82BBFDD0();
-extern void fn_82BBFE50();
-extern unsigned int fn_82BC0088();
-extern int fn_82BC2438();
-extern int fn_82BC24F0();
-extern void fn_82BC31C8();
-extern unsigned char fn_82BC32F0();
-extern void fn_82BD3128();
-extern void fn_82BD31A8();
-extern unsigned char fn_82BD3338();
-extern unsigned int lbl_820E0214;
-extern unsigned int lbl_8316FF50;
+typedef XdkIRInst Inst;
+typedef struct Node_82BB8B88 Node_82BB8B88;
 
-/* WARNING: Inlined function: __savegprlr_17 */
+typedef struct Dep_82BB8B88 {
+    Node_82BB8B88 *pred;
+    Node_82BB8B88 *succ;
+    int kind;
+    int dist;
+    unsigned char special;
+} Dep_82BB8B88;
 
-undefined4 * fn_82BB8B88(int *param_1)
+struct Node_82BB8B88 {
+    const void *vt;
+    Node_82BB8B88 *prev;
+    Node_82BB8B88 *next;
+    int earliest;
+    float priority;
+    int latencyBefore;
+    int latencyAfter;
+    int issueCycle;
+    int readyCycle;
+    int topdownCount;
+    Inst *inst;
+    int index;
+    XdkPtrList *outputs;
+    XdkPtrList *inputs;
+    unsigned char localTemp;
+    int useRefCount;
+    Node_82BB8B88 *nextMove;
+};
 
+typedef struct Target_82BB8B88 Target_82BB8B88;
+
+typedef struct TargetVtbl_82BB8B88 {
+    void *slot0;
+    unsigned char (*canIssue)(Target_82BB8B88 *, Inst *);
+    void *slots08[5];
+    unsigned char (*canPair)(Target_82BB8B88 *);
+} TargetVtbl_82BB8B88;
+
+struct Target_82BB8B88 {
+    TargetVtbl_82BB8B88 *vt;
+};
+
+typedef struct Slots_82BB8B88 {
+    char pad00[8];
+    int cycle;
+} Slots_82BB8B88;
+
+typedef struct NodeList_82BB8B88 {
+    void *vt;
+    Node_82BB8B88 *prev;
+    Node_82BB8B88 *next;
+    void *tail[3];
+} NodeList_82BB8B88;
+
+typedef struct Scheduler_82BB8B88 {
+    XdkIRContext *context;
+    XdkCFG *cfg;
+    Target_82BB8B88 *target;
+    Slots_82BB8B88 *slots;
+    XdkBasicBlock *block;
+    XdkPtrList *externalNodes;
+    XdkPtrList *nodes;
+    int cycle;
+    int word20;
+    NodeList_82BB8B88 ready;
+    NodeList_82BB8B88 hold;
+    NodeList_82BB8B88 tried;
+    char pad6c[0xc];
+    Node_82BB8B88 *lastMove;
+    char pad7c[0xc];
+    int partialFixes;
+} Scheduler_82BB8B88;
+
+extern const void *lbl_820E0214[];
+extern void **fn_82B7BD28(void *, unsigned int);
+extern void fn_82BA03B8(XdkPtrList *, void *);
+extern void **fn_82BC0088(XdkPtrList *, unsigned int);
+extern int fn_82BD3338(Inst *, Inst *, int, int, int);
+extern void fn_82AB15D0(void *, const char *, const char *, const char *, int);
+#define SCHED_FILE                                                                                           \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics"                                                \
+    "\\xgraphics\\ucode\\compiler\\opt\\sched.cpp"
+#define SCHED_ASSERT(test, expr, line)                                                                       \
+    do {                                                                                                     \
+        if (!(test))                                                                                         \
+            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", expr, SCHED_FILE, line);                          \
+    } while (0)
+
+static __forceinline void *Allocate(void *heap, unsigned int size)
 {
-  int iVar1;
-  void *pvVar2;
-  void *pvVar3;
-  bool bVar4;
-  char cVar16;
-  uchar uVar17;
-  int iVar6;
-  undefined4 *puVar7;
-  uchar uVar18;
-  int iVar8;
-  void *pvVar9;
-  undefined8 uVar5;
-  int *piVar10;
-  int iVar11;
-  undefined4 *puVar12;
-  int *piVar13;
-  int *piVar14;
-  undefined4 *puVar15;
-  dword dVar20;
-  ulonglong uVar19;
-  int iVar21;
-  int iVar22;
-  uint uVar24;
-  longlong lVar23;
-  undefined4 *puVar25;
-  char acStack_90 [16];
-  
-  iVar8 = ((undefined4 *)param_1[0xb])[2];
-  puVar12 = (undefined4 *)param_1[0xb];
-  while (iVar8 != 0) {
-    piVar10 = (int *)puVar12[10];
-    cVar16 = (**(code **)(*piVar10 + 0x44))(piVar10);
-    if ((((cVar16 == '\0') || (iVar8 = param_1[0x1e], iVar8 == 0)) ||
-        (*(int *)(iVar8 + 0x1c) < *(int *)(param_1[3] + 8))) ||
-       (uVar17 = fn_82BB6200(*(void **)(iVar8 + 0x28),piVar10), uVar17 == '\0')) {
-      if (((int)puVar12[0xf] < 1) || (((uint)piVar10[0x39] >> 9 & 1) == 0)) {
-LAB_82bb8d74:
-        cVar16 = (**(code **)(*(int *)param_1[2] + 4))((int *)param_1[2],piVar10);
-        if (cVar16 == '\0') {
-          cVar16 = (**(code **)(*(int *)param_1[2] + 0x1c))();
-          if (cVar16 != '\0') {
-            if (((*(uint *)(&lbl_8316FF50 + piVar10[6] * 0x34) >> 2 & 1) == 0) ||
-               (bVar4 = true, *(int *)(&DAT_8316ff54 + piVar10[6] * 0x34) == 0)) {
-              bVar4 = false;
-            }
-            if (bVar4) {
-              fn_82BD31A8((void *)param_1[2],piVar10);
-              iVar8 = (**(code **)(*piVar10 + 0x50))(piVar10,1,0);
-              iVar11 = (**(code **)(*piVar10 + 0x50))(piVar10,2,0);
-              uVar17 = fn_82BC32F0(piVar10);
-              cVar16 = (**(code **)(*(int *)param_1[2] + 4))((int *)param_1[2],piVar10);
-              if ((cVar16 != '\0') &&
-                 (uVar18 = fn_82BB4F18((void *)param_1[3],piVar10), uVar18 != '\0')) {
-                fn_82BD3128((void *)param_1[2],piVar10);
-                goto LAB_82bb8da8;
-              }
-              fn_82BC31C8(piVar10,iVar8,iVar11,uVar17);
-              fn_82BD3128((void *)param_1[2],piVar10);
-            }
-          }
-        }
-        else {
-          uVar17 = fn_82BB4F18((void *)param_1[3],piVar10);
-          if (uVar17 != '\0') {
-LAB_82bb8da8:
-            fn_82BBFDD0((int)puVar12);
-            return puVar12;
-          }
-        }
-      }
-      else {
-        iVar6 = fn_82BA0450(piVar10);
-        iVar11 = 0;
-        iVar21 = 0;
-        uVar24 = 0;
-        iVar8 = *(int *)(puVar12[0xd] + 4);
-        if (iVar8 < 1) {
-LAB_82bb8d18:
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e0738,0xffffffff820e0168,0x5d8);
-        }
-        else {
-          iVar22 = 0;
-          do {
-            pvVar2 = (void *)puVar12[0xd];
-            if (uVar24 < *(uint *)((int)pvVar2 + 4)) {
-              puVar7 = (undefined4 *)(*(int *)((int)pvVar2 + 8) + iVar22);
-            }
-            else {
-              puVar7 = (undefined4 *)fn_82BC0088(pvVar2,uVar24);
-            }
-            iVar1 = *(int *)*puVar7;
-            if (*(int *)(iVar1 + 0x28) == iVar6) {
-              pvVar2 = (void *)puVar12[0xd];
-              if (uVar24 < *(uint *)((int)pvVar2 + 4)) {
-                piVar13 = (int *)(*(int *)((int)pvVar2 + 8) + iVar22);
-              }
-              else {
-                piVar13 = (int *)fn_82BC0088(pvVar2,uVar24);
-              }
-              if (*(int *)(*piVar13 + 8) == 0) {
-                iVar21 = iVar21 + 1;
-                iVar11 = iVar1;
-              }
-            }
-            uVar24 = uVar24 + 1;
-            iVar22 = iVar22 + 4;
-          } while ((int)uVar24 < iVar8);
-          if (iVar11 == 0) goto LAB_82bb8d18;
-        }
-        if (((((*(uint *)(iVar6 + 0xe4) >> 5 & 1) == 0) || ((*(uint *)(iVar6 + 0xe4) >> 6 & 1) == 0)
-             ) || (*(char *)(puVar12 + 0xe) == '\0')) && (*(int *)(iVar11 + 0x3c) <= iVar21))
-        goto LAB_82bb8d74;
-        if (*(int *)(iVar11 + 0x1c) < param_1[7]) {
-          puVar7 = (undefined4 *)puVar12[2];
-          goto LAB_82bb8ed4;
-        }
-      }
-      puVar7 = (undefined4 *)puVar12[2];
-      fn_82BBFDD0((int)puVar12);
-      fn_82BBFE50(param_1 + 0x15,puVar12);
+    void **p = fn_82B7BD28(heap, size + sizeof(void *));
+    *p = heap;
+    return p + 1;
+}
+
+static __forceinline Node_82BB8B88 *NewNode(Scheduler_82BB8B88 *self, Inst *inst, int index)
+{
+    Node_82BB8B88 *node = Allocate(self->context->scratchArena, sizeof(Node_82BB8B88));
+    if (node) {
+        node->prev = 0;
+        node->next = 0;
+        node->vt = lbl_820E0214;
+        node->priority = 0.0f;
+        node->issueCycle = -1;
+        node->readyCycle = 0;
+        node->topdownCount = 0;
+        node->inst = inst;
+        node->index = index;
+        node->outputs = 0;
+        node->inputs = 0;
+        node->localTemp = 0;
+        node->useRefCount = 0;
+        node->nextMove = 0;
+        node->earliest = 0;
+        node->latencyBefore = 0;
+        node->latencyAfter = 0;
+        return node;
     }
-    else {
-      fn_82BBFDD0((int)puVar12);
-      fn_82BB8248(param_1,puVar12);
-      fn_82BB5308((void *)param_1[3],(void *)param_1[0x1e]);
-      puVar7 = (undefined4 *)param_1[0xb];
+    return 0;
+}
+
+static __forceinline XdkPtrList *NewList(Scheduler_82BB8B88 *self)
+{
+    XdkPtrList *list = Allocate(self->context->scratchArena, sizeof(XdkPtrList));
+    if (list) {
+        fn_82BA03B8(list, self->context->scratchArena);
+        return list;
     }
-LAB_82bb8ed4:
-    puVar12 = puVar7;
-    iVar8 = puVar7[2];
-  }
-  uVar17 = fn_82BBFD48((int)(param_1 + 9));
-  if ((uVar17 != '\0') || (iVar8 = fn_82BB5CB0(param_1,acStack_90), iVar8 == 0)) {
-    return (undefined4 *)0x0;
-  }
-  fn_82BBFDD0(iVar8);
-  pvVar2 = *(void **)(iVar8 + 0x28);
-  if ((*(int *)(iVar8 + 0x3c) < 1) || ((*(uint *)((int)pvVar2 + 0xe4) >> 9 & 1) == 0)) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e06fc,0xffffffff820e0168,0x61e);
-  }
-  pvVar9 = (void *)fn_82BA0450(pvVar2);
-  uVar5 = 0x66;
-  if (acStack_90[0] == '\0') {
-    uVar5 = 0x31;
-  }
-  piVar10 = (int *)fn_82BC24F0(uVar5,*param_1);
-  piVar10[0x14] = 0;
-  piVar10[0xe] = piVar10[0x38];
-  fn_82BC2438(piVar10,pvVar2);
-  if (acStack_90[0] == '\0') {
-    lVar23 = 0;
-    do {
-      iVar11 = (**(code **)(*piVar10 + 0x50))(piVar10,0,lVar23);
-      if (iVar11 == 1) {
-        uVar19 = lVar23 + 1;
-        (**(code **)(*piVar10 + 0x58))
-                  (piVar10,1,lVar23,
-                   uVar19 + ((longlong)((int)uVar19 >> 2) +
-                             (ulonglong)((int)uVar19 < 0 && (uVar19 & 3) != 0) & 0x3fffffff) * -4);
-      }
-      lVar23 = lVar23 + 1;
-    } while ((int)lVar23 < 4);
-  }
-  else {
-    iVar11 = (**(code **)(*piVar10 + 0x50))(piVar10,0,0);
-    if (iVar11 == 0) {
-      dVar20 = 0;
+    return 0;
+}
+
+static __forceinline void Append(XdkPtrList *list, void *item)
+{
+    *fn_82BC0088(list, list->count) = item;
+}
+
+static __forceinline void **At(XdkPtrList *list, unsigned int index)
+{
+    return index < list->count ? &list->items[index] : fn_82BC0088(list, index);
+}
+
+typedef struct InstFlags_82BB8B88 {
+    unsigned int high : 22;
+    unsigned int partial : 1;
+    unsigned int pad7 : 2;
+    unsigned int active : 1;
+    unsigned int global : 1;
+    unsigned int pad2 : 3;
+    unsigned int flag1 : 1;
+    unsigned int valid : 1;
+} InstFlags_82BB8B88;
+
+#define FLAGS(inst) (*(InstFlags_82BB8B88 *)&(inst)->flags)
+
+typedef struct InstVtbl_82BB8B88 {
+    void *slots00[17];
+    unsigned char (*isMovBase)(Inst *);
+    void *slots48[2];
+    int (*getChannel)(Inst *, int, int);
+    void *slot54;
+    void (*setChannel)(Inst *, int, int, int);
+} InstVtbl_82BB8B88;
+
+typedef struct OpcodeInfo_82BB8B88 {
+    unsigned int high : 29;
+    unsigned int paired : 1;
+    unsigned int low : 2;
+    int alternate;
+    char pad08[0x2c];
+} OpcodeInfo_82BB8B88;
+
+extern const OpcodeInfo_82BB8B88 lbl_8316FF50[];
+extern const XdkSwizzle lbl_820E0044[];
+extern Inst *fn_82BA0450(Inst *);
+extern void fn_82BA05E8(Inst *, int, Inst *);
+extern unsigned char fn_82BB4F18(Slots_82BB8B88 *, Inst *);
+extern void fn_82BB5308(Slots_82BB8B88 *, Node_82BB8B88 *);
+extern Node_82BB8B88 *fn_82BB5CB0(Scheduler_82BB8B88 *, unsigned char *);
+extern unsigned char fn_82BB6200(Inst *, Inst *);
+extern void fn_82BB8248(Scheduler_82BB8B88 *, Node_82BB8B88 *);
+extern unsigned char fn_82BBFD48(NodeList_82BB8B88 *);
+extern void fn_82BBFDD0(Node_82BB8B88 *);
+extern void fn_82BBFE50(NodeList_82BB8B88 *, Node_82BB8B88 *);
+extern void fn_82BC2438(Inst *, Inst *);
+extern Inst *fn_82BC24F0(int, XdkIRContext *);
+extern void fn_82BC31C8(Inst *, int, int, unsigned char);
+extern unsigned char fn_82BC32F0(Inst *);
+extern void fn_82BD3128(Target_82BB8B88 *, Inst *);
+extern void fn_82BD31A8(Target_82BB8B88 *, Inst *);
+
+static __forceinline int GetChannel(Inst *inst, int operand, int channel)
+{
+    return ((InstVtbl_82BB8B88 *)inst->vt)->getChannel(inst, operand, channel);
+}
+
+static __forceinline unsigned char HasAlternate(Inst *inst)
+{
+    return (unsigned char)lbl_8316FF50[inst->opcode].paired && lbl_8316FF50[inst->opcode].alternate != 0;
+}
+
+static __forceinline Dep_82BB8B88 *Input(Node_82BB8B88 *node, int i)
+{
+    return *At(node->inputs, i);
+}
+
+static __forceinline Inst *MakeMove(Scheduler_82BB8B88 *self, Inst *inst, unsigned char useWide)
+{
+    Inst *move;
+    int i;
+    move = useWide ? fn_82BC24F0(102, self->context) : fn_82BC24F0(49, self->context);
+    move->type[0] = 0;
+    move->operand[0] = move->id;
+    fn_82BC2438(move, inst);
+    if (useWide) {
+        if (GetChannel(move, 0, 0) == 0)
+            move->swizzle[1] = lbl_820E0044[0];
+        else if (GetChannel(move, 0, 1) == 0)
+            move->swizzle[1] = lbl_820E0044[1];
+        else if (GetChannel(move, 0, 2) == 0)
+            move->swizzle[1] = lbl_820E0044[2];
+        else if (GetChannel(move, 0, 3) == 0)
+            move->swizzle[1] = lbl_820E0044[3];
+    } else {
+        for (i = 0; i < 4; ++i) {
+            if (GetChannel(move, 0, i) == 1)
+                ((InstVtbl_82BB8B88 *)move->vt)->setChannel(move, 1, i, (i + 1) % 4);
+        }
     }
-    else {
-      iVar11 = (**(code **)(*piVar10 + 0x50))(piVar10,0,1);
-      if (iVar11 == 0) {
-        dVar20 = 0x1010101;
-      }
-      else {
-        iVar11 = (**(code **)(*piVar10 + 0x50))(piVar10,0,2);
-        if (iVar11 == 0) {
-          dVar20 = 0x2020202;
+    return move;
+}
+
+Node_82BB8B88 *fn_82BB8B88(Scheduler_82BB8B88 *self)
+{
+    Node_82BB8B88 *sn = self->ready.next;
+    Node_82BB8B88 *pw, *node, *result;
+    Inst *inst, *value, *move;
+    unsigned char wide;
+    int i, count, index;
+
+    while ((int)sn->next) {
+        Node_82BB8B88 *tried;
+        Inst *candidate = sn->inst;
+        if (((InstVtbl_82BB8B88 *)candidate->vt)->isMovBase(candidate) && self->lastMove &&
+            self->lastMove->issueCycle >= self->slots->cycle &&
+            fn_82BB6200(self->lastMove->inst, candidate)) {
+            fn_82BBFDD0(sn);
+            fn_82BB8248(self, sn);
+            fn_82BB5308(self->slots, self->lastMove);
+            sn = self->ready.next;
+            continue;
         }
-        else {
-          iVar11 = (**(code **)(*piVar10 + 0x50))(piVar10,0,3);
-          if (iVar11 != 0) goto LAB_82bb90d0;
-          dVar20 = 0x3030303;
+        if (sn->useRefCount > 0 && (unsigned char)FLAGS(candidate).partial) {
+            Inst *input = fn_82BA0450(candidate);
+            Node_82BB8B88 *def = 0;
+            int refs = 0;
+            int n = sn->inputs->count;
+            int j;
+            for (j = 0; j < n; ++j) {
+                Node_82BB8B88 *pred = Input(sn, j)->pred;
+                if (pred->inst == input && Input(sn, j)->kind == 0) {
+                    def = pred;
+                    ++refs;
+                }
+            }
+            SCHED_ASSERT(def, "pdef_sn != 0", 1496);
+            if (((unsigned char)FLAGS(input).global && (unsigned char)FLAGS(input).active && sn->localTemp) ||
+                def->useRefCount > refs) {
+                if (def->issueCycle < self->cycle) {
+                    sn = sn->next;
+                    continue;
+                }
+                goto tryLater;
+            }
         }
-      }
+        if (self->target->vt->canIssue(self->target, candidate)) {
+            if (fn_82BB4F18(self->slots, candidate)) {
+                fn_82BBFDD0(sn);
+                return sn;
+            }
+        } else if (self->target->vt->canPair(self->target) && HasAlternate(candidate)) {
+            int x, y;
+            unsigned char mode;
+            fn_82BD31A8(self->target, candidate);
+            x = GetChannel(candidate, 1, 0);
+            y = GetChannel(candidate, 2, 0);
+            mode = fn_82BC32F0(candidate);
+            if (self->target->vt->canIssue(self->target, candidate) && fn_82BB4F18(self->slots, candidate)) {
+                fn_82BD3128(self->target, candidate);
+                fn_82BBFDD0(sn);
+                result = sn;
+                goto done;
+            }
+            fn_82BC31C8(candidate, x, y, mode);
+            fn_82BD3128(self->target, candidate);
+        }
+    tryLater:
+        tried = sn;
+        sn = sn->next;
+        fn_82BBFDD0(tried);
+        fn_82BBFE50(&self->tried, tried);
     }
-    piVar10[0x21] = dVar20;
-  }
-LAB_82bb90d0:
-  fn_82BA05E8(piVar10,1,pvVar9);
-  iVar11 = *(int *)((int)pvVar2 + 0x14);
-  if ((*(uint *)((int)pvVar2 + 0xe4) >> 9 & 1) == 0) {
-    *(int *)((int)pvVar2 + 0x14) = iVar11 + 1;
-    *(int **)((iVar11 + 0x3b) * 4 + (int)pvVar2) = piVar10;
-    *(uint *)((int)pvVar2 + 0xe4) = *(uint *)((int)pvVar2 + 0xe4) | 0x200;
-  }
-  else {
-    *(int **)((iVar11 + 0x3a) * 4 + (int)pvVar2) = piVar10;
-  }
-  iVar11 = *(int *)(param_1[6] + 4);
-  piVar10[0xdf] = iVar11;
-  pvVar3 = *(void **)(*param_1 + 0x5b0);
-  puVar12 = (undefined4 *)fn_82B7BD28(pvVar3,0x48);
-  puVar7 = puVar12 + 1;
-  *puVar12 = pvVar3;
-  if (puVar7 == (undefined4 *)0x0) {
-    puVar7 = (undefined4 *)0x0;
-  }
-  else {
-    puVar12[0xc] = iVar11;
-    puVar12[0xb] = piVar10;
-    puVar12[2] = 0;
-    puVar12[3] = 0;
-    puVar12[8] = 0xffffffff;
-    *puVar7 = &lbl_820E0214;
-    puVar12[5] = 0;
-    puVar12[9] = 0;
-    puVar12[10] = 0;
-    puVar12[0xd] = 0;
-    puVar12[0xe] = 0;
-    *(undefined1 *)(puVar12 + 0xf) = 0;
-    puVar12[0x10] = 0;
-    puVar12[0x11] = 0;
-    puVar12[4] = 0;
-    puVar12[6] = 0;
-    puVar12[7] = 0;
-  }
-  piVar10[0x39] = piVar10[0x39] & 0xffffffdf;
-  *(undefined1 *)(puVar7 + 0xe) = *(undefined1 *)(iVar8 + 0x38);
-  pvVar3 = *(void **)(*param_1 + 0x5b0);
-  puVar12 = (undefined4 *)fn_82B7BD28(pvVar3,0x14);
-  lVar23 = (longlong)(int)puVar12 + 4;
-  *puVar12 = pvVar3;
-  if (lVar23 == 0) {
-    lVar23 = 0;
-  }
-  else {
-    fn_82BA03B8(lVar23,*(undefined4 *)(*param_1 + 0x5b0));
-  }
-  puVar7[0xd] = (int)lVar23;
-  pvVar3 = *(void **)(*param_1 + 0x5b0);
-  puVar12 = (undefined4 *)fn_82B7BD28(pvVar3,0x14);
-  lVar23 = (longlong)(int)puVar12 + 4;
-  *puVar12 = pvVar3;
-  if (lVar23 == 0) {
-    lVar23 = 0;
-  }
-  else {
-    fn_82BA03B8(lVar23,*(undefined4 *)(*param_1 + 0x5b0));
-  }
-  puVar7[0xc] = (int)lVar23;
-  puVar7[7] = 0xffffffff;
-  puVar7[9] = 0;
-  puVar7[8] = param_1[7];
-  puVar12 = (undefined4 *)fn_82BC0088((void *)param_1[6],*(uint *)(param_1[6] + 4));
-  *puVar12 = puVar7;
-  uVar24 = 0;
-  iVar11 = *(int *)(*(int *)(iVar8 + 0x34) + 4);
-  if (0 < iVar11) {
-    iVar6 = 0;
-    do {
-      pvVar3 = *(void **)(iVar8 + 0x34);
-      if (uVar24 < *(uint *)((int)pvVar3 + 4)) {
-        piVar13 = (int *)(*(int *)((int)pvVar3 + 8) + iVar6);
-      }
-      else {
-        piVar13 = (int *)fn_82BC0088(pvVar3,uVar24);
-      }
-      piVar13 = (int *)*piVar13;
-      iVar21 = *piVar13;
-      if ((*(void **)(iVar21 + 0x28) == pvVar9) && (piVar13[2] == 0)) {
-        piVar13[1] = (int)puVar7;
-        uVar17 = fn_82BD3338(pvVar9,piVar10,0,1,0);
-        piVar13[3] = (int)(char)uVar17;
-        piVar14 = (int *)fn_82BC0088((void *)puVar7[0xd],*(uint *)((int)puVar7[0xd] + 4));
-        *piVar14 = (int)piVar13;
-        if (param_1[7] < *(int *)(iVar21 + 0x1c) + piVar13[3]) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e06cc,0xffffffff820e0168,0x667);
+
+    /* No candidate issued. Split a partial write by inserting a move. */
+    if (!fn_82BBFD48(&self->ready) && (pw = fn_82BB5CB0(self, &wide)) != 0) {
+        fn_82BBFDD0(pw);
+        inst = pw->inst;
+        SCHED_ASSERT(pw->useRefCount > 0 && (unsigned char)FLAGS(inst).partial,
+                     "pw_sn->use_ref_count > 0 && inst->HasPartialWriteInput()", 1566);
+        value = fn_82BA0450(inst);
+        move = MakeMove(self, inst, wide);
+        fn_82BA05E8(move, 1, value);
+        if ((unsigned char)FLAGS(inst).partial) {
+            inst->inputs[inst->srcCount] = move;
+        } else {
+            inst->inputs[++inst->srcCount] = move;
+            inst->flags |= 0x200;
         }
-        pvVar9 = *(void **)(*param_1 + 0x5b0);
-        puVar12 = (undefined4 *)fn_82B7BD28(pvVar9,0x18);
-        puVar25 = puVar12 + 1;
-        *puVar12 = pvVar9;
-        *puVar25 = puVar7;
-        puVar12[2] = iVar8;
-        puVar12[3] = 0;
-        uVar17 = fn_82BD3338(piVar10,pvVar2,0,*(int *)((int)pvVar2 + 0x14),0);
-        puVar12[4] = (int)(char)uVar17;
-        if ((char)uVar17 != 0) {
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e06b8,0xffffffff820e0168,0x66f);
+
+        index = self->nodes->count;
+        move->stamp = index;
+        node = NewNode(self, move, index);
+        move->flags &= ~0x20;
+        node->localTemp = pw->localTemp;
+        node->inputs = NewList(self);
+        node->outputs = NewList(self);
+        node->issueCycle = -1;
+        node->topdownCount = 0;
+        node->readyCycle = self->cycle;
+        Append(self->nodes, node);
+
+        count = pw->inputs->count;
+        for (i = 0; i < count; ++i) {
+            Dep_82BB8B88 *old = Input(pw, i);
+            Node_82BB8B88 *pred = old->pred;
+            if (pred->inst == value && old->kind == 0) {
+                Dep_82BB8B88 *dep;
+                /* Redirect the old edge to the move, then link the move to the original user. */
+                Node_82BB8B88 **succ = &old->succ;
+                *succ = node;
+                old->dist = fn_82BD3338(value, move, 0, 1, 0);
+                Append(node->inputs, old);
+                SCHED_ASSERT(pred->issueCycle + old->dist <= self->cycle,
+                             "pred->issue_cycle + old_dep->dist <= cur_cycle", 1639);
+                dep = Allocate(self->context->scratchArena, sizeof(Dep_82BB8B88));
+                dep->pred = node;
+                succ = &dep->succ;
+                *succ = pw;
+                dep->kind = 0;
+                dep->dist = fn_82BD3338(move, inst, 0, inst->srcCount, 0);
+                SCHED_ASSERT(dep->dist == 0, "new_dep->dist == 0", 1647);
+                Append(node->outputs, dep);
+                *At(pw->inputs, i) = dep;
+                ++node->useRefCount;
+                pw->readyCycle = self->cycle + dep->dist;
+                ++pw->topdownCount;
+                break;
+            }
         }
-        puVar15 = (undefined4 *)fn_82BC0088((void *)puVar7[0xc],*(uint *)((int)puVar7[0xc] + 4));
-        *puVar15 = puVar25;
-        pvVar2 = *(void **)(iVar8 + 0x34);
-        if (uVar24 < *(uint *)((int)pvVar2 + 4)) {
-          puVar15 = (undefined4 *)(*(int *)((int)pvVar2 + 8) + uVar24 * 4);
-        }
-        else {
-          puVar15 = (undefined4 *)fn_82BC0088(pvVar2,uVar24);
-        }
-        *puVar15 = puVar25;
-        puVar7[0xf] = puVar7[0xf] + 1;
-        *(int *)(iVar8 + 0x20) = puVar12[4] + param_1[7];
-        *(int *)(iVar8 + 0x24) = *(int *)(iVar8 + 0x24) + 1;
-        break;
-      }
-      uVar24 = uVar24 + 1;
-      iVar6 = iVar6 + 4;
-    } while ((int)uVar24 < iVar11);
-  }
-  param_1[0x22] = param_1[0x22] + 1;
-  fn_82BD3128((void *)param_1[2],piVar10);
-  return puVar7;
+        ++self->partialFixes;
+        fn_82BD3128(self->target, move);
+        result = node;
+    } else {
+        return 0;
+    }
+done:
+    return result;
 }
