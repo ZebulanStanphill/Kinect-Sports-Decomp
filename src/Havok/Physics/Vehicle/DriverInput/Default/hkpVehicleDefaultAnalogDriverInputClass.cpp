@@ -1,7 +1,23 @@
 #include "havok/hkpVehicleDefaultAnalogDriverInput.h"
 
 extern "C" {
+extern char lbl_8323EC0C[];
 extern char lbl_8323EC3C[];
+}
+
+// cleanupLoadedObjecthkpVehicleDriverInputAnalogStatus: the cleanup function in
+// hkpVehicleDriverInputAnalogStatus's hkTypeInfo
+// (HK_REFLECTION_DEFINE_*, Common/Base/Reflection/hkTypeInfo.h). Destroys a loaded object in
+// place through its virtual destructor.
+
+void HK_CALL cleanupLoadedObjecthkpVehicleDriverInputAnalogStatus(void *p)
+{
+    static_cast<hkpVehicleDriverInputAnalogStatus *>(p)->~hkpVehicleDriverInputAnalogStatus();
+}
+
+extern "C" void *fn_82DF95B0(void)
+{
+    return lbl_8323EC0C;
 }
 
 // cleanupLoadedObjecthkpVehicleDefaultAnalogDriverInput: the cleanup function in

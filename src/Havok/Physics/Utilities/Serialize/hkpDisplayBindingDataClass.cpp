@@ -2,7 +2,39 @@
 #include "havok/hkBase.h"
 
 extern "C" {
+extern char lbl_8323E53C[];
+extern char lbl_8323E56C[];
 extern char lbl_8323E59C[];
+}
+
+// cleanupLoadedObjecthkpDisplayBindingDataRigidBody: the cleanup function in
+// hkpDisplayBindingData::RigidBody's hkTypeInfo
+// (HK_REFLECTION_DEFINE_*, Common/Base/Reflection/hkTypeInfo.h). Destroys a loaded object in
+// place through its virtual destructor.
+
+void HK_CALL cleanupLoadedObjecthkpDisplayBindingDataRigidBody(void *p)
+{
+    static_cast<hkpDisplayBindingData::RigidBody *>(p)->~RigidBody();
+}
+
+extern "C" void *fn_82DE3F80(void)
+{
+    return lbl_8323E53C;
+}
+
+// cleanupLoadedObjecthkpDisplayBindingDataPhysicsSystem: the cleanup function in
+// hkpDisplayBindingData::PhysicsSystem's hkTypeInfo
+// (HK_REFLECTION_DEFINE_*, Common/Base/Reflection/hkTypeInfo.h). Destroys a loaded object in
+// place through its virtual destructor.
+
+void HK_CALL cleanupLoadedObjecthkpDisplayBindingDataPhysicsSystem(void *p)
+{
+    static_cast<hkpDisplayBindingData::PhysicsSystem *>(p)->~PhysicsSystem();
+}
+
+extern "C" void *fn_82DE3FA8(void)
+{
+    return lbl_8323E56C;
 }
 
 // cleanupLoadedObjecthkpDisplayBindingData: the cleanup function in hkpDisplayBindingData's hkTypeInfo

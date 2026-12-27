@@ -2,7 +2,8 @@ extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char
 
 #define CW_ASSERT(e, line) \
     if (!(e)) fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e, \
-        "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\statecompiler\\compilewithqueries.cpp", line)
+        "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\" \
+        "statecompiler\\compilewithqueries.cpp", line)
 
 #define E_COMPILEWITH_LAST 0x2c
 

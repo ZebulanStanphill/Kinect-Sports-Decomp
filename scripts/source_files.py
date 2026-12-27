@@ -36,15 +36,19 @@ def path_strings():
         o = pe + 24 + optional + 40 * i
         _, va, raw_size, raw = struct.unpack_from("<IIII", d, o + 8)
         sections.append((raw, raw_size, va))
-    for m in re.finditer(rb"[ -~]{4,}\.(?:cpp|c|h|inl)\0", d, re.I):
-        text = m.group()[:-1].decode()
-        p = re.search(r"([A-Za-z]:\\|\.\\|\.\.\\).*$", text)
-        if not p:
-            continue
-        off = m.start() + p.start()
-        for raw, raw_size, va in sections:
-            if raw <= off < raw + raw_size:
-                yield base + va + off - raw, p.group()
+    ascii = re.finditer(rb"[ -~]{4,}\.(?:cpp|c|h|inl)\0", d, re.I)
+    # XLip stores its paths as wide strings (__FILEW__), big-endian UTF-16 on the Xbox 360.
+    wide = re.finditer(rb"(?:\0[ -~]){4,}\0\.\0(?:c\0p\0p|c|h|i\0n\0l)\0\0", d, re.I)
+    for width, matches in ((1, ascii), (2, wide)):
+        for m in matches:
+            text = m.group()[:-width].decode("ascii" if width == 1 else "utf-16-be")
+            p = re.search(r"([A-Za-z]:\\|\.\\|\.\.\\).*$", text)
+            if not p:
+                continue
+            off = m.start() + width * p.start()
+            for raw, raw_size, va in sections:
+                if raw <= off < raw + raw_size:
+                    yield base + va + off - raw, p.group()
 
 
 def check_layout():

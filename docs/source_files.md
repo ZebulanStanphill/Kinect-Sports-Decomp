@@ -12,7 +12,7 @@ unit that holds it now, the original file, and the evidence.
 | `upstream` | The function is an exact twin of a function of an open-source library's upstream file: the same instructions, with only relocation targets differing (`km/libmatch.py identify`). The file is given as the folder this project uses for that copy of the library, followed by the upstream file name (see [licenses/README.md](licenses/README.md)). |
 | `upstream-ambiguous` | As `upstream`, but the function is a twin of functions in more than one upstream file (small functions that compile to the same code). All candidates are listed, separated by ` \| `. |
 
-The `assert` paths fall into four groups:
+The `assert` paths fall into five groups:
 
 | Paths | Code |
 | --- | --- |
@@ -20,6 +20,7 @@ The `assert` paths fall into four groups:
 | `D:\Work\R1SDK\Olympus_testing\...` | Rare's SDK, such as its Wwise audio layer (`r1sdk\sdk\soundscape\src\Wwise\`) and network library |
 | `D:\Work\Incubation\Olympus_Testing\Incubation\game\...` | the game's own code |
 | relative paths such as `.\World\hkpWorld.cpp` | Havok (the `hk` files) and a network library (`NetObj.cpp`, `LogUploader.cpp`, ...) built from their own folders |
+| `d:\work\external\xlip\1.0\...` and `.\XLip*.cpp` | Microsoft's external XLip 1.0 library, which stores its paths as wide strings (`__FILEW__`), big-endian UTF-16 |
 
 ## Layout
 
@@ -50,6 +51,7 @@ The folder is the original path with its build root replaced:
 | Havok's relative paths, such as `.\World\hkpWorld.cpp` | `Havok/<product>/.../file/`, such as `Havok/Physics/Dynamics/World/hkpWorld/`. The product is the one whose tree has the header at that relative path in the published Havok 6.6.0 SDK. The game has Havok 7.0.0, so a directory may differ. |
 | the network library's relative paths, such as `.\NetObj.cpp` | `R1SDK/NetworkLibrary/NetworkLibrary/file/`: these files are linked directly before the ones whose paths begin `D:\Work\R1SDK\Olympus_testing\NetworkLibrary\NetworkLibrary\`; their subfolder in it is not known |
 | `.\LogWriter.cpp`, `.\LogUploadManager.cpp`, `.\LogUploader.cpp` | `LogUploader/file/`: no string names their directory |
+| `.\XLipCultures.cpp`, `.\XLipComponent.cpp`, `.\XLipSettings.cpp`, `.\XLipDiskAssetMgr.cpp`, `.\XLipMem.cpp`, `.\XLipDebug.cpp` | `XLip/file/`: no string names their directory |
 | an open-source library's file | the folder of that copy of the library, such as `Scaleform/jpeg-6b/file/` |
 
 Folder names keep the spelling of the path in the game, which is lower case for the XDK.
