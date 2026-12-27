@@ -1,3 +1,4 @@
+/* SSA construction, value numbering, copy folding, phi folding, and constant propagation. */
 typedef struct Inst_82BB4080 Inst_82BB4080;
 typedef struct Block_82BB4080 Block_82BB4080;
 typedef struct Reg_82BB4080 Reg_82BB4080;
@@ -219,6 +220,11 @@ static __forceinline unsigned char HasValues(Key_82BB4080 *key)
     return 0;
 }
 
+static __forceinline unsigned int IsCommutative(int op)
+{
+    return lbl_8316FF50[op].flags & 1;
+}
+
 static __forceinline unsigned char IsConstant(int type)
 {
     return lbl_820E7F98[type].kind > 0 && lbl_820E7F98[type].kind <= 4;
@@ -230,13 +236,17 @@ static __forceinline unsigned char IsTemp(Inst_82BB4080 *inst)
            lbl_820E7F98[inst->type[0]].temporary;
 }
 
-static __forceinline void SetOutput(Inst_82BB4080 *inst, int type, int number, int fixed)
+static __forceinline Key_82BB4080 *InitKey_82BB4080(Key_82BB4080 *p, Inst_82BB4080 *inst,
+                                                    Context_82BB4080 *ctx)
 {
-    int *types = inst->type;
-    if (fixed)
-        inst->flags |= 0x40;
-    types[0] = type;
-    inst->number[0] = number;
+    p->inst = inst;
+    p->valid = 0;
+    p->values[0] = 3;
+    p->values[1] = 3;
+    p->context = ctx;
+    p->values[2] = 3;
+    p->values[3] = 3;
+    return p;
 }
 
 static __forceinline void SetNumber(Inst_82BB4080 *inst)
@@ -245,12 +255,26 @@ static __forceinline void SetNumber(Inst_82BB4080 *inst)
         inst->number[0] = inst->id;
 }
 
-#define SWAP(type, a, b)                                                                                     \
-    do {                                                                                                     \
-        type tmp = a;                                                                                        \
-        a = b;                                                                                               \
-        b = tmp;                                                                                             \
-    } while (0)
+static __forceinline void SwapPtr(Inst_82BB4080 **a, Inst_82BB4080 **b)
+{
+    Inst_82BB4080 *t = *a;
+    *a = *b;
+    *b = t;
+}
+
+static __forceinline void SwapU32(unsigned int *a, unsigned int *b)
+{
+    unsigned int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+static __forceinline void SwapInt(int *a, int *b)
+{
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
 
 void fn_82BB4080(Program_82BB4080 *self)
 {
@@ -265,8 +289,8 @@ void fn_82BB4080(Program_82BB4080 *self)
     copies = 0;
     expressions = 0;
     phis = 0;
-    depth = -1;
     propagated = 0;
+    depth = -1;
     fn_82BA03B8(&tables, self->context->heap);
     do {
         Inst_82BB4080 *inst;
@@ -274,11 +298,9 @@ void fn_82BB4080(Program_82BB4080 *self)
         unsigned int k;
         if ((unsigned char)((self->context->options >> 2) & 1)) {
             void *newTable = Allocate(self, 0x18);
-            if (newTable)
-                fn_82BAF3D8(newTable, self->context->heap, fn_82BB2BE8, fn_82BB2CF8, 16);
-            else
-                newTable = 0;
-            table = newTable;
+            table = newTable
+                        ? (fn_82BAF3D8(newTable, self->context->heap, fn_82BB2BE8, fn_82BB2CF8, 16), newTable)
+                        : 0;
             Push(&tables, table);
             depth++;
         }
@@ -286,144 +308,156 @@ void fn_82BB4080(Program_82BB4080 *self)
             Reg_82BB4080 *dest;
             Key_82BB4080 *key;
             int i, j;
-            if (!(inst->flags & 1) || inst->vt->skip24(inst) || inst->vt->skip28(inst))
-                continue;
-            dest = inst->reg[0];
-            if (dest) {
-                if (dest->fixed) {
-                    SetOutput(inst, inst->type[0], dest->number, 1);
-                } else if (dest->vt->isTemp(dest)) {
-                    SetOutput(inst, 0, inst->id, 0);
+            if ((inst->flags & 1) && !inst->vt->skip24(inst) && !inst->vt->skip28(inst)) {
+                dest = inst->reg[0];
+                if (dest) {
+                    int num;
+                    if (dest->fixed) {
+                        int *types = inst->type;
+                        int type = inst->type[0];
+                        unsigned int f = inst->flags;
+                        num = dest->number;
+                        types[0] = type;
+                        inst->flags = f | 0x40;
+                        goto set_num;
+                    } else if (dest->vt->isTemp(dest)) {
+                        inst->type[0] = 0;
+                        num = inst->id;
+                    set_num:
+                        inst->number[0] = num;
+                    }
                 }
-            }
-            if (inst->vt->markBlock(inst)) {
-                inst->block->flags |= 1;
-                inst->block->flags |= 2;
-            }
-            if (inst->type[0] == 0x1f && inst->number[0] == 2)
-                inst->block->flags |= 4;
+                if (inst->vt->markBlock(inst)) {
+                    inst->block->flags |= 1;
+                    inst->block->flags |= 2;
+                }
+                if (inst->type[0] == 0x1f && inst->number[0] == 2)
+                    inst->block->flags |= 4;
 
-            {
-                Key_82BB4080 *p = (Key_82BB4080 *)Allocate(self, sizeof(*p));
-                if (p) {
-                    Context_82BB4080 *ctx = self->context;
-                    p->inst = inst;
-                    p->valid = 0;
-                    for (i = 0; i < 4; i++)
-                        p->values[i] = 3;
-                    key = p;
-                    p->context = ctx;
-                } else {
-                    key = 0;
+                {
+                    Key_82BB4080 *p = (Key_82BB4080 *)Allocate(self, sizeof(*p));
+                    key = p ? InitKey_82BB4080(p, inst, self->context) : 0;
                 }
-            }
 
-            /* Fold a phi only once all its incoming edges have been visited. */
-            if (inst->vt->asPhi(inst)) {
-                if ((unsigned char)((self->context->options >> 2) & 1) && AllParmsSet(inst) &&
-                    expressions < self->context->maxExpressions) {
-                    unsigned char same = fn_82BB2C90(inst);
-                    unsigned char found;
-                    if (same)
-                        fn_82BC6160(block, inst->reg[0], inst->input[1]->reg[0]->stack->top->value);
-                    found = 0;
-                    if (!same) {
-                        void *tab = *At(&tables, depth);
-                        Key_82BB4080 *old = fn_82BB3148(tab, key, self->context);
-                        if (old) {
-                            found = 1;
-                            fn_82BC6160(block, inst->reg[0], old);
-                        }
-                    }
-                    if (!same && !found) {
-                        fn_82BB3358(table, key);
-                    } else {
-                        inst->vt->remove(inst);
-                        phis++;
-                        continue;
-                    }
-                }
-            } else {
-                if ((unsigned char)((self->context->options >> 1) & 1) && fn_82BABD38(inst) &&
-                    !IsConstant(inst->input[1] ? inst->input[1]->type[0] : inst->type[1]) &&
-                    (!(unsigned char)((inst->flags >> 6) & 1) || fn_82BB1BB8(self, inst->number[0])) &&
-                    copies < self->context->maxCopies) {
-                    Reg_82BB4080 *reg = inst->reg[1];
-                    Key_82BB4080 *src = fn_82BC0B00(reg, self->entry, self->context);
-                    fn_82BC6160(block, inst->reg[0], src);
-                    inst->vt->remove(inst);
-                    copies++;
-                    continue;
-                }
-                for (i = 1; i <= inst->numInputs; ++i) {
-                    Reg_82BB4080 *reg = inst->reg[i];
-                    SSA_ASSERT(reg != 0, "vReg != 0", 0x486);
-                    sources[i] = fn_82BC0B00(reg, self->entry, self->context)->inst;
-                }
-                if (lbl_8316FF50[inst->opcode].flags & 1) {
-                    if ((IsConstant(sources[1]->type[0]) && sources[2]->type[0] == 0) ||
-                        (sources[1]->type[0] == 0 && sources[2]->type[0] == 0 &&
-                         sources[1]->id > sources[2]->id)) {
-                        SWAP(Inst_82BB4080 *, sources[2], sources[1]);
-                        SWAP(unsigned int, inst->swizzle[2], inst->swizzle[1]);
-                        SWAP(unsigned char, inst->negate[1], inst->negate[2]);
-                        SWAP(unsigned char, inst->absolute[1], inst->absolute[2]);
-                        SWAP(int, inst->interp[1], inst->interp[2]);
-                    }
-                }
-                if ((unsigned char)((self->context->options >> 2) & 1) &&
-                    expressions < self->context->maxExpressions) {
-                    if (IsTemp(inst) && inst->numInputs > 0) {
-                        for (i = depth; i >= 0; --i) {
-                            void *tab = *At(&tables, i);
+                /* Fold a phi only once all its incoming edges have been visited. */
+                if (inst->vt->asPhi(inst)) {
+                    if ((unsigned char)((self->context->options >> 2) & 1) && AllParmsSet(inst) &&
+                        expressions < self->context->maxExpressions) {
+                        unsigned char same = fn_82BB2C90(inst);
+                        unsigned char found;
+                        if (same)
+                            fn_82BC6160(block, inst->reg[0], inst->input[1]->reg[0]->stack->top->value);
+                        found = 0;
+                        if (!same) {
+                            void *tab = *At(&tables, depth);
                             Key_82BB4080 *old = fn_82BB3148(tab, key, self->context);
                             if (old) {
+                                found = 1;
                                 fn_82BC6160(block, inst->reg[0], old);
-                                inst->vt->remove(inst);
-                                expressions++;
-                                if (key)
-                                    fn_82B7BEB0(((unsigned int *)key)[-1], (unsigned int *)key - 1);
-                                goto nextInst;
                             }
                         }
-                        fn_82BB3358(table, key);
-                    } else if (inst->numOutputs) {
-                        SSA_ASSERT(!HasValues(key), "!cv_inst->HasValues()", 0x4c8);
-                        fn_82BB31A0(key);
-                    }
-                }
-                for (i = 1; i <= inst->numInputs; ++i) {
-                    Inst_82BB4080 *src;
-                    if ((unsigned char)((self->context->options >> 3) & 1) &&
-                        fn_82BB33A0(inst, src = sources[i], i) &&
-                        (!(unsigned char)((src->flags >> 6) & 1) || fn_82BB1BB8(self, src->number[0])) &&
-                        i <= inst->vt->numSources(inst) && !src->centroid && !fn_82BC27A0(src, 1)) {
-                        unsigned char srcNeg = src->negate[1];
-                        unsigned char srcAbs = src->absolute[1];
-                        unsigned char absolute = inst->absolute[i];
-                        inst->absolute[i] |= srcAbs;
-                        inst->negate[i] ^= !absolute & srcNeg;
-                        if (lbl_820DFE24 == inst->swizzle[i]) {
-                            inst->swizzle[i] = src->swizzle[1];
+                        if (!same && !found) {
+                            fn_82BB3358(table, key);
                         } else {
-                            for (j = 0; j < 4; j++) {
-                                int channel = inst->vt->component(inst, i, j);
-                                inst->vt->setComponent(inst, i, j, src->vt->component(src, 1, channel));
-                            }
+                            inst->vt->remove(inst);
+                            phis++;
+                            goto nextInst;
                         }
-                        fn_82BA05E8(inst, i, src->input[1]);
-                        propagated++;
-                    } else {
-                        fn_82BA05E8(inst, i, sources[i]);
                     }
-                    inst->type[i] = 0x30;
-                    inst->number[i] = -1;
-                    inst->reg[i] = 0;
+                } else {
+                    if ((unsigned char)((self->context->options >> 1) & 1) && fn_82BABD38(inst) &&
+                        !IsConstant(inst->input[1] ? inst->input[1]->type[0] : inst->type[1]) &&
+                        (!(unsigned char)((inst->flags >> 6) & 1) || fn_82BB1BB8(self, inst->number[0])) &&
+                        copies < self->context->maxCopies) {
+                        Reg_82BB4080 *reg = inst->reg[1];
+                        Key_82BB4080 *src = fn_82BC0B00(reg, self->entry, self->context);
+                        fn_82BC6160(block, inst->reg[0], src);
+                        inst->vt->remove(inst);
+                        copies++;
+                        goto nextInst;
+                    }
+                    for (i = 1; i <= inst->numInputs; ++i) {
+                        Reg_82BB4080 *reg = inst->reg[i];
+                        SSA_ASSERT(reg != 0, "vReg != 0", 0x486);
+                        sources[i] = fn_82BC0B00(reg, self->entry, self->context)->inst;
+                    }
+                    if (IsCommutative(inst->opcode)) {
+                        if ((IsConstant(sources[1]->type[0]) && sources[2]->type[0] == 0) ||
+                            (sources[1]->type[0] == 0 && sources[2]->type[0] == 0 &&
+                             sources[1]->id > sources[2]->id)) {
+                            SwapPtr(&sources[1], &sources[2]);
+                            SwapU32(&inst->swizzle[2], &inst->swizzle[1]);
+                            {
+                                unsigned char a1 = inst->absolute[1];
+                                unsigned char a2 = inst->absolute[2];
+                                inst->absolute[1] = a2;
+                                {
+                                    unsigned char n2 = inst->negate[2];
+                                    inst->negate[2] = inst->negate[1];
+                                    inst->negate[1] = n2;
+                                }
+                                inst->absolute[2] = a1;
+                            }
+                            SwapInt(&inst->interp[1], &inst->interp[2]);
+                        }
+                    }
+                    if ((unsigned char)((self->context->options >> 2) & 1) &&
+                        expressions < self->context->maxExpressions) {
+                        if (IsTemp(inst) && inst->numInputs > 0) {
+                            for (i = depth; i >= 0; --i) {
+                                void *tab = *At(&tables, i);
+                                Key_82BB4080 *old = fn_82BB3148(tab, key, self->context);
+                                if (old) {
+                                    fn_82BC6160(block, inst->reg[0], old);
+                                    inst->vt->remove(inst);
+                                    expressions++;
+                                    if (key)
+                                        fn_82B7BEB0(((unsigned int *)key)[-1], (unsigned int *)key - 1);
+                                    goto nextInst;
+                                }
+                            }
+                            fn_82BB3358(table, key);
+                        } else if (inst->numOutputs) {
+                            SSA_ASSERT(!HasValues(key), "!cv_inst->HasValues()", 0x4c8);
+                            fn_82BB31A0(key);
+                        }
+                    }
+                    for (i = 1; i <= inst->numInputs; ++i) {
+                        Inst_82BB4080 *src;
+                        if ((unsigned char)((self->context->options >> 3) & 1) &&
+                            fn_82BB33A0(inst, src = sources[i], i) &&
+                            (!(unsigned char)((src->flags >> 6) & 1) ||
+                             fn_82BB1BB8(self, src->number[0])) &&
+                            i <= inst->vt->numSources(inst) && !src->centroid && !fn_82BC27A0(src, 1)) {
+                            unsigned char srcNeg = src->negate[1];
+                            unsigned char srcAbs = src->absolute[1];
+                            unsigned char absolute = inst->absolute[i];
+                            unsigned int ident;
+                            inst->absolute[i] |= srcAbs;
+                            inst->negate[i] ^= !absolute & srcNeg;
+                            ident = lbl_820DFE24;
+                            if (inst->swizzle[i] == ident) {
+                                inst->swizzle[i] = src->swizzle[1];
+                            } else {
+                                for (j = 0; j < 4; j++) {
+                                    int channel = inst->vt->component(inst, i, j);
+                                    inst->vt->setComponent(inst, i, j, src->vt->component(src, 1, channel));
+                                }
+                            }
+                            fn_82BA05E8(inst, i, src->input[1]);
+                            propagated++;
+                        } else {
+                            fn_82BA05E8(inst, i, sources[i]);
+                        }
+                        inst->type[i] = 0x30;
+                        inst->number[i] = -1;
+                        inst->reg[i] = 0;
+                    }
                 }
+                for (i = 0; i < inst->numOutputs; ++i)
+                    fn_82BC6160(block, inst->reg[i], key);
+                SetNumber(inst);
             }
-            for (i = 0; i < inst->numOutputs; ++i)
-                fn_82BC6160(block, inst->reg[i], key);
-            SetNumber(inst);
         nextInst:;
         }
 

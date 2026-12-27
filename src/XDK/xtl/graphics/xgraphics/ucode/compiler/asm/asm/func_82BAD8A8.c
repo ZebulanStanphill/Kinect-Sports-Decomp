@@ -56,6 +56,14 @@ typedef struct InstVtbl_82BAD8A8 {
 
 #define VTABLE(inst) ((InstVtbl_82BAD8A8 *)(inst)->vt)
 extern int *fn_82BC0088(Predicates_82BAD8A8 *, unsigned int);
+
+/* The constant destination masks share storage with the assembler swizzle table. */
+static const struct {
+    XdkSwizzleConst disabled, dest, y, z, w;
+} destMasks = {
+    {{1, 1, 1, 1}}, {{1, 1, 1, 0}}, {{1, 1, 1, 1}}, {{2, 2, 2, 2}}, {{3, 3, 3, 3}}
+};
+
 /* Consecutive masks and selectors, with the W selector at +0x10. */
 extern const struct {
     XdkSwizzle disabled, dest, y, z, w;
@@ -113,8 +121,8 @@ void fn_82BAD8A8(Branch_82BAD8A8 *branch, Assembler_82BAD8A8 *assembler)
         } else {
             if (branch->constant) {
                 inst->operand[0] = 0;
-                inst->swizzle[0] = lbl_820DF0C0.disabled;
                 inst->type[0] = 0;
+                inst->swizzle[0] = destMasks.disabled.swizzle;
             } else {
                 load = fn_82BA92B0(assembler);
                 if (!load)

@@ -97,8 +97,37 @@ struct ExpansionTables {
     int addressType[4];
 };
 
+struct ExpansionConstHead {
+    XdkSwizzleConst mul[3];
+    XdkSwizzleConst mov[3];
+    XdkSwizzleConst broadcast[4];
+    float shiftScale[6];
+    int cmpMap[7];
+};
+
+struct ExpansionZeroPair {
+    XdkSwizzleConst upper;
+    XdkSwizzleConst zero;
+};
+
+struct ExpansionOnePair {
+    XdkSwizzleConst one;
+    XdkSwizzleConst next;
+};
+
 extern "C" {
-extern const ExpansionTables lbl_820E4EC8;
+/* Consecutive read-only selector tables in the expansion constant pool. */
+static const ExpansionConstHead s_expansionConsts = {
+    {{{0, 1, 1, 1}}, {{0, 0, 1, 1}}, {{0, 0, 0, 1}}},
+    {{{1, 0, 0, 0}}, {{1, 1, 0, 0}}, {{1, 1, 1, 0}}},
+    {{{0, 0, 0, 0}}, {{1, 1, 1, 1}}, {{2, 2, 2, 2}}, {{3, 3, 3, 3}}},
+    {2.0f, 4.0f, 8.0f, 0.5f, 0.25f, 0.125f},
+    {2, 3, 1, 7, 4, 5, 6},
+};
+static const XdkSwizzleConst s_identitySwizzle = {{0, 1, 2, 3}};
+static const ExpansionZeroPair s_zeroSwizzle = {{{4, 5, 6, 7}}, {{0, 0, 0, 0}}};
+static const ExpansionOnePair s_oneSwizzle = {{{1, 1, 1, 1}}, {{0, 1, 1, 1}}};
+
 extern void fn_82AB15D0(int, const char *, ...);
 extern void *fn_82B7BD28(void *, unsigned int);
 extern void fn_82B7C800(void *, const char *, ...);
@@ -230,7 +259,6 @@ void Expander::expand(void *list, const unsigned int *opcode, ILSource *src, Xdk
     int temp = 0;
     int offset = 0;
     XdkIRInst *inst;
-    const ExpansionTables &selectors = lbl_820E4EC8;
 
     if (relative) {
         /* The optional modifier word precedes the relative address. */
@@ -249,7 +277,8 @@ void Expander::expand(void *list, const unsigned int *opcode, ILSource *src, Xdk
             addrReg = loop->index;
             counter = fn_82BAFE48(cfg->regs, 39, addrReg);
             if (type == 1) {
-                reg = fn_82BAFE48(cfg->regs, 40, addrReg);
+                XdkVRegTable *regs = cfg->regs;
+                reg = fn_82BAFE48(regs, 40, addrReg);
                 defineLoopReg(cfg, loop, reg, counter);
                 index = addrReg;
                 offset = original;
@@ -299,13 +328,13 @@ void Expander::expand(void *list, const unsigned int *opcode, ILSource *src, Xdk
             first = first ? fn_82BC3B08(first, 128, cfg->ctx) : 0;
             first->operand[0] = addrReg;
             first->type[0] = 34;
-            first->swizzle[0] = selectors.one;
+            first->swizzle[0] = s_oneSwizzle.one.swizzle;
             ((SwizzleTarget *)first)->setDestSwizzle(0, component, 0);
             first->operand[1] = 1;
             first->type[1] = 31;
             second = allocInst(cfg->ctx);
             second = second ? fn_82BC3B08(second, 128, cfg->ctx) : 0;
-            type = selectors.addressType[component];
+            type = ((const ExpansionTables *)&s_expansionConsts)->addressType[component];
             int irType = cfg->regTypes[type].ir;
             second->operand[0] = addrReg;
             second->type[0] = irType;
@@ -334,7 +363,7 @@ void Expander::expand(void *list, const unsigned int *opcode, ILSource *src, Xdk
             temp = --cfg->ctx->nextTemp;
             inst = fn_82BC24F0(49, cfg->ctx);
             applyRelative(inst, src, offset, relative);
-            swizzle = selectors.identity;
+            swizzle = s_identitySwizzle.swizzle;
             inst->operand[0] = temp;
             inst->type[0] = 0;
             int irType = cfg->regTypes[type].ir;
@@ -364,8 +393,8 @@ void Expander::expand(void *list, const unsigned int *opcode, ILSource *src, Xdk
                 if (!temp)
                     temp = --cfg->ctx->nextTemp;
                 inst = fn_82BC24F0(18, cfg->ctx);
-                inst->type[0] = 0;
                 inst->operand[0] = temp;
+                inst->type[0] = 0;
                 setSource(inst, cfg, type, index);
                 inst->negate[1] = 1;
                 applySource(inst, src, original, index, offset, relative);
@@ -380,8 +409,8 @@ void Expander::expand(void *list, const unsigned int *opcode, ILSource *src, Xdk
                     temp = --ctx->nextTemp;
                 }
                 inst = fn_82BC24F0(18, cfg->ctx);
-                inst->operand[0] = temp;
                 inst->type[0] = 0;
+                inst->operand[0] = temp;
                 setSource(inst, cfg, type, index);
                 applySource(inst, src, original, index, offset, relative);
                 fn_82BC34D8(inst, cfg, 2, 0.5f, 0.5f, 0.5f, 0.5f);
@@ -477,16 +506,16 @@ void Expander::expand(void *list, const unsigned int *opcode, ILSource *src, Xdk
                     XdkIRInst *rcp, *mul, *mov;
                     if (divY) {
                         component = 1;
-                        mulMask = selectors.mul[0];
-                        movMask = selectors.mov[0];
+                        mulMask = s_expansionConsts.mul[0].swizzle;
+                        movMask = s_expansionConsts.mov[0].swizzle;
                     } else if (divZ) {
                         component = 2;
-                        mulMask = selectors.mul[1];
-                        movMask = selectors.mov[1];
+                        mulMask = s_expansionConsts.mul[1].swizzle;
+                        movMask = s_expansionConsts.mov[1].swizzle;
                     } else if (divW) {
                         component = 3;
-                        mulMask = selectors.mul[2];
-                        movMask = selectors.mov[2];
+                        mulMask = s_expansionConsts.mul[2].swizzle;
+                        movMask = s_expansionConsts.mov[2].swizzle;
                     }
                     rcp = fn_82BC24F0(62, cfg->ctx);
                     XdkIRContext *ctx = cfg->ctx;
@@ -514,7 +543,7 @@ void Expander::expand(void *list, const unsigned int *opcode, ILSource *src, Xdk
                     mul->type[2] = 0;
                     mul->operand[2] = temp;
                     swizzle = mul->swizzle[1];
-                    rcp->swizzle[1] = selectors.broadcast[swizzle.channel[component]];
+                    rcp->swizzle[1] = s_expansionConsts.broadcast[swizzle.channel[component]].swizzle;
                     mul->swizzle[0] = mulMask;
                     mov->swizzle[0] = movMask;
                     fn_82BBFE50(list, rcp);
@@ -563,11 +592,11 @@ void Expander::expand(void *list, const unsigned int *opcode, ILSource *src, Xdk
                         if (src->bits.modified)
                             src->word[1] &= ~0x100000;
                     }
-                    mask = selectors.zero;
-                    mask.channel[3] = !(neg & 0x8000);
+                    mask = s_zeroSwizzle.zero.swizzle;
                     mask.channel[0] = !(neg & 8);
                     mask.channel[1] = !(neg & 0x80);
                     mask.channel[2] = !(neg & 0x800);
+                    mask.channel[3] = !(neg & 0x8000);
                     inst->swizzle[0] = mask;
                     fn_82BBFE50(list, inst);
                     if (src->bits.modified)

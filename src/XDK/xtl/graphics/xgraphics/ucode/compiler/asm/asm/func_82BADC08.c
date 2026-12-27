@@ -54,17 +54,14 @@ extern int fn_82BB1DA0(XdkCFG *);
 extern void fn_82BC34D8(XdkIRInst *, XdkCFG *, int, float, float, float, float);
 extern void fn_82BAD830(XdkBasicBlock *, Assembler_82BADC08 *);
 extern const float lbl_820540D0, lbl_820DFA04;
-/* The shared selector table is addressed from its W entry. */
-typedef struct Selectors_82BADC08 {
-    XdkSwizzle dest, y, z, w;
-} Selectors_82BADC08;
 
-extern const XdkSwizzle lbl_820DF0D0;
-
-static __forceinline const Selectors_82BADC08 *Selectors(void)
-{
-    return (const Selectors_82BADC08 *)((const char *)&lbl_820DF0D0 - 0xc);
-}
+/* The shared selector table lays out write-W, Y, Z immediately before W. */
+static const struct {
+    XdkSwizzleConst dest, y, z;
+} selDest = {
+    {{1, 1, 1, 0}}, {{1, 1, 1, 1}}, {{2, 2, 2, 2}}
+};
+static const XdkSwizzleConst selW = {{3, 3, 3, 3}};
 
 static __forceinline int Temp(Assembler_82BADC08 *assembler)
 {
@@ -79,8 +76,11 @@ static __forceinline void SetStackValue(XdkIRInst *inst, XdkCFG *cfg, float valu
 
     fn_82BC34D8(inst, cfg, 2, value, value, value, value);
     inst->operand[0] = reg;
-    inst->type[0] = 0;
-    mask = Selectors()->dest;
+    {
+        int *type = &inst->type[0];
+        *type = 0;
+    }
+    mask = selDest.dest.swizzle;
     inst->swizzle[0] = mask;
 }
 
@@ -134,19 +134,26 @@ void fn_82BADC08(Branch_82BADC08 *branch, Assembler_82BADC08 *assembler, XdkCFG 
             SetStackValue(inst, branch->block.owningCFG, lbl_820540D0, reg);
         else
             SetStackValue(inst, branch->block.owningCFG, lbl_820DFA04, reg);
-        inst->pad34 = predicate;
-        inst->flags |= 4;
+        {
+            unsigned int *flags = &inst->flags;
+            unsigned int updated = *flags | 4;
+            inst->pad34 = predicate;
+            *flags = updated;
+        }
         fn_82BC5538(&branch->block, inst);
 
         inst = fn_82BC24F0(0x5a, branch->block.ctx);
         reg = Temp(assembler);
-        mask = Selectors()->dest;
+        mask = selDest.dest.swizzle;
         inst->type[0] = 0;
         inst->operand[0] = reg;
         inst->swizzle[0] = mask;
         fn_82BA05E8(inst, 1, input);
-        inst->swizzle[1] = Selectors()->w;
-        inst->pad34 = predicate;
+        inst->swizzle[1] = selW.swizzle;
+        {
+            unsigned int *pred = &inst->pad34;
+            *pred = predicate;
+        }
         inst->flags &= ~4;
         fn_82BC5538(&branch->block, inst);
         fn_82BBFD60(branch->comparison);

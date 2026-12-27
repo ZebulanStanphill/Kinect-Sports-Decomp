@@ -51,7 +51,7 @@ typedef union Word_82B7E460 {
     } channels;
 
     struct {
-        unsigned int h : 4, g : 4, f : 3, e : 1, d : 4, c : 4, b : 4, a : 4, low : 4;
+        unsigned int h : 4, g : 4, ef : 4, d : 4, c : 4, b : 4, a : 4, low : 4;
     } pattern;
 } Word_82B7E460;
 
@@ -70,14 +70,6 @@ typedef struct MapInfo_82B7E460 {
     Mapping_82B7E460 *entries;
 } MapInfo_82B7E460;
 
-typedef struct StateList_82B7E460 {
-    unsigned int state[67];
-
-    struct {
-        unsigned int state, count;
-    } array[6];
-} StateList_82B7E460;
-
 typedef struct Interpolator_82B7E460 {
     unsigned int used;
     int pad04[4];
@@ -93,7 +85,29 @@ typedef struct Format_82B7E460 {
 } Format_82B7E460;
 
 extern MapInfo_82B7E460 lbl_8316D918;
-extern const StateList_82B7E460 lbl_820DB6F0;
+static const unsigned int s_scalarStates[67] = {
+    0x28c, 0x28d, 0x274, 0x279, 0x27a, 0x27f, 0x280, 0x285,
+    0x286, 0x28b, 0x58, 0x59, 0x5a, 0x5b, 0x46, 0x23,
+    0x24, 0x25, 0x4b, 0x4a, 0x47, 0x49, 0x48, 0x4f,
+    0x4c, 0x4e, 0x4d, 0x86, 0x7e, 0x5c, 0x5d, 0x5e,
+    0x23a, 0x23b, 0x9b, 0x9c, 0x9d, 0x243, 0x3bc, 0x23e,
+    0x23f, 0x240, 0x241, 0x3cf, 0x3d0, 0x3d1, 0x3d2, 0x9f,
+    0xa0, 0xa1, 0xa2, 0x29c, 0x29b, 0x3a8, 0x3a9, 0x3aa,
+    0x242, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x2c,
+    0x83, 0x84, 0x85,
+};
+
+typedef struct ArrayState_82B7E460 {
+    unsigned int state, count;
+} ArrayState_82B7E460;
+static const ArrayState_82B7E460 s_arrayStates[6] = {
+    { 0x21, 4 },
+    { 0x7, 6 },
+    { 0x8, 6 },
+    { 0x9, 6 },
+    { 0xa, 6 },
+    { 0xb, 6 },
+};
 extern const float lbl_82011638;
 extern void fn_82AB15D0(int level, const char *fmt, ...);
 extern unsigned int fn_82AB6EC0(void *, unsigned int);
@@ -139,18 +153,18 @@ void fn_82B7E460(XdkSsmCompiledProgram *pCP, void *pAS)
     CP_ASSERT(pCP, "pCP", 0x28f);
     CP_ASSERT(pAS, "pAS", 0x290);
     for (i = 0; i < 67; i++) {
-        unsigned int state = lbl_820DB6F0.state[i];
+        unsigned int state = s_scalarStates[i];
         Mapping_82B7E460 *m = &map[state];
         MAPPED(m) &= ~m->mask;
         MAPPED(m) |= (STATE(state) << m->shift) & m->mask;
     }
     for (i = 0; i < 6; i++) {
-        for (j = 0; j < lbl_820DB6F0.array[i].count; j++) {
+        for (j = 0; j < s_arrayStates[i].count; j++) {
             unsigned int data;
-            unsigned int index = fn_82B7E130(pAS, lbl_820DB6F0.array[i].state, j, &data);
-            Mapping_82B7E460 *m = &map[index];
-            MAPPED(m) &= ~m->mask;
-            MAPPED(m) |= (data << m->shift) & m->mask;
+            unsigned int index = fn_82B7E130(pAS, s_arrayStates[i].state, j, &data);
+            fn_82B7F488(pCP, map[index].set)->words[map[index].index] &= ~map[index].mask;
+            fn_82B7F488(pCP, map[index].set)->words[map[index].index] |=
+                (data << map[index].shift) & map[index].mask;
         }
     }
 
@@ -346,22 +360,20 @@ void fn_82B7E460(XdkSsmCompiledProgram *pCP, void *pAS)
             rs3[13].word = 0;
             rs3[13].pattern.low = last;
             rs3[13].pattern.b = last;
-            rs3[13].word |= (last & 15) << 16;
-            rs3[13].word |= (last & 15) << 24;
+            rs3[13].pattern.d = last;
+            rs3[13].pattern.g = last;
             rs3[13].pattern.a = 0;
-            rs3[13].word |= (count & 15) << 12;
-            rs3[13].word |= (count & 7) << 21;
+            rs3[13].pattern.c = count;
+            rs3[13].pattern.ef = count * 2;
             rs3[13].pattern.h = 0;
-            rs3[13].pattern.e = 0;
             rs3[14].pattern.low = 7;
             rs3[14].pattern.b = 7;
             rs3[14].pattern.d = 7;
             rs3[14].pattern.g = last;
             rs3[14].pattern.a = 0;
             rs3[14].pattern.c = 2;
-            rs3[14].pattern.f = 2;
+            rs3[14].pattern.ef = 4;
             rs3[14].pattern.h = 6;
-            rs3[14].pattern.e = 0;
         } else if (rs3[4].word == 2) {
             rs3[9].word = 4;
             rs3[11].nibble.value = 1;
@@ -386,10 +398,9 @@ void fn_82B7E460(XdkSsmCompiledProgram *pCP, void *pAS)
             rs3[13].pattern.d = last;
             rs3[13].pattern.g = last;
             rs3[13].pattern.a = 0;
-            rs3[13].pattern.f = count;
             rs3[13].pattern.c = count;
+            rs3[13].pattern.ef = count * 2;
             rs3[13].pattern.h = 0;
-            rs3[13].pattern.e = 0;
             rs3[14].word = 0;
         }
     }
@@ -443,7 +454,7 @@ void fn_82B7E460(XdkSsmCompiledProgram *pCP, void *pAS)
     rs4[27].options.e = STATE(0x2a5);
     rs4[27].options.f = STATE(0x2a6);
     rs4[27].options.g = STATE(0x2a7);
-    rs4[32].channels.x = STATE(0x2aa);
+    rs4[32].word = (rs4[32].word & ~7u) | (STATE(0x2aa) & 7u);
     rs4[32].channels.y = STATE(0x2ac);
     rs4[32].channels.z = STATE(0x2ab);
     rs4[32].channels.w = STATE(0x2ad);

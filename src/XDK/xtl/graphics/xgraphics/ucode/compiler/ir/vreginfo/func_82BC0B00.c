@@ -44,6 +44,15 @@ extern XdkIRInst *fn_82BC3A28(void *, XdkVRegInfo *, XdkIRContext *);
 extern void fn_82BC0A30(XdkVRegInfo *, XdkIRInst *);
 extern void fn_82BC6160(XdkBasicBlock *, XdkVRegInfo *, Value_82BC0B00 *);
 
+static __forceinline XdkIRInst *NewImportInst(XdkVRegInfo *self, XdkIRContext *compiler)
+{
+    void *arena = compiler->heap;
+    void **memory = fn_82B7BD28(arena, sizeof(XdkIRInst) + sizeof(void *));
+
+    *memory = arena;
+    return memory + 1 ? fn_82BC3A28(memory + 1, self, compiler) : 0;
+}
+
 static __forceinline Value_82BC0B00 *InitValue(Value_82BC0B00 *value, XdkIRInst *node,
                                                XdkIRContext *compiler)
 {
@@ -123,20 +132,14 @@ Value_82BC0B00 *fn_82BC0B00(XdkVRegInfo *self, XdkBasicBlock *block, XdkIRContex
             value = NewValue(source, compiler);
             SetValue(reg, block->id, value);
         }
+    } else if (RegVtbl(self)->canImport(self)) {
+        node = NewImportInst(self, compiler);
     } else {
-        void *arena;
-        void **memory;
-
-        if (!RegVtbl(self)->canImport(self)) {
-            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", lbl_82196F10,
-                        "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\"
-                        "compiler\\ir\\vreginfo.cpp",
-                        0xec);
-        }
-        arena = compiler->heap;
-        memory = fn_82B7BD28(arena, sizeof(XdkIRInst) + sizeof(void *));
-        *memory = arena;
-        node = memory + 1 ? fn_82BC3A28(memory + 1, self, compiler) : 0;
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", lbl_82196F10,
+                    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\"
+                    "compiler\\ir\\vreginfo.cpp",
+                    0xec);
+        node = NewImportInst(self, compiler);
     }
     node->reg[0] = self;
     fn_82BC0A30(self, node);

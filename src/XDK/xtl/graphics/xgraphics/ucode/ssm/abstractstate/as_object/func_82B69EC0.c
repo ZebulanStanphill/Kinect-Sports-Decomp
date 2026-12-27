@@ -1,5 +1,6 @@
 #include "xdk/ucode_ssm.h"
 #include "libc/string.h"
+#pragma intrinsic(memcpy)
 
 typedef struct XdkASBufferDesc {
     unsigned int words[3];
@@ -59,10 +60,10 @@ XdkASObject *fn_82B69EC0(void *owner, unsigned int flags)
     if (obj) {
         obj->owner = owner;
         obj->flags = flags;
-        obj->device = *pDeviceCI;
-        obj->object = *pObjectCI;
-        obj->map = *pASMapInfo;
-        obj->constants = *pAsConstInfo;
+        memcpy(&obj->device, pDeviceCI, sizeof(obj->device));
+        memcpy(&obj->object, pObjectCI, sizeof(obj->object));
+        memcpy(&obj->map, pASMapInfo, sizeof(obj->map));
+        memcpy(&obj->constants, pAsConstInfo, sizeof(obj->constants));
 
         obj->states = fn_82B69D10(obj, pASMapInfo->stateCount * sizeof(unsigned int));
         obj->dirty = fn_82B69D10(obj, bitBytes(pASMapInfo->bitCount));
