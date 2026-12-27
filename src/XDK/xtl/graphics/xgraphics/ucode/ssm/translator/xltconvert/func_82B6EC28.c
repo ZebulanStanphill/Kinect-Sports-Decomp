@@ -1,142 +1,141 @@
-#define true 1
-extern unsigned int *auStack_80;
-extern int fn_82AB15D0();
-extern int fn_82B7F830();
-extern int fn_82B9CF38();
-extern int fn_82B9D1D8();
-extern int fn_82B9D5A8();
-extern unsigned int iStack_90;
-extern unsigned int iStack_9c;
-extern unsigned int iStack_a0;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_84;
-extern unsigned int uStack_88;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_94;
-extern unsigned int uStack_98;
+#include "xdk/ucode_ssm.h"
 
+typedef struct VertexFetch {
+    unsigned int opcode : 5;
+    unsigned int srcReg : 6;
+    unsigned int srcRegAm : 1;
+    unsigned int dstReg : 6;
+    unsigned int dstRegAm : 1;
+    unsigned int mustBeOne : 1;
+    unsigned int constIndex : 5;
+    unsigned int constSlot : 2;
+    unsigned int prefetchCount : 3;
+    unsigned int srcSwizzle : 2;
 
-void fn_82B6EC28(int param_1,unsigned int param_2,unsigned __int64 param_3,unsigned int param_4,unsigned int param_5)
+    unsigned int dstX : 3;
+    unsigned int dstY : 3;
+    unsigned int dstZ : 3;
+    unsigned int dstW : 3;
+    unsigned int normalize : 1;
+    unsigned int roundIndex : 1;
+    unsigned int reserved : 2;
+    unsigned int format : 6;
+    unsigned int signedRfMode : 2;
+    unsigned int exponent : 5;
+    unsigned int miniFetch : 1;
+    unsigned int predSelect : 1;
+    unsigned int predCondition : 1;
 
+    unsigned int stride : 8;
+    unsigned int offset : 23;
+    unsigned int reserved2 : 1;
+} VertexFetch;
+
+typedef struct AssemblyContext {
+    int shaderType;
+    char pad04[0x2a44 - 4];
+    unsigned int numFetchInstr;
+    char pad2a48[0x2ef8 - 0x2a48];
+    VertexFetch *fetchInstr;
+} AssemblyContext;
+
+typedef struct Converter {
+    char pad00[0xc];
+    XdkSsmRegistry *settings;
+    XdkSsmCompiledProgram *program;
+    XdkASObject *object;
+    void *unk18;
+    AssemblyContext *ctx;
+} Converter;
+
+extern int fn_82B7F830(XdkSsmCompiledProgram *, int, int, int, unsigned int *, unsigned int *);
+extern void fn_82AB15D0(int level, const char *fmt, ...);
+
+#define XLT_FILE \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm" \
+    "\\translator\\xltconvert.cpp"
+#define XLT_ASSERT(e, line) \
+    if (!(e)) \
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e, XLT_FILE, line)
+
+#define XLT_MAX_FETCH_INSTR 100
+
+extern int fn_82B9D5A8(XdkASObject *, int, unsigned int *, XdkSsmRegistry *, XdkSsmPrintFn, void *);
+extern int fn_82B9CF38(XdkASObject *, int, XdkSsmFetchInfo *, XdkSsmRegistry *, XdkSsmPrintFn, void *);
+extern int fn_82B9D1D8(XdkASObject *, int, int, const char **, XdkSsmRegistry *, XdkSsmPrintFn, void *);
+
+void fn_82B6EC28(Converter *self, unsigned int dstReg, int element, unsigned int srcReg,
+                 unsigned int srcSwizzle)
 {
-  char cVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  int iVar7;
-  unsigned int uVar8;
-  int iVar9;
-  unsigned int uVar10;
-  int *piVar11;
-  int iStack_a0;
-  int iStack_9c;
-  unsigned int uStack_98;
-  unsigned int uStack_94;
-  int iStack_90;
-  unsigned int uStack_8c;
-  unsigned int uStack_88;
-  unsigned int uStack_84;
-  unsigned char auStack_80 [4];
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_6c;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  
-  iVar2 = *(int *)(param_1 + 0x1c);
-  iStack_a0 = 0;
-  fn_82B9D5A8(*(unsigned int *)(param_1 + 0x14),param_3,&iStack_a0,
-                    *(unsigned int *)(param_1 + 0xc),0,0);
-  fn_82B9CF38(*(unsigned int *)(param_1 + 0x14),param_3,auStack_80,
-                    *(unsigned int *)(param_1 + 0xc),0,0);
-  fn_82B9D1D8(*(unsigned int *)(param_1 + 0x14),param_3,0,&iStack_9c,
-                  *(unsigned int *)(param_1 + 0xc),0,0);
-  fn_82B7F830(*(unsigned int *)(param_1 + 0x10),**(unsigned int **)(param_1 + 0x1c),1,param_3,
-                  &uStack_98,&uStack_94);
-  if (iStack_a0 != 1) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da45c,0xffffffff820da3b8,0x4f8);
-  }
-  puVar3 = *(unsigned int **)(iVar2 + 0x2ef8);
-  param_5 = param_5 & 3;
-  uVar6 = ((param_4 & 0x3f) << 7 | param_2 & 0x3f) << 0xe;
-  uVar4 = *puVar3;
-  uVar10 = 0;
-  piVar11 = &iStack_90;
-  *puVar3 = uVar6 | uVar4 & 0xffc | param_5 | 0x1000;
-  uVar5 = (uStack_98 & 0x1f) << 7;
-  *puVar3 = uVar5 | uVar6 | uVar4 & 0x7c | param_5 | 0x1000;
-  *puVar3 = (uStack_94 & 3) << 5 | uVar5 | uVar6 | uVar4 & 0x1c | param_5 | 0x1000;
-  *(char *)(puVar3 + 2) = (char)((int)uStack_64 >> 2) + ((int)uStack_64 < 0 && (uStack_64 & 3) != 0)
-  ;
-  puVar3[1] = puVar3[1] & 0xfffffcfd;
-  *puVar3 = *puVar3 & 0xffffffe3 | 0xc;
-  puVar3[2] = (((int)uStack_60 >> 2) + (unsigned int)((int)uStack_60 < 0 && (uStack_60 & 3) != 0)) * 2 &
-              0xfffffe | puVar3[2] & 0xff000001;
-  iVar7 = iStack_9c;
-  do {
-    cVar1 = *(char *)(uVar10 + iVar7);
-    if (cVar1 == '0') {
-      iVar9 = 4;
-LAB_82b6ee54:
-      *piVar11 = iVar9;
-    }
-    else {
-      if (cVar1 == '1') {
-        iVar9 = 5;
-        goto LAB_82b6ee54;
-      }
-      if (cVar1 == '_') {
-        iVar9 = 7;
-        goto LAB_82b6ee54;
-      }
-      if (cVar1 == 'w') {
-        *piVar11 = 3;
-      }
-      else {
-        if (cVar1 != 'x') {
-          if (cVar1 == 'y') {
-            iVar9 = 1;
-          }
-          else if (cVar1 == 'z') {
-            iVar9 = 2;
-          }
-          else {
-            if ('\a' < cVar1) {
-              fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da448,0xffffffff820da3b8,0x52c);
-              iVar7 = iStack_9c;
-            }
-            iVar9 = (int)*(char *)(uVar10 + iVar7);
-          }
-          goto LAB_82b6ee54;
-        }
-        *piVar11 = 0;
-      }
-    }
-    uVar10 = uVar10 + 1;
-    piVar11 = piVar11 + 1;
-    if (3 < uVar10) {
-      uVar4 = puVar3[1];
-      uVar10 = iStack_90 << 0x1d;
-      uVar8 = (((uStack_8c & 7) << 3 | uStack_88 & 7) << 3 | uStack_84 & 7) << 0x14;
-      puVar3[1] = uVar8 | uVar10 | uVar4 & 0xfffff;
-      uVar6 = (uStack_7c & 1) << 0x13;
-      puVar3[1] = uVar6 | uVar8 | uVar10 | uVar4 & 0x7ffff;
-      uVar5 = (uStack_78 & 1) << 0x12;
-      puVar3[1] = uVar5 | uVar6 | uVar8 | uVar10 | uVar4 & 0x3ffff;
-      puVar3[1] = (uStack_6c & 0x3f) << 10 | uVar5 | uVar6 | uVar8 | uVar10 | uVar4 & 0x303ff;
-      if (100 < *(unsigned int *)(iVar2 + 0x2a44)) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820da418,0xffffffff820da3b8,0x53a);
-      }
-      *(int *)(iVar2 + 0x2ef8) = *(int *)(iVar2 + 0x2ef8) + 0xc;
-      *(int *)(iVar2 + 0x2a44) = *(int *)(iVar2 + 0x2a44) + 1;
-      return;
-    }
-  } while( true );
-}
+    AssemblyContext *pCtxAssm = self->ctx;
+    int numFetches = 0;
+    XdkSsmFetchInfo info;
+    const char *fetchMask;
+    unsigned int constIndex, constSlot;
+    unsigned int swizzle[4];
+    unsigned int i;
+    VertexFetch *fetch;
 
+    fn_82B9D5A8(self->object, element, (unsigned int *)&numFetches, self->settings, 0, 0);
+    fn_82B9CF38(self->object, element, &info, self->settings, 0, 0);
+    fn_82B9D1D8(self->object, element, 0, &fetchMask, self->settings, 0, 0);
+    fn_82B7F830(self->program, self->ctx->shaderType, 1, element, &constIndex, &constSlot);
+    XLT_ASSERT(numFetches == 1, 0x4f8);
+
+    fetch = pCtxAssm->fetchInstr;
+    fetch->opcode = 0;
+    fetch->srcReg = srcReg;
+    fetch->srcRegAm = 0;
+    fetch->dstReg = dstReg;
+    fetch->dstRegAm = 0;
+    fetch->mustBeOne = 1;
+    fetch->srcSwizzle = srcSwizzle;
+    fetch->constIndex = constIndex;
+    fetch->constSlot = constSlot;
+    fetch->stride = info.stride / 4;
+    fetch->offset = info.offset / 4;
+    fetch->prefetchCount = 3;
+    fetch->predSelect = 0;
+    fetch->signedRfMode = 0;
+
+    for (i = 0; i < 4; ++i) {
+        switch (fetchMask[i]) {
+        case 'x':
+            swizzle[i] = 0;
+            break;
+        case 'y':
+            swizzle[i] = 1;
+            break;
+        case 'z':
+            swizzle[i] = 2;
+            break;
+        case 'w':
+            swizzle[i] = 3;
+            break;
+        case '0':
+            swizzle[i] = 4;
+            break;
+        case '1':
+            swizzle[i] = 5;
+            break;
+        case '_':
+            swizzle[i] = 7;
+            break;
+        default:
+            XLT_ASSERT(fetchMask[i] <= 7, 0x52c);
+            swizzle[i] = fetchMask[i];
+            break;
+        }
+    }
+
+    fetch->dstX = swizzle[0];
+    fetch->dstY = swizzle[1];
+    fetch->dstZ = swizzle[2];
+    fetch->dstW = swizzle[3];
+    fetch->normalize = info.normalize;
+    fetch->roundIndex = info.roundIndex;
+    fetch->format = info.format;
+    XLT_ASSERT(pCtxAssm->numFetchInstr <= XLT_MAX_FETCH_INSTR, 0x53a);
+    pCtxAssm->fetchInstr++;
+    pCtxAssm->numFetchInstr++;
+}

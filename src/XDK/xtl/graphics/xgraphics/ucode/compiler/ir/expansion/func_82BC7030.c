@@ -1,116 +1,146 @@
-extern int fn_82AB15D0();
-extern int fn_82BA0310();
-extern int fn_82BA0690();
-extern int fn_82BAF540();
-extern int fn_82BB1B88();
-extern int fn_82BB1BE8();
-extern int fn_82BBBFB8();
-extern int fn_82BBCB40();
-extern unsigned int lbl_820E4F30;
+#include "xdk/ucode_ir.h"
 
+typedef struct RegType {
+    int word00;
+    int irType;
+} RegType;
 
-void fn_82BC7030(int param_1)
+typedef struct ExpansionCFG {
+    char pad00[0xc];
+    XdkIRContext *ctx;
+    void *state;
+    char pad14[0x48];
+    RegType *regTypes;
+    char pad60[0x4c];
+    XdkVRegTable *regs;
+    char padB0[8];
+    XdkLinkageInfo linkage;
+    char pad810[0x14];
+    int outputCount;
+    char pad828[0xc];
+    unsigned char hasInputArray;
+    char pad835[3];
+    int minInput;
+    int endInput;
+    int inputOffset;
+    unsigned char hasInterpArray;
+    char pad845[3];
+    int interpArrayType;
+    int minInterp;
+    int endInterp;
+    int interpOffset;
+} ExpansionCFG;
 
+extern void fn_82AB15D0(int level, const char *fmt, ...);
+
+#define EXPANSION_FILE \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\" \
+    "ucode\\compiler\\ir\\expansion.cpp"
+#define ASSERT_TEXT(test, text, line) \
+    if (!(test)) \
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", text, EXPANSION_FILE, line)
+#define EXPANSION_ASSERT(test, line) ASSERT_TEXT(test, #test, line)
+
+typedef struct OutputReg {
+    XdkVRegInfo reg;
+    char pad30[8];
+    XdkIRInst *output;
+} OutputReg;
+
+typedef struct RegVtbl {
+    void *slots[4];
+    unsigned char (*isTemp)(XdkVRegInfo *);
+    void *pad14[3];
+    XdkVRegInfo *(*getTemp)(XdkVRegInfo *, XdkSwizzle, ExpansionCFG *);
+} RegVtbl;
+
+extern const XdkSwizzle lbl_820E4F30[];
+extern unsigned char fn_82BA0310(ExpansionCFG *cfg);
+extern void fn_82BA0690(ExpansionCFG *cfg, XdkIRInst *inst);
+extern XdkVRegInfo *fn_82BAF540(XdkVRegTable *regs, int type, int index);
+extern void fn_82BB1BE8(ExpansionCFG *cfg, int index);
+extern void fn_82BB1B88(ExpansionCFG *cfg, int index);
+extern void fn_82BBBFB8(XdkLinkageInfo *linkage);
+extern int fn_82BBCB40(XdkLinkageInfo *linkage, ExpansionCFG *cfg, int type, int first, int end);
+
+static __forceinline unsigned char NextDef(XdkVRegInfo *reg, unsigned int index, XdkIRInst **inst)
 {
-  int iVar1;
-  char cVar5;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned __int64 uVar6;
-  unsigned int uVar7;
-  int iVar8;
-  __int64 lVar9;
-  
-  cVar5 = fn_82BA0310();
-  lVar9 = 0;
-  if (cVar5 == '\0') {
-    if (*(char *)(param_1 + 0x844) == '\0') {
-      iVar2 = fn_82BBCB40(param_1 + 0xb8,param_1,0,0,0);
-      *(unsigned int *)(param_1 + 0x854) = 0;
+    XdkPtrList *list = reg->defs;
+    if (index + 1 > list->count) {
+        return 0;
     }
-    else {
-      *(int *)(param_1 + 0x854) = -*(int *)(param_1 + 0x84c);
-      iVar2 = fn_82BBCB40(param_1 + 0xb8,param_1,*(unsigned int *)(param_1 + 0x848),
-                                *(int *)(param_1 + 0x84c),*(unsigned int *)(param_1 + 0x850));
-    }
-    piVar4 = (int *)(param_1 + 0x448);
-    *(int *)(param_1 + 0x824) = iVar2 + 1;
-    do {
-      if ((((*piVar4 != 0) && (fn_82BB1BE8(param_1,lVar9), *(char *)(param_1 + 0x844) != '\0')) &&
-          (*(int *)(*piVar4 + 0x20) == *(int *)(param_1 + 0x848))) &&
-         ((int)lVar9 < *(int *)(param_1 + 0x850) - *(int *)(param_1 + 0x84c))) {
-        fn_82BB1B88(param_1,lVar9);
-      }
-      lVar9 = lVar9 + 1;
-      piVar4 = piVar4 + 1;
-    } while ((int)lVar9 < 0x10);
-  }
-  else {
-    *(unsigned int *)(param_1 + 0x840) = 0;
-    *(unsigned int *)(param_1 + 0x854) = 0;
-    iVar2 = 1;
-    if (*(char *)(param_1 + 0x834) != '\0') {
-      uVar7 = *(unsigned int *)(param_1 + 0x838);
-      uVar6 = (unsigned __int64)uVar7;
-      *(unsigned int *)(param_1 + 0x840) = 1 - uVar7;
-      iVar2 = (*(int *)(param_1 + 0x83c) - uVar7) + 1;
-      if ((int)uVar7 < *(int *)(param_1 + 0x83c)) {
-        do {
-          iVar3 = fn_82BAF540(*(unsigned int *)(param_1 + 0xac),
-                               *(unsigned int *)(*(int *)(param_1 + 0x5c) + 0x2c),uVar6);
-          if (iVar3 != 0) {
-            iVar8 = 0;
-            for (uVar7 = 1; uVar7 <= *(unsigned int *)(*(int *)(iVar3 + 0x28) + 4); uVar7 = uVar7 + 1) {
-              iVar1 = *(int *)(*(int *)(*(int *)(iVar3 + 0x28) + 8) + iVar8);
-              if ((*(unsigned int *)(iVar1 + 0xe4) & 1) != 0) {
-                *(unsigned int *)(iVar1 + 0xe4) = *(unsigned int *)(iVar1 + 0xe4) | 0x10;
-                fn_82BA0690(param_1,iVar1);
-              }
-              iVar8 = iVar8 + 4;
-            }
-            iVar8 = *(int *)(param_1 + 0x840);
-            *(unsigned char *)(iVar3 + 5) = 1;
-            *(int *)(iVar3 + 0x10) = iVar8 + (int)uVar6;
-            fn_82BB1BE8(param_1,*(unsigned int *)(param_1 + 0x840) + uVar6);
-            fn_82BB1B88(param_1,*(unsigned int *)(param_1 + 0x840) + uVar6);
-          }
-          uVar6 = uVar6 + 1;
-        } while ((int)uVar6 < *(int *)(param_1 + 0x83c));
-      }
-    }
-    if (*(char *)(param_1 + 0x844) != '\0') {
-      uVar7 = *(unsigned int *)(param_1 + 0x84c);
-      uVar6 = (unsigned __int64)uVar7;
-      *(unsigned int *)(param_1 + 0x854) = iVar2 - uVar7;
-      if ((int)uVar7 < *(int *)(param_1 + 0x850)) {
-        do {
-          piVar4 = (int *)fn_82BAF540(*(unsigned int *)(param_1 + 0xac),
-                                       *(unsigned int *)(param_1 + 0x848),uVar6);
-          if (piVar4 != (int *)0x0) {
-            *(unsigned int *)(piVar4[0xe] + 0xe4) = *(unsigned int *)(piVar4[0xe] + 0xe4) | 8;
-            piVar4 = (int *)(**(int (***)())(*piVar4 + 0x20))(piVar4,lbl_820E4F30,param_1);
-            if (piVar4 == (int *)0x0) {
-              fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e75d4,0xffffffff820e74a8,0x1199);
-            }
-            cVar5 = (**(int (***)())(*piVar4 + 0x10))(piVar4);
-            if (cVar5 == '\0') {
-              fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820e75dc,0xffffffff820e74a8,0x119a);
-            }
-            iVar2 = *(int *)(param_1 + 0x854);
-            *(unsigned char *)((int)piVar4 + 5) = 1;
-            piVar4[4] = iVar2 + (int)uVar6;
-            fn_82BB1BE8(param_1,*(unsigned int *)(param_1 + 0x854) + uVar6);
-            fn_82BB1B88(param_1,*(unsigned int *)(param_1 + 0x854) + uVar6);
-          }
-          uVar6 = uVar6 + 1;
-        } while ((int)uVar6 < *(int *)(param_1 + 0x850));
-      }
-    }
-    iVar2 = fn_82BBCB40(param_1 + 0xb8,param_1,0,0,0);
-    *(int *)(param_1 + 0x824) = iVar2 + 1;
-  }
-  fn_82BBBFB8(param_1 + 0xb8);
-  return;
+    *inst = list->items[index];
+    return 1;
 }
 
+void fn_82BC7030(ExpansionCFG *cfg)
+{
+    int i;
+    int last;
+
+    if (!fn_82BA0310(cfg)) {
+        if (cfg->hasInterpArray) {
+            cfg->interpOffset = -cfg->minInterp;
+            last = fn_82BBCB40(&cfg->linkage, cfg, cfg->interpArrayType, cfg->minInterp, cfg->endInterp);
+        } else {
+            last = fn_82BBCB40(&cfg->linkage, cfg, 0, 0, 0);
+            cfg->interpOffset = 0;
+        }
+        cfg->outputCount = last + 1;
+        for (i = 0; i < 16; ++i) {
+            if (cfg->linkage.symbol[i]) {
+                fn_82BB1BE8(cfg, i);
+                if (cfg->hasInterpArray && cfg->linkage.symbol[i]->type == cfg->interpArrayType &&
+                    i < cfg->endInterp - cfg->minInterp) {
+                    fn_82BB1B88(cfg, i);
+                }
+            }
+        }
+    } else {
+        int next = 1;
+        cfg->inputOffset = 0;
+        cfg->interpOffset = 0;
+        if (cfg->hasInputArray) {
+            cfg->inputOffset = 1 - cfg->minInput;
+            next += cfg->endInput - cfg->minInput;
+            for (i = cfg->minInput; i < cfg->endInput; ++i) {
+                XdkVRegInfo *reg = fn_82BAF540(cfg->regs, cfg->regTypes[5].irType, i);
+                if (reg) {
+                    unsigned int j = 0;
+                    XdkIRInst *inst = 0;
+                    while (NextDef(reg, j, &inst)) {
+                        if (inst->flags & 1) {
+                            inst->flags |= 0x10;
+                            fn_82BA0690(cfg, inst);
+                        }
+                        ++j;
+                    }
+                    reg->index = cfg->inputOffset + i;
+                    reg->assigned = 1;
+                    fn_82BB1BE8(cfg, cfg->inputOffset + i);
+                    fn_82BB1B88(cfg, cfg->inputOffset + i);
+                }
+            }
+        }
+        if (cfg->hasInterpArray) {
+            cfg->interpOffset = next - cfg->minInterp;
+            for (i = cfg->minInterp; i < cfg->endInterp; ++i) {
+                XdkVRegInfo *reg = fn_82BAF540(cfg->regs, cfg->interpArrayType, i);
+                if (reg) {
+                    XdkVRegInfo *t_val;
+                    XdkIRInst *output = ((OutputReg *)reg)->output;
+                    output->flags |= 8;
+                    t_val = ((RegVtbl *)reg->vt)->getTemp(reg, lbl_820E4F30[0], cfg);
+                    EXPANSION_ASSERT(t_val, 0x1199);
+                    ASSERT_TEXT(((RegVtbl *)t_val->vt)->isTemp(t_val), "t_val->IsTemp()", 0x119a);
+                    t_val->index = cfg->interpOffset + i;
+                    t_val->assigned = 1;
+                    fn_82BB1BE8(cfg, cfg->interpOffset + i);
+                    fn_82BB1B88(cfg, cfg->interpOffset + i);
+                }
+            }
+        }
+        cfg->outputCount = fn_82BBCB40(&cfg->linkage, cfg, 0, 0, 0) + 1;
+    }
+    fn_82BBBFB8(&cfg->linkage);
+}

@@ -1,191 +1,199 @@
-extern int fn_82AB15D0();
-extern unsigned int lbl_8316D928;
+typedef struct AluInstruction {
+    unsigned int dest : 26;
+    unsigned int scalarOpcode : 6;
+    unsigned int swizzles : 24;
+    unsigned int negate : 3;
+    unsigned int flags : 2;
+    unsigned int relative : 1;
+    unsigned int rel_constant_1 : 1;
+    unsigned int rel_constant_0 : 1;
+    unsigned int registers : 24;
+    unsigned int vectorOpcode : 5;
+    unsigned int selectors : 3;
+} AluInstruction;
 
+typedef struct AssemblyContext {
+    char pad0[0x2a40];
+    AluInstruction *alu;
+} AssemblyContext;
 
-void fn_82B6F358(int param_1,int param_2,unsigned __int64 param_3,int param_4)
+typedef struct Converter {
+    char pad0[0x1c];
+    AssemblyContext *ctx;
+} Converter;
 
+extern const unsigned int lbl_8316D928[];
+extern void fn_82AB15D0(int level, const char *fmt, ...);
+
+#define XLT_FILE \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm" \
+    "\\translator\\xltconvert.cpp"
+#define XLT_ASSERT(e, line) \
+    if (!(e)) \
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e, XLT_FILE, line)
+
+void fn_82B6F358(Converter *converter, unsigned int opcode, unsigned int control, unsigned int vector)
 {
-  unsigned int *puVar1;
-  unsigned __int64 uVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  
-  puVar1 = *(unsigned int **)(*(int *)(param_1 + 0x1c) + 0x2a40);
-  if (param_2 == 0xd) {
-    param_3 = param_3 & 7;
-    if (param_3 != 1) {
-      if (param_3 != 2) {
-        if (param_3 != 3) {
-          uVar2 = 0x6a3;
-          goto LAB_82b6f664;
-        }
-        iVar4 = 7;
-        goto LAB_82b6f494;
-      }
-      iVar4 = 0xd;
-      goto LAB_82b6f484;
-    }
-    iVar4 = 3;
-LAB_82b6f69c:
-    uVar5 = iVar4 << 5 | puVar1[2] & 0xffffff07;
-LAB_82b6f6a4:
-    uVar3 = 5;
-LAB_82b6f6a8:
-    uVar3 = uVar3 | *puVar1 & 0xffffffc0;
-  }
-  else {
-    if (param_2 != 0x48) {
-      if (param_2 == 0x51) {
-        param_3 = param_3 & 7;
-        if (param_3 == 0) {
-          uVar3 = 0x11;
-        }
-        else {
-          if (param_3 == 1) {
-            iVar4 = 9;
-LAB_82b6f42c:
-            uVar3 = iVar4 << 1 | *puVar1 & 0xffffffc0;
-            goto LAB_82b6f434;
-          }
-          if (2 < param_3) {
-            fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff821b597c,0xffffffff820da3b8,0x65b);
-            uVar3 = *puVar1 & 0xffffffc0 | 0x12;
-            goto LAB_82b6f558;
-          }
-          uVar3 = 0x13;
-        }
-      }
-      else {
-        if (param_2 != 0x55) {
-          if (param_2 == 0x56) {
-            param_3 = param_3 & 7;
-            if (param_3 != 0) {
-              if (param_3 == 1) {
-                iVar4 = 1;
-                goto LAB_82b6f69c;
-              }
-              if (param_3 < 3) {
-                iVar4 = 3;
-LAB_82b6f494:
-                uVar5 = iVar4 << 4 | puVar1[2] & 0xffffff07;
-                goto LAB_82b6f6a4;
-              }
-              if (param_3 != 3) {
-                uVar2 = 0x68e;
-                goto LAB_82b6f664;
-              }
-              uVar5 = puVar1[2] & 0xffffff07 | 0x28;
-LAB_82b6f4ac:
-              *puVar1 = *puVar1 & 0xffffffc0 | 5;
-              goto LAB_82b6f6b4;
-            }
-            iVar4 = 7;
-          }
-          else {
-            if (param_2 != 0x6c) {
-              if (param_2 != 0x6d) {
-                if (param_4 == 0) {
-                  uVar5 = *(unsigned int *)(&lbl_8316D928 + param_2 * 4) & 0x3f | *puVar1 & 0xffffffc0;
-                  uVar3 = puVar1[2] & 0xffffff07 | 0x10;
-                }
-                else {
-                  uVar3 = (*(unsigned int *)(&lbl_8316D928 + param_2 * 4) & 0x1f) << 3 |
-                          puVar1[2] & 0xffffff07;
-                  uVar5 = *puVar1 & 0xffffffc0 | 5;
-                }
-                *puVar1 = uVar5;
-                puVar1[2] = uVar3;
-                return;
-              }
-              param_3 = param_3 & 7;
-              if (param_3 != 0) {
-                if (param_3 == 1) {
-                  uVar3 = 0x1b;
-                }
-                else {
-                  if (param_3 < 3) {
-                    iVar4 = 0xf;
-                    goto LAB_82b6f42c;
-                  }
-                  if (param_3 != 3) {
-                    uVar2 = 0x6e8;
-                    goto LAB_82b6f664;
-                  }
-                  uVar3 = 0x1d;
-                }
-                goto LAB_82b6f418;
-              }
-              iVar4 = 7;
-              goto LAB_82b6f450;
-            }
-            param_3 = param_3 & 7;
-            if (param_3 == 0) {
-              iVar4 = 0x15;
-            }
-            else {
-              if (param_3 == 1) {
-                uVar5 = puVar1[2] & 0xffffff07 | 0xa0;
-                goto LAB_82b6f4ac;
-              }
-              if (param_3 < 3) {
-                iVar4 = 0xb;
-                goto LAB_82b6f494;
-              }
-              if (param_3 != 3) {
-                uVar2 = 0x6cf;
-LAB_82b6f664:
-                fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff821b597c,0xffffffff820da3b8,uVar2);
-                return;
-              }
-              iVar4 = 0x17;
-            }
-          }
-LAB_82b6f484:
-          uVar5 = iVar4 << 3 | puVar1[2] & 0xffffff07;
-          goto LAB_82b6f6a4;
-        }
-        param_3 = param_3 & 7;
-        if (param_3 == 0) {
-          iVar4 = 5;
-LAB_82b6f450:
-          uVar3 = iVar4 << 2 | *puVar1 & 0xffffffc0;
-          goto LAB_82b6f434;
-        }
-        if (param_3 != 1) {
-          if (2 < param_3) {
-            fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff821b597c,0xffffffff820da3b8,0x672);
-            uVar3 = *puVar1 & 0xffffffc0 | 0x15;
-            goto LAB_82b6f558;
-          }
-          iVar4 = 0xb;
-          goto LAB_82b6f42c;
-        }
-        uVar3 = 0x15;
-      }
-LAB_82b6f418:
-      uVar5 = puVar1[2] & 0xffffff07 | 0x10;
-      goto LAB_82b6f6a8;
-    }
-    if ((param_3 & 7) != 0) {
-      if ((param_3 & 7) != 1) {
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff821b597c,0xffffffff820da3b8,0x6b4);
-        uVar3 = *puVar1 & 0xffffffc0 | 0x18;
-LAB_82b6f558:
-        *puVar1 = uVar3;
-        uVar5 = puVar1[2] & 0xffffff07 | 0x10;
-        goto LAB_82b6f6b4;
-      }
-      uVar3 = 0x17;
-      goto LAB_82b6f418;
-    }
-    uVar3 = *puVar1 & 0xffffffc0 | 0x18;
-LAB_82b6f434:
-    uVar5 = puVar1[2] & 0xffffff07 | 0x10;
-  }
-  *puVar1 = uVar3;
-LAB_82b6f6b4:
-  puVar1[2] = uVar5;
-  return;
-}
+    AluInstruction *alu = converter->ctx->alu;
 
+    switch (opcode) {
+    case 0x51:
+        switch (control & 7) {
+        case 0:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 17;
+            break;
+        case 1:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 18;
+            break;
+        case 2:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 19;
+            break;
+        default:
+            XLT_ASSERT(0, 0x65b);
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 18;
+            break;
+        }
+        break;
+    case 0x55:
+        switch (control & 7) {
+        case 0:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 20;
+            break;
+        case 1:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 21;
+            break;
+        case 2:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 22;
+            break;
+        default:
+            XLT_ASSERT(0, 0x672);
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 21;
+            break;
+        }
+        break;
+    case 0x56:
+        switch (control & 7) {
+        case 0:
+            alu->vectorOpcode = 7;
+            alu->scalarOpcode = 5;
+            break;
+        case 1:
+            alu->vectorOpcode = 4;
+            alu->scalarOpcode = 5;
+            break;
+        case 2:
+            alu->vectorOpcode = 6;
+            alu->scalarOpcode = 5;
+            break;
+        case 3:
+            alu->vectorOpcode = 5;
+            alu->scalarOpcode = 5;
+            break;
+        default:
+            XLT_ASSERT(0, 0x68e);
+            break;
+        }
+        break;
+    case 0xd:
+        switch (control & 7) {
+        case 1:
+            alu->vectorOpcode = 12;
+            alu->scalarOpcode = 5;
+            break;
+        case 2:
+            alu->vectorOpcode = 13;
+            alu->scalarOpcode = 5;
+            break;
+        case 3:
+            alu->vectorOpcode = 14;
+            alu->scalarOpcode = 5;
+            break;
+        default:
+            XLT_ASSERT(0, 0x6a3);
+            break;
+        }
+        break;
+    case 0x48:
+        switch (control & 7) {
+        case 0:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 24;
+            break;
+        case 1:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 23;
+            break;
+        default:
+            XLT_ASSERT(0, 0x6b4);
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 24;
+            break;
+        }
+        break;
+    case 0x6c:
+        switch (control & 7) {
+        case 0:
+            alu->vectorOpcode = 21;
+            alu->scalarOpcode = 5;
+            break;
+        case 1:
+            alu->vectorOpcode = 20;
+            alu->scalarOpcode = 5;
+            break;
+        case 2:
+            alu->vectorOpcode = 22;
+            alu->scalarOpcode = 5;
+            break;
+        case 3:
+            alu->vectorOpcode = 23;
+            alu->scalarOpcode = 5;
+            break;
+        default:
+            XLT_ASSERT(0, 0x6cf);
+            break;
+        }
+        break;
+    case 0x6d:
+        switch (control & 7) {
+        case 0:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 28;
+            break;
+        case 1:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 27;
+            break;
+        case 2:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 30;
+            break;
+        case 3:
+            alu->vectorOpcode = 2;
+            alu->scalarOpcode = 29;
+            break;
+        default:
+            XLT_ASSERT(0, 0x6e8);
+            break;
+        }
+        break;
+    default: {
+        unsigned int mapped = lbl_8316D928[opcode];
+        if (vector) {
+            alu->vectorOpcode = mapped;
+            alu->scalarOpcode = 5;
+        } else {
+            alu->scalarOpcode = mapped;
+            alu->vectorOpcode = 2;
+        }
+        break;
+    }
+    }
+}

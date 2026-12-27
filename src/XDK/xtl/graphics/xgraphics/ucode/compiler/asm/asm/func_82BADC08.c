@@ -1,122 +1,156 @@
-extern int fn_82AB15D0();
-extern int fn_82BA05E8();
-extern int fn_82BA92B0();
-extern int fn_82BABEF0();
-extern int fn_82BAD830();
-extern int fn_82BB1DA0();
-extern int fn_82BBFD60();
-extern int fn_82BC24F0();
-extern int fn_82BC34D8();
-extern int fn_82BC5538();
-extern unsigned int iStack_50;
-extern unsigned int lbl_820540D0;
-extern unsigned int lbl_820DF0C4;
-extern unsigned int lbl_820DF0D0;
-extern unsigned int lbl_820DFA04;
+#include "xdk/ucode_ir.h"
 
+#define ASM_FILE \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\compiler\\asm\\asm.cpp"
+#define ASSERT_FAIL(expr, line) fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", expr, ASM_FILE, line)
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+extern char lbl_82196F10[];
+extern int fn_82AB15D0(int level, const char *fmt, ...);
 
-void fn_82BADC08(int param_1,int param_2,char *param_3)
+typedef struct Predicates_82BADC08 {
+    unsigned int capacity;
+    unsigned int count;
+    int *items;
+} Predicates_82BADC08;
 
+typedef struct Assembler_82BADC08 {
+    XdkIRContext *ctx;
+    char pad04[0x60];
+    Predicates_82BADC08 *predicates;
+    char pad68[0x20];
+    int temp;
+    XdkCFG *cfg;
+} Assembler_82BADC08;
+
+typedef struct Branch_82BADC08 {
+    XdkBasicBlock block;
+    XdkIRInst *comparison;
+    unsigned char constant;
+    char pad8d[0xb];
+    XdkBasicBlock *continuation;
+} Branch_82BADC08;
+
+extern XdkIRInst *fn_82BC24F0(int, XdkIRContext *);
+extern XdkIRInst *fn_82BA92B0(Assembler_82BADC08 *);
+extern void fn_82BA05E8(XdkIRInst *, int, XdkIRInst *);
+extern void fn_82BC5538(XdkBasicBlock *, XdkIRInst *);
+extern void fn_82BBFD60(XdkIRInst *);
+extern void fn_82BABEF0(Assembler_82BADC08 *, void *, unsigned char);
+
+static __forceinline int Top(Predicates_82BADC08 *stack)
 {
-  float fVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar6;
-  unsigned __int64 uVar5;
-  unsigned int uVar7;
-  int *piVar8;
-  double dVar9;
-  int iStack_50;
-  
-  if (**(char **)(param_1 + 0x10) != '\0') goto LAB_82badec8;
-  uVar2 = *(unsigned int *)(*(int *)(param_2 + 100) + 4);
-  if (uVar2 - 1 < uVar2) {
-    piVar8 = (int *)((uVar2 - 1) * 4 + *(int *)(*(int *)(param_2 + 100) + 8));
-  }
-  else {
-    piVar8 = (int *)0x0;
-  }
-  iVar3 = *piVar8;
-  if (iVar3 != 3) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820dfa08,0xffffffff820df268,0x217);
-  }
-  iVar6 = (**(int (***)())(**(int **)(param_1 + 0x88) + 4))();
-  if (iVar6 != 1) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df9e0,0xffffffff820df268,0x21a);
-  }
-  iVar6 = *(int *)(*(int *)(param_1 + 0x88) + 0xa8);
-  if (iVar6 == 1) {
-    iStack_50 = *(int *)(*(int *)(param_1 + 0x88) + 0xec);
-  }
-  else {
-    if (iVar6 == 0) {
-      uVar5 = 0x5b;
-LAB_82badd34:
-      iStack_50 = fn_82BC24F0(uVar5,*(unsigned int *)(param_1 + 0xc));
-    }
-    else {
-      if (iVar6 == 2) {
-        uVar5 = 0x5c;
-        goto LAB_82badd34;
-      }
-      if (iVar6 == 3) {
-        uVar5 = 0x5d;
-        goto LAB_82badd34;
-      }
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff82196f10,0xffffffff820df268,0x22c);
-    }
-    *(unsigned int *)(iStack_50 + 0x84) = *(unsigned int *)(*(int *)(param_1 + 0x88) + 0x84);
-    *(unsigned char *)((unsigned int)*(unsigned char *)(*(int *)(param_1 + 0x88) + 0x99) + iStack_50 + 0x98) = 1;
-    fn_82BA05E8(iStack_50,1,*(unsigned int *)(*(int *)(param_1 + 0x88) + 0xec));
-    if (*(int *)(param_2 + 0x88) < 0) {
-      uVar7 = fn_82BB1DA0(*(unsigned int *)(param_2 + 0x8c));
-      *(unsigned int *)(param_2 + 0x88) = uVar7;
-    }
-    uVar7 = *(unsigned int *)(param_2 + 0x88);
-    *(unsigned int *)(iStack_50 + 0x50) = 0;
-    *(int *)(iStack_50 + 0x34) = iVar3;
-    *(unsigned int *)(iStack_50 + 0x38) = uVar7;
-    *(unsigned int *)(iStack_50 + 0xe4) = *(unsigned int *)(iStack_50 + 0xe4) & 0xfffffffb;
-    fn_82BC5538(param_1,iStack_50);
-  }
-  iVar6 = fn_82BA92B0(param_2);
-  uVar7 = *(unsigned int *)(iVar6 + 0x38);
-  iVar6 = fn_82BC24F0(0x13,*(unsigned int *)(param_1 + 0xc));
-  fn_82BA05E8(iVar6,1,iStack_50);
-  fVar1 = lbl_820DFA04;
-  if (*param_3 != '\0') {
-    fVar1 = lbl_820540D0;
-  }
-  dVar9 = (double)fVar1;
-  fn_82BC34D8(dVar9,dVar9,dVar9,iVar6,*(unsigned int *)(param_1 + 0x10),2);
-  *(unsigned int *)(iVar6 + 0x38) = uVar7;
-  *(unsigned int *)(iVar6 + 0x50) = 0;
-  *(unsigned int *)(iVar6 + 0x80) = lbl_820DF0C4;
-  *(int *)(iVar6 + 0x34) = iVar3;
-  *(unsigned int *)(iVar6 + 0xe4) = *(unsigned int *)(iVar6 + 0xe4) | 4;
-  fn_82BC5538(param_1,iVar6);
-  iVar6 = fn_82BC24F0(0x5a,*(unsigned int *)(param_1 + 0xc));
-  if (*(int *)(param_2 + 0x88) < 0) {
-    uVar7 = fn_82BB1DA0(*(unsigned int *)(param_2 + 0x8c));
-    *(unsigned int *)(param_2 + 0x88) = uVar7;
-  }
-  uVar4 = lbl_820DF0C4;
-  uVar7 = *(unsigned int *)(param_2 + 0x88);
-  *(unsigned int *)(iVar6 + 0x50) = 0;
-  *(unsigned int *)(iVar6 + 0x38) = uVar7;
-  *(unsigned int *)(iVar6 + 0x80) = uVar4;
-  fn_82BA05E8(iVar6,1,iStack_50);
-  *(unsigned int *)(iVar6 + 0x84) = lbl_820DF0D0;
-  *(int *)(iVar6 + 0x34) = iVar3;
-  *(unsigned int *)(iVar6 + 0xe4) = *(unsigned int *)(iVar6 + 0xe4) & 0xfffffffb;
-  fn_82BC5538(param_1,iVar6);
-  fn_82BBFD60(*(unsigned int *)(param_1 + 0x88));
-LAB_82badec8:
-  fn_82BABEF0(param_2,param_1 + 0x14,*(unsigned char *)(param_1 + 0x7c));
-  fn_82BAD830(*(unsigned int *)(param_1 + 0x98),param_2);
-  return;
+    unsigned int index = stack->count - 1;
+    return *(index < stack->count ? &stack->items[index] : 0);
 }
 
+enum { NO_PREDICATE = 0, PREDICATE_ZERO_ONE = 3 };
+
+typedef struct InstVtbl_82BADC08 {
+    void *slot00;
+    int (*operationInputs)(XdkIRInst *);
+} InstVtbl_82BADC08;
+
+extern int fn_82BB1DA0(XdkCFG *);
+extern void fn_82BC34D8(XdkIRInst *, XdkCFG *, int, float, float, float, float);
+extern void fn_82BAD830(XdkBasicBlock *, Assembler_82BADC08 *);
+extern const float lbl_820540D0, lbl_820DFA04;
+/* The shared selector table is addressed from its W entry. */
+typedef struct Selectors_82BADC08 {
+    XdkSwizzle dest, y, z, w;
+} Selectors_82BADC08;
+
+extern const XdkSwizzle lbl_820DF0D0;
+
+static __forceinline const Selectors_82BADC08 *Selectors(void)
+{
+    return (const Selectors_82BADC08 *)((const char *)&lbl_820DF0D0 - 0xc);
+}
+
+static __forceinline int Temp(Assembler_82BADC08 *assembler)
+{
+    if (assembler->temp < 0)
+        assembler->temp = fn_82BB1DA0(assembler->cfg);
+    return assembler->temp;
+}
+
+static __forceinline void SetStackValue(XdkIRInst *inst, XdkCFG *cfg, float value, int reg)
+{
+    XdkSwizzle mask;
+
+    fn_82BC34D8(inst, cfg, 2, value, value, value, value);
+    inst->operand[0] = reg;
+    inst->type[0] = 0;
+    mask = Selectors()->dest;
+    inst->swizzle[0] = mask;
+}
+
+void fn_82BADC08(Branch_82BADC08 *branch, Assembler_82BADC08 *assembler, XdkCFG *cfg)
+{
+    if (!branch->block.owningCFG->flag00) {
+        int predicate = Top(assembler->predicates);
+        int reg;
+        XdkIRInst *load;
+        XdkSwizzle mask;
+        XdkIRInst *input, *inst;
+
+        if (predicate != PREDICATE_ZERO_ONE)
+            ASSERT_FAIL("cur_prd == PREDICATE_ZERO_ONE", 0x217);
+        if (((InstVtbl_82BADC08 *)branch->comparison->vt)->operationInputs(branch->comparison) != 1)
+            ASSERT_FAIL("cmp_inst->OperationInputs() == 1", 0x21a);
+
+        if ((int)branch->comparison->info.word00 == 1) {
+            input = branch->comparison->inputs[1];
+        } else {
+            /* The original leaves input unset on the assertion path. */
+            switch ((int)branch->comparison->info.word00) {
+            case 0:
+                input = fn_82BC24F0(0x5b, branch->block.ctx);
+                break;
+            case 2:
+                input = fn_82BC24F0(0x5c, branch->block.ctx);
+                break;
+            case 3:
+                input = fn_82BC24F0(0x5d, branch->block.ctx);
+                break;
+            default:
+                ASSERT_FAIL(lbl_82196F10, 0x22c);
+                break;
+            }
+            input->swizzle[1] = branch->comparison->swizzle[1];
+            input->negate[branch->comparison->negate[1]] = 1;
+            fn_82BA05E8(input, 1, branch->comparison->inputs[1]);
+            input->operand[0] = Temp(assembler);
+            input->type[0] = 0;
+            input->pad34 = predicate;
+            input->flags &= ~4;
+            fn_82BC5538(&branch->block, input);
+        }
+
+        load = fn_82BA92B0(assembler);
+        reg = load->operand[0];
+        inst = fn_82BC24F0(0x13, branch->block.ctx);
+        fn_82BA05E8(inst, 1, input);
+        if (cfg->flag00)
+            SetStackValue(inst, branch->block.owningCFG, lbl_820540D0, reg);
+        else
+            SetStackValue(inst, branch->block.owningCFG, lbl_820DFA04, reg);
+        inst->pad34 = predicate;
+        inst->flags |= 4;
+        fn_82BC5538(&branch->block, inst);
+
+        inst = fn_82BC24F0(0x5a, branch->block.ctx);
+        reg = Temp(assembler);
+        mask = Selectors()->dest;
+        inst->type[0] = 0;
+        inst->operand[0] = reg;
+        inst->swizzle[0] = mask;
+        fn_82BA05E8(inst, 1, input);
+        inst->swizzle[1] = Selectors()->w;
+        inst->pad34 = predicate;
+        inst->flags &= ~4;
+        fn_82BC5538(&branch->block, inst);
+        fn_82BBFD60(branch->comparison);
+    }
+    fn_82BABEF0(assembler, branch->block.instList, branch->block.flag7c);
+    fn_82BAD830(branch->continuation, assembler);
+}

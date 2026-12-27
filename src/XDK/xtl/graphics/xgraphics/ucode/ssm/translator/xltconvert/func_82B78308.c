@@ -1,8 +1,10 @@
+#include "xdk/ucode_ssm.h"
+
 typedef struct {
     unsigned int reserved : 8;
     unsigned int texStage : 8;
     unsigned int code : 16;
-} OpCode_82B78308;
+} OpCode;
 
 typedef struct {
     unsigned int header : 8;
@@ -10,7 +12,7 @@ typedef struct {
     unsigned int modifierPresent : 1;
     unsigned int registerType : 6;
     unsigned int registerNum : 16;
-} Register_82B78308;
+} Register;
 
 typedef struct {
     unsigned int reserved : 19;
@@ -20,106 +22,127 @@ typedef struct {
     unsigned int maskZ : 2;
     unsigned int maskY : 2;
     unsigned int maskX : 2;
-} DestMod_82B78308;
+} DestMod;
+
+typedef union {
+    unsigned int word;
+
+    struct {
+        unsigned int reserved : 16;
+        unsigned int negateW : 1;
+        unsigned int swizzleW : 3;
+        unsigned int negateZ : 1;
+        unsigned int swizzleZ : 3;
+        unsigned int negateY : 1;
+        unsigned int swizzleY : 3;
+        unsigned int negateX : 1;
+        unsigned int swizzleX : 3;
+    } bits;
+} SrcMod;
 
 typedef struct {
-    unsigned int reserved : 16;
-    unsigned int negateW : 1;
-    unsigned int swizzleW : 3;
-    unsigned int negateZ : 1;
-    unsigned int swizzleZ : 3;
-    unsigned int negateY : 1;
-    unsigned int swizzleY : 3;
-    unsigned int negateX : 1;
-    unsigned int swizzleX : 3;
-} SrcMod_82B78308;
-
-typedef struct {
-    OpCode_82B78308 opcode;    /* 0x00 */
-    Register_82B78308 dst;     /* 0x04 */
-    DestMod_82B78308 dstMod;   /* 0x08 */
-    unsigned int dstRel;       /* 0x0c */
-    Register_82B78308 src[2];  /* 0x10 */
-    unsigned int pad18;        /* 0x18 */
-    SrcMod_82B78308 srcMod[2]; /* 0x1c */
+    OpCode opcode;          /* 0x00 */
+    Register dst;           /* 0x04 */
+    DestMod dstMod;         /* 0x08 */
+    unsigned int dstRel;    /* 0x0c */
+    Register src[3];        /* 0x10 */
+    SrcMod srcMod[3];       /* 0x1c */
+    unsigned int srcRel[3]; /* 0x28 */
 } ILInst;
 
 typedef struct {
-    unsigned int f00;
-    unsigned int f04;
+    unsigned int type;
+    unsigned int coordMode;
 } StageInfo;
 
 typedef struct {
     int pad00[3];
-    unsigned int f0c;
+    unsigned int aluCount;
     char pad10[0x32b0];
     StageInfo stageInfo[20]; /* 0x32c0 */
-    char f3360[0xe40];
-    int symTable[64][64];    /* 0x41a0 */
+
+    struct {
+        void *head;
+        void *tail;
+        unsigned int count;
+    } controlFlow; /* 0x3360 */
+
+    char pad336c[0x41a0 - 0x336c];
+    int symTable[25][64]; /* 0x41a0 */
 } CtxAssm;
 
 typedef struct {
-    char pad00[0x14];
-    void *f14;
-    void *f18;
+    char pad00[0xc];
+    XdkSsmRegistry *settings;
+    XdkSsmCompiledProgram *program;
+    XdkASObject *states;
+    unsigned int *tokens;
     CtxAssm *pCtxAssm; /* 0x1c */
     char pad20[0x644];
-    int f664;          /* 0x664 */
+    unsigned int fetchCount; /* 0x664 */
 } Converter;
 
 typedef struct {
-    unsigned int f00; /* 0x00 (0x70) */
-    int f04;          /* 0x04 (0x74) */
-    int pad08[8];     /* 0x08..0x27 */
-    int f28;          /* 0x28 (0x98) */
-    int f2c;          /* 0x2c (0x9c) */
-    int f30;          /* 0x30 (0xa0) */
-    float f34;        /* 0x34 (0xa4) */
-    float f38;        /* 0x38 (0xa8) */
-    float f3c;        /* 0x3c (0xac) */
-    float f40;        /* 0x40 (0xb0) */
-    unsigned int f44; /* 0x44 (0xb4) */
-    unsigned int f48; /* 0x48 (0xb8) */
-    unsigned int f4c; /* 0x4c (0xbc) */
-    unsigned int f50; /* 0x50 (0xc0) */
-    unsigned int f54; /* 0x54 (0xc4) */
-    unsigned int f58; /* 0x58 (0xc8) */
+    unsigned int fetchValidOnly;
+    unsigned int txCoordDenorm;
+    unsigned int magFilter;
+    unsigned int minFilter;
+    unsigned int mipFilter;
+    unsigned int anisoFilter;
+    unsigned int arbitraryFilter;
+    unsigned int volMagFilter;
+    unsigned int volMinFilter;
+    unsigned int sampleLocation;
+    int addressU;
+    int addressV;
+    int addressW;
+    float borderRed;
+    float borderGreen;
+    float borderBlue;
+    float borderAlpha;
+    unsigned int textureType;
+    unsigned int format;
+    unsigned int coordTemp;
+    unsigned int borderTemp;
+    unsigned int useCompLod;
+    unsigned int useRegLod;
 } TexState;
 
 typedef struct {
-    int f0;
-    int f4;
-    int f8;
+    unsigned int fetchStart;
+    unsigned int fetchCount;
+    unsigned int fetchEnd;
 } PatchInfo;
 
-extern void fn_82AB15D0(int, const char *, const char *, const char *, unsigned int);
-extern unsigned int fn_82AB71F0(void *, int, unsigned int);
+extern void fn_82AB15D0(int level, const char *format, ...);
+extern unsigned int fn_82AB71F0(XdkASObject *, int, unsigned int);
 extern unsigned int fn_82B6EA60(Converter *);
 extern void fn_82B6EB98(Converter *, void *, int, int, PatchInfo *);
-extern void fn_82B6EF18(Converter *, TexState *, int, unsigned int, unsigned int,
-                        unsigned int, unsigned int, unsigned int);
-extern float fn_82B6F100(void *, int, unsigned int);
-extern void fn_82B74738(Converter *, TexState *, ILInst *, unsigned int);
-extern void fn_82B74A38(Converter *, ILInst *, unsigned int);
-extern void fn_82B74CD0(Converter *, TexState *, ILInst *, unsigned int);
-extern void fn_82B9CE48(void *, unsigned int, TexState *, int, int);
-extern void fn_82B9D720(void *, unsigned int, int *, int *, int *, int, int);
+extern void fn_82B6EF18(Converter *, TexState *, int, unsigned int, unsigned int, unsigned int, unsigned int,
+                        unsigned int);
+extern float fn_82B6F100(XdkASObject *, int, unsigned int);
+extern unsigned int *fn_82B74738(Converter *, TexState *, ILInst *, unsigned int *);
+extern unsigned int *fn_82B74A38(Converter *, ILInst *, unsigned int *);
+extern unsigned int *fn_82B74CD0(Converter *, TexState *, ILInst *, unsigned int *);
+extern int fn_82B9CE48(XdkASObject *, unsigned int, TexState *, XdkSsmPrintFn, void *);
+extern int fn_82B9D720(XdkASObject *, unsigned int, int *, int *, int *, XdkSsmPrintFn, void *);
 
-#define XLT_FILE                                                                           \
-    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\"     \
+#define XLT_FILE                                                                                             \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\"                       \
     "translator\\xltconvert.cpp"
-#define XLT_ASSERT(cond, expr, line)                                                       \
-    if (!(cond)) {                                                                         \
-        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", (expr), XLT_FILE, (line));          \
+#define XLT_ASSERT(cond, expr, line)                                                                         \
+    if (!(cond)) {                                                                                           \
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", (expr), XLT_FILE, (line));                            \
     }
 
-unsigned int fn_82B78308(Converter *param_1, ILInst *pILInst, unsigned int param_3,
-                         unsigned int *param_4)
+unsigned int *fn_82B78308(Converter *self, ILInst *pILInst, unsigned int *out,
+                          unsigned int *extraInstructions)
 {
     unsigned int tex_stage = pILInst->opcode.texStage;
-    CtxAssm *pCtxAssm = param_1->pCtxAssm;
+    CtxAssm *pCtxAssm = self->pCtxAssm;
     TexState texState;
     PatchInfo patch;
+    unsigned int needBorder;
     int added = 0;
     unsigned int dstRegnum;
     unsigned int dstSym;
@@ -130,26 +153,26 @@ unsigned int fn_82B78308(Converter *param_1, ILInst *pILInst, unsigned int param
     unsigned int src0Swiz;
     unsigned int src1Swiz;
     unsigned int stageType;
-    int baseIdx;
-    int curIdx;
+    unsigned int baseIdx;
+    unsigned int curIdx;
 
-    patch.f4 = 1;
-    patch.f8 = -1;
+    patch.fetchCount = 1;
+    patch.fetchEnd = -1;
 
-    fn_82B9CE48(param_1->f14, tex_stage, &texState, 0, 0);
-    texState.f34 = fn_82B6F100(param_1->f14, 0x10, tex_stage);
-    texState.f38 = fn_82B6F100(param_1->f14, 0x11, tex_stage);
-    texState.f3c = fn_82B6F100(param_1->f14, 0x12, tex_stage);
-    texState.f40 = fn_82B6F100(param_1->f14, 0x13, tex_stage);
-    fn_82B9D720(param_1->f14, tex_stage, &texState.f28, &texState.f2c, &texState.f30, 0,
-                0);
-    texState.f44 = fn_82AB71F0(param_1->f14, 0x4f, tex_stage);
-    texState.f48 = fn_82AB71F0(param_1->f14, 0x46, tex_stage);
-    texState.f54 = 1;
-    texState.f58 = 0;
+    fn_82B9CE48(self->states, tex_stage, &texState, 0, 0);
+    texState.borderRed = fn_82B6F100(self->states, 0x10, tex_stage);
+    texState.borderGreen = fn_82B6F100(self->states, 0x11, tex_stage);
+    texState.borderBlue = fn_82B6F100(self->states, 0x12, tex_stage);
+    texState.borderAlpha = fn_82B6F100(self->states, 0x13, tex_stage);
+    fn_82B9D720(self->states, tex_stage, &texState.addressU, &texState.addressV, &texState.addressW, 0, 0);
+    texState.textureType = fn_82AB71F0(self->states, 0x4f, tex_stage);
+    needBorder = 0;
+    texState.format = fn_82AB71F0(self->states, 0x46, tex_stage);
+    texState.useCompLod = 1;
+    texState.useRegLod = 0;
 
-    XLT_ASSERT(pILInst->dst.registerType == 4,
-               "pILInst->dst.bitfield.register_type == IL_REGTYPE_TEMP", 0x2360);
+    XLT_ASSERT(pILInst->dst.registerType == 4, "pILInst->dst.bitfield.register_type == IL_REGTYPE_TEMP",
+               0x2360);
     XLT_ASSERT(tex_stage <= 0x14, "tex_stage <= 0x14", 0x2363);
 
     dstRegnum = pILInst->dst.registerNum;
@@ -172,12 +195,12 @@ unsigned int fn_82B78308(Converter *param_1, ILInst *pILInst, unsigned int param
                    "pCtxAssm->symTable[pILInst->src[1].bits.register_type] [srcRegnum] "
                    "!= XLT_SYM_UNDEF",
                    0x2377);
-        src1Sym =
-            (unsigned int)pCtxAssm->symTable[pILInst->src[1].registerType][src1Regnum];
+        src1Sym = (unsigned int)pCtxAssm->symTable[pILInst->src[1].registerType][src1Regnum];
     } else {
         src1Sym = 0;
     }
 
+    /* Each destination component selects its input, zero, one or no write. */
     if (pILInst->dst.modifierPresent) {
         switch (pILInst->dstMod.maskX) {
         case 0:
@@ -240,14 +263,15 @@ unsigned int fn_82B78308(Converter *param_1, ILInst *pILInst, unsigned int param
     }
 
     if (pILInst->src[0].modifierPresent) {
-        src0Swiz = (*(unsigned int *)&pILInst->srcMod[0]) & 0x777;
+        src0Swiz = pILInst->srcMod[0].word & 0x777;
     } else {
         src0Swiz = 0x210;
     }
 
+    /* The extra LOD fetch replicates the W selector of the first source. */
     if (pILInst->opcode.code == 0x5e) {
         if (pILInst->src[1].modifierPresent) {
-            unsigned int m = *(unsigned int *)&pILInst->srcMod[0];
+            unsigned int m = pILInst->srcMod[0].word;
             src1Swiz = ((m & 0x7000) >> 12) | ((m & 0x7000) >> 8) | ((m & 0x7000) >> 4);
         } else {
             src1Swiz = 0x333;
@@ -256,42 +280,54 @@ unsigned int fn_82B78308(Converter *param_1, ILInst *pILInst, unsigned int param
         src1Swiz = 0;
     }
 
-    if (pCtxAssm->stageInfo[tex_stage].f04 != 0) {
-        texState.f04 = (pCtxAssm->stageInfo[tex_stage].f04 != 1);
+    if (pCtxAssm->stageInfo[tex_stage].coordMode != 0) {
+        texState.txCoordDenorm = (pCtxAssm->stageInfo[tex_stage].coordMode != 1);
     }
 
-    stageType = pCtxAssm->stageInfo[tex_stage].f00;
+    stageType = pCtxAssm->stageInfo[tex_stage].type;
     if (stageType != 0) {
         switch (stageType) {
-        case 1: texState.f44 = 0; break;
-        case 2: texState.f44 = 1; break;
-        case 3: texState.f44 = 2; break;
-        case 4: texState.f44 = 3; break;
-        case 5: texState.f44 = 4; break;
-        default: texState.f44 = 1; break;
+        case 1:
+            texState.textureType = 0;
+            break;
+        case 2:
+            texState.textureType = 1;
+            break;
+        case 3:
+            texState.textureType = 2;
+            break;
+        case 4:
+            texState.textureType = 3;
+            break;
+        case 5:
+            texState.textureType = 4;
+            break;
+        default:
+            texState.textureType = 1;
+            break;
         }
     }
     curIdx = -1;
-    if (texState.f44 == 3) {
-        texState.f4c = fn_82B6EA60(param_1);
-        fn_82B74738(param_1, &texState, pILInst, param_3);
+    if (texState.textureType == 3) {
+        texState.coordTemp = fn_82B6EA60(self);
+        fn_82B74738(self, &texState, pILInst, out);
         added = 4;
-        baseIdx = (int)(pCtxAssm->f0c + *param_4);
+        baseIdx = pCtxAssm->aluCount + *extraInstructions;
         curIdx = baseIdx + 4;
-        patch.f0 = curIdx;
-        src0Sym = texState.f4c;
+        patch.fetchStart = curIdx;
+        src0Sym = texState.coordTemp;
     }
     if (curIdx == -1) {
-        baseIdx = (int)(pCtxAssm->f0c + *param_4);
+        baseIdx = pCtxAssm->aluCount + *extraInstructions;
         curIdx = baseIdx;
-        patch.f0 = baseIdx;
+        patch.fetchStart = baseIdx;
     }
 
-    switch (texState.f48) {
+    switch (texState.format) {
     case 0x104d:
     case 0x104e:
-        fn_82B74A38(param_1, pILInst, param_3);
-        patch.f8 = curIdx + 3;
+        fn_82B74A38(self, pILInst, out);
+        patch.fetchEnd = curIdx + 3;
         added += 3;
         break;
     case 0x103b:
@@ -351,49 +387,48 @@ unsigned int fn_82B78308(Converter *param_1, ILInst *pILInst, unsigned int param
         break;
     }
 
-    if (patch.f8 == -1) {
-        patch.f8 = curIdx;
+    if (patch.fetchEnd == -1) {
+        patch.fetchEnd = curIdx;
     }
 
     if (pILInst->opcode.code == 0x5e) {
-        fn_82B6EF18(param_1, &texState, 0x18, tex_stage, src1Sym, src1Swiz, dstSym,
-                    dstSwiz);
-        texState.f58 = 2;
-        texState.f54 = 0;
-        patch.f4 = 2;
+        fn_82B6EF18(self, &texState, 0x18, tex_stage, src1Sym, src1Swiz, dstSym, dstSwiz);
+        texState.useRegLod = 2;
+        texState.useCompLod = 0;
+        patch.fetchCount = 2;
     }
 
-    fn_82B6EF18(param_1, &texState, 1, tex_stage, src0Sym, src0Swiz, dstSym, dstSwiz);
-    fn_82B6EB98(param_1, pCtxAssm->f3360, baseIdx, 2, &patch);
+    fn_82B6EF18(self, &texState, 1, tex_stage, src0Sym, src0Swiz, dstSym, dstSwiz);
+    fn_82B6EB98(self, &pCtxAssm->controlFlow, baseIdx, 2, &patch);
 
     {
-        int prevEnd = patch.f8;
-        unsigned int needBorder;
+        unsigned int prevEnd = patch.fetchEnd;
 
-        patch.f0 = -1;
-        patch.f8 = -1;
-        patch.f4 = 1;
+        patch.fetchStart = -1;
+        patch.fetchEnd = -1;
+        patch.fetchCount = 1;
 
-        needBorder = (texState.f28 >= 4 && texState.f28 <= 7);
-        if (texState.f2c >= 4 && texState.f2c <= 7) {
+        if (texState.addressU >= 4 && texState.addressU <= 7) {
             needBorder = 1;
         }
-        if (texState.f30 >= 4 && texState.f30 <= 7) {
+        if (texState.addressV >= 4 && texState.addressV <= 7) {
+            needBorder = 1;
+        }
+        if (texState.addressW >= 4 && texState.addressW <= 7) {
             needBorder = 1;
         }
         if (needBorder) {
-            texState.f50 = fn_82B6EA60(param_1);
-            fn_82B74CD0(param_1, &texState, pILInst, param_3);
-            patch.f8 = prevEnd + 1;
-            patch.f0 = prevEnd;
+            texState.borderTemp = fn_82B6EA60(self);
+            fn_82B74CD0(self, &texState, pILInst, out);
+            patch.fetchStart = prevEnd;
+            patch.fetchEnd = prevEnd + 1;
             added++;
-            fn_82B6EF18(param_1, &texState, 0x10, tex_stage, src0Sym, src0Swiz,
-                        texState.f50, 0);
-            fn_82B6EB98(param_1, pCtxAssm->f3360, prevEnd, 2, &patch);
+            fn_82B6EF18(self, &texState, 0x10, tex_stage, src0Sym, src0Swiz, texState.borderTemp, 0);
+            fn_82B6EB98(self, &pCtxAssm->controlFlow, prevEnd, 2, &patch);
         }
     }
 
-    param_1->f664++;
-    *param_4 += added;
-    return param_3;
+    self->fetchCount++;
+    *extraInstructions += added;
+    return out;
 }

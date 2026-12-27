@@ -1,54 +1,45 @@
-extern void _blkmov(void *, const void *, unsigned int);
 extern unsigned long _byteswap_ulong(unsigned long);
 extern unsigned short _byteswap_ushort(unsigned short);
-
-void fn_82A87148(const unsigned int *source, unsigned int first, unsigned int length, unsigned char *out)
+/* A field of at most 32 bits can straddle two source words. */
+void fn_82A87148(const unsigned int *src, unsigned int bit, unsigned int length, unsigned char *out)
 {
-    unsigned int words[2];
-    unsigned int shift;
-    unsigned int lastBit;
-    int count;
-    int i;
-    unsigned int *word;
-    unsigned char low;
-    unsigned char high;
-
     if (length < 1) {
-        out[0] = 0;
-        out[1] = 0;
-        return;
-    }
-    {
-        shift = first & 31;
-        lastBit = (first + length - 1) & 31;
-        count = ((shift + length - 1) >> 5) + 1;
-        word = words;
-        i = count - 1;
-        if (i >= 0) {
-            const unsigned int *firstWord = source + (first >> 5);
-            unsigned int copied = (unsigned int)i + 1;
-            _blkmov(word, firstWord, (unsigned int)(copied << 2));
-            word += copied;
-        }
-        for (i = 1 - count; i >= 0; --i)
-            *word++ = 0;
-        if (lastBit < 31)
-            words[count - 1] &= ~(~0u << (lastBit + 1));
+        int i;
+        for (i = 0; i < 2; ++i)
+            out[i] = 0;
+    } else {
+        unsigned int words[2];
+        unsigned int shift = bit & 31;
+        int count = ((shift + length - 1) >> 5) + 1;
+        unsigned int last = (bit + length - 1) & 31;
+        unsigned int *cursor;
+        int i;
 
-        word = words;
-        for (i = count - 2; i >= 0; --i) {
-            *word = (*word >> shift) | (word[1] << (32 - shift));
-            ++word;
+        cursor = words;
+        if (count - 1 >= 0) {
+            src += bit >> 5;
+            for (i = count - 1; i >= 0; --i)
+                *cursor++ = *src++;
         }
-        *word >>= shift;
+        for (i = 1 - count; i >= 0; --i) {
+            *cursor++ = 0;
+        }
+        if (last < 31) {
+            words[count - 1] &= ~(~0u << (last + 1));
+        }
+        cursor = words;
+        for (i = count - 2; i >= 0; --i) {
+            *cursor = (cursor[1] << (32 - shift)) | (*cursor >> shift);
+            ++cursor;
+        }
+        *cursor >>= shift;
         words[0] = _byteswap_ulong(words[0]);
         *(unsigned short *)words = _byteswap_ushort(*(unsigned short *)words);
         {
-            const unsigned char *bytes = (const unsigned char *)words;
-            high = bytes[1];
-            low = bytes[0];
-            out[0] = low;
-            out[1] = high;
+            unsigned char *bytes = (unsigned char *)words;
+            for (i = 0; i < 2; ++i) {
+                out[i] = bytes[i];
+            }
         }
     }
 }

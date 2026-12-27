@@ -1,81 +1,120 @@
-extern int fn_82AB14E0();
-extern int fn_82AB1538();
-extern int fn_82AB15D0();
-extern int fn_82BA8BE0();
-extern int fn_82BA8D70();
-extern int fn_82F68CC0();
-extern unsigned int lbl_820E2FD0;
-extern unsigned int lbl_820E2FD4;
-extern unsigned int lbl_820E2FD8;
-extern unsigned int lbl_820E2FDC;
-extern unsigned int lbl_820E2FE0;
-extern unsigned int lbl_820E2FE4;
-extern unsigned int lbl_820E2FF0;
-extern unsigned int lbl_820E3014;
+#include "xdk/ucode_ir.h"
 
+typedef struct AsmInstruction {
+    unsigned int scalarOp : 6;
+    unsigned int scalarClamp : 1;
+    unsigned int vectorClamp : 1;
+    unsigned int scalarMask : 4;
+    unsigned int vectorMask : 4;
+    unsigned int exportData : 1;
+    unsigned int scalarDestRel : 1;
+    unsigned int scalarDest : 6;
+    unsigned int abs_on_const : 1;
+    unsigned int vectorDestRel : 1;
+    unsigned int vectorDest : 6;
 
-void fn_82BA9328(int *param_1)
+    unsigned int const0_base_rel : 1;
+    unsigned int const1_base_rel : 1;
+    unsigned int rel_add_sel : 1;
+    unsigned int predSelect : 2;
+    unsigned int negate1 : 1;
+    unsigned int negate2 : 1;
+    unsigned int negate3 : 1;
+    unsigned int swizzles : 24;
 
+    unsigned int select1 : 1;
+    unsigned int select2 : 1;
+    unsigned int select3 : 1;
+    unsigned int vectorOp : 5;
+    unsigned int src1 : 8;
+    unsigned int src2 : 8;
+    unsigned int src3 : 8;
+} AsmInstruction;
+
+typedef struct AsmContext {
+    char pad00[0x560];
+    int instCount;
+    char pad564[0x4c];
+    void *scratchArena;
+} AsmContext;
+
+typedef struct AsmOwner {
+    XdkIRInst *first;
+    XdkIRInst *second;
+} AsmOwner;
+
+typedef struct Assembler {
+    AsmContext *ctx;
+    AsmInstruction *code;
+    unsigned char *control;
+    unsigned char *controlEnd;
+    AsmInstruction *codeEnd;
+    unsigned char *tail;
+    unsigned char *tailEnd;
+    char pad1c[0x14];
+    unsigned char flag30;
+    AsmOwner *owners;
+    int controlCount;
+    int codeCount;
+    char pad40[0x2c];
+    unsigned char *current;
+} Assembler;
+
+#define ASM_FILE                                                                                             \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics"                                     \
+    "\\ucode\\compiler\\asm\\asm.cpp"
+#define ASM_ERROR(expr, line) fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", expr, ASM_FILE, line)
+
+extern void fn_82AB15D0(int, const char *, ...);
+
+extern unsigned int lbl_820E2FB8[];
+extern unsigned int fn_82AB14E0(const void *, int, int);
+extern void fn_82AB1538(void *, int, int, unsigned int);
+extern void fn_82BA8BE0(Assembler *, int, int, int, int);
+extern void fn_82BA8D70(Assembler *);
+extern void *memcpy(void *, const void *, unsigned int);
+
+void fn_82BA9328(Assembler *self)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  int iVar5;
-  __int64 lVar4;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  
-  puVar1 = (unsigned int *)param_1[4];
-  uVar2 = *puVar1;
-  uVar3 = puVar1[2];
-  puVar1[2] = uVar3 | 0xe0000000;
-  *puVar1 = uVar2 & 0x30fc07f | 0xc8000000;
-  puVar1[2] = (lbl_820E3014 & 0x1f) << 0x18 | uVar3 & 0xe0ffffff | 0xe0000000;
-  *puVar1 = uVar2 & 0x3004040 | 0xc8000000;
-  iVar5 = param_1[0xf];
-  param_1[0xf] = iVar5 + 1;
-  if (*(int *)(*param_1 + 0x560) * 3 < iVar5 + 1) {
-    fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df31c,0xffffffff820df268,0x6d);
-  }
-  iVar5 = param_1[4];
-  param_1[4] = iVar5 + 0xc;
-  fn_82BA8BE0(param_1,0,0,(__int64)(((iVar5 + 0xc) - param_1[1]) / 0xc) + -1,1);
-  fn_82AB1538(param_1[0x1b],0x2d,4,lbl_820E2FD4);
-  if ((param_1[5] != 0) && (param_1[5] != param_1[6])) {
-    uVar2 = param_1[2];
-    uVar7 = (unsigned __int64)uVar2;
-    uVar3 = param_1[3];
-    if (uVar7 < uVar3) {
-      do {
-        iVar5 = fn_82AB14E0(uVar7,0x2d,4);
-        if (iVar5 == lbl_820E2FF0) {
-          lVar4 = fn_82AB14E0(uVar7,1,0xd);
-          fn_82AB1538(uVar7,1,0xd,lVar4 + (int)(uVar3 - uVar2) / 6);
-        }
-        uVar7 = uVar7 + 6;
-      } while ((uVar7 & 0xffffffff) < (unsigned __int64)(unsigned int)param_1[3]);
-    }
-    fn_82F68CC0(param_1[3],(unsigned __int64)(unsigned int)param_1[5],
-                 (unsigned __int64)(unsigned int)param_1[6] - (unsigned __int64)(unsigned int)param_1[5]);
-    param_1[3] = (param_1[6] - param_1[5]) + param_1[3];
-  }
-  uVar2 = param_1[0xe];
-  if (uVar2 != (((int)uVar2 >> 1) + (unsigned int)((int)uVar2 < 0 && (uVar2 & 1) != 0)) * 2) {
-    fn_82BA8D70(param_1);
-  }
-  uVar6 = (unsigned __int64)(unsigned int)param_1[2];
-  uVar7 = (unsigned int)param_1[3] - uVar6;
-  if (uVar6 < (unsigned int)param_1[3]) {
-    do {
-      iVar5 = fn_82AB14E0(uVar6,0x2d,4);
-      if ((((iVar5 == lbl_820E2FD0) || (iVar5 == lbl_820E2FD4)) || (iVar5 == lbl_820E2FD8)) ||
-         (((iVar5 == lbl_820E2FDC || (iVar5 == lbl_820E2FE0)) || (iVar5 == lbl_820E2FE4)))) {
-        lVar4 = fn_82AB14E0(uVar6,1,0xc);
-        fn_82AB1538(uVar6,1,0xc,lVar4 + (uVar7 & 0xffffffff) / 0xc);
-      }
-      uVar6 = uVar6 + 6;
-    } while ((uVar6 & 0xffffffff) < (unsigned __int64)(unsigned int)param_1[3]);
-  }
-  return;
-}
+    AsmInstruction *p = self->codeEnd;
+    unsigned char *cf;
+    unsigned int offset;
 
+    p->scalarOp = 50;
+    p->scalarMask = 0;
+    p->scalarDest = 0;
+    p->abs_on_const = 0;
+    p->select1 = p->select2 = p->select3 = 1;
+    p->vectorOp = lbl_820E2FB8[23];
+    p->vectorDest = 0;
+    p->vectorMask = 0;
+    p->exportData = 0;
+
+    if (++self->codeCount > 3 * self->ctx->instCount)
+        ASM_ERROR("num_sp_inst <= ((4*(context->inst_ct)) - (context->inst_ct))", 109);
+    self->codeEnd++;
+    fn_82BA8BE0(self, 0, 0, self->codeEnd - self->code - 1, 1);
+    fn_82AB1538(self->current, 45, 4, lbl_820E2FB8[7]);
+
+    /* Rebase calls into the trailing control-flow stream before appending it. */
+    if (self->tail && self->tail != self->tailEnd) {
+        int base = (self->controlEnd - self->control) / 6;
+        for (cf = self->control; cf < self->controlEnd; cf += 6) {
+            if (fn_82AB14E0(cf, 45, 4) == lbl_820E2FB8[14])
+                fn_82AB1538(cf, 1, 13, fn_82AB14E0(cf, 1, 13) + base);
+        }
+        memcpy(self->controlEnd, self->tail, self->tailEnd - self->tail);
+        self->controlEnd += self->tailEnd - self->tail;
+    }
+    if (self->controlCount % 2)
+        fn_82BA8D70(self);
+
+    /* Each pair of control-flow instructions occupies one shader instruction slot. */
+    offset = (self->controlEnd - self->control) / sizeof(AsmInstruction);
+    for (cf = self->control; cf < self->controlEnd; cf += 6) {
+        unsigned int op = fn_82AB14E0(cf, 45, 4);
+        if (op == lbl_820E2FB8[6] || op == lbl_820E2FB8[7] || op == lbl_820E2FB8[8] ||
+            op == lbl_820E2FB8[9] || op == lbl_820E2FB8[10] || op == lbl_820E2FB8[11])
+            fn_82AB1538(cf, 1, 12, fn_82AB14E0(cf, 1, 12) + offset);
+    }
+}

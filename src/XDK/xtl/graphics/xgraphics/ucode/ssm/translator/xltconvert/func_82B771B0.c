@@ -1,77 +1,87 @@
-extern void fn_82AB15D0(void *obj, const char *fmt, const char *expr, const char *file, int line);
-extern void fn_82B9FA18(void *writer, unsigned int reg, unsigned int value);
-extern void fn_82B7FAF0(void *program, int unit, unsigned int index, unsigned int format, unsigned int usageIndex,
-                        unsigned int swizzle, int isDefault, int a, int b, int c, int d);
+#include "xdk/ucode_ssm.h"
 
-#define XLT_ASSERT(e, line) \
-    if (!(e)) fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e, \
-        "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\translator\\xltconvert.cpp", line)
+extern void fn_82AB15D0(int level, const char *format, ...);
+extern void fn_82B9FA18(XdkSsmCompiledProgram *writer, unsigned int reg, unsigned int value);
+extern int fn_82B7FAF0(XdkSsmCompiledProgram *program, int unit, int index, int format, int usageIndex,
+                       int swizzle, int isDefault, int a, int b, int c, int d);
 
-typedef struct Input_82B771B0 {
+#define XLT_FILE                                                                                             \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm\\"                       \
+    "translator\\xltconvert.cpp"
+#define XLT_ASSERT(e, line)                                                                                  \
+    if (!(e)) {                                                                                              \
+        fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", #e, XLT_FILE, line);                                  \
+    }
+
+typedef struct SamplerInput {
     unsigned int usage;
-    unsigned int pad4[4];
-    unsigned int value;
-    unsigned int pad18;
-} Input_82B771B0;
+    unsigned int swizzle[4];
+    unsigned int projected;
+    unsigned int comparison;
+} SamplerInput;
 
-typedef struct Context_82B771B0 {
-    unsigned int isPixelShader;                 /* 0x0000 */
+typedef struct AssemblyContext {
+    unsigned int isPixelShader; /* 0x0000 */
     char pad4[0x3090 - 0x4];
-    Input_82B771B0 inputs[20];                  /* 0x3090 */
+    SamplerInput inputs[20]; /* 0x3090 */
     char pad32c0[0x41a0 - 0x32c0];
-    unsigned int usageIndices[25][64];          /* 0x41a0 */
-    unsigned int programSize;                   /* 0x5aa0 */
-} Context_82B771B0;
+    unsigned int usageIndices[25][64]; /* 0x41a0 */
+    unsigned int registerCount;        /* 0x5aa0 */
+} AssemblyContext;
 
-typedef struct Translator_82B771B0 {
-    char pad0[0x10];
-    void *program;                              /* 0x0010 */
-    char pad14[0x8];
-    Context_82B771B0 *ctx;                      /* 0x001c */
+typedef struct Converter {
+    char pad0[0xc];
+    XdkSsmRegistry *settings;
+    XdkSsmCompiledProgram *program; /* 0x0010 */
+    XdkASObject *states;
+    unsigned int *tokens;
+    AssemblyContext *ctx; /* 0x001c */
     char pad20[0x664 - 0x20];
-    unsigned int usesKill;                      /* 0x0664 */
-    unsigned int regCount;                      /* 0x0668 */
-    unsigned int killEnable;                    /* 0x066c */
+    unsigned int fetchCount;  /* 0x0664 */
+    unsigned int regCount;    /* 0x0668 */
+    unsigned int fetchEnable; /* 0x066c */
     unsigned int pad670;
-    unsigned int pixelValue674;                 /* 0x0674 */
-    unsigned int vertexValue678;                /* 0x0678 */
+    unsigned int pixelValue674;  /* 0x0674 */
+    unsigned int vertexValue678; /* 0x0678 */
     unsigned int pad67c;
-    unsigned int vertexValue680;                /* 0x0680 */
-    unsigned int pixelValue684;                 /* 0x0684 */
-    unsigned int value688;                      /* 0x0688 */
-    unsigned int value68c;                      /* 0x068c */
+    unsigned int vertexValue680; /* 0x0680 */
+    unsigned int pixelValue684;  /* 0x0684 */
+    unsigned int value688;       /* 0x0688 */
+    unsigned int value68c;       /* 0x068c */
     unsigned int pad690[3];
-    unsigned int pixelValue69c;                 /* 0x069c */
-} Translator_82B771B0;
+    unsigned int pixelValue69c; /* 0x069c */
+} Converter;
 
-void fn_82B771B0(Translator_82B771B0 *self, void *writer)
+void fn_82B771B0(Converter *self, XdkSsmCompiledProgram *writer)
 {
-    Context_82B771B0 *ctx = self->ctx;
+    AssemblyContext *ctx = self->ctx;
     unsigned int i;
     unsigned int j;
     unsigned int format;
     unsigned int usageIndex;
 
-    if (self->usesKill > 0) {
-        self->killEnable = 1;
+    if (self->fetchCount > 0) {
+        self->fetchEnable = 1;
     } else {
-        self->killEnable = 0;
+        self->fetchEnable = 0;
     }
     if (ctx->isPixelShader == 0) {
-        fn_82B9FA18(writer, 0x7ba, ctx->programSize);
+        fn_82B9FA18(writer, 0x7ba, ctx->registerCount);
         fn_82B9FA18(writer, 0x7c0, self->regCount - 1);
         fn_82B9FA18(writer, 0x7c3, self->vertexValue678);
         fn_82B9FA18(writer, 0x7c1, self->vertexValue680);
-        fn_82B9FA18(writer, 0x7bc, self->killEnable);
+        fn_82B9FA18(writer, 0x7bc, self->fetchEnable);
     } else {
-        fn_82B9FA18(writer, 0x7bb, ctx->programSize);
+        fn_82B9FA18(writer, 0x7bb, ctx->registerCount);
         fn_82B9FA18(writer, 0x7c2, self->pixelValue684);
         fn_82B9FA18(writer, 0x7bf, self->pixelValue674);
-        fn_82B9FA18(writer, 0x7bd, self->killEnable);
+        fn_82B9FA18(writer, 0x7bd, self->fetchEnable);
         fn_82B9FA18(writer, 0x7c7, self->pixelValue69c);
     }
     fn_82B9FA18(writer, 0x7c8, self->value688);
     fn_82B9FA18(writer, 0x7c9, self->value68c);
+
+    /* Recover each sampler's usage index from the register map. */
     for (i = 0; i < 20; i++) {
         if (ctx->inputs[i].usage < 25) {
             usageIndex = 0xff;
@@ -106,7 +116,8 @@ void fn_82B771B0(Translator_82B771B0 *self, void *writer)
                 }
             }
             XLT_ASSERT(usageIndex != 0xff, 0x3a03);
-            fn_82B7FAF0(self->program, 0, i, format, usageIndex, 0x1010101, ctx->inputs[i].value == 0, 0, 0, 0, 0);
+            fn_82B7FAF0(self->program, 0, i, format, usageIndex, 0x1010101, ctx->inputs[i].projected == 0, 0,
+                        0, 0, 0);
         }
     }
 }

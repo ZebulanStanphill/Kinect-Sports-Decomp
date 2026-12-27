@@ -1,63 +1,73 @@
-extern int fn_82BA05E8();
-extern int fn_82BA92B0();
-extern int fn_82BABEF0();
-extern int fn_82BAC8F8();
-extern int fn_82BC24F0();
-extern int fn_82BC34D8();
-extern int fn_82BC5538();
-extern unsigned int lbl_820540D0;
-extern unsigned int lbl_820DF0C4;
-extern unsigned int lbl_820DF0D0;
-extern unsigned int lbl_821AAD20;
+#include "xdk/ucode_ir.h"
 
+static const struct {
+    XdkSwizzleConst masked, writeW, y, z;
+} masks = {{{1, 1, 1, 1}}, {{1, 1, 1, 0}}, {{1, 1, 1, 1}}, {{2, 2, 2, 2}}};
+static const XdkSwizzleConst lbl_820DF0D0 = {{3, 3, 3, 3}};
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Assembler Assembler;
 
-void fn_82BAE310(int param_1,unsigned __int64 param_2)
+typedef struct LoopBlock {
+    XdkBasicBlock block;
+    int address;
+    unsigned char flag8c;
+    unsigned char flag8d;
+} LoopBlock;
 
+typedef struct LoopEnd {
+    XdkBasicBlock block;
+    LoopBlock *loop;
+} LoopEnd;
+
+extern const float lbl_820540D0;
+extern XdkIRInst *fn_82BA92B0(Assembler *assembler);
+extern XdkIRInst *fn_82BC24F0(int opcode, XdkIRContext *ctx);
+extern void fn_82BABEF0(Assembler *assembler, void *list, unsigned char flag);
+extern void fn_82BC34D8(XdkIRInst *inst, XdkCFG *cfg, int input, float x, float y, float z, float w);
+extern void fn_82BC5538(XdkBasicBlock *block, XdkIRInst *inst);
+extern void fn_82BA05E8(XdkIRInst *inst, int input, XdkIRInst *source);
+extern void fn_82BAC8F8(Assembler *assembler, int address);
+
+void fn_82BAE310(LoopEnd *end, Assembler *assembler)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  double dVar5;
-  
-  if ((**(char **)(param_1 + 0x10) == '\0') && (*(char *)(*(int *)(param_1 + 0x88) + 0x8d) != '\0'))
-  {
-    iVar3 = fn_82BA92B0(param_2);
-    uVar1 = *(unsigned int *)(iVar3 + 0x38);
-    if (*(char *)(*(int *)(param_1 + 0x88) + 0x8c) == '\0') {
-      iVar3 = fn_82BC24F0(0x53,*(unsigned int *)(param_1 + 0xc));
-      *(unsigned int *)(iVar3 + 0x38) = uVar1;
-      *(unsigned int *)(iVar3 + 0x50) = 0;
-      dVar5 = (double)lbl_821AAD20;
-      *(unsigned int *)(iVar3 + 0x80) = lbl_820DF0C4;
-      fn_82BC34D8(dVar5,dVar5,dVar5,iVar3,*(unsigned int *)(param_1 + 0x10),1);
-      *(unsigned int *)(iVar3 + 0xe4) = *(unsigned int *)(iVar3 + 0xe4) & 0xfffffffb;
-    }
-    else {
-      iVar4 = fn_82BC24F0(0x28,*(unsigned int *)(param_1 + 0xc));
-      fn_82BA05E8(iVar4,1,iVar3);
-      dVar5 = (double)lbl_820540D0;
-      fn_82BC34D8(dVar5,dVar5,dVar5,iVar4,*(unsigned int *)(param_1 + 0x10),2);
-      *(unsigned int *)(iVar4 + 0x38) = uVar1;
-      *(unsigned int *)(iVar4 + 0x50) = 0;
-      *(unsigned int *)(iVar4 + 0x80) = lbl_820DF0C4;
-      *(unsigned int *)(iVar4 + 0xe4) = *(unsigned int *)(iVar4 + 0xe4) & 0xfffffffb;
-      fn_82BC5538(param_1,iVar4);
-      iVar3 = fn_82BC24F0(0x5a,*(unsigned int *)(param_1 + 0xc));
-      uVar2 = lbl_820DF0C4;
-      *(unsigned int *)(iVar3 + 0x38) = uVar1;
-      *(unsigned int *)(iVar3 + 0x50) = 0;
-      *(unsigned int *)(iVar3 + 0x80) = uVar2;
-      fn_82BA05E8(iVar3,1,iVar4);
-      *(unsigned int *)(iVar3 + 0x84) = lbl_820DF0D0;
-      *(unsigned int *)(iVar3 + 0xe4) = *(unsigned int *)(iVar3 + 0xe4) & 0xfffffffb;
-    }
-    fn_82BC5538(param_1,iVar3);
-  }
-  fn_82BABEF0(param_2,param_1 + 0x14,*(unsigned char *)(param_1 + 0x7c));
-  fn_82BAC8F8(param_2,*(unsigned int *)(*(int *)(param_1 + 0x88) + 0x88));
-  return;
-}
+    XdkBasicBlock *block = &end->block;
 
+    if (!block->owningCFG->flag00 && end->loop->flag8d) {
+        XdkIRInst *load = fn_82BA92B0(assembler);
+        int reg = load->operand[0];
+
+        if (end->loop->flag8c) {
+            XdkIRInst *inst;
+            XdkIRInst *temp = fn_82BC24F0(0x28, block->ctx);
+            fn_82BA05E8(temp, 1, load);
+            fn_82BC34D8(temp, block->owningCFG, 2, lbl_820540D0, lbl_820540D0, lbl_820540D0, lbl_820540D0);
+            temp->operand[0] = reg;
+            temp->type[0] = 0;
+            temp->swizzle[0] = masks.writeW.swizzle;
+            temp->flags &= ~4u;
+            fn_82BC5538(block, temp);
+
+            inst = fn_82BC24F0(0x5a, block->ctx);
+            {
+                int *operand = &inst->operand[0];
+                *operand = reg;
+            }
+            inst->type[0] = 0;
+            inst->swizzle[0] = masks.writeW.swizzle;
+            fn_82BA05E8(inst, 1, temp);
+            inst->swizzle[1] = lbl_820DF0D0.swizzle;
+            inst->flags &= ~4u;
+            fn_82BC5538(block, inst);
+        } else {
+            XdkIRInst *inst = fn_82BC24F0(0x53, block->ctx);
+            inst->operand[0] = reg;
+            inst->type[0] = 0;
+            inst->swizzle[0] = masks.writeW.swizzle;
+            fn_82BC34D8(inst, block->owningCFG, 1, 0.0f, 0.0f, 0.0f, 0.0f);
+            inst->flags &= ~4u;
+            fn_82BC5538(block, inst);
+        }
+    }
+    fn_82BABEF0(assembler, block->instList, block->flag7c);
+    fn_82BAC8F8(assembler, end->loop->address);
+}

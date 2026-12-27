@@ -1,161 +1,159 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AB15D0();
-extern int fn_82BC27A0();
-extern int fn_82BC2EF0();
-extern int fn_82BD09F0();
-extern unsigned int lbl_8316FF50;
+#include "xdk/ucode_ir.h"
 
+unsigned long _byteswap_ulong(unsigned long value);
+#pragma intrinsic(_byteswap_ulong)
 
-void fn_82BAB1C8(int param_1,unsigned int *param_2)
+typedef struct AsmDest {
+    unsigned int scalarOp : 6;
+    unsigned int scalarClamp : 1;
+    unsigned int vectorClamp : 1;
+    unsigned int scalarMask : 4;
+    unsigned int vectorMask : 4;
+    unsigned int exportData : 1;
+    unsigned int scalarDestRel : 1;
+    unsigned int scalarDest : 6;
+    unsigned int abs_on_const : 1;
+    unsigned int vectorDestRel : 1;
+    unsigned int vectorDest : 6;
+} AsmDest;
 
+typedef struct OpcodeInfo {
+    unsigned int pad00 : 29;
+    unsigned int scalar : 1;
+    unsigned int pad1e : 2;
+    char pad04[0x30];
+} OpcodeInfo;
+
+extern OpcodeInfo lbl_8316FF50[];
+extern const char lbl_82196F10[];
+extern int fn_82BC27A0(XdkIRInst *, int);
+extern int fn_82BD09F0(XdkCFG *, XdkIRInst *);
+
+extern int fn_82BC2EF0(int, XdkIRContext *);
+
+#define ASM_FILE                                                                                             \
+    "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics"                                     \
+    "\\ucode\\compiler\\asm\\asm.cpp"
+#define ASM_ERROR(expr, line) fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", expr, ASM_FILE, line)
+
+extern void fn_82AB15D0(int, const char *, ...);
+
+static __forceinline unsigned int ConvertMask(const XdkSwizzle *modifier)
 {
-  unsigned char bVar1;
-  bool bVar2;
-  int iVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned int uVar7;
-  unsigned __int64 uVar6;
-  bool bVar8;
-  
-  bVar8 = *(char *)(param_1 + 0xa4) != '\0';
-  if ((*(unsigned int *)(&lbl_8316FF50 + *(int *)(param_1 + 0x18) * 0x34) >> 2 & 1) == 0) {
-    uVar5 = (unsigned int)bVar8 << 0x18 | *param_2 & 0xfeffffff;
-  }
-  else {
-    uVar5 = (unsigned int)bVar8 << 0x19 | *param_2 & 0xfdffffff;
-  }
-  *param_2 = uVar5;
-  if ((*(unsigned int *)(param_1 + 0xe4) >> 1 & 1) == 0) {
-    uVar6 = ~(((((unsigned __int64)*(unsigned char *)(param_1 + 0x83) & 1) << 0x11 |
-               ((unsigned __int64)*(unsigned char *)(param_1 + 0x82) & 1) << 0x10) >> 7 |
-              ((unsigned __int64)*(unsigned char *)(param_1 + 0x81) & 1) << 8) >> 7 |
-             (unsigned __int64)*(unsigned char *)(param_1 + 0x80) & 1);
-    if ((*(unsigned int *)(&lbl_8316FF50 + *(int *)(param_1 + 0x18) * 0x34) >> 2 & 1) == 0) {
-      uVar5 = (unsigned int)((uVar6 & 0xffffffff) << 0x10) & 0xf0000 | *param_2 & 0xfff0ffff;
-    }
-    else {
-      uVar5 = (unsigned int)((uVar6 & 0xffffffff) << 0x14) & 0xf00000 | *param_2 & 0xff0fffff;
-    }
-    *param_2 = uVar5;
-  }
-  else {
-    bVar8 = false;
-    bVar2 = false;
-    *param_2 = *param_2 | 0x8000;
-    uVar5 = 0;
-    do {
-      bVar1 = *(unsigned char *)(param_1 + 0x80 + uVar5);
-      if (bVar1 == 0) {
-        uVar7 = *param_2;
-        iVar3 = 1 << (uVar5 & 0x3f);
-        if ((*(unsigned int *)(&lbl_8316FF50 + *(int *)(param_1 + 0x18) * 0x34) >> 2 & 1) == 0) {
-          uVar7 = uVar7 & 0xfff0ffff | (iVar3 << 0x10 | uVar7) & 0xf0000;
-        }
-        else {
-          uVar7 = uVar7 & 0xff0fffff | (iVar3 << 0x14 | uVar7) & 0xf00000;
-        }
-LAB_82bab364:
-        *param_2 = uVar7;
-      }
-      else {
-        if (bVar1 == 1) {
-          if (bVar2) {
-            fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df56c,0xffffffff820df268,0x934);
-          }
-          bVar8 = true;
-          uVar7 = *param_2 & 0xffffbfff;
-          goto LAB_82bab364;
-        }
-        if (bVar1 < 3) {
-          if (bVar8) {
-            fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff820df558,0xffffffff820df268,0x939);
-          }
-          bVar2 = true;
-          uVar7 = *param_2 | 0x4000;
-          goto LAB_82bab364;
-        }
-        if (bVar1 == 3) {
-          iVar3 = 1 << (uVar5 & 0x3f);
-          uVar7 = *param_2;
-          uVar7 = uVar7 & 0xff00ffff | (iVar3 << 0x14 | uVar7) & 0xf00000 |
-                  (iVar3 << 0x10 | uVar7 & 0xff0fffff) & 0xf0000;
-          goto LAB_82bab364;
-        }
-        fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff82196f10,0xffffffff820df268,0x942);
-      }
-      uVar5 = uVar5 + 1;
-    } while ((int)uVar5 < 4);
-  }
-  iVar3 = fn_82BC2EF0(*(unsigned int *)(param_1 + 0x50),*(unsigned int *)(param_1 + 0x3b8));
-  uVar5 = fn_82BD09F0(*(unsigned int *)(*(int *)(param_1 + 0x3b8) + 0xab0),param_1);
-  uVar7 = *(int *)(*(int *)(*(int *)(param_1 + 0x3b8) + 0xab0) + 0x854) + *(int *)(param_1 + 200);
-  if (iVar3 == 0x30) {
-    if ((*(unsigned int *)(&lbl_8316FF50 + *(int *)(param_1 + 0x18) * 0x34) >> 2 & 1) != 0) {
-      iVar3 = fn_82BC27A0(param_1,0);
-      if (iVar3 == 0) {
-        uVar5 = (uVar5 & 0x3f) << 8 | *param_2 & 0xffffc0ff;
-      }
-      else {
-        if (iVar3 != 1) {
-          uVar4 = 0x987;
-LAB_82bab524:
-          fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff82196f10,0xffffffff820df268,uVar4);
-          return;
-        }
-        uVar5 = (uVar7 & 0x3f) << 8 | 0x4000 | *param_2 & 0xffffc0ff;
-      }
-      goto LAB_82bab518;
-    }
-    iVar3 = fn_82BC27A0(param_1,0);
-    if (iVar3 != 0) {
-      if (iVar3 != 1) {
-        uVar4 = 0x993;
-        goto LAB_82bab524;
-      }
-LAB_82bab50c:
-      uVar5 = uVar7 & 0x3f | *param_2 & 0xffffffc0 | 0x40;
-      goto LAB_82bab518;
-    }
-LAB_82bab4f8:
-    uVar5 = uVar5 & 0x3f | *param_2 & 0xffffffc0;
-  }
-  else {
-    if (iVar3 == 5) {
-      uVar5 = *param_2 & 0xffffffc0 | 0x3e;
-      goto LAB_82bab518;
-    }
-    if (iVar3 == 6) {
-      uVar5 = *param_2 | 0x3f;
-      goto LAB_82bab518;
-    }
-    if (iVar3 == 7) {
-      uVar5 = 0x3d;
-    }
-    else {
-      if (iVar3 == 0x2b) {
-        uVar5 = *param_2 & 0xffffffc0 | 0x20;
-        goto LAB_82bab518;
-      }
-      if (iVar3 != 0x2c) {
-        iVar3 = fn_82BC27A0(param_1,0);
-        if (iVar3 != 0) {
-          if (iVar3 != 1) {
-            uVar4 = 0x97a;
-            goto LAB_82bab524;
-          }
-          goto LAB_82bab50c;
-        }
-        goto LAB_82bab4f8;
-      }
-      uVar5 = 0x21;
-    }
-    uVar5 = uVar5 | *param_2 & 0xffffffc0;
-  }
-LAB_82bab518:
-  *param_2 = uVar5;
-  return;
+    unsigned int mask = _byteswap_ulong(modifier->word);
+    return ((mask >> 21) & 8) | ((mask >> 14) & 4) | ((mask >> 7) & 2) | (mask & 1);
 }
 
+typedef struct AsmCFG {
+    char pad00[0x854];
+    int interpBase;
+} AsmCFG;
+
+typedef struct RelativeDest {
+    int offset;
+    int base;
+} RelativeDest;
+
+void fn_82BAB1C8(XdkIRInst *inst, AsmDest *p)
+{
+    int type, number, relative, i, mode;
+
+    if ((unsigned char)lbl_8316FF50[inst->opcode].scalar)
+        p->scalarClamp = inst->saturate != 0;
+    else
+        p->vectorClamp = inst->saturate != 0;
+
+    /* Export swizzles also encode masked channels and default values. */
+    if ((unsigned char)((inst->flags >> 1) & 1)) {
+        unsigned char hasMask = 0;
+        unsigned char hasZeroDefault = 0;
+        p->exportData = 1;
+        for (i = 0; i < 4; i++) {
+            switch (inst->swizzle[0].channel[i]) {
+            case 0:
+                if ((unsigned char)lbl_8316FF50[inst->opcode].scalar)
+                    p->scalarMask |= 1 << i;
+                else
+                    p->vectorMask |= 1 << i;
+                break;
+            case 1:
+                if (hasZeroDefault)
+                    ASM_ERROR("has_zero_default == false", 0x934);
+                hasMask = 1;
+                p->scalarDestRel = 0;
+                break;
+            case 2:
+                if (hasMask)
+                    ASM_ERROR("has_mask == false", 0x939);
+                hasZeroDefault = 1;
+                p->scalarDestRel = 1;
+                break;
+            case 3:
+                p->scalarMask |= 1 << i;
+                p->vectorMask |= 1 << i;
+                break;
+            default:
+                ASM_ERROR(lbl_82196F10, 0x942);
+            }
+        }
+    } else {
+        unsigned int mask = ~ConvertMask(&inst->swizzle[0]);
+        if ((unsigned char)lbl_8316FF50[inst->opcode].scalar)
+            p->scalarMask = mask;
+        else
+            p->vectorMask = mask;
+    }
+
+    type = fn_82BC2EF0(inst->type[0], inst->ctx);
+    number = fn_82BD09F0(inst->ctx->cfg, inst);
+    {
+        RelativeDest dest;
+        dest.offset = inst->interp[0];
+        dest.base = ((AsmCFG *)inst->ctx->cfg)->interpBase;
+        relative = dest.offset + dest.base;
+    }
+
+    if (type != 48) {
+        if (type == 5)
+            p->vectorDest = 62;
+        else if (type == 6)
+            p->vectorDest = 63;
+        else if (type == 7)
+            p->vectorDest = 61;
+        else if (type == 43)
+            p->vectorDest = 32;
+        else if (type == 44)
+            p->vectorDest = 33;
+        else {
+            mode = fn_82BC27A0(inst, 0);
+            if (mode == 0) {
+                p->vectorDest = number;
+            } else if (mode == 1) {
+                p->vectorDest = relative;
+                p->vectorDestRel = 1;
+            } else {
+                ASM_ERROR(lbl_82196F10, 0x97a);
+            }
+        }
+    } else if ((unsigned char)lbl_8316FF50[inst->opcode].scalar) {
+        mode = fn_82BC27A0(inst, 0);
+        if (mode == 0) {
+            p->scalarDest = number;
+        } else if (mode == 1) {
+            p->scalarDest = relative;
+            p->scalarDestRel = 1;
+        } else {
+            ASM_ERROR(lbl_82196F10, 0x987);
+        }
+    } else {
+        mode = fn_82BC27A0(inst, 0);
+        if (mode == 0) {
+            p->vectorDest = number;
+        } else if (mode == 1) {
+            p->vectorDest = relative;
+            p->vectorDestRel = 1;
+        } else {
+            ASM_ERROR(lbl_82196F10, 0x993);
+        }
+    }
+}

@@ -1,18 +1,30 @@
-extern int fn_82AB1538(int, int, int, int);
-extern int *fn_82BC0088(int, int);
-extern int lbl_820E2FB8[];
+#include "xdk/ucode_ir.h"
 
-void fn_82BAC750(int param_1, unsigned char param_2, int param_3, unsigned char param_4)
+typedef struct Assembler {
+    char pad00[0xc];
+    unsigned char *controlEnd;
+    char pad10[0x28];
+    int controlCount;
+    char pad3c[0x3c];
+    XdkPtrList *jumps;
+} Assembler;
+
+extern void fn_82AB1538(void *, int, int, unsigned int);
+extern void **fn_82BC0088(XdkPtrList *, unsigned int);
+extern unsigned int lbl_820E2FB8[];
+
+void fn_82BAC750(Assembler *self, unsigned char condition, int index, unsigned char unconditional)
 {
-  int uVar1; int *puVar2; int uVar3; int f;
-  uVar1 = *(int *)(param_1 + 0xc);
-  fn_82AB1538(uVar1, 0x22, 1, 1);
-  if (param_4) { uVar3 = 0xe; f = 1; } else { uVar3 = 0x2b; f = param_2 == 1; }
-  fn_82AB1538(uVar1, uVar3, 1, f);
-  fn_82AB1538(uVar1, 0x23, 8, param_3);
-  fn_82AB1538(uVar1, 0x2d, 4, lbl_820E2FB8[0x10]);
-  puVar2 = fn_82BC0088(*(int *)(param_1 + 0x78), *(int *)(*(int *)(param_1 + 0x78) + 4));
-  *puVar2 = uVar1;
-  *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + 6;
-  *(int *)(param_1 + 0x38) = *(int *)(param_1 + 0x38) + 1;
+    unsigned char *jump = self->controlEnd;
+
+    fn_82AB1538(jump, 34, 1, 1);
+    if (unconditional)
+        fn_82AB1538(jump, 14, 1, 1);
+    else
+        fn_82AB1538(jump, 43, 1, condition == 1);
+    fn_82AB1538(jump, 35, 8, index);
+    fn_82AB1538(jump, 45, 4, lbl_820E2FB8[16]);
+    *fn_82BC0088(self->jumps, self->jumps->count) = jump;
+    self->controlEnd += 6;
+    self->controlCount++;
 }

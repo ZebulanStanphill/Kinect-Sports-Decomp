@@ -1,10 +1,12 @@
-typedef struct OpCode_82B74028 {
-    unsigned int reserved : 3;
+/* IL tokens; the first bit-field is the most significant one on this target. */
+typedef struct OpCode {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
     unsigned int control : 13;
     unsigned int code : 16;
-} OpCode_82B74028;
+} OpCode;
 
-typedef union Register_82B74028 {
+typedef union Register {
     unsigned int word;
 
     struct {
@@ -14,13 +16,20 @@ typedef union Register_82B74028 {
         unsigned int registerType : 6;
         unsigned int registerNum : 16;
     } bits;
-} Register_82B74028;
+} Register;
 
-typedef union SourceModifier_82B74028 {
+typedef union SourceModifier {
     unsigned int word;
 
     struct {
-        unsigned int other : 16;
+        unsigned int reserved : 7;
+        unsigned int clamp : 1;
+        unsigned int divComp : 3;
+        unsigned int abs : 1;
+        unsigned int sign : 1;
+        unsigned int x2 : 1;
+        unsigned int bias : 1;
+        unsigned int invert : 1;
         unsigned int negateW : 1;
         unsigned int swizzleW : 3;
         unsigned int negateZ : 1;
@@ -30,53 +39,60 @@ typedef union SourceModifier_82B74028 {
         unsigned int negateX : 1;
         unsigned int swizzleX : 3;
     } bits;
-} SourceModifier_82B74028;
+} SourceModifier;
 
-unsigned int *fn_82B74028(const unsigned int *src, unsigned int *out)
+typedef union Token {
+    unsigned int word;
+    OpCode opcode;
+    Register reg;
+    SourceModifier modifier;
+} Token;
+
+typedef struct Instruction {
+    OpCode opcode;
+    Register dest;
+    unsigned int destModifier;
+    unsigned int destRelative;
+    Register source[3];
+    SourceModifier sourceModifier[3];
+    unsigned int sourceRelative[3];
+} Instruction;
+
+Token *fn_82B74028(const Instruction *src, Token *out)
 {
-    const Register_82B74028 *dest = (const Register_82B74028 *)&src[1];
-    const Register_82B74028 *source = (const Register_82B74028 *)&src[4];
-    const Register_82B74028 *reg = (const Register_82B74028 *)&src[5];
-    const SourceModifier_82B74028 *modifier = (const SourceModifier_82B74028 *)&src[8];
-    SourceModifier_82B74028 inverted;
-
-    ((OpCode_82B74028 *)out)->code = 3;
-    ((OpCode_82B74028 *)out)->control = 0;
-    *++out = src[1];
+    out->opcode.code = 3;
+    out->opcode.control = 0;
     ++out;
-    if (dest->bits.modifierPresent) {
-        *out++ = src[2];
+    out++->reg = src->dest;
+    if (src->dest.bits.modifierPresent) {
+        out++->word = src->destModifier;
     }
-    if (dest->bits.relativeAddress) {
-        *out++ = src[3];
+    if (src->dest.bits.relativeAddress) {
+        out++->word = src->destRelative;
     }
-    *out++ = src[4];
-    if (source->bits.modifierPresent) {
-        *out++ = src[7];
+    out++->reg = src->source[0];
+    if (src->source[0].bits.modifierPresent) {
+        out++->modifier = src->sourceModifier[0];
     }
-    if (source->bits.relativeAddress) {
-        *out++ = src[10];
+    if (src->source[0].bits.relativeAddress) {
+        out++->word = src->sourceRelative[0];
     }
-    ((Register_82B74028 *)out)->bits.registerNum = reg->bits.registerNum;
-    ((Register_82B74028 *)out)->bits.registerType = reg->bits.registerType;
-    ((Register_82B74028 *)out)->bits.relativeAddress = reg->bits.relativeAddress;
-    ((Register_82B74028 *)out)->bits.modifierPresent = 1;
+    out->reg.bits.registerNum = src->source[1].bits.registerNum;
+    out->reg.bits.registerType = src->source[1].bits.registerType;
+    out->reg.bits.relativeAddress = src->source[1].bits.relativeAddress;
+    out->reg.bits.modifierPresent = 1;
     ++out;
-    ((SourceModifier_82B74028 *)out)->bits.swizzleX = modifier->bits.swizzleX;
-    ((SourceModifier_82B74028 *)out)->bits.swizzleY = modifier->bits.swizzleY;
-    ((SourceModifier_82B74028 *)out)->bits.swizzleZ = modifier->bits.swizzleZ;
-    ((SourceModifier_82B74028 *)out)->bits.swizzleW = modifier->bits.swizzleW;
-    inverted.word = ~modifier->word;
-    ((SourceModifier_82B74028 *)out)->bits.negateX = inverted.bits.negateX;
-    inverted.word = ~modifier->word;
-    ((SourceModifier_82B74028 *)out)->bits.negateY = inverted.bits.negateY;
-    inverted.word = ~modifier->word;
-    ((SourceModifier_82B74028 *)out)->bits.negateZ = inverted.bits.negateZ;
-    inverted.word = ~modifier->word;
-    ((SourceModifier_82B74028 *)out)->bits.negateW = inverted.bits.negateW;
+    out->modifier.bits.swizzleX = src->sourceModifier[1].bits.swizzleX;
+    out->modifier.bits.swizzleY = src->sourceModifier[1].bits.swizzleY;
+    out->modifier.bits.swizzleZ = src->sourceModifier[1].bits.swizzleZ;
+    out->modifier.bits.swizzleW = src->sourceModifier[1].bits.swizzleW;
+    out->modifier.bits.negateX = !src->sourceModifier[1].bits.negateX;
+    out->modifier.bits.negateY = !src->sourceModifier[1].bits.negateY;
+    out->modifier.bits.negateZ = !src->sourceModifier[1].bits.negateZ;
+    out->modifier.bits.negateW = !src->sourceModifier[1].bits.negateW;
     ++out;
-    if (source->bits.relativeAddress) {
-        *out++ = src[10];
+    if (src->source[0].bits.relativeAddress) {
+        out++->word = src->sourceRelative[0];
     }
     return out;
 }

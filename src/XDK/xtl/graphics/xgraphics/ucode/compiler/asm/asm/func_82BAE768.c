@@ -1,47 +1,30 @@
-typedef struct Node_82BAE768 {
-    unsigned char pad0[0x34];
-    int kind;  /* 0x34 */
-    int value; /* 0x38 */
-    unsigned char pad3c[0x50 - 0x3c];
-    int v50; /* 0x50 */
-    unsigned char pad54[0x80 - 0x54];
-    int v80; /* 0x80 */
-} Node_82BAE768;
+#include "xdk/ucode_ir.h"
 
-typedef struct Self_82BAE768 {
-    unsigned char pad0[0xc];
-    int ctx;              /* 0x0c */
-    unsigned char *state; /* 0x10 */
-    unsigned char list[0x7c - 0x14]; /* 0x14 */
-    unsigned char flag;   /* 0x7c */
-} Self_82BAE768;
+typedef struct Assembler Assembler;
 
-extern Node_82BAE768 *fn_82BA92B0(int src);
-extern void fn_82BABEF0(int src, void *list, unsigned char flag);
-extern Node_82BAE768 *fn_82BC24F0(int kind, int ctx);
-extern void fn_82BC34D8(Node_82BAE768 *o, unsigned char *state, int mode,
-                        float a, float b, float c, float d);
-extern void fn_82BC5538(Self_82BAE768 *self, Node_82BAE768 *o);
-extern float lbl_820540D0;
-extern int lbl_820DF0C4;
+static const XdkSwizzleConst lbl_820DF0C4 = {{1, 1, 1, 0}};
+extern XdkIRInst *fn_82BA92B0(Assembler *assembler);
+extern XdkIRInst *fn_82BC24F0(int opcode, XdkIRContext *ctx);
+extern void fn_82BABEF0(Assembler *assembler, void *list, unsigned char flag);
+extern void fn_82BC34D8(XdkIRInst *inst, XdkCFG *cfg, int input, float x, float y, float z, float w);
+extern void fn_82BC5538(XdkBasicBlock *block, XdkIRInst *inst);
 
-void fn_82BAE768(Self_82BAE768 *self, int src)
+void fn_82BAE768(XdkBasicBlock *block, Assembler *assembler)
 {
-    Node_82BAE768 *source;
-    Node_82BAE768 *node;
-    int value;
+    if (!block->owningCFG->flag00) {
+        XdkIRInst *load = fn_82BA92B0(assembler);
+        XdkIRInst *inst = fn_82BC24F0(0x5a, block->ctx);
+        int reg = load->operand[0];
 
-    if (*self->state == 0) {
-        source = fn_82BA92B0(src);
-        node = fn_82BC24F0(0x5a, self->ctx);
-        value = source->value;
-        node->v50 = 0;
-        { int *pKind = &node->kind; *pKind = 3; }
-        node->v80 = lbl_820DF0C4;
-        node->value = value;
-        fn_82BC34D8(node, self->state, 1, lbl_820540D0, lbl_820540D0, lbl_820540D0,
-                    lbl_820540D0);
-        fn_82BC5538(self, node);
+        inst->type[0] = 0;
+        inst->operand[0] = reg;
+        inst->swizzle[0] = lbl_820DF0C4.swizzle;
+        {
+            unsigned int *predicate = &inst->pad34;
+            *predicate = 3;
+        }
+        fn_82BC34D8(inst, block->owningCFG, 1, 10000.0f, 10000.0f, 10000.0f, 10000.0f);
+        fn_82BC5538(block, inst);
     }
-    fn_82BABEF0(src, self->list, self->flag);
+    fn_82BABEF0(assembler, block->instList, block->flag7c);
 }

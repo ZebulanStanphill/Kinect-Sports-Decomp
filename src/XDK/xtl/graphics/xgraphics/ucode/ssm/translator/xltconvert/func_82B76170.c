@@ -1,129 +1,160 @@
-extern int fn_82AB15D0();
+/* IL tokens; the first bit-field is the most significant one on this target. */
+typedef struct OpCode {
+    unsigned int reserved : 2;
+    unsigned int priModifierPresent : 1;
+    unsigned int control : 13;
+    unsigned int code : 16;
+} OpCode;
 
+typedef union Register {
+    unsigned int word;
 
-unsigned int * fn_82B76170(int param_1,int param_2,unsigned int *param_3,unsigned int *param_4,int *param_5)
+    struct {
+        unsigned int header : 8;
+        unsigned int relativeAddress : 1;
+        unsigned int modifierPresent : 1;
+        unsigned int registerType : 6;
+        unsigned int registerNum : 16;
+    } bits;
+} Register;
 
+typedef union SourceModifier {
+    unsigned int word;
+
+    struct {
+        unsigned int reserved : 7;
+        unsigned int clamp : 1;
+        unsigned int divComp : 3;
+        unsigned int abs : 1;
+        unsigned int sign : 1;
+        unsigned int x2 : 1;
+        unsigned int bias : 1;
+        unsigned int invert : 1;
+        unsigned int negateW : 1;
+        unsigned int swizzleW : 3;
+        unsigned int negateZ : 1;
+        unsigned int swizzleZ : 3;
+        unsigned int negateY : 1;
+        unsigned int swizzleY : 3;
+        unsigned int negateX : 1;
+        unsigned int swizzleX : 3;
+    } bits;
+} SourceModifier;
+
+typedef union Token {
+    unsigned int word;
+    OpCode opcode;
+    Register reg;
+    SourceModifier modifier;
+} Token;
+
+typedef struct Instruction {
+    OpCode opcode;
+    Register dest;
+    unsigned int destModifier;
+    unsigned int destRelative;
+    Register source[3];
+    SourceModifier sourceModifier[3];
+    struct {
+        unsigned int high : 12;
+        unsigned int component : 3;
+        unsigned int low : 17;
+    } sourceRelative[3];
+} Instruction;
+
+typedef struct ConvertState {
+    char pad0[0x5b38];
+    unsigned int temporary; /* 0x5b38 */
+    int saturate;           /* 0x5b3c */
+} ConvertState;
+
+typedef struct Converter {
+    char pad0[0x1c];
+    ConvertState *state; /* 0x1c */
+} Converter;
+
+extern void fn_82AB15D0(int, const char *, ...);
+
+Token *fn_82B76170(Converter *converter, const Instruction *instruction, Token *src, Token *out,
+                   unsigned int *count)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  unsigned int uVar7;
-  unsigned int *puVar8;
-  unsigned int *puVar9;
-  unsigned int uVar10;
-  unsigned int *puVar11;
-  unsigned int *puVar12;
-  unsigned int *puVar13;
-  
-  iVar1 = *(int *)(param_1 + 0x1c);
-  uVar10 = 3;
-  uVar7 = 0;
-  puVar13 = (unsigned int *)(param_2 + 0x10);
-  do {
-    if ((*puVar13 & 0x800000) != 0) {
-      uVar10 = *(unsigned int *)((uVar7 + 10) * 4 + param_2) >> 0x11 & 7;
-      break;
-    }
-    uVar7 = uVar7 + 1;
-    puVar13 = puVar13 + 1;
-  } while (uVar7 < 3);
-  *param_4 = *param_3;
-  param_4[1] = param_3[1];
-  uVar7 = (unsigned int)param_3[2] >> 0x17 & 1;
-  param_4[2] = param_3[2];
-  puVar11 = param_3 + 4;
-  param_4[3] = param_3[3];
-  puVar8 = param_4 + 4;
-  if (uVar7 != 0) {
-    uVar2 = *puVar11;
-    puVar11 = param_3 + 5;
-    *puVar8 = uVar2;
-    puVar8 = param_4 + 5;
-  }
-  *puVar8 = *puVar11;
-  puVar12 = puVar11 + 2;
-  puVar8[1] = puVar11[1];
-  puVar9 = puVar8 + 2;
-  if (uVar7 != 0) {
-    uVar2 = *puVar12;
-    puVar12 = puVar11 + 3;
-    *puVar9 = uVar2;
-    puVar9 = puVar8 + 3;
-  }
-  *puVar9 = *puVar12;
-  uVar7 = puVar12[1] | 0x400000;
-  puVar12[1] = uVar7;
-  puVar9[1] = uVar7;
-  puVar9[2] = 0;
-  uVar7 = puVar12[2];
-  puVar13 = puVar12 + 3;
-  puVar6 = puVar9 + 4;
-  *(short *)((int)puVar9 + 0xe) = (short)*(unsigned int *)(iVar1 + 0x5b38);
-  puVar9[3] = puVar9[3] & 0xff00ffff | 0x440000;
-  if ((uVar7 >> 0x16 & 1) == 0) {
-    *puVar6 = uVar10 << 0xc | *puVar6 & 0xffff8fff;
-    goto LAB_82b763e4;
-  }
-  *puVar6 = *puVar13;
-  if (uVar10 == 0) {
-    uVar10 = *puVar6;
-    uVar3 = (*puVar13 & 7) << 0xc;
-    *puVar6 = uVar3 | uVar10 & 0xffff8fff;
-    *puVar6 = uVar3 | uVar10 & 0xffff8ff8 | *puVar13 & 7;
-    uVar10 = *puVar6;
-    uVar3 = (*puVar13 & 7) << 4;
-    *puVar6 = uVar3 | uVar10 & 0xffffff8f;
-    uVar10 = (*puVar13 & 7) << 8 | uVar3 | uVar10 & 0xfffff88f;
-LAB_82b763cc:
-    *puVar6 = uVar10;
-  }
-  else {
-    if (uVar10 == 1) {
-      uVar10 = *puVar6;
-      uVar3 = (*puVar13 & 0x70) << 8;
-      *puVar6 = uVar3 | uVar10 & 0xffff8fff;
-      uVar4 = *puVar13 >> 4 & 7;
-      *puVar6 = uVar4 | uVar3 | uVar10 & 0xffff8ff8;
-      *puVar6 = uVar4 | uVar3 | uVar10 & 0xffff8f88 | *puVar13 & 0x70;
-      uVar10 = (*puVar13 & 0x70) << 4 | *puVar6 & 0xfffff8ff;
-      goto LAB_82b763cc;
-    }
-    if (uVar10 < 3) {
-      uVar10 = *puVar6;
-      uVar3 = (*puVar13 & 0x700) << 4;
-      *puVar6 = uVar3 | uVar10 & 0xffff8fff;
-      uVar4 = *puVar13 >> 8 & 7;
-      *puVar6 = uVar4 | uVar3 | uVar10 & 0xffff8ff8;
-      uVar5 = *puVar13 >> 4 & 0x70;
-      *puVar6 = uVar5 | uVar4 | uVar3 | uVar10 & 0xffff8f88;
-      *puVar6 = uVar5 | uVar4 | uVar3 | uVar10 & 0xffff8888 | *puVar13 & 0x700;
-    }
-    else {
-      if (uVar10 == 3) {
-        uVar10 = *puVar6;
-        uVar3 = *puVar13;
-        *puVar6 = uVar10 & 0xffff8fff | uVar3 & 0x7000;
-        *puVar6 = *puVar13 >> 0xc & 7 | uVar10 & 0xffff8ff8 | uVar3 & 0x7000;
-        uVar10 = *puVar6;
-        uVar3 = *puVar13 >> 8 & 0x70;
-        *puVar6 = uVar3 | uVar10 & 0xffffff8f;
-        uVar10 = *puVar13 >> 4 & 0x700 | uVar3 | uVar10 & 0xfffff88f;
-        goto LAB_82b763cc;
-      }
-      fn_82AB15D0(0,0xffffffff820d2ea4,0xffffffff821b597c,0xffffffff820da3b8,0x2e72);
-    }
-  }
-  puVar13 = puVar12 + 4;
-LAB_82b763e4:
-  puVar6 = puVar9 + 5;
-  if ((uVar7 >> 0x17 & 1) != 0) {
-    *puVar6 = *puVar13;
-    puVar6 = puVar9 + 6;
-  }
-  *param_5 = *param_5 + 2;
-  return puVar6;
-}
+    ConvertState *state = converter->state;
+    unsigned int component = 3;
+    unsigned int i, relative, modified;
 
+    for (i = 0; i < 3; ++i) {
+        if (instruction->source[i].bits.relativeAddress) {
+            component = instruction->sourceRelative[i].component;
+            break;
+        }
+    }
+
+    *out++ = *src++;
+    *out++ = *src++;
+    relative = src->reg.bits.relativeAddress;
+    *out++ = *src++;
+    *out++ = *src++;
+    if (relative) {
+        *out++ = *src++;
+    }
+    *out++ = *src++;
+    *out++ = *src++;
+    if (relative) {
+        *out++ = *src++;
+    }
+    *out++ = *src++;
+
+    src->reg.bits.modifierPresent = 1;
+    *out++ = *src++;
+    out++->word = 0;
+    relative = src->reg.bits.relativeAddress;
+    modified = src->reg.bits.modifierPresent;
+    ++src;
+    out->reg.bits.registerNum = state->temporary;
+    out->reg.bits.registerType = 4;
+    out->reg.bits.modifierPresent = 1;
+    out->reg.bits.relativeAddress = 0;
+    ++out;
+    if (modified) {
+        *out = *src;
+        switch (component) {
+        case 0:
+            out->modifier.bits.swizzleW = src->modifier.bits.swizzleX;
+            out->modifier.bits.swizzleX = src->modifier.bits.swizzleX;
+            out->modifier.bits.swizzleY = src->modifier.bits.swizzleX;
+            out->modifier.bits.swizzleZ = src->modifier.bits.swizzleX;
+            break;
+        case 1:
+            out->modifier.bits.swizzleW = src->modifier.bits.swizzleY;
+            out->modifier.bits.swizzleX = src->modifier.bits.swizzleY;
+            out->modifier.bits.swizzleY = src->modifier.bits.swizzleY;
+            out->modifier.bits.swizzleZ = src->modifier.bits.swizzleY;
+            break;
+        case 2:
+            out->modifier.bits.swizzleW = src->modifier.bits.swizzleZ;
+            out->modifier.bits.swizzleX = src->modifier.bits.swizzleZ;
+            out->modifier.bits.swizzleY = src->modifier.bits.swizzleZ;
+            out->modifier.bits.swizzleZ = src->modifier.bits.swizzleZ;
+            break;
+        case 3:
+            out->modifier.bits.swizzleW = src->modifier.bits.swizzleW;
+            out->modifier.bits.swizzleX = src->modifier.bits.swizzleW;
+            out->modifier.bits.swizzleY = src->modifier.bits.swizzleW;
+            out->modifier.bits.swizzleZ = src->modifier.bits.swizzleW;
+            break;
+        default:
+            fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", "0",
+                        "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\ssm"
+                        "\\translator\\xltconvert.cpp", 0x2e72);
+        }
+        ++src;
+    } else {
+        out->modifier.bits.swizzleW = component;
+    }
+    ++out;
+    if (relative) {
+        *out++ = *src;
+    }
+    *count += 2;
+    return out;
+}

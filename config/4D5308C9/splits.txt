@@ -124838,7 +124838,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BAAB88.c:
 	.pdata      start:0x822110F0 end:0x822110F8
 	.text       start:0x82BAAB88 end:0x82BAAC50
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BAAC50.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BAAC50.cpp:
 	.pdata      start:0x822110F8 end:0x82211100
 	.text       start:0x82BAAC50 end:0x82BAB1C4
 
@@ -126390,7 +126390,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/ir/expansion/func_82BC73C8.c:
 	.pdata      start:0x82211AE0 end:0x82211AE8
 	.text       start:0x82BC73C8 end:0x82BC74DC
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/ir/expansion/func_82BC74E0.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/ir/expansion/func_82BC74E0.cpp:
 	.pdata      start:0x82211AE8 end:0x82211AF0
 	.text       start:0x82BC74E0 end:0x82BC86D8
 

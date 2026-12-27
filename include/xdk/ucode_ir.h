@@ -81,7 +81,8 @@ typedef struct XdkIRContext {
     unsigned char jumpBuf[0x540];
     void *limits;
     int errorCode;
-    char pad558[0xc];
+    char pad558[8];
+    int nextInstId;
     unsigned char inVertexShader;
     char pad565[3];
     void *registry;
@@ -294,9 +295,18 @@ struct XdkCFG {
     int word820;
     int word824;
     int exportMode;
-    char pad82c[0x18];
+    char pad82c[8];
+    unsigned char hasInputArray;
+    char pad835[3];
+    int inputStart;
+    int inputEnd;
+    int inputOffset;
     unsigned char hasInterpArray;
-    char pad845[0x13];
+    char pad845[3];
+    int interpType;
+    int interpStart;
+    int interpEnd;
+    int interpOffset;
     XdkBits *inputs;
     XdkBits *outputs;
     unsigned char inVertexShader;
@@ -335,7 +345,8 @@ typedef struct XdkUcodeLinks {
 } XdkUcodeLinks;
 
 typedef struct XdkUcodeInstrFlags {
-    unsigned int pad26 : 6;
+    unsigned int pad27 : 5;
+    unsigned int queued : 1;
     unsigned int pending : 1;
     unsigned int pad22 : 3;
     unsigned int operandCount : 3;

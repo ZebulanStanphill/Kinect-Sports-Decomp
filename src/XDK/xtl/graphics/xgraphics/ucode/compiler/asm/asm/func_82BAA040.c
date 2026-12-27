@@ -1,109 +1,106 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82B7BD28();
-extern int fn_82B7C438();
-extern int fn_82BA03B8();
+#include "xdk/ucode_ir.h"
 
+typedef struct AsmInstruction {
+    unsigned int words[3];
+} AsmInstruction;
 
-int * fn_82BAA040(int *param_1,int param_2)
+typedef struct AsmContext {
+    char pad00[0x560];
+    int instCount;
+    char pad564[0x4c];
+    void *scratchArena;
+} AsmContext;
 
+typedef struct AsmOwner {
+    XdkIRInst *first;
+    XdkIRInst *second;
+} AsmOwner;
+
+typedef struct AsmTail {
+    unsigned char *start;
+    unsigned char *end;
+    char pad08[0x14];
+    unsigned char active;
+} AsmTail;
+
+typedef struct Assembler {
+    AsmContext *ctx;
+    AsmInstruction *code;
+    unsigned char *control;
+    unsigned char *controlEnd;
+    AsmInstruction *codeEnd;
+    AsmTail tail;
+    AsmOwner *owners;
+    int controlCount;
+    int codeCount;
+    int word40, word44, word48, stat4c;
+    int stat50, word54, word58, word5c;
+    int word60;
+    XdkPtrList *list64;
+    XdkPtrList *list68;
+    unsigned char *current;
+    XdkPtrList *list70;
+    XdkPtrList *list74;
+    XdkPtrList *jumps;
+    unsigned char flag7c, flag7d;
+    XdkIRInst *cachedInst;
+    int scratchReg, index88;
+    XdkCFG *cfg;
+} Assembler;
+
+extern void *fn_82B7BD28(void *arena, unsigned int size);
+extern void *fn_82B7C438(AsmContext *ctx, unsigned int size);
+extern XdkPtrList *fn_82BA03B8(XdkPtrList *list, void *arena);
+
+static __forceinline XdkPtrList *NewList(Assembler *self)
 {
-  undefined4 uVar1;
-  undefined4 *puVar2;
-  int iVar3;
-  unsigned uVar4;
-  undefined4 *puVar6;
-  int lVar5;
-  
-  *param_1 = *(int *)(param_2 + 0xc);
-  param_1[0x21] = -1;
-  param_1[0x22] = -1;
-  {int *sub=param_1+5;sub[0]=0;*(unsigned char*)(sub+7)=0;}
-  param_1[0xe] = 0;
-  param_1[0xf] = 0;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  param_1[0x12] = 0;
-  param_1[0x13] = 0;
-  param_1[0x14] = 0;
-  param_1[0x15] = 0;
-  param_1[0x16] = 0;
-  param_1[0x17] = 0;
-  param_1[0x1b] = 0;
-  *(undefined1 *)(param_1 + 0x1f) = 0;
-  *(undefined1 *)((int)param_1 + 0x7d) = 0;
-  param_1[0x20] = 0;
-  param_1[0x23] = param_2;
-  uVar1 = *(undefined4 *)(*param_1 + 0x5b0);
-  puVar2 = (undefined4 *)fn_82B7BD28(uVar1,0x14);
-  puVar6 = puVar2 + 1;
-  *puVar2 = uVar1;
-  if(puVar6!=0){fn_82BA03B8(puVar6,*(unsigned*)(*param_1+0x5b0));}else{puVar6=0;}
-  param_1[0x1c] = (int)puVar6;
-  uVar1 = *(undefined4 *)(*param_1 + 0x5b0);
-  puVar2 = (undefined4 *)fn_82B7BD28(uVar1,0x14);
-  puVar6 = puVar2 + 1;
-  *puVar2 = uVar1;
-  if(puVar6!=0){fn_82BA03B8(puVar6,*(unsigned*)(*param_1+0x5b0));}else{puVar6=0;}
-  param_1[0x1d] = (int)puVar6;
-  uVar1 = *(undefined4 *)(*param_1 + 0x5b0);
-  puVar2 = (undefined4 *)fn_82B7BD28(uVar1,0x14);
-  puVar6 = puVar2 + 1;
-  *puVar2 = uVar1;
-  if(puVar6!=0){fn_82BA03B8(puVar6,*(unsigned*)(*param_1+0x5b0));}else{puVar6=0;}
-  param_1[0x1e] = (int)puVar6;
-  uVar1 = *(undefined4 *)(*param_1 + 0x5b0);
-  puVar2 = (undefined4 *)fn_82B7BD28(uVar1,0x14);
-  puVar6 = puVar2 + 1;
-  *puVar2 = uVar1;
-  if(puVar6!=0){fn_82BA03B8(puVar6,*(unsigned*)(*param_1+0x5b0));}else{puVar6=0;}
-  param_1[0x19] = (int)puVar6;
-  uVar1 = *(undefined4 *)(*param_1 + 0x5b0);
-  puVar2 = (undefined4 *)fn_82B7BD28(uVar1,0x14);
-  puVar6 = puVar2 + 1;
-  *puVar2 = uVar1;
-  puVar2 = (undefined4 *)0x0;
-  if (puVar6 != (undefined4 *)0x0) {
-    fn_82BA03B8(puVar6,*(undefined4 *)(*param_1 + 0x5b0));
-    puVar2 = puVar6;
-  }
-  param_1[0x1a] = (int)puVar2;
-  uVar4 = (unsigned)*(uint *)(*param_1 + 0x560);
-  uVar4=uVar4*3;
-  lVar5 = uVar4 * 12;
-  iVar3 = fn_82B7C438(*param_1,lVar5);
-  param_1[1] = iVar3;
-  iVar3 = fn_82B7C438(*param_1,lVar5);
-  param_1[2] = iVar3;
-  iVar3 = fn_82B7C438(*param_1,uVar4 << 3);
-  param_1[0xd] = iVar3;
-  param_1[3] = param_1[2];
-  param_1[4] = param_1[1];
-  return param_1;
+    void *arena = self->ctx->scratchArena;
+    void **allocation = fn_82B7BD28(arena, sizeof(XdkPtrList) + sizeof(void *));
+    XdkPtrList *list = (XdkPtrList *)(allocation + 1);
+
+    *allocation = arena;
+    if (list) {
+        fn_82BA03B8(list, self->ctx->scratchArena);
+        return list;
+    }
+    return 0;
 }
 
+Assembler *fn_82BAA040(Assembler *self, XdkCFG *cfg)
+{
+    unsigned int count;
+
+    self->ctx = (AsmContext *)cfg->ctx;
+    self->tail.start = 0;
+    self->scratchReg = -1;
+    self->index88 = -1;
+    self->tail.active = 0;
+    self->controlCount = 0;
+    self->codeCount = 0;
+    self->word40 = 0;
+    self->word44 = 0;
+    self->word48 = 0;
+    self->stat4c = 0;
+    self->stat50 = 0;
+    self->word54 = 0;
+    self->word58 = 0;
+    self->word5c = 0;
+    self->current = 0;
+    self->flag7c = 0;
+    self->flag7d = 0;
+    self->cachedInst = 0;
+    self->cfg = cfg;
+    self->list70 = NewList(self);
+    self->list74 = NewList(self);
+    self->jumps = NewList(self);
+    self->list64 = NewList(self);
+    self->list68 = NewList(self);
+
+    count = self->ctx->instCount * 3;
+    self->code = fn_82B7C438(self->ctx, count * sizeof(AsmInstruction));
+    self->control = fn_82B7C438(self->ctx, count * sizeof(AsmInstruction));
+    self->owners = fn_82B7C438(self->ctx, count * sizeof(AsmOwner));
+    self->controlEnd = self->control;
+    self->codeEnd = self->code;
+    return self;
+}

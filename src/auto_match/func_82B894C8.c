@@ -1,148 +1,131 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82ACA920();
-extern int fn_82AD1B28();
-extern int fn_82AD35E8();
-extern int fn_82AE93B0();
-extern int fn_82B83FE0();
-extern int fn_82B89410();
+#include "xdk/ucode_ir.h"
 
+typedef XdkUcodeInstr Instr;
+typedef XdkUcodeUse Use;
+typedef XdkUcodeBlock Block;
 
-void fn_82B894C8(int param_1,unsigned param_2,unsigned param_3,unsigned *param_4)
+typedef struct Compiler {
+    char pad00[0x28];
+    unsigned flags;
+} Compiler;
 
+extern Use *fn_82ACA920(Compiler *, Use *, Instr *);
+extern void fn_82AD1B28(Instr *);
+extern Instr *fn_82AD35E8(Compiler *, Block *, int, Use *, Use *);
+extern void fn_82AE93B0(Instr *);
+extern void fn_82B83FE0(Compiler *, Instr *, unsigned);
+extern unsigned char fn_82B89410(Compiler *, Instr *, unsigned);
+unsigned _CountLeadingZeros(unsigned);
+#pragma intrinsic(_CountLeadingZeros)
+
+static __forceinline int hasUse(Use *use)
 {
-  unsigned *puVar1;
-  char cVar3;
-  unsigned uVar2;
-  unsigned uVar4;
-  int *piVar5;
-  int iVar6;
-  unsigned uVar7;
-  unsigned uVar8;
-  unsigned uVar9;
-  unsigned uVar10;
-  unsigned *puVar11;
-  unsigned *puVar12;
-  unsigned uVar13;
-  unsigned uVar14;
-  
-  puVar1 = (unsigned *)fn_82ACA920(param_1,param_4,param_4[3]);
-  uVar13 = *param_4;
-  uVar10 = 0;
-  uVar14 = 0;
-  if ((uVar13 & 0xe000000) != 0) {
-    uVar8 = 0;
-    do {
-      uVar14 = uVar14 + 1;
-      uVar10 = (unsigned)(1 << ((uVar13 >> 5 & 0xff) >> (uVar8 & 0x3f) & 3)) | uVar10;
-      uVar8 = uVar8 + 2;
-    } while (uVar14 < (uVar13 >> 0x19 & 7));
-  }
-  uVar13 = 0;
-  uVar14 = 0;
-  *puVar1 = (unsigned)((((0x8da691691448U >> (uVar10 & 0x7f)) >> (uVar10 & 0x7f)) >> (uVar10 & 0x7f) &
-                   0xffffffff) << 0x19) & 0xe000000 | *puVar1 & 0xf1ffffff;
-  iVar6 = 0;
-  if (uVar10 != 0) {
-    uVar8 = 0;
-    do {
-      uVar4 = uVar10 & ~(uVar10 - 1);
-      uVar10 = uVar10 - uVar4;
-      uVar4 = 0x1f - LZCOUNT((int)uVar4);
-      uVar2 = (unsigned)((uVar4) << 1);
-      uVar13 = uVar13 & ~(3 << (uVar8 & 0x3f)) | (int)uVar4 << (uVar8 & 0x3f);
-      uVar14 = uVar14 & ~(3 << (uVar2 & 0x3e)) | iVar6 << (uVar2 & 0x3e);
-      iVar6 = iVar6 + 1;
-      uVar8 = uVar8 + 2;
-    } while (uVar10 != 0);
-  }
-  uVar8 = param_4[3];
-  if (((*(unsigned *)(param_1 + 0x28) & 0x80000) != 0) &&
-     ((unsigned)*(unsigned *)(uVar8 + 0x1c) == (param_2))) {
-    for (puVar12 = *(unsigned **)(uVar8 + 4); puVar12 != (unsigned *)0x0; puVar12 = (unsigned *)puVar12[2]) {
-      uVar2 = puVar12[4];
-      if (((uVar2 != 0) && ((*(unsigned *)(uVar2 + 8) & 0x3f80) == 0x3700)) &&
-         ((*puVar12 & 0xe000000) != 0)) goto LAB_82b89634;
-    }
-    uVar2 = 0;
-LAB_82b89634:
-    if ((uVar2 != 0) && (cVar3 = fn_82B89410(param_1,uVar2,param_3), cVar3 != '\0')) {
-      if ((*puVar1 & 0xe000000) != 0) {
-        uVar9 = 0;
-        uVar10 = (unsigned)(*puVar1 >> 0x19) & 7;
-        do {
-          piVar5 = (int *)(uVar2 + 0x2c);
-          for (uVar7 = 0; uVar7 < (*(unsigned *)(uVar2 + 8) >> 0x13 & 7); uVar7 = uVar7 + 1) {
-            if ((((unsigned *)*piVar5)[3] == uVar8) &&
-               (((uVar13 >> (uVar9 & 0x3f) ^ *(unsigned *)*piVar5 >> 5) & 3) == 0)) {
-              uVar13 = uVar13 & ~(3 << (uVar9 & 0x3f)) | uVar7 << (uVar9 & 0x3f);
-              break;
-            }
-            piVar5 = piVar5 + 1;
-          }
-          uVar9 = uVar9 + 2;
-          uVar10 = uVar10 - 1;
-        } while (uVar10 != 0);
-      }
-      puVar11 = (unsigned *)(puVar1[3] + 4);
-      for (puVar12 = (unsigned *)*puVar11; puVar12 != puVar1; puVar12 = (unsigned *)puVar12[2]) {
-        puVar11 = puVar12 + 2;
-      }
-      *puVar11 = puVar1[2];
-      puVar1[2] = *(unsigned *)(uVar2 + 4);
-      *(unsigned **)(uVar2 + 4) = puVar1;
-      puVar1[3] = uVar2;
-      *puVar1 = *puVar1 & 0xfffffffe;
-    }
-  }
-  *puVar1 = (uVar13 & 0xff) << 5 | *puVar1 & 0xffffe01f;
-  uVar2 = fn_82AD35E8(param_1,param_2,0,puVar1,puVar1);
-  fn_82B83FE0(param_1,uVar2,param_3);
-  puVar12 = (unsigned *)(param_4[3] + 4);
-  uVar13 = (unsigned)((unsigned)*param_4 & 0xffffffe0);
-  *param_4 = ((((uVar14 >> (uVar13 >> 10 & 6) & 3) << 2 | uVar14 >> (uVar13 >> 8 & 6) & 3) << 2 |
-              uVar14 >> (uVar13 >> 6 & 6) & 3) << 2 |
-             uVar14 >> ((unsigned)(((unsigned)*param_4 & 0xffffffe0) >> 4) & 6) & 3) << 5 |
-             uVar13 & 0xffffe01f;
-  for (puVar1 = (unsigned *)*puVar12; puVar1 != param_4; puVar1 = (unsigned *)puVar1[2]) {
-    puVar12 = puVar1 + 2;
-  }
-  *puVar12 = param_4[2];
-  param_4[2] = *(unsigned *)(uVar2 + 4);
-  *(unsigned **)(uVar2 + 4) = param_4;
-  param_4[3] = uVar2;
-  if ((*(unsigned *)(uVar8 + 8) & 0x1e) != 0) {
-    fn_82AD1B28(uVar2);
-  }
-  if ((*(byte *)(uVar8 + 8) & 1) != 0) {
-    fn_82AE93B0(uVar2);
-    *(unsigned *)(uVar2 + 8) = *(unsigned *)(uVar2 + 8) | 0x1000000;
-  }
-  return;
+    if (use)
+        return 1;
+    return 0;
 }
 
+static __forceinline int inRange(unsigned index, unsigned count)
+{
+    if (index < count)
+        return 1;
+    return 0;
+}
+
+static __forceinline Instr *findVector(Instr *value)
+{
+    Use *use;
+    for (use = value->users; hasUse(use); use = use->nextUser) {
+        Instr *user = use->user;
+        if (user && user->flags.opcode == 0x6e && use->flags.kind)
+            return user;
+    }
+    return 0;
+}
+
+static __forceinline void retarget(Use *use, Instr *value)
+{
+    Use **link = &use->value->users;
+    Use *cur;
+    cur = *link;
+    while (cur != use) {
+        link = &cur->nextUser;
+        cur = *link;
+    }
+    *link = use->nextUser;
+    use->nextUser = value->users;
+    value->users = use;
+    use->value = value;
+}
+
+static __forceinline unsigned compose(unsigned a, unsigned b)
+{
+    return ((((a >> ((b >> 5) & 6) & 3) << 2 | (a >> ((b >> 3) & 6) & 3)) << 2 | (a >> ((b >> 1) & 6) & 3))
+            << 2) |
+           (a >> ((b & 3) * 2) & 3);
+}
+
+static __forceinline unsigned setChannel(unsigned sw, unsigned i, unsigned channel)
+{
+    return (sw & ~(3u << (2 * i))) | (channel << (2 * i));
+}
+
+static __forceinline unsigned channelMask(Use *use)
+{
+    unsigned i, mask = 0;
+    for (i = 0; i < use->flags.kind; ++i)
+        mask |= 1u << (use->flags.swizzle >> (2 * i) & 3);
+    return mask;
+}
+
+void fn_82B894C8(Compiler *ctx, Block *block, unsigned link, Use *use)
+{
+    Use *copy = fn_82ACA920(ctx, use, use->value);
+    unsigned mask;
+    unsigned i, sw, inverse;
+    Instr *value;
+    Instr *move;
+    mask = channelMask(use);
+    /* Three bits per mask encode the number of selected channels. */
+    copy->flags.kind = (unsigned)(0x8da691691448ui64 >> mask >> mask >> mask);
+    sw = 0;
+    inverse = 0;
+    for (i = 0; mask; ++i) {
+        unsigned bit = mask & ~(mask - 1);
+        unsigned channel = 31 - _CountLeadingZeros(bit);
+        mask -= bit;
+        sw = setChannel(sw, i, channel);
+        inverse = setChannel(inverse, channel, i);
+    }
+    value = use->value;
+    if ((ctx->flags & 0x80000) && value->block == block) {
+        Instr *vec = findVector(value);
+        if (vec && fn_82B89410(ctx, vec, link)) {
+            for (i = 0; i < copy->flags.kind; ++i) {
+                unsigned j, count = vec->flags.operandCount;
+                Use **args = (Use **)(vec + 1);
+                for (j = 0; inRange(j, count); ++j) {
+                    Use *arg = args[j];
+                    if (arg->value == value && ((sw >> (2 * i)) & 3) == (arg->flags.swizzle & 3)) {
+                        sw = setChannel(sw, i, j);
+                        break;
+                    }
+                }
+            }
+            retarget(copy, vec);
+            copy->flags.modifiers &= ~1u;
+        }
+    }
+    copy->flags.swizzle = sw;
+    move = fn_82AD35E8(ctx, block, 0, copy, copy);
+    fn_82B83FE0(ctx, move, link);
+    use->flags.modifiers = 0;
+    use->flags.swizzle = compose(inverse, use->flags.swizzle);
+    retarget(use, move);
+    if (value->flags.pad0 & 0x1e)
+        fn_82AD1B28(move);
+    if (*(unsigned char *)&value->flags & 1) {
+        fn_82AE93B0(move);
+        move->flags.pad22 |= 4;
+    }
+}
