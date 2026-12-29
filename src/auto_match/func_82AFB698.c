@@ -180,6 +180,7 @@ static __forceinline U32 AppendLanes(U32 swizzle, U32 count, U32 bits)
 
 Operand *fn_82AFB698(Compiler *ctx, Instruction *inst, Operand *target, Instruction *pos, Match *match)
 {
+    Operand *targetCopy = target;
     float identity;
     Byte compare;
     U32 index, i, j, mask, known, types[4], count, extra, swizzle, total;
@@ -197,7 +198,7 @@ Operand *fn_82AFB698(Compiler *ctx, Instruction *inst, Operand *target, Instruct
     identity = 0.0f;
     compare = 1;
     if (inst->opcode == 2) {
-        if (fn_82ABF768(target, lbl_82005710))
+        if (fn_82ABF768(targetCopy, lbl_82005710))
             compare = 0;
         else
             identity = 1.0f;
@@ -219,12 +220,12 @@ Operand *fn_82AFB698(Compiler *ctx, Instruction *inst, Operand *target, Instruct
     /* Reuse lanes that already have the identity value in the other operand. */
     count = a->count;
     swizzle = a->swizzle;
-    if ((int)a->value == (int)target->value) {
-        U32 bits = Used(target) & ~mask;
+    if ((int)a->value == (int)targetCopy->value) {
+        U32 bits = Used(targetCopy) & ~mask;
         extra = PopCount(bits);
         swizzle = AppendLanes(swizzle, count, bits);
     } else {
-        extra = target->count;
+        extra = targetCopy->count;
         for (i = 0; i < extra; i++)
             swizzle = SetLane(swizzle, count + i, swizzle & 3);
     }
@@ -272,17 +273,18 @@ Operand *fn_82AFB698(Compiler *ctx, Instruction *inst, Operand *target, Instruct
     }
     Insert(pos, copy);
     swizzle = 0;
-    for (i = 0; i < target->count; i++) {
+    for (i = 0; i < targetCopy->count; i++) {
         for (j = 0; j < b->count; j++) {
             U32 c = Lane(b, j);
-            if ((!compare || Lane(target, i) == Lane(a, j)) && ((1 << c) & known) && identity == values[c]) {
-                fn_82B16910(copy, j, 15, fn_82B168F8(target->value, Lane(target, i)));
+            if ((!compare || Lane(targetCopy, i) == Lane(a, j)) && ((1 << c) & known) &&
+                identity == values[c]) {
+                fn_82B16910(copy, j, 15, fn_82B168F8(targetCopy->value, Lane(targetCopy, i)));
                 swizzle = SetLane(swizzle, i, j);
                 break;
             }
         }
     }
-    count = target->count;
+    count = targetCopy->count;
     op = fn_82AD17B0(ctx, copy);
     op->count = count;
     fn_82AD1270(op, 0);

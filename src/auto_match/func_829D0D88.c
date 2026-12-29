@@ -1,117 +1,135 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Link_829D0D88 {
+    struct Link_829D0D88 *next, *prev;
+} Link_829D0D88;
 
-extern unsigned int DAT_83217128;
-extern int ObCreateObject();
-extern int ObDereferenceObject();
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern void fn_8265C940();
-extern void fn_829CB790();
-extern int fn_829D0440();
-extern void fn_82A1F228();
-extern void fn_82A93C88();
-extern void fn_82A93E40();
-extern void fn_82A93F70();
-extern int memset();
+typedef struct {
+    Link_829D0D88 link;
+    char pad[0xc];
+    int level, type;
+    void *resource;
+    char pad20[0x10];
+    char texture[0x34];
+    unsigned char *pixels;
+    unsigned int offset;
+    int state;
+    char tail[8];
+} Frame_829D0D88;
 
-/* WARNING: Inlined function: __savegprlr_20 */
+typedef struct {
+    unsigned char type;
+    int signal;
+    Link_829D0D88 wait;
+    void *event;
+    unsigned int flags, count;
+    Frame_829D0D88 *frames, *current;
+    Link_829D0D88 freeList;
+    int pending;
+    Link_829D0D88 readyList;
+    int mode;
+    unsigned char *data;
+    char texture[0x34];
+    int active, index;
+} Queue_829D0D88;
 
-undefined8 fn_829D0D88(void)
+typedef struct {
+    unsigned int flags;
+    int pad, mode;
+    char padC[0x48];
+    void *device;
+    char pad58[0x20d0];
+    Queue_829D0D88 *queues[5];
+} Globals_829D0D88;
 
+extern Globals_829D0D88 lbl_83215000;
+extern void ObDereferenceObject(void *);
+extern void *memset(void *, int, unsigned int);
+extern void *fn_8265C940(unsigned int, unsigned int);
+extern void fn_82A1F228(void *, unsigned int, int);
+extern unsigned int fn_82A93E40(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
+                                unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
+                                unsigned int, void *, int, int);
+extern unsigned int fn_82A93C88(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
+                                unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void *,
+                                int, int);
+extern void fn_82A93F70(void *, void *);
+extern void fn_829CB790(void *);
+
+static __forceinline void InitList(Link_829D0D88 *head)
 {
-  uint uVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  uint uVar6;
-  longlong lVar7;
-  undefined1 *apuStack_70 [2];
-  
-  RtlEnterCriticalSection(0xffffffff8315c428);
-  apuStack_70[0] = (undefined1 *)0x0;
-  iVar4 = ObCreateObject(0xffffffff8315c408,0,0x7c,apuStack_70);
-  if (-1 < iVar4) {
-    memset(apuStack_70[0],0,0x7c);
-    *(undefined4 *)(apuStack_70[0] + 0x18) = 2;
-    iVar4 = *(int *)(apuStack_70[0] + 0x18) * 0x78;
-    fn_8265C940(iVar4,0x209c0000);
-    *(int *)(apuStack_70[0] + 0x1c) = iVar4;
-    if (*(int *)(apuStack_70[0] + 0x1c) != 0) {
-      iVar4 = *(int *)(apuStack_70[0] + 0x18) * 0x30000;
-      fn_8265C940(iVar4,-0x73640000);
-      *(int *)(apuStack_70[0] + 0x3c) = iVar4;
-      if (*(void **)(apuStack_70[0] + 0x3c) != (void *)0x0) {
-        fn_82A1F228(*(void **)(apuStack_70[0] + 0x3c),*(int *)(apuStack_70[0] + 0x18) * 0x30000,4);
-        fn_82A93E40(0x140,0xf0,*(undefined4 *)(apuStack_70[0] + 0x18),1,4,0x1a220058,0,1);
-        fn_82A93F70(apuStack_70[0] + 0x40,*(uint *)(apuStack_70[0] + 0x3c));
-        uVar6 = 0;
-        *(undefined1 **)(apuStack_70[0] + 0x24) = apuStack_70[0] + 0x24;
-        *(undefined1 **)(apuStack_70[0] + 0x28) = apuStack_70[0] + 0x24;
-        *(undefined1 **)(apuStack_70[0] + 0x30) = apuStack_70[0] + 0x30;
-        *(undefined1 **)(apuStack_70[0] + 0x34) = apuStack_70[0] + 0x30;
-        *(undefined4 *)(apuStack_70[0] + 0x2c) = 0;
-        if (*(int *)(apuStack_70[0] + 0x18) != 0) {
-          lVar7 = 0;
-          iVar4 = 0;
-          iVar5 = 0;
-          do {
-            iVar3 = (int)lVar7;
-            *(undefined4 *)(*(int *)(apuStack_70[0] + 0x1c) + iVar3 + 0x14) = 0;
-            *(undefined4 *)(*(int *)(apuStack_70[0] + 0x1c) + iVar3 + 0x18) = 1;
-            *(int *)(*(int *)(apuStack_70[0] + 0x1c) + iVar3 + 100) =
-                 *(int *)(apuStack_70[0] + 0x3c) + iVar5;
-            *(int *)(*(int *)(apuStack_70[0] + 0x1c) + iVar3 + 0x68) = iVar4;
-            fn_82A93C88(0x140,0xf0,1,4,0x1a220058,0,1,0);
-            fn_82A93F70((void *)(*(int *)(apuStack_70[0] + 0x1c) + iVar3 + 0x30),
-                        *(uint *)(*(int *)(apuStack_70[0] + 0x1c) + iVar3 + 100));
-            *(int *)(*(int *)(apuStack_70[0] + 0x1c) + iVar3 + 0x1c) =
-                 *(int *)(apuStack_70[0] + 0x1c) + iVar3 + 0x30;
-            uVar1 = *(uint *)(apuStack_70[0] + 0x1c);
-            *(undefined4 *)((int)((ulonglong)uVar1 + lVar7) + 0x6c) = 0;
-            fn_829CB790((ulonglong)uVar1 + lVar7 + 0x30);
-            uVar6 = uVar6 + 1;
-            iVar5 = iVar5 + 0x30000;
-            iVar4 = iVar4 + 0x18000;
-            iVar2 = *(int *)(apuStack_70[0] + 0x24);
-            *(int *)(*(int *)(apuStack_70[0] + 0x1c) + iVar3) = iVar2;
-            *(undefined1 **)(*(int *)(apuStack_70[0] + 0x1c) + iVar3 + 4) = apuStack_70[0] + 0x24;
-            *(int *)(iVar2 + 4) = *(int *)(apuStack_70[0] + 0x1c) + iVar3;
-            *(int *)(apuStack_70[0] + 0x24) = *(int *)(apuStack_70[0] + 0x1c) + iVar3;
-            lVar7 = lVar7 + 0x78;
-          } while (uVar6 < *(uint *)(apuStack_70[0] + 0x18));
-        }
-        *apuStack_70[0] = 1;
-        *(undefined4 *)(apuStack_70[0] + 4) = 0;
-        *(undefined1 **)(apuStack_70[0] + 8) = apuStack_70[0] + 8;
-        *(undefined1 **)(apuStack_70[0] + 0xc) = apuStack_70[0] + 8;
-        DAT_83217128 = apuStack_70[0];
-        RtlLeaveCriticalSection(0xffffffff8315c428);
-        return 0;
-      }
+    head->next = head;
+    head->prev = head;
+}
+
+extern char lbl_8315C408[], lbl_8315C428[];
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern int ObCreateObject(void *, void *, unsigned int, Queue_829D0D88 **);
+extern void fn_829D0440(Queue_829D0D88 *, int);
+
+int fn_829D0D88(void)
+{
+    Queue_829D0D88 *q;
+    unsigned int i;
+    int result = 0;
+    unsigned int dataSize;
+    RtlEnterCriticalSection(lbl_8315C428);
+    q = 0;
+    if (ObCreateObject(lbl_8315C408, 0, sizeof(*q), &q) < 0) {
+        result = 0x8007000e;
+        goto exit;
     }
-  }
-  fn_829D0440(apuStack_70[0],1);
-  ObDereferenceObject(apuStack_70[0]);
-  RtlLeaveCriticalSection(0xffffffff8315c428);
-  return 0xffffffff8007000e;
+    memset(q, 0, sizeof(*q));
+    q->count = 2;
+    q->frames = fn_8265C940(q->count * sizeof(Frame_829D0D88), 0x209c0000);
+    if (!q->frames) {
+        result = 0x8007000e;
+        goto exit;
+    }
+    dataSize = q->count * 0x30000;
+    q->data = fn_8265C940(dataSize, 0x8c9c0000);
+    if (!q->data) {
+        result = 0x8007000e;
+        goto exit;
+    }
+    fn_82A1F228(q->data, q->count * 0x30000, 4);
+    fn_82A93E40(320, 240, q->count, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, q->texture, 0, 0);
+    fn_82A93F70(q->texture, q->data);
+    InitList(&q->freeList);
+    InitList(&q->readyList);
+    q->pending = 0;
+    for (i = 0; i < q->count; ++i) {
+        Link_829D0D88 *head, *first;
+        q->frames[i].level = 0;
+        q->frames[i].type = 1;
+        q->frames[i].pixels = q->data + i * 0x30000;
+        q->frames[i].offset = i * 0x18000;
+        fn_82A93C88(320, 240, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, q->frames[i].texture, 0, 0);
+        fn_82A93F70(q->frames[i].texture, q->frames[i].pixels);
+        q->frames[i].resource = q->frames[i].texture;
+        {
+            Frame_829D0D88 *frame = &q->frames[i];
+            frame->state = 0;
+            fn_829CB790(frame->texture);
+        }
+        head = &q->freeList;
+        first = head->next;
+        q->frames[i].link.next = first;
+        q->frames[i].link.prev = head;
+        first->prev = &q->frames[i].link;
+        head->next = &q->frames[i].link;
+    }
+    {
+        Queue_829D0D88 *event = q;
+        event->type = 1;
+        event->signal = 0;
+        InitList(&event->wait);
+    }
+    lbl_83215000.queues[0] = q;
+exit:
+    if (result < 0) {
+        fn_829D0440(q, 1);
+        ObDereferenceObject(q);
+    }
+    RtlLeaveCriticalSection(lbl_8315C428);
+    return result;
 }

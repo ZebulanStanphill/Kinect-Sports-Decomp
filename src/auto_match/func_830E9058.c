@@ -1,159 +1,84 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_830E6978();
+typedef unsigned char Pixel;
+typedef __vector4 Vec;
 
-__vector4 fn_830E9058(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+// The VMX loads align down. The permute selects eight pixels at the original byte address.
+static __forceinline Vec loadRow(const Pixel *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[1184];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v24, v25, v26, v27, v28, v29, v30, v31, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    Vec lo = *(const Vec *)p;
+    Vec hi = *(const Vec *)(p + 16);
+    return __vmrghb(__vspltisb(0), __vperm(lo, hi, __lvsl(p, 0)));
+}
 
-    r11 = r4;
-    v63 = *(const __vector4 *)(r3);
-    r4 = r6;
-    v7 = __lvsl((const void *)(r3), (int)(0));
-    r8 = (r11 << 1);
-    v0 = __vspltisb(0x0);
-    r30 = r10;
-    v13 = __vspltish(0x1);
-    r8 = r8 + r3;
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (1012))));
-    r10 = 16;
-    v62 = *(const __vector4 *)(((const char *)(r3) + (int)(r11)));
-    r6 = r8 + r11;
-    r7 = r3 + r11;
-    r9 = (r9 & 0xFFu);
-    v60 = *(const __vector4 *)(r8);
-    r31 = (r11 << 2);
-    v58 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    r9 = (unsigned int)(8 - (int)r9);
-    v56 = *(const __vector4 *)(((const char *)(r6) + (16)));
-    r28 = ((unsigned int)stack) + (80);
-    v59 = *(const __vector4 *)(((const char *)(r7) + (16)));
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r9);
-    v57 = *(const __vector4 *)(((const char *)(r8) + (int)(r11)));
-    v61 = *(const __vector4 *)(((const char *)(r3) + (16)));
-    r29 = ((unsigned int)stack) + (96);
-    v5 = __lvsl((const void *)(r7), (int)(0));
-    v3 = __lvsl((const void *)(r6), (int)(0));
-    v6 = __vperm(v63, v61, v7);
-    v4 = __lvsl((const void *)(r8), (int)(0));
-    v2 = __vperm(v62, v59, v5);
-    v31 = __vperm(v57, v56, v3);
-    r8 = r31 + r3;
-    v1 = __vperm(v60, v58, v4);
-    v55 = *(const __vector4 *)(((const char *)(r31) + (int)(r3)));
-    v8 = __vmrghb(v0, v6);
-    r9 = (r7 & r30);
-    v12 = __vmrghb(v0, v2);
-    r31 = ((unsigned int)stack) + (144);
-    v10 = __vmrghb(v0, v31);
-    r27 = ((unsigned int)stack) + (192);
-    v11 = __vmrghb(v0, v1);
-    v54 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    v7 = __lvsl((const void *)(r8), (int)(0));
-    v5 = __vslh(v8, v13);
-    v4 = __vslh(v12, v13);
-    r26 = ((unsigned int)stack) + (240);
-    v6 = __vperm(v55, v54, v7);
-    v2 = __vslh(v10, v13);
-    v3 = __vslh(v11, v13);
-    r6 = 1;
-    v1 = __vadduhm(v5, v8);
-    r9 = r9 + (2);
-    v31 = __vadduhm(v4, v12);
-    r25 = 4;
-    v9 = __vmrghb(v0, v6);
-    v29 = __vadduhm(v2, v10);
-    v30 = __vadduhm(v3, v11);
-    r7 = (r6 << (r9 & 31));
-    v28 = __vadduhm(v1, v12);
-    v27 = *(const __vector4 *)(r28);
-    v26 = __vadduhm(v31, v11);
-    r6 = (r25 << (r30 & 31));
-    v25 = __vadduhm(v30, v10);
-    v1 = __vsplth(v27, 0x1);
-    v24 = __vadduhm(v29, v9);
-    *(__vector4 *)(r29) = v28;
-    *(__vector4 *)(r31) = v26;
-    *(__vector4 *)(r27) = v25;
-    *(__vector4 *)(r26) = v24;
-    if (((r7) != (8))) goto L_830E9240;
-    r9 = r8 + r11;
-    v53 = *(const __vector4 *)(((const char *)(r8) + (int)(r11)));
-    r31 = (r11 << 3);
-    v12 = __vslh(v9, v13);
-    r8 = r9 + r11;
-    r31 = r31 + r3;
-    r30 = r8 + r11;
-    v52 = *(const __vector4 *)(((const char *)(r9) + (int)(r11)));
-    v9 = __vadduhm(v12, v9);
-    v51 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    r29 = ((unsigned int)stack) + (288);
-    v50 = *(const __vector4 *)(((const char *)(r8) + (int)(r11)));
-    r28 = ((unsigned int)stack) + (336);
-    v49 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    r27 = ((unsigned int)stack) + (384);
-    v48 = *(const __vector4 *)(((const char *)(r30) + (16)));
-    r26 = ((unsigned int)stack) + (432);
-    v7 = __lvsl((const void *)(r9), (int)(0));
-    v6 = __lvsl((const void *)(r8), (int)(0));
-    v5 = __lvsl((const void *)(r30), (int)(0));
-    v4 = __vperm(v53, v51, v7);
-    v3 = __vperm(v52, v49, v6);
-    v47 = *(const __vector4 *)(((const char *)(r31) + (16)));
-    v2 = __vperm(v50, v48, v5);
-    v46 = *(const __vector4 *)(r31);
-    v7 = __lvsl((const void *)(r31), (int)(0));
-    v12 = __vmrghb(v0, v4);
-    v11 = __vmrghb(v0, v3);
-    v10 = __vmrghb(v0, v2);
-    v6 = __vperm(v46, v47, v7);
-    v5 = __vslh(v12, v13);
-    v4 = __vslh(v11, v13);
-    v3 = __vslh(v10, v13);
-    v2 = __vmrghb(v0, v6);
-    v31 = __vadduhm(v9, v12);
-    v30 = __vadduhm(v5, v12);
-    v29 = __vadduhm(v4, v11);
-    v28 = __vadduhm(v3, v10);
-    *(__vector4 *)(r29) = v31;
-    v27 = __vadduhm(v30, v11);
-    v26 = __vadduhm(v29, v10);
-    v25 = __vadduhm(v28, v2);
-    *(__vector4 *)(r28) = v27;
-    *(__vector4 *)(r27) = v26;
-    *(__vector4 *)(r26) = v25;
-L_830E9240:
-    if (((int)(r6) < (int)(8))) goto L_830E92B0;
-    r9 = (r11 << 1);
-    r8 = r3 + (8);
-    r30 = ((unsigned int)stack) + (112);
-    if (((int)(r7) <= (int)(0))) goto L_830E92B0;
-    r10 = r7 + (-1);
-    r27 = r11 - r9;
-    r3 = (r10 >> 1);
-    r10 = r9 + r8;
-    r31 = r3 + (1);
-    r3 = r8 - r9;
-    r11 = r30 + (-48);
-    ctr = r31;
-L_830E927C:
-    r26 = (unsigned int)(*(const unsigned char *)(((const char *)(r27) + (int)(r10))));
-    r31 = (unsigned int)(*(const unsigned char *)((r10)));
-    r30 = r8 + r30;
-    r8 = r26 + r28;
-    r30 = r30 + r26;
-    r8 = r8 + r31;
-    *(unsigned short *)(((char *)(r11) + (48))) = (unsigned short)(r30);
-    r10 = r10 + r9;
-    *(unsigned short *)(((char *)(r11) + (96))) = (unsigned short)(r8);
-    r11 = (unsigned int)(((char *)(r11) + (96)));
-    if (--ctr != 0) goto L_830E927C;
-L_830E92B0:
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_830E6978(r3, r4);
-    return v1;
+static __forceinline Vec interpolate(Vec a, Vec b)
+{
+    return __vadduhm(__vadduhm(__vslh(a, __vspltish(1)), a), b);
+}
+
+extern void fn_830E6978(Vec *rows, int outStride, Pixel *out, int width, int height, Vec rounding);
+
+void fn_830E9058(const Pixel *src, int stride, Pixel *out, int outStride, int unused1, int unused2,
+                 unsigned char bias, int size, int split)
+{
+    // Each row spans 24 halfwords. The vertical pass keeps the factor of four.
+    Vec rows[48];
+    int width = 4 << size;
+    int height = 1 << (2 + (size & !split));
+    Vec round, tmp;
+
+    int i;
+    const Pixel *edge;
+    unsigned short *dst;
+    Vec a, b, c, d, e;
+    const Pixel *p0 = src;
+    const Pixel *p1 = src + stride;
+    const Pixel *p2 = src + 2 * stride;
+    const Pixel *p3 = p2 + stride;
+    const Pixel *p4 = p3 + stride;
+
+    // Halfword 1 holds the low half of the rounding value on this big-endian target.
+    tmp.u[0] = 8 - bias;
+    round = __vsplth(tmp, 1);
+    a = loadRow(p0);
+    b = loadRow(p1);
+    c = loadRow(p2);
+    d = loadRow(p3);
+    e = loadRow(p4);
+    rows[0] = interpolate(a, b);
+    rows[3] = interpolate(b, c);
+    rows[6] = interpolate(c, d);
+    rows[9] = interpolate(d, e);
+
+    if (height == 8) {
+        const Pixel *p5 = p4 + stride;
+        const Pixel *p6 = p5 + stride;
+        const Pixel *p7 = p6 + stride;
+        const Pixel *p8 = src + 8 * stride;
+        a = loadRow(p5);
+        b = loadRow(p6);
+        c = loadRow(p7);
+        d = loadRow(p8);
+        rows[12] = interpolate(e, a);
+        rows[15] = interpolate(a, b);
+        rows[18] = interpolate(b, c);
+        rows[21] = interpolate(c, d);
+    }
+
+    // Supply the ninth column for horizontal interpolation, two rows at a time.
+    if (width >= 8) {
+        int step = stride << 1;
+        dst = (unsigned short *)&rows[1];
+        edge = src + 8;
+        for (i = 0; i < height; i += 2) {
+            Pixel x = edge[0];
+            Pixel y = edge[stride];
+            Pixel z = edge[step];
+            dst[0] = x + (x << 1) + y;
+            edge += step;
+            dst[24] = y + (y << 1) + z;
+            dst += 48;
+        }
+    }
+    fn_830E6978(rows, outStride, out, width, height, round);
 }

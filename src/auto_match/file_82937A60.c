@@ -105,7 +105,7 @@ typedef struct Shader_8293BBD8 {
     unsigned char indexMasks[2];
     char padd6[2];
     unsigned floatConstants[8], intConstants[1], boolConstants[8];
-    char pad11c[4];
+    unsigned field11c;
     unsigned resources, field124, configMask;
     int field12c, field130, zpass;
     void *writer, *debug;
@@ -218,22 +218,23 @@ unsigned fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
     const Opcode_82937AA8 *entry;
     char *digits;
     char *number;
-    unsigned op;
+    unsigned op, kind, arity;
     char digit;
     char saved;
     unsigned bits;
     unsigned value;
     int result;
+    const char *source = token->value.name;
     const char *suffix;
     unsigned flags;
     unsigned semantic;
     const char *start;
     char modifier[16];
 
-    suffix = token->value.name;
     entry = lbl_82030B78;
     self->field3c = 0;
     flags = 0;
+    index = 0;
     semantic = 0;
     allowDimension = false;
     allowSat = false;
@@ -242,12 +243,13 @@ unsigned fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
     bits = 0;
     vertexInput = false;
     result = 0x115;
+    suffix = start = source;
     do {
         const char *name = entry->name;
-        const char *input = suffix;
+        const char *input = source;
         const char *key = name;
-        char next = *key;
-        char current = *input;
+        char next = *key++;
+        char current = *input++;
         while (current) {
             if (current == '_' && !next) {
                 found = true;
@@ -257,17 +259,17 @@ unsigned fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
                 found = false;
                 goto compared;
             }
-            ++input;
-            ++key;
-            next = *key;
-            current = *input;
+            current = *input++;
+            next = *key++;
         }
         found = !next;
     compared:
         if (found) {
-            suffix += strlen(name);
-            if (*suffix == '_')
+            suffix = source + strlen(name);
+            if (*suffix == '_') {
                 ++suffix;
+                start = suffix;
+            }
             break;
         }
         ++bits;
@@ -343,7 +345,9 @@ unsigned fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
         return 0x115;
     }
     bits = lbl_82030B78[bits].bits;
-    op = bits >> 0x13 & 0x1ff;
+    kind = bits >> 28;
+    op = bits >> 19 & 0x1ff;
+    arity = bits >> 17 & 3;
     if (((0x102 < result) && (result < 0x108)) && (op != 0xf8)) {
         allowSat = true;
     }
@@ -363,8 +367,6 @@ checkStage:
         vertexInput = true;
     }
     self->field3c = 0x7e8;
-    start = suffix;
-    index = 0;
     while (*suffix) {
         while (*suffix && *suffix != '_')
             ++suffix;
@@ -564,8 +566,8 @@ checkStage:
     }
     if ((!vertexInput) && (!pixelInput)) {
         self->tokenOp = op;
-        self->tokenKind = bits >> 0x1c;
-        self->tokenArity = bits >> 0x11 & 3;
+        self->tokenKind = kind;
+        self->tokenArity = arity;
         self->tokenFlags = flags;
         self->tokenSemantic = semantic;
         self->field3c = 0;
@@ -1068,21 +1070,22 @@ int fn_82939CE8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
     Tree_82939CE8 tree;
     Constant_82939170 item;
     char name[128];
-    int rc;
-    unsigned entries = 0, count, typeCount, memberCount, nameLen, expected, used, i;
-    unsigned typeOff, memberOff, defaultOff, nameOff, size;
+    int rc, result = 0x11c;
+    unsigned entries, count, typeCount, memberCount, nameLen, expected, used, i;
+    unsigned infoCount, limit, typeOff, memberOff, defaultOff, nameOff, size;
     Info_82939CE8 *info;
     Type_82939CE8 *types;
     Member_82939CE8 *members;
     char *names, *defaults, *blob;
     unsigned *header;
-    const char *error;
     void *table;
 
     self->token = *token;
     if (self->hasTable) {
-        error = "Multiple constant tables are not allowed.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "Multiple constant tables are not allowed.");
+        result = -1;
+    done:
+        return result;
     }
     self->hasTable = 1;
     if (self->table) {
@@ -1095,25 +1098,42 @@ int fn_82939CE8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
         self->table = 0;
     }
     memset(&tree, 0, sizeof(tree));
-    while ((rc = fn_82939170(self, &item, name, sizeof(name))) != 0x118) {
-        if (rc == -1 || fn_82937598(self, &item, name, &tree) == -1)
-            return -1;
+    entries = 0;
+    for (;;) {
+        rc = fn_82939170(self, &item, name, sizeof(name));
+        if (rc == -1) {
+            result = -1;
+            goto done;
+        }
+        if (rc == 0x118)
+            break;
+        if (fn_82937598(self, &item, name, &tree) == -1) {
+            result = -1;
+            goto done;
+        }
         ++entries;
     }
     count = tree.count;
     for (i = 0; i < count; ++i) {
-        if (fn_82938A58(self, tree.roots[i]) == -1)
-            return -1;
+        if (fn_82938A58(self, tree.roots[i]) == -1) {
+            result = -1;
+            goto done;
+        }
     }
     info = (Info_82939CE8 *)fn_829301D0(self->input, count * sizeof(*info), 4);
-    types = (Type_82939CE8 *)fn_829301D0(self->input, entries * 66 * sizeof(*types), 4);
+    infoCount = 0;
+    limit = entries * 66;
+    types = (Type_82939CE8 *)fn_829301D0(self->input, limit * sizeof(*types), 4);
+    typeCount = 0;
     members = (Member_82939CE8 *)fn_829301D0(self->input, entries * sizeof(*members), 4);
+    memberCount = 0;
     expected = 0;
     for (i = 0; i < count; ++i)
         expected += tree.roots[i]->data.bytes * tree.roots[i]->data.elements;
     defaults = (char *)fn_829301D0(self->input, expected, 4);
+    used = 0;
     names = (char *)fn_829301D0(self->input, entries * 128, 16);
-    typeCount = memberCount = nameLen = used = 0;
+    nameLen = 0;
     for (i = 0; i < count; ++i) {
         Constant_82939170 *root = &tree.roots[i]->data;
         info[i].name = fn_82937330(root->name, names, entries * 128, &nameLen);
@@ -1122,23 +1142,28 @@ int fn_82939CE8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
         info[i].count = root->count;
         info[i].reserved = 0;
         if (root->defaults) {
-            unsigned bytes = root->bytes * root->elements;
+            unsigned bytes;
             info[i].defaults = used;
+            bytes = root->elements * root->bytes;
             memcpy(defaults + used, root->defaults, bytes);
             used += bytes;
         } else
             info[i].defaults = -1;
         info[i].type =
             fn_82937868(root, types, &typeCount, members, &memberCount, names, entries * 128, &nameLen);
+        ++infoCount;
     }
     if (used != expected) {
-        error = "Error gathering default values";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "Error gathering default values");
+        result = -1;
+        goto done;
     }
-    if (typeCount > entries * 66) {
-        error = "Error gathering default values - too many types.";
-        goto fail;
+    if (typeCount > limit) {
+        fn_82937A60(self, "defconst: %s", "Error gathering default values - too many types.");
+        result = -1;
+        goto done;
     }
+    count = infoCount;
     typeOff = count * sizeof(*info) + 28;
     memberOff = typeOff + typeCount * sizeof(*types);
     defaultOff = memberOff + memberCount * sizeof(*members);
@@ -1147,15 +1172,19 @@ int fn_82939CE8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
     blob = (char *)fn_829301D0(self->input, size, 4);
     header = (unsigned *)blob;
     header[3] = count;
-    header[0] = header[4] = 28;
-    header[1] = header[5] = header[2] = header[6] = 0;
+    header[0] = 28;
+    header[4] = 28;
+    header[1] = 0;
+    header[5] = 0;
+    header[2] = 0;
+    header[6] = 0;
     memcpy(blob + 28, info, count * sizeof(*info));
     info = (Info_82939CE8 *)(blob + 28);
     for (i = 0; i < count; ++i) {
-        if (info[i].defaults == -1)
-            info[i].defaults = 0;
-        else
+        if (info[i].defaults != -1)
             info[i].defaults += defaultOff;
+        else
+            info[i].defaults = 0;
         info[i].type += typeOff;
         info[i].name += nameOff;
     }
@@ -1173,20 +1202,17 @@ int fn_82939CE8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
     memcpy(blob + defaultOff, defaults, used);
     memcpy(blob + nameOff, names, nameLen);
     table = fn_8265C940(0x20, 0x24810000);
-    if (table)
-        table = fn_8291BDB8(table);
+    table = table ? fn_8291BDB8(table) : 0;
     if (fn_8291BDE8(table, blob, size, 0) < 0) {
-        error = "Failed to initialize constant table.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "Failed to initialize constant table.");
+        result = -1;
+        goto done;
     }
     self->table = table;
     if (self->emitDebug)
         fn_82A9C188(self->debug, blob, size);
     self->advance = 0;
-    return 0x11c;
-fail:
-    fn_82937A60(self, "defconst: %s", error);
-    return -1;
+    goto done;
 }
 
 /* @@ end fn_82939CE8 */
@@ -2242,7 +2268,7 @@ int fn_8293BF58(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
                     if (!entry->name) {
                         fn_82937A60(self, "Config %s unknown value \"%s\".", config->name, symbol);
                         hr = failure;
-                        continue;
+                        break;
                     }
                     value = entry->value;
                 }
@@ -3030,7 +3056,8 @@ int fn_8293D760(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
         fn_82937A60(self, "You cannot predicate this instruction.");
     flow.opcode = op;
     addr = fn_826360E8(fn_8293C408(self, 1));
-    if (op < 32 && ((1u << op) & 0x4014))
+    /* The PPC word shift uses six bits of the count and clears the word for counts 32..63. */
+    if ((int)(((unsigned __int64)1 << (op & 63)) & 0x4014))
         self->field130 = 1;
     switch (op) {
     case 1:
@@ -3491,9 +3518,6 @@ extern int fn_82935E28();
 extern int fn_82936020();
 extern void fn_82937A60(void *self, const char *fmt, ...);
 
-extern int fn_8293A7B0();
-extern void fn_8293BBD8();
-
 extern int fn_829B3208();
 extern int fn_829B32E8();
 extern int fn_829B3508();
@@ -3503,55 +3527,47 @@ typedef union {
     unsigned bits;
 } Float_8293E4E8;
 
-void fn_8293E4E8(unsigned int *self, unsigned int rule, unsigned int count)
-
+void fn_8293E4E8(Shader_8293BBD8 *self, unsigned rule, unsigned count)
 {
     unsigned node;
-    unsigned int uVar3;
+    unsigned magnitude;
     unsigned result;
     unsigned memory;
-    int iVar5;
+    unsigned stack;
     unsigned errorCode;
     const char *text;
-    unsigned int i;
-    unsigned *args;
+    unsigned i;
     unsigned *slot;
     unsigned first;
-    int iVar12;
-    double literal;
     Float_8293E4E8 number;
-    unsigned resolved[2];
-    unsigned __int64 uStack_88;
     unsigned values[16];
 
-    if (self[0xe] != 0) {
+    if (self->field38)
         return;
-    }
-    if (count != 0) {
+    result = 0;
+    i = count;
+    if (i != 0) {
         slot = values + count;
-        i = count;
         do {
-            iVar5 = self[0xc];
-            i = i - 1;
-            slot = slot + -1;
-            if (iVar5 == 0) {
-                fn_828FA8D8(*self, self + 4, 0, "internal error: stack underflow");
-                self[0xd] = 1;
+            stack = self->field30;
+            --i;
+            --slot;
+            if (!stack) {
+                fn_828FA8D8(self->diagnostics, &self->token, 0, "internal error: stack underflow");
+                self->errors = 1;
                 return;
             }
-            result = *(unsigned *)(iVar5 + 8);
-            self[0xc] = *(unsigned int *)(iVar5 + 0xc);
-            *slot = result;
-            *(unsigned int *)(iVar5 + 8) = 0;
-            *(unsigned int *)(iVar5 + 0xc) = 0;
+            node = *(unsigned *)(stack + 8);
+            self->field30 = *(unsigned int *)(stack + 0xc);
+            *slot = node;
+            *(unsigned int *)(stack + 8) = 0;
+            *(unsigned int *)(stack + 0xc) = 0;
         } while (i != 0);
     }
-    result = 0;
-    first = count ? values[0] : 0;
     switch (rule) {
     case 0:
     case 7:
-        goto code_r0x8293e6a4;
+        goto empty;
     case 1:
     case 2:
     case 4:
@@ -3569,51 +3585,57 @@ void fn_8293E4E8(unsigned int *self, unsigned int rule, unsigned int count)
     case 0x45:
     case 0x4a:
     case 0x4b:
-        result = first;
+        result = values[0];
         break;
     case 3:
         result = (unsigned)fn_82930478(values[1], values[0]);
         break;
     case 6:
-        result = first;
-        if (self[0x20] != 0) {
-            if (self[0x12] == 0) {
-                if (self[0x15] == 0) {
-                    self[0x15] = 1;
+        result = values[0];
+        if (self->table != 0) {
+            if (self->inlineCode != 0) {
+                fn_82937A60(self, "defconst statements are not allowed in inline assembly.");
+            } else {
+                if (self->configured == 0) {
+                    self->configured = 1;
                     fn_8293BBD8(self);
-                    fn_82635A30(self[0x4e], self[0x18]);
+                    fn_82635A30(self->writer, self->flags);
                 }
                 {
-                    Buffer_8293DE90 *table = (Buffer_8293DE90 *)self[0x20];
-                    unsigned writer = self[0x4e], size = table->vtable->size(table);
-                    table = (Buffer_8293DE90 *)self[0x20];
-                    fn_82635CC8(writer, table->vtable->data(table), size);
+                    Buffer_8293DE90 *table = (Buffer_8293DE90 *)self->table;
+                    void *writer = self->writer;
+                    unsigned size = table->vtable->size(table);
+                    table = (Buffer_8293DE90 *)self->table;
+                    {
+                        void *data = table->vtable->data(table);
+                        fn_82635CC8(writer, data, size);
+                    }
                 }
-            } else {
-                fn_82937A60(self, "defconst statements are not allowed in inline assembly.");
             }
-            if ((int *)self[0x20] != (int *)0x0) {
-                Buffer_8293DE90 *table = (Buffer_8293DE90 *)self[0x20];
+            if (self->table) {
+                Buffer_8293DE90 *table = (Buffer_8293DE90 *)self->table;
                 table->vtable->release(table);
-                self[0x20] = 0;
+                self->table = 0;
             }
         }
         break;
     case 8:
-        if (self[0x47] == 0) {
-            self[0x47] = *(unsigned int *)((int)values[0] + 0x18);
+        if (self->field11c == 0) {
+            self->field11c = *(unsigned int *)((int)values[0] + 0x18);
         }
-        goto code_r0x8293e6a4;
+        goto empty;
     case 9:
-        goto code_r0x8293e6b0;
+        result = values[0];
+        fn_8293E3E8(self, (Instruction_8293D368 *)result);
+        break;
     case 10:
-        *(unsigned int *)((int)values[0] + 0x50) = 1;
-    code_r0x8293e6b0:
-        fn_8293E3E8(self, values[0]);
-        result = first;
+        result = values[0];
+        ((Instruction_8293D368 *)result)->serialize = 1;
+        fn_8293E3E8(self, (Instruction_8293D368 *)result);
         break;
     case 0xc:
-        result = (unsigned)fn_8293A7B0(self, values[0], values[1]);
+        result = (unsigned)fn_8293A7B0(self, (Instruction_8293D368 *)values[0],
+                                    (Instruction_8293D368 *)values[1]);
         break;
     case 0xe:
         *(unsigned *)((int)values[1] + 0x5c) = values[0];
@@ -3631,103 +3653,78 @@ void fn_8293E4E8(unsigned int *self, unsigned int rule, unsigned int count)
     case 0x1f:
     case 0x21:
     case 0x23:
+        result = values[0];
         values[0] = 0;
-        if (1 < count) {
-            fn_829B32E8(first, values[1]);
+        if (count > 1) {
+            fn_829B32E8(result, values[1]);
             values[1] = 0;
         }
-        result = first;
-        if (2 < count) {
-            iVar5 = count - 2;
-            slot = values + 1;
-            args = (unsigned *)((int)first + 0x5c);
-            do {
-                result = slot[1];
-                slot = slot + 1;
-                *slot = 0;
-                args = args + 1;
-                *args = result;
-                iVar5 = iVar5 + -1;
-                result = first;
-            } while (iVar5 != 0);
+        for (i = 2; i < count; ++i) {
+            unsigned src = values[i];
+            values[i] = 0;
+            ((Instruction_8293D368 *)result)->args[i - 2] = (Arg_8293D368 *)src;
         }
         break;
     case 0x18:
     case 0x19:
     case 0x27:
+        result = values[0];
         values[0] = 0;
-        result = first;
-        if (1 < count) {
-            iVar5 = count - 1;
-            slot = values;
-            args = (unsigned *)((int)first + 0x5c);
-            do {
-                result = slot[1];
-                slot = slot + 1;
-                *slot = 0;
-                args = args + 1;
-                *args = result;
-                iVar5 = iVar5 + -1;
-                result = first;
-            } while (iVar5 != 0);
+        for (i = 1; i < count; ++i) {
+            unsigned src = values[i];
+            values[i] = 0;
+            ((Instruction_8293D368 *)result)->args[i - 1] = (Arg_8293D368 *)src;
         }
         break;
     case 0x1a:
     case 0x24:
         *(unsigned *)((int)values[0] + 0x70) = values[1];
-        result = first;
+        result = values[0];
         break;
     case 0x1b:
         *(unsigned *)((int)values[0] + 0x54) = values[1];
-        result = first;
+        result = values[0];
         break;
     case 0x1c:
     case 0x25:
         *(unsigned *)((int)values[0] + 0x60) = values[1];
-        result = first;
+        result = values[0];
         break;
     case 0x1d:
-        *(unsigned *)((int)values[0] + 0x54) = values[1];
-        goto code_r0x8293e7b0;
+        result = values[0];
+        *(unsigned *)(result + 0x54) = values[1];
+        *(unsigned *)(result + 0x70) = values[2];
+        break;
     case 0x1e:
     case 0x26:
-        *(unsigned *)((int)values[0] + 0x60) = values[1];
-        goto code_r0x8293e7b0;
-    case 0x20:
-    case 0x22:
-        values[0] = 0;
-        if (1 < count) {
-            fn_829B32E8(first, values[1]);
-            values[1] = 0;
-        }
-        i = 2;
-        if (2 < count - 1) {
-            slot = values + 1;
-            args = (unsigned *)((int)first + 0x5c);
-            do {
-                result = slot[1];
-                i = i + 1;
-                slot = slot + 1;
-                *slot = 0;
-                args = args + 1;
-                *args = result;
-            } while (i < count - 1);
-        }
-        *(unsigned *)(first + 0x70) = values[count - 1];
-        values[count - 1] = 0;
-        result = first;
-        break;
-    code_r0x8293e7b0:
-        *(unsigned *)((int)first + 0x70) = values[2];
-        result = first;
+        result = values[0];
+        *(unsigned *)(result + 0x60) = values[1];
+        *(unsigned *)(result + 0x70) = values[2];
         break;
     case 0x28:
-        *(unsigned *)((int)values[0] + 0x60) = values[1];
-        *(unsigned *)((int)values[0] + 100) = values[2];
-        *(unsigned *)((int)values[0] + 0x70) = values[3];
-        result = first;
+        result = values[0];
+        *(unsigned *)(result + 0x60) = values[1];
+        *(unsigned *)(result + 0x64) = values[2];
+        *(unsigned *)(result + 0x70) = values[3];
+        break;
+    case 0x20:
+    case 0x22:
+        result = values[0];
+        values[0] = 0;
+        if (count > 1) {
+            fn_829B32E8(result, values[1]);
+            values[1] = 0;
+        }
+        for (i = 2; i < count - 1; ++i) {
+            unsigned src = values[i];
+            values[i] = 0;
+            ((Instruction_8293D368 *)result)->args[i - 2] = (Arg_8293D368 *)src;
+        }
+        *(unsigned *)(result + 0x70) = values[count - 1];
+        values[count - 1] = 0;
         break;
     case 0x29:
+        first = values[0];
         result = 0;
         while (node = first, node != 0) {
             first = *(unsigned *)((int)node + 0xc);
@@ -3737,203 +3734,160 @@ void fn_8293E4E8(unsigned int *self, unsigned int rule, unsigned int count)
         break;
     case 0x2a:
         memory = fn_82930318(0x14);
-        if (memory != 0) {
-            first = values[0];
-            result = 0;
-        code_r0x8293e898:
-            text = "Options";
-        code_r0x8293e8a0:
-            result = (unsigned)fn_829304E0(memory, first, result, text);
-            break;
-        }
-        goto code_r0x8293e6a4;
+        result = memory ? fn_829304E0(memory, values[0], 0, "Options") : 0;
+        break;
     case 0x2b:
         memory = fn_82930318(0x14);
-        first = values[1];
-        result = values[0];
-        if (memory != 0)
-            goto code_r0x8293e898;
-        goto code_r0x8293e6a4;
-    case 0x2c:
-        if ((self[0x12] != 0) && (*(int *)((int)values[0] + 4) == 3)) {
-            iVar12 = (int)values[0] + 0x10;
-            iVar5 = fn_82935720(iVar12, &uStack_88, resolved);
-            if ((iVar5 == 0) &&
-                (iVar5 = (*(int (**)())self[0x14])(self[0x13], iVar12, 0, resolved), iVar5 == 0)) {
-                first = resolved[0];
+        result = memory ? fn_829304E0(memory, values[1], values[0], "Options") : 0;
+        break;
+    case 0x2c: {
+        unsigned resolved;
+        int usage;
+        first = values[0];
+        if ((self->inlineCode != 0) && (*(int *)((int)values[0] + 4) == 3)) {
+            void *token = (void *)(values[0] + 0x10);
+            if (!fn_82935720(token, &usage, &resolved) &&
+                !self->resolve(self->resolver, token, 0, (void **)&resolved)) {
+                first = resolved;
             }
         }
         memory = fn_82930318(0x14);
-        if (memory != 0) {
-            result = 0;
-            text = "Option";
-            goto code_r0x8293e8a0;
-        }
-        goto code_r0x8293e6a4;
+        result = memory ? fn_829304E0(memory, first, 0, "Option") : 0;
+        break;
+    }
     case 0x2d:
         memory = fn_82930318(0x14);
-        if (memory != 0) {
-            text = "Option";
-            result = values[1];
-            first = values[0];
-            goto code_r0x8293e8a0;
-        }
-    code_r0x8293e6a4:
+        result = memory ? fn_829304E0(memory, values[0], values[1], "Option") : 0;
+        break;
+    empty:
         result = 0;
         break;
-    case 0x2f:
-        result = first;
-        if (((self[0x12] != 0) && (*(int *)((int)values[0] + 4) == 3)) &&
-            (iVar5 = (*(int (**)())self[0x14])(self[0x13], (int)values[0] + 0x10, 0, resolved), iVar5 == 0)) {
-            result = resolved[0];
+    case 0x2f: {
+        unsigned resolved;
+        result = values[0];
+        if (((self->inlineCode != 0) && (*(int *)((int)values[0] + 4) == 3)) &&
+            !self->resolve(self->resolver, (void *)(values[0] + 0x10), 0, (void **)&resolved)) {
+            result = resolved;
         }
         break;
+    }
     case 0x33:
-        if (*(int *)((int)values[0] + 0x1c) == 0) {
-            uVar3 = fn_82935E28(self, (int)values[1] + 0x10);
-            *(unsigned int *)((int)first + 0x20) = uVar3;
-            result = first;
-        } else {
-            fn_828FA8D8(*self, self + 4, 0x7e6, "scalar registers cannot be masked");
-            self[0xd] = 1;
-            *(unsigned int *)((int)first + 0x20) = 0x8d1;
-            result = first;
-        }
+        result = values[0];
+        if (((Arg_8293D368 *)result)->field1c) {
+            fn_828FA8D8(self->diagnostics, &self->token, 0x7e6, "scalar registers cannot be masked");
+            self->errors = 1;
+            ((Arg_8293D368 *)result)->mask = 0x8d1;
+        } else
+            ((Arg_8293D368 *)result)->mask = fn_82935E28(self, values[1] + 0x10);
         break;
     case 0x35:
-        if (*(int *)((int)values[0] + 0x14) == 0) {
-            uVar3 = 0xd000000;
-            result = values[0];
-            goto code_r0x8293ea2c;
-        }
-        errorCode = 0x7e2;
-        text = "not cannot be used with other modifiers";
         result = values[0];
-        goto code_r0x8293eb64;
-    case 0x36:
-        if (*(int *)((int)values[0] + 0x14) == 0) {
-            uVar3 = 0x1000000;
-            result = values[0];
-        } else {
-            result = first;
-            if (*(int *)((int)values[0] + 0x14) != 0xb000000)
-                break;
-            uVar3 = 0xc000000;
-            result = values[0];
+        if (((Arg_8293D368 *)result)->modifiers) {
+            errorCode = 0x7e2;
+            text = "not cannot be used with other modifiers";
+            goto modifierError;
         }
-    code_r0x8293ea2c:
-        *(unsigned int *)((int)result + 0x14) = uVar3;
+        ((Arg_8293D368 *)result)->modifiers = 0xd000000;
+        break;
+    case 0x36:
+        result = values[0];
+        if (((Arg_8293D368 *)result)->modifiers) {
+            if (((Arg_8293D368 *)result)->modifiers == 0xb000000)
+                ((Arg_8293D368 *)result)->modifiers = 0xc000000;
+        } else
+            ((Arg_8293D368 *)result)->modifiers = 0x1000000;
         break;
     case 0x37:
-        if (*(int *)((int)values[0] + 0x18) == 1) {
-            if (*(int *)((int)values[1] + 0x14) == 0) {
-                uVar3 = 0x6000000;
-                result = values[1];
-                goto code_r0x8293ea2c;
-            }
-            errorCode = 0x7dc;
-            text = "complement cannot be used with other modifiers";
-            result = values[1];
-        } else {
+        result = values[1];
+        if (((Arg_8293D368 *)values[0])->index != 1) {
             errorCode = 0x7da;
             text = "invalid complement expression";
-            result = values[1];
+            goto modifierError;
         }
-        goto code_r0x8293eb64;
+        if (((Arg_8293D368 *)result)->modifiers) {
+            errorCode = 0x7dc;
+            text = "complement cannot be used with other modifiers";
+            goto modifierError;
+        }
+        ((Arg_8293D368 *)result)->modifiers = 0x6000000;
+        break;
     case 0x39:
-        if (*(int *)((int)values[0] + 0x1c) == 0) {
-            uVar3 = fn_82936020(self, (int)values[1] + 0x10);
-            *(unsigned int *)((int)first + 0x24) = uVar3;
-            result = first;
-        } else {
-            fn_828FA8D8(*self, self + 4, 0x7e6, "scalar registers cannot be swizzled");
-            self[0xd] = 1;
-            *(unsigned int *)((int)first + 0x24) = 0xe4;
-            result = first;
-        }
+        result = values[0];
+        if (((Arg_8293D368 *)result)->field1c) {
+            fn_828FA8D8(self->diagnostics, &self->token, 0x7e6, "scalar registers cannot be swizzled");
+            self->errors = 1;
+            ((Arg_8293D368 *)result)->swizzle = 0xe4;
+        } else
+            ((Arg_8293D368 *)result)->swizzle = fn_82936020(self, values[1] + 0x10);
         break;
     case 0x3c:
-        first = 0;
-        goto code_r0x8293eafc;
+        result = (unsigned)fn_8293A1A8(self, (Token_8293A1A8 *)(values[0] + 0x10), 0);
+        fn_82935BA0(self, result);
+        break;
     case 0x3d:
-        first = values[1];
-    code_r0x8293eafc:
-        result = (unsigned)fn_8293A1A8(self, (int)values[0] + 0x10, first);
-        goto code_r0x8293ed84;
-    case 0x3f:
-        *(int *)((int)values[0] + 0x18) = *(int *)((int)values[1] + 0x18) + *(int *)((int)values[0] + 0x18);
-        if (*(int *)((int)values[0] + 0x28) == 0) {
-            *(unsigned int *)((int)values[0] + 0x28) = *(unsigned int *)((int)values[1] + 0x28);
-            *(unsigned int *)((int)values[1] + 0x28) = 0;
-            result = first;
+        result = (unsigned)fn_8293A1A8(self, (Token_8293A1A8 *)(values[0] + 0x10),
+                                        (Arg_8293D368 *)values[1]);
+        fn_82935BA0(self, result);
+        break;
+    case 0x3f: {
+        Arg_8293D368 *left = (Arg_8293D368 *)values[0];
+        Arg_8293D368 *right = (Arg_8293D368 *)values[1];
+        result = values[0];
+        left->index += right->index;
+        if (!left->relative) {
+            left->relative = right->relative;
+            right->relative = 0;
             break;
         }
-        result = first;
-        if (*(int *)((int)values[1] + 0x28) == 0)
+        if (!right->relative)
             break;
         errorCode = 0x7d9;
         text = "only one address register reference allowed in a relative address expression";
-        result = values[0];
-    code_r0x8293eb64:
-        fn_828FA8D8(*self, self + 4, errorCode, text);
-        self[0xd] = 1;
+    }
+    modifierError:
+        fn_828FA8D8(self->diagnostics, &self->token, errorCode, text);
+        self->errors = 1;
         break;
     case 0x40:
         memory = fn_82930318(0x50);
-        if (memory == 0)
-            goto code_r0x8293ed80;
-        uVar3 = 0;
-        first = values[0];
-    code_r0x8293eb90:
-        result = (unsigned)fn_829B3508(memory, self + 4, 0, 0, uVar3, 0, first);
-        goto code_r0x8293ed84;
+        result = memory ? fn_829B3508(memory, &self->token, 0, 0, 0, 0, values[0]) : 0;
+        fn_82935BA0(self, result);
+        break;
     case 0x41:
         memory = fn_82930318(0x50);
-        if (memory != 0) {
-            uVar3 = *(unsigned int *)((int)values[0] + 0x18);
-            first = 0;
-            goto code_r0x8293eb90;
-        }
-        goto code_r0x8293ed80;
+        result = memory ? fn_829B3508(memory, &self->token, 0, 0, *(unsigned *)(values[0] + 0x18), 0, 0) : 0;
+        fn_82935BA0(self, result);
+        break;
     case 0x42:
         memory = fn_82930318(0x30);
-        if (memory == 0) {
-            result = 0;
-        } else {
-            result = (unsigned)fn_82930940(memory, self + 4);
-        }
+        result = memory ? fn_82930940(memory, &self->token) : 0;
         fn_82935BA0(self, result);
-        *(unsigned int *)((int)result + 0x18) = 1;
-        goto code_r0x8293ebfc;
+        *(unsigned *)(result + 0x18) = 1;
+        *(unsigned *)(result + 0x10) = 2;
+        break;
     case 0x43:
         memory = fn_82930318(0x30);
-        if (memory == 0) {
-            result = 0;
-        } else {
-            result = (unsigned)fn_82930940(memory, self + 4);
-        }
+        result = memory ? fn_82930940(memory, &self->token) : 0;
         fn_82935BA0(self, result);
-        *(unsigned int *)((int)result + 0x18) = 0;
-    code_r0x8293ebfc:
-        *(unsigned int *)((int)result + 0x10) = 2;
+        *(unsigned *)(result + 0x18) = 0;
+        *(unsigned *)(result + 0x10) = 2;
         break;
     case 0x46:
-        *(int *)((int)values[0] + 0x18) = -*(int *)((int)values[0] + 0x18);
-        result = first;
+        *(unsigned *)(values[0] + 0x18) = -*(unsigned *)(values[0] + 0x18);
+        result = values[0];
         break;
     case 0x47:
     case 0x48:
-        uStack_88 = (unsigned __int64)*(unsigned int *)((int)values[0] + 0x18);
+        magnitude = *(unsigned int *)((int)values[0] + 0x18);
         *(unsigned int *)((int)values[0] + 0x10) = 5;
-        literal = (double)uStack_88;
-        goto code_r0x8293ec74;
+        *(double *)(values[0] + 0x18) = (double)magnitude;
+        result = values[0];
+        break;
     case 0x49:
-        uStack_88 = (unsigned __int64)*(unsigned int *)((int)values[0] + 0x18);
+        magnitude = *(unsigned int *)((int)values[0] + 0x18);
         *(unsigned int *)((int)values[0] + 0x10) = 5;
-        literal = -(double)uStack_88;
-    code_r0x8293ec74:
-        *(double *)((int)values[0] + 0x18) = literal;
-        result = first;
+        *(double *)(values[0] + 0x18) = -(double)magnitude;
+        result = values[0];
         break;
     case 0x4c:
         number.value = (float)*(double *)(values[0] + 0x18);
@@ -3941,14 +3895,20 @@ void fn_8293E4E8(unsigned int *self, unsigned int rule, unsigned int count)
             number.bits = 0x80000000;
         else if (number.bits == 0x80000000)
             number.bits = 0;
-        else if ((number.bits & 0x7f800000) == 0x7f800000 && number.bits == 0x7f800000)
-            number.bits = 0xff800000;
-        else if (number.bits == 0xff800000)
-            number.bits = 0x7f800000;
-        else if (number.bits != 0xffc00000)
+        else if ((number.bits & 0x7f800000) == 0x7f800000) {
+            /* Preserve the indefinite NaN when negating an exceptional literal. */
+            if (number.bits == 0x7f800000)
+                number.bits = 0xff800000;
+            else if (number.bits == 0xff800000)
+                number.bits = 0x7f800000;
+            else if (number.bits == 0xffc00000)
+                number.bits = 0xffc00000;
+            else
+                number.bits ^= 0x80000000;
+        } else
             number.bits ^= 0x80000000;
         *(double *)(values[0] + 0x18) = number.value;
-        result = first;
+        result = values[0];
         break;
     case 0x4d:
     case 0x4e:
@@ -3969,41 +3929,29 @@ void fn_8293E4E8(unsigned int *self, unsigned int rule, unsigned int count)
     case 0x5e:
     case 0x5f:
         memory = fn_82930318(0x78);
-        if (memory != 0) {
-            result = (unsigned)fn_829B3208(memory, self + 4, self[0x1a], self[0x1b], self[0x1c], self[0x1d],
-                                           self[0x1e]);
-            goto code_r0x8293ed84;
-        }
-        goto code_r0x8293ed80;
+        result = memory ? fn_829B3208(memory, &self->token, self->tokenKind, self->tokenOp,
+                                      self->tokenArity, self->tokenFlags, self->tokenSemantic) : 0;
+        fn_82935BA0(self, result);
+        break;
     case 0x60:
     case 0x61:
     case 0x62:
         memory = fn_82930318(0x30);
-        if (memory != 0) {
-            result = (unsigned)fn_82930940(memory, self + 4);
-            goto code_r0x8293ed84;
-        }
-    code_r0x8293ed80:
-        result = 0;
-    code_r0x8293ed84:
+        result = memory ? fn_82930940(memory, &self->token) : 0;
         fn_82935BA0(self, result);
+        break;
     }
-    if (self[0xe] == 0) {
+    if (self->field38 == 0) {
         memory = fn_82930318(0x14);
-        if (memory == 0) {
-            iVar5 = 0;
+        node = memory ? fn_829304E0(memory, result, self->field30, "Stack") : 0;
+        if (!node) {
+            fn_828FA8D8(self->diagnostics, &self->token, 0, "internal error: out of memory");
+            self->field38 = 1;
+            self->errors = 1;
         } else {
-            iVar5 = fn_829304E0(memory, result, self[0xc], "Stack");
-        }
-        if (iVar5 == 0) {
-            fn_828FA8D8(*self, self + 4, 0, "internal error: out of memory");
-            self[0xe] = 1;
-            self[0xd] = 1;
-        } else {
-            self[0xc] = iVar5;
+            self->field30 = node;
         }
     }
-    return;
 }
 
 /* @@ end fn_8293E4E8 */
@@ -4032,6 +3980,7 @@ typedef struct {
 int fn_8293EE00(Parser_8293EE00 *parser)
 {
     int state = 0, rule, pos, n, lhs;
+    const char *syntaxError = lbl_82029464;
     parser->errors = 0;
     parser->recovering = 0;
     parser->token = -1;
@@ -4062,7 +4011,7 @@ int fn_8293EE00(Parser_8293EE00 *parser)
             goto reduce;
         }
         if (!parser->recovering) {
-            fn_82937A10(parser, lbl_82029464);
+            fn_82937A10(parser, syntaxError);
             ++parser->errors;
         }
         if (parser->recovering < 3) {

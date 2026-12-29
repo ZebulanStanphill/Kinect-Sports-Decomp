@@ -23244,7 +23244,7 @@ auto_match/func_823BEEA0.cpp:
 	.pdata      start:0x821E6F40 end:0x821E6F48
 	.text       start:0x823BEEA0 end:0x823BF078
 
-auto_match/func_823BF078.c:
+auto_match/func_823BF078.cpp:
 	.pdata      start:0x821E6F48 end:0x821E6F50
 	.text       start:0x823BF078 end:0x823BF2B4
 
@@ -74122,7 +74122,7 @@ auto_match/func_8277D350.c:
 	.pdata      start:0x821FC388 end:0x821FC390
 	.text       start:0x8277D350 end:0x8277D730
 
-auto_match/func_8277D730.c:
+auto_match/func_8277D730.cpp:
 	.pdata      start:0x821FC390 end:0x821FC398
 	.text       start:0x8277D730 end:0x8277DB10
 
@@ -139685,7 +139685,7 @@ Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D0BD30
 	.pdata      start:0x82216898 end:0x822168A0
 	.text       start:0x82D0BD30 end:0x82D0BDBC
 
-Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D0BDC0.c:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D0BDC0.cpp:
 	.pdata      start:0x822168A0 end:0x822168A8
 	.text       start:0x82D0BDC0 end:0x82D0C110
 
@@ -139859,7 +139859,7 @@ Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D0FF18
 	.pdata      start:0x82216988 end:0x82216990
 	.text       start:0x82D0FF18 end:0x82D102A4
 
-Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D102A8.c:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D102A8.cpp:
 	.pdata      start:0x82216990 end:0x82216998
 	.text       start:0x82D102A8 end:0x82D10560
 
@@ -140003,11 +140003,11 @@ Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D14790
 	.pdata      start:0x82216A90 end:0x82216A98
 	.text       start:0x82D14790 end:0x82D1574C
 
-Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D15750.c:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D15750.cpp:
 	.pdata      start:0x82216A98 end:0x82216AA0
 	.text       start:0x82D15750 end:0x82D15D48
 
-Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D15D48.c:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D15D48.cpp:
 	.pdata      start:0x82216AA0 end:0x82216AA8
 	.text       start:0x82D15D48 end:0x82D162FC
 
@@ -140063,7 +140063,7 @@ Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D1A660
 	.pdata      start:0x82216B08 end:0x82216B10
 	.text       start:0x82D1A660 end:0x82D1B344
 
-Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D1B348.c:
+Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D1B348.cpp:
 	.pdata      start:0x82216B10 end:0x82216B18
 	.text       start:0x82D1B348 end:0x82D1BCD8
 
@@ -140392,7 +140392,7 @@ Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D23490.c:
 	.pdata      start:0x82216CE0 end:0x82216CE8
 	.text       start:0x82D23490 end:0x82D23B88
 
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D23B88.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D23B88.cpp:
 	.pdata      start:0x82216CE8 end:0x82216CF0
 	.text       start:0x82D23B88 end:0x82D247B8
 
@@ -185528,7 +185528,7 @@ auto_match/func_8304E390.c:
 	.pdata      start:0x822272F8 end:0x82227300
 	.text       start:0x8304E390 end:0x8304E470
 
-auto_match/func_8304E470.c:
+auto_match/func_8304E470.cpp:
 	.pdata      start:0x82227300 end:0x82227308
 	.text       start:0x8304E470 end:0x8304E688
 

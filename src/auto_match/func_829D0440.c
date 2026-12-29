@@ -1,161 +1,176 @@
-extern int fn_82645740();
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_829C9180();
-extern int fn_829CB790();
-extern int fn_82A1F228();
-extern int fn_82A93C88();
-extern int fn_82A93E40();
-extern int fn_82A93F70();
-extern int fn_82F68CC0();
-extern int fn_82F691F0();
-extern unsigned int lbl_83215000;
-extern unsigned int lbl_83215008;
-extern unsigned int lbl_83215054;
-extern unsigned int lbl_83217128;
-extern unsigned int lbl_83217138;
+typedef struct Link_829D0440 {
+    struct Link_829D0440 *next, *prev;
+} Link_829D0440;
 
+typedef struct {
+    Link_829D0440 link;
+    char pad[0xc];
+    int level, type;
+    void *resource;
+    char pad20[0x10];
+    char texture[0x34];
+    unsigned char *pixels;
+    unsigned int offset;
+    int state;
+    char tail[8];
+} Frame_829D0440;
 
-void fn_829D0440(int param_1,int param_2)
+typedef struct {
+    unsigned char type;
+    int signal;
+    Link_829D0440 wait;
+    void *event;
+    unsigned int flags, count;
+    Frame_829D0440 *frames, *current;
+    Link_829D0440 freeList;
+    int pending;
+    Link_829D0440 readyList;
+    int mode;
+    unsigned char *data;
+    char texture[0x34];
+    int active, index;
+} Queue_829D0440;
 
+typedef struct {
+    unsigned int flags;
+    int pad, mode;
+    char padC[0x48];
+    void *device;
+    char pad58[0x20d0];
+    Queue_829D0440 *queues[5];
+} Globals_829D0440;
+
+extern Globals_829D0440 lbl_83215000;
+extern void ObDereferenceObject(void *);
+extern void *memset(void *, int, unsigned int);
+extern void *fn_8265C940(unsigned int, unsigned int);
+extern void fn_82A1F228(void *, unsigned int, int);
+extern unsigned int fn_82A93E40(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
+                                unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
+                                unsigned int, void *, int, int);
+extern unsigned int fn_82A93C88(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
+                                unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void *,
+                                int, int);
+extern void fn_82A93F70(void *, void *);
+extern void fn_829CB790(void *);
+
+static __forceinline void InitList(Link_829D0440 *head)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  unsigned int uVar7;
-  int *piVar8;
-  int *piVar9;
-  
-  if (param_1 != 0) {
-    if (*(int *)(param_1 + 0x10) != 0) {
-      ObDereferenceObject();
-      *(unsigned int *)(param_1 + 0x10) = 0;
-    }
-    *(unsigned int *)(param_1 + 4) = 0;
-    fn_82645740(lbl_83215054);
-    if (((param_1 == lbl_83217128) && (lbl_83215008 == 1)) && (param_2 == 0)) {
-      *(unsigned int *)(param_1 + 0x18) = 2;
-      uVar1 = fn_8265C940(0x60000,0xffffffff8c9c0000);
-      if ((uVar1 & 0xffffffff) != 0) {
-        fn_829C9180(param_1 + 0x40,0x400);
-        fn_8265C990(*(unsigned int *)(param_1 + 0x3c),0xffffffff8c9c0000);
-        *(int *)(param_1 + 0x3c) = (int)uVar1;
-        fn_82A1F228(uVar1,((unsigned __int64)*(unsigned int *)(param_1 + 0x18) +
-                            ((unsigned __int64)*(unsigned int *)(param_1 + 0x18) & 0x7fffffff) * 2 & 0xffff) <<
-                           0x10,4);
-        fn_82A93E40(0x140,0xf0,*(unsigned int *)(param_1 + 0x18),1,4,0x1a220058,0,1);
-        fn_82A93F70(param_1 + 0x40,uVar1);
-      }
-      iVar2 = fn_8265C940((unsigned __int64)*(unsigned int *)(param_1 + 0x18) * 0x78,0x209c0000);
-      if (iVar2 != 0) {
-        fn_8265C990(*(unsigned int *)(param_1 + 0x1c),0x209c0000);
-        *(int *)(param_1 + 0x1c) = iVar2;
-      }
-      piVar6 = (int *)(param_1 + 0x24);
-      *(int *)(param_1 + 0x30) = param_1 + 0x30;
-      uVar5 = 0;
-      *(int *)(param_1 + 0x34) = param_1 + 0x30;
-      *(int **)(param_1 + 0x24) = piVar6;
-      *(int **)(param_1 + 0x28) = piVar6;
-      if (*(int *)(param_1 + 0x18) != 0) {
-        iVar2 = 0;
-        uVar7 = 0;
-        do {
-          *(unsigned int *)(iVar2 + *(int *)(param_1 + 0x1c) + 0x14) = 0;
-          *(unsigned int *)(iVar2 + *(int *)(param_1 + 0x1c) + 0x18) = 1;
-          *(unsigned int *)(iVar2 + *(int *)(param_1 + 0x1c) + 100) = uVar7 + *(int *)(param_1 + 0x3c);
-          *(unsigned int *)(iVar2 + *(int *)(param_1 + 0x1c) + 0x68) = uVar7 >> 1;
-          fn_82A93C88(0x140,0xf0,1,4,0x1a220058,0,1,0);
-          iVar4 = iVar2 + *(int *)(param_1 + 0x1c);
-          fn_82A93F70(iVar4 + 0x30,*(unsigned int *)(iVar4 + 100));
-          iVar4 = iVar2 + *(int *)(param_1 + 0x1c);
-          *(int *)(iVar4 + 0x1c) = iVar4 + 0x30;
-          iVar4 = iVar2 + *(int *)(param_1 + 0x1c);
-          *(unsigned int *)(iVar4 + 0x6c) = 0;
-          fn_829CB790(iVar4 + 0x30);
-          iVar4 = *piVar6;
-          uVar5 = uVar5 + 1;
-          uVar7 = uVar7 + 0x30000;
-          *(int *)(iVar2 + *(int *)(param_1 + 0x1c)) = iVar4;
-          *(int **)(iVar2 + *(int *)(param_1 + 0x1c) + 4) = piVar6;
-          *(int *)(iVar4 + 4) = iVar2 + *(int *)(param_1 + 0x1c);
-          *piVar6 = iVar2 + *(int *)(param_1 + 0x1c);
-          iVar2 = iVar2 + 0x78;
-        } while (uVar5 < *(unsigned int *)(param_1 + 0x18));
-      }
-      *(unsigned int *)(param_1 + 0x20) = 0;
-      *(unsigned int *)(param_1 + 0x74) = 0;
-      sync(0);
-    }
-    else {
-      if (((param_1 != lbl_83217138) || ((lbl_83215000 & 0x80000000) != 0)) || (param_2 != 0)) {
-        iVar2 = *(int *)(param_1 + 0x3c);
-        if (iVar2 != 0) {
-          if (param_1 == lbl_83217138) {
-            uVar3 = 0xffffffffac9c0000;
-          }
-          else {
-            fn_829C9180(param_1 + 0x40,0x400);
-            iVar2 = *(int *)(param_1 + 0x3c);
-            uVar3 = 0xffffffff8c9c0000;
-          }
-          fn_8265C990(iVar2,uVar3);
-        }
-        *(unsigned int *)(param_1 + 0x74) = 0;
-        if (*(int *)(param_1 + 0x1c) != 0) {
-          fn_8265C990(*(int *)(param_1 + 0x1c),0x209c0000);
-          *(unsigned int *)(param_1 + 0x1c) = 0;
-        }
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(param_1,0,0x7c);
-      }
-      uVar1 = fn_8265C940(0xc000,0xffffffffac9c0000);
-      if ((uVar1 & 0xffffffff) != 0) {
-        fn_8265C990(*(unsigned int *)(param_1 + 0x3c),0xffffffffac9c0000);
-        *(int *)(param_1 + 0x3c) = (int)uVar1;
-        fn_82A93E40(0x50,0x3c,3,1,4,0x1a220058,0,1);
-        fn_82A93F70(param_1 + 0x40,uVar1);
-      }
-      uVar1 = fn_8265C940(0x168,0x209c0000);
-      if ((uVar1 & 0xffffffff) != 0) {
-        fn_82F68CC0(uVar1,*(unsigned int *)(param_1 + 0x1c),0x168);
-        fn_8265C990(*(unsigned int *)(param_1 + 0x1c),0x209c0000);
-        *(int *)(param_1 + 0x1c) = (int)uVar1;
-      }
-      piVar6 = (int *)(param_1 + 0x24);
-      *(unsigned int *)(param_1 + 0x18) = 3;
-      *(int *)(param_1 + 0x30) = param_1 + 0x30;
-      uVar5 = 0;
-      *(int *)(param_1 + 0x34) = param_1 + 0x30;
-      uVar7 = 0;
-      *(int **)(param_1 + 0x24) = piVar6;
-      *(int **)(param_1 + 0x28) = piVar6;
-      do {
-        piVar9 = (int *)(uVar7 + *(int *)(param_1 + 0x1c));
-        piVar8 = piVar9 + 0xc;
-        piVar9[0x1a] = uVar5 >> 1;
-        piVar9[0x19] = uVar5 + *(int *)(param_1 + 0x3c);
-        fn_82A93C88(0x50,0x3c,1,4,0x1a220058,0,1,0);
-        fn_82A93F70(piVar8,piVar9[0x19]);
-        piVar9[7] = (int)piVar8;
-        piVar9[0x1b] = 0;
-        fn_829CB790(piVar8);
-        iVar2 = *piVar6;
-        uVar7 = uVar7 + 0x78;
-        piVar9[1] = (int)piVar6;
-        uVar5 = uVar5 + 0x4000;
-        *piVar9 = iVar2;
-        *(int **)(iVar2 + 4) = piVar9;
-        *piVar6 = (int)piVar9;
-      } while (uVar7 < 0x168);
-      *(unsigned int *)(param_1 + 0x20) = 0;
-      *(unsigned int *)(param_1 + 0x74) = 0;
-      sync(0);
-    }
-  }
-  return;
+    head->next = head;
+    head->prev = head;
 }
 
+#define __sync() __emit(0x7C0004AC)
+extern void *memcpy(void *, const void *, unsigned int);
+extern void fn_82645740(void *);
+extern void fn_8265C990(void *, unsigned int);
+extern void fn_829C9180(void *, int);
+
+void fn_829D0440(Queue_829D0440 *q, int force)
+{
+    unsigned int i;
+    unsigned char *data;
+    Frame_829D0440 *frames;
+    if (!q)
+        return;
+    if (q->event) {
+        ObDereferenceObject(q->event);
+        q->event = 0;
+    }
+    q->signal = 0;
+    fn_82645740(lbl_83215000.device);
+    if (q == lbl_83215000.queues[0] && lbl_83215000.mode == 1 && !force) {
+        q->count = 2;
+        data = fn_8265C940(0x60000, 0x8c9c0000);
+        if (data) {
+            fn_829C9180(q->texture, 0x400);
+            fn_8265C990(q->data, 0x8c9c0000);
+            q->data = data;
+            fn_82A1F228(data, q->count * 0x30000, 4);
+            fn_82A93E40(320, 240, q->count, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, q->texture, 0, 0);
+            fn_82A93F70(q->texture, data);
+        }
+        frames = fn_8265C940(sizeof(Frame_829D0440) * q->count, 0x209c0000);
+        if (frames) {
+            fn_8265C990(q->frames, 0x209c0000);
+            q->frames = frames;
+        }
+        InitList(&q->readyList);
+        InitList(&q->freeList);
+        for (i = 0; i < q->count; ++i) {
+            Link_829D0440 *head, *first;
+            q->frames[i].level = 0;
+            q->frames[i].type = 1;
+            q->frames[i].pixels = q->data + i * 0x30000;
+            q->frames[i].offset = (i * 0x30000) / 2;
+            fn_82A93C88(320, 240, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, q->frames[i].texture, 0, 0);
+            fn_82A93F70(q->frames[i].texture, q->frames[i].pixels);
+            q->frames[i].resource = q->frames[i].texture;
+            {
+                Frame_829D0440 *frame = &q->frames[i];
+                frame->state = 0;
+                fn_829CB790(frame->texture);
+            }
+            head = &q->freeList;
+            first = head->next;
+            q->frames[i].link.next = first;
+            q->frames[i].link.prev = head;
+            first->prev = &q->frames[i].link;
+            head->next = &q->frames[i].link;
+        }
+        q->current = 0;
+        q->active = 0;
+    } else if (q == lbl_83215000.queues[4] && !(lbl_83215000.flags & 0x80000000) && !force) {
+        data = fn_8265C940(0xc000, 0xac9c0000);
+        if (data) {
+            fn_8265C990(q->data, 0xac9c0000);
+            q->data = data;
+            fn_82A93E40(80, 60, 3, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, q->texture, 0, 0);
+            fn_82A93F70(q->texture, data);
+        }
+        frames = fn_8265C940(sizeof(Frame_829D0440) * 3, 0x209c0000);
+        if (frames) {
+            memcpy(frames, q->frames, sizeof(Frame_829D0440) * 3);
+            fn_8265C990(q->frames, 0x209c0000);
+            q->frames = frames;
+        }
+        q->count = 3;
+        InitList(&q->readyList);
+        InitList(&q->freeList);
+        for (i = 0; i < 3; ++i) {
+            Frame_829D0440 *frame = &q->frames[i];
+            Link_829D0440 *head, *first;
+            frame->offset = (i * 0x4000) / 2;
+            frame->pixels = q->data + i * 0x4000;
+            fn_82A93C88(80, 60, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, frame->texture, 0, 0);
+            fn_82A93F70(frame->texture, frame->pixels);
+            frame->resource = frame->texture;
+            frame->state = 0;
+            fn_829CB790(frame->texture);
+            head = &q->freeList;
+            first = head->next;
+            frame->link.next = first;
+            frame->link.prev = head;
+            first->prev = &frame->link;
+            head->next = &frame->link;
+        }
+        q->current = 0;
+        q->active = 0;
+    } else {
+        if (q->data) {
+            if (q != lbl_83215000.queues[4]) {
+                fn_829C9180(q->texture, 0x400);
+                fn_8265C990(q->data, 0x8c9c0000);
+            } else {
+                fn_8265C990(q->data, 0xac9c0000);
+            }
+        }
+        q->active = 0;
+        if (q->frames) {
+            fn_8265C990(q->frames, 0x209c0000);
+            q->frames = 0;
+        }
+        memset(q, 0, sizeof(*q));
+    }
+    __sync();
+}

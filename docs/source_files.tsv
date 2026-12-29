@@ -977,7 +977,7 @@ address	function	unit	original_file	evidence
 0x82D0D438	fn_82D0D438	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D0D438.cpp	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D0E4B8	fn_82D0E4B8	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D0E4B8.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D0EFF0	fn_82D0EFF0	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D0EFF0.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
-0x82D102A8	fn_82D102A8	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D102A8.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
+0x82D102A8	fn_82D102A8	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D102A8.cpp	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D11140	fn_82D11140	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D11140.cpp	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D11898	fn_82D11898	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D11898.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D11CD0	fn_82D11CD0	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D11CD0.cpp	d:\build\20090926_024535\Source\Common/Internal/GeometryProcessing/hkGeometryProcessing.inl	assert
@@ -985,15 +985,15 @@ address	function	unit	original_file	evidence
 0x82D12450	fn_82D12450	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D12450.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D127A0	fn_82D127A0	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D127A0.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D14228	fn_82D14228	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D14228.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
-0x82D15750	fn_82D15750	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D15750.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
-0x82D15D48	fn_82D15D48	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D15D48.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
+0x82D15750	fn_82D15750	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D15750.cpp	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
+0x82D15D48	fn_82D15D48	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D15D48.cpp	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D16400	fn_82D16400	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16400.cpp	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D16E48	fn_82D16E48	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D16E48.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D180D8	fn_82D180D8	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D180D8.cpp	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D18590	fn_82D18590	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D18590.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D19900	fn_82D19900	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D19900.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D1A660	fn_82D1A660	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D1A660.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
-0x82D1B348	fn_82D1B348	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D1B348.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
+0x82D1B348	fn_82D1B348	Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D1B348.cpp	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert
 0x82D20378	fn_82D20378	Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D20378.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	assert
 0x82D25CC0	fn_82D25CC0	Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D25CC0.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	assert
 0x82D26480	fn_82D26480	Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D26480.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	assert

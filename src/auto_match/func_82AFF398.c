@@ -145,12 +145,12 @@ Byte fn_82AFF398(void *ctx, Group *parent, Entry *entries, U32 n, U32 cost, Queu
     g->score = cost + (bonus > 10 ? bonus - 10 : 1);
     g->data.items[0] = first;
     prev = first;
-    slot = g->data.items;
+    j = 1;
     for (i = 1; i < n; i++) {
         inst = entries[i].second->value;
         if (inst != prev) {
             if (inst->outputCount + min <= 4)
-                *++slot = inst;
+                g->data.items[j++] = inst;
             prev = inst;
         }
     }

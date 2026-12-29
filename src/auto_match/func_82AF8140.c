@@ -14,12 +14,10 @@ typedef struct Operand {
     Instruction *user;
 } Operand;
 
-typedef union InstructionInfo {
-    U32 info;
-
-    struct {
-        unsigned short flags, index;
-    };
+typedef struct InstructionInfo {
+    U32 pad : 13;
+    U32 count : 3;
+    U32 index : 16;
 } InstructionInfo;
 
 struct Instruction {
@@ -54,7 +52,7 @@ typedef struct List {
 typedef struct Block {
     U32 prev, next;
     U32 edges[2];
-    List lists[3];
+    List list10, list18, list20;
     char pad28[0x54 - 0x28];
     Word *saved, *live;
 } Block;
@@ -83,8 +81,9 @@ static __forceinline void Remove(Word *row, U32 i)
 
 static __forceinline void Interfere(Compiler *ctx, U32 a, U32 b)
 {
-    Mark(ctx->matrix + a * ctx->words, b);
-    Mark(ctx->matrix + b * ctx->words, a);
+    U32 row = a;
+    Mark(ctx->matrix + row * ctx->words, b);
+    Mark(ctx->matrix + b * ctx->words, row);
 }
 
 static __forceinline void *Listed(U32 node)
@@ -97,18 +96,12 @@ static __forceinline void *Listed(U32 node)
 #define Next(inst) Listed(((Instruction *)((U32)(inst) & ~1u))->next)
 #define First(list) Listed((list)->head)
 
-static __forceinline Instruction *Begin(Block *b, List **list)
+static __forceinline Instruction *FirstInst(List *lh)
 {
-    if (b->lists[1].head & 1) {
-        *list = &b->lists[2];
-        return First(*list);
+    if (lh->head & 1) {
+        return 0;
     }
-    *list = &b->lists[1];
-    {
-        Instruction *ptr = (Instruction *)(*list)->head;
-        int tag = (U32)ptr & 1;
-        return tag > 0 ? 0 : ptr;
-    }
+    return (Instruction *)lh->head;
 }
 
 void fn_82AF8140(Compiler *ctx, Byte preserve)
@@ -139,7 +132,7 @@ void fn_82AF8140(Compiler *ctx, Byte preserve)
         }
 
         /* Definitions in the first list interfere with each other and with overlapping live ranges. */
-        defs = &block->lists[0];
+        defs = &block->list10;
         if (!(defs->head & 1))
             for (a = (Instruction *)defs->head; a; a = Next(a)) {
                 if (a->opcode == 0x70) {
@@ -151,14 +144,20 @@ void fn_82AF8140(Compiler *ctx, Byte preserve)
                         }
                 }
             }
-        inst = Begin(block, &list);
+        if (block->list18.head & 1) {
+            inst = FirstInst(&block->list20);
+            list = &block->list20;
+        } else {
+            inst = FirstInst(&block->list18);
+            list = &block->list18;
+        }
         while (inst) {
             if ((Byte)inst->moved) {
-                U32 start = inst->metadata.info & 0xffff, end = start + ((inst->metadata.info >> 16) & 7);
-                for (i = start; i < end; i++) {
+                U32 count = inst->metadata.count, start = inst->metadata.index;
+                for (i = start; i < start + count; i++) {
                     U32 x = fn_82ADD198(ctx, i);
                     U32 j;
-                    for (j = i + 1; j < end; j++) {
+                    for (j = i + 1; j < start + count; j++) {
                         U32 y = fn_82ADD198(ctx, j);
                         Interfere(ctx, x, y);
                     }
@@ -172,7 +171,7 @@ void fn_82AF8140(Compiler *ctx, Byte preserve)
                                 if (user && user->block == block && user != inst &&
                                     fn_82B8B280(user, inst, 0, 1, ctx)) {
                                     U32 x = fn_82ADD198(ctx, a->metadata.index);
-                                    for (i = start; i < end; i++) {
+                                    for (i = start; i < start + count; i++) {
                                         U32 y = fn_82ADD198(ctx, i);
                                         Interfere(ctx, y, x);
                                     }
@@ -182,8 +181,8 @@ void fn_82AF8140(Compiler *ctx, Byte preserve)
                     }
             }
             inst = Next(inst);
-            if (!inst && list != &block->lists[2]) {
-                list = &block->lists[2];
+            if (!inst && list != &block->list20) {
+                list = &block->list20;
                 if (list->head & 1)
                     break;
                 inst = (Instruction *)list->head;

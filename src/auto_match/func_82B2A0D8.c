@@ -1,191 +1,192 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_80;
-extern int fn_82AA6648();
-extern int fn_82AA66A8();
-extern int fn_82ABE250();
-extern int fn_82ABF768();
-extern int fn_82AD6090();
-extern int fn_82B16ED0();
-extern int fn_82B207C8();
-extern int fn_82B24828();
-extern int fn_82B248C0();
-extern int fn_82B271F8();
-extern int fn_82B4B410();
-extern unsigned int lbl_82005710;
+typedef unsigned int U32;
+typedef unsigned char Byte;
+typedef struct Instruction Instruction;
 
+typedef struct Operand {
+    U32 high : 4;
+    U32 count : 3;
+    U32 pad0 : 25;
+} Operand;
 
-unsigned int * fn_82B2A0D8(unsigned __int64 param_1,unsigned int param_2,unsigned __int64 param_3)
+struct Instruction {
+    U32 pad00[2];
+    U32 pad26 : 6;
+    U32 pending : 1;
+    U32 pad14 : 11;
+    U32 opcode : 7;
+    U32 flag6 : 1;
+    U32 pad0 : 6;
+    char pad0c[0x20];
+    Operand *operands[3];
+};
 
+typedef struct Queue Queue;
+
+typedef struct Chunk {
+    U32 links[2];
+    U32 count, capacity;
+    Queue *items[1];
+} Chunk;
+
+struct Queue {
+    U32 tail, head;
+};
+
+extern Chunk *fn_82AD6090(Queue *, U32);
+
+static __forceinline void Append(Queue *queue, Queue *inst)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  bool bVar4;
-  unsigned int *puVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  unsigned int *puVar8;
-  unsigned int *puVar9;
-  int iVar10;
-  char cVar13;
-  unsigned int *puVar11;
-  unsigned int uVar12;
-  unsigned __int64 uVar14;
-  unsigned int uVar15;
-  unsigned int uVar16;
-  unsigned int uVar17;
-  unsigned __int64 uVar18;
-  unsigned __int64 uVar19;
-  unsigned int auStack_80;
-  
-  puVar7 = (unsigned int *)fn_82ABE250(param_1,8,0x39);
-  puVar5 = puVar7 + 1;
-  puVar7[1] = (unsigned int)puVar7 | 1;
-  *puVar7 = (unsigned int)puVar5 | 1;
-  puVar8 = (unsigned int *)fn_82ABE250(param_1,8,0x33);
-  auStack_80 = 0xffffffff;
-  puVar8[1] = (unsigned int)puVar8 | 1;
-  *puVar8 = (unsigned int)(puVar8 + 1) | 1;
-  uVar17 = 0;
-  uVar19 = lbl_82005710;
-  uVar12 = param_2;
-LAB_82b2a158:
-  uVar15 = *(unsigned int *)(uVar12 + 8) >> 7 & 0x7f;
-  if (uVar15 == 1) {
-    fn_82B248C0(param_1,uVar12,0,param_3,puVar7,puVar8,&auStack_80);
-    uVar14 = 1;
-  }
-  else {
-    if (uVar15 == 0xc) {
-      puVar11 = (unsigned int *)fn_82ABE250(param_1,8,0x33);
-      puVar11[1] = (unsigned int)puVar11 | 1;
-      *puVar11 = (unsigned int)(puVar11 + 1) | 1;
-      if ((*puVar5 & 1) == 0) {
-        uVar15 = *puVar7 & 0xfffffffe;
-        iVar10 = uVar15 - 4;
-        if ((iVar10 == 0) || (*(unsigned int *)(uVar15 + 8) < *(int *)(uVar15 + 4) + 1U)) goto LAB_82b2a2c8;
-      }
-      else {
-LAB_82b2a2c8:
-        iVar10 = fn_82AD6090(puVar7,1);
-      }
-      iVar1 = *(int *)(iVar10 + 8);
-      *(int *)(iVar10 + 8) = iVar1 + 1;
-      *(unsigned int **)((iVar1 + 4) * 4 + iVar10) = puVar11;
-      fn_82B24828(param_1,puVar11,uVar12,param_3,param_2,&auStack_80);
+    Chunk *chunk;
+    if (!(queue->head & 1)) {
+        chunk = (Chunk *)((queue->tail & ~1u) - 4);
+        if (chunk && chunk->count + 1 <= chunk->capacity)
+            goto append;
     }
-    else {
-      if ((uVar15 < 0x10) || (0x12 < uVar15)) {
-                    /* WARNING: Subroutine does not return */
-        fn_82AA66A8(param_1,0x12c0);
-      }
-      puVar11 = *(unsigned int **)(uVar12 + 0x2c);
-      uVar18 = 0;
-      if ((*puVar11 & 0xe000000) != 0) {
-        do {
-          puVar9 = (unsigned int *)fn_82ABE250(param_1,8,0x33);
-          puVar9[1] = (unsigned int)puVar9 | 1;
-          *puVar9 = (unsigned int)(puVar9 + 1) | 1;
-          if ((*puVar5 & 1) == 0) {
-            uVar15 = *puVar7 & 0xfffffffe;
-            iVar10 = uVar15 - 4;
-            if ((iVar10 == 0) || (*(unsigned int *)(uVar15 + 8) < *(int *)(uVar15 + 4) + 1U))
-            goto LAB_82b2a1ec;
-          }
-          else {
-LAB_82b2a1ec:
-            iVar10 = fn_82AD6090(puVar7,1);
-          }
-          iVar1 = *(int *)(iVar10 + 8);
-          *(int *)(iVar10 + 8) = iVar1 + 1;
-          *(unsigned int **)((iVar1 + 4) * 4 + iVar10) = puVar9;
-          fn_82B24828(param_1,puVar9,uVar12,uVar18,param_2,&auStack_80);
-          uVar18 = uVar18 + 1;
-        } while ((uVar18 & 0xffffffff) < ((unsigned __int64)(*puVar11 >> 0x19) & 7));
-      }
-      uVar15 = auStack_80;
-      uVar2 = auStack_80;
-      if (((*(unsigned int *)(uVar12 + 8) & 0x3f80) != 0x900) ||
-         (cVar13 = fn_82ABF768(uVar19,*(unsigned int *)(uVar12 + 0x34)), uVar15 = auStack_80,
-         uVar2 = auStack_80, cVar13 != '\0')) goto LAB_82b2a354;
+    chunk = fn_82AD6090(queue, 1);
+append:
+    {
+        U32 index = chunk->count;
+        Queue **slot = &chunk->items[index];
+        chunk->count++;
+        *slot = inst;
     }
-    uVar14 = 2;
-  }
-  fn_82B248C0(param_1,uVar12,uVar14,param_3,puVar7,puVar8,&auStack_80);
-  uVar15 = auStack_80;
-  uVar2 = auStack_80;
-LAB_82b2a354:
-  uVar16 = uVar2;
-  auStack_80 = uVar15;
-  uVar12 = puVar8[1];
-  if (((uVar12 & 1) != 0) || (uVar12 == 0)) {
-    return puVar7;
-  }
-  uVar17 = uVar17 + 1;
-  if (3000 < uVar17) {
-    fn_82B271F8(param_1,puVar7,0);
-    fn_82B207C8(puVar8);
-    return (unsigned int *)0x0;
-  }
-  puVar11 = (unsigned int *)(*puVar8 & 0xfffffffe);
-  puVar9 = puVar11 + -1;
-  uVar15 = puVar11[1];
-  uVar12 = puVar9[uVar15 * 3 + 1];
-  uVar2 = puVar9[uVar15 * 3 + 2];
-  param_3 = (unsigned __int64)uVar2;
-  uVar3 = puVar9[uVar15 * 3 + 3];
-  puVar11[1] = uVar15 - 1;
-  if (uVar15 - 1 == 0) {
-    *(unsigned int *)(*puVar11 & 0xfffffffe) = *puVar9;
-    *(unsigned int *)(*puVar9 & 0xfffffffe) = *puVar11;
-    fn_82AA6648(puVar8,puVar9,(unsigned __int64)puVar11[2] * 0xc + 0x10);
-  }
-  if (uVar3 == 0) {
-    uVar15 = *(unsigned int *)(uVar12 + 8);
-    uVar6 = uVar15 >> 7 & 0x7f;
-    if ((uVar6 == 1) || (bVar4 = false, uVar6 == 0xc)) {
-      bVar4 = true;
-    }
-    if (((bVar4) && ((uVar15 >> 6 & 1) == 0)) && ((uVar15 >> 0x19 & 1) == 0)) goto LAB_82b2a158;
-  }
-  puVar11 = (unsigned int *)fn_82ABE250(param_1,8,0x33);
-  puVar11[1] = (unsigned int)puVar11 | 1;
-  *puVar11 = (unsigned int)(puVar11 + 1) | 1;
-  if ((*puVar5 & 1) == 0) {
-    uVar15 = *puVar7 & 0xfffffffe;
-    iVar10 = uVar15 - 4;
-    if ((iVar10 == 0) || (*(unsigned int *)(uVar15 + 8) < *(int *)(uVar15 + 4) + 1U)) goto LAB_82b2a474;
-  }
-  else {
-LAB_82b2a474:
-    iVar10 = fn_82AD6090(puVar7,1);
-  }
-  iVar1 = *(int *)(iVar10 + 8);
-  *(int *)(iVar10 + 8) = iVar1 + 1;
-  *(unsigned int **)((iVar1 + 4) * 4 + iVar10) = puVar11;
-  if ((puVar11[1] & 1) == 0) {
-    uVar15 = *puVar11 & 0xfffffffe;
-    iVar10 = uVar15 - 4;
-    if ((iVar10 == 0) || (*(unsigned int *)(uVar15 + 8) < *(int *)(uVar15 + 4) + 1U)) goto LAB_82b2a4c8;
-  }
-  else {
-LAB_82b2a4c8:
-    iVar10 = fn_82B4B410(puVar11,1);
-  }
-  iVar1 = *(int *)(iVar10 + 8) * 0xc + iVar10;
-  *(int *)(iVar10 + 8) = *(int *)(iVar10 + 8) + 1;
-  *(unsigned int *)(iVar1 + 0x10) = uVar12;
-  *(unsigned int *)(iVar1 + 0x14) = uVar2;
-  *(unsigned int *)(iVar1 + 0x18) = uVar3;
-  uVar12 = fn_82B16ED0(uVar12,param_3);
-  uVar15 = uVar12;
-  uVar2 = uVar12;
-  if ((uVar16 != 0xffffffff) && (uVar15 = auStack_80, uVar2 = uVar16, uVar16 != uVar12)) {
-    uVar15 = 0xfffffffe;
-    uVar2 = 0xfffffffe;
-  }
-  goto LAB_82b2a354;
 }
 
+typedef struct Record {
+    Instruction *inst;
+    U32 lane;
+    U32 mods;
+} Record;
+
+typedef struct Records {
+    U32 prev, next, count, capacity;
+    Record items[1];
+} Records;
+
+extern Queue *fn_82ABE250(void *, int, int);
+extern void fn_82AA6648(Queue *, Records *, U32);
+extern __declspec(noreturn) void fn_82AA66A8(void *, int);
+extern Byte fn_82ABF768(Operand *, double);
+
+extern void fn_82B24828(void *, Queue *, Instruction *, U32, Instruction *, int *);
+extern void fn_82B248C0(void *, Instruction *, int, U32, Queue *, Queue *, int *);
+extern Records *fn_82B4B410(Queue *, U32);
+extern int fn_82B16ED0(Instruction *, U32);
+extern void fn_82B271F8(void *, Queue *, int);
+extern void fn_82B207C8(Queue *);
+
+static __forceinline Queue *NewQueue(void *ctx, int tag)
+{
+    Queue *q = fn_82ABE250(ctx, 8, tag);
+    q->head = (U32)q | 1;
+    q->tail = (U32)&q->head | 1;
+    return q;
+}
+
+static __forceinline Byte Expandable(Instruction *inst)
+{
+    return inst->opcode == 1 || inst->opcode == 12;
+}
+
+static __forceinline void Push(Queue *q, Record r)
+{
+    Records *chunk;
+    if (!(q->head & 1)) {
+        chunk = (Records *)((q->tail & ~1u) - 4);
+        if (chunk && chunk->count + 1 <= chunk->capacity)
+            goto append;
+    }
+    chunk = fn_82B4B410(q, 1);
+append:
+    {
+        Record *slot = &chunk->items[chunk->count++];
+        *slot = r;
+    }
+}
+
+static __forceinline Record Pop(Queue *q)
+{
+    Records *chunk = (Records *)((q->tail & ~1u) - 4);
+    Record r = chunk->items[chunk->count - 1];
+    if (!--chunk->count) {
+        Records *node = (Records *)((U32)chunk & ~1u);
+        *(U32 *)(node->next & ~1u) = node->prev;
+        *(U32 *)(node->prev & ~1u) = node->next;
+        fn_82AA6648(q, chunk, 16 + chunk->capacity * sizeof(Record));
+    }
+    return r;
+}
+
+Queue *fn_82B2A0D8(void *ctx, Instruction *root, U32 lane)
+{
+    Queue *groups = NewQueue(ctx, 0x39);
+    Queue *pending = fn_82ABE250(ctx, 8, 0x33);
+    int common = -1;
+    Instruction *inst = root;
+    U32 iterations = 0;
+    Queue *q;
+    Record rec;
+    int type;
+
+    pending->head = (U32)pending | 1;
+    pending->tail = (U32)&pending->head | 1;
+
+expand:
+    switch ((int)inst->opcode) {
+    case 1:
+        fn_82B248C0(ctx, inst, 0, lane, groups, pending, &common);
+        fn_82B248C0(ctx, inst, 1, lane, groups, pending, &common);
+        break;
+    case 12:
+        q = NewQueue(ctx, 0x33);
+        Append(groups, q);
+        fn_82B24828(ctx, q, inst, lane, root, &common);
+        fn_82B248C0(ctx, inst, 2, lane, groups, pending, &common);
+        break;
+    case 16:
+    case 17:
+    case 18: {
+        Operand *op = inst->operands[0];
+        U32 i;
+        for (i = 0; i < op->count; i++) {
+            q = NewQueue(ctx, 0x33);
+            Append(groups, q);
+            fn_82B24828(ctx, q, inst, i, root, &common);
+        }
+        if (inst->opcode == 18 && !fn_82ABF768(inst->operands[2], 0.0))
+            fn_82B248C0(ctx, inst, 2, lane, groups, pending, &common);
+        break;
+    }
+    default:
+        fn_82AA66A8(ctx, 0x12c0);
+    }
+
+    /* Expand eligible records from the pending stack. Keep each remaining record in its own group. */
+    for (;;) {
+        void *top = (pending->head & 1) ? 0 : (void *)pending->head;
+        if (!top)
+            return groups;
+        if (++iterations > 3000)
+            break;
+
+        rec = Pop(pending);
+        if (!rec.mods && Expandable(rec.inst) && !(Byte)rec.inst->flag6 && !(Byte)rec.inst->pending) {
+            inst = rec.inst;
+            lane = rec.lane;
+            goto expand;
+        }
+        inst = rec.inst;
+        lane = rec.lane;
+        q = NewQueue(ctx, 0x33);
+        Append(groups, q);
+        Push(q, rec);
+        type = fn_82B16ED0(inst, lane);
+        if (common == -1)
+            common = type;
+        else if (common != type)
+            common = -2;
+    }
+    fn_82B271F8(ctx, groups, 0);
+    fn_82B207C8(pending);
+    return 0;
+}

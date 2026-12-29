@@ -1,139 +1,96 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_826310E0();
-extern int fn_8263FB88();
-extern unsigned int lbl_82192730[];
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_8320A898[];
-extern float lbl_83296890;
-extern float ltcg_pool_0_0f;
+typedef struct Matrix_82545160 {
+    __vector4 row[4];
+} Matrix_82545160;
 
-__vector4 fn_82545160(unsigned int r3, unsigned int r4)
+static __forceinline void Transpose(Matrix_82545160 *t, const Matrix_82545160 *m)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f12 = 0.0, f13 = 0.0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v29, v30, v31;
+    __vector4 a = __vmrghw(m->row[0], m->row[2]);
+    __vector4 b = __vmrghw(m->row[1], m->row[3]);
+    __vector4 c = __vmrglw(m->row[0], m->row[2]);
+    __vector4 d = __vmrglw(m->row[1], m->row[3]);
+    t->row[0] = __vmrghw(a, b);
+    t->row[1] = __vmrglw(a, b);
+    t->row[2] = __vmrghw(c, d);
+    t->row[3] = __vmrglw(c, d);
+}
 
-    r11 = (unsigned int)&lbl_83296890;
-    v10 = *(const __vector4 *)(r4);
-    r10 = 64;
-    r11 = (unsigned int)&lbl_83296890;
-    r9 = 96;
-    r8 = 80;
-    r7 = 112;
-    r6 = 16;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (64)));
-    r10 = 32;
-    v13 = *(const __vector4 *)(((const char *)(r11) + (96)));
-    r9 = 48;
-    v12 = *(const __vector4 *)(((const char *)(r11) + (80)));
-    r8 = ((unsigned int)stack) + (80);
-    v11 = *(const __vector4 *)(((const char *)(r11) + (112)));
-    v9 = __vmrghw(v0, v13);
-    v0 = __vmrglw(v0, v13);
-    v13 = *(const __vector4 *)(((const char *)(r4) + (16)));
-    v8 = __vmrghw(v12, v11);
-    v7 = *(const __vector4 *)(((const char *)(r4) + (32)));
-    v12 = __vmrglw(v12, v11);
-    v11 = *(const __vector4 *)(((const char *)(r4) + (48)));
-    r11 = ((unsigned int)stack) + (96);
-    r10 = ((unsigned int)stack) + (112);
-    v6 = __vmrghw(v9, v8);
-    r9 = ((unsigned int)stack) + (128);
-    v9 = __vmrglw(v9, v8);
-    r31 = (unsigned int)&lbl_8320A898;
-    v8 = __vmrghw(v0, v12);
-    r7 = 1;
-    v0 = __vmrglw(v0, v12);
-    r6 = 4;
-    v12 = __vmsum4fp(v10, v6);
-    v5 = __vmsum4fp(v10, v9);
-    r5 = ((unsigned int)stack) + (80);
-    v4 = __vmsum4fp(v10, v8);
-    r4 = 0;
-    v10 = __vmsum4fp(v10, v0);
-    r30 = r3;
-    v31 = __vmsum4fp(v7, v0);
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8320A898)));
-    v30 = __vmsum4fp(v7, v9);
-    v29 = __vmsum4fp(v7, v8);
-    v3 = __vmsum4fp(v13, v0);
-    v2 = __vmsum4fp(v13, v9);
-    v1 = __vmsum4fp(v13, v8);
-    v7 = __vmsum4fp(v7, v6);
-    v0 = __vmsum4fp(v11, v0);
-    v9 = __vmsum4fp(v11, v9);
-    v8 = __vmsum4fp(v11, v8);
-    v13 = __vmsum4fp(v13, v6);
-    v11 = __vmsum4fp(v11, v6);
-    v12 = __vmrghw(v12, v4);
-    v10 = __vmrghw(v5, v10);
-    v12 = __vmrghw(v12, v10);
-    v10 = __vmrghw(v30, v31);
-    v6 = __vmrghw(v2, v3);
-    v7 = __vmrghw(v7, v29);
-    v0 = __vmrghw(v9, v0);
-    v13 = __vmrghw(v13, v1);
-    v11 = __vmrghw(v11, v8);
-    v10 = __vmrghw(v7, v10);
-    v13 = __vmrghw(v13, v6);
-    v0 = __vmrghw(v11, v0);
-    v11 = __vmrghw(v12, v10);
-    v12 = __vmrglw(v12, v10);
-    v10 = __vmrghw(v13, v0);
-    v0 = __vmrglw(v13, v0);
-    v13 = __vmrghw(v11, v10);
-    v11 = __vmrglw(v11, v10);
-    v10 = __vmrghw(v12, v0);
-    v0 = __vmrglw(v12, v0);
-    *(__vector4 *)(r8) = v13;
-    *(__vector4 *)(r11) = v11;
-    *(__vector4 *)(r10) = v10;
-    *(__vector4 *)(r9) = v0;
-    fn_826310E0(r3, r4, r5, r6, r7);
-    r6 = 20;
-    r5 = 4;
-    r4 = 13;
-    r3 = (unsigned int)fn_8263FB88(r3, r4, r5);
-    r11 = 0x80070000u;
-    r10 = r3 + (-1);
-    r11 = r11 | 0xEu;
-    r11 = (r10 & r11);
-    if (((int)(r11) < (int)(0))) goto L_82545358;
-    *(unsigned int *)(((char *)(r3) + (28))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r3) + (48))) = (unsigned int)(r11);
-    r9 = (unsigned int)&lbl_821CA45C;
-    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r11);
-    r10 = (unsigned int)&lbl_82192730;
-    *(unsigned int *)(((char *)(r3) + (68))) = (unsigned int)(r11);
-    r11 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)&lbl_82192730;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r10) + (4))));
-    f12 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(float *)((r3)) = (float)(f13);
-    *(float *)(((char *)(r3) + (4))) = (float)(f0);
-    *(float *)(((char *)(r3) + (12))) = (float)(f12);
-    *(float *)(((char *)(r3) + (16))) = (float)(f0);
-    *(float *)(((char *)(r3) + (20))) = (float)(f0);
-    *(float *)(((char *)(r3) + (24))) = (float)(f0);
-    *(float *)(((char *)(r3) + (32))) = (float)(f0);
-    *(float *)(((char *)(r3) + (36))) = (float)(f0);
-    *(float *)(((char *)(r3) + (40))) = (float)(f0);
-    *(float *)(((char *)(r3) + (44))) = (float)(f13);
-    *(float *)(((char *)(r3) + (52))) = (float)(f0);
-    *(float *)(((char *)(r3) + (56))) = (float)(f12);
-    *(float *)(((char *)(r3) + (60))) = (float)(f13);
-    *(float *)(((char *)(r3) + (64))) = (float)(f13);
-    *(float *)(((char *)(r3) + (72))) = (float)(f12);
-    *(float *)(((char *)(r3) + (76))) = (float)(f12);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (13652))));
-    *(unsigned int *)(((char *)(r11) + (48))) = (unsigned int)(r10);
-L_82545358:
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+static __forceinline __vector4 Pack(__vector4 a, __vector4 b, __vector4 c, __vector4 d)
+{
+    return __vmrghw(__vmrghw(a, c), __vmrghw(b, d));
+}
+
+static __forceinline __vector4 Transform(__vector4 v, Matrix_82545160 columns)
+{
+    __vector4 x = __vmsum4fp(v, columns.row[0]);
+    __vector4 y = __vmsum4fp(v, columns.row[1]);
+    __vector4 z = __vmsum4fp(v, columns.row[2]);
+    __vector4 w = __vmsum4fp(v, columns.row[3]);
+    return Pack(x, y, z, w);
+}
+
+typedef struct Vertex_82545160 {
+    float x, y;
+    unsigned int color;
+    float u, v;
+} Vertex_82545160;
+
+typedef struct Device_82545160 {
+    char pad[0x30];
+    int current;
+    char pad34[0x3554 - 0x34];
+    int end;
+} Device_82545160;
+
+extern Device_82545160 *lbl_8320A898;
+extern Matrix_82545160 lbl_83296890[];
+extern void fn_826310E0(Device_82545160 *, int, Matrix_82545160 *, int, unsigned __int64);
+extern Vertex_82545160 *fn_8263FB88(Device_82545160 *, int, int, int);
+
+static __forceinline int Check(Vertex_82545160 *v)
+{
+    return v ? 0 : 0x8007000e;
+}
+
+void fn_82545160(unsigned int color, const Matrix_82545160 *matrix)
+{
+    Matrix_82545160 columns;
+    Matrix_82545160 product, constants;
+    Vertex_82545160 *vertices;
+    int result;
+
+    Transpose(&columns, &lbl_83296890[1]);
+    product.row[0] = Transform(matrix->row[0], columns);
+    product.row[1] = Transform(matrix->row[1], columns);
+    product.row[2] = Transform(matrix->row[2], columns);
+    product.row[3] = Transform(matrix->row[3], columns);
+    Transpose(&constants, &product);
+    fn_826310E0(lbl_8320A898, 0, &constants, 4, 0x8000000000000000ULL);
+    vertices = fn_8263FB88(lbl_8320A898, 13, 4, sizeof(*vertices));
+    result = Check(vertices);
+    if (result >= 0) {
+        color = (color >> 8) | (color << 24);
+        vertices[0].color = color;
+        vertices[1].color = color;
+        vertices[2].color = color;
+        vertices[3].color = color;
+        vertices[0].x = -1.0f;
+        vertices[0].y = 1.0f;
+        vertices[0].u = 0.0f;
+        vertices[0].v = 1.0f;
+        vertices[1].x = 1.0f;
+        vertices[1].y = 1.0f;
+        vertices[1].u = 1.0f;
+        vertices[1].v = 1.0f;
+        vertices[2].x = 1.0f;
+        vertices[2].y = -1.0f;
+        vertices[2].u = 1.0f;
+        vertices[2].v = 0.0f;
+        vertices[3].x = -1.0f;
+        vertices[3].y = -1.0f;
+        vertices[3].u = 0.0f;
+        vertices[3].v = 0.0f;
+        lbl_8320A898->current = lbl_8320A898->end;
+    }
 }
