@@ -453,19 +453,35 @@ void fn_82658B90(Log *l, Instr *p)
 /* @@ end fn_82658B90 */
 
 /* @@ begin fn_82658F70 */
-typedef struct ScalarInfo_82658F70 {
-  unsigned char operands[64];
-  unsigned char components[64];
-} ScalarInfo_82658F70;
-/* The split symbol names the second of the two 64-entry scalar opcode tables. */
-extern const ScalarInfo_82658F70 scalarInfo_82658F70;
+static const unsigned char s_vecOps[32] = {
+    2,2,2,2,2,2,2,2,1,1,1,3,3,3,3,2,2,3,2,1,2,2,2,2,2,2,2,2,2,2,0,0
+};
+static const unsigned char s_scalarOps[64] = {
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02,
+    0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00,
+};
+static const unsigned char s_scalarComps[64] = {
+    0x02, 0x01, 0x02, 0x01, 0x02, 0x02, 0x02, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x02,
+    0x02, 0x02, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00,
+};
 extern const char *lbl_831BD540[];
 
-static __forceinline unsigned char scalarRelative_82658F70(Instr *p, int first)
+static __forceinline int scalarRel_82658F70(Instr *p, int first, int count)
 {
   if (first == 3)
     return p->rel0;
-  return p->rel1;
+  else if (count == 2)
+    return p->rel1;
+  else
+    return p->rel1;
 }
 
 void fn_82658F70(Log *l, Instr *p)
@@ -499,19 +515,20 @@ void fn_82658F70(Log *l, Instr *p)
   }
   fn_826582F8(l, p->exporting ? p->vectorDest : p->scalarDest, p->scalarMask, p->exporting,
                p->exporting ? p->vectorRel : p->scalarRel, p->scalarRel, p->vectorMask);
-  count = scalarInfo_82658F70.operands[p->scalarOp];
+  count = s_scalarOps[p->scalarOp];
   if (count > 0)
     fn_8265B200(l, lbl_82196824);
   if (count == 1) {
+    int selector = 3 - p->reg1 + p->reg2 + p->reg3;
     int first = !p->reg1 ? 1 : !p->reg2 ? 2 : !p->reg3 ? 3 : 0;
     if (!p->reg3 && literal)
       fn_82658940(l, p->src3, p->neg3, p->swizzle3);
     else
-      fn_82658670(l, p->reg3, p->src3, first == 3 ? p->rel0 : p->rel1, p->address,
+      fn_82658670(l, p->reg3, p->src3, scalarRel_82658F70(p, first, first), p->address,
                    p->absConstants, p->neg3, p->swizzle3,
-                   move ? 1 : scalarInfo_82658F70.components[p->scalarOp], useZ);
+                   move ? 1 : s_scalarComps[p->scalarOp], useZ);
   } else if (count == 2) {
-    /* The packed two-operand form uses source 3 as a constant and encodes the register separately. */
+    int selector = 3 - p->reg1 + p->reg2 + 1;
     int first = !p->reg1 ? 1 : !p->reg2 ? 2 : 0;
     union {
       unsigned int index;
@@ -521,11 +538,10 @@ void fn_82658F70(Log *l, Instr *p)
       };
     } reg;
     int src, swizzle;
-    fn_82658670(l, 0, p->src3, scalarRelative_82658F70(p, first), p->address,
-                 p->absConstants, p->neg3, p->swizzle3, scalarInfo_82658F70.components[p->scalarOp], 0);
+    fn_82658670(l, 0, p->src3, scalarRel_82658F70(p, first, selector), p->address,
+                 p->absConstants, p->neg3, p->swizzle3, s_scalarComps[p->scalarOp], 0);
     fn_8265B200(l, lbl_82196824);
     swizzle = ((p->swizzle3 + 1) & 3) << 6;
-    /* The register number combines the swizzle's middle bits with the source and opcode bits. */
     reg.index = p->swizzle3;
     reg.low = (p->reg3 << 1) | (p->scalarOp & 1);
     src = reg.index & 63;

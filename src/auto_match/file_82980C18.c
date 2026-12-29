@@ -1,6 +1,6 @@
-/* Grouped HLSL frontend. Build as C with /O1 and the variadic diagnostic
- * helpers from func_82980C18.c in the same LTCG link. Keep the per-function
- * markers so that each candidate can be tested in the full unit. */
+/* Grouped HLSL frontend. Build as C with /O1. LTCG uses the diagnostics
+ * in func_82980C18.c, name lookup in func_8297F4D8.c and type comparison
+ * in func_8297F548.c. Keep per-function markers for grouped testing. */
 
 typedef char *va_list;
 typedef struct Compiler {
@@ -115,28 +115,28 @@ extern int memcpy();
 unsigned __int64 fn_82980DE8(int param_1, unsigned __int64 param_2, char *param_3)
 {
   unsigned int length = 0, prefixLength = 0, scope, mem;
-  char *name, *parent;
+  char *name;
   if (param_3)
     length = strlen(param_3);
-  parent = *(char **)(param_1 + 0x14);
-  if (parent) {
+  if (*(char **)(param_1 + 0x14)) {
+    char *parent = *(char **)(param_1 + 0x14);
     if (*(char **)(parent + 0x14))
       prefixLength = strlen(*(char **)(parent + 0x14));
-    if (prefixLength && length) {
-      name = (char *)fn_829301D0(*(int *)(param_1 + 4), prefixLength + length + 3, 16);
-      if (!name) {
-        fn_82980D00((Compiler *)param_1, 0, 0, "internal error: out of memory");
-        return 0xffffffff8007000e;
-      }
-      memcpy(name, *(char **)(*(int *)(param_1 + 0x14) + 0x14), prefixLength);
-      name[prefixLength] = ':';
-      name[prefixLength + 1] = ':';
-      memcpy(name + prefixLength + 2, param_3, length);
-      name[prefixLength + length + 2] = 0;
-      param_3 = name;
-    } else if (*(unsigned int *)(param_1 + 0x14) && !param_3) {
-      param_3 = *(char **)(*(unsigned int *)(param_1 + 0x14) + 0x14);
+  }
+  if (prefixLength && length) {
+    name = (char *)fn_829301D0(*(int *)(param_1 + 4), prefixLength + length + 3, 16);
+    if (!name) {
+      fn_82980D00((Compiler *)param_1, 0, 0, "internal error: out of memory");
+      return 0xffffffff8007000e;
     }
+    memcpy(name, *(char **)(*(int *)(param_1 + 0x14) + 0x14), prefixLength);
+    name[prefixLength] = ':';
+    name[prefixLength + 1] = ':';
+    memcpy(name + prefixLength + 2, param_3, length);
+    name[prefixLength + length + 2] = 0;
+    param_3 = name;
+  } else if (*(unsigned int *)(param_1 + 0x14) && !param_3) {
+    param_3 = *(char **)(*(unsigned int *)(param_1 + 0x14) + 0x14);
   }
   mem = fn_82930318(0x24);
   if (mem)
@@ -269,7 +269,7 @@ int fn_82981238(unsigned __int64 param_1, unsigned __int64 param_2, int param_3,
         fn_82980C18(param_1, 0, 0xbe8, "invalid usage modifier applied to cbuffer");
       else if ((int)param_2 == 8)
         fn_82980C18(param_1, 0, 0xbe8, "invalid usage modifier applied to tbuffer");
-      return 0;
+      goto failure;
     }
     *(unsigned int *)(param_4 + 0x20) = usage;
     *(int *)(param_4 + 0x24) = fn_82930458(*(int *)(param_3 + 0x1c));
@@ -280,14 +280,18 @@ int fn_82981238(unsigned __int64 param_1, unsigned __int64 param_2, int param_3,
   else
     item = 0;
   if (!item)
-    return 0;
+    goto failure;
   mem = fn_82930318(0x34);
   if (mem)
     decl = fn_82930FC0(mem, param_2, *(int *)(param_4 + 0x14), param_6, 0, param_4);
   else
     decl = 0;
-  if (!decl || (int)fn_82981050(param_1, decl, 0) < 0)
+  if (!decl)
+    goto failure;
+  if ((int)fn_82981050(param_1, decl, 0) < 0) {
+failure:
     return 0;
+  }
   *(unsigned int *)(item + 8) = decl;
   *(int *)(decl + 0x20) = param_4;
   *(unsigned int *)(decl + 0x1c) = param_5;
@@ -318,8 +322,9 @@ int fn_82981360(unsigned __int64 param_1, unsigned __int64 param_2, unsigned __i
   if (!decl)
     goto failure;
   *(unsigned int *)(item + 8) = decl;
-  if ((int)fn_82981050(param_1, decl, 1) >= 0)
-    return item;
+  if ((int)fn_82981050(param_1, decl, 1) < 0)
+    goto failure;
+  return item;
 failure:
   return 0;
 }
@@ -352,17 +357,18 @@ extern void fn_82980D00(Compiler *c, int a, int b, const char *fmt, ...);
 
 unsigned __int64 fn_829814B0(unsigned __int64 param_1, int param_2, unsigned __int64 param_3)
 {
-  HlslNode *node = (HlslNode *)param_2;
-  if (!node)
+  HlslNode *node;
+  if (!(unsigned int)param_2)
     return 0;
+  node = (HlslNode *)param_2;
   switch (node->kind) {
   case 1:
-    while (node && node->kind == 1) {
+    while ((unsigned int)param_2 && (node = (HlslNode *)param_2)->kind == 1) {
       fn_829814B0(param_1, (int)node->item, param_3);
-      node = node->next;
+      param_2 = (int)node->next;
     }
-    if (node)
-      fn_829814B0(param_1, (int)node, param_3);
+    if ((unsigned int)param_2)
+      fn_829814B0(param_1, param_2, param_3);
     break;
   case 6:
     fn_829814B0(param_1, node->columns, param_3);
@@ -392,33 +398,28 @@ extern void fn_82980D00(Compiler *c, int a, int b, const char *fmt, ...);
 unsigned int fn_82981598(unsigned __int64 param_1, int param_2)
 {
   HlslNode *node;
-  for (;;) {
-    for (;;) {
-      if (!(unsigned int)param_2)
-        return 0;
-      node = (HlslNode *)param_2;
-      if (node->kind != 1)
-        break;
-      if ((int)fn_82981598(param_1, (int)node->item))
-        return 1;
-      param_2 = (int)node->next;
-    }
-    switch (node->kind) {
-    case 6:
-      param_2 = node->columns;
+  while ((unsigned int)param_2) {
+    node = (HlslNode *)param_2;
+    if (node->kind != 1)
       break;
-    case 8:
-      param_2 = (int)node->type;
-      break;
-    case 9:
-      return node->flags & 0x200;
-    case 11:
-      param_2 = (int)node->element;
-      break;
-    default:
-      fn_82980D00(param_1, 0, 0, "internal error: unknown node");
-      return 0;
-    }
+    if ((int)fn_82981598(param_1, (int)node->item))
+      return 1;
+    param_2 = (int)node->next;
+  }
+  if (!(unsigned int)param_2)
+    return 0;
+  switch (node->kind) {
+  case 6:
+    return fn_82981598(param_1, node->columns);
+  case 8:
+    return fn_82981598(param_1, (int)node->type);
+  case 9:
+    return node->flags & 0x200;
+  case 11:
+    return fn_82981598(param_1, (int)node->element);
+  default:
+    fn_82980D00(param_1, 0, 0, "internal error: unknown node");
+    return 0;
   }
 }
 /* @@ end fn_82981598 */
@@ -429,35 +430,30 @@ extern void fn_82980D00(Compiler *c, int a, int b, const char *fmt, ...);
 unsigned __int64 fn_82981668(unsigned __int64 param_1, int param_2)
 {
   HlslNode *node;
-  for (;;) {
-    for (;;) {
-      if (!(unsigned int)param_2)
-        return 1;
-      node = (HlslNode *)param_2;
-      if (node->kind != 1)
-        break;
-      if (!(int)fn_82981668(param_1, (int)node->item))
-        return 0;
-      param_2 = (int)node->next;
-    }
-    switch (node->kind) {
-    case 6:
-      param_2 = node->columns;
+  while ((unsigned int)param_2) {
+    node = (HlslNode *)param_2;
+    if (node->kind != 1)
       break;
-    case 8:
-      param_2 = (int)node->type;
-      break;
-    case 9:
-      if ((unsigned int)node->type >= 3)
-        return 0;
-      return 1;
-    case 11:
-      param_2 = (int)node->element;
-      break;
-    default:
-      fn_82980D00(param_1, 0, 0, "internal error: unknown node");
+    if (!(int)fn_82981668(param_1, (int)node->item))
       return 0;
-    }
+    param_2 = (int)node->next;
+  }
+  if (!(unsigned int)param_2)
+    return 1;
+  switch (node->kind) {
+  case 6:
+    return fn_82981668(param_1, node->columns);
+  case 8:
+    return fn_82981668(param_1, (int)node->type);
+  case 9:
+    if ((unsigned int)node->type >= 3)
+      return 0;
+    return 1;
+  case 11:
+    return fn_82981668(param_1, (int)node->element);
+  default:
+    fn_82980D00(param_1, 0, 0, "internal error: unknown node");
+    return 0;
   }
 }
 /* @@ end fn_82981668 */
@@ -844,9 +840,9 @@ typedef struct Expression {
 /* The recursive evaluator needs the HRESULT, while the exported entry is void. */
 __forceinline int hlslEvaluateIntrinsic(unsigned __int64 compiler, Expression *expr, Constant *out)
 {
-  Expression *args[4] = {0};
-  unsigned int sizes[4] = {0};
-  Constant *data[4] = {0};
+  Expression *args[4];
+  unsigned int sizes[4];
+  Constant *data[4];
   Constant *a, *b, *c;
   HlslNode *call, *it;
   unsigned int count, i, j, k, rows, cols, inner, n;
@@ -855,10 +851,17 @@ __forceinline int hlslEvaluateIntrinsic(unsigned __int64 compiler, Expression *e
 
   if (!expr)
     return out ? 0x80004005 : 0;
-  if (expr->kind != 14 || expr->op != 0x20)
+  if (expr->kind != 14)
     return 0x80004005;
   count = expr->rows * expr->cols;
+  if (expr->op != 0x20)
+    return 0x80004005;
   call = (HlslNode *)expr->right;
+  for (i = 0; i < 4; ++i) {
+    args[i] = 0;
+    sizes[i] = 0;
+    data[i] = 0;
+  }
   for (it = call->item, i = 0; it; it = it->next, ++i) {
     Expression *arg = (Expression *)it->item;
     if (!arg || arg->kind != 14)
@@ -1486,7 +1489,7 @@ unsigned __int64 fn_82983718(unsigned __int64 param_1, __int64 param_2, unsigned
   if (lo == hi)
     return 1;
   for (index = lo; index < hi; ++index) {
-    match = &table[index];
+    match = table + index;
     for (i = 0; i < 7; ++i)
       sizes[i] = -1;
     for (i = 0; i < 7; ++i)
@@ -1580,11 +1583,10 @@ unsigned __int64 fn_82983718(unsigned __int64 param_1, __int64 param_2, unsigned
             ++allowed;
           if (*allowed == 0x36)
             break;
-          if (*allowed == 0x37) {
-            if (shapes[i] == 3 && !fn_8297F458(bases[i], *spec->bases))
-              break;
+          if (shapes[i] == 3 && *allowed == 0x37 && !fn_8297F458(bases[i], *spec->bases))
+            break;
+          if (*allowed == 0x37)
             bases[i] = *spec->bases;
-          }
         }
       }
       if (sizes[i] == (unsigned int)-1)
@@ -1604,7 +1606,7 @@ unsigned __int64 fn_82983718(unsigned __int64 param_1, __int64 param_2, unsigned
     tail = (HlslNode **)(func + 0x2c);
     arg = args;
     for (i = 0; i < 7; i = next) {
-      spec = &match->arg[i];
+      spec = &table[index].arg[i];
       next = i + 1;
       if (spec->shape == -2) {
         if (!arg)
@@ -1615,9 +1617,37 @@ unsigned __int64 fn_82983718(unsigned __int64 param_1, __int64 param_2, unsigned
         break;
       item = i ? arg->next : arg;
       if (spec->flags) {
-        if (spec->shape == -2 || (spec->shape == -1 && (!spec->rows || !spec->cols))) {
-          int *original = spec->shape == -2 ? (int *)arg->item->type : param_4;
-          type = (HlslType *)(*(code *)(*original + 4))(original);
+        /* A fixed scalar is extracted from the input type. An unspecified
+         * shape or a variadic argument instead needs a copy of its type. */
+        if (spec->shape == -1) {
+          if (spec->rows && spec->cols) {
+            mem = fn_82930318(0x28);
+            type = mem ? (HlslType *)fn_82931D48(mem) : 0;
+            if (!type)
+              goto noMemory;
+            if (spec->rows < 0) {
+              type->rows = sizes[~spec->rows];
+              if (type->rows == (unsigned int)-1)
+                type->rows = 1;
+            } else if (spec->rows)
+              type->rows = spec->rows;
+            if (spec->cols < 0) {
+              type->cols = sizes[~spec->cols];
+              if (type->cols == (unsigned int)-1)
+                type->cols = 1;
+            } else if (spec->cols)
+              type->cols = spec->cols;
+            if (type->cols != 1 || type->rows != 1 ||
+                (int)fn_82981C40(param_1, (int)param_4, 0, (int)type) < 0)
+              return 1;
+          } else {
+            type = (HlslType *)(*(code *)(*param_4 + 4))(param_4);
+            if (!type)
+              goto noMemory;
+          }
+        } else if (spec->shape == -2) {
+          HlslNode *original = arg->item->type;
+          type = (HlslType *)(*(code *)(original->vtable + 1))(original);
           if (!type)
             goto noMemory;
         } else {
@@ -1625,37 +1655,33 @@ unsigned __int64 fn_82983718(unsigned __int64 param_1, __int64 param_2, unsigned
           type = mem ? (HlslType *)fn_82931D48(mem) : 0;
           if (!type)
             goto noMemory;
-          if (spec->shape != -1) {
-            type->shape = shapes[spec->shape];
-            type->base = bases[spec->base];
-          }
+          type->shape = shapes[spec->shape];
+          type->base = bases[spec->base];
           if (spec->rows < 0) {
             type->rows = sizes[~spec->rows];
             if (type->rows == (unsigned int)-1)
               type->rows = 1;
-          } else if (spec->rows)
+          } else
             type->rows = spec->rows;
           if (spec->cols < 0) {
             type->cols = sizes[~spec->cols];
             if (type->cols == (unsigned int)-1)
               type->cols = 1;
-          } else if (spec->cols)
+          } else
             type->cols = spec->cols;
-          if (spec->shape == -1) {
-            if (type->cols != 1 || type->rows != 1 ||
-                (int)fn_82981C40(param_1, (int)param_4, 0, (int)type) < 0)
-              return 1;
-          } else {
-            type->flags = spec->flags & 0xc00;
-            if (!i || !(spec->flags & 0x20))
-              type->flags |= 0x200;
-            if ((type->shape == 1 || type->shape == 2) && type->cols == 1 && type->rows == 1)
-              type->shape = 0;
-          }
+          type->flags = spec->flags & 0xc00;
+          if (!i || !(spec->flags & 0x20))
+            type->flags |= 0x200;
+          if ((type->shape == 1 || type->shape == 2) && type->cols == 1 && type->rows == 1)
+            type->shape = 0;
         }
-        if (!i)
-          *(HlslType **)(func + 0x28) = type;
-        else {
+        if (!i) {
+          if (match->arg[0].flags) {
+            *(HlslType **)(func + 0x28) = type;
+            if (!type)
+              goto noMemory;
+          }
+        } else {
           mem = fn_82930318(0x14);
           entry = mem ? (HlslNode *)fn_829304E0(mem, 0, 0, "Decls") : 0;
           *tail = entry;
@@ -1682,6 +1708,8 @@ unsigned __int64 fn_82983718(unsigned __int64 param_1, __int64 param_2, unsigned
           *(int *)(var + 0x28) = 2;
           *(unsigned int *)(var + 0x2c) = spec->flags;
           *(HlslType **)(var + 0x30) = type;
+          if (!type)
+            goto noMemory;
           tail = &(*tail)->next;
         }
       }
@@ -1803,8 +1831,8 @@ extern void fn_829836D0(void *log, const char *fmt, ...);
 
 unsigned __int64 fn_829844C0(int param_1, int param_2, int param_3)
 {
-  unsigned int *src = (unsigned int *)param_3;
   unsigned int *dest = (unsigned int *)param_2;
+  unsigned int *src = (unsigned int *)param_3;
   unsigned int flags, count, mem, copy, list;
   if (src[4] & dest[4])
     fn_82980C18((Compiler *)param_1, param_1 + 0x28, 0xbe8, "duplicate usages specified");
@@ -1840,8 +1868,7 @@ unsigned __int64 fn_829844C0(int param_1, int param_2, int param_3)
     if (!dest[7])
       return 0xffffffff8007000e;
   } else if (src[7]) {
-    int *attr = (int *)src[7];
-    copy = (*(code *)(*attr + 4))(attr);
+    copy = (*(code *)(*((int **)param_3)[7] + 4))(((int **)param_3)[7]);
     if (!copy)
       return 0xffffffff8007000e;
     mem = fn_82930318(0x14);
@@ -1875,11 +1902,11 @@ static __forceinline int canConvertType(unsigned __int64 compiler, unsigned char
       return 1;
   } else if (!to) {
     if (from)
-      return 0;
+      goto fail;
     return 1;
   }
   if (!from)
-    return 0;
+    goto fail;
   fn_82931D48(&toStorage);
   fn_82931D48(&fromStorage);
   if (((HlslType *)to)->kind == 9) {
@@ -1907,21 +1934,21 @@ static __forceinline int canConvertType(unsigned __int64 compiler, unsigned char
     m = src->cols * src->rows;
     if (explicitCast) {
       if (n > m)
-        return 0;
+        goto fail;
       for (i = 0; i < n; ++i) {
         if ((int)fn_82981C40(compiler, (int)to, i, (int)&toStorage) < 0 ||
             (int)fn_82981C40(compiler, (int)from, i, (int)&fromStorage) < 0 ||
             !fn_829846B0(compiler, (unsigned char *)&toStorage, (unsigned char *)&fromStorage, 1))
-          return 0;
+          goto fail;
       }
     } else {
       if (dest->shape != src->shape || n != m)
-        return 0;
+        goto fail;
       for (i = 0; i < n; ++i) {
         if ((int)fn_82981C40(compiler, (int)to, i, (int)&toStorage) < 0 ||
             (int)fn_82981C40(compiler, (int)from, i, (int)&fromStorage) < 0 ||
             !fn_8297F6B8(compiler, &toStorage, &fromStorage))
-          return 0;
+          goto fail;
       }
     }
     return 1;
@@ -1929,7 +1956,7 @@ static __forceinline int canConvertType(unsigned __int64 compiler, unsigned char
 
   if (dest->shape == 0) {
     if (src->shape == 3)
-      return 0;
+      goto fail;
     return 1;
   }
   if (dest->shape == 1) {
@@ -1937,20 +1964,20 @@ static __forceinline int canConvertType(unsigned __int64 compiler, unsigned char
       return 1;
     if (src->shape == 1) {
       if (dest->cols > src->cols)
-        return 0;
+        goto fail;
       return 1;
     }
     if (src->shape == 2) {
       if (src->rows == 1 && dest->cols > src->cols)
-        return 0;
+        goto fail;
       if (src->cols == 1 && dest->cols > src->rows)
-        return 0;
+        goto fail;
       if (src->rows != 1 && src->cols != 1 && src->rows * src->cols != dest->cols)
-        return 0;
+        goto fail;
       return 1;
     }
     if (src->shape == 3)
-      return 0;
+      goto fail;
     return 1;
   }
   if (dest->shape == 2) {
@@ -1958,26 +1985,26 @@ static __forceinline int canConvertType(unsigned __int64 compiler, unsigned char
       return 1;
     if (src->shape == 1) {
       if (dest->rows == 1 && dest->cols > src->cols)
-        return 0;
+        goto fail;
       if (dest->cols == 1 && dest->rows > src->cols)
-        return 0;
+        goto fail;
       if (dest->rows != 1 && dest->cols != 1 && dest->rows * dest->cols != src->cols)
-        return 0;
+        goto fail;
       return 1;
     }
     if (src->shape == 2) {
       if (dest->rows > src->rows || dest->cols > src->cols)
-        return 0;
+        goto fail;
       return 1;
     }
     if (src->shape == 3)
-      return 0;
+      goto fail;
     return 1;
   }
   if (dest->shape != 3)
     return 1;
   if (src->shape != 3)
-    return 0;
+    goto fail;
   b = src->base;
   if (b == 0x16)
     return 1;
@@ -1989,16 +2016,18 @@ static __forceinline int canConvertType(unsigned __int64 compiler, unsigned char
   }
   if (b == 0x18) {
     if (a != 0x18 && a != 0x19 && a != 0x1b && a != 0x1d && a != 0x1e && a != 0x1a && a != 0x1c)
-      return 0;
+      goto fail;
   } else if (b == 0x21 || b == 0x2f) {
     if (a != 0x21 && a != 0x22 && a != 0x23 && a != 0x24 && a != 0x25)
-      return 0;
+      goto fail;
   } else if (a != b) {
-    return 0;
+    goto fail;
   }
   if (!fn_8297F6B8(compiler, dest->subtype, src->subtype))
-    return 0;
+    goto fail;
   return 1;
+fail:
+  return 0;
 }
 
 bool fn_829846B0(unsigned __int64 param_1, unsigned char *param_2, unsigned char *param_3, int param_4)
@@ -2034,7 +2063,7 @@ unsigned __int64 fn_82984F30(unsigned __int64 param_1, int *param_2, int *param_
                              unsigned int *param_5, unsigned int *param_6)
 {
   unsigned int left, right, clone;
-  int base, status;
+  int base, common, status;
   int *chosen;
   if (!param_4 || !param_5)
     return 0xffffffff80004005;
@@ -2062,11 +2091,13 @@ unsigned __int64 fn_82984F30(unsigned __int64 param_1, int *param_2, int *param_
   status = fn_8297F800(param_1, param_2, param_3, &base);
   if (status < 0)
     return status;
-  if (chosen[5] != base) {
-    chosen = (int *)(*(code *)(*chosen + 4))(chosen);
-    if (!chosen)
+  common = base;
+  if (chosen[5] != common) {
+    int *copy = (int *)(*(code *)(*chosen + 4))(chosen);
+    if (!copy)
       return 0xffffffff8007000e;
-    chosen[5] = base;
+    copy[5] = common;
+    chosen = copy;
   }
   if (param_6) {
     clone = (*(code *)(*chosen + 4))(chosen);
@@ -2087,13 +2118,12 @@ extern int fn_829304E0();
 extern int fn_82931D88();
 extern int fn_82933088();
 extern int fn_829334D8();
-extern int fn_82933528();
+extern int fn_82933528(unsigned int, int, double, unsigned int);
 
 int fn_829850D0(unsigned __int64 param_1, unsigned __int64 param_2, unsigned __int64 param_3,
                 unsigned __int64 param_4, unsigned __int64 param_5, unsigned __int64 param_6)
 {
   unsigned int mem, type, value, list, node;
-  unsigned int loc = param_5, integer = param_3;
   int storage = 2;
   int base = (int)param_2;
   HlslLiteral literal;
@@ -2123,7 +2153,7 @@ int fn_829850D0(unsigned __int64 param_1, unsigned __int64 param_2, unsigned __i
   }
   mem = fn_82930318(0x50);
   if (mem)
-    node = fn_82933088(mem, 0, 0, 0, 0, 1, loc);
+    node = fn_82933088(mem, 0, 0, 0, 0, 1, param_5);
   else
     node = 0;
   if (!node)
@@ -2142,7 +2172,7 @@ int fn_829850D0(unsigned __int64 param_1, unsigned __int64 param_2, unsigned __i
     value = mem ? fn_82933528(mem, 3, literal.real, param_5) : 0;
   } else {
     mem = fn_82930318(0x40);
-    value = mem ? fn_829334D8(mem, storage, integer, loc) : 0;
+    value = mem ? fn_829334D8(mem, storage, param_3, param_5) : 0;
   }
   *(unsigned int *)(node + 0x20) = value;
   if (!value)
@@ -2165,7 +2195,7 @@ int fn_82985288(unsigned int compiler, HlslNode *token)
 {
   unsigned int location = compiler + 0x28;
   unsigned int integer = 0;
-  int base = 6;
+  unsigned int base = 6;
   HlslLiteral literal;
   literal.real = lbl_82005710;
   if (token && token->kind == 3) {
@@ -2173,15 +2203,17 @@ int fn_82985288(unsigned int compiler, HlslNode *token)
     switch ((int)token->type) {
     case 2:
       base = 6;
-      integer = token->columns;
+      integer = *(unsigned int *)(location + 8);
       break;
     case 3:
-      integer = token->columns;
-      base = (integer & 0x80000000) ? 5 : 1;
+      integer = *(unsigned int *)(location + 8);
+      base = 5;
+      if (!(integer & 0x80000000))
+        base = 1;
       break;
     case 4:
       base = 9;
-      integer = token->columns;
+      integer = *(unsigned int *)(location + 8);
       break;
     case 5:
       base = 10;
@@ -2399,9 +2431,7 @@ int fn_82985718(unsigned __int64 param_1, int *param_2, int param_3)
           mem = fn_82930318(0x40);
           value = mem ? fn_829334D8(mem, 2, offset, loc) : 0;
           result->flags = value;
-          if (!value)
-            return 0;
-          goto finish;
+          goto checkValue;
         }
         offset += fn_82981738(param_1, (int)decl->element);
       }
@@ -2442,10 +2472,11 @@ int fn_82985718(unsigned __int64 param_1, int *param_2, int param_3)
   }
   next = (HlslNode **)&result->flags;
   for (count = 0; p < end && count < 4; ++count) {
-    row = col = 0;
+    row = 0;
+    col = 0;
     switch (mode) {
     case 0:
-      switch (*p++) {
+      switch (*p) {
       case 'x':
         col = 0;
         break;
@@ -2461,9 +2492,11 @@ int fn_82985718(unsigned __int64 param_1, int *param_2, int param_3)
       default:
         goto invalid;
       }
+      row = 0;
+      ++p;
       break;
     case 1:
-      switch (*p++) {
+      switch (*p) {
       case 'r':
         col = 0;
         break;
@@ -2479,6 +2512,8 @@ int fn_82985718(unsigned __int64 param_1, int *param_2, int param_3)
       default:
         goto invalid;
       }
+      row = 0;
+      ++p;
       break;
     case 2:
       if (p + 2 >= end || *p != '_' || p[1] < '1' || p[1] > '9' || p[2] < '1' || p[2] > '9')
@@ -2498,13 +2533,14 @@ int fn_82985718(unsigned __int64 param_1, int *param_2, int param_3)
     }
     if (row >= rows || col >= cols)
       goto invalid;
+    offset = row * cols + col;
     mem = fn_82930318(0x14);
     list = mem ? (HlslNode *)fn_829304E0(mem, 0, 0, "Swizzle") : 0;
     *next = list;
     if (!list)
       return 0;
     mem = fn_82930318(0x40);
-    value = mem ? fn_829334D8(mem, 2, row * cols + col, loc) : 0;
+    value = mem ? fn_829334D8(mem, 2, offset, loc) : 0;
     (*next)->item = (HlslNode *)value;
     if (!value)
       return 0;
@@ -2527,9 +2563,9 @@ int fn_82985718(unsigned __int64 param_1, int *param_2, int param_3)
   else
     value = 0;
   result->type = (HlslNode *)value;
+checkValue:
   if (!value)
     return 0;
-finish:
   result->dim2 = (*(code *)(*param_2 + 4))(param_2);
   if (result->dim2) {
     fn_82983380(param_1, (int)result);

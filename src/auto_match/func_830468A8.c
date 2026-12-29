@@ -1,217 +1,115 @@
-#include "xdk/vectorintrinsics.h"
+extern const float lbl_8208E088;
 
-extern float lbl_8208E088;
+typedef struct {
+    void *data;
+    unsigned int channelMask;
+    unsigned int reserved;
+    unsigned short stride;
+    unsigned short frames;
+} Buffer_830468A8;
 
-void fn_830468A8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct {
+    short last[12];
+    unsigned int readOffset;
+    unsigned int writeOffset;
+    unsigned int position;
+    unsigned int step;
+} Resampler_830468A8;
+
+static __forceinline unsigned int CountChannels_830468A8(unsigned int bits)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f10, f11, f12, f13;
-    unsigned int ctr;
+    unsigned int channels = 0;
+    while (bits) {
+        ++channels;
+        bits &= bits - 1;
+    }
+    return channels;
+}
 
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (36))));
-    r31 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (32))));
-    r30 = r4;
-    *(unsigned int *)((stack + (20))) = (unsigned int)(r3);
-    r10 = r27 - r11;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (28))));
-    *(unsigned int *)((stack + (28))) = (unsigned int)(r4);
-    r9 = r10 + (65536);
-    r29 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (14))));
-    r26 = r5 - r3;
-    r9 = r9 + (-1);
-    *(unsigned int *)((stack + (-184))) = (unsigned int)(r26);
-    r24 = (r9 / r27);
-    *(unsigned int *)((stack + (-188))) = (unsigned int)(r29);
-    if (((r26) >= (r24))) goto L_830468FC;
-    r24 = r26;
-L_830468FC:
-    r17 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r28 = 0;
-    r10 = r17;
-    if (((r17) == (0))) goto L_83046924;
-L_83046910:
-    r9 = r10 + (-1);
-    r28 = r28 + (1);
-    r10 = (r9 & r10);
-    if (((r10) != (0))) goto L_83046910;
-L_83046924:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r14 = r11;
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r25 = 0;
-    r10 = (r10 << 1);
-    r8 = r10 + (-2);
-    r10 = (unsigned int)((int)r8 * (int)r28);
-    r4 = r10 + r9;
-    if (((r28) == (0))) goto L_83046B24;
-    r23 = (r11 >> 16);
-    r19 = (unsigned int)(*(const unsigned short *)(((char *)(r30) + (12))));
-    r22 = (r11 & 0xFFFFu);
-    r18 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = (unsigned int)&lbl_8208E088;
-    r16 = r26 - r24;
-    r21 = ((r17) & 0x00000008u);
-    r15 = (r29 << 16);
-    r26 = r6;
-    f0 = (double)(*(const float *)((&lbl_8208E088)));
-    r20 = r4 - r6;
-L_83046978:
-    r11 = r14;
-    r30 = r23;
-    r7 = r22;
-    r29 = r20 + r26;
-    r8 = r25;
-    if (((r21) == (0))) goto L_830469F4;
-    r10 = (r17 & 0x7u);
-    r9 = 0;
-    if (((r10) == (0))) goto L_830469B8;
-L_830469A4:
-    r5 = r10 + (-1);
-    r9 = r9 + (1);
-    r10 = (r5 & r10);
-    if (((r10) != (0))) goto L_830469A4;
-L_830469B8:
-    if (((r25) != (r9))) goto L_830469EC;
-    r10 = r17;
-    r9 = 0;
-    if (((r17) == (0))) goto L_830469E4;
-L_830469D0:
-    r8 = r10 + (-1);
-    r9 = r9 + (1);
-    r10 = (r8 & r10);
-    if (((r10) != (0))) goto L_830469D0;
-L_830469E4:
-    r8 = r9 + (-1);
-    goto L_830469F4;
-L_830469EC:
-    if (((r10) <= (0))) goto L_830469F4;
-    r8 = r25 + (-1);
-L_830469F4:
-    r10 = (unsigned int)((int)r19 * (int)r8);
-    r9 = (unsigned int)(*(const unsigned short *)((r26)));
-    r10 = r10 + r3;
-    r10 = (r10 << 2);
-    r10 = r10 + r18;
-    if (((r24) == (0))) goto L_83046A68;
-    r31 = (r28 << 1);
-    ctr = r24;
-    r8 = (unsigned int)(short)r9;
-    r5 = (r9 << 16);
-    r9 = (unsigned int)(*(const unsigned short *)(((const char *)(r31) + (int)(r29))));
-    r31 = (unsigned int)(short)r9;
-L_83046A28:
-    r9 = r31 - r8;
-    r11 = r27 + r11;
-    r9 = (unsigned int)((int)r9 * (int)r7);
-    r7 = r9 + r5;
-    r30 = (r11 >> 16);
-    r9 = r7;
-    r7 = (r11 & 0xFFFFu);
-    *(unsigned __int64 *)((stack + (-176))) = (unsigned __int64)(r9);
-    f13 = (double)(*(const double *)((stack + (-176))));
-    f12 = (double)(__int64)(f13);
-    f11 = ((double)(float)(f12));
-    f10 = (double)(float)(f11 * f0);
-    *(float *)((r10)) = (float)(f10);
-    r10 = r10 + (4);
-    if (--ctr != 0) goto L_83046A28;
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (20))));
-L_83046A68:
-    r9 = r15 - r11;
-    r9 = r9 + r27;
-    r5 = r16;
-    r9 = r9 + (-1);
-    r9 = (r9 / r27);
-    if (((r16) < (r9))) goto L_83046A8C;
-    r5 = r9;
-L_83046A8C:
-    if (((r5) == (0))) goto L_83046B04;
-    ctr = r5;
-    r9 = r10 + (-4);
-L_83046A9C:
-    r10 = (unsigned int)((int)r28 * (int)r30);
-    r8 = r28 + r10;
-    r10 = (r10 << 1);
-    r8 = (r8 << 1);
-    r11 = r27 + r11;
-    r30 = (r11 >> 16);
-    r10 = (unsigned int)(*(const unsigned short *)(((const char *)(r10) + (int)(r29))));
-    r8 = (unsigned int)(*(const unsigned short *)(((const char *)(r8) + (int)(r29))));
-    r31 = (unsigned int)(short)r10;
-    r8 = (unsigned int)(short)r8;
-    *(unsigned int *)((stack + (-192))) = (unsigned int)(r8);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (-192))));
-    r10 = r10 - r31;
-    r10 = (unsigned int)((int)r10 * (int)r7);
-    r8 = r10 + r8;
-    r7 = (r11 & 0xFFFFu);
-    r10 = r8;
-    *(unsigned __int64 *)((stack + (-168))) = (unsigned __int64)(r10);
-    f13 = (double)(*(const double *)((stack + (-168))));
-    f12 = (double)(__int64)(f13);
-    f11 = ((double)(float)(f12));
-    f10 = (double)(float)(f11 * f0);
-    *(float *)(((char *)(r9) + (4))) = (float)(f10);
-    if (--ctr != 0) goto L_83046A9C;
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (20))));
-L_83046B04:
-    r25 = r25 + (1);
-    r26 = r26 + (2);
-    if (((r25) < (r28))) goto L_83046978;
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (28))));
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (-188))));
-    r26 = (unsigned int)(*(const unsigned int *)((stack + (-184))));
-    goto L_83046B28;
-L_83046B24:
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (-184))));
-L_83046B28:
-    r10 = (r11 >> 16);
-    if (((r10) < (r29))) goto L_83046B38;
-    r10 = r29;
-L_83046B38:
-    if (((r10) == (0))) goto L_83046B70;
-    r9 = 0;
-    if (((r28) == (0))) goto L_83046B70;
-    r7 = (unsigned int)((int)r28 * (int)r10);
-    ctr = r28;
-    r8 = r6 + (-2);
-L_83046B58:
-    r3 = r7 + r9;
-    r9 = r9 + (1);
-    r3 = (r3 << 1);
-    r3 = (unsigned int)(*(const unsigned short *)(((const char *)(r3) + (int)(r4))));
-    *(unsigned short *)(((char *)(r8) + (2))) = (unsigned short)(r3);
-    r8 = (unsigned int)(((char *)(r8) + (2)));
-    if (--ctr != 0) goto L_83046B58;
-L_83046B70:
-    r8 = (r10 << 16);
-    r9 = r5 + r24;
-    r7 = r11 - r8;
-    *(unsigned int *)(((char *)(r6) + (32))) = (unsigned int)(r7);
-    r5 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (14))));
-    r4 = r5 - r10;
-    *(unsigned short *)(((char *)(r31) + (14))) = (unsigned short)(r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (28))));
-    r11 = r9 + r11;
-    *(unsigned short *)(((char *)(r30) + (14))) = (unsigned short)(r11);
-    if (((r10) != (r29))) goto L_83046BA8;
-    r11 = 0;
-    goto L_83046BB0;
-L_83046BA8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r11 = r11 + r10;
-L_83046BB0:
-    *(unsigned int *)(((char *)(r6) + (24))) = (unsigned int)(r11);
-    if (((r9) != (r26))) goto L_83046BC4;
-    r3 = 45;
-    return;
-L_83046BC4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (28))));
-    r3 = 43;
-    r11 = r9 + r11;
-    *(unsigned int *)(((char *)(r6) + (28))) = (unsigned int)(r11);
-    return;
+int fn_830468A8(Buffer_830468A8 *input, Buffer_830468A8 *output, unsigned int capacity,
+                Resampler_830468A8 *state)
+{
+    unsigned int remaining = capacity - state->writeOffset;
+    unsigned int available = input->frames;
+    unsigned int *phasePosition = &state->position;
+    unsigned int position = *phasePosition;
+    unsigned int initial;
+    unsigned int step = state->step;
+    unsigned int limit = (65536 - position + step - 1) / step;
+    unsigned int lead = limit;
+    unsigned int count, channels, channel, consumed, produced, i;
+
+    unsigned int mask;
+    const short *src;
+
+    if (remaining < lead)
+        lead = remaining;
+    mask = input->channelMask;
+    channels = CountChannels_830468A8(mask);
+    src = (const short *)input->data + state->readOffset * channels - channels;
+    initial = position;
+    // The nonempty channel mask determines how many planes share this starting position.
+    for (channel = 0; channel < channels; ++channel) {
+        const short *samples;
+        unsigned int outChannel;
+        unsigned int index, fraction;
+        // Use restrict because the planar output is separate from the source and state.
+        float *__restrict dst;
+        short left;
+
+        position = initial;
+        index = position >> 16;
+        fraction = position & 0xffff;
+        samples = src + channel;
+        outChannel = channel;
+        // The low-frequency channel goes after the other output planes.
+        if (mask & 8) {
+            unsigned int preceding = CountChannels_830468A8(mask & 7);
+            if (channel == preceding)
+                outChannel = CountChannels_830468A8(mask) - 1;
+            else if (channel > preceding)
+                outChannel = channel - 1;
+        }
+        dst = (float *)output->data + output->stride * outChannel + state->writeOffset;
+        left = state->last[channel];
+        for (i = lead; i; --i) {
+            int sample = (samples[channels] - left) * fraction + ((unsigned int)left << 16);
+            *dst++ = sample * lbl_8208E088;
+            position += step;
+            index = position >> 16;
+            fraction = position & 0xffff;
+        }
+
+        limit = ((available << 16) - position + step - 1) / step;
+        count = remaining - lead < limit ? remaining - lead : limit;
+        for (i = count; i; --i) {
+            unsigned int offset = index * channels;
+            short a = samples[offset];
+            short b = samples[offset + channels];
+            int sample = (b - a) * fraction + ((unsigned int)a << 16);
+            *dst++ = sample * lbl_8208E088;
+            position += step;
+            index = position >> 16;
+            fraction = position & 0xffff;
+        }
+    }
+
+    consumed = (position >> 16) < available ? position >> 16 : available;
+    if (consumed) {
+        for (i = 0; i < channels; ++i) {
+            state->last[i] = src[channels * consumed + i];
+        }
+    }
+    produced = lead + count;
+    *phasePosition = position - (consumed << 16);
+    input->frames -= consumed;
+    output->frames = state->writeOffset + produced;
+    if (consumed == available)
+        state->readOffset = 0;
+    else
+        state->readOffset += consumed;
+    if ((lead + count) == remaining)
+        return 45;
+    state->writeOffset += produced;
+    return 43;
 }

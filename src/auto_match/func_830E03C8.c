@@ -1,242 +1,120 @@
 #include "xdk/vectorintrinsics.h"
 
-__vector4 fn_830E03C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
-{
-    __declspec(align(16)) unsigned char stack_buf[1088];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+typedef unsigned char Pixel;
+typedef __vector4 Vec;
 
-    r10 = (r4 << 1);
-    v63 = *(const __vector4 *)(r3);
-    r11 = 16;
-    v7 = __lvsl((const void *)(r3), (int)(0));
-    r10 = r10 + r3;
-    v62 = *(const __vector4 *)(((const char *)(r3) + (int)(r4)));
-    r9 = r3 + r4;
-    v13 = __vspltisb(0x0);
-    r8 = r10 + r4;
-    v0 = __vspltish(0x1);
-    r31 = (r4 << 2);
-    v61 = *(const __vector4 *)(((const char *)(r3) + (16)));
-    r30 = ((unsigned int)stack) + (16);
-    v60 = *(const __vector4 *)(r10);
-    r29 = ((unsigned int)stack) + (64);
-    v59 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    v6 = __vperm(v63, v61, v7);
-    v58 = *(const __vector4 *)(((const char *)(r10) + (int)(r4)));
-    r28 = ((unsigned int)stack) + (112);
-    v57 = *(const __vector4 *)(((const char *)(r10) + (16)));
-    r27 = ((unsigned int)stack) + (160);
-    v56 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    r7 = r7 + (1);
-    v5 = __lvsl((const void *)(r9), (int)(0));
-    r9 = r31 + r3;
-    v4 = __lvsl((const void *)(r10), (int)(0));
-    v8 = __vmrghb(v13, v6);
-    v3 = __lvsl((const void *)(r8), (int)(0));
-    v2 = __vperm(v62, v59, v5);
-    v1 = __vperm(v60, v57, v4);
-    v55 = *(const __vector4 *)(((const char *)(r31) + (int)(r3)));
-    v31 = __vperm(v58, v56, v3);
-    r7 = (r7 << 3);
-    v54 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    v30 = __vslh(v8, v0);
-    v12 = __vmrghb(v13, v2);
-    v7 = __lvsl((const void *)(r9), (int)(0));
-    v11 = __vmrghb(v13, v1);
-    v10 = __vmrghb(v13, v31);
-    v6 = __vperm(v55, v54, v7);
-    v5 = __vadduhm(v30, v8);
-    v4 = __vslh(v12, v0);
-    v3 = __vslh(v11, v0);
-    v2 = __vslh(v10, v0);
-    v9 = __vmrghb(v13, v6);
-    v5 = __vadduhm(v5, v12);
-    v1 = __vadduhm(v4, v12);
-    v31 = __vadduhm(v3, v11);
-    v30 = __vadduhm(v2, v10);
-    *(__vector4 *)(r30) = v5;
-    v6 = __vadduhm(v1, v11);
-    v7 = __vadduhm(v31, v10);
-    v8 = __vadduhm(v30, v9);
-    *(__vector4 *)(r29) = v6;
-    *(__vector4 *)(r28) = v7;
-    *(__vector4 *)(r27) = v8;
-    if (((r7) != (8))) goto L_830E0574;
-    r10 = r9 + r4;
-    v53 = *(const __vector4 *)(((const char *)(r9) + (int)(r4)));
-    r8 = (r4 << 3);
-    v12 = __vslh(v9, v0);
-    r9 = r10 + r4;
-    r8 = r8 + r3;
-    r31 = r9 + r4;
-    v52 = *(const __vector4 *)(((const char *)(r10) + (int)(r4)));
-    v9 = __vadduhm(v12, v9);
-    v51 = *(const __vector4 *)(((const char *)(r10) + (16)));
-    r30 = ((unsigned int)stack) + (208);
-    v50 = *(const __vector4 *)(((const char *)(r9) + (int)(r4)));
-    r29 = ((unsigned int)stack) + (256);
-    v49 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    r28 = ((unsigned int)stack) + (304);
-    v48 = *(const __vector4 *)(((const char *)(r31) + (16)));
-    r27 = ((unsigned int)stack) + (352);
-    v4 = __lvsl((const void *)(r10), (int)(0));
-    v3 = __lvsl((const void *)(r9), (int)(0));
-    v2 = __lvsl((const void *)(r31), (int)(0));
-    v1 = __vperm(v53, v51, v4);
-    v31 = __vperm(v52, v49, v3);
-    v47 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    v30 = __vperm(v50, v48, v2);
-    v46 = *(const __vector4 *)(r8);
-    v4 = __lvsl((const void *)(r8), (int)(0));
-    v12 = __vmrghb(v13, v1);
-    v11 = __vmrghb(v13, v31);
-    v10 = __vmrghb(v13, v30);
-    v3 = __vperm(v46, v47, v4);
-    v2 = __vslh(v12, v0);
-    v1 = __vslh(v11, v0);
-    v31 = __vslh(v10, v0);
-    v30 = __vmrghb(v13, v3);
-    v29 = __vadduhm(v9, v12);
-    v28 = __vadduhm(v2, v12);
-    v27 = __vadduhm(v1, v11);
-    v26 = __vadduhm(v31, v10);
-    *(__vector4 *)(r30) = v29;
-    v25 = __vadduhm(v28, v11);
-    v24 = __vadduhm(v27, v10);
-    v23 = __vadduhm(v26, v30);
-    *(__vector4 *)(r29) = v25;
-    *(__vector4 *)(r28) = v24;
-    *(__vector4 *)(r27) = v23;
-    goto L_830E0578;
-L_830E0574:
-    if (((int)(r7) < (int)(8))) goto L_830E0604;
-L_830E0578:
-    r10 = r3 + (8);
-    r9 = (r4 << 1);
-    r3 = ((unsigned int)stack) + (32);
-    if (((int)(r7) <= (int)(0))) goto L_830E0604;
-    r8 = r7 + (-1);
-    r11 = r9 + r10;
-    r8 = (r8 >> 1);
-    r7 = r10 - r9;
-    r8 = r8 + (1);
-    r29 = r4 - r9;
-    r10 = r3 + (-48);
-    ctr = r8;
-L_830E05AC:
-    r28 = (unsigned int)(*(const unsigned char *)(((const char *)(r29) + (int)(r11))));
-    r4 = (unsigned int)(*(const unsigned char *)((r11)));
-    r3 = r8 + r3;
-    r8 = r28 + r31;
-    r11 = r11 + r9;
-    r8 = r8 + r4;
-    r4 = r3 + r28;
-    r3 = r8;
-    *(unsigned short *)(((char *)(r10) + (48))) = (unsigned short)(r4);
-    *(unsigned short *)(((char *)(r10) + (96))) = (unsigned short)(r8);
-    r10 = (unsigned int)(((char *)(r10) + (96)));
-    if (--ctr != 0) goto L_830E05AC;
-    r11 = ((unsigned int)stack) + (160);
-    r10 = ((unsigned int)stack) + (112);
-    r9 = ((unsigned int)stack) + (64);
-    r8 = ((unsigned int)stack) + (16);
-    v8 = *(const __vector4 *)(r11);
-    v7 = *(const __vector4 *)(r10);
-    v6 = *(const __vector4 *)(r9);
-    v5 = *(const __vector4 *)(r8);
-L_830E0604:
-    r11 = ((unsigned int)stack) + (32);
-    v13 = __vslh(v5, v0);
-    r10 = ((unsigned int)stack) + (208);
-    v12 = __vslh(v6, v0);
-    r9 = ((unsigned int)stack) + (256);
-    v3 = __vslh(v7, v0);
-    r8 = ((unsigned int)stack) + (80);
-    v2 = __vslh(v8, v0);
-    r7 = ((unsigned int)stack) + (128);
-    v1 = __vaddshs(v13, v5);
-    v45 = *(const __vector4 *)(r11);
-    r4 = ((unsigned int)stack) + (176);
-    v4 = *(const __vector4 *)(r10);
-    r3 = ((unsigned int)stack) + (224);
-    v9 = *(const __vector4 *)(r9);
-    r11 = ((unsigned int)stack) + (272);
-    r10 = ((unsigned int)stack) + (304);
-    v30 = __vslh(v4, v0);
-    r9 = ((unsigned int)stack) + (352);
-    v29 = __vslh(v9, v0);
-    r31 = ((unsigned int)stack) + (320);
-    v31 = __vsldoi(v5, v45, 2);
-    r30 = ((unsigned int)stack) + (368);
-    v44 = *(const __vector4 *)(r8);
-    v43 = *(const __vector4 *)(r7);
-    r8 = 1104;
-    v10 = *(const __vector4 *)(r10);
-    v21 = __vaddshs(v12, v6);
-    v42 = *(const __vector4 *)(r4);
-    v23 = __vslh(v10, v0);
-    v41 = *(const __vector4 *)(r3);
-    v28 = __vsldoi(v6, v44, 2);
-    v40 = *(const __vector4 *)(r11);
-    v27 = __vsldoi(v7, v43, 2);
-    v11 = *(const __vector4 *)(r9);
-    v25 = __vsldoi(v4, v41, 2);
-    v24 = __vsldoi(v9, v40, 2);
-    v22 = __vslh(v11, v0);
-    v20 = __vaddshs(v3, v7);
-    v26 = __vsldoi(v8, v42, 2);
-    v17 = __vaddshs(v30, v4);
-    v39 = *(const __vector4 *)(r31);
-    v15 = __vaddshs(v29, v9);
-    v38 = *(const __vector4 *)(r30);
-    v14 = __vaddshs(v1, v31);
-    v12 = *(const __vector4 *)(((const char *)(r6) + (1104)));
-    v19 = __vaddshs(v2, v8);
-    v18 = __vsldoi(v10, v39, 2);
-    v0 = __vaddshs(v23, v10);
-    v16 = __vsldoi(v11, v38, 2);
-    v13 = __vspltish(0x4);
-    v10 = __vaddshs(v21, v28);
-    v11 = __vaddshs(v22, v11);
-    r7 = 48;
-    v9 = __vaddshs(v20, v27);
-    r6 = 96;
-    v8 = __vaddshs(v19, v26);
-    r4 = 144;
-    v7 = __vaddshs(v17, v25);
-    r3 = 192;
-    v6 = __vaddshs(v15, v24);
-    r11 = 240;
-    v5 = __vaddshs(v14, v12);
-    r10 = 288;
-    v4 = __vaddshs(v0, v18);
-    r9 = 336;
-    v3 = __vaddshs(v11, v16);
-    v2 = __vaddshs(v10, v12);
-    v1 = __vaddshs(v9, v12);
-    v31 = __vaddshs(v8, v12);
-    v30 = __vaddshs(v7, v12);
-    v29 = __vaddshs(v6, v12);
-    v28 = __vsrah(v5, v13);
-    v27 = __vaddshs(v4, v12);
-    v26 = __vaddshs(v3, v12);
-    v25 = __vsrah(v2, v13);
-    v24 = __vsrah(v1, v13);
-    *(__vector4 *)(r5) = v28;
-    v23 = __vsrah(v31, v13);
-    v22 = __vsrah(v30, v13);
-    v21 = __vsrah(v29, v13);
-    v20 = __vsrah(v27, v13);
-    *(__vector4 *)(((const char *)(r5) + (48))) = v25;
-    v19 = __vsrah(v26, v13);
-    *(__vector4 *)(((const char *)(r5) + (96))) = v24;
-    *(__vector4 *)(((const char *)(r5) + (144))) = v23;
-    *(__vector4 *)(((const char *)(r5) + (192))) = v22;
-    *(__vector4 *)(((const char *)(r5) + (240))) = v21;
-    *(__vector4 *)(((const char *)(r5) + (288))) = v20;
-    *(__vector4 *)(((const char *)(r5) + (336))) = v19;
-    return v1;
+// The VMX loads align down. The permute selects eight pixels at the original byte address.
+static __forceinline Vec loadRow(const Pixel *p)
+{
+    Vec lo = *(const Vec *)p;
+    Vec hi = *(const Vec *)(p + 16);
+    return __vmrghb(__vspltisb(0), __vperm(lo, hi, __lvsl(p, 0)));
+}
+
+static __forceinline Vec interpolate(Vec a, Vec b)
+{
+    return __vadduhm(__vadduhm(__vslh(a, __vspltish(1)), a), b);
+}
+
+void fn_830E03C8(const Pixel *src, int stride, Vec *out, const Vec *context, int size)
+{
+    // Each row spans 24 halfwords. The vertical pass keeps the factor of four.
+    Vec rows[48];
+    int height = (size + 1) * 8;
+    int i;
+    const Pixel *edge;
+    unsigned short *dst;
+    Vec a, b, c, d, e;
+    const Pixel *p0 = src;
+    const Pixel *p1 = src + stride;
+    const Pixel *p2 = src + 2 * stride;
+    const Pixel *p3 = p2 + stride;
+    const Pixel *p4 = src + 4 * stride;
+
+    a = loadRow(p0);
+    b = loadRow(p1);
+    c = loadRow(p2);
+    d = loadRow(p3);
+    e = loadRow(p4);
+    rows[0] = interpolate(a, b);
+    rows[3] = interpolate(b, c);
+    rows[6] = interpolate(c, d);
+    rows[9] = interpolate(d, e);
+
+    if (height == 8) {
+        const Pixel *p5 = p4 + stride;
+        const Pixel *p6 = p5 + stride;
+        const Pixel *p7 = p6 + stride;
+        const Pixel *p8 = src + 8 * stride;
+        a = loadRow(p5);
+        b = loadRow(p6);
+        c = loadRow(p7);
+        d = loadRow(p8);
+        rows[12] = interpolate(e, a);
+        rows[15] = interpolate(a, b);
+        rows[18] = interpolate(b, c);
+        rows[21] = interpolate(c, d);
+    }
+
+    // Supply the ninth column for horizontal interpolation, two rows at a time.
+    if (height >= 8) {
+        int step = stride << 1;
+        dst = (unsigned short *)&rows[1];
+        edge = src + 8;
+        for (i = 0; i < height; i += 2) {
+            Pixel x = edge[0];
+            Pixel y = edge[stride];
+            Pixel z = edge[step];
+            dst[0] = x + (x << 1) + y;
+            dst[24] = y + (y << 1) + z;
+            edge += step;
+            dst += 48;
+        }
+    }
+    // Finish the 8x8 block with a horizontal 3:1 blend and a single rounding step.
+    {
+        Vec rounding = context[0x450 / 16];
+        Vec one = __vspltish(1);
+        Vec four = __vspltish(4);
+        Vec p0 = rows[0];
+        Vec p1 = rows[3];
+        Vec p2 = rows[6];
+        Vec p3 = rows[9];
+        Vec p4 = rows[12];
+        Vec p5 = rows[15];
+        Vec p6 = rows[18];
+        Vec p7 = rows[21];
+        Vec q0 = __vsldoi(p0, rows[1], 2);
+        Vec q1 = __vsldoi(p1, rows[4], 2);
+        Vec q2 = __vsldoi(p2, rows[7], 2);
+        Vec q3 = __vsldoi(p3, rows[10], 2);
+        Vec q4 = __vsldoi(p4, rows[13], 2);
+        Vec q5 = __vsldoi(p5, rows[16], 2);
+        Vec q6 = __vsldoi(p6, rows[19], 2);
+        Vec q7 = __vsldoi(p7, rows[22], 2);
+        p0 = __vaddshs(__vslh(p0, one), p0);
+        p1 = __vaddshs(__vslh(p1, one), p1);
+        p2 = __vaddshs(__vslh(p2, one), p2);
+        p3 = __vaddshs(__vslh(p3, one), p3);
+        p4 = __vaddshs(__vslh(p4, one), p4);
+        p5 = __vaddshs(__vslh(p5, one), p5);
+        p6 = __vaddshs(__vslh(p6, one), p6);
+        p7 = __vaddshs(__vslh(p7, one), p7);
+        p0 = __vaddshs(p0, q0);
+        p1 = __vaddshs(p1, q1);
+        p2 = __vaddshs(p2, q2);
+        p3 = __vaddshs(p3, q3);
+        p4 = __vaddshs(p4, q4);
+        p5 = __vaddshs(p5, q5);
+        p6 = __vaddshs(p6, q6);
+        p7 = __vaddshs(p7, q7);
+        out[0] = __vsrah(__vaddshs(p0, rounding), four);
+        out[3] = __vsrah(__vaddshs(p1, rounding), four);
+        out[6] = __vsrah(__vaddshs(p2, rounding), four);
+        out[9] = __vsrah(__vaddshs(p3, rounding), four);
+        out[12] = __vsrah(__vaddshs(p4, rounding), four);
+        out[15] = __vsrah(__vaddshs(p5, rounding), four);
+        out[18] = __vsrah(__vaddshs(p6, rounding), four);
+        out[21] = __vsrah(__vaddshs(p7, rounding), four);
+    }
 }

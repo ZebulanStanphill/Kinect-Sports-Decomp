@@ -12,11 +12,138 @@
  * code sit between its @@ begin/end markers, in address order; the diff tool
  * replaces one region with a candidate to test it in place. */
 
+struct EmitterVirtual {
+    virtual void _v0() = 0;
+    virtual void _v1() = 0;
+    virtual void _v2() = 0;
+    virtual void _v3() = 0;
+    virtual void _v4() = 0;
+    virtual void _v5() = 0;
+    virtual void _v6() = 0;
+    virtual void _v7() = 0;
+    virtual void _v8() = 0;
+    virtual void _v9() = 0;
+    virtual void _v10() = 0;
+    virtual void _v11() = 0;
+    virtual void _v12() = 0;
+    virtual void _v13() = 0;
+    virtual void _v14() = 0;
+    virtual void _v15() = 0;
+    virtual void _v16() = 0;
+    virtual void _v17() = 0;
+    virtual void _v18() = 0;
+    virtual void _v19() = 0;
+    virtual void _v20() = 0;
+    virtual void _v21() = 0;
+    virtual void _v22() = 0;
+    virtual void _v23() = 0;
+    virtual void _v24() = 0;
+    virtual void _v25() = 0;
+    virtual void _v26() = 0;
+    virtual void _v27() = 0;
+    virtual void _v28() = 0;
+    virtual void _v29() = 0;
+    virtual void _v30() = 0;
+    virtual void _v31() = 0;
+    virtual void _v32() = 0;
+    virtual void _v33() = 0;
+    virtual void _v34() = 0;
+    virtual void _v35() = 0;
+    virtual void _v36() = 0;
+    virtual void _v37() = 0;
+    virtual void _v38() = 0;
+    virtual void _v39() = 0;
+    virtual void _v40() = 0;
+    virtual void _v41() = 0;
+    virtual void _v42() = 0;
+    virtual void _v43() = 0;
+    virtual void _v44() = 0;
+    virtual void _v45() = 0;
+    virtual void _v46() = 0;
+    virtual void _v47() = 0;
+    virtual void _v48() = 0;
+    virtual void _v49() = 0;
+    virtual void _v50() = 0;
+    virtual void _v51() = 0;
+    virtual void _v52() = 0;
+    virtual void _v53() = 0;
+    virtual void _v54() = 0;
+    virtual void _v55() = 0;
+    virtual void _v56() = 0;
+    virtual void _v57() = 0;
+    virtual void _v58() = 0;
+    virtual void _v59() = 0;
+    virtual void _v60() = 0;
+    virtual void _v61() = 0;
+    virtual void _v62() = 0;
+    virtual void _v63() = 0;
+    virtual void _v64() = 0;
+    virtual void _v65() = 0;
+    virtual void _v66() = 0;
+    virtual void _v67() = 0;
+    virtual void _v68() = 0;
+    virtual void _v69() = 0;
+    virtual void _v70() = 0;
+    virtual void _v71() = 0;
+    virtual void _v72() = 0;
+    virtual void _v73() = 0;
+    virtual void _v74() = 0;
+    virtual void _v75() = 0;
+    virtual void _v76() = 0;
+    virtual void _v77() = 0;
+    virtual void _v78() = 0;
+    virtual void _v79() = 0;
+    virtual void _v80() = 0;
+    virtual void _v81() = 0;
+    virtual void _v82() = 0;
+    virtual void _v83() = 0;
+    virtual void _v84() = 0;
+    virtual void _v85() = 0;
+    virtual void _v86() = 0;
+    virtual void _v87() = 0;
+    virtual void _v88() = 0;
+    virtual void _v89() = 0;
+    virtual void _v90() = 0;
+    virtual void _v91() = 0;
+    virtual void _v92() = 0;
+    virtual void _v93() = 0;
+    virtual void _v94() = 0;
+    virtual void _v95() = 0;
+    virtual void _v96() = 0;
+    virtual void _v97() = 0;
+    virtual void _v98() = 0;
+    virtual void _v99() = 0;
+    virtual void _v100() = 0;
+    virtual void _v101() = 0;
+    virtual void _v102() = 0;
+    virtual void _v103() = 0;
+    virtual void _v104() = 0;
+    virtual void _v105() = 0;
+    virtual void _v106() = 0;
+    virtual void _v107() = 0;
+    virtual void _v108() = 0;
+    virtual void _v109() = 0;
+    virtual void _v110() = 0;
+    virtual void _v111() = 0;
+    virtual void _v112() = 0;
+    virtual void _v113() = 0;
+    virtual void _v114() = 0;
+    virtual void _v115() = 0;
+    virtual void _v116() = 0;
+    virtual void _v117() = 0;
+    virtual void _v118() = 0;
+    virtual void _v119() = 0;
+    virtual void _v120() = 0;
+    virtual int EmitOp(unsigned op, const char *dst, const char *x, const char *y) = 0;
+};
+
+extern "C" {
+
 typedef char *va_list;
 
 typedef struct Emitter {
     /* The VMX and XMVector backends share this virtual method table. */
-    int (**ops)();
+    int (**ops)(...);
     unsigned field04, operandCount, field0c;
     unsigned **registers;
     unsigned **operands;
@@ -549,7 +676,7 @@ int fn_82942568(Emitter *e, int invert, const char *dst, const char *x, const ch
     unsigned i, op = invert ? 0x73a00000 : 0x73900000;
     char tmp[32], name[32];
     fn_82936290(tmp, 32, "p->xSR0[%d]");
-    EMIT(e->ops[0x1e4 / 4](e, op, tmp, x, y));
+    EMIT(((EmitterVirtual *)e)->EmitOp(op, tmp, x, y));
     EMIT(fn_82941178(e));
     EMIT(fn_829410A8(e, "p->xUR1 = "));
     EMIT(e->ops[0x184 / 4](e, "p->xCR0", 3, 3, 3, 3));
@@ -716,7 +843,7 @@ int fn_82942B98(Emitter *e, const char *dst, const char *src, const char *y, con
         EMIT(fn_829410A8(e, ";\r\n"));
     }
     fn_82936290(tmp, 0x20, "p->xSR1[%d]");
-    EMIT(e->ops[0x1e4 / 4](e, 0x73a00000, tmp, "p->xUR1", tmp));
+    EMIT(((EmitterVirtual *)e)->EmitOp(0x73a00000, tmp, "p->xUR1", tmp));
     for (i = 0; i < e->count; i++) {
         EMIT(fn_82941178(e));
         fn_828F6FA8(input, 0x20, src, i, i);
@@ -750,7 +877,7 @@ int fn_82942B98(Emitter *e, const char *dst, const char *src, const char *y, con
         EMIT(fn_829410A8(e, ";\r\n"));
     }
     fn_82936290(tmp, 0x20, "p->xSR1[%d]");
-    EMIT(e->ops[0x1e4 / 4](e, 0x73a00000, tmp, "p->xUR1", tmp));
+    EMIT(((EmitterVirtual *)e)->EmitOp(0x73a00000, tmp, "p->xUR1", tmp));
     for (i = 0; i < e->count; i++) {
         EMIT(fn_82941178(e));
         fn_828F6FA8(other, 0x20, "p->xSR1[%d]", i);
@@ -875,7 +1002,7 @@ int fn_82943CF0(Emitter *e, const char *src, unsigned x, unsigned y, unsigned z,
 
 /* @@ begin fn_82943DC8 */
 
-void fn_82943DC8(void *param_1, const char *param_2, const char *param_3)
+void fn_82943DC8(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vand(%s, %s)", param_2, param_3);
 }
@@ -884,7 +1011,7 @@ void fn_82943DC8(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82943E00 */
 
-void fn_82943E00(void *param_1, const char *param_2, const char *param_3)
+void fn_82943E00(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vandc(%s, %s)", param_2, param_3);
 }
@@ -893,7 +1020,7 @@ void fn_82943E00(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82943E38 */
 
-void fn_82943E38(void *param_1, const char *param_2, const char *param_3)
+void fn_82943E38(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vor(%s, %s)", param_2, param_3);
 }
@@ -902,7 +1029,7 @@ void fn_82943E38(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82943E70 */
 
-void fn_82943E70(void *param_1, const char *param_2, const char *param_3)
+void fn_82943E70(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vxor(%s, %s)", param_2, param_3);
 }
@@ -911,7 +1038,7 @@ void fn_82943E70(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82943EA8 */
 
-void fn_82943EA8(void *param_1)
+void fn_82943EA8(Emitter *param_1)
 {
     fn_829410A8(param_1, "__vspltisw(0)");
 }
@@ -920,7 +1047,7 @@ void fn_82943EA8(void *param_1)
 
 /* @@ begin fn_82943ED0 */
 
-void fn_82943ED0(void *param_1)
+void fn_82943ED0(Emitter *param_1)
 {
     fn_829410A8(param_1, "__vspltisw(-1)");
 }
@@ -929,7 +1056,7 @@ void fn_82943ED0(void *param_1)
 
 /* @@ begin fn_82943EF8 */
 
-void fn_82943EF8(void *param_1, const char *param_2, const char *param_3, const char *param_4)
+void fn_82943EF8(Emitter *param_1, const char *param_2, const char *param_3, const char *param_4)
 {
     fn_829410A8(param_1, "__vsel(%s, %s, %s)", param_2, param_3, param_4);
 }
@@ -938,7 +1065,7 @@ void fn_82943EF8(void *param_1, const char *param_2, const char *param_3, const 
 
 /* @@ begin fn_82943F30 */
 
-void fn_82943F30(void *param_1, const char *param_2)
+void fn_82943F30(Emitter *param_1, const char *param_2)
 {
     fn_829410A8(param_1, "__vrfin(%s)", param_2);
 }
@@ -947,7 +1074,7 @@ void fn_82943F30(void *param_1, const char *param_2)
 
 /* @@ begin fn_82943F60 */
 
-void fn_82943F60(void *param_1, const char *param_2, const char *param_3)
+void fn_82943F60(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vcfux(%s, %d)", param_2, param_3);
 }
@@ -956,7 +1083,7 @@ void fn_82943F60(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82943F98 */
 
-void fn_82943F98(void *param_1, const char *param_2, const char *param_3)
+void fn_82943F98(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vctuxs(%s, %d)", param_2, param_3);
 }
@@ -965,7 +1092,7 @@ void fn_82943F98(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82943FD0 */
 
-void fn_82943FD0(void *param_1, const char *param_2, const char *param_3)
+void fn_82943FD0(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vcfsx(%s, %d)", param_2, param_3);
 }
@@ -974,7 +1101,7 @@ void fn_82943FD0(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82944008 */
 
-void fn_82944008(void *param_1, const char *param_2, const char *param_3)
+void fn_82944008(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vctsxs(%s, %d)", param_2, param_3);
 }
@@ -983,7 +1110,7 @@ void fn_82944008(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82944040 */
 
-void fn_82944040(void *param_1, const char *param_2)
+void fn_82944040(Emitter *param_1, const char *param_2)
 {
     fn_829410A8(param_1, "__vupkhsh(%s)", param_2);
 }
@@ -992,7 +1119,7 @@ void fn_82944040(void *param_1, const char *param_2)
 
 /* @@ begin fn_82944070 */
 
-void fn_82944070(void *param_1, const char *param_2)
+void fn_82944070(Emitter *param_1, const char *param_2)
 {
     fn_829410A8(param_1, "__vupklsh(%s)", param_2);
 }
@@ -1001,7 +1128,7 @@ void fn_82944070(void *param_1, const char *param_2)
 
 /* @@ begin fn_829440A0 */
 
-void fn_829440A0(void *param_1, const char *param_2, const char *param_3)
+void fn_829440A0(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vspltb(%s, %d)", param_2, param_3);
 }
@@ -1066,14 +1193,14 @@ int fn_82944300(Emitter *e, const char *dst, const char *src)
 /* @@ begin fn_82944368 */
 int fn_82944368(Emitter *e, const char *src, unsigned index)
 {
-    return fn_829410A8(e, "__vsldoi(%s, %s, %d)", src, src, (-index & 3U) << 2);
+    return fn_829410A8(e, "__vsldoi(%s, %s, %d)", src, src, ((0U - index) & 3U) << 2);
 }
 
 /* @@ end fn_82944368 */
 
 /* @@ begin fn_829443A8 */
 
-void fn_829443A8(void *param_1, const char *param_2, const char *param_3)
+void fn_829443A8(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vminfp(%s, %s)", param_2, param_3);
 }
@@ -1082,7 +1209,7 @@ void fn_829443A8(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_829443E0 */
 
-void fn_829443E0(void *param_1, const char *param_2, const char *param_3)
+void fn_829443E0(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vmaxfp(%s, %s)", param_2, param_3);
 }
@@ -1091,7 +1218,7 @@ void fn_829443E0(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82944418 */
 
-void fn_82944418(void *param_1, const char *param_2)
+void fn_82944418(Emitter *param_1, const char *param_2)
 {
     fn_829410A8(param_1, "__vlogefp(%s)", param_2);
 }
@@ -1100,7 +1227,7 @@ void fn_82944418(void *param_1, const char *param_2)
 
 /* @@ begin fn_82944448 */
 
-void fn_82944448(void *param_1, const char *param_2)
+void fn_82944448(Emitter *param_1, const char *param_2)
 {
     fn_829410A8(param_1, "__vexptefp(%s)", param_2);
 }
@@ -1109,7 +1236,7 @@ void fn_82944448(void *param_1, const char *param_2)
 
 /* @@ begin fn_82944478 */
 
-void fn_82944478(void *param_1, const char *param_2, const char *param_3)
+void fn_82944478(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vsubfp(%s, %s)", param_2, param_3);
 }
@@ -1118,7 +1245,7 @@ void fn_82944478(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_829444B0 */
 
-void fn_829444B0(void *param_1, const char *param_2, const char *param_3)
+void fn_829444B0(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vmulfp(%s, %s)", param_2, param_3);
 }
@@ -1127,7 +1254,7 @@ void fn_829444B0(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_829444E8 */
 
-void fn_829444E8(void *param_1, const char *param_2, const char *param_3, const char *param_4)
+void fn_829444E8(Emitter *param_1, const char *param_2, const char *param_3, const char *param_4)
 {
     fn_829410A8(param_1, "__vmaddfp(%s, %s, %s)", param_2, param_3, param_4);
 }
@@ -1181,7 +1308,7 @@ int fn_82944520(Emitter *e, unsigned op, const char *dst, const char *x, const c
 /* @@ end fn_82944520 */
 
 /* @@ begin fn_82944730 */
-void fn_82944730(void *p, const char *a, const char *b)
+void fn_82944730(Emitter *p, const char *a, const char *b)
 {
     if (fn_82941178(p) >= 0)
         fn_829410A8(p, "__vcmpequwR(%s, %s, &p->xCondition);\r\n", a, b);
@@ -1191,7 +1318,7 @@ void fn_82944730(void *p, const char *a, const char *b)
 
 /* @@ begin fn_82944778 */
 
-void fn_82944778(void *param_1)
+void fn_82944778(Emitter *param_1)
 {
     fn_829410A8(param_1, "(((p->xCondition) & 0x80) != 0x80)");
 }
@@ -1517,7 +1644,7 @@ int fn_82945AD0(Emitter *e, const char *src, unsigned x, unsigned y, unsigned z,
 
 /* @@ begin fn_82945B88 */
 
-void fn_82945B88(void *param_1, const char *param_2, const char *param_3)
+void fn_82945B88(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMVectorAndInt(%s, %s)", param_2, param_3);
 }
@@ -1526,7 +1653,7 @@ void fn_82945B88(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82945BC0 */
 
-void fn_82945BC0(void *param_1, const char *param_2, const char *param_3)
+void fn_82945BC0(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMVectorAndCInt(%s, %s)", param_2, param_3);
 }
@@ -1535,7 +1662,7 @@ void fn_82945BC0(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82945BF8 */
 
-void fn_82945BF8(void *param_1, const char *param_2, const char *param_3)
+void fn_82945BF8(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMVectorOrInt(%s, %s)", param_2, param_3);
 }
@@ -1544,7 +1671,7 @@ void fn_82945BF8(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82945C30 */
 
-void fn_82945C30(void *param_1, const char *param_2, const char *param_3)
+void fn_82945C30(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMVectorXorInt(%s, %s)", param_2, param_3);
 }
@@ -1553,7 +1680,7 @@ void fn_82945C30(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82945C68 */
 
-void fn_82945C68(void *param_1)
+void fn_82945C68(Emitter *param_1)
 {
     fn_829410A8(param_1, "XMVectorZero()");
 }
@@ -1562,7 +1689,7 @@ void fn_82945C68(void *param_1)
 
 /* @@ begin fn_82945C90 */
 
-void fn_82945C90(void *param_1)
+void fn_82945C90(Emitter *param_1)
 {
     fn_829410A8(param_1, "XMVectorTrueInt()");
 }
@@ -1571,7 +1698,7 @@ void fn_82945C90(void *param_1)
 
 /* @@ begin fn_82945CB8 */
 
-void fn_82945CB8(void *param_1, const char *param_2, const char *param_3, const char *param_4)
+void fn_82945CB8(Emitter *param_1, const char *param_2, const char *param_3, const char *param_4)
 {
     fn_829410A8(param_1, "XMVectorSelect(%s, %s, %s)", param_2, param_3, param_4);
 }
@@ -1580,7 +1707,7 @@ void fn_82945CB8(void *param_1, const char *param_2, const char *param_3, const 
 
 /* @@ begin fn_82945CF0 */
 
-void fn_82945CF0(void *param_1, const char *param_2)
+void fn_82945CF0(Emitter *param_1, const char *param_2)
 {
     fn_829410A8(param_1, "XMVectorRound(%s)", param_2);
 }
@@ -1589,7 +1716,7 @@ void fn_82945CF0(void *param_1, const char *param_2)
 
 /* @@ begin fn_82945D20 */
 
-void fn_82945D20(void *param_1, const char *param_2, const char *param_3)
+void fn_82945D20(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMConvertVectorUIntToFloat(%s, %d)", param_2, param_3);
 }
@@ -1598,7 +1725,7 @@ void fn_82945D20(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82945D58 */
 
-void fn_82945D58(void *param_1, const char *param_2, const char *param_3)
+void fn_82945D58(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMConvertVectorFloatToUInt(%s, %d)", param_2, param_3);
 }
@@ -1607,7 +1734,7 @@ void fn_82945D58(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82945D90 */
 
-void fn_82945D90(void *param_1, const char *param_2, const char *param_3)
+void fn_82945D90(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMConvertVectorIntToFloat(%s, %d)", param_2, param_3);
 }
@@ -1616,7 +1743,7 @@ void fn_82945D90(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82945DC8 */
 
-void fn_82945DC8(void *param_1, const char *param_2, const char *param_3)
+void fn_82945DC8(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMConvertVectorFloatToInt(%s, %d)", param_2, param_3);
 }
@@ -1625,7 +1752,7 @@ void fn_82945DC8(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82945E00 */
 
-void fn_82945E00(void *param_1, const char *param_2, const char *param_3)
+void fn_82945E00(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "__vpkswss(%s, %s)", param_2, param_3);
 }
@@ -1634,7 +1761,7 @@ void fn_82945E00(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82945E38 */
 
-void fn_82945E38(void *param_1, const char *param_2, const char *param_3)
+void fn_82945E38(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMStoreFloat4A16((XMFLOAT4A16*)%s, %s)", param_2, param_3);
 }
@@ -1642,7 +1769,7 @@ void fn_82945E38(void *param_1, const char *param_2, const char *param_3)
 /* @@ end fn_82945E38 */
 
 /* @@ begin fn_82945E70 */
-void fn_82945E70(void *p, const char *a, const char *b)
+void fn_82945E70(Emitter *p, const char *a, const char *b)
 {
     if (fn_82941178(p) >= 0)
         fn_829410A8(p, "%s = XMLoadFloat4((XMFLOAT4*)%s);\r\n", b, a);
@@ -1651,7 +1778,7 @@ void fn_82945E70(void *p, const char *a, const char *b)
 /* @@ end fn_82945E70 */
 
 /* @@ begin fn_82945EB8 */
-void fn_82945EB8(void *p, const char *a, const char *b)
+void fn_82945EB8(Emitter *p, const char *a, const char *b)
 {
     if (fn_82941178(p) >= 0)
         fn_829410A8(p, "XMStoreFloat4((XMFLOAT4*)%s, %s);\r\n", a, b);
@@ -1661,7 +1788,7 @@ void fn_82945EB8(void *p, const char *a, const char *b)
 
 /* @@ begin fn_82945F00 */
 
-void fn_82945F00(void *param_1, const char *param_2)
+void fn_82945F00(Emitter *param_1, const char *param_2)
 {
     fn_829410A8(param_1, "__lvx(%s, 0)", param_2);
 }
@@ -1670,7 +1797,7 @@ void fn_82945F00(void *param_1, const char *param_2)
 
 /* @@ begin fn_82945F30 */
 
-void fn_82945F30(void *param_1, const char *param_2, const char *param_3)
+void fn_82945F30(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMVectorRotateRight(%s, %d)", param_2, param_3);
 }
@@ -1680,14 +1807,14 @@ void fn_82945F30(void *param_1, const char *param_2, const char *param_3)
 /* @@ begin fn_82945F68 */
 int fn_82945F68(Emitter *e, const char *src, unsigned index)
 {
-    return fn_829410A8(e, "__vsldoi(%s, %s, %d)", src, src, -index & 0xf);
+    return fn_829410A8(e, "__vsldoi(%s, %s, %d)", src, src, (0U - index) & 0xf);
 }
 
 /* @@ end fn_82945F68 */
 
 /* @@ begin fn_82945FA8 */
 
-void fn_82945FA8(void *param_1, const char *param_2, const char *param_3)
+void fn_82945FA8(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMVectorMinimize(%s, %s)", param_2, param_3);
 }
@@ -1696,7 +1823,7 @@ void fn_82945FA8(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82945FE0 */
 
-void fn_82945FE0(void *param_1, const char *param_2, const char *param_3)
+void fn_82945FE0(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMVectorMaximize(%s, %s)", param_2, param_3);
 }
@@ -1705,7 +1832,7 @@ void fn_82945FE0(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_82946018 */
 
-void fn_82946018(void *param_1, const char *param_2)
+void fn_82946018(Emitter *param_1, const char *param_2)
 {
     fn_829410A8(param_1, "XMVectorLogEst(%s)", param_2);
 }
@@ -1714,7 +1841,7 @@ void fn_82946018(void *param_1, const char *param_2)
 
 /* @@ begin fn_82946048 */
 
-void fn_82946048(void *param_1, const char *param_2)
+void fn_82946048(Emitter *param_1, const char *param_2)
 {
     fn_829410A8(param_1, "XMVectorExpEst(%s)", param_2);
 }
@@ -1723,7 +1850,7 @@ void fn_82946048(void *param_1, const char *param_2)
 
 /* @@ begin fn_82946078 */
 
-void fn_82946078(void *param_1, const char *param_2, const char *param_3)
+void fn_82946078(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMVectorSubtract(%s, %s)", param_2, param_3);
 }
@@ -1732,7 +1859,7 @@ void fn_82946078(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_829460B0 */
 
-void fn_829460B0(void *param_1, const char *param_2, const char *param_3)
+void fn_829460B0(Emitter *param_1, const char *param_2, const char *param_3)
 {
     fn_829410A8(param_1, "XMVectorMultiply(%s, %s)", param_2, param_3);
 }
@@ -1741,7 +1868,7 @@ void fn_829460B0(void *param_1, const char *param_2, const char *param_3)
 
 /* @@ begin fn_829460E8 */
 
-void fn_829460E8(void *param_1, const char *param_2, const char *param_3, const char *param_4)
+void fn_829460E8(Emitter *param_1, const char *param_2, const char *param_3, const char *param_4)
 {
     fn_829410A8(param_1, "XMVectorMultilyAdd(%s, %s, %s)", param_2, param_3, param_4);
 }
@@ -1790,7 +1917,7 @@ int fn_82946120(Emitter *e, unsigned op, const char *dst, const char *x, const c
 /* @@ end fn_82946120 */
 
 /* @@ begin fn_829462C8 */
-void fn_829462C8(void *p, const char *a, const char *b)
+void fn_829462C8(Emitter *p, const char *a, const char *b)
 {
     if (fn_82941178(p) >= 0)
         fn_829410A8(p, "p->xCondition = XMVector4EqualIntR(%s, %s);\r\n", a, b);
@@ -1800,7 +1927,7 @@ void fn_829462C8(void *p, const char *a, const char *b)
 
 /* @@ begin fn_82946310 */
 
-void fn_82946310(void *param_1)
+void fn_82946310(Emitter *param_1)
 {
     fn_829410A8(param_1, "XMComparisonAnyFalse(p->xCondition)");
 }
@@ -1850,7 +1977,7 @@ int fn_82946338(Emitter *e, const char *a, const char *b)
 
 /* @@ begin fn_82946480 */
 typedef struct OutputBuffer_82946480 {
-    void *(**ops)();
+    void *(**ops)(...);
 } OutputBuffer_82946480;
 
 extern int fn_82960C40(Emitter *, OutputBuffer_82946480 **);
@@ -2165,7 +2292,7 @@ int fn_82946D68(Emitter *e, unsigned *item, unsigned unused, int input)
         }
         reg = e->registers[item[1]];
         if (reg[1] & 0x10) {
-            int (*getRegister)() = e->ops[0x15c / 4];
+            int (*getRegister)(...) = e->ops[0x15c / 4];
             special |= (int)(e->flags << 7) >> 31;
             EMIT(getRegister(e, item, &code.number, &code.type));
         } else {
@@ -2495,7 +2622,7 @@ int fn_82947FF0(Emitter *e, const char *dst, int invert, int clear)
     EMIT(e->ops[0x14c / 4](e, e->inst->indices + width, width, 0xf0000, &sw[1]));
     EMIT(fn_82947568(e, 0, 2, tokens, ids, sw, left, 32, right, 32, 0, 0, 0));
     fn_82936290(tmp, 32, "p->xSR0[%d]");
-    EMIT(e->ops[0x1e4 / 4](e, e->inst->opcode & 0xfff00000, tmp, left, right));
+    EMIT(((EmitterVirtual *)e)->EmitOp(e->inst->opcode & 0xfff00000, tmp, left, right));
     for (i = 0; i < e->count; i++) {
         EMIT(fn_82941178(e));
         fn_828F6FA8(right, 32, "p->xSR1[%d]", i);
@@ -2573,7 +2700,7 @@ int fn_82948438(Emitter *e)
             fn_82936290(target, 32, "p->xSR0[%d]");
         else
             fn_82941320(e, dst, target, 32, 0);
-        EMIT(e->ops[0x1e4 / 4](e, e->inst->opcode & 0xfff00000, target, left, right));
+        EMIT(((EmitterVirtual *)e)->EmitOp(e->inst->opcode & 0xfff00000, target, left, right));
     }
     if (temp) {
         EMIT(fn_829414C0(e));
@@ -2883,3 +3010,5 @@ int fn_82949650(Emitter *e, EmitOp callback, const char *op, unsigned *dest, uns
 }
 
 /* @@ end fn_82949650 */
+
+} /* extern "C" */

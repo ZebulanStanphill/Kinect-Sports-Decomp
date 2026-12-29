@@ -1,256 +1,256 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned int UInt;
+typedef unsigned short Word;
+typedef unsigned char Byte;
+typedef unsigned __int64 Offset;
 
-extern int fn_82C1E828();
-extern int fn_82C1E938();
-extern int fn_82C1EAB8();
+typedef struct Source Source;
 
-/* WARNING: Inlined function: __savegprlr_23 */
-/* WARNING: Type propagation algorithm not settling */
+struct Source {
+    void *pad[3];
+    int (*Begin)(Source *, UInt);
+    void *read;
+    int (*Skip)(Source *, UInt);
+};
 
-ulonglong fn_82C229C0(void *param_1,uint param_2)
+typedef struct Header {
+    UInt pad[2];
+    UInt packetSize;
+} Header;
 
+typedef struct Packet {
+    int flag0, flag4, multiple;
+    UInt consumed;
+    Byte flags, lengthType, paddingType, sequenceType;
+    Byte pad14[6];
+    Byte payloadType, payloadWidth;
+    UInt pad1c;
+    UInt length, sequenceOffset, sequence, paddingOffset, padding;
+    UInt sendTime, payloadOffset, payloadCount;
+    Word duration;
+} Packet;
+
+typedef struct Stream {
+    Source *source;
+    Header *header;
+    Offset position, start, packetStart, nextPacket;
+    char pad28[8];
+    Packet *packet;
+    char pad34[0x50 - 0x34];
+    int state;
+} Stream;
+
+typedef struct Reader {
+    char pad[0x1c];
+    Stream *stream;
+} Reader;
+
+extern int fn_82C1E828(Reader *, Byte *, Byte **, UInt *, UInt *);
+extern int fn_82C1E938(Reader *, Word *, Byte **, UInt *, UInt *);
+extern int fn_82C1EAB8(Reader *, UInt *, Byte **, UInt *, UInt *);
+
+int fn_82C229C0(Reader *self, UInt size)
 {
-  char cVar1;
-  int *piVar2;
-  int *piVar3;
-  byte bVar4;
-  ulonglong uVar5;
-  int iVar6;
-  uint uVar7;
-  uint uVar8;
-  byte abStack_70 [4];
-  uint auStack_6c [7];
-  
-  piVar2 = *(int **)((int)param_1 + 0x1c);
-  auStack_6c[3] = 0;
-  auStack_6c[2] = 0;
-  uVar8 = 0;
-  abStack_70[0] = 0;
-  uVar5 = (**(code **)(*piVar2 + 0xc))(*piVar2);
-  if ((int)uVar5 < 0) {
-LAB_82c22e0c:
-    if ((uVar5 & 0xffffffff) == 0x80500001) {
-      uVar8 = *(uint *)(piVar2[1] + 8);
-      piVar2[0x14] = 5;
-      *(ulonglong *)(piVar2 + 8) = (ulonglong)uVar8 + *(longlong *)(piVar2 + 6);
+    Stream *stream = self->stream;
+    Byte *data = 0;
+    UInt count = 0;
+    UInt used = 0, remaining;
+    Byte value = 0;
+    Packet *packet;
+    int hr;
+
+    hr = stream->source->Begin(stream->source, size);
+    if (hr < 0)
+        goto done;
+    packet = stream->packet;
+    switch (packet->lengthType) {
+    case 1: {
+        remaining = 1;
+        if (used + 1 > size) {
+            hr = 0x80500017;
+            goto done;
+        }
+        used += 1;
+        hr = fn_82C1E828(self, &value, &data, &count, &remaining);
+        if (hr < 0)
+            goto done;
+        packet->length = value;
+        packet->consumed += 1;
+        break;
     }
-  }
-  else {
-    piVar3 = (int *)piVar2[0xc];
-    cVar1 = *(char *)((int)piVar3 + 0x11);
-    if (cVar1 == '\x01') {
-      auStack_6c[1] = 1;
-      if (param_2 != 0) {
-        uVar8 = 1;
-        iVar6 = fn_82C1E828(param_1,abStack_70,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1);
-        uVar5 = (ulonglong)iVar6;
-        if (-1 < iVar6) {
-          uVar7 = (uint)abStack_70[0];
-          iVar6 = piVar3[3] + 1;
-LAB_82c22b0c:
-          piVar3[8] = uVar7;
-LAB_82c22b10:
-          piVar3[3] = iVar6;
-          goto LAB_82c22b14;
+    case 2: {
+        Word number = 0;
+        remaining = 2;
+        if (used + 2 > size) {
+            hr = 0x80500017;
+            goto done;
         }
-        goto LAB_82c22e0c;
-      }
+        used += 2;
+        hr = fn_82C1E938(self, &number, &data, &count, &remaining);
+        if (hr < 0)
+            goto done;
+        packet->length = number;
+        packet->consumed += 2;
+        break;
     }
-    else if (cVar1 == '\x02') {
-      auStack_6c[0] = auStack_6c[0] & 0xffff;
-      auStack_6c[1] = 2;
-      if (1 < param_2) {
-        uVar8 = 2;
-        iVar6 = fn_82C1E938(param_1,auStack_6c,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1);
-        uVar5 = (ulonglong)iVar6;
-        if (-1 < iVar6) {
-          uVar7 = auStack_6c[0] >> 0x10;
-          iVar6 = piVar3[3] + 2;
-          goto LAB_82c22b0c;
+    case 3: {
+        UInt number = 0;
+        remaining = 4;
+        if (used + 4 > size) {
+            hr = 0x80500017;
+            goto done;
         }
-        goto LAB_82c22e0c;
-      }
+        used += 4;
+        hr = fn_82C1EAB8(self, &number, &data, &count, &remaining);
+        if (hr < 0)
+            goto done;
+        packet->length = number;
+        packet->consumed += 4;
+        break;
     }
-    else if (cVar1 == '\x03') {
-      auStack_6c[0] = 0;
-      auStack_6c[1] = 4;
-      if (3 < param_2) {
-        uVar8 = 4;
-        iVar6 = fn_82C1EAB8(param_1,auStack_6c,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1);
-        uVar5 = (ulonglong)iVar6;
-        if (iVar6 < 0) goto LAB_82c22e0c;
-        iVar6 = piVar3[3] + 4;
-        piVar3[8] = auStack_6c[0];
-        goto LAB_82c22b10;
-      }
     }
-    else {
-LAB_82c22b14:
-      cVar1 = *(char *)((int)piVar3 + 0x13);
-      piVar3[9] = piVar3[3];
-      if (cVar1 == '\x01') {
-        uVar8 = uVar8 + 1;
-        auStack_6c[1] = 1;
-        if (uVar8 <= param_2) {
-          iVar6 = fn_82C1E828(param_1,abStack_70,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1);
-          uVar5 = (ulonglong)iVar6;
-          if (-1 < iVar6) {
-            uVar7 = (uint)abStack_70[0];
-            iVar6 = piVar3[3] + 1;
-LAB_82c22c00:
-            piVar3[10] = uVar7;
-LAB_82c22c04:
-            piVar3[3] = iVar6;
-            goto LAB_82c22c08;
-          }
-          goto LAB_82c22e0c;
+    packet->sequenceOffset = packet->consumed;
+    switch (packet->sequenceType) {
+    case 1: {
+        remaining = 1;
+        if (used + 1 > size) {
+            hr = 0x80500017;
+            goto done;
         }
-      }
-      else if (cVar1 == '\x02') {
-        uVar8 = uVar8 + 2;
-        auStack_6c[0] = auStack_6c[0] & 0xffff;
-        auStack_6c[1] = 2;
-        if (uVar8 <= param_2) {
-          iVar6 = fn_82C1E938(param_1,auStack_6c,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1);
-          uVar5 = (ulonglong)iVar6;
-          if (-1 < iVar6) {
-            uVar7 = auStack_6c[0] >> 0x10;
-            iVar6 = piVar3[3] + 2;
-            goto LAB_82c22c00;
-          }
-          goto LAB_82c22e0c;
-        }
-      }
-      else if (cVar1 == '\x03') {
-        uVar8 = uVar8 + 4;
-        auStack_6c[0] = 0;
-        auStack_6c[1] = 4;
-        if (uVar8 <= param_2) {
-          iVar6 = fn_82C1EAB8(param_1,auStack_6c,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1);
-          uVar5 = (ulonglong)iVar6;
-          if (iVar6 < 0) goto LAB_82c22e0c;
-          iVar6 = piVar3[3] + 4;
-          piVar3[10] = auStack_6c[0];
-          goto LAB_82c22c04;
-        }
-      }
-      else {
-LAB_82c22c08:
-        cVar1 = *(char *)((int)piVar3 + 0x12);
-        piVar3[0xb] = piVar3[3];
-        if (cVar1 == '\x01') {
-          uVar8 = uVar8 + 1;
-          auStack_6c[1] = 1;
-          if (uVar8 <= param_2) {
-            iVar6 = fn_82C1E828(param_1,abStack_70,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1);
-            uVar5 = (ulonglong)iVar6;
-            if (-1 < iVar6) {
-              uVar7 = (uint)abStack_70[0];
-              iVar6 = piVar3[3] + 1;
-LAB_82c22cf4:
-              piVar3[0xc] = uVar7;
-LAB_82c22cf8:
-              piVar3[3] = iVar6;
-              goto LAB_82c22cfc;
-            }
-            goto LAB_82c22e0c;
-          }
-        }
-        else if (cVar1 == '\x02') {
-          uVar8 = uVar8 + 2;
-          auStack_6c[0] = auStack_6c[0] & 0xffff;
-          auStack_6c[1] = 2;
-          if (uVar8 <= param_2) {
-            iVar6 = fn_82C1E938(param_1,auStack_6c,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1);
-            uVar5 = (ulonglong)iVar6;
-            if (-1 < iVar6) {
-              uVar7 = auStack_6c[0] >> 0x10;
-              iVar6 = piVar3[3] + 2;
-              goto LAB_82c22cf4;
-            }
-            goto LAB_82c22e0c;
-          }
-        }
-        else if (cVar1 == '\x03') {
-          uVar8 = uVar8 + 4;
-          auStack_6c[0] = 0;
-          auStack_6c[1] = 4;
-          if (uVar8 <= param_2) {
-            iVar6 = fn_82C1EAB8(param_1,auStack_6c,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1);
-            uVar5 = (ulonglong)iVar6;
-            if (iVar6 < 0) goto LAB_82c22e0c;
-            iVar6 = piVar3[3] + 4;
-            piVar3[0xc] = auStack_6c[0];
-            goto LAB_82c22cf8;
-          }
-        }
-        else {
-LAB_82c22cfc:
-          auStack_6c[1] = 6;
-          if (uVar8 + 6 <= param_2) {
-            iVar6 = fn_82C1EAB8(param_1,piVar3 + 0xd,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1);
-            uVar5 = (ulonglong)iVar6;
-            if (-1 < iVar6) {
-              piVar3[3] = piVar3[3] + 4;
-              iVar6 = fn_82C1E938(param_1,piVar3 + 0x10,auStack_6c + 3,auStack_6c + 2,auStack_6c + 1
-                                 );
-              uVar5 = (ulonglong)iVar6;
-              if (-1 < iVar6) {
-                piVar3[3] = piVar3[3] + 2;
-                if ((piVar3[1] == 0) || (*piVar3 == 0)) {
-                  piVar3[0xe] = 0;
-                  *(undefined1 *)((int)piVar3 + 0x1a) = 0;
-                  *(undefined1 *)((int)piVar3 + 0x1b) = 0;
-                  piVar3[0xf] = 1;
-                  if (piVar3[2] == 0) goto LAB_82c22e0c;
-                  auStack_6c[1] = 1;
-                  if (uVar8 + 7 <= param_2) {
-                    iVar6 = fn_82C1E828(param_1,abStack_70,auStack_6c + 3,auStack_6c + 2,
-                                        auStack_6c + 1);
-                    uVar5 = (ulonglong)iVar6;
-                    if (iVar6 < 0) goto LAB_82c22e0c;
-                    bVar4 = abStack_70[0] >> 6;
-                    *(byte *)((int)piVar3 + 0x1a) = bVar4;
-                    piVar3[0xe] = piVar3[3];
-                    if ((bVar4 == 2) || (bVar4 == 1)) {
-                      *(byte *)((int)piVar3 + 0x1b) = bVar4;
-                      piVar3[0xf] = abStack_70[0] & 0x3f;
-                      if ((abStack_70[0] & 0x3f) != 0) {
-                        piVar3[3] = piVar3[3] + 1;
-                        goto LAB_82c22e0c;
-                      }
-                    }
-                  }
-                }
-                goto LAB_82c22a44;
-              }
-            }
-            goto LAB_82c22e0c;
-          }
-        }
-      }
+        used += 1;
+        hr = fn_82C1E828(self, &value, &data, &count, &remaining);
+        if (hr < 0)
+            goto done;
+        packet->sequence = value;
+        packet->consumed += 1;
+        break;
     }
-LAB_82c22a44:
-    uVar5 = 0xffffffff80500017;
-  }
-  return uVar5;
+    case 2: {
+        Word number = 0;
+        remaining = 2;
+        if (used + 2 > size) {
+            hr = 0x80500017;
+            goto done;
+        }
+        used += 2;
+        hr = fn_82C1E938(self, &number, &data, &count, &remaining);
+        if (hr < 0)
+            goto done;
+        packet->sequence = number;
+        packet->consumed += 2;
+        break;
+    }
+    case 3: {
+        UInt number = 0;
+        remaining = 4;
+        if (used + 4 > size) {
+            hr = 0x80500017;
+            goto done;
+        }
+        used += 4;
+        hr = fn_82C1EAB8(self, &number, &data, &count, &remaining);
+        if (hr < 0)
+            goto done;
+        packet->sequence = number;
+        packet->consumed += 4;
+        break;
+    }
+    }
+    packet->paddingOffset = packet->consumed;
+    switch (packet->paddingType) {
+    case 1: {
+        remaining = 1;
+        if (used + 1 > size) {
+            hr = 0x80500017;
+            goto done;
+        }
+        used += 1;
+        hr = fn_82C1E828(self, &value, &data, &count, &remaining);
+        if (hr < 0)
+            goto done;
+        packet->padding = value;
+        packet->consumed += 1;
+        break;
+    }
+    case 2: {
+        Word number = 0;
+        remaining = 2;
+        if (used + 2 > size) {
+            hr = 0x80500017;
+            goto done;
+        }
+        used += 2;
+        hr = fn_82C1E938(self, &number, &data, &count, &remaining);
+        if (hr < 0)
+            goto done;
+        packet->padding = number;
+        packet->consumed += 2;
+        break;
+    }
+    case 3: {
+        UInt number = 0;
+        remaining = 4;
+        if (used + 4 > size) {
+            hr = 0x80500017;
+            goto done;
+        }
+        used += 4;
+        hr = fn_82C1EAB8(self, &number, &data, &count, &remaining);
+        if (hr < 0)
+            goto done;
+        packet->padding = number;
+        packet->consumed += 4;
+        break;
+    }
+    }
+    remaining = 6;
+    used += 6;
+    if (used > size) {
+        hr = 0x80500017;
+        goto done;
+    }
+    hr = fn_82C1EAB8(self, &packet->sendTime, &data, &count, &remaining);
+    if (hr < 0)
+        goto done;
+    packet->consumed += 4;
+    hr = fn_82C1E938(self, &packet->duration, &data, &count, &remaining);
+    if (hr < 0)
+        goto done;
+    packet->consumed += 2;
+    if (packet->flag4 && packet->flag0) {
+        hr = 0x80500017;
+        goto done;
+    }
+    packet->payloadOffset = 0;
+    packet->payloadType = 0;
+    packet->payloadWidth = 0;
+    packet->payloadCount = 1;
+    if (packet->multiple) {
+        remaining = 1;
+        if (used + 1 > size) {
+            hr = 0x80500017;
+            goto done;
+        }
+        hr = fn_82C1E828(self, &value, &data, &count, &remaining);
+        if (hr < 0)
+            goto done;
+        packet->payloadType = value >> 6;
+        packet->payloadOffset = packet->consumed;
+        if (packet->payloadType != 2 && packet->payloadType != 1) {
+            hr = 0x80500017;
+            goto done;
+        }
+        packet->payloadWidth = packet->payloadType;
+        packet->payloadCount = value & 0x3f;
+        if (!packet->payloadCount) {
+            hr = 0x80500017;
+            goto done;
+        }
+        ++packet->consumed;
+    }
+done:
+    if (hr == 0x80500001) {
+        stream->nextPacket = stream->packetStart + stream->header->packetSize;
+        stream->state = 5;
+    }
+    return hr;
 }

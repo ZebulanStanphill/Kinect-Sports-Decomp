@@ -58,6 +58,8 @@ extern void *memset(void *, int, unsigned);
 extern int isalpha(int);
 extern int isdigit(int);
 extern int strcmp(const char *, const char *);
+extern unsigned strlen(const char *);
+#pragma intrinsic(memset, memcpy, strcmp, strlen)
 
 typedef struct Label_8293D470 {
     void *vtable;
@@ -131,7 +133,30 @@ typedef struct Instruction_8293D368 {
     int serialize;
     Arg_8293D368 *dest, *scalarDest, *predicate;
     Arg_8293D368 *args[4];
+    struct Option_8293B0B0 *options;
 } Instruction_8293D368;
+
+typedef struct {
+    char pad[8];
+
+    struct {
+        char pad[0x18];
+        const char *text;
+    } *name;
+
+    char *value;
+} Item_8293B0B0;
+
+typedef struct Option_8293B0B0 {
+    char pad[8];
+    Item_8293B0B0 *item;
+    struct Option_8293B0B0 *next;
+} Option_8293B0B0;
+
+typedef struct {
+    char pad[0x70];
+    Option_8293B0B0 *options;
+} Statement_8293B0B0;
 
 /* @@ end of shared declarations */
 
@@ -149,6 +174,26 @@ void fn_82937A60(void *self, const char *fmt, ...)
 /* @@ end fn_82937A60 */
 
 /* @@ begin fn_82937AA8 */
+extern const char lbl_821CE2B4[]; /* cube */
+extern const char lbl_821CDB3C[]; /* blendweight */
+extern const char lbl_821CDB2C[]; /* blendindices */
+extern const char lbl_821CDB24[]; /* psize */
+extern const char lbl_821CDB18[]; /* texcoord */
+extern const char lbl_821CDB10[]; /* tangent */
+extern const char lbl_821CDB04[]; /* binormal */
+extern const char lbl_821CDAF8[]; /* tessfactor */
+extern const char lbl_821CDAEC[]; /* positiont */
+extern const char lbl_821CDAE4[]; /* color */
+extern const char lbl_821CDAE0[]; /* fog */
+extern const char lbl_821CDAD8[]; /* depth */
+extern const char lbl_821CDAD0[]; /* sample */
+extern const char lbl_821C44AC[]; /* position */
+extern const char lbl_821AE24C[]; /* normal */
+extern const char lbl_82031B54[]; /* nointerpolation */
+extern const char lbl_8202CF98[]; /* volume */
+extern const char lbl_8202CF94[]; /* 2d */
+extern const char lbl_8202CF24[]; /* sat */
+extern const char lbl_8202CF10[]; /* centroid */
 extern void fn_82937A60(void *self, const char *fmt, ...);
 extern int fn_82F65B18();
 
@@ -160,53 +205,32 @@ typedef struct {
 
 extern const Opcode_82937AA8 lbl_82030B78[];
 
-unsigned int fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
-
+unsigned fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
 {
-    char cVar1;
     bool found;
-    bool allowDimension;
-    bool allowSat;
-    bool allowInterpolation;
-    bool pixelInput;
-    bool vertexInput;
-    unsigned int index;
+    int allowDimension;
+    int allowSat;
+    int allowInterpolation;
+    int pixelInput;
+    int vertexInput;
+    unsigned index;
     int stage;
     const Opcode_82937AA8 *entry;
-    char *pcVar11;
-    char *pcVar12;
-    char *pcVar13;
-    unsigned int op;
-    char cVar16;
-    char *pcVar15;
-    char cVar17;
-    int ch;
-    char *pcVar19;
-    unsigned int bits;
-    unsigned int value;
-    unsigned int result;
-    char *suffix;
-    unsigned int flags;
-    unsigned int semantic;
-    char *start;
-    char *pcStack_fc;
-    char *pcStack_f8;
-    char *pcStack_f4;
-    char *pcStack_f0;
-    char *pcStack_ec;
-    char *pcStack_e8;
-    char *pcStack_e4;
-    char *pcStack_e0;
-    char *pcStack_dc;
-    char *pcStack_d8;
-    char *pcStack_d4;
-    char *pcStack_d0;
-    char *pcStack_cc;
-    char *pcStack_c8;
-    char *pcStack_c4;
+    char *digits;
+    char *number;
+    unsigned op;
+    char digit;
+    char saved;
+    unsigned bits;
+    unsigned value;
+    int result;
+    const char *suffix;
+    unsigned flags;
+    unsigned semantic;
+    const char *start;
     char modifier[16];
 
-    suffix = (char *)token->value.name;
+    suffix = token->value.name;
     entry = lbl_82030B78;
     self->field3c = 0;
     flags = 0;
@@ -219,97 +243,104 @@ unsigned int fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
     vertexInput = false;
     result = 0x115;
     do {
-        pcVar13 = (char *)entry->name;
-        cVar17 = *pcVar13;
-        pcVar11 = suffix;
-        pcVar19 = pcVar13;
-        cVar16 = *suffix;
-        while (cVar16 != '\0') {
-            if ((cVar16 == '_') && (cVar17 == '\0')) {
+        const char *name = entry->name;
+        const char *input = suffix;
+        const char *key = name;
+        char next = *key;
+        char current = *input;
+        while (current) {
+            if (current == '_' && !next) {
                 found = true;
-                goto LAB_82937b78;
+                goto compared;
             }
-            if (cVar16 != cVar17) {
+            if (current != next) {
                 found = false;
-                goto LAB_82937b78;
+                goto compared;
             }
-            pcVar11 = pcVar11 + 1;
-            pcVar19 = pcVar19 + 1;
-            cVar17 = *pcVar19;
-            cVar16 = *pcVar11;
+            ++input;
+            ++key;
+            next = *key;
+            current = *input;
         }
-        found = cVar17 == '\0';
-    LAB_82937b78:
-        pcVar11 = pcVar13;
-        if (found)
-            goto LAB_82937b98;
-        bits = bits + 1;
-        entry = entry + 1;
-    } while (bits < 0x80);
-LAB_82937bd4:
+        found = !next;
+    compared:
+        if (found) {
+            suffix += strlen(name);
+            if (*suffix == '_')
+                ++suffix;
+            break;
+        }
+        ++bits;
+        ++entry;
+    } while (bits < 128);
     if (bits == 0x80) {
         return 0x115;
     }
     stage = self->stage;
     op = lbl_82030B78[bits].code[stage];
-    if (op == 0xffff) {
-        if (self->inlineCode != 0) {
-            op = lbl_82030B78[bits].code[1];
-            goto LAB_82937c1c;
-        }
-    LAB_82937f24:
-        if (op - 0xfff7 < 9) {
-            if (op == 0xfff7) {
-                result = 0x10f;
-            } else if (op == 0xfff8) {
-                result = 0x10e;
-            } else if (op == 0xfff9) {
-                result = 0x10d;
-            } else if (op == 0xfffa) {
-                result = 0x10c;
-            } else if (op == 0xfffb) {
-                result = 0x10b;
-            } else if (op == 0xfffc) {
-                result = 0x10a;
-            } else if (op == 0xfffd) {
-                result = 0x108;
-            } else {
-                if (op != 0xfffe) {
-                    self->field3c = 0x7e7;
-                    return 0x115;
-                }
-                result = 0x109;
-            }
-        }
-    } else {
-    LAB_82937c1c:
-        if (0xfff6 < op)
-            goto LAB_82937f24;
-        if (op == 0xfff6) {
-            result = 0x110;
-        } else if (op < 6) {
-            if (op == 5) {
-                result = 0x107;
-            } else if (op == 0) {
-                result = 0x102;
-            } else if (op == 1) {
-                result = 0x103;
-            } else if (op < 3) {
-                result = 0x104;
-            } else if (op == 3) {
-                result = 0x105;
-            } else if (op < 5) {
-                result = 0x106;
-            }
-        } else if (op == 0xffe8) {
-            result = 0x114;
-        } else if (op == 0xffe9) {
-            result = 0x113;
-        } else if (op == 0xffea) {
-            result = 0x112;
-        } else if (op == 0xffeb) {
-            result = 0x111;
-        }
+    if (op == 0xffff && self->inlineCode)
+        op = lbl_82030B78[bits].code[1];
+    switch (op) {
+    case 0x0:
+        result = 0x102;
+        break;
+    case 0x1:
+        result = 0x103;
+        break;
+    case 0x2:
+        result = 0x104;
+        break;
+    case 0x3:
+        result = 0x105;
+        break;
+    case 0x4:
+        result = 0x106;
+        break;
+    case 0x5:
+        result = 0x107;
+        break;
+    case 0xfffe:
+        result = 0x109;
+        break;
+    case 0xfffd:
+        result = 0x108;
+        break;
+    case 0xfffc:
+        result = 0x10a;
+        break;
+    case 0xfff8:
+        result = 0x10e;
+        break;
+    case 0xfffb:
+        result = 0x10b;
+        break;
+    case 0xfff7:
+        result = 0x10f;
+        break;
+    case 0xfffa:
+        result = 0x10c;
+        break;
+    case 0xfff9:
+        result = 0x10d;
+        break;
+    case 0xfff6:
+        result = 0x110;
+        break;
+    case 0xffeb:
+        result = 0x111;
+        break;
+    case 0xffea:
+        result = 0x112;
+        break;
+    case 0xffe9:
+        result = 0x113;
+        break;
+    case 0xffe8:
+        result = 0x114;
+        break;
+    case 0xffff:
+        self->field3c = 0x7e7;
+        return 0x115;
     }
     bits = lbl_82030B78[bits].bits;
     op = bits >> 0x13 & 0x1ff;
@@ -318,13 +349,13 @@ LAB_82937bd4:
     }
     if (stage == 1) {
         if (op != 0xf8)
-            goto LAB_82937cdc;
+            goto checkStage;
         allowInterpolation = true;
     }
     if (op == 0xf8) {
         allowDimension = true;
     }
-LAB_82937cdc:
+checkStage:
     if ((stage == 1) && (op == 0xf8)) {
         pixelInput = true;
     }
@@ -332,666 +363,204 @@ LAB_82937cdc:
         vertexInput = true;
     }
     self->field3c = 0x7e8;
-    ch = (int)*suffix;
-    if (ch != 0) {
-        pcStack_c4 = "quadid";
-        pcStack_c8 = "barycentric";
-        pcStack_cc = "index";
-        pcStack_d0 = "Pixel shaders can\'t declare position0 as an input interpolator.";
-        pcStack_dc = "sample";
-        pcStack_e0 = "depth";
-        pcStack_d4 = "cube";
-        pcStack_f4 = "binormal";
-        pcStack_fc = "psize";
-        index = 0;
-        pcStack_e4 = "fog";
-        pcStack_e8 = "color";
-        pcStack_d8 = "positiont is not a valid semantic for Final GPU microcode.";
-        pcStack_ec = "positiont";
-        pcStack_f0 = "tessfactor";
-        pcStack_f8 = "tangent";
-        pcVar11 = suffix;
+    start = suffix;
+    index = 0;
+    while (*suffix) {
+        while (*suffix && *suffix != '_')
+            ++suffix;
+        value = suffix - start;
+        if (value > 15)
+            return 0x115;
+        memcpy(modifier, start, value);
+        modifier[value] = 0;
+        if (*suffix)
+            ++suffix;
         start = suffix;
-        do {
-            pcVar19 = pcVar11;
-            if ((int)ch != 0) {
-                do {
-                    if ((int)ch == 0x5f)
-                        break;
-                    pcVar19 = pcVar19 + 1;
-                    ch = (int)*pcVar19;
-                    suffix = pcVar19;
-                } while (ch != 0);
-            }
-            value = (int)pcVar19 - (int)start;
-            if (0xf < value) {
-                return 0x115;
-            }
-            memcpy(modifier, start, value);
-            modifier[value] = '\0';
-            if ((int)ch != 0) {
-                pcVar19 = pcVar19 + 1;
-                suffix = pcVar19;
-            }
-            pcVar11 = pcVar19;
-            if (allowSat) {
-                pcVar12 = modifier;
-                pcVar13 = "sat";
-                do {
-                    cVar17 = *pcVar12;
-                    cVar16 = *pcVar13;
-                    if (cVar17 == '\0')
-                        break;
-                    pcVar12 = pcVar12 + 1;
-                    pcVar13 = pcVar13 + 1;
-                } while (cVar17 == cVar16);
-                if (cVar17 != cVar16)
-                    goto LAB_82937fac;
-                allowSat = false;
-                flags = flags | 0x100000;
-            } else {
-            LAB_82937fac:
-                if (allowInterpolation) {
-                    pcVar12 = modifier;
-                    pcVar13 = "centroid";
-                    do {
-                        cVar17 = *pcVar12;
-                        cVar16 = *pcVar13;
-                        if (cVar17 == '\0')
-                            break;
-                        pcVar12 = pcVar12 + 1;
-                        pcVar13 = pcVar13 + 1;
-                    } while (cVar17 == cVar16);
-                    if (cVar17 == cVar16) {
-                        allowInterpolation = false;
-                        flags = flags | 0x400000;
-                    } else {
-                        pcVar12 = modifier;
-                        pcVar13 = "nointerpolation";
-                        do {
-                            cVar17 = *pcVar12;
-                            cVar16 = *pcVar13;
-                            if (cVar17 == '\0')
-                                break;
-                            pcVar12 = pcVar12 + 1;
-                            pcVar13 = pcVar13 + 1;
-                        } while (cVar17 == cVar16);
-                        if (cVar17 != cVar16)
-                            goto LAB_82938040;
-                        allowInterpolation = false;
-                        flags = flags | 0x800000;
-                    }
+        if (allowSat) {
+            if (strcmp(modifier, lbl_8202CF24))
+                goto checkInterpolation;
+            allowSat = false;
+            flags |= 0x100000;
+        } else {
+        checkInterpolation:
+            if (allowInterpolation) {
+                if (!strcmp(modifier, lbl_8202CF10)) {
+                    allowInterpolation = false;
+                    flags |= 0x400000;
                 } else {
-                LAB_82938040:
-                    semantic = index;
-                    if (allowDimension) {
-                        value = 0;
-                        pcVar12 = modifier;
-                        pcVar13 = "2d";
-                        do {
-                            cVar17 = *pcVar12;
-                            cVar16 = *pcVar13;
-                            if (cVar17 == '\0')
-                                break;
-                            pcVar12 = pcVar12 + 1;
-                            pcVar13 = pcVar13 + 1;
-                        } while (cVar17 == cVar16);
-                        if (cVar17 == cVar16) {
-                            value = 0x10000000;
-                        } else {
-                            pcVar12 = modifier;
-                            pcVar13 = pcStack_d4;
-                            do {
-                                cVar17 = *pcVar12;
-                                cVar16 = *pcVar13;
-                                if (cVar17 == '\0')
-                                    break;
-                                pcVar12 = pcVar12 + 1;
-                                pcVar13 = pcVar13 + 1;
-                            } while (cVar17 == cVar16);
-                            if (cVar17 == cVar16) {
-                                value = 0x18000000;
-                            } else {
-                                pcVar12 = modifier;
-                                pcVar13 = "volume";
-                                do {
-                                    cVar17 = *pcVar12;
-                                    cVar16 = *pcVar13;
-                                    if (cVar17 == '\0')
-                                        break;
-                                    pcVar12 = pcVar12 + 1;
-                                    pcVar13 = pcVar13 + 1;
-                                } while (cVar17 == cVar16);
-                                if (cVar17 == cVar16) {
-                                    value = 0x20000000;
-                                }
-                            }
-                        }
-                        semantic = value | index;
-                        allowDimension = false;
-                        if (value != 0) {
-                            pixelInput = false;
-                            vertexInput = false;
-                            index = semantic;
-                            goto LAB_829389e0;
-                        }
-                    }
-                    if (pixelInput) {
-                        pcVar13 = modifier;
-                        cVar17 = modifier[0];
-                        while ((cVar17 != '\0' && (isalpha(*pcVar13)))) {
-                            pcVar13 = pcVar13 + 1;
-                            cVar17 = *pcVar13;
-                        }
-                        if (*pcVar13 == '\0') {
-                            index = 0;
-                        } else {
-                            index = fn_82F65B18(pcVar13);
-                        }
-                        if (0xf < index)
-                            goto LAB_82938214;
-                        cVar17 = *pcVar13;
-                        pcVar12 = pcVar13;
-                        if (cVar17 != '\0') {
-                            *pcVar13 = '\0';
-                            pcVar12 = pcVar13 + 1;
-                        }
-                        cVar16 = *pcVar12;
-                        while ((cVar16 != '\0' && (isdigit(cVar16)))) {
-                            pcVar12 = pcVar12 + 1;
-                            cVar16 = *pcVar12;
-                        }
-                        pcVar11 = suffix;
-                        if (*pcVar12 != '\0') {
-                        LAB_8293820c:
-                            *pcVar13 = cVar17;
-                            goto LAB_82938214;
-                        }
-                        pcVar15 = modifier;
-                        pcVar12 = "position";
-                        do {
-                            cVar16 = *pcVar15;
-                            cVar1 = *pcVar12;
-                            if (cVar16 == '\0')
-                                break;
-                            pcVar15 = pcVar15 + 1;
-                            pcVar12 = pcVar12 + 1;
-                        } while (cVar16 == cVar1);
-                        if (cVar16 == cVar1) {
-                            value = 0;
-                            pcVar12 = pcStack_d0;
-                            if (index == 0) {
-                            LAB_82938204:
-                                fn_82937A60(self, pcVar12);
-                                goto LAB_8293820c;
-                            }
-                        } else {
-                            pcVar15 = modifier;
-                            pcVar12 = "blendweight";
-                            do {
-                                cVar16 = *pcVar15;
-                                cVar1 = *pcVar12;
-                                if (cVar16 == '\0')
-                                    break;
-                                pcVar15 = pcVar15 + 1;
-                                pcVar12 = pcVar12 + 1;
-                            } while (cVar16 == cVar1);
-                            if (cVar16 == cVar1) {
-                                value = 1;
-                            } else {
-                                pcVar15 = modifier;
-                                pcVar12 = "blendindices";
-                                do {
-                                    cVar16 = *pcVar15;
-                                    cVar1 = *pcVar12;
-                                    if (cVar16 == '\0')
-                                        break;
-                                    pcVar15 = pcVar15 + 1;
-                                    pcVar12 = pcVar12 + 1;
-                                } while (cVar16 == cVar1);
-                                if (cVar16 == cVar1) {
-                                    value = 2;
-                                } else {
-                                    pcVar15 = modifier;
-                                    pcVar12 = "normal";
-                                    do {
-                                        cVar16 = *pcVar15;
-                                        cVar1 = *pcVar12;
-                                        if (cVar16 == '\0')
-                                            break;
-                                        pcVar15 = pcVar15 + 1;
-                                        pcVar12 = pcVar12 + 1;
-                                    } while (cVar16 == cVar1);
-                                    if (cVar16 == cVar1) {
-                                        value = 3;
-                                    } else {
-                                        pcVar15 = modifier;
-                                        pcVar12 = pcStack_fc;
-                                        do {
-                                            cVar16 = *pcVar15;
-                                            cVar1 = *pcVar12;
-                                            if (cVar16 == '\0')
-                                                break;
-                                            pcVar15 = pcVar15 + 1;
-                                            pcVar12 = pcVar12 + 1;
-                                        } while (cVar16 == cVar1);
-                                        if (cVar16 == cVar1) {
-                                            value = 4;
-                                        } else {
-                                            pcVar15 = modifier;
-                                            pcVar12 = "texcoord";
-                                            do {
-                                                cVar16 = *pcVar15;
-                                                cVar1 = *pcVar12;
-                                                if (cVar16 == '\0')
-                                                    break;
-                                                pcVar15 = pcVar15 + 1;
-                                                pcVar12 = pcVar12 + 1;
-                                            } while (cVar16 == cVar1);
-                                            if (cVar16 == cVar1) {
-                                                value = 5;
-                                            } else {
-                                                pcVar15 = modifier;
-                                                pcVar12 = pcStack_f8;
-                                                do {
-                                                    cVar16 = *pcVar15;
-                                                    cVar1 = *pcVar12;
-                                                    if (cVar16 == '\0')
-                                                        break;
-                                                    pcVar15 = pcVar15 + 1;
-                                                    pcVar12 = pcVar12 + 1;
-                                                } while (cVar16 == cVar1);
-                                                if (cVar16 == cVar1) {
-                                                    value = 6;
-                                                } else {
-                                                    pcVar15 = modifier;
-                                                    pcVar12 = pcStack_f4;
-                                                    do {
-                                                        cVar16 = *pcVar15;
-                                                        cVar1 = *pcVar12;
-                                                        if (cVar16 == '\0')
-                                                            break;
-                                                        pcVar15 = pcVar15 + 1;
-                                                        pcVar12 = pcVar12 + 1;
-                                                    } while (cVar16 == cVar1);
-                                                    if (cVar16 == cVar1) {
-                                                        value = 7;
-                                                    } else {
-                                                        pcVar15 = modifier;
-                                                        pcVar12 = pcStack_f0;
-                                                        do {
-                                                            cVar16 = *pcVar15;
-                                                            cVar1 = *pcVar12;
-                                                            if (cVar16 == '\0')
-                                                                break;
-                                                            pcVar15 = pcVar15 + 1;
-                                                            pcVar12 = pcVar12 + 1;
-                                                        } while (cVar16 == cVar1);
-                                                        if (cVar16 == cVar1) {
-                                                            value = 8;
-                                                        } else {
-                                                            pcVar15 = modifier;
-                                                            pcVar12 = pcStack_ec;
-                                                            do {
-                                                                cVar16 = *pcVar15;
-                                                                cVar1 = *pcVar12;
-                                                                if (cVar16 == '\0')
-                                                                    break;
-                                                                pcVar15 = pcVar15 + 1;
-                                                                pcVar12 = pcVar12 + 1;
-                                                            } while (cVar16 == cVar1);
-                                                            pcVar12 = pcStack_d8;
-                                                            if (cVar16 == cVar1)
-                                                                goto LAB_82938204;
-                                                            pcVar15 = modifier;
-                                                            pcVar12 = pcStack_e8;
-                                                            do {
-                                                                cVar16 = *pcVar15;
-                                                                cVar1 = *pcVar12;
-                                                                if (cVar16 == '\0')
-                                                                    break;
-                                                                pcVar15 = pcVar15 + 1;
-                                                                pcVar12 = pcVar12 + 1;
-                                                            } while (cVar16 == cVar1);
-                                                            if (cVar16 == cVar1) {
-                                                                value = 10;
-                                                            } else {
-                                                                pcVar15 = modifier;
-                                                                pcVar12 = pcStack_e4;
-                                                                do {
-                                                                    cVar16 = *pcVar15;
-                                                                    cVar1 = *pcVar12;
-                                                                    if (cVar16 == '\0')
-                                                                        break;
-                                                                    pcVar15 = pcVar15 + 1;
-                                                                    pcVar12 = pcVar12 + 1;
-                                                                } while (cVar16 == cVar1);
-                                                                if (cVar16 == cVar1) {
-                                                                    value = 0xb;
-                                                                } else {
-                                                                    pcVar15 = modifier;
-                                                                    pcVar12 = pcStack_e0;
-                                                                    do {
-                                                                        cVar16 = *pcVar15;
-                                                                        cVar1 = *pcVar12;
-                                                                        if (cVar16 == '\0')
-                                                                            break;
-                                                                        pcVar15 = pcVar15 + 1;
-                                                                        pcVar12 = pcVar12 + 1;
-                                                                    } while (cVar16 == cVar1);
-                                                                    if (cVar16 == cVar1) {
-                                                                        value = 0xc;
-                                                                    } else {
-                                                                        pcVar15 = modifier;
-                                                                        pcVar12 = pcStack_dc;
-                                                                        do {
-                                                                            cVar16 = *pcVar15;
-                                                                            cVar1 = *pcVar12;
-                                                                            if (cVar16 == '\0')
-                                                                                break;
-                                                                            pcVar15 = pcVar15 + 1;
-                                                                            pcVar12 = pcVar12 + 1;
-                                                                        } while (cVar16 == cVar1);
-                                                                        if (cVar16 != cVar1)
-                                                                            goto LAB_8293820c;
-                                                                        value = 0xd;
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        pixelInput = false;
-                        semantic = (index & 0xf) << 0x10 | value | semantic;
-                    } else {
-                    LAB_82938214:
-                        if (!vertexInput) {
-                            return 0x115;
-                        }
-                        pcVar13 = modifier;
-                        cVar17 = modifier[0];
-                        while ((cVar17 != '\0' && (isalpha(*pcVar13)))) {
-                            pcVar13 = pcVar13 + 1;
-                            cVar17 = *pcVar13;
-                        }
-                        if (*pcVar13 == '\0') {
-                            index = 0;
-                        } else {
-                            index = fn_82F65B18(pcVar13);
-                        }
-                        if (0xf < index) {
-                            return 0x115;
-                        }
-                        if (*pcVar13 != '\0') {
-                            *pcVar13 = '\0';
-                            pcVar13 = pcVar13 + 1;
-                        }
-                        cVar17 = *pcVar13;
-                        while ((cVar17 != '\0' && (isdigit(cVar17)))) {
-                            pcVar13 = pcVar13 + 1;
-                            cVar17 = *pcVar13;
-                        }
-                        if (*pcVar13 != '\0') {
-                            return 0x115;
-                        }
-                        pcVar12 = modifier;
-                        pcVar13 = "position";
-                        do {
-                            cVar17 = *pcVar12;
-                            cVar16 = *pcVar13;
-                            if (cVar17 == '\0')
-                                break;
-                            pcVar12 = pcVar12 + 1;
-                            pcVar13 = pcVar13 + 1;
-                        } while (cVar17 == cVar16);
-                        if (cVar17 == cVar16) {
-                            semantic = 0;
-                        } else {
-                            pcVar12 = modifier;
-                            pcVar13 = "blendweight";
-                            do {
-                                cVar17 = *pcVar12;
-                                cVar16 = *pcVar13;
-                                if (cVar17 == '\0')
-                                    break;
-                                pcVar12 = pcVar12 + 1;
-                                pcVar13 = pcVar13 + 1;
-                            } while (cVar17 == cVar16);
-                            if (cVar17 == cVar16) {
-                                semantic = 1;
-                            } else {
-                                pcVar12 = modifier;
-                                pcVar13 = "blendindices";
-                                do {
-                                    cVar17 = *pcVar12;
-                                    cVar16 = *pcVar13;
-                                    if (cVar17 == '\0')
-                                        break;
-                                    pcVar12 = pcVar12 + 1;
-                                    pcVar13 = pcVar13 + 1;
-                                } while (cVar17 == cVar16);
-                                if (cVar17 == cVar16) {
-                                    semantic = 2;
-                                } else {
-                                    pcVar12 = modifier;
-                                    pcVar13 = "normal";
-                                    do {
-                                        cVar17 = *pcVar12;
-                                        cVar16 = *pcVar13;
-                                        if (cVar17 == '\0')
-                                            break;
-                                        pcVar12 = pcVar12 + 1;
-                                        pcVar13 = pcVar13 + 1;
-                                    } while (cVar17 == cVar16);
-                                    if (cVar17 == cVar16) {
-                                        semantic = 3;
-                                    } else {
-                                        pcVar12 = modifier;
-                                        pcVar13 = pcStack_fc;
-                                        do {
-                                            cVar17 = *pcVar12;
-                                            cVar16 = *pcVar13;
-                                            if (cVar17 == '\0')
-                                                break;
-                                            pcVar12 = pcVar12 + 1;
-                                            pcVar13 = pcVar13 + 1;
-                                        } while (cVar17 == cVar16);
-                                        if (cVar17 == cVar16) {
-                                            semantic = 4;
-                                        } else {
-                                            pcVar12 = modifier;
-                                            pcVar13 = "texcoord";
-                                            do {
-                                                cVar17 = *pcVar12;
-                                                cVar16 = *pcVar13;
-                                                if (cVar17 == '\0')
-                                                    break;
-                                                pcVar12 = pcVar12 + 1;
-                                                pcVar13 = pcVar13 + 1;
-                                            } while (cVar17 == cVar16);
-                                            if (cVar17 == cVar16) {
-                                                semantic = 5;
-                                            } else {
-                                                pcVar12 = modifier;
-                                                pcVar13 = pcStack_f8;
-                                                do {
-                                                    cVar17 = *pcVar12;
-                                                    cVar16 = *pcVar13;
-                                                    if (cVar17 == '\0')
-                                                        break;
-                                                    pcVar12 = pcVar12 + 1;
-                                                    pcVar13 = pcVar13 + 1;
-                                                } while (cVar17 == cVar16);
-                                                if (cVar17 == cVar16) {
-                                                    semantic = 6;
-                                                } else {
-                                                    pcVar12 = modifier;
-                                                    pcVar13 = pcStack_f4;
-                                                    do {
-                                                        cVar17 = *pcVar12;
-                                                        cVar16 = *pcVar13;
-                                                        if (cVar17 == '\0')
-                                                            break;
-                                                        pcVar12 = pcVar12 + 1;
-                                                        pcVar13 = pcVar13 + 1;
-                                                    } while (cVar17 == cVar16);
-                                                    if (cVar17 == cVar16) {
-                                                        semantic = 7;
-                                                    } else {
-                                                        pcVar12 = modifier;
-                                                        pcVar13 = pcStack_f0;
-                                                        do {
-                                                            cVar17 = *pcVar12;
-                                                            cVar16 = *pcVar13;
-                                                            if (cVar17 == '\0')
-                                                                break;
-                                                            pcVar12 = pcVar12 + 1;
-                                                            pcVar13 = pcVar13 + 1;
-                                                        } while (cVar17 == cVar16);
-                                                        if (cVar17 == cVar16) {
-                                                            semantic = 8;
-                                                        } else {
-                                                            pcVar12 = modifier;
-                                                            pcVar13 = pcStack_ec;
-                                                            do {
-                                                                cVar17 = *pcVar12;
-                                                                cVar16 = *pcVar13;
-                                                                if (cVar17 == '\0')
-                                                                    break;
-                                                                pcVar12 = pcVar12 + 1;
-                                                                pcVar13 = pcVar13 + 1;
-                                                            } while (cVar17 == cVar16);
-                                                            if (cVar17 == cVar16) {
-                                                                fn_82937A60(
-                                                                    self, "positiont is not a valid semantic "
-                                                                          "for Final GPU microcode.");
-                                                                return 0x115;
-                                                            }
-                                                            pcVar12 = modifier;
-                                                            pcVar13 = pcStack_e8;
-                                                            do {
-                                                                cVar17 = *pcVar12;
-                                                                cVar16 = *pcVar13;
-                                                                if (cVar17 == '\0')
-                                                                    break;
-                                                                pcVar12 = pcVar12 + 1;
-                                                                pcVar13 = pcVar13 + 1;
-                                                            } while (cVar17 == cVar16);
-                                                            if (cVar17 == cVar16) {
-                                                                semantic = 10;
-                                                            } else {
-                                                                pcVar12 = modifier;
-                                                                pcVar13 = pcStack_e4;
-                                                                do {
-                                                                    cVar17 = *pcVar12;
-                                                                    cVar16 = *pcVar13;
-                                                                    if (cVar17 == '\0')
-                                                                        break;
-                                                                    pcVar12 = pcVar12 + 1;
-                                                                    pcVar13 = pcVar13 + 1;
-                                                                } while (cVar17 == cVar16);
-                                                                if (cVar17 == cVar16) {
-                                                                    semantic = 0xb;
-                                                                } else {
-                                                                    pcVar12 = modifier;
-                                                                    pcVar13 = pcStack_e0;
-                                                                    do {
-                                                                        cVar17 = *pcVar12;
-                                                                        cVar16 = *pcVar13;
-                                                                        if (cVar17 == '\0')
-                                                                            break;
-                                                                        pcVar12 = pcVar12 + 1;
-                                                                        pcVar13 = pcVar13 + 1;
-                                                                    } while (cVar17 == cVar16);
-                                                                    if (cVar17 == cVar16) {
-                                                                        semantic = 0xc;
-                                                                    } else {
-                                                                        pcVar12 = modifier;
-                                                                        pcVar13 = pcStack_dc;
-                                                                        do {
-                                                                            cVar17 = *pcVar12;
-                                                                            cVar16 = *pcVar13;
-                                                                            if (cVar17 == '\0')
-                                                                                break;
-                                                                            pcVar12 = pcVar12 + 1;
-                                                                            pcVar13 = pcVar13 + 1;
-                                                                        } while (cVar17 == cVar16);
-                                                                        if (cVar17 == cVar16) {
-                                                                            semantic = 0xd;
-                                                                        } else {
-                                                                            pcVar12 = modifier;
-                                                                            pcVar13 = pcStack_cc;
-                                                                            do {
-                                                                                cVar17 = *pcVar12;
-                                                                                cVar16 = *pcVar13;
-                                                                                if (cVar17 == '\0')
-                                                                                    break;
-                                                                                pcVar12 = pcVar12 + 1;
-                                                                                pcVar13 = pcVar13 + 1;
-                                                                            } while (cVar17 == cVar16);
-                                                                            if (cVar17 == cVar16) {
-                                                                                semantic = 9;
-                                                                            } else {
-                                                                                pcVar12 = modifier;
-                                                                                pcVar13 = pcStack_c8;
-                                                                                do {
-                                                                                    cVar17 = *pcVar12;
-                                                                                    cVar16 = *pcVar13;
-                                                                                    if (cVar17 == '\0')
-                                                                                        break;
-                                                                                    pcVar12 = pcVar12 + 1;
-                                                                                    pcVar13 = pcVar13 + 1;
-                                                                                } while (cVar17 == cVar16);
-                                                                                if (cVar17 == cVar16) {
-                                                                                    semantic = 0xe;
-                                                                                } else {
-                                                                                    pcVar12 = modifier;
-                                                                                    pcVar13 = pcStack_c4;
-                                                                                    do {
-                                                                                        cVar17 = *pcVar12;
-                                                                                        cVar16 = *pcVar13;
-                                                                                        if (cVar17 == '\0')
-                                                                                            break;
-                                                                                        pcVar12 = pcVar12 + 1;
-                                                                                        pcVar13 = pcVar13 + 1;
-                                                                                    } while (cVar17 ==
-                                                                                             cVar16);
-                                                                                    if (cVar17 != cVar16) {
-                                                                                        return 0x115;
-                                                                                    }
-                                                                                    semantic = 0xf;
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        vertexInput = false;
-                        semantic = (index & 0xf) << 0x10 | semantic;
-                    }
-                    allowDimension = false;
-                    index = semantic;
+                    if (strcmp(modifier, lbl_82031B54))
+                        goto parseSemantic;
+                    allowInterpolation = false;
+                    flags |= 0x800000;
                 }
+            } else {
+            parseSemantic:
+                semantic = index;
+                if (allowDimension) {
+                    value = 0;
+                    if (!strcmp(modifier, lbl_8202CF94)) {
+                        value = 0x10000000;
+                    } else {
+                        if (!strcmp(modifier, lbl_821CE2B4)) {
+                            value = 0x18000000;
+                        } else {
+                            if (!strcmp(modifier, lbl_8202CF98)) {
+                                value = 0x20000000;
+                            }
+                        }
+                    }
+                    semantic = value | index;
+                    allowDimension = false;
+                    if (value != 0) {
+                        pixelInput = false;
+                        vertexInput = false;
+                        index = semantic;
+                        continue;
+                    }
+                }
+                if (pixelInput) {
+                    number = modifier;
+                    saved = modifier[0];
+                    while ((saved != '\0' && (isalpha(*number)))) {
+                        ++number;
+                        saved = *number;
+                    }
+                    if (*number == '\0') {
+                        index = 0;
+                    } else {
+                        index = fn_82F65B18(number);
+                    }
+                    if (index > 15)
+                        goto checkVertex;
+                    saved = *number;
+                    digits = number;
+                    if (saved != '\0') {
+                        *number = '\0';
+                        digits = number + 1;
+                    }
+                    digit = *digits;
+                    while ((digit != '\0' && (isdigit(digit)))) {
+                        ++digits;
+                        digit = *digits;
+                    }
+                    if (*digits != '\0') {
+                    restoreSuffix:
+                        *number = saved;
+                        goto checkVertex;
+                    }
+                    if (!strcmp(modifier, lbl_821C44AC)) {
+                        if (!index) {
+                            fn_82937A60(self,
+                                        "Pixel shaders can't declare position0 as an input interpolator.");
+                            goto restoreSuffix;
+                        }
+                        value = 0;
+                    } else if (!strcmp(modifier, lbl_821CDB3C))
+                        value = 1;
+                    else if (!strcmp(modifier, lbl_821CDB2C))
+                        value = 2;
+                    else if (!strcmp(modifier, lbl_821AE24C))
+                        value = 3;
+                    else if (!strcmp(modifier, lbl_821CDB24))
+                        value = 4;
+                    else if (!strcmp(modifier, lbl_821CDB18))
+                        value = 5;
+                    else if (!strcmp(modifier, lbl_821CDB10))
+                        value = 6;
+                    else if (!strcmp(modifier, lbl_821CDB04))
+                        value = 7;
+                    else if (!strcmp(modifier, lbl_821CDAF8))
+                        value = 8;
+                    else if (!strcmp(modifier, lbl_821CDAEC)) {
+                        fn_82937A60(self, "positiont is not a valid semantic for Final GPU microcode.");
+                        goto restoreSuffix;
+                    } else if (!strcmp(modifier, lbl_821CDAE4))
+                        value = 10;
+                    else if (!strcmp(modifier, lbl_821CDAE0))
+                        value = 11;
+                    else if (!strcmp(modifier, lbl_821CDAD8))
+                        value = 12;
+                    else if (!strcmp(modifier, lbl_821CDAD0))
+                        value = 13;
+                    else
+                        goto restoreSuffix;
+                    pixelInput = false;
+                    semantic = (index & 0xf) << 0x10 | value | semantic;
+                } else {
+                checkVertex:
+                    if (!vertexInput) {
+                        return 0x115;
+                    }
+                    number = modifier;
+                    saved = modifier[0];
+                    while ((saved != '\0' && (isalpha(*number)))) {
+                        ++number;
+                        saved = *number;
+                    }
+                    if (*number == '\0') {
+                        index = 0;
+                    } else {
+                        index = fn_82F65B18(number);
+                    }
+                    if (index > 15) {
+                        return 0x115;
+                    }
+                    if (*number != '\0') {
+                        *number = '\0';
+                        ++number;
+                    }
+                    saved = *number;
+                    while ((saved != '\0' && (isdigit(saved)))) {
+                        ++number;
+                        saved = *number;
+                    }
+                    if (*number != '\0') {
+                        return 0x115;
+                    }
+                    if (!strcmp(modifier, lbl_821C44AC))
+                        semantic = 0;
+                    else if (!strcmp(modifier, lbl_821CDB3C))
+                        semantic = 1;
+                    else if (!strcmp(modifier, lbl_821CDB2C))
+                        semantic = 2;
+                    else if (!strcmp(modifier, lbl_821AE24C))
+                        semantic = 3;
+                    else if (!strcmp(modifier, lbl_821CDB24))
+                        semantic = 4;
+                    else if (!strcmp(modifier, lbl_821CDB18))
+                        semantic = 5;
+                    else if (!strcmp(modifier, lbl_821CDB10))
+                        semantic = 6;
+                    else if (!strcmp(modifier, lbl_821CDB04))
+                        semantic = 7;
+                    else if (!strcmp(modifier, lbl_821CDAF8))
+                        semantic = 8;
+                    else if (!strcmp(modifier, lbl_821CDAEC)) {
+                        fn_82937A60(self, "positiont is not a valid semantic for Final GPU microcode.");
+                        return 0x115;
+                    } else if (!strcmp(modifier, lbl_821CDAE4))
+                        semantic = 10;
+                    else if (!strcmp(modifier, lbl_821CDAE0))
+                        semantic = 11;
+                    else if (!strcmp(modifier, lbl_821CDAD8))
+                        semantic = 12;
+                    else if (!strcmp(modifier, lbl_821CDAD0))
+                        semantic = 13;
+                    else if (!strcmp(modifier, "index"))
+                        semantic = 9;
+                    else if (!strcmp(modifier, "barycentric"))
+                        semantic = 14;
+                    else if (!strcmp(modifier, "quadid"))
+                        semantic = 15;
+                    else
+                        return 0x115;
+                    vertexInput = false;
+                    semantic = (index & 0xf) << 0x10 | semantic;
+                }
+                allowDimension = false;
+                index = semantic;
             }
-        LAB_829389e0:
-            ch = (int)*pcVar11;
-            start = pcVar19;
-        } while (ch != 0);
+        }
     }
     if ((!vertexInput) && (!pixelInput)) {
         self->tokenOp = op;
@@ -1003,16 +572,6 @@ LAB_82937cdc:
         return result;
     }
     return 0x115;
-LAB_82937b98:
-    do {
-        cVar17 = *pcVar11;
-        pcVar11 = pcVar11 + 1;
-    } while (cVar17 != '\0');
-    suffix = suffix + (int)(pcVar11 + (-1 - (int)pcVar13));
-    if (*suffix == '_') {
-        suffix = suffix + 1;
-    }
-    goto LAB_82937bd4;
 }
 
 /* @@ end fn_82937AA8 */
@@ -1074,12 +633,7 @@ int fn_82938A58(Shader_8293BBD8 *self, Node_82938A58 *node)
             width = (width % 4 == 0) ? width / 4 : width / 4 + 1;
         for (i = 1; i < node->childCount; ++i) {
             Node_82938A58 *child = node->children[i];
-            const char *a = child->data.name, *b = first->data.name;
-            while (*a && *a == *b) {
-                ++a;
-                ++b;
-            }
-            if (*a != *b) {
+            if (strcmp(child->data.name, first->data.name)) {
                 error = "Array children must have matching names.";
                 goto fail;
             }
@@ -1216,19 +770,6 @@ fail:
 /* @@ end fn_82938A58 */
 
 /* @@ begin fn_82939170 */
-static __forceinline int compare_82939170(const char *a, const char *b)
-{
-    int diff;
-    do {
-        diff = *a - *b;
-        if (!*a)
-            break;
-        ++a;
-        ++b;
-    } while (!diff);
-    return diff;
-}
-
 extern int fn_829356D8(void *, void *);
 extern int fn_82935C18(const void *, const char *, unsigned *);
 extern void fn_829379A8(char *, unsigned, const char *);
@@ -1236,21 +777,19 @@ extern char *fn_82F6EEE0(int, char *, int);
 extern const char lbl_820320F8[], lbl_82196F18[], lbl_82196F10[];
 extern unsigned lbl_8315AD90[], lbl_8315AD58[];
 extern int tolower(int);
-extern unsigned strlen(const char *);
 
 #define NEXT_82939170()                                                                                      \
     do {                                                                                                     \
-        do {                                                                                                 \
-            if (fn_829356D8(self->input, t) < 0) {                                                           \
-                self->errors = 1;                                                                            \
-                self->field38 = 1;                                                                           \
-                return -1;                                                                                   \
-            }                                                                                                \
+        for (;;) {                                                                                           \
+            if (fn_829356D8(self->input, t) < 0)                                                             \
+                goto readFailure;                                                                            \
             if (t->kind == 13) {                                                                             \
                 error = "EOF found while parsing.";                                                          \
                 goto fail;                                                                                   \
             }                                                                                                \
-        } while (t->kind == 12);                                                                             \
+            if (t->kind != 12)                                                                               \
+                break;                                                                                       \
+        }                                                                                                    \
     } while (0)
 
 int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsigned capacity)
@@ -1258,30 +797,31 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
     LexerToken_82939170 *t = &self->token;
     const char *error;
     unsigned temp, n, i;
-    int prevClose = 0;
-    char number[128];
+    int prevClose, result = 1;
+    char number[64];
 
-    if (t->kind != 9 || compare_82939170(t->value.name, lbl_820320F8))
-        return 0x118;
+    if (self->token.kind != 9 || strcmp(self->token.value.name, lbl_820320F8))
+        goto other;
     memset(out, 0, sizeof(*out));
     out->elements = 1;
     *name = 0;
     NEXT_82939170();
-    while (t->kind != 1 || t->value.chars[0] != ',') {
+    prevClose = 0;
+    while (t->kind != 1 || self->token.value.chars[0] != ',') {
         if (t->kind == 9) {
-            out->name = t->value.name;
-            fn_829379A8(name, capacity, t->value.name);
+            out->name = self->token.value.name;
+            fn_829379A8(name, capacity, self->token.value.name);
             prevClose = 0;
-        } else if (t->kind == 1 && (t->value.chars[0] == '[' || t->value.chars[0] == ']' ||
-                                    t->value.chars[0] == '.' || t->value.chars[0] == '$')) {
-            fn_829379A8(name, capacity, t->value.chars);
-            if (t->value.chars[0] == '[' && prevClose) {
+        } else if (t->kind == 1 && (self->token.value.chars[0] == '[' || self->token.value.chars[0] == ']' ||
+                                    self->token.value.chars[0] == '.' || self->token.value.chars[0] == '$')) {
+            fn_829379A8(name, capacity, self->token.value.chars);
+            if (self->token.value.chars[0] == '[' && prevClose) {
                 error = "Multi-dimensional arrays are not supported.";
                 goto fail;
             }
-            prevClose = t->value.chars[0] == ']';
+            prevClose = self->token.value.chars[0] == ']';
         } else if (t->kind == 2) {
-            fn_829379A8(name, capacity, fn_82F6EEE0(t->value.number, number, 10));
+            fn_829379A8(name, capacity, fn_82F6EEE0(self->token.value.number, number, 10));
             prevClose = 0;
         } else {
             error = "Bad variable name.";
@@ -1298,13 +838,13 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
         error = "\"Type\" not found.";
         goto fail;
     }
-    if (fn_82935C18(lbl_8315AD90, t->value.name, &temp) < 0) {
+    if (fn_82935C18(lbl_8315AD90, self->token.value.name, &temp) < 0) {
         error = "\"Type\" not recognized.";
         goto fail;
     }
     out->type = temp;
     NEXT_82939170();
-    if (t->kind != 1 && t->value.chars[0] != ',') {
+    if (t->kind != 1 && self->token.value.chars[0] != ',') {
         error = "Not enough argument found.";
         goto fail;
     }
@@ -1313,35 +853,35 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
         error = "\"Class\" not found.";
         goto fail;
     }
-    if (fn_82935C18(lbl_8315AD58, t->value.name, &temp) < 0) {
+    if (fn_82935C18(lbl_8315AD58, self->token.value.name, &temp) < 0) {
         error = "\"Class\" not recognized.";
         goto fail;
     }
     out->classId = temp;
     NEXT_82939170();
-    if (t->kind != 1 && t->value.chars[0] != ',') {
+    if (t->kind != 1 && self->token.value.chars[0] != ',') {
         error = "Not enough argument found.";
         goto fail;
     }
     NEXT_82939170();
-    if (t->kind != 1 && t->value.chars[0] != '[')
+    if (t->kind != 1 && self->token.value.chars[0] != '[')
         goto badShape;
     NEXT_82939170();
     if (t->kind != 2)
         goto badDimension;
-    out->rows = t->value.number;
+    out->rows = self->token.value.number;
     NEXT_82939170();
-    if (t->kind != 1 && t->value.chars[0] != ',')
+    if (t->kind != 1 && self->token.value.chars[0] != ',')
         goto badShape;
     NEXT_82939170();
     if (t->kind != 2)
         goto badDimension;
-    out->columns = t->value.number;
+    out->columns = self->token.value.number;
     NEXT_82939170();
-    if (t->kind != 1 && t->value.chars[0] != ']')
+    if (t->kind != 1 && self->token.value.chars[0] != ']')
         goto badShape;
     NEXT_82939170();
-    if (t->kind != 1 && t->value.chars[0] != ',') {
+    if (t->kind != 1 && self->token.value.chars[0] != ',') {
         error = "Not enough argument found.";
         goto fail;
     }
@@ -1350,9 +890,9 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
         error = "Register type not found.";
         goto fail;
     }
-    if (!isalpha(t->value.name[0]))
+    if (!isalpha(self->token.value.name[0]))
         goto badRegister;
-    switch ((char)tolower(t->value.name[0])) {
+    switch ((char)tolower(self->token.value.name[0])) {
     case 'b':
         out->set = 0;
         break;
@@ -1369,25 +909,25 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
         error = "Unrecognized register type.";
         goto fail;
     }
-    if (isalpha(t->value.name[1]) && (char)tolower(t->value.name[1]) == 'x') {
+    if (isalpha(self->token.value.name[1]) && (char)tolower(self->token.value.name[1]) == 'x') {
         out->reg = out->count = -1;
         NEXT_82939170();
     } else {
         int reg;
         for (i = 1; i < t->length; i++)
-            if (!isdigit(t->value.name[i]))
+            if (!isdigit(self->token.value.name[i]))
                 goto badRegister;
-        reg = fn_82F65B18(t->value.name + 1);
+        reg = fn_82F65B18(self->token.value.name + 1);
         if (reg < 0)
             goto badRegister;
         out->reg = reg;
         NEXT_82939170();
-        if (t->kind == 1 && t->value.chars[0] == '-') {
+        if (t->kind == 1 && self->token.value.chars[0] == '-') {
             int count;
             NEXT_82939170();
             if (t->kind != 2)
                 goto badRegister;
-            count = t->value.number - reg + 1;
+            count = self->token.value.number - out->reg + 1;
             if (count < 0)
                 goto badRegister;
             out->count = count;
@@ -1397,13 +937,13 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
     }
     out->defaults = 0;
     out->bytes = 0;
-    if (t->kind == 1 && t->value.chars[0] == ',') {
+    if (t->kind == 1 && self->token.value.chars[0] == ',') {
         if (out->set == 3) {
             error = "Samplers may not have default values.";
             goto fail;
         }
         NEXT_82939170();
-        if (t->kind != 1 && t->value.chars[0] != '{')
+        if (t->kind != 1 && self->token.value.chars[0] != '{')
             goto badDefault;
         n = out->count * ((out->set == 1 || out->set == 2) ? 4 : 1);
         out->bytes = n * 4;
@@ -1411,32 +951,32 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
         for (i = 0; i < n; i++) {
             int sign = 1;
             NEXT_82939170();
-            if (t->kind == 1 && t->value.chars[0] == '-') {
+            if (t->kind == 1 && self->token.value.chars[0] == '-') {
                 sign = -1;
                 NEXT_82939170();
             }
             switch (out->set) {
             case 2:
                 if (t->kind == 2 || t->kind == 4)
-                    ((float *)out->defaults)[i] = sign * (float)t->value.number;
+                    ((float *)out->defaults)[i] = sign * (float)self->token.value.number;
                 else if (t->kind == 3)
-                    ((float *)out->defaults)[i] = sign * (float)t->value.signedValue;
+                    ((float *)out->defaults)[i] = sign * (float)self->token.value.signedValue;
                 else if (t->kind >= 5 && t->kind <= 8)
-                    ((float *)out->defaults)[i] = sign * (float)t->value.real;
+                    ((float *)out->defaults)[i] = sign * (float)self->token.value.real;
                 else
                     goto badValue;
                 break;
             case 1:
                 if (t->kind != 2)
                     goto badValue;
-                out->defaults[i] = sign * t->value.number;
+                out->defaults[i] = sign * self->token.value.number;
                 break;
             case 0:
-                if (t->kind == 2 && t->value.number <= 1)
-                    out->defaults[i] = t->value.number;
-                else if (t->kind == 9 && !compare_82939170(t->value.name, lbl_82196F10))
+                if (t->kind == 2 && self->token.value.number <= 1)
+                    out->defaults[i] = self->token.value.number;
+                else if (t->kind == 9 && !strcmp(self->token.value.name, lbl_82196F10))
                     out->defaults[i] = 0;
-                else if (t->kind == 9 && !compare_82939170(t->value.name, lbl_82196F18))
+                else if (t->kind == 9 && !strcmp(self->token.value.name, lbl_82196F18))
                     out->defaults[i] = 1;
                 else
                     goto badValue;
@@ -1444,14 +984,14 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
             }
             if (i != n - 1) {
                 NEXT_82939170();
-                if (t->kind != 1 && t->value.chars[0] != ',') {
+                if (t->kind != 1 && self->token.value.chars[0] != ',') {
                     error = "Default value does not have the right number of elements.";
                     goto fail;
                 }
             }
         }
         NEXT_82939170();
-        if (t->kind != 1 && t->value.chars[0] != '}')
+        if (t->kind != 1 && self->token.value.chars[0] != '}')
             goto badDefault;
         NEXT_82939170();
     }
@@ -1459,7 +999,11 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
         error = "Constant is both a struct member and an array element.";
         goto fail;
     }
-    return 1;
+    goto done;
+readFailure:
+    self->errors = self->field38 = 1;
+    result = -1;
+    goto done;
 badShape:
     error = "Rows and columns must be in [Row, Column] form.";
     goto fail;
@@ -1476,10 +1020,16 @@ badValue:
     error = "Invalid default value type.";
 fail:
     fn_82937A60(self, "defconst: %s", error);
-    return -1;
+    result = -1;
+    goto done;
+other:
+    result = 0x118;
+done:
+    return result;
 }
 
 #undef NEXT_82939170
+
 /* @@ end fn_82939170 */
 
 /* @@ begin fn_82939CE8 */
@@ -1662,7 +1212,6 @@ extern const char lbl_8200EF94[];
 extern int fn_82930318();
 extern int fn_829B3508();
 extern int fn_828FA8D8(void *, void *, int, const char *, ...);
-extern unsigned strlen(const char *);
 
 Arg_8293D368 *fn_8293A1A8(Shader_8293BBD8 *self, Token_8293A1A8 *token, Arg_8293D368 *index)
 {
@@ -1950,197 +1499,103 @@ int fn_8293A7B0(void *self, Instruction_8293D368 *vec, Instruction_8293D368 *sca
 /* @@ end fn_8293A7B0 */
 
 /* @@ begin fn_8293AC38 */
+extern const char lbl_821CD9BC[]; /* interpolators */
+extern const char lbl_821CD9B4[]; /* colors */
+extern const char lbl_821CD9AC[]; /* export */
+extern const char lbl_820326A0[]; /* DoNotSerialize */
 extern int fn_82936448();
 extern int fn_82936530(void *, int *);
 extern void fn_82937A60(void *self, const char *fmt, ...);
 
-unsigned __int64 fn_8293AC38(Shader_8293BBD8 *self, unsigned *words, Instruction_8293D368 *inst)
-
+int fn_8293AC38(Shader_8293BBD8 *self, unsigned *words, Instruction_8293D368 *inst)
 {
-    char cVar1;
-    char cVar2;
-    char *key;
-    int *piVar4;
-    bool failed;
-    bool hasSerialize;
-    bool first;
-    bool badStage;
-    bool badSize;
-    __int64 value;
-    int iVar11;
+    bool failed = false;
+    int count = 0, noSerialize, size;
+    bool badStage = false, first = true, badSize = false, hasSerialize = false;
     const char *message;
-    unsigned __int64 uVar13;
-    unsigned int uVar14;
-    char *pcVar15;
-    char *pcVar16;
-    unsigned int *out;
-    int count;
-    unsigned option;
-    int noSerialize;
-    int size;
+    Option_8293B0B0 *option = inst->options;
 
-    option = *(unsigned *)((char *)inst + 0x70);
-    failed = false;
-    count = 0;
-    badStage = false;
-    first = true;
-    badSize = false;
-    hasSerialize = false;
-    out = words;
-    if (option != 0) {
-        do {
-            piVar4 = (int *)(option + 8);
-            option = *(int *)(option + 0xc);
-            uVar13 = (unsigned)*(unsigned int *)(*piVar4 + 0xc);
-            value = uVar13 + 0x10;
-            key = *(char **)(*(int *)(*piVar4 + 8) + 0x18);
-            pcVar15 = "position";
-            pcVar16 = key;
-            if (uVar13 == 0) {
-                value = 0;
-            }
-            do {
-                cVar1 = *pcVar16;
-                cVar2 = *pcVar15;
-                if (cVar1 == '\0')
-                    break;
-                pcVar15 = pcVar15 + 1;
-                pcVar16 = pcVar16 + 1;
-            } while (cVar1 == cVar2);
-            pcVar15 = "interpolators";
-            pcVar16 = key;
-            if (cVar1 == cVar2) {
-                count = count + 1;
-                if (self->stage == 1) {
-                    badStage = true;
-                }
-                if (uVar13 != 0) {
-                    badSize = true;
-                }
-                uVar14 = out[1] & 0xfffff9ff | 0x200;
-            LAB_8293ae4c:
-                out[1] = uVar14;
+    while (option) {
+        Item_8293B0B0 *item = option->item;
+        const char *key;
+        void *value;
+        option = option->next;
+        key = item->name->text;
+        value = item->value ? item->value + 16 : 0;
+        if (!strcmp(key, lbl_821C44AC)) {
+            ++count;
+            if (self->stage == 1)
+                badStage = true;
+            if (item->value)
+                badSize = true;
+            words[1] = (words[1] & ~0x600) | 0x200;
+        } else if (!strcmp(key, lbl_821CD9BC)) {
+            ++count;
+            if (self->stage == 1)
+                badStage = true;
+            if (item->value)
+                badSize = true;
+            words[1] = (words[1] & ~0x600) | 0x400;
+        } else if (!strcmp(key, lbl_821CD9B4)) {
+            ++count;
+            if (self->stage != 1)
+                badStage = true;
+            if (item->value)
+                badSize = true;
+            words[1] = (words[1] & ~0x600) | 0x400;
+        } else if (!strcmp(key, lbl_821CD9AC)) {
+            if (fn_82936448(value, &size, 1, 2) < 0) {
+                fn_82937A60(self, "export value must be either 1 or 2.");
+                failed = true;
             } else {
-                do {
-                    cVar1 = *pcVar16;
-                    cVar2 = *pcVar15;
-                    if (cVar1 == '\0')
-                        break;
-                    pcVar15 = pcVar15 + 1;
-                    pcVar16 = pcVar16 + 1;
-                } while (cVar1 == cVar2);
-                pcVar15 = "colors";
-                pcVar16 = key;
-                if (cVar1 == cVar2) {
-                    if (self->stage == 1) {
-                    LAB_8293ae30:
-                        badStage = true;
-                    }
-                LAB_8293ae34:
-                    count = count + 1;
-                    if (uVar13 != 0) {
-                        badSize = true;
-                    }
-                    uVar14 = out[1] & 0xfffff9ff | 0x400;
-                    goto LAB_8293ae4c;
-                }
-                do {
-                    cVar1 = *pcVar16;
-                    cVar2 = *pcVar15;
-                    if (cVar1 == '\0')
-                        break;
-                    pcVar15 = pcVar15 + 1;
-                    pcVar16 = pcVar16 + 1;
-                } while (cVar1 == cVar2);
-                pcVar15 = key;
-                pcVar16 = "export";
-                if (cVar1 == cVar2) {
-                    if (self->stage != 1)
-                        goto LAB_8293ae30;
-                    goto LAB_8293ae34;
-                }
-                do {
-                    cVar1 = *pcVar15;
-                    cVar2 = *pcVar16;
-                    if (cVar1 == '\0')
-                        break;
-                    pcVar15 = pcVar15 + 1;
-                    pcVar16 = pcVar16 + 1;
-                } while (cVar1 == cVar2);
-                pcVar15 = key;
-                pcVar16 = "DoNotSerialize";
-                if (cVar1 == cVar2) {
-                    iVar11 = fn_82936448(value, &size, 1, 2);
-                    message = "export value must be either 1 or 2.";
-                    if (iVar11 < 0) {
-                    LAB_8293aea4:
-                        fn_82937A60(self, message);
-                        goto LAB_8293af74;
-                    }
-                    count = count + 1;
-                    *out = size & 7 | *out & 0xfffffff8;
-                    out[1] = out[1] | 0x600;
-                } else {
-                    do {
-                        cVar1 = *pcVar15;
-                        cVar2 = *pcVar16;
-                        if (cVar1 == '\0')
-                            break;
-                        pcVar15 = pcVar15 + 1;
-                        pcVar16 = pcVar16 + 1;
-                    } while (cVar1 == cVar2);
-                    if (cVar1 == cVar2) {
-                        message = "DoNotSerialize attribute defined more than once.";
-                        if (!hasSerialize) {
-                            noSerialize = 0;
-                            hasSerialize = true;
-                            iVar11 = fn_82936530(value, &noSerialize);
-                            if (-1 < iVar11) {
-                                uVar14 = (noSerialize & 1) << 8 | out[1] & 0xfffffeff;
-                                goto LAB_8293ae4c;
-                            }
-                            message = "DoNotSerialize attribute expects a boolean value";
-                        }
-                        goto LAB_8293aea4;
-                    }
-                    fn_82937A60(self, "Unknown option %s\n", key);
-                LAB_8293af74:
+                ++count;
+                words[0] = (words[0] & ~7) | (size & 7);
+                words[1] |= 0x600;
+            }
+        } else if (!strcmp(key, lbl_820326A0)) {
+            if (hasSerialize) {
+                fn_82937A60(self, "DoNotSerialize attribute defined more than once.");
+                failed = true;
+            } else {
+                noSerialize = 0;
+                hasSerialize = true;
+                if (fn_82936530(value, &noSerialize) >= 0)
+                    words[1] = (words[1] & ~0x100) | ((noSerialize & 1) << 8);
+                else {
+                    fn_82937A60(self, "DoNotSerialize attribute expects a boolean value");
                     failed = true;
                 }
             }
-            if (first) {
-                if ((count == 0) && (!failed)) {
-                    fn_82937A60(
-                        self,
-                        "Expected a buffer type (e.g. \"export\") as the first argument. Got %s instead.",
-                        key);
-                    failed = true;
-                }
-                first = false;
-            }
-            if (badStage) {
-                message = "pixel";
-                if (self->stage != 1) {
-                    message = "vertex";
-                }
-                fn_82937A60(self, "Buffer type \"%s\" is not legal for a %s shader.", key, message);
-                failed = true;
-                badStage = false;
-            }
-            if (badSize) {
-                fn_82937A60(self, "Buffer type \"%s\" does not use a size value.", key);
-                failed = true;
-                badSize = false;
-            }
-            if ((1 < count) && (!failed)) {
-                fn_82937A60(self, "More than one buffer type specified.\n");
+        } else {
+            fn_82937A60(self, "Unknown option %s\n", key);
+            failed = true;
+        }
+        if (first) {
+            if ((count == 0) && (!failed)) {
+                fn_82937A60(self,
+                            "Expected a buffer type (e.g. \"export\") as the first argument. Got %s instead.",
+                            key);
                 failed = true;
             }
-        } while (option != 0);
-        if (count != 0)
-            goto LAB_8293b090;
+            first = false;
+        }
+        if (badStage) {
+            message = self->stage == 1 ? "pixel" : "vertex";
+            fn_82937A60(self, "Buffer type \"%s\" is not legal for a %s shader.", key, message);
+            failed = true;
+            badStage = false;
+        }
+        if (badSize) {
+            fn_82937A60(self, "Buffer type \"%s\" does not use a size value.", key);
+            failed = true;
+            badSize = false;
+        }
+        if ((1 < count) && (!failed)) {
+            fn_82937A60(self, "More than one buffer type specified.\n");
+            failed = true;
+        }
     }
-    if (!failed) {
+    if (!count && !failed) {
         if (self->stage == 1) {
             message = "colors or export";
         } else {
@@ -2149,35 +1604,12 @@ unsigned __int64 fn_8293AC38(Shader_8293BBD8 *self, unsigned *words, Instruction
         fn_82937A60(self, "Alloc instruction needs a type argument. Expected %s", message);
         failed = true;
     }
-LAB_8293b090:
-    return -(unsigned __int64)failed & 0xffffffff80004005;
+    return failed ? 0x80004005 : 0;
 }
 
 /* @@ end fn_8293AC38 */
 
 /* @@ begin fn_8293B0B0 */
-typedef struct {
-    char pad[8];
-
-    struct {
-        char pad[0x18];
-        const char *text;
-    } *name;
-
-    char *value;
-} Item_8293B0B0;
-
-typedef struct Option_8293B0B0 {
-    char pad[8];
-    Item_8293B0B0 *item;
-    struct Option_8293B0B0 *next;
-} Option_8293B0B0;
-
-typedef struct {
-    char pad[0x70];
-    Option_8293B0B0 *options;
-} Statement_8293B0B0;
-
 void *fn_8293B0B0(void *self, Statement_8293B0B0 *stmt, const char *name, int strict)
 {
     Option_8293B0B0 *node;
@@ -2193,27 +1625,19 @@ void *fn_8293B0B0(void *self, Statement_8293B0B0 *stmt, const char *name, int st
         const char *key;
         node = node->next;
         key = item->name->text;
-        {
-            const unsigned char *a = (const unsigned char *)key, *b = (const unsigned char *)name;
-            int diff;
-            while (!(diff = *a - *b) && *a) {
-                ++a;
-                ++b;
+        if (!strcmp(key, name)) {
+            if (result) {
+                fn_82937A60(self, "Option \"%s\" defined more than once.", name);
+                return 0;
             }
-            if (!diff) {
-                if (result) {
-                    fn_82937A60(self, "Option \"%s\" defined more than once.", name);
-                    return 0;
-                }
-                if (!item->value) {
-                    fn_82937A60(self, "Expected a value for option \"%s\".", name);
-                    return 0;
-                }
-                result = item->value + 16;
-            } else if (strict) {
-                fn_82937A60(self, "Unexpected option \"%s\". Expected \"%s\".", key, name);
-                failed = true;
+            if (!item->value) {
+                fn_82937A60(self, "Expected a value for option \"%s\".", name);
+                return 0;
             }
+            result = item->value + 16;
+        } else if (strict) {
+            fn_82937A60(self, "Unexpected option \"%s\". Expected \"%s\".", key, name);
+            failed = true;
         }
     }
     return failed ? 0 : result;
@@ -2237,22 +1661,17 @@ int fn_8293B1B8(void *self, Statement_8293B0B0 *stmt)
 /* @@ end fn_8293B1B8 */
 
 /* @@ begin fn_8293B218 */
-extern void fn_82937A60(void *self, const char *fmt, ...);
-
-unsigned __int64 fn_8293B218(int param_1, unsigned __int64 param_2)
-
+int fn_8293B218(Shader_8293BBD8 *self, const char *key)
 {
-    unsigned __int64 uVar1;
-
-    uVar1 = 0;
-    if (0 < *(int *)(param_1 + 0x58)) {
-        fn_82937A60(param_1,
+    int hr = 0;
+    if (self->phase > 0) {
+        fn_82937A60(self,
                     "config %s statements must appear before other ALU, flow, or config statements. (They "
                     "may appear after defconst statements.)",
-                    param_2);
-        uVar1 = 0xffffffff80004005;
+                    key);
+        hr = 0x80004005;
     }
-    return uVar1;
+    return hr;
 }
 
 /* @@ end fn_8293B218 */
@@ -2339,9 +1758,10 @@ typedef struct {
 
 void fn_8293B3D8(void *self, Output_8293B3D8 *out, Instruction_8293D368 *inst)
 {
-    Destination_8293B3D8 dest[2] = {0};
+    Destination_8293B3D8 dest[2];
     unsigned i, channel, temps, exports;
     bool exporting;
+    memset(dest, 0, sizeof(dest));
     for (i = 0; i < 2; ++i) {
         Arg_8293D368 *arg = (&inst->dest)[i];
         unsigned mask;
@@ -2435,6 +1855,7 @@ void fn_8293B3D8(void *self, Output_8293B3D8 *out, Instruction_8293D368 *inst)
         bool zero, unused;
         unsigned vmask, smask;
         int j;
+        unsigned scalarChannels;
         if (reg != dest[1].reg && dest[1].mask) {
             fn_82937A60(self, "Coissued instructions must write to the same export register.");
             return;
@@ -2442,11 +1863,12 @@ void fn_8293B3D8(void *self, Output_8293B3D8 *out, Instruction_8293D368 *inst)
         out->vectorReg = reg;
         zero = false;
         unused = false;
+        scalarChannels = dest[1].mask;
         vmask = 0;
         smask = 0;
         for (j = 0; j < 4; ++j) {
             unsigned v = (dest[0].mask >> (j * 2)) & 3;
-            unsigned s = (dest[1].mask >> (j * 2)) & 3;
+            unsigned s = (scalarChannels >> (j * 2)) & 3;
             unsigned value, scalar, vector;
             if (v == 1 && s == 1) {
                 fn_82937A60(self, "Both scalar and vector operations are trying to write to channel %c.",
@@ -2673,30 +2095,36 @@ int fn_8293BCC0(Shader_8293BBD8 *self)
         }
         token = &self->token;
         self->advance = 1;
-        if (token->kind != 12) {
+        if (self->token.kind != 12) {
             switch ((unsigned char)self->field8) {
             case 0:
-                if (token->kind == 9 && fn_829355C0(token->value.name)) {
+                if (self->token.kind == 9 && fn_829355C0(self->token.value.name)) {
                     fn_828F5688(self->input, 1);
                     self->field8 = 1;
                 }
                 break;
             case 1:
-                if (token->kind == 1 && !token->value.chars[1] && token->value.chars[0] == '.') {
+                if (self->token.kind == 1 && !self->token.value.chars[1] &&
+                    self->token.value.chars[0] == '.') {
                     self->field8 = 2;
                     break;
                 }
+                self->field8 = 0;
+                fn_828F5688(self->input, 0);
+                break;
             case 2:
                 self->field8 = 0;
                 fn_828F5688(self->input, 0);
                 break;
             }
         }
-        switch (token->kind) {
+        switch ((unsigned)token->kind) {
+        case 0:
+            return 0x118;
         case 1:
-            if (!token->value.chars[1])
-                return token->value.chars[0];
-            break;
+            if (!self->token.value.chars[1])
+                return (unsigned char)self->token.value.chars[0];
+            return 0x118;
         case 2:
         case 3:
         case 4:
@@ -2707,23 +2135,27 @@ int fn_8293BCC0(Shader_8293BBD8 *self)
         case 8:
             return 0x117;
         case 9:
-            if (!strcmp(token->value.name, lbl_8202CFA0))
+            if (!strcmp(self->token.value.name, lbl_8202CFA0))
                 return 0x101;
-            if (!strcmp(token->value.name, lbl_82196F18))
+            if (!strcmp(self->token.value.name, lbl_82196F18))
                 return 0x119;
-            if (!strcmp(token->value.name, lbl_82196F10))
+            if (!strcmp(self->token.value.name, lbl_82196F10))
                 return 0x11a;
-            if (!strcmp(token->value.name, lbl_821CE7D4))
+            if (!strcmp(self->token.value.name, lbl_821CE7D4))
                 return 0x11b;
-            if (!strcmp(token->value.name, lbl_820320F8))
+            if (!strcmp(self->token.value.name, lbl_820320F8))
                 return fn_82939CE8(self, token);
             return fn_82937AA8(self, token);
+        case 10:
+        case 11:
+            return 0x118;
         case 12:
             continue;
         case 13:
             return -1;
+        default:
+            return 0x118;
         }
-        return 0x118;
     }
 }
 
@@ -2733,7 +2165,6 @@ int fn_8293BCC0(Shader_8293BBD8 *self)
 extern int fn_82936448();
 extern int fn_82936530(void *, int *);
 extern void fn_82937A60(void *self, const char *fmt, ...);
-extern unsigned __int64 fn_8293B218();
 
 typedef struct {
     const char *name;
@@ -2743,257 +2174,177 @@ typedef struct {
     unsigned range;
 } Config_8293BF58;
 
+typedef struct {
+    const char *name;
+    unsigned char value;
+} ConfigValue_8293BF58;
+
 extern const Config_8293BF58 lbl_8315AB80[];
 
 int fn_8293BF58(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
-
 {
-    char cVar1;
-    char cVar2;
-    unsigned char kind;
-    char *key;
-    int *piVar5;
-    bool found;
-    int hr;
-    const char *message;
-    unsigned int *puVar9;
-    char *pcVar10;
-    char *pcVar11;
-    int iVar12;
-    char *pcVar13;
-    unsigned int i;
-    int *token;
-    int failure;
-    const Config_8293BF58 *config;
-    unsigned int value;
-    unsigned int parsed;
-    int option;
-    char *pixel;
-    char *vertex;
-
-    failure = -0x7fffbffb;
-    hr = 0;
-    if (inst->serialize != 0) {
+    const int failure = 0x80004005;
+    int hr = 0;
+    Option_8293B0B0 *option;
+    if (inst->serialize) {
         fn_82937A60(self, "Config statements cannot be serialized.");
         hr = failure;
     }
-    option = (int)((Statement_8293B0B0 *)inst)->options;
-    if (option != 0) {
-        vertex = "vertex";
-        pixel = "pixel";
-        do {
-            piVar5 = (int *)(option + 8);
-            option = *(int *)(option + 0xc);
-            iVar12 = *(int *)(*piVar5 + 0xc);
-            token = (int *)(iVar12 + 0x10);
-            key = *(char **)(*(int *)(*piVar5 + 8) + 0x18);
-            if (iVar12 == 0) {
-                token = (int *)0x0;
-            }
-            found = false;
-            i = 0;
-            config = lbl_8315AB80;
-            do {
-                if (found)
-                    break;
-                pcVar11 = key;
-                pcVar10 = (char *)config->name;
-                do {
-                    cVar1 = *pcVar11;
-                    cVar2 = *pcVar10;
-                    if (cVar1 == '\0')
-                        break;
-                    pcVar11 = pcVar11 + 1;
-                    pcVar10 = pcVar10 + 1;
-                } while (cVar1 == cVar2);
-                if (cVar1 != cVar2)
-                    goto LAB_8293c3c0;
-                found = true;
-                if (self->pixel == 0) {
-                    iVar12 = config->vertex;
-                } else {
-                    iVar12 = config->pixel;
-                }
-                if (iVar12 == 0) {
-                    pcVar11 = pixel;
-                    if (self->pixel == 0) {
-                        pcVar11 = vertex;
-                    }
-                    fn_82937A60(self, "Config %s is not valid in a %s shader", (char *)config->name, pcVar11);
-                    hr = failure;
-                }
-                value = 1u << config->index;
-                if ((self->configMask & value) != 0) {
-                    fn_82937A60(self, "Config %s has already been set.", config->name);
-                    hr = failure;
-                }
-                self->configMask = self->configMask | value;
-                if (self->field12c == 0) {
-                    fn_82937A60(self, "config statements must come before non-config statements.");
-                    hr = failure;
-                }
-                value = 0;
-                parsed = 0;
-                if ((int)hr < 0)
-                    goto LAB_8293c3c0;
-                kind = config->kind;
-                if (kind == 0) {
-                    if ((token == (int *)0x0) || (*token != 9)) {
-                        fn_82937A60(self, "Config %s expected a symbolic value.", config->name);
-                        hr = -0x7fffbffb;
-                        goto LAB_8293c230;
-                    }
-                    puVar9 = (unsigned int *)config->range;
-                    pcVar11 = (char *)*puVar9;
-                    message = "Config %s unknown value \"%s\".";
-                    pcVar13 = (char *)token[2];
-                    pcVar10 = pcVar11;
-                    if (pcVar11 != (char *)0x0) {
-                    LAB_8293c1cc:
-                        do {
-                            cVar1 = *pcVar13;
-                            cVar2 = *pcVar11;
-                            if (cVar1 != '\0') {
-                                pcVar11 = pcVar11 + 1;
-                                pcVar13 = pcVar13 + 1;
-                                if (cVar1 == cVar2)
-                                    goto LAB_8293c1cc;
-                            }
-                            pcVar11 = pcVar10;
-                            if (cVar1 == cVar2)
-                                break;
-                            puVar9 = puVar9 + 2;
-                            pcVar11 = (char *)*puVar9;
-                            pcVar13 = (char *)token[2];
-                            pcVar10 = pcVar11;
-                        } while (pcVar11 != (char *)0x0);
-                        if (pcVar11 != (char *)0x0) {
-                            value = (unsigned int)*(unsigned char *)(puVar9 + 1);
-                            goto LAB_8293c230;
-                        }
-                    }
-                LAB_8293c15c:
-                    fn_82937A60(self, message, config->name);
-                    hr = failure;
-                    goto LAB_8293c3c0;
-                }
-                if (kind == 1) {
-                    hr = fn_82936530(token, &parsed);
-                    value = parsed;
-                    if (hr < 0) {
-                        fn_82937A60(self, "Config %s expected an boolean value.", config->name);
-                        value = parsed;
-                        goto LAB_8293c230;
-                    }
-                } else if (kind < 3) {
-                    hr = fn_82936448(token, &parsed, 0, config->range);
-                    message = "Config %s expected an integer value between 0 and %d.";
-                    value = parsed;
-                    if (hr < 0)
-                        goto LAB_8293c15c;
-                } else {
-                LAB_8293c230:
-                    if ((int)hr < 0)
-                        goto LAB_8293c3c0;
-                }
-                switch (config->index) {
-                case 0:
-                    self->resources = self->resources & 0xffffffc0 | value & 0x3f;
-                    goto LAB_8293c3c0;
-                case 1:
-                    value = (value & 0x3f) << 8 | self->resources & 0xffffc0ff;
-                    break;
-                case 2:
-                    value = (value & 1) << 0x10 | self->resources & 0xfffeffff;
-                    break;
-                case 3:
-                    value = (value & 1) << 0x11 | self->resources & 0xfffdffff;
-                    break;
-                case 4:
-                    value = (value & 1) << 0x12 | self->resources & 0xfffbffff;
-                    break;
-                case 5:
-                    value = (value & 1) << 0x13 | self->resources & 0xfff7ffff;
-                    break;
-                case 6:
-                    value = (value & 0xf) << 0x14 | self->resources & 0xff0fffff;
-                    break;
-                case 7:
-                    value = (value & 7) << 0x18 | self->resources & 0xf8ffffff;
-                    break;
-                case 8:
-                    value = (value & 1) << 0x1b | self->resources & 0xf7ffffff;
-                    break;
-                case 9:
-                    value = (value & 7) << 0x1c | self->resources & 0x8fffffff;
-                    break;
-                case 10:
-                    value = value << 0x1f | self->resources & 0x7fffffff;
-                    break;
-                case 0xb:
-                    value = value & 1 | self->field124 & 0xfffffffe;
-                    goto code_r0x8293c308;
-                case 0xc:
-                    value = (value & 1) << 1 | self->field124 & 0xfffffffd;
-                    goto code_r0x8293c308;
-                case 0xd:
-                    ((char *)&self->field124)[2] = (char)value;
-                    goto LAB_8293c3c0;
-                case 0xe:
-                    value = (value & 1) << 0x10 | self->field124 & 0xfffeffff;
-                    goto code_r0x8293c308;
-                case 0xf:
-                    value = (value & 1) << 0x11 | self->field124 & 0xfffdffff;
-                    goto code_r0x8293c308;
-                case 0x10:
-                    value = (value & 1) << 0x12 | self->field124 & 0xfffbffff;
-                code_r0x8293c308:
-                    self->field124 = value;
-                    goto LAB_8293c3c0;
-                case 0x11:
-                    if (value != 0) {
-                        value = self->flags | 8;
-                    code_r0x8293c3bc:
-                        self->flags = value;
-                    }
-                    goto LAB_8293c3c0;
-                case 0x12:
-                    if (value == 0) {
-                        value = self->flags | 0x20;
-                        goto code_r0x8293c3bc;
-                    }
-                    goto LAB_8293c3c0;
-                case 0x13:
-                    if (value == 0) {
-                        value = self->flags | 0x10;
-                        goto code_r0x8293c3bc;
-                    }
-                    goto LAB_8293c3c0;
-                case 0x14:
-                    hr = fn_8293B218((int)self, (unsigned)key);
-                    if ((-1 < hr) && (value != 0)) {
-                        value = self->flags | 0x40;
-                        goto code_r0x8293c3bc;
-                    }
-                    goto LAB_8293c3c0;
-                case 0x15:
-                    if (value == 0) {
-                        value = self->flags | 0x80;
-                        goto code_r0x8293c3bc;
-                    }
-                default:
-                    goto LAB_8293c3c0;
-                }
-                self->resources = value;
-            LAB_8293c3c0:
-                i = i + 1;
-                config = config + 1;
-            } while (i < 0xe);
-            if (!found) {
-                fn_82937A60(self, "Config unknown option name \"%s\".", key);
+    option = inst->options;
+    while (option) {
+        Item_8293B0B0 *item = option->item;
+        const char *key;
+        LexerToken_82939170 *token;
+        bool found;
+        unsigned i;
+        const Config_8293BF58 *config = lbl_8315AB80;
+        option = option->next;
+        key = item->name->text;
+        token = item->value ? (LexerToken_82939170 *)(item->value + 16) : 0;
+        found = false;
+        for (i = 0; i < 14; ++i, ++config) {
+            unsigned value;
+            int parsed;
+            if (found)
+                break;
+            if (strcmp(key, config->name))
+                continue;
+            found = true;
+            if (!(self->pixel ? config->pixel : config->vertex)) {
+                fn_82937A60(self, "Config %s is not valid in a %s shader", config->name,
+                            self->pixel ? "pixel" : "vertex");
                 hr = failure;
             }
-        } while (option != 0);
+            value = 1u << config->index;
+            if (self->configMask & value) {
+                fn_82937A60(self, "Config %s has already been set.", config->name);
+                hr = failure;
+            }
+            self->configMask |= value;
+            if (!self->field12c) {
+                fn_82937A60(self, "config statements must come before non-config statements.");
+                hr = failure;
+            }
+            value = 0;
+            parsed = 0;
+            if (hr < 0)
+                continue;
+            switch (config->kind) {
+            case 0:
+                if (!token || token->kind != 9) {
+                    fn_82937A60(self, "Config %s expected a symbolic value.", config->name);
+                    hr = failure;
+                } else {
+                    const char *symbol = token->value.name;
+                    const ConfigValue_8293BF58 *entry = (const ConfigValue_8293BF58 *)config->range;
+                    while (entry->name && strcmp(symbol, entry->name))
+                        ++entry;
+                    if (!entry->name) {
+                        fn_82937A60(self, "Config %s unknown value \"%s\".", config->name, symbol);
+                        hr = failure;
+                        continue;
+                    }
+                    value = entry->value;
+                }
+                break;
+            case 1:
+                hr = fn_82936530(token, &parsed);
+                if (hr < 0)
+                    fn_82937A60(self, "Config %s expected an boolean value.", config->name);
+                value = parsed;
+                break;
+            case 2:
+                hr = fn_82936448(token, &parsed, 0, config->range);
+                if (hr < 0) {
+                    fn_82937A60(self, "Config %s expected an integer value between 0 and %d.", config->name,
+                                config->range);
+                    hr = failure;
+                    continue;
+                }
+                value = parsed;
+                break;
+            }
+            if (hr < 0)
+                continue;
+            switch (config->index) {
+            case 0:
+                self->resources = (self->resources & ~0x3fu) | (value & 0x3f);
+                break;
+            case 1:
+                self->resources = (self->resources & ~0x3f00u) | ((value & 0x3f) << 8);
+                break;
+            case 2:
+                self->resources = (self->resources & ~0x10000u) | ((value & 0x1) << 16);
+                break;
+            case 3:
+                self->resources = (self->resources & ~0x20000u) | ((value & 0x1) << 17);
+                break;
+            case 4:
+                self->resources = (self->resources & ~0x40000u) | ((value & 0x1) << 18);
+                break;
+            case 5:
+                self->resources = (self->resources & ~0x80000u) | ((value & 0x1) << 19);
+                break;
+            case 6:
+                self->resources = (self->resources & ~0xf00000u) | ((value & 0xf) << 20);
+                break;
+            case 7:
+                self->resources = (self->resources & ~0x7000000u) | ((value & 0x7) << 24);
+                break;
+            case 8:
+                self->resources = (self->resources & ~0x8000000u) | ((value & 0x1) << 27);
+                break;
+            case 9:
+                self->resources = (self->resources & ~0x70000000u) | ((value & 0x7) << 28);
+                break;
+            case 10:
+                self->resources = (self->resources & ~0x80000000u) | ((value & 0x1) << 31);
+                break;
+            case 11:
+                self->field124 = (self->field124 & ~0x1u) | (value & 0x1);
+                break;
+            case 12:
+                self->field124 = (self->field124 & ~0x2u) | ((value & 0x1) << 1);
+                break;
+            case 13:
+                self->field124 = (self->field124 & ~0xff00u) | ((value & 0xff) << 8);
+                break;
+            case 14:
+                self->field124 = (self->field124 & ~0x10000u) | ((value & 0x1) << 16);
+                break;
+            case 15:
+                self->field124 = (self->field124 & ~0x20000u) | ((value & 0x1) << 17);
+                break;
+            case 16:
+                self->field124 = (self->field124 & ~0x40000u) | ((value & 0x1) << 18);
+                break;
+            case 17:
+                if (value)
+                    self->flags |= 8;
+                break;
+            case 18:
+                if (!value)
+                    self->flags |= 0x20;
+                break;
+            case 21:
+                if (!value)
+                    self->flags |= 0x80;
+                break;
+            case 19:
+                if (!value)
+                    self->flags |= 0x10;
+                break;
+            case 20:
+                hr = fn_8293B218(self, key);
+                if (hr >= 0 && value)
+                    self->flags |= 0x40;
+                break;
+            }
+        }
+        if (!found) {
+            fn_82937A60(self, "Config unknown option name \"%s\".", key);
+            hr = failure;
+        }
     }
     return hr;
 }
@@ -3262,11 +2613,12 @@ extern const char lbl_821CE368[];
 
 int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
 {
-    ALU_8293B260 alu = {0};
+    ALU_8293B260 alu;
     int pred;
     bool skipVector, skipScalar;
     unsigned writer, index;
     self->field12c = 0;
+    memset(&alu, 0, sizeof(alu));
     alu.temp0 = alu.temp1 = alu.temp2 = 1;
     pred = predicate_8293A7B0(inst);
     if (pred) {
@@ -3388,9 +2740,10 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
         alu.op = 2;
     fn_8293B3D8(self, (Output_8293B3D8 *)&alu, inst);
     {
-        int relative[3] = {0};
+        int relative[3];
         unsigned address = 0, loop = 0, constants = 0, absolute = 0, plain = 0;
         int i;
+        memset(relative, 0, sizeof(relative));
         for (i = 0; i < 3; ++i) {
             Arg_8293D368 *arg;
             if (inst->kind == 3) {
@@ -3473,16 +2826,14 @@ int fn_8293D1E0(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
     }
     writer = fn_8293C408(self, 1);
     if (!op) {
-        const char *error;
         if (semantic == -1) {
-            error = "Expected a semantic as the third argument of a vfetch statement.";
+            fn_82937A60(self, "Expected a semantic as the third argument of a vfetch statement.");
         } else if (self->stage == 1) {
-            error = "vfetch with semantic is not valid in a pixel shader.";
+            fn_82937A60(self, "vfetch with semantic is not valid in a pixel shader.");
         } else {
             index = fn_82635ED0(writer, words, semantic, value);
             goto emitted;
         }
-        fn_82937A60(self, error);
         return 0;
     }
     index = fn_82635E70(writer, words, value);
@@ -3662,12 +3013,13 @@ extern unsigned fn_82635F00(unsigned, Flow_8293D760 *);
 int fn_8293D760(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
 {
     int hr = 0, value;
-    Flow_8293D760 flow = {0};
+    Flow_8293D760 flow;
     bool emit = true;
     Arg_8293D368 *predicate, *arg;
     unsigned op, addr;
     int positive;
     void *option;
+    memset(&flow, 0, sizeof(flow));
     self->field12c = 0;
     if (inst->serialize)
         fn_82937A60(self, "Control flow statements cannot be serialized.");
@@ -3766,20 +3118,23 @@ int fn_8293D760(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
         arg = inst->args[0];
         if (arg->type != 18) {
             fn_82937A60(self, "Label instruction requires a label register.");
-            return 0x80004005;
+            goto badLabel;
         } else {
             unsigned id = arg->index;
             unsigned pos = fn_82635FE8(fn_8293C408(self, 1));
             Label_8293D470 *label;
             for (label = self->labels; label && label->id != id; label = label->next) {
             }
-            if (!label)
-                fn_82937188(self, id, pos);
-            else if (label->offset != -1) {
-                fn_82937A60(self, "Duplicate label l%d", id);
-                return 0x80004005;
+            if (label) {
+                if (label->offset != -1) {
+                    fn_82937A60(self, "Duplicate label l%d", id);
+                badLabel:
+                    hr = 0x80004005;
+                    goto done;
+                } else
+                    label->offset = pos;
             } else
-                label->offset = pos;
+                fn_82937188(self, id, pos);
         }
         break;
     case 251:
@@ -3814,6 +3169,7 @@ int fn_8293D760(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
         if (self->emitDebug)
             fn_82A9F7E0(self->debug, 0, index, inst->line, inst->column, -1, 0);
     }
+done:
     return hr;
 }
 

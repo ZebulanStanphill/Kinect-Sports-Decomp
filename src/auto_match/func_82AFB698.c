@@ -1,265 +1,299 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_c0;
-extern int fn_82AA66A8();
-extern int fn_82ABF768();
-extern int fn_82ACA920();
-extern int fn_82AD1270();
-extern int fn_82AD17B0();
-extern int fn_82AD1978();
-extern int fn_82AD6090();
-extern int fn_82AEFCD8();
-extern int fn_82AF88B0();
-extern int fn_82AFA378();
-extern int fn_82AFA478();
-extern int fn_82B168F8();
-extern int fn_82B16910();
-extern int fn_82B843F0();
-extern int fn_82B86C90();
-extern int fn_82B8A3A0();
-extern int fn_82B8C058();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005710;
-extern unsigned int lbl_821AAD20;
+typedef unsigned int U32;
+typedef unsigned char Byte;
+typedef struct Instruction Instruction;
 
+typedef struct Operand {
+    U32 high : 4;
+    U32 count : 3;
+    U32 pad13 : 12;
+    U32 swizzle : 8;
+    U32 mods : 5;
+    struct Operand *next;
+    struct Operand *nextUser;
+    Instruction *value;
+    Instruction *user;
+} Operand;
 
-unsigned int * fn_82AFB698(int param_1,int *param_2,unsigned int *param_3,unsigned int param_4,unsigned int *param_5)
+typedef union SwizzleWord {
+    U32 raw;
 
+    struct {
+        unsigned short high, swizzle;
+    };
+} SwizzleWord;
+
+struct Instruction {
+    Operand *inputs, *users;
+    U32 bit31 : 1;
+    U32 bit30 : 1;
+    U32 pad27 : 3;
+    U32 queued : 1;
+    U32 pending : 1;
+    U32 bit24 : 1;
+    U32 moved : 1;
+    U32 pad17 : 6;
+    U32 outputCount : 3;
+    U32 opcode : 7;
+    U32 pad5 : 2;
+    U32 mask : 4;
+    U32 bit0 : 1;
+
+    SwizzleWord lanes;
+
+    U32 info;
+    char pad14[0x10];
+    U32 prev, next;
+    Operand *operands[4];
+};
+
+typedef struct Chunk {
+    U32 links[2];
+    U32 count, capacity;
+    Instruction *items[1];
+} Chunk;
+
+typedef struct Queue {
+    U32 tail, head;
+} Queue;
+
+typedef struct Compiler {
+    char pad00[0x28];
+    U32 flags;
+    char pad2c[0x28c - 0x2c];
+    Queue *work;
+    U32 pad290;
+    Queue *updates;
+} Compiler;
+
+extern Chunk *fn_82AD6090(Queue *, U32);
+
+static __forceinline void Append(Queue *queue, Instruction *inst)
 {
-  unsigned int uVar1;
-  char cVar11;
-  unsigned __int64 uVar2;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  unsigned int uVar8;
-  unsigned int *puVar9;
-  unsigned __int64 uVar3;
-  int iVar10;
-  unsigned __int64 uVar12;
-  unsigned int uVar13;
-  unsigned int uVar14;
-  unsigned int uVar16;
-  __int64 lVar15;
-  unsigned __int64 uVar17;
-  unsigned int uVar18;
-  unsigned int *puVar19;
-  unsigned int *puVar20;
-  bool bVar21;
-  int iVar22;
-  unsigned __int64 uVar23;
-  double dVar24;
-  unsigned char auStack_c0 [16];
-  double adStack_b0 [22];
-  
-  uVar14 = (unsigned int)param_2[2] >> 7 & 0x7f;
-  if ((uVar14 == 0) || (2 < uVar14)) {
-                    /* WARNING: Subroutine does not return */
-    fn_82AA66A8(param_1,0x12c0);
-  }
-  bVar21 = true;
-  dVar24 = (double)lbl_821AAD20;
-  if (uVar14 == 2) {
-    cVar11 = fn_82ABF768(lbl_82005710,param_3);
-    if (cVar11 == '\0') {
-      dVar24 = (double)lbl_82002AE0;
+    Chunk *chunk;
+    if (!(queue->head & 1)) {
+        chunk = (Chunk *)((queue->tail & ~1u) - 4);
+        if (chunk && chunk->count + 1 <= chunk->capacity)
+            goto append;
     }
-    else {
-      bVar21 = false;
+    chunk = fn_82AD6090(queue, 1);
+append:
+    {
+        U32 index = chunk->count;
+        Instruction **slot = &chunk->items[index];
+        chunk->count++;
+        *slot = inst;
     }
-  }
-  uVar14 = *param_5 >> 0x14 & 1;
-  puVar20 = (unsigned int *)param_2[0xc - uVar14];
-  puVar7 = (unsigned int *)param_2[uVar14 + 0xb];
-  uVar14 = puVar20[3];
-  uVar2 = fn_82B86C90(uVar14,adStack_b0,auStack_c0);
-  uVar12 = 0;
-  if (uVar2 != 0) {
-    uVar5 = *puVar7;
-    uVar18 = 0;
-    if ((uVar5 & 0xe000000) != 0) {
-      uVar6 = 0;
-      do {
-        uVar16 = (*puVar20 >> 5 & 0xff) >> (uVar6 & 0x3f) & 3;
-        if ((((unsigned int)(1 << uVar16) & uVar2) != 0) && (dVar24 == adStack_b0[uVar16])) {
-          uVar12 = (unsigned int)(1 << ((uVar5 >> 5 & 0xff) >> (uVar6 & 0x3f) & 3)) | uVar12;
-        }
-        uVar18 = uVar18 + 1;
-        uVar6 = uVar6 + 2;
-      } while (uVar18 < (uVar5 >> 0x19 & 7));
-    }
-  }
-  uVar5 = *puVar7;
-  uVar23 = (unsigned __int64)(uVar5 >> 0x19) & 7;
-  uVar18 = uVar5 >> 5 & 0xff;
-  if (puVar7[3] == param_3[3]) {
-    uVar17 = 0;
-    uVar16 = 0;
-    uVar6 = *param_3 >> 0x19 & 7;
-    if (uVar6 != 0) {
-      uVar13 = 0;
-      do {
-        uVar16 = uVar16 + 1;
-        uVar1 = uVar13 & 0x3f;
-        uVar13 = uVar13 + 2;
-        uVar17 = (unsigned int)(1 << ((*param_3 >> 5 & 0xff) >> uVar1 & 3)) | uVar17;
-      } while (uVar16 < uVar6);
-    }
-    uVar17 = uVar17 & ~uVar12;
-    uVar12 = ((0x8da691691448U >> (uVar17 & 0x7f)) >> (uVar17 & 0x7f)) >> (uVar17 & 0x7f) & 7;
-    lVar15 = uVar23 << 1;
-    for (; (uVar17 & 0xffffffff) != 0; uVar17 = uVar17 - (uVar17 & ~(uVar17 - 1))) {
-      uVar18 = uVar18 & ~(3 << ((unsigned int)lVar15 & 0x3f)) |
-               0x1f - (int)LZCOUNT((unsigned int)uVar17 & ~((unsigned int)uVar17 - 1)) << ((unsigned int)lVar15 & 0x3f);
-      lVar15 = lVar15 + 2;
-    }
-  }
-  else {
-    uVar12 = (unsigned __int64)(*param_3 >> 0x19) & 7;
-    if ((*param_3 >> 0x19 & 7) != 0) {
-      lVar15 = uVar23 << 1;
-      uVar17 = uVar12;
-      do {
-        uVar6 = (unsigned int)lVar15;
-        lVar15 = lVar15 + 2;
-        uVar18 = uVar18 & ~(3 << (uVar6 & 0x3f)) | (uVar18 & 3) << (uVar6 & 0x3f);
-        uVar17 = uVar17 - 1;
-      } while (uVar17 != 0);
-    }
-  }
-  uVar18 = (uVar18 & 0xff) << 5 | uVar5 & 0xffffe01f;
-  *puVar7 = uVar18;
-  iVar10 = (int)uVar23;
-  iVar22 = (int)uVar12 + iVar10;
-  uVar5 = 0;
-  iVar4 = fn_82B8C058(dVar24,param_1,uVar14,uVar18,0,0);
-  if (iVar4 == 4) {
-    fn_82AF88B0(puVar20,adStack_b0);
-    *(double *)((int)adStack_b0 + (int)(uVar23 << 3)) = dVar24;
-    uVar2 = (unsigned __int64)(unsigned int)(1 << iVar10 + 1) - 1;
-    uVar5 = fn_82B8A3A0((double)(float)adStack_b0[0],(double)(float)adStack_b0[1],
-                              (double)(float)adStack_b0[2],(double)(float)adStack_b0[3],param_1);
-    uVar14 = 0xe4;
-    if (uVar12 != 0) {
-      lVar15 = uVar23 << 1;
-      do {
-        uVar18 = (unsigned int)lVar15;
-        lVar15 = lVar15 + 2;
-        uVar14 = uVar14 & ~(3 << (uVar18 & 0x3f)) | iVar10 << (uVar18 & 0x3f);
-        uVar12 = uVar12 - 1;
-      } while (uVar12 != 0);
-    }
-    puVar19 = (unsigned int *)(puVar20[3] + 4);
-    for (puVar9 = (unsigned int *)*puVar19; puVar9 != puVar20; puVar9 = (unsigned int *)puVar9[2]) {
-      puVar19 = puVar9 + 2;
-    }
-    *puVar19 = puVar20[2];
-    puVar20[2] = *(unsigned int *)(uVar5 + 4);
-    *(unsigned int **)(uVar5 + 4) = puVar20;
-    puVar20[3] = uVar5;
-    *puVar20 = (uVar14 & 0xff) << 5 | *puVar20 & 0xffffe01f;
-  }
-  else {
-    uVar14 = *puVar20 >> 5 & 0xff;
-    if (uVar12 != 0) {
-      lVar15 = uVar23 << 1;
-      do {
-        uVar18 = (unsigned int)lVar15;
-        lVar15 = lVar15 + 2;
-        uVar14 = uVar14 & ~(3 << (uVar18 & 0x3f)) | iVar4 << (uVar18 & 0x3f);
-        uVar12 = uVar12 - 1;
-      } while (uVar12 != 0);
-    }
-    *puVar20 = (uVar14 & 0xff) << 5 | *puVar20 & 0xffffe01f;
-  }
-  uVar6 = fn_82B843F0(param_1,param_2);
-  *(unsigned int *)(uVar6 + 8) =
-       ((1 << iVar22) + -1) * 2 & 0x1eU |
-       iVar22 * 0x4000 & 0x1c000U | *(unsigned int *)(uVar6 + 8) & 0xbbfe3fe1;
-  *(short *)(uVar6 + 0xe) = (short)param_2[3];
-  puVar7 = (unsigned int *)fn_82ACA920(param_1,puVar7,puVar7[3]);
-  uVar18 = iVar22 * 0x2000000 & 0xe000000;
-  *puVar7 = *puVar7 & 0xf1ffffff | uVar18;
-  uVar14 = *param_5;
-  uVar8 = fn_82AD1978(uVar6,puVar7);
-  *(unsigned int *)(((uVar14 >> 0x14 & 1) + 0xb) * 4 + uVar6) = uVar8;
-  puVar9 = (unsigned int *)fn_82ACA920(param_1,puVar20,puVar20[3]);
-  *puVar9 = *puVar9 & 0xf1ffffff | uVar18;
-  uVar14 = *param_5;
-  uVar8 = fn_82AD1978(uVar6,puVar9);
-  *(unsigned int *)((0xc - (uVar14 >> 0x14 & 1)) * 4 + uVar6) = uVar8;
-  for (puVar20 = (unsigned int *)*param_2; puVar20 != (unsigned int *)0x0; puVar20 = (unsigned int *)puVar20[1]) {
-    if ((*puVar20 & 0xe000000) == 0) {
-      fn_82AD1978(uVar6,puVar20);
-    }
-  }
-  if (uVar5 != 0) {
-    fn_82AEFCD8(uVar5);
-    *(unsigned int *)(uVar5 + 8) = *(unsigned int *)(uVar5 + 8) | 0x1000000;
-  }
-  uVar14 = uVar6 & 0xfffffffe;
-  puVar20 = (unsigned int *)((param_4 & 0xfffffffe) + 0x24);
-  uVar18 = 0;
-  uVar5 = 0;
-  *(unsigned int *)(uVar14 + 0x24) = *puVar20;
-  *(unsigned int *)(*puVar20 & 0xfffffffe) = uVar14;
-  *(unsigned int *)(uVar14 + 0x28) = param_4 & 0xfffffffe;
-  *puVar20 = uVar14 + 0x28;
-  uVar14 = *param_3;
-  uVar16 = uVar14 >> 0x19 & 7;
-  if ((uVar14 >> 0x19 & 7) != 0) {
-    uVar13 = 0;
-    do {
-      uVar12 = 0;
-      if ((*puVar9 & 0xe000000) != 0) {
-        uVar16 = 0;
-        do {
-          uVar1 = (*puVar9 >> 5 & 0xff) >> (uVar16 & 0x3f);
-          if ((((!bVar21) ||
-               ((((*puVar7 >> 5 & 0xff) >> (uVar16 & 0x3f) ^ (uVar14 >> 5 & 0xff) >> (uVar13 & 0x3f)
-                 ) & 3) == 0)) && (((unsigned int)(1 << (uVar1 & 3)) & uVar2) != 0)) &&
-             (dVar24 == adStack_b0[uVar1 & 3])) {
-            uVar3 = fn_82B168F8(param_3[3],(uVar14 >> 5 & 0xff) >> (uVar13 & 0x3f) & 3);
-            fn_82B16910(uVar6,uVar12,0xf,uVar3);
-            uVar18 = uVar18 & ~(3 << (uVar13 & 0x3f)) | (int)uVar12 << (uVar13 & 0x3f);
-            break;
-          }
-          uVar12 = uVar12 + 1;
-          uVar16 = uVar16 + 2;
-        } while ((uVar12 & 0xffffffff) < ((unsigned __int64)(*puVar9 >> 0x19) & 7));
-      }
-      uVar14 = *param_3;
-      uVar5 = uVar5 + 1;
-      uVar13 = uVar13 + 2;
-      uVar16 = uVar14 >> 0x19 & 7;
-    } while (uVar5 < uVar16);
-  }
-  puVar20 = (unsigned int *)fn_82AD17B0(param_1,uVar6);
-  *puVar20 = uVar16 << 0x19 | *puVar20 & 0xf1ffffff;
-  fn_82AD1270(puVar20,0);
-  *puVar20 = (uVar18 & 0xff) << 5 | *puVar20 & 0xffffe01f;
-  fn_82AFA378(param_1,param_2);
-  fn_82AFA378(param_1,uVar6);
-  if ((*(unsigned int *)(param_1 + 0x28) & 0x2000000) != 0) {
-    fn_82AFA478(param_1,uVar6,0);
-  }
-  if ((*(unsigned int *)(uVar6 + 8) >> 0x17 & 1) == 0) {
-    return puVar20;
-  }
-  *(unsigned int *)(uVar6 + 0x10) = *(unsigned int *)(uVar6 + 0x10) & 0xfff8ffff;
-  puVar7 = *(unsigned int **)(param_1 + 0x294);
-  if ((puVar7[1] & 1) == 0) {
-    uVar14 = *puVar7 & 0xfffffffe;
-    iVar10 = uVar14 - 4;
-    if ((iVar10 != 0) && (*(int *)(uVar14 + 4) + 1U <= *(unsigned int *)(uVar14 + 8))) goto LAB_82afbcd8;
-  }
-  iVar10 = fn_82AD6090(puVar7,1);
-LAB_82afbcd8:
-  iVar4 = *(int *)(iVar10 + 8);
-  *(int *)(iVar10 + 8) = iVar4 + 1;
-  *(unsigned int *)((iVar4 + 4) * 4 + iVar10) = uVar6;
-  return puVar20;
 }
 
+static __forceinline void Rebind(Operand *op, Instruction *value)
+{
+    Operand **link = &op->value->users;
+    Operand *cur;
+    while ((cur = *link) != op)
+        link = &cur->nextUser;
+    *link = op->nextUser;
+    op->nextUser = value->users;
+    value->users = op;
+    op->value = value;
+}
+
+static __forceinline int Active(void *ptr)
+{
+    if (ptr)
+        return 1;
+    return 0;
+}
+
+typedef struct Match {
+    U32 pad : 11;
+    U32 index : 1;
+    U32 low : 20;
+} Match;
+
+extern __declspec(noreturn) void fn_82AA66A8(Compiler *, int);
+extern Byte fn_82ABF768(Operand *, double);
+extern double lbl_82005710;
+extern U32 fn_82B86C90(Instruction *, double *, U32 *);
+extern int fn_82B8C058(Compiler *, Instruction *, float, int, int);
+extern void fn_82AF88B0(Operand *, double *);
+extern Instruction *fn_82B8A3A0(Compiler *, U32, float, float, float, float);
+extern Instruction *fn_82B843F0(Compiler *, Instruction *);
+extern Operand *fn_82ACA920(Compiler *, Operand *, Instruction *);
+extern Operand *fn_82AD1978(Instruction *, Operand *);
+extern void fn_82AEFCD8(Instruction *);
+extern U32 fn_82B168F8(Instruction *, U32);
+extern void fn_82B16910(Instruction *, U32, U32, U32);
+extern Operand *fn_82AD17B0(Compiler *, Instruction *);
+extern void fn_82AD1270(Operand *, U32);
+extern void fn_82AFA378(Compiler *, Instruction *);
+extern void fn_82AFA478(Compiler *, Instruction *, int);
+
+static __forceinline U32 Lane(Operand *op, U32 i)
+{
+    return (op->swizzle >> (i * 2)) & 3;
+}
+
+static __forceinline U32 SetLane(U32 swizzle, U32 i, U32 lane)
+{
+    return (swizzle & ~(3 << (i * 2))) | (lane << (i * 2));
+}
+
+static __forceinline U32 PopCount(U32 bits)
+{
+    return (U32)(0x8da691691448ULL >> bits >> bits >> bits) & 7;
+}
+
+static __forceinline U32 Used(Operand *op)
+{
+    U32 i, bits = 0;
+    for (i = 0; i < op->count; i++)
+        bits |= 1 << Lane(op, i);
+    return bits;
+}
+
+static __forceinline int Nonzero(U32 bits)
+{
+    if (bits)
+        return 1;
+    return 0;
+}
+
+static __forceinline void Insert(Instruction *pos, Instruction *inst)
+{
+    U32 *prev = &((Instruction *)((U32)pos & ~1u))->prev;
+    U32 *link = &((Instruction *)((U32)inst & ~1u))->prev;
+    link[0] = prev[0];
+    *(U32 *)(prev[0] & ~1u) = (U32)link - 0x24;
+    link[1] = (U32)prev - 0x24;
+    prev[0] = (U32)&link[1];
+}
+
+static __forceinline U32 AppendLanes(U32 swizzle, U32 count, U32 bits)
+{
+    while (Nonzero(bits)) {
+        U32 c = 31 - _CountLeadingZeros(bits & ~(bits - 1));
+        swizzle = SetLane(swizzle, count++, c);
+        bits -= bits & ~(bits - 1);
+    }
+    return swizzle;
+}
+
+Operand *fn_82AFB698(Compiler *ctx, Instruction *inst, Operand *target, Instruction *pos, Match *match)
+{
+    float identity;
+    Byte compare;
+    U32 index, i, j, mask, known, types[4], count, extra, swizzle, total;
+    int component;
+    Instruction *source, *constant, *copy;
+    Operand *a, *b, *op;
+    double values[4];
+    switch ((int)inst->opcode) {
+    case 1:
+    case 2:
+        break;
+    default:
+        fn_82AA66A8(ctx, 0x12c0);
+    }
+    identity = 0.0f;
+    compare = 1;
+    if (inst->opcode == 2) {
+        if (fn_82ABF768(target, lbl_82005710))
+            compare = 0;
+        else
+            identity = 1.0f;
+    }
+    index = match->index;
+    b = inst->operands[1 - index];
+    a = inst->operands[index];
+    source = b->value;
+    known = fn_82B86C90(source, values, types);
+    mask = 0;
+    if (known) {
+        for (i = 0; i < a->count; i++) {
+            U32 c = Lane(b, i);
+            if (((1 << c) & known) && identity == values[c])
+                mask |= 1 << Lane(a, i);
+        }
+    }
+
+    /* Reuse lanes that already have the identity value in the other operand. */
+    count = a->count;
+    swizzle = a->swizzle;
+    if ((int)a->value == (int)target->value) {
+        U32 bits = Used(target) & ~mask;
+        extra = PopCount(bits);
+        swizzle = AppendLanes(swizzle, count, bits);
+    } else {
+        extra = target->count;
+        for (i = 0; i < extra; i++)
+            swizzle = SetLane(swizzle, count + i, swizzle & 3);
+    }
+    a->swizzle = swizzle;
+    total = count + extra;
+    constant = 0;
+    component = fn_82B8C058(ctx, source, identity, 0, 0);
+    if (component == 4) {
+        fn_82AF88B0(b, values);
+        values[count] = identity;
+        known = (1 << (count + 1)) - 1;
+        constant = fn_82B8A3A0(ctx, count + 1, (float)values[0], (float)values[1], (float)values[2],
+                               (float)values[3]);
+        swizzle = 0xe4;
+        for (i = 0; i < extra; i++)
+            swizzle = SetLane(swizzle, count + i, count);
+        Rebind(b, constant);
+        b->swizzle = swizzle;
+    } else {
+        swizzle = b->swizzle;
+        for (i = 0; i < extra; i++)
+            swizzle = SetLane(swizzle, count + i, component);
+        b->swizzle = swizzle;
+    }
+    copy = fn_82B843F0(ctx, inst);
+    copy->outputCount = total;
+    copy->mask = (1 << total) - 1;
+    copy->queued = 0;
+    copy->bit30 = 0;
+    copy->lanes.swizzle = (unsigned short)inst->lanes.raw;
+    a = fn_82ACA920(ctx, a, a->value);
+    a->count = total;
+    index = match->index;
+    copy->operands[index] = fn_82AD1978(copy, a);
+    b = fn_82ACA920(ctx, b, b->value);
+    b->count = total;
+    index = 1 - match->index;
+    copy->operands[index] = fn_82AD1978(copy, b);
+    for (op = inst->inputs; Active(op); op = op->next)
+        if (!op->count)
+            fn_82AD1978(copy, op);
+    if (constant) {
+        fn_82AEFCD8(constant);
+        constant->bit24 = 1;
+    }
+    Insert(pos, copy);
+    swizzle = 0;
+    for (i = 0; i < target->count; i++) {
+        for (j = 0; j < b->count; j++) {
+            U32 c = Lane(b, j);
+            if ((!compare || Lane(target, i) == Lane(a, j)) && ((1 << c) & known) && identity == values[c]) {
+                fn_82B16910(copy, j, 15, fn_82B168F8(target->value, Lane(target, i)));
+                swizzle = SetLane(swizzle, i, j);
+                break;
+            }
+        }
+    }
+    count = target->count;
+    op = fn_82AD17B0(ctx, copy);
+    op->count = count;
+    fn_82AD1270(op, 0);
+    op->swizzle = swizzle;
+    fn_82AFA378(ctx, inst);
+    fn_82AFA378(ctx, copy);
+    if (ctx->flags & 0x2000000)
+        fn_82AFA478(ctx, copy, 0);
+    if ((Byte)copy->moved) {
+        copy->info &= ~0x70000u;
+        Append(ctx->updates, copy);
+    }
+    return op;
+}

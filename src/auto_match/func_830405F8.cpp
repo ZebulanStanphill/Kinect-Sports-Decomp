@@ -1,18 +1,18 @@
 #include "xdk/vectorintrinsics.h"
 
-__vector4 __vadduws(__vector4 a, __vector4 b);
-void __dcbt(int offset, const void *base);
+extern "C" __vector4 __vadduws(__vector4 a, __vector4 b);
+extern "C" void __dcbt(int offset, const void *base);
 
 static const union {
     unsigned int lanes[4];
     __vector4 value;
 } lbl_8217D9B0 = {{0xffff, 0xffff, 0xffff, 0xffff}};
 
-extern __vector4 lbl_83264F30;
-extern unsigned int lbl_83264F40;
-extern const __vector4 lbl_8217D960;
-extern const __vector4 lbl_8217D970;
-extern const __vector4 lbl_8217D980;
+extern "C" __vector4 lbl_83264F30;
+extern "C" unsigned int lbl_83264F40;
+extern "C" const __vector4 lbl_8217D960;
+extern "C" const __vector4 lbl_8217D970;
+extern "C" const __vector4 lbl_8217D980;
 
 typedef struct {
     void *data;
@@ -35,21 +35,35 @@ static __forceinline __vector4 LoadFrame_830405F8(const unsigned char *p)
     return __vor(__lvlx(p, 0), __lvrx(p, 16));
 }
 
-int fn_830405F8(Buffer_830405F8 *input, Buffer_830405F8 *output, unsigned int frameCount,
-                Resampler_830405F8 *state)
+static __forceinline __vector4 Decode_830405F8(__vector4 frame, __vector4 zero, __vector4 bias,
+                                               __vector4 selector)
 {
-    unsigned int bits, channels = 0, i, available, remaining, step, produced;
-    unsigned int lead, count, leadRemaining;
-    const unsigned char *src;
-    float *dst;
-    __vector4 mask, phase, advance, fraction;
-    __vector4 zero, bias, perm0, perm1;
+    return __vsubfp(__vcfux(__vperm(frame, zero, selector), 7), bias);
+}
 
+static __forceinline const unsigned char *
+InputFrames_830405F8(const Buffer_830405F8 *input, const Resampler_830405F8 *state, unsigned int &channels)
+{
+    unsigned int bits;
+    channels = 0;
     for (bits = input->channelMask; bits; bits &= bits - 1)
         ++channels;
 
-    // Index zero represents the saved frame just before the current input.
-    src = (const unsigned char *)input->data + state->readOffset * channels - channels;
+    // The preceding frame comes from state->last when the input buffer starts.
+    return (const unsigned char *)input->data + state->readOffset * channels - channels;
+}
+
+extern "C" int fn_830405F8(Buffer_830405F8 *input, Buffer_830405F8 *output, unsigned int frameCount,
+                           Resampler_830405F8 *state)
+{
+    unsigned int channels, i, available, remaining, step, produced;
+    unsigned int lead, count, leadRemaining;
+    const unsigned char *src;
+    // Use restrict because output samples do not overlap input, state or the permutation tables.
+    float *__restrict dst;
+    __vector4 mask, phase, advance, fraction;
+
+    src = InputFrames_830405F8(input, state, channels);
     dst = (float *)output->data + state->writeOffset * channels;
     for (i = 0; i < 1024; i += 128)
         __dcbt(i, src);
@@ -59,8 +73,8 @@ int fn_830405F8(Buffer_830405F8 *input, Buffer_830405F8 *output, unsigned int fr
     step = state->step;
     i = (65536 - state->position + step - 1) / step;
     lead = i < remaining ? i : remaining;
-    phase = __vspltw(__lvlx(&state->position, 0), 0);
     advance = __vspltw(__lvlx(&step, 0), 0);
+    phase = __vspltw(__lvlx(&state->position, 0), 0);
     mask = lbl_8217D9B0.value;
     fraction = __vcfux(__vand(phase, mask), 16);
     // The byte permutations use a zero vector to expand each sample to a word.
@@ -68,20 +82,16 @@ int fn_830405F8(Buffer_830405F8 *input, Buffer_830405F8 *output, unsigned int fr
         lbl_83264F40 |= 1;
         lbl_83264F30 = __vspltisw(0);
     }
-    perm0 = lbl_8217D970;
-    bias = lbl_8217D960;
-    perm1 = lbl_8217D980;
-    zero = lbl_83264F30;
 
     leadRemaining = lead;
     // Interpolate across the buffer boundary before indexing adjacent input frames.
     if (leadRemaining) {
         __vector4 left = __lvlx(state->last, 0);
         __vector4 right = LoadFrame_830405F8(src + channels);
-        __vector4 a = __vsubfp(__vcfux(__vperm(left, zero, perm0), 7), bias);
-        __vector4 b = __vsubfp(__vcfux(__vperm(right, zero, perm0), 7), bias);
-        __vector4 c = __vsubfp(__vcfux(__vperm(left, zero, perm1), 7), bias);
-        __vector4 d = __vsubfp(__vcfux(__vperm(right, zero, perm1), 7), bias);
+        __vector4 a = Decode_830405F8(left, lbl_83264F30, lbl_8217D960, lbl_8217D970);
+        __vector4 b = Decode_830405F8(right, lbl_83264F30, lbl_8217D960, lbl_8217D970);
+        __vector4 c = Decode_830405F8(left, lbl_83264F30, lbl_8217D960, lbl_8217D980);
+        __vector4 d = Decode_830405F8(right, lbl_83264F30, lbl_8217D960, lbl_8217D980);
         do {
             __vector4 low = __vmaddfp(__vsubfp(b, a), fraction, a);
             __vector4 high = __vmaddfp(__vsubfp(d, c), fraction, c);
@@ -102,11 +112,11 @@ int fn_830405F8(Buffer_830405F8 *input, Buffer_830405F8 *output, unsigned int fr
         __vector4 left, right, a, b, low, c, d, high;
         __dcbt(1024, src + index);
         left = LoadFrame_830405F8(src + index);
-        a = __vsubfp(__vcfux(__vperm(left, zero, perm0), 7), bias);
+        a = Decode_830405F8(left, lbl_83264F30, lbl_8217D960, lbl_8217D970);
         right = LoadFrame_830405F8(src + channels + index);
-        b = __vsubfp(__vcfux(__vperm(right, zero, perm0), 7), bias);
-        c = __vsubfp(__vcfux(__vperm(left, zero, perm1), 7), bias);
-        d = __vsubfp(__vcfux(__vperm(right, zero, perm1), 7), bias);
+        b = Decode_830405F8(right, lbl_83264F30, lbl_8217D960, lbl_8217D970);
+        c = Decode_830405F8(left, lbl_83264F30, lbl_8217D960, lbl_8217D980);
+        d = Decode_830405F8(right, lbl_83264F30, lbl_8217D960, lbl_8217D980);
         low = __vmaddfp(__vsubfp(b, a), fraction, a);
         high = __vmaddfp(__vsubfp(d, c), fraction, c);
         __stvlx(low, dst, 0);

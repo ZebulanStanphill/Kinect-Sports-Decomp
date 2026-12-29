@@ -104717,7 +104717,7 @@ auto_match/func_82941058.c:
 	.pdata      start:0x82207F88 end:0x82207F90
 	.text       start:0x82941058 end:0x829410A8
 
-auto_match/file_829410A8.c:
+auto_match/file_829410A8.cpp:
 	.rdata      start:0x820342F0 end:0x82034330
 	.pdata      start:0x82207F90 end:0x82208308
 	.text       start:0x829410A8 end:0x82949AAC
@@ -140329,7 +140329,7 @@ Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D20448.cpp:
 	.pdata      start:0x82216C68 end:0x82216C70
 	.text       start:0x82D20448 end:0x82D20744
 
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D20748.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D20748.cpp:
 	.pdata      start:0x82216C70 end:0x82216C78
 	.text       start:0x82D20748 end:0x82D20D04
 
@@ -184877,7 +184877,7 @@ auto_match/func_830402F0.cpp:
 	.pdata      start:0x82226EF0 end:0x82226EF8
 	.text       start:0x830402F0 end:0x830405F4
 
-auto_match/func_830405F8.c:
+auto_match/func_830405F8.cpp:
 	.pdata      start:0x82226EF8 end:0x82226F00
 	.text       start:0x830405F8 end:0x83040960
 
@@ -185063,7 +185063,7 @@ auto_match/func_83048578.c:
 	.pdata      start:0x82227028 end:0x82227030
 	.text       start:0x83048578 end:0x830485CC
 
-auto_match/func_830485D0.c:
+auto_match/func_830485D0.cpp:
 	.pdata      start:0x82227030 end:0x82227038
 	.text       start:0x830485D0 end:0x830488F8
 

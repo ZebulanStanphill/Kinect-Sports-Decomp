@@ -1,248 +1,189 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned int UInt;
 
-extern unsigned int fn_82A68EA0();
-extern int fn_82C2B580();
-extern int fn_82C2E1E8();
-extern int fn_82C2E688();
-extern int fn_82C30CE8();
-extern int fn_82C3D9B0();
-extern void fn_82C3DB38();
-extern int memset();
+typedef struct Decoder {
+    char pad0[0x22];
+    unsigned short count;
+    char pad24[0x3c - 0x24];
+    int level;
+    char pad40[0x6e - 0x40];
+    unsigned short bits;
+    char pad70[0xf4 - 0x70];
+    int bands;
+    char padf8[8];
+    int samples;
+    char pad104[0x118 - 0x104];
+    int external;
+    char pad11c[0x130 - 0x11c];
+    int width;
+    char pad134[0x144 - 0x134];
+    void *output, *scratch, *current, *previous;
+    void *indices, *records;
+    int pad15c;
+    void *offsets, *left, *right, *alignedLeft, *alignedRight;
+    char pad174[0x19c - 0x174];
+    void *sizes, *flags, *values, *weights;
+    char pad1ac[8];
+    void *buffer;
+    char pad1b8[8];
+    int upsample;
+    int pad1c4;
+    int shift, downsample;
+    char pad1d0[0x228 - 0x1d0];
+    void *tables[4];
+    char pad238[0x10];
+    void *lengths;
+    char pad24c[0x298 - 0x24c];
+    char state[0x2d0 - 0x298];
+    UInt maximum, signMask;
+    char pad2d8[12];
+    void *positions;
+} Decoder;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+extern int fn_82C3D9B0(Decoder *, void *, short);
+extern void fn_82C3DB38(Decoder *, void *);
+extern void *fn_82C2B580(UInt);
+extern void *fn_82A68EA0(UInt, UInt);
+extern void fn_82C30CE8(Decoder *);
+extern int fn_82C2E1E8(Decoder *);
+extern int fn_82C2E688(Decoder *);
+extern void *memset(void *, int, UInt);
 
-int fn_82C2BC00(void *param_1)
-
+// Return the highest set bit index, treating zero like one.
+static __forceinline UInt logSize(UInt size)
 {
-  longlong lVar1;
-  longlong lVar2;
-  int iVar4;
-  ulonglong uVar3;
-  uint uVar5;
-  int iVar6;
-  uint uVar7;
-  uint uVar8;
-  
-  uVar7 = ((int)(*(ushort *)((int)param_1 + 0x6e) + 7) >> 3) * 8 - 1;
-  *(int *)((int)param_1 + 0x2d0) = (1 << (uVar7 & 0x3f)) + -1;
-  *(int *)((int)param_1 + 0x2d4) = -1 << (uVar7 & 0x3f);
-  iVar4 = fn_82C3D9B0(param_1,(void *)((int)param_1 + 0x298),8);
-  if (iVar4 < 0) {
-    return iVar4;
-  }
-  fn_82C3DB38(param_1,(void *)((int)param_1 + 0x298));
-  uVar7 = (uint)*(ushort *)((int)param_1 + 0x22) << 2;
-  lVar1 = (ulonglong)*(ushort *)((int)param_1 + 0x22) << 2;
-  uVar3 = fn_82C2B580(lVar1);
-  *(int *)((int)param_1 + 0x164) = (int)uVar3;
-  if ((uVar3 & 0xffffffff) != 0) {
-    memset(uVar3,0,lVar1);
-    lVar2 = (ulonglong)*(ushort *)((int)param_1 + 0x22) << 2;
-    uVar3 = fn_82C2B580(lVar2);
-    *(int *)((int)param_1 + 0x168) = (int)uVar3;
-    if ((uVar3 & 0xffffffff) == 0) {
-      return -0x7ff8fff2;
-    }
-    memset(uVar3,0,lVar2);
-    uVar5 = fn_82A68EA0(uVar7,0x20);
-    *(uint *)((int)param_1 + 0x16c) = uVar5;
-    if (uVar5 == 0) {
-      return -0x7ff8fff2;
-    }
-    memset(uVar5,0,lVar1);
-    uVar7 = fn_82A68EA0(uVar7,0x20);
-    *(uint *)((int)param_1 + 0x170) = uVar7;
-    if (uVar7 == 0) {
-      return -0x7ff8fff2;
-    }
-    memset(uVar7,0,lVar1);
-    if (*(int *)((int)param_1 + 0x1c0) != 0) {
-      uVar5 = 0;
-      uVar7 = *(int *)((int)param_1 + 0x100) * 3;
-      uVar7 = ((int)uVar7 >> 1) + (uint)((int)uVar7 < 0 && (uVar7 & 1) != 0);
-      if (1 < uVar7) {
-        uVar8 = *(int *)((int)param_1 + 0x100) * 3;
-        do {
-          uVar5 = uVar5 + 1;
-        } while (1 < ((int)uVar8 >> 1) + (uint)((int)uVar8 < 0 && (uVar8 & 1) != 0) >>
-                     (uVar5 & 0x3f));
-      }
-      uVar8 = 0;
-      do {
-        uVar8 = uVar8 + 1;
-      } while (1 < 4U >> (uVar8 & 0x3f));
-      if (0x1f < *(uint *)((int)param_1 + 0x1c8) + uVar8 + uVar5 + 1) {
-        return -0x7ff8ffa9;
-      }
-      if (0x7fffffff <
-          (longlong)
-          ((longlong)(int)(uVar7 << (*(uint *)((int)param_1 + 0x1c8) & 0x3f)) *
-           (ulonglong)*(ushort *)((int)param_1 + 0x22) * 4)) {
-        return -0x7ff8ffa9;
-      }
-    }
-    iVar4 = *(int *)((int)param_1 + 0x100);
-    if (*(int *)((int)param_1 + 0x1cc) == 0) {
-      if (*(int *)((int)param_1 + 0x1c0) == 0) {
-        uVar7 = iVar4 * 3;
-        iVar4 = ((int)uVar7 >> 1) + (uint)((int)uVar7 < 0 && (uVar7 & 1) != 0);
-      }
-      else {
-        uVar7 = iVar4 * 3;
-        iVar4 = ((int)uVar7 >> 1) + (uint)((int)uVar7 < 0 && (uVar7 & 1) != 0) <<
-                (*(uint *)((int)param_1 + 0x1c8) & 0x3f);
-      }
-    }
-    else {
-      uVar7 = iVar4 * 3;
-      iVar4 = (int)(((int)uVar7 >> 1) + (uint)((int)uVar7 < 0 && (uVar7 & 1) != 0)) >>
-              (*(uint *)((int)param_1 + 0x1c8) & 0x3f);
-    }
-    uVar7 = fn_82A68EA0((uint)*(ushort *)((int)param_1 + 0x22) * iVar4 * 4,0x20);
-    *(uint *)((int)param_1 + 0x144) = uVar7;
-    if (uVar7 != 0) {
-      if (*(int *)((int)param_1 + 0x1cc) != 0) {
-        uVar7 = fn_82A68EA0(*(int *)((int)param_1 + 0x100) << 2,0x20);
-        *(uint *)((int)param_1 + 0x148) = uVar7;
-        if (uVar7 == 0) {
-          return -0x7ff8fff2;
+    UInt shift = 0;
+    while ((size >> shift) > 1)
+        ++shift;
+    return shift;
+}
+
+int fn_82C2BC00(Decoder *self)
+{
+    int shift = (self->bits + 7) / 8 * 8 - 1;
+    int hr, samples;
+    UInt bytes, other;
+    self->maximum = (1u << shift) - 1;
+    self->signMask = ~0u << shift;
+    hr = fn_82C3D9B0(self, self->state, 8);
+    if (hr < 0)
+        goto done;
+    fn_82C3DB38(self, self->state);
+
+    bytes = self->count * 4;
+    self->left = fn_82C2B580(bytes);
+    if (!self->left)
+        goto failed;
+    memset(self->left, 0, bytes);
+    other = self->count * 4;
+    self->right = fn_82C2B580(other);
+    if (!self->right)
+        goto failed;
+    memset(self->right, 0, other);
+    self->alignedLeft = fn_82A68EA0(bytes, 32);
+    if (!self->alignedLeft)
+        goto failed;
+    memset(self->alignedLeft, 0, bytes);
+    self->alignedRight = fn_82A68EA0(bytes, 32);
+    if (!self->alignedRight)
+        goto failed;
+    memset(self->alignedRight, 0, bytes);
+
+    if (self->upsample) {
+        if (logSize(self->samples * 3 / 2) + logSize(4) + self->shift + 1 >= 32) {
+            hr = 0x80070057;
+            goto done;
         }
-      }
-      iVar4 = fn_82C2B580(*(int *)((int)param_1 + 0xf4) << 2);
-      *(int *)((int)param_1 + 0x154) = iVar4;
-      if (iVar4 != 0) {
-        iVar4 = fn_82C2B580((ulonglong)*(uint *)((int)param_1 + 0xf4) * 0x74);
-        *(int *)((int)param_1 + 0x158) = iVar4;
-        if (iVar4 != 0) {
-          fn_82C30CE8(param_1);
-          iVar4 = fn_82C2E1E8(param_1);
-          if (iVar4 < 0) {
-            return iVar4;
-          }
-          iVar4 = fn_82C2B580(*(int *)((int)param_1 + 0xf4) << 2);
-          *(int *)((int)param_1 + 0x160) = iVar4;
-          if (iVar4 != 0) {
-            iVar4 = fn_82C2B580((ulonglong)*(ushort *)((int)param_1 + 0x22) * 0x70);
-            *(int *)((int)param_1 + 0x14c) = iVar4;
-            if (iVar4 != 0) {
-              iVar4 = fn_82C2B580((ulonglong)*(ushort *)((int)param_1 + 0x22) * 0x70);
-              *(int *)((int)param_1 + 0x150) = iVar4;
-              if (iVar4 != 0) {
-                iVar4 = fn_82C2B580(*(int *)((int)param_1 + 0xf4) << 2);
-                *(int *)((int)param_1 + 0x19c) = iVar4;
-                if (iVar4 != 0) {
-                  iVar4 = fn_82C2B580((longlong)(int)(uint)*(ushort *)((int)param_1 + 0x22) *
-                                      (longlong)*(int *)((int)param_1 + 0x130));
-                  *(int *)((int)param_1 + 0x1a0) = iVar4;
-                  if (iVar4 != 0) {
-                    iVar4 = fn_82C2B580(((longlong)(int)(uint)*(ushort *)((int)param_1 + 0x22) *
-                                         (longlong)*(int *)((int)param_1 + 0x130) & 0x3fffffffU) <<
-                                        2);
-                    *(int *)((int)param_1 + 0x1a8) = iVar4;
-                    if (iVar4 != 0) {
-                      iVar4 = fn_82C2B580(((longlong)(int)(uint)*(ushort *)((int)param_1 + 0x22) *
-                                           (longlong)*(int *)((int)param_1 + 0x130) & 0x3fffffffU)
-                                          << 2);
-                      *(int *)((int)param_1 + 0x1a4) = iVar4;
-                      if (iVar4 != 0) {
-                        iVar4 = fn_82C2E688(param_1);
-                        if (iVar4 < 0) {
-                          return iVar4;
-                        }
-                        iVar6 = fn_82C2B580((ulonglong)*(ushort *)((int)param_1 + 0x22) << 2);
-                        *(int *)((int)param_1 + 0x228) = iVar6;
-                        if (iVar6 != 0) {
-                          iVar6 = fn_82C2B580((ulonglong)*(ushort *)((int)param_1 + 0x22) << 2);
-                          *(int *)((int)param_1 + 0x22c) = iVar6;
-                          if (iVar6 != 0) {
-                            if (2 < *(int *)((int)param_1 + 0x3c)) {
-                              iVar6 = fn_82C2B580((ulonglong)*(ushort *)((int)param_1 + 0x22) << 2);
-                              *(int *)((int)param_1 + 0x230) = iVar6;
-                              if (iVar6 == 0) {
-                                return -0x7ff8fff2;
-                              }
-                              iVar6 = fn_82C2B580((ulonglong)*(ushort *)((int)param_1 + 0x22) << 2);
-                              *(int *)((int)param_1 + 0x234) = iVar6;
-                              if (iVar6 == 0) {
-                                return -0x7ff8fff2;
-                              }
-                            }
-                            iVar6 = fn_82C2B580((ulonglong)*(ushort *)((int)param_1 + 0x22) << 1);
-                            *(int *)((int)param_1 + 0x248) = iVar6;
-                            if (iVar6 != 0) {
-                              iVar6 = fn_82C2B580((ulonglong)*(ushort *)((int)param_1 + 0x22) << 1);
-                              *(int *)((int)param_1 + 0x2e4) = iVar6;
-                              if (iVar6 != 0) {
-                                if (*(int *)((int)param_1 + 0x118) != 0) {
-                                  return iVar4;
-                                }
-                                if (*(int *)((int)param_1 + 0x1b4) == 0) {
-                                  if (*(int *)((int)param_1 + 0x1c0) != 0) {
-                                    uVar8 = 0;
-                                    uVar7 = *(uint *)((int)param_1 + 0x100);
-                                    uVar5 = uVar7;
-                                    while (1 < uVar5) {
-                                      uVar8 = uVar8 + 1;
-                                      uVar5 = uVar7 >> (uVar8 & 0x3f);
-                                    }
-                                    uVar5 = 0;
-                                    do {
-                                      uVar5 = uVar5 + 1;
-                                    } while (1 < 4U >> (uVar5 & 0x3f));
-                                    if ((0x1f < *(int *)((int)param_1 + 0x1c8) + uVar5 + uVar8 + 1)
-                                       || (0x7fffffff <
-                                           (longlong)
-                                           (((longlong)(int)uVar7 <<
-                                            ((longlong)*(int *)((int)param_1 + 0x1c8) & 0x7fU)) *
-                                            (ulonglong)*(ushort *)((int)param_1 + 0x22) * 4))) {
-                                      return -0x7ff8ffa9;
-                                    }
-                                  }
-                                  iVar6 = fn_82C2B580(((longlong)
-                                                       (int)(uint)*(ushort *)((int)param_1 + 0x22) *
-                                                       (longlong)*(int *)((int)param_1 + 0x100) &
-                                                      0x3fffffffU) << 2);
-                                  *(int *)((int)param_1 + 0x1b4) = iVar6;
-                                  if (iVar6 == 0) {
-                                    return -0x7ff8fff2;
-                                  }
-                                  return iVar4;
-                                }
-                                return iVar4;
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-                return -0x7ff8fff2;
-              }
+        if ((__int64)(self->samples * 3 / 2 << self->shift) * self->count * 4 > 0x7fffffff) {
+            hr = 0x80070057;
+            goto done;
+        }
+    }
+    if (self->downsample)
+        samples = self->samples * 3 / 2 >> self->shift;
+    else if (self->upsample)
+        samples = self->samples * 3 / 2 << self->shift;
+    else
+        samples = self->samples * 3 / 2;
+    self->output = fn_82A68EA0(self->count * samples * 4, 32);
+    if (!self->output)
+        goto failed;
+    if (self->downsample) {
+        self->scratch = fn_82A68EA0(self->samples * 4, 32);
+        if (!self->scratch)
+            goto failed;
+    }
+    self->indices = fn_82C2B580(self->bands * 4);
+    if (!self->indices)
+        goto failed;
+    self->records = fn_82C2B580(self->bands * 0x74);
+    if (!self->records)
+        goto failed;
+    fn_82C30CE8(self);
+    hr = fn_82C2E1E8(self);
+    if (hr < 0)
+        goto done;
+    self->offsets = fn_82C2B580(self->bands * 4);
+    if (!self->offsets)
+        goto failed;
+    self->current = fn_82C2B580(self->count * 0x70);
+    if (!self->current)
+        goto failed;
+    self->previous = fn_82C2B580(self->count * 0x70);
+    if (!self->previous)
+        goto failed;
+    self->sizes = fn_82C2B580(self->bands * 4);
+    if (!self->sizes)
+        return 0x8007000e;
+    self->flags = fn_82C2B580(self->count * self->width);
+    if (!self->flags)
+        return 0x8007000e;
+    self->weights = fn_82C2B580(self->count * self->width * 4);
+    if (!self->weights)
+        return 0x8007000e;
+    self->values = fn_82C2B580(self->count * self->width * 4);
+    if (!self->values)
+        return 0x8007000e;
+    hr = fn_82C2E688(self);
+    if (hr < 0)
+        goto done;
+    self->tables[0] = fn_82C2B580(self->count * 4);
+    if (!self->tables[0])
+        return 0x8007000e;
+    self->tables[1] = fn_82C2B580(self->count * 4);
+    if (!self->tables[1])
+        return 0x8007000e;
+    if (self->level > 2) {
+        self->tables[2] = fn_82C2B580(self->count * 4);
+        if (!self->tables[2])
+            return 0x8007000e;
+        self->tables[3] = fn_82C2B580(self->count * 4);
+        if (!self->tables[3])
+            return 0x8007000e;
+    }
+    self->lengths = fn_82C2B580(self->count * 2);
+    if (!self->lengths)
+        return 0x8007000e;
+    self->positions = fn_82C2B580(self->count * 2);
+    if (!self->positions)
+        return 0x8007000e;
+    if (!self->external && !self->buffer) {
+        if (self->upsample) {
+            if (logSize(self->samples) + logSize(4) + self->shift + 1 >= 32) {
+                hr = 0x80070057;
+                goto done;
             }
-          }
+            if (((__int64)self->samples << self->shift) * self->count * 4 > 0x7fffffff) {
+                hr = 0x80070057;
+                goto done;
+            }
         }
-      }
+        self->buffer = fn_82C2B580(self->count * self->samples * 4);
+        if (!self->buffer)
+            goto failed;
     }
-  }
-  return -0x7ff8fff2;
+    goto done;
+failed:
+    hr = 0x8007000e;
+done:
+    return hr;
 }

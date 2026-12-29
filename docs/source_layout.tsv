@@ -226,7 +226,7 @@ Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D1A660
 Havok/Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHull/func_82D1B348.c	.\GeometryProcessing\ConvexHull\hkgpConvexHull.cpp	assert	direct
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D20378.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	assert	direct
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D20448.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D20748.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D20748.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D20D08.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D21070.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D21590.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
