@@ -8,23 +8,23 @@ typedef struct Worklist_82B8D5B0 Worklist_82B8D5B0;
 typedef struct Ctx_82B8D5B0 Ctx_82B8D5B0;
 
 struct Operand_82B8D5B0 {
-    unsigned int flags;         /* 0x00 */
-    Operand_82B8D5B0 *nextIn;   /* 0x04 */
-    Operand_82B8D5B0 *nextOut;  /* 0x08 */
-    Inst_82B8D5B0 *srcInst;     /* 0x0c */
-    Inst_82B8D5B0 *dstInst;     /* 0x10 */
+    unsigned int flags;        /* 0x00 */
+    Operand_82B8D5B0 *nextIn;  /* 0x04 */
+    Operand_82B8D5B0 *nextOut; /* 0x08 */
+    Inst_82B8D5B0 *srcInst;    /* 0x0c */
+    Inst_82B8D5B0 *dstInst;    /* 0x10 */
 };
 
 struct Edge_82B8D5B0 {
-    Block_82B8D5B0 *succ;       /* 0x00 */
-    Block_82B8D5B0 *pred;       /* 0x04 */
-    Edge_82B8D5B0 *nextSucc;    /* 0x08 */
-    Edge_82B8D5B0 *nextPred;    /* 0x0c */
+    Block_82B8D5B0 *succ;    /* 0x00 */
+    Block_82B8D5B0 *pred;    /* 0x04 */
+    Edge_82B8D5B0 *nextSucc; /* 0x08 */
+    Edge_82B8D5B0 *nextPred; /* 0x0c */
 };
 
 struct BitSet_82B8D5B0 {
-    unsigned int count;         /* 0x00 */
-    unsigned int words[1];      /* 0x04 */
+    unsigned int count;    /* 0x00 */
+    unsigned int words[1]; /* 0x04 */
 };
 
 struct Block_82B8D5B0 {
@@ -50,6 +50,7 @@ struct Block_82B8D5B0 {
 typedef struct InstBits_82B8D5B0 {
     union {
         unsigned int bits;
+
         struct {
             unsigned int pad0 : 5;
             unsigned int visited : 1; /* bit 26 (0x04000000) */
@@ -64,35 +65,35 @@ typedef struct InstBits_82B8D5B0 {
 } InstBits_82B8D5B0;
 
 struct Inst_82B8D5B0 {
-    Operand_82B8D5B0 *ins;      /* 0x00 */
-    Operand_82B8D5B0 *outs;     /* 0x04 */
-    InstBits_82B8D5B0 u;        /* 0x08 */
-    unsigned int pad0c[4];      /* 0x0c */
-    Block_82B8D5B0 *block;      /* 0x1c */
-    unsigned int pad20[2];      /* 0x20 */
-    unsigned int nextInstLink;  /* 0x28 */
+    Operand_82B8D5B0 *ins;     /* 0x00 */
+    Operand_82B8D5B0 *outs;    /* 0x04 */
+    InstBits_82B8D5B0 u;       /* 0x08 */
+    unsigned int pad0c[4];     /* 0x0c */
+    Block_82B8D5B0 *block;     /* 0x1c */
+    unsigned int pad20[2];     /* 0x20 */
+    unsigned int nextInstLink; /* 0x28 */
 };
 
 struct Chunk_82B8D5B0 {
-    unsigned int next;          /* 0x00 */
-    unsigned int prev;          /* 0x04 */
-    unsigned int count;         /* 0x08 */
-    unsigned int capacity;      /* 0x0c */
-    Inst_82B8D5B0 *items[1];    /* 0x10 */
+    unsigned int next;       /* 0x00 */
+    unsigned int prev;       /* 0x04 */
+    unsigned int count;      /* 0x08 */
+    unsigned int capacity;   /* 0x0c */
+    Inst_82B8D5B0 *items[1]; /* 0x10 */
 };
 
 struct Worklist_82B8D5B0 {
-    unsigned int tail;          /* 0x00 */
-    unsigned int head;          /* 0x04 */
+    unsigned int tail; /* 0x00 */
+    unsigned int head; /* 0x04 */
 };
 
 struct Ctx_82B8D5B0 {
-    unsigned int pad00;                     /* 0x00 */
-    unsigned int firstBlockLink;            /* 0x04 */
-    unsigned int pad08[8];                  /* 0x08 */
-    unsigned int flags;                     /* 0x28 */
-    unsigned char pad2c[0x3cc - 0x2c];      /* 0x2c */
-    unsigned int freeList[2];               /* 0x3cc */
+    unsigned int pad00;                /* 0x00 */
+    unsigned int firstBlockLink;       /* 0x04 */
+    unsigned int pad08[8];             /* 0x08 */
+    unsigned int flags;                /* 0x28 */
+    unsigned char pad2c[0x3cc - 0x2c]; /* 0x2c */
+    unsigned int freeList[2];          /* 0x3cc */
 };
 
 extern void fn_82AA6648(Worklist_82B8D5B0 *, Chunk_82B8D5B0 *, unsigned int);
@@ -407,9 +408,12 @@ void fn_82B8D5B0(Ctx_82B8D5B0 *ctx, Operand_82B8D5B0 *startOp, unsigned char fla
                             } while (term->u.v.bf.opcode != 0x54);
                             if (!IsVisited(term)) {
                                 unsigned int tbits = term->u.v.bits;
-                                unsigned int ptr = *(unsigned int *)((char *)term - 0x10 + fn_82ABDD90(ctx, 0x54, (tbits >> 19) & 7, (tbits >> 14) & 7));
+                                unsigned int ptr = *(unsigned int *)((char *)term - 0x10 +
+                                                                     fn_82ABDD90(ctx, 0x54, (tbits >> 19) & 7,
+                                                                                 (tbits >> 14) & 7));
                                 unsigned int addr = *(unsigned int *)(ptr & ~1u);
-                                Inst_82B8D5B0 *linked = fn_82AD2020(ctx, (addr & 1) ? 0 : (void *)((addr & ~1u) - 4));
+                                Inst_82B8D5B0 *linked =
+                                    fn_82AD2020(ctx, (addr & 1) ? 0 : (void *)((addr & ~1u) - 4));
                                 term->u.v.bits = tbits | 0x4000000;
                                 PushWorklist(wl, term);
                                 linked->u.v.bits |= 0x4000000;
@@ -443,14 +447,17 @@ void fn_82B8D5B0(Ctx_82B8D5B0 *ctx, Operand_82B8D5B0 *startOp, unsigned char fla
                     Inst_82B8D5B0 *dst = op->dstInst;
                     if (dst != 0) {
                         if ((op->flags & 0x0e000000) != 0) {
+                            unsigned int *flags = &dst->u.v.bits;
                             if (!IsRangeOp(dst->u.v.bf.opcode)) {
                                 unsigned int w = dst->u.v.bits;
                                 while ((w & 0x3f80) == 0x3800) {
                                     dst = dst->outs->dstInst;
+                                    flags = &dst->u.v.bits;
                                     w = dst->u.v.bits;
                                 }
-                                if (!IsVisited(dst)) {
-                                    dst->u.v.bits |= 0x4000000;
+                                w = *flags;
+                                if (!(unsigned char)((w >> 26) & 1)) {
+                                    dst->u.v.bits = w | 0x4000000;
                                     PushWorklist(wl, dst);
                                 }
                             }
@@ -475,9 +482,9 @@ void fn_82B8D5B0(Ctx_82B8D5B0 *ctx, Operand_82B8D5B0 *startOp, unsigned char fla
         } else {
             unsigned int *l = (unsigned int *)(wl->tail & ~1u);
             unsigned int *base = l - 1;
-            unsigned int n = l[1];
+            unsigned int n = base[2];
             Inst_82B8D5B0 *nextInst = (Inst_82B8D5B0 *)base[n + 3];
-            base[2] = n - 1;
+            l[1] = n - 1;
             if (n - 1 == 0) {
                 unsigned int *p = (unsigned int *)((unsigned int)base & ~1u);
                 *(unsigned int *)(p[1] & ~1u) = p[0];

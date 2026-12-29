@@ -47,8 +47,8 @@ typedef struct Ctx_82B10EA8 {
     unsigned int flags;
 } Ctx_82B10EA8;
 
-extern Node_82B10EA8 *fn_82B10120(Ctx_82B10EA8 *ctx, Graph_82B10EA8 *g, Node_82B10EA8 *owner, unsigned int sel,
-                                  unsigned int low, int extra);
+extern Node_82B10EA8 *fn_82B10120(Ctx_82B10EA8 *ctx, Graph_82B10EA8 *g, Node_82B10EA8 *owner,
+                                  unsigned int sel, unsigned int low, int extra);
 extern Node_82B10EA8 *fn_82B84350(Ctx_82B10EA8 *ctx, Graph_82B10EA8 *g, int a, unsigned int count);
 extern unsigned char fn_82B85910(Node_82B10EA8 *a, Node_82B10EA8 *b);
 extern void *fn_82AD17B0(Ctx_82B10EA8 *ctx, Node_82B10EA8 *n);
@@ -154,13 +154,13 @@ Node_82B10EA8 *fn_82B10EA8(Ctx_82B10EA8 *ctx, Link_82B10EA8 *l, int extra)
             if (found != 0 && fn_82B85910(t, found)) {
                 for (j = 0; j < l->b.count; j++) {
                     unsigned int n = found->portCount;
-                    port = found->ports;
-                    for (k = 0; Less_82B10EA8(k, n); k++) {
+                    k = 0;
+                    for (port = found->ports; Less_82B10EA8(k, n); port++) {
                         if ((*port)->owner == o) {
                             l->b.select = ((k << 2 | k) << 2 | k) << 2 | k;
                             break;
                         }
-                        port++;
+                        k++;
                     }
                 }
                 Move_82B10EA8(l, found);
@@ -177,10 +177,12 @@ Node_82B10EA8 *fn_82B10EA8(Ctx_82B10EA8 *ctx, Link_82B10EA8 *l, int extra)
         sel = l->b.select;
         l->owner = o;
         if (count != 0) {
-            Link_82B10EA8 **dst = o->ports;
+            Link_82B10EA8 **dst;
             shift = 0;
+            dst = o->ports;
             do {
-                *dst++ = fn_82AD1978(o, fn_82AD17B0(ctx, fn_82B10120(ctx, g, owner, (sel >> shift) & 3, low, extra)));
+                *dst++ = fn_82AD1978(
+                    o, fn_82AD17B0(ctx, fn_82B10120(ctx, g, owner, (sel >> shift) & 3, low, extra)));
                 shift += 2;
             } while (--count != 0);
         }

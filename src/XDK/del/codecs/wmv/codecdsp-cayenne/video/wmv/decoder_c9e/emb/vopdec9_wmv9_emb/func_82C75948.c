@@ -1,3 +1,4 @@
+// Decode one WMV run-level block into scan order and return its nonzero flags.
 extern int fn_82F6E7A8(const char *format, ...);
 void __dcbz128(int offset, void *base);
 
@@ -29,8 +30,9 @@ int fn_82C75948(void *decoder, const unsigned char *scan, const unsigned char *n
     unsigned short level;
     int mask;
     int extended;
+    int value;
     unsigned char run;
-    unsigned char index;
+    int index;
 
     pos = 0;
     flags = 0;
@@ -38,6 +40,7 @@ int fn_82C75948(void *decoder, const unsigned char *scan, const unsigned char *n
     offset = quant->offset;
     out = block->coefficients;
     data = block->data;
+    // The count byte immediately precedes the current block header.
     count = block->header[-1];
     __dcbz128(0, out);
     if (count == -1) {
@@ -52,19 +55,21 @@ int fn_82C75948(void *decoder, const unsigned char *scan, const unsigned char *n
     count &= 0x7f;
     for (i = 0; i < count; i++) {
         code = *data++;
-        mask = -((code >> 7) & 1);
+        extended = code & 0x40;
+        mask = (code >> 7) & 1;
         level = code >> 8;
         run = code & 0x3f;
-        extended = code & 0x40;
+        mask = -mask;
         if (extended != 0) {
             level = (unsigned short)(*data++ << 8) | level;
             i++;
         }
+        value = ((level * scale + offset) ^ mask) - mask;
         pos = (run + pos) & 0x3f;
         index = scan[pos];
         pos++;
         flags |= nonZero[index];
-        out[index] = (short)(((level * scale + offset) ^ mask) - mask);
+        out[index] = (short)value;
     }
     block->data = data;
     return flags;

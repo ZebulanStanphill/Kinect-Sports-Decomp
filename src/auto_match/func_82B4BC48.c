@@ -24,11 +24,6 @@ typedef struct Cursor_82B4BC48 {
     int current;  /* 0x8 */
 } Cursor_82B4BC48;
 
-typedef struct Instruction_82B4BC48 {
-    char pad0[0x2c];
-    unsigned int operands[1]; /* 0x2c */
-} Instruction_82B4BC48;
-
 extern __declspec(noreturn) void fn_82AA66A8(Compiler_82B4BC48 *compiler, int error);
 extern Operand_82B4BC48 *fn_82ABE870(Cursor_82B4BC48 *cursor);
 extern unsigned int fn_82B4B9A8(Compiler_82B4BC48 *compiler, Operand_82B4BC48 *operand);
@@ -37,7 +32,7 @@ extern unsigned int *fn_82B4BAA8(Compiler_82B4BC48 *compiler, Operand_82B4BC48 *
 extern unsigned int fn_82B84350(Compiler_82B4BC48 *compiler, List_82B4BC48 *list, int kind,
                                 unsigned int count);
 extern unsigned int fn_82AD1978(unsigned int instruction, void *value);
-extern void fn_82AD17B0(Compiler_82B4BC48 *compiler, unsigned int instruction);
+extern unsigned int *fn_82AD17B0(Compiler_82B4BC48 *compiler, unsigned int instruction);
 
 static __forceinline unsigned int Component(Compiler_82B4BC48 *compiler, Operand_82B4BC48 *operand)
 {
@@ -68,8 +63,8 @@ static __forceinline void LinkInsert(unsigned int *head, unsigned int node)
     *head = (unsigned int)&link->tag;
 }
 
-void fn_82B4BC48(Compiler_82B4BC48 *compiler, Cursor_82B4BC48 *cursor, unsigned int count,
-                 unsigned char restore, unsigned char split)
+unsigned int *fn_82B4BC48(Compiler_82B4BC48 *compiler, Cursor_82B4BC48 *cursor, unsigned int count,
+                          unsigned char restore, unsigned char split)
 {
     int position = cursor->position;
     int current = cursor->current;
@@ -105,8 +100,8 @@ void fn_82B4BC48(Compiler_82B4BC48 *compiler, Cursor_82B4BC48 *cursor, unsigned 
         } while (used < count);
     }
     if (split && used < count) {
-        cursor->position = position;
         cursor->current = current;
+        cursor->position = position;
         instruction = fn_82B84350(compiler, compiler->list, 0, count);
         if (count != 0) {
             slot = (unsigned int *)(instruction + 0x28);
@@ -114,10 +109,15 @@ void fn_82B4BC48(Compiler_82B4BC48 *compiler, Cursor_82B4BC48 *cursor, unsigned 
                 *++slot = fn_82AD1978(instruction, fn_82B4BAA8(compiler, fn_82ABE870(cursor)));
             } while (--count != 0);
             LinkInsert(&compiler->list->head, instruction);
-            fn_82AD17B0(compiler, instruction);
+            word = fn_82AD17B0(compiler, instruction);
+            if (restore) {
+                cursor->position = position;
+                cursor->current = current;
+            }
+            return word;
         } else {
             LinkInsert(&compiler->list->head, instruction);
-            fn_82AD17B0(compiler, instruction);
+            word = fn_82AD17B0(compiler, instruction);
         }
     } else {
         word = fn_82B4BAA8(compiler, previous);
@@ -127,4 +127,5 @@ void fn_82B4BC48(Compiler_82B4BC48 *compiler, Cursor_82B4BC48 *cursor, unsigned 
         cursor->position = position;
         cursor->current = current;
     }
+    return word;
 }

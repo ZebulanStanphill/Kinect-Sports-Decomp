@@ -1,14 +1,12 @@
-extern int fn_82240D80();
-extern unsigned int uStack00000014;
+typedef struct Record_8265F1B0 {
+    unsigned int id;
+    char text[0x1c];
+} Record_8265F1B0;
 
+extern void fn_82240D80(void *text);
 
-unsigned int fn_8265F1B0(unsigned int param_1)
-
+Record_8265F1B0 *fn_8265F1B0(Record_8265F1B0 *self)
 {
-  unsigned int uStack00000014;
-  
-  uStack00000014 = param_1;
-  fn_82240D80((unsigned __int64)param_1 + 4);
-  return uStack00000014;
+    fn_82240D80(self->text);
+    return self;
 }
-

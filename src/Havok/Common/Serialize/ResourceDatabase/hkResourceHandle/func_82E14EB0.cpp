@@ -10,26 +10,16 @@
 #include "havok/hkResourceMap.h"
 
 // hkErrStream derives from hkOstream: its constructor is out of line and keeps its fn_ name.
-struct hkErrStream;
 struct ClassMemberAccessor_82E14EB0;
 extern "C" {
-void fn_82CEE578(hkErrStream *self, void *buf, int bufSize); // hkErrStream::hkErrStream
+void fn_82CEE578(hkOstream *self, void *buf, int bufSize); // hkErrStream::hkErrStream
 // hkClass::isSuperClass
-hkBool fn_82CEAC60(const hkClass *self, const hkClass &k);
+hkBool *fn_82CEAC60(hkBool *result, const hkClass *self, const hkClass &k);
 // hkClassMemberAccessor::getClassMember
 const hkClassMember *fn_82CFFEF0(const ClassMemberAccessor_82E14EB0 *self);
 // hkClassMemberAccessor::asPointer
 void **fn_82CFFD78(ClassMemberAccessor_82E14EB0 *self, int index);
 }
-
-struct hkErrStream {
-    HK_FORCE_INLINE ~hkErrStream()
-    {
-        ((hkOstream *)this)->hkOstream::~hkOstream();
-    }
-
-    char m_data[0xc];
-};
 
 // hkClassMemberAccessor: the object's address and the member's description.
 struct ClassMemberAccessor_82E14EB0 {
@@ -45,27 +35,32 @@ struct hkResourceHandle::Link {
 
 void hkResourceHandle::tryToResolveLinks(hkResourceMap &map)
 {
-    hkArray<Link> links;
-    const hkClass *objectClass;
-    hkBool isSuper;
-    getExternalLinks(links);
-    for (int i = links.getSize() - 1; i >= 0; i--) {
-        Link &link = links[i];
-        void *object = map.getObjectByName(link.m_externalId, &objectClass);
+    struct Resolution {
+        hkArray<Link> links;
+        hkBool classResult;
+        const hkClass *objectClass;
+        hkUint64 streamStorage[(sizeof(hkOstream) + 7) / 8];
+    } resolution;
+
+    getExternalLinks(resolution.links);
+    for (int i = resolution.links.getSize() - 1; i >= 0; i--) {
+        Link &link = resolution.links[i];
+        void *object = map.getObjectByName(link.m_externalId, &resolution.objectClass);
         if (object == HK_NULL) {
             continue;
         }
         const hkClassMember &member = *fn_82CFFEF0(&link.m_memberAccessor);
         const hkClass *memberClass = member.getClass();
-        isSuper = fn_82CEAC60(memberClass, *objectClass);
-        if (!isSuper && objectClass != memberClass) {
+        hkBool isSuper = *fn_82CEAC60(&resolution.classResult, memberClass, *resolution.objectClass);
+        if (!isSuper && resolution.objectClass != memberClass) {
             char buffer[512];
-            hkErrStream ostr;
+            hkOstream &ostr = *reinterpret_cast<hkOstream *>(resolution.streamStorage);
             fn_82CEE578(&ostr, buffer, sizeof(buffer));
-            *(hkOstream *)&ostr << "Class mismatch, cannot resolve link: " << objectClass->getName() << " != "
-                                << memberClass->getName();
+            ostr << "Class mismatch, cannot resolve link: " << resolution.objectClass->getName()
+                 << " != " << memberClass->getName();
             hkError::getInstance().message(hkError::MESSAGE_WARNING, 0xf034ed21, buffer,
                                            ".\\ResourceDatabase\\hkResourceHandle.cpp", 0xb3);
+            ostr.hkOstream::~hkOstream();
             continue;
         }
         if (object == getObject()) {

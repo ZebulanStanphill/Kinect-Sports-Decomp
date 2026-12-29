@@ -53315,11 +53315,11 @@ XLip/XLipCultures/func_8265E4C8.cpp:
 	.pdata      start:0x821F3AB0 end:0x821F3AB8
 	.text       start:0x8265E4C8 end:0x8265E644
 
-XLip/XLipCultures/func_8265E648.c:
+XLip/XLipCultures/func_8265E648.cpp:
 	.pdata      start:0x821F3AB8 end:0x821F3AC0
 	.text       start:0x8265E648 end:0x8265E814
 
-XLip/XLipCultures/func_8265E818.c:
+XLip/XLipCultures/func_8265E818.cpp:
 	.pdata      start:0x821F3AC0 end:0x821F3AC8
 	.text       start:0x8265E818 end:0x8265ED1C
 
@@ -53363,7 +53363,7 @@ auto_match/func_8265F1E0.c:
 	.pdata      start:0x821F3B10 end:0x821F3B18
 	.text       start:0x8265F1E0 end:0x8265F20C
 
-auto_match/func_8265F210.c:
+auto_match/func_8265F210.cpp:
 	.pdata      start:0x821F3B18 end:0x821F3B20
 	.text       start:0x8265F210 end:0x8265F4B8
 
@@ -53578,7 +53578,7 @@ auto_match/func_826612A8.c:
 	.pdata      start:0x821F3CA0 end:0x821F3CA8
 	.text       start:0x826612A8 end:0x826612FC
 
-auto_match/func_82661300.c:
+auto_match/func_82661300.cpp:
 	.pdata      start:0x821F3CA8 end:0x821F3CB0
 	.text       start:0x82661300 end:0x82661898
 
@@ -53614,7 +53614,7 @@ auto_match/func_82661BE0.cpp:
 	.pdata      start:0x821F3CE8 end:0x821F3CF0
 	.text       start:0x82661BE0 end:0x82661C70
 
-auto_match/func_82661C70.c:
+auto_match/func_82661C70.cpp:
 	.pdata      start:0x821F3CF0 end:0x821F3CF8
 	.text       start:0x82661C70 end:0x82662330
 
@@ -53846,7 +53846,7 @@ XLip/XLipComponent/func_82664518.cpp:
 	.pdata      start:0x821F3EA0 end:0x821F3EA8
 	.text       start:0x82664518 end:0x82664888
 
-XLip/XLipComponent/func_82664888.c:
+XLip/XLipComponent/func_82664888.cpp:
 	.pdata      start:0x821F3EA8 end:0x821F3EB0
 	.text       start:0x82664888 end:0x82664D7C
 
@@ -53898,7 +53898,7 @@ XLip/XLipComponent/func_82665D08.c:
 	.pdata      start:0x821F3F08 end:0x821F3F10
 	.text       start:0x82665D08 end:0x82665D44
 
-XLip/XLipComponent/func_82665D48.c:
+XLip/XLipComponent/func_82665D48.cpp:
 	.pdata      start:0x821F3F10 end:0x821F3F18
 	.text       start:0x82665D48 end:0x82665FD4
 
@@ -54033,7 +54033,7 @@ auto_match/func_826670F0.c:
 	.pdata      start:0x821F3FF8 end:0x821F4000
 	.text       start:0x826670F0 end:0x826671A4
 
-auto_match/func_826671A8.c:
+auto_match/func_826671A8.cpp:
 	.pdata      start:0x821F4000 end:0x821F4008
 	.text       start:0x826671A8 end:0x82667720
 
@@ -54396,7 +54396,7 @@ XLip/XLipSettings/func_8266A808.c:
 	.pdata      start:0x821F42B0 end:0x821F42B8
 	.text       start:0x8266A808 end:0x8266A888
 
-XLip/XLipSettings/func_8266A888.c:
+XLip/XLipSettings/func_8266A888.cpp:
 	.pdata      start:0x821F42B8 end:0x821F42C0
 	.text       start:0x8266A888 end:0x8266AA68
 
@@ -118443,7 +118443,7 @@ auto_match/func_82AB18A8.c:
 	.pdata      start:0x8220E060 end:0x8220E068
 	.text       start:0x82AB18A8 end:0x82AB18E8
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/asm/disasm/file_82AB18E8.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/asm/disasm/file_82AB18E8.cpp:
 	.rdata      start:0x820D6298 end:0x820D62E4
 	.pdata      start:0x8220E068 end:0x8220E0D8
 	.text       start:0x82AB18E8 end:0x82AB4508
@@ -154318,7 +154318,7 @@ auto_match/func_82E04F60.cpp:
 auto_match/func_82E04F90.cpp:
 	.text       start:0x82E04F90 end:0x82E04FA0
 
-Havok/Common/SceneData/Environment/hkxEnvironment/func_82E04FA0.c:
+Havok/Common/SceneData/Environment/hkxEnvironment/func_82E04FA0.cpp:
 	.pdata      start:0x8221B438 end:0x8221B440
 	.text       start:0x82E04FA0 end:0x82E05374
 

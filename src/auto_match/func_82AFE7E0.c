@@ -10,7 +10,8 @@ typedef union EntryFlags_82AFE7E0 {
         unsigned int kind : 3;
         unsigned int range : 12;
         unsigned int swizzle : 8;
-        unsigned int pad27 : 5;
+        unsigned int pad27 : 4;
+        unsigned int flag31 : 1;
     } bits;
 } EntryFlags_82AFE7E0;
 
@@ -185,7 +186,7 @@ void fn_82AFE7E0(Context_82AFE7E0 *context, Container_82AFE7E0 *source, unsigned
     simple = 1;
     for (entry = source->secondary; NotNull(entry); entry = entry->nextSecondary) {
         int kind;
-        if (entry->primaryOwner != 0 && (kind = entry->flags.bits.kind) != 0 && kind != 1) {
+        if (entry->primaryOwner != 0 && (kind = entry->flags.bits.kind) != 0 && --kind != 0) {
             simple = 0;
             break;
         }
@@ -211,10 +212,10 @@ void fn_82AFE7E0(Context_82AFE7E0 *context, Container_82AFE7E0 *source, unsigned
             b->prevNext = &a->next;
             a->next = (Container_82AFE7E0 *)((char *)b - 0x24);
 
-            item = &created->items[-1];
+            item = created->items;
             for (bits = source->flags.bits.mask; NonZero(bits); bits -= bits & ~(bits - 1)) {
                 void *value = fn_82AD18C0(context, source, 31 - _CountLeadingZeros(bits & ~(bits - 1)));
-                *++item = fn_82AD1978(created, value);
+                *item++ = fn_82AD1978(created, value);
             }
             if ((unsigned char)source->flags.bits.indexed != 0) {
                 created->flags.bits.indexed = 1;
@@ -238,13 +239,14 @@ void fn_82AFE7E0(Context_82AFE7E0 *context, Container_82AFE7E0 *source, unsigned
             fn_82AFA378(context, other->items[slot]->secondaryOwner);
             value = fn_82AD18C0(context, destination, 0);
             fn_82AD20C0(other, other->items[slot], context);
-            other->items[slot] = fn_82AD1978(other, value);
+            other->items[mapping >> (component * 2) & 3] = fn_82AD1978(other, value);
         }
     }
 
     for (entry = source->primary; NotNull(entry); entry = entry->nextPrimary) {
         unsigned int flags = entry->flags.word;
-        if ((flags & 0xe000000) == 0 && ((unsigned char)entry->flags.bits.pinned == 0 || (flags & 0x1ffe000) != 0)) {
+        if ((flags & 0xe000000) == 0 &&
+            ((unsigned char)entry->flags.bits.pinned == 0 || (flags & 0x1ffe000) != 0)) {
             fn_82AD1978(destination, entry);
         }
     }
@@ -261,7 +263,7 @@ void fn_82AFE7E0(Context_82AFE7E0 *context, Container_82AFE7E0 *source, unsigned
                     used |= 1 << (entry->flags.bits.swizzle >> (i * 2) & 3);
                 }
                 if ((1 << component) & used) {
-                    if (kind == 1) {
+                    if (--kind == 0) {
                         Unlink(entry);
                         entry->nextSecondary = destination->secondary;
                         destination->secondary = entry;
@@ -277,13 +279,13 @@ void fn_82AFE7E0(Context_82AFE7E0 *context, Container_82AFE7E0 *source, unsigned
                         other->secondary = entry;
                         swizzle = entry->flags.bits.swizzle;
                         entry->secondaryOwner = other;
-                        entry->flags.word =
-                            ((((mapping >> (swizzle >> 5 & 6) & 3) << 2 | mapping >> (swizzle >> 3 & 6) & 3) << 2 |
-                              mapping >> (swizzle >> 1 & 6) & 3)
+                        entry->flags.bits.swizzle =
+                            (((mapping >> (swizzle >> 5 & 6) & 3) << 2 | mapping >> (swizzle >> 3 & 6) & 3)
                                  << 2 |
-                             mapping >> ((swizzle & 3) << 1) & 3)
-                                << 5 |
-                            (entry->flags.word & 0xffffe01e);
+                             mapping >> (swizzle >> 1 & 6) & 3)
+                                << 2 |
+                            mapping >> ((swizzle & 3) << 1) & 3;
+                        entry->flags.bits.flag31 = 0;
                     }
                     fn_82AFA378(context, owner);
                 }
@@ -302,7 +304,8 @@ void fn_82AFE7E0(Context_82AFE7E0 *context, Container_82AFE7E0 *source, unsigned
         fn_82B0FC78(context, other);
         other->flags.bits.dirty = 1;
     }
-    if ((unsigned char)destination->flags.bits.indexed == 0 && (unsigned char)source->flags.bits.indexed != 0) {
+    if ((unsigned char)destination->flags.bits.indexed == 0 &&
+        (unsigned char)source->flags.bits.indexed != 0) {
         unsigned int range;
         destination->flags.bits.indexed = 1;
         range = source->range;

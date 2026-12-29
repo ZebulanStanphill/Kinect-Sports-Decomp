@@ -1,88 +1,141 @@
-extern int fn_82ABDD90();
-extern int fn_82AE7308();
-extern int fn_82B4A218();
-extern int fn_82B841E8();
-extern int fn_82B84290();
+#include "xdk/ucode_ir.h"
 
+typedef struct Value_82B85298 {
+    XdkUcodeInstr *instr;
+    unsigned int bits;
+} Value_82B85298;
 
-unsigned int * fn_82B85298(unsigned int *param_1,int param_2,unsigned int param_3,unsigned int param_4,unsigned __int64 param_5)
+typedef struct Component_82B85298 {
+    unsigned int high : 12;
+    unsigned int mode : 2;
+    unsigned int low : 18;
+    unsigned int extra;
+} Component_82B85298;
 
+typedef struct Register_82B85298 {
+    unsigned int kind;
+    unsigned int flags;
+    char pad08[0x14];
+    Component_82B85298 *components;
+    int pad20[2];
+} Register_82B85298;
+
+typedef struct Context_82B85298 {
+    unsigned int pad00;
+    unsigned int entry;
+    unsigned int pad08;
+    Register_82B85298 *regs;
+} Context_82B85298;
+
+typedef struct Block_82B85298 {
+    char pad00[0x10];
+    XdkUcodeLinks list;
+} Block_82B85298;
+
+typedef struct Attribute_82B85298 {
+    unsigned int flags : 3;
+    unsigned int component : 14;
+    unsigned int reg : 15;
+} Attribute_82B85298;
+
+extern int fn_82ABDD90(Context_82B85298 *, int, int, int);
+extern void fn_82AE7308(Context_82B85298 *, unsigned int);
+extern Value_82B85298 *fn_82B4A218(Block_82B85298 *, unsigned int, Context_82B85298 *);
+extern XdkUcodeInstr *fn_82B841E8(Context_82B85298 *, Block_82B85298 *, int, int, int, int);
+extern XdkUcodeInstr *fn_82B84290(Context_82B85298 *, Block_82B85298 *);
+
+static __forceinline void Prepend(unsigned int *head, XdkUcodeLinks *link)
 {
-  unsigned int uVar1;
-  unsigned int *puVar2;
-  int iVar3;
-  unsigned int uVar4;
-  int iVar5;
-  unsigned int *puVar6;
-  unsigned short uVar7;
-  
-  iVar3 = fn_82B4A218(param_3,param_4,param_2);
-  iVar5 = (int)param_5 * 8;
-  puVar2 = (unsigned int *)(iVar5 + iVar3);
-  uVar4 = puVar2[1];
-  *param_1 = *(unsigned int *)(iVar5 + iVar3);
-  param_1[1] = uVar4;
-  if (((uVar4 & 3) == 1) && (uVar4 = *param_1, (*(unsigned int *)(uVar4 + 8) & 0x3f80) == 0x3800)) {
-    iVar3 = fn_82ABDD90(param_2,0x70,0,1);
-    uVar4 = *(unsigned int *)(iVar3 + (uVar4 - 8));
-    if ((param_4 == (uVar4 & 0x7fff)) &&
-       ((param_5 & 0xffffffff) == ((unsigned __int64)(uVar4 >> 0xf) & 0x3fff))) {
-      return param_1;
-    }
-  }
-  puVar6 = (unsigned int *)(param_3 + 0x14);
-  for (uVar4 = *(unsigned int *)(param_3 + 0x14); ((uVar4 & 1) == 0 && (uVar4 != 0));
-      uVar4 = *(unsigned int *)((uVar4 & 0xfffffffe) + 0x28)) {
-    if ((*(unsigned int *)(uVar4 + 8) & 0x3f80) == 0x3800) {
-      iVar3 = fn_82ABDD90(param_2,0x70,0,1);
-      uVar1 = *(unsigned int *)(iVar3 + (uVar4 - 8));
-      if (((uVar1 & 0x7fff) == param_4) &&
-         (((unsigned __int64)(uVar1 >> 0xf) & 0x3fff) == (param_5 & 0xffffffff))) goto LAB_82b8551c;
-    }
-  }
-  if (param_3 == (-(unsigned int)((*(unsigned int *)(param_2 + 4) & 1) == 0) & *(unsigned int *)(param_2 + 4))) {
-    uVar4 = fn_82B841E8(param_2,param_3,0,0x74,0,1);
-    uVar1 = uVar4 & 0xfffffffe;
-    *(unsigned int *)(uVar1 + 0x28) = *puVar6;
-    *(unsigned int *)((*puVar6 & 0xfffffffe) + 0x24) = uVar1 + 0x28;
-    *(unsigned int *)(uVar1 + 0x24) = (unsigned int)puVar6 | 1;
-    *puVar6 = uVar1;
-    iVar5 = fn_82ABDD90(param_2,0x74,0,1);
-    puVar6 = (unsigned int *)(iVar5 + (uVar4 - 4));
-    *puVar6 = param_4 & 0x7fff |
-              (unsigned int)((param_5 & 0xffffffff) << 0xf) & 0x1fff8000 | *puVar6 & 0xe0000000;
-  }
-  else {
-    uVar4 = fn_82B84290(param_2,param_3);
-    iVar3 = fn_82ABDD90(param_2,0x70,0,1);
-    puVar6 = (unsigned int *)(iVar3 + (uVar4 - 8));
-    *puVar6 = (unsigned int)((param_5 & 0xffffffff) << 0xf) & 0x1fff8000 | 0x20000000 | *puVar6 & 0xe0000000
-              | param_4 & 0x7fff;
-    iVar3 = param_4 * 0x28 + *(int *)(param_2 + 0xc);
-    if ((*(int *)(iVar3 + 0x1c) == 0) && ((*(unsigned int *)(iVar3 + 4) & 0x4000000) != 0)) {
-      fn_82AE7308(param_2,param_4);
-    }
-    iVar3 = *(int *)(param_4 * 0x28 + *(int *)(param_2 + 0xc) + 0x1c);
-    if (iVar3 != 0) {
-      uVar1 = *(unsigned int *)(iVar3 + iVar5) >> 0x12 & 3;
-      if (uVar1 == 2) {
-        if ((*(unsigned int *)(uVar4 + 0xc) & 4) == 4) goto LAB_82b8551c;
-        uVar7 = (unsigned short)*(unsigned int *)(uVar4 + 0xc) | 4;
-      }
-      else {
-        if ((uVar1 != 3) || ((*(unsigned int *)(uVar4 + 0xc) & 6) == 6)) goto LAB_82b8551c;
-        uVar7 = (unsigned short)*(unsigned int *)(uVar4 + 0xc) | 6;
-      }
-      *(unsigned short *)(uVar4 + 0xe) = uVar7;
-    }
-  }
-LAB_82b8551c:
-  if ((*param_1 == 0) || ((param_1[1] & 3) == 0)) {
-    *puVar2 = uVar4;
-    puVar2[1] = puVar2[1] & 0x10000 | 1;
-  }
-  *param_1 = uVar4;
-  param_1[1] = param_1[1] & 0x10000 | 1;
-  return param_1;
+    link->prev = *head;
+    ((XdkUcodeInstr *)(*head & ~1u))->links.next = (unsigned int)&link->prev;
+    link->next = (unsigned int)head | 1;
+    *head = (unsigned int)link - 0x24;
 }
 
+static __forceinline void SetValue(Value_82B85298 *value, XdkUcodeInstr *instr)
+{
+    value->instr = instr;
+    value->bits = (value->bits & 0x10000) | 1;
+}
+
+Value_82B85298 *fn_82B85298(Value_82B85298 *out, Context_82B85298 *ctx, Block_82B85298 *block,
+                            unsigned int reg, unsigned int component)
+{
+    Value_82B85298 *table = fn_82B4A218(block, reg, ctx);
+    Value_82B85298 *slot = &table[component];
+    XdkUcodeInstr *instr;
+    Attribute_82B85298 *attr;
+    unsigned int *head;
+    XdkUcodeLinks *list;
+
+    *out = table[component];
+    if ((int)(out->bits & 3) == 1) {
+        instr = out->instr;
+        if (instr->flags.opcode == 0x70) {
+            attr = (Attribute_82B85298 *)(fn_82ABDD90(ctx, 0x70, 0, 1) + ((char *)instr - 8));
+            if (reg == attr->reg && component == attr->component) {
+                return out;
+            }
+        }
+    }
+    list = &block->list;
+    head = &list->prev;
+    instr = (XdkUcodeInstr *)list->prev;
+    if (((unsigned int)instr & 1) == 0 && instr != 0)
+        do {
+            if (instr->flags.opcode == 0x70) {
+                attr = (Attribute_82B85298 *)(fn_82ABDD90(ctx, 0x70, 0, 1) + ((char *)instr - 8));
+                if (attr->reg == reg && attr->component == component) {
+                    goto found;
+                }
+            }
+            instr = (XdkUcodeInstr *)((XdkUcodeInstr *)((unsigned int)instr & ~1u))->links.prev;
+        } while (((unsigned int)instr & 1) == 0 && instr != 0);
+    if (block == (Block_82B85298 *)((ctx->entry & 1) ? 0 : ctx->entry)) {
+        instr = fn_82B841E8(ctx, block, 0, 0x74, 0, 1);
+        Prepend(head, &((XdkUcodeInstr *)((unsigned int)instr & ~1u))->links);
+        attr = (Attribute_82B85298 *)(fn_82ABDD90(ctx, 0x74, 0, 1) + ((char *)instr - 4));
+        attr->component = component;
+        attr->reg = reg;
+    } else {
+        unsigned int *word;
+        Component_82B85298 *components;
+
+        instr = fn_82B84290(ctx, block);
+        word = (unsigned int *)(fn_82ABDD90(ctx, 0x70, 0, 1) + ((char *)instr - 8));
+        *word = ((component << 15) & 0x1fff8000) | 0x20000000 | (*word & 0xe0000000) | (reg & 0x7fff);
+        if (!ctx->regs[reg].components && (ctx->regs[reg].flags & 0x4000000)) {
+            fn_82AE7308(ctx, reg);
+        }
+        components = ctx->regs[reg].components;
+        if (components) {
+            unsigned int type = components[component].mode;
+            unsigned int flags;
+            switch (type) {
+            case 2:
+                flags = instr->pad0c[0];
+                if ((flags & 4) == 4) {
+                    goto found;
+                }
+                flags |= 4;
+                break;
+            case 3:
+                flags = instr->pad0c[0];
+                if ((flags & 6) == 6) {
+                    goto found;
+                }
+                flags |= 6;
+                break;
+            default:
+                goto found;
+            }
+            ((unsigned short *)instr->pad0c)[1] = (unsigned short)flags;
+        }
+    }
+found:
+    if (!out->instr || (out->bits & 3) == 0) {
+        SetValue(slot, instr);
+    }
+    SetValue(out, instr);
+    return out;
+}

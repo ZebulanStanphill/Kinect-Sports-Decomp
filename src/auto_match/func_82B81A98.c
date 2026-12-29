@@ -1,35 +1,53 @@
+typedef struct Owner_82B81A98 Owner_82B81A98;
+
 typedef struct Hdr_82B81A98 {
-  unsigned int top : 4;
-  unsigned int a : 3;
-  unsigned int mid : 12;
-  unsigned int b : 8;
-  unsigned int c : 5;
+    unsigned int top : 4;
+    unsigned int kind : 3;
+    unsigned int mid : 12;
+    unsigned int swizzle : 8;
+    unsigned int mask : 5;
 } Hdr_82B81A98;
+
 typedef struct Node_82B81A98 {
-  Hdr_82B81A98 h;
-  int f4;
-  struct Node_82B81A98 *next;
-  int fc;
-  unsigned int f10;
+    Hdr_82B81A98 h;
+    int f4;
+    struct Node_82B81A98 *next;
+    Owner_82B81A98 *source;
+    void *user;
 } Node_82B81A98;
-typedef struct Owner_82B81A98 { int f0; Node_82B81A98 *head; } Owner_82B81A98;
-extern Node_82B81A98 *fn_82AD17B0(void);
 
-static int NotNull(Node_82B81A98 *p) { if (p != 0) return 1; return 0; }
-Node_82B81A98 *fn_82B81A98(void *unused, Owner_82B81A98 *o, unsigned int a, unsigned int c, unsigned int b)
+struct Owner_82B81A98 {
+    int f0;
+    Node_82B81A98 *head;
+};
+
+extern Node_82B81A98 *fn_82AD17B0(void *, Owner_82B81A98 *);
+
+static int NotNull(Node_82B81A98 *p)
 {
-  Node_82B81A98 *n;
+    if (p != 0)
+        return 1;
+    return 0;
+}
 
-  n = o->head;
-  while (NotNull(n)) {
-    if (n->f10 != 0) {
-      if (n->h.a != 0 && n->h.c == c && n->h.a == a && n->h.b == b) {
-        return n;
-      }
+Node_82B81A98 *fn_82B81A98(void *context, Owner_82B81A98 *owner, unsigned int kind, unsigned int mask,
+                           unsigned int swizzle)
+{
+    Node_82B81A98 *operand;
+
+    operand = owner->head;
+    while (NotNull(operand)) {
+        if (operand->user != 0) {
+            if (operand->h.kind != 0 && operand->h.mask == mask && operand->h.kind == kind &&
+                operand->h.swizzle == swizzle) {
+                return operand;
+            }
+        }
+        operand = operand->next;
     }
-    n = n->next;
-  }
-  n = fn_82AD17B0();
-  *(unsigned int *)n = ((((a & 7) << 0x14) | (b & 0xff)) << 5) | (*(unsigned int *)n & 0xf1ffe000) | (c & 0x1f);
-  return n;
+    operand = fn_82AD17B0(context, owner);
+    operand->h.kind = kind;
+    operand->h.swizzle = swizzle;
+    operand->h.mask = mask;
+    return operand;
 }

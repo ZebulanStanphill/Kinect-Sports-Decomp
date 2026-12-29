@@ -1,106 +1,124 @@
-#define F(p, off, T) (*(T *)((char *)(p) + (off)))
+typedef struct Chunk_82B28C98 {
+    unsigned link, prev, count, capacity, items[1];
+} Chunk_82B28C98;
+
+static int HasEdge(unsigned p)
+{
+    if (p)
+        return 1;
+    return 0;
+}
+
+/* Predecessor links and dominator sets use 32-bit addresses in the compiler graph. */
+#define WORD_AT(p, off) (*(unsigned *)((char *)(p) + (off)))
 extern unsigned *fn_82ABE250(void *, int, int);
-extern unsigned *fn_82AD6090(unsigned *, int);
+extern Chunk_82B28C98 *fn_82AD6090(unsigned *, int);
 extern void fn_82AA6648(unsigned *, unsigned *, unsigned);
 
-static __forceinline unsigned *Cur(unsigned *v)
+static __forceinline void Push(unsigned *stack, unsigned value)
 {
-  unsigned t;
-  unsigned *r;
-  if ((v[1] & 1) == 0) {
-    t = v[0] & ~1u;
-    r = (unsigned *)(t - 4);
-    if (r == 0 || ((unsigned *)t)[2] < ((unsigned *)t)[1] + 1u) r = fn_82AD6090(v, 1);
-  } else {
-    r = fn_82AD6090(v, 1);
-  }
-  return r;
+    Chunk_82B28C98 *chunk;
+    unsigned *slot;
+
+    if ((stack[1] & 1) == 0) {
+        chunk = (Chunk_82B28C98 *)((stack[0] & ~1u) - 4);
+        if (chunk && chunk->count + 1 <= chunk->capacity)
+            goto have;
+    }
+    chunk = fn_82AD6090(stack, 1);
+have:
+    slot = &chunk->items[chunk->count];
+    chunk->count++;
+    *slot = value;
 }
 
 void fn_82B28C98(void *g, void *node, unsigned bit)
 {
-  unsigned *v = fn_82ABE250(g, 8, 6);
-  unsigned *vh = v + 1;
-  unsigned cand, e, n2, flag;
-  v[1] = (unsigned)v | 1;
-  v[0] = (unsigned)vh | 1;
-  if (bit < 0x10) {
-    int o = ((bit >> 5) + 0x15) * 4;
-    F(node, o, unsigned) = (1 << (bit & 31)) | F(node, o, unsigned);
-  } else {
-    F(node, 0x30, unsigned) |= 0x40000000;
-  }
-  cand = 0;
-  for (e = F(node, 8, unsigned); e != 0; e = F((void *)e, 0xc, unsigned)) {
-    unsigned bits;
-    unsigned char hit;
-    n2 = F((void *)e, 4, unsigned);
-    if (node == (void *)n2 ||
-        (bits = F(node, 0x30, unsigned) & 0x7ffff, hit = 1,
-         (F((void *)F((void *)n2, 0x28, unsigned), ((bits >> 5) + 1) * 4, unsigned) & (1 << (bits & 31))) == 0)) {
-      hit = 0;
-    }
-    flag = cand;
-    if (hit) {
-      flag = n2;
-      if (cand != 0) {
-        unsigned *r = Cur(v);
-        int k = r[2];
-        r[2] = k + 1;
-        r[k + 4] = n2;
-        flag = cand;
-      }
-    }
-    cand = flag;
-  }
-  if (cand == 0) goto done;
-  for (;;) {
-    do {
-      unsigned base;
-      if (bit < 0x10) {
+    unsigned *stack = fn_82ABE250(g, 8, 6);
+    unsigned *topLink = stack + 1;
+    unsigned current, edge, pred;
+
+    /* Visit one predecessor immediately and defer the others on the chunk stack. */
+    stack[1] = (unsigned)stack | 1;
+    stack[0] = (unsigned)topLink | 1;
+    if (bit < 0x10) {
         int o = ((bit >> 5) + 0x15) * 4;
-        F((void *)cand, o, unsigned) = (1 << (bit & 31)) | F((void *)cand, o, unsigned);
-      } else {
-        F((void *)cand, 0x30, unsigned) |= 0x40000000;
-      }
-      base = cand + 8;
-      cand = 0;
-      for (e = F((void *)base, 0, unsigned); e != 0; e = F((void *)e, 0xc, unsigned)) {
-        unsigned bb;
-        n2 = F((void *)e, 4, unsigned);
-        flag = cand;
-        if ((F((void *)F((void *)n2, 0x28, unsigned), 4, unsigned) & 1) == 0) {
-          if (bit < 0x10) bb = F((void *)n2, ((bit >> 5) + 0x15) * 4, unsigned) >> (bit & 31);
-          else bb = F((void *)n2, 0x30, unsigned) >> 0x1e;
-          if ((bb & 1) == 0) {
-            flag = n2;
-            if (cand != 0) {
-              unsigned *r = Cur(v);
-              int k = r[2];
-              r[2] = k + 1;
-              r[k + 4] = n2;
-              flag = cand;
-            }
-          }
-        }
-        cand = flag;
-      }
-    } while (cand != 0);
-    if ((vh[0] & 1) != 0 || vh[0] == 0) goto done;
-    {
-      unsigned *p6 = (unsigned *)(v[0] & ~1u);
-      unsigned *p11 = p6 - 1;
-      unsigned cnt = p6[1] - 1;
-      cand = p11[p6[1] + 3];
-      p6[1] = cnt;
-      if (cnt == 0) {
-        *(unsigned *)(p6[0] & ~1u) = p11[0];
-        *(unsigned *)(p11[0] & ~1u) = p6[0];
-        fn_82AA6648(v, p11, (p6[2] + 4) << 2);
-      }
+        WORD_AT(node, o) = (1u << (bit & 31)) | WORD_AT(node, o);
+    } else {
+        WORD_AT(node, 0x30) |= 0x40000000;
     }
-  }
+    current = 0;
+    for (edge = WORD_AT(node, 8); HasEdge(edge); edge = WORD_AT(edge, 0xc)) {
+        unsigned id;
+        unsigned char hit;
+        pred = WORD_AT(edge, 4);
+        if (node == (void *)pred ||
+            (id = WORD_AT(node, 0x30) & 0x7ffff,
+             (WORD_AT(WORD_AT(pred, 0x28), ((id >> 5) + 1) * 4) & (1u << (id & 31))) == 0)) {
+            hit = 0;
+        } else
+            hit = 1;
+        if (hit) {
+            if (current == 0)
+                current = pred;
+            else {
+                Push(stack, pred);
+            }
+        }
+    }
+    if (current == 0)
+        goto done;
+    for (;;) {
+        do {
+            unsigned next;
+            if (bit < 0x10) {
+                int o = ((bit >> 5) + 0x15) * 4;
+                WORD_AT(current, o) = (1u << (bit & 31)) | WORD_AT(current, o);
+            } else {
+                WORD_AT(current, 0x30) |= 0x40000000;
+            }
+            edge = WORD_AT(current, 8);
+            next = 0;
+            for (; HasEdge(edge); edge = WORD_AT(edge, 0xc)) {
+                unsigned char visited;
+                pred = WORD_AT(edge, 4);
+                if ((WORD_AT(WORD_AT(pred, 0x28), 4) & 1) == 0) {
+                    if (bit < 0x10)
+                        visited = (WORD_AT(pred, ((bit >> 5) + 0x15) * 4) >> (bit & 31)) & 1;
+                    else
+                        visited = (WORD_AT(pred, 0x30) >> 0x1e) & 1;
+                    if (!visited) {
+                        if (next == 0)
+                            next = pred;
+                        else {
+                            Push(stack, pred);
+                        }
+                    }
+                }
+            }
+            current = next;
+        } while (current != 0);
+        if (((topLink[0] & 1) ? 0 : topLink[0]) == 0)
+            goto done;
+        {
+            unsigned *top = (unsigned *)(stack[0] & ~1u);
+            unsigned *chunk = top - 1;
+            unsigned remaining = chunk[2] - 1;
+            unsigned popped = chunk[chunk[2] + 3];
+            chunk[2] = remaining;
+            if (remaining == 0) {
+                unsigned *links = (unsigned *)((unsigned)chunk & ~1u);
+                *(unsigned *)(links[1] & ~1u) = links[0];
+                *(unsigned *)(links[0] & ~1u) = links[1];
+                fn_82AA6648(stack, chunk, (chunk[3] + 4) << 2);
+            }
+            current = popped;
+        }
+    }
 done:
-  v[0] = F(g, 0x3d0, unsigned);
-  F(g, 0x3d0, unsigned *) = v;
+    {
+        unsigned *pool = (unsigned *)((char *)g + 0x3cc);
+        stack[0] = pool[1];
+        pool[1] = (unsigned)stack;
+    }
 }

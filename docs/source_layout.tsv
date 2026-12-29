@@ -281,7 +281,7 @@ Havok/Common/SceneData/Attributes/hkxSparselyAnimatedEnumClass.cpp	Havok/Common/
 Havok/Common/SceneData/Attributes/hkxSparselyAnimatedIntClass.cpp	Havok/Common/SceneData/Attributes/hkxSparselyAnimatedIntClass.cpp	between-anchors	strong
 Havok/Common/SceneData/Attributes/hkxSparselyAnimatedStringClass.cpp	Havok/Common/SceneData/Attributes/hkxSparselyAnimatedStringClass.cpp	between-anchors	strong
 Havok/Common/SceneData/Camera/hkxCameraClass.cpp	Havok/Common/SceneData/Camera/hkxCameraClass.cpp	between-anchors	strong
-Havok/Common/SceneData/Environment/hkxEnvironment/func_82E04FA0.c	.\Environment\hkxEnvironment.cpp	assert	direct
+Havok/Common/SceneData/Environment/hkxEnvironment/func_82E04FA0.cpp	.\Environment\hkxEnvironment.cpp	assert	direct
 Havok/Common/SceneData/Environment/hkxEnvironmentClass/func_82E028F0.c	Havok/Common/SceneData/Environment/hkxEnvironmentClass.cpp	havok-typeinfo	strong
 Havok/Common/SceneData/Environment/hkxEnvironmentClass/func_82E02900.cpp	Havok/Common/SceneData/Environment/hkxEnvironmentClass.cpp	havok-typeinfo	strong
 Havok/Common/SceneData/Environment/hkxEnvironmentClass/func_83136AC0.cpp	Havok/Common/SceneData/Environment/hkxEnvironmentClass.cpp	havok-typeinfo-init	strong
@@ -1070,7 +1070,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BAE6C0.c	e:\xenon\xdk-m
 XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BAE768.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\asm\asm.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BAE810.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\asm\asm.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/asm/asm/func_82BAEA38.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\asm\asm.cpp	assert	direct
-XDK/xtl/graphics/xgraphics/ucode/compiler/asm/disasm/file_82AB18E8.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\asm\disasm.cpp	assert	direct
+XDK/xtl/graphics/xgraphics/ucode/compiler/asm/disasm/file_82AB18E8.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\asm\disasm.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7BFE0.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C120.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/compiler/func_82B7C150.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\compiler.cpp	between-anchors	strong
@@ -1528,7 +1528,7 @@ XDK/xtl/graphics/xgraphics/ucode/ssm/util/ternary.c	e:\xenon\xdk-main-jul10\core
 XLip/XLipComponent/func_82664070.cpp	.\XLipComponent.cpp	assert	direct
 XLip/XLipComponent/func_826642E0.cpp	.\XLipComponent.cpp	assert	direct
 XLip/XLipComponent/func_82664518.cpp	.\XLipComponent.cpp	assert	direct
-XLip/XLipComponent/func_82664888.c	.\XLipComponent.cpp	assert	direct
+XLip/XLipComponent/func_82664888.cpp	.\XLipComponent.cpp	assert	direct
 XLip/XLipComponent/func_82664D80.cpp	.\XLipComponent.cpp	assert	direct
 XLip/XLipComponent/func_82665110.cpp	.\XLipComponent.cpp	assert	direct
 XLip/XLipComponent/func_82665348.cpp	.\XLipComponent.cpp	assert	direct
@@ -1541,11 +1541,11 @@ XLip/XLipComponent/func_82665960.c	.\XLipComponent.cpp	assert	direct
 XLip/XLipComponent/func_82665A98.cpp	.\XLipComponent.cpp	assert	direct
 XLip/XLipComponent/func_82665B90.cpp	.\XLipComponent.cpp	assert	direct
 XLip/XLipComponent/func_82665D08.c	.\XLipComponent.cpp	between-anchors	strong
-XLip/XLipComponent/func_82665D48.c	.\XLipComponent.cpp	assert	direct
+XLip/XLipComponent/func_82665D48.cpp	.\XLipComponent.cpp	assert	direct
 XLip/XLipCultures/func_8265E148.cpp	.\XLipCultures.cpp	assert	direct
 XLip/XLipCultures/func_8265E4C8.cpp	.\XLipCultures.cpp	between-anchors	strong
-XLip/XLipCultures/func_8265E648.c	.\XLipCultures.cpp	assert	direct
-XLip/XLipCultures/func_8265E818.c	.\XLipCultures.cpp	assert	direct
+XLip/XLipCultures/func_8265E648.cpp	.\XLipCultures.cpp	assert	direct
+XLip/XLipCultures/func_8265E818.cpp	.\XLipCultures.cpp	assert	direct
 XLip/XLipCultures/func_8265ED20.c	.\XLipCultures.cpp	between-anchors	strong
 XLip/XLipCultures/func_8265ED50.cpp	.\XLipCultures.cpp	assert	direct
 XLip/XLipDebug/func_8266C438.c	.\XLipDebug.cpp	assert	direct
@@ -1569,7 +1569,7 @@ XLip/XLipSettings/func_8266A4E8.c	.\XLipSettings.cpp	assert	direct
 XLip/XLipSettings/func_8266A628.cpp	.\XLipSettings.cpp	assert	direct
 XLip/XLipSettings/func_8266A700.c	.\XLipSettings.cpp	assert	direct
 XLip/XLipSettings/func_8266A808.c	.\XLipSettings.cpp	between-anchors	strong
-XLip/XLipSettings/func_8266A888.c	.\XLipSettings.cpp	assert	direct
+XLip/XLipSettings/func_8266A888.cpp	.\XLipSettings.cpp	assert	direct
 game/replay/event/athletics/replay_event_athletics_race/func_82493A18.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\event\athletics\replay_event_athletics_race.cpp	assert-ltcg	strong
 game/replay/replay_manager/func_824904F0.cpp	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\replay_manager.cpp	assert-ltcg	strong
 game/replay/replay_manager/func_824910D0.c	D:\Work\Incubation\Olympus_Testing\Incubation\game\replay\replay_manager.cpp	assert-ltcg	strong

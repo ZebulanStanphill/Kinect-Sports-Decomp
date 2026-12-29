@@ -1,64 +1,69 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern void fn_82B8F208(void *, int);
+typedef struct Desc_82AC64B8 {
+    char pad[0x30];
+    unsigned int pad9 : 9;
+    unsigned int hidden : 1;
+    unsigned int pad10 : 1;
+    unsigned int visible : 1;
+    unsigned int rest : 20;
+} Desc_82AC64B8;
 
-typedef struct Item_82AC64B8 { int pad[12]; unsigned a : 9; unsigned b : 1; unsigned c : 1; unsigned d : 1; unsigned e : 20; } Item_82AC64B8;
-typedef struct Node_82AC64B8 { int value; struct Node_82AC64B8 *next; } Node_82AC64B8;
-typedef struct Cur_82AC64B8 { int pad; Node_82AC64B8 *f4; Node_82AC64B8 *f8; Node_82AC64B8 *fc; int f10; int f14; char pad2[1]; char f19; } Cur_82AC64B8;
+typedef struct Link_82AC64B8 {
+    Desc_82AC64B8 *desc;
+    struct Link_82AC64B8 *next;
+} Link_82AC64B8;
 
-int fn_82AC64B8(Cur_82AC64B8 *o)
+typedef struct Group_82AC64B8 {
+    int pad;
+    Desc_82AC64B8 *desc;
+    int pad8;
+    struct Group_82AC64B8 *next;
+} Group_82AC64B8;
+
+typedef struct Iter_82AC64B8 {
+    Desc_82AC64B8 *desc;
+    Group_82AC64B8 *group;
+    Link_82AC64B8 *cur;
+    Group_82AC64B8 *currentGroup;
+    Desc_82AC64B8 *found;
+    void *data;
+    unsigned char saved;
+    unsigned char valid;
+} Iter_82AC64B8;
+
+extern void fn_82B8F208(Iter_82AC64B8 *, Group_82AC64B8 *);
+
+Desc_82AC64B8 *fn_82AC64B8(Iter_82AC64B8 *self)
 {
-  Node_82AC64B8 *n;
-  int iVar2;
-  int r;
-  char c;
+    Group_82AC64B8 *group;
+    Desc_82AC64B8 *desc;
+    unsigned char valid;
+    Link_82AC64B8 *link;
 
-  while (1) {
-    n = o->f8;
-    if (n != 0) {
-      r = o->f8->value;
-      o->fc = 0;
-      do {
-        n = n->next;
-        o->f8 = n;
-        if (n == 0) return r;
-      } while ((unsigned char)((Item_82AC64B8 *)n->value)->b != 0 || (unsigned char)((Item_82AC64B8 *)n->value)->d == 0);
-      return r;
+    for (;;) {
+        if (self->cur) {
+            link = self->cur;
+            desc = link->desc;
+            self->currentGroup = 0;
+            do {
+                link = link->next;
+                self->cur = link;
+                if (!link)
+                    return desc;
+            } while ((unsigned char)link->desc->hidden || !(unsigned char)link->desc->visible);
+            return desc;
+        }
+
+        group = self->group;
+        self->found = 0;
+        self->data = 0;
+        if (group) {
+            desc = group->desc;
+            self->currentGroup = group;
+            valid = self->valid;
+            fn_82B8F208(self, group->next);
+            if (!valid)
+                return desc;
+        } else
+            return 0;
     }
-    n = o->f4;
-    o->f10 = 0;
-    o->f14 = 0;
-    if (n != 0) {
-      iVar2 = (int)n->next;
-      o->fc = n;
-      c = o->f19;
-      fn_82B8F208(o, ((int *)n)[3]);
-      if (c == 0) return iVar2;
-    } else return 0;
-  }
 }

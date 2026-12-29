@@ -1,199 +1,138 @@
-#include "xdk/vectorintrinsics.h"
+/* The words of a texture's fetch constant that describe its format. The first
+   bitfield of a word is its most significant bits. */
+typedef struct Texture_82A947A0 {
+    char pad00[0x1c];
+    /* 0x1c */
+    unsigned int tiled : 1;
+    unsigned int pad1C : 21;
+    unsigned int signW : 2;
+    unsigned int signZ : 2;
+    unsigned int signY : 2;
+    unsigned int signX : 2;
+    unsigned int type : 2;
+    /* 0x20 */
+    unsigned int baseAddress : 24;
+    unsigned int endian : 2;
+    unsigned int dataFormat : 6;
+    /* 0x24 */
+    unsigned int size;
+    /* 0x28 */
+    unsigned int border : 1;
+    unsigned int pad28 : 12;
+    int exponent : 6;
+    unsigned int swizzleW : 3;
+    unsigned int swizzleZ : 3;
+    unsigned int swizzleY : 3;
+    unsigned int swizzleX : 3;
+    unsigned int numFormat : 1;
+    unsigned int pad2C : 22;
+    unsigned int maxLevel : 4;
+    unsigned int pad2Clo : 6;
+    unsigned int pad30 : 21;
+    unsigned int dimension : 2;
+    unsigned int pad30lo : 9;
+} Texture_82A947A0;
 
-extern unsigned int fn_8262FFB0();
-extern void fn_8263AB38();
-extern unsigned int fn_8263AC58();
-extern void fn_8263B0F8();
-extern unsigned int lbl_821CBFB0[];
+typedef struct Layout_82A947A0 {
+    unsigned int type;
+    unsigned int width, height, depth;
+    unsigned int format;
+    unsigned int rowPitch, slicePitch;
+    unsigned int bitsPerPixel;
+    unsigned int blocksX, blocksY, blocksZ;
+    unsigned int bytesPerBlock;
+    int exponent;
+    unsigned int flags;
+    unsigned int firstLevel;
+    unsigned int size;
+} Layout_82A947A0;
 
-void fn_82A947A0(unsigned int r3, unsigned int r4)
+typedef struct FormatInfo_82A947A0 {
+    unsigned char flags;
+    unsigned char bitsPerPixel;
+} FormatInfo_82A947A0;
+
+extern const FormatInfo_82A947A0 lbl_821CBFB0[];
+extern unsigned int fn_8262FFB0(Texture_82A947A0 *);
+extern void fn_8263B0F8(Texture_82A947A0 *, unsigned int *, unsigned int *, unsigned int *);
+extern void fn_8263AB38(unsigned int, unsigned int *, unsigned int *);
+extern unsigned int fn_8263AC58(unsigned int *, unsigned int *, unsigned int *, unsigned int, unsigned int,
+                                unsigned int, int);
+
+static __forceinline int LogSize(unsigned int size, unsigned int border, unsigned int padding)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
+    return 32 - _CountLeadingZeros(size - padding - 1) + border;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    r31 = r4;
-    r6 = ((unsigned int)stack) + (88);
-    r29 = (r11 >> 31);
-    r5 = ((unsigned int)stack) + (84);
-    r4 = ((unsigned int)stack) + (80);
-    r30 = r3;
-    r28 = (r29 << 1);
-    fn_8263B0F8(r3, r4, r5, r6);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = r9 - r28;
-    r10 = r8 - r28;
-    r11 = r11 + (-1);
-    r10 = r10 + (-1);
-    r11 = r29 - r11;
-    r10 = r29 - r10;
-    r11 = r11 + (32);
-    r10 = r10 + (32);
-    if (((int)(r11) < (int)(r10))) goto L_82A9480C;
-    r11 = r10;
-L_82A9480C:
-    r11 = r11 + (-4);
-    r10 = r9 - r28;
-    r9 = (unsigned int)(0 - (int)r11);
-    r7 = (r11 >> 31);
-    r9 = r8 - r28;
-    r8 = r7;
-    r9 = r9 + (-1);
-    r10 = r10 + (-1);
-    r11 = (r8 & r11);
-    *(unsigned int *)(((char *)(r31) + (56))) = (unsigned int)(r11);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (48))));
-    r7 = ((r8) & 0x00000600u);
-    r10 = r29 - r10;
-    r9 = r29 - r9;
-    r8 = r10 + (32);
-    r9 = r9 + (32);
-    if (((r7) != (1024))) goto L_82A94878;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r10 = r10 - r28;
-    r10 = r10 + (-1);
-    r10 = r29 - r10;
-    r7 = r10 + (32);
-    goto L_82A9487C;
-L_82A94878:
-    r7 = 0;
-L_82A9487C:
-    r9 = r9 - r11;
-    r10 = 1;
-    r8 = r8 - r11;
-    r9 = (r10 << (r9 & 31));
-    r8 = (r10 << (r8 & 31));
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r9);
-    r9 = r7 - r11;
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r8);
-    r11 = (unsigned int)&lbl_821CBFB0;
-    r8 = (unsigned int)(0 - (int)r9);
-    r8 = (r9 >> 31);
-    r11 = (unsigned int)&lbl_821CBFB0;
-    r8 = r8;
-    r11 = r11 + (1);
-    r9 = (r8 & r9);
-    r29 = r31 + (8);
-    r10 = (r10 << (r9 & 31));
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r10);
-    r28 = r31 + (12);
-    r3 = r31 + (4);
-    r5 = r28;
-    r4 = r29;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (32))));
-    r10 = ((r10 << 1) & 0x0000007Eu);
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r11))));
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (48))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (32))));
-    r7 = (r9 & 0x3Fu);
-    r8 = ((r10 >> 9) & 0x00000003u);
-    r9 = (r11 >> 31);
-    r3 = (unsigned int)fn_8263AC58(r3, r4, r5, r6, r7, r8, r9);
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r29 = (unsigned int)(*(const unsigned int *)((r29)));
-    r11 = (unsigned int)((int)r25 * (int)r26);
-    r28 = (unsigned int)(*(const unsigned int *)((r28)));
-    r27 = (r11 >> 3);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r27);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (48))));
-    r11 = ((r11) & 0x00000600u);
-    r11 = (unsigned int)((int)r29 * (int)r27);
-    if (((r11) == (1024))) goto L_82A9494C;
-    r11 = r11 + (4095);
-    r11 = (r11 & 0xFFFFF000u);
-    r10 = (unsigned int)((int)r11 * (int)r28);
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r10);
-    goto L_82A94960;
-L_82A9494C:
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r11);
-    r11 = (unsigned int)((int)r11 * (int)r28);
-    r11 = r11 + (4095);
-    r11 = (r11 & 0xFFFFF000u);
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r11);
-L_82A94960:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (32))));
-    r5 = ((unsigned int)stack) + (92);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (r11 & 0x3Fu);
-    fn_8263AB38(r3, r4, r5);
-    r11 = 0;
-    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (56))));
-    r6 = (unsigned int)((int)r26 * (int)r10);
-    r9 = r25 + r10;
-    r9 = r9 + (-1);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r8 = r29 + r11;
-    r6 = (unsigned int)((int)r6 * (int)r11);
-    r8 = r8 + (-1);
-    r8 = (r8 / r11);
-    r11 = (unsigned int)((int)r27 * (int)r11);
-    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r11);
-    r11 = (r9 / r10);
-    r10 = (r6 >> 3);
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (44))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    r11 = ((r11 >> 6) & 0x0000000Fu);
-    if (((r7) > (r11))) goto L_82A949E4;
-    r11 = 2;
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r11);
-L_82A949E4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (40))));
-    r11 = (r11 & 0x80000000u);
-    if (((r11) == (0))) goto L_82A949FC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r11 = r11 | 0x8u;
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r11);
-L_82A949FC:
-    r3 = r30;
-    r3 = (unsigned int)fn_8262FFB0(r3);
-    *(unsigned int *)((r31)) = (unsigned int)(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (40))));
-    r8 = ((r10 >> 7) & 0x00000007u);
-    r9 = ((((r10 << 25) | (r10 >> 7))) & 0x00000038u);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (32))));
-    r6 = ((r10 >> 4) & 0x00000007u);
-    r9 = (r9 | r8);
-    r8 = ((r10 >> 1) & 0x00000007u);
-    r9 = (r9 << 3);
-    r5 = ((r11 >> 6) & 0x00000003u);
-    r9 = (r9 | r6);
-    r6 = ((r11 >> 8) & 0x00000003u);
-    r9 = (r9 << 3);
-    r9 = (r9 | r8);
-    r8 = ((r11 >> 4) & 0x00000003u);
-    r10 = (r10 & 0x00000001u) | ((((r9 << 1) | (r9 >> 31))) & 0xFFFFFFFEu);
-    r9 = ((r11 >> 2) & 0x00000003u);
-    r10 = (r10 << 2);
-    r11 = (r11 >> 31);
-    r10 = (r10 | r6);
-    r6 = ((r7 >> 6) & 0x00000003u);
-    r10 = (r10 << 2);
-    r10 = (r10 | r5);
-    r10 = (r10 << 2);
-    r10 = (r10 | r8);
-    r10 = (r10 << 2);
-    r10 = (r10 | r9);
-    r10 = (r10 << 1);
-    r11 = (r10 | r11);
-    r11 = (r11 << 2);
-    r11 = (r11 | r6);
-    r7 = (r7 & 0x0000003Fu) | ((((r11 << 6) | (r11 >> 26))) & 0xFFFFFFC0u);
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r7);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (40))));
-    r11 = (r11 << 13);
-    r11 = (unsigned int)((int)r11 >> 26);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r11);
-    return;
+void fn_82A947A0(Texture_82A947A0 *texture, Layout_82A947A0 *out)
+{
+    unsigned int border = texture->border;
+    unsigned int height, width, depth;
+    unsigned int blockHeight, blockWidth;
+    int x, y, z, level;
+    unsigned int pitch, slice, bits, w, h, d;
+    unsigned int padding = 2 * border;
+
+    fn_8263B0F8(texture, &width, &height, &depth);
+    x = LogSize(width, border, padding);
+    y = LogSize(height, border, padding);
+    level = (x < y ? x : y) - 4;
+    out->firstLevel = level > 0 ? level : 0;
+    x = 32 - _CountLeadingZeros(width - border * 2 - 1) + border;
+    y = 32 - _CountLeadingZeros(height - border * 2 - 1) + border;
+    z = texture->dimension == 2 ? LogSize(depth, border, padding) : 0;
+    out->height = 1u << (y - out->firstLevel);
+    out->width = 1u << (x - out->firstLevel);
+    z -= out->firstLevel;
+    out->depth = 1u << (z > 0 ? z : 0);
+    out->bitsPerPixel = lbl_821CBFB0[texture->dataFormat].bitsPerPixel;
+    fn_8263AC58(&out->width, &out->height, &out->depth, out->bitsPerPixel, texture->dataFormat,
+                texture->dimension, texture->tiled);
+    bits = out->bitsPerPixel;
+    w = out->width;
+    h = out->height;
+    d = out->depth;
+    pitch = w * bits >> 3;
+    out->rowPitch = pitch;
+    if (texture->dimension != 2) {
+        slice = (h * pitch + 4095) & ~4095u;
+        out->slicePitch = slice;
+        out->size = slice * d;
+    } else {
+        out->slicePitch = h * pitch;
+        out->size = (out->slicePitch * d + 4095) & ~4095u;
+    }
+    fn_8263AB38(texture->dataFormat, &blockWidth, &blockHeight);
+    out->blocksZ = d;
+    out->flags = 0;
+    out->bytesPerBlock = bits * blockWidth * blockHeight >> 3;
+    out->blocksY = (h + blockHeight - 1) / blockHeight;
+    out->rowPitch = pitch * blockHeight;
+    out->blocksX = (w + blockWidth - 1) / blockWidth;
+    if (out->firstLevel <= texture->maxLevel) {
+        out->flags = 2;
+    }
+    if (texture->border) {
+        out->flags |= 8;
+    }
+    out->type = fn_8262FFB0(texture);
+    out->format = ((((((((((((texture->swizzleW * 8 | texture->swizzleZ) * 8 | texture->swizzleY) * 8 |
+                            texture->swizzleX) *
+                               2 |
+                           texture->numFormat) *
+                              4 |
+                          texture->signW) *
+                             4 |
+                         texture->signZ) *
+                            4 |
+                        texture->signY) *
+                           4 |
+                       texture->signX) *
+                          2 |
+                      texture->tiled) *
+                         4 |
+                     texture->endian) *
+                    64) |
+                   texture->dataFormat);
+    out->exponent = texture->exponent;
 }

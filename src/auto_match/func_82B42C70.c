@@ -1,3 +1,11 @@
+static int HasItem(const void *item)
+{
+    if (item) {
+        return 1;
+    }
+    return 0;
+}
+
 typedef struct Chunk_82B42C70 {
     unsigned int next;
     unsigned int prev;
@@ -37,6 +45,23 @@ struct Use_82B42C70 {
     UseList_82B42C70 *owner; /* 0x10 */
 };
 
+typedef struct Origin_82B42C70 {
+    unsigned int pad0 : 13;
+    unsigned int origin : 3;
+    unsigned int pad1 : 16;
+} Origin_82B42C70;
+
+typedef struct Halves_82B42C70 {
+    unsigned short hi;
+    unsigned short lo;
+} Halves_82B42C70;
+
+typedef union Attribute_82B42C70 {
+    Origin_82B42C70 bits;
+    Halves_82B42C70 halves;
+    int value;
+} Attribute_82B42C70;
+
 struct Instr_82B42C70 {
     Use_82B42C70 *uses;  /* 0x00 */
     Use_82B42C70 *value; /* 0x04 */
@@ -52,20 +77,7 @@ struct Instr_82B42C70 {
     unsigned int pad4 : 1;
     unsigned int unk0C;
 
-    union {
-        struct {
-            unsigned int pad0 : 13;
-            unsigned int origin : 3;
-            unsigned int pad1 : 16;
-        } bits;
-
-        struct {
-            unsigned short hi;
-            unsigned short lo;
-        } halves;
-
-        int value;
-    } f10;
+    Attribute_82B42C70 f10;
 
     unsigned char pad14[0x14];
     unsigned int next; /* 0x28 */
@@ -181,12 +193,12 @@ static __forceinline Block_82B42C70 *UniquePred(Block_82B42C70 *from, Block_82B4
 {
     Block_82B42C70 *found = 0;
     Edge_82B42C70 *edge;
-    for (edge = to->preds;; edge = edge->next) {
-        if (edge == 0)
-            break;
+    for (edge = to->preds; HasItem(edge); edge = edge->next) {
         if (Dominates(from, edge->block)) {
-            if (found != 0)
-                return 0;
+            if (found != 0) {
+                found = 0;
+                break;
+            }
             found = edge->block;
         }
     }
@@ -218,7 +230,7 @@ static __forceinline unsigned char IsBranch(unsigned int opcode)
 static __forceinline unsigned char HasSucc(Block_82B42C70 *block, Block_82B42C70 *target)
 {
     Succ_82B42C70 *succ;
-    for (succ = block->succs; succ != 0; succ = succ->next) {
+    for (succ = block->succs; HasItem(succ); succ = succ->next) {
         if (succ->block == target)
             return 1;
     }
@@ -271,7 +283,7 @@ Block_82B42C70 *fn_82B42C70(Ctx_82B42C70 *ctx, Block_82B42C70 *from, Block_82B42
             UseList_82B42C70 *list = 0;
             Use_82B42C70 **pp = &phi->uses;
             Use_82B42C70 *use;
-            while ((use = *pp) != 0) {
+            while (HasItem(use = *pp)) {
                 Block_82B42C70 *def = use->def->block;
                 if (def != block && Dominates(from, def) && !Dominates(to, def)) {
                     Use_82B42C70 **up;
@@ -289,7 +301,7 @@ Block_82B42C70 *fn_82B42C70(Ctx_82B42C70 *ctx, Block_82B42C70 *from, Block_82B42
                         }
                     }
                     up = &use->owner->first;
-                    for (cur = *up; cur != use; cur = cur->next)
+                    for (cur = *up; cur != use; cur = *up)
                         up = &cur->next;
                     *up = use->next;
                     use->next = list->first;
@@ -307,7 +319,7 @@ Block_82B42C70 *fn_82B42C70(Ctx_82B42C70 *ctx, Block_82B42C70 *from, Block_82B42
     maxWeight = 0;
     preds = &to->preds;
     link = preds;
-    while ((edge = *link) != 0) {
+    for (edge = *preds; HasItem(edge); edge = *link) {
         Block_82B42C70 *pred = edge->block;
         if (Dominates(from, pred) && !Dominates(to, pred)) {
             Instr_82B42C70 *last;
@@ -351,7 +363,7 @@ Block_82B42C70 *fn_82B42C70(Ctx_82B42C70 *ctx, Block_82B42C70 *from, Block_82B42
         Use_82B42C70 *use;
         Block_82B42C70 *found;
 
-        for (edge = block->preds; edge != 0; edge = edge->next) {
+        for (edge = block->preds; HasItem(edge); edge = edge->next) {
             if (fn_82B41D68(ctx, instr, edge->block, 0, 1) == 0)
                 break;
         }
@@ -361,7 +373,7 @@ Block_82B42C70 *fn_82B42C70(Ctx_82B42C70 *ctx, Block_82B42C70 *from, Block_82B42
         best = 0;
         bestBlock = 0;
         list = instr->value->owner;
-        for (use = list->first; use != 0; use = use->next) {
+        for (use = list->first; HasItem(use); use = use->next) {
             Block_82B42C70 *def = use->def->block;
             if (Dominates(def, from) && (bestBlock == 0 || Dominates(bestBlock, def))) {
                 best = use;
@@ -372,7 +384,7 @@ Block_82B42C70 *fn_82B42C70(Ctx_82B42C70 *ctx, Block_82B42C70 *from, Block_82B42
             fn_82AA66A8(ctx, 0x12c0);
         fn_82AD1978(instr, (Instr_82B42C70 *)best);
         found = 0;
-        for (edge = *preds; edge != 0; edge = edge->next) {
+        for (edge = *preds; HasItem(edge); edge = edge->next) {
             Block_82B42C70 *pred = edge->block;
             if (best == fn_82B41D68(ctx, list, pred, 0, 1)) {
                 found = pred;

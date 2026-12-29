@@ -1,7 +1,6 @@
 typedef struct Entry_82B84FB0 {
     unsigned int reserved : 15;
-    unsigned int componentCount : 14;
-    unsigned int kind : 3;
+    unsigned int descriptor : 17;
     char pad04[0x8];
     int name; /* 0x0c */
     char pad10[0xc];
@@ -38,7 +37,6 @@ extern void *memset(void *dst, int value, unsigned int size);
 extern unsigned int strlen(const char *s);
 extern char *strcpy(char *dst, const char *src);
 extern int stricmp(const char *a, const char *b);
-#pragma intrinsic(strlen, strcpy)
 extern void *fn_82ABDF50(Pool_82B84FB0 *pool, unsigned int size);
 extern void *fn_82ABE8C8(Pool_82B84FB0 *pool, unsigned int size);
 extern void fn_8265C990(void *block, unsigned int flags);
@@ -71,7 +69,7 @@ static __forceinline void *Alloc(Pool_82B84FB0 *pool, unsigned int size)
     return result;
 }
 
-Entry_82B84FB0 *fn_82B84FB0(Object_82B84FB0 *self, unsigned short kind, unsigned int componentCount,
+Entry_82B84FB0 *fn_82B84FB0(Object_82B84FB0 *self, unsigned int kind, unsigned int componentCount,
                             const char *name)
 {
     unsigned int count = self->allocated;
@@ -103,8 +101,7 @@ Entry_82B84FB0 *fn_82B84FB0(Object_82B84FB0 *self, unsigned short kind, unsigned
     self->entries = entries;
     self->allocated = newCount;
     self->count = newCount;
-    added->kind = kind;
-    added->componentCount = componentCount;
+    added->descriptor = (componentCount << 3) | (kind & 7);
     added->components = Alloc(pool, componentCount * 8);
     if (name != 0) {
         unsigned int i;
@@ -112,7 +109,7 @@ Entry_82B84FB0 *fn_82B84FB0(Object_82B84FB0 *self, unsigned short kind, unsigned
     restart:
         for (i = 0; i < self->count; i++) {
             if (stricmp(fn_82B462A8(self, i), name) == 0) {
-                char *unique = (char *)Alloc(pool, (strlen(name) + 2 + (1 - 1)) & ~(1u - 1));
+                char *unique = (char *)Alloc(pool, strlen(name) + 2);
 
                 unique[0] = '$';
                 strcpy(unique + 1, name);
