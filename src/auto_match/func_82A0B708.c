@@ -1,185 +1,109 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82A07950();
-extern int memset();
-extern unsigned int lbl_8207F4A0[];
-extern unsigned int lbl_8207F4B0[];
-extern unsigned int lbl_8207F4C0[];
-extern unsigned int lbl_8207F4D0[];
+typedef struct Entry_82A0B708 {
+    __vector4 points[6];
+    unsigned int flags[4];
+    __vector4 vectors[2];
+    unsigned int values[21];
+    unsigned int first, last, count;
+    unsigned char buffer[256];
+} Entry_82A0B708;
 
-void fn_82A0B708(unsigned int r3)
+typedef struct Range_82A0B708 {
+    float low, high;
+} Range_82A0B708;
+
+typedef struct History_82A0B708 {
+    float sum, average;
+    unsigned int count, index;
+    float data[200];
+} History_82A0B708;
+
+typedef struct ShortHistory_82A0B708 {
+    float sum, average;
+    unsigned int count, index;
+    float data[30];
+} ShortHistory_82A0B708;
+
+typedef struct State_82A0B708 {
+    char pad0[0x3d0];
+    __vector4 basis[4];
+    char pad410[0x80];
+    Entry_82A0B708 entries[31];
+    Range_82A0B708 ranges[10];
+    char pad40f0[0x64];
+    History_82A0B708 histories[6];
+    unsigned int counters[10];
+    unsigned int count;
+    char pad54a0[0x18];
+    ShortHistory_82A0B708 recent;
+} State_82A0B708;
+
+extern void *memset(void *dst, int value, unsigned int size);
+extern void fn_82A07950(State_82A0B708 *self);
+
+static __forceinline void ResetHistory(History_82A0B708 *h)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
-    __vector4 v60, v61, v62, v63, v127;
-    unsigned int ctr = 0;
+    h->sum = 0.0f;
+    h->average = 0.0f;
+    h->count = 0;
+    h->index = 0;
+    memset(h->data, 0, sizeof(h->data));
+}
 
-    *(double *)((stack + (-80))) = (double)(f31);
-    r31 = r3;
-    v127 = __vspltisw(0x0);
-    r30 = r3 + (1168);
-    r27 = 30;
-    r11 = 16;
-    r10 = 32;
-    r9 = 48;
-    r8 = 64;
-    r24 = 80;
-    r25 = 112;
-    r26 = 128;
-    r29 = 0;
-    r28 = -1;
-L_82A0B754:
-    *(__vector4 *)(((const char *)(r30) + (int)(r10))) = v127;
-    r10 = 10;
-    *(__vector4 *)(((const char *)(r30) + (int)(r11))) = v127;
-    *(unsigned int *)(((char *)(r30) + (96))) = (unsigned int)(r29);
-    *(__vector4 *)(r30) = v127;
-    *(unsigned int *)(((char *)(r30) + (100))) = (unsigned int)(r29);
-    *(__vector4 *)(((const char *)(r30) + (int)(r9))) = v127;
-    *(unsigned int *)(((char *)(r30) + (104))) = (unsigned int)(r29);
-    *(__vector4 *)(((const char *)(r30) + (int)(r8))) = v127;
-    *(unsigned int *)(((char *)(r30) + (108))) = (unsigned int)(r29);
-    ctr = r10;
-    *(__vector4 *)(((const char *)(r30) + (int)(r24))) = v127;
-    *(__vector4 *)(((const char *)(r30) + (int)(r25))) = v127;
-    r11 = r30 + (136);
-    *(__vector4 *)(((const char *)(r30) + (int)(r26))) = v127;
-    r10 = r29;
-L_82A0B794:
-    if (--ctr != 0) goto L_82A0B794;
-    r5 = 256;
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r10);
-    r4 = 0;
-    r3 = r30 + (240);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    *(unsigned int *)(((char *)(r30) + (236))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r30) + (228))) = (unsigned int)(r28);
-    r27 = r27 + (-1);
-    *(unsigned int *)(((char *)(r30) + (232))) = (unsigned int)(r28);
-    r11 = 16;
-    r30 = r30 + (496);
-    r10 = 32;
-    r9 = 48;
-    r8 = 64;
-    if (((int)(r27) >= (int)(0))) goto L_82A0B754;
-    r11 = r31 + (16724);
-    r5 = 800;
-    r4 = 0;
-    r3 = r11 + (16);
-    *(float *)(((char *)(r31) + (16544))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16548))) = (float)(f0);
-    *(float *)(((char *)(r31) + (16552))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16556))) = (float)(f0);
-    *(float *)(((char *)(r31) + (16560))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16564))) = (float)(f0);
-    *(float *)(((char *)(r31) + (16568))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16572))) = (float)(f0);
-    *(float *)(((char *)(r31) + (16576))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16580))) = (float)(f0);
-    *(float *)(((char *)(r31) + (16584))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16588))) = (float)(f0);
-    *(float *)(((char *)(r31) + (16592))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16596))) = (float)(f0);
-    *(float *)(((char *)(r31) + (16600))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16604))) = (float)(f0);
-    *(float *)(((char *)(r31) + (16608))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16612))) = (float)(f0);
-    *(float *)(((char *)(r31) + (16616))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16620))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (16732))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (16724))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (16736))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (16728))) = (float)(f31);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (17540);
-    *(float *)(((char *)(r31) + (17540))) = (float)(f31);
-    r5 = 800;
-    *(float *)(((char *)(r31) + (17544))) = (float)(f31);
-    r4 = 0;
-    *(unsigned int *)(((char *)(r31) + (17548))) = (unsigned int)(r29);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (17552))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (18356);
-    r5 = 800;
-    *(float *)(((char *)(r31) + (18356))) = (float)(f31);
-    r4 = 0;
-    *(float *)(((char *)(r31) + (18360))) = (float)(f31);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (18364))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (18368))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (19172);
-    r5 = 800;
-    *(float *)(((char *)(r31) + (19172))) = (float)(f31);
-    r4 = 0;
-    *(float *)(((char *)(r31) + (19176))) = (float)(f31);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (19180))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (19184))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (19988);
-    r5 = 800;
-    *(float *)(((char *)(r31) + (19988))) = (float)(f31);
-    r4 = 0;
-    *(float *)(((char *)(r31) + (19992))) = (float)(f31);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (19996))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (20000))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (20804);
-    r5 = 800;
-    *(float *)(((char *)(r31) + (20804))) = (float)(f31);
-    r4 = 0;
-    *(float *)(((char *)(r31) + (20808))) = (float)(f31);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (20812))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (20816))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = 10;
-    r10 = r31 + (21620);
-    *(unsigned int *)(((char *)(r31) + (21660))) = (unsigned int)(r29);
-    r9 = r29;
-    ctr = r11;
-    r10 = r10 + (-4);
-L_82A0B928:
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_82A0B928;
-    r11 = r31 + (21688);
-    *(float *)(((char *)(r31) + (21688))) = (float)(f31);
-    r5 = 120;
-    *(float *)(((char *)(r31) + (21692))) = (float)(f31);
-    r4 = 0;
-    *(unsigned int *)(((char *)(r31) + (21696))) = (unsigned int)(r29);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (21700))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r3 = r31;
-    r3 = (unsigned int)fn_82A07950(r3, r4, r5);
-    r11 = (unsigned int)&lbl_8207F4D0;
-    r10 = (unsigned int)&lbl_8207F4C0;
-    r9 = (unsigned int)&lbl_8207F4B0;
-    r8 = (unsigned int)&lbl_8207F4A0;
-    r7 = (unsigned int)&lbl_8207F4D0;
-    r6 = (unsigned int)&lbl_8207F4C0;
-    r5 = (unsigned int)&lbl_8207F4B0;
-    r4 = (unsigned int)&lbl_8207F4A0;
-    r11 = 976;
-    r10 = 992;
-    v63 = *(const __vector4 *)(r7);
-    r9 = 1008;
-    v62 = *(const __vector4 *)(r6);
-    r8 = 1024;
-    v61 = *(const __vector4 *)(r5);
-    v60 = *(const __vector4 *)(r4);
-    r3 = r31;
-    *(__vector4 *)(((const char *)(r31) + (976))) = v63;
-    *(__vector4 *)(((const char *)(r31) + (992))) = v62;
-    *(__vector4 *)(((const char *)(r31) + (1008))) = v61;
-    *(__vector4 *)(((const char *)(r31) + (1024))) = v60;
-    f31 = (double)(*(const double *)((stack + (-80))));
-    return;
+static __forceinline void ResetRecent(ShortHistory_82A0B708 *h)
+{
+    h->sum = 0.0f;
+    h->average = 0.0f;
+    h->count = 0;
+    h->index = 0;
+    memset(h->data, 0, sizeof(h->data));
+}
+
+State_82A0B708 *fn_82A0B708(State_82A0B708 *self)
+{
+    Entry_82A0B708 *entry = self->entries;
+    int i = 30;
+    __vector4 zero = __vspltisw(0);
+    do {
+        entry->points[2] = entry->points[1] = entry->points[0] = zero;
+        entry->points[3] = zero;
+        entry->points[4] = zero;
+        entry->points[5] = zero;
+        entry->flags[3] = entry->flags[2] = entry->flags[1] = entry->flags[0] = 0;
+        entry->vectors[0] = zero;
+        entry->vectors[1] = zero;
+        memset(entry->values, 0, sizeof(entry->values));
+        memset(entry->buffer, 0, sizeof(entry->buffer));
+        entry->count = 0;
+        entry->first = -1;
+        entry->last = -1;
+        ++entry;
+    } while (--i >= 0);
+    for (i = 0; i < 10; ++i) {
+        self->ranges[i].low = 0.0f;
+        self->ranges[i].high = 1.0f;
+    }
+    ResetHistory(&self->histories[0]);
+    ResetHistory(&self->histories[1]);
+    ResetHistory(&self->histories[2]);
+    ResetHistory(&self->histories[3]);
+    ResetHistory(&self->histories[4]);
+    ResetHistory(&self->histories[5]);
+    self->count = 0;
+    for (i = 0; i < 10; ++i)
+        self->counters[i] = 0;
+    ResetRecent(&self->recent);
+    fn_82A07950(self);
+    {
+        const __vector4 down = {{{0, -1, 0.4201245f, 0}}};
+        const __vector4 up = {{{0, 1, 0.4201245f, 0}}};
+        const __vector4 right = {{{1, 0, 0.560166f, 0}}};
+        const __vector4 left = {{{-1, 0, 0.560166f, 0}}};
+        self->basis[0] = down;
+        self->basis[1] = up;
+        self->basis[2] = right;
+        self->basis[3] = left;
+    }
+    return self;
 }

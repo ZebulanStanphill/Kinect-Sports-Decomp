@@ -91009,7 +91009,7 @@ R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867C60.cpp:
 	.pdata      start:0x82202790 end:0x82202798
 	.text       start:0x82867C60 end:0x82867E68
 
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867E68.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867E68.cpp:
 	.pdata      start:0x82202798 end:0x822027A0
 	.text       start:0x82867E68 end:0x828681F8
 
@@ -91877,7 +91877,7 @@ R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F9D8.cpp:
 	.pdata      start:0x82202D80 end:0x82202D88
 	.text       start:0x8286F9D8 end:0x8286FA38
 
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286FA38.c:
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286FA38.cpp:
 	.pdata      start:0x82202D88 end:0x82202D90
 	.text       start:0x8286FA38 end:0x8287006C
 
@@ -140368,7 +140368,7 @@ Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22578.c:
 	.pdata      start:0x82216CB0 end:0x82216CB8
 	.text       start:0x82D22578 end:0x82D22694
 
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22698.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22698.cpp:
 	.pdata      start:0x82216CB8 end:0x82216CC0
 	.text       start:0x82D22698 end:0x82D229F0
 
@@ -140400,11 +140400,11 @@ Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D247B8.c:
 	.pdata      start:0x82216CF0 end:0x82216CF8
 	.text       start:0x82D247B8 end:0x82D24AC4
 
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24AC8.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24AC8.cpp:
 	.pdata      start:0x82216CF8 end:0x82216D00
 	.text       start:0x82D24AC8 end:0x82D24EC0
 
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24EC0.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24EC0.cpp:
 	.pdata      start:0x82216D00 end:0x82216D08
 	.text       start:0x82D24EC0 end:0x82D252BC
 
@@ -140460,11 +140460,11 @@ Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27E90.cpp:
 	.pdata      start:0x82216D68 end:0x82216D70
 	.text       start:0x82D27E90 end:0x82D27FEC
 
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27FF0.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27FF0.cpp:
 	.pdata      start:0x82216D70 end:0x82216D78
 	.text       start:0x82D27FF0 end:0x82D28488
 
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28488.c:
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28488.cpp:
 	.pdata      start:0x82216D78 end:0x82216D80
 	.text       start:0x82D28488 end:0x82D286FC
 
@@ -155627,7 +155627,7 @@ Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18418.cpp:
 	.pdata      start:0x8221BC78 end:0x8221BC80
 	.text       start:0x82E18418 end:0x82E1871C
 
-Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18720.c:
+Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18720.cpp:
 	.pdata      start:0x8221BC80 end:0x8221BC88
 	.text       start:0x82E18720 end:0x82E18F88
 
@@ -155635,7 +155635,7 @@ Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18F88.cpp:
 	.pdata      start:0x8221BC88 end:0x8221BC90
 	.text       start:0x82E18F88 end:0x82E19000
 
-Havok/Common/Serialize/Copier/hkObjectCopier/func_82E19000.c:
+Havok/Common/Serialize/Copier/hkObjectCopier/func_82E19000.cpp:
 	.pdata      start:0x8221BC90 end:0x8221BC98
 	.text       start:0x82E19000 end:0x82E19B4C
 
@@ -184873,7 +184873,7 @@ auto_match/func_8303FFE8.c:
 	.pdata      start:0x82226EE8 end:0x82226EF0
 	.text       start:0x8303FFE8 end:0x830402F0
 
-auto_match/func_830402F0.c:
+auto_match/func_830402F0.cpp:
 	.pdata      start:0x82226EF0 end:0x82226EF8
 	.text       start:0x830402F0 end:0x830405F4
 

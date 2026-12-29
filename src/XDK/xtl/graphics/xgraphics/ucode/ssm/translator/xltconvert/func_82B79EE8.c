@@ -217,20 +217,21 @@ void fn_82B79EE8(Converter *self)
             out->modifier.bits.swizzleZ = 0;
             out->modifier.bits.swizzleW = 0;
             scratch.count = 1;
-            if (ctx->shaderType == 0) {
-                ++out;
-                out[0].word = 0;
-                emitOp(out, 3);
-                out[1].word = 0;
-                emitReg(out + 1, 7, 0, 0);
-                out[2].word = 0;
-                emitReg(out + 2, 7, 0, 1);
-                out[3].word = 0;
-                out += 4;
-                out->word = 0;
+            if (state->shaderType == 0) {
+                Token *p = ++out;
+                p[0].word = 0;
+                emitOp(p, 3);
+                p[1].word = 0;
+                emitReg(p + 1, 7, 0, 0);
+                p[2].word = 0;
+                emitReg(p + 2, 7, 0, 1);
+                out = p + 2;
+                (++out)->word = 0;
+                (++out)->word = 0;
                 emitReg(out, 1, 2, 1);
-                out++->reg.bits.header = 1;
-                out++->word = 0xbbbb;
+                out->reg.bits.header = 1;
+                (++out)->word = 0xbbbb;
+                ++out;
                 ++scratch.count;
                 ctx->symTable[7][0] = 2;
                 if ((!ctx->hasPosition && ctx->hasOutput) || (!ctx->hasOutput && !ctx->hasPosition)) {
@@ -242,8 +243,8 @@ void fn_82B79EE8(Converter *self)
                     self->outputIndex = 0;
                     ++ctx->numOutputs;
                     ctx->symTable[18][0] = 0;
-                    ++scratch.count;
                     out = emitOutput(self, out, 18);
+                    ++scratch.count;
                 }
             }
             resume = input;
@@ -487,8 +488,8 @@ void fn_82B79EE8(Converter *self)
             unsigned int usage = (control >> 8) & 7;
             unsigned int mode = (control >> 11) & 3;
             ++input;
-            state->inputs[control & 255].mode = mode;
             state->inputs[control & 255].usage = usage;
+            state->inputs[control & 255].mode = mode;
             goto next;
         }
         case 100: /* The prologue is already expanded. */

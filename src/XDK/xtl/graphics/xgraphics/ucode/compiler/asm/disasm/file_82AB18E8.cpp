@@ -24,27 +24,22 @@ extern char lbl_82196582[], lbl_82196824[], lbl_82196F10[], lbl_82196F18[], lbl_
 extern char lbl_821AA634[], lbl_821AC4B4[], lbl_821C5500[], lbl_821CE344[], lbl_821CE348[];
 extern char lbl_82031774[], lbl_82031778[];
 
-struct VectorOps_82AB1948 {
-    const char *names[30];
-};
+/* Static data tables matching the original disasm.cpp .data layout (0x83160640..0x83160AC8).
+ * lbl_831606B8 and lbl_83160870 have external linkage because r500assembler references them;
+ * the pad arrays keep the static tables at their exact original relative offsets in .data. */
+static const char *s_vecNames[30] = { "add" };
+static int s_vecCountPad[30] = { 1 };
+static int s_vecAttr[30] = { 1 };
+static const char *s_scalarNames[50] = { "adds" };
+static int s_scalarCountPad[50] = { 1 };
+static int s_scalarAttr[50] = { 1 };
+static int s_scalarWidth[50] = { 1 };
 
-struct VectorArgs_82AB1948 {
-    int count[30];
-    int attributes[30];
-    const char *scalarNames[50];
-};
+static const char *s_allocNames[4][2] = { { "none", "none" } };
 
-struct ScalarArgs_82AB1948 {
-    int count[50];
-    int attributes[50];
-};
-
-extern VectorOps_82AB1948 lbl_83160640;
-extern VectorArgs_82AB1948 lbl_831606B8;
-extern ScalarArgs_82AB1948 lbl_83160870;
-extern int lbl_83160A00[]; /* Scalar source widths */
+extern int lbl_831606B8[30]; /* Vector source counts */
+extern int lbl_83160870[50]; /* Scalar source counts */
 extern const char *lbl_83160C5C[];
-extern const char *lbl_83160C68[][2];
 
 /* Select the five-bit vector opcode and the six-bit scalar opcode. */
 #define VECTOR_OP(i) ((i)->c >> 24 & 31)
@@ -80,249 +75,249 @@ void fn_82AB18E8(Printer_82AB18E8 *p, const char *fmt, ...)
 /* @@ begin fn_82AB1948 */
 void fn_82AB1948(void)
 {
-    lbl_83160640.names[0] = "add";
-    lbl_83160640.names[1] = "mul";
-    lbl_83160640.names[2] = "max";
-    lbl_83160640.names[3] = "min";
-    lbl_83160640.names[4] = "sete";
-    lbl_83160640.names[5] = "setgt";
-    lbl_83160640.names[6] = "setge";
-    lbl_83160640.names[7] = "setne";
-    lbl_83160640.names[8] = "fract";
-    lbl_83160640.names[9] = "trunc";
-    lbl_83160640.names[10] = "floor";
-    lbl_83160640.names[11] = "mad";
-    lbl_83160640.names[12] = "cnde";
-    lbl_83160640.names[13] = "cndge";
-    lbl_83160640.names[14] = "cndgt";
-    lbl_83160640.names[15] = "dp4";
-    lbl_83160640.names[16] = "dp3";
-    lbl_83160640.names[17] = "dp2add";
-    lbl_83160640.names[18] = lbl_821CE2B4;
-    lbl_83160640.names[19] = "max4";
-    lbl_83160640.names[20] = "pred_sete_push";
-    lbl_83160640.names[21] = "pred_setne_push";
-    lbl_83160640.names[22] = "pred_setgt_push";
-    lbl_83160640.names[23] = "pred_setge_push";
-    lbl_83160640.names[24] = "kille";
-    lbl_83160640.names[25] = "killgt";
-    lbl_83160640.names[26] = "killge";
-    lbl_83160640.names[27] = "killne";
-    lbl_83160640.names[28] = "dst";
-    lbl_83160640.names[29] = "mova";
+    s_vecNames[0] = "add";
+    s_vecNames[1] = "mul";
+    s_vecNames[2] = "max";
+    s_vecNames[3] = "min";
+    s_vecNames[4] = "sete";
+    s_vecNames[5] = "setgt";
+    s_vecNames[6] = "setge";
+    s_vecNames[7] = "setne";
+    s_vecNames[8] = "fract";
+    s_vecNames[9] = "trunc";
+    s_vecNames[10] = "floor";
+    s_vecNames[11] = "mad";
+    s_vecNames[12] = "cnde";
+    s_vecNames[13] = "cndge";
+    s_vecNames[14] = "cndgt";
+    s_vecNames[15] = "dp4";
+    s_vecNames[16] = "dp3";
+    s_vecNames[17] = "dp2add";
+    s_vecNames[18] = lbl_821CE2B4;
+    s_vecNames[19] = "max4";
+    s_vecNames[20] = "pred_sete_push";
+    s_vecNames[21] = "pred_setne_push";
+    s_vecNames[22] = "pred_setgt_push";
+    s_vecNames[23] = "pred_setge_push";
+    s_vecNames[24] = "kille";
+    s_vecNames[25] = "killgt";
+    s_vecNames[26] = "killge";
+    s_vecNames[27] = "killne";
+    s_vecNames[28] = "dst";
+    s_vecNames[29] = "mova";
 
-    lbl_831606B8.count[0] = 2;
-    lbl_831606B8.count[1] = 2;
-    lbl_831606B8.count[2] = 2;
-    lbl_831606B8.count[3] = 2;
-    lbl_831606B8.count[4] = 2;
-    lbl_831606B8.count[5] = 2;
-    lbl_831606B8.count[6] = 2;
-    lbl_831606B8.count[7] = 2;
-    lbl_831606B8.count[8] = 1;
-    lbl_831606B8.count[9] = 1;
-    lbl_831606B8.count[10] = 1;
-    lbl_831606B8.count[11] = 3;
-    lbl_831606B8.count[12] = 3;
-    lbl_831606B8.count[13] = 3;
-    lbl_831606B8.count[14] = 3;
-    lbl_831606B8.count[15] = 2;
-    lbl_831606B8.count[16] = 2;
-    lbl_831606B8.count[17] = 3;
-    lbl_831606B8.count[18] = 2;
-    lbl_831606B8.count[19] = 1;
-    lbl_831606B8.count[20] = 2;
-    lbl_831606B8.count[21] = 2;
-    lbl_831606B8.count[22] = 2;
-    lbl_831606B8.count[23] = 2;
-    lbl_831606B8.count[24] = 2;
-    lbl_831606B8.count[25] = 2;
-    lbl_831606B8.count[26] = 2;
-    lbl_831606B8.count[27] = 2;
-    lbl_831606B8.count[28] = 2;
-    lbl_831606B8.count[29] = 1;
+    lbl_831606B8[0] = 2;
+    lbl_831606B8[1] = 2;
+    lbl_831606B8[2] = 2;
+    lbl_831606B8[3] = 2;
+    lbl_831606B8[4] = 2;
+    lbl_831606B8[5] = 2;
+    lbl_831606B8[6] = 2;
+    lbl_831606B8[7] = 2;
+    lbl_831606B8[8] = 1;
+    lbl_831606B8[9] = 1;
+    lbl_831606B8[10] = 1;
+    lbl_831606B8[11] = 3;
+    lbl_831606B8[12] = 3;
+    lbl_831606B8[13] = 3;
+    lbl_831606B8[14] = 3;
+    lbl_831606B8[15] = 2;
+    lbl_831606B8[16] = 2;
+    lbl_831606B8[17] = 3;
+    lbl_831606B8[18] = 2;
+    lbl_831606B8[19] = 1;
+    lbl_831606B8[20] = 2;
+    lbl_831606B8[21] = 2;
+    lbl_831606B8[22] = 2;
+    lbl_831606B8[23] = 2;
+    lbl_831606B8[24] = 2;
+    lbl_831606B8[25] = 2;
+    lbl_831606B8[26] = 2;
+    lbl_831606B8[27] = 2;
+    lbl_831606B8[28] = 2;
+    lbl_831606B8[29] = 1;
 
-    lbl_831606B8.attributes[0] = 1;
-    lbl_831606B8.attributes[1] = 1;
-    lbl_831606B8.attributes[2] = 1;
-    lbl_831606B8.attributes[3] = 1;
-    lbl_831606B8.attributes[4] = 1;
-    lbl_831606B8.attributes[5] = 1;
-    lbl_831606B8.attributes[6] = 1;
-    lbl_831606B8.attributes[7] = 1;
-    lbl_831606B8.attributes[8] = 1;
-    lbl_831606B8.attributes[9] = 1;
-    lbl_831606B8.attributes[10] = 1;
-    lbl_831606B8.attributes[11] = 1;
-    lbl_831606B8.attributes[12] = 1;
-    lbl_831606B8.attributes[13] = 1;
-    lbl_831606B8.attributes[14] = 1;
-    lbl_831606B8.attributes[15] = 1;
-    lbl_831606B8.attributes[16] = 1;
-    lbl_831606B8.attributes[17] = 1;
-    lbl_831606B8.attributes[18] = 1;
-    lbl_831606B8.attributes[19] = 1;
-    lbl_831606B8.attributes[20] = 1;
-    lbl_831606B8.attributes[21] = 1;
-    lbl_831606B8.attributes[22] = 1;
-    lbl_831606B8.attributes[23] = 1;
-    lbl_831606B8.attributes[24] = 1;
-    lbl_831606B8.attributes[25] = 1;
-    lbl_831606B8.attributes[26] = 1;
-    lbl_831606B8.attributes[27] = 1;
-    lbl_831606B8.attributes[28] = 1;
-    lbl_831606B8.attributes[29] = 1;
+    s_vecAttr[0] = 1;
+    s_vecAttr[1] = 1;
+    s_vecAttr[2] = 1;
+    s_vecAttr[3] = 1;
+    s_vecAttr[4] = 1;
+    s_vecAttr[5] = 1;
+    s_vecAttr[6] = 1;
+    s_vecAttr[7] = 1;
+    s_vecAttr[8] = 1;
+    s_vecAttr[9] = 1;
+    s_vecAttr[10] = 1;
+    s_vecAttr[11] = 1;
+    s_vecAttr[12] = 1;
+    s_vecAttr[13] = 1;
+    s_vecAttr[14] = 1;
+    s_vecAttr[15] = 1;
+    s_vecAttr[16] = 1;
+    s_vecAttr[17] = 1;
+    s_vecAttr[18] = 1;
+    s_vecAttr[19] = 1;
+    s_vecAttr[20] = 1;
+    s_vecAttr[21] = 1;
+    s_vecAttr[22] = 1;
+    s_vecAttr[23] = 1;
+    s_vecAttr[24] = 1;
+    s_vecAttr[25] = 1;
+    s_vecAttr[26] = 1;
+    s_vecAttr[27] = 1;
+    s_vecAttr[28] = 1;
+    s_vecAttr[29] = 1;
 
-    lbl_831606B8.scalarNames[0] = "adds";
-    lbl_831606B8.scalarNames[1] = "add_prev";
-    lbl_831606B8.scalarNames[2] = "muls";
-    lbl_831606B8.scalarNames[3] = "mul_prev";
-    lbl_831606B8.scalarNames[4] = "mul_prev2";
-    lbl_831606B8.scalarNames[5] = "maxs";
-    lbl_831606B8.scalarNames[6] = "mins";
-    lbl_831606B8.scalarNames[7] = "setes";
-    lbl_831606B8.scalarNames[8] = "setgts";
-    lbl_831606B8.scalarNames[9] = "setges";
-    lbl_831606B8.scalarNames[10] = "setnes";
-    lbl_831606B8.scalarNames[11] = "fracts";
-    lbl_831606B8.scalarNames[12] = "truncs";
-    lbl_831606B8.scalarNames[13] = "floors";
-    lbl_831606B8.scalarNames[14] = "exp";
-    lbl_831606B8.scalarNames[15] = "log_clamp";
-    lbl_831606B8.scalarNames[16] = "log";
-    lbl_831606B8.scalarNames[17] = "rcp_clamp";
-    lbl_831606B8.scalarNames[18] = "rcp_ff";
-    lbl_831606B8.scalarNames[19] = "rcp";
-    lbl_831606B8.scalarNames[20] = "rsq_clamp";
-    lbl_831606B8.scalarNames[21] = "rsq_ff";
-    lbl_831606B8.scalarNames[22] = "rsq";
-    lbl_831606B8.scalarNames[23] = "movas";
-    lbl_831606B8.scalarNames[24] = "mova_floors";
-    lbl_831606B8.scalarNames[25] = "subs";
-    lbl_831606B8.scalarNames[26] = "sub_prev";
-    lbl_831606B8.scalarNames[27] = "pred_sete";
-    lbl_831606B8.scalarNames[28] = "pred_setne";
-    lbl_831606B8.scalarNames[29] = "pred_setgt";
-    lbl_831606B8.scalarNames[30] = "pred_setge";
-    lbl_831606B8.scalarNames[31] = "pred_set_inv";
-    lbl_831606B8.scalarNames[32] = "pred_set_pop";
-    lbl_831606B8.scalarNames[33] = "pred_set_clr";
-    lbl_831606B8.scalarNames[34] = "pred_set_restore";
-    lbl_831606B8.scalarNames[35] = "kille";
-    lbl_831606B8.scalarNames[36] = "killgt";
-    lbl_831606B8.scalarNames[37] = "killge";
-    lbl_831606B8.scalarNames[38] = "killne";
-    lbl_831606B8.scalarNames[39] = "killone";
-    lbl_831606B8.scalarNames[40] = "sqrt";
+    s_scalarNames[0] = "adds";
+    s_scalarNames[1] = "add_prev";
+    s_scalarNames[2] = "muls";
+    s_scalarNames[3] = "mul_prev";
+    s_scalarNames[4] = "mul_prev2";
+    s_scalarNames[5] = "maxs";
+    s_scalarNames[6] = "mins";
+    s_scalarNames[7] = "setes";
+    s_scalarNames[8] = "setgts";
+    s_scalarNames[9] = "setges";
+    s_scalarNames[10] = "setnes";
+    s_scalarNames[11] = "fracts";
+    s_scalarNames[12] = "truncs";
+    s_scalarNames[13] = "floors";
+    s_scalarNames[14] = "exp";
+    s_scalarNames[16] = "log";
+    s_scalarNames[15] = "log_clamp";
+    s_scalarNames[19] = "rcp";
+    s_scalarNames[17] = "rcp_clamp";
+    s_scalarNames[18] = "rcp_ff";
+    s_scalarNames[22] = "rsq";
+    s_scalarNames[20] = "rsq_clamp";
+    s_scalarNames[21] = "rsq_ff";
+    s_scalarNames[23] = "movas";
+    s_scalarNames[24] = "mova_floors";
+    s_scalarNames[25] = "subs";
+    s_scalarNames[26] = "sub_prev";
+    s_scalarNames[27] = "pred_sete";
+    s_scalarNames[28] = "pred_setne";
+    s_scalarNames[29] = "pred_setgt";
+    s_scalarNames[30] = "pred_setge";
+    s_scalarNames[31] = "pred_set_inv";
+    s_scalarNames[32] = "pred_set_pop";
+    s_scalarNames[33] = "pred_set_clr";
+    s_scalarNames[34] = "pred_set_restore";
+    s_scalarNames[35] = "kille";
+    s_scalarNames[36] = "killgt";
+    s_scalarNames[37] = "killge";
+    s_scalarNames[38] = "killne";
+    s_scalarNames[39] = "killone";
+    s_scalarNames[40] = "sqrt";
     /* Scalar opcode 41 keeps its initial data in all three tables. */
-    lbl_831606B8.scalarNames[42] = "mul_const_0";
-    lbl_831606B8.scalarNames[43] = "mul_const_1";
-    lbl_831606B8.scalarNames[44] = "add_const_0";
-    lbl_831606B8.scalarNames[45] = "add_const_1";
-    lbl_831606B8.scalarNames[46] = "sub_const_0";
-    lbl_831606B8.scalarNames[47] = "sub_const_1";
-    lbl_831606B8.scalarNames[48] = "sin";
-    lbl_831606B8.scalarNames[49] = "cos";
+    s_scalarNames[44] = "add_const_0";
+    s_scalarNames[46] = "sub_const_0";
+    s_scalarNames[42] = "mul_const_0";
+    s_scalarNames[45] = "add_const_1";
+    s_scalarNames[47] = "sub_const_1";
+    s_scalarNames[43] = "mul_const_1";
+    s_scalarNames[48] = "sin";
+    s_scalarNames[49] = "cos";
 
-    lbl_83160870.count[0] = 1;
-    lbl_83160870.count[1] = 1;
-    lbl_83160870.count[2] = 1;
-    lbl_83160870.count[3] = 1;
-    lbl_83160870.count[4] = 1;
-    lbl_83160870.count[5] = 1;
-    lbl_83160870.count[6] = 1;
-    lbl_83160870.count[7] = 1;
-    lbl_83160870.count[8] = 1;
-    lbl_83160870.count[9] = 1;
-    lbl_83160870.count[10] = 1;
-    lbl_83160870.count[11] = 1;
-    lbl_83160870.count[12] = 1;
-    lbl_83160870.count[13] = 1;
-    lbl_83160870.count[14] = 1;
-    lbl_83160870.count[15] = 1;
-    lbl_83160870.count[16] = 1;
-    lbl_83160870.count[17] = 1;
-    lbl_83160870.count[18] = 1;
-    lbl_83160870.count[19] = 1;
-    lbl_83160870.count[20] = 1;
-    lbl_83160870.count[21] = 1;
-    lbl_83160870.count[22] = 1;
-    lbl_83160870.count[23] = 1;
-    lbl_83160870.count[24] = 1;
-    lbl_83160870.count[25] = 1;
-    lbl_83160870.count[26] = 1;
-    lbl_83160870.count[27] = 1;
-    lbl_83160870.count[28] = 1;
-    lbl_83160870.count[29] = 1;
-    lbl_83160870.count[30] = 1;
-    lbl_83160870.count[31] = 1;
-    lbl_83160870.count[32] = 1;
-    lbl_83160870.count[33] = 0;
-    lbl_83160870.count[34] = 1;
-    lbl_83160870.count[35] = 1;
-    lbl_83160870.count[36] = 1;
-    lbl_83160870.count[37] = 1;
-    lbl_83160870.count[38] = 1;
-    lbl_83160870.count[39] = 1;
-    lbl_83160870.count[40] = 1;
-    lbl_83160870.count[42] = 2;
-    lbl_83160870.count[43] = 2;
-    lbl_83160870.count[44] = 2;
-    lbl_83160870.count[45] = 2;
-    lbl_83160870.count[46] = 2;
-    lbl_83160870.count[47] = 2;
-    lbl_83160870.count[48] = 1;
-    lbl_83160870.count[49] = 1;
+    lbl_83160870[0] = 1;
+    lbl_83160870[1] = 1;
+    lbl_83160870[2] = 1;
+    lbl_83160870[3] = 1;
+    lbl_83160870[4] = 1;
+    lbl_83160870[5] = 1;
+    lbl_83160870[6] = 1;
+    lbl_83160870[7] = 1;
+    lbl_83160870[8] = 1;
+    lbl_83160870[9] = 1;
+    lbl_83160870[10] = 1;
+    lbl_83160870[11] = 1;
+    lbl_83160870[12] = 1;
+    lbl_83160870[13] = 1;
+    lbl_83160870[14] = 1;
+    lbl_83160870[16] = 1;
+    lbl_83160870[15] = 1;
+    lbl_83160870[19] = 1;
+    lbl_83160870[17] = 1;
+    lbl_83160870[18] = 1;
+    lbl_83160870[22] = 1;
+    lbl_83160870[20] = 1;
+    lbl_83160870[21] = 1;
+    lbl_83160870[23] = 1;
+    lbl_83160870[24] = 1;
+    lbl_83160870[25] = 1;
+    lbl_83160870[26] = 1;
+    lbl_83160870[27] = 1;
+    lbl_83160870[28] = 1;
+    lbl_83160870[29] = 1;
+    lbl_83160870[30] = 1;
+    lbl_83160870[31] = 1;
+    lbl_83160870[32] = 1;
+    lbl_83160870[33] = 0;
+    lbl_83160870[34] = 1;
+    lbl_83160870[35] = 1;
+    lbl_83160870[36] = 1;
+    lbl_83160870[37] = 1;
+    lbl_83160870[38] = 1;
+    lbl_83160870[39] = 1;
+    lbl_83160870[40] = 1;
+    lbl_83160870[44] = 2;
+    lbl_83160870[46] = 2;
+    lbl_83160870[42] = 2;
+    lbl_83160870[45] = 2;
+    lbl_83160870[47] = 2;
+    lbl_83160870[43] = 2;
+    lbl_83160870[48] = 1;
+    lbl_83160870[49] = 1;
 
-    lbl_83160870.attributes[0] = 1;
-    lbl_83160870.attributes[1] = 1;
-    lbl_83160870.attributes[2] = 1;
-    lbl_83160870.attributes[3] = 1;
-    lbl_83160870.attributes[4] = 1;
-    lbl_83160870.attributes[5] = 1;
-    lbl_83160870.attributes[6] = 1;
-    lbl_83160870.attributes[7] = 1;
-    lbl_83160870.attributes[8] = 1;
-    lbl_83160870.attributes[9] = 1;
-    lbl_83160870.attributes[10] = 1;
-    lbl_83160870.attributes[11] = 1;
-    lbl_83160870.attributes[12] = 1;
-    lbl_83160870.attributes[13] = 1;
-    lbl_83160870.attributes[14] = 1;
-    lbl_83160870.attributes[15] = 1;
-    lbl_83160870.attributes[16] = 1;
-    lbl_83160870.attributes[17] = 1;
-    lbl_83160870.attributes[18] = 1;
-    lbl_83160870.attributes[19] = 1;
-    lbl_83160870.attributes[20] = 1;
-    lbl_83160870.attributes[21] = 1;
-    lbl_83160870.attributes[22] = 1;
-    lbl_83160870.attributes[23] = 1;
-    lbl_83160870.attributes[24] = 1;
-    lbl_83160870.attributes[25] = 1;
-    lbl_83160870.attributes[26] = 1;
-    lbl_83160870.attributes[27] = 1;
-    lbl_83160870.attributes[28] = 1;
-    lbl_83160870.attributes[29] = 1;
-    lbl_83160870.attributes[30] = 1;
-    lbl_83160870.attributes[31] = 1;
-    lbl_83160870.attributes[32] = 1;
-    lbl_83160870.attributes[33] = 1;
-    lbl_83160870.attributes[34] = 1;
-    lbl_83160870.attributes[35] = 1;
-    lbl_83160870.attributes[36] = 1;
-    lbl_83160870.attributes[37] = 1;
-    lbl_83160870.attributes[38] = 1;
-    lbl_83160870.attributes[39] = 1;
-    lbl_83160870.attributes[40] = 1;
-    lbl_83160870.attributes[42] = 1;
-    lbl_83160870.attributes[43] = 1;
-    lbl_83160870.attributes[44] = 1;
-    lbl_83160870.attributes[45] = 1;
-    lbl_83160870.attributes[46] = 1;
-    lbl_83160870.attributes[47] = 1;
-    lbl_83160870.attributes[48] = 1;
-    lbl_83160870.attributes[49] = 1;
+    s_scalarAttr[0] = 1;
+    s_scalarAttr[1] = 1;
+    s_scalarAttr[2] = 1;
+    s_scalarAttr[3] = 1;
+    s_scalarAttr[4] = 1;
+    s_scalarAttr[5] = 1;
+    s_scalarAttr[6] = 1;
+    s_scalarAttr[7] = 1;
+    s_scalarAttr[8] = 1;
+    s_scalarAttr[9] = 1;
+    s_scalarAttr[10] = 1;
+    s_scalarAttr[11] = 1;
+    s_scalarAttr[12] = 1;
+    s_scalarAttr[13] = 1;
+    s_scalarAttr[14] = 1;
+    s_scalarAttr[16] = 1;
+    s_scalarAttr[15] = 1;
+    s_scalarAttr[19] = 1;
+    s_scalarAttr[17] = 1;
+    s_scalarAttr[18] = 1;
+    s_scalarAttr[22] = 1;
+    s_scalarAttr[21] = 1;
+    s_scalarAttr[20] = 1;
+    s_scalarAttr[23] = 1;
+    s_scalarAttr[24] = 1;
+    s_scalarAttr[25] = 1;
+    s_scalarAttr[26] = 1;
+    s_scalarAttr[27] = 1;
+    s_scalarAttr[28] = 1;
+    s_scalarAttr[29] = 1;
+    s_scalarAttr[30] = 1;
+    s_scalarAttr[31] = 1;
+    s_scalarAttr[32] = 1;
+    s_scalarAttr[33] = 1;
+    s_scalarAttr[34] = 1;
+    s_scalarAttr[35] = 1;
+    s_scalarAttr[36] = 1;
+    s_scalarAttr[37] = 1;
+    s_scalarAttr[38] = 1;
+    s_scalarAttr[39] = 1;
+    s_scalarAttr[40] = 1;
+    s_scalarAttr[44] = 1;
+    s_scalarAttr[46] = 1;
+    s_scalarAttr[42] = 1;
+    s_scalarAttr[45] = 1;
+    s_scalarAttr[47] = 1;
+    s_scalarAttr[43] = 1;
+    s_scalarAttr[48] = 1;
+    s_scalarAttr[49] = 1;
 }
 
 /* @@ end fn_82AB1948 */
@@ -523,13 +518,13 @@ void fn_82AB29E8(Printer_82AB18E8 *p, Instruction_82AB29E8 *i)
     int count = 0;
     if (VECTOR_NOP(i))
         return;
-    fn_82AB2168(p, lbl_83160640.names[VECTOR_OP(i)]);
+    fn_82AB2168(p, s_vecNames[VECTOR_OP(i)]);
     fn_82AB2248(p, i->a & 63, i->a >> 16 & 15, i->a >> 15 & 1, i->a >> 24 & 1, i->a >> 6 & 1, i->a >> 14 & 1,
                 i->a >> 20 & 15);
     fn_82AB18E8(p, lbl_82196824);
     if (!(i->b >> 31) && !(i->b >> 30 & 1) && (i->b >> 29 & 1))
         useK = 1;
-    if (lbl_831606B8.count[VECTOR_OP(i)] >= 1) {
+    if (lbl_831606B8[VECTOR_OP(i)] >= 1) {
         first = !(i->c >> 31 & 1);
         count += !(i->c >> 31 & 1);
         if (!(i->c >> 31) && useK)
@@ -538,7 +533,7 @@ void fn_82AB29E8(Printer_82AB18E8 *p, Instruction_82AB29E8 *i)
             fn_82AB25E0(p, i->c >> 31, i->c >> 16 & 255, i->b >> 31, i->b >> 29 & 1, i->a >> 7 & 1,
                         i->b >> 26 & 1, i->b >> 16 & 255, 4);
     }
-    if (lbl_831606B8.count[VECTOR_OP(i)] >= 2) {
+    if (lbl_831606B8[VECTOR_OP(i)] >= 2) {
         if (!(i->c >> 30 & 1) && !first)
             first = 2;
         count += !(i->c >> 30 & 1);
@@ -549,7 +544,7 @@ void fn_82AB29E8(Printer_82AB18E8 *p, Instruction_82AB29E8 *i)
             fn_82AB25E0(p, i->c >> 30 & 1, i->c >> 8 & 255, first == 2 ? i->b >> 31 : i->b >> 30 & 1,
                         i->b >> 29 & 1, i->a >> 7 & 1, i->b >> 25 & 1, i->b >> 8 & 255, 4);
     }
-    if (lbl_831606B8.count[VECTOR_OP(i)] >= 3) {
+    if (lbl_831606B8[VECTOR_OP(i)] >= 3) {
         if (!(i->c >> 29 & 1) && !first)
             first = 3;
         count += !(i->c >> 29 & 1);
@@ -578,13 +573,12 @@ void fn_82AB2CC0(Printer_82AB18E8 *p, Instruction_82AB29E8 *i)
     int useK = 0;
     if (!(i->b >> 31) && !(i->b >> 30 & 1) && (i->b >> 29 & 1))
         useK = 1;
-    /* The scalar names begin three 50-word arrays before the source widths. */
-    fn_82AB2168(p, *(const char **)(((int)lbl_83160A00 - 0x258) + (unsigned int)(SCALAR_OP(i) * 4)));
+    fn_82AB2168(p, s_scalarNames[SCALAR_OP(i)]);
     fn_82AB2248(p, i->a >> 15 & 1 ? i->a & 63 : i->a >> 8 & 63, i->a >> 20 & 15, i->a >> 15 & 1,
                 i->a >> 25 & 1, i->a >> 15 & 1 ? i->a >> 6 & 1 : i->a >> 14 & 1, i->a >> 14 & 1,
                 i->a >> 16 & 15);
     fn_82AB18E8(p, lbl_82196824);
-    if (lbl_83160870.count[SCALAR_OP(i)] >= 1) {
+    if (lbl_83160870[SCALAR_OP(i)] >= 1) {
         int selector = 3 - (i->c >> 31) + (i->c >> 30 & 1) + (i->c >> 29 & 1);
         int first = i->c >> 31 ? 1 : i->c >> 30 & 1 ? 2 : i->c >> 29 & 1 ? 3 : 0;
         if (!(i->c >> 29 & 1) && useK)
@@ -592,7 +586,7 @@ void fn_82AB2CC0(Printer_82AB18E8 *p, Instruction_82AB29E8 *i)
         else
             fn_82AB25E0(p, i->c >> 29 & 1, i->c & 255,
                         first != 3 && selector == 2 ? i->b >> 30 & 1 : i->b >> 31, i->b >> 29 & 1,
-                        i->a >> 7 & 1, i->b >> 24 & 1, i->b & 255, lbl_83160A00[SCALAR_OP(i)]);
+                        i->a >> 7 & 1, i->b >> 24 & 1, i->b & 255, s_scalarWidth[SCALAR_OP(i)]);
     }
 }
 
@@ -862,7 +856,7 @@ void fn_82AB3890(Printer_82AB18E8 *p, int address, Instruction_82AB29E8 *i, int 
                 fn_82AB18E8(p, "    ");
                 fn_82AB29E8(p, i);
             }
-            if (lbl_831606B8.count[VECTOR_OP(i)] >= 3) {
+            if (lbl_831606B8[VECTOR_OP(i)] >= 3) {
                 if (i->a >> 20 & 15)
                     fn_82AB15D0(0, "Assertion failed: %s (%s:%u)", lbl_82196F10,
                                 "e:\\xenon\\xdk-main-jul10\\core\\private\\xtl\\graphics\\xgraphics\\ucode\\"
@@ -1078,7 +1072,7 @@ Instruction_82AB29E8 *fn_82AB3A98(Printer_82AB18E8 *p, unsigned char *code, unsi
                     fn_82AB21D8(p, "alloc");
                     fn_82AB18E8(p, " ");
                     type = fn_82AB14E0(cf, 42, 2);
-                    fn_82AB18E8(p, "%s", lbl_83160C68[type][p->flags >> 3 & 1]);
+                    fn_82AB18E8(p, "%s", s_allocNames[type][p->flags >> 3 & 1]);
                     if (type == 3)
                         fn_82AB18E8(p, ", size=%d", fn_82AB14E0(cf, 1, 3));
                     value = fn_82AB14E0(cf, 44, 1);

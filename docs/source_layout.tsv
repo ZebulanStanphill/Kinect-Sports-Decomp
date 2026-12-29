@@ -236,7 +236,7 @@ Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D21DA0.c	.\Geometr
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D21E58.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22028.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22578.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22698.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22698.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D229F0.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22B50.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22CD0.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
@@ -244,8 +244,8 @@ Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22ED0.c	.\Geometr
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D23490.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D23B88.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D247B8.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24AC8.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24EC0.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24AC8.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24EC0.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D252C0.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D253C8.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D255C8.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
@@ -259,8 +259,8 @@ Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27BE8.c	.\Geometr
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27C70.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27D00.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27E90.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27FF0.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
-Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28488.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27FF0.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
+Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28488.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28700.c	.\GeometryProcessing\Mesh\hkgpMesh.cpp	between-anchors	strong
 Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28C88.cpp	.\GeometryProcessing\Mesh\hkgpMesh.cpp	assert	direct
 Havok/Common/Internal/KdTree/Build/hkKdTreeBuilder/func_83086D50.c	.\KdTree\Build\hkKdTreeBuilder.cpp	assert	direct
@@ -375,9 +375,9 @@ Havok/Common/Serialize/Copier/hkObjectCopier/func_82E181D8.c	.\Copier\hkObjectCo
 Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18210.cpp	.\Copier\hkObjectCopier.cpp	between-anchors	strong
 Havok/Common/Serialize/Copier/hkObjectCopier/func_82E182B0.cpp	.\Copier\hkObjectCopier.cpp	between-anchors	strong
 Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18418.cpp	.\Copier\hkObjectCopier.cpp	assert	direct
-Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18720.c	.\Copier\hkObjectCopier.cpp	assert	direct
+Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18720.cpp	.\Copier\hkObjectCopier.cpp	assert	direct
 Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18F88.cpp	.\Copier\hkObjectCopier.cpp	between-anchors	strong
-Havok/Common/Serialize/Copier/hkObjectCopier/func_82E19000.c	.\Copier\hkObjectCopier.cpp	assert	direct
+Havok/Common/Serialize/Copier/hkObjectCopier/func_82E19000.cpp	.\Copier\hkObjectCopier.cpp	assert	direct
 Havok/Common/Serialize/Packfile/Binary/hkBinaryPackfileReader/func_82E0A208.cpp	.\Packfile\Binary\hkBinaryPackfileReader.cpp	assert	direct
 Havok/Common/Serialize/Packfile/Binary/hkPackfileHeaderClass/func_83138400.cpp	Havok/Common/Serialize/Packfile/Binary/hkPackfileHeaderClass.cpp	havok-typeinfo-init	strong
 Havok/Common/Serialize/Packfile/Binary/hkPackfileSectionHeaderClass/func_83138470.cpp	Havok/Common/Serialize/Packfile/Binary/hkPackfileSectionHeaderClass.cpp	havok-typeinfo-init	strong
@@ -920,7 +920,7 @@ R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F598.c	D:\Work\R1
 R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F640.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseBankFactory.cpp	assert	direct
 R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F810.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseBankFactory.cpp	assert	direct
 R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F9D8.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseBankFactory.cpp	between-anchors	strong
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286FA38.c	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseBankFactory.cpp	assert	direct
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286FA38.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseBankFactory.cpp	assert	direct
 R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseEmitterPositionable/func_8287B1B0.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseEmitterPositionable.cpp	assert	direct
 R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866528.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	assert	direct
 R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866580.c	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	between-anchors	strong
@@ -948,7 +948,7 @@ R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867828.cpp	D:\Work\R1SDK
 R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867A98.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	between-anchors	strong
 R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867AF8.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	between-anchors	strong
 R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867C60.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	assert	direct
-R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867E68.c	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	assert	direct
+R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867E68.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	assert	direct
 R1SDK/red/Ghoulies/game/app/app_scene/func_8251C6D8.c	D:\Work\R1SDK\Olympus_testing\red\Ghoulies\game\app\app_scene.cpp	assert-ltcg	strong
 R1SDK/red/Ghoulies/game/app/app_scene/func_8251D9A0.c	D:\Work\R1SDK\Olympus_testing\red\Ghoulies\game\app\app_scene.cpp	assert-ltcg	strong
 R1SDK/red/Ghoulies/game/app/app_scene/func_8251DB70.c	D:\Work\R1SDK\Olympus_testing\red\Ghoulies\game\app\app_scene.cpp	assert-ltcg	strong

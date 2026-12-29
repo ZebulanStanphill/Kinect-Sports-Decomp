@@ -1,259 +1,202 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Source_82C20F00 Source_82C20F00;
 
-extern int fn_82C10AD0();
-extern int fn_82C1E938();
-extern int fn_82C1EFD0();
-extern int memset();
+struct Source_82C20F00 {
+    void *functions[3];
+    int (*Begin)(Source_82C20F00 *source, unsigned int size);
+    void *read;
+    int (*Skip)(Source_82C20F00 *source, unsigned int size);
+};
 
-void fn_82C20F00(unsigned int r3, unsigned int r4)
+typedef struct Entry_82C20F00 {
+    unsigned short nameSize;
+    unsigned char *name;
+    unsigned short type;
+    unsigned short valueSize;
+    unsigned char *value;
+} Entry_82C20F00;
+
+typedef struct Metadata_82C20F00 {
+    unsigned short count;
+    Entry_82C20F00 *entries;
+} Metadata_82C20F00;
+
+typedef struct Header_82C20F00 {
+    char pad0[0x3a];
+    short metadataCount;
+    char pad3c[0x50 - 0x3c];
+    Metadata_82C20F00 *metadata;
+} Header_82C20F00;
+
+typedef struct Stream_82C20F00 {
+    Source_82C20F00 *source;
+    Header_82C20F00 *header;
+    unsigned __int64 position;
+    char pad10[0x4c - 0x10];
+    int swapBytes;
+    char pad50[0xe0 - 0x50];
+    void *allocator;
+} Stream_82C20F00;
+
+typedef struct Reader_82C20F00 {
+    char pad0[0x1c];
+    Stream_82C20F00 *stream;
+} Reader_82C20F00;
+
+extern int fn_82C10AD0(void *allocator, int tag, unsigned int size, void *out);
+extern int fn_82C1E938(Reader_82C20F00 *self, unsigned short *out, unsigned char **data, unsigned int *count,
+                       unsigned int *remaining);
+extern int fn_82C1EFD0(Reader_82C20F00 *self, void *dst, unsigned int size, unsigned char **data,
+                       unsigned int *count, unsigned int *remaining);
+extern void *memset(void *dst, int value, unsigned int size);
+
+static __forceinline void SwapText(unsigned char *text, unsigned int size)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    int i;
+    for (i = 0; i < (int)(size >> 1); ++i) {
+        unsigned char low = text[0];
+        text[0] = text[1];
+        text[1] = low;
+        text += 2;
+    }
+}
 
-    r30 = 0;
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r24 = r4 + (-24);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r30);
-    r23 = r3;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r30);
-    r4 = r24;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r3 = r11;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r10;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r24);
-    *(unsigned short *)((stack + (80))) = (unsigned short)(r30);
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    if (((r24) >= (2))) goto L_82C20F70;
-L_82C20F5C:
-    r31 = 0x80500000u;
-    r31 = r31 | 0xCu;
-    r3 = r31;
-    return;
-L_82C20F70:
-    r7 = ((unsigned int)stack) + (92);
-    r6 = ((unsigned int)stack) + (84);
-    r5 = ((unsigned int)stack) + (96);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r23;
-    r3 = (unsigned int)fn_82C1E938(r3, r4, r5, r6, r7);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (4))));
-    r28 = 2;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (58))));
-    r9 = (unsigned int)(short)r10;
-    if (((int)(r9) > (int)(0))) goto L_82C20F5C;
-    r27 = (unsigned int)(*(const unsigned short *)((stack + (80))));
-    r22 = r27;
-    if (((r27) != (0))) goto L_82C20FCC;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r10 = r24 - r11;
-    r30 = r10 + (-2);
-    goto L_82C212E0;
-L_82C20FCC:
-    r6 = ((unsigned int)stack) + (88);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (224))));
-    r5 = 8;
-    r4 = 11;
-    r3 = (unsigned int)fn_82C10AD0(r3, r4, r5, r6);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r29 = (r22 << 4);
-    r4 = 11;
-    r5 = r29;
-    *(unsigned int *)((r11)) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r30);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (4))));
-    *(unsigned int *)(((char *)(r10) + (80))) = (unsigned int)(r11);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    *(unsigned short *)((r9)) = (unsigned short)(r27);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (224))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r6 = r8 + (4);
-    r3 = (unsigned int)fn_82C10AD0(r3, r4, r5, r6);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r5 = r29;
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r10 = r22 + (1);
-    r9 = (r10 << 1);
-    if (((r24) < (r9))) goto L_82C20F5C;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r21 = r30;
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((int)(r22) <= (int)(0))) goto L_82C212C4;
-L_82C2106C:
-    r29 = r28 + (2);
-    if (((r29) > (r24))) goto L_82C20F5C;
-    r7 = ((unsigned int)stack) + (92);
-    r6 = ((unsigned int)stack) + (84);
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r27;
-    r3 = r23;
-    r3 = (unsigned int)fn_82C1E938(r3, r4, r5, r6, r7);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r30 = (unsigned int)(*(const unsigned short *)((r27)));
-    r9 = r29;
-    if (((r30) == (0))) goto L_82C21154;
-    r28 = r30 + r29;
-    if (((r28) > (r24))) goto L_82C20F5C;
-    r29 = r27 + (4);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (224))));
-    r5 = r30;
-    r6 = r29;
-    r4 = 11;
-    r3 = (unsigned int)fn_82C10AD0(r3, r4, r5, r6);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r4 = 0;
-    r5 = (unsigned int)(*(const unsigned short *)((r27)));
-    r3 = (unsigned int)(*(const unsigned int *)((r29)));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r8 = ((unsigned int)stack) + (92);
-    r7 = ((unsigned int)stack) + (84);
-    r4 = (unsigned int)(*(const unsigned int *)((r29)));
-    r6 = ((unsigned int)stack) + (96);
-    r5 = r30;
-    r3 = r23;
-    r3 = (unsigned int)fn_82C1EFD0(r3, r4, r5, r6, r7, r8);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (76))));
-    r9 = r28;
-    if (((r11) == (0))) goto L_82C21154;
-    r11 = (unsigned int)(*(const unsigned short *)((r27)));
-    r10 = (unsigned int)(*(const unsigned int *)((r29)));
-    r11 = (r11 >> 1);
-    if (((int)(r11) <= (int)(0))) goto L_82C21154;
-    ctr = r11;
-    r11 = r10 + (-1);
-L_82C21140:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (2))));
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    *(unsigned char *)(((char *)(r11) + (1))) = (unsigned char)(r10);
-    *(unsigned char *)(((char *)(r11) + (2))) = (unsigned char)(r8);
-    r11 = (unsigned int)(((char *)(r11) + (2)));
-    if (--ctr != 0) goto L_82C21140;
-L_82C21154:
-    r28 = r9 + (4);
-    if (((r28) > (r24))) goto L_82C20F5C;
-    r26 = r27 + (8);
-    r7 = ((unsigned int)stack) + (92);
-    r6 = ((unsigned int)stack) + (84);
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r26;
-    r3 = r23;
-    r3 = (unsigned int)fn_82C1E938(r3, r4, r5, r6, r7);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r29 = r27 + (10);
-    r7 = ((unsigned int)stack) + (92);
-    r6 = ((unsigned int)stack) + (84);
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r29;
-    r3 = r23;
-    r3 = (unsigned int)fn_82C1E938(r3, r4, r5, r6, r7);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r30 = r27 + (12);
-    r5 = (unsigned int)(*(const unsigned short *)((r29)));
-    r4 = 11;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (224))));
-    r6 = r30;
-    r3 = (unsigned int)fn_82C10AD0(r3, r4, r5, r6);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r4 = 0;
-    r5 = (unsigned int)(*(const unsigned short *)((r29)));
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r5 = (unsigned int)(*(const unsigned short *)((r29)));
-    r28 = r28 + r5;
-    if (((r28) > (r24))) goto L_82C20F5C;
-    r8 = ((unsigned int)stack) + (92);
-    r4 = (unsigned int)(*(const unsigned int *)((r30)));
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (96);
-    r3 = r23;
-    r3 = (unsigned int)fn_82C1EFD0(r3, r4, r5, r6, r7, r8);
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (76))));
-    if (((r11) == (0))) goto L_82C212B4;
-    r11 = (unsigned int)(*(const unsigned short *)((r26)));
-    if (((r11) == (3))) goto L_82C21290;
-    if (((r11) == (2))) goto L_82C21290;
-    if (((r11) != (0))) goto L_82C21274;
-    r11 = (unsigned int)(*(const unsigned short *)((r29)));
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = (r11 >> 1);
-    if (((int)(r11) <= (int)(0))) goto L_82C212B4;
-    ctr = r11;
-    r11 = r10 + (-1);
-L_82C2125C:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (2))));
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    *(unsigned char *)(((char *)(r11) + (1))) = (unsigned char)(r10);
-    *(unsigned char *)(((char *)(r11) + (2))) = (unsigned char)(r9);
-    r11 = (unsigned int)(((char *)(r11) + (2)));
-    if (--ctr != 0) goto L_82C2125C;
-    goto L_82C212B4;
-L_82C21274:
-    if (((r11) != (5))) goto L_82C212B4;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r10 = (unsigned int)(*(const unsigned char *)((r11)));
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    *(unsigned char *)(((char *)(r11) + (1))) = (unsigned char)(r10);
-    goto L_82C212B0;
-L_82C21290:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (2))));
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (1))));
-    r10 = (unsigned int)(*(const unsigned char *)((r11)));
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (3))));
-    *(unsigned char *)(((char *)(r11) + (1))) = (unsigned char)(r8);
-    *(unsigned char *)(((char *)(r11) + (2))) = (unsigned char)(r7);
-    *(unsigned char *)(((char *)(r11) + (3))) = (unsigned char)(r10);
-L_82C212B0:
-    *(unsigned char *)((r11)) = (unsigned char)(r9);
-L_82C212B4:
-    r21 = r21 + (1);
-    r27 = r27 + (16);
-    if (((int)(r21) < (int)(r22))) goto L_82C2106C;
-L_82C212C4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (4))));
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (58))));
-    r9 = r10 + (1);
-    *(unsigned short *)(((char *)(r11) + (58))) = (unsigned short)(r9);
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r6 = r24 - r7;
-    r30 = r6 - r28;
-L_82C212E0:
-    if (((r30) == (0))) goto L_82C21318;
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r4 = r30;
-    r3 = r11;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r31 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82C21318;
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r25) + (8))));
-    r11 = r10 + r11;
-    *(unsigned __int64 *)(((char *)(r25) + (8))) = (unsigned __int64)(r11);
-L_82C21318:
-    r3 = r31;
-    return;
+int fn_82C20F00(Reader_82C20F00 *self, unsigned int objectSize)
+{
+    Stream_82C20F00 *stream = self->stream;
+    unsigned int size = objectSize - 24;
+    unsigned int used = 0;
+    unsigned int length = 0;
+    unsigned int skip;
+    unsigned char *data = 0;
+    unsigned int count = 0;
+    Metadata_82C20F00 *metadata = 0;
+    unsigned int remaining;
+    unsigned short entries;
+    Entry_82C20F00 *entry;
+    int i, total, hr;
+
+    remaining = size;
+    entries = 0;
+    hr = stream->source->Begin(stream->source, size);
+    if (hr < 0)
+        goto done;
+    if (size < 2) {
+        hr = 0x8050000c;
+        goto done;
+    }
+    hr = fn_82C1E938(self, &entries, &data, &count, &remaining);
+    if (hr < 0)
+        goto done;
+    used = 2;
+    if (stream->header->metadataCount > 0) {
+        hr = 0x8050000c;
+        goto done;
+    }
+    total = entries;
+    if (!entries) {
+        skip = size - count - used;
+        if (!skip)
+            goto done;
+    } else {
+        hr = fn_82C10AD0(stream->allocator, 11, sizeof(*metadata), &metadata);
+        if (hr < 0)
+            goto done;
+        memset(metadata, 0, sizeof(*metadata));
+        stream->header->metadata = metadata;
+        metadata->count = entries;
+        hr = fn_82C10AD0(stream->allocator, 11, total * sizeof(*entry), &metadata->entries);
+        if (hr < 0)
+            goto done;
+        memset(metadata->entries, 0, total * sizeof(*entry));
+        if (size < used + 2 * total) {
+            hr = 0x8050000c;
+            goto done;
+        }
+        entry = metadata->entries;
+        for (i = 0; i < total; ++i, ++entry) {
+            unsigned char *value;
+            unsigned char low;
+            unsigned int next;
+            if (used + 2 > size) {
+                hr = 0x8050000c;
+                goto done;
+            }
+            hr = fn_82C1E938(self, &entry->nameSize, &data, &count, &remaining);
+            if (hr < 0)
+                goto done;
+            used += 2;
+            length = entry->nameSize;
+            if (length) {
+                if (used + length > size) {
+                    hr = 0x8050000c;
+                    goto done;
+                }
+                hr = fn_82C10AD0(stream->allocator, 11, length, &entry->name);
+                if (hr < 0)
+                    goto done;
+                memset(entry->name, 0, entry->nameSize);
+                hr = fn_82C1EFD0(self, entry->name, length, &data, &count, &remaining);
+                if (hr < 0)
+                    goto done;
+                used += length;
+                if (stream->swapBytes)
+                    SwapText(entry->name, entry->nameSize);
+            }
+            next = used + 4;
+            if (next > size) {
+                hr = 0x8050000c;
+                goto done;
+            }
+            hr = fn_82C1E938(self, &entry->type, &data, &count, &remaining);
+            if (hr < 0)
+                goto done;
+            used = next;
+            hr = fn_82C1E938(self, &entry->valueSize, &data, &count, &remaining);
+            if (hr < 0)
+                goto done;
+            hr = fn_82C10AD0(stream->allocator, 11, entry->valueSize, &entry->value);
+            if (hr < 0)
+                goto done;
+            memset(entry->value, 0, entry->valueSize);
+            length = entry->valueSize;
+            if (used + length > size) {
+                hr = 0x8050000c;
+                goto done;
+            }
+            hr = fn_82C1EFD0(self, entry->value, length, &data, &count, &remaining);
+            if (hr < 0)
+                goto done;
+            used += length;
+            if (stream->swapBytes) {
+                if (entry->type == 3 || entry->type == 2) {
+                    value = entry->value;
+                    low = value[0];
+                    value[0] = value[3];
+                    value[3] = low;
+                    low = value[1];
+                    value[1] = value[2];
+                    value[2] = low;
+                } else if (entry->type == 0) {
+                    SwapText(entry->value, entry->valueSize);
+                } else if (entry->type == 5) {
+                    value = entry->value;
+                    low = value[0];
+                    value[0] = value[1];
+                    value[1] = low;
+                }
+            }
+        }
+        ++stream->header->metadataCount;
+        skip = size - count - used;
+        if (!skip)
+            goto done;
+    }
+    {
+        hr = stream->source->Skip(stream->source, skip);
+        if (hr < 0)
+            goto done;
+        stream->position += skip;
+    }
+done:
+    return hr;
 }

@@ -94294,7 +94294,11 @@
         "status": "NonMatching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "shaderTables_826593D0": "??_C@_08MNILNGP@xyzw01__?$AA@",
+          "scalarInfo_82658F70": "lbl_82188360-0x40"
+        }
       },
       "auto_match/func_8265B510.c": {
         "status": "Matching",
@@ -160091,11 +160095,48 @@
           "$SG21473": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@+0x50"
         }
       },
-      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867E68.c": {
-        "status": "NonMatching",
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867E68.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "??0WwiseFacade_c@Soundscape@R1@@QAA@XZ": "fn_82867E68",
+          "__real@c2800000": "lbl_82020F10",
+          "??0?$_Tree_val@V?$_Tset_traits@UElement_8286A758@@U?$less@UElement_8286A758@@@std@@V?$allocator@UElement_8286A758@@@3@$0A@@std@@@std@@QAA@ABU?$less@UElement_8286A758@@@1@V?$allocator@UElement_8286A758@@@1@@Z": "fn_82869A00",
+          "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAA@PBD@Z": "fn_82230110",
+          "?push_back@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAAX$$QAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z": "fn_822DD1B8",
+          "?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAAX_NI@Z": "fn_82230300",
+          "??$_Sort@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0H@Z": "fn_8286BB58",
+          "$SG29880": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x4d0",
+          "$SG29879": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x4ac",
+          "$SG29878": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x47c",
+          "$SG29877": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x44c",
+          "$SG29876": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x41c",
+          "$SG29875": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x3ec",
+          "$SG31060": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x3b8",
+          "$SG31062": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x39c",
+          "$SG31064": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x384",
+          "$SG31066": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x368",
+          "$SG31068": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x318",
+          "$SG31070": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x2c8",
+          "$SG31072": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x278",
+          "$SG31073": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x260",
+          "$SG31075": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x210",
+          "$SG31076": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x1f8",
+          "$SG31078": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x1a8",
+          "$SG31080": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x18c",
+          "$SG31089": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x174",
+          "$SG31088": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x15c",
+          "$SG31095": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x130",
+          "$SG31097": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0xe0",
+          "$SG31098": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0xb8",
+          "$SG31100": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x68",
+          "$SG31101": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@-0x50",
+          "$SG31103": "??_C@_0EN@CBMIHPEO@D?3?2Work?2R1SDK?2Olympus_testing?2r1@"
+        }
       },
       "auto_match/func_828681F8.c": {
         "status": "Matching",
@@ -161598,11 +161639,60 @@
         ],
         "vc_include": true
       },
-      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286FA38.c": {
-        "status": "NonMatching",
+      "R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286FA38.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
-        ]
+          "/O1",
+          "/GF-"
+        ],
+        "vc_include": true,
+        "pool_aliases": {
+          "??$_Find_if@PAPAUBankEntry_c@Soundscape@R1@@V?$binder2nd@V?$pointer_to_binary_function@PAUBankEntry_c@Soundscape@R1@@PBUName@23@EP6AEPAU123@PBU423@@Z@std@@@std@@@std@@YAPAPAUBankEntry_c@Soundscape@R1@@PAPAU123@0V?$binder2nd@V?$pointer_to_binary_function@PAUBankEntry_c@Soundscape@R1@@PBUName@23@EP6AEPAU123@PBU423@@Z@std@@@0@@Z": "fn_82870970",
+          "??0?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAA@H@Z": "fn_8223CFC0",
+          "?AsString@OwnedText@Soundscape@R1@@QBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ": "fn_8223B688",
+          "?GetId@Name@Soundscape@R1@@QBAIXZ": "fn_828647D8",
+          "?setw@std@@YA?AU?$_Smanip@_J@1@_J@Z": "fn_82F62578",
+          "??$?6U?$char_traits@D@std@@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@PBD@Z": "fn_82240158",
+          "??$?6DU?$char_traits@D@std@@_J@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABU?$_Smanip@_J@0@@Z": "fn_8223FCD8",
+          "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAAAAV01@I@Z": "fn_82520AC8",
+          "??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAAAAV01@H@Z": "fn_8223FBB0",
+          "?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAAX_NI@Z": "fn_82230300",
+          "??1Name@Soundscape@R1@@QAA@XZ": "fn_82864898",
+          "??0BankEntry_c@Soundscape@R1@@QAA@ABUOwnedText@12@E@Z": "fn_8286E250",
+          "?push_back@?$vector@PAUBankEntry_c@Soundscape@R1@@V?$allocator@PAUBankEntry_c@Soundscape@R1@@@std@@@std@@QAAXABQAUBankEntry_c@Soundscape@R1@@@Z": "fn_8257A9F0",
+          "?insert@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAAAAV12@IPBDI@Z": "fn_8286A3D8",
+          "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAAAAV12@PBDI@Z": "fn_8223DFF0",
+          "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAA@$$QAV01@@Z": "fn_82240378",
+          "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAA@ABV01@@Z": "fn_8223B688",
+          "?str@?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ": "fn_822403C8",
+          "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAA@PBD@Z": "fn_82230110",
+          "$SG47362": "??_C@_02HMLFPPOG@?5?$CJ?$AA@",
+          "$SG47363": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x4",
+          "$SG47364": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x8",
+          "$SG47365": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x20",
+          "$SG47366": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x28",
+          "$SG47367": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x30",
+          "$SG47368": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x38",
+          "$SG47369": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x40",
+          "$SG47370": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x44",
+          "$SG47371": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x64",
+          "$SG47372": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x68",
+          "$SG47402": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x6c",
+          "$SG47403": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x74",
+          "$SG47407": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x90",
+          "$SG47408": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0xb8",
+          "$SG47413": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x10c",
+          "$SG47414": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x110",
+          "$SG47415": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x114",
+          "$SG47416": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x12c",
+          "$SG47417": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x134",
+          "$SG47418": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x13c",
+          "$SG47419": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x144",
+          "$SG47420": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x14c",
+          "$SG47421": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x150",
+          "$SG47422": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x170",
+          "$SG47423": "??_C@_02HMLFPPOG@?5?$CJ?$AA@+0x174"
+        }
       },
       "auto_match/func_82870070.c": {
         "status": "NonMatching",
@@ -193195,10 +193285,19 @@
         ]
       },
       "auto_match/func_82A06090.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
-        ]
+          "/O2",
+          "/fp:precise"
+        ],
+        "ltcg_units": [
+          "auto_match/func_82A056D0.c"
+        ],
+        "pool_aliases": {
+          "nearDistance": "__real@3d75c28f",
+          "levelDivisor": "__real@40400000",
+          "zeroLevel": "__real@00000000"
+        }
       },
       "auto_match/func_82A063E0.c": {
         "status": "Matching",
@@ -193214,15 +193313,17 @@
         }
       },
       "auto_match/func_82A064C8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
+          "/O2",
+          "/fp:precise"
         ]
       },
       "auto_match/func_82A06798.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
+          "/O2",
+          "/fp:precise"
         ]
       },
       "auto_match/func_82A06AB8.c": {
@@ -193368,10 +193469,16 @@
         ]
       },
       "auto_match/func_82A0B708.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "pool_aliases": {
+          "__vmx@00000000bf8000003ed71a8f00000000": "lbl_8207F4D0",
+          "__vmx@000000003f8000003ed71a8f00000000": "lbl_8207F4C0",
+          "__vmx@3f800000000000003f0f670a00000000": "lbl_8207F4B0",
+          "__vmx@bf800000000000003f0f670a00000000": "lbl_8207F4A0"
+        }
       },
       "auto_match/func_82A0B9C8.c": {
         "status": "Matching",
@@ -197260,9 +197367,10 @@
         ]
       },
       "auto_match/func_82A3CF38.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O1",
+          "/Oi"
         ]
       },
       "auto_match/func_82A3D230.c": {
@@ -206927,7 +207035,12 @@
         ],
         "pool_aliases": {
           "fetchTables": "??_C@_08MNILNGP@xyzw01__?$AA@",
-          "$T3749@fn_82AB2FA8": "jumptable_820D62A8"
+          "s_vecNames": "lbl_83160640",
+          "s_scalarWidth": "lbl_83160A00",
+          "s_scalarAttr": "lbl_83160870+0xC8",
+          "s_allocNames": "lbl_83160C68",
+          "$T3726@fn_82AB2FA8": "jumptable_820D62A8",
+          "$T3795@fn_82AB3A98": "jumptable_820D62C8"
         }
       },
       "XDK/xtl/graphics/xgraphics/ucode/ssm/interface/ssmcallbacks.c": {
@@ -212705,7 +212818,7 @@
         ]
       },
       "auto_match/func_82B4BC48.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -214930,7 +215043,7 @@
         ]
       },
       "auto_match/func_82B84FB0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1",
           "/Oi"
@@ -215288,7 +215401,7 @@
         ]
       },
       "auto_match/func_82B8D5B0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -228364,9 +228477,12 @@
         ]
       },
       "auto_match/func_82C16FA8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
+        ],
+        "ltcg_units": [
+          "auto_match/func_82C16F10.c"
         ]
       },
       "auto_match/func_82C17220.c": {
@@ -228649,10 +228765,19 @@
         ]
       },
       "auto_match/func_82C1F0E0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "ltcg_units": [
+          "auto_match/func_82C1EAB8.c",
+          "auto_match/func_82C1EC50.c",
+          "auto_match/func_82C1EE20.c",
+          "auto_match/func_82C1E938.c"
+        ],
+        "pool_aliases": {
+          "__pool@_0": "lbl_820ED314"
+        }
       },
       "auto_match/func_82C1F3F8.c": {
         "status": "NonMatching",
@@ -228689,9 +228814,13 @@
         ]
       },
       "auto_match/func_82C20F00.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
+        ],
+        "ltcg_units": [
+          "auto_match/func_82C1E938.c",
+          "auto_match/func_82C1EFD0.c"
         ]
       },
       "auto_match/func_82C21328.c": {
@@ -243581,10 +243710,11 @@
           "/O2"
         ]
       },
-      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22698.c": {
-        "status": "NonMatching",
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D22698.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
+          "/O2",
+          "/QVMXReserve"
         ]
       },
       "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D229F0.cpp": {
@@ -243634,17 +243764,22 @@
           "/QVMXReserve"
         ]
       },
-      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24AC8.c": {
-        "status": "NonMatching",
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24AC8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24EC0.c": {
-        "status": "NonMatching",
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D24EC0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
-        ]
+          "/O2",
+          "/QVMXReserve"
+        ],
+        "pool_aliases": {
+          "?e@?1??null@Edge_82D24EC0@@SAABU2@XZ@4U2@B": "lbl_8323B6BC",
+          "??_B?1??null@Edge_82D24EC0@@SAABU1@XZ@51": "lbl_8323B6C4"
+        }
       },
       "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D252C0.c": {
         "status": "Matching",
@@ -243736,17 +243871,24 @@
           "/O2"
         ]
       },
-      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27FF0.c": {
-        "status": "NonMatching",
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D27FF0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "pool_aliases": {
+          "__real@3f7ff972": "lbl_821344F4"
+        }
       },
-      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28488.c": {
-        "status": "NonMatching",
+      "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28488.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "pool_aliases": {
+          "?e@?1??null@Edge_82D28488@@SAABU2@XZ@4U2@B": "lbl_8323B6BC",
+          "??_B?1??null@Edge_82D28488@@SAABU1@XZ@51": "lbl_8323B6C4"
+        }
       },
       "Havok/Common/Internal/GeometryProcessing/Mesh/hkgpMesh/func_82D28700.c": {
         "status": "NonMatching",
@@ -269728,8 +269870,8 @@
           "/O2"
         ]
       },
-      "Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18720.c": {
-        "status": "NonMatching",
+      "Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18720.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -269740,8 +269882,8 @@
           "/O2"
         ]
       },
-      "Havok/Common/Serialize/Copier/hkObjectCopier/func_82E19000.c": {
-        "status": "NonMatching",
+      "Havok/Common/Serialize/Copier/hkObjectCopier/func_82E19000.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -319000,22 +319142,26 @@
         ]
       },
       "auto_match/func_8303FD28.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
       "auto_match/func_8303FFE8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
       },
-      "auto_match/func_830402F0.c": {
-        "status": "NonMatching",
+      "auto_match/func_830402F0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "pool_aliases": {
+          "?$S1@?2??fn_830402F0@@9@4IA": "lbl_83264F20",
+          "?zero@?2??fn_830402F0@@9@4U__vector4@@B": "lbl_83264F10"
+        }
       },
       "auto_match/func_830405F8.c": {
         "status": "NonMatching",

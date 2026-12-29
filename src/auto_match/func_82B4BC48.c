@@ -74,7 +74,6 @@ unsigned int *fn_82B4BC48(Compiler_82B4BC48 *compiler, Cursor_82B4BC48 *cursor, 
     unsigned int shift;
     unsigned int instruction;
     unsigned int *word;
-    unsigned int *slot;
     unsigned int previousKind;
     unsigned int previousComponent;
 
@@ -100,25 +99,17 @@ unsigned int *fn_82B4BC48(Compiler_82B4BC48 *compiler, Cursor_82B4BC48 *cursor, 
         } while (used < count);
     }
     if (split && used < count) {
-        cursor->current = current;
+        unsigned int i;
+
         cursor->position = position;
+        cursor->current = current;
         instruction = fn_82B84350(compiler, compiler->list, 0, count);
-        if (count != 0) {
-            slot = (unsigned int *)(instruction + 0x28);
-            do {
-                *++slot = fn_82AD1978(instruction, fn_82B4BAA8(compiler, fn_82ABE870(cursor)));
-            } while (--count != 0);
-            LinkInsert(&compiler->list->head, instruction);
-            word = fn_82AD17B0(compiler, instruction);
-            if (restore) {
-                cursor->position = position;
-                cursor->current = current;
-            }
-            return word;
-        } else {
-            LinkInsert(&compiler->list->head, instruction);
-            word = fn_82AD17B0(compiler, instruction);
+        for (i = 0; i < count; i++) {
+            ((unsigned int *)(instruction + 0x2c))[i] =
+                fn_82AD1978(instruction, fn_82B4BAA8(compiler, fn_82ABE870(cursor)));
         }
+        LinkInsert(&compiler->list->head, instruction);
+        word = fn_82AD17B0(compiler, instruction);
     } else {
         word = fn_82B4BAA8(compiler, previous);
         *word = ((((used & 7) << 20) | (swizzle & 0xff)) << 5) | (*word & 0xf1ffe01f);

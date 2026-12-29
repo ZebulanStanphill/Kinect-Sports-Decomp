@@ -101,7 +101,7 @@ Entry_82B84FB0 *fn_82B84FB0(Object_82B84FB0 *self, unsigned int kind, unsigned i
     self->entries = entries;
     self->allocated = newCount;
     self->count = newCount;
-    added->descriptor = (componentCount << 3) | (kind & 7);
+    added->descriptor = ((componentCount & 0x3fff) << 3) ^ (kind & 7);
     added->components = Alloc(pool, componentCount * 8);
     if (name != 0) {
         unsigned int i;

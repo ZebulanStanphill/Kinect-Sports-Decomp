@@ -449,15 +449,14 @@ void fn_82B8D5B0(Ctx_82B8D5B0 *ctx, Operand_82B8D5B0 *startOp, unsigned char fla
                         if ((op->flags & 0x0e000000) != 0) {
                             unsigned int *flags = &dst->u.v.bits;
                             if (!IsRangeOp(dst->u.v.bf.opcode)) {
-                                unsigned int w = dst->u.v.bits;
-                                while ((w & 0x3f80) == 0x3800) {
-                                    dst = dst->outs->dstInst;
+                                if ((*flags & 0x3f80) == 0x3800) {
+                                    do {
+                                        dst = dst->outs->dstInst;
+                                    } while ((dst->u.v.bits & 0x3f80) == 0x3800);
                                     flags = &dst->u.v.bits;
-                                    w = dst->u.v.bits;
                                 }
-                                w = *flags;
-                                if (!(unsigned char)((w >> 26) & 1)) {
-                                    dst->u.v.bits = w | 0x4000000;
+                                if (!(unsigned char)((*flags >> 26) & 1)) {
+                                    dst->u.v.bits = *flags | 0x4000000;
                                     PushWorklist(wl, dst);
                                 }
                             }
@@ -482,10 +481,11 @@ void fn_82B8D5B0(Ctx_82B8D5B0 *ctx, Operand_82B8D5B0 *startOp, unsigned char fla
         } else {
             unsigned int *l = (unsigned int *)(wl->tail & ~1u);
             unsigned int *base = l - 1;
-            unsigned int n = base[2];
+            unsigned int n = l[1];
+            unsigned int rem = n - 1;
             Inst_82B8D5B0 *nextInst = (Inst_82B8D5B0 *)base[n + 3];
-            l[1] = n - 1;
-            if (n - 1 == 0) {
+            base[2] = rem;
+            if (rem == 0) {
                 unsigned int *p = (unsigned int *)((unsigned int)base & ~1u);
                 *(unsigned int *)(p[1] & ~1u) = p[0];
                 *(unsigned int *)(p[0] & ~1u) = p[1];

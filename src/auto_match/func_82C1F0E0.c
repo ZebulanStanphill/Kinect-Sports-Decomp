@@ -1,191 +1,128 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Source_82C1F0E0 Source_82C1F0E0;
 
-extern int __u64tod();
-extern int fn_82C107F8();
-extern int fn_82C1EAB8();
-extern int fn_82C1EC50();
-extern int fn_82C1EE20();
-extern float lbl_820ED314;
+struct Source_82C1F0E0 {
+    void *functions[3];
+    int (*Begin)(Source_82C1F0E0 *source, unsigned int size);
+    void *read;
+    int (*Skip)(Source_82C1F0E0 *source, unsigned int size);
+};
 
-void fn_82C1F0E0(unsigned int r3, unsigned int r4, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+typedef struct Header_82C1F0E0 {
+    char pad0[8];
+    unsigned int packetSize;
+    unsigned int packetCount;
+    unsigned int playTime;
+    unsigned int preroll;
+    unsigned int sendTime;
+    unsigned int bitRate;
+    unsigned int flags;
+    char pad24[6];
+    short propertyCount;
+} Header_82C1F0E0;
+
+typedef struct Stream_82C1F0E0 {
+    Source_82C1F0E0 *source;
+    Header_82C1F0E0 *header;
+    unsigned __int64 position;
+    char pad10[0x4c - 0x10];
+    int swapBytes;
+    char pad50[0xe0 - 0x50];
+    void *allocator;
+} Stream_82C1F0E0;
+
+typedef struct Reader_82C1F0E0 {
+    char pad0[0x1c];
+    Stream_82C1F0E0 *stream;
+} Reader_82C1F0E0;
+
+extern int fn_82C107F8(void *allocator, int tag, unsigned int flags, unsigned int size);
+extern int fn_82C1EE20(Reader_82C1F0E0 *self, void *guid, unsigned char **data, unsigned int *count,
+                       unsigned int *remaining);
+extern int fn_82C1EC50(Reader_82C1F0E0 *self, unsigned __int64 *value, unsigned char **data,
+                       unsigned int *count, unsigned int *remaining);
+extern int fn_82C1EAB8(Reader_82C1F0E0 *self, unsigned int *value, unsigned char **data, unsigned int *count,
+                       unsigned int *remaining);
+
+static __forceinline unsigned int Milliseconds(unsigned __int64 time)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
-    unsigned int ctr = 0;
+    return (unsigned int)((float)(time >> 32) * 429496.7296f) + (unsigned int)time / 10000;
+}
 
-    *(double *)((stack + (-64))) = (double)(f31);
-    r10 = 0;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r11 = r4;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r10);
-    r30 = r3;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r10);
-    r9 = 80;
-    r4 = 80;
-    r8 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r8;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (12))));
-    r26 = r11 + (-24);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r9);
-    ctr = r7;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (42))));
-    r9 = (unsigned int)(short)r10;
-    if (((int)(r9) <= (int)(0))) goto L_82C1F15C;
-L_82C1F148:
-    r3 = 0x80500000u;
-    r3 = r3 | 0xCu;
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return;
-L_82C1F15C:
-    if (((r26) < (80))) goto L_82C1F148;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (128);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EE20(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (128);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EC50(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (128);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EC50(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (104);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EC50(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (112);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EC50(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (120);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EC50(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (128);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EC50(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (100);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EAB8(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EAB8(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (92);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EAB8(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (88);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r30;
-    r3 = (unsigned int)fn_82C1EAB8(r3, r4, r5, r6, r7);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)((stack + (104))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (112))));
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r29);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(unsigned int *)(((char *)(r8) + (12))) = (unsigned int)(r10);
-    r3 = (unsigned int)__u64tod(r3, r4, r5);
-    f0 = ((double)(float)(f1));
-    r7 = (unsigned int)&lbl_820ED314;
-    r5 = (r30 & 0xFFFFFFFFu);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r27 = 10000;
-    r28 = (unsigned int)(*(const unsigned __int64 *)((stack + (120))));
-    r11 = (r5 / r27);
-    f31 = (double)(*(const float *)((&lbl_820ED314)));
-    f13 = (double)(float)(f0 * f31);
-    *(double *)((stack + (120))) = (double)(f12);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (124))));
-    r4 = r10 + r11;
-    *(unsigned int *)(((char *)(r6) + (16))) = (unsigned int)(r4);
-    r3 = (unsigned int)__u64tod(r3, r4, r5);
-    f11 = ((double)(float)(f1));
-    r3 = (r28 & 0xFFFFFFFFu);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r5 = 0x000B0000u;
-    r11 = (r3 / r27);
-    r3 = (unsigned int)(*(const unsigned __int64 *)((stack + (128))));
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r6 = r29;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r5 = r5 | 0x40u;
-    r4 = 6;
-    f10 = (double)(float)(f11 * f31);
-    *(double *)((stack + (128))) = (double)(f9);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    r11 = r10 + r11;
-    *(unsigned int *)(((char *)(r9) + (24))) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(unsigned int *)(((char *)(r10) + (20))) = (unsigned int)(r3);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(unsigned int *)(((char *)(r9) + (28))) = (unsigned int)(r7);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(unsigned int *)(((char *)(r7) + (32))) = (unsigned int)(r8);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (42))));
-    r10 = r3 + (1);
-    *(unsigned short *)(((char *)(r11) + (42))) = (unsigned short)(r10);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (224))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r11 = r26 - r8;
-    r30 = r11 + (-80);
-    r3 = (unsigned int)fn_82C107F8(r3, r4, r5, r6);
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    if (((r30) == (0))) goto L_82C1F3E8;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r30;
-    r3 = r11;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((int)(r3) < (int)(0))) goto L_82C1F3E8;
-    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (8))));
-    r11 = r11 + r10;
-    *(unsigned __int64 *)(((char *)(r31) + (8))) = (unsigned __int64)(r11);
-L_82C1F3E8:
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return;
+int fn_82C1F0E0(Reader_82C1F0E0 *self, unsigned int objectSize)
+{
+    Stream_82C1F0E0 *stream = self->stream;
+    unsigned char *data = 0;
+    unsigned int count = 0;
+    unsigned int size = objectSize - 24;
+    unsigned int remaining;
+
+    struct {
+        unsigned int a, b, c, d;
+    } guid;
+
+    unsigned __int64 fileSize, created, packets, play, send, preroll;
+    unsigned int flags, minPacket, maxPacket, bitRate, skip;
+    int hr;
+
+    remaining = 80;
+    hr = stream->source->Begin(stream->source, 80);
+    if (hr < 0)
+        return hr;
+    if (stream->header->propertyCount > 0)
+        return 0x8050000c;
+    if (size < 80)
+        return 0x8050000c;
+    hr = fn_82C1EE20(self, &guid, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+    hr = fn_82C1EC50(self, &fileSize, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+    hr = fn_82C1EC50(self, &created, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+    hr = fn_82C1EC50(self, &packets, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+    hr = fn_82C1EC50(self, &play, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+    hr = fn_82C1EC50(self, &send, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+    hr = fn_82C1EC50(self, &preroll, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+    hr = fn_82C1EAB8(self, &flags, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+    hr = fn_82C1EAB8(self, &minPacket, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+    hr = fn_82C1EAB8(self, &maxPacket, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+    hr = fn_82C1EAB8(self, &bitRate, &data, &count, &remaining);
+    if (hr < 0)
+        return hr;
+
+    stream->header->packetSize = maxPacket;
+    stream->header->packetCount = (unsigned int)packets;
+    stream->header->playTime = Milliseconds(play);
+    stream->header->sendTime = Milliseconds(send);
+    stream->header->preroll = (unsigned int)preroll;
+    stream->header->bitRate = bitRate;
+    stream->header->flags = flags;
+    ++stream->header->propertyCount;
+    skip = size - count - 80;
+    hr = fn_82C107F8(stream->allocator, 6, 0xb0040, maxPacket);
+    if (hr < 0)
+        return hr;
+    if (skip) {
+        hr = stream->source->Skip(stream->source, skip);
+        if (hr < 0)
+            return hr;
+        stream->position += skip;
+    }
+    return hr;
 }

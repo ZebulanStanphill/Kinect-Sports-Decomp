@@ -373,7 +373,7 @@ address	function	unit	original_file	evidence
 0x8285B8D8	fn_8285B8D8	auto_match/func_8285B8D8.c	D3DX/libpng-1.0.5/pngrutil.c	upstream
 0x82866528	fn_82866528	R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82866528.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	assert
 0x82867C60	fn_82867C60	R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867C60.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	assert
-0x82867E68	fn_82867E68	R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867E68.c	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	assert
+0x82867E68	fn_82867E68	R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseFacade/func_82867E68.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseFacade.cpp	assert
 0x8286F158	fn_8286F158	R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F158.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseBankFactory.cpp	assert
 0x8286F3A8	fn_8286F3A8	R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F3A8.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseBankFactory.cpp	assert
 0x8286F640	fn_8286F640	R1SDK/r1sdk/sdk/soundscape/src/Wwise/WwiseBankFactory/func_8286F640.cpp	D:\Work\R1SDK\Olympus_testing\r1sdk\sdk\soundscape\src\Wwise\WwiseBankFactory.cpp	assert
@@ -1048,8 +1048,8 @@ address	function	unit	original_file	evidence
 0x82E17878	fn_82E17878	Havok/Common/Serialize/Util/hkObjectInspector/func_82E17878.cpp	.\Util\hkObjectInspector.cpp	assert
 0x82E17FC8	fn_82E17FC8	Havok/Common/Serialize/Copier/hkObjectCopier/func_82E17FC8.cpp	.\Copier\hkObjectCopier.cpp	assert
 0x82E18418	fn_82E18418	Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18418.cpp	.\Copier\hkObjectCopier.cpp	assert
-0x82E18720	fn_82E18720	Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18720.c	.\Copier\hkObjectCopier.cpp	assert
-0x82E19000	fn_82E19000	Havok/Common/Serialize/Copier/hkObjectCopier/func_82E19000.c	.\Copier\hkObjectCopier.cpp	assert
+0x82E18720	fn_82E18720	Havok/Common/Serialize/Copier/hkObjectCopier/func_82E18720.cpp	.\Copier\hkObjectCopier.cpp	assert
+0x82E19000	fn_82E19000	Havok/Common/Serialize/Copier/hkObjectCopier/func_82E19000.cpp	.\Copier\hkObjectCopier.cpp	assert
 0x82E19DD8	fn_82E19DD8	Havok/Common/Serialize/Util/hkStructureLayout/func_82E19DD8.cpp	.\Util\hkStructureLayout.cpp	assert
 0x82E1E918	fn_82E1E918	LogUploader/LogWriter.cpp	.\LogWriter.cpp	assert
 0x82E1F268	fn_82E1F268	LogUploader/LogWriter.cpp	.\LogWriter.cpp	assert
