@@ -1,121 +1,107 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Display_8242D178 {
+    char pad[0x1d0];
+    int mode;
+} Display_8242D178;
 
-extern unsigned int fn_822ABA88();
-extern int fn_8242C410();
-extern unsigned int fn_82F65350();
-extern unsigned int lbl_83265A28;
+typedef struct Slot_8242D178 {
+    char pad[0x44];
+    unsigned char lane;
+} Slot_8242D178;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Player_8242D178 {
+    char pad[0x14];
+    Display_8242D178 *display;
+    char gap[0x108];
+    int active;
+    char rest[0x7c];
+    Slot_8242D178 *slot;
+} Player_8242D178;
 
-void fn_8242D178(void *param_1)
+typedef struct Entry_8242D178 {
+    void **maps;
+    char pad[12];
+    int selected;
+} Entry_8242D178;
 
+typedef struct Entries_8242D178 {
+    Entry_8242D178 **begin, **end;
+} Entries_8242D178;
+
+typedef struct State_8242D178 {
+    char pad[0xbc];
+    unsigned count;
+} State_8242D178;
+
+typedef struct Race_8242D178 {
+    char pad[8];
+    Entries_8242D178 *entries;
+    char gap[0x168];
+    State_8242D178 *state;
+} Race_8242D178;
+
+extern const float lbl_821CA45C[], lbl_82192604, lbl_821916FC;
+extern unsigned lbl_83265A28;
+extern unsigned fn_82F65350(void);
+extern Player_8242D178 *fn_822ABA88(void *, unsigned);
+extern int fn_8242C410(Race_8242D178 *);
+
+static __forceinline unsigned RandomIndex(unsigned limit)
 {
-  unsigned int stack0x00000000 = 0;
-
-  undefined4 uVar1;
-  int *piVar2;
-  ulonglong uVar3;
-  uint uVar4;
-  uint uVar5;
-  int iVar6;
-  int iVar7;
-  longlong lVar8;
-  longlong lVar9;
-  ulonglong uVar10;
-  ulonglong uVar11;
-  uint uVar12;
-  ulonglong uVar13;
-  ulonglong uVar14;
-  uint uVar15;
-  
-  uVar3 = ZEXT48(&stack0x00000000);
-  uVar15 = 2;
-  uVar4 = *(uint *)(*(int *)((int)param_1 + 0x174) + 0xbc);
-  uVar11 = (ulonglong)uVar4;
-  if (uVar11 < 3) {
-    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-    uVar10 = (ulonglong)
-             (uint)(int)(((float)(lbl_83265A28 & 0x7fffff | 0x3f800000) - 1.0) * 3.0 + 2.0);
-  }
-  else {
-    uVar10 = 2;
-  }
-  uVar13 = ((ulonglong)uVar4 & 0x3fffffff) * 4 + (uVar3 - 0x80);
-  if (((uVar13 & 0xffffffff) != (uVar3 - 0x60 & 0xffffffff)) &&
-     (uVar14 = uVar13 + 4, (uVar14 & 0xffffffff) != (uVar3 - 0x60 & 0xffffffff))) {
-    do {
-      uVar12 = 0x7fff;
-      uVar4 = fn_82F65350();
-      uVar4 = uVar4 & 0x7fff;
-      if (0x7fff < uVar15) {
-        do {
-          if (uVar12 == 0xffffffff) break;
-          uVar5 = fn_82F65350();
-          uVar4 = uVar4 << 0xf | uVar5 & 0x7fff;
-          uVar12 = uVar12 << 0xf | 0x7fff;
-        } while (uVar12 < uVar15);
-      }
-      uVar1 = *(undefined4 *)uVar14;
-      iVar7 = (uVar4 / uVar15) * uVar15;
-      uVar15 = uVar15 + 1;
-      iVar7 = (uVar4 - iVar7) * 4;
-      *(undefined4 *)uVar14 = *(undefined4 *)(iVar7 + (int)uVar13);
-      uVar14 = uVar14 + 4;
-      *(undefined4 *)(iVar7 + (int)uVar13) = uVar1;
-    } while ((uVar14 & 0xffffffff) != (uVar3 - 0x60 & 0xffffffff));
-  }
-  uVar13 = uVar11 - 1;
-  if (-1 < (longlong)uVar13) {
-    lVar9 = (uVar13 & 0x3fffffff) * 4 + (uVar3 - 0x7c);
-    lVar8 = (uVar13 + uVar10 & 0x3fffffff) * 4 + (uVar3 - 0x7c);
-    do {
-      uVar1 = *(undefined4 *)((int)lVar9 + -4);
-      lVar9 = lVar9 + -4;
-      *(undefined4 *)lVar9 = *(undefined4 *)((int)lVar8 + -4);
-      lVar8 = lVar8 + -4;
-      *(undefined4 *)lVar8 = uVar1;
-      uVar11 = uVar11 - 1;
-    } while (uVar11 != 0);
-  }
-  uVar11 = 0;
-  lVar9 = uVar3 - 0x80;
-  do {
-    iVar7 = *(int *)lVar9;
-    iVar6 = **(int **)((int)param_1 + 8);
-    if (iVar7 < (*(int **)((int)param_1 + 8))[1] - iVar6 >> 2) {
-      piVar2 = *(int **)(iVar7 * 4 + iVar6);
-      uVar4 = fn_822ABA88(*(void **)(piVar2[4] * 4 + *piVar2),0);
-      *(char *)(*(int *)(uVar4 + 0x1a0) + 0x44) = (char)uVar11;
-      iVar6 = fn_8242C410(param_1);
-      if (iVar7 < iVar6) {
-        *(undefined4 *)(uVar4 + 0x120) = 1;
-      }
-      else {
-        *(undefined4 *)(uVar4 + 0x120) = 0;
-        *(undefined4 *)(*(int *)(uVar4 + 0x14) + 0x1d0) = 1;
-      }
+    unsigned mask = 0x7fff;
+    unsigned value = fn_82F65350() & mask;
+    while (mask < limit && mask != ~0u) {
+        value = (value << 15) | (fn_82F65350() & 0x7fff);
+        mask = (mask << 15) | 0x7fff;
     }
-    uVar11 = uVar11 + 1;
-    lVar9 = lVar9 + 4;
-  } while ((uVar11 & 0xffffffff) < 8);
-  return;
+    return value % limit;
+}
+
+void fn_8242D178(Race_8242D178 *self)
+{
+    int lanes[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+    unsigned count = self->state->count;
+    int shift, index;
+    unsigned lane;
+    int *first, *current;
+    if (count > 2)
+        shift = 2;
+    else {
+        union {
+            unsigned bits;
+            float value;
+        } random;
+
+        lbl_83265A28 = lbl_83265A28 * 1664525u + 1013904223u;
+        random.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+        shift = (int)((random.value - lbl_821CA45C[1]) * lbl_82192604 + lbl_821916FC);
+    }
+    first = lanes + count;
+    if (first != lanes + 8) {
+        unsigned range = 2;
+        for (current = first + 1; current != lanes + 8; ++current) {
+            unsigned pick = RandomIndex(range++);
+            int tmp = *current;
+            *current = first[pick];
+            first[pick] = tmp;
+        }
+    }
+    for (index = (int)count - 1; index >= 0; --index) {
+        int tmp = lanes[index];
+        lanes[index] = lanes[index + shift];
+        lanes[index + shift] = tmp;
+    }
+    for (lane = 0; lane < 8; ++lane) {
+        int id = lanes[lane];
+        Entries_8242D178 *entries = self->entries;
+        if (id < entries->end - entries->begin) {
+            Entry_8242D178 *entry = self->entries->begin[id];
+            Player_8242D178 *player = fn_822ABA88(entry->maps[entry->selected], 0);
+            player->slot->lane = (unsigned char)lane;
+            if (id >= fn_8242C410(self)) {
+                player->active = 0;
+                player->display->mode = 1;
+            } else
+                player->active = 1;
+        }
+    }
 }

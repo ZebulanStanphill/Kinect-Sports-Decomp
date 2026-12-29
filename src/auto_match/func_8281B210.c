@@ -1,147 +1,113 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef void (*Handler_8281B210)(void);
 
-extern unsigned int DAT_8320a5fc;
-extern unsigned int DAT_8320a600;
-extern unsigned int DAT_8320a604;
-extern unsigned int DAT_8320a608;
-extern unsigned int DAT_8320a60c;
-extern unsigned int DAT_8320a610;
-extern unsigned int DAT_8320a614;
-extern unsigned int DAT_8320a61c;
-extern unsigned int DAT_8320a620;
-extern unsigned int DAT_8320a624;
-extern unsigned int DAT_8320a62c;
-extern unsigned int DAT_8320a630;
-extern int fn_82819110();
-extern int fn_8281A158();
-extern int fn_8281A5C8();
-extern int fn_8281AA88();
-extern int fn_8281AB10();
-extern int fn_8281AB58();
-extern int fn_8281ABA8();
-extern int fn_8281ABE0();
-extern int fn_8281ADC8();
-extern int fn_8281AE38();
-extern int fn_8281AEC0();
-extern int fn_8281AFD8();
-extern int fn_8281B088();
-extern void fn_8281C4B0();
-extern int fn_82822DC8();
-extern int fn_82822F60();
-extern void fn_82A1F248();
-extern unsigned int lbl_8320A5F8;
-extern int memset();
+typedef struct Ops_8281B210 {
+    Handler_8281B210 alloc, contains, realloc, free, size, setDebug, getDebug, setAllocation;
+    Handler_8281B210 setAlignment, check, checkAllocation, iterate, report, print;
+    int ready;
+} Ops_8281B210;
 
-/* WARNING: Inlined function: __savegprlr_19 */
+typedef struct Block_8281B210 {
+    char links[0x20];
+    void *base;
+    unsigned size, reserved;
+    short prev, next, left, right, index;
+    char pad[6];
+    int tail;
+} Block_8281B210;
 
-void fn_8281B210(int *param_1,short param_2,ulonglong param_3,longlong param_4,longlong param_5,
-                longlong param_6,ulonglong param_7)
+typedef struct Heap_8281B210 {
+    char prefix[0x10];
+    Ops_8281B210 *ops;
+    char pad[0x18];
+    unsigned admin, data, available;
+    char gap[0x44];
+    Block_8281B210 *blocks;
+    unsigned short capacity, count, cursor, reserved;
+    Block_8281B210 used, free;
+    short last;
+} Heap_8281B210;
 
+extern Ops_8281B210 lbl_8320A5F8;
+extern void *memset(void *, int, unsigned);
+extern unsigned fn_82A1F248(void *);
+extern void fn_82819110(Heap_8281B210 *, unsigned, unsigned);
+extern void fn_8281C4B0(const char *, ...);
+extern void fn_82822DC8(void *);
+extern void fn_82822F60(void *, void *, Handler_8281B210, int);
+extern void fn_8281B088(void), fn_8281A158(void), fn_8281AA88(void), fn_8281ADC8(void);
+extern void fn_8281AFD8(void), fn_8281AB10(void), fn_8281AB58(void), fn_8281AE38(void);
+extern void fn_8281AEC0(void), fn_8281A5C8(void), fn_8281ABA8(void), fn_8281ABE0(void);
+extern void fn_82819260(void), fn_82819288(void);
+
+void fn_8281B210(Heap_8281B210 **out, int count, Heap_8281B210 *heap, char *limit, char *start, char *end,
+                 unsigned flags)
 {
-  int iVar1;
-  int iVar2;
-  ulonglong uVar3;
-  short sVar4;
-  int iVar5;
-  longlong lVar6;
-  longlong lVar7;
-  
-  uVar3 = param_3;
-  fn_82A1F248();
-  if ((uVar3 & 0x600) == 0) {
-    if (DAT_8320a630 == 0) {
-      memset(0xffffffff8320a5f8,0,0x38);
-      lbl_8320A5F8 = fn_8281B088;
-      DAT_8320a5fc = fn_8281A158;
-      DAT_8320a608 = fn_8281AA88;
-      DAT_8320a604 = fn_8281ADC8;
-      DAT_8320a624 = fn_8281AFD8;
-      DAT_8320a60c = fn_8281AB10;
-      DAT_8320a610 = fn_8281AB58;
-      DAT_8320a600 = fn_8281AE38;
-      DAT_8320a61c = fn_8281AEC0;
-      DAT_8320a62c = fn_8281A5C8;
-      DAT_8320a614 = fn_8281ABA8;
-      DAT_8320a620 = fn_8281ABE0;
-      DAT_8320a630 = 1;
+    unsigned size, metadata;
+    Block_8281B210 *blocks;
+    short i;
+    if (fn_82A1F248(heap) & 0x600) {
+        *out = 0;
+        return;
     }
-    param_6 = param_6 - param_5;
-    lVar6 = (param_4 - param_3) + -0x10c;
-    if ((param_7 & 2) != 0) {
-      memset(param_5,0xee,param_6);
+    if (!lbl_8320A5F8.ready) {
+        memset(&lbl_8320A5F8, 0, 0x38);
+        lbl_8320A5F8.alloc = fn_8281B088;
+        lbl_8320A5F8.contains = fn_8281A158;
+        lbl_8320A5F8.size = fn_8281AA88;
+        lbl_8320A5F8.free = fn_8281ADC8;
+        lbl_8320A5F8.iterate = fn_8281AFD8;
+        lbl_8320A5F8.setDebug = fn_8281AB10;
+        lbl_8320A5F8.getDebug = fn_8281AB58;
+        lbl_8320A5F8.realloc = fn_8281AE38;
+        lbl_8320A5F8.check = fn_8281AEC0;
+        lbl_8320A5F8.print = fn_8281A5C8;
+        lbl_8320A5F8.setAllocation = fn_8281ABA8;
+        lbl_8320A5F8.checkAllocation = fn_8281ABE0;
+        lbl_8320A5F8.ready = 1;
     }
-    fn_82819110(param_3,param_6,param_7);
-    lVar7 = param_3 + 0x10c;
-    iVar1 = (int)param_3;
-    *(code ***)(iVar1 + 0x10) = &lbl_8320A5F8;
-    *(int *)(iVar1 + 0x7c) = (int)lVar7;
-    *(undefined2 *)(iVar1 + 0x82) = 0;
-    *(undefined2 *)(iVar1 + 0x84) = 0;
-    *(short *)(iVar1 + 0x80) = param_2;
-    *(undefined2 *)(iVar1 + 0x108) = 0xffff;
-    memset(lVar7,0,lVar6);
-    iVar5 = 0;
-    if (0 < param_2) {
-      do {
-        sVar4 = (short)iVar5 + 1;
-        iVar2 = iVar5 * 0x40 + (int)lVar7;
-        *(short *)(iVar2 + 0x34) = (short)iVar5;
-        iVar5 = (int)sVar4;
-        *(undefined2 *)(iVar2 + 0x2e) = 0xffff;
-        *(undefined2 *)(iVar2 + 0x2c) = 0xffff;
-        *(undefined2 *)(iVar2 + 0x30) = 0xffff;
-        *(undefined2 *)(iVar2 + 0x32) = 0xffff;
-      } while (sVar4 < param_2);
+    size = end - start;
+    metadata = limit - (char *)heap - sizeof(*heap);
+    if (flags & 2)
+        memset(start, 0xee, size);
+    fn_82819110(heap, size, flags);
+    blocks = (Block_8281B210 *)(heap + 1);
+    heap->ops = &lbl_8320A5F8;
+    heap->blocks = blocks;
+    heap->capacity = count;
+    heap->count = 0;
+    heap->cursor = 0;
+    heap->last = -1;
+    memset(blocks, 0, metadata);
+    for (i = 0; i < (short)(unsigned short)count; ++i) {
+        blocks[i].index = i;
+        blocks[i].next = -1;
+        blocks[i].prev = -1;
+        blocks[i].left = -1;
+        blocks[i].right = -1;
     }
-    *(short *)(iVar1 + 0x82) = *(short *)(iVar1 + 0x82) + 1;
-    *(int *)(iVar1 + 300) = (int)param_5;
-    *(int *)(iVar1 + 0x130) = (int)param_6;
-    *(undefined2 *)(iVar1 + 0x138) = 0xffff;
-    *(undefined2 *)(iVar1 + 0x13a) = 0xffff;
-    *(undefined2 *)(iVar1 + 0x13c) = 0xffff;
-    *(undefined2 *)(iVar1 + 0x13e) = 0xffff;
-    iVar5 = (int)lVar6;
-    *(int *)(iVar1 + 0x34) = *(int *)(iVar1 + 0x34) - iVar5;
-    *(int *)(iVar1 + 0x2c) = *(int *)(iVar1 + 0x2c) + iVar5;
-    *param_1 = iVar1;
-    if ((param_7 & 0x10) != 0) {
-      fn_8281C4B0();
-    }
-    memset(param_3 + 0x88,0,0x40);
-    lVar6 = param_3 + 200;
-    *(undefined4 *)(iVar1 + 0xa8) = 0xffffffff;
-    *(undefined4 *)(iVar1 + 0xac) = 0;
-    memset(lVar6,0,0x40);
-    *(undefined4 *)(iVar1 + 0xe8) = 0xffffffff;
-    *(undefined4 *)(iVar1 + 0xec) = 0;
-    *(undefined4 *)(iVar1 + 0xc4) = 0xffffffff;
-    fn_82822DC8(param_3 + 0x88);
-    fn_82822DC8(lVar6);
-    fn_82822DC8(param_3 + 0xd8);
-    fn_82822F60(lVar6,lVar7,0xffffffff82819260,0);
-    fn_82822F60(param_3 + 0xd8,param_3 + 0x11c,0xffffffff82819288,0);
-  }
-  else {
-    *param_1 = 0;
-  }
-  return;
+    ++heap->count;
+    blocks->base = start;
+    blocks->size = size;
+    blocks->prev = -1;
+    blocks->next = -1;
+    blocks->left = -1;
+    blocks->right = -1;
+    heap->available -= metadata;
+    heap->admin += metadata;
+    *out = heap;
+    if (flags & 0x10)
+        fn_8281C4B0("mm.new.gen2/ext2: %p (%d, %p, %p, %p, %p, %d)\n", heap, count, heap, limit, start, end,
+                    flags);
+    memset(&heap->used, 0, sizeof(heap->used));
+    heap->used.base = (void *)-1;
+    heap->used.size = 0;
+    memset(&heap->free, 0, sizeof(heap->free));
+    heap->free.base = (void *)-1;
+    heap->free.size = 0;
+    heap->used.tail = -1;
+    fn_82822DC8(&heap->used);
+    fn_82822DC8(&heap->free);
+    fn_82822DC8(heap->free.links + 0x10);
+    fn_82822F60(&heap->free, blocks, fn_82819260, 0);
+    fn_82822F60(heap->free.links + 0x10, blocks->links + 0x10, fn_82819288, 0);
 }

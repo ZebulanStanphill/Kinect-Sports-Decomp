@@ -1,166 +1,125 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Params_82653160 {
+    unsigned width, height;
+    int colorFormat;
+    unsigned count, samples;
+    unsigned pad14[4];
+    int useDepth, depthFormat;
+    unsigned pad2c[3];
+    int externalColor, externalFront, frontFormat;
+    unsigned pad44[7];
+    unsigned display[7];
+} Params_82653160;
 
-extern int VdQueryVideoMode();
-extern int fn_8263A1B8();
-extern int fn_8263A508();
-extern void fn_8263A8C8();
-extern void fn_8263A998();
-extern int fn_8263C7F0();
-extern int fn_8263C910();
-extern void fn_82655F40();
-extern int memcpy();
+typedef struct Device_82653160 {
+    char pad0[0x35bc];
+    Params_82653160 params;
+    char pad3638[0x3abc - 0x3638];
+    void *depth, *front, *color;
+    char pad3ac8[0x421c - 0x3ac8];
+    int mask;
+    char pad4220[0x5500 - 0x4220];
+    unsigned width, height, pitch, refresh;
+} Device_82653160;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Mode_82653160 {
+    unsigned width, height, flags[3];
+    float refresh;
+    unsigned reserved[6];
+} Mode_82653160;
 
-undefined8 fn_82653160(void *param_1,undefined4 *param_2)
+typedef struct Ramp_82653160 {
+    unsigned short red[256], green[256], blue[256];
+} Ramp_82653160;
 
+extern void VdQueryVideoMode(Mode_82653160 *);
+extern void *fn_8263C7F0(unsigned, unsigned, unsigned, unsigned, unsigned, int, int, int);
+extern void *fn_8263C910(unsigned, unsigned, int, unsigned, unsigned);
+extern void fn_8263A1B8(Device_82653160 *, unsigned, void *);
+extern void fn_8263A508(Device_82653160 *, void *);
+extern void fn_82655F40(Device_82653160 *, unsigned *);
+extern void fn_8263A8C8(Device_82653160 *, Ramp_82653160 *);
+extern void fn_8263A998(Device_82653160 *, Ramp_82653160 *);
+
+int fn_82653160(Device_82653160 *self, Params_82653160 *params)
 {
-  ulonglong uVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 uVar6;
-  uint uVar7;
-  short sVar8;
-  int iVar11;
-  undefined8 uVar9;
-  longlong lVar10;
-  ulonglong uVar12;
-  short *psVar13;
-  uint uVar14;
-  uint uVar15;
-  undefined4 uStack_690;
-  undefined4 uStack_68c;
-  float fStack_67c;
-  undefined1 auStack_660 [1022];
-  short asStack_262 [261];
-  
-  uVar15 = param_2[0x10];
-  uVar2 = *param_2;
-  uVar3 = param_2[1];
-  uVar4 = param_2[4];
-  uVar5 = param_2[10];
-  uVar6 = param_2[2];
-  if ((uVar15 == 0) || (uVar15 == 0x28280186)) {
-    uVar15 = 0x28280000;
-LAB_826531c8:
-    uVar15 = uVar15 | 0x106;
-  }
-  else {
-    if (uVar15 == 0x18280186) {
-      uVar15 = 0x18280000;
-      goto LAB_826531c8;
+    unsigned width = params->width, height = params->height;
+    unsigned samples = params->samples;
+    int depth = params->depthFormat, color = params->colorFormat, format = params->frontFormat;
+    unsigned index, type, i;
+    Mode_82653160 mode;
+    Ramp_82653160 ramp;
+    if (!format) {
+        /* Both cases resolve to the same default format. The original still
+           extracts the color format when no front format was supplied. */
+        type = color & 63;
+        if (type == 7 || type == 54)
+            format = 0x28280106;
+        else
+            format = 0x28280106;
+    } else if (format == 0x28280186)
+        format = 0x28280106;
+    else if (format == 0x18280186)
+        format = 0x18280106;
+    else if (format == 0x282801b6)
+        format = 0x28280136;
+    else if (format == 0x182801b6)
+        format = 0x18280136;
+    index = format & 63;
+    type = format & 63;
+    if (type == 0x32)
+        type = 6;
+    else if (type == 7)
+        type = 0x36;
+    VdQueryVideoMode(&mode);
+    self->width = mode.width;
+    self->pitch = mode.width;
+    self->refresh = (unsigned)(mode.refresh + 0.5f);
+    self->height = mode.height;
+    if (!params->externalFront) {
+        void *front = fn_8263C7F0(width, height, 1, 1, 0, format, 0, 3);
+        if (!front)
+            return 0;
+        self->front = front;
     }
-    if (uVar15 == 0x282801b6) {
-      uVar15 = 0x28280000;
-LAB_826531fc:
-      uVar15 = uVar15 | 0x136;
+    if (!params->externalColor) {
+        void *surface = fn_8263C910(width, height, color, samples, 0);
+        if (!surface)
+            return 0;
+        self->color = surface;
+        fn_8263A1B8(self, 0, surface);
     }
-    else if (uVar15 == 0x182801b6) {
-      uVar15 = 0x18280000;
-      goto LAB_826531fc;
+    if (params->useDepth) {
+        void *surface = fn_8263C910(width, height, depth, samples, 0);
+        if (!surface)
+            return 0;
+        self->depth = surface;
+        fn_8263A508(self, surface);
     }
-  }
-  uVar7 = uVar15 & 0x3f;
-  if (uVar7 == 0x32) {
-    uVar14 = 6;
-  }
-  else {
-    uVar14 = uVar7;
-    if (uVar7 == 7) {
-      uVar14 = 0x36;
+    self->params = *params;
+    if ((format & 0x3ffc0000) != 0x24900000)
+        self->params.frontFormat = index | 0x28280100;
+    fn_82655F40(self, params->display);
+    if (type == 7 || type == 0x36) {
+        for (i = 0; i < 128; i++) {
+            unsigned short value = (unsigned short)(i * 65535 / 127);
+            unsigned short delta = (unsigned short)((i + 1) * 65535 / 127 - value);
+            ramp.red[2 * i] = value;
+            ramp.green[2 * i] = value;
+            ramp.blue[2 * i] = value;
+            ramp.red[2 * i + 1] = delta;
+            ramp.green[2 * i + 1] = delta;
+            ramp.blue[2 * i + 1] = delta;
+        }
+        fn_8263A998(self, &ramp);
+    } else {
+        for (i = 0; i < 256; i++) {
+            unsigned short value = (unsigned short)((i * 1023 / 255) << 6);
+            ramp.red[i] = value;
+            ramp.green[i] = value;
+            ramp.blue[i] = value;
+        }
+        fn_8263A8C8(self, &ramp);
     }
-  }
-  VdQueryVideoMode(&uStack_690);
-  *(undefined4 *)((int)param_1 + 0x5500) = uStack_690;
-  *(undefined4 *)((int)param_1 + 0x5508) = uStack_690;
-  *(int *)((int)param_1 + 0x550c) = (int)(longlong)(fStack_67c + 0.5);
-  *(undefined4 *)((int)param_1 + 0x5504) = uStack_68c;
-  if (param_2[0xf] == 0) {
-    iVar11 = fn_8263C7F0(uVar2,uVar3,1,1,0,uVar15,0,3);
-    if (iVar11 != 0) {
-      *(int *)((int)param_1 + 0x3ac0) = iVar11;
-      goto LAB_826532a0;
-    }
-LAB_82653294:
-    uVar9 = 0;
-  }
-  else {
-LAB_826532a0:
-    if (param_2[0xe] == 0) {
-      lVar10 = fn_8263C910(uVar2,uVar3,uVar6,uVar4,0);
-      if (lVar10 == 0) goto LAB_82653294;
-      *(int *)((int)param_1 + 0x3ac4) = (int)lVar10;
-      fn_8263A1B8(param_1,0);
-    }
-    if (param_2[9] != 0) {
-      lVar10 = fn_8263C910(uVar2,uVar3,uVar5,uVar4,0);
-      if (lVar10 == 0) goto LAB_82653294;
-      *(int *)((int)param_1 + 0x3abc) = (int)lVar10;
-      fn_8263A508(param_1);
-    }
-    memcpy((int)param_1 + 0x35bc,param_2,0x7c);
-    if ((uVar15 & 0x3ffc0000) != 0x24900000) {
-      *(uint *)((int)param_1 + 0x35fc) = uVar7 | 0x28280100;
-    }
-    fn_82655F40(param_1,param_2 + 0x18);
-    if ((uVar14 == 7) || (uVar14 == 0x36)) {
-      uVar12 = 0;
-      psVar13 = asStack_262;
-      lVar10 = 0x80;
-      do {
-        sVar8 = (short)((uVar12 & 0xffffffff) / 0x7f);
-        uVar12 = uVar12 + 0xffff;
-        psVar13[-0x1ff] = sVar8;
-        psVar13[-0xff] = sVar8;
-        psVar13[1] = sVar8;
-        sVar8 = (short)((uVar12 & 0xffffffff) / 0x7f) - sVar8;
-        psVar13[-0x1fe] = sVar8;
-        psVar13[-0xfe] = sVar8;
-        psVar13 = psVar13 + 2;
-        *psVar13 = sVar8;
-        lVar10 = lVar10 + -1;
-      } while (lVar10 != 0);
-      fn_8263A998((int)param_1,(int)auStack_660);
-    }
-    else {
-      uVar12 = 0;
-      psVar13 = asStack_262;
-      lVar10 = 0x100;
-      do {
-        uVar1 = uVar12 & 0xffffffff;
-        uVar12 = uVar12 + 0x3ff;
-        sVar8 = (short)(uVar1 / 0xff << 6);
-        psVar13[-0x1ff] = sVar8;
-        psVar13[-0xff] = sVar8;
-        psVar13 = psVar13 + 1;
-        *psVar13 = sVar8;
-        lVar10 = lVar10 + -1;
-      } while (lVar10 != 0);
-      fn_8263A8C8((int)param_1,(int)auStack_660);
-    }
-    uVar9 = 1;
-    *(undefined4 *)((int)param_1 + 0x421c) = 0xffffffff;
-  }
-  return uVar9;
+    self->mask = -1;
+    return 1;
 }

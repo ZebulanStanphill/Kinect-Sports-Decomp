@@ -111,7 +111,7 @@ void fn_827F2568(Mixer_827F2568 *self)
                fn_827F3A60(self->tracks[self->first]));
     }
     i = self->first;
-    prev = i;
+    prev = self->first;
     while (prev != self->last) {
         Task_827F2568 *task = tasks[i];
         if (task) {

@@ -1,207 +1,268 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Entry_8242B7A0 {
+    void **maps;
+    char gap[12];
+    int selected;
+} Entry_8242B7A0;
+typedef struct Input_8242B7A0 Input_8242B7A0;
 
-extern void fn_822315A0();
-extern int fn_82250A18();
-extern int fn_8225F160();
-extern unsigned int fn_822ABA88();
-extern void fn_822B8700();
-extern void fn_822C8B40();
-extern int fn_8242C410();
-extern void fn_8242D3A8();
-extern void fn_8242D540();
-extern int fn_8242E560();
-extern void fn_82430D80();
-extern int fn_8243A0B0();
-extern int fn_82441EF0();
-extern int fn_824CCFC8();
-extern int fn_82522588();
-extern int fn_82526C70();
-extern void fn_8252CAF8();
-extern void fn_827F57E8();
-extern unsigned int lbl_83265A28;
-extern unsigned int lbl_832975B0;
+typedef struct Ops_8242B7A0 {
+    void *pad[2];
+    void (*reset)(Input_8242B7A0 *);
+} Ops_8242B7A0;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+struct Input_8242B7A0 {
+    Ops_8242B7A0 *ops;
+};
 
-void fn_8242B7A0(void *param_1,undefined8 param_2)
+typedef struct Blend_8242B7A0 {
+    char pad[0x108];
+    float current, target;
+} Blend_8242B7A0;
 
+typedef struct Animation_8242B7A0 {
+    char pad[0x10];
+    Blend_8242B7A0 *blend;
+} Animation_8242B7A0;
+
+typedef struct Option_8242B7A0 {
+    int values[2];
+} Option_8242B7A0;
+
+typedef struct Options_8242B7A0 {
+    char pad[0xe0];
+    Option_8242B7A0 *begin, *end;
+} Options_8242B7A0;
+
+typedef struct Player_8242B7A0 {
+    char pad[0x24];
+    Input_8242B7A0 *input;
+    char gap[0xec];
+    Options_8242B7A0 *options;
+    Animation_8242B7A0 *animation;
+} Player_8242B7A0;
+
+typedef struct Sport_8242B7A0 {
+    char pad[0xf8];
+    int side;
+    char gap[0x108];
+    int mode;
+} Sport_8242B7A0;
+
+typedef struct Event_8242B7A0 {
+    char pad[0x40];
+    Sport_8242B7A0 *sport;
+} Event_8242B7A0;
+
+typedef struct Session_8242B7A0 {
+    char pad[0x1c4];
+    Event_8242B7A0 **events;
+    char gap[12];
+    int selected;
+    char rest[0xdc];
+    int running;
+} Session_8242B7A0;
+
+typedef struct Mode_8242B7A0 {
+    char pad[0x40];
+    Session_8242B7A0 *session;
+} Mode_8242B7A0;
+
+typedef struct Opponent_8242B7A0 {
+    char pad[0x1d0];
+    int side;
+} Opponent_8242B7A0;
+
+typedef struct Pair_8242B7A0 {
+    Opponent_8242B7A0 *opponent;
+    char pad[0x28];
+    int side;
+} Pair_8242B7A0;
+
+typedef struct Teams_8242B7A0 {
+    void *pad;
+    Pair_8242B7A0 *pair;
+    int reserved;
+} Teams_8242B7A0;
+
+typedef struct State_8242B7A0 {
+    char pad[0x10];
+    Teams_8242B7A0 teams;
+    Mode_8242B7A0 mode;
+    char gap[0x40];
+    void *layers;
+    char pada4[0x18];
+    int count;
+    char padc0[0x60];
+    int started;
+    char pad124[0x50];
+    int pending;
+} State_8242B7A0;
+
+typedef struct Action_8242B7A0 {
+    int mode;
+    char pad[0x2c];
+    float elapsed;
+    unsigned char ready;
+    char gap[0x2b];
+    int active;
+    char rest[0x74];
+    int flags;
+} Action_8242B7A0;
+
+typedef struct Runner_8242B7A0 {
+    char pad[0x244];
+    Action_8242B7A0 *action;
+} Runner_8242B7A0;
+
+typedef struct Ref_8242B7A0 {
+    Runner_8242B7A0 *ptr;
+    void *rep;
+} Ref_8242B7A0;
+
+typedef struct Race_8242B7A0 {
+    char pad[8];
+    Entry_8242B7A0 ***entries;
+    char gap[0x24];
+    Ref_8242B7A0 *begin, *end;
+    char rest[0x13c];
+    State_8242B7A0 *state;
+} Race_8242B7A0;
+
+typedef struct Config_8242B7A0 {
+    int pad;
+    unsigned char enabled;
+} Config_8242B7A0;
+
+typedef struct Display_8242B7A0 {
+    char pad[0x60];
+    int count;
+} Display_8242B7A0;
+
+extern void fn_8252CAF8(void *, int, unsigned char);
+extern int fn_82526C70(char *, int, const char *, ...);
+extern void fn_8242D3A8(Race_8242B7A0 *, const char *, int);
+extern int fn_8242C410(Race_8242B7A0 *);
+extern Player_8242B7A0 *fn_822ABA88(void *, unsigned);
+extern int fn_824CCFC8(Input_8242B7A0 *);
+extern int fn_8242E560(Race_8242B7A0 *);
+extern void fn_827F57E8(Blend_8242B7A0 *, float, float);
+extern void fn_822B8700(Animation_8242B7A0 *, int);
+extern void fn_822C8B40(Options_8242B7A0 *, Option_8242B7A0 *);
+extern void fn_8243A0B0(Mode_8242B7A0 *, int);
+extern Config_8242B7A0 *fn_82250A18(void);
+extern Display_8242B7A0 *fn_8225F160(void);
+extern void fn_82441EF0(Teams_8242B7A0 *, Race_8242B7A0 *, float);
+extern Ref_8242B7A0 *fn_82522588(Ref_8242B7A0 *, Ref_8242B7A0 *);
+extern void fn_82430D80(Runner_8242B7A0 *, int, int);
+extern void fn_822315A0(void *);
+extern void fn_8242D540(Race_8242B7A0 *, unsigned char);
+extern unsigned lbl_83265A28;
+extern Config_8242B7A0 *lbl_832975B0;
+extern const float lbl_821917A8[];
+
+static __forceinline Event_8242B7A0 *Current(Mode_8242B7A0 *mode)
 {
-  void *pvVar1;
-  int iVar2;
-  uint uVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  int *piVar6;
-  int iVar7;
-  int iVar8;
-  ulonglong uVar9;
-  undefined4 uVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  undefined1 auStack_f8 [4];
-  void *pvStack_f4;
-  undefined1 auStack_f0 [4];
-  void *pvStack_ec;
-  longlong lStack_e8;
-  undefined1 auStack_e0 [152];
-  
-  fn_8252CAF8(*(int *)(*(int *)((int)param_1 + 0x174) + 0xa0),3,'\0');
-  fn_8252CAF8(*(int *)(*(int *)((int)param_1 + 0x174) + 0xa0),2,'\0');
-  fn_8252CAF8(*(int *)(*(int *)((int)param_1 + 0x174) + 0xa0),1,'\x01');
-  fn_8252CAF8(*(int *)(*(int *)((int)param_1 + 0x174) + 0xa0),5,'\0');
-  uVar9 = 1;
-  do {
-    fn_82526C70(auStack_e0,0x80,0xffffffff821b8e1c,uVar9);
-    fn_8242D3A8((int)param_1,(int)auStack_e0,0);
-    uVar9 = uVar9 + 1;
-  } while ((uVar9 & 0xffffffff) < 9);
-  uVar9 = 1;
-  do {
-    fn_82526C70(auStack_e0,0x80,0xffffffff821b8e1c,uVar9 + 8);
-    fn_8242D3A8((int)param_1,(int)auStack_e0,0);
-    uVar9 = uVar9 + 1;
-  } while ((uVar9 & 0xffffffff) < 9);
-  iVar8 = 0;
-  *(undefined4 *)(*(int *)((int)param_1 + 0x174) + 0x120) = 0;
-  iVar2 = fn_8242C410(param_1);
-  dVar11 = 0.0;
-  if (0 < iVar2) {
-    iVar2 = 0;
-    dVar13 = 4.0;
-    dVar12 = 1.0;
-    do {
-      piVar6 = *(int **)(**(int **)((int)param_1 + 8) + iVar2);
-      uVar3 = fn_822ABA88(*(void **)(piVar6[4] * 4 + *piVar6),0);
-      if (*(int **)(uVar3 + 0x24) == (int *)0x0) {
-        pvVar1 = *(void **)(uVar3 + 0x114);
-        lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-        lStack_e8 = (longlong)(*(int *)((int)pvVar1 + 0xe4) - *(int *)((int)pvVar1 + 0xe0) >> 3);
-        fn_822C8B40(pvVar1,(void *)((int)((float)((double)(float)(lbl_83265A28 & 0x7fffff |
-                                                                 0x3f800000) - dVar12) *
-                                         (float)lStack_e8) * 8 + *(int *)((int)pvVar1 + 0xe0)));
-      }
-      else {
-        (**(code **)(**(int **)(uVar3 + 0x24) + 8))();
-        iVar4 = fn_824CCFC8(*(void **)(uVar3 + 0x24));
-        if ((iVar4 == 0) || (iVar4 = fn_8242E560((int)param_1), iVar4 != 0)) {
-          iVar4 = *(int *)(uVar3 + 0x118);
-          fn_827F57E8(*(void **)(iVar4 + 0x10),(float)dVar11,(float)dVar13);
-          iVar7 = 0;
+    if (mode->session->selected == -1)
+        return 0;
+    return mode->session->events[mode->session->selected];
+}
+
+static __forceinline void Blend(Animation_8242B7A0 *animation, float value)
+{
+    fn_827F57E8(animation->blend, value, 4.0f);
+    {
+        Blend_8242B7A0 *blend = animation->blend;
+        blend->current = blend->target;
+    }
+}
+
+void fn_8242B7A0(Race_8242B7A0 *self, int paused)
+{
+    Ref_8242B7A0 temp, ref;
+    char name[128];
+    unsigned lane;
+    int i, views, side;
+    Teams_8242B7A0 *teams;
+    Ref_8242B7A0 *it;
+    fn_8252CAF8(self->state->layers, 3, 0);
+    fn_8252CAF8(self->state->layers, 2, 0);
+    fn_8252CAF8(self->state->layers, 1, 1);
+    fn_8252CAF8(self->state->layers, 5, 0);
+    for (lane = 1; lane <= 8; ++lane) {
+        fn_82526C70(name, sizeof(name), "|REFERENCE_startingBlocks_0%i|", lane);
+        fn_8242D3A8(self, name, 0);
+    }
+    for (lane = 1; lane <= 8; ++lane) {
+        fn_82526C70(name, sizeof(name), "|REFERENCE_startingBlocks_0%i|", lane + 8);
+        fn_8242D3A8(self, name, 0);
+    }
+    self->state->started = 0;
+    for (i = 0; i < fn_8242C410(self); ++i) {
+        Entry_8242B7A0 *entry = (*self->entries)[i];
+        Player_8242B7A0 *player = fn_822ABA88(entry->maps[entry->selected], 0);
+        Input_8242B7A0 *input = player->input;
+        if ((int)input) {
+            input->ops->reset(input);
+            if (fn_824CCFC8(player->input) && !fn_8242E560(self)) {
+                Blend(player->animation, 1.0f);
+                fn_822B8700(player->animation, 1);
+            } else {
+                Blend(player->animation, 0.0f);
+                fn_822B8700(player->animation, 0);
+            }
+        } else {
+            Options_8242B7A0 *options = player->options;
+
+            union {
+                unsigned bits;
+                float value;
+            } random;
+
+            int count = options->end - options->begin;
+            int pick;
+            lbl_83265A28 = lbl_83265A28 * 1664525u + 1013904223u;
+            random.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+            pick = (int)((random.value - 1.0f) * count);
+            fn_822C8B40(options, options->begin + pick);
         }
-        else {
-          iVar4 = *(int *)(uVar3 + 0x118);
-          fn_827F57E8(*(void **)(iVar4 + 0x10),(float)dVar12,(float)dVar13);
-          iVar7 = 1;
+    }
+    fn_8243A0B0(&self->state->mode, paused);
+    views = 1;
+    if (Current(&self->state->mode)->sport->side && !(lbl_832975B0 ? lbl_832975B0 : fn_82250A18())->enabled) {
+        int count = self->state->count;
+        if (count == 2 || (count > 2 && (!Current(&self->state->mode)->sport->mode || count == 4)))
+            views = 2;
+    }
+    fn_8225F160()->count = views;
+    side = Current(&self->state->mode)->sport->side;
+    teams = &self->state->teams;
+    {
+        Pair_8242B7A0 *pair = teams->pair;
+        Opponent_8242B7A0 *opponent = pair->opponent;
+        if ((int)opponent && pair->opponent->side == side) {
+            if (side == 0)
+                pair->opponent->side += 1;
+            else
+                pair->opponent->side -= 1;
         }
-        pvVar1 = *(void **)(uVar3 + 0x118);
-        *(undefined4 *)(*(int *)(iVar4 + 0x10) + 0x108) =
-             *(undefined4 *)(*(int *)(iVar4 + 0x10) + 0x10c);
-        fn_822B8700(pvVar1,iVar7);
-      }
-      iVar8 = iVar8 + 1;
-      iVar2 = iVar2 + 4;
-      iVar4 = fn_8242C410(param_1);
-    } while (iVar8 < iVar4);
-  }
-  fn_8243A0B0((ulonglong)*(uint *)((int)param_1 + 0x174) + 0x1c,param_2);
-  uVar10 = 1;
-  if (*(int *)(*(int *)(*(int *)((int)param_1 + 0x174) + 0x5c) + 0x1d4) == -1) {
-    iVar2 = 0;
-  }
-  else {
-    iVar2 = *(int *)(*(int *)((int)param_1 + 0x174) + 0x5c);
-    iVar2 = *(int *)(*(int *)(iVar2 + 0x1d4) * 4 + *(int *)(iVar2 + 0x1c4));
-  }
-  if (*(int *)(*(int *)(iVar2 + 0x40) + 0xf8) != 0) {
-    iVar2 = lbl_832975B0;
-    if (lbl_832975B0 == 0) {
-      iVar2 = fn_82250A18();
     }
-    if (*(char *)(iVar2 + 4) == '\0') {
-      iVar2 = *(int *)((int)param_1 + 0x174);
-      iVar8 = *(int *)(iVar2 + 0xbc);
-      if (iVar8 != 2) {
-        if (iVar8 < 3) goto LAB_8242badc;
-        if (*(int *)(*(int *)(iVar2 + 0x5c) + 0x1d4) == -1) {
-          iVar2 = 0;
+    teams->pair->side = side;
+    fn_82441EF0(&self->state->teams, self, lbl_821917A8[11]);
+    for (it = self->begin; it != self->end; ++it) {
+        if (!self->state->mode.session->running) {
+            Runner_8242B7A0 *runner = fn_82522588(&temp, it)->ptr;
+            fn_82430D80(runner, 0, 2);
+            runner->action->mode = 2;
+            runner->action->flags = 0;
+            runner->action->elapsed = 0.0f;
+            runner->action->ready = 0;
+            if (temp.rep)
+                fn_822315A0(temp.rep);
         }
-        else {
-          iVar2 = *(int *)(*(int *)(*(int *)(iVar2 + 0x5c) + 0x1d4) * 4 +
-                          *(int *)(*(int *)(iVar2 + 0x5c) + 0x1c4));
-        }
-        if ((*(int *)(*(int *)(iVar2 + 0x40) + 0x204) != 0) && (iVar8 != 4)) goto LAB_8242badc;
-      }
-      uVar10 = 2;
+        fn_82522588(&ref, it)->ptr->action->active = 0;
+        if (ref.rep)
+            fn_822315A0(ref.rep);
     }
-  }
-LAB_8242badc:
-  iVar2 = fn_8225F160();
-  *(undefined4 *)(iVar2 + 0x60) = uVar10;
-  iVar2 = *(int *)((int)param_1 + 0x174);
-  if (*(int *)(*(int *)(iVar2 + 0x5c) + 0x1d4) == -1) {
-    iVar8 = 0;
-  }
-  else {
-    iVar8 = *(int *)(*(int *)(*(int *)(iVar2 + 0x5c) + 0x1d4) * 4 +
-                    *(int *)(*(int *)(iVar2 + 0x5c) + 0x1c4));
-  }
-  iVar8 = *(int *)(*(int *)(iVar8 + 0x40) + 0xf8);
-  iVar4 = **(int **)(iVar2 + 0x14);
-  if (iVar4 != 0) {
-    iVar7 = *(int *)(iVar4 + 0x1d0);
-    if (iVar7 == iVar8) {
-      if (iVar8 == 0) {
-        iVar7 = iVar7 + 1;
-      }
-      else {
-        iVar7 = iVar7 + -1;
-      }
-      *(int *)(iVar4 + 0x1d0) = iVar7;
-    }
-  }
-  *(int *)(*(int *)(iVar2 + 0x14) + 0x2c) = iVar8;
-  fn_82441EF0(0x3fb99999a0000000,(ulonglong)*(uint *)((int)param_1 + 0x174) + 0x10,param_1);
-  for (uVar9 = (ulonglong)*(uint *)((int)param_1 + 0x30);
-      (uVar9 & 0xffffffff) != (ulonglong)*(uint *)((int)param_1 + 0x34); uVar9 = uVar9 + 8) {
-    if (*(int *)(*(int *)(*(int *)((int)param_1 + 0x174) + 0x5c) + 0x2b4) == 0) {
-      puVar5 = (undefined4 *)fn_82522588(auStack_f8,uVar9);
-      pvVar1 = (void *)*puVar5;
-      fn_82430D80(pvVar1,0,2);
-      **(undefined4 **)((int)pvVar1 + 0x244) = 2;
-      *(undefined4 *)(*(int *)((int)pvVar1 + 0x244) + 0xd8) = 0;
-      *(float *)(*(int *)((int)pvVar1 + 0x244) + 0x30) = (float)dVar11;
-      *(undefined1 *)(*(int *)((int)pvVar1 + 0x244) + 0x34) = 0;
-      if (pvStack_f4 != (void *)0x0) {
-        fn_822315A0(pvStack_f4);
-      }
-    }
-    piVar6 = (int *)fn_82522588(auStack_f0,uVar9);
-    *(undefined4 *)(*(int *)(*piVar6 + 0x244) + 0x60) = 0;
-    if (pvStack_ec != (void *)0x0) {
-      fn_822315A0(pvStack_ec);
-    }
-  }
-  fn_8242D540((int)param_1,1);
-  *(undefined4 *)(*(int *)((int)param_1 + 0x174) + 0x174) = 0;
-  return;
+    fn_8242D540(self, 1);
+    self->state->pending = 0;
 }

@@ -1,272 +1,99 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned char Byte;
 
-extern int memset();
+typedef struct Format {
+    char pad0[0x22];
+    unsigned short channels;
+    char pad24[0x58 - 0x24];
+    int bytes;
+    char pad5c[0x6e - 0x5c];
+    unsigned short bits;
+    int low, high;
+    char pad78[0x208 - 0x78];
+    void (*write)(int, Byte *, struct Format *, int);
+    int (*read)(Byte *, int, unsigned short, int);
+} Format;
 
-/* WARNING: Inlined function: __savegprlr_19 */
-/* WARNING: Inlined function: __savefpr_14 */
-/* WARNING: Inlined function: __restfpr_14 */
+typedef struct Mixer {
+    Format *format;
+    char pad04[0x160 - 4];
+    int active, pad164, channels;
+    char pad16c[8];
+    float **matrix;
+    char pad178[8];
+    float *buffer;
+    char pad184[0x1a8 - 0x184];
+    int forceSix;
+} Mixer;
 
-undefined8 fn_82C18CC8(int *param_1,longlong param_2,longlong param_3,longlong param_4)
+extern void *memset(void *, int, unsigned int);
 
+static __forceinline void writeSample(Format *fmt, Byte *dst, int channel, float value)
 {
-  ushort uVar1;
-  int iVar2;
-  float *pfVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  ulonglong uVar7;
-  ulonglong uVar8;
-  uint uVar9;
-  int iVar10;
-  float *pfVar11;
-  longlong lVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  double dVar17;
-  double dVar18;
-  double dVar19;
-  double dVar20;
-  double dVar21;
-  double dVar22;
-  double dVar23;
-  double dVar24;
-  double dVar25;
-  double dVar26;
-  double dVar27;
-  double dVar28;
-  double dVar29;
-  double dVar30;
-  double dVar31;
-  double dVar32;
-  
-  iVar2 = *param_1;
-  uVar7 = (ulonglong)(uint)param_1[0x5a];
-  pfVar3 = (float *)param_1[0x60];
-  uVar1 = *(ushort *)(iVar2 + 0x22);
-  if (param_1[0x58] != 0) {
-    if (param_1[0x6a] != 0) {
-      uVar7 = 6;
-    }
-    iVar4 = (int)uVar7;
-    if ((uVar1 == 6) && (iVar4 == 2)) {
-      pfVar3 = *(float **)param_1[0x5d];
-      pfVar11 = (float *)((undefined4 *)param_1[0x5d])[1];
-      dVar30 = (double)*pfVar3;
-      dVar29 = (double)pfVar3[1];
-      dVar28 = (double)pfVar3[2];
-      dVar27 = (double)pfVar3[3];
-      dVar26 = (double)pfVar3[4];
-      dVar25 = (double)pfVar3[5];
-      dVar24 = (double)*pfVar11;
-      dVar23 = (double)pfVar11[1];
-      dVar22 = (double)pfVar11[2];
-      dVar21 = (double)pfVar11[3];
-      dVar20 = (double)pfVar11[4];
-      dVar19 = (double)pfVar11[5];
-      if (0 < (int)param_3) {
-        dVar31 = 0.0;
-        do {
-          iVar4 = (**(code **)(iVar2 + 0x20c))
-                            (param_2,*(undefined4 *)(iVar2 + 0x58),*(undefined2 *)(iVar2 + 0x6e),0);
-          dVar32 = (double)(longlong)iVar4;
-          iVar4 = (**(code **)(iVar2 + 0x20c))
-                            (param_2,*(undefined4 *)(iVar2 + 0x58),*(undefined2 *)(iVar2 + 0x6e),1);
-          dVar17 = (double)(longlong)iVar4;
-          iVar4 = (**(code **)(iVar2 + 0x20c))
-                            (param_2,*(undefined4 *)(iVar2 + 0x58),*(undefined2 *)(iVar2 + 0x6e),2);
-          dVar16 = (double)(longlong)iVar4;
-          iVar4 = (**(code **)(iVar2 + 0x20c))
-                            (param_2,*(undefined4 *)(iVar2 + 0x58),*(undefined2 *)(iVar2 + 0x6e),3);
-          dVar15 = (double)(longlong)iVar4;
-          iVar4 = (**(code **)(iVar2 + 0x20c))
-                            (param_2,*(undefined4 *)(iVar2 + 0x58),*(undefined2 *)(iVar2 + 0x6e),4);
-          dVar14 = (double)(longlong)iVar4;
-          iVar4 = (**(code **)(iVar2 + 0x20c))
-                            (param_2,*(undefined4 *)(iVar2 + 0x58),*(undefined2 *)(iVar2 + 0x6e),5);
-          dVar13 = (double)(float)(dVar32 * dVar30 +
-                                  (double)(float)(dVar17 * dVar29 +
-                                                 (double)(float)(dVar16 * dVar28 +
-                                                                (double)(float)(dVar15 * dVar27 +
-                                                                               (double)(float)((
-                                                  double)(longlong)iVar4 * dVar25 +
-                                                  (double)(float)(dVar14 * dVar26))))));
-          dVar18 = 0.5;
-          dVar14 = (double)(float)(dVar32 * dVar24 +
-                                  (double)(float)(dVar17 * dVar23 +
-                                                 (double)(float)(dVar16 * dVar22 +
-                                                                (double)(float)(dVar15 * dVar21 +
-                                                                               (double)(float)((
-                                                  double)(longlong)iVar4 * dVar19 +
-                                                  (double)(float)(dVar14 * dVar20))))));
-          if (dVar31 <= dVar13) {
-            dVar13 = dVar13 + 0.5;
-          }
-          else {
-            dVar13 = dVar13 - 0.5;
-          }
-          iVar6 = (int)dVar13;
-          iVar4 = *(int *)(iVar2 + 0x70);
-          if ((iVar6 < iVar4) || (iVar4 = *(int *)(iVar2 + 0x74), iVar4 < iVar6)) {
-            iVar6 = iVar4;
-          }
-          (**(code **)(iVar2 + 0x208))(iVar6,param_4,iVar2,0);
-          if (dVar31 <= dVar14) {
-            dVar14 = dVar14 + dVar18;
-          }
-          else {
-            dVar14 = dVar14 - dVar18;
-          }
-          iVar6 = (int)dVar14;
-          iVar4 = *(int *)(iVar2 + 0x70);
-          if ((iVar6 < iVar4) || (iVar4 = *(int *)(iVar2 + 0x74), iVar4 < iVar6)) {
-            iVar6 = iVar4;
-          }
-          (**(code **)(iVar2 + 0x208))(iVar6,param_4,iVar2,1);
-          uVar9 = *(uint *)(iVar2 + 0x58);
-          param_3 = param_3 + -1;
-          param_4 = ((ulonglong)uVar9 & 0x7fffffff) * 2 + param_4;
-          param_2 = ((ulonglong)uVar9 + ((ulonglong)uVar9 & 0x7fffffff) * 2 & 0x7fffffff) * 2 +
-                    param_2;
-        } while (param_3 != 0);
-      }
-    }
-    else {
-      uVar9 = (uint)uVar1;
-      if ((int)(uint)uVar1 < iVar4) {
-        param_3 = param_3 + -1;
-        iVar6 = (int)param_3 * *(int *)(iVar2 + 0x58);
-        param_2 = (longlong)iVar6 * (longlong)(int)uVar9 + param_2;
-        param_4 = (longlong)iVar6 * (longlong)iVar4 + param_4;
-        if (-1 < (int)param_3) {
-          dVar20 = 0.5;
-          dVar19 = 0.0;
-          do {
-            memset(pfVar3,0,(uVar7 & 0x3fffffff) << 2);
-            if (0 < iVar4) {
-              iVar6 = 0;
-              uVar8 = uVar7;
-              do {
-                lVar12 = 0;
-                if (uVar1 != 0) {
-                  iVar10 = 0;
-                  do {
-                    iVar5 = (**(code **)(iVar2 + 0x20c))
-                                      (param_2,*(undefined4 *)(iVar2 + 0x58),
-                                       *(undefined2 *)(iVar2 + 0x6e),lVar12);
-                    lVar12 = lVar12 + 1;
-                    pfVar11 = (float *)(*(int *)(iVar6 + param_1[0x5d]) + iVar10);
-                    iVar10 = iVar10 + 4;
-                    *(float *)(iVar6 + (int)pfVar3) =
-                         (float)(longlong)iVar5 * *pfVar11 + *(float *)(iVar6 + (int)pfVar3);
-                  } while ((int)lVar12 < (int)uVar9);
-                }
-                uVar8 = uVar8 - 1;
-                iVar6 = iVar6 + 4;
-              } while (uVar8 != 0);
-            }
-            lVar12 = 0;
-            pfVar11 = pfVar3;
-            if (0 < iVar4) {
-              do {
-                dVar21 = (double)*pfVar11;
-                if (dVar19 <= dVar21) {
-                  dVar21 = dVar21 + dVar20;
-                }
-                else {
-                  dVar21 = dVar21 - dVar20;
-                }
-                iVar10 = (int)dVar21;
-                iVar6 = *(int *)(iVar2 + 0x70);
-                if ((iVar10 < iVar6) || (iVar6 = *(int *)(iVar2 + 0x74), iVar6 < iVar10)) {
-                  iVar10 = iVar6;
-                }
-                (**(code **)(iVar2 + 0x208))(iVar10,param_4,iVar2,lVar12);
-                lVar12 = lVar12 + 1;
-                pfVar11 = pfVar11 + 1;
-              } while ((int)lVar12 < iVar4);
-            }
-            param_3 = param_3 + -1;
-            param_2 = param_2 - (longlong)*(int *)(iVar2 + 0x58) * (longlong)(int)uVar9;
-            param_4 = param_4 - (longlong)*(int *)(iVar2 + 0x58) * (longlong)iVar4;
-          } while (-1 < param_3);
+    int sample = value < 0.0f ? (int)(value - 0.5f) : (int)(value + 0.5f);
+    if (sample < fmt->low)
+        sample = fmt->low;
+    else if (sample > fmt->high)
+        sample = fmt->high;
+    fmt->write(sample, dst, fmt, channel);
+}
+
+#define READ(i) (float)fmt->read(src, fmt->bytes, fmt->bits, i)
+
+int fn_82C18CC8(Mixer *self, Byte *src, int frames, Byte *dst)
+{
+    Format *fmt = self->format;
+    int outputs = self->channels;
+    float *buffer = self->buffer;
+    int inputs = fmt->channels;
+    int i, j, k;
+    if (!self->active)
+        return 0;
+    if (self->forceSix)
+        outputs = 6;
+    if (inputs == 6 && outputs == 2) {
+        float l0 = self->matrix[0][0], l1 = self->matrix[0][1], l2 = self->matrix[0][2];
+        float l3 = self->matrix[0][3], l4 = self->matrix[0][4], l5 = self->matrix[0][5];
+        float r0 = self->matrix[1][0], r1 = self->matrix[1][1], r2 = self->matrix[1][2];
+        float r3 = self->matrix[1][3], r4 = self->matrix[1][4], r5 = self->matrix[1][5];
+        for (k = 0; k < frames; ++k) {
+            float a = READ(0), b = READ(1), c = READ(2), d = READ(3), e = READ(4), f = READ(5);
+            float left = a * l0 + b * l1 + c * l2 + d * l3 + e * l4 + f * l5;
+            float right = a * r0 + b * r1 + c * r2 + d * r3 + e * r4 + f * r5;
+            writeSample(fmt, dst, 0, left);
+            writeSample(fmt, dst, 1, right);
+            src += fmt->bytes * 6;
+            dst += fmt->bytes * 2;
         }
-      }
-      else if (0 < (int)param_3) {
-        dVar20 = 0.5;
-        dVar19 = 0.0;
-        do {
-          memset(pfVar3,0,(uVar7 & 0x3fffffff) << 2);
-          if (0 < iVar4) {
-            iVar6 = 0;
-            uVar8 = uVar7;
-            do {
-              lVar12 = 0;
-              if (uVar1 != 0) {
-                iVar10 = 0;
-                do {
-                  iVar5 = (**(code **)(iVar2 + 0x20c))
-                                    (param_2,*(undefined4 *)(iVar2 + 0x58),
-                                     *(undefined2 *)(iVar2 + 0x6e),lVar12);
-                  lVar12 = lVar12 + 1;
-                  pfVar11 = (float *)(*(int *)(iVar6 + param_1[0x5d]) + iVar10);
-                  iVar10 = iVar10 + 4;
-                  *(float *)(iVar6 + (int)pfVar3) =
-                       (float)(longlong)iVar5 * *pfVar11 + *(float *)(iVar6 + (int)pfVar3);
-                } while ((int)lVar12 < (int)uVar9);
-              }
-              uVar8 = uVar8 - 1;
-              iVar6 = iVar6 + 4;
-            } while (uVar8 != 0);
-          }
-          lVar12 = 0;
-          pfVar11 = pfVar3;
-          if (0 < iVar4) {
-            do {
-              dVar21 = (double)*pfVar11;
-              if (dVar19 <= dVar21) {
-                dVar21 = dVar21 + dVar20;
-              }
-              else {
-                dVar21 = dVar21 - dVar20;
-              }
-              iVar10 = (int)dVar21;
-              iVar6 = *(int *)(iVar2 + 0x70);
-              if ((iVar10 < iVar6) || (iVar6 = *(int *)(iVar2 + 0x74), iVar6 < iVar10)) {
-                iVar10 = iVar6;
-              }
-              (**(code **)(iVar2 + 0x208))(iVar10,param_4,iVar2,lVar12);
-              lVar12 = lVar12 + 1;
-              pfVar11 = pfVar11 + 1;
-            } while ((int)lVar12 < iVar4);
-          }
-          param_3 = param_3 + -1;
-          param_2 = (longlong)*(int *)(iVar2 + 0x58) * (longlong)(int)uVar9 + param_2;
-          param_4 = (longlong)*(int *)(iVar2 + 0x58) * (longlong)iVar4 + param_4;
-        } while (param_3 != 0);
-      }
+    } else if (inputs >= outputs) {
+        for (k = 0; k < frames; ++k) {
+            memset(buffer, 0, outputs * sizeof(float));
+            for (i = 0; i < outputs; ++i) {
+                for (j = 0; j < inputs; ++j) {
+
+                    buffer[i] += READ(j) * self->matrix[i][j];
+                }
+            }
+            for (i = 0; i < outputs; ++i)
+                writeSample(fmt, dst, i, buffer[i]);
+            src += fmt->bytes * inputs;
+            dst += fmt->bytes * outputs;
+        }
+    } else {
+        src += (frames - 1) * fmt->bytes * inputs;
+        dst += (frames - 1) * fmt->bytes * outputs;
+        for (k = frames - 1; k >= 0; --k) {
+            memset(buffer, 0, outputs * sizeof(float));
+            for (i = 0; i < outputs; ++i) {
+                for (j = 0; j < inputs; ++j) {
+
+                    buffer[i] += READ(j) * self->matrix[i][j];
+                }
+            }
+            for (i = 0; i < outputs; ++i)
+                writeSample(fmt, dst, i, buffer[i]);
+            src -= fmt->bytes * inputs;
+            dst -= fmt->bytes * outputs;
+        }
     }
-  }
-  return 0;
+    return 0;
 }

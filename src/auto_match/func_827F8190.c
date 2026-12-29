@@ -92,7 +92,7 @@ void fn_827F8190(Skeleton_827F8190 *self, unsigned int flags)
             float sx, sy, sz;
             Pose_827F8190 *ancestor;
             unsigned short *link;
-            Matrix_827F8190 basis, orientation, step, rotate, scale, translate, undo;
+            Matrix_827F8190 basis, orientation, rotate, scale, translate, undo;
             offset[0] = node->position[0];
             offset[1] = node->position[1];
             offset[2] = node->position[2];
@@ -108,6 +108,7 @@ void fn_827F8190(Skeleton_827F8190 *self, unsigned int flags)
             ancestor = pose;
             fn_8280ACD8(&basis);
             for (link = &ancestor->slot; ancestor->slot != 0xffff; link = &ancestor->slot) {
+                Matrix_827F8190 step;
                 ancestor = &self->slots[*link].pose;
                 fn_8280CE38(&step, ancestor->orientation);
                 fn_8280CB70(&step, &basis, &basis);

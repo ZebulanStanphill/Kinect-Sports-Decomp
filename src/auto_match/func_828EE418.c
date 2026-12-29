@@ -1,209 +1,207 @@
-extern int fn_8265C9E0();
-extern int fn_8265CA20();
-extern int fn_828EC900();
-extern int fn_828ED050();
-extern int fn_828ED1A0();
-extern int fn_828EE1B8();
-extern int fn_82A1C098();
-extern int fn_82A1E658();
-extern int fn_82A1E740();
-extern int fn_82CE1828();
-extern int fn_82CE1908();
-extern int fn_82CE19A8();
-extern int memcpy();
+typedef unsigned char Flag;
+typedef struct Session_828EE418 Session_828EE418;
 
+typedef struct {
+    void *unused[10];
+    void (*changing)(Session_828EE418 *, int, int, int, int);
+    void (*changed)(Session_828EE418 *);
+} Methods_828EE418;
 
-void fn_828EE418(int *param_1)
+typedef struct {
+    unsigned status;
+    unsigned data[6];
+} Request_828EE418;
 
+struct Session_828EE418 {
+    Methods_828EE418 *methods;
+    int reserved, state, user, phase;
+    char current[60], pad50[8];
+    int handle;
+    Request_828EE418 main;
+    char pad78[28], next[60], previous[60];
+    Request_828EE418 update;
+    Flag updating, updated;
+    char pad12a[2];
+    unsigned error;
+    int detail;
+    char pad134[2];
+    Flag a, b, c, d;
+    Flag oldA, oldB, oldC, oldD;
+    int oldPublic, oldPrivate;
+    char pad148[4];
+    Flag newA, newB, newC, newD;
+    int newPublic, newPrivate;
+    Flag sentA, sentB, sentC, sentD;
+    int sentPublic, sentPrivate;
+    Flag modifying;
+    Request_828EE418 modify;
+    Flag wantStart;
+    int playState;
+    Request_828EE418 play;
+    Flag query;
+    unsigned queryState;
+    unsigned size;
+    void *buffer;
+    unsigned __int64 id;
+    Request_828EE418 lookup;
+    int result;
+    Flag busy;
+};
+
+extern Flag fn_828ED1A0(Session_828EE418 *);
+extern void *memset(void *, int, unsigned);
+extern void fn_828ED050(Session_828EE418 *);
+extern void fn_828EC900(Session_828EE418 *);
+extern void fn_828EE1B8(Session_828EE418 *);
+extern unsigned fn_82A1E740(Request_828EE418 *, unsigned *, int);
+extern int fn_82A1C098(Request_828EE418 *);
+extern void fn_82A1E658(int);
+extern void *fn_8265C9E0(unsigned);
+extern void fn_8265CA20(void *);
+extern unsigned fn_82CE1828(int, int, unsigned __int64, unsigned *, void *, Request_828EE418 *);
+extern unsigned fn_82CE1908(int, int, Request_828EE418 *);
+extern unsigned fn_82CE19A8(int, Request_828EE418 *);
+extern void *memcpy(void *, const void *, unsigned);
+
+#define PENDING 997
+
+void fn_828EE418(Session_828EE418 *s)
 {
-  unsigned int uVar1;
-  int iVar2;
-  int iVar3;
-  char cVar4;
-  int *piVar5;
-  __int64 lVar6;
-  int aiStack_50;
-  
-  fn_828ED050();
-  fn_828EC900(param_1);
-  if ((*(char *)(param_1 + 0x4a) != '\0') && (param_1[0x43] != 0x3e5)) {
-    iVar2 = fn_82A1E740(param_1 + 0x43,0,0);
-    if (iVar2 == 0) {
-      memcpy(param_1 + 0x34,param_1 + 5,0x3c);
-      memcpy(param_1 + 5,param_1 + 0x25,0x3c);
-      *(unsigned char *)((int)param_1 + 0x129) = 1;
+    unsigned error, size;
+    fn_828ED050(s);
+    fn_828EC900(s);
+    if (s->updating && s->update.status != PENDING) {
+        if (!fn_82A1E740(&s->update, 0, 0)) {
+            void *current = s->current;
+            memcpy(s->previous, current, 60);
+            memcpy(current, s->next, 60);
+            s->updated = 1;
+        } else {
+            s->updated = 0;
+        }
+        s->updating = 0;
     }
-    else {
-      *(unsigned char *)((int)param_1 + 0x129) = 0;
+    if (s->modifying && s->modify.status != PENDING) {
+        if (!fn_82A1E740(&s->modify, 0, 0)) {
+            s->oldA = s->sentA;
+            s->oldB = s->sentB;
+            s->oldC = s->sentC;
+            s->oldD = s->sentD;
+            s->oldPublic = s->sentPublic;
+            s->oldPrivate = s->sentPrivate;
+        }
+        s->modifying = 0;
+        s->methods->changed(s);
+        fn_828EE1B8(s);
     }
-    *(unsigned char *)(param_1 + 0x4a) = 0;
-  }
-  if ((*(char *)(param_1 + 0x59) != '\0') && (param_1[0x5a] != 0x3e5)) {
-    iVar2 = fn_82A1E740(param_1 + 0x5a,0,0);
-    if (iVar2 == 0) {
-      *(unsigned char *)((int)param_1 + 0x13a) = *(unsigned char *)(param_1 + 0x56);
-      *(unsigned char *)((int)param_1 + 0x13b) = *(unsigned char *)((int)param_1 + 0x159);
-      *(unsigned char *)(param_1 + 0x4f) = *(unsigned char *)((int)param_1 + 0x15a);
-      *(unsigned char *)((int)param_1 + 0x13d) = *(unsigned char *)((int)param_1 + 0x15b);
-      param_1[0x50] = param_1[0x57];
-      param_1[0x51] = param_1[0x58];
+    if (s->state == 1) {
+        if (s->main.status != PENDING) {
+            error = fn_82A1E740(&s->main, 0, 0);
+            if (!error) {
+                s->state = 2;
+            } else {
+                int detail = fn_82A1C098(&s->main);
+                s->error = error;
+                s->detail = detail;
+                s->state = 0;
+                s->user = -1;
+                s->phase = 3;
+            }
+        }
+    } else if (s->state == 3) {
+        if (s->main.status != PENDING) {
+            error = fn_82A1E740(&s->main, 0, 0);
+            if (!error) {
+                s->state = 4;
+            } else {
+                int detail = fn_82A1C098(&s->main);
+                s->error = error;
+                s->detail = detail;
+                s->state = 0;
+                s->user = -1;
+                s->phase = 3;
+            }
+        }
+    } else if (s->state == 5) {
+        if (!s->modifying && (s->playState == 0 || s->playState == 2) && s->main.status != PENDING) {
+            if (fn_82A1E740(&s->main, &size, 0))
+                fn_82A1C098(&s->main);
+            s->error = 0;
+            s->detail = 0;
+            fn_82A1E658(s->handle);
+            s->query = 0;
+            s->handle = -1;
+            s->wantStart = 0;
+            s->playState = 0;
+            s->state = 0;
+            s->user = -1;
+            s->phase = 3;
+        }
     }
-    *(unsigned char *)(param_1 + 0x59) = 0;
-    (**(int (***)())(*param_1 + 0x2c))(param_1);
-    fn_828EE1B8(param_1);
-  }
-  iVar2 = param_1[2];
-  if (iVar2 == 1) {
-    if (param_1[0x17] == 0x3e5) goto LAB_828ee648;
-    iVar2 = fn_82A1E740(param_1 + 0x17,0,0);
-    if (iVar2 == 0) {
-      param_1[2] = 2;
-      goto LAB_828ee648;
+    if (s->state == 2 || s->state == 4)
+        fn_828EE1B8(s);
+    switch (s->queryState) {
+    case 0:
+        if (s->query && !fn_828ED1A0(s)) {
+            size = 0;
+            fn_82CE1828(s->handle, 0, s->id, &size, 0, 0);
+            s->size = size;
+            s->buffer = fn_8265C9E0(size);
+            memset((unsigned __int64 *)&s->lookup, 0, sizeof(s->lookup));
+            if (fn_82CE1828(s->handle, 0, s->id, &size, s->buffer, &s->lookup) == PENDING)
+                s->queryState = 1;
+            else
+                s->queryState = 3;
+        }
+        s->query = 0;
+        break;
+    case 1:
+        if (s->lookup.status != PENDING) {
+            s->result = fn_82A1C098(&s->lookup);
+            if (s->result >= 0) {
+                s->queryState = 2;
+            } else {
+                fn_8265CA20(s->buffer);
+                s->buffer = 0;
+                s->queryState = 3;
+            }
+        }
+        break;
     }
-LAB_828ee568:
-    iVar3 = fn_82A1C098(param_1 + 0x17);
-    param_1[0x4b] = iVar2;
-    param_1[0x4c] = iVar3;
-  }
-  else {
-    if (iVar2 == 3) {
-      if (param_1[0x17] == 0x3e5) goto LAB_828ee648;
-      iVar2 = fn_82A1E740(param_1 + 0x17,0,0);
-      if (iVar2 == 0) {
-        param_1[2] = 4;
-        goto LAB_828ee648;
-      }
-      goto LAB_828ee568;
+    switch (s->playState) {
+    case 0:
+        if (s->wantStart && !fn_828ED1A0(s)) {
+            memset(&s->play, 0, sizeof(s->play));
+            if (fn_82CE1908(s->handle, 0, &s->play) == PENDING)
+                s->playState = 1;
+        }
+        break;
+    case 1:
+        if (s->play.status != PENDING) {
+            if (!fn_82A1E740(&s->play, 0, 0)) {
+                s->playState = 2;
+            } else {
+                s->playState = 0;
+                fn_82A1C098(&s->play);
+            }
+        }
+        break;
+    case 2:
+        if (!s->wantStart && !fn_828ED1A0(s)) {
+            memset(&s->play, 0, sizeof(s->play));
+            if (fn_82CE19A8(s->handle, &s->play) == PENDING)
+                s->playState = 3;
+        }
+        break;
+    case 3:
+        if (s->play.status != PENDING) {
+            if (!fn_82A1E740(&s->play, 0, 0)) {
+                s->playState = 0;
+            } else {
+                s->playState = 0;
+                fn_82A1C098(&s->play);
+            }
+        }
+        break;
     }
-    if ((((iVar2 != 5) || (*(char *)(param_1 + 0x59) != '\0')) ||
-        ((param_1[0x62] != 0 && (param_1[0x62] != 2)))) || (param_1[0x17] == 0x3e5))
-    goto LAB_828ee648;
-    iVar2 = fn_82A1E740(param_1 + 0x17,&aiStack_50,0);
-    if (iVar2 != 0) {
-      fn_82A1C098(param_1 + 0x17);
-    }
-    param_1[0x4b] = 0;
-    param_1[0x4c] = 0;
-    fn_82A1E658(param_1[0x16]);
-    *(unsigned char *)(param_1 + 0x6a) = 0;
-    param_1[0x16] = -1;
-    *(unsigned char *)(param_1 + 0x61) = 0;
-    param_1[0x62] = 0;
-  }
-  param_1[2] = 0;
-  param_1[3] = -1;
-  param_1[4] = 3;
-LAB_828ee648:
-  if ((param_1[2] == 2) || (param_1[2] == 4)) {
-    fn_828EE1B8(param_1);
-  }
-  if (param_1[0x6b] == 0) {
-    if ((*(char *)(param_1 + 0x6a) != '\0') && (cVar4 = fn_828ED1A0(param_1), cVar4 == '\0')) {
-      aiStack_50 = 0;
-      fn_82CE1828(param_1[0x16],0,*(unsigned __int64 *)(param_1 + 0x6e),&aiStack_50,0,0);
-      param_1[0x6c] = aiStack_50;
-      iVar2 = fn_8265C9E0();
-      param_1[0x6d] = iVar2;
-      param_1[0x70] = 0;
-      param_1[0x71] = 0;
-      param_1[0x72] = 0;
-      param_1[0x73] = 0;
-      param_1[0x74] = 0;
-      param_1[0x75] = 0;
-      param_1[0x76] = 0;
-      iVar2 = fn_82CE1828(param_1[0x16],0,*(unsigned __int64 *)(param_1 + 0x6e),&aiStack_50,
-                                param_1[0x6d],param_1 + 0x70);
-      if (iVar2 == 0x3e5) {
-        param_1[0x6b] = 1;
-      }
-      else {
-        param_1[0x6b] = 3;
-      }
-    }
-    *(unsigned char *)(param_1 + 0x6a) = 0;
-  }
-  else if ((param_1[0x6b] == 1) && (param_1[0x70] != 0x3e5)) {
-    iVar2 = fn_82A1C098(param_1 + 0x70);
-    param_1[0x77] = iVar2;
-    if (iVar2 < 0) {
-      fn_8265CA20(param_1[0x6d]);
-      param_1[0x6d] = 0;
-      param_1[0x6b] = 3;
-    }
-    else {
-      param_1[0x6b] = 2;
-    }
-  }
-  uVar1 = param_1[0x62];
-  if (3 < uVar1) {
-    return;
-  }
-  if (uVar1 == 1) {
-    if (param_1[99] == 0x3e5) {
-      return;
-    }
-    iVar2 = fn_82A1E740(param_1 + 99,0,0);
-    if (iVar2 == 0) {
-      param_1[0x62] = 2;
-      return;
-    }
-  }
-  else {
-    if (uVar1 == 2) {
-      if (*(char *)(param_1 + 0x61) != '\0') {
-        return;
-      }
-      cVar4 = fn_828ED1A0(param_1);
-      if (cVar4 != '\0') {
-        return;
-      }
-      piVar5 = param_1 + 0x62;
-      lVar6 = 7;
-      do {
-        piVar5 = piVar5 + 1;
-        *piVar5 = 0;
-        lVar6 = lVar6 + -1;
-      } while (lVar6 != 0);
-      iVar2 = fn_82CE19A8(param_1[0x16]);
-      if (iVar2 != 0x3e5) {
-        return;
-      }
-      param_1[0x62] = 3;
-      return;
-    }
-    if (uVar1 == 0) {
-      if (*(char *)(param_1 + 0x61) == '\0') {
-        return;
-      }
-      cVar4 = fn_828ED1A0(param_1);
-      if (cVar4 != '\0') {
-        return;
-      }
-      piVar5 = param_1 + 0x62;
-      lVar6 = 7;
-      do {
-        piVar5 = piVar5 + 1;
-        *piVar5 = 0;
-        lVar6 = lVar6 + -1;
-      } while (lVar6 != 0);
-      iVar2 = fn_82CE1908(param_1[0x16],0);
-      if (iVar2 != 0x3e5) {
-        return;
-      }
-      param_1[0x62] = 1;
-      return;
-    }
-    if (param_1[99] == 0x3e5) {
-      return;
-    }
-    iVar2 = fn_82A1E740(param_1 + 99,0,0);
-    if (iVar2 == 0) {
-      param_1[0x62] = 0;
-      return;
-    }
-  }
-  param_1[0x62] = 0;
-  fn_82A1C098(param_1 + 99);
-  return;
 }
-

@@ -23,7 +23,7 @@ typedef struct Graph_827F1250 {
 
 extern void fn_827F1BE8(List_827F1250 *);
 extern void fn_827F1E58(List_827F1250 *, Node_827F1250 *, const Pair_827F1250 *);
-extern void fn_827F1C50(Pair_827F1250 *, List_827F1250 *, Node_827F1250 *);
+extern Pair_827F1250 *fn_827F1C50(Pair_827F1250 *, List_827F1250 *, Node_827F1250 *);
 extern void fn_827F1FC8(Node_827F1250 **, List_827F1250 *, const Pair_827F1250 *);
 extern void fn_827F1CB0(Pair_827F1250 *, List_827F1250 *, Node_827F1250 **);
 extern unsigned short fn_827F3C30(void *);
@@ -69,15 +69,15 @@ void fn_827F1250(Graph_827F1250 *self, unsigned short root, unsigned short *bits
     sorted.count = 0;
     push(&pending, root, 0);
     while (pending.sentinel.next != pending.end) {
-        Pair_827F1250 item, key;
+        Pair_827F1250 item, key, *popped;
         Node_827F1250 *position;
-        unsigned int index;
+        unsigned short index;
         unsigned short depth;
         int j;
         --pending.count;
-        fn_827F1C50(&item, &pending, pending.end->prev);
-        depth = item.second;
-        index = item.first;
+        popped = fn_827F1C50(&item, &pending, pending.end->prev);
+        depth = popped->second;
+        index = popped->first;
         key.first = depth;
         key.second = index;
         fn_827F1FC8(&position, &sorted, &key);

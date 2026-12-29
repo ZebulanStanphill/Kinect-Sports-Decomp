@@ -1,114 +1,114 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Heap_82818CE0 Heap_82818CE0;
+typedef void (*Visitor_82818CE0)(void);
 
-extern void fn_8281C448();
+typedef struct Ops_82818CE0 {
+    Visitor_82818CE0 alloc, contains, realloc, free, size, setDebug, getDebug, setAllocation;
+    Visitor_82818CE0 setAlignment, check, checkAllocation;
+    void (*iterate)(Heap_82818CE0 *, Visitor_82818CE0, Visitor_82818CE0);
+    void (*report)(Heap_82818CE0 *, Visitor_82818CE0);
+    void (*print)(Heap_82818CE0 *, unsigned);
+} Ops_82818CE0;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+struct Heap_82818CE0 {
+    Heap_82818CE0 *prev, *next;
+    unsigned id, flags;
+    Ops_82818CE0 *ops;
+    Visitor_82818CE0 alloc, fail, realloc, reserved, free;
+    unsigned size, admin, data, available, largestFree, blocks, peak, smallest, largest;
+    Heap_82818CE0 *debugHeap;
+    void *low, *high;
+    unsigned bytesFree, ticks, allocCount, allocBreak, freeCount, freeBreak, allocation;
+    unsigned char pad, alignment;
+    unsigned overwrite;
+};
 
-void fn_82818CE0(undefined4 *param_1,ulonglong param_2)
+extern void fn_8281C448(const char *, ...);
+extern void fn_82818CC8(void);
+extern void fn_828186A8(void);
+extern void fn_82818708(void);
+extern void fn_82818730(void);
+extern void fn_82818738(void);
+extern void fn_828187D8(void);
 
+void fn_82818CE0(Heap_82818CE0 *heap, unsigned flags)
 {
-  ulonglong uVar1;
-  undefined8 uVar2;
-  
-  if ((param_2 & 1) != 0) {
-    fn_8281C448(0xffffffff8201e118,param_1);
-    fn_8281C448(0xffffffff8201e130,param_1[1],*param_1);
-    fn_8281C448(0xffffffff8201e154,param_1[2]);
-    fn_8281C448(0xffffffff8201e170,param_1[3]);
-    fn_8281C448(0xffffffff8201e18c,param_1[5]);
-    fn_8281C448(0xffffffff8201e1a4,param_1[7]);
-    fn_8281C448(0xffffffff8201e1bc,param_1[6]);
-    fn_8281C448(0xffffffff8201e1d4,param_1[9]);
-    fn_8281C448(0xffffffff8201e1ec,param_1[0x13]);
-    fn_8281C448(0xffffffff8201e204,param_1[0x14]);
-    fn_8281C448(0xffffffff8201e21c,param_1[0x15]);
-    fn_8281C448(0xffffffff8201e234,param_1[0x16]);
-    fn_8281C448(0xffffffff8201e24c,param_1[0x17]);
-    fn_8281C448(0xffffffff8201e264,param_1[0x18]);
-    fn_8281C448(0xffffffff8201e27c,param_1[0x19]);
-    fn_8281C448(0xffffffff8201e294,param_1[0x1a]);
-    fn_8281C448(0xffffffff8201e2ac,param_1[0x1b]);
-    fn_8281C448(0xffffffff8201e2c4,param_1[0x1c]);
-    fn_8281C448(0xffffffff8201e2dc,*(undefined1 *)((int)param_1 + 0x75));
-    fn_8281C448(0xffffffff8201e2f4,param_1[0x1e]);
-    fn_8281C448(0xffffffff8201e30c);
-    fn_8281C448(0xffffffff8201e314,*(undefined4 *)param_1[4]);
-    fn_8281C448(0xffffffff8201e32c,*(undefined4 *)(param_1[4] + 8));
-    fn_8281C448(0xffffffff8201e344,*(undefined4 *)(param_1[4] + 0xc));
-    fn_8281C448(0xffffffff8201e35c,*(undefined4 *)(param_1[4] + 4));
-    fn_8281C448(0xffffffff8201e374,*(undefined4 *)(param_1[4] + 0x10));
-    fn_8281C448(0xffffffff8201e38c,*(undefined4 *)(param_1[4] + 0x14));
-    fn_8281C448(0xffffffff8201e3a4,*(undefined4 *)(param_1[4] + 0x18));
-    fn_8281C448(0xffffffff8201e3bc,*(undefined4 *)(param_1[4] + 0x1c));
-    fn_8281C448(0xffffffff8201e3d4,*(undefined4 *)(param_1[4] + 0x20));
-    fn_8281C448(0xffffffff8201e3ec,*(undefined4 *)(param_1[4] + 0x24));
-    fn_8281C448(0xffffffff8201e404,*(undefined4 *)(param_1[4] + 0x28));
-    fn_8281C448(0xffffffff8201e41c,*(undefined4 *)(param_1[4] + 0x2c));
-    fn_8281C448(0xffffffff8201e434,*(undefined4 *)(param_1[4] + 0x34));
-    fn_8281C448(0xffffffff8201e44c);
-  }
-  if ((param_2 & 2) != 0) {
-    fn_8281C448(0xffffffff8201e450,param_1);
-    fn_8281C448(0xffffffff8201e464,param_1[10]);
-    fn_8281C448(0xffffffff8201e488,(ulonglong)(uint)param_1[0xc] + (ulonglong)(uint)param_1[0xb]);
-    fn_8281C448(0xffffffff8201e4d4,param_1[0xd]);
-    fn_8281C448(0xffffffff8201e4f8,param_1[0xe]);
-    fn_8281C448(0xffffffff8201e51c,param_1[0xf]);
-    fn_8281C448(0xffffffff8201e53c,param_1[0x10]);
-    fn_8281C448(0xffffffff8201e55c,param_1[0x11]);
-    fn_8281C448(0xffffffff8201e580,param_1[0x12]);
-    fn_8281C448(0xffffffff8201e5a4);
-  }
-  if ((param_2 & 4) != 0) {
-    if (*(int *)(param_1[4] + 0x30) == 0) {
-      fn_8281C448(0xffffffff8201e63c,param_1);
+    if (flags & 1) {
+        fn_8281C448("HEAP INTERNALS (%p)\n", heap);
+        fn_8281C448("\tnext:              %p prev: %p\n", heap->next, heap->prev);
+        fn_8281C448("\tid:                %08x\n", heap->id);
+        fn_8281C448("\tflags:             %08x\n", heap->flags);
+        fn_8281C448("\tallocCallback:     %p\n", heap->alloc);
+        fn_8281C448("\treallocCallback:   %p\n", heap->realloc);
+        fn_8281C448("\tallocFailCallback: %p\n", heap->fail);
+        fn_8281C448("\tfreeCallback:      %p\n", heap->free);
+        fn_8281C448("\tdebugHeap:         %p\n", heap->debugHeap);
+        fn_8281C448("\tlowestAddress:     %p\n", heap->low);
+        fn_8281C448("\thighestAddress:    %p\n", heap->high);
+        fn_8281C448("\tbytesFree:         %d\n", heap->bytesFree);
+        fn_8281C448("\ttickCount:         %u\n", heap->ticks);
+        fn_8281C448("\tallocCount:        %u\n", heap->allocCount);
+        fn_8281C448("\tallocBreak:        %u\n", heap->allocBreak);
+        fn_8281C448("\tfreeCount:         %u\n", heap->freeCount);
+        fn_8281C448("\tfreeBreak:         %u\n", heap->freeBreak);
+        fn_8281C448("\tallocation:        %d\n", heap->allocation);
+        fn_8281C448("\tcurrentAlignment:  %d\n", heap->alignment);
+        fn_8281C448("\toverwriteSize:     %d\n", heap->overwrite);
+        fn_8281C448("vtab\n");
+        fn_8281C448("\talloc:             %p\n", heap->ops->alloc);
+        fn_8281C448("\treallocate:        %p\n", heap->ops->realloc);
+        fn_8281C448("\tfree:              %p\n", heap->ops->free);
+        fn_8281C448("\tisAllocInHeap:     %p\n", heap->ops->contains);
+        fn_8281C448("\tgetAllocSize:      %p\n", heap->ops->size);
+        fn_8281C448("\tsetAllocDebugInfo: %p\n", heap->ops->setDebug);
+        fn_8281C448("\tgetAllocDebugInfo: %p\n", heap->ops->getDebug);
+        fn_8281C448("\tsetAllocation:     %p\n", heap->ops->setAllocation);
+        fn_8281C448("\tsetAlignment:      %p\n", heap->ops->setAlignment);
+        fn_8281C448("\tcheck:             %p\n", heap->ops->check);
+        fn_8281C448("\tcheckAllocation: %p\n", heap->ops->checkAllocation);
+        fn_8281C448("\titerate:           %p\n", heap->ops->iterate);
+        fn_8281C448("\tprint:             %p\n", heap->ops->print);
+        fn_8281C448("\n");
     }
-    else {
-      uVar1 = param_2 & 0xf0;
-      if (uVar1 == 0x10) {
-        fn_8281C448(0xffffffff8201e5a8,param_1);
-        uVar2 = 0xffffffff82818cc8;
-      }
-      else if (uVar1 == 0x20) {
-        fn_8281C448(0xffffffff8201e5cc,param_1);
-        uVar2 = 0xffffffff828186a8;
-      }
-      else if (uVar1 == 0x30) {
-        fn_8281C448(0xffffffff8201e5f4,param_1);
-        uVar2 = 0xffffffff82818708;
-      }
-      else {
-        fn_8281C448(0xffffffff8201e618,param_1);
-        uVar2 = 0xffffffff82818730;
-      }
-      (**(code **)(param_1[4] + 0x30))(param_1,uVar2);
+    if (flags & 2) {
+        fn_8281C448("HEAP METRICS (%p)\n", heap);
+        fn_8281C448("\tsize:                   %d bytes\n", heap->size);
+        fn_8281C448("\tused:                   %d bytes (%d bytes for data, %d bytes for admin)\n",
+                    heap->data + heap->admin, heap->data, heap->admin);
+        fn_8281C448("\tfree:                   %d bytes\n", heap->available);
+        fn_8281C448("\tlargest free block:     %d bytes\n", heap->largestFree);
+        fn_8281C448("\t# allocated blocks:     %d\n", heap->blocks);
+        fn_8281C448("\tmax # allocated blocks: %d\n", heap->peak);
+        fn_8281C448("\tsmallest block:         %d bytes\n", heap->smallest);
+        fn_8281C448("\tlargest block:          %d bytes\n", heap->largest);
+        fn_8281C448("\n");
     }
-    if (*(code **)(param_1[4] + 0x2c) != (code *)0x0) {
-      (**(code **)(param_1[4] + 0x2c))(param_1,0xffffffff82818738,0xffffffff828187d8);
+    if (flags & 4) {
+        if (heap->ops->report) {
+            switch (flags & 0xf0) {
+            case 0x10:
+                fn_8281C448("HEAP ALLOCATIONS [by size] (%p)\n", heap);
+                heap->ops->report(heap, fn_82818CC8);
+                break;
+            case 0x20:
+                fn_8281C448("HEAP ALLOCATIONS [by file/line] (%p)\n", heap);
+                heap->ops->report(heap, fn_828186A8);
+                break;
+            case 0x30:
+                fn_8281C448("HEAP ALLOCATIONS [by count] (%p)\n", heap);
+                heap->ops->report(heap, fn_82818708);
+                break;
+            default:
+                fn_8281C448("HEAP ALLOCATIONS [by address] (%p)\n", heap);
+                heap->ops->report(heap, fn_82818730);
+                break;
+            }
+        } else {
+            fn_8281C448("HEAP ALLOCATIONS (%p)\n", heap);
+        }
+        if (heap->ops->iterate)
+            heap->ops->iterate(heap, fn_82818738, fn_828187D8);
+        fn_8281C448("\n");
     }
-    fn_8281C448(0xffffffff8201e654);
-  }
-  if ((param_2 & 8) != 0) {
-    (**(code **)(param_1[4] + 0x34))(param_1,param_2);
-  }
-  return;
+    if (flags & 8)
+        heap->ops->print(heap, flags);
 }

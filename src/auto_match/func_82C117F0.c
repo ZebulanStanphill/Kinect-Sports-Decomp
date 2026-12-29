@@ -1,93 +1,125 @@
-extern int fn_82C10B28();
-extern int fn_82C10F40();
+typedef unsigned int UInt;
+typedef unsigned __int64 Time;
 
+typedef struct Segment {
+    void *owner;
+    int flags;
+    UInt track, offset, total, length, remaining;
+    Time time;
+    int hasExtra;
+    void *extra;
+    int started, pending;
+    struct Segment *prev, *next;
+} Segment;
 
-unsigned __int64
-fn_82C117F0(unsigned int *param_1,unsigned int *param_2,int *param_3,unsigned int *param_4,
-             unsigned __int64 *param_5,unsigned int *param_6,unsigned int *param_7,unsigned int *param_8)
+typedef struct Track {
+    char pad[0x14];
+    int count;
+    Segment *head, *tail;
+    UInt used;
+    int state, process;
+} Track;
 
+typedef struct Sink {
+    void *reserved[8];
+    int (*read)(struct Sink *, void *, void **, UInt *);
+    int (*deliver)(struct Sink *, void *);
+} Sink;
+
+typedef struct Processor {
+    void *reserved[2];
+    int (*apply)(struct Processor *, void *, UInt, void *, int);
+} Processor;
+
+typedef struct Player {
+    void *heap;
+    char pad04[0x10];
+    Processor *processor;
+    Sink *sink;
+    char pad1c[0x24];
+    Time time;
+    void *tracks;
+    UInt pad4c, complete[4];
+    unsigned char current;
+} Player;
+
+extern int fn_82C10F40(void *, unsigned char, Track **);
+extern void fn_82C10B28(void *, int, void *);
+
+int fn_82C117F0(Player *self, void **data, UInt *size, int *end, Time *time, int *start, UInt *total,
+                int *flags)
 {
-  unsigned char bVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  unsigned int *puStack_70;
-  int aiStack_6c;
-  
-  *param_2 = 0;
-  puStack_70 = (unsigned int *)0x0;
-  *param_3 = 0;
-  *param_4 = 0;
-  *param_5 = 0;
-  *param_6 = 0;
-  *param_7 = 0;
-  *param_8 = 0;
-  aiStack_6c = 0;
-  uVar2 = fn_82C10F40(param_1[0x12],*(unsigned char *)(param_1 + 0x18),&aiStack_6c);
-  if (-1 < (int)uVar2) {
-    if (*(int *)(aiStack_6c + 0x18) != 0) {
-      puStack_70 = *(unsigned int **)(aiStack_6c + 0x18);
-      if (puStack_70[0xd] != 0) {
-        if (puStack_70[0xf] == 0) {
-          *(unsigned int *)(aiStack_6c + 0x1c) = 0;
-        }
-        else {
-          *(unsigned int *)(puStack_70[0xf] + 0x38) = 0;
-        }
-        *(unsigned int *)(aiStack_6c + 0x18) = puStack_70[0xf];
-        uVar2 = (**(int (***)())(param_1[6] + 0x24))(param_1[6],*puStack_70);
-        if ((int)uVar2 < 0) {
-          return uVar2;
-        }
-        if (puStack_70[0xb] != 0) {
-          fn_82C10B28(*param_1,0x20,puStack_70[0xb]);
-          fn_82C10B28(*param_1,0x20,puStack_70 + 0xb);
-        }
-        fn_82C10B28(*param_1,0x20,&puStack_70);
-        *(int *)(aiStack_6c + 0x14) = *(int *)(aiStack_6c + 0x14) + -1;
-      }
-      puStack_70 = *(unsigned int **)(aiStack_6c + 0x18);
-      if (puStack_70 != (unsigned int *)0x0) {
-        uVar2 = (**(int (***)())(param_1[6] + 0x20))(param_1[6],*puStack_70,param_2,param_3);
-        if ((int)uVar2 < 0) {
-          return uVar2;
-        }
-        if ((*(int *)(aiStack_6c + 0x28) != 0) &&
-           (uVar3 = (**(int (***)())(param_1[5] + 8))
-                              (param_1[5],*param_2,*param_3,puStack_70[0xb],
-                               puStack_70[5] == puStack_70[6]), (int)uVar3 < 0)) {
-          return uVar3;
-        }
-        puStack_70[6] = puStack_70[6] - *param_3;
-        *param_5 = *(unsigned __int64 *)(puStack_70 + 8);
-        *(unsigned __int64 *)(param_1 + 0x10) = *(unsigned __int64 *)(puStack_70 + 8);
-        *param_7 = puStack_70[4];
-        *param_8 = puStack_70[1];
-        if ((puStack_70[0xc] == 0) && (*(int *)(aiStack_6c + 0x20) == 0)) {
-          puStack_70[0xc] = 1;
-          *param_6 = 1;
-          *(int *)(aiStack_6c + 0x20) = *param_3;
-        }
-        else {
-          *(int *)(aiStack_6c + 0x20) = *(int *)(aiStack_6c + 0x20) + *param_3;
-        }
-        if (*(int *)(aiStack_6c + 0x20) == puStack_70[4]) {
-          *param_4 = 1;
-          *(unsigned int *)(aiStack_6c + 0x20) = 0;
-          bVar1 = *(unsigned char *)(param_1 + 0x18);
-          iVar4 = (bVar1 >> 5) + 0x14;
-          param_1[iVar4] =
-               1 << ((unsigned int)bVar1 + ((int)(unsigned int)bVar1 >> 5) * -0x20 & 0x3f) | param_1[iVar4];
-        }
-        if ((int)uVar2 != 0x500001) {
-          return uVar2;
-        }
-        puStack_70[0xd] = 1;
-        return uVar2;
-      }
+    Segment *segment = 0;
+    Track *track = 0;
+    int first = 0;
+    int hr, result;
+    *data = 0;
+    *size = 0;
+    *end = 0;
+    *time = 0;
+    *start = 0;
+    *total = 0;
+    *flags = 0;
+    result = fn_82C10F40(self->tracks, self->current, &track);
+    if (result < 0)
+        goto done;
+    if (!track->head) {
+        result = 0x8050000b;
+        goto done;
     }
-    uVar2 = 0xffffffff8050000b;
-  }
-  return uVar2;
+    segment = track->head;
+    if (segment->pending) {
+        if (segment->next)
+            segment->next->prev = 0;
+        else
+            track->tail = 0;
+        track->head = segment->next;
+        result = self->sink->deliver(self->sink, segment->owner);
+        if (result < 0)
+            goto done;
+        if (segment->extra) {
+            fn_82C10B28(self->heap, 32, segment->extra);
+            fn_82C10B28(self->heap, 32, &segment->extra);
+        }
+        fn_82C10B28(self->heap, 32, &segment);
+        --track->count;
+    }
+    if (!track->head) {
+        result = 0x8050000b;
+        goto done;
+    }
+    segment = track->head;
+    result = self->sink->read(self->sink, segment->owner, data, size);
+    if (result < 0)
+        goto done;
+    if (track->process) {
+        if (segment->length == segment->remaining)
+            first = 1;
+        hr = self->processor->apply(self->processor, *data, *size, segment->extra, first);
+        if (hr < 0) {
+            result = hr;
+            goto done;
+        }
+    }
+    segment->remaining -= *size;
+    *time = segment->time;
+    self->time = segment->time;
+    *total = segment->total;
+    *flags = segment->flags;
+    if (!segment->started && !track->used) {
+        segment->started = 1;
+        *start = 1;
+        track->used = *size;
+    } else {
+        track->used += *size;
+    }
+    if (track->used == segment->total) {
+        *end = 1;
+        track->used = 0;
+        self->complete[self->current >> 5] |= 1u << (self->current % 32);
+    }
+    if (result == 0x500001)
+        segment->pending = 1;
+done:
+    return result;
 }
-

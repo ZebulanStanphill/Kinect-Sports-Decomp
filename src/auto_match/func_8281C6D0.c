@@ -1,161 +1,129 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Resource_8281C6D0 {
+    char pad[16];
+    unsigned flags;
+} Resource_8281C6D0;
 
-extern int fn_82814668();
-extern int fn_82814728();
-extern void fn_82814B70();
-extern void fn_82814BF0();
-extern void fn_82814C50();
-extern int fn_82814E30();
-extern void fn_82817160();
-extern int fn_8281C540();
-extern int fn_8281C5B0();
-extern void fn_8281C620();
-extern unsigned char fn_8281FDF0();
-extern int fn_82821728();
-extern int fn_828220E0();
-extern void fn_82822210();
+typedef void (*Callback_8281C6D0)(Resource_8281C6D0 *, void *, int);
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Stream_8281C6D0 {
+    int status, error;
+    unsigned stage;
+    Resource_8281C6D0 *resource;
+    unsigned offset;
+    Callback_8281C6D0 callback;
+    void *context, *section, *chunk;
+    unsigned remaining;
+} Stream_8281C6D0;
 
-int fn_8281C6D0(int *param_1,undefined4 param_2,int param_3)
+extern int fn_82814668(const char *, Callback_8281C6D0, void *, Resource_8281C6D0 **, unsigned, int);
+extern void fn_8281C620(Stream_8281C6D0 *, const char **, unsigned *);
+extern int fn_828220E0(Resource_8281C6D0 *);
+extern int fn_82814E30(Resource_8281C6D0 *);
+extern int fn_8281C540(Stream_8281C6D0 *);
+extern void fn_82821728(Resource_8281C6D0 *, int, int);
+extern int fn_82814728(Resource_8281C6D0 *, int);
+extern int fn_8281C5B0(Stream_8281C6D0 *);
+extern void fn_82814B70(Resource_8281C6D0 *);
+extern void fn_82814C50(Resource_8281C6D0 *);
+extern void fn_82822210(Resource_8281C6D0 *);
+extern unsigned char fn_8281FDF0(Resource_8281C6D0 *, const char *);
+extern void fn_82814BF0(Resource_8281C6D0 *);
+extern void fn_82817160(Resource_8281C6D0 *);
 
+int fn_8281C6D0(Stream_8281C6D0 *stream, const char *data, unsigned size)
 {
-  uint uVar1;
-  int iVar2;
-  uchar uVar3;
-  int iStack_40;
-  undefined4 auStack_3c [3];
-  
-  if ((param_3 == 0) || (*param_1 != 0)) {
-    if (*param_1 != 1) {
-      if (*param_1 == 4) {
-        param_1[1] = 4;
-        (*(code *)param_1[5])(param_1[3],param_1[6],1);
-      }
-      goto LAB_8281c978;
+    if (size && stream->status == 0) {
+        const char *cursor = data;
+        unsigned left = size;
+        stream->status = 1;
+        while (stream->status == 1) {
+            if (!left)
+                stream->status = 0;
+            switch (stream->stage) {
+            case 0:
+                if (fn_82814668("stream", stream->callback, stream->context, &stream->resource, 0x2000, 1)) {
+                    stream->error = 2;
+                    stream->status = 3;
+                } else
+                    stream->stage = 1;
+                break;
+            case 1:
+                fn_8281C620(stream, &cursor, &left);
+                if (!stream->remaining) {
+                    stream->resource->flags |= 4;
+                    stream->stage = 2;
+                    stream->status = 1;
+                }
+                break;
+            case 2:
+                if (fn_828220E0(stream->resource)) {
+                    stream->error = 1;
+                    stream->status = 3;
+                    break;
+                }
+                stream->resource->flags |= 8;
+                if (fn_82814E30(stream->resource)) {
+                    stream->error = 2;
+                    stream->status = 3;
+                } else
+                    stream->stage = 3;
+                break;
+            case 3:
+                if (fn_8281C540(stream))
+                    fn_8281C620(stream, &cursor, &left);
+                else {
+                    stream->status = 1;
+                    stream->stage = 4;
+                }
+                break;
+            case 4:
+                stream->resource->flags |= 0x20;
+                fn_82821728(stream->resource, 1, 0);
+                stream->stage = 5;
+                stream->status = 1;
+                break;
+            case 5:
+                stream->resource->flags |= 0x20;
+                if (fn_82814728(stream->resource, 1)) {
+                    stream->error = 2;
+                    stream->status = 3;
+                } else
+                    stream->stage = 6;
+                break;
+            case 6:
+                if (fn_8281C5B0(stream))
+                    fn_8281C620(stream, &cursor, &left);
+                else {
+                    stream->status = 1;
+                    stream->stage = 7;
+                }
+                break;
+            case 7:
+                fn_82814B70(stream->resource);
+                fn_82821728(stream->resource, 1, 1);
+                fn_82814C50(stream->resource);
+                fn_82822210(stream->resource);
+                if (!fn_8281FDF0(stream->resource, ".instance"))
+                    fn_82814BF0(stream->resource);
+                stream->resource->flags |= 1;
+                fn_82817160(stream->resource);
+                stream->status = 2;
+                if (stream->callback)
+                    stream->callback(stream->resource, stream->context, 0);
+                break;
+            default:
+                stream->status = 3;
+                break;
+            }
+        }
+    } else if (stream->status == 1) {
+        stream->status = 3;
+        stream->error = 3;
+    } else if (stream->status == 4) {
+        stream->error = 4;
+        stream->callback(stream->resource, stream->context, 1);
     }
-    *param_1 = 3;
-    param_1[1] = 3;
-  }
-  else {
-    *param_1 = 1;
-    iStack_40 = param_3;
-    auStack_3c[0] = param_2;
-    do {
-      if (iStack_40 == 0) {
-        *param_1 = 0;
-      }
-      uVar1 = param_1[2];
-      if (uVar1 < 8) {
-        if (uVar1 == 1) {
-          fn_8281C620((int)param_1,auStack_3c,&iStack_40);
-          if (param_1[9] == 0) {
-            *(uint *)(param_1[3] + 0x10) = *(uint *)(param_1[3] + 0x10) | 4;
-            param_1[2] = 2;
-LAB_8281c7c8:
-            *param_1 = 1;
-          }
-        }
-        else if (uVar1 == 2) {
-          iVar2 = fn_828220E0(param_1[3]);
-          if (iVar2 != 0) {
-            param_1[1] = 1;
-            goto LAB_8281c77c;
-          }
-          *(uint *)(param_1[3] + 0x10) = *(uint *)(param_1[3] + 0x10) | 8;
-          iVar2 = fn_82814E30((void *)param_1[3]);
-          if (iVar2 != 0) goto LAB_8281c778;
-          param_1[2] = 3;
-        }
-        else if (uVar1 == 3) {
-          iVar2 = fn_8281C540(param_1);
-          if (iVar2 == 0) {
-            iVar2 = 4;
-LAB_8281c838:
-            *param_1 = 1;
-LAB_8281c83c:
-            param_1[2] = iVar2;
-          }
-          else {
-LAB_8281c820:
-            fn_8281C620((int)param_1,auStack_3c,&iStack_40);
-          }
-        }
-        else {
-          if (uVar1 == 4) {
-            *(uint *)(param_1[3] + 0x10) = *(uint *)(param_1[3] + 0x10) | 0x20;
-            fn_82821728(param_1[3],1,0);
-            param_1[2] = 5;
-            goto LAB_8281c7c8;
-          }
-          if (uVar1 == 5) {
-            *(uint *)(param_1[3] + 0x10) = *(uint *)(param_1[3] + 0x10) | 0x20;
-            iVar2 = fn_82814728((void *)param_1[3],'\x01');
-            if (iVar2 != 0) {
-LAB_8281c778:
-              param_1[1] = 2;
-              goto LAB_8281c77c;
-            }
-            iVar2 = 6;
-            goto LAB_8281c83c;
-          }
-          if (uVar1 == 6) {
-            iVar2 = fn_8281C5B0(param_1);
-            if (iVar2 != 0) goto LAB_8281c820;
-            iVar2 = 7;
-            goto LAB_8281c838;
-          }
-          if (uVar1 == 0) {
-            iVar2 = fn_82814668("stream",param_1[5],param_1[6],param_1 + 3,0x2000,1);
-            if (iVar2 != 0) goto LAB_8281c778;
-            param_1[2] = 1;
-          }
-          else {
-            fn_82814B70(param_1[3]);
-            fn_82821728(param_1[3],1,1);
-            fn_82814C50((void *)param_1[3]);
-            fn_82822210((ulonglong)(uint)param_1[3]);
-            uVar3 = fn_8281FDF0((void *)param_1[3],".instance");
-            if (uVar3 == '\0') {
-              fn_82814BF0((void *)param_1[3]);
-            }
-            *(uint *)(param_1[3] + 0x10) = *(uint *)(param_1[3] + 0x10) | 1;
-            fn_82817160(param_1[3]);
-            *param_1 = 2;
-            if ((code *)param_1[5] != (code *)0x0) {
-              (*(code *)param_1[5])(param_1[3],param_1[6],0);
-            }
-          }
-        }
-      }
-      else {
-LAB_8281c77c:
-        *param_1 = 3;
-      }
-    } while (*param_1 == 1);
-LAB_8281c978:
-    if ((*param_1 == 0) || (*param_1 == 2)) goto LAB_8281c990;
-  }
-  *param_1 = 3;
-LAB_8281c990:
-  return *param_1;
+    if (stream->status != 0 && stream->status != 2)
+        stream->status = 3;
+    return stream->status;
 }

@@ -1,205 +1,89 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82621E40();
-extern int fn_82621FB8(__vector4, unsigned int, __vector4);
-extern int fn_82622638();
-extern int memcpy();
-extern double lbl_821954B0;
-extern unsigned int lbl_832970C0[];
+typedef struct {
+    char pad[0x80];
 
-void fn_82621B28(unsigned int r3, unsigned int r4, unsigned int r5)
+    struct Matrix_82621B28 {
+        float data[16];
+    } matrix;
+
+    __vector4 eye;
+} Grid_82621B28;
+
+extern const __vector4 lbl_832970C0[8];
+
+static __forceinline __vector4 Replicate(float x)
 {
-    __declspec(align(16)) unsigned char stack_buf[832];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v1, v2, v8, v9, v10, v11, v12, v13, v67, v77, v126, v127;
-    unsigned int ctr = 0;
+    return __vspltw(__lvlx(&x, 0), 0);
+}
 
-    r6 = 1;
-    *(unsigned int *)((stack + (160))) = (unsigned int)(r6);
-    r7 = 2;
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r6);
-    r11 = (unsigned int)&lbl_821954B0;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r6);
-    r29 = r3;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r7);
-    r28 = (unsigned int)&lbl_821954B0;
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r7);
-    r3 = 128;
-    r31 = 0;
-    f13 = (double)(*(const float *)((r4)));
-    r8 = 4;
-    r9 = 5;
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r31);
-    r10 = 7;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r31);
-    r11 = 3;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r8);
-    r30 = 6;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r8);
-    r7 = ((unsigned int)stack) + (176);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r10);
-    r6 = 480;
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r9);
-    r27 = ((unsigned int)stack) + (192);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r11);
-    f0 = (double)(*(const float *)(((char *)(r29) + (192))));
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r30);
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (136))) = (unsigned int)(r30);
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (152))) = (unsigned int)(r30);
-    *(unsigned int *)((stack + (156))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r11);
-    v0 = __lvlx((const void *)(r28), (int)(128));
-    v127 = __vspltw(v0, 0x0);
-    *(__vector4 *)(r7) = v127;
-    v0 = __lvlx((const void *)(r28), (int)(480));
-    v126 = __vspltw(v0, 0x0);
-    *(__vector4 *)(r27) = v126;
-    if (((f0) < (f13))) goto L_82621C54;
-    f13 = (double)(*(const float *)((r5)));
-    if (((f0) > (f13))) goto L_82621C54;
-    f0 = (double)(*(const float *)(((char *)(r29) + (196))));
-    f13 = (double)(*(const float *)(((char *)(r4) + (4))));
-    if (((f0) < (f13))) goto L_82621C54;
-    f13 = (double)(*(const float *)(((char *)(r5) + (4))));
-    if (((f0) > (f13))) goto L_82621C54;
-    f0 = (double)(*(const float *)(((char *)(r29) + (200))));
-    f13 = (double)(*(const float *)(((char *)(r4) + (8))));
-    if (((f0) < (f13))) goto L_82621C54;
-    f13 = (double)(*(const float *)(((char *)(r5) + (8))));
-    if (((f0) > (f13))) goto L_82621C54;
-    r3 = 1;
-    goto L_82621D6C;
-L_82621C54:
-    r10 = 8;
-    v0 = *(const __vector4 *)(r4);
-    v13 = *(const __vector4 *)(r5);
-    r11 = r31;
-    v12 = __vsubfp(v13, v0);
-    ctr = r10;
-    r10 = (unsigned int)&lbl_832970C0;
-    r10 = (unsigned int)&lbl_832970C0;
-L_82621C74:
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r10)));
-    r9 = ((unsigned int)stack) + (272);
-    v13 = __vmaddfp(v13, v12, v0);
-    *(__vector4 *)(((const char *)(r11) + (int)(r9))) = v13;
-    r11 = r11 + (16);
-    if (--ctr != 0) goto L_82621C74;
-    r4 = r29 + (128);
-    r3 = ((unsigned int)stack) + (208);
-    r5 = 64;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r10 = 8;
-    r11 = ((unsigned int)stack) + (272);
-    ctr = r10;
-L_82621CA8:
-    v13 = *(const __vector4 *)(r11);
-    r10 = ((unsigned int)stack) + (256);
-    r9 = ((unsigned int)stack) + (240);
-    v12 = v67;
-    v0 = __vspltw(v13, 0x2);
-    r8 = ((unsigned int)stack) + (224);
-    v11 = __vspltw(v13, 0x1);
-    r7 = ((unsigned int)stack) + (208);
-    v10 = __vspltw(v13, 0x0);
-    v13 = v77;
-    v9 = *(const __vector4 *)(r10);
-    v8 = *(const __vector4 *)(r9);
-    v0 = __vmaddfp(v0, v8, v9);
-    v9 = *(const __vector4 *)(r8);
-    v8 = *(const __vector4 *)(r7);
-    v12 = __vsel(v0, v13, v12);
-    *(__vector4 *)(r11) = v12;
-    r11 = r11 + (16);
-    if (--ctr != 0) goto L_82621CA8;
-    r11 = ((unsigned int)stack) + (284);
-L_82621D00:
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 & 0x80000000u);
-    if (((r10) != (0))) goto L_82621D84;
-    r31 = r31 + (1);
-    r11 = r11 + (16);
-    if (((int)(r31) < (int)(8))) goto L_82621D00;
-    r5 = ((unsigned int)stack) + (272);
-    r4 = 8;
-    r3 = ((unsigned int)stack) + (272);
-    r3 = (unsigned int)fn_82621E40(r3, r4, r5);
-    r10 = 8;
-    r11 = ((unsigned int)stack) + (272);
-    ctr = r10;
-L_82621D38:
-    v0 = *(const __vector4 *)(r11);
-    r11 = r11 + (16);
-    v127 = __vminfp(v127, v0);
-    v126 = __vmaxfp(v126, v0);
-    if (--ctr != 0) goto L_82621D38;
-L_82621D4C:
-    r10 = ((unsigned int)stack) + (176);
-    r11 = ((unsigned int)stack) + (192);
-    r5 = ((unsigned int)stack) + (192);
-    r4 = ((unsigned int)stack) + (176);
-    r3 = r29;
-    *(__vector4 *)(r10) = v127;
-    *(__vector4 *)(r11) = v126;
-    r3 = (unsigned int)fn_82622638(r3, r4, r5);
-L_82621D6C:
-    return;
-L_82621D84:
-    r31 = ((unsigned int)stack) + (84);
-L_82621D88:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (-4))));
-    r10 = ((unsigned int)stack) + (272);
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r8 = ((unsigned int)stack) + (272);
-    r11 = (r11 << 4);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r9 = (r9 << 4);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r7 = (r7 << 4);
-    r5 = ((unsigned int)stack) + (272);
-    r6 = (r6 << 4);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r10)));
-    r4 = ((unsigned int)stack) + (272);
-    v13 = *(const __vector4 *)(((const char *)(r9) + (int)(r8)));
-    r11 = ((unsigned int)stack) + (208);
-    r10 = ((unsigned int)stack) + (224);
-    r9 = ((unsigned int)stack) + (240);
-    v12 = *(const __vector4 *)(((const char *)(r7) + (int)(r5)));
-    r8 = ((unsigned int)stack) + (256);
-    v11 = *(const __vector4 *)(((const char *)(r6) + (int)(r4)));
-    r5 = ((unsigned int)stack) + (400);
-    *(__vector4 *)(r11) = v0;
-    r4 = 4;
-    *(__vector4 *)(r10) = v13;
-    r3 = ((unsigned int)stack) + (208);
-    *(__vector4 *)(r9) = v12;
-    *(__vector4 *)(r8) = v11;
-    r3 = (unsigned int)fn_82621FB8(v1, r3, v2);
-    r4 = r3;
-    r5 = ((unsigned int)stack) + (400);
-    r3 = ((unsigned int)stack) + (400);
-    r3 = (unsigned int)fn_82621E40(r3, r4, r5);
-    if (((int)(r4) <= (int)(0))) goto L_82621E2C;
-    r11 = ((unsigned int)stack) + (400);
-    ctr = r4;
-L_82621E18:
-    v0 = *(const __vector4 *)(r11);
-    r11 = r11 + (16);
-    v127 = __vminfp(v127, v0);
-    v126 = __vmaxfp(v126, v0);
-    if (--ctr != 0) goto L_82621E18;
-L_82621E2C:
-    r30 = r30 + (-1);
-    r31 = r31 + (16);
-    if (((r30) != (0))) goto L_82621D88;
-    goto L_82621D4C;
+extern void fn_82621E40(const __vector4 *, int, __vector4 *);
+extern int fn_82622638(Grid_82621B28 *, const __vector4 *, const __vector4 *);
+extern int fn_82621FB8(const __vector4 *, int, __vector4 *);
+
+int fn_82621B28(Grid_82621B28 *self, const __vector4 *lo, const __vector4 *hi)
+{
+    int faces[6][4] = {{0, 1, 2, 4}, {1, 5, 4, 7}, {5, 3, 7, 6}, {3, 0, 6, 2}, {2, 4, 6, 7}, {1, 0, 5, 3}};
+    __vector4 minPoint, maxPoint;
+    __vector4 low, high;
+    __vector4 points[8];
+    __vector4 extent;
+    int i;
+    low = minPoint = Replicate(3.402823466e+38f);
+    high = maxPoint = Replicate(-3.402823466e+38f);
+    if (self->eye.x >= lo->x && self->eye.x <= hi->x && self->eye.y >= lo->y && self->eye.y <= hi->y &&
+        self->eye.z >= lo->z && self->eye.z <= hi->z)
+        return 1;
+
+    extent = __vsubfp(*hi, *lo);
+    for (i = 0; i < 8; ++i)
+        points[i] = __vmaddfp(lbl_832970C0[i], extent, *lo);
+    {
+        __declspec(align(16)) struct Matrix_82621B28 m = self->matrix;
+        __vector4 *rows = (__vector4 *)&m;
+        for (i = 0; i < 8; ++i) {
+            __vector4 zero = __VMXGetReg(77);
+            __vector4 v = points[i];
+            __vector4 p = __vmaddfp(__vspltw(v, 2), rows[2], rows[3]);
+            p = __vmaddfp(__vspltw(v, 1), rows[1], p);
+            p = __vmaddfp(__vspltw(v, 0), rows[0], p);
+            points[i] = __vsel(p, zero, __VMXGetReg(67));
+        }
+    }
+    for (i = 0; i < 8; ++i) {
+        if (points[i].vector4_u32[3] & 0x80000000u)
+            goto clip;
+    }
+    {
+        fn_82621E40(points, 8, points);
+        for (i = 0; i < 8; ++i) {
+            minPoint = __vminfp(minPoint, points[i]);
+            maxPoint = __vmaxfp(maxPoint, points[i]);
+        }
+        high = maxPoint;
+        low = minPoint;
+    }
+    goto done;
+clip:
+    {
+        for (i = 0; i < 6; ++i) {
+            __vector4 face[4];
+            __vector4 clipped[6];
+            int count, j;
+            face[0] = points[faces[i][0]];
+            face[1] = points[faces[i][1]];
+            face[2] = points[faces[i][2]];
+            face[3] = points[faces[i][3]];
+            count = fn_82621FB8(face, 4, clipped);
+            fn_82621E40(clipped, count, clipped);
+            for (j = 0; j < count; ++j) {
+                minPoint = __vminfp(minPoint, clipped[j]);
+                maxPoint = __vmaxfp(maxPoint, clipped[j]);
+            }
+        }
+        high = maxPoint;
+        low = minPoint;
+    }
+done:
+    return fn_82622638(self, &low, &high);
 }
