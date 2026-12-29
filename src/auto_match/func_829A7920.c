@@ -1,123 +1,110 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_38;
-extern unsigned int *auStack_40;
-extern int fn_8295D318();
-extern int fn_8295FA70();
-extern unsigned int uStack_44;
+typedef struct Value_829A7920 {
+    unsigned int flags; /* 0x00 */
+    char pad04[0xc];
+    unsigned int kind; /* 0x10 */
+} Value_829A7920;
 
+typedef struct Instr_829A7920 {
+    unsigned int header;      /* 0x00 */
+    unsigned int sourceCount; /* 0x04 */
+    unsigned int *sources;    /* 0x08 */
+    unsigned int count;       /* 0x0c */
+    unsigned int *dests;      /* 0x10 */
+} Instr_829A7920;
 
-unsigned __int64 fn_829A7920(int *param_1)
+typedef struct Compiler_829A7920 Compiler_829A7920;
 
+typedef struct CompilerVtbl_829A7920 {
+    char pad[0x154];
+    int (*AllocTemps)(Compiler_829A7920 *self, int source, unsigned int *temps, unsigned int count, int a,
+                      int b);
+} CompilerVtbl_829A7920;
+
+struct Compiler_829A7920 {
+    CompilerVtbl_829A7920 *vt; /* 0x000 */
+    char pad004[0x10];
+    Value_829A7920 **values; /* 0x014 */
+    char pad018[0xb2];
+    unsigned short version; /* 0x0ca */
+    char pad0CC[0x34];
+    int source;            /* 0x100 */
+    Instr_829A7920 *instr; /* 0x104 */
+};
+
+extern int fn_8295D318(Compiler_829A7920 *self, int op, unsigned int *dests, unsigned int destCount,
+                       unsigned int *sources, int a, int b, unsigned int count, int c, int d, int e, int f);
+extern int fn_8295FA70(Compiler_829A7920 *self, int op, unsigned int *dests, unsigned int *sources,
+                       unsigned int count, unsigned int sourceCount, int a, int b);
+
+int fn_829A7920(Compiler_829A7920 *self)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  bool bVar4;
-  unsigned __int64 uVar5;
-  unsigned int *puVar6;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned int uVar9;
-  unsigned int uStack_44;
-  unsigned char auStack_40 [8];
-  unsigned int auStack_38 [14];
-  
-  uVar7 = 0;
-  uVar9 = *(unsigned int *)(param_1[0x41] + 0xc);
-  if (uVar9 != 0) {
-    iVar8 = 0;
-    do {
-      if ((**(unsigned int **)(*(int *)(*(int *)(param_1[0x41] + 0x10) + iVar8) * 4 + param_1[5]) &
-          0x2000000) == 0) break;
-      uVar7 = uVar7 + 1;
-      iVar8 = iVar8 + 4;
-    } while (uVar7 < uVar9);
-  }
-  if (uVar7 < uVar9) {
-    iVar8 = param_1[0x41];
-    uVar5 = 0xe;
-  }
-  else {
-    iVar8 = param_1[0x41];
-    if (*(unsigned short *)((int)param_1 + 0xca) < 0x200) {
-      bVar4 = false;
-      if (*(unsigned int *)(iVar8 + 4) < *(unsigned int *)(iVar8 + 0xc)) {
-        uVar5 = (**(int (***)())(*param_1 + 0x154))(param_1,param_1[0x40],auStack_40,4,0,0);
-        if ((int)uVar5 < 0) {
-          return uVar5;
-        }
-        uStack_44 = 0;
-        uVar5 = fn_8295D318(param_1,0x4e,auStack_38,1,*(unsigned int *)(param_1[0x41] + 8),0,0,1
-                                 );
-        if ((int)uVar5 < 0) {
-          return uVar5;
-        }
-        iVar8 = param_1[0x41];
-        uVar9 = 0;
-        if (*(int *)(iVar8 + 0xc) != 0) {
-          puVar6 = &uStack_44;
-          do {
-            uVar9 = uVar9 + 1;
-            puVar6 = puVar6 + 1;
-            *puVar6 = auStack_38[0];
-          } while (uVar9 < *(unsigned int *)(iVar8 + 0xc));
-        }
-        uStack_44 = 0;
-        uVar1 = *(unsigned int *)(param_1[0x41] + 0xc);
-        uVar5 = fn_8295D318(param_1,1,*(unsigned int *)(param_1[0x41] + 0x10),uVar1,auStack_40,0
-                                  ,0,uVar1);
-        if ((int)uVar5 < 0) {
-          return uVar5;
-        }
-      }
-      else {
-        uVar7 = 0;
-        if (uVar9 != 0) {
-          iVar8 = 0;
-          do {
-            puVar3 = *(unsigned int **)(*(int *)(*(int *)(param_1[0x41] + 8) + iVar8) * 4 + param_1[5]);
-            iVar2 = *(int *)(*(int *)(*(int *)(*(int *)(param_1[0x41] + 0x10) + iVar8) * 4 +
-                                     param_1[5]) + 0x10);
-            if ((((iVar2 == 0) && ((*puVar3 & 2) != 0)) || (iVar2 == 2)) ||
-               (((iVar2 == 3 && (uVar9 = *puVar3, (uVar9 & 4) != 0)) && ((uVar9 & 8) != 0)))) {
-              uStack_44 = 0;
-              uVar5 = fn_8295D318(param_1,0x4e,*(int *)(param_1[0x41] + 0x10) + iVar8,1,
-                                        *(int *)(param_1[0x41] + 8) + iVar8,0,0,1);
-            }
-            else {
-              if (!bVar4) {
-                uVar5 = (**(int (***)())(*param_1 + 0x154))(param_1,param_1[0x40],auStack_40,4,0,0);
-                if ((int)uVar5 < 0) {
-                  return uVar5;
-                }
-                bVar4 = true;
-              }
-              uStack_44 = 0;
-              uVar5 = fn_8295D318(param_1,0x4e,auStack_38,1,
-                                        *(int *)(param_1[0x41] + 8) + iVar8,0,0,1);
-              if ((int)uVar5 < 0) {
-                return uVar5;
-              }
-              uStack_44 = 0;
-              uVar5 = fn_8295D318(param_1,1,*(int *)(param_1[0x41] + 0x10) + iVar8,1,
-                                        auStack_38,0,0,1);
-            }
-            if ((int)uVar5 < 0) {
-              return uVar5;
-            }
-            uVar7 = uVar7 + 1;
-            iVar8 = iVar8 + 4;
-          } while (uVar7 < *(unsigned int *)(param_1[0x41] + 0xc));
-        }
-      }
-      return 0;
-    }
-    uVar5 = 0x4e;
-  }
-  uVar5 = fn_8295FA70(param_1,uVar5,*(unsigned int *)(iVar8 + 0x10),*(unsigned int *)(iVar8 + 8),
-                            *(unsigned int *)(iVar8 + 0xc),*(unsigned int *)(iVar8 + 4),0,0);
-  return uVar5;
-}
+    unsigned int temps[4];
+    unsigned int i;
+    int allocated;
+    int hr;
 
+    for (i = 0; i < self->instr->count; i++) {
+        if ((self->values[self->instr->dests[i]]->flags & 0x2000000) == 0) {
+            break;
+        }
+    }
+    if (i < self->instr->count) {
+        return fn_8295FA70(self, 0xe, self->instr->dests, self->instr->sources, self->instr->count,
+                           self->instr->sourceCount, 0, 0);
+    }
+    if (self->version >= 0x200) {
+        return fn_8295FA70(self, 0x4e, self->instr->dests, self->instr->sources, self->instr->count,
+                           self->instr->sourceCount, 0, 0);
+    }
+    allocated = 0;
+    if (self->instr->count > self->instr->sourceCount) {
+        hr = self->vt->AllocTemps(self, self->source, temps, 4, 0, 0);
+        if (hr < 0) {
+            return hr;
+        }
+        hr = fn_8295D318(self, 0x4e, &temps[2], 1, self->instr->sources, 0, 0, 1, 0, 0, 0, 0);
+        if (hr < 0) {
+            return hr;
+        }
+        for (i = 0; i < self->instr->count; i++) {
+            temps[i] = temps[2];
+        }
+        hr = fn_8295D318(self, 1, self->instr->dests, self->instr->count, temps, 0, 0, self->instr->count, 0,
+                         0, 0, 0);
+        if (hr < 0) {
+            return hr;
+        }
+    } else {
+        for (i = 0; i < self->instr->count; i++) {
+            Instr_829A7920 **curInstr = &self->instr;
+
+            Value_829A7920 *dest = self->values[(*curInstr)->dests[i]];
+            Value_829A7920 *source = self->values[(*curInstr)->sources[i]];
+            if ((dest->kind == 0 && (source->flags & 2)) || dest->kind == 2 ||
+                (dest->kind == 3 && (source->flags & 4) && (source->flags & 8))) {
+                hr = fn_8295D318(self, 0x4e, &self->instr->dests[i], 1, &self->instr->sources[i], 0, 0, 1, 0,
+                                 0, 0, 0);
+                if (hr < 0) {
+                    return hr;
+                }
+            } else {
+                if (!allocated) {
+                    hr = self->vt->AllocTemps(self, self->source, temps, 4, 0, 0);
+                    if (hr < 0) {
+                        return hr;
+                    }
+                    allocated = 1;
+                }
+                hr = fn_8295D318(self, 0x4e, &temps[2], 1, &self->instr->sources[i], 0, 0, 1, 0, 0, 0, 0);
+                if (hr < 0) {
+                    return hr;
+                }
+                hr = fn_8295D318(self, 1, &self->instr->dests[i], 1, &temps[2], 0, 0, 1, 0, 0, 0, 0);
+                if (hr < 0) {
+                    return hr;
+                }
+            }
+        }
+    }
+    return 0;
+}

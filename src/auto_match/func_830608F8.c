@@ -1,257 +1,145 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Vertex {
+    float x, y, z;
+} Vertex;
 
-extern float fn_82809CB0();
-extern void fn_82810240();
-extern float fn_82810280();
-extern void fn_82810328();
-extern void fn_8305D5F8();
-extern void fn_8305D660();
-extern unsigned int fn_8305D7C8();
-extern void fn_8305E3E8();
-extern int fn_8305FC10();
-extern float fn_8305FC88();
-extern void fn_8305FFB8();
-extern int fn_83060018();
-extern int fn_83060570();
-extern int fn_83065B90();
-extern void fn_83065BA8();
-extern void fn_83066770();
-extern void fn_83066DD8();
-extern int memset();
+typedef struct Plane {
+    Vertex normal, origin;
+    int pad;
+} Plane;
 
-void fn_830608F8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1)
+typedef struct Hull {
+    Vertex *vertices;
+    char pad[20];
+    int count;
+} Hull;
+
+typedef struct Edge {
+    unsigned from, to;
+    Plane plane;
+
+    struct Edge *prev, *next;
+    unsigned char visible;
+} Edge;
+
+extern unsigned char fn_8305FC10(Hull *);
+extern void fn_8305FC88(Hull *, int *, int *);
+extern Vertex *fn_83066770(void *);
+extern void fn_8305FFB8(Hull *, Vertex *, Vertex *, Vertex *, Plane *);
+extern float fn_83066DD8(Plane *, Vertex *);
+extern float fn_82809CB0(float);
+extern void fn_82810328(Vertex *, Vertex *, Vertex *);
+extern void fn_82810240(Vertex *, Vertex *, Vertex *);
+extern float fn_82810280(Vertex *, Vertex *);
+extern void *fn_83065B90(unsigned);
+extern void fn_83065BA8(void *);
+extern void *memset(void *, int, unsigned);
+extern void fn_83060018(Hull *, int, void *, float, int *, Edge **);
+extern void fn_8305E3E8(void *, int);
+extern Hull *fn_8305D7C8(void *);
+extern void fn_8305D660(void *, int, int);
+extern int fn_83060570(Hull *, Vertex *);
+extern void fn_8305D5F8(void *, Vertex *);
+
+static __forceinline void initPlane(Hull *hull, void *context, Vertex *a, Vertex *b, Plane *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f29, f30, f31;
+    fn_8305FFB8(hull, fn_83066770(context), a, b, p);
+}
 
-    *(double *)((stack + (-120))) = (double)(f29);
-    *(double *)((stack + (-112))) = (double)(f30);
-    *(double *)((stack + (-104))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r31 = r3;
-    r22 = r4;
-    f29 = f1;
-    r21 = r6;
-    if (((int)(r11) < (int)(3))) goto L_83060C98;
-    r3 = (unsigned int)fn_8305FC10(r3, r4, f1);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_83060C98;
-    r5 = ((unsigned int)stack) + (80);
-    r4 = ((unsigned int)stack) + (84);
-    r3 = r31;
-    f1 = fn_8305FC88(r3, r4, r5);
-    r25 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((int)(r25) < (int)(0))) goto L_83060C98;
-    r26 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((int)(r26) < (int)(0))) goto L_83060C98;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r30 = (unsigned int)((int)r26 * (12));
-    r27 = (unsigned int)((int)r25 * (12));
-    r3 = r22;
-    r29 = r11 + r30;
-    r28 = r27 + r11;
-    fn_83066770();
-    r4 = r3;
-    r3 = r31;
-    r5 = r28;
-    r6 = r29;
-    r7 = ((unsigned int)stack) + (160);
-    fn_8305FFB8(r3, r4, r5, r6, r7);
-    r23 = 0;
-    r28 = -1;
-    r29 = r23;
-    f31 = f30;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    if (((int)(r11) <= (int)(0))) goto L_83060C98;
-    r24 = r23;
-L_830609BC:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = ((unsigned int)stack) + (160);
-    r4 = r24 + r11;
-    fn_83066DD8(r3, r4);
-    f1 = fn_82809CB0(f1);
-    if (((f1) <= (f31))) goto L_830609E0;
-    f31 = f1;
-    r28 = r29;
-L_830609E0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r29 = r29 + (1);
-    r24 = r24 + (12);
-    if (((int)(r29) < (int)(r11))) goto L_830609BC;
-    if (((int)(r28) < (int)(0))) goto L_83060C98;
-    if (((r28) == (r25))) goto L_83060C98;
-    if (((r28) == (r26))) goto L_83060C98;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r5 = ((unsigned int)stack) + (120);
-    r4 = r27 + r11;
-    r3 = r11 + r30;
-    fn_82810328(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r10 = (unsigned int)((int)r28 * (12));
-    r5 = ((unsigned int)stack) + (104);
-    r4 = r11 + r30;
-    r3 = r10 + r11;
-    fn_82810328(r3, r4, r5);
-    r5 = ((unsigned int)stack) + (136);
-    r4 = ((unsigned int)stack) + (104);
-    r3 = ((unsigned int)stack) + (120);
-    fn_82810240(r3, r4, r5);
-    r3 = r22;
-    fn_83066770();
-    r4 = r3;
-    r3 = ((unsigned int)stack) + (136);
-    f1 = fn_82810280(r3, r4);
-    f31 = f1;
-    f1 = fn_82809CB0(f1);
-    if (((f1) < (f29))) goto L_83060C98;
-    if (((f31) >= (f30))) goto L_83060A80;
-    r11 = r26;
-    r26 = r28;
-    r28 = r11;
-L_83060A80:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r3 = (unsigned int)fn_83065B90(r3, r4, r5);
-    r4 = 1;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r24 = r3;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    *(unsigned char *)(((const char *)(r24) + (int)(r25))) = (unsigned char)(r23);
-    *(unsigned char *)(((const char *)(r24) + (int)(r26))) = (unsigned char)(r23);
-    r3 = 48;
-    *(unsigned char *)(((const char *)(r24) + (int)(r28))) = (unsigned char)(r23);
-    r3 = (unsigned int)fn_83065B90(r3, r4, r5);
-    r29 = r3;
-    r3 = 48;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r29);
-    r3 = (unsigned int)fn_83065B90(r3, r4, r5);
-    r30 = r3;
-    r3 = 48;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r30);
-    r3 = (unsigned int)fn_83065B90(r3, r4, r5);
-    *(unsigned int *)(((char *)(r29) + (4))) = (unsigned int)(r26);
-    *(unsigned int *)((r29)) = (unsigned int)(r25);
-    r11 = ((unsigned int)stack) + (88);
-    *(unsigned int *)((r30)) = (unsigned int)(r26);
-    r27 = 3;
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r28);
-    r26 = r11 + (-4);
-    *(unsigned int *)((r3)) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r29) + (36))) = (unsigned int)(r3);
-    *(unsigned int *)(((char *)(r29) + (40))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r30) + (36))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r30) + (40))) = (unsigned int)(r3);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r3);
-    *(unsigned int *)(((char *)(r3) + (36))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r3) + (40))) = (unsigned int)(r29);
-L_83060B0C:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    r26 = (unsigned int)(((char *)(r26) + (4)));
-    r3 = r22;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r8 = (unsigned int)(*(const unsigned int *)((r30)));
-    r9 = (unsigned int)((int)r10 * (12));
-    r10 = (unsigned int)((int)r8 * (12));
-    r28 = r9 + r11;
-    r25 = r10 + r11;
-    fn_83066770();
-    r4 = r3;
-    r3 = r31;
-    r5 = r25;
-    r6 = r28;
-    r7 = r30 + (8);
-    fn_8305FFB8(r3, r4, r5, r6, r7);
-    r27 = r27 + (-1);
-    if (((r27) != (0))) goto L_83060B0C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r28 = 3;
-    r30 = r23;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r28);
-    if (((int)(r11) <= (int)(0))) goto L_83060BB0;
-L_83060B70:
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r30) + (int)(r24))));
-    if (((r11) == (0))) goto L_83060B98;
-    r8 = ((unsigned int)stack) + (84);
-    f1 = f29;
-    r7 = ((unsigned int)stack) + (80);
-    r5 = r22;
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_83060018(r3, r4, r5);
-L_83060B98:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r30 = r30 + (1);
-    if (((int)(r30) < (int)(r11))) goto L_83060B70;
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-L_83060BB0:
-    r4 = r28;
-    r3 = r21;
-    fn_8305E3E8(r3, r4);
-    r3 = r21;
-    r3 = (unsigned int)fn_8305D7C8(r3);
-    if (((r3) != (r31))) goto L_83060C00;
-    r30 = r29;
-    r31 = r23;
-    if (((int)(r28) <= (int)(0))) goto L_83060C54;
-L_83060BDC:
-    r4 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = r21;
-    fn_8305D660(r3, r4, r5);
-    r31 = r31 + (1);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (40))));
-    if (((int)(r31) < (int)(r28))) goto L_83060BDC;
-    goto L_83060C54;
-L_83060C00:
-    r3 = r21;
-    r3 = (unsigned int)fn_8305D7C8(r3);
-    r26 = r3;
-    r27 = r29;
-    r30 = r23;
-    if (((int)(r28) <= (int)(0))) goto L_83060C54;
-L_83060C1C:
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r3 = r26;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (12));
-    r4 = r11 + r10;
-    r3 = (unsigned int)fn_83060570(r3, r4, r5);
-    r5 = r3;
-    r4 = r30;
-    r3 = r21;
-    fn_8305D660(r3, r4, r5);
-    r30 = r30 + (1);
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (40))));
-    if (((int)(r30) < (int)(r28))) goto L_83060C1C;
-L_83060C54:
-    r3 = r22;
-    fn_83066770();
-    r4 = r3;
-    r3 = r21;
-    fn_8305D5F8(r3, r4);
-    r3 = r29;
-    if (((int)(r28) <= (int)(0))) goto L_83060C88;
-L_83060C74:
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    fn_83065BA8(r3);
-    r28 = r28 + (-1);
-    r3 = r31;
-    if (((r28) != (0))) goto L_83060C74;
-L_83060C88:
-    r3 = r24;
-    fn_83065BA8(r3);
-    r3 = 1;
-    goto L_83060C9C;
-L_83060C98:
-    r3 = 0;
-L_83060C9C:
-    f29 = (double)(*(const double *)((stack + (-120))));
-    f30 = (double)(*(const double *)((stack + (-112))));
-    f31 = (double)(*(const double *)((stack + (-104))));
-    return;
+unsigned char fn_830608F8(Hull *hull, void *context, float epsilon, void *out)
+{
+    int i, a, b, c;
+    Plane plane;
+    Vertex ab, bc, cross;
+    Edge *edges[3], *edge;
+    unsigned char *unused;
+    if (hull->count < 3 || !fn_8305FC10(hull))
+        return 0;
+    {
+        int first, second;
+
+        float maxDistance, area;
+
+        fn_8305FC88(hull, &first, &second);
+        if (first < 0 || second < 0)
+            return 0;
+        a = first;
+        b = second;
+
+        initPlane(hull, context, &hull->vertices[a], &hull->vertices[b], &plane);
+        c = -1;
+        maxDistance = 0.0f;
+        for (i = 0; i < hull->count; i++) {
+            float distance = fn_82809CB0(fn_83066DD8(&plane, &hull->vertices[i]));
+            if (distance > maxDistance) {
+                maxDistance = distance;
+                c = i;
+            }
+        }
+        if (c < 0 || c == a || c == b)
+            return 0;
+        fn_82810328(&hull->vertices[b], &hull->vertices[a], &ab);
+        fn_82810328(&hull->vertices[c], &hull->vertices[b], &bc);
+        fn_82810240(&ab, &bc, &cross);
+        area = fn_82810280(&cross, fn_83066770(context));
+        if (fn_82809CB0(area) < epsilon)
+            return 0;
+        if (area < 0.0f) {
+            int swap = b;
+            b = c;
+            c = swap;
+        }
+    }
+    unused = fn_83065B90(hull->count);
+    memset(unused, 1, hull->count);
+    unused[a] = 0;
+    unused[b] = 0;
+    unused[c] = 0;
+    edges[0] = fn_83065B90(sizeof(Edge));
+    edges[1] = fn_83065B90(sizeof(Edge));
+    edges[2] = fn_83065B90(sizeof(Edge));
+    edges[0]->to = b;
+    edges[0]->from = a;
+    edges[1]->from = b;
+    edges[1]->to = c;
+    edges[2]->from = c;
+    edges[2]->to = a;
+    edges[0]->prev = edges[2];
+    edges[0]->next = edges[1];
+    edges[1]->prev = edges[0];
+    edges[1]->next = edges[2];
+    edges[2]->prev = edges[1];
+    edges[2]->next = edges[0];
+    for (i = 0; i < 3; i++) {
+        edge = edges[i];
+        initPlane(hull, context, &hull->vertices[edge->from], &hull->vertices[edge->to], &edge->plane);
+    }
+    {
+        Edge *head, *start = edges[0];
+        int count, total = 3;
+        for (i = 0; i < hull->count; i++)
+            if (unused[i])
+                fn_83060018(hull, i, context, epsilon, &total, &start);
+        count = total;
+        head = start;
+        fn_8305E3E8(out, count);
+        if (fn_8305D7C8(out) == hull) {
+            edge = head;
+            for (i = 0; i < count; i++, edge = edge->next)
+                fn_8305D660(out, i, edge->from);
+        } else {
+            Hull *dest = fn_8305D7C8(out);
+            edge = head;
+            for (i = 0; i < count; i++, edge = edge->next)
+                fn_8305D660(out, i, fn_83060570(dest, &hull->vertices[edge->from]));
+        }
+        fn_8305D5F8(out, fn_83066770(context));
+        edge = head;
+        for (i = 0; i < count; i++) {
+            Edge *next = edge->next;
+            fn_83065BA8(edge);
+            edge = next;
+        }
+    }
+    fn_83065BA8(unused);
+    return 1;
 }

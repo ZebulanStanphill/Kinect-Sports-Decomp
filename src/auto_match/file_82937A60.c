@@ -213,7 +213,6 @@ unsigned fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
     int allowInterpolation;
     int pixelInput;
     int vertexInput;
-    unsigned index;
     int stage;
     const Opcode_82937AA8 *entry;
     char *digits;
@@ -234,7 +233,6 @@ unsigned fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
     entry = lbl_82030B78;
     self->field3c = 0;
     flags = 0;
-    index = 0;
     semantic = 0;
     allowDimension = false;
     allowSat = false;
@@ -350,18 +348,15 @@ unsigned fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
     kind = bits >> 28;
     op = bits >> 19 & 0x1ff;
     arity = bits >> 17 & 3;
-    if (((0x102 < result) && (result < 0x108)) && (op != 0xf8)) {
+    if (((result >= 0x103) && (result <= 0x107)) && (op != 0xf8)) {
         allowSat = true;
     }
-    if (stage == 1) {
-        if (op != 0xf8)
-            goto checkStage;
+    if (stage == 1 && op == 0xf8) {
         allowInterpolation = true;
     }
     if (op == 0xf8) {
         allowDimension = true;
     }
-checkStage:
     if ((stage == 1) && (op == 0xf8)) {
         pixelInput = true;
     }
@@ -399,7 +394,6 @@ checkStage:
                 }
             } else {
             parseSemantic:
-                semantic = index;
                 if (allowDimension) {
                     value = 0;
                     if (!strcmp(modifier, lbl_8202CF94)) {
@@ -413,16 +407,16 @@ checkStage:
                             }
                         }
                     }
-                    semantic = value | index;
+                    semantic |= value;
                     allowDimension = false;
                     if (value != 0) {
                         pixelInput = false;
                         vertexInput = false;
-                        index = semantic;
                         continue;
                     }
                 }
                 if (pixelInput) {
+                    unsigned index;
                     number = modifier;
                     saved = modifier[0];
                     while ((saved != '\0' && (isalpha(*number)))) {
@@ -430,8 +424,7 @@ checkStage:
                         saved = *number;
                     }
                     if (*number == '\0') {
-                        index = 0;
-                    } else {
+                                        } else {
                         index = fn_82F65B18(number);
                     }
                     if (index > 15)
@@ -489,12 +482,14 @@ checkStage:
                     else
                         goto restoreSuffix;
                     pixelInput = false;
-                    semantic = (index & 0xf) << 0x10 | value | semantic;
+                    semantic |= ((index & 0xf) << 0x10) | (value & 0xf);
                 } else {
                 checkVertex:
                     if (!vertexInput) {
                         return 0x115;
                     }
+                    {
+                    unsigned index;
                     number = modifier;
                     saved = modifier[0];
                     while ((saved != '\0' && (isalpha(*number)))) {
@@ -502,8 +497,7 @@ checkStage:
                         saved = *number;
                     }
                     if (*number == '\0') {
-                        index = 0;
-                    } else {
+                                        } else {
                         index = fn_82F65B18(number);
                     }
                     if (index > 15) {
@@ -559,10 +553,10 @@ checkStage:
                     else
                         return 0x115;
                     vertexInput = false;
-                    semantic = (index & 0xf) << 0x10 | semantic;
+                    semantic = (index & 0xf) << 0x10 | (semantic & 0xf);
+                    }
                 }
                 allowDimension = false;
-                index = semantic;
             }
         }
     }
@@ -975,7 +969,7 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
         goto failed;
     }
     if (isalpha(self->token.value.name[1]) && tolower(self->token.value.name[1]) == 'x') {
-        out->reg = out->count = -1;
+        out->count = out->reg = -1;
         NEXT_82939170();
     } else {
         int reg;
@@ -1042,10 +1036,10 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
                     ((float *)defaults)[i] = sign * (float)self->token.value.number;
                     break;
                 case 3:
-                    ((float *)defaults)[i] = sign * (float)self->token.value.signedValue;
+                    ((float *)defaults)[i] = (float)(sign * (double)self->token.value.signedValue);
                     break;
                 case 5:
-                    ((float *)defaults)[i] = sign * (float)self->token.value.real;
+                    ((float *)defaults)[i] = (float)(sign * self->token.value.real);
                     break;
                 default:
                     fn_82937A60(self, "defconst: %s", "Invalid default value type.");
@@ -2138,26 +2132,27 @@ void fn_8293B978(void *self, unsigned *words, Instruction_8293D368 *inst, unsign
             return;
         a = (a & ~0x7e0) | ((src->index & 63) << 5);
         swizzle = src->swizzle;
-        if (a & 31) {
-            unsigned op = a & 31;
-            a = (a & 0x3ffffff) | (swizzle << 26);
-            switch (op) {
-            case 24:
-                if (((a >> 26) & 3) != ((a >> 28) & 3) || ((a >> 26) & 3) != (a >> 30) ||
-                    ((a >> 26) & 3) != ((swizzle >> 6) & 3))
-                    fn_82937A60(self, "setTexLOD source swizzle must be a single channel such as \".x\".");
-                goto done;
-            case 18:
-                if (((a >> 28) & 3) != (a >> 30) || ((a >> 28) & 3) != ((swizzle >> 6) & 3))
-                    fn_82937A60(self, "getGradients source swizzle must specify at most two channels.");
-                break;
-            default:
-                if (((a >> 24) ^ swizzle) & 0xc0)
-                    fn_82937A60(self, "This instruction's source swizzle must specify at most 3 channels.");
-                break;
-            }
-        } else
+        switch (a & 31) {
+        case 0:
             a = (a & 0x3fffffff) | (swizzle << 30);
+            break;
+        case 24:
+            a = (a & 0x3ffffff) | (swizzle << 26);
+            if (((a >> 26) & 3) != ((a >> 28) & 3) || ((a >> 26) & 3) != (a >> 30) ||
+                ((a >> 26) & 3) != ((swizzle >> 6) & 3))
+                fn_82937A60(self, "setTexLOD source swizzle must be a single channel such as \".x\".");
+            goto done;
+        case 18:
+            a = (a & 0x3ffffff) | (swizzle << 26);
+            if (((a >> 28) & 3) != (a >> 30) || ((a >> 28) & 3) != ((swizzle >> 6) & 3))
+                fn_82937A60(self, "getGradients source swizzle must specify at most two channels.");
+            break;
+        default:
+            a = (a & 0x3ffffff) | (swizzle << 26);
+            if (((a >> 24) ^ swizzle) & 0xc0)
+                fn_82937A60(self, "This instruction's source swizzle must specify at most 3 channels.");
+            break;
+        }
     }
 done:
     words[0] = a;
@@ -2818,21 +2813,33 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
             unsigned count = lbl_8315AC98[op];
             if (count) {
                 unsigned sw = src->swizzle;
+                unsigned *psw = &src->swizzle;
                 if (count == 1) {
-                    if (!validSwizzle_8293CBC8(sw, 1)) {
+                    int ok = (count == 1) ? (sw == (sw & 3) * 0x55) : 1;
+                    if (!ok) {
                         fn_82937A60(self, "Scalar operations with one input must use a swizzle where the "
                                           "x,y,z, and w channels are the same.");
                         return 0x80004005;
                     }
                 } else {
-                    if ((count == 4 && !(validSwizzle_8293CBC8(sw, 1) &&
-                                         validSwizzle_8293CBC8(inst->args[slot + 1]->swizzle, 1))) ||
-                        (count == 2 && !validSwizzle_8293CBC8(sw, 2))) {
+                    int ok = 1;
+                    switch (count) {
+                    case 4:
+                        if (!validSwizzle_8293CBC8(sw, 1))
+                            ok = 0;
+                        else
+                            ok = validSwizzle_8293CBC8(inst->args[slot + 1]->swizzle, 1);
+                        break;
+                    case 2:
+                        ok = validSwizzle_8293CBC8(sw, 2);
+                        break;
+                    }
+                    if (!ok) {
                         fn_82937A60(self, "Scalar operations with two inputs must use a swizzle where the y, "
                                           "z, and w channels are the same.");
                         return 0x80004005;
                     }
-                    src->swizzle = fn_82936130(inst, slot);
+                    *psw = fn_82936130(inst, slot);
                 }
                 fn_8293B260(self, &alu, 2, src);
                 if (count == 4) {
@@ -2849,8 +2856,8 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
                                           "be an \"r\" register.");
                         return 0x80004005;
                     }
-                    channel = (src->swizzle >> 6) & 3;
-                    if (channel == (src->swizzle & 3)) {
+                    channel = (*psw >> 6) & 3;
+                    if (channel == (*psw & 3)) {
                         fn_82937A60(self,
                                     "The two sources to an addsc, mulsc, or subsc instruction must have "
                                     "different swizzles. Both are currently '%c'.",
@@ -3167,7 +3174,7 @@ int fn_8293D760(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
     flow.opcode = op;
     addr = fn_826360E8(fn_8293C408(self, 1));
     /* The PPC word shift uses six bits of the count and clears the word for counts 32..63. */
-    if ((int)(((unsigned __int64)1 << (op & 63)) & 0x4014))
+    if ((1 << op) & 0x4014)
         self->field130 = 1;
     switch (op) {
     case 1:
@@ -4070,12 +4077,15 @@ void fn_8293E4E8(Shader_8293BBD8 *self, unsigned rule, unsigned count)
 extern int fn_82937A10(void *, const char *, ...);
 extern const char lbl_82029464[];
 
-typedef struct {
-    short lhs[100], length[100], reduction[192], go[48], shift[192], reduce[192], jump[48];
-    short table[920], check[920];
-} Tables_8293EE00;
-
-extern const Tables_8293EE00 lbl_8202F648;
+static const short s_yylhs[100] = {1};
+static const short s_yylen[100] = {1};
+static const short s_yydefred[192] = {1};
+static const short s_yydgoto[48] = {1};
+static const short s_yysindex[192] = {1};
+static const short s_yyrindex[192] = {1};
+static const short s_yygindex[48] = {1};
+static const short s_yytable[920] = {1};
+static const short s_yycheck[920] = {1};
 
 typedef struct {
     int field0, errors, recovering, token;
@@ -4089,7 +4099,7 @@ typedef struct {
 
 int fn_8293EE00(Parser_8293EE00 *parser)
 {
-    int state = 0, rule, pos, n, lhs;
+    int state = 0, rule, pos, n;
     const char *syntaxError = lbl_82029464;
     parser->errors = 0;
     parser->recovering = 0;
@@ -4098,16 +4108,16 @@ int fn_8293EE00(Parser_8293EE00 *parser)
     parser->value = parser->values;
     *parser->state = 0;
     for (;;) {
-        rule = lbl_8202F648.reduction[state];
+        rule = s_yydefred[state];
         if (rule)
             goto reduce;
         if (parser->token < 0 && (parser->token = fn_8293BCC0(parser->owner)) < 0)
             parser->token = 0;
-        pos = lbl_8202F648.shift[state];
-        if (pos && (pos += parser->token) >= 0 && pos <= 917 && lbl_8202F648.check[pos] == parser->token) {
+        pos = s_yysindex[state];
+        if (pos && (pos += parser->token) >= 0 && pos <= 917 && s_yycheck[pos] == parser->token) {
             if (parser->state >= parser->states + 499)
                 goto overflow;
-            state = lbl_8202F648.table[pos];
+            state = s_yytable[pos];
             *++parser->state = state;
             *++parser->value = parser->lookahead;
             parser->token = -1;
@@ -4115,9 +4125,9 @@ int fn_8293EE00(Parser_8293EE00 *parser)
                 --parser->recovering;
             continue;
         }
-        pos = lbl_8202F648.reduce[state];
-        if (pos && (pos += parser->token) >= 0 && pos <= 917 && lbl_8202F648.check[pos] == parser->token) {
-            rule = lbl_8202F648.table[pos];
+        pos = s_yyrindex[state];
+        if (pos && (pos += parser->token) >= 0 && pos <= 917 && s_yycheck[pos] == parser->token) {
+            rule = s_yytable[pos];
             goto reduce;
         }
         if (!parser->recovering) {
@@ -4127,11 +4137,11 @@ int fn_8293EE00(Parser_8293EE00 *parser)
         if (parser->recovering < 3) {
             parser->recovering = 3;
             for (;;) {
-                pos = lbl_8202F648.shift[*parser->state];
-                if (pos && (pos += 256) >= 0 && pos <= 917 && lbl_8202F648.check[pos] == 256) {
+                pos = s_yysindex[*parser->state];
+                if (pos && (pos += 256) >= 0 && pos <= 917 && s_yycheck[pos] == 256) {
                     if (parser->state >= parser->states + 499)
                         goto overflow;
-                    state = lbl_8202F648.table[pos];
+                    state = s_yytable[pos];
                     *++parser->state = state;
                     *++parser->value = parser->lookahead;
                     break;
@@ -4148,7 +4158,7 @@ int fn_8293EE00(Parser_8293EE00 *parser)
         }
         continue;
     reduce:
-        n = lbl_8202F648.length[rule];
+        n = s_yylen[rule];
         parser->result = parser->value[1 - n];
         switch (rule) {
         case 1:
@@ -4445,10 +4455,10 @@ int fn_8293EE00(Parser_8293EE00 *parser)
             break;
         }
         parser->state -= n;
-        parser->value -= n;
-        lhs = lbl_8202F648.lhs[rule];
         state = *parser->state;
-        if (!state && !lhs) {
+        parser->value -= n;
+        n = s_yylhs[rule];
+        if (!state && !n) {
             state = 25;
             *++parser->state = 25;
             *++parser->value = parser->result;
@@ -4458,11 +4468,11 @@ int fn_8293EE00(Parser_8293EE00 *parser)
                 return 0;
             continue;
         }
-        pos = lbl_8202F648.jump[lhs];
-        if (pos && (pos += state) >= 0 && pos <= 917 && lbl_8202F648.check[pos] == state)
-            state = lbl_8202F648.table[pos];
+        pos = s_yygindex[n];
+        if (pos && (pos += state) >= 0 && pos <= 917 && s_yycheck[pos] == state)
+            state = s_yytable[pos];
         else
-            state = lbl_8202F648.go[lhs];
+            state = s_yydgoto[n];
         if (parser->state >= parser->states + 499)
             goto overflow;
         *++parser->state = state;

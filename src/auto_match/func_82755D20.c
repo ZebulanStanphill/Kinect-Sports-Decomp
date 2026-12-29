@@ -1,150 +1,153 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Rect_82755D20 {
+    float x1, y1, x2, y2;
+} Rect_82755D20;
 
-extern int fn_8268CEC0();
-extern int fn_8268D280();
-extern void fn_8268D5D8();
-extern void fn_827554A8();
-extern int fn_82758E40();
-extern int fn_827A9CF0();
-extern int fn_827AF5B8();
-extern int memcpy();
+typedef struct Matrix_82755D20 {
+    float m[6];
+} Matrix_82755D20;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Color_82755D20 {
+    float m[8];
+} Color_82755D20;
 
-void fn_82755D20(int *param_1,int *param_2)
+typedef struct Style_82755D20 {
+    int color;
+    unsigned short size;
+    unsigned char mode, flags, blurX, blurY, strength, pad;
+} Style_82755D20;
 
+typedef struct Params_82755D20 {
+    Style_82755D20 text, shadow;
+    int offset;
+    short x, y;
+} Params_82755D20;
+
+typedef struct Data_82755D20 {
+    char pad[16];
+    Rect_82755D20 bounds;
+    Matrix_82755D20 matrix;
+    char pad38[12];
+    unsigned char flags;
+} Data_82755D20;
+
+typedef struct Clip_82755D20 {
+    char pad[0xc8];
+    Rect_82755D20 bounds;
+} Clip_82755D20;
+
+typedef struct Entry_82755D20 {
+    int pad[2];
+    int resource;
+} Entry_82755D20;
+
+typedef struct Cache_82755D20 {
+    char pad[0x18];
+    unsigned char ready;
+    char reserved[3];
+
+    Entry_82755D20 entry;
+} Cache_82755D20;
+
+typedef struct Context_82755D20 {
+    struct {
+        int pad[5];
+        unsigned flags;
+    } *renderer;
+
+    char pad[0x3c];
+    Matrix_82755D20 *matrix;
+    Color_82755D20 *color;
+} Context_82755D20;
+
+typedef struct Text_82755D20 {
+    Clip_82755D20 *(**vtable)(struct Text_82755D20 *);
+    char pad[32];
+    Color_82755D20 color;
+    Matrix_82755D20 matrix;
+    char pad5c[12];
+    Data_82755D20 *data;
+    char lines[24];
+    Rect_82755D20 bounds;
+    char pad94[0xa4];
+    char style[28];
+    Cache_82755D20 *cache;
+    unsigned char flags;
+} Text_82755D20;
+
+extern void fn_8268CEC0(Matrix_82755D20 *, Matrix_82755D20 *);
+extern void fn_8268D5D8(Color_82755D20 *, Color_82755D20 *);
+extern void fn_8268D280(Matrix_82755D20 *, Rect_82755D20 *, Rect_82755D20 *);
+extern void fn_827554A8(Params_82755D20 *, void *);
+extern void fn_827AF5B8(void *, void *, void *, void *, int, float, float);
+extern void fn_82758E40(void *, void *, void *, void *, int, int);
+extern void fn_827A9CF0(void *, void *, void *, void *, int, Params_82755D20 *, int);
+
+static __forceinline void initStyle(Style_82755D20 *s)
 {
-  undefined4 *puVar1;
-  int iVar2;
-  bool bVar3;
-  bool bVar4;
-  int iVar5;
-  undefined8 uVar6;
-  float fStack_a0;
-  float fStack_9c;
-  float fStack_98;
-  float fStack_94;
-  undefined4 uStack_90;
-  undefined4 uStack_8c;
-  undefined4 uStack_88;
-  undefined4 uStack_84;
-  undefined4 uStack_80;
-  undefined4 uStack_7c;
-  undefined4 uStack_70;
-  undefined2 uStack_6c;
-  undefined1 uStack_6a;
-  byte bStack_69;
-  undefined1 uStack_68;
-  undefined1 uStack_67;
-  undefined1 uStack_66;
-  undefined1 uStack_65;
-  undefined4 uStack_64;
-  undefined2 uStack_60;
-  undefined1 uStack_5e;
-  byte bStack_5d;
-  undefined1 uStack_5c;
-  undefined1 uStack_5b;
-  undefined1 uStack_5a;
-  undefined1 uStack_59;
-  undefined4 uStack_58;
-  undefined2 uStack_54;
-  undefined2 uStack_52;
-  undefined1 auStack_50 [40];
-  
-  puVar1 = (undefined4 *)param_2[0x10];
-  uStack_90 = *puVar1;
-  iVar2 = param_1[0x1a];
-  uStack_8c = puVar1[1];
-  uStack_88 = puVar1[2];
-  uStack_84 = puVar1[3];
-  uStack_80 = puVar1[4];
-  uStack_7c = puVar1[5];
-  fn_8268CEC0(&uStack_90,param_1 + 0x11);
-  memcpy(auStack_50,param_2[0x11],0x20);
-  fn_8268D5D8(auStack_50,param_1 + 9);
-  uVar6 = 0;
-  fStack_a0 = 0.0;
-  fStack_9c = 0.0;
-  fStack_98 = 0.0;
-  fStack_94 = 0.0;
-  fn_8268D280(&uStack_90,&fStack_a0,iVar2 + 0x10);
-  iVar5 = (**(code **)(*param_1 + 0x40))(param_1);
-  bVar4 = false;
-  if ((((*(float *)(iVar5 + 0xd4) < fStack_9c) || (fStack_94 < *(float *)(iVar5 + 0xcc))) ||
-      (fStack_98 < *(float *)(iVar5 + 200))) || (bVar3 = true, *(float *)(iVar5 + 0xd0) < fStack_a0)
-     ) {
-    bVar3 = false;
-  }
-  if ((!bVar3) && ((*(uint *)(*param_2 + 0x14) & 0x100) == 0)) {
-    return;
-  }
-  uStack_70 = 0;
-  uStack_6c = 0;
-  uStack_6a = 0;
-  bStack_69 = 0;
-  uStack_68 = 0;
-  uStack_67 = 0;
-  uStack_66 = 0x10;
-  uStack_65 = 0;
-  uStack_64 = 0;
-  uStack_60 = 0;
-  uStack_5e = 0;
-  bStack_5d = 0;
-  uStack_5c = 0;
-  uStack_5b = 0;
-  uStack_5a = 0x10;
-  uStack_59 = 0;
-  uStack_58 = 0;
-  uStack_54 = 0;
-  uStack_52 = 0;
-  fn_827554A8((int)&uStack_70,(int)(param_1 + 0x4e));
-  if ((*(byte *)(iVar2 + 0x44) & 1) != 0) {
-    bStack_69 = bStack_69 | 3;
-    bStack_5d = bStack_5d | 3;
-  }
-  fn_8268CEC0(&uStack_90,iVar2 + 0x20);
-  iVar2 = param_1[0x55];
-  if (iVar2 == 0) goto LAB_82755f68;
-  if (*(char *)(iVar2 + 0x18) == '\0') {
-    fn_827AF5B8(uVar6,uVar6,iVar2,iVar2 + 0x1c,param_1 + 0x1b,param_1 + 0x21,0);
-    *(undefined1 *)(iVar2 + 0x18) = 1;
-  }
-  iVar2 = *(int *)(param_1[0x55] + 0x24);
-  if (iVar2 == 0) {
-LAB_82755f44:
-    bVar4 = true;
-  }
-  else {
-    if ((*(int *)(iVar2 + 0x54) != 0) || (bVar3 = true, *(int *)(iVar2 + 0x60) != 0)) {
-      bVar3 = false;
+    s->color = 0;
+    s->size = 0;
+    s->mode = 0;
+    s->flags = 0;
+    s->blurX = 0;
+    s->blurY = 0;
+    s->strength = 16;
+    s->pad = 0;
+}
+
+void fn_82755D20(Text_82755D20 *self, Context_82755D20 *ctx)
+{
+    Data_82755D20 *data = self->data;
+    Matrix_82755D20 matrix;
+    Color_82755D20 color;
+    Rect_82755D20 bounds, *clip;
+    Params_82755D20 params;
+    Cache_82755D20 *cache;
+    unsigned char visible;
+    matrix.m[0] = ctx->matrix->m[0];
+    matrix.m[1] = ctx->matrix->m[1];
+    matrix.m[2] = ctx->matrix->m[2];
+    matrix.m[3] = ctx->matrix->m[3];
+    matrix.m[4] = ctx->matrix->m[4];
+    matrix.m[5] = ctx->matrix->m[5];
+    fn_8268CEC0(&matrix, &self->matrix);
+    color = *ctx->color;
+    fn_8268D5D8(&color, &self->color);
+    bounds.x1 = 0;
+    bounds.y1 = 0;
+    bounds.x2 = 0;
+    bounds.y2 = 0;
+    fn_8268D280(&matrix, &bounds, &data->bounds);
+    clip = &self->vtable[16](self)->bounds;
+    visible = !(clip->y2 < bounds.y1 || bounds.y2 < clip->y1 || bounds.x2 < clip->x1 || clip->x2 < bounds.x1);
+    if (!visible && !(ctx->renderer->flags & 0x100))
+        return;
+    initStyle(&params.text);
+    initStyle(&params.shadow);
+    params.offset = 0;
+    params.x = 0;
+    params.y = 0;
+    fn_827554A8(&params, self->style);
+    if (data->flags & 1) {
+        params.text.flags |= 3;
+        params.shadow.flags |= 3;
     }
-    if (bVar3) goto LAB_82755f44;
-  }
-  if (!bVar4) {
-    fn_82758E40(param_1[0x55] + 0x1c,param_2,&uStack_90,auStack_50,0,0);
-  }
-LAB_82755f68:
-  fn_827A9CF0(param_1 + 0x1b,param_2,&uStack_90,auStack_50,*(byte *)(param_1 + 0x56) >> 1 & 1,
-              &uStack_70,0);
-  *(byte *)(param_1 + 0x56) = *(byte *)(param_1 + 0x56) & 0xfd;
-  return;
+    fn_8268CEC0(&matrix, &data->matrix);
+    cache = self->cache;
+    if (cache) {
+        int resource;
+        Entry_82755D20 *entry;
+        unsigned char empty;
+        if (!cache->ready) {
+            fn_827AF5B8(cache, &cache->entry, self->lines, &self->bounds, 0, 0.0f, 0.0f);
+            cache->ready = 1;
+        }
+        entry = &self->cache->entry;
+        resource = entry->resource;
+        empty =
+            !resource || (unsigned char)(!*(unsigned *)(resource + 0x54) && !*(unsigned *)(resource + 0x60));
+        if (!empty)
+            fn_82758E40(entry, ctx, &matrix, &color, 0, 0);
+    }
+    fn_827A9CF0(self->lines, ctx, &matrix, &color, (self->flags >> 1) & 1, &params, 0);
+    self->flags &= ~2;
 }

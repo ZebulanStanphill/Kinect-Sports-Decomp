@@ -1,176 +1,98 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Font_82755020 {
+    unsigned int refs, pad, flags;
+} Font_82755020;
 
-extern void fn_8267BE38();
-extern int fn_8267BED0();
-extern void fn_8268AFB0();
-extern void fn_8268AFD8();
-extern void fn_8268B1F0();
-extern int fn_826C62B8();
-extern void fn_826C6368();
-extern void fn_827532F0();
-extern void fn_827533C8();
-extern void fn_82753490();
-extern int fn_82753860();
-extern void fn_82754460();
-extern int fn_827546D8();
-extern unsigned int lbl_82196582[];
-extern unsigned int lbl_831E7E64[];
+typedef struct Log_82755020 {
+    int depth;
+} Log_82755020;
 
-void fn_82755020(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Buffer_82755020 {
+    const char *data;
+    unsigned int words[5];
+} Buffer_82755020;
+
+extern const char lbl_82196582[];
+extern void *lbl_831E7E64;
+extern void fn_827533C8(Log_82755020 *, const char *, const char *, const char *, unsigned int, const char *);
+extern Font_82755020 *fn_827546D8(char *, const char *, unsigned int, void **, Log_82755020 *);
+extern void *fn_8267BED0(void *, unsigned int, int *);
+extern Font_82755020 *fn_82753860(void *, Font_82755020 *);
+extern void fn_82754460(void *, Font_82755020 **);
+extern void fn_82753490(Log_82755020 *, const char *, const char *, const char *, unsigned int, const char *,
+                        const char *, const char *, unsigned int);
+extern void fn_826C6368(Font_82755020 *);
+extern void fn_8267BE38(void *);
+extern void fn_8268AFB0(Buffer_82755020 *, void *);
+extern void fn_8268B1F0(Buffer_82755020 *, const char *, int);
+extern void fn_827532F0(Log_82755020 *, const char *);
+extern void fn_8268AFD8(Buffer_82755020 *);
+extern Font_82755020 *fn_826C62B8(void *, void *, void *, const char *, int, int);
+
+Font_82755020 *fn_82755020(char *self, const char *name, unsigned int flags, Log_82755020 *log)
 {
-    __declspec(align(16)) unsigned char stack[240];
-    unsigned int r7, r8, r9, r10, r11, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-
-    r9 = (unsigned int)&lbl_82196582;
-    r24 = r3;
-    r30 = r4;
-    r28 = r5;
-    r31 = r6;
-    r21 = 0;
-    r22 = (unsigned int)&lbl_82196582;
-    if (((r6) == (0))) goto L_82755080;
-    r21 = (unsigned int)(*(const unsigned int *)((r6)));
-    r7 = r5;
-    r8 = r22;
-    r6 = r25;
-    r4 = r29;
-    r5 = r30;
-    r3 = r31;
-    fn_827533C8(r3, r4, r5, r6, r7, r8);
-L_82755080:
-    r11 = 0;
-    r7 = r31;
-    r6 = ((unsigned int)stack) + (100);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    r5 = r28;
-    r4 = r30;
-    r3 = r24;
-    r3 = (unsigned int)fn_827546D8(r3, r4, r5);
-    r26 = r3;
-    r20 = 326;
-    if (((r26) != (0))) goto L_827551B4;
-    r23 = (r28 & 0x3u);
-    if (((r23) == (0))) goto L_827551B4;
-    r27 = (r28 & 0xFFFFFFFCu);
-    if (((r31) == (0))) goto L_827550E8;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r8 = r22;
-    r6 = r25;
-    r11 = r11 + (1);
-    r4 = r29;
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    r7 = r27;
-    r5 = r30;
-    r3 = r31;
-    fn_827533C8(r3, r4, r5, r6, r7, r8);
-L_827550E8:
-    r7 = r31;
-    r6 = 0;
-    r5 = r27;
-    r4 = r30;
-    r3 = r24;
-    r3 = (unsigned int)fn_827546D8(r3, r4, r5);
-    r29 = r3;
-    if (((r29) == (0))) goto L_827551B4;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r20);
-    r5 = ((unsigned int)stack) + (104);
-    r4 = 28;
-    r3 = r24;
-    r3 = (unsigned int)fn_8267BED0(r3, r4);
-    if (((r3) == (0))) goto L_82755134;
-    r4 = r29;
-    r3 = (unsigned int)fn_82753860(r3, r4, r5);
-    r26 = r3;
-    goto L_82755138;
-L_82755134:
-    r26 = 0;
-L_82755138:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (8))));
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r26);
-    r11 = (r11 | r23);
-    *(unsigned int *)(((char *)(r26) + (8))) = (unsigned int)(r11);
-    if (((r31) != (0))) goto L_82755160;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r24 + (8);
-    fn_82754460(r3, r4);
-    goto L_82755194;
-L_82755160:
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r27);
-    r6 = r25;
-    r9 = r30;
-    r7 = r28;
-    r5 = r30;
-    r3 = r31;
-    fn_82753490(r3, r4, r5, r6, r7, r8, r9, r10, r11);
-L_82755194:
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    r11 = r11 + (-1);
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-    if (((r11) != (0))) goto L_827551B4;
-    r3 = r29;
-    fn_826C6368(r3);
-    r3 = r29;
-    fn_8267BE38(r3);
-L_827551B4:
-    if (((r31) == (0))) goto L_827551C0;
-    *(unsigned int *)((r31)) = (unsigned int)(r21);
-L_827551C0:
-    if (((r26) != (0))) goto L_827552BC;
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    if (((r29) == (0))) goto L_827552AC;
-    if (((r31) == (0))) goto L_82755244;
-    r11 = (unsigned int)&lbl_831E7E64;
-    r3 = ((unsigned int)stack) + (112);
-    r4 = (unsigned int)(*(const unsigned int *)((&lbl_831E7E64)));
-    fn_8268AFB0(r3, r4);
-    r5 = -1;
-    r3 = ((unsigned int)stack) + (112);
-    fn_8268B1F0(r3, r4, r5);
-    r5 = -1;
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (112);
-    fn_8268B1F0(r3, r4, r5);
-    r5 = -1;
-    r3 = ((unsigned int)stack) + (112);
-    fn_8268B1F0(r3, r4, r5);
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    if (((r4) != (0))) goto L_82755234;
-    r4 = r22;
-L_82755234:
-    r3 = r31;
-    fn_827532F0(r3, r4);
-    r3 = ((unsigned int)stack) + (112);
-    fn_8268AFD8(r3);
-L_82755244:
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r20);
-    r5 = ((unsigned int)stack) + (108);
-    r4 = 28;
-    r3 = r24;
-    r3 = (unsigned int)fn_8267BED0(r3, r4);
-    if (((r3) == (0))) goto L_82755288;
-    r11 = r31 + (-1);
-    r8 = 0;
-    r7 = 0;
-    r4 = (r11 & r24);
-    r6 = r30;
-    r5 = r29;
-    r3 = (unsigned int)fn_826C62B8(r3, r4, r5, r6, r7, r8);
-    r26 = r3;
-    goto L_8275528C;
-L_82755288:
-    r26 = 0;
-L_8275528C:
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r26);
-    if (((r31) != (0))) goto L_827552A4;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r24 + (8);
-    fn_82754460(r3, r4);
-L_827552A4:
-    if (((r26) != (0))) goto L_827552BC;
-L_827552AC:
-    r3 = r31;
-    fn_827532F0(r3, r4);
-L_827552BC:
-    r3 = r26;
-    return;
+    int depth = 0;
+    int tags[2];
+    Font_82755020 *result, *font;
+    void *fallback;
+    if (log) {
+        depth = log->depth;
+        fn_827533C8(log, "Searching for font: \"", name, "\" ", flags, lbl_82196582);
+    }
+    fallback = 0;
+    result = fn_827546D8(self, name, flags, &fallback, log);
+    if (!result && (flags & 3)) {
+        unsigned style = flags & 3;
+        unsigned base = flags & ~3;
+        Font_82755020 *plain;
+        if (log) {
+            log->depth++;
+            fn_827533C8(log, "Searching for font: \"", name, "\" ", base, lbl_82196582);
+        }
+        plain = fn_827546D8(self, name, base, 0, log);
+        if (plain) {
+            unsigned f;
+            void *mem;
+            tags[0] = 0x146;
+            mem = fn_8267BED0(self, 28, &tags[0]);
+            result = mem ? fn_82753860(mem, plain) : 0;
+            f = result->flags;
+            font = result;
+            result->flags = f | style;
+            if (!log)
+                fn_82754460(self + 8, &font);
+            else
+                fn_82753490(log, "Font \"", name, "\" ", flags, " will be generated from \"", name, "\"",
+                            base);
+            if (!--plain->refs) {
+                fn_826C6368(plain);
+                fn_8267BE38(plain);
+            }
+        }
+    }
+    if (log)
+        log->depth = depth;
+    if (!result) {
+        void *source = fallback;
+        if (source) {
+            void *mem;
+            if (log) {
+                Buffer_82755020 message;
+                fn_8268AFB0(&message, lbl_831E7E64);
+                fn_8268B1F0(&message, "Empty font: \"", -1);
+                fn_8268B1F0(&message, name, -1);
+                fn_8268B1F0(&message, "\" is created", -1);
+                fn_827532F0(log, message.data ? message.data : lbl_82196582);
+                fn_8268AFD8(&message);
+            }
+            tags[1] = 0x146;
+            mem = fn_8267BED0(self, 28, &tags[1]);
+            result = mem ? fn_826C62B8(mem, log ? 0 : self, source, name, 0, 0) : 0;
+            font = result;
+            if (!log)
+                fn_82754460(self + 8, &font);
+        }
+        if (!result)
+            fn_827532F0(log, "Font not found.");
+    }
+    return result;
 }

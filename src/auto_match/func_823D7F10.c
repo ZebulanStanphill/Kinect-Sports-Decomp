@@ -1,157 +1,178 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include "xdk/vectorintrinsics.h"
 
-extern unsigned int DAT_831d19c8;
-extern unsigned int DAT_831d1ae4;
-extern void fn_822315A0();
-extern unsigned int fn_822ABA88();
-extern void fn_822AF138();
-extern void fn_82359698();
-extern void fn_8236B008();
-extern void fn_8236B8B0();
-extern int fn_823CC298();
-extern int fn_82508078();
-extern int fn_82522588();
+typedef struct {
+    int player, team, otherPlayer, otherTeam, kind;
+    unsigned char penalty, awarded;
+    __vector4 position;
+} Challenge;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct {
+    char pad[0x2c];
+    int team;
+    char pad30[0xe0];
+    void *animator;
+} Player;
 
-void fn_823D7F10(void *param_1,uint *param_2)
+typedef struct {
+    void **members;
+    char pad4[12];
+    int current;
+} Team;
 
+typedef struct {
+    Team **teams;
+} League;
+
+typedef struct {
+    char pad[0x260];
+    int level;
+    char pad264[0x2c];
+    int mode, enabled, pad298;
+    float timer;
+    int pad2A0, active, pad2A8, pending;
+    char pad2B0[0xb4];
+    int count, changed;
+} Controller;
+
+typedef struct {
+    Controller *object;
+    void *rep;
+} Handle;
+
+typedef struct {
+    float time;
+    int pad[2];
+} Cooldown;
+
+typedef struct {
+    char pad[0x4c];
+    int fouls;
+    char pad50[0x34];
+} Stats;
+
+typedef struct {
+    char pad[8];
+    League *league;
+    void **animators;
+    char pad10[0x20];
+    Handle *begin, *end;
+    char pad38[0x6c];
+    void *audio;
+    char padA8[0x2cc];
+    Cooldown timers[14];
+    char pad41C[0x9c];
+    void *clock;
+    Stats *stats;
+    void *body;
+    char pad4C4[0x88c];
+    unsigned char flag0, flag1, flag2;
+    char padD53[0x18d];
+    int focus, target;
+    char padEE8[0x10];
+    int restart;
+    float duration;
+    char padF00[0x124];
+    float delay;
+    int delayState;
+} Game;
+
+extern float lbl_831D18A8[];
+extern void fn_823CC298(void *, int);
+extern Player *fn_822ABA88(void *, int);
+extern void fn_822AF138(void *, int);
+extern void fn_82508078(void *, const char *, int);
+extern void fn_8236B008(Game *, int, __vector4);
+extern void fn_8236B8B0(Game *, int, int);
+extern void fn_82359698(Game *, int);
+extern Handle *fn_82522588(Handle *, Handle *);
+extern void fn_822315A0(void *);
+
+static __forceinline Player *GetPlayer(Game *game, int team, int index)
 {
-  undefined4 uVar1;
-  uint uVar2;
-  uint uVar3;
-  int *piVar4;
-  char *pcVar5;
-  int iVar6;
-  int iVar7;
-  ulonglong uVar8;
-  double dVar9;
-  undefined1 in_stack_ffffff78 [16];
-  undefined1 auStack_40 [4];
-  void *pvStack_3c;
-  
-  uVar2 = param_2[4];
-  if (uVar2 == 1) {
-    *(undefined4 *)((int)param_1 + (param_2[3] * 7 + param_2[2]) * 0xc + 0x374) = DAT_831d19c8;
-    fn_823CC298(*(undefined4 *)((int)param_1 + 0x4b8),0x10);
-  }
-  else if (uVar2 == 2) {
-    *(undefined4 *)((int)param_1 + (param_2[1] * 7 + *param_2) * 0xc + 0x374) = DAT_831d19c8;
-  }
-  else if (uVar2 == 3) {
-    iVar6 = param_2[3] * 0x84 + *(int *)((int)param_1 + 0x4bc);
-    *(int *)(iVar6 + 0x4c) = *(int *)(iVar6 + 0x4c) + 1;
-    if (*(char *)(param_2 + 5) == '\0') {
-      fn_8236B008(param_1,param_2[3],in_stack_ffffff78);
-      iVar6 = **(int **)((int)param_1 + 8);
-      piVar4 = *(int **)(param_2[3] * 4 + iVar6);
-      uVar2 = fn_822ABA88(*(void **)(piVar4[4] * 4 + *piVar4),param_2[2]);
-      piVar4 = *(int **)(param_2[1] * 4 + iVar6);
-      uVar3 = fn_822ABA88(*(void **)(piVar4[4] * 4 + *piVar4),*param_2);
-      fn_822AF138(*(void **)(*(int *)(uVar2 + 0x2c) * 4 + *(int *)((int)param_1 + 0xc)),6);
-      fn_822AF138(*(void **)(*(int *)(uVar3 + 0x2c) * 4 + *(int *)((int)param_1 + 0xc)),6);
-      fn_822AF138(*(void **)(uVar2 + 0x110),6);
-      fn_822AF138(*(void **)(uVar3 + 0x110),7);
-      uVar1 = DAT_831d1ae4;
-      *(undefined4 *)((int)param_1 + 0xef8) = 9;
-      *(undefined4 *)((int)param_1 + 0xefc) = uVar1;
-      *(undefined4 *)((int)param_1 + 0x1028) = 2;
-      *(undefined4 *)((int)param_1 + 0x1024) = 0x3f000000;
-      fn_823CC298(*(undefined4 *)((int)param_1 + 0x4b8),0x13);
-      if (*(int *)((int)param_1 + 0x4c0) == 0) {
-        if (*(char *)((int)param_2 + 0x15) == '\0') {
-          pcVar5 = "badchallenge";
-        }
-        else {
-          pcVar5 = "awardfreekick";
-        }
-        fn_82508078(*(void **)((int)param_1 + 0xa4),(int)pcVar5,0);
-      }
-      iVar6 = 6;
+    Team *t = game->league->teams[team];
+    return fn_822ABA88(t->members[t->current], index);
+}
+
+static __forceinline void SetRestart(Game *game, Challenge *event, int restart)
+{
+    Player *other = GetPlayer(game, event->otherTeam, event->otherPlayer);
+    Player *player = GetPlayer(game, event->team, event->player);
+    fn_822AF138(game->animators[other->team], 6);
+    fn_822AF138(game->animators[player->team], 6);
+    fn_822AF138(other->animator, 6);
+    fn_822AF138(player->animator, 7);
+    {
+        float duration = lbl_831D18A8[0x23c / 4];
+        game->restart = restart;
+        game->duration = duration;
     }
-    else {
-      uVar2 = param_2[3];
-      *(undefined4 *)((int)param_1 + 0xee4) = 0xffffffff;
-      *(uint *)((int)param_1 + 0xee0) = uVar2;
-      fn_823CC298(*(undefined4 *)((int)param_1 + 0x4b8),0x12);
-      iVar6 = **(int **)((int)param_1 + 8);
-      piVar4 = *(int **)(param_2[3] * 4 + iVar6);
-      uVar2 = fn_822ABA88(*(void **)(piVar4[4] * 4 + *piVar4),param_2[2]);
-      piVar4 = *(int **)(param_2[1] * 4 + iVar6);
-      uVar3 = fn_822ABA88(*(void **)(piVar4[4] * 4 + *piVar4),*param_2);
-      fn_822AF138(*(void **)(*(int *)(uVar2 + 0x2c) * 4 + *(int *)((int)param_1 + 0xc)),6);
-      fn_822AF138(*(void **)(*(int *)(uVar3 + 0x2c) * 4 + *(int *)((int)param_1 + 0xc)),6);
-      fn_822AF138(*(void **)(uVar2 + 0x110),6);
-      fn_822AF138(*(void **)(uVar3 + 0x110),7);
-      uVar1 = DAT_831d1ae4;
-      *(undefined4 *)((int)param_1 + 0xef8) = 10;
-      *(undefined4 *)((int)param_1 + 0xefc) = uVar1;
-      *(undefined4 *)((int)param_1 + 0x1028) = 2;
-      *(undefined4 *)((int)param_1 + 0x1024) = 0x3f000000;
-      if (*(int *)((int)param_1 + 0x4c0) == 0) {
-        if (*(char *)((int)param_2 + 0x15) == '\0') {
-          pcVar5 = "badchallenge";
+    game->delayState = 2;
+    game->delay = 0.5f;
+}
+
+static __forceinline void Announce(Game *game, const char *cue)
+{
+    if (!game->body)
+        fn_82508078(game->audio, cue, 0);
+}
+
+void fn_823D7F10(Game *game, Challenge *event)
+{
+    Handle *it;
+    Stats *stats;
+    switch (event->kind) {
+    case 1:
+        game->timers[event->otherTeam * 7 + event->otherPlayer].time = lbl_831D18A8[0x120 / 4];
+        fn_823CC298(game->clock, 16);
+        break;
+    case 2:
+        game->timers[event->team * 7 + event->player].time = lbl_831D18A8[0x120 / 4];
+        break;
+    case 3:
+        stats = game->stats;
+        stats[event->otherTeam].fouls++;
+        if (event->penalty) {
+            int team = event->otherTeam;
+            game->target = -1;
+            game->focus = team;
+            fn_823CC298(game->clock, 18);
+            SetRestart(game, event, 10);
+            if (event->awarded)
+                Announce(game, "awardpenalty");
+            else
+                Announce(game, "badchallenge");
+            fn_8236B8B0(game, event->otherTeam, 7);
+        } else {
+            fn_8236B008(game, event->otherTeam, event->position);
+            SetRestart(game, event, 9);
+            fn_823CC298(game->clock, 19);
+            if (event->awarded)
+                Announce(game, "awardfreekick");
+            else
+                Announce(game, "badchallenge");
+            fn_8236B8B0(game, event->otherTeam, 6);
         }
-        else {
-          pcVar5 = "awardpenalty";
+        game->flag1 = 0;
+        game->flag2 = 0;
+        game->flag0 = 0;
+        fn_82359698(game, 15);
+        for (it = game->begin; it != game->end; ++it) {
+            Handle ref;
+            Controller *c = fn_82522588(&ref, it)->object;
+            c->active = 0;
+            if (c->mode != 20) {
+                if (c->mode == 5 || c->mode == 17)
+                    c->changed = 1;
+                c->timer = 0.0f;
+                c->count = 0;
+                c->mode = 20;
+                c->pending = 0;
+            }
+            c->enabled = 1;
+            c->level = c->level >= 2 ? c->level : 2;
+            if (ref.rep)
+                fn_822315A0(ref.rep);
         }
-        fn_82508078(*(void **)((int)param_1 + 0xa4),(int)pcVar5,0);
-      }
-      iVar6 = 7;
+        break;
     }
-    fn_8236B8B0(param_1,param_2[3],iVar6);
-    *(undefined1 *)((int)param_1 + 0xd51) = 0;
-    *(undefined1 *)((int)param_1 + 0xd52) = 0;
-    *(undefined1 *)((int)param_1 + 0xd50) = 0;
-    fn_82359698(param_1,0xf);
-    uVar8 = (ulonglong)*(uint *)((int)param_1 + 0x30);
-    if (uVar8 != *(uint *)((int)param_1 + 0x34)) {
-      dVar9 = 0.0;
-      do {
-        piVar4 = (int *)fn_82522588(auStack_40,uVar8);
-        iVar6 = *piVar4;
-        iVar7 = *(int *)(iVar6 + 0x290);
-        *(undefined4 *)(iVar6 + 0x2a4) = 0;
-        if (iVar7 != 0x14) {
-          if ((iVar7 == 5) || (iVar7 == 0x11)) {
-            *(undefined4 *)(iVar6 + 0x368) = 1;
-          }
-          *(float *)(iVar6 + 0x29c) = (float)dVar9;
-          *(undefined4 *)(iVar6 + 0x364) = 0;
-          *(undefined4 *)(iVar6 + 0x290) = 0x14;
-          *(undefined4 *)(iVar6 + 0x2ac) = 0;
-        }
-        iVar7 = *(int *)(iVar6 + 0x260);
-        *(undefined4 *)(iVar6 + 0x294) = 1;
-        if (iVar7 < 2) {
-          iVar7 = 2;
-        }
-        *(int *)(iVar6 + 0x260) = iVar7;
-        if (pvStack_3c != (void *)0x0) {
-          fn_822315A0(pvStack_3c);
-        }
-        uVar8 = uVar8 + 8;
-      } while ((uVar8 & 0xffffffff) != (ulonglong)*(uint *)((int)param_1 + 0x34));
-    }
-  }
-  return;
 }

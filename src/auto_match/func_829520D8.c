@@ -1,166 +1,169 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_829632A0();
-extern int fn_829632F0();
-extern int fn_82963998();
-extern int fn_829639F0();
-extern int fn_82963A30();
-extern int fn_82964628();
-extern int fn_82BA02A8();
-extern int fn_82F66570();
-extern int fn_82F68CC0();
-extern unsigned int lbl_82005710;
+typedef struct Type_829520D8 {
+    const char *name;
+    unsigned flags;
+} Type_829520D8;
 
+typedef struct Value_829520D8 {
+    unsigned flags;
+    int type, index;
+    unsigned reg, channel;
+    int usage, usageIndex;
+    unsigned pad1c;
+    double number;
+} Value_829520D8;
 
-int fn_829520D8(int param_1,unsigned int *param_2,int param_3)
+typedef struct Inst_829520D8 {
+    unsigned header, srcCount;
+    int *srcs;
+    unsigned dstCount;
+    int *dsts;
+} Inst_829520D8;
 
+typedef struct Compiler_829520D8 {
+    char pad00[8];
+    unsigned valueCount, instCount;
+    Type_829520D8 **types;
+    Value_829520D8 **values;
+    char pad18[0x60];
+    int literalType;
+    char pad7c[0x2c];
+    int tempType;
+    char padac[0xe0];
+    int zero;
+} Compiler_829520D8;
+
+extern void *fn_82963998(unsigned);
+extern Inst_829520D8 *fn_829632A0(void *);
+extern void fn_829639F0(Inst_829520D8 *);
+extern void fn_82BA02A8(Inst_829520D8 *);
+extern int fn_82963A30(Inst_829520D8 *, unsigned, unsigned, unsigned, int);
+extern int fn_829632F0(Inst_829520D8 *, Inst_829520D8 *);
+extern int fn_82964628(Compiler_829520D8 *, int, unsigned, unsigned, double);
+
+extern char *strchr(const char *, int);
+extern void *memcpy(void *, const void *, unsigned);
+
+static __forceinline int IsSimple(Compiler_829520D8 *s, Inst_829520D8 *inst)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  bool bVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  unsigned __int64 uVar11;
-  double dVar12;
-  
-  uVar10 = *param_2;
-  bVar4 = false;
-  uVar3 = uVar10 & 0xfff00000;
-  uVar9 = (unsigned __int64)uVar10 & 0xfffff;
-  if (param_3 == 0) {
-    if (uVar3 != 0x10f00000) {
-      if (uVar3 == 0x73500000) {
-        uVar11 = uVar9 | 0x73d00000;
-      }
-      else if (uVar3 == 0x73600000) {
-        uVar11 = uVar9 | 0x73e00000;
-      }
-      else if (uVar3 == 0x73700000) {
-        uVar11 = uVar9 | 0x73f00000;
-      }
-      else {
-        if (uVar3 != 0x73800000) {
-          return 0;
-        }
-        uVar11 = uVar9 | 0x74000000;
-      }
-      goto LAB_82952378;
-    }
-    uVar11 = uVar9 | 0x73100000;
-    piVar1 = *(int **)(*(int *)(*(int *)(*(int *)param_2[2] * 4 + *(int *)(param_1 + 0x14)) + 4) * 4
-                      + *(int *)(param_1 + 0x10));
-    if ((((piVar1[1] & 0x208U) != 0) &&
-        (((((*piVar1 == 0 || (iVar5 = fn_82F66570(*piVar1,0x69), iVar5 != 0)) ||
-           (iVar5 = fn_82F66570(*piVar1,0x49), iVar5 != 0)) ||
-          ((iVar5 = fn_82F66570(*piVar1,0x62), iVar5 != 0 ||
-           (iVar5 = fn_82F66570(*piVar1,0x42), iVar5 != 0)))) || ((piVar1[1] & 0x800U) == 0)))) &&
-       (*(int *)(*(int *)(*(int *)param_2[2] * 4 + *(int *)(param_1 + 0x14)) + 8) == -1))
-    goto LAB_82952378;
-    uVar11 = uVar9 | 0x73f00000;
-  }
-  else {
-    if (uVar3 != 0x10f00000) {
-      if (uVar3 == 0x73500000) {
-        uVar11 = uVar9 | 0x73900000;
-      }
-      else if (uVar3 == 0x73600000) {
-        uVar11 = uVar9 | 0x73a00000;
-      }
-      else if (uVar3 == 0x73700000) {
-        uVar11 = uVar9 | 0x73b00000;
-      }
-      else {
-        if (uVar3 != 0x73800000) {
-          return 0;
-        }
-        uVar11 = uVar9 | 0x73c00000;
-      }
-      goto LAB_82952378;
-    }
-    uVar11 = uVar9 | 0x73000000;
-    piVar1 = *(int **)(*(int *)(*(int *)(*(int *)param_2[2] * 4 + *(int *)(param_1 + 0x14)) + 4) * 4
-                      + *(int *)(param_1 + 0x10));
-    if ((((piVar1[1] & 0x208U) != 0) &&
-        (((*piVar1 == 0 || (iVar5 = fn_82F66570(*piVar1,0x69), iVar5 != 0)) ||
-         ((iVar5 = fn_82F66570(*piVar1,0x49), iVar5 != 0 ||
-          (((iVar5 = fn_82F66570(*piVar1,0x62), iVar5 != 0 ||
-            (iVar5 = fn_82F66570(*piVar1,0x42), iVar5 != 0)) || ((piVar1[1] & 0x800U) == 0))))))))
-       && (*(int *)(*(int *)(*(int *)param_2[2] * 4 + *(int *)(param_1 + 0x14)) + 8) == -1))
-    goto LAB_82952378;
-    uVar11 = uVar9 | 0x73b00000;
-  }
-  bVar4 = true;
-LAB_82952378:
-  iVar5 = fn_82963998(0x74);
-  if (iVar5 == 0) {
-    iVar5 = 0;
-  }
-  else {
-    iVar5 = fn_829632A0();
-  }
-  if (iVar5 != 0) {
-    if ((uVar3 != 0x10f00000) || (uVar8 = uVar9, bVar4)) {
-      uVar8 = ((unsigned __int64)uVar10 & 0xfffff) << 1;
-    }
-    iVar6 = fn_82963A30(iVar5,uVar11,uVar8,uVar9,0);
-    if ((-1 < iVar6) && (iVar6 = fn_829632F0(iVar5,param_2), -1 < iVar6)) {
-      dVar12 = lbl_82005710;
-      if (param_3 == 0) {
-        uVar7 = fn_82964628(lbl_82005710,param_1,*(unsigned int *)(param_1 + 0xa8),0,0);
-        **(unsigned int **)(iVar5 + 0x10) = uVar7;
-        if (**(int **)(iVar5 + 0x10) == -1) {
-          return 0;
-        }
-        iVar6 = *(int *)(*(int *)param_2[4] * 4 + *(int *)(param_1 + 0x14));
-        iVar2 = *(int *)(**(int **)(iVar5 + 0x10) * 4 + *(int *)(param_1 + 0x14));
-        *(unsigned int *)(iVar2 + 0x18) = *(unsigned int *)(iVar6 + 0x18);
-        *(unsigned int *)(iVar2 + 0x14) = *(unsigned int *)(iVar6 + 0x14);
-      }
-      else {
-        fn_82F68CC0(*(unsigned int *)(iVar5 + 0x10),param_2[4],param_2[3] << 2);
-      }
-      fn_82F68CC0(*(unsigned int *)(iVar5 + 8),param_2[2],param_2[1] << 2);
-      if (!bVar4) {
-        return iVar5;
-      }
-      uVar9 = 0;
-      uVar10 = 0;
-      if (*(int *)(param_1 + 8) != 0) {
-        iVar6 = 0;
-        do {
-          iVar2 = *(int *)(iVar6 + *(int *)(param_1 + 0x14));
-          if ((*(unsigned int *)(*(int *)(*(int *)(iVar2 + 4) * 4 + *(int *)(param_1 + 0x10)) + 4) & 0x100)
-              != 0) {
-            if (*(double *)(iVar2 + 0x20) == dVar12) {
-              *(unsigned int *)(param_1 + 0x18c) = uVar10;
-              break;
-            }
-            if ((uVar9 & 0xffffffff) <= (unsigned __int64)*(unsigned int *)(iVar2 + 0xc)) {
-              uVar9 = (unsigned __int64)*(unsigned int *)(iVar2 + 0xc) + 1;
-            }
-          }
-          uVar10 = uVar10 + 1;
-          iVar6 = iVar6 + 4;
-        } while (uVar10 < *(unsigned int *)(param_1 + 8));
-      }
-      if (*(int *)(param_1 + 0x18c) == -1) {
-        uVar7 = fn_82964628(dVar12,param_1,*(unsigned int *)(param_1 + 0x78),uVar9,0);
-        *(unsigned int *)(param_1 + 0x18c) = uVar7;
-      }
-      if (*(int *)(param_1 + 0x18c) != -1) {
-        *(int *)(*(int *)(iVar5 + 8) + 4) = *(int *)(param_1 + 0x18c);
-        return iVar5;
-      }
-    }
-    fn_82BA02A8(iVar5);
-    fn_829639F0(iVar5);
-  }
-  return 0;
+    Type_829520D8 *type = s->types[s->values[inst->srcs[0]]->type];
+    return (type->flags & 0x208) &&
+           (!type->name || strchr(type->name, 'i') || strchr(type->name, 'I') || strchr(type->name, 'b') ||
+            strchr(type->name, 'B') || !(type->flags & 0x800)) &&
+           s->values[inst->srcs[0]]->index == -1;
 }
 
+Inst_829520D8 *fn_829520D8(Compiler_829520D8 *s, Inst_829520D8 *inst, int keepDest)
+{
+    unsigned op = inst->header & 0xfff00000;
+    unsigned width = inst->header & 0xfffff;
+    unsigned header;
+    int needZero = 0;
+    Inst_829520D8 *out;
+    void *storage;
+    if (keepDest) {
+        switch (op) {
+        case 0x10f00000:
+            header = (width & 0xfffff) | 0x73000000;
+            if (!IsSimple(s, inst)) {
+                header = (width & 0xfffff) | 0x73b00000;
+                needZero = 1;
+            }
+            break;
+        case 0x73500000:
+            header = (width & 0xfffff) | 0x73900000;
+            break;
+        case 0x73600000:
+            header = (width & 0xfffff) | 0x73a00000;
+            break;
+        case 0x73700000:
+            header = (width & 0xfffff) | 0x73b00000;
+            break;
+        case 0x73800000:
+            header = (width & 0xfffff) | 0x73c00000;
+            break;
+        default:
+            return 0;
+        }
+    } else {
+        switch (op) {
+        case 0x10f00000:
+            header = (width & 0xfffff) | 0x73100000;
+            if (!IsSimple(s, inst)) {
+                header = (width & 0xfffff) | 0x73f00000;
+                needZero = 1;
+            }
+            break;
+        case 0x73500000:
+            header = (width & 0xfffff) | 0x73d00000;
+            break;
+        case 0x73600000:
+            header = (width & 0xfffff) | 0x73e00000;
+            break;
+        case 0x73700000:
+            header = (width & 0xfffff) | 0x73f00000;
+            break;
+        case 0x73800000:
+            header = (width & 0xfffff) | 0x74000000;
+            break;
+        default:
+            return 0;
+        }
+    }
+    storage = fn_82963998(0x74);
+    out = storage ? fn_829632A0(storage) : 0;
+    if (!out)
+        return 0;
+    {
+        int hr;
+        if (op == 0x10f00000 && !needZero)
+            hr = fn_82963A30(out, header, width, width, 0);
+        else
+            hr = fn_82963A30(out, header, width * 2, width, 0);
+        if (hr < 0) {
+            fn_82BA02A8(out);
+            fn_829639F0(out);
+            return 0;
+        }
+    }
+    if (fn_829632F0(out, inst) < 0) {
+        fn_82BA02A8(out);
+        fn_829639F0(out);
+        return 0;
+    }
+    if (keepDest) {
+        memcpy(out->dsts, inst->dsts, inst->dstCount * sizeof(int));
+    } else {
+        Value_829520D8 *from, *to;
+        out->dsts[0] = fn_82964628(s, s->tempType, 0, 0, 0.0);
+        if (out->dsts[0] == -1)
+            return 0;
+        from = s->values[inst->dsts[0]];
+        to = s->values[out->dsts[0]];
+        to->usageIndex = from->usageIndex;
+        to->usage = from->usage;
+    }
+    memcpy(out->srcs, inst->srcs, inst->srcCount * sizeof(int));
+    if (needZero) {
+        unsigned next = 0, i;
+        for (i = 0; i < s->valueCount; i++) {
+            Value_829520D8 *v = s->values[i];
+            if (s->types[v->type]->flags & 0x100) {
+                if (v->number == 0.0) {
+                    s->zero = i;
+                    break;
+                }
+                if (v->reg >= next)
+                    next = v->reg + 1;
+            }
+        }
+        if (s->zero == -1)
+            s->zero = fn_82964628(s, s->literalType, next, 0, 0.0);
+        if (s->zero == -1) {
+            fn_82BA02A8(out);
+            fn_829639F0(out);
+            return 0;
+        }
+        out->srcs[1] = s->zero;
+    }
+    return out;
+}

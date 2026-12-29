@@ -1,216 +1,332 @@
-extern unsigned int *auStack_80;
-extern int fn_8251DD18();
-extern int fn_8251DEE8();
-extern int fn_8251DFA0();
-extern int fn_8251E0B8();
-extern int fn_825269D0();
-extern int fn_8253D030();
-extern int fn_8253D108();
-extern int fn_8253D6D0();
-extern int fn_82552E78();
-extern int fn_825662E0();
-extern int fn_8257C978();
-extern int fn_8257CC40();
-extern int fn_8257CD70();
-extern int fn_8257CED8();
-extern int fn_8257DFF0();
-extern int fn_82599958();
-extern int fn_825F81B8();
-extern int fn_825F8F80();
-extern int fn_82D80A30();
-extern unsigned int ltcg_pool_0_0f;
-extern int (*lbl_83265A0C)();
-extern int (*lbl_83265A10)();
-extern unsigned int *lbl_8327F870;
-extern float lbl_8327F894;
-extern unsigned int lbl_8329615C;
-extern unsigned int lbl_8329618C;
-extern unsigned int lbl_83296190;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Scene Scene;
 
-void fn_82595C08(unsigned __int64 param_1)
+typedef struct Link {
+    struct Link *prev, *next;
+} Link;
+typedef struct Listener Listener;
 
+typedef struct {
+    char pad[0x14];
+    void (*update)(Listener *, Scene *, float);
+} ListenerVt;
+
+struct Listener {
+    ListenerVt *vt;
+};
+
+typedef struct {
+    char pad[0x1c];
+    Link *pending;
+    char pad20[0x14];
+    Scene *scene;
+    int pad38[2];
+    void *owner;
+} List;
+typedef struct Item Item;
+
+typedef struct {
+    char pad[0x14];
+    void (*update)(Item *, Scene *);
+} ItemVt;
+
+struct Item {
+    ItemVt *vt;
+    char pad[0x34];
+    int disabled;
+    char pad3C[0xb3c - 0x3c];
+    float delta, rate;
+};
+
+typedef struct {
+    Item **begin, **end;
+    int pad[2];
+    unsigned short count;
+} Queue;
+typedef struct Hook Hook;
+
+typedef struct {
+    char pad[0x18];
+    void (*invoke)(Hook *, Scene *);
+} HookVt;
+
+struct Hook {
+    HookVt *vt;
+};
+
+typedef struct {
+    Scene *scene;
+    char pad4[0x8c];
+    Queue queue;
+    char padA4[0x30];
+    void *owner;
+    Hook *hook;
+} Group;
+
+typedef struct {
+    char pad[0x1c0];
+    float duration, elapsed, nextDuration;
+    int state;
+    char tail[0x20];
+} Timer;
+
+typedef struct {
+    char pad[0x10];
+    Timer timers[2];
+    int index;
+    char pad3F4[0x10];
+    int enabled;
+} Timers;
+
+typedef struct {
+    char pad[0x1f8];
+    void *world;
+} Physics;
+
+typedef struct {
+    Physics *physics;
+    char pad[0x1c];
+    __vector4 value;
+    int pad30, dirty;
+} Motion;
+
+typedef struct {
+    char pad[0x44];
+    int active;
+} Manager;
+
+typedef struct {
+    int active, pad;
+    char fades[3][0x20];
+    float remaining;
+} Effects;
+
+typedef struct Node {
+    int pad;
+    struct Node *next;
+} Node;
+
+struct Scene {
+    char pad[0x10];
+    int mode;
+    char pad14[0x64];
+    List list;
+    char padBC[0x1a8 - 0xbc];
+    Timers *timers;
+    int pad1AC;
+    Motion motion;
+    Manager manager;
+    char pad238[0x30c - 0x238];
+    Group group;
+    char pad3E8[0x450 - 0x3e8];
+    Effects effects;
+    int pad4BC;
+    char extra[0x7fc - 0x4c0];
+    char objects[0x24];
+    float speed, elapsed, time, delta;
+    int frame, counter;
+    float pause;
+    char pad83C[0x10];
+    int context, pad850;
+    Node *head;
+};
+
+typedef struct {
+    int id;
+    Scene *scene;
+    char pad[0x28];
+} Slot;
+typedef struct Device Device;
+
+typedef struct {
+    void (*begin)(Device *);
+    int pad;
+    void (*end)(Device *);
+} DeviceVt;
+
+struct Device {
+    DeviceVt *vt;
+};
+
+extern float lbl_8327F880[];
+
+extern struct {
+    char pad[0x18];
+    void (*before)(Scene *);
+    void (*after)(Scene *);
+} lbl_832659F4;
+
+extern struct {
+    char pad[0x28];
+    Slot slots[4];
+    int padE8;
+    Slot *current, *selected;
+} lbl_832960A0;
+
+extern Device *lbl_8327F870;
+extern void fn_8253D108(Manager *, Scene *);
+extern void fn_8253D6D0(Manager *, Scene *);
+extern void fn_82D80A30(void *, __vector4 *);
+extern void fn_8251DFA0(void *, Scene *);
+extern void fn_8257C978(List *);
+extern void fn_8257DFF0(void *);
+extern void fn_8257CD70(List *, Scene *);
+extern void fn_8251DD18(Group *);
+extern void fn_8257CED8(List *);
+extern void fn_8251DEE8(Group *);
+extern void fn_82599958(void *);
+extern void fn_8257CC40(List *, Scene *);
+extern void fn_8251E0B8(Group *, int);
+extern void fn_8253D030(Manager *, Scene *, float);
+extern void fn_825269D0(int, Scene *);
+extern void fn_82552E78(Node *);
+extern void fn_825F81B8(Scene *);
+extern void fn_825F8F80(void *, float);
+extern void fn_825662E0(Scene *, void *);
+
+static __forceinline float Delta(Scene *scene)
 {
-  float fVar1;
-  int *piVar2;
-  int *piVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  int in_r0;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  int iVar9;
-  int iVar10;
-  unsigned int *puVar11;
-  __int64 lVar12;
-  __int64 lVar13;
-  __int64 lVar14;
-  int *piVar15;
-  double dVar16;
-  double dVar17;
-  double dVar18;
-  unsigned int uVar19;
-  unsigned int uVar20;
-  unsigned int uVar21;
-  unsigned char auStack_80 [1];
-  
-  iVar4 = (int)param_1;
-  lVar13 = param_1 + 0x78;
-  lVar14 = param_1 + 0x30c;
-  dVar18 = (double)ltcg_pool_0_0f;
-  dVar17 = dVar18;
-  if ((*(int *)(iVar4 + 0x10) == 1) && ((double)*(float *)(iVar4 + 0x838) <= dVar18)) {
-    dVar17 = (double)(*(float *)(iVar4 + 0x820) * lbl_8327F894);
-  }
-  lVar12 = param_1 + 0x1f0;
-  if (*(int *)(iVar4 + 0x234) != 0) {
-    fn_8253D108(lVar12,param_1);
-  }
-  if ((*(int *)(iVar4 + 0x10) == 1) && (lbl_83265A0C != (int (**)())0x0)) {
-    (*lbl_83265A0C)(param_1);
-  }
-  if (*(int *)(iVar4 + 0x10) == 1) {
-    fn_8253D6D0(lVar12,param_1);
-    if ((*(int *)(iVar4 + 0x1e4) != 0) &&
-       (iVar10 = *(int *)(*(int *)(iVar4 + 0x1b0) + 0x1f8), iVar10 != 0)) {
-      puVar5 = (unsigned int *)(iVar4 + 0x1d0U & 0xfffffff0);
-      uVar19 = puVar5[1];
-      uVar20 = puVar5[2];
-      uVar21 = puVar5[3];
-      puVar6 = (unsigned int *)((unsigned int)(auStack_80 + in_r0) & 0xfffffff0);
-      *puVar6 = *puVar5;
-      puVar6[1] = uVar19;
-      puVar6[2] = uVar20;
-      puVar6[3] = uVar21;
-      fn_82D80A30(iVar10,auStack_80);
-      *(unsigned int *)(iVar4 + 0x1e4) = 0;
-    }
-    piVar2 = *(int **)(iVar4 + 0x3e4);
-    iVar10 = *(int *)lVar14;
-    if (piVar2 != (int *)0x0) {
-      (**(int (***)())(*piVar2 + 0x18))(piVar2,iVar10);
-    }
-    fn_8251DFA0(*(unsigned int *)(iVar4 + 0x3e0),iVar10);
-    fn_8257C978(lVar13);
-    fn_8257DFF0(*(unsigned int *)(iVar4 + 0xb8));
-    if (lbl_83265A10 != (int (**)())0x0) {
-      (*lbl_83265A10)(param_1);
-    }
-  }
-  fn_8257CD70(lVar13,param_1);
-  fn_8251DD18(lVar14);
-  fn_8257CED8(lVar13);
-  fn_8251DEE8(lVar14);
-  iVar10 = *(int *)(iVar4 + 0xac);
-  dVar16 = dVar18;
-  if ((double)*(float *)(iVar10 + 0x838) <= dVar18) {
-    dVar16 = (double)(*(float *)(iVar10 + 0x820) * lbl_8327F894);
-  }
-  while (piVar2 = *(int **)(iVar4 + 0x94), piVar2 != (int *)0x0) {
-    if (*piVar2 != 0) {
-      *(int *)(*piVar2 + 4) = piVar2[1];
-    }
-    if ((int *)piVar2[1] != (int *)0x0) {
-      *(int *)piVar2[1] = *piVar2;
-    }
-    *piVar2 = 0;
-    piVar2[1] = 0;
-    (**(int (***)())(piVar2[-0x10] + 0x14))(dVar16,piVar2 + -0x10,iVar10);
-  }
-  piVar2 = *(int **)(iVar4 + 0x3a0);
-  if (piVar2 != *(int **)(iVar4 + 0x39c)) {
-    iVar10 = *(int *)lVar14;
-    for (piVar15 = *(int **)(iVar4 + 0x39c); piVar15 < piVar2; piVar15 = piVar15 + 1) {
-      piVar3 = (int *)*piVar15;
-      if (piVar3[0xe] == 0) {
-        dVar16 = dVar18;
-        if ((double)*(float *)(iVar10 + 0x838) <= dVar18) {
-          dVar16 = (double)(*(float *)(iVar10 + 0x820) * lbl_8327F894);
-        }
-        piVar3[0x2cf] = (int)(float)((double)(float)piVar3[0x2d0] * dVar16);
-        (**(int (***)())(*piVar3 + 0x14))(piVar3,iVar10);
-      }
-    }
-    *(unsigned short *)(iVar4 + 0x3ac) = 0;
-    *(unsigned int *)(iVar4 + 0x3a0) = *(unsigned int *)(iVar4 + 0x39c);
-  }
-  if (*(int *)(iVar4 + 0x10) == 1) {
-    fn_82599958(param_1 + 0x7fc);
-  }
-  fn_8257CC40(lVar13,param_1);
-  fn_8251E0B8(lVar14,0);
-  if (lbl_8329618C == 0) {
-    uVar8 = 0;
-  }
-  else {
-    uVar8 = (unsigned __int64)*(unsigned int *)(lbl_8329618C + 4);
-  }
-  if ((uVar8 != 0) && (uVar8 != 0xfffffffffffff7b4)) {
-    (**(int (***)())*lbl_8327F870)();
-    (**(int (***)())(*lbl_8327F870 + 8))();
-  }
-  fn_8253D030(dVar17,lVar12,param_1);
-  if ((*(int *)(iVar4 + 0x10) == 1) || (*(int *)(iVar4 + 0x10) == 5)) {
-    fn_825269D0(0x17,param_1);
-  }
-  for (iVar10 = *(int *)(iVar4 + 0x854); iVar10 != 0; iVar10 = *(int *)(iVar10 + 4)) {
-    fn_82552E78(iVar10);
-  }
-  fn_825F81B8(param_1);
-  iVar10 = *(int *)(iVar4 + 0x1a8);
-  iVar9 = *(int *)(iVar10 + 0x3f0) * 0x1f0 + iVar10;
-  if ((double)*(float *)(iVar9 + 0x1d0) <= dVar18) goto LAB_82595ffc;
-  if (*(int *)(iVar9 + 0x1dc) == 0) {
-    uVar7 = (unsigned int)(*(int *)(iVar10 + 0x404) != 0);
-LAB_82595fe0:
-    *(unsigned int *)(iVar9 + 0x1dc) = uVar7;
-  }
-  else if (((*(int *)(iVar9 + 0x1dc) == 1) && (*(int *)(iVar10 + 0x404) == 0)) &&
-          (dVar18 < (double)*(float *)(iVar9 + 0x1d8))) {
-    *(float *)(iVar9 + 0x1d0) = *(float *)(iVar9 + 0x1d8);
-    uVar7 = 2;
-    *(float *)(iVar9 + 0x1d4) = (float)dVar18;
-    goto LAB_82595fe0;
-  }
-  if (*(int *)(iVar9 + 0x1dc) != 0) {
-    *(float *)(iVar9 + 0x1d4) = (float)((double)*(float *)(iVar9 + 0x1d4) + dVar17);
-  }
-LAB_82595ffc:
-  if (*(int *)(iVar4 + 0x10) == 1) {
-    dVar17 = dVar18;
-    if ((double)*(float *)(iVar4 + 0x838) <= dVar18) {
-      dVar17 = (double)(*(float *)(iVar4 + 0x820) * lbl_8327F894);
-    }
-    iVar10 = *(int *)(iVar4 + 0x834) + 1;
-    *(float *)(iVar4 + 0x824) = (float)((double)*(float *)(iVar4 + 0x824) + dVar17);
-    *(float *)(iVar4 + 0x828) = (float)((double)*(float *)(iVar4 + 0x828) + dVar17);
-    *(float *)(iVar4 + 0x82c) = (float)((double)*(float *)(iVar4 + 0x82c) + dVar17);
-    *(int *)(iVar4 + 0x834) = iVar10;
-    *(int *)(iVar4 + 0x830) = iVar10;
-  }
-  puVar11 = &lbl_8329615C;
-  while ((((unsigned __int64)*puVar11 == 0 || (lbl_83296190 != puVar11 + -1)) ||
-         ((unsigned __int64)*puVar11 != (param_1 & 0xffffffff)))) {
-    puVar11 = puVar11 + -0xc;
-    if ((int)puVar11 < -0x7cd69f34) {
-      return;
-    }
-  }
-  lVar13 = param_1 + 0x450;
-  fn_825F8F80((double)*(float *)(iVar4 + 0x82c),param_1 + 0x458);
-  fn_825F8F80(lVar13 + 0x28);
-  dVar17 = (double)fn_825F8F80(lVar13 + 0x48);
-  if (dVar18 < (double)*(float *)(iVar4 + 0x4b8)) {
-    fVar1 = (float)((double)*(float *)(iVar4 + 0x4b8) - dVar17);
-    puVar5 = (unsigned int *)lVar13;
-    puVar5[0x1a] = fVar1;
-    if ((double)fVar1 <= dVar18) {
-      puVar5[0x1a] = (float)dVar18;
-      *puVar5 = 0;
-    }
-  }
-  fn_825662E0(param_1,param_1 + 0x4c0);
-  return;
+    return scene->pause > 0.0f ? 0.0f : scene->speed * lbl_8327F880[5];
 }
 
+static __forceinline void Drain(List *list)
+{
+    Scene *scene = list->scene;
+    float dt = Delta(scene);
+    Link *link;
+    while ((link = list->pending) != 0) {
+        Listener *listener = (Listener *)((char *)link - 0x40);
+        if (link->prev)
+            link->prev->next = link->next;
+        if (link->next)
+            link->next->prev = link->prev;
+        link->prev = 0;
+        link->next = 0;
+        listener->vt->update(listener, scene, dt);
+    }
+}
+
+static __forceinline void Process(Group *group)
+{
+    Queue *queue = &group->queue;
+    if (queue->end != group->queue.begin) {
+        Scene *scene = group->scene;
+        Item **it, **end = group->queue.end;
+        for (it = queue->begin; it < end; ++it) {
+            Item *item = *it;
+            if (!item->disabled) {
+                item->delta = item->rate * Delta(scene);
+                item->vt->update(item, scene);
+            }
+        }
+        queue->end = group->queue.begin;
+        queue->count = 0;
+    }
+}
+
+static __forceinline void Advance(Timers *timers, float dt)
+{
+    Timer *timer = &timers->timers[timers->index];
+    if (timer->duration > 0.0f) {
+        if (!timer->state) {
+            timer->state = timers->enabled != 0;
+        } else if (timer->state == 1 && !timers->enabled && timer->nextDuration > 0.0f) {
+            timer->duration = timer->nextDuration;
+            timer->elapsed = 0.0f;
+            timer->state = 2;
+        }
+        if (timer->state)
+            timer->elapsed += dt;
+    }
+}
+
+static __forceinline void UpdateEffects(Effects *effects, float dt)
+{
+    fn_825F8F80(effects->fades[0], dt);
+    fn_825F8F80(effects->fades[1], dt);
+    fn_825F8F80(effects->fades[2], dt);
+    if (effects->remaining > 0.0f) {
+        effects->remaining -= dt;
+        if (effects->remaining <= 0.0f) {
+            effects->remaining = 0.0f;
+            effects->active = 0;
+        }
+    }
+}
+
+void fn_82595C08(Scene *scene)
+{
+    List *list = &scene->list;
+    Group *group = &scene->group;
+    float dt;
+    Manager *manager;
+    Scene *current;
+    Node *node;
+    int i;
+    dt = scene->mode != 1 ? 0.0f : Delta(scene);
+    manager = &scene->manager;
+    if (manager->active)
+        fn_8253D108(manager, scene);
+    if (scene->mode == 1 && lbl_832659F4.before)
+        lbl_832659F4.before(scene);
+    if (scene->mode == 1) {
+        Motion *motion;
+        void *world;
+        Hook *hook;
+        Scene *owner;
+        fn_8253D6D0(manager, scene);
+        motion = &scene->motion;
+        if (motion->dirty && (world = motion->physics->world) != 0) {
+            __vector4 value = motion->value;
+            fn_82D80A30(world, &value);
+            motion->dirty = 0;
+        }
+        owner = group->scene;
+        hook = group->hook;
+        if (hook)
+            hook->vt->invoke(hook, owner);
+        fn_8251DFA0(group->owner, owner);
+        fn_8257C978(list);
+        fn_8257DFF0(scene->list.owner);
+        if (lbl_832659F4.after)
+            lbl_832659F4.after(scene);
+    }
+    fn_8257CD70(list, scene);
+    fn_8251DD18(group);
+    fn_8257CED8(list);
+    fn_8251DEE8(group);
+    Drain(list);
+    Process(group);
+    if (scene->mode == 1)
+        fn_82599958(scene->objects);
+    fn_8257CC40(list, scene);
+    fn_8251E0B8(group, 0);
+    current = lbl_832960A0.current ? lbl_832960A0.current->scene : 0;
+    if (current && &current->context) {
+        lbl_8327F870->vt->begin(lbl_8327F870);
+        lbl_8327F870->vt->end(lbl_8327F870);
+    }
+    fn_8253D030(manager, scene, dt);
+    if (scene->mode == 1 || scene->mode == 5)
+        fn_825269D0(23, scene);
+    for (node = scene->head; node; node = node->next)
+        fn_82552E78(node);
+    fn_825F81B8(scene);
+    Advance(scene->timers, dt);
+    if (scene->mode == 1) {
+        float step = Delta(scene);
+        scene->elapsed += step;
+        scene->time += step;
+        scene->delta += step;
+        scene->frame = ++scene->counter;
+    }
+    for (i = 3; i >= 0; --i) {
+        Slot *slot = &lbl_832960A0.slots[i];
+        if (slot->scene && lbl_832960A0.selected == slot && slot->scene == scene) {
+            UpdateEffects(&scene->effects, scene->delta);
+            fn_825662E0(scene, scene->extra);
+            break;
+        }
+    }
+}

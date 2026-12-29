@@ -1,175 +1,92 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restvmx_120();
-extern int fn_82553A18();
-extern int memcpy();
+typedef struct {
+    __vector4 row[4];
+} Matrix;
+typedef struct Model Model;
 
-__vector4 fn_825A1840(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+typedef struct {
+    Model *model;
+    int count;
+    int *handles;
+} Batch;
+
+typedef struct {
+    Model *model;
+    int pad;
+    Matrix *first;
+    Matrix *last;
+    char pad10[12];
+    void *owner;
+    char pad20[0x180];
+} Child;
+
+typedef struct {
+    Child *data;
+    int count;
+} Children;
+
+struct Model {
+    char pad[0x98];
+    Children children;
+    char padA0[0x7c];
+    Batch batch;
+};
+
+extern void fn_82553A18(void *context, int handle, Matrix transform, Model *model);
+
+static __forceinline __vector4 Transform(__vector4 v, __vector4 x, __vector4 y, __vector4 z, __vector4 w)
 {
-    __declspec(align(16)) unsigned char stack_buf[656];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r12 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v30, v31, v120, v121, v122, v123, v124, v125, v126, v127;
+    __vector4 a = __vmrghw(__vmsum4fp(v, x), __vmsum4fp(v, z));
+    __vector4 b = __vmrghw(__vmsum4fp(v, y), __vmsum4fp(v, w));
+    return __vmrghw(a, b);
+}
 
-    r12 = ((unsigned int)stack) + (-96);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r31 = r3;
-    *(unsigned __int64 *)((stack + (432))) = (unsigned __int64)(r5);
-    r22 = r4;
-    *(unsigned __int64 *)((stack + (448))) = (unsigned __int64)(r7);
-    r28 = r5;
-    r27 = r6;
-    *(unsigned __int64 *)((stack + (440))) = (unsigned __int64)(r6);
-    r26 = r7;
-    *(unsigned __int64 *)((stack + (456))) = (unsigned __int64)(r8);
-    r25 = r8;
-    *(unsigned __int64 *)((stack + (464))) = (unsigned __int64)(r9);
-    r24 = r9;
-    *(unsigned __int64 *)((stack + (472))) = (unsigned __int64)(r10);
-    r23 = r10;
-    r30 = 0;
-    if (((int)(r11) <= (int)(0))) goto L_825A18F4;
-    r29 = 0;
-L_825A18A0:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = ((unsigned int)stack) + (80);
-    r4 = ((unsigned int)stack) + (480);
-    r5 = 16;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r5 = r28;
-    r6 = r27;
-    r7 = r26;
-    r8 = r25;
-    r9 = r24;
-    r10 = r23;
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r29))));
-    r3 = r22;
-    r3 = (unsigned int)fn_82553A18(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r30 = r30 + (1);
-    r29 = r29 + (4);
-    if (((int)(r30) < (int)(r11))) goto L_825A18A0;
-L_825A18F4:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (500))));
-    if (((r11) == (0))) goto L_825A1ACC;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r23 = r11 + (152);
-    if (((r23) == (0))) goto L_825A1ACC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (4))));
-    if (((int)(r11) <= (int)(0))) goto L_825A1ACC;
-    r24 = r11;
-    r11 = ((unsigned int)stack) + (480);
-    r10 = ((unsigned int)stack) + (464);
-    r9 = ((unsigned int)stack) + (448);
-    r8 = ((unsigned int)stack) + (432);
-    r25 = 0;
-    v123 = *(const __vector4 *)(r11);
-    v122 = *(const __vector4 *)(r10);
-    v121 = *(const __vector4 *)(r9);
-    v120 = *(const __vector4 *)(r8);
-L_825A1940:
-    r11 = (unsigned int)(*(const unsigned int *)((r23)));
-    r28 = r11 + r25;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (28))));
-    if (((r11) != (0))) goto L_825A1AC0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (12))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (8))));
-    r27 = (unsigned int)(*(const unsigned int *)((r28)));
-    r11 = r11 - r10;
-    r11 = (unsigned int)((int)r11 >> 6);
-    r11 = r11 + (1);
-    if (((r27) == (0))) goto L_825A1AC0;
-    r29 = r27 + (284);
-    if (((int)(r11) <= (int)(0))) goto L_825A1AC0;
-    r26 = r11;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-L_825A1988:
-    r30 = 0;
-    if (((int)(r11) <= (int)(0))) goto L_825A1AB8;
-    v0 = __vmrghw(v120, v122);
-    r31 = 0;
-    v13 = __vmrghw(v121, v123);
-    v12 = __vmrglw(v120, v122);
-    v11 = __vmrglw(v121, v123);
-    v127 = __vmrghw(v0, v13);
-    v126 = __vmrglw(v0, v13);
-    v125 = __vmrghw(v12, v11);
-    v124 = __vmrglw(v12, v11);
-L_825A19B8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (8))));
-    r10 = 48;
-    r9 = 16;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r27);
-    r8 = 32;
-    r7 = ((unsigned int)stack) + (160);
-    r6 = ((unsigned int)stack) + (112);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    r10 = ((unsigned int)stack) + (128);
-    v11 = __vmsum4fp(v0, v126);
-    v12 = *(const __vector4 *)(r11);
-    v13 = __vmsum4fp(v0, v124);
-    v10 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v9 = __vmsum4fp(v0, v125);
-    v8 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v0 = __vmsum4fp(v0, v127);
-    r11 = ((unsigned int)stack) + (144);
-    v7 = __vmsum4fp(v12, v124);
-    r3 = ((unsigned int)stack) + (80);
-    v6 = __vmsum4fp(v12, v126);
-    r4 = ((unsigned int)stack) + (160);
-    v5 = __vmsum4fp(v12, v125);
-    r5 = 16;
-    v12 = __vmsum4fp(v12, v127);
-    v4 = __vmsum4fp(v10, v124);
-    v3 = __vmsum4fp(v10, v126);
-    v2 = __vmsum4fp(v10, v125);
-    v1 = __vmsum4fp(v8, v124);
-    v31 = __vmsum4fp(v8, v126);
-    v30 = __vmsum4fp(v8, v125);
-    v10 = __vmsum4fp(v10, v127);
-    v8 = __vmsum4fp(v8, v127);
-    v13 = __vmrghw(v11, v13);
-    v0 = __vmrghw(v0, v9);
-    v11 = __vmrghw(v6, v7);
-    v0 = __vmrghw(v0, v13);
-    v13 = __vmrghw(v12, v5);
-    v12 = __vmrghw(v3, v4);
-    v13 = __vmrghw(v13, v11);
-    v11 = __vmrghw(v31, v1);
-    *(__vector4 *)(r7) = v0;
-    v10 = __vmrghw(v10, v2);
-    v0 = __vmrghw(v8, v30);
-    v12 = __vmrghw(v10, v12);
-    v0 = __vmrghw(v0, v11);
-    *(__vector4 *)(r6) = v13;
-    *(__vector4 *)(r10) = v12;
-    *(__vector4 *)(r11) = v0;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r3 = r22;
-    r5 = (unsigned int)(*(const unsigned __int64 *)((stack + (112))));
-    r6 = (unsigned int)(*(const unsigned __int64 *)((stack + (120))));
-    r7 = (unsigned int)(*(const unsigned __int64 *)((stack + (128))));
-    r8 = (unsigned int)(*(const unsigned __int64 *)((stack + (136))));
-    r9 = (unsigned int)(*(const unsigned __int64 *)((stack + (144))));
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r31) + (int)(r11))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)((stack + (152))));
-    r3 = (unsigned int)fn_82553A18(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r30 = r30 + (1);
-    r31 = r31 + (4);
-    if (((int)(r30) < (int)(r11))) goto L_825A19B8;
-L_825A1AB8:
-    r26 = r26 + (-1);
-    if (((r26) != (0))) goto L_825A1988;
-L_825A1AC0:
-    r24 = r24 + (-1);
-    r25 = r25 + (416);
-    if (((r24) != (0))) goto L_825A1940;
-L_825A1ACC:
-    r12 = ((unsigned int)stack) + (-96);
-    r3 = (unsigned int)__restvmx_120(r3, r4, r5);
-    return v1;
+static __forceinline Matrix Multiply(const Matrix *a, const Matrix *b)
+{
+    Matrix result;
+    __vector4 h0 = __vmrghw(b->row[0], b->row[2]);
+    __vector4 h1 = __vmrghw(b->row[1], b->row[3]);
+    __vector4 l0 = __vmrglw(b->row[0], b->row[2]);
+    __vector4 l1 = __vmrglw(b->row[1], b->row[3]);
+    __vector4 x = __vmrghw(h0, h1);
+    __vector4 y = __vmrglw(h0, h1);
+    __vector4 z = __vmrghw(l0, l1);
+    __vector4 w = __vmrglw(l0, l1);
+    result.row[0] = Transform(a->row[0], x, y, z, w);
+    result.row[1] = Transform(a->row[1], x, y, z, w);
+    result.row[2] = Transform(a->row[2], x, y, z, w);
+    result.row[3] = Transform(a->row[3], x, y, z, w);
+    return result;
+}
+
+void fn_825A1840(Batch *batch, void *context, Matrix transform, int includeChildren)
+{
+    int i;
+    Children *children;
+    for (i = 0; i < batch->count; ++i)
+        fn_82553A18(context, batch->handles[i], transform, batch->model);
+    if (includeChildren) {
+        int n;
+        children = &batch->model->children;
+        if (children && (n = children->count) > 0) {
+            for (i = 0; i < n; ++i) {
+                Child *child = &children->data[i];
+                if (!child->owner) {
+                    int count = child->last - child->first + 1;
+                    Model *model = child->model;
+                    if (model) {
+                        Batch *sub = &model->batch;
+                        int j;
+                        for (j = 0; j < count; ++j) {
+                            int k;
+                            for (k = 0; k < sub->count; ++k)
+                                fn_82553A18(context, sub->handles[k], Multiply(child->first, &transform),
+                                            model);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
