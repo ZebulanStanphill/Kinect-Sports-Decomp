@@ -1,209 +1,115 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_8251CA00();
-extern int fn_825269D0();
-extern int fn_82530948();
-extern int fn_82531118();
-extern void fn_825315E0();
-extern int fn_82540870();
-extern int fn_82540B48();
-extern int fn_82545E20();
-extern int fn_82545F78();
-extern int fn_825460F0();
-extern int fn_825463B0();
-extern int fn_82560218();
-extern int fn_82580138();
-extern unsigned int lbl_831D44F0[];
-extern unsigned int lbl_8320A898[];
-extern unsigned int lbl_8327F8A0[];
-extern unsigned int lbl_832960A0[];
-extern float lbl_83296890;
-extern float lbl_83296BE0;
+typedef struct {
+    __vector4 row[4];
+} Matrix_825B6458;
 
-unsigned int fn_825B6458(void)
+typedef struct {
+    Matrix_825B6458 view, projection;
+    __vector4 position, direction;
+    int valid;
+} View_825B6458;
+
+typedef struct {
+    Matrix_825B6458 projection, view;
+    char pad80[0x40];
+    __vector4 direction;
+    char padD0[0x180];
+    __vector4 *camera;
+    char pad254[0xD4];
+    int active;
+} Context_825B6458;
+
+typedef struct {
+    int pad00, mode;
+    char pad08[0xe4];
+    int *owner;
+} Scene_825B6458;
+
+extern Scene_825B6458 lbl_832960A0;
+extern int lbl_831D44F0;
+extern View_825B6458 lbl_83296BE0[2];
+extern Context_825B6458 lbl_83296890;
+extern void *lbl_8327F8A0[];
+extern void *lbl_8320A898;
+extern void fn_82545E20(int, int);
+extern void fn_825269D0(int, int);
+extern int fn_82560218(int, int);
+extern void fn_825315E0(void *);
+extern void fn_82530948(void *);
+extern void fn_82531118(void);
+extern void *fn_82540B48(void *, Matrix_825B6458 *);
+extern void fn_82540870(void *, Matrix_825B6458 *);
+extern void fn_8251CA00(int, int);
+extern void fn_82545F78(void);
+extern void fn_825460F0(int);
+extern void fn_825463B0(void);
+extern void fn_82580138(void);
+
+static __forceinline void resetView(void *device)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r3 = 0, r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13, v77;
+    fn_82530948(device);
+    fn_825315E0(device);
+    fn_82531118();
+}
 
-    r11 = (unsigned int)&lbl_832960A0;
-    r10 = (unsigned int)&lbl_832960A0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (236))));
-    if (((r11) == (0))) goto L_825B6480;
-    r20 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    goto L_825B6484;
-L_825B6480:
-    r20 = 0;
-L_825B6484:
-    r11 = (unsigned int)&lbl_831D44F0;
-    r19 = 48;
-    r3 = r19;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_831D44F0)));
-    if (((r11) == (0))) goto L_825B64A8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    if (((r11) == (0))) goto L_825B64AC;
-L_825B64A8:
-    r3 = 63;
-L_825B64AC:
-    r4 = 0;
-    r3 = (unsigned int)fn_82545E20(r3, r4);
-    r4 = r20;
-    r3 = 28;
-    r3 = (unsigned int)fn_825269D0(r3, r4);
-    r11 = (unsigned int)&lbl_83296BE0;
-    r10 = (unsigned int)&lbl_83296890;
-    r21 = (unsigned int)&lbl_83296BE0;
-    r11 = (unsigned int)&lbl_8327F8A0;
-    r26 = 0;
-    r29 = ((unsigned int)stack) + (112);
-    r27 = r21 + (160);
-    r22 = -32;
-    r23 = -16;
-    r24 = 16;
-    r28 = (unsigned int)&lbl_8320A898;
-    r25 = (unsigned int)&lbl_8327F8A0;
-    r30 = (unsigned int)&lbl_83296890;
-L_825B64F4:
-    r4 = r26;
-    r3 = r20;
-    r3 = (unsigned int)fn_82560218(r3, r4);
-    if (((r3) == (0))) goto L_825B65B8;
-    r11 = 1;
-    *(unsigned int *)(((char *)(r30) + (808))) = (unsigned int)(r11);
-    fn_825315E0(r3);
-    r3 = r31;
-    r3 = (unsigned int)fn_82530948(r3, r4);
-    r3 = r31;
-    fn_825315E0(r3);
-    r3 = (unsigned int)fn_82531118(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r4 = r27 + (-160);
-    if (((r11) != (0))) goto L_825B6544;
-    r4 = r30 + (64);
-L_825B6544:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r25) + (8))));
-    r3 = (unsigned int)fn_82540B48(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r4 = r27 + (-96);
-    if (((r11) != (0))) goto L_825B6560;
-    r4 = r30;
-L_825B6560:
-    r3 = (unsigned int)fn_82540870(r3, r4);
-    r4 = r26;
-    r3 = 0;
-    fn_8251CA00(r3, r4);
-    r3 = r31;
-    r3 = (unsigned int)fn_82530948(r3, r4);
-    r3 = r31;
-    fn_825315E0(r3);
-    r3 = (unsigned int)fn_82531118(r3, r4);
-    r11 = 64;
-    r10 = 80;
-    r9 = 96;
-    r8 = 112;
-    v0 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    v13 = *(const __vector4 *)(((const char *)(r30) + (80)));
-    v12 = *(const __vector4 *)(((const char *)(r30) + (96)));
-    v11 = *(const __vector4 *)(((const char *)(r30) + (112)));
-    *(__vector4 *)(((const char *)(r29) + (int)(r22))) = v0;
-    *(__vector4 *)(((const char *)(r29) + (int)(r23))) = v13;
-    *(__vector4 *)(r29) = v12;
-    *(__vector4 *)(((const char *)(r29) + (int)(r24))) = v11;
-L_825B65B8:
-    r27 = r27 + (176);
-    r11 = r21 + (512);
-    r26 = r26 + (1);
-    r29 = r29 + (64);
-    if (((int)(r27) < (int)(r11))) goto L_825B64F4;
-    r3 = (unsigned int)fn_82545F78(r3, r4);
-    r3 = r20;
-    r3 = (unsigned int)fn_825460F0(r3, r4);
-    r31 = 0;
-L_825B65E0:
-    r4 = r31;
-    r3 = r20;
-    r3 = (unsigned int)fn_82560218(r3, r4);
-    if (((r3) == (0))) goto L_825B6600;
-    r4 = r31;
-    r3 = 1;
-    fn_8251CA00(r3, r4);
-L_825B6600:
-    r31 = r31 + (1);
-    if (((int)(r31) < (int)(2))) goto L_825B65E0;
-    r31 = 0;
-L_825B6610:
-    r4 = r31;
-    r3 = r20;
-    r3 = (unsigned int)fn_82560218(r3, r4);
-    if (((r3) == (0))) goto L_825B6630;
-    r4 = r31;
-    r3 = 2;
-    fn_8251CA00(r3, r4);
-L_825B6630:
-    r31 = r31 + (1);
-    if (((int)(r31) < (int)(2))) goto L_825B6610;
-    r28 = 0;
-    r29 = ((unsigned int)stack) + (112);
-    r31 = r21 + (32);
-L_825B6648:
-    r4 = r28;
-    r3 = r20;
-    r3 = (unsigned int)fn_82560218(r3, r4);
-    if (((r3) == (0))) goto L_825B66F8;
-    r4 = r28;
-    r3 = 3;
-    fn_8251CA00(r3, r4);
-    r10 = 16;
-    r9 = 32;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (592))));
-    r8 = 48;
-    v10 = *(const __vector4 *)(r29);
-    r7 = 32;
-    v9 = *(const __vector4 *)(((const char *)(r29) + (int)(r22)));
-    r6 = 64;
-    v8 = *(const __vector4 *)(((const char *)(r29) + (int)(r23)));
-    r5 = 80;
-    v7 = *(const __vector4 *)(((const char *)(r29) + (int)(r24)));
-    v0 = *(const __vector4 *)(r30);
-    v13 = *(const __vector4 *)(((const char *)(r30) + (16)));
-    v12 = *(const __vector4 *)(((const char *)(r30) + (32)));
-    v11 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    *(__vector4 *)(r31) = v10;
-    *(__vector4 *)(((const char *)(r31) + (int)(r22))) = v9;
-    *(__vector4 *)(((const char *)(r31) + (int)(r23))) = v8;
-    *(__vector4 *)(((const char *)(r31) + (int)(r24))) = v7;
-    *(__vector4 *)(((const char *)(r31) + (32))) = v0;
-    *(__vector4 *)(((const char *)(r31) + (int)(r19))) = v13;
-    *(__vector4 *)(((const char *)(r31) + (64))) = v12;
-    *(__vector4 *)(((const char *)(r31) + (80))) = v11;
-    if (((r11) == (0))) goto L_825B66D4;
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r24)));
-    goto L_825B66D8;
-L_825B66D4:
-    v13 = v77;
-L_825B66D8:
-    r11 = 192;
-    r10 = 96;
-    r9 = 112;
-    r8 = 1;
-    v0 = *(const __vector4 *)(((const char *)(r30) + (192)));
-    *(unsigned int *)(((char *)(r31) + (128))) = (unsigned int)(r8);
-    *(__vector4 *)(((const char *)(r31) + (96))) = v13;
-    *(__vector4 *)(((const char *)(r31) + (112))) = v0;
-L_825B66F8:
-    r31 = r31 + (176);
-    r11 = r21 + (384);
-    r28 = r28 + (1);
-    r29 = r29 + (64);
-    if (((int)(r31) < (int)(r11))) goto L_825B6648;
-    r3 = (unsigned int)fn_825463B0(r3, r4, r5);
-    r4 = 0;
-    r3 = 4;
-    fn_8251CA00(r3, r4);
-    r4 = 0;
-    r3 = 5;
-    fn_8251CA00(r3, r4);
-    r3 = (unsigned int)fn_82580138(r3, r4, r5);
-    return r3;
+static __forceinline void copyMatrix(Matrix_825B6458 *out, const Matrix_825B6458 *src)
+{
+    out->row[0] = src->row[0];
+    out->row[1] = src->row[1];
+    out->row[2] = src->row[2];
+    out->row[3] = src->row[3];
+}
+
+void fn_825B6458(void)
+{
+    Matrix_825B6458 saved[2];
+    int scene = lbl_832960A0.owner ? lbl_832960A0.owner[1] : 0;
+    int flags = 0x30;
+    int i;
+
+    if (!lbl_831D44F0 || lbl_832960A0.mode)
+        flags = 0x3f;
+    fn_82545E20(flags, 0);
+    fn_825269D0(0x1c, scene);
+    for (i = 0; i < 2; ++i) {
+        if (fn_82560218(scene, i)) {
+            View_825B6458 *v = &lbl_83296BE0[i];
+            void *context;
+            lbl_83296890.active = 1;
+            fn_825315E0(lbl_8320A898);
+            resetView(lbl_8320A898);
+            context = fn_82540B48(lbl_8327F8A0[2], v->valid ? &v->view : &lbl_83296890.view);
+            fn_82540870(context, v->valid ? &v->projection : &lbl_83296890.projection);
+            fn_8251CA00(0, i);
+            resetView(lbl_8320A898);
+            copyMatrix(&saved[i], &lbl_83296890.view);
+        }
+    }
+    fn_82545F78();
+    fn_825460F0(scene);
+    for (i = 0; i < 2; ++i)
+        if (fn_82560218(scene, i))
+            fn_8251CA00(1, i);
+    for (i = 0; i < 2; ++i)
+        if (fn_82560218(scene, i))
+            fn_8251CA00(2, i);
+    for (i = 0; i < 2; ++i) {
+        if (fn_82560218(scene, i)) {
+            View_825B6458 *v = &lbl_83296BE0[i];
+            fn_8251CA00(3, i);
+            copyMatrix(&v->view, &saved[i]);
+            v->projection.row[0] = lbl_83296890.projection.row[0];
+            v->projection.row[1] = lbl_83296890.projection.row[1];
+            v->projection.row[2] = lbl_83296890.projection.row[2];
+            v->projection.row[3] = lbl_83296890.projection.row[3];
+            v->position = lbl_83296890.camera ? lbl_83296890.camera[1] : __VMXGetReg(77);
+            v->direction = lbl_83296890.direction;
+            v->valid = 1;
+        }
+    }
+    fn_825463B0();
+    fn_8251CA00(4, 0);
+    fn_8251CA00(5, 0);
+    fn_82580138();
 }

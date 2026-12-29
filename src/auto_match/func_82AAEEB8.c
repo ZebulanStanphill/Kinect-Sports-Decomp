@@ -1,236 +1,127 @@
-#include "xdk/vectorintrinsics.h"
+typedef unsigned int Word;
 
-extern void fn_82A29A38();
-extern unsigned int fn_82AAC770();
-extern unsigned int fn_82AAC8C0();
-extern unsigned int fn_82AACDF0();
-extern unsigned int lbl_83160500[];
-extern unsigned int lbl_83160510[];
-extern unsigned int lbl_83160520[];
+extern void fn_82A29A38(void);
+extern Word fn_82AAC770(Word format);
+extern Word fn_82AAC8C0(Word type, Word index, void *state, Word *flags);
+extern Word fn_82AACDF0(Word token, void *state, Word *size);
+extern Word lbl_83160500[4];
+extern Word lbl_83160510[4];
+extern Word lbl_83160520[6];
 
-void fn_82AAEEB8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+static __forceinline Word Swizzle(Word encoded)
 {
-    __declspec(align(16)) unsigned char stack[240];
-    unsigned int r8, r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    Word channel;
+    Word selectors = encoded >> 16;
+    Word bits = lbl_83160520[selectors & 3];
+    selectors >>= 2;
+    bits = (lbl_83160520[selectors & 3] << 4) | bits;
+    selectors >>= 2;
+    channel = lbl_83160520[selectors & 3] << 8;
+    bits |= channel;
+    selectors >>= 2;
+    channel = lbl_83160520[selectors & 3] << 12;
+    bits |= channel;
+    return bits;
+}
 
-    r11 = 0xFFFF0000u;
-    r16 = r3;
-    r11 = r11 | 0x104u;
-    r20 = r6;
-    r15 = r7;
-    if (((r4) == (r11))) goto L_82AAEEE4;
-    fn_82A29A38();
-L_82AAEEE4:
-    r11 = (unsigned int)(*(const unsigned int *)((r16)));
-    r30 = (unsigned int)(*(const unsigned int *)((r15)));
-    r31 = r11 + (4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (r11 & 0x80000000u);
-    if (((r11) != (0))) goto L_82AAEF00;
-    fn_82A29A38();
-L_82AAEF00:
-    r29 = (unsigned int)(*(const unsigned int *)((r31)));
-    r6 = ((unsigned int)stack) + (80);
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r31 = (unsigned int)(((char *)(r31) + (4)));
-    r5 = r20;
-    r11 = r29;
-    r27 = (r29 & 0x7FFu);
-    r11 = (r11 & 0xFFFFF8FFu) | ((((r29 << 12) | (r29 >> 20))) & 0x00000700u);
-    r4 = r27;
-    r3 = ((r11 >> 8) & 0x0000001Fu);
-    r17 = r31 + (8);
-    r3 = (unsigned int)fn_82AAC8C0(r3, r4, r5, r6);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r10 = 0x00400000u;
-    r9 = (r3 & 0xFFFFu);
-    r10 = (r10 & 0xFFC0FFFFu) | ((((r11 << 16) | (r11 >> 16))) & 0x003F0000u);
-    r19 = 33;
-    r22 = (r10 | r9);
-    *(unsigned int *)((r30)) = (unsigned int)(r19);
-    r11 = ((r29) & 0x00F00000u);
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r22);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    r8 = 0;
-    r9 = r30 + (4);
-    if (((r11) == (0))) goto L_82AAEF60;
-    r8 = 256;
-L_82AAEF60:
-    r11 = ((r29 >> 24) & 0x0000000Fu);
-    r10 = 0;
-    if (((r11) == (0))) goto L_82AAEF9C;
-    r10 = ((r11) & 0x00000008u);
-    if (((r10) == (0))) goto L_82AAEF88;
-    r11 = (~(r11 | r11));
-    r10 = (unsigned int)&lbl_83160510;
-    r11 = r11 + (1);
-    r10 = (unsigned int)&lbl_83160510;
-    goto L_82AAEF90;
-L_82AAEF88:
-    r10 = (unsigned int)&lbl_83160500;
-L_82AAEF90:
-    r11 = ((r11 << 2) & 0x0000000Cu);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r10 = (r11 << 9);
-L_82AAEF9C:
-    r11 = ((r29) & 0x00010000u);
-    r18 = (r10 | r8);
-    r31 = r9 + (4);
-    if (((r11) == (0))) goto L_82AAEFB8;
-    r11 = r18 | 0x1u;
-    *(unsigned int *)((r9)) = (unsigned int)(r11);
-    goto L_82AAEFBC;
-L_82AAEFB8:
-    *(unsigned int *)((r9)) = (unsigned int)(r18);
-L_82AAEFBC:
-    r11 = ((r28) & 0x00FF0000u);
-    r9 = 0x00E40000u;
-    r10 = (unsigned int)&lbl_83160520;
-    r30 = (unsigned int)&lbl_83160520;
-    if (((r11) == (r9))) goto L_82AAF018;
-    r10 = (r11 >> 18);
-    r11 = ((((r11 << 18) | (r11 >> 14))) & 0x0000000Cu);
-    r9 = (r10 >> 2);
-    r10 = ((r10 << 2) & 0x0000000Cu);
-    r8 = ((r9 << 2) & 0x0000000Cu);
-    r9 = ((r9) & 0x0000000Cu);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r30))));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r30))));
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r30))));
-    r10 = (r10 << 4);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r30))));
-    r8 = (r8 << 8);
-    r11 = (r10 | r11);
-    r10 = (r9 << 12);
-    r11 = (r8 | r11);
-    r21 = (r10 | r11);
-    goto L_82AAF01C;
-L_82AAF018:
-    r21 = 12816;
-L_82AAF01C:
-    r26 = ((r28) & 0x0F000000u);
-    r3 = r26;
-    r3 = (unsigned int)fn_82AAC770(r3);
-    r23 = r3;
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r20;
-    r3 = r28;
-    r3 = (unsigned int)fn_82AACDF0(r3, r4, r5);
-    if (((r23) != (0))) goto L_82AAF068;
-    if (((r21) != (12816))) goto L_82AAF068;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r25 = (r3 & 0xFFFFu);
-    r10 = ((r11 << 16) & 0x003F0000u);
-    r24 = (r11 & 0x3Fu);
-    r11 = (r10 | r25);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    goto L_82AAF08C;
-L_82AAF068:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r10 = 0x00400000u;
-    r25 = (r3 & 0xFFFFu);
-    r10 = (r10 & 0xFFC0FFFFu) | ((((r11 << 16) | (r11 >> 16))) & 0x003F0000u);
-    r9 = (r23 | r21);
-    r10 = (r10 | r25);
-    r24 = (r11 & 0x3Fu);
-    *(unsigned int *)((r31)) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r9);
-    r31 = (unsigned int)(((char *)(r31) + (4)));
-L_82AAF08C:
-    r11 = ((r28 >> 18) & 0x0000003Fu);
-    r10 = r27 + (8);
-    r9 = (r11 >> 2);
-    r27 = (r10 & 0xFFFFu);
-    r31 = r31 + (4);
-    r10 = ((r9 << 2) & 0x0000000Cu);
-    r8 = ((((r28 << 18) | (r28 >> 14))) & 0x0000000Cu);
-    r7 = r27 | 0x10000u;
-    r9 = ((r9) & 0x0000000Cu);
-    *(unsigned int *)((r31)) = (unsigned int)(r7);
-    r11 = ((r11 << 2) & 0x0000000Cu);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r30))));
-    r3 = r26;
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r30))));
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r30))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r30))));
-    r11 = (r11 << 4);
-    r10 = (r10 << 8);
-    r11 = (r11 | r8);
-    r9 = (r9 << 12);
-    r11 = (r10 | r11);
-    r30 = (r9 | r11);
-    r14 = (r30 & 0x7u);
-    r3 = (unsigned int)fn_82AAC770(r3);
-    r26 = r3;
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r20;
-    r3 = r28;
-    r3 = (unsigned int)fn_82AACDF0(r3, r4, r5);
-    r11 = ((r30 << 4) & 0x00000070u);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r9 = 0x00400000u;
-    r11 = (r11 | r14);
-    r9 = (r9 & 0xFFC0FFFFu) | ((((r10 << 16) | (r10 >> 16))) & 0x003F0000u);
-    r11 = (r11 << 4);
-    r10 = (r3 & 0xFFFFu);
-    r11 = (r11 | r14);
-    r10 = (r9 | r10);
-    r11 = (r11 << 4);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r10);
-    r31 = (unsigned int)(((char *)(r31) + (4)));
-    r9 = ((r29) & 0x00020000u);
-    r11 = (r11 | r26);
-    r11 = (r11 | r14);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r11);
-    r31 = (unsigned int)(((char *)(r31) + (4)));
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r19);
-    r31 = (unsigned int)(((char *)(r31) + (4)));
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r22);
-    r31 = (unsigned int)(((char *)(r31) + (4)));
-    r11 = r31 + (4);
-    if (((r9) == (0))) goto L_82AAF158;
-    r9 = r18 | 0x4u;
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    goto L_82AAF15C;
-L_82AAF158:
-    *(unsigned int *)((r11)) = (unsigned int)(r18);
-L_82AAF15C:
-    r11 = r11 + (4);
-    if (((r23) != (0))) goto L_82AAF180;
-    if (((r21) != (12816))) goto L_82AAF180;
-    r9 = (r24 << 16);
-    r9 = (r9 | r25);
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    goto L_82AAF198;
-L_82AAF180:
-    r9 = (r24 << 16);
-    r8 = (r23 | r21);
-    r9 = r9 | 0x400000u;
-    r9 = (r9 | r25);
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-L_82AAF198:
-    r9 = ((r30 >> 4) & 0x00000007u);
-    r8 = ((r30) & 0x00000070u);
-    r11 = r11 + (4);
-    r8 = (r8 | r9);
-    r7 = r27 | 0x410000u;
-    r6 = 50;
-    r8 = (r8 << 4);
-    *(unsigned int *)((r11)) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r6);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r8 = (r8 | r9);
-    r8 = (r8 << 4);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r10 = (r8 | r9);
-    r10 = (r10 | r26);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r11 = r11 + (4);
-    *(unsigned int *)((r15)) = (unsigned int)(r11);
-    *(unsigned int *)((r16)) = (unsigned int)(r17);
-    return;
+static __forceinline Word Replicate(Word x)
+{
+    return (((((x << 4) | x) << 4) | x) << 4) | x;
+}
+
+static __forceinline Word DestModifiers(Word token)
+{
+    Word saturate = 0, scale;
+    Word shift;
+    if (token & 0xf00000)
+        saturate = 0x100;
+    scale = 0;
+    shift = (token >> 24) & 15;
+    if (shift) {
+        Word *table;
+        if (shift & 8) {
+            shift = ~shift + 1;
+            table = lbl_83160510;
+            scale = table[shift & 3] << 9;
+        } else {
+            table = lbl_83160500;
+            scale = table[shift & 3] << 9;
+        }
+    }
+    return scale | saturate;
+}
+
+void fn_82AAEEB8(Word **source, unsigned int version, int unused, void *state, Word **destination)
+{
+    Word *input, *out;
+    Word token, src, index, type, flags, value, dest, mods, selectors, swizzle, extra, size, reg;
+    Word channels, format, packed, first, secondIndex;
+
+    if (version != 0xffff0104U)
+        fn_82A29A38();
+    input = *source;
+    out = *destination;
+    ++input;
+    if (!(*input & 0x80000000))
+        fn_82A29A38();
+    token = *input++;
+    src = *input++;
+    ++input;
+    index = token & 0x7ff;
+    type = (((token & ~0x700U) | ((token >> 20) & 0x700)) >> 8) & 31;
+    value = fn_82AAC8C0(type, index, state, &flags);
+    dest = ((flags & 63) << 16) | 0x400000 | (value & 0xffff);
+    *out++ = 0x21;
+    *out++ = dest;
+    mods = DestModifiers(token);
+    if (token & 0x10000) {
+        *out++ = mods | 1;
+    } else {
+        *out++ = mods;
+    }
+    selectors = src & 0xff0000;
+    if (selectors != 0xe40000) {
+        swizzle = Swizzle(selectors);
+    } else {
+        swizzle = 0x3210;
+    }
+    extra = fn_82AAC770(src & 0xf000000);
+    reg = fn_82AACDF0(src, state, &flags);
+
+    if (extra == 0 && swizzle == 0x3210) {
+        size = (unsigned char)flags;
+        *out++ = ((size & 63) << 16) | (reg & 0xffff);
+    } else {
+        size = flags;
+        *out++ = ((size & 63) << 16) | 0x400000 | (reg & 0xffff);
+        *out++ = swizzle | extra;
+    }
+    secondIndex = (index + 8) & 0xffff;
+    *out++ = 0x10000 | secondIndex;
+    channels = Swizzle(src & 0xff0000);
+    first = channels & 7;
+    format = fn_82AAC770(src & 0xf000000);
+    value = fn_82AACDF0(src, state, &flags);
+    packed = ((flags & 63) << 16) | 0x400000 | (value & 0xffff);
+    *out++ = packed;
+    *out++ = Replicate(first) | format;
+    *out++ = 0x21;
+    *out++ = dest;
+    if (token & 0x20000) {
+        *out++ = mods | 4;
+    } else {
+        *out++ = mods;
+    }
+    if (extra == 0 && swizzle == 0x3210) {
+        *out++ = ((size & 63) << 16) | (reg & 0xffff);
+    } else {
+        *out++ = ((size & 63) << 16) | 0x400000 | (reg & 0xffff);
+        *out++ = swizzle | extra;
+    }
+    *out++ = 0x410000 | secondIndex;
+    *out++ = 0x32;
+    *out++ = packed;
+    *out++ = Replicate((channels >> 4) & 7) | format;
+    *destination = out;
+    *source = input;
 }

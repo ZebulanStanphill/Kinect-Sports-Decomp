@@ -1,247 +1,247 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AA66A8();
-extern int fn_82ABDD90();
-extern int fn_82AD17B0();
-extern int fn_82AD18C0();
-extern int fn_82AD1978();
-extern int fn_82AD20C0();
-extern int fn_82AD35E8();
-extern int fn_82B471E8();
-extern int fn_82B84290();
-extern int fn_82B84350();
-extern int fn_82B8A3A0();
-extern int fn_82B8AC10();
-extern int fn_82B8AE98();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
+#include "xdk/ucode_ir.h"
 
+typedef unsigned int U32;
+typedef XdkUcodeInstr Inst;
+typedef XdkUcodeUse Use;
+typedef struct Block Block;
 
-unsigned char fn_82AD3EA8(unsigned __int64 param_1,int param_2,__int64 param_3,int *param_4,int param_5)
+typedef struct Edge {
+    Block *target;
+    char pad04[8];
+    struct Edge *next;
+} Edge;
 
+struct Block {
+    char pad00[8];
+    Edge *successors;
+    Edge *predecessors;
+    U32 pad10;
+    U32 first;
+    U32 insert;
+    U32 pad1c;
+    U32 tail;
+    U32 head;
+};
+
+typedef struct Context Context;
+
+typedef struct Metadata {
+    U32 reserved : 17;
+    U32 reg : 15;
+} Metadata;
+
+extern __declspec(noreturn) void fn_82AA66A8(Context *, int, ...);
+extern U32 _CountLeadingZeros(U32);
+extern int fn_82ABDD90(Context *, int, int, int);
+extern Use *fn_82AD17B0(Context *, Inst *);
+extern Use *fn_82AD18C0(Context *, Inst *, U32);
+extern Use *fn_82AD1978(Inst *, Use *);
+extern void fn_82AD20C0(Inst *, Use *, Context *);
+extern Inst *fn_82AD35E8(Context *, Block *, U32 *, Use *, Use *);
+extern Use *fn_82B471E8(Context *, Use *, U32);
+extern Inst *fn_82B84290(Context *, Block *);
+extern Inst *fn_82B84350(Context *, Block *, U32 *, U32);
+extern Inst *fn_82B8A3A0(Context *, int, float, float, float, float);
+extern void fn_82B8AC10(Context *, Inst *, int, int);
+extern void fn_82B8AE98(Context *, Inst *);
+
+static __forceinline int Present(void *p)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  __int64 lVar3;
-  bool bVar4;
-  int iVar7;
-  int iVar8;
-  unsigned __int64 uVar5;
-  unsigned int uVar9;
-  int iVar10;
-  unsigned int uVar11;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar12;
-  unsigned __int64 uVar13;
-  unsigned int *puVar14;
-  unsigned int *puVar15;
-  unsigned int *puVar16;
-  unsigned int uVar17;
-  unsigned __int64 uVar18;
-  unsigned int *puVar19;
-  unsigned int uVar20;
-  int *piVar21;
-  unsigned __int64 uVar22;
-  unsigned char uVar23;
-  double dVar24;
-  double dVar25;
-  double dVar26;
-  
-  dVar25 = (double)lbl_82002AE0;
-  dVar26 = (double)lbl_821AAD20;
-  uVar23 = 0;
-LAB_82ad3ee4:
-  puVar16 = (unsigned int *)(-(unsigned int)((*(unsigned int *)(param_2 + 0x24) & 1) == 0) & *(unsigned int *)(param_2 + 0x24));
-  do {
-    if (puVar16 == (unsigned int *)0x0) {
-      return uVar23;
-    }
-    puVar15 = puVar16;
-    if ((puVar16[2] & 0x3f80) == 0x3a80) {
-LAB_82ad3f1c:
-      puVar1 = (unsigned int *)*puVar15;
-      if (puVar1 != (unsigned int *)0x0) {
-        uVar17 = *puVar1;
-        if (((uVar17 & 0xe000000) != 0) && (uVar2 = puVar1[3], (*(unsigned int *)(uVar2 + 8) >> 5 & 1) != 0)
-           ) {
-          uVar12 = 0;
-          for (puVar14 = (unsigned int *)*puVar16; puVar14 != (unsigned int *)0x0; puVar14 = (unsigned int *)puVar14[1]) {
-            uVar11 = *puVar14;
-            if (((uVar11 & 0xe000000) != 0) && (((uVar11 ^ uVar17) & 0x1fe0000) == 0)) {
-              uVar12 = (unsigned __int64)(uVar11 >> 0xd) & 0xf | uVar12;
-            }
-          }
-          uVar22 = (unsigned __int64)(uVar17 >> 0xd) & 0xff0;
-          uVar13 = uVar22 | uVar12;
-          puVar14 = (unsigned int *)*param_4;
-          while ((puVar14 != (unsigned int *)0x0 &&
-                 ((((*puVar14 & 0xe000000) == 0 || ((*(unsigned int *)(puVar14[3] + 8) >> 5 & 1) == 0)) ||
-                  ((((unsigned __int64)(*puVar14 >> 0xd) & 0xff0 ^ uVar13) & 0xfffffff0) != 0))))) {
-            puVar14 = (unsigned int *)puVar14[1];
-          }
-          uVar12 = ((0x8da691691448U >> uVar12) >> uVar12) >> uVar12 & 7;
-          if (puVar14 == (unsigned int *)0x0) {
-            iVar7 = fn_82B84350(param_1,param_3,param_3 + 0x18,uVar12);
-            if (uVar12 != 0) {
-              puVar19 = (unsigned int *)(iVar7 + 0x2c);
-              uVar18 = uVar12;
-              do {
-                iVar8 = fn_82B84290(param_1,param_3);
-                uVar5 = fn_82AD17B0(param_1,iVar8);
-                uVar9 = fn_82AD1978(iVar7,uVar5);
-                *puVar19 = uVar9;
-                if (param_5 != 0) {
-                  *(int *)(iVar8 + -4) = param_5;
-                  iVar10 = fn_82ABDD90(param_1,0x70,0,1);
-                  puVar14 = (unsigned int *)(iVar10 + iVar8 + -8);
-                  *puVar14 = (unsigned int)uVar13 | *puVar14 & 0xffff8000;
-                }
-                uVar18 = uVar18 - 1;
-                puVar19 = puVar19 + 1;
-              } while (uVar18 != 0);
-            }
-            uVar5 = fn_82AD17B0(param_1,iVar7);
-            iVar7 = fn_82AD35E8(param_1,param_3,param_3 + 0x18,uVar5,uVar5);
-            puVar14 = (unsigned int *)fn_82AD17B0(param_1,iVar7);
-            *(unsigned int *)(iVar7 + 8) = *(unsigned int *)(iVar7 + 8) | 0x20;
-            *puVar14 = (unsigned int)(uVar13 << 0xd) | 0x40000000 | *puVar14 & 0xfe001fff;
-            fn_82AD1978(param_4,puVar14);
-          }
-          if (param_5 != 0) {
-            uVar11 = 0;
-            iVar7 = param_2;
-            uVar17 = 0;
-LAB_82ad4120:
-            if ((*(int **)(iVar7 + 0xc) == (int *)0x0) ||
-               (iVar7 = **(int **)(iVar7 + 0xc), iVar7 == 0)) {
-                    /* WARNING: Subroutine does not return */
-              fn_82AA66A8(param_1,0x12c0);
-            }
-            for (uVar20 = *(unsigned int *)(iVar7 + 0x14); ((uVar20 & 1) == 0 && (uVar20 != 0));
-                uVar20 = *(unsigned int *)((uVar20 & 0xfffffffe) + 0x28)) {
-              if ((*(int *)(uVar20 - 4) == param_5) &&
-                 (iVar8 = fn_82ABDD90(param_1,0x70,0,1),
-                 ((unsigned __int64)*(unsigned int *)(iVar8 + (uVar20 - 8)) & 0x7ff0) == uVar22)) {
-                puVar14 = *(unsigned int **)(uVar20 + 4);
-                goto LAB_82ad41a4;
-              }
-            }
-            goto LAB_82ad41f0;
-          }
-          uVar17 = *(unsigned int *)(*(int *)(puVar14[3] + 0x2c) + 0xc);
-          goto LAB_82ad430c;
-        }
-        goto LAB_82ad4480;
-      }
-      if (*puVar16 == 0) goto LAB_82ad44bc;
-    }
-    uVar17 = *(unsigned int *)(((unsigned int)puVar16 & 0xfffffffe) + 0x28);
-    puVar16 = (unsigned int *)(-(unsigned int)((uVar17 & 1) == 0) & uVar17);
-  } while( true );
-LAB_82ad41a4:
-  if (puVar14 == (unsigned int *)0x0) goto LAB_82ad41e4;
-  uVar20 = puVar14[4];
-  if (((uVar20 != 0) && ((*(unsigned int *)(uVar20 + 8) & 0x3f80) == 0x3700)) &&
-     ((*puVar14 & 0xe000000) != 0)) goto LAB_82ad41e8;
-  puVar14 = (unsigned int *)puVar14[2];
-  goto LAB_82ad41a4;
-LAB_82ad41e4:
-  uVar20 = 0;
-LAB_82ad41e8:
-  if (uVar20 == 0) {
-LAB_82ad41f0:
-    if ((*(int *)(iVar7 + 8) == 0) || (bVar4 = true, *(int *)(*(int *)(iVar7 + 8) + 0xc) == 0)) {
-      bVar4 = false;
-    }
-    if (bVar4) {
-      uVar11 = fn_82B84350(param_1,iVar7,iVar7 + 0x18,uVar12);
-      if (uVar12 != 0) {
-        iVar8 = fn_82ABDD90(param_1,0x70,0,1);
-        puVar19 = (unsigned int *)(uVar11 + 0x28);
-        uVar18 = uVar12;
-        do {
-          iVar10 = fn_82B84290(param_1,iVar7);
-          uVar5 = fn_82AD17B0(param_1,iVar10);
-          uVar9 = fn_82AD1978(uVar11,uVar5);
-          puVar19 = puVar19 + 1;
-          *puVar19 = uVar9;
-          *(int *)(iVar10 + -4) = param_5;
-          uVar18 = uVar18 - 1;
-          *(unsigned int *)(iVar8 + -8 + iVar10) =
-               *(unsigned int *)(iVar8 + -8 + iVar10) & 0xffff8000 | (unsigned int)uVar13;
-        } while (uVar18 != 0);
-      }
-      if (uVar17 == 0) {
-        uVar17 = uVar11;
-      }
-    }
-    goto LAB_82ad4120;
-  }
-  if ((uVar11 != 0) && (uVar22 = 0, uVar12 != 0)) {
-    piVar21 = (int *)(uVar20 + 0x28);
-    do {
-      piVar21 = piVar21 + 1;
-      uVar9 = *(unsigned int *)(*piVar21 + 0xc);
-      uVar5 = fn_82AD18C0(param_1,uVar11,uVar22);
-      fn_82AD1978(uVar9,uVar5);
-      uVar22 = uVar22 + 1;
-    } while ((uVar22 & 0xffffffff) < uVar12);
-  }
-  if (uVar17 == 0) {
-    uVar17 = uVar20;
-  }
-LAB_82ad430c:
-  uVar11 = *(unsigned int *)(uVar2 + 8) >> 7 & 0x7f;
-  uVar20 = *puVar1 >> 0xd & 0xf;
-  if (uVar11 == 3) {
-    puVar14 = *(unsigned int **)(uVar2 + 0x2c);
-    uVar12 = 0;
-    if ((*puVar14 & 0xe000000) != 0) {
-      do {
-        uVar11 = uVar20 & ~(uVar20 - 1);
-        uVar20 = uVar20 - uVar11;
-        lVar3 = -LZCOUNT(uVar11);
-        iVar7 = fn_82B471E8(param_1,puVar14,uVar12);
-        if (*(int *)(*(int *)(iVar7 + 0xc) + 0x1c) != param_2) {
-          uVar5 = fn_82B84290(param_1,param_2);
-          fn_82AD1978(uVar5,iVar7);
-          iVar7 = fn_82AD17B0(param_1,uVar5);
-        }
-        if (((unsigned __int64)(*(unsigned int *)(uVar17 + 8) >> 0x13) & 7) <= (lVar3 + 0x1fU & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
-          fn_82AA66A8(param_1,0x12c0);
-        }
-        fn_82AD1978(*(unsigned int *)
-                       (*(int *)((int)((lVar3 + 0x2aU & 0xffffffff) << 2) + uVar17) + 0xc),iVar7);
-        uVar12 = uVar12 + 1;
-      } while ((uVar12 & 0xffffffff) < ((unsigned __int64)(*puVar14 >> 0x19) & 7));
-    }
-  }
-  else {
-    dVar24 = dVar25;
-    if (uVar11 == 0x79) {
-      dVar24 = dVar26;
-    }
-    uVar5 = fn_82B8A3A0(dVar24,dVar26,dVar26,dVar26,param_1,1);
-    uVar6 = fn_82B84290(param_1,param_2);
-    uVar5 = fn_82AD18C0(param_1,uVar5,0);
-    fn_82AD1978(uVar6,uVar5);
-    uVar9 = *(unsigned int *)
-             (*(int *)((int)((0x2aU - LZCOUNT(uVar20) & 0xffffffff) << 2) + uVar17) + 0xc);
-    uVar5 = fn_82AD17B0(param_1,uVar6);
-    fn_82AD1978(uVar9,uVar5);
-  }
-  fn_82AD20C0(puVar16,puVar1,param_1);
-  fn_82B8AE98(param_1,uVar2);
-  uVar23 = 1;
-LAB_82ad4480:
-  if ((unsigned int *)*puVar15 == puVar1) {
-    puVar15 = puVar1 + 1;
-  }
-  goto LAB_82ad3f1c;
-LAB_82ad44bc:
-  fn_82B8AC10(param_1,puVar16,0,1);
-  goto LAB_82ad3ee4;
+    if (p)
+        return 1;
+    return 0;
 }
 
+static __forceinline unsigned char Marked(Inst *inst)
+{
+    return (*(U32 *)&inst->flags >> 5) & 1;
+}
+
+static __forceinline Use **Operands(Inst *inst)
+{
+    return (Use **)(inst + 1);
+}
+
+static __forceinline Metadata *Info(Context *ctx, Inst *inst)
+{
+    return (Metadata *)((char *)inst - 8 + fn_82ABDD90(ctx, 0x70, 0, 1));
+}
+
+static __forceinline Inst *Next(Inst *inst)
+{
+    U32 link = ((Inst *)((U32)inst & ~1U))->links.prev;
+    if (link & 1)
+        return 0;
+    return (Inst *)link;
+}
+
+static __forceinline Inst *FindUser(Inst *inst)
+{
+    Use *use;
+    for (use = inst->users; Present(use); use = use->nextUser) {
+        if (use->user && use->user->flags.opcode == 0x6e && use->flags.kind)
+            return use->user;
+    }
+    return 0;
+}
+
+static __forceinline unsigned char HasBranches(Block *block)
+{
+    return block->successors && block->successors->next;
+}
+
+static __forceinline Inst *MakeVector(Context *ctx, Block *block, U32 count, U32 tag, U32 reg)
+{
+    Inst *vec = fn_82B84350(ctx, block, &block->insert, count);
+    U32 i;
+    for (i = 0; i < count; i++) {
+        Inst *part = fn_82B84290(ctx, block);
+        Operands(vec)[i] = fn_82AD1978(vec, fn_82AD17B0(ctx, part));
+        if (tag) {
+            *((U32 *)part - 1) = tag;
+            Info(ctx, part)->reg = reg;
+        }
+    }
+    return vec;
+}
+
+unsigned char fn_82AD3EA8(Context *ctx, Block *block, Block *dest, Inst *output, U32 tag)
+{
+    unsigned char changed = 0;
+    Inst *inst;
+    U32 i;
+restart:
+    {
+        XdkUcodeLinks *list = (XdkUcodeLinks *)&block->tail;
+        inst = list->prev & 1 ? 0 : (Inst *)list->prev;
+    }
+    while (Present(inst)) {
+        if (inst->flags.opcode == 0x75) {
+            Use **slot = &inst->uses;
+            Use *use;
+            while (Present(use = *slot)) {
+                if (use->flags.kind && Marked(use->value)) {
+                    Inst *value = use->value;
+                    Use *other;
+                    U32 mask = 0;
+                    U32 reg, count;
+                    Inst *vector;
+                    changed = 1;
+                    for (other = inst->uses; Present(other); other = other->next) {
+                        if (other->flags.kind && !((other->flags.component ^ use->flags.component) & 0xff0)) {
+                            mask |= other->flags.component & 15;
+                        }
+                    }
+                    mask = (mask & ~0xff0U) | (use->flags.component & 0xff0);
+                    reg = mask & 0xfff;
+                    for (other = output->uses; Present(other); other = other->next) {
+                        if (other->flags.kind && Marked(other->value) &&
+                            !(((other->flags.component & 0xff0) ^ reg) & ~15U))
+                            break;
+                    }
+                    mask = reg & 15;
+                    /* Three bits per component mask encode its population count. */
+                    count = (((0x8da691691448ULL >> mask) >> mask) >> mask) & 7;
+                    if (!other) {
+                        Inst *vec = MakeVector(ctx, dest, count, tag, reg);
+                        Use *input = fn_82AD17B0(ctx, vec);
+                        Inst *copy = fn_82AD35E8(ctx, dest, &dest->insert, input, input);
+                        other = fn_82AD17B0(ctx, copy);
+                        *(U32 *)&copy->flags |= 0x20;
+                        other->flags.component = reg;
+                        other->flags.temp = 1;
+                        fn_82AD1978(output, other);
+                    }
+                    vector = 0;
+                    if (!tag) {
+                        vector = Operands(other->value)[0]->value;
+                    } else {
+                        Inst *pending = 0;
+                        Block *pred = block;
+                        Inst *existing;
+                        for (;;) {
+                            Inst *part;
+                            if (!pred->predecessors || !(pred = pred->predecessors->target))
+                                fn_82AA66A8(ctx, 0x12c0);
+                            part = pred->first & 1 ? 0 : (Inst *)pred->first;
+                            for (; part; part = Next(part)) {
+                                if (*((U32 *)part - 1) == tag &&
+                                    (Info(ctx, part)->reg & ~15U) == (reg & ~15U))
+                                    break;
+                            }
+                            if (part && (existing = FindUser(part)) != 0)
+                                break;
+                            if (HasBranches(pred)) {
+                                pending = fn_82B84350(ctx, pred, &pred->insert, count);
+                                if (count) {
+                                    int offset = fn_82ABDD90(ctx, 0x70, 0, 1) - 8;
+                                    U32 bits = reg & 0x7fff;
+                                    Use **args = Operands(pending);
+                                    i = count;
+                                    do {
+                                        Inst *part = fn_82B84290(ctx, pred);
+                                        *args = fn_82AD1978(pending, fn_82AD17B0(ctx, part));
+                                        *((U32 *)part - 1) = tag;
+                                        {
+                                            U32 *word = (U32 *)((char *)part + offset);
+                                            *word = (*word & ~0x7fff) | bits;
+                                        }
+                                        args++;
+                                    } while (--i);
+                                }
+                                if (!vector)
+                                    vector = pending;
+                            }
+                        }
+                        if (pending) {
+                            for (i = 0; i < count; i++) {
+                                Inst *part = Operands(existing)[i]->value;
+                                fn_82AD1978(part, fn_82AD18C0(ctx, pending, i));
+                            }
+                        }
+                        if (!vector)
+                            vector = existing;
+                    }
+                    mask = use->flags.component & 15;
+                    if (value->flags.opcode == 3) {
+                        Use *src = Operands(value)[0];
+                        for (i = 0; i < src->flags.kind; i++) {
+                            U32 bit = mask & ~(mask - 1);
+                            U32 channel;
+                            Use *component;
+                            mask -= bit;
+                            channel = 31 - _CountLeadingZeros(bit);
+                            component = fn_82B471E8(ctx, src, i);
+                            if ((Block *)component->value->block != block) {
+                                Inst *part = fn_82B84290(ctx, block);
+                                fn_82AD1978(part, component);
+                                component = fn_82AD17B0(ctx, part);
+                            }
+                            if (channel >= vector->flags.operandCount)
+                                fn_82AA66A8(ctx, 0x12c0);
+                            fn_82AD1978(Operands(vector)[channel]->value, component);
+                        }
+                    } else {
+                        float scalar = value->flags.opcode == 0x79 ? 0.0f : 1.0f;
+                        Inst *constant = fn_82B8A3A0(ctx, 1, scalar, 0.0f, 0.0f, 0.0f);
+                        Inst *part = fn_82B84290(ctx, block);
+                        Inst *dst;
+                        fn_82AD1978(part, fn_82AD18C0(ctx, constant, 0));
+                        dst = Operands(vector)[31 - _CountLeadingZeros(mask)]->value;
+                        fn_82AD1978(dst, fn_82AD17B0(ctx, part));
+                    }
+                    fn_82AD20C0(inst, use, ctx);
+                    fn_82B8AE98(ctx, value);
+                }
+                if (*slot == use)
+                    slot = &use->next;
+            }
+            if ((int)inst->uses == 0) {
+                fn_82B8AC10(ctx, inst, 0, 1);
+                goto restart;
+            }
+        }
+        inst = Next(inst);
+    }
+    return changed;
+}

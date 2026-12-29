@@ -1,148 +1,103 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct {
+    unsigned int x, y, width, height;
+    float minDepth, maxDepth;
+} Viewport_825B0068;
 
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_825456F0();
-extern int fn_8262FE50();
-extern void fn_82639EA8();
-extern int fn_8263A1B8();
-extern int fn_8263E9F0();
-extern int fn_82837D98();
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_831D4F50[];
-extern unsigned int lbl_8320A898[];
-extern unsigned int lbl_8326AF58[];
-extern unsigned int lbl_83282200[];
-extern float ltcg_pool_0_0f;
+typedef struct {
+    char pad0[0x18];
+    unsigned __int64 dirty;
+    char pad20[0x480 - 0x20];
+    unsigned int state;
+    char pad484[0x3148 - 0x484];
+    void *target;
+    char pad314c[0x3218 - 0x314c];
+    float viewport[6];
+} Device_825B0068;
 
-double fn_825B0068(unsigned int r3)
+typedef struct {
+    char pad0[0x14];
+    void *texture;
+} Face_825B0068;
+
+typedef struct {
+    char pad0[0x20];
+    unsigned int color;
+    char pad24[0xc];
+} Entry_825B0068;
+
+typedef struct {
+    void *texture;
+    char pad04[0xc];
+    Face_825B0068 *faces[6];
+    int state;
+} Cube_825B0068;
+
+extern Cube_825B0068 lbl_83282200;
+extern Entry_825B0068 lbl_831D4F50[6];
+extern Device_825B0068 *lbl_8320A898;
+extern void *lbl_8326AF58[];
+extern Face_825B0068 *fn_8251F720(void **, int);
+extern void fn_8262FE50(void *);
+extern void fn_8263A1B8(Device_825B0068 *, int, void *);
+extern void fn_82639EA8(Device_825B0068 *, const Viewport_825B0068 *);
+extern void fn_82837D98(void *, int, void **);
+extern void fn_825456F0(void *);
+extern void fn_8263E9F0(Device_825B0068 *, int, void *, int, int, void *, int, int, unsigned int, int, float,
+                        int, int);
+extern void fn_8251FA58(void *);
+
+static __forceinline void markDirty(unsigned __int64 *mask)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
+    *mask |= 0x80000000u;
+}
 
-    *(double *)((stack + (-88))) = (double)(f31);
-    r11 = ((unsigned int)stack) + (208);
-    r31 = ((unsigned int)stack) + (208);
-    r29 = r3 - r11;
-    r30 = 6;
-L_825B0088:
-    r4 = 0;
-    r3 = r29 + r31;
-    r3 = (unsigned int)fn_8251F720(r3, r4);
-    *(unsigned int *)((r31)) = (unsigned int)(r3);
-    r30 = r30 + (-1);
-    r31 = r31 + (4);
-    if (((r30) != (0))) goto L_825B0088;
-    r31 = (unsigned int)&lbl_8320A898;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8320A898)));
-    r23 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12616))));
-    if (((r23) == (0))) goto L_825B00C4;
-    r3 = r23;
-    r3 = (unsigned int)fn_8262FE50(r3);
-L_825B00C4:
-    f0 = (double)(*(const float *)(((char *)(r3) + (12832))));
-    r11 = (unsigned int)&lbl_8326AF58;
-    f13 = (double)(*(const float *)(((char *)(r3) + (12836))));
-    *(double *)((stack + (128))) = (double)(f0);
-    f12 = (double)(*(const float *)(((char *)(r3) + (12824))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    f0 = (double)(*(const float *)(((char *)(r3) + (12828))));
-    *(double *)((stack + (136))) = (double)(f13);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (140))));
-    *(double *)((stack + (136))) = (double)(f0);
-    *(double *)((stack + (128))) = (double)(f12);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (140))));
-    r11 = (unsigned int)&lbl_8326AF58;
-    r4 = 0;
-    f0 = (double)(*(const float *)(((char *)(r3) + (12840))));
-    f13 = (double)(*(const float *)(((char *)(r3) + (12844))));
-    *(unsigned int *)((stack + (184))) = (unsigned int)(r10);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (624))));
-    *(float *)((stack + (192))) = (float)(f0);
-    *(float *)((stack + (196))) = (float)(f13);
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (176))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (180))) = (unsigned int)(r7);
-    r3 = (unsigned int)fn_8263A1B8(r3, r4, r5);
-    r11 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r9 = (unsigned int)&lbl_821CA45C;
-    r11 = 128;
-    r30 = 0;
-    *(unsigned int *)((stack + (152))) = (unsigned int)(r11);
-    r4 = ((unsigned int)stack) + (144);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r30);
-    f31 = (double)(*(const float *)(((char *)(r9) + (4))));
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r30);
-    *(float *)((stack + (160))) = (float)(f0);
-    *(unsigned int *)((stack + (156))) = (unsigned int)(r11);
-    *(float *)((stack + (164))) = (float)(f31);
-    fn_82639EA8(r3, r4);
-    r11 = (unsigned int)&lbl_831D4F50;
-    r10 = 1;
-    r24 = (unsigned int)&lbl_831D4F50;
-    r29 = r30;
-    r28 = r24 + (32);
-    r9 = r11;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1152))));
-    r8 = (r8 & 0xFFFFE3FFu) | ((((r10 << 11) | (r10 >> 21))) & 0x00001C00u);
-    *(unsigned int *)(((char *)(r11) + (1152))) = (unsigned int)(r8);
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (24))));
-    r11 = r11 | 0x80000000u;
-    *(unsigned __int64 *)(((char *)(r9) + (24))) = (unsigned __int64)(r11);
-    r9 = r11;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1152))));
-    r8 = (r8 & 0xFFFF1FFFu) | ((((r10 << 14) | (r10 >> 18))) & 0x0000E000u);
-    *(unsigned int *)(((char *)(r11) + (1152))) = (unsigned int)(r8);
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (24))));
-    r11 = r11 | 0x80000000u;
-    *(unsigned __int64 *)(((char *)(r9) + (24))) = (unsigned __int64)(r11);
-    r11 = (unsigned int)&lbl_83282200;
-    r25 = (unsigned int)&lbl_83282200;
-L_825B01D4:
-    r11 = ((unsigned int)stack) + (208);
-    r5 = ((unsigned int)stack) + (128);
-    r4 = 0;
-    r27 = (unsigned int)(*(const unsigned int *)(((const char *)(r29) + (int)(r11))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
-    r3 = (unsigned int)fn_82837D98(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (128))));
-    r3 = (unsigned int)fn_825456F0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = 0;
-    r9 = 0;
-    r8 = (unsigned int)(*(const unsigned int *)((r25)));
-    r7 = 0;
-    r6 = 0;
-    f1 = f31;
-    r5 = 0;
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r30);
-    r4 = 0;
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r30);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r30);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_8263E9F0(r3, r4, r5);
-    r26 = r25 + (16);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r29) + (int)(r26))));
-    if (((r3) == (0))) goto L_825B0244;
-    r3 = (unsigned int)fn_8251FA58(r3);
-L_825B0244:
-    r28 = r28 + (48);
-    *(unsigned int *)(((const char *)(r29) + (int)(r26))) = (unsigned int)(r27);
-    r11 = r24 + (320);
-    r29 = r29 + (4);
-    if (((int)(r28) < (int)(r11))) goto L_825B01D4;
-    r11 = 3;
-    r5 = r23;
-    *(unsigned int *)(((char *)(r25) + (40))) = (unsigned int)(r11);
-    r4 = 0;
-    r3 = (unsigned int)fn_8263A1B8(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (176);
-    fn_82639EA8(r3, r4);
-    f31 = (double)(*(const double *)((stack + (-88))));
-    return f1;
+void fn_825B0068(void **queue)
+{
+    Face_825B0068 *faces[6];
+    Viewport_825B0068 saved, viewport;
+    Device_825B0068 *device;
+    void *target;
+    float depth;
+    int i;
+    for (i = 0; i < 6; ++i)
+        faces[i] = fn_8251F720(&queue[i], 0);
+    target = lbl_8320A898->target;
+    if (target)
+        fn_8262FE50(target);
+    device = lbl_8320A898;
+    saved.x = (unsigned int)device->viewport[0];
+    saved.y = (unsigned int)device->viewport[1];
+    saved.width = (unsigned int)device->viewport[2];
+    saved.height = (unsigned int)device->viewport[3];
+    saved.minDepth = device->viewport[4];
+    saved.maxDepth = device->viewport[5];
+    fn_8263A1B8(device, 0, lbl_8326AF58[0x270 / 4]);
+    depth = 1.0f;
+    viewport.x = 0;
+    viewport.y = 0;
+    viewport.width = 128;
+    viewport.height = 128;
+    viewport.minDepth = 0.0f;
+    viewport.maxDepth = depth;
+    fn_82639EA8(lbl_8320A898, &viewport);
+    device = lbl_8320A898;
+    device->state = (device->state & ~(7u << 10)) | (1u << 11);
+    markDirty(&device->dirty);
+    device = lbl_8320A898;
+    device->state = (device->state & ~(7u << 13)) | (1u << 14);
+    markDirty(&device->dirty);
+    for (i = 0; i < 6; ++i) {
+        Face_825B0068 *face = faces[i];
+        void *surface;
+        fn_82837D98(face->texture, 0, &surface);
+        fn_825456F0(surface);
+        fn_8263E9F0(lbl_8320A898, 0, 0, 0, 0, lbl_83282200.texture, 0, 0, lbl_831D4F50[i].color, 0, depth, 0,
+                    0);
+        if (lbl_83282200.faces[i])
+            fn_8251FA58(lbl_83282200.faces[i]);
+        lbl_83282200.faces[i] = face;
+    }
+    lbl_83282200.state = 3;
+    fn_8263A1B8(lbl_8320A898, 0, target);
+    fn_82639EA8(lbl_8320A898, &saved);
 }

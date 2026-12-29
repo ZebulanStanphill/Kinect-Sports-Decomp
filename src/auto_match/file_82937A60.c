@@ -241,8 +241,8 @@ unsigned fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
     allowInterpolation = false;
     pixelInput = false;
     bits = 0;
-    vertexInput = false;
     result = 0x115;
+    vertexInput = false;
     suffix = start = source;
     do {
         const char *name = entry->name;
@@ -250,20 +250,22 @@ unsigned fn_82937AA8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
         const char *key = name;
         char next = *key++;
         char current = *input++;
-        while (current) {
+        for (;;) {
+            if (!current) {
+                found = !next;
+                break;
+            }
             if (current == '_' && !next) {
                 found = true;
-                goto compared;
+                break;
             }
             if (current != next) {
                 found = false;
-                goto compared;
+                break;
             }
             current = *input++;
             next = *key++;
         }
-        found = !next;
-    compared:
         if (found) {
             suffix = source + strlen(name);
             if (*suffix == '_') {
@@ -581,13 +583,17 @@ checkStage:
 /* @@ begin fn_82938A58 */
 typedef struct {
     const char *name;
-    unsigned set, reg, count, classId, type, rows, columns, elements, members, bytes;
+    int set;
+    unsigned reg, count;
+    int classId, type;
+    unsigned rows, columns, elements, members, bytes;
     unsigned *defaults;
 } Constant_82939170;
 
 typedef struct Node_82938A58 {
     Constant_82939170 data;
-    unsigned kind, index, childCount;
+    int kind;
+    unsigned index, childCount;
     struct Node_82938A58 *children[256];
 } Node_82938A58;
 
@@ -595,26 +601,26 @@ extern void *fn_829301D0(void *, unsigned, unsigned);
 
 int fn_82938A58(Shader_8293BBD8 *self, Node_82938A58 *node)
 {
-    const char *error;
     int result = 1;
     unsigned i, j;
     Node_82938A58 *first;
     Constant_82939170 *out = &node->data;
     if (!node->childCount)
-        return result;
+        goto done;
     for (i = 0; i < node->childCount; ++i)
         if (fn_82938A58(self, node->children[i]) == -1)
-            return -1;
+            goto failed;
     if (node->children[0]->kind == 2) {
-        unsigned width;
-        int unused = 0;
+        unsigned width, components;
+        Node_82938A58 *last;
+        bool unused;
         first = 0;
         for (i = 0; i < node->childCount; ++i) {
             for (j = i + 1; j < node->childCount; ++j) {
                 Node_82938A58 *child = node->children[j];
                 if (node->children[i]->index == child->index) {
-                    error = "Array elements can only be specified once.";
-                    goto fail;
+                    fn_82937A60(self, "defconst: %s", "Array elements can only be specified once.");
+                    goto failed;
                 }
                 if (node->children[i]->index > child->index) {
                     node->children[j] = node->children[i];
@@ -627,67 +633,100 @@ int fn_82938A58(Shader_8293BBD8 *self, Node_82938A58 *node)
             }
         }
         if (!first) {
-            error = "Could not find element 0 of an array.";
-            goto fail;
+            fn_82937A60(self, "defconst: %s", "Could not find element 0 of an array.");
+            goto failed;
         }
-        width = first->data.rows * first->data.columns;
+        components = first->data.rows * first->data.columns;
         if (first->data.set == 2 || first->data.set == 1)
-            width = (width % 4 == 0) ? width / 4 : width / 4 + 1;
+            width = (components % 4 == 0) ? components / 4 : components / 4 + 1;
+        else
+            width = components;
+        unused = false;
         for (i = 1; i < node->childCount; ++i) {
             Node_82938A58 *child = node->children[i];
             if (strcmp(child->data.name, first->data.name)) {
-                error = "Array children must have matching names.";
-                goto fail;
+                fn_82937A60(self, "defconst: %s", "Array children must have matching names.");
+                goto failed;
             }
             if (child->kind != first->kind || child->childCount != first->childCount ||
                 child->data.classId != first->data.classId || child->data.columns != first->data.columns ||
                 child->data.rows != first->data.rows || child->data.set != first->data.set ||
-                child->data.type != first->data.type)
-                goto attributes;
+                child->data.type != first->data.type) {
+                fn_82937A60(self, "defconst: %s", "Array children must have matching attributes.");
+                goto failed;
+            }
             if (unused) {
                 if (child->data.bytes) {
-                    error =
-                        "Once an array element uses cX, all further elements of that array must also use cX.";
-                    goto fail;
+                    fn_82937A60(
+                        self, "defconst: %s",
+                        "Once an array element uses cX, all further elements of that array "
+                        "must also use cX.");
+                    goto failed;
                 }
             } else if (child->data.bytes != first->data.bytes) {
-                if (child->data.bytes)
-                    goto attributes;
-                unused = 1;
+                if (child->data.bytes) {
+                    fn_82937A60(self, "defconst: %s", "Array children must have matching attributes.");
+                    goto failed;
+                }
+                unused = true;
             }
             if (unused && child->data.defaults) {
-                error = "An array element that uses cX must not specify a default value.";
-                goto fail;
+                fn_82937A60(self, "defconst: %s",
+                            "An array element that uses cX must not specify a default value.");
+                goto failed;
             }
             if ((child->data.defaults && !first->data.defaults) ||
-                (!unused && !child->data.defaults && first->data.defaults))
-                goto inconsistent;
-            if (first->data.defaults && child->index != i)
-                goto missing;
+                (!unused && !child->data.defaults && first->data.defaults)) {
+                fn_82937A60(self, "defconst: %s",
+                            "All default values for a root variable must be either defined or not.");
+                goto failed;
+            }
+            if (first->data.defaults && child->index != i) {
+                fn_82937A60(
+                    self, "defconst: %s",
+                    "If a default value is specified for an array element, "
+                    "all default values must be specified.");
+                goto failed;
+            }
             if (first->data.count == -1 || first->data.count != width) {
-                if (child->data.count != -1)
-                    goto invalid;
-            } else {
-                if (child->data.count == -1 || child->data.count < first->data.count)
-                    for (j = i + 1; j < node->childCount; ++j)
-                        if (node->children[j]->data.count != -1)
-                            goto invalid;
                 if (child->data.count != -1) {
-                    if (child->data.count > first->data.count)
-                        goto invalid;
+                    fn_82937A60(self, "defconst: %s",
+                                "Only the ending elements of a root value may be invalid.");
+                    goto failed;
+                }
+            } else {
+                if (child->data.count == -1 || first->data.count > child->data.count)
+                    for (j = i + 1; j < node->childCount; ++j)
+                        if (node->children[j]->data.count != -1) {
+                            fn_82937A60(self, "defconst: %s",
+                                        "Only the ending elements of a root value may be invalid.");
+                            goto failed;
+                        }
+                if (child->data.count != -1) {
+                    if (first->data.count < child->data.count) {
+                        fn_82937A60(self, "defconst: %s",
+                                    "Only the ending elements of a root value may be invalid.");
+                        goto failed;
+                    }
                     if (child->data.reg != first->data.reg + first->data.count * i) {
-                        error = "Array registers must be specificed in-order.";
-                        goto fail;
+                        fn_82937A60(self, "defconst: %s", "Array registers must be specificed in-order.");
+                        goto failed;
                     }
                 }
             }
         }
-        if (first->data.defaults && node->children[node->childCount - 1]->index + 1 != node->childCount)
-            goto missing;
+        last = node->children[node->childCount - 1];
+        if (first->data.defaults && last->index + 1 != node->childCount) {
+            fn_82937A60(
+                self, "defconst: %s",
+                "If a default value is specified for an array element, "
+                "all default values must be specified.");
+            goto failed;
+        }
         out->type = first->data.type;
         out->classId = first->data.classId;
         out->members = 0;
-        out->elements = node->children[node->childCount - 1]->index + 1;
+        out->elements = last->index + 1;
         out->rows = first->data.rows;
         out->columns = first->data.columns;
         out->bytes = first->data.bytes;
@@ -703,15 +742,16 @@ int fn_82938A58(Shader_8293BBD8 *self, Node_82938A58 *node)
         } else
             out->defaults = 0;
         out->reg = first->data.reg;
-        if (first->data.count != -1) {
+        if (first->data.count == -1)
+            out->count = -1;
+        else {
             out->count = 0;
             for (i = 0; i < node->childCount; i++) {
                 if (node->children[i]->data.count == -1)
                     break;
                 out->count += node->children[i]->data.count;
             }
-        } else
-            out->count = -1;
+        }
     } else if (node->children[0]->kind == 1) {
         for (i = 0; i < node->childCount; i++)
             for (j = i + 1; j < node->childCount; j++) {
@@ -721,30 +761,35 @@ int fn_82938A58(Shader_8293BBD8 *self, Node_82938A58 *node)
                     node->children[i] = child;
                 }
             }
-        first = node->children[0];
+        out->elements = 1;
         out->type = 0;
         out->classId = 5;
-        out->elements = 1;
         out->members = node->childCount;
+        first = node->children[0];
         out->reg = first->data.reg;
         out->count = 0;
         out->rows = 1;
         out->columns = 0;
         out->bytes = 0;
         for (i = 0; i < node->childCount; i++) {
-            Constant_82939170 *item = &node->children[i]->data;
-            if (item->count != -1)
-                out->count += item->count;
-            out->columns += item->elements * item->columns * item->rows;
-            out->bytes += item->bytes * item->elements;
-            if ((!first->data.defaults && item->defaults) || (first->data.defaults && !item->defaults))
-                goto inconsistent;
+            if (node->children[i]->data.count != -1)
+                out->count += node->children[i]->data.count;
+            out->columns += node->children[i]->data.elements * node->children[i]->data.columns *
+                            node->children[i]->data.rows;
+            out->bytes += node->children[i]->data.bytes * node->children[i]->data.elements;
+            if ((first->data.defaults && !node->children[i]->data.defaults) ||
+                (!first->data.defaults && node->children[i]->data.defaults)) {
+                fn_82937A60(self, "defconst: %s",
+                            "All default values for a root variable must be either defined or not.");
+                goto failed;
+            }
         }
         if (!out->count)
             out->count = -1;
         if (first->data.defaults) {
-            unsigned offset = 0;
+            unsigned offset;
             out->defaults = fn_829301D0(self->input, out->bytes, 4);
+            offset = 0;
             for (i = 0; i < node->childCount; i++) {
                 Constant_82939170 *item = &node->children[i]->data;
                 memcpy((char *)out->defaults + offset, item->defaults, item->bytes * item->elements);
@@ -752,26 +797,31 @@ int fn_82938A58(Shader_8293BBD8 *self, Node_82938A58 *node)
             }
         }
     }
+done:
     return result;
-attributes:
-    error = "Array children must have matching attributes.";
-    goto fail;
-missing:
-    error = "If a default value is specified for an array element, all default values must be specified.";
-    goto fail;
-invalid:
-    error = "Only the ending elements of a root value may be invalid.";
-    goto fail;
-inconsistent:
-    error = "All default values for a root variable must be either defined or not.";
-fail:
-    fn_82937A60(self, "defconst: %s", error);
-    return -1;
+failed:
+    result = -1;
+    goto done;
 }
 
 /* @@ end fn_82938A58 */
 
 /* @@ begin fn_82939170 */
+static __forceinline int numberType_82939170(int kind)
+{
+    switch (kind) {
+    case 2:
+    case 4:
+        return 2;
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        return 5;
+    }
+    return kind;
+}
+
 extern int fn_829356D8(void *, void *);
 extern int fn_82935C18(const void *, const char *, unsigned *);
 extern void fn_829379A8(char *, unsigned, const char *);
@@ -783,11 +833,13 @@ extern int tolower(int);
 #define NEXT_82939170()                                                                                      \
     do {                                                                                                     \
         for (;;) {                                                                                           \
-            if (fn_829356D8(self->input, t) < 0)                                                             \
-                goto readFailure;                                                                            \
+            if (fn_829356D8(self->input, t) < 0) {                                                           \
+                self->field38 = self->errors = 1;                                                            \
+                goto failed;                                                                                 \
+            }                                                                                                \
             if (t->kind == 13) {                                                                             \
-                error = "EOF found while parsing.";                                                          \
-                goto fail;                                                                                   \
+                fn_82937A60(self, "defconst: %s", "EOF found while parsing.");                               \
+                goto failed;                                                                                 \
             }                                                                                                \
             if (t->kind != 12)                                                                               \
                 break;                                                                                       \
@@ -797,8 +849,7 @@ extern int tolower(int);
 int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsigned capacity)
 {
     LexerToken_82939170 *t = &self->token;
-    const char *error;
-    unsigned temp, n, i;
+    unsigned temp, n, i, *defaults;
     int prevClose, result = 1;
     char number[64];
 
@@ -811,89 +862,101 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
     prevClose = 0;
     while (t->kind != 1 || self->token.value.chars[0] != ',') {
         if (t->kind == 9) {
+            prevClose = 0;
             out->name = self->token.value.name;
             fn_829379A8(name, capacity, self->token.value.name);
-            prevClose = 0;
         } else if (t->kind == 1 && (self->token.value.chars[0] == '[' || self->token.value.chars[0] == ']' ||
                                     self->token.value.chars[0] == '.' || self->token.value.chars[0] == '$')) {
             fn_829379A8(name, capacity, self->token.value.chars);
             if (self->token.value.chars[0] == '[' && prevClose) {
-                error = "Multi-dimensional arrays are not supported.";
-                goto fail;
+                fn_82937A60(self, "defconst: %s", "Multi-dimensional arrays are not supported.");
+                goto failed;
             }
             prevClose = self->token.value.chars[0] == ']';
         } else if (t->kind == 2) {
-            fn_829379A8(name, capacity, fn_82F6EEE0(self->token.value.number, number, 10));
             prevClose = 0;
+            fn_829379A8(name, capacity, fn_82F6EEE0(self->token.value.number, number, 10));
         } else {
-            error = "Bad variable name.";
-            goto fail;
+            fn_82937A60(self, "defconst: %s", "Bad variable name.");
+            goto failed;
         }
         NEXT_82939170();
     }
     if (!out->name || !strlen(name)) {
-        error = "\"Name\" not found.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "\"Name\" not found.");
+        goto failed;
     }
     NEXT_82939170();
     if (t->kind != 9) {
-        error = "\"Type\" not found.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "\"Type\" not found.");
+        goto failed;
     }
     if (fn_82935C18(lbl_8315AD90, self->token.value.name, &temp) < 0) {
-        error = "\"Type\" not recognized.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "\"Type\" not recognized.");
+        goto failed;
     }
     out->type = temp;
     NEXT_82939170();
     if (t->kind != 1 && self->token.value.chars[0] != ',') {
-        error = "Not enough argument found.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "Not enough argument found.");
+        goto failed;
     }
     NEXT_82939170();
     if (t->kind != 9) {
-        error = "\"Class\" not found.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "\"Class\" not found.");
+        goto failed;
     }
     if (fn_82935C18(lbl_8315AD58, self->token.value.name, &temp) < 0) {
-        error = "\"Class\" not recognized.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "\"Class\" not recognized.");
+        goto failed;
     }
     out->classId = temp;
     NEXT_82939170();
     if (t->kind != 1 && self->token.value.chars[0] != ',') {
-        error = "Not enough argument found.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "Not enough argument found.");
+        goto failed;
     }
     NEXT_82939170();
-    if (t->kind != 1 && self->token.value.chars[0] != '[')
-        goto badShape;
+    if (t->kind != 1 && self->token.value.chars[0] != '[') {
+        fn_82937A60(self, "defconst: %s", "Rows and columns must be in [Row, Column] form.");
+        goto failed;
+    }
     NEXT_82939170();
-    if (t->kind != 2)
-        goto badDimension;
+    if (t->kind != 2) {
+        fn_82937A60(self, "defconst: %s", "Rows and columns must be unsigned integers.");
+        goto failed;
+    }
     out->rows = self->token.value.number;
     NEXT_82939170();
-    if (t->kind != 1 && self->token.value.chars[0] != ',')
-        goto badShape;
+    if (t->kind != 1 && self->token.value.chars[0] != ',') {
+        fn_82937A60(self, "defconst: %s", "Rows and columns must be in [Row, Column] form.");
+        goto failed;
+    }
     NEXT_82939170();
-    if (t->kind != 2)
-        goto badDimension;
+    if (t->kind != 2) {
+        fn_82937A60(self, "defconst: %s", "Rows and columns must be unsigned integers.");
+        goto failed;
+    }
     out->columns = self->token.value.number;
     NEXT_82939170();
-    if (t->kind != 1 && self->token.value.chars[0] != ']')
-        goto badShape;
+    if (t->kind != 1 && self->token.value.chars[0] != ']') {
+        fn_82937A60(self, "defconst: %s", "Rows and columns must be in [Row, Column] form.");
+        goto failed;
+    }
     NEXT_82939170();
     if (t->kind != 1 && self->token.value.chars[0] != ',') {
-        error = "Not enough argument found.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "Not enough argument found.");
+        goto failed;
     }
     NEXT_82939170();
-    if (t->kind != 9 || t->length < 2) {
-        error = "Register type not found.";
-        goto fail;
+    if (t->kind != 9 || self->token.length < 2) {
+        fn_82937A60(self, "defconst: %s", "Register type not found.");
+        goto failed;
     }
-    if (!isalpha(self->token.value.name[0]))
-        goto badRegister;
+    if (!isalpha(self->token.value.name[0])) {
+        fn_82937A60(self, "defconst: %s", "Register type is not in the correct form.");
+        goto failed;
+    }
     switch ((char)tolower(self->token.value.name[0])) {
     case 'b':
         out->set = 0;
@@ -908,30 +971,38 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
         out->set = 3;
         break;
     default:
-        error = "Unrecognized register type.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "Unrecognized register type.");
+        goto failed;
     }
-    if (isalpha(self->token.value.name[1]) && (char)tolower(self->token.value.name[1]) == 'x') {
+    if (isalpha(self->token.value.name[1]) && tolower(self->token.value.name[1]) == 'x') {
         out->reg = out->count = -1;
         NEXT_82939170();
     } else {
         int reg;
-        for (i = 1; i < t->length; i++)
-            if (!isdigit(self->token.value.name[i]))
-                goto badRegister;
+        for (i = 1; i < self->token.length; i++)
+            if (!isdigit(self->token.value.name[i])) {
+                fn_82937A60(self, "defconst: %s", "Register type is not in the correct form.");
+                goto failed;
+            }
         reg = fn_82F65B18(self->token.value.name + 1);
-        if (reg < 0)
-            goto badRegister;
+        if (reg < 0) {
+            fn_82937A60(self, "defconst: %s", "Register type is not in the correct form.");
+            goto failed;
+        }
         out->reg = reg;
         NEXT_82939170();
         if (t->kind == 1 && self->token.value.chars[0] == '-') {
             int count;
             NEXT_82939170();
-            if (t->kind != 2)
-                goto badRegister;
+            if (t->kind != 2) {
+                fn_82937A60(self, "defconst: %s", "Register type is not in the correct form.");
+                goto failed;
+            }
             count = self->token.value.number - out->reg + 1;
-            if (count < 0)
-                goto badRegister;
+            if (count < 0) {
+                fn_82937A60(self, "defconst: %s", "Register type is not in the correct form.");
+                goto failed;
+            }
             out->count = count;
             NEXT_82939170();
         } else
@@ -941,87 +1012,98 @@ int fn_82939170(Shader_8293BBD8 *self, Constant_82939170 *out, char *name, unsig
     out->bytes = 0;
     if (t->kind == 1 && self->token.value.chars[0] == ',') {
         if (out->set == 3) {
-            error = "Samplers may not have default values.";
-            goto fail;
+            fn_82937A60(self, "defconst: %s", "Samplers may not have default values.");
+            goto failed;
         }
         NEXT_82939170();
-        if (t->kind != 1 && self->token.value.chars[0] != '{')
-            goto badDefault;
-        n = out->count * ((out->set == 1 || out->set == 2) ? 4 : 1);
+        if (t->kind != 1 && self->token.value.chars[0] != '{') {
+            fn_82937A60(self, "defconst: %s", "Default value is not in the correct form.");
+            goto failed;
+        }
+        n = out->count;
+        if (out->set == 2 || out->set == 1)
+            n *= 4;
         out->bytes = n * 4;
-        out->defaults = (unsigned *)fn_829301D0(self->input, n * 4, 4);
+        out->defaults = defaults = (unsigned *)fn_829301D0(self->input, n * 4, 4);
         for (i = 0; i < n; i++) {
-            int sign = 1;
+            int sign, kind;
+            unsigned value;
             NEXT_82939170();
+            sign = 1;
             if (t->kind == 1 && self->token.value.chars[0] == '-') {
                 sign = -1;
                 NEXT_82939170();
             }
             switch (out->set) {
             case 2:
-                if (t->kind == 2 || t->kind == 4)
-                    ((float *)out->defaults)[i] = sign * (float)self->token.value.number;
-                else if (t->kind == 3)
-                    ((float *)out->defaults)[i] = sign * (float)self->token.value.signedValue;
-                else if (t->kind >= 5 && t->kind <= 8)
-                    ((float *)out->defaults)[i] = sign * (float)self->token.value.real;
-                else
-                    goto badValue;
+                kind = numberType_82939170(t->kind);
+                switch (kind) {
+                case 2:
+                    ((float *)defaults)[i] = sign * (float)self->token.value.number;
+                    break;
+                case 3:
+                    ((float *)defaults)[i] = sign * (float)self->token.value.signedValue;
+                    break;
+                case 5:
+                    ((float *)defaults)[i] = sign * (float)self->token.value.real;
+                    break;
+                default:
+                    fn_82937A60(self, "defconst: %s", "Invalid default value type.");
+                    goto failed;
+                }
                 break;
             case 1:
-                if (t->kind != 2)
-                    goto badValue;
-                out->defaults[i] = sign * self->token.value.number;
+                if (t->kind != 2) {
+                    fn_82937A60(self, "defconst: %s", "Invalid default value type.");
+                    goto failed;
+                }
+                defaults[i] = sign * self->token.value.number;
                 break;
             case 0:
-                if (t->kind == 2 && self->token.value.number <= 1)
-                    out->defaults[i] = self->token.value.number;
-                else if (t->kind == 9 && !strcmp(self->token.value.name, lbl_82196F10))
-                    out->defaults[i] = 0;
-                else if (t->kind == 9 && !strcmp(self->token.value.name, lbl_82196F18))
-                    out->defaults[i] = 1;
-                else
-                    goto badValue;
+                if (t->kind == 2) {
+                    if (self->token.value.number > 1) {
+                        fn_82937A60(self, "defconst: %s", "Invalid default value type.");
+                        goto failed;
+                    }
+                    value = self->token.value.number;
+                } else if (t->kind == 9) {
+                    if (!strcmp(self->token.value.name, lbl_82196F10))
+                        value = 0;
+                    else if (!strcmp(self->token.value.name, lbl_82196F18))
+                        value = 1;
+                    else {
+                        fn_82937A60(self, "defconst: %s", "Invalid default value type.");
+                        goto failed;
+                    }
+                } else {
+                    fn_82937A60(self, "defconst: %s", "Invalid default value type.");
+                    goto failed;
+                }
+                defaults[i] = value;
                 break;
             }
             if (i != n - 1) {
                 NEXT_82939170();
                 if (t->kind != 1 && self->token.value.chars[0] != ',') {
-                    error = "Default value does not have the right number of elements.";
-                    goto fail;
+                    fn_82937A60(self, "defconst: %s",
+                                "Default value does not have the right number of elements.");
+                    goto failed;
                 }
             }
         }
         NEXT_82939170();
-        if (t->kind != 1 && self->token.value.chars[0] != '}')
-            goto badDefault;
+        if (t->kind != 1 && self->token.value.chars[0] != '}') {
+            fn_82937A60(self, "defconst: %s", "Default value is not in the correct form.");
+            goto failed;
+        }
         NEXT_82939170();
     }
     if (out->elements == -1 && out->members == -1) {
-        error = "Constant is both a struct member and an array element.";
-        goto fail;
+        fn_82937A60(self, "defconst: %s", "Constant is both a struct member and an array element.");
+        goto failed;
     }
     goto done;
-readFailure:
-    self->errors = self->field38 = 1;
-    result = -1;
-    goto done;
-badShape:
-    error = "Rows and columns must be in [Row, Column] form.";
-    goto fail;
-badDimension:
-    error = "Rows and columns must be unsigned integers.";
-    goto fail;
-badRegister:
-    error = "Register type is not in the correct form.";
-    goto fail;
-badDefault:
-    error = "Default value is not in the correct form.";
-    goto fail;
-badValue:
-    error = "Invalid default value type.";
-fail:
-    fn_82937A60(self, "defconst: %s", error);
+failed:
     result = -1;
     goto done;
 other:
@@ -1088,14 +1170,17 @@ int fn_82939CE8(Shader_8293BBD8 *self, LexerToken_82939170 *token)
         return result;
     }
     self->hasTable = 1;
-    if (self->table) {
-        struct {
-            void *pad[2];
-            unsigned (*release)(void *);
-        } **obj = self->table;
+    {
+        void **slot = &self->table;
+        if (*slot) {
+            struct {
+                void *pad[2];
+                unsigned (*release)(void *);
+            } **obj = *slot;
 
-        (*obj)->release(obj);
-        self->table = 0;
+            (*obj)->release(obj);
+            *slot = 0;
+        }
     }
     memset(&tree, 0, sizeof(tree));
     entries = 0;
@@ -1241,12 +1326,15 @@ extern int fn_828FA8D8(void *, void *, int, const char *, ...);
 
 Arg_8293D368 *fn_8293A1A8(Shader_8293BBD8 *self, Token_8293A1A8 *token, Arg_8293D368 *index)
 {
-    const char *name = token->text, *start = name, *p = name;
+    const char *name = token->text, *start, *p;
     unsigned type = 0, reg = 0, mod = 0, flags = 0;
-    int first = 1, allowAbs = 0;
+    int first = 1, allowAbs;
     void *symbol = 0;
     Arg_8293D368 *out;
     char part[16];
+    start = name;
+    allowAbs = 0;
+    p = name;
     while (*p) {
         unsigned length;
         while (*p && *p != '_')
@@ -1264,6 +1352,7 @@ Arg_8293D368 *fn_8293A1A8(Shader_8293BBD8 *self, Token_8293A1A8 *token, Arg_8293
         start = p;
         if (first) {
             char *digits = part;
+            const Register_8293A1A8 *table = lbl_82031388;
             unsigned i, limit;
             while (*digits && isalpha(*digits))
                 ++digits;
@@ -1275,7 +1364,7 @@ Arg_8293D368 *fn_8293A1A8(Shader_8293BBD8 *self, Token_8293A1A8 *token, Arg_8293
             if (*digits)
                 goto resolve;
             for (i = 0; i < 18; ++i)
-                if (!strcmp(part, lbl_82031388[i].name))
+                if (!strcmp(part, table[i].name))
                     break;
             if (i == 18) {
             unknown:
@@ -1300,11 +1389,14 @@ Arg_8293D368 *fn_8293A1A8(Shader_8293BBD8 *self, Token_8293A1A8 *token, Arg_8293
                     local.text = text;
                     if (self->resolve(self->resolver, &local, 1, &symbol))
                         goto invalid;
-                    p = start = name + length;
-                    type = reg = flags = 0;
+                    p = name + length;
+                    type = 0;
+                    reg = 0;
+                    flags = 0;
+                    start = p;
                 }
             } else {
-                limit = lbl_82031388[i].limit[self->stage];
+                limit = table[i].limit[self->stage];
                 if (limit == 0xffff)
                     goto invalid;
                 if (lbl_82031388[i].indexed) {
@@ -1317,9 +1409,10 @@ Arg_8293D368 *fn_8293A1A8(Shader_8293BBD8 *self, Token_8293A1A8 *token, Arg_8293
                 } else if (index)
                     goto invalid;
                 if (reg == 0xffff) {
-                    if (limit)
+                    if (!limit)
+                        reg = 0;
+                    else
                         goto resolve;
-                    reg = 0;
                 } else if ((!index || !index->relative) && reg >= limit)
                     goto invalid;
                 type = lbl_82031388[i].type;
@@ -1369,8 +1462,7 @@ Arg_8293D368 *fn_8293A1A8(Shader_8293BBD8 *self, Token_8293A1A8 *token, Arg_8293
         }
     }
     out = (Arg_8293D368 *)fn_82930318(0x50);
-    if (out)
-        out = (Arg_8293D368 *)fn_829B3508(out, token, type, mod, reg, flags, 0);
+    out = out ? (Arg_8293D368 *)fn_829B3508(out, token, type, mod, reg, flags, 0) : 0;
     if (!out)
         return 0;
     if (symbol)
@@ -1385,12 +1477,13 @@ Arg_8293D368 *fn_8293A1A8(Shader_8293BBD8 *self, Token_8293A1A8 *token, Arg_8293
     }
     return out;
 invalid:
-    if (!index)
+    if (index) {
+        if (!index->relative)
+            fn_828FA8D8(self->diagnostics, token, 2005, "invalid register '%s[%u]'", name, index->index);
+        else if (index->relative->type != -1)
+            fn_828FA8D8(self->diagnostics, token, 2005, "invalid register '%s[...]'", name);
+    } else
         fn_828FA8D8(self->diagnostics, token, 2005, "invalid register '%s'", name);
-    else if (!index->relative)
-        fn_828FA8D8(self->diagnostics, token, 2005, "invalid register '%s[%u]'", name, index->index);
-    else if (index->relative->type != -1)
-        fn_828FA8D8(self->diagnostics, token, 2005, "invalid register '%s[...]'", name);
     self->errors = 1;
     out = (Arg_8293D368 *)fn_82930318(0x50);
     return out ? (Arg_8293D368 *)fn_829B3508(out, token, -1, 0, 0, 0, 0) : 0;
@@ -1705,7 +1798,8 @@ int fn_8293B218(Shader_8293BBD8 *self, const char *key)
 /* @@ begin fn_8293B260 */
 typedef struct {
     unsigned word;
-    unsigned flags : 5, neg0 : 1, neg1 : 1, neg2 : 1, sw0 : 8, sw1 : 8, sw2 : 8;
+    unsigned relative0 : 1, relative1 : 1, address : 1, predicated : 1, condition : 1;
+    unsigned neg0 : 1, neg1 : 1, neg2 : 1, sw0 : 8, sw1 : 8, sw2 : 8;
     unsigned temp0 : 1, temp1 : 1, temp2 : 1, op : 5, reg0 : 8, reg1 : 8, reg2 : 8;
 } ALU_8293B260;
 
@@ -2411,21 +2505,32 @@ unsigned fn_8293C408(Shader_8293BBD8 *self, int begin)
 /* @@ end fn_8293C408 */
 
 /* @@ begin fn_8293C4C0 */
-extern int fn_82635B30();
-extern int fn_82635BB0();
-extern int fn_82635C30();
-extern int fn_82635D20();
-extern int fn_82635DB8();
+static __forceinline unsigned testBit_8293C4C0(unsigned *bits, unsigned n)
+{
+    return bits[n >> 5] & (1u << (n & 31));
+}
+
+static __forceinline void setBit_8293C4C0(unsigned *bits, unsigned n)
+{
+    bits[n >> 5] |= 1u << (n & 31);
+}
+
+extern void fn_82635B30(unsigned, unsigned, int);
+extern void fn_82635BB0(unsigned, unsigned, const int *);
+extern void fn_82635C30(unsigned, unsigned, const float *);
+extern void fn_82635D20(unsigned, unsigned, unsigned, unsigned);
+extern void fn_82635DB8(unsigned, unsigned, unsigned, unsigned);
 extern const char *lbl_8315ACF0[];
 
 int fn_8293C4C0(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
 {
-    unsigned mask = 0, reg, bit, usage, index, mode, semantic, conflict;
+    unsigned mask, reg, usage, index, mode, semantic, conflict;
     int i;
     Arg_8293D368 *dest;
     int values[4];
     float floats[4];
-    bool invalid;
+    int invalid;
+    unsigned writer;
     self->field12c = 0;
     switch (inst->op) {
     case 248: {
@@ -2435,12 +2540,13 @@ int fn_8293C4C0(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
             fn_82937A60(self, "dcl statements cannot be serialized.");
         dest = inst->dest;
         temporary = dest->type == 0;
-        mode = (inst->vectorFlags >> 22) & 1;
         usage = inst->semantic & 15;
         index = (inst->semantic >> 16) & 15;
+        mode = (inst->vectorFlags >> 22) & 1;
         if (inst->vectorFlags & 0x800000)
             mode = 2;
         channels = dest->mask;
+        mask = 0;
         for (i = 0; i < 4; ++i) {
             switch ((channels >> (3 * i)) & 7) {
             case 1:
@@ -2473,13 +2579,12 @@ int fn_8293C4C0(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
                 return 0x80004005;
             }
             semantic = usage * 16 + index;
-            bit = 1u << (semantic & 31);
-            if (self->indexSemantics[semantic >> 5] & bit) {
+            if (testBit_8293C4C0(self->indexSemantics, semantic)) {
                 const char *name = usage == 9 ? "index" : usage == 14 ? "barycentric" : "quadid";
                 fn_82937A60(self, "Semantic %s%d has already been declared", name, index);
                 return 0x80004005;
             }
-            self->indexSemantics[semantic >> 5] |= bit;
+            setBit_8293C4C0(self->indexSemantics, semantic);
             reg = dest->index;
             if (reg >= 2) {
                 fn_82937A60(self, "vertex shader index declarations can only apply to registers r0..r1\n");
@@ -2492,16 +2597,17 @@ int fn_8293C4C0(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
                 return 0x80004005;
             }
             self->indexMasks[reg] |= mask;
-            fn_82635DB8(fn_8293C408(self, 1), reg, mask, (usage << 4) | index);
+            writer = fn_8293C408(self, 1);
+            fn_82635DB8(writer, reg, mask, (unsigned char)((usage << 4) | (index & 15)));
         } else {
             char prefix;
-            semantic = (mode << 8) | (usage << 4) | index;
-            bit = 1u << (semantic & 31);
-            if (self->semantics[(semantic >> 5) & 7] & bit) {
+            /* Mode occupies the top two bits of the ten-bit semantic. */
+            semantic = (((usage & ~0x30u) | ((mode & 3) << 4)) & 0x3f) << 4 | (index & 15);
+            if (testBit_8293C4C0(self->semantics, semantic & 255)) {
                 fn_82937A60(self, "This combination of usage and index has already been declared.\n");
                 return 0x80004005;
             }
-            self->semantics[(semantic >> 5) & 7] |= bit;
+            setBit_8293C4C0(self->semantics, semantic & 255);
             reg = dest->index;
             prefix = self->pixel ? 'r' : 'o';
             if (reg > 15) {
@@ -2531,7 +2637,8 @@ int fn_8293C4C0(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
                 return 0x80004005;
             }
             self->interpolators[reg] |= mask;
-            fn_82635D20(fn_8293C408(self, 1), reg, mask, semantic);
+            writer = fn_8293C408(self, 1);
+            fn_82635D20(writer, reg, mask, semantic);
         }
         break;
     }
@@ -2540,90 +2647,86 @@ int fn_8293C4C0(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
         if (inst->serialize)
             fn_82937A60(self, "defb statements cannot be serialized.");
         dest = inst->dest;
-        if (dest->type != 14) {
+        if (dest->type == 14) {
+            reg = dest->index;
+            value = inst->args[0]->index != 0;
+            if (testBit_8293C4C0(self->boolConstants, reg)) {
+                fn_82937A60(self, "Multiple definitions of the same constant: b%d", reg);
+                break;
+            }
+            setBit_8293C4C0(self->boolConstants, reg);
+            writer = fn_8293C408(self, 1);
+            fn_82635B30(writer, reg, value);
+        } else {
             fn_82937A60(self, "Expected dest to be a \"b\" register.");
-            break;
         }
-        reg = dest->index;
-        value = inst->args[0]->index != 0;
-        bit = 1u << (reg & 31);
-        if (self->boolConstants[reg >> 5] & bit) {
-            fn_82937A60(self, "Multiple definitions of the same constant: b%d", reg);
-            break;
-        }
-        self->boolConstants[reg >> 5] |= bit;
-        fn_82635B30(fn_8293C408(self, 1), reg, value);
         break;
     }
     case 246:
         if (inst->serialize)
             fn_82937A60(self, "defi statements cannot be serialized.");
         dest = inst->dest;
-        if (dest->type != 7) {
+        if (dest->type == 7) {
+            invalid = false;
+            for (i = 0; i < 4; ++i) {
+                int kind = inst->args[i]->type;
+                if (kind == 2 || kind == 4)
+                    values[i] = inst->args[i]->index;
+            }
+            if (values[0] < 0 || values[0] > 255) {
+                fn_82937A60(self, "The first component of an 'i' constant must be in the range 0..255.");
+                invalid = true;
+            }
+            if (values[1] < 0 || values[1] > 255) {
+                fn_82937A60(self, "The second component of an 'i' constant must be in the range 0..255.");
+                invalid = true;
+            }
+            if (values[2] < -128 || values[2] > 127) {
+                fn_82937A60(self, "The third component of an 'i' constant must be in the range -128..127.");
+                invalid = true;
+            }
+            if (values[3]) {
+                fn_82937A60(self, "The fourth component of an 'i' constant must be zero.");
+                invalid = true;
+            }
+            reg = dest->index;
+            if (testBit_8293C4C0(self->intConstants, reg)) {
+                fn_82937A60(self, "Multiple definitions of the same constant: i%d", reg);
+                break;
+            }
+            if (!invalid) {
+                setBit_8293C4C0(self->intConstants, reg);
+                writer = fn_8293C408(self, 1);
+                fn_82635BB0(writer, reg, values);
+            }
+        } else {
             fn_82937A60(self, "Expected dest to be an \"i\" register.");
-            break;
-        }
-        invalid = false;
-        for (i = 0; i < 4; ++i) {
-            Arg_8293D368 *arg = inst->args[i];
-            if (arg->type == 2 || arg->type == 4)
-                values[i] = arg->index;
-        }
-        if (values[0] < 0 || values[0] > 255) {
-            fn_82937A60(self, "The first component of an 'i' constant must be in the range 0..255.");
-            invalid = true;
-        }
-        if (values[1] < 0 || values[1] > 255) {
-            fn_82937A60(self, "The second component of an 'i' constant must be in the range 0..255.");
-            invalid = true;
-        }
-        if (values[2] < -128 || values[2] > 127) {
-            fn_82937A60(self, "The third component of an 'i' constant must be in the range -128..127.");
-            invalid = true;
-        }
-        if (values[3]) {
-            fn_82937A60(self, "The fourth component of an 'i' constant must be zero.");
-            invalid = true;
-        }
-        reg = dest->index;
-        bit = 1u << (reg & 31);
-        if (self->intConstants[reg >> 5] & bit) {
-            fn_82937A60(self, "Multiple definitions of the same constant: i%d", reg);
-            break;
-        }
-        if (!invalid) {
-            self->intConstants[reg >> 5] |= bit;
-            fn_82635BB0(fn_8293C408(self, 1), reg, values);
         }
         break;
     case 245:
         if (inst->serialize)
             fn_82937A60(self, "def statements cannot be serialized.");
         dest = inst->dest;
-        if (dest->type != 2) {
+        if (dest->type == 2) {
+            for (i = 0; i < 4; ++i) {
+                Arg_8293D368 *arg = inst->args[i];
+                int kind = numberType_82939170(arg->type);
+                if (kind != 5)
+                    fn_82937A60(self, "Floating point number expected.\n");
+                else
+                    floats[i] = (float)*(double *)&arg->index;
+            }
+            reg = dest->index;
+            if (testBit_8293C4C0(self->floatConstants, reg)) {
+                fn_82937A60(self, "Multiple definitions of the same constant: c%d", reg);
+                break;
+            }
+            setBit_8293C4C0(self->floatConstants, reg);
+            writer = fn_8293C408(self, 1);
+            fn_82635C30(writer, reg, floats);
+        } else {
             fn_82937A60(self, "Expected dest to be a \"c\" register.");
-            break;
         }
-        for (i = 0; i < 4; ++i) {
-            Arg_8293D368 *arg = inst->args[i];
-            int kind = arg->type;
-            if (kind == 2 || kind == 4)
-                kind = 2;
-            else if (kind >= 5 && kind <= 8)
-                kind = 5;
-            if (kind == 5)
-                floats[i] = (float)*(double *)&arg->index;
-            else
-                fn_82937A60(self, "Floating point number expected.\n");
-        }
-        reg = dest->index;
-        bit = 1u << (reg & 31);
-        if (self->floatConstants[reg >> 5] & bit) {
-            fn_82937A60(self, "Multiple definitions of the same constant: c%d", reg);
-            break;
-        }
-        self->floatConstants[reg >> 5] |= bit;
-        fn_82635C30(fn_8293C408(self, 1), reg, floats);
         break;
     }
     return 0;
@@ -2632,6 +2735,13 @@ int fn_8293C4C0(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
 /* @@ end fn_8293C4C0 */
 
 /* @@ begin fn_8293CBC8 */
+static __forceinline unsigned validSwizzle_8293CBC8(unsigned sw, unsigned channels)
+{
+    if (channels == 1)
+        return sw == (sw & 3) * 0x55;
+    return sw == (((sw >> 2) & 3) * 0x54 | (sw & 3));
+}
+
 extern int fn_82635EE8(unsigned, ALU_8293B260 *);
 extern void fn_82635FD0(int, int, int);
 extern void fn_82A9F7E0(int, int, int, int, int, int, int);
@@ -2648,8 +2758,8 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
     alu.temp0 = alu.temp1 = alu.temp2 = 1;
     pred = predicate_8293A7B0(inst);
     if (pred) {
-        alu.flags |= 2;
-        alu.flags |= (pred > 0);
+        alu.predicated = 1;
+        alu.condition = pred > 0;
     }
     skipVector = inst->kind == 3;
     skipScalar = inst->kind == 2;
@@ -2698,7 +2808,7 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
             single = true;
             break;
         }
-        if (single && src->swizzle != (src->swizzle & 3) * 0x55) {
+        if (single && !validSwizzle_8293CBC8(src->swizzle, 1)) {
             fn_82937A60(self, "Scalar operations with one input must use a swizzle where the x,y,z, and w "
                               "channels are the same.");
             return 0x80004005;
@@ -2709,16 +2819,15 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
             if (count) {
                 unsigned sw = src->swizzle;
                 if (count == 1) {
-                    if (sw != (sw & 3) * 0x55) {
+                    if (!validSwizzle_8293CBC8(sw, 1)) {
                         fn_82937A60(self, "Scalar operations with one input must use a swizzle where the "
                                           "x,y,z, and w channels are the same.");
                         return 0x80004005;
                     }
                 } else {
-                    if ((count == 2 && sw != (((sw >> 2) & 3) * 0x54 | (sw & 3))) ||
-                        (count == 4 &&
-                         (sw != (sw & 3) * 0x55 ||
-                          inst->args[slot + 1]->swizzle != (inst->args[slot + 1]->swizzle & 3) * 0x55))) {
+                    if ((count == 4 && !(validSwizzle_8293CBC8(sw, 1) &&
+                                         validSwizzle_8293CBC8(inst->args[slot + 1]->swizzle, 1))) ||
+                        (count == 2 && !validSwizzle_8293CBC8(sw, 2))) {
                         fn_82937A60(self, "Scalar operations with two inputs must use a swizzle where the y, "
                                           "z, and w channels are the same.");
                         return 0x80004005;
@@ -2728,7 +2837,7 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
                 fn_8293B260(self, &alu, 2, src);
                 if (count == 4) {
                     Arg_8293D368 *second;
-                    unsigned channel;
+                    unsigned channel, reg;
                     if (src->type != 2) {
                         fn_82937A60(self, "The first source to an addsc, mulsc, or subsc instruction must be "
                                           "a \"c\" register.");
@@ -2753,9 +2862,10 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
                                           "must have the same \"_abs\" and/or \"-\" modifiers.");
                         return 0x80004005;
                     }
-                    alu.sw2 = (alu.sw2 & ~0x3c) | (second->index & 0x3c);
-                    alu.temp2 = second->index >> 1;
-                    alu.word = (alu.word & ~0x4000000) | ((second->index & 1) << 26);
+                    reg = second->index;
+                    alu.sw2 = (alu.sw2 & ~0x3c) | (reg & 0x3c);
+                    alu.temp2 = reg >> 1;
+                    alu.word = (alu.word & ~0x4000000) | ((reg & 1) << 26);
                 }
             }
         }
@@ -2766,7 +2876,7 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
         alu.op = 2;
     fn_8293B3D8(self, (Output_8293B3D8 *)&alu, inst);
     {
-        int relative[3];
+        unsigned relative[3];
         unsigned address = 0, loop = 0, constants = 0, absolute = 0, plain = 0;
         int i;
         memset(relative, 0, sizeof(relative));
@@ -2779,7 +2889,7 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
             } else
                 arg = inst->args[i];
             if (arg && arg->type == 2) {
-                int indexed = 0;
+                unsigned indexed = 0;
                 if (arg->modifiers == 0xb000000 || arg->modifiers == 0xc000000)
                     ++absolute;
                 else
@@ -2807,8 +2917,9 @@ int fn_8293CBC8(Shader_8293BBD8 *self, Instruction_8293D368 *inst)
         if (constants == 3 && relative[1] != relative[2] && relative[1] != -1 && relative[2] != -1)
             fn_82937A60(self, "When three constants are used in one instruction, the second and third "
                               "constant must either both be non-relative, or both be relative.");
-        alu.flags = (alu.flags & 3) | ((relative[0] == 1) << 4) | ((address != 0) << 2) |
-                    (((relative[1] != -1 ? relative[1] : relative[2] == 1) & 1) << 3);
+        alu.address = address != 0;
+        alu.relative0 = relative[0] == 1;
+        alu.relative1 = relative[1] != -1 ? relative[1] : relative[2] == 1;
     }
     writer = fn_8293C408(self, 1);
     index = fn_82635EE8(writer, &alu);
@@ -2984,7 +3095,7 @@ void fn_8293D620(Shader_8293BBD8 *self)
 {
     unsigned writer = fn_8293C408(self, 1);
     unsigned size = fn_826360E8(writer);
-    int highest = 0;
+    unsigned highest = 0;
     unsigned mask = 0, count = 0, i, slots;
     for (i = 0; i < size; ++i) {
         int kind;
@@ -2994,22 +3105,21 @@ void fn_8293D620(Shader_8293BBD8 *self)
             return;
         }
         if (!kind && (*word & 0x8000)) {
-            unsigned reg = *word & 63;
             unsigned bit;
             if (self->stage == 1) {
-                if (reg >= 4) {
-                    if (reg == 61)
+                if ((*word & 63) >= 4) {
+                    if ((*word & 63) == 61)
                         self->resources |= 0x8000000;
                     continue;
                 }
-            } else if (reg > 15)
+            } else if ((*word & 63) > 15)
                 continue;
-            bit = 1 << reg;
+            bit = 1 << (*word & 63);
             if (!(bit & mask)) {
                 ++count;
                 mask = bit | mask;
-                if (highest < (int)reg)
-                    highest = reg;
+                if (highest < (*word & 63))
+                    highest = *word & 63;
             }
         }
     }
@@ -4335,9 +4445,9 @@ int fn_8293EE00(Parser_8293EE00 *parser)
             break;
         }
         parser->state -= n;
-        state = *parser->state;
         parser->value -= n;
         lhs = lbl_8202F648.lhs[rule];
+        state = *parser->state;
         if (!state && !lhs) {
             state = 25;
             *++parser->state = 25;

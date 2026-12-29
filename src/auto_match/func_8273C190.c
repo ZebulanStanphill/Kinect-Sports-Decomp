@@ -1,172 +1,146 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct {
+    char pad[8];
+    int refs;
+} String;
 
-extern unsigned int DAT_82011dec;
-extern int fn_8267B890();
-extern void fn_82681838();
-extern int fn_826824B0();
-extern void fn_826944C8();
-extern int fn_826957D0();
-extern void fn_82696BC8();
-extern int fn_82696D38();
-extern int fn_826972E0();
-extern unsigned char fn_82739680();
-extern void fn_827397D8();
-extern unsigned int * fn_8273B8D0();
-extern void fn_8273B930();
-extern int fn_82A2A7D0();
-extern void fn_82F6CB50();
+typedef struct {
+    char pad[0x288];
+    void *heap;
+} Global;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct {
+    char pad[0x78];
+    Global *global;
+} Context;
+typedef struct Node Node;
 
-void fn_8273C190(int param_1)
+struct Node {
+    int (**vt)(Node *);
+};
 
+typedef struct {
+    int pad;
+    void *result;
+    Node *node;
+    char padc[12];
+    Context *ctx;
+    int count;
+} Call;
+
+typedef struct {
+    char pad[8];
+    unsigned refs;
+    char padc[0x24];
+    __int64 time;
+    char pad38[16];
+    __int64 local;
+    int ms, year, day, offset;
+} Date;
+
+typedef struct {
+    __int64 seconds;
+    unsigned short milliseconds;
+} Time;
+
+typedef struct {
+    int bias;
+    char pad[80];
+    int standard;
+    char pad58[80];
+    int daylight;
+} Zone;
+
+extern void *fn_8267B890(void *, unsigned, int);
+extern Date *fn_8273B8D0(void *, Context *);
+extern void fn_82F6CB50(Time *);
+extern unsigned fn_82A2A7D0(Zone *);
+extern void fn_8273B930(Date *, __int64);
+extern int fn_826957D0(Call *, int);
+extern double fn_826972E0(int, Context *);
+extern unsigned char fn_82739680(int);
+extern int lbl_82011DF0[];
+extern void fn_827397D8(Date *);
+extern void fn_82696BC8(void *, Date *);
+extern void fn_82696D38(String **, void *, Context *, int, int);
+extern void fn_82681838(void *, String **);
+extern void fn_826944C8(String *);
+extern void fn_826824B0(Date *);
+
+static __forceinline double number(Call *p, int i)
 {
-  int iVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int iVar5;
-  void *pvVar6;
-  undefined8 uVar4;
-  byte bVar7;
-  uint uVar8;
-  ulonglong uVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  longlong lVar13;
-  double dVar14;
-  int aiStack_128 [2];
-  longlong lStack_120;
-  ushort uStack_118;
-  int aiStack_110 [21];
-  int iStack_bc;
-  int iStack_68;
-  
-  if ((*(int **)(param_1 + 8) == (int *)0x0) ||
-     (iVar5 = (**(code **)(**(int **)(param_1 + 8) + 8))(), iVar5 != 0x23)) {
-    pvVar6 = (void *)fn_8267B890(*(void **)(*(int *)(*(int *)(param_1 + 0x18) + 0x78) + 0x288),0x60)
-    ;
-    if (pvVar6 == (void *)0x0) {
-      pvVar6 = (void *)0x0;
+    return fn_826972E0(fn_826957D0(p, i), p->ctx);
+}
+
+void fn_8273C190(Call *p)
+{
+    Date *d;
+    Time now;
+    Zone zone;
+    unsigned kind;
+    int bias;
+    String *str, *s;
+    if (p->node && p->node->vt[2](p->node) == 0x23) {
+        Node *node = p->node;
+        if (node)
+            d = (Date *)((char *)node - 16);
+        else
+            d = 0;
+        if (d)
+            d->refs = (d->refs + 1) & 0x8fffffff;
+    } else {
+        void *mem = fn_8267B890(p->ctx->global->heap, 0x60, 0);
+        Date *obj;
+        if (mem)
+            obj = fn_8273B8D0(mem, p->ctx);
+        else
+            obj = 0;
+        d = obj;
     }
-    else {
-      pvVar6 = fn_8273B8D0(pvVar6,(ulonglong)*(uint *)(param_1 + 0x18));
+    fn_82F6CB50(&now);
+    kind = fn_82A2A7D0(&zone);
+    bias = zone.bias;
+    if (kind == 1)
+        bias += zone.standard;
+    else if (kind == 2)
+        bias += zone.daylight;
+    d->offset = bias * -60000;
+    fn_8273B930(d, now.milliseconds + now.seconds * 1000);
+    if (p->count == 1)
+        fn_8273B930(d, (__int64)number(p, 0));
+    else if (p->count >= 2) {
+        int year = (int)number(p, 0);
+        int n, days, month, ms, base;
+        if (year <= 99 && year >= 0)
+            year += 1900;
+        n = year - 1970;
+        base = n * 365 + (n + 1) / 4 - (n + 69) / 100 + (n + 369) / 400;
+        days = base;
+        ms = 0;
+        month = (int)number(p, 1);
+        if (month)
+            days += lbl_82011DF0[fn_82739680(year) * 12 + month - 1];
+        if (p->count >= 3)
+            days += (int)number(p, 2) - 1;
+        if (p->count >= 4)
+            ms = (int)number(p, 3) * 3600000;
+        if (p->count >= 5)
+            ms += (int)number(p, 4) * 60000;
+        if (p->count >= 6)
+            ms += (int)number(p, 5) * 1000;
+        if (p->count >= 7)
+            ms += (int)number(p, 6);
+        d->year = year;
+        d->ms = ms;
+        d->day = days - n * 365 - (n + 1) / 4 + (n + 69) / 100 - (n + 369) / 400;
+        d->local = (__int64)days * 86400000 + ms;
+        fn_827397D8(d);
+        fn_8273B930(d, d->time);
     }
-  }
-  else {
-    pvVar6 = (void *)(*(int *)(param_1 + 8) + -0x10);
-    if (*(int *)(param_1 + 8) == 0) {
-      pvVar6 = (void *)0x0;
-    }
-    if (pvVar6 != (void *)0x0) {
-      *(uint *)((int)pvVar6 + 8) = *(int *)((int)pvVar6 + 8) + 1U & 0x8fffffff;
-    }
-  }
-  fn_82F6CB50();
-  iVar5 = fn_82A2A7D0(aiStack_110);
-  if ((iVar5 == 1) || (iStack_bc = iStack_68, iVar5 == 2)) {
-    aiStack_110[0] = iStack_bc + aiStack_110[0];
-  }
-  *(int *)((int)pvVar6 + 0x5c) = aiStack_110[0] * -60000;
-  fn_8273B930(pvVar6,lStack_120 * 1000 + (ulonglong)uStack_118);
-  if (*(int *)(param_1 + 0x1c) == 1) {
-    uVar3 = *(undefined4 *)(param_1 + 0x18);
-    uVar4 = fn_826957D0(param_1,0);
-    dVar14 = (double)fn_826972E0(uVar4,uVar3);
-    lVar13 = (longlong)dVar14;
-  }
-  else {
-    if (*(int *)(param_1 + 0x1c) < 2) goto LAB_8273c4fc;
-    uVar3 = *(undefined4 *)(param_1 + 0x18);
-    uVar4 = fn_826957D0(param_1,0);
-    dVar14 = (double)fn_826972E0(uVar4,uVar3);
-    iVar5 = (int)dVar14;
-    if ((iVar5 < 100) && (-1 < iVar5)) {
-      iVar5 = iVar5 + 0x76c;
-    }
-    uVar3 = *(undefined4 *)(param_1 + 0x18);
-    uVar8 = iVar5 - 0x7b1;
-    iVar1 = (iVar5 + -0x76d) / 100;
-    iVar10 = ((int)uVar8 >> 2) + (uint)((int)uVar8 < 0 && (uVar8 & 3) != 0);
-    iVar2 = (iVar5 + -0x641) / 400;
-    iVar12 = ((iVar5 + -0x7b2) * 0x16d - iVar1) + iVar10 + iVar2;
-    iVar11 = 0;
-    uVar4 = fn_826957D0(param_1,1);
-    dVar14 = (double)fn_826972E0(uVar4,uVar3);
-    uVar9 = (ulonglong)(uint)(int)dVar14;
-    if ((int)dVar14 != 0) {
-      bVar7 = fn_82739680(iVar5);
-      iVar12 = *(int *)(&DAT_82011dec + (int)(((ulonglong)bVar7 * 0xc + uVar9 & 0xffffffff) << 2)) +
-               iVar12;
-    }
-    if (2 < *(int *)(param_1 + 0x1c)) {
-      uVar3 = *(undefined4 *)(param_1 + 0x18);
-      uVar4 = fn_826957D0(param_1,2);
-      dVar14 = (double)fn_826972E0(uVar4,uVar3);
-      iVar12 = (int)dVar14 + iVar12 + -1;
-    }
-    if (3 < *(int *)(param_1 + 0x1c)) {
-      uVar3 = *(undefined4 *)(param_1 + 0x18);
-      uVar4 = fn_826957D0(param_1,3);
-      dVar14 = (double)fn_826972E0(uVar4,uVar3);
-      iVar11 = (int)dVar14 * 3600000;
-    }
-    if (4 < *(int *)(param_1 + 0x1c)) {
-      uVar3 = *(undefined4 *)(param_1 + 0x18);
-      uVar4 = fn_826957D0(param_1,4);
-      dVar14 = (double)fn_826972E0(uVar4,uVar3);
-      iVar11 = (int)dVar14 * 60000 + iVar11;
-    }
-    if (5 < *(int *)(param_1 + 0x1c)) {
-      uVar3 = *(undefined4 *)(param_1 + 0x18);
-      uVar4 = fn_826957D0(param_1,5);
-      dVar14 = (double)fn_826972E0(uVar4,uVar3);
-      iVar11 = (int)dVar14 * 1000 + iVar11;
-    }
-    if (6 < *(int *)(param_1 + 0x1c)) {
-      uVar3 = *(undefined4 *)(param_1 + 0x18);
-      uVar4 = fn_826957D0(param_1,6);
-      dVar14 = (double)fn_826972E0(uVar4,uVar3);
-      iVar11 = (int)dVar14 + iVar11;
-    }
-    *(int *)((int)pvVar6 + 0x54) = iVar5;
-    *(int *)((int)pvVar6 + 0x50) = iVar11;
-    *(int *)((int)pvVar6 + 0x58) = (((iVar1 + (iVar5 + -0x7b2) * -0x16d) - iVar10) - iVar2) + iVar12
-    ;
-    *(longlong *)((int)pvVar6 + 0x48) = (longlong)iVar12 * 86400000 + (longlong)iVar11;
-    fn_827397D8(pvVar6);
-    lVar13 = *(longlong *)((int)pvVar6 + 0x30);
-  }
-  fn_8273B930(pvVar6,lVar13);
-LAB_8273c4fc:
-  fn_82696BC8(*(void **)(param_1 + 4),pvVar6);
-  fn_82696D38(aiStack_128,*(undefined4 *)(param_1 + 4),*(undefined4 *)(param_1 + 0x18),
-              0xffffffffffffffff,0);
-  fn_82681838(*(void **)(param_1 + 4),aiStack_128);
-  lVar13 = (ulonglong)*(uint *)(aiStack_128[0] + 8) - 1;
-  *(int *)(aiStack_128[0] + 8) = (int)lVar13;
-  if (lVar13 == 0) {
-    fn_826944C8(aiStack_128[0]);
-  }
-  fn_826824B0(pvVar6);
-  return;
+    fn_82696BC8(p->result, d);
+    fn_82696D38(&str, p->result, p->ctx, -1, 0);
+    fn_82681838(p->result, &str);
+    s = str;
+    if (--s->refs == 0)
+        fn_826944C8(s);
+    fn_826824B0(d);
 }

@@ -1,140 +1,111 @@
-extern int fn_82AA1C90();
-extern int fn_82AA2720();
-extern int fn_82AA31E8();
-extern unsigned int iStack_9c;
-extern unsigned int iStack_a4;
-extern unsigned int lbl_821CE828;
-extern unsigned int lbl_8315FC18;
-extern unsigned int lbl_8315FF78;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_b0;
+typedef struct Writer_82AA3680 Writer_82AA3680;
 
+typedef struct VertexShader_82AA3680 {
+    char pad0[0x14];
+    unsigned int counts;
+    unsigned int codeWords;
+    unsigned int inputCount;
+    unsigned int patchCount;
+} VertexShader_82AA3680;
 
-int fn_82AA3680(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                 unsigned __int64 param_5)
+extern const char *lbl_8315FC18[];
+extern const char *lbl_8315FF78[];
+extern char lbl_82196582[];
 
+extern void fn_82AA1C90(Writer_82AA3680 *w, const char *format, ...);
+extern void fn_82AA2720(Writer_82AA3680 *w, const char *text);
+extern int fn_82AA31E8(unsigned int flags, int kind, int size, VertexShader_82AA3680 *shader,
+                       Writer_82AA3680 *w, unsigned int offset, int unused, unsigned int **out);
+
+static __forceinline void NewLine(Writer_82AA3680 *w)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned char *puVar6;
-  unsigned int *puVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int *puVar10;
-  unsigned int uVar11;
-  unsigned int uStack_b0;
-  unsigned char **ppuStack_ac;
-  unsigned int uStack_a8;
-  int iStack_a4;
-  unsigned char *puStack_a0;
-  int iStack_9c;
-  
-  iStack_9c = fn_82AA31E8(param_5,0,0x24,param_1,param_2,param_3,param_4,&uStack_b0);
-  if ((-1 < iStack_9c) && ((param_5 & 0x100) != 0)) {
-    uVar5 = *(unsigned int *)(param_1 + 0x1c);
-    iVar1 = *(int *)(param_1 + 0x18);
-    puStack_a0 = &lbl_821CE828;
-    ppuStack_ac = &lbl_8315FC18;
-    if (uVar5 != 0) {
-      fn_82AA2720(param_2,0xffffffff821ce7a4);
-      fn_82AA1C90(param_2,0xffffffff821cc86c);
-      fn_82AA2720(param_2,0xffffffff821ce838);
-      puVar7 = (unsigned int *)(iVar1 * 4 + uStack_b0);
-      fn_82AA1C90(param_2,0xffffffff820d33cc);
-      fn_82AA2720(param_2,0xffffffff821ce7a4);
-      fn_82AA1C90(param_2,0xffffffff821cc86c);
-      uVar8 = 0;
-      if (uVar5 != 0) {
-        do {
-          uVar9 = *puVar7;
-          fn_82AA1C90(param_2,0xffffffff820d3394,uVar8,
-                        *(unsigned int *)((int)&lbl_8315FC18 + (uVar9 >> 10 & 0x3c)),
-                        uVar9 >> 0x10 & 0xf,uVar9 & 0xfff,uVar9 & 0xfff);
-          if ((uVar9 & 0x400000) != 0) {
-            fn_82AA1C90(param_2,0xffffffff820d33b0);
-          }
-          if ((uVar9 >> 0x14 & 3) != 0) {
-            fn_82AA1C90(param_2,0xffffffff820d33c8,(&lbl_8315FF78)[uVar9 >> 0x14 & 3]);
-          }
-          fn_82AA2720(param_2,0xffffffff821ce7a4);
-          fn_82AA1C90(param_2,0xffffffff821cc86c);
-          uVar8 = uVar8 + 1;
-          puVar7 = puVar7 + 1;
-        } while (uVar8 < uVar5);
-      }
-      fn_82AA2720(param_2,0xffffffff821ce828);
-    }
-    uVar8 = *(unsigned int *)(param_1 + 0x14) >> 5;
-    if ((uVar8 & 0x1f) != 0) {
-      fn_82AA2720(param_2,0xffffffff821ce7a4);
-      fn_82AA1C90(param_2,0xffffffff821cc86c);
-      fn_82AA2720(param_2,0xffffffff821ce838);
-      iStack_a4 = ((uVar8 & 0x1f) + uVar5 + iVar1) * 4 + uStack_b0;
-      puVar7 = (unsigned int *)((uVar5 + iVar1) * 4 + uStack_b0);
-      uVar5 = *(unsigned int *)(param_1 + 0x20);
-      uStack_b0 = uVar5;
-      fn_82AA1C90(param_2,0xffffffff820d3374);
-      fn_82AA2720(param_2,0xffffffff821ce7a4);
-      fn_82AA1C90(param_2,0xffffffff821cc86c);
-      uVar9 = 0;
-      puVar6 = &lbl_821CE828;
-      if ((uVar8 & 0x1f) != 0) {
-        uVar11 = 0;
-        do {
-          uVar2 = *puVar7;
-          uVar4 = 0xffffffff821ce35c;
-          if ((uVar2 >> 0xc & 2) == 0) {
-            uVar4 = 0xffffffff82196582;
-          }
-          uVar3 = 0xffffffff821ce358;
-          if ((uVar2 >> 0xc & 1) == 0) {
-            uVar3 = 0xffffffff82196582;
-          }
-          fn_82AA1C90(param_2,0xffffffff820d330c,uVar9,ppuStack_ac[uVar2 >> 4 & 0xf],uVar2 & 0xf,
-                        uVar2 >> 8 & 0xf,uVar3,uVar4);
-          fn_82AA2720(param_2,0xffffffff821ce7a4);
-          fn_82AA1C90(param_2,0xffffffff821cc86c);
-          if ((uVar9 != 0) && ((uVar2 & 0xff) <= uVar11)) {
-            fn_82AA1C90(param_2,0xffffffff820d3244);
-            fn_82AA2720(param_2,0xffffffff821ce7a4);
-            fn_82AA1C90(param_2,0xffffffff821cc86c);
-          }
-          uVar11 = uVar2 >> 0x10 & 0xfff;
-          uStack_a8 = uVar2 & 0xff;
-          if (uVar11 < uVar5) {
-            puVar10 = (unsigned int *)(uVar11 * 4 + iStack_a4);
-            do {
-              uVar5 = *puVar10;
-              fn_82AA1C90(param_2,0xffffffff820d3328,uVar11,uVar5 & 0xfff);
-              fn_82AA2720(param_2,0xffffffff821ce7a4);
-              fn_82AA1C90(param_2,0xffffffff821cc86c);
-              if ((uVar5 & 0x1000) != 0) break;
-              uVar11 = uVar11 + 1;
-              puVar10 = puVar10 + 1;
-            } while (uVar11 < uStack_b0);
-            uVar5 = uStack_b0;
-            if (uStack_b0 <= uVar11) goto LAB_82aa3a40;
-          }
-          else {
-LAB_82aa3a40:
-            fn_82AA1C90(param_2,0xffffffff820d3338);
-            fn_82AA2720(param_2,0xffffffff821ce7a4);
-            fn_82AA1C90(param_2,0xffffffff821cc86c);
-          }
-          fn_82AA2720(param_2,0xffffffff821ce7a4);
-          fn_82AA1C90(param_2,0xffffffff821cc86c);
-          uVar9 = uVar9 + 1;
-          puVar7 = puVar7 + 1;
-          uVar11 = uStack_a8;
-          puVar6 = puStack_a0;
-        } while (uVar9 < (uVar8 & 0x1f));
-      }
-      fn_82AA2720(param_2,puVar6);
-    }
-  }
-  return iStack_9c;
+    fn_82AA2720(w, "\\line");
+    fn_82AA1C90(w, "\n");
 }
 
+int fn_82AA3680(VertexShader_82AA3680 *shader, Writer_82AA3680 *w, unsigned int offset, int unused,
+                unsigned int flags)
+{
+    unsigned int *base, *decls, *patches;
+    unsigned int count, inputs, size, patchCount, i, j, prev;
+    int hr;
+    {
+        unsigned int *words;
+        hr = fn_82AA31E8(flags, 0, 0x24, shader, w, offset, unused, &words);
+        if (hr >= 0)
+            base = words;
+    }
+    if (hr >= 0 && (flags & 0x100)) {
+
+        const char **usageNames = lbl_8315FC18;
+        const char *lineBreak = "\\line";
+        const char *newline = "\n";
+        const char *tableColor = "\\cf4";
+        const char *normalColor = "\\cf3";
+        size = shader->codeWords;
+        inputs = shader->inputCount;
+        if (inputs != 0) {
+            fn_82AA2720(w, lineBreak);
+            fn_82AA1C90(w, newline);
+            fn_82AA2720(w, tableColor);
+            decls = base + size;
+            fn_82AA1C90(w, "// Input declaration patch table:");
+            NewLine(w);
+            for (i = 0; i < inputs; i++) {
+                unsigned int decl = decls[i];
+
+                fn_82AA1C90(w, "// %d: dcl_%s%d at %d (%x)", i, usageNames[(decl >> 12) & 15],
+                            (decl >> 16) & 15, decl & 0xfff, decl & 0xfff);
+                if (decl & 0x400000) {
+                    fn_82AA1C90(w, " (use texture cache)");
+                }
+                if (((decl >> 20) & 3) != 0) {
+                    fn_82AA1C90(w, " %s", lbl_8315FF78[(decl >> 20) & 3]);
+                }
+                NewLine(w);
+            }
+            fn_82AA2720(w, normalColor);
+        }
+        count = (shader->counts >> 5) & 31;
+        if (count != 0) {
+            NewLine(w);
+            fn_82AA2720(w, tableColor);
+            decls = base + size + inputs;
+            patches = base + (count + inputs + size);
+            patchCount = shader->patchCount;
+            fn_82AA1C90(w, "// Output declaration table:");
+            NewLine(w);
+            prev = 0;
+            for (i = 0; i < count; i++, decls++) {
+                unsigned int decl = *decls;
+                unsigned int usage = (decl >> 4) & 15;
+                unsigned int index = decl & 15;
+                unsigned int mask = (decl >> 12) & 15;
+                unsigned int reg = (decl >> 8) & 15;
+                fn_82AA1C90(w, "// [%d] %s%d o%d.%s%s%s%s", i, usageNames[usage], index, reg,
+                            mask & 1 ? "x" : lbl_82196582, mask & 2 ? "y" : lbl_82196582,
+                            mask & 4 ? "z" : lbl_82196582, mask & 8 ? "w" : lbl_82196582);
+                NewLine(w);
+                if (i != 0 && prev >= (decl & 0xff)) {
+                    fn_82AA1C90(w, "//      Error: usageAndIndex field isn't sorted.");
+                    NewLine(w);
+                }
+                prev = decl & 0xff;
+                for (j = (decl >> 16) & 0xfff; j < patchCount; j++) {
+                    unsigned int patch = patches[j];
+                    fn_82AA1C90(w, "//    [%d] %d", j, patch & 0xfff);
+                    NewLine(w);
+                    if (patch & 0x1000)
+                        break;
+                }
+                if (j >= patchCount) {
+                    fn_82AA1C90(w, "//     error: ran off the end of the output patch table.");
+                    NewLine(w);
+                }
+                NewLine(w);
+            }
+            fn_82AA2720(w, normalColor);
+        }
+    }
+    return hr;
+}

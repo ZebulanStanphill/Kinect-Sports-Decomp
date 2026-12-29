@@ -104,6 +104,15 @@ static __forceinline void pushFront(Node_827773D8 *c, Node_827773D8 *node)
     c->next = node;
 }
 
+static __forceinline void setKeyE(Key_827773D8 *k, unsigned char size, unsigned short index,
+                                  Handle_827773D8 *h, unsigned char flags)
+{
+    k->size = size;
+    k->handle = h;
+    k->index = index;
+    k->flags = (unsigned char)(flags & 3);
+}
+
 static __forceinline void setKey(Key_827773D8 *k, Handle_827773D8 *h, unsigned index, unsigned size,
                                  unsigned flags)
 {
@@ -212,12 +221,7 @@ Glyph_827773D8 *fn_827773D8(Cache_827773D8 *c, Handle_827773D8 *handle, unsigned
             fn_82761DE8(source);
             return result;
         }
-        {
-            Handle_827773D8 *owner = node->key.handle;
-            unsigned height = node->key.size;
-            unsigned glyph = node->key.index;
-            setKey(&key, owner, glyph, height, node->key.flags);
-        }
+        setKeyE(&key, node->key.size, node->key.index, node->key.handle, node->key.flags);
         fn_82774DB8(&c->table, &key);
         detach(node);
         recycle(&c->pool, node);
@@ -230,7 +234,7 @@ Glyph_827773D8 *fn_827773D8(Cache_827773D8 *c, Handle_827773D8 *handle, unsigned
     mem = fn_8267B890(c->heap, 0x44, 0);
     assign(&node->glyph, mem ? fn_82762AE0(mem, 0xf2) : 0);
 
-    bounds.y1 = bounds.x2 = bounds.x1 = bounds.y2 = 0.0f;
+    bounds.x1 = bounds.x2 = bounds.y2 = bounds.y1 = 0.0f;
     if (source->hinted)
         source->vt->bounds(source, &bounds);
     else

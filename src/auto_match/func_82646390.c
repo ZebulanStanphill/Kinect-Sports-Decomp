@@ -1,189 +1,192 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82637398();
-extern int fn_82639238();
-extern int fn_82639EA8();
-extern int fn_8263E9F0();
-extern int fn_82643B08();
-extern int fn_82645110();
-extern int fn_826458A0();
-extern int fn_82645EA8();
-extern int fn_8264F1D8();
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
+typedef struct {
+    float rgba[4];
+} Color_82646390;
 
+typedef struct {
+    unsigned int base, used, size;
+    unsigned int *cur, *end;
+    void *owner;
+} Buffer_82646390;
 
-unsigned __int64
-fn_82646390(unsigned __int64 param_1,int param_2,unsigned __int64 param_3,unsigned int *param_4,unsigned __int64 param_5
-             )
+typedef struct {
+    unsigned int left, top, right, bottom;
+} Rect_82646390;
 
+typedef struct {
+    unsigned int x, y;
+} Point_82646390;
+
+typedef struct {
+    char pad0[0x24];
+    unsigned int size;
+} Surface_82646390;
+
+typedef struct {
+    char pad00[0x30];
+    unsigned int *cursor;
+    int pad34;
+    unsigned int *limit;
+    char pad3c[0x2a90 - 0x3c];
+    /* The GPU updates this counter asynchronously. Match the volatile read in fn_82646AF0. */
+    volatile unsigned int *readPtr;
+    char pad2a94[0x20];
+    unsigned int predication, predicationCount;
+    unsigned char stateFlags, flags1, flags2, tiled;
+    char pad2ac0[0x2c3c - 0x2ac0];
+    unsigned int shift;
+    char pad2c40[0x304b - 0x2c40];
+    unsigned char suspended;
+    char pad304c[0x3148 - 0x304c];
+    Surface_82646390 *targets[5];
+    char pad315c[0x3218 - 0x315c];
+    float viewport[7];
+    Rect_82646390 scissor;
+    char pad3244[0x10];
+    unsigned int tile, x3258, tiling, mode;
+    Surface_82646390 *surface;
+    Surface_82646390 *savedTargets[5];
+    unsigned int count;
+    Rect_82646390 rects[15];
+    Point_82646390 offsets[15];
+    unsigned int indices[15];
+    unsigned int pitch, storagePitch, width, height, flags;
+    char pad3438[8];
+    Color_82646390 color;
+    float depth;
+    unsigned int stencil;
+    char pad3458[0x18];
+    Buffer_82646390 bufA;
+    char pad3488[0x60];
+    Buffer_82646390 bufB, cmd;
+} Device_82646390;
+
+extern unsigned int *fn_82645110(Device_82646390 *);
+extern unsigned int *fn_82643B08(Buffer_82646390 *);
+extern void fn_82639EA8(Device_82646390 *, const void *);
+extern void fn_82637398(Device_82646390 *, int);
+extern const unsigned int lbl_821CC030[];
+
+static __forceinline unsigned int *reserve(Buffer_82646390 *buf, int words)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  unsigned int *puVar4;
-  int iVar5;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  unsigned char bVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  struct { unsigned int first; unsigned int second; } stack_pair_70;
-
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  
-  if (param_4 == (unsigned int *)0x0) {
-    if ((param_5 & 0xffffffff) != 0) {
-      param_4 = (unsigned int *)(param_2 + 0x3280);
-      goto LAB_826463dc;
-    }
-  }
-  else {
-LAB_826463dc:
-    if (((param_5 & 0xffffffff) != 0) && (uVar9 = 0, *(int *)(param_2 + 0x327c) != 0)) {
-      uVar10 = 0;
-      do {
-        stack_pair_70.first = *param_4;
-        stack_pair_70.second = param_4[1];
-        uStack_68 = param_4[2];
-        uStack_64 = param_4[3];
-        uVar1 = *(unsigned int *)(*(int *)(param_2 + 0x3264) + 0x24);
-        if (uStack_68 == (uVar1 >> 0x12) + 1) {
-          uStack_68 = uStack_68 + 7 & 0xfffffff8;
-        }
-        if (uStack_64 == (uVar1 >> 3 & 0x7fff) + 1) {
-          uStack_64 = uStack_64 + 7 & 0xfffffff8;
-        }
-        fn_82645EA8(param_2,3 << (uVar10 & 0x3f));
-        fn_82639238(param_2,(~(unsigned __int64)*(unsigned char *)(param_2 + 0x2abf) & 0xffffffff) >> 4 & 2);
-        if (uVar9 < *(int *)(param_2 + 0x327c) - 1U) {
-          uVar6 = param_3;
-          if (*(int *)(param_2 + 0x3148) != 0) {
-            uVar6 = param_3 | 0x100;
-          }
-          if (*(int *)(param_2 + 0x3158) != 0) {
-            uVar6 = uVar6 | 0x200;
-          }
-          fn_8263E9F0((double)*(float *)(param_2 + 0x3450),param_2,uVar6,&stack_pair_70.first,0,0,
-                            param_5,param_4,0);
-        }
-        else {
-          fn_8263E9F0(param_1,param_2,param_3,&stack_pair_70.first,0,0,param_5,param_4,0);
-        }
-        uVar9 = uVar9 + 1;
-        param_4 = param_4 + 4;
-        uVar10 = uVar10 + 2;
-      } while (uVar9 < *(unsigned int *)(param_2 + 0x327c));
-    }
-  }
-  fn_82645EA8(param_2,0);
-  fn_82639238(param_2,2);
-  uVar9 = 0x1000000 << (*(unsigned int *)(param_2 + 0x2c3c) & 0x3f);
-  if ((*(unsigned int *)(param_2 + 0x3434) & 0x3f000000) != 0) {
-    uVar9 = *(unsigned int *)(param_2 + 0x3434) & 0x3f000000;
-  }
-  if (*(int *)(param_2 + 0x327c) == 1) {
-    fn_82645110(param_2);
-  }
-  else {
-    fn_82645EA8(param_2,0xffffffff80000000);
-    uVar10 = *(unsigned int *)(param_2 + 0x3500);
-    if (uVar10 == 0) {
-      lVar7 = 0;
-    }
-    else {
-      lVar7 = ((unsigned __int64)(uVar10 >> 0x14) + 0x200 & 0x1000) + ((unsigned __int64)uVar10 & 0x1fffffff) +
-              -0x40000000;
-    }
-    fn_826458A0(param_2,uVar9,0xffffffff8264ef50,lVar7);
-    fn_82645EA8(param_2,0);
-    fn_82645110(param_2);
-    puVar4 = *(unsigned int **)(param_2 + 0x350c);
-    if (*(unsigned int **)(param_2 + 0x3510) < puVar4 + 2) {
-      puVar4 = (unsigned int *)fn_82643B08(param_2 + 0x3500);
-    }
-    *puVar4 = 0x88000000;
-    puVar4[1] = 0x80000000;
-    *(unsigned int **)(param_2 + 0x350c) = puVar4 + 2;
-    puVar4 = *(unsigned int **)(param_2 + 0x350c);
-    if (*(unsigned int **)(param_2 + 0x3510) < puVar4 + 3) {
-      puVar4 = (unsigned int *)fn_82643B08(param_2 + 0x3500);
-    }
-    *puVar4 = 0x89000000;
-    uVar10 = *(unsigned int *)(param_2 + 0x3470);
-    if (uVar10 == 0) {
-      iVar5 = 0;
-    }
-    else {
-      iVar5 = ((uVar10 >> 0x14) + 0x200 & 0x1000) + (uVar10 & 0x1fffffff) + -0x40000000;
-    }
-    puVar4[1] = iVar5;
-    uVar10 = *(unsigned int *)(param_2 + 0x34e8);
-    if (uVar10 == 0) {
-      iVar5 = 0;
-    }
-    else {
-      iVar5 = ((uVar10 >> 0x14) + 0x200 & 0x1000) + (uVar10 & 0x1fffffff) + -0x40000000;
-    }
-    puVar4[2] = iVar5;
-    *(unsigned int **)(param_2 + 0x350c) = puVar4 + 3;
-  }
-  puVar4 = *(unsigned int **)(param_2 + 0x350c);
-  if (*(unsigned int **)(param_2 + 0x3510) < puVar4 + 1) {
-    puVar4 = (unsigned int *)fn_82643B08(param_2 + 0x3500);
-  }
-  *puVar4 = 0x87000000;
-  bVar8 = *(unsigned char *)(param_2 + 0x2abc);
-  *(unsigned int **)(param_2 + 0x350c) = puVar4 + 1;
-  *(unsigned int *)(param_2 + 0x3264) = 0;
-  *(unsigned int *)(param_2 + 0x325c) = 0;
-  *(unsigned char *)(param_2 + 0x2abc) = bVar8 & 0xdf;
-  *(unsigned char *)(param_2 + 0x2abf) = *(unsigned char *)(param_2 + 0x2abf) & 0xcf;
-  if ((((bVar8 & 8) == 0) && ((bVar8 & 4) == 0)) && (*(char *)(param_2 + 0x304b) == '\0')) {
-    if ((bVar8 & 0x10) == 0) {
-      if (((((*(unsigned char *)(param_2 + 0x2abc) & 0x20) == 0) ||
-           ((*(int *)(param_2 + 0x3268) != *(int *)(param_2 + 0x3148) &&
-            (*(int *)(param_2 + 0x3148) != 0)))) ||
-          ((*(int *)(param_2 + 0x326c) != *(int *)(param_2 + 0x314c) &&
-           (*(int *)(param_2 + 0x314c) != 0)))) ||
-         ((((*(int *)(param_2 + 0x3270) != *(int *)(param_2 + 0x3150) &&
-            (*(int *)(param_2 + 0x3150) != 0)) ||
-           ((*(int *)(param_2 + 0x3274) != *(int *)(param_2 + 0x3154) &&
-            (*(int *)(param_2 + 0x3154) != 0)))) ||
-          ((*(int *)(param_2 + 0x3278) != *(int *)(param_2 + 0x3158) &&
-           (*(int *)(param_2 + 0x3158) != 0)))))) {
-        bVar2 = false;
-      }
-      else {
-        bVar2 = true;
-      }
-    }
-    else {
-      bVar2 = true;
-    }
-    bVar8 = 1;
-    if (bVar2) goto LAB_826467e4;
-  }
-  bVar8 = 0;
-LAB_826467e4:
-  *(unsigned int *)(param_2 + 0x3258) = 0;
-  *(unsigned int *)(param_2 + 0x3254) = 0xffffffff;
-  *(unsigned int *)(param_2 + 0x2ab4) = 0;
-  *(unsigned int *)(param_2 + 0x2ab8) = 0;
-  *(unsigned char *)(param_2 + 0x2abc) = bVar8 | *(unsigned char *)(param_2 + 0x2abc) & 0xfe;
-  iVar5 = fn_8264F1D8(param_2,uVar9);
-  fn_82639EA8(param_2,0xffffffff821cc030);
-  if (iVar5 == 0) {
-    uVar3 = 0;
-  }
-  else {
-    fn_82637398(param_2,0);
-    uVar3 = 0xffffffff8007000e;
-  }
-  return uVar3;
+    unsigned int *p = buf->cur;
+    if (p + words > buf->end)
+        p = fn_82643B08(buf);
+    return p;
 }
 
+static __forceinline unsigned char TargetsUnchanged(Device_82646390 *device)
+{
+    if ((device->stateFlags & 0x20) &&
+        (device->savedTargets[0] == device->targets[0] || device->targets[0] == 0) &&
+        (device->savedTargets[1] == device->targets[1] || device->targets[1] == 0) &&
+        (device->savedTargets[2] == device->targets[2] || device->targets[2] == 0) &&
+        (device->savedTargets[3] == device->targets[3] || device->targets[3] == 0) &&
+        (device->savedTargets[4] == device->targets[4] || device->targets[4] == 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+static __forceinline unsigned char UsesSavedTargets(Device_82646390 *device)
+{
+    return (device->stateFlags & 0x10) ? 1 : TargetsUnchanged(device);
+}
+
+static __forceinline void resetTile(Device_82646390 *device)
+{
+    device->tiling = 0;
+    device->stateFlags =
+        (device->stateFlags & 0xfe) | ((!(device->stateFlags & 8) && !(device->stateFlags & 4) &&
+                                        !device->suspended && UsesSavedTargets(device)) &
+                                       1);
+    device->tile = -1;
+    device->x3258 = 0;
+    device->predication = 0;
+    device->predicationCount = 0;
+}
+
+extern void fn_8264EF50(void);
+extern void fn_826458A0(Device_82646390 *, unsigned int, void (*)(void), unsigned int);
+extern void fn_82645EA8(Device_82646390 *, unsigned int);
+extern int fn_8264F1D8(Device_82646390 *, unsigned int);
+extern void fn_82639238(Device_82646390 *, unsigned int);
+extern void fn_8263E9F0(Device_82646390 *, unsigned int, Rect_82646390 *, int, int, void *,
+                        const Rect_82646390 *, int, int, const Color_82646390 *, float, unsigned int, int);
+
+static __forceinline unsigned int gpuAddress(unsigned int p)
+{
+    if (!p)
+        return 0;
+    return (((p >> 20) + 0x200) & 0x1000) + (p & 0x1fffffff) - 0x40000000;
+}
+
+int fn_82646390(Device_82646390 *d, unsigned int flags, const Rect_82646390 *rects, void *target,
+                const Color_82646390 *color, float depth, unsigned int stencil, int options)
+{
+    unsigned int counter = *d->readPtr;
+    unsigned int *p;
+    unsigned int size, i;
+    int result;
+
+    if (!rects && target)
+        rects = d->rects;
+    if (target) {
+        for (i = 0; i < d->count; ++i) {
+            unsigned int dims = d->surface->size;
+            Rect_82646390 rect = rects[i];
+            if (rect.right == (dims >> 18) + 1)
+                rect.right = (rect.right + 7) & ~7;
+            if (rect.bottom == ((dims >> 3) & 0x7fff) + 1)
+                rect.bottom = (rect.bottom + 7) & ~7;
+            fn_82645EA8(d, 3u << (i * 2));
+            fn_82639238(d, (~(unsigned int)d->tiled >> 4) & 2);
+            if (i < d->count - 1) {
+                unsigned int mask = flags;
+                if (d->targets[0])
+                    mask |= 0x100;
+                if (d->targets[4])
+                    mask |= 0x200;
+                fn_8263E9F0(d, mask, &rect, 0, 0, target, &rects[i], 0, 0, &d->color, d->depth, d->stencil,
+                            0);
+            } else {
+                fn_8263E9F0(d, flags, &rect, 0, 0, target, &rects[i], 0, 0, color, depth, stencil, options);
+            }
+        }
+    }
+    fn_82645EA8(d, 0);
+    fn_82639238(d, 2);
+    size = 0x1000000u << d->shift;
+    if (d->flags & 0x3f000000)
+        size = d->flags & 0x3f000000;
+    if (d->count != 1) {
+        fn_82645EA8(d, 0x80000000);
+        fn_826458A0(d, size, fn_8264EF50, gpuAddress(d->cmd.base));
+        fn_82645EA8(d, 0);
+        fn_82645110(d);
+        p = reserve(&d->cmd, 2);
+        p[1] = 0x80000000;
+        p[0] = 0x88000000;
+        d->cmd.cur = p + 2;
+        p = reserve(&d->cmd, 3);
+        p[0] = 0x89000000;
+        p[1] = gpuAddress(d->bufA.base);
+        p[2] = gpuAddress(d->bufB.base);
+        d->cmd.cur = p + 3;
+    } else {
+        fn_82645110(d);
+    }
+    p = reserve(&d->cmd, 1);
+    *p = 0x87000000;
+    d->cmd.cur = p + 1;
+    d->surface = 0;
+    d->tiled &= 0xcf;
+    d->stateFlags &= 0xdf;
+    resetTile(d);
+    result = fn_8264F1D8(d, size);
+    fn_82639EA8(d, lbl_821CC030);
+    if (result) {
+        fn_82637398(d, 0);
+        return 0x8007000e;
+    }
+    return 0;
+}

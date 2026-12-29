@@ -40,12 +40,13 @@ static __forceinline unsigned int CountChannels_83045E00(unsigned int bits)
 int fn_83045E00(Buffer_83045E00 *input, Buffer_83045E00 *output, unsigned int capacity,
                 Resampler_83045E00 *state)
 {
+    Resampler_83045E00 *st = state;
     unsigned int remaining = capacity - state->writeOffset;
     unsigned int available = input->frames;
-    unsigned int base = state->step << 10;
-    unsigned int progress = state->progress;
-    unsigned int increment = state->increment;
-    unsigned int delta = state->targetStep - state->step;
+    unsigned int base = st->step << 10;
+    unsigned int progress = st->progress;
+    unsigned int increment = st->increment;
+    unsigned int delta = st->targetStep - st->step;
     unsigned int position, count, channels, channel, consumed, produced, i;
     __vector4 phase, advance, fraction, mask;
 
@@ -59,14 +60,14 @@ int fn_83045E00(Buffer_83045E00 *input, Buffer_83045E00 *output, unsigned int ca
         unsigned int current, limit, step;
         __vector4 a, b, sample;
 
-        progress = state->progress;
+        progress = st->progress;
         src = (const float *)input->data + input->stride * channel;
+        src += st->readOffset - 1;
         dst = (float *)output->data + output->stride * channel;
-        src += state->readOffset - 1;
         dst += state->writeOffset;
         start = dst;
         end = dst + remaining;
-        phase = __vspltw(__lvlx(&state->position, 0), 0);
+        phase = __vspltw(__lvlx(&st->position, 0), 0);
         mask = lbl_8217D9B0.value;
         fraction = __vcfux(__vand(phase, mask), 16);
         for (i = 0; i < 1024; i += 128)
@@ -76,7 +77,7 @@ int fn_83045E00(Buffer_83045E00 *input, Buffer_83045E00 *output, unsigned int ca
         count = remaining < limit ? remaining : limit;
         current = phase.u[0] >> 16;
         if (current == 0 && count) {
-            a = __lvlx(&state->last[channel], 0);
+            a = __lvlx(&st->last[channel], 0);
             b = __lvlx(src + 1, 0);
             do {
                 sample = __vmaddfp(__vsubfp(b, a), fraction, a);
@@ -112,22 +113,22 @@ int fn_83045E00(Buffer_83045E00 *input, Buffer_83045E00 *output, unsigned int ca
         produced = dst - start;
     }
 
-    state->progress = progress;
+    st->progress = progress;
     position = phase.u[0];
     consumed = (position >> 16) < available ? position >> 16 : available;
     if (consumed) {
         for (i = 0; i < channels; ++i) {
-            unsigned int index = input->stride * i + state->readOffset + consumed;
-            state->last[i] = ((const float *)input->data)[index - 1];
+            unsigned int index = input->stride * i + st->readOffset + consumed;
+            st->last[i] = ((const float *)input->data)[index - 1];
         }
     }
-    state->position = position - (consumed << 16);
+    st->position = position - (consumed << 16);
     input->frames -= consumed;
     output->frames = state->writeOffset + produced;
     if (consumed == available)
-        state->readOffset = 0;
+        st->readOffset = 0;
     else
-        state->readOffset += consumed;
+        st->readOffset += consumed;
     if (produced == remaining)
         return 45;
     state->writeOffset += produced;

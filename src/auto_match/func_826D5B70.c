@@ -1,171 +1,216 @@
-extern unsigned int *auStack_130;
-extern unsigned int *auStack_70;
-extern int fn_8267B890();
-extern int fn_8267C498();
-extern int fn_82681BF8();
-extern int fn_82681E98();
-extern int fn_826824B0();
-extern int fn_82687270();
-extern int fn_8268CC00();
-extern int fn_8268D758();
-extern int fn_826944C8();
-extern int fn_82695608();
-extern int fn_826957D0();
-extern int fn_826959C8();
-extern int fn_82696958();
-extern int fn_826972E0();
-extern int fn_8269A418();
-extern int fn_8269AD40();
-extern int fn_8269B718();
-extern int fn_8269F500();
-extern int fn_826A7398();
-extern int fn_826C59F8();
-extern int fn_826C7308();
-extern int fn_826D2B68();
-extern int fn_826D4148();
-extern int fn_826F6FF8();
-extern unsigned int iStack_13c;
-extern unsigned int iStack_d0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_140;
+typedef struct {
+    char *text;
+    int pad, refs;
+} String;
 
+typedef struct {
+    int pad[2];
+    String *name, *path;
+} Root;
 
-void fn_826D5B70(int param_1)
+typedef struct {
+    char pad[120];
+    Root *global;
+} Env;
 
+typedef struct {
+    char pad[120];
+    Root *root;
+} Context;
+
+typedef struct {
+    int pad;
+    unsigned char *result;
+    int unused[4];
+    Context *ctx;
+    int count;
+} Call;
+typedef struct Movie Movie;
+
+typedef struct {
+    int pad[5];
+    void (*update)(Movie *, int);
+    int rest[16];
+    Env *(*environment)(Movie *);
+} Table;
+
+struct Movie {
+    Table *vt;
+    char pad[8];
+    char log[116];
+    int root;
+};
+
+typedef struct {
+    int pad[2];
+    int (*type)(void *);
+} NodeVt;
+
+typedef struct {
+    int pad[2];
+    unsigned refs;
+    int padc;
+    NodeVt *vt;
+    char pad14[28];
+    void *image;
+} Bitmap;
+
+typedef struct {
+    void *obj;
+    char pad[60];
+    int depth;
+    int rest[3];
+} Info;
+
+typedef struct {
+    int pad[5];
+    void *heap;
+} Manager;
+
+typedef struct {
+    int pad[3];
+    void *def;
+} Binding;
+
+typedef struct {
+    int pad[7];
+    Binding *binding;
+} Resource;
+
+extern void fn_826959C8(void *);
+extern Movie *fn_826C59F8(Call *);
+extern unsigned fn_8269A418(Movie *);
+extern int fn_826957D0(Call *, int);
+extern Bitmap *fn_82696958(int, Context *);
+extern Root *fn_8269F500(Movie *);
+extern void fn_82681E98(void *, const char *, ...);
+extern double fn_826972E0(int, Context *);
+extern char lbl_831552E0[], lbl_83155190[], lbl_82196582[];
+extern void fn_82681BF8(Info *, int *, int, int, void *, int, void *, float, short, char, int);
+extern int fn_82695608(int, Context *);
+extern Manager *fn_826A7398(Context *);
+extern Resource *fn_826F6FF8(Manager *, void *, int, void *, int);
+extern void *fn_8267B890(void *, int, int);
+extern void *fn_826D4148(void *, void *, Resource *, Manager *, Movie *, int *, int);
+extern void fn_8268CC00(void *);
+extern void *fn_8268D758(void *);
+extern void fn_8269AD40(void *, Manager *);
+extern void fn_8269B718(void *, Manager *);
+extern void fn_826D2B68(void *, Info *, String **, int, int, int, int, int, int);
+extern void fn_826C7308(Movie *, Info *, void *, String **);
+extern void fn_826944C8(String *);
+extern void fn_8267C498(void *);
+extern void fn_82687270(Resource *);
+extern void fn_826824B0(Bitmap *);
+
+static __forceinline Root *root(Movie *m)
 {
-  unsigned char *puVar1;
-  unsigned int uVar2;
-  int *piVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar3;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  unsigned __int64 uVar4;
-  __int64 lVar10;
-  double dVar11;
-  double dVar12;
-  unsigned int uStack_140;
-  int iStack_13c;
-  __int64 lStack_138;
-  unsigned char auStack_130 [32];
-  int aiStack_110 [16];
-  int iStack_d0;
-  int aiStack_c0 [20];
-  unsigned char auStack_70 [112];
-  
-  puVar1 = *(unsigned char **)(param_1 + 4);
-  fn_826959C8(puVar1);
-  *puVar1 = 0;
-  piVar5 = (int *)fn_826C59F8(param_1);
-  if (piVar5 == (int *)0x0) {
-    return;
-  }
-  if (*(int *)(param_1 + 0x1c) < 2) {
-    return;
-  }
-  uVar6 = fn_8269A418(piVar5);
-  if (uVar6 < 8) {
-    return;
-  }
-  uVar2 = *(unsigned int *)(param_1 + 0x18);
-  uVar3 = fn_826957D0(param_1,0);
-  iVar7 = fn_82696958(uVar3,uVar2);
-  if (iVar7 != 0) {
-    *(unsigned int *)(iVar7 + 8) = *(int *)(iVar7 + 8) + 1U & 0x8fffffff;
-    iVar8 = (**(int (***)())(*(int *)(iVar7 + 0x10) + 8))(iVar7 + 0x10);
-    if (iVar8 == 0x1a) {
-      iVar8 = *(int *)(iVar7 + 0x30);
-      if (iVar8 == 0) {
-        iVar8 = piVar5[0x20];
-        if (iVar8 == 0) {
-          iVar8 = fn_8269F500(piVar5);
-        }
-        if (iVar8 == 0) {
-          iVar8 = (**(int (***)())(*piVar5 + 0x58))(piVar5);
-          iVar8 = *(int *)(iVar8 + 0x78);
-        }
-        fn_82681E98(piVar5 + 3,0xffffffff8200c414,**(unsigned int **)(iVar8 + 8));
-      }
-      else {
-        uVar2 = *(unsigned int *)(param_1 + 0x18);
-        uStack_140 = 1;
-        uVar3 = fn_826957D0(param_1,1);
-        dVar11 = (double)fn_826972E0(uVar3,uVar2);
-        lStack_138 = (__int64)(int)dVar11;
-        dVar12 = (double)lbl_821AAD20;
-        fn_82681BF8(dVar12,aiStack_110,&uStack_140,(unsigned __int64)(unsigned int)(int)dVar11 + 0x4000,1,
-                        0xffffffff831552e0,1,0xffffffff83155190);
-        if ((iStack_d0 < 0) || (0x7efffffd < iStack_d0)) {
-          iVar8 = piVar5[0x20];
-          if (iVar8 == 0) {
-            iVar8 = fn_8269F500(piVar5);
-          }
-          fn_82681E98(piVar5 + 3,0xffffffff8200c3d8,**(unsigned int **)(iVar8 + 0xc),iStack_d0);
-        }
-        else {
-          if (*(int *)(param_1 + 0x1c) < 4) {
-            uVar3 = 0;
-          }
-          else {
-            uVar2 = *(unsigned int *)(param_1 + 0x18);
-            uVar3 = fn_826957D0(param_1,3);
-            uVar3 = fn_82695608(uVar3,uVar2);
-          }
-          iVar9 = fn_826A7398(*(unsigned int *)(param_1 + 0x18));
-          iVar8 = fn_826F6FF8(iVar9,iVar8,uVar3,0xffffffff82196582,0);
-          if (iVar8 != 0) {
-            uVar4 = fn_8267B890(*(unsigned int *)(iVar9 + 0x14),0x1d8,0);
-            if ((uVar4 & 0xffffffff) == 0) {
-              uVar4 = 0;
-            }
-            else {
-              uStack_140 = 0x10001;
-              uVar4 = fn_826D4148(uVar4,*(unsigned int *)(*(int *)(iVar8 + 0x1c) + 0xc),iVar8,iVar9,
-                                    piVar5,&uStack_140,1);
-            }
-            if ((uVar4 & 0xffffffff) != 0) {
-              fn_8268CC00(auStack_130);
-              uStack_140 = 1;
-              uVar3 = fn_8268D758(auStack_70);
-              fn_82681BF8(dVar12,aiStack_c0,&uStack_140,1,0,uVar3,1,auStack_130);
-              iStack_13c = *(int *)(*(int *)(*(int *)(param_1 + 0x18) + 0x78) + 8);
-              *(int *)(iStack_13c + 8) = *(int *)(iStack_13c + 8) + 1;
-              fn_8269AD40(uVar4,iVar9);
-              fn_8269B718(uVar4,iVar9);
-              fn_826D2B68(uVar4,aiStack_c0,&iStack_13c,0,0,1,0,0);
-              fn_826C7308(piVar5,aiStack_110,uVar4,&iStack_13c);
-              (**(int (***)())(*piVar5 + 0x14))(piVar5,0);
-              lVar10 = (unsigned __int64)*(unsigned int *)(iStack_13c + 8) - 1;
-              *(int *)(iStack_13c + 8) = (int)lVar10;
-              if (lVar10 == 0) {
-                fn_826944C8(iStack_13c);
-              }
-              if (aiStack_c0[0] != 0) {
-                fn_8267C498();
-              }
-              fn_8267C498(uVar4);
-            }
-            fn_82687270(iVar8);
-          }
-        }
-        if (aiStack_110[0] != 0) {
-          fn_8267C498();
-        }
-      }
-      goto LAB_826d5f38;
-    }
-  }
-  iVar8 = piVar5[0x20];
-  if (iVar8 == 0) {
-    iVar8 = fn_8269F500(piVar5);
-  }
-  fn_82681E98(piVar5 + 3,0xffffffff8200c390,**(unsigned int **)(iVar8 + 0xc));
-  if (iVar7 == 0) {
-    return;
-  }
-LAB_826d5f38:
-  fn_826824B0(iVar7);
-  return;
+    int r = m->root;
+    if (r)
+        return (Root *)r;
+    return fn_8269F500(m);
 }
 
+void fn_826D5B70(Call *p)
+{
+    unsigned char *out = p->result;
+    Movie *m;
+    Bitmap *b;
+    void *image;
+    String *name, *str;
+    int kind;
+
+    struct {
+        char matrix[32];
+        Info info, child;
+        char buf[32];
+    } stack;
+
+    Context *ctx;
+    fn_826959C8(out);
+    *out = 0;
+    m = fn_826C59F8(p);
+    if (!m || p->count < 2 || fn_8269A418(m) < 8)
+        return;
+    ctx = p->ctx;
+    b = fn_82696958(fn_826957D0(p, 0), ctx);
+    if (b) {
+        unsigned *pRefs = &b->refs;
+        *pRefs = (*pRefs + 1) & 0x8fffffff;
+    }
+    if (!b || b->vt->type(&b->vt) != 26)
+        goto invalidArg;
+    if (!(image = b->image)) {
+
+        Root *r = root(m);
+        String **slot = r ? &r->name : &m->vt->environment(m)->global->name;
+        fn_82681E98(m->log, "Error: %s.attachBitmap() failed - no image set in BitmapData.\n", (*slot)->text);
+        goto release;
+    } else {
+        kind = 1;
+        ctx = p->ctx;
+        fn_82681BF8(&stack.info, &kind, (int)fn_826972E0(fn_826957D0(p, 1), ctx) + 0x4000, 1, lbl_831552E0, 1,
+                    lbl_83155190, 0.0f, 0, 0, 0);
+        if (stack.info.depth < 0 || stack.info.depth > 0x7efffffd) {
+            fn_82681E98(m->log, "Error: %s.attachBitmap() failed - depth (%d) must be >= 0\n",
+                        root(m)->path->text, stack.info.depth);
+            if (stack.info.obj)
+                fn_8267C498(stack.info.obj);
+            fn_826824B0(b);
+            return;
+        }
+        {
+            int smooth;
+            Manager *mgr;
+            Resource *res;
+            if (p->count >= 4) {
+                ctx = p->ctx;
+                smooth = fn_82695608(fn_826957D0(p, 3), ctx);
+            } else
+                smooth = 0;
+            mgr = fn_826A7398(p->ctx);
+            res = fn_826F6FF8(mgr, image, smooth, lbl_82196582, 0);
+            if (res) {
+                void *mem = fn_8267B890(mgr->heap, 0x1d8, 0);
+                void *obj;
+                if (mem) {
+                    Binding *binding = res->binding;
+                    kind = 0x10001;
+                    obj = fn_826D4148(mem, binding->def, res, mgr, m, &kind, 1);
+                } else
+                    obj = 0;
+                if (obj) {
+
+                    fn_8268CC00(stack.matrix);
+                    kind = 1;
+                    fn_82681BF8(&stack.child, &kind, 1, 0, fn_8268D758(stack.buf), 1, stack.matrix, 0.0f, 0,
+                                0, 0);
+                    name = p->ctx->root->name;
+                    name->refs++;
+                    fn_8269AD40(obj, mgr);
+                    fn_8269B718(obj, mgr);
+                    fn_826D2B68(obj, &stack.child, &name, 0, 0, 1, 0, 0, 0);
+                    fn_826C7308(m, &stack.info, obj, &name);
+                    m->vt->update(m, 0);
+                    str = name;
+                    if (--str->refs == 0)
+                        fn_826944C8(str);
+                    if (stack.child.obj)
+                        fn_8267C498(stack.child.obj);
+                    fn_8267C498(obj);
+                }
+                fn_82687270(res);
+            }
+        }
+        if (stack.info.obj)
+            fn_8267C498(stack.info.obj);
+        goto release;
+    }
+invalidArg:
+    fn_82681E98(m->log, "Error: %s.attachBitmap() failed - the argument is not a BitmapData.\n",
+                root(m)->path->text);
+    if (!b)
+        return;
+release:
+    fn_826824B0(b);
+}

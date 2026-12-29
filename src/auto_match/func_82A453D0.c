@@ -1,90 +1,91 @@
-typedef unsigned char bool;
-#define false 0
+typedef struct Entry_82A453D0 {
+    unsigned int first : 5;
+    unsigned int count : 5;
+    unsigned int pad0 : 22;
+    unsigned int wrapped : 1;
+    unsigned int pad1 : 1;
+    unsigned int halved : 1;
+    unsigned int pad2 : 29;
+    int pad8[7];
+    unsigned int pad3 : 27;
+    unsigned int base : 5;
+    int pad28[2];
+    int flagsDirty;
+    int pad34;
+    int baseDirty;
+    int pad3c[2];
+    unsigned char *buffer;
+    int pad48;
+    unsigned int consumed;
+    unsigned short pad50;
+    unsigned short offset;
+    char pad54[12];
+} Entry_82A453D0;
 
+typedef struct Table_82A453D0 {
+    int pad[2];
+    Entry_82A453D0 *entries;
+} Table_82A453D0;
 
-void fn_82A453D0(int param_1,int param_2,int param_3,int *param_4)
-
+static __forceinline unsigned int Advance(Entry_82A453D0 *e, unsigned int blocks)
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  bool bVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int *puVar11;
-  
-  param_2 = param_2 * 0x60;
-  puVar11 = (unsigned int *)(param_2 + *(int *)(param_1 + 8));
-  bVar4 = false;
-  uVar1 = *(unsigned short *)((int)puVar11 + 0x52);
-  *param_4 = (puVar11[9] & 0x1f) * 0x100 + puVar11[0x11] + (unsigned int)uVar1;
-  uVar2 = param_3 << (puVar11[1] >> 0x1d & 1) + 1;
-  uVar5 = 0;
-  uVar10 = uVar2;
-  if (uVar1 != 0) {
-    uVar5 = 0x100 - uVar1;
-    if (uVar2 < uVar5) {
-      uVar10 = 0;
-      *(unsigned short *)(param_2 + *(int *)(param_1 + 8) + 0x52) = (short)uVar2 + uVar1;
-      uVar5 = uVar2;
+    unsigned int next = e->base + blocks;
+    if (next >= e->count)
+        next = 0;
+    if (e->base != next) {
+        e->baseDirty = 1;
+        e->base = next;
     }
-    else {
-      *(unsigned short *)(param_2 + *(int *)(param_1 + 8) + 0x52) = 0;
-      uVar10 = puVar11[9] & 0x1f;
-      uVar9 = uVar10 + 1;
-      uVar9 = -(unsigned int)(uVar9 < (*puVar11 >> 0x16 & 0x1f)) & uVar9;
-      if (uVar10 != uVar9) {
-        puVar11[0xe] = 1;
-        puVar11[9] = uVar9 & 0x1f | puVar11[9] & 0xffffffe0;
-      }
-      if ((puVar11[1] & 0x80000000) != 0x80000000) {
-        puVar11[0xc] = 1;
-        puVar11[1] = puVar11[1] | 0x80000000;
-      }
-      bVar4 = uVar9 == 0;
-      uVar10 = -(unsigned int)!bVar4 & uVar2 - uVar5;
+    if (e->wrapped != 1) {
+        e->flagsDirty = 1;
+        e->wrapped = 1;
     }
-  }
-  uVar8 = (unsigned __int64)(uVar10 >> 8);
-  uVar2 = *puVar11;
-  uVar10 = uVar10 & 0xff;
-  uVar3 = (unsigned __int64)puVar11[9] & 0x1f;
-  uVar7 = (unsigned __int64)(uVar2 >> 0x1b);
-  uVar6 = 0;
-  if (uVar7 <= uVar3) {
-    if (uVar3 <= uVar7) {
-      if (((puVar11[1] & 0x80000000) != 0) && (bVar4)) goto LAB_82a45514;
-    }
-    uVar7 = (unsigned __int64)(uVar2 >> 0x16) & 0x1f;
-  }
-  uVar6 = uVar7 - uVar3;
-LAB_82a45514:
-  if (uVar8 != 0) {
-    if ((uVar6 & 0xffffffff) <= uVar8) {
-      uVar8 = uVar6;
-    }
-    uVar6 = uVar6 - uVar8;
-    uVar5 = (int)((uVar8 & 0xffffffff) << 8) + uVar5;
-    uVar8 = -(unsigned __int64)(uVar3 + uVar8 < ((unsigned __int64)(uVar2 >> 0x16) & 0x1f)) & uVar3 + uVar8;
-    if (uVar3 != (uVar8 & 0xffffffff)) {
-      puVar11[0xe] = 1;
-      puVar11[9] = (unsigned int)uVar8 & 0x1f | puVar11[9] & 0xffffffe0;
-    }
-    if ((puVar11[1] & 0x80000000) != 0x80000000) {
-      puVar11[0xc] = 1;
-      puVar11[1] = puVar11[1] | 0x80000000;
-    }
-  }
-  if ((uVar10 != 0) && ((uVar6 & 0xffffffff) != 0)) {
-    uVar5 = uVar10 + uVar5;
-    *(short *)(param_2 + *(int *)(param_1 + 8) + 0x52) = (short)uVar10;
-  }
-  param_2 = param_2 + *(int *)(param_1 + 8);
-  *(unsigned int *)(param_2 + 0x4c) = *(int *)(param_2 + 0x4c) + (uVar5 >> (puVar11[1] >> 0x1d & 1) + 1);
-  return;
+    return next;
 }
 
+unsigned int fn_82A453D0(Table_82A453D0 *self, int index, unsigned int samples, unsigned char **out)
+{
+    Entry_82A453D0 *e = &self->entries[index];
+    unsigned int offset = e->offset;
+    unsigned int used = 0;
+    unsigned char wrapped = 0;
+    unsigned int bytes, blocks, tail, available;
+    *out = e->buffer + (e->base << 8) + offset;
+    bytes = samples << (e->halved + 1);
+    if (offset) {
+        unsigned int left = 256 - offset;
+        if (bytes < left) {
+            self->entries[index].offset = (unsigned short)(bytes + offset);
+            used = bytes;
+            bytes = 0;
+        } else {
+            self->entries[index].offset = 0;
+            used = left;
+            bytes -= left;
+            wrapped = 0 == Advance(e, 1);
+            if (wrapped)
+                bytes = 0;
+        }
+    }
+    blocks = bytes >> 8;
+    tail = bytes & 255;
+    available = 0;
+    if (e->first > e->base)
+        available = e->first - e->base;
+    else if (e->first < e->base || !e->wrapped || !wrapped)
+        available = e->count - e->base;
+    if (blocks) {
+        if (blocks >= available)
+            blocks = available;
+        available -= blocks;
+        used += blocks << 8;
+        Advance(e, blocks);
+    }
+    if (tail && available) {
+        self->entries[index].offset = (unsigned short)tail;
+        used += tail;
+    }
+    samples = used >> (e->halved + 1);
+    self->entries[index].consumed += samples;
+    return samples;
+}
