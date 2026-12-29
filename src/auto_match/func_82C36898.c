@@ -1,310 +1,227 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Window_82C36898 {
+    char pad00[8];
+    short *lengths, *start;
+} Window_82C36898;
 
-extern void fn_82A81528();
-extern void fn_82C2F308();
-extern int fn_82C2F3A8();
-extern int fn_82C34E90();
-extern int fn_82C35FE8();
-extern int fn_82C36300();
-extern int memset();
+typedef struct Channel_82C36898 {
+    char pad00[0x28];
+    int coded;
+    int reserved;
+    int active;
+    int pad34;
+    int *samples;
+    char pad3c[0x72 - 0x3c];
+    short windowIndex, pad74, count;
+    char pad78[0x1a8 - 0x78];
+    Window_82C36898 *window;
+    char pad1ac[0x5b0 - 0x1ac];
+    int history[40];
+    int coefficients[40];
+} Channel_82C36898;
+typedef struct Decoder_82C36898 Decoder_82C36898;
 
-/* WARNING: Inlined function: __savegprlr_18 */
+struct Decoder_82C36898 {
+    char pad00[0x22];
+    unsigned short channels;
+    char pad24[0x78 - 0x24];
+    int useFilter;
+    char pad7c[0xa4 - 0x7c];
+    int filterReady;
+    short order;
+    char padAA[6];
+    int trackOffsets, postprocess, stereo;
+    char padBC[0xc];
+    signed char shift;
+    char padC9;
+    short sample;
+    int mode;
+    short format;
+    char padD2[0x140 - 0xd2];
+    Channel_82C36898 *channel;
+    char pad144[0x20];
+    int *offsets;
+    int pad168;
+    int *values, *enabled;
+    char pad174[0x1f4 - 0x174];
+    void (*prepare)(Decoder_82C36898 *, void *, int *, int *, int);
+    void (*transform)(Decoder_82C36898 *, void *, int *, int *);
+    char pad1fc[0x244 - 0x1fc];
+    short count;
+    short pad246;
+    short *indices;
+    char pad24c[0x290 - 0x24c];
+    int transformChannels;
+    int pad294;
+    unsigned char transformState[1];
+};
 
-int fn_82C36898(int *param_1)
+typedef struct Frame_82C36898 {
+    Decoder_82C36898 *decoder;
+    char pad04[0x10];
+    int ready;
+    char pad18[0xc];
+    int stage;
+    char pad28[0x20];
+    int channelStage, codeStage;
+    char pad50[0x94 - 0x50];
+    short subframe, channel;
+    char pad98[0x30];
+    unsigned int quotient, width, pending;
+} Frame_82C36898;
 
+extern int fn_82C34E90(Frame_82C36898 *);
+extern int fn_82C36300(Decoder_82C36898 *, Frame_82C36898 *, Channel_82C36898 *);
+extern int fn_82C35FE8(Decoder_82C36898 *, Frame_82C36898 *, Channel_82C36898 *);
+extern void *memset(void *, int, unsigned int);
+extern void fn_82C2F3A8(Decoder_82C36898 *);
+extern void fn_82C2F308(Decoder_82C36898 *);
+extern void fn_82A81528(Decoder_82C36898 *, int *, int *, int *, int *, int, short);
+
+int fn_82C36898(Frame_82C36898 *self)
 {
-  ushort uVar1;
-  void *pvVar2;
-  uint uVar3;
-  undefined4 *puVar4;
-  int *piVar5;
-  short *psVar6;
-  int iVar7;
-  short sVar8;
-  int iVar9;
-  int iVar10;
-  uint uVar11;
-  int iVar13;
-  int iVar14;
-  int *piVar15;
-  int lVar12;
-  short sVar16;
-  int iVar17;
-  int iVar18;
-  void *pvVar19;
-  int iVar20;
-  
-  iVar20 = param_1[9];
-  pvVar2 = (void *)*param_1;
-  iVar7 = 0;
-  do {
-    if (iVar20 == 8) {
-      return iVar7;
-    }
-    uVar3 = param_1[9];
-    if (((uVar3 < 8) && (uVar3 != 1)) && (uVar3 != 2)) {
-      if (uVar3 == 3) {
-        if (*(int *)((int)pvVar2 + 0xcc) == 0) {
-          if (param_1[5] == 0) {
-            return -0x7ffbfffe;
-          }
-          if (*(short *)((int)param_1 + 0x96) < *(short *)((int)pvVar2 + 0x244)) {
-            do {
-              iVar20 = *(short *)(*(short *)((int)param_1 + 0x96) * 2 +
-                                 *(int *)((int)pvVar2 + 0x248)) * 0x6f0 +
-                       *(int *)((int)pvVar2 + 0x140);
-              if ((*(int *)(iVar20 + 0x28) != 0) &&
-                 (iVar7 = fn_82C36300(pvVar2,param_1,iVar20), iVar7 < 0)) {
-                return iVar7;
-              }
-              if (*(short *)(iVar20 + 0x76) < *(short *)(*param_1 + 0xca)) {
-                return -0x7ffbfffe;
-              }
-              param_1[0x12] = 0;
-              *(undefined2 *)(param_1 + 0x25) = 0;
-              *(undefined2 *)(*param_1 + 0xca) = 0;
-              sVar16 = *(short *)((int)param_1 + 0x96) + 1;
-              param_1[0x13] = 0;
-              param_1[0x32] = 0;
-              param_1[0x34] = 0;
-              *(short *)((int)param_1 + 0x96) = sVar16;
-            } while (sVar16 < *(short *)((int)pvVar2 + 0x244));
-          }
-          param_1[9] = 6;
-          *(undefined2 *)((int)param_1 + 0x96) = 0;
-        }
-        else {
-          if (*(int *)((int)pvVar2 + 0xcc) == 1) {
-            if (*(short *)((int)param_1 + 0x96) < *(short *)((int)pvVar2 + 0x244)) {
-              do {
-                pvVar19 = (void *)(*(short *)(*(short *)((int)param_1 + 0x96) * 2 +
-                                             *(int *)((int)pvVar2 + 0x248)) * 0x6f0 +
-                                  *(int *)((int)pvVar2 + 0x140));
-                iVar7 = fn_82C35FE8(pvVar2,param_1,pvVar19);
-                if (iVar7 < 0) {
-                  return iVar7;
-                }
-                if (*(short *)((int)pvVar19 + 0x76) < *(short *)(*param_1 + 0xca)) {
-                  return -0x7ffbfffe;
-                }
-                param_1[0x12] = 0;
-                *(undefined2 *)(*param_1 + 0xca) = 0;
-                sVar16 = *(short *)((int)param_1 + 0x96) + 1;
-                *(short *)((int)param_1 + 0x96) = sVar16;
-              } while (sVar16 < *(short *)((int)pvVar2 + 0x244));
-            }
-            param_1[9] = 7;
-          }
-          *(undefined2 *)((int)param_1 + 0x96) = 0;
-        }
-      }
-      else if ((uVar3 != 4) && (uVar3 != 5)) {
-        if (uVar3 == 6) {
-          *(undefined2 *)((int)param_1 + 0x96) = 0;
-          sVar16 = *(short *)((int)pvVar2 + 0x244);
-          if (0 < sVar16) {
-            do {
-              iVar20 = *(short *)(*(short *)((int)param_1 + 0x96) * 2 +
-                                 *(int *)((int)pvVar2 + 0x248)) * 0x6f0 +
-                       *(int *)((int)pvVar2 + 0x140);
-              if (*(int *)(iVar20 + 0x28) == 0) {
-                memset(((longlong)**(short **)(*(int *)(iVar20 + 0x1a8) + 0xc) & 0x3fffffffU) * 4 +
-                       (ulonglong)*(uint *)(iVar20 + 0x38),0,
-                       ((longlong)*(short *)(iVar20 + 0x76) & 0x3fffffffU) << 2);
-                *(undefined4 *)(iVar20 + 0x30) = 0;
-              }
-              sVar8 = *(short *)((int)param_1 + 0x96) + 1;
-              *(short *)((int)param_1 + 0x96) = sVar8;
-              sVar16 = *(short *)((int)pvVar2 + 0x244);
-            } while (sVar8 < sVar16);
-          }
-          if (*(int *)((int)pvVar2 + 0x290) == 1) {
-            uVar1 = *(ushort *)((int)pvVar2 + 0x22);
-            iVar20 = *(int *)((int)pvVar2 + 0x16c);
-            iVar9 = *(int *)((int)pvVar2 + 0x170);
-            if ((int)sVar16 != (uint)uVar1) {
-              return -0x7ffbfffe;
-            }
-            iVar18 = 0;
-            iVar17 = (int)*(short *)(**(short **)((int)pvVar2 + 0x248) * 0x6f0 +
-                                     *(int *)((int)pvVar2 + 0x140) + 0x76);
-            if (0 < iVar17) {
-              do {
-                if (uVar1 != 0) {
-                  iVar10 = 0;
-                  do {
-                    iVar13 = iVar10 * 0x6f0 + *(int *)((int)pvVar2 + 0x140);
-                    iVar14 = iVar10 * 4;
-                    *(undefined4 *)(iVar14 + iVar20) =
-                         *(undefined4 *)
-                          ((**(short **)(*(int *)(iVar13 + 0x1a8) + 0xc) + iVar18) * 4 +
-                          *(int *)(iVar13 + 0x38));
-                    if (*(int *)(iVar13 + 0x28) == 0) {
-                      *(undefined4 *)(iVar14 + iVar9) = 0;
+    Decoder_82C36898 *decoder = self->decoder;
+    int hr = 0;
+    short i;
+    int j;
+    Channel_82C36898 *channel;
+    while (self->stage != 8) {
+        switch (self->stage) {
+        case 0:
+            hr = fn_82C34E90(self);
+            if (hr < 0)
+                goto done;
+            self->stage = 3;
+            self->channel = 0;
+            self->channelStage = 0;
+            self->subframe = 0;
+            self->decoder->sample = 0;
+            self->codeStage = 0;
+            self->quotient = 0;
+            self->pending = 0;
+            break;
+        case 3:
+            if (decoder->mode == 0) {
+                if (!self->ready)
+                    goto invalid;
+                for (; self->channel < decoder->count; self->channel++) {
+                    channel = &decoder->channel[decoder->indices[self->channel]];
+                    if (channel->coded) {
+                        hr = fn_82C36300(decoder, self, channel);
+                        if (hr < 0)
+                            goto done;
                     }
-                    else {
-                      *(undefined4 *)(iVar14 + iVar9) = 1;
+                    if (self->decoder->sample > channel->count)
+                        goto invalid;
+                    self->channelStage = 0;
+                    self->subframe = 0;
+                    self->decoder->sample = 0;
+                    self->codeStage = 0;
+                    self->quotient = 0;
+                    self->pending = 0;
+                }
+                self->stage = 6;
+            } else if (decoder->mode == 1) {
+                for (; self->channel < decoder->count; self->channel++) {
+                    channel = &decoder->channel[decoder->indices[self->channel]];
+                    hr = fn_82C35FE8(decoder, self, channel);
+                    if (hr < 0)
+                        goto done;
+                    if (self->decoder->sample > channel->count)
+                        goto invalid;
+                    self->channelStage = 0;
+                    self->decoder->sample = 0;
+                }
+                self->stage = 7;
+            }
+            self->channel = 0;
+            break;
+        case 6:
+            for (self->channel = 0; self->channel < decoder->count; self->channel++) {
+                channel = &decoder->channel[decoder->indices[self->channel]];
+                if (!channel->coded) {
+                    memset(channel->samples + *channel->window->start, 0, channel->count * sizeof(int));
+                    channel->active = 0;
+                }
+            }
+            if (decoder->transformChannels == 1) {
+                int *values = decoder->values;
+                int *enabled = decoder->enabled;
+                int count = decoder->channel[decoder->indices[0]].count;
+                if (decoder->count != decoder->channels)
+                    goto invalid;
+                for (j = 0; j < count; j++) {
+                    for (i = 0; i < decoder->channels; i++) {
+                        channel = &decoder->channel[i];
+                        values[i] = channel->samples[*channel->window->start + j];
+                        if (!channel->coded)
+                            enabled[i] = 0;
+                        else
+                            enabled[i] = 1;
                     }
-                    sVar16 = (short)iVar10 + 1;
-                    iVar10 = (int)sVar16;
-                  } while ((int)sVar16 < (int)(uint)*(ushort *)((int)pvVar2 + 0x22));
+                    decoder->prepare(decoder, decoder->transformState, values, enabled, 1);
+                    decoder->transform(decoder, decoder->transformState, values, enabled);
+                    for (i = 0; i < decoder->channels; i++) {
+                        channel = &decoder->channel[i];
+                        channel->samples[*channel->window->start + j] = values[i];
+                    }
                 }
-                (**(code **)((int)pvVar2 + 500))(pvVar2,(int)pvVar2 + 0x298,iVar20,iVar9,1);
-                (**(code **)((int)pvVar2 + 0x1f8))(pvVar2,(int)pvVar2 + 0x298,iVar20,iVar9);
-                uVar1 = 0;
-                if (*(short *)((int)pvVar2 + 0x22) != 0) {
-                  iVar14 = 0;
-                  iVar10 = 0;
-                  do {
-                    puVar4 = (undefined4 *)(iVar10 + iVar20);
-                    iVar13 = iVar14 * 0x6f0 + *(int *)((int)pvVar2 + 0x140);
-                    sVar16 = (short)iVar14 + 1;
-                    iVar14 = (int)sVar16;
-                    iVar10 = iVar14 << 2;
-                    *(undefined4 *)
-                     ((**(short **)(*(int *)(iVar13 + 0x1a8) + 0xc) + iVar18) * 4 +
-                     *(int *)(iVar13 + 0x38)) = *puVar4;
-                    uVar1 = *(ushort *)((int)pvVar2 + 0x22);
-                  } while ((int)sVar16 < (int)(uint)uVar1);
+            }
+            if (decoder->stereo == 1 && decoder->count == 2) {
+                Channel_82C36898 *mid = &decoder->channel[decoder->indices[0]];
+                Channel_82C36898 *side = &decoder->channel[decoder->indices[1]];
+                int *left = mid->samples + *mid->window->start;
+                int *right = side->samples + *side->window->start;
+                unsigned int count = mid->count;
+                unsigned int k;
+                for (k = 0; k < count; k++) {
+                    left[k] -= right[k] >> 1;
+                    right[k] += left[k];
                 }
-                iVar18 = iVar18 + 1;
-              } while (iVar18 < iVar17);
             }
-          }
-          if ((*(int *)((int)pvVar2 + 0xb8) == 1) && (*(short *)((int)pvVar2 + 0x244) == 2)) {
-            iVar9 = **(short **)((int)pvVar2 + 0x248) * 0x6f0 + *(int *)((int)pvVar2 + 0x140);
-            iVar20 = (*(short **)((int)pvVar2 + 0x248))[1] * 0x6f0 + *(int *)((int)pvVar2 + 0x140);
-            uVar11 = (ulonglong)*(short *)(iVar9 + 0x76);
-            piVar15 = (int *)(**(short **)(*(int *)(iVar20 + 0x1a8) + 0xc) * 4 +
-                             *(int *)(iVar20 + 0x38));
-            if ((uVar11 & 0xffffffff) != 0) {
-              iVar20 = (**(short **)(*(int *)(iVar9 + 0x1a8) + 0xc) * 4 + *(int *)(iVar9 + 0x38)) -
-                       (int)piVar15;
-              do {
-                iVar9 = *(int *)(iVar20 + (int)piVar15) - (*piVar15 >> 1);
-                *(int *)(iVar20 + (int)piVar15) = iVar9;
-                *piVar15 = *piVar15 + iVar9;
-                piVar15 = piVar15 + 1;
-                uVar11 = uVar11 - 1;
-              } while (uVar11 != 0);
+            if (decoder->count != decoder->channels)
+                goto invalid;
+            if (decoder->postprocess == 1)
+                fn_82C2F3A8(decoder);
+            if (decoder->format != 1)
+                fn_82C2F308(decoder);
+            if (decoder->useFilter == 1 && decoder->filterReady == 1) {
+                for (i = 0; i < decoder->count; i++) {
+                    channel = &decoder->channel[decoder->indices[i]];
+                    fn_82A81528(decoder, channel->samples, channel->coefficients, channel->samples,
+                                channel->history, channel->count, decoder->order);
+                }
             }
-          }
-          if ((int)*(short *)((int)pvVar2 + 0x244) != (uint)*(ushort *)((int)pvVar2 + 0x22)) {
-            return -0x7ffbfffe;
-          }
-          if (*(int *)((int)pvVar2 + 0xb4) == 1) {
-            fn_82C2F3A8(pvVar2);
-          }
-          if (*(short *)((int)pvVar2 + 0xd0) != 1) {
-            fn_82C2F308(pvVar2);
-          }
-          if (((*(int *)((int)pvVar2 + 0x78) == 1) && (*(int *)((int)pvVar2 + 0xa4) == 1)) &&
-             (0 < *(short *)((int)pvVar2 + 0x244))) {
-            iVar9 = 0;
-            iVar20 = 0;
-            do {
-              iVar20 = *(short *)(iVar20 + *(int *)((int)pvVar2 + 0x248)) * 0x6f0 +
-                       *(int *)((int)pvVar2 + 0x140);
-              fn_82A81528(pvVar2,*(void **)(iVar20 + 0x38),(void *)(iVar20 + 0x650),
-                          *(void **)(iVar20 + 0x38),(void *)(iVar20 + 0x5b0),
-                          (int)*(short *)(iVar20 + 0x76),*(short *)((int)pvVar2 + 0xa8));
-              sVar16 = (short)iVar9 + 1;
-              iVar9 = (int)sVar16;
-              iVar20 = iVar9 << 1;
-            } while (sVar16 < *(short *)((int)pvVar2 + 0x244));
-          }
-          param_1[9] = 7;
+            self->stage = 7;
+            break;
+        case 7:
+            if (decoder->shift) {
+                for (i = 0; i < decoder->count; i++) {
+                    int *samples;
+                    int count;
+                    channel = &decoder->channel[decoder->indices[i]];
+                    samples = channel->samples + *channel->window->start;
+                    count = channel->count;
+                    for (j = 0; j < count; j++)
+                        samples[j] <<= decoder->shift;
+                }
+            }
+            for (i = 0; i < decoder->count; i++) {
+                channel = &decoder->channel[decoder->indices[i]];
+                *channel->window->start += channel->window->lengths[channel->windowIndex];
+            }
+            if (decoder->trackOffsets == 1) {
+                for (i = 0; i < decoder->count; i++) {
+                    short index = decoder->indices[i];
+                    decoder->offsets[index] += decoder->channel[index].count;
+                }
+            }
+            self->stage = 8;
+            break;
         }
-        else if (uVar3 == 0) {
-          iVar7 = fn_82C34E90(param_1);
-          if (iVar7 < 0) {
-            return iVar7;
-          }
-          param_1[9] = 3;
-          *(undefined2 *)((int)param_1 + 0x96) = 0;
-          param_1[0x12] = 0;
-          *(undefined2 *)(param_1 + 0x25) = 0;
-          *(undefined2 *)(*param_1 + 0xca) = 0;
-          param_1[0x13] = 0;
-          param_1[0x32] = 0;
-          param_1[0x34] = 0;
-        }
-        else {
-          if ((*(char *)((int)pvVar2 + 200) != '\0') && (0 < *(short *)((int)pvVar2 + 0x244))) {
-            iVar9 = 0;
-            iVar20 = 0;
-            do {
-              iVar20 = *(short *)(iVar20 + *(int *)((int)pvVar2 + 0x248)) * 0x6f0 +
-                       *(int *)((int)pvVar2 + 0x140);
-              lVar12 = (longlong)*(short *)(iVar20 + 0x76);
-              if (0 < *(short *)(iVar20 + 0x76)) {
-                piVar15 = (int *)(**(short **)(*(int *)(iVar20 + 0x1a8) + 0xc) * 4 +
-                                  *(int *)(iVar20 + 0x38) + -4);
-                do {
-                  piVar5 = piVar15 + 1;
-                  piVar15 = piVar15 + 1;
-                  *piVar15 = *piVar5 << ((int)*(char *)((int)pvVar2 + 200) & 0x3fU);
-                  lVar12 = lVar12 + -1;
-                } while (lVar12 != 0);
-              }
-              sVar16 = (short)iVar9 + 1;
-              iVar9 = (int)sVar16;
-              iVar20 = iVar9 << 1;
-            } while (sVar16 < *(short *)((int)pvVar2 + 0x244));
-          }
-          sVar16 = *(short *)((int)pvVar2 + 0x244);
-          if (0 < sVar16) {
-            iVar9 = 0;
-            iVar20 = 0;
-            do {
-              sVar8 = (short)iVar9 + 1;
-              iVar9 = (int)sVar8;
-              psVar6 = (short *)(iVar20 + *(int *)((int)pvVar2 + 0x248));
-              iVar20 = iVar9 << 1;
-              iVar18 = *psVar6 * 0x6f0 + *(int *)((int)pvVar2 + 0x140);
-              iVar17 = *(int *)(iVar18 + 0x1a8);
-              psVar6 = *(short **)(iVar17 + 0xc);
-              *psVar6 = *(short *)(*(short *)(iVar18 + 0x72) * 2 + *(int *)(iVar17 + 8)) + *psVar6;
-              sVar16 = *(short *)((int)pvVar2 + 0x244);
-            } while (sVar8 < sVar16);
-          }
-          if ((*(int *)((int)pvVar2 + 0xb0) == 1) && (0 < sVar16)) {
-            iVar9 = 0;
-            iVar20 = 0;
-            do {
-              sVar8 = (short)iVar9 + 1;
-              iVar9 = (int)sVar8;
-              sVar16 = *(short *)(iVar20 + *(int *)((int)pvVar2 + 0x248));
-              iVar20 = iVar9 << 1;
-              iVar17 = sVar16 * 4;
-              *(int *)(iVar17 + *(int *)((int)pvVar2 + 0x164)) =
-                   (int)*(short *)(sVar16 * 0x6f0 + *(int *)((int)pvVar2 + 0x140) + 0x76) +
-                   *(int *)(iVar17 + *(int *)((int)pvVar2 + 0x164));
-            } while (sVar8 < *(short *)((int)pvVar2 + 0x244));
-          }
-          param_1[9] = 8;
-        }
-      }
     }
-    iVar20 = param_1[9];
-  } while( true );
+    return hr;
+invalid:
+    hr = 0x80040002;
+done:
+    return hr;
 }

@@ -88,9 +88,10 @@ void fn_82E90960(char *p, int arg, int *outReset)
     bytes = ((39 - bits->bitsLeft) >> 3) + (I(0x1ec8) >> 3) + bits->bytes;
     I(0x1f58) = 0;
     I(0x1e00) += bytes;
-    if (I(0x1dac) == 2)
-        I(0x890) += bytes;
-    else if (I(0x1dac) == 3) {
+    if (I(0x1dac) == 2) {
+        int *p890 = &I(0x890);
+        *p890 += bytes;
+    } else if (I(0x1dac) == 3) {
         I(0x1ae0) += I(0xaf0) == 0;
         F(__int64, 0x1bf8) += bytes;
         if (!F(unsigned int, 0x1c10) && !I(0xaf0))

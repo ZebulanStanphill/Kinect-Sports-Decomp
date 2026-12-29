@@ -1,108 +1,86 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82230218();
-extern int fn_82230300();
-extern int fn_82459C60();
+typedef struct Endpoint_82459A68 {
+    char host[28], path[28];
+    int port;
+    unsigned char data[32];
+    int flags;
+} Endpoint_82459A68;
+
+typedef struct Request_82459A68 {
+    double started;
+    char pad08[0x18];
+    unsigned int socket;
+    Endpoint_82459A68 endpoint;
+    int state;
+    char pad88[0x14];
+    char address[16];
+} Request_82459A68;
+typedef struct Resolver_82459A68 Resolver_82459A68;
+
+struct Resolver_82459A68 {
+    struct {
+        void *slot0;
+        int (*resolve)(Resolver_82459A68 *, void *);
+    } *vt;
+};
+
+extern void fn_82230218(void *, const void *, unsigned int, unsigned int);
+extern void fn_82230300(void *, int, int);
+extern void fn_82459C60(Request_82459A68 *);
 extern double fn_82522FF0(void);
-extern int socket();
-extern int ioctlsocket();
-extern int setsockopt();
-extern int connect();
-extern int WSAGetLastError();
+extern unsigned int socket(int, int, int);
+extern int setsockopt(unsigned int, int, int, const void *, int);
+extern int ioctlsocket(unsigned int, unsigned int, unsigned int *);
+extern int connect(unsigned int, const void *, int);
+extern int WSAGetLastError(void);
 
-
-void fn_82459A68(undefined8 *param_1,int param_2,int *param_3)
-
+static __forceinline void Assign(Endpoint_82459A68 *dest, Endpoint_82459A68 *source)
 {
-  unsigned uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int lVar4;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 auStack_44 [1];
-  
-  char *str=(char *)param_1+0x24;
-  fn_82230218(str,param_2,0,0xffffffff);
-  fn_82230218(str+0x1c,param_2 + 0x1c,0,0xffffffff);
-  iVar2 = 0;
-  lVar4 = 0x20;
-  *(undefined4 *)((int)param_1 + 0x5c) = *(undefined4 *)(param_2 + 0x38);
-  do {
-    *(undefined1 *)(str + iVar2 + 0x3c) = *(undefined1 *)(param_2 + 0x3c + iVar2);
-    iVar2 = iVar2 + 1;
-    lVar4 = lVar4 + -1;
-  } while (lVar4 != 0);
-  *(undefined4 *)(str+0x5c) = *(undefined4 *)(param_2 + 0x5c);
-  fn_82459C60(param_1);
-  if (*(unsigned *)(param_1 + 4) == 0) {
-    uVar1 = socket(2,1,6);
-    *(int *)(param_1 + 4) = (int)uVar1;
-    if ((int)uVar1 != -1) {
-      uStack_50 = 1;
-      uStack_4c = 120000;
-      uStack_48 = 120000;
-      iVar2 = setsockopt(uVar1,0xffff,4,&uStack_50,4);
-      if (((iVar2 == 0) &&
-          (iVar2 = setsockopt(*(undefined4 *)(param_1 + 4),0xffff,0x1005,&uStack_4c,4), iVar2 == 0
-          )) && (iVar2 = setsockopt(*(undefined4 *)(param_1 + 4),0xffff,0x1006,&uStack_48,4),
-                iVar2 == 0)) {
-        auStack_44[0] = 1;
-        iVar2 = ioctlsocket(*(undefined4 *)(param_1 + 4),0x8004667e,auStack_44);
-        if (iVar2 == 0) goto LAB_82459bb4;
-      }
-      *(undefined4 *)(param_1 + 4) = 0xffffffff;
-    }
-  }
-LAB_82459bb4:
-  if (*(int *)(param_1 + 4) != -1) {
-    iVar2 = (*(code *)(*param_3 + 4))(param_3,(int)param_1 + 0x9c);
-    if (iVar2 < 0) {
-      *(undefined4 *)((int)param_1 + 0x84) = 0xd;
-      fn_82459C60(param_1);
-      goto LAB_82459c34;
-    }
-    iVar2 = connect(*(undefined4 *)(param_1 + 4),(int)param_1 + 0x9c,0x10);
-    if (iVar2 == -1 && WSAGetLastError() != 0x2733) {
-      *(undefined4 *)((int)param_1 + 0x84) = 0xd;
-      fn_82459C60(param_1);
-      goto LAB_82459c34;
-    }
-    *(double *)param_1 = fn_82522FF0();
-    uVar3 = 2;
-  } else {
-    uVar3 = 0xd;
-  }
-  *(undefined4 *)((int)param_1 + 0x84) = uVar3;
-LAB_82459c34:
-  fn_82230300(param_2 + 0x1c,1,0);
-  fn_82230300(param_2,1,0);
-  return;
+    unsigned int i;
+    fn_82230218(dest->host, source->host, 0, -1);
+    fn_82230218(dest->path, source->path, 0, -1);
+    dest->port = source->port;
+    for (i = 0; i < 32; i++)
+        dest->data[i] = source->data[i];
+    dest->flags = source->flags;
 }
 
+void fn_82459A68(Request_82459A68 *self, Endpoint_82459A68 *source, Resolver_82459A68 *resolver)
+{
+    Endpoint_82459A68 *dest = &self->endpoint;
+    Assign(dest, source);
+    fn_82459C60(self);
+    if (!self->socket) {
+        self->socket = socket(2, 1, 6);
+        if (self->socket != -1) {
+            int reuse = 1, sendTimeout = 120000, receiveTimeout = 120000;
+            if (!setsockopt(self->socket, 0xffff, 4, &reuse, 4) &&
+                !setsockopt(self->socket, 0xffff, 0x1005, &sendTimeout, 4) &&
+                !setsockopt(self->socket, 0xffff, 0x1006, &receiveTimeout, 4)) {
+                unsigned int nonblocking = 1;
+                if (!ioctlsocket(self->socket, 0x8004667e, &nonblocking))
+                    goto configured;
+            }
+            self->socket = -1;
+        }
+    }
+configured:
+    if (self->socket != -1) {
+        if (resolver->vt->resolve(resolver, self->address) < 0) {
+            self->state = 13;
+            fn_82459C60(self);
+            goto done;
+        }
+        if (connect(self->socket, self->address, 16) == -1 && WSAGetLastError() != 10035) {
+            self->state = 13;
+            fn_82459C60(self);
+            goto done;
+        }
+        self->started = fn_82522FF0();
+        self->state = 2;
+    } else {
+        self->state = 13;
+    }
+done:
+    fn_82230300(source->path, 1, 0);
+    fn_82230300(source->host, 1, 0);
+}

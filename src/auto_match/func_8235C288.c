@@ -1,125 +1,115 @@
+typedef struct Movie_8235C288 {
+    void *movie;
+    void *rep;
+} Movie_8235C288;
+
+typedef struct Hud_8235C288 {
+    char pad[12];
+    Movie_8235C288 *players;
+} Hud_8235C288;
+
+typedef struct Team_8235C288 {
+    char pad[8];
+    unsigned int count;
+    char padC[0x48 - 12];
+    void *events;
+} Team_8235C288;
+
+typedef struct Slot_8235C288 {
+    Team_8235C288 **teams;
+    char pad[12];
+    int current;
+} Slot_8235C288;
+
+typedef struct Teams_8235C288 {
+    Slot_8235C288 **begin, **end;
+} Teams_8235C288;
+
+typedef struct Panel_8235C288 {
+    char data[0x420];
+} Panel_8235C288;
+
+typedef struct Scorecard_8235C288 {
+    char pad[8];
+    Teams_8235C288 *slots;
+    char padC[0xd0 - 12];
+    void *view;
+    Hud_8235C288 *hud;
+    char padD8[0xf0 - 0xd8];
+    int active;
+    char padF4[0x174 - 0xf4];
+    int state;
+    char pad178[0xc04 - 0x178];
+    int count;
+    char padC08[0xc38 - 0xc08];
+    int mode;
+    char padC3C[0x1ec0 - 0xc3c];
+    Panel_8235C288 panels[3];
+    char pad2B20[0x30];
+    void *overlay;
+    char pad2B54[0x2cc4 - 0x2b54];
+    unsigned int flags;
+} Scorecard_8235C288;
+
 extern char lbl_821AC494[];
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_a8;
-extern unsigned int *auStack_b0;
-extern int fn_822315A0();
-extern int fn_8229ACA0();
-extern int fn_8229AE10();
-extern int fn_822ABA88();
-extern int fn_822ACAD8();
-extern int fn_822B67F8();
-extern int fn_822B98A8();
-extern int fn_8235D648();
-extern int fn_82414950();
-extern int fn_82418250();
-extern int fn_82526C70();
-extern int fn_826728E8();
-extern int fn_82672C20();
-extern unsigned int iStack_a4;
-extern unsigned int iStack_ac;
+extern void fn_822315A0(void *);
+extern void fn_8229ACA0(Hud_8235C288 *, void *);
+extern Movie_8235C288 *fn_8229AE10(Movie_8235C288 *, Hud_8235C288 *);
+extern void *fn_822ABA88(Team_8235C288 *, unsigned int);
+extern void fn_822ACAD8(void *, const char *, const char *);
+extern void *fn_822B67F8(void *);
+extern void *fn_822B98A8(void *);
+extern void fn_8235D648(Scorecard_8235C288 *);
+extern void fn_82414950(void *, int, int);
+extern void fn_82418250(Panel_8235C288 *, int, int);
+extern int fn_82526C70(char *, unsigned int, const char *, ...);
+extern void fn_826728E8(void *, const char *, void *);
+extern void fn_82672C20(void *, const char *, void *, int);
 
-
-void fn_8235C288(int param_1,int param_2,int param_3)
-
+static __forceinline void SetFlag_8235C288(unsigned int *flags)
 {
-  int *piVar1;
-  undefined4 *puVar2;
-  int uVar3;
-  int uVar4;
-  int iVar5;
-  int iVar6;
-  undefined1 auStack_b0 [4];
-  int iStack_ac;
-  undefined1 auStack_a8 [4];
-  int iStack_a4;
-  undefined1 auStack_a0 [32];
-  undefined1 auStack_80 [128];
-  
-  puVar2 = (undefined4 *)fn_8229AE10(auStack_b0,*(undefined4 *)(param_1 + 0xd4));
-  fn_82672C20(*puVar2,"_root.scorecardCtrl.resetScores",0,0);
-  if (iStack_ac != 0) {
-    fn_822315A0();
-  }
-  iVar6 = 0;
-  if (((*(int **)(param_1 + 8))[1] - **(int **)(param_1 + 8) & 0xfffffffcU) != 0) {
-    do {
-      piVar1 = *(int **)(iVar6 * 4 + **(int **)(param_1 + 8));
-      fn_822ACAD8(*(undefined4 *)(*(int *)(piVar1[4] * 4 + *piVar1) + 0x48),lbl_821AC494
-                        ,"start");
-      uVar3 = 0;
-      uVar4 = 0;
-      iVar5 = *(int *)(piVar1[4] * 4 + *piVar1);
-      if (*(int *)(iVar5 + 8) != 0) {
-        do {
-          fn_822ABA88(iVar5,uVar4);
-          if ((int)uVar3 == 0) {
-            iVar5 = *(int *)(param_1 + 0xd4);
-            fn_822B67F8();
-            uVar3 = fn_822B98A8();
-            fn_82526C70(auStack_a0,0x20,"avatar_head_team%d",iVar6);
-            puVar2 = (undefined4 *)fn_8229AE10(auStack_a8,iVar5);
-            fn_826728E8(*puVar2,auStack_a0,uVar3);
-            if (iStack_a4 != 0) {
-              fn_822315A0();
-            }
-            puVar2 = *(undefined4 **)(iVar5 + 0xc);
-            fn_82526C70(auStack_80,0x20,"avatar_player%d",iVar6 + 1);
-            fn_826728E8(*puVar2,auStack_80,uVar3);
-            uVar3 = 1;
-          }
-          uVar4 = uVar4 + 1;
-          iVar5 = *(int *)(piVar1[4] * 4 + *piVar1);
-        } while ((uVar4) < (int)*(uint *)(iVar5 + 8));
-      }
-      iVar6 = iVar6 + 1;
-    } while (iVar6 < (*(int **)(param_1 + 8))[1] - **(int **)(param_1 + 8) >> 2);
-  }
-  *(undefined4 *)(param_1 + 0xf0) = 1;
-  *(uint *)(param_1 + 0x2cc4) = *(uint *)(param_1 + 0x2cc4) | 1;
-  fn_8235D648(param_1);
-  iVar6 = 0;
-  if (0 < *(int *)(param_1 + 0xc04)) {
-    iVar5 = param_1 + 0x1ec0;
-    do {
-      fn_82418250(iVar5,((~(int)*(uint *)(param_1 + 0x174)) >> 0x1f) +
-                              (int)(1 < (int)*(uint *)(param_1 + 0x174)) & 1,param_3);
-      iVar6 = iVar6 + 1;
-      iVar5 = iVar5 + 0x420;
-    } while (iVar6 < *(int *)(param_1 + 0xc04));
-  }
-  if ((*(int *)(param_1 + 0x174) < 2) && (*(int *)(param_1 + 0xc38) == 0)) {
-    fn_82414950(*(undefined4 *)(param_1 + 0x2b50),0,0);
-  }
-  *(undefined4 *)(param_1 + 0x174) = 2;
-  fn_8229ACA0(*(undefined4 *)(param_1 + 0xd4),*(undefined4 *)(param_1 + 0xd0));
-  return;
+    *flags |= 1;
 }
 
+void fn_8235C288(Scorecard_8235C288 *self, int event, int arg)
+{
+    Movie_8235C288 score;
+    int i;
+    fn_82672C20(fn_8229AE10(&score, self->hud)->movie, "_root.scorecardCtrl.resetScores", 0, 0);
+    if (score.rep)
+        fn_822315A0(score.rep);
+    for (i = 0; i < self->slots->end - self->slots->begin; i++) {
+        Slot_8235C288 *slot = self->slots->begin[i];
+        unsigned int j;
+        int shown;
+        fn_822ACAD8(slot->teams[slot->current]->events, lbl_821AC494, "start");
+        shown = 0;
+        for (j = 0; j < slot->teams[slot->current]->count; j++) {
+            void *player = fn_822ABA88(slot->teams[slot->current], j);
+            if (!shown) {
+                Hud_8235C288 *hud = self->hud;
+                void *avatar = fn_822B98A8(fn_822B67F8(player));
+                Movie_8235C288 head;
+                Movie_8235C288 *players;
+                char headName[32], playerName[32];
+                fn_82526C70(headName, 32, "avatar_head_team%d", i);
+                fn_826728E8(fn_8229AE10(&head, hud)->movie, headName, avatar);
+                if (head.rep)
+                    fn_822315A0(head.rep);
+                players = hud->players;
+                fn_82526C70(playerName, 32, "avatar_player%d", i + 1);
+                fn_826728E8(players->movie, playerName, avatar);
+                shown = 1;
+            }
+        }
+    }
+    self->active = 1;
+    SetFlag_8235C288(&self->flags);
+    fn_8235D648(self);
+    for (i = 0; i < self->count; i++)
+        fn_82418250(&self->panels[i], self->state < 2, arg);
+    if (self->state < 2 && !self->mode)
+        fn_82414950(self->overlay, 0, 0);
+    self->state = 2;
+    fn_8229ACA0(self->hud, self->view);
+}

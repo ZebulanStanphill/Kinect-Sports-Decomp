@@ -1,264 +1,168 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct {
+    unsigned reserved[15];
+    unsigned textureCaps;
+    unsigned pad40[6];
+    unsigned maxWidth, maxHeight;
+    unsigned pad60[2];
+    unsigned maxAspect;
+    unsigned pad6c[49];
+} Caps_828F2330;
 
-extern int fn_82648AD8();
-extern int fn_828F13C0();
-extern int fn_828F1438();
-extern int memset();
+extern void *memset(void *, int, unsigned);
+extern int *fn_828F13C0(int);
+extern int fn_828F1438(void *, unsigned, int, int *);
+extern void fn_82648AD8(void *, Caps_828F2330 *);
 
-/* WARNING: Inlined function: __savegprlr_19 */
+#define DEFAULT_SIZE ((unsigned)-1)
+#define IS_POWER_OF_TWO(x) ((((x) - 1) & (x)) == 0)
 
-undefined8
-fn_828F2330(ulonglong param_1,uint *param_2,uint *param_3,uint *param_4,uint *param_5,
-           longlong param_6,uint *param_7,int param_8)
-
+int fn_828F2330(void *device, unsigned *width, unsigned *height, unsigned *depth, unsigned *mips, int usage,
+                int *format, int type)
 {
-  ulonglong uVar1;
-  void *pvVar2;
-  uint uVar3;
-  uint uVar4;
-  uint uVar5;
-  int iVar6;
-  uint uVar7;
-  uint uVar8;
-  ulonglong uVar9;
-  ulonglong uVar10;
-  ulonglong uVar11;
-  ulonglong uVar12;
-  ulonglong uVar13;
-  undefined1 auStack_1a0 [60];
-  uint uStack_164;
-  uint uStack_148;
-  uint uStack_144;
-  int iStack_138;
-  
-  memset(auStack_1a0,0,0x130);
-  if ((param_1 & 0xffffffff) == 0) {
-    return 0xffffffff8876086c;
-  }
-  uVar4 = -(uint)(param_6 != -1) & (uint)param_6;
-  if (param_7 == (uint *)0x0) {
-    uVar1 = 0xffffffffffffffff;
-  }
-  else {
-    uVar1 = (ulonglong)*param_7;
-  }
-  pvVar2 = (void *)fn_828F13C0(uVar1);
-  uVar3 = fn_828F1438((int)param_1,uVar4,param_8,pvVar2);
-  uVar4 = uVar3 & 0xfffffe3f;
-  if (uVar4 == 0xfffffe3f) {
-    return 0xffffffff8876086a;
-  }
-  if (param_2 == (uint *)0x0) {
-    uVar1 = 0xffffffffffffffff;
-  }
-  else {
-    uVar1 = (ulonglong)*param_2;
-  }
-  if (param_3 == (uint *)0x0) {
-    uVar11 = 0xffffffffffffffff;
-  }
-  else {
-    uVar11 = (ulonglong)*param_3;
-  }
-  if (param_4 == (uint *)0x0) {
-    uVar9 = 0xffffffffffffffff;
-  }
-  else {
-    uVar9 = (ulonglong)*param_4;
-  }
-  if (param_5 == (uint *)0x0) {
-    uVar8 = 0xffffffff;
-  }
-  else {
-    uVar8 = *param_5;
-  }
-  if ((int)uVar1 == -1) {
-    uVar1 = uVar11;
-    if ((int)uVar11 == -1) {
-      uVar11 = 0x100;
-      uVar1 = 0x100;
-      goto LAB_828f2470;
+    Caps_828F2330 caps;
+    unsigned w, h, d, levels, mask;
+    int chosen, base;
+    memset(&caps, 0, sizeof(caps));
+    if (!device)
+        return 0x8876086c;
+    if (usage == -1)
+        usage = 0;
+    chosen = fn_828F1438(device, usage, type, fn_828F13C0(format ? *format : -1));
+    base = chosen & ~0x1c0;
+    if (base == ~0x1c0)
+        return 0x8876086a;
+    w = width ? *width : DEFAULT_SIZE;
+    h = height ? *height : DEFAULT_SIZE;
+    d = depth ? *depth : DEFAULT_SIZE;
+    levels = mips ? *mips : DEFAULT_SIZE;
+    if (w == DEFAULT_SIZE && h == DEFAULT_SIZE) {
+        w = h = 256;
+    } else {
+        if (w == DEFAULT_SIZE)
+            w = h;
+        else if (h == DEFAULT_SIZE)
+            h = w;
+        if (!w)
+            w = 1;
+        if (!h)
+            h = 1;
     }
-  }
-  else if ((int)uVar11 == -1) {
-    uVar11 = uVar1;
-  }
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar1 = 1;
-  }
-  if ((uVar11 & 0xffffffff) == 0) {
-    uVar11 = 1;
-  }
-LAB_828f2470:
-  uVar13 = uVar1;
-  if ((param_8 == 0x12) && (uVar13 = uVar11, (uVar11 & 0xffffffff) < (uVar1 & 0xffffffff))) {
-    uVar11 = uVar1;
-    uVar13 = uVar1;
-  }
-  if (((int)uVar9 == -1) || ((uVar9 & 0xffffffff) == 0)) {
-    uVar9 = 1;
-  }
-  fn_82648AD8(param_1,auStack_1a0);
-  if (param_8 == 0x11) {
-    if (0x400 < (uVar9 & 0xffffffff)) {
-      uVar9 = 0x400;
-    }
-    if (0x800 < (uVar13 & 0xffffffff)) {
-      uVar13 = 0x800;
-    }
-    if (0x800 < (uVar11 & 0xffffffff)) {
-      uVar11 = 0x800;
-    }
-  }
-  else {
-    if ((ulonglong)uStack_148 < (uVar13 & 0xffffffff)) {
-      uVar13 = (ulonglong)uStack_148;
-    }
-    if ((ulonglong)uStack_144 < (uVar11 & 0xffffffff)) {
-      uVar11 = (ulonglong)uStack_144;
-    }
-    if (param_8 == 3) {
-      iVar6 = 1;
-      if ((uStack_164 & 0x20) == 0) {
-        iVar6 = iStack_138;
-      }
-      if (iVar6 != 0) {
-        uVar1 = (longlong)iVar6 * (longlong)(int)uVar11;
-        if ((uVar1 & 0xffffffff) < (uVar13 & 0xffffffff)) {
-          uVar13 = uVar1;
+    if (type == 18)
+        w = h = w > h ? w : h;
+    if (d == DEFAULT_SIZE || !d)
+        d = 1;
+    fn_82648AD8(device, &caps);
+    if (type == 17) {
+        if (d > 1024)
+            d = 1024;
+        if (w > 2048)
+            w = 2048;
+        if (h > 2048)
+            h = 2048;
+    } else {
+        if (w > caps.maxWidth)
+            w = caps.maxWidth;
+        if (h > caps.maxHeight)
+            h = caps.maxHeight;
+        if (type == 3) {
+            if (caps.textureCaps & 32)
+                caps.maxAspect = 1;
+            if (caps.maxAspect) {
+                if (w > caps.maxAspect * h)
+                    w = caps.maxAspect * h;
+                if (h > caps.maxAspect * w)
+                    h = caps.maxAspect * w;
+            }
         }
-        uVar1 = (longlong)iVar6 * (longlong)(int)uVar13;
-        if ((uVar1 & 0xffffffff) < (uVar11 & 0xffffffff)) {
-          uVar11 = uVar1;
+    }
+    mask = 0;
+    switch (type) {
+    case 3:
+        mask = 2;
+        break;
+    case 17:
+        mask = 0x40000;
+        break;
+    case 18:
+        mask = 0x20000;
+        break;
+    }
+    if (levels == 1 && (caps.textureCaps & 0x100) && (base < 0x1a200012 || base > 0x1a200014))
+        mask = 0;
+    if (mask & caps.textureCaps) {
+        unsigned size;
+        size = w;
+        for (w = 1; w < size; w <<= 1) {
         }
-      }
+        size = h;
+        for (h = 1; h < size; h <<= 1) {
+        }
+        size = d;
+        for (d = 1; d < size; d <<= 1) {
+        }
     }
-  }
-  uVar7 = 0;
-  if (param_8 == 3) {
-    uVar7 = 2;
-  }
-  else if (param_8 == 0x11) {
-    uVar7 = 0x40000;
-  }
-  else if (param_8 == 0x12) {
-    uVar7 = 0x20000;
-  }
-  if (((uVar8 == 1) && ((uStack_164 & 0x100) != 0)) &&
-     (((int)uVar4 < 0x1a200012 || (0x1a200014 < (int)uVar4)))) {
-    uVar7 = 0;
-  }
-  uVar10 = uVar9;
-  uVar12 = uVar11;
-  uVar1 = uVar13;
-  if ((uVar7 & uStack_164) != 0) {
-    uVar1 = 1;
-    if (1 < (uVar13 & 0xffffffff)) {
-      do {
-        uVar1 = (uVar1 & 0x7fffffff) << 1;
-      } while (uVar1 < (uVar13 & 0xffffffff));
+    if (base >= 0x1a200012 && base <= 0x1a200014) {
+        w = (w + 3) & ~3;
+        h = (h + 3) & ~3;
     }
-    uVar12 = 1;
-    if (1 < (uVar11 & 0xffffffff)) {
-      do {
-        uVar12 = (uVar12 & 0x7fffffff) << 1;
-      } while (uVar12 < (uVar11 & 0xffffffff));
+    mask = 0;
+    switch (type) {
+    case 3:
+        mask = 0x4000;
+        break;
+    case 17:
+        mask = 0x8000;
+        break;
+    case 18:
+        mask = 0x10000;
+        break;
     }
-    uVar10 = 1;
-    if (1 < (uVar9 & 0xffffffff)) {
-      do {
-        uVar10 = (uVar10 & 0x7fffffff) << 1;
-      } while (uVar10 < (uVar9 & 0xffffffff));
+    if (!(mask & caps.textureCaps)) {
+        levels = 1;
+    } else if ((caps.textureCaps & 0x100) &&
+               (!IS_POWER_OF_TWO(w) || !IS_POWER_OF_TWO(h) || !IS_POWER_OF_TWO(d))) {
+        levels = 1;
+    } else {
+        unsigned x, y, z, max;
+        {
+            unsigned n = w;
+            x = 0;
+            while (n) {
+                ++x;
+                n >>= 1;
+            }
+        }
+        {
+            unsigned n = h;
+            y = 0;
+            while (n) {
+                ++y;
+                n >>= 1;
+            }
+        }
+        {
+            unsigned n = d;
+            z = 0;
+            while (n) {
+                ++z;
+                n >>= 1;
+            }
+        }
+        max = x > y ? x : y;
+        if (type == 17 && z > max)
+            max = z;
+        if (levels > max || !levels)
+            levels = max;
     }
-  }
-  if ((0x1a200011 < (int)uVar4) && ((int)uVar4 < 0x1a200015)) {
-    uVar1 = uVar1 + 3 & 0xfffffffc;
-    uVar12 = uVar12 + 3 & 0xfffffffc;
-  }
-  uVar4 = 0;
-  if (param_8 == 3) {
-    uVar4 = 0x4000;
-  }
-  else if (param_8 == 0x11) {
-    uVar4 = 0x8000;
-  }
-  else if (param_8 == 0x12) {
-    uVar4 = 0x10000;
-  }
-  if (((uVar4 & uStack_164) == 0) ||
-     (((uStack_164 & 0x100) != 0 &&
-      ((((uVar1 - 1 & uVar1) != 0 || ((uVar12 - 1 & uVar12) != 0)) || ((uVar10 - 1 & uVar10) != 0)))
-      ))) {
-    uVar8 = 1;
-  }
-  else {
-    uVar4 = 0;
-    uVar11 = uVar1;
-    uVar9 = uVar1 & 0xffffffff;
-    while (uVar9 != 0) {
-      uVar4 = uVar4 + 1;
-      uVar11 = (uVar11 & 0xffffffff) >> 1;
-      uVar9 = uVar11;
-    }
-    uVar7 = 0;
-    uVar11 = uVar12;
-    uVar9 = uVar12 & 0xffffffff;
-    while (uVar9 != 0) {
-      uVar7 = uVar7 + 1;
-      uVar11 = (uVar11 & 0xffffffff) >> 1;
-      uVar9 = uVar11;
-    }
-    uVar5 = 0;
-    uVar11 = uVar10;
-    uVar9 = uVar10 & 0xffffffff;
-    while (uVar9 != 0) {
-      uVar5 = uVar5 + 1;
-      uVar11 = (uVar11 & 0xffffffff) >> 1;
-      uVar9 = uVar11;
-    }
-    if (uVar7 < uVar4) {
-      uVar7 = uVar4;
-    }
-    if ((param_8 == 0x11) && (uVar7 < uVar5)) {
-      uVar7 = uVar5;
-    }
-    if ((uVar7 < uVar8) || (uVar8 == 0)) {
-      uVar8 = uVar7;
-    }
-  }
-  if (param_2 != (uint *)0x0) {
-    *param_2 = (uint)uVar1;
-  }
-  if (param_3 != (uint *)0x0) {
-    *param_3 = (uint)uVar12;
-  }
-  if (param_4 != (uint *)0x0) {
-    *param_4 = (uint)uVar10;
-  }
-  if (param_5 != (uint *)0x0) {
-    *param_5 = uVar8;
-  }
-  if (param_7 != (uint *)0x0) {
-    *param_7 = uVar3;
-  }
-  return 0;
+    if (width)
+        *width = w;
+    if (height)
+        *height = h;
+    if (depth)
+        *depth = d;
+    if (mips)
+        *mips = levels;
+    if (format)
+        *format = chosen;
+    return 0;
 }

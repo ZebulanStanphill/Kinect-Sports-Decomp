@@ -1,260 +1,220 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Decoder_82C36300 {
+    char pad00[0x6e];
+    unsigned short sampleBits;
+    char pad70[0xb8 - 0x70];
+    int stereo;
+    int reserved;
+    int firstBlock;
+    char padC4[6];
+    short sample;
+    char padCC[0x100 - 0xcc];
+    int capacity;
+    char pad104[0x2d8 - 0x104];
+    short shift;
+} Decoder_82C36300;
 
-extern int fn_82A75588();
-extern int fn_82C30370();
-extern int fn_82C304E0();
-extern int fn_82C36130();
+typedef struct State_82C36300 {
+    char pad00[0x48];
+    unsigned int stage, codeStage, initialStage, sign;
+    char pad58[0xc8 - 0x58];
+    unsigned int quotient, width, pending;
+    char padD4[0xc];
+    unsigned char bits[1];
+} State_82C36300;
 
-/* WARNING: Inlined function: __savegprlr_16 */
+typedef struct Window_82C36300 {
+    char pad00[0xc];
+    short *start;
+} Window_82C36300;
 
-int fn_82C36300(int param_1,int param_2,int param_3)
+typedef struct Channel_82C36300 {
+    char pad00[0x38];
+    int *samples;
+    char pad3C[0x76 - 0x3c];
+    short count;
+    char pad78[0xb6 - 0x78];
+    short filters;
+    int reserved;
+    unsigned int average;
+    char padC0[0x1a8 - 0xc0];
+    Window_82C36300 *window;
+    char pad1AC[0x1c4 - 0x1ac];
+    int remaining, transition;
+} Channel_82C36300;
 
+extern int fn_82C30370(void *, unsigned int, unsigned int *);
+extern int fn_82C304E0(void *, unsigned int *);
+extern int fn_82A75588(void *, unsigned int);
+extern void fn_82C36130(State_82C36300 *, Channel_82C36300 *, Channel_82C36300 *, int *, int);
+
+int fn_82C36300(Decoder_82C36300 *decoder, State_82C36300 *state, Channel_82C36300 *channel)
 {
-  short sVar1;
-  short sVar2;
-  short *psVar3;
-  int iVar4;
-  void *pvVar5;
-  uint uVar6;
-  short sVar7;
-  uint uVar8;
-  uint uVar9;
-  uint uVar10;
-  uint *puVar11;
-  uint uVar12;
-  int iVar13;
-  uint auStack_90 [2];
-  
-  sVar1 = *(short *)(param_3 + 0x76);
-  sVar2 = *(short *)(param_1 + 0x2d8);
-  psVar3 = *(short **)(*(int *)(param_3 + 0x1a8) + 0xc);
-  iVar4 = 0;
-  sVar7 = *psVar3;
-  uVar6 = 0;
-  uVar12 = 0;
-  puVar11 = (uint *)(sVar7 * 4 + *(int *)(param_3 + 0x38));
-  if ((((*(int *)(param_1 + 0x100) <= (int)sVar7) ||
-       (*(int *)(param_1 + 0x100) < (int)*psVar3 + (int)sVar1)) || (4 < *(short *)(param_3 + 0xb6)))
-     || (*(short *)(param_3 + 0xb6) < 1)) {
-    return -0x7ffbfffe;
-  }
-  if (*(uint *)(param_2 + 0x48) < 0xb) {
-    switch(*(uint *)(param_2 + 0x48)) {
+    int hr;
+    int count = channel->count;
+    unsigned short shift = decoder->shift;
+    unsigned int rounding;
+    short scale;
+    int *samples = channel->samples + *channel->window->start;
+    unsigned int value, mask, low, bits, code, magnitude;
+    unsigned int width, limit, power;
+
+    hr = 0;
+    low = 0;
+    bits = 0;
+    rounding = 1u << decoder->shift;
+    scale = decoder->shift + 1;
+    if (*channel->window->start >= decoder->capacity || *channel->window->start + count > decoder->capacity ||
+        channel->filters > 4 || channel->filters < 1)
+        goto invalid;
+    switch (state->stage) {
     case 0:
-      *(undefined4 *)(param_2 + 0x48) = 2;
+        state->stage = 2;
     case 2:
-      iVar4 = fn_82C30370((void *)(param_2 + 0xe0),1,auStack_90);
-      if (iVar4 < 0) {
-        return iVar4;
-      }
-      if (auStack_90[0] == 1) {
-        *(undefined4 *)(param_2 + 0x48) = 3;
-        *(undefined4 *)(param_3 + 0x1c8) = 0;
-      }
-      else {
-        *(undefined4 *)(param_2 + 0x48) = 9;
-        *(undefined4 *)(param_3 + 0x1c8) = 0xffffffff;
-      }
+        hr = fn_82C30370(state->bits, 1, &value);
+        if (hr < 0)
+            goto done;
+        if ((int)value == 1) {
+            state->stage = 3;
+            channel->transition = 0;
+        } else {
+            state->stage = 9;
+            channel->transition = -1;
+        }
     case 3:
-      if (*(int *)(param_3 + 0x1c8) != -1) {
-        uVar10 = 0;
-        if (1 < ((longlong)sVar1 & 0xffffffffU)) {
-          do {
-            uVar10 = uVar10 + 1;
-          } while (1 < (uint)(int)sVar1 >> uVar10);
+        if (channel->transition != -1) {
+            width = 0;
+            while (((unsigned int)count >> width) > 1)
+                width++;
+            hr = fn_82C30370(state->bits, width, &value);
+            if (hr < 0)
+                goto done;
+            channel->transition = value;
         }
-        iVar4 = fn_82C30370((void *)(param_2 + 0xe0),uVar10,auStack_90);
-        if (iVar4 < 0) {
-          return iVar4;
-        }
-        *(uint *)(param_3 + 0x1c8) = auStack_90[0];
-      }
-      *(undefined4 *)(param_2 + 0x48) = 9;
-      goto switchD_82c363d0_caseD_9;
-    default:
-      break;
+        state->stage = 9;
     case 9:
-      goto switchD_82c363d0_caseD_9;
+        if (decoder->firstBlock == 1) {
+            hr = fn_82C30370(state->bits, decoder->sampleBits, &value);
+            if (hr < 0)
+                goto done;
+            channel->average = value << 6;
+        }
+        state->initialStage = 0;
+        state->stage = 10;
+        decoder->sample = 0;
     case 10:
-      goto switchD_82c363d0_caseD_a;
+        if (decoder->firstBlock == 1 && decoder->sample == 0) {
+            if (decoder->stereo == 1) {
+                switch (state->initialStage) {
+                case 0:
+                    hr = fn_82C30370(state->bits, 1, &value);
+                    if (hr < 0)
+                        goto done;
+                    state->initialStage = 1;
+                    state->sign = value;
+                case 1:
+                    hr = fn_82C30370(state->bits, decoder->sampleBits, &value);
+                    if (hr < 0)
+                        goto done;
+                    mask = 1u << decoder->sampleBits;
+                    value = (state->sign << decoder->sampleBits) | value;
+                    if ((int)(mask & value))
+                        value |= ~(mask - 1);
+                    *samples = value;
+                }
+            } else if (decoder->stereo == 0) {
+                unsigned short sampleBits = decoder->sampleBits;
+                hr = fn_82C30370(state->bits, sampleBits, &value);
+                if (hr < 0)
+                    goto done;
+                mask = 1u << (decoder->sampleBits - 1);
+                if ((int)(mask & value))
+                    value |= ~(mask - 1);
+                *samples = value;
+            }
+            decoder->sample++;
+        }
+        for (; decoder->sample < count; decoder->sample++) {
+            switch (state->codeStage) {
+            case 0:
+                hr = fn_82C304E0(state->bits, &state->quotient);
+                if (hr < 0)
+                    goto done;
+                if (state->quotient < 32)
+                    goto remainder;
+                state->codeStage = 1;
+            case 1:
+                hr = fn_82C30370(state->bits, 5, &value);
+                if (hr < 0)
+                    goto done;
+                if ((int)(value + 1) > 32)
+                    goto invalid;
+                state->width = value + 1;
+                state->codeStage = 2;
+            case 2:
+                width = state->width;
+                if (width <= 24) {
+                    hr = fn_82C30370(state->bits, width, &value);
+                } else {
+                    hr = fn_82A75588(state->bits, width);
+                    if (hr < 0)
+                        goto done;
+                    hr = fn_82C30370(state->bits, state->width - 24, &value);
+                    if (hr < 0)
+                        goto done;
+                    state->quotient = (value << 24) + state->quotient;
+                    hr = fn_82C30370(state->bits, 24, &value);
+                }
+                if (hr < 0)
+                    goto done;
+                state->quotient += value;
+            remainder:
+                state->codeStage = 3;
+            case 3:
+                value = 0;
+                limit = (channel->average + rounding) >> scale;
+                bits = 0;
+                power = 1;
+                while (power < limit) {
+                    power = (power << 1) | (power >> 31);
+                    bits++;
+                }
+                if (bits <= 24) {
+                    hr = fn_82C30370(state->bits, bits, &value);
+                    if (hr < 0)
+                        goto done;
+                    low = value;
+                } else {
+                    hr = fn_82A75588(state->bits, bits);
+                    if (hr < 0)
+                        goto done;
+                    hr = fn_82C30370(state->bits, bits - 24, &value);
+                    if (hr < 0)
+                        goto done;
+                    low = value << 24;
+                    hr = fn_82C30370(state->bits, 24, &value);
+                    if (hr < 0)
+                        goto done;
+                    low = value + low;
+                }
+            }
+            code = (state->quotient << bits) + low;
+            channel->average = channel->average - (channel->average >> (short)shift) + code;
+            magnitude = code >> 1;
+            if (code & 1)
+                magnitude = -magnitude - 1;
+            samples[decoder->sample] = magnitude;
+            state->codeStage = 0;
+            state->quotient = 0;
+            state->pending = 0;
+        }
+        state->stage = 11;
     }
-  }
-  goto switchD_82c363d0_caseD_1;
-switchD_82c363d0_caseD_9:
-  if (*(int *)(param_1 + 0xc0) == 1) {
-    iVar4 = fn_82C30370((void *)(param_2 + 0xe0),(uint)*(ushort *)(param_1 + 0x6e),auStack_90);
-    if (iVar4 < 0) {
-      return iVar4;
-    }
-    *(uint *)(param_3 + 0xbc) = auStack_90[0] << 6;
-  }
-  *(undefined4 *)(param_2 + 0x50) = 0;
-  *(undefined4 *)(param_2 + 0x48) = 10;
-  *(undefined2 *)(param_1 + 0xca) = 0;
-switchD_82c363d0_caseD_a:
-  if ((*(int *)(param_1 + 0xc0) == 1) && (*(short *)(param_1 + 0xca) == 0)) {
-    if (*(int *)(param_1 + 0xb8) == 1) {
-      if (*(int *)(param_2 + 0x50) == 0) {
-        iVar4 = fn_82C30370((void *)(param_2 + 0xe0),1,auStack_90);
-        if (iVar4 < 0) {
-          return iVar4;
-        }
-        *(undefined4 *)(param_2 + 0x50) = 1;
-        *(uint *)(param_2 + 0x54) = auStack_90[0];
-      }
-      else if (*(int *)(param_2 + 0x50) != 1) goto LAB_82c365dc;
-      iVar4 = fn_82C30370((void *)(param_2 + 0xe0),(uint)*(ushort *)(param_1 + 0x6e),auStack_90);
-      if (iVar4 < 0) {
-        return iVar4;
-      }
-      uVar10 = 1 << (*(ushort *)(param_1 + 0x6e));
-      auStack_90[0] =
-           *(int *)(param_2 + 0x54) << (*(ushort *)(param_1 + 0x6e)) | auStack_90[0];
-      if ((uVar10 & auStack_90[0]) != 0) {
-        auStack_90[0] = auStack_90[0] | ~(uVar10 - 1);
-      }
-      *puVar11 = auStack_90[0];
-    }
-    else if (*(int *)(param_1 + 0xb8) == 0) {
-      iVar4 = fn_82C30370((void *)(param_2 + 0xe0),(uint)*(ushort *)(param_1 + 0x6e),auStack_90);
-      if (iVar4 < 0) {
-        return iVar4;
-      }
-      uVar10 = 1 << (*(ushort *)(param_1 + 0x6e) - 1);
-      if ((uVar10 & auStack_90[0]) != 0) {
-        auStack_90[0] = auStack_90[0] | ~(uVar10 - 1);
-      }
-      *puVar11 = auStack_90[0];
-    }
-LAB_82c365dc:
-    *(short *)(param_1 + 0xca) = *(short *)(param_1 + 0xca) + 1;
-  }
-  sVar7 = *(short *)(param_1 + 0xca);
-  while ((int)sVar7 < (int)sVar1) {
-    uVar10 = *(uint *)(param_2 + 0x4c);
-    if (uVar10 < 4) {
-      if (uVar10 == 1) {
-LAB_82c36644:
-        iVar4 = fn_82C30370((void *)(param_2 + 0xe0),5,auStack_90);
-        if (iVar4 < 0) {
-          return iVar4;
-        }
-        if (0x20 < (int)(auStack_90[0] + 1)) {
-          return -0x7ffbfffe;
-        }
-        *(uint *)(param_2 + 0xcc) = auStack_90[0] + 1;
-        *(undefined4 *)(param_2 + 0x4c) = 2;
-LAB_82c36678:
-        uVar6 = *(uint *)(param_2 + 0xcc);
-        if (0x18 < uVar6) {
-          iVar4 = fn_82A75588((void *)(param_2 + 0xe0),uVar6);
-          if (iVar4 < 0) {
-            return iVar4;
-          }
-          iVar4 = fn_82C30370((void *)(param_2 + 0xe0),*(int *)(param_2 + 0xcc) - 0x18,auStack_90);
-          if (iVar4 < 0) {
-            return iVar4;
-          }
-          uVar6 = 0x18;
-          *(uint *)(param_2 + 200) = auStack_90[0] * 0x1000000 + *(int *)(param_2 + 200);
-        }
-        iVar4 = fn_82C30370((void *)(param_2 + 0xe0),uVar6,auStack_90);
-        if (iVar4 < 0) {
-          return iVar4;
-        }
-        *(uint *)(param_2 + 200) = *(int *)(param_2 + 200) + auStack_90[0];
-LAB_82c36704:
-        *(undefined4 *)(param_2 + 0x4c) = 3;
-      }
-      else {
-        if (uVar10 == 2) goto LAB_82c36678;
-        if (uVar10 == 0) {
-          iVar4 = fn_82C304E0(param_2 + 0xe0,(uint *)(param_2 + 200));
-          if (iVar4 < 0) {
-            return iVar4;
-          }
-          if (0x1f < *(uint *)(param_2 + 200)) {
-            *(undefined4 *)(param_2 + 0x4c) = 1;
-            goto LAB_82c36644;
-          }
-          goto LAB_82c36704;
-        }
-      }
-      auStack_90[0] = 0;
-      uVar12 = 0;
-      uVar8 = 1;
-      uVar6 = (uint)(*(int *)(param_3 + 0xbc) + (1 << ((int)sVar2))) >>
-              ((int)(short)(sVar2 + 1) & 0x3fU);
-      if (1 < uVar6) {
-        do {
-          uVar10 = uVar12;
-          uVar8 = (uVar8 & 0x7fffffff) << 1 | uVar8 >> 0x1f;
-          uVar12 = uVar10 + 1;
-        } while (uVar8 < uVar6);
-        if (0x18 < uVar12) {
-          pvVar5 = (void *)(param_2 + 0xe0);
-          iVar4 = fn_82A75588(pvVar5,uVar12);
-          if (iVar4 < 0) {
-            return iVar4;
-          }
-          iVar4 = fn_82C30370(pvVar5,uVar10 - 0x17,auStack_90);
-          if (iVar4 < 0) {
-            return iVar4;
-          }
-          iVar13 = auStack_90[0] * 0x1000000;
-          iVar4 = fn_82C30370(pvVar5,0x18,auStack_90);
-          if (iVar4 < 0) {
-            return iVar4;
-          }
-          uVar6 = auStack_90[0] + iVar13;
-          goto LAB_82c367cc;
-        }
-      }
-      iVar4 = fn_82C30370((void *)(param_2 + 0xe0),uVar12,auStack_90);
-      uVar6 = auStack_90[0];
-      if (iVar4 < 0) {
-        return iVar4;
-      }
-    }
-LAB_82c367cc:
-    uVar9 = (*(int *)(param_2 + 200) << uVar12) + uVar6;
-    uVar10 = uVar9 >> 1;
-    *(uint *)(param_3 + 0xbc) =
-         (*(uint *)(param_3 + 0xbc) - (*(uint *)(param_3 + 0xbc) >> ((int)sVar2))) + uVar9;
-    if ((uVar9 & 1) != 0) {
-      uVar10 = -uVar10 - 1;
-    }
-    puVar11[*(short *)(param_1 + 0xca)] = uVar10;
-    *(undefined4 *)(param_2 + 0x4c) = 0;
-    *(undefined4 *)(param_2 + 200) = 0;
-    *(undefined4 *)(param_2 + 0xd0) = 0;
-    sVar7 = *(short *)(param_1 + 0xca) + 1;
-    *(short *)(param_1 + 0xca) = sVar7;
-  }
-  *(undefined4 *)(param_2 + 0x48) = 0xb;
-switchD_82c363d0_caseD_1:
-  if (*(int *)(param_1 + 0xc0) == 1) {
-    *(int *)(param_3 + 0x1c4) = (int)*(short *)(param_3 + 0x76);
-  }
-  fn_82C36130(param_2,param_3,param_3,puVar11,(longlong)sVar1);
-  return iVar4;
+    if (decoder->firstBlock == 1)
+        channel->remaining = channel->count;
+    fn_82C36130(state, channel, channel, samples, count);
+    return hr;
+invalid:
+    hr = 0x80040002;
+done:
+    return hr;
 }

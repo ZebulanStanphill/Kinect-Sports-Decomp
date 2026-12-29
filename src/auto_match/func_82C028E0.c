@@ -1,137 +1,122 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Metadata_82C028E0 Metadata_82C028E0;
+typedef void (*SetText_82C028E0)(Metadata_82C028E0 *, const unsigned short *, unsigned int);
 
-extern unsigned __int64 fn_82C0ABD0();
-extern unsigned __int64 fn_82C0AC90();
-extern unsigned __int64 fn_82C0ACB8();
-extern int fn_82F64CE0();
-extern int fn_82F69FF0();
+typedef struct MetadataVt_82C028E0 {
+    void *slots[9];
+    void (*Clear)(Metadata_82C028E0 *);
+    SetText_82C028E0 SetTitle;
+    void *reserved[2];
+    SetText_82C028E0 SetAuthor, SetAlbumArtist, SetAlbumTitle, SetGenre;
+    void (*SetDuration)(Metadata_82C028E0 *, unsigned int);
+    void (*SetTrack)(Metadata_82C028E0 *, unsigned int);
+    void *reserved4c[3];
+    const unsigned short *(*GetGenre)(Metadata_82C028E0 *);
+    void *reserved5c;
+    unsigned int (*GetTrack)(Metadata_82C028E0 *);
+} MetadataVt_82C028E0;
 
-/* WARNING: Inlined function: __savegprlr_18 */
+struct Metadata_82C028E0 {
+    MetadataVt_82C028E0 *vt;
+};
 
-ulonglong fn_82C028E0(int param_1)
+typedef struct Reader_82C028E0 {
+    char pad00[0xd0];
+    Metadata_82C028E0 metadata;
+    char padD4[0x2a0 - 0xd4];
+    void *decoder;
+} Reader_82C028E0;
 
+typedef struct Content_82C028E0 {
+    unsigned short titleBytes, authorBytes;
+    char pad04[8];
+    unsigned short *title, *author;
+} Content_82C028E0;
+
+typedef struct Attribute_82C028E0 {
+    unsigned short nameBytes;
+    unsigned short *name;
+    unsigned short type, valueBytes;
+    void *value;
+} Attribute_82C028E0;
+
+typedef struct Attributes_82C028E0 {
+    unsigned short count;
+    Attribute_82C028E0 *items;
+} Attributes_82C028E0;
+
+typedef struct Info_82C028E0 {
+    unsigned int fields[3], duration;
+    unsigned int reserved[2];
+    unsigned __int64 times[2];
+    char pad28[0x28];
+} Info_82C028E0;
+
+extern int fn_82C0AC90(void *, Content_82C028E0 **);
+extern int fn_82C0ACB8(void *, Attributes_82C028E0 **);
+extern int fn_82C0ABD0(void *, Info_82C028E0 *);
+extern int fn_82F69FF0(const unsigned short *, const unsigned short *, unsigned int);
+extern unsigned int fn_82F64CE0(const unsigned short *);
+
+int fn_82C028E0(Reader_82C028E0 *self)
 {
-  code *pcVar1;
-  uint uVar2;
-  ulonglong uVar3;
-  int iVar4;
-  void *pvVar5;
-  ulonglong uVar6;
-  uint uVar7;
-  int *piVar8;
-  int iVar9;
-  ushort *puStack_dc;
-  ushort *apuStack_d8 [2];
-  undefined1 auStack_d0 [12];
-  undefined4 uStack_c4;
-  
-  piVar8 = (int *)(param_1 + 0xd0);
-  (**(code **)(*(int *)(param_1 + 0xd0) + 0x24))(piVar8);
-  puStack_dc = (ushort *)0x0;
-  uVar3 = fn_82C0AC90(*(uint *)(param_1 + 0x2a0),&puStack_dc);
-  uVar3 = -(ulonglong)(uVar3 != 0) & 0xffffffff80004005;
-  if (((int)uVar3 < 0) || (puStack_dc != (ushort *)0x0)) {
-    if (-1 < (int)uVar3) {
-      (**(code **)(*piVar8 + 0x28))(piVar8,*(undefined4 *)(puStack_dc + 6),*puStack_dc >> 1);
-      (**(code **)(*piVar8 + 0x34))(piVar8,*(undefined4 *)(puStack_dc + 8),puStack_dc[1] >> 1);
-    }
-  }
-  else {
-    uVar3 = 0xffffffff80004003;
-  }
-  apuStack_d8[0] = (ushort *)0x0;
-  if (-1 < (int)uVar3) {
-    uVar3 = fn_82C0ACB8(*(uint *)(param_1 + 0x2a0),apuStack_d8);
-    uVar3 = -(ulonglong)(uVar3 != 0) & 0xffffffff80004005;
-    if ((-1 < (int)uVar3) && (apuStack_d8[0] == (ushort *)0x0)) {
-      return 0xffffffff80004003;
-    }
-  }
-  if (-1 < (int)uVar3) {
-    for (uVar7 = 0; uVar7 < *apuStack_d8[0]; uVar7 = uVar7 + 1 & 0xffff) {
-      iVar9 = uVar7 * 0x10 + *(int *)(apuStack_d8[0] + 2);
-      pvVar5 = *(void **)(iVar9 + 4);
-      uVar2 = (uint)(*(ushort *)(uVar7 * 0x10 + *(int *)(apuStack_d8[0] + 2)) >> 1);
-      if (*(short *)(iVar9 + 8) == 0) {
-        iVar4 = fn_82F69FF0(L"WM/AlbumArtist",pvVar5,uVar2);
-        if (iVar4 == 0) {
-          (**(code **)(*(int *)(param_1 + 0xd0) + 0x38))
-                    (param_1 + 0xd0,*(undefined4 *)(iVar9 + 0xc),*(ushort *)(iVar9 + 10) >> 1);
+    int hr;
+    int status;
+    __try {
+        Content_82C028E0 *content;
+        Attributes_82C028E0 *attributes;
+        Info_82C028E0 info;
+        unsigned short i;
+        self->metadata.vt->Clear(&self->metadata);
+        content = 0;
+        status = fn_82C0AC90(self->decoder, &content);
+        hr = 0 == status ? 0 : 0x80004005;
+        if (hr >= 0 && !content)
+            hr = 0x80004003;
+        if (hr >= 0) {
+            self->metadata.vt->SetTitle(&self->metadata, content->title, content->titleBytes / 2);
+            self->metadata.vt->SetAuthor(&self->metadata, content->author, content->authorBytes / 2);
         }
-        else {
-          iVar4 = fn_82F69FF0(L"WM/AlbumTitle",pvVar5,uVar2);
-          if (iVar4 == 0) {
-            (**(code **)(*(int *)(param_1 + 0xd0) + 0x3c))
-                      (param_1 + 0xd0,*(undefined4 *)(iVar9 + 0xc),*(ushort *)(iVar9 + 10) >> 1);
-          }
-          else {
-            iVar4 = fn_82F69FF0(L"WM/Genre",pvVar5,uVar2);
-            if (iVar4 == 0) {
-              (**(code **)(*(int *)(param_1 + 0xd0) + 0x40))
-                        (param_1 + 0xd0,*(undefined4 *)(iVar9 + 0xc),*(ushort *)(iVar9 + 10) >> 1);
-            }
-            else {
-              iVar4 = fn_82F69FF0(L"WM/GenreID",pvVar5,uVar2);
-              if (iVar4 == 0) {
-                piVar8 = (int *)(param_1 + 0xd0);
-                pvVar5 = (void *)(**(code **)(*(int *)(param_1 + 0xd0) + 0x58))(piVar8);
-                iVar4 = fn_82F64CE0(pvVar5);
-                if (iVar4 == 0) {
-                  (**(code **)(*piVar8 + 0x40))
-                            (piVar8,*(undefined4 *)(iVar9 + 0xc),*(ushort *)(iVar9 + 10) >> 1);
+        attributes = 0;
+        if (hr >= 0) {
+            status = fn_82C0ACB8(self->decoder, &attributes);
+            hr = 0 == status ? 0 : 0x80004005;
+        }
+        if (hr >= 0 && !attributes) {
+            hr = 0x80004003;
+        }
+        if (hr >= 0) {
+            for (i = 0; i < attributes->count; i++) {
+                Attribute_82C028E0 *items = attributes->items;
+                Attribute_82C028E0 *item = &items[i];
+                unsigned short length = (unsigned short)(item->nameBytes >> 1);
+                unsigned short *name = item->name;
+                if (item->type == 0) {
+                    if (!fn_82F69FF0(L"WM/AlbumArtist", name, length))
+                        self->metadata.vt->SetAlbumArtist(&self->metadata, item->value, item->valueBytes / 2);
+                    else if (!fn_82F69FF0(L"WM/AlbumTitle", name, length))
+                        self->metadata.vt->SetAlbumTitle(&self->metadata, item->value, item->valueBytes / 2);
+                    else if (!fn_82F69FF0(L"WM/Genre", name, length))
+                        self->metadata.vt->SetGenre(&self->metadata, item->value, item->valueBytes / 2);
+                    else if (!fn_82F69FF0(L"WM/GenreID", name, length) &&
+                             !fn_82F64CE0(self->metadata.vt->GetGenre(&self->metadata)))
+                        self->metadata.vt->SetGenre(&self->metadata, item->value, item->valueBytes / 2);
+                } else if (item->type == 3) {
+                    if (!fn_82F69FF0(L"WM/TrackNumber", name, length))
+                        self->metadata.vt->SetTrack(&self->metadata, *(unsigned int *)item->value);
+                    else if (!fn_82F69FF0(L"WM/Track", name, length) &&
+                             !self->metadata.vt->GetTrack(&self->metadata))
+                        self->metadata.vt->SetTrack(&self->metadata, *(unsigned int *)item->value + 1);
                 }
-              }
             }
-          }
         }
-      }
-      else if (*(short *)(iVar9 + 8) == 3) {
-        iVar4 = fn_82F69FF0(L"WM/TrackNumber",pvVar5,uVar2);
-        if (iVar4 == 0) {
-          pcVar1 = *(code **)(*(int *)(param_1 + 0xd0) + 0x48);
-          uVar6 = (ulonglong)**(uint **)(iVar9 + 0xc);
-LAB_82c02c20:
-          (*pcVar1)(param_1 + 0xd0,uVar6);
+        if (hr >= 0) {
+            status = fn_82C0ABD0(self->decoder, &info);
+            hr = 0 == status ? 0 : 0x80004005;
         }
-        else {
-          iVar4 = fn_82F69FF0(L"WM/Track",pvVar5,uVar2);
-          if (iVar4 == 0) {
-            iVar4 = (**(code **)(*(int *)(param_1 + 0xd0) + 0x60))((int *)(param_1 + 0xd0));
-            if (iVar4 == 0) {
-              pcVar1 = *(code **)(*(int *)(param_1 + 0xd0) + 0x48);
-              uVar6 = (ulonglong)**(uint **)(iVar9 + 0xc) + 1;
-              goto LAB_82c02c20;
-            }
-          }
-        }
-      }
+        if (hr >= 0)
+            self->metadata.vt->SetDuration(&self->metadata, info.duration);
+    } __except (1) {
+        hr = 0x80004005;
     }
-    if (-1 < (int)uVar3) {
-      uVar3 = fn_82C0ABD0(*(uint *)(param_1 + 0x2a0),auStack_d0);
-      uVar3 = -(ulonglong)(uVar3 != 0) & 0xffffffff80004005;
-      if (-1 < (int)uVar3) {
-        (**(code **)(*(int *)(param_1 + 0xd0) + 0x44))(param_1 + 0xd0,uStack_c4);
-      }
-    }
-  }
-  return uVar3;
+    return hr;
 }

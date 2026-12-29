@@ -1,123 +1,64 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-typedef struct {
-  int f0;
-  unsigned f4, f8, fc, f10, f14;
-  int f18;
-  int pad1c[5];
-  int f30;
-  int f34;
-  int f38;
-  unsigned f3c;
-} Elem_8296C668;
-typedef struct {
-  unsigned w;
-  unsigned f4;
-  int *list2;
-  unsigned n;
-  int *list1;
-} Grp_8296C668;
-typedef struct {
-  char pad0[8];
-  unsigned count1;
-  unsigned count2;
-  int f10;
-  Elem_8296C668 **elems;
-  Grp_8296C668 **groups;
-} Obj_8296C668;
+typedef struct Operand_8296C668 {
+    unsigned flags, type, next, reg, component, link;
+    int offset, pad[5], replacement, pad34, alias;
+    unsigned uses;
+} Operand_8296C668;
 
-extern unsigned fn_82963318(Grp_8296C668 *g, int idx, int **out);
+typedef struct Instr_8296C668 {
+    unsigned token, numInputs;
+    int *inputs;
+    unsigned numOutputs;
+    int *outputs;
+} Instr_8296C668;
 
-unsigned char fn_8296C668(Obj_8296C668 *o)
+typedef struct Compiler_8296C668 {
+    int pad[2];
+    unsigned numOperands, count;
+    int pad10;
+    Operand_8296C668 **operands;
+    Instr_8296C668 **instrs;
+} Compiler_8296C668;
+
+extern unsigned fn_82963318(Instr_8296C668 *, unsigned, int **);
+
+int fn_8296C668(Compiler_8296C668 *ctx)
 {
-  int changed = 0;
-  unsigned i = 0;
-  unsigned gi;
-
-  if (o->count1 > 0) {
-    int off = 0;
-    do {
-      i++;
-      (*(Elem_8296C668 **)(off + (int)o->elems))->f30 = -1;
-      off += 4;
-    } while (i < o->count1);
-  }
-  gi = 0;
-  if (o->count2 > 0) {
-    int goff = 0;
-    do {
-      Grp_8296C668 *g = *(Grp_8296C668 **)(goff + (int)o->groups);
-      if ((g->w & 0xfff00000) != 0) {
-        int idx = 0;
-        int *p;
-        unsigned n;
-        while ((n = fn_82963318(g, idx, &p)) != 0) {
-          if ((*(Elem_8296C668 **)(p[0] * 4 + (int)o->elems))->f30 != -1) {
-            unsigned k;
-            int *q = p;
-            for (k = 1; k < n; k++, q++) {
-              int off = q[1] * 4;
-              if ((*(Elem_8296C668 **)(off + (int)o->elems))->f30 == -1 ||
-                  (*(Elem_8296C668 **)((*(Elem_8296C668 **)((int)o->elems + p[0] * 4))->f30 * 4 + (int)o->elems))->fc !=
-                  (*(Elem_8296C668 **)((*(Elem_8296C668 **)(off + (int)o->elems))->f30 * 4 + (int)o->elems))->fc)
-                break;
+    int changed = 0;
+    unsigned i, j, k, n, index;
+    int *inputs;
+    for (i = 0; i < ctx->numOperands; ++i)
+        ctx->operands[i]->replacement = -1;
+    for (index = 0; index < ctx->count; ++index) {
+        Instr_8296C668 *instr = ctx->instrs[index];
+        if (!(instr->token & 0xfff00000))
+            continue;
+        for (j = 0; (n = fn_82963318(instr, j, &inputs)) != 0; ++j) {
+            if (ctx->operands[inputs[0]]->replacement == -1)
+                continue;
+            for (k = 1; k < n; ++k) {
+                Operand_8296C668 *first, *current;
+                if (ctx->operands[inputs[k]]->replacement == -1)
+                    break;
+                first = ctx->operands[ctx->operands[inputs[0]]->replacement];
+                current = ctx->operands[ctx->operands[inputs[k]]->replacement];
+                if (first->reg != current->reg)
+                    break;
             }
-            if (k < n) goto next;
-            {
-              unsigned c;
-              for (c = 0; c < n; c++) {
-                p[c] = o->elems[p[c]]->f30;
-              }
-            }
+            if (k < n)
+                continue;
+            for (k = 0; k < n; ++k)
+                inputs[k] = ctx->operands[inputs[k]]->replacement;
             changed = 1;
-          }
-next:
-          idx++;
         }
-        if ((g->w & 0xfff00000) == 0x10000000 && g->n > 0) {
-          unsigned k = 0;
-          int o3 = 0;
-          do {
-            Elem_8296C668 *a = o->elems[*(int *)(o3 + (int)g->list1)];
-            Elem_8296C668 *b = o->elems[*(int *)(o3 + (int)g->list2)];
-            if (a->f4 == b->f4 && a->f8 == b->f8 && a->f10 == b->f10 &&
-                a->f14 == b->f14 && a->f18 == b->f18 && b->f38 == -1 &&
-                a->f3c == 0) {
-              b->f30 = *(int *)(o3 + (int)g->list1);
+        if ((instr->token & 0xfff00000) == 0x10000000) {
+            for (k = 0; k < instr->numOutputs; ++k) {
+                Operand_8296C668 *dst = ctx->operands[instr->outputs[k]];
+                Operand_8296C668 *src = ctx->operands[instr->inputs[k]];
+                if (dst->type == src->type && dst->next == src->next && dst->component == src->component &&
+                    dst->link == src->link && dst->offset == src->offset && src->alias == -1 && !dst->uses)
+                    src->replacement = instr->outputs[k];
             }
-            k++;
-            o3 += 4;
-          } while (k < g->n);
         }
-      }
-      gi++;
-      goff += 4;
-    } while (gi < o->count2);
-  }
-  return !changed;
+    }
+    return !changed;
 }

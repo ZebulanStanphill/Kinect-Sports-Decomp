@@ -1,137 +1,110 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
+extern char lbl_8201261C[];
 typedef struct Mgr_82993348 Mgr_82993348;
-typedef struct Rec_82993348 { unsigned int w0; } Rec_82993348;
-typedef struct Ent_82993348 { int pad0; int link; char pad[0x54 - 8]; int f54; } Ent_82993348;
-typedef struct Lnk_82993348 { int pad0; unsigned int flags; } Lnk_82993348;
+
+typedef struct Rec_82993348 {
+    unsigned int opcode;
+} Rec_82993348;
+
+typedef struct Ent_82993348 {
+    int pad0;
+    unsigned int link;
+    char pad[0x54 - 8];
+    int binding;
+} Ent_82993348;
+
+typedef struct Lnk_82993348 {
+    int pad0;
+    unsigned int flags;
+} Lnk_82993348;
+
 struct Mgr_82993348 {
-  int pad0[2];
-  unsigned int n8;
-  unsigned int nc;
-  Lnk_82993348 **links;
-  Ent_82993348 **ents;
-  Rec_82993348 **recs;
-  char pad1[0x74 - 0x1c];
-  int f74;
-  char pad2[0xcc - 0x78];
-  unsigned int fcc;
-  char pad3[0x100 - 0xd0];
-  unsigned int x100;
-  Rec_82993348 *x104;
-  char pad4[0x224 - 0x108];
-  unsigned int x224;
-  unsigned int x228;
+    int pad0[2];
+    unsigned int nodeCount;
+    unsigned int instructionCount;
+    Lnk_82993348 **links;
+    Ent_82993348 **nodes;
+    Rec_82993348 **instructions;
+    char pad1[0x74 - 0x1c];
+    int unusedSet;
+    char pad2[0xcc - 0x78];
+    unsigned int flags;
+    char pad3[0x100 - 0xd0];
+    unsigned int currentIndex;
+    Rec_82993348 *current;
+    char pad4[0x224 - 0x108];
+    unsigned int zero;
+    unsigned int one;
 };
+
 extern void fn_8294B7A8(Mgr_82993348 *);
 extern int fn_8294D3A8(Mgr_82993348 *);
 extern int fn_82964588(Mgr_82993348 *, char *, int, int, int);
 extern unsigned int fn_82964628(Mgr_82993348 *, int, int, int, double);
-extern double lbl_82005710;
-extern double lbl_82005758;
-extern char lbl_8201261C[];
 
-int fn_82993348(Mgr_82993348 *o)
+int fn_82993348(Mgr_82993348 *compiler)
 {
-  int result = 0;
-  unsigned int i = 0;
-  unsigned int t;
-  unsigned int v;
-  Rec_82993348 *q;
-  int h;
-  Ent_82993348 *e;
+    int result = 0;
+    unsigned int i = 0;
+    unsigned int op;
+    unsigned int token;
+    Rec_82993348 *instr;
+    int set;
+    Ent_82993348 *node;
 
-  o->x224 = -1;
-  o->x228 = -1;
-  if (o->nc > 0) {
-    int off = 0;
-    double d1 = lbl_82005758;
-    double d2 = lbl_82005710;
-    char *str = lbl_8201261C;
-    do {
-      o->x100 = i;
-      o->x104 = *(Rec_82993348 **)((char *)o->recs + off);
-      o->x100 = i;
-      q = *(Rec_82993348 **)((char *)o->recs + off);
-      o->x104 = q;
-      t = q->w0 & 0xfff00000;
-      if ((t == 0x20300000 || t == 0x20200000) && o->x224 == -1) {
-        h = fn_82964588(o, str, 0x311, 1, 4);
-        o->x224 = fn_82964628(o, h, 0, 0, d2);
-        o->x228 = fn_82964628(o, h, 0, 1, d1);
-      }
-      i++;
-      off += 4;
-    } while (i < o->nc);
-  }
-  fn_8294B7A8(o);
-  if ((o->fcc & 4) == 0 && (i = 0, o->nc > 0)) {
-    int off = 0;
-    do {
-      o->x100 = i;
-      q = *(Rec_82993348 **)((char *)o->recs + off);
-      o->x104 = q;
-      v = q->w0;
-      t = v & 0xfff00000;
-      if (t == 0x10300000 || t == 0x10500000 || t == 0x10600000 || t == 0x10700000) {
-call:
-        result = fn_8294D3A8(o);
-chk:
-        if (result < 0) {
-          goto out;
+    compiler->zero = -1;
+    compiler->one = -1;
+    for (i = 0; i < compiler->instructionCount; i++) {
+        unsigned int *pZero;
+        /* The first pass selects the instruction twice. */
+        compiler->currentIndex = i;
+        compiler->current = compiler->instructions[i];
+        compiler->currentIndex = i;
+        instr = compiler->instructions[i];
+        compiler->current = instr;
+        op = compiler->current->opcode & 0xfff00000;
+        pZero = &compiler->zero;
+        if ((op == 0x20300000 || op == 0x20200000) && (*pZero) == -1) {
+            set = fn_82964588(compiler, lbl_8201261C, 0x311, 1, 4);
+            (*pZero) = fn_82964628(compiler, set, 0, 0, 0.0);
+            compiler->one = fn_82964628(compiler, set, 0, 1, 1.0);
         }
-      }
-      else {
-        if (t == 0x50000000) {
-          if (2 < (v & 0xfffff)) {
-            goto call;
-          }
-          goto chk;
+    }
+    fn_8294B7A8(compiler);
+    if (!(compiler->flags & 4)) {
+        for (i = 0; i < compiler->instructionCount; i++) {
+            compiler->currentIndex = i;
+            instr = compiler->instructions[i];
+            compiler->current = instr;
+            token = compiler->current->opcode;
+
+            switch (token & 0xfff00000) {
+            case 0x10300000:
+            case 0x10500000:
+            case 0x10600000:
+            case 0x10700000:
+                result = fn_8294D3A8(compiler);
+                break;
+            case 0x50000000:
+                if ((token & 0xfffff) > 2)
+                    result = fn_8294D3A8(compiler);
+                break;
+            default:
+                result = 1;
+                break;
+            }
+            if (result < 0)
+                goto done;
         }
-        result = 1;
-      }
-      i++;
-      off += 4;
-    } while (i < o->nc);
-  }
-  fn_8294B7A8(o);
-  i = 0;
-  if (o->n8 > 0) {
-    int off = 0;
-    do {
-      e = *(Ent_82993348 **)((char *)o->ents + off);
-      if (e->f54 == -1 && (o->links[e->link]->flags & 0x100) != 0 && o->x228 != i && o->x224 != i) {
-        e->link = o->f74;
-      }
-      i++;
-      off += 4;
-    } while (i < o->n8);
-  }
-  result = 0;
-out:
-  return result;
+    }
+    fn_8294B7A8(compiler);
+    for (i = 0; i < compiler->nodeCount; i++) {
+        node = compiler->nodes[i];
+        if (node->binding == -1 && (compiler->links[node->link]->flags & 0x100) != 0 && compiler->one != i &&
+            compiler->zero != i) {
+            node->link = compiler->unusedSet;
+        }
+    }
+    result = 0;
+done:
+    return result;
 }

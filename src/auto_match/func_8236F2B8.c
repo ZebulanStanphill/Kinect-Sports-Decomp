@@ -1,141 +1,178 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
 
-extern unsigned int DAT_831d44f8;
-extern unsigned int DAT_831d4508;
-extern unsigned int DAT_831d450c;
-extern void fn_822315A0();
-extern void fn_82358058();
-extern void fn_82359BB0();
-extern void fn_82374590();
-extern void fn_82376508();
-extern int fn_82382090();
-extern int fn_82388020();
-extern int fn_8251FA58();
-extern void fn_82529320();
-extern int fn_82536590();
-extern void fn_8265CA20();
-extern int fn_8266F6B8();
-extern void fn_826728E8();
-extern unsigned int lbl_821B3678;
-extern unsigned int lbl_821B4200;
-extern int storeWordConditionalIndexed();
+struct Vt_8236F2B8 {
+    void (*dtor)(void *self, int flags);
+};
 
-/* WARNING: Inlined function: __savegprlr_28 */
+struct Obj_8236F2B8 {
+    struct Vt_8236F2B8 *vt;
+};
 
-void fn_8236F2B8(undefined4 *param_1)
+struct RCVt_8236F2B8 {
+    void *f0;
+    void (*release)(void *self);
+};
 
+struct RC_8236F2B8 {
+    struct RCVt_8236F2B8 *vt;
+    int f4;
+    long weaks;
+};
+
+struct Icons_8236F2B8 {
+    int movie;
+    void *rep;
+};
+
+struct Sub180_8236F2B8 {
+    int f0;
+    int f4;
+    int pad8[11];
+    struct RC_8236F2B8 *weakRep;
+};
+
+struct Glob_8236F2B8 {
+    int f0;
+    int f4;
+    float f8;
+    int fc;
+    int f10;
+    int f14;
+    int f18;
+    int f1c;
+};
+
+long _InterlockedDecrement(long volatile *Addend);
+
+extern void fn_82382090(void *a);
+extern void fn_82376508(void *a);
+extern void fn_82388020(int a);
+extern void fn_82536590(void *a, int b);
+extern int fn_8266F6B8(void);
+extern void fn_826728E8(int a, const char *b, int c);
+extern void fn_822315A0(void *a);
+extern void fn_8265CA20(void *a);
+extern void fn_8251FA58(void *a);
+extern void fn_82529320(void *a, int b);
+extern void fn_82374590(void *a);
+extern void fn_82359BB0(void *a);
+extern void fn_82358058(void *a);
+
+extern char lbl_821B3678[];
+extern char lbl_821B4200[];
+extern struct Glob_8236F2B8 lbl_831D44F0;
+
+struct Game_8236F2B8 {
+    void *vt;
+    char pad4[0x84 - 0x4];
+    void *controller;
+    char pad88[0xa0 - 0x88];
+    int state;
+    char padA4[0x180 - 0xa4];
+    struct Sub180_8236F2B8 resources;
+    char pad1B8[0x204 - 0x1b8];
+    int mode;
+    char pad208[0x254 - 0x208];
+    void *source;
+    char pad258[0x290 - 0x258];
+    void *channel;
+    char pad294[0x330 - 0x294];
+    struct Icons_8236F2B8 *icons;
+    char pad334[0x54c - 0x334];
+    int *slot;
+    char pad550[0x600 - 0x550];
+    int handle;
+    void *rep;
+    char pad608[0x664 - 0x608];
+    void *buffer;
+    char pad668[0x7dc - 0x668];
+    void *storage;
+    char pad7E0[0x7e4 - 0x7e0];
+    struct Obj_8236F2B8 *object;
+    char pad7E8[0xa14 - 0x7e8];
+    void *subVt;
+    char padA18[0xc44 - 0xa18];
+    int cue;
+    int playing;
+};
+
+void fn_8236F2B8(struct Game_8236F2B8 *self)
 {
-  undefined4 *puVar1;
-  void *pvVar2;
-  int *piVar3;
-  uint uVar4;
-  int lVar5;
-  uint *puVar6;
-  int lVar7;
-  char in_RESERVE;
-  byte in_cr0;
-  
-  *param_1 = &lbl_821B3678;
-  if (param_1[0x21] != 0) {
-    fn_82382090();
-  }
-  if (param_1[0x81] == 0) {
-    fn_82376508((int)param_1);
-  }
-  else {
-    fn_82388020(param_1[0x180]);
-  }
-  if (((param_1[0x28] == 0) || (*(int *)(param_1[0x28] + 0x40) != 1)) && (param_1[0x312] != 0)) {
-    fn_82536590(param_1 + 0x311,0);
-    param_1[0x312] = 0;
-  }
-  puVar1 = (undefined4 *)param_1[0x1f9];
-  if (puVar1 != (undefined4 *)0x0) {
-    (**(code **)*puVar1)(puVar1,1);
-  }
-  puVar1 = (undefined4 *)param_1[0xcc];
-  param_1[0x1f9] = 0;
-  if (puVar1 != (undefined4 *)0x0) {
-    pvVar2 = (void *)*puVar1;
-    if (pvVar2 != (void *)0x0) {
-      uVar4 = fn_8266F6B8();
-      fn_826728E8(pvVar2,"avatar1icon",uVar4);
-      pvVar2 = (void *)*puVar1;
-      uVar4 = fn_8266F6B8();
-      fn_826728E8(pvVar2,"avatar2icon",uVar4);
+    int state;
+    int movie;
+    struct Obj_8236F2B8 *object;
+    struct Icons_8236F2B8 *icons;
+    int *slot;
+    struct Sub180_8236F2B8 *sub;
+
+    self->vt = lbl_821B3678;
+    if (self->controller != 0) {
+        fn_82382090(self->controller);
     }
-    if ((void *)puVar1[1] != (void *)0x0) {
-      fn_822315A0((void *)puVar1[1]);
+    if (self->mode == 0) {
+        fn_82376508(self);
+    } else {
+        fn_82388020(self->handle);
     }
-    fn_8265CA20((int)puVar1);
-    param_1[0xcc] = 0;
-  }
-  if (param_1[0x95] != 0) {
-    fn_8251FA58(param_1[0x95]);
-    param_1[0x95] = 0;
-  }
-  if (param_1[0x199] != 0) {
-    fn_8265CA20(param_1[0x199]);
-  }
-  if (param_1[0x1f7] != 0) {
-    fn_8265CA20(param_1[0x1f7]);
-  }
-  puVar1 = (undefined4 *)param_1[0x153];
-  if (puVar1 != (undefined4 *)0x0) {
-    *puVar1 = 0;
-    fn_8265CA20((int)puVar1);
-  }
-  param_1[0x153] = 0;
-  fn_82374590(param_1);
-  if ((void *)param_1[0xa4] != (void *)0x0) {
-    fn_82529320((void *)param_1[0xa4],0);
-    param_1[0xa4] = 0;
-  }
-  param_1[0x285] = &lbl_821B4200;
-  if (DAT_831d4508 == 0) {
-    DAT_831d4508 = 0;
-    DAT_831d450c = 0xff;
-    DAT_831d44f8 = 0;
-  }
-  if ((void *)param_1[0x181] != (void *)0x0) {
-    fn_822315A0((void *)param_1[0x181]);
-  }
-  piVar3 = (int *)param_1[0x6d];
-  if (ZEXT48(piVar3) != 0) {
-    lVar5 = ZEXT48(piVar3) + 8;
-    do {
-      puVar6 = (uint *)lVar5;
-      lVar7 = (ulonglong)*puVar6 - 1;
-      if (in_RESERVE != '\0') {
-        uVar4 = storeWordConditionalIndexed(lVar7,0,lVar5);
-        *puVar6 = uVar4;
-        in_cr0 = 2;
-      }
-    } while (!(bool)(in_cr0 >> 1 & 1));
-    if ((int)lVar7 == 0) {
-      (**(code **)(*piVar3 + 4))();
+    state = self->state;
+    if ((state == 0 || *(unsigned int *)(state + 0x40) != 1) && self->playing != 0) {
+        fn_82536590(&self->cue, 0);
+        self->playing = 0;
     }
-  }
-  fn_82359BB0(param_1 + 0x61);
-  fn_82358058(param_1);
-  return;
+    object = self->object;
+    if (object != 0) {
+        object->vt->dtor(object, 1);
+    }
+    icons = self->icons;
+    self->object = 0;
+    if (icons != 0) {
+        movie = icons->movie;
+        if (movie != 0) {
+            fn_826728E8(movie, "avatar1icon", fn_8266F6B8());
+            movie = icons->movie;
+            fn_826728E8(movie, "avatar2icon", fn_8266F6B8());
+        }
+        if (icons->rep != 0) {
+            fn_822315A0(icons->rep);
+        }
+        fn_8265CA20(icons);
+        self->icons = 0;
+    }
+    if (self->source != 0) {
+        fn_8251FA58(self->source);
+        self->source = 0;
+    }
+    if (self->buffer != 0) {
+        fn_8265CA20(self->buffer);
+    }
+    if (self->storage != 0) {
+        fn_8265CA20(self->storage);
+    }
+    slot = self->slot;
+    if (slot != 0) {
+        *slot = 0;
+        fn_8265CA20(slot);
+    }
+    self->slot = 0;
+    fn_82374590(self);
+    if (self->channel != 0) {
+        fn_82529320(self->channel, 0);
+        self->channel = 0;
+    }
+    self->subVt = lbl_821B4200;
+    if (lbl_831D44F0.f18 == 0) {
+        lbl_831D44F0.f1c = 0xff;
+        lbl_831D44F0.f8 = 0.0f;
+        lbl_831D44F0.f18 = 0;
+    }
+    if (self->rep != 0) {
+        fn_822315A0(self->rep);
+    }
+    sub = &self->resources;
+    if (sub->weakRep) {
+        struct RC_8236F2B8 *rc = sub->weakRep;
+        if (_InterlockedDecrement(&rc->weaks) == 0)
+            rc->vt->release(rc);
+    }
+    fn_82359BB0(&sub->f4);
+    fn_82358058(self);
 }

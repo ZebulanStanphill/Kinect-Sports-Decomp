@@ -74,13 +74,11 @@ long fn_82E7DDC8(Self_82E7DDC8 *self, Target_82E7DDC8 *target)
     char *first = 0, *second = 0, *blob = 0, *last = 0;
     WideBuffer_82E7DDC8 text;
 
-    unsigned int flags;
     text.capacity = 0;
-    text.data = 0;
     text.length = 0;
     text.state.format.mode = 2;
-    flags = text.state.flags & ~0x08000000u;
-    text.state.flags = flags;
+    text.state.flags &= ~0x08000000u;
+    text.data = 0;
     if (!target) {
         hr = 0x80004003;
         goto finish;
@@ -141,22 +139,20 @@ long fn_82E7DDC8(Self_82E7DDC8 *self, Target_82E7DDC8 *target)
         goto done;
 
     text.length = 0;
-    text.state.flags = flags & ~0x08000000u;
+    text.state.flags &= ~0x08000000u;
     hr = fn_82E66D68(&text, 0, first, -1);
     if (hr < 0)
         goto done;
-    flags = text.state.flags;
-    hr = target->vt->SetString(target, lbl_8214C0E0, flags & 0x08000000u ? 0 : text.data);
+    hr = target->vt->SetString(target, lbl_8214C0E0, (text.state.flags & 0x08000000u) ? 0 : text.data);
     if (hr < 0)
         goto done;
 
     text.length = 0;
-    text.state.flags = flags & ~0x08000000u;
+    text.state.flags &= ~0x08000000u;
     hr = fn_82E66D68(&text, 0, second, -1);
     if (hr < 0)
         goto done;
-    flags = text.state.flags;
-    hr = target->vt->SetString(target, lbl_8214C0F0, flags & 0x08000000u ? 0 : text.data);
+    hr = target->vt->SetString(target, lbl_8214C0F0, (text.state.flags & 0x08000000u) ? 0 : text.data);
     if (hr < 0)
         goto done;
 
@@ -167,12 +163,11 @@ long fn_82E7DDC8(Self_82E7DDC8 *self, Target_82E7DDC8 *target)
     }
 
     text.length = 0;
-    text.state.flags = flags & ~0x08000000u;
+    text.state.flags &= ~0x08000000u;
     hr = fn_82E66D68(&text, 0, last, -1);
     if (hr < 0)
         goto done;
-    flags = text.state.flags;
-    hr = target->vt->SetString(target, lbl_8214C110, flags & 0x08000000u ? 0 : text.data);
+    hr = target->vt->SetString(target, lbl_8214C110, (text.state.flags & 0x08000000u) ? 0 : text.data);
 
 done:
     if (reader) {

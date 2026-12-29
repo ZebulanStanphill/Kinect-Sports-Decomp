@@ -1,213 +1,244 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_8245EF30 {
+    struct Node_8245EF30 *left, *parent, *right;
+    void (*key)(void);
+    unsigned char color, isNil;
+} Node_8245EF30;
 
-extern unsigned int UNK_82460eaf;
-extern int fn_82230300();
-extern int fn_8225BD88();
-extern void fn_8225BFE0();
-extern int fn_8225F160();
-extern int fn_82270B70();
-extern int fn_82272D90();
-extern void fn_822A1CA8();
-extern void fn_82460C90();
-extern int fn_82460EB0();
-extern void fn_82465548();
-extern void fn_82466950();
-extern void fn_824669A8();
-extern int fn_8246B5D8();
-extern void fn_82471FC8();
-extern int fn_8249ABC0();
-extern void fn_8249D980();
-extern void fn_8249DA08();
-extern void fn_82512B70();
-extern int fn_8251FA58();
-extern void fn_8259BDA8();
-extern void fn_8265CA20();
-extern unsigned int lbl_821BBD08;
-extern unsigned int lbl_821C2CCC;
-extern unsigned int lbl_832765BC;
-extern unsigned int lbl_832766CC;
-extern unsigned int lbl_832766D0;
-extern unsigned int lbl_832810E8;
+typedef struct Tree_8245EF30 {
+    int compare;
+    Node_8245EF30 *head;
+    unsigned int size;
+} Tree_8245EF30;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Registry_8245EF30 {
+    char pad0[0xf4];
+    Tree_8245EF30 callbacks;
+} Registry_8245EF30;
 
-void fn_8245EF30(undefined4 *param_1)
+typedef struct Owner_8245EF30 {
+    char pad0[0x110];
+    void *list;
+} Owner_8245EF30;
 
+typedef struct Channel_8245EF30 {
+    char pad0[0x34];
+    void *slots[2];
+    int pad3c;
+} Channel_8245EF30;
+
+typedef struct Resource_8245EF30 {
+    struct {
+        void (*destroy)(struct Resource_8245EF30 *, int);
+    } *vt;
+} Resource_8245EF30;
+
+typedef struct Item_8245EF30 {
+    char pad[20];
+} Item_8245EF30;
+
+typedef struct Manager_8245EF30 {
+    const void *vt;
+    char pad4[8];
+    char name[28];
+    void *buffer;
+    int pad2c[2];
+    char *objects;
+    Resource_8245EF30 *resource;
+    void *first, *last, *end;
+    int pad48;
+    void *context;
+    Channel_8245EF30 *channels;
+    char pad54[0x44];
+    void **handle;
+    void *controller, *data;
+    int padA4[2];
+    int savedA, savedB, activeA, activeB, idA, idB;
+    void *pending;
+} Manager_8245EF30;
+
+typedef struct Settings_8245EF30 {
+    char pad0[8];
+    int a;
+    char padC[0x34];
+    int b;
+} Settings_8245EF30;
+
+typedef struct Service_8245EF30 {
+    char pad0[0x14];
+    int flag;
+} Service_8245EF30;
+
+typedef struct Callback_8245EF30 {
+    char storage[16];
+    void *impl;
+    int pad;
+} Callback_8245EF30;
+
+extern const unsigned int lbl_821BBD08[], lbl_821C2CCC[];
+extern void *lbl_832765BC, *lbl_832766CC, *lbl_832766D0, *lbl_832810E8;
+extern void fn_82230300(void *, int, int);
+extern Service_8245EF30 *fn_8225BD88(void);
+extern void fn_8225BFE0(Service_8245EF30 *);
+extern Settings_8245EF30 *fn_8225F160(void);
+extern Registry_8245EF30 *fn_82270B70(void);
+extern void fn_82272D90(Node_8245EF30 **, Tree_8245EF30 *, Node_8245EF30 *, Node_8245EF30 *);
+extern void fn_822A1CA8(Callback_8245EF30 *, Callback_8245EF30 *);
+extern void fn_82460C90(Manager_8245EF30 *, int);
+extern void fn_82460EB0(void);
+extern void fn_82465548(void *);
+extern void fn_82466950(void *);
+extern void fn_824669A8(void *);
+extern void fn_8246B5D8(void *);
+extern void fn_82471FC8(void *);
+extern Owner_8245EF30 *fn_8249ABC0(void);
+/* The original leaf preserves the list pointer in r3 for the following removal. */
+extern void *fn_8249D980(void *, int);
+extern void fn_8249DA08(void *, int);
+extern void fn_82512B70(void *);
+extern void fn_8251FA58(void *);
+extern void fn_8259BDA8(Node_8245EF30 **);
+extern void fn_8265CA20(void *);
+
+static __forceinline void Unregister(Tree_8245EF30 *tree, void (*key)(void))
 {
-  int iVar1;
-  void *pvVar2;
-  undefined4 uVar3;
-  undefined4 *puVar4;
-  undefined4 *puVar6;
-  uint lVar5;
-  undefined4 *puVar7;
-  int *piVar8;
-  undefined4 *apuStack_80 [4];
-  undefined1 auStack_70 [16];
-  undefined4 uStack_60;
-  undefined1 auStack_50 [16];
-  undefined4 uStack_40;
-  
-  uStack_60 = 0;
-  *param_1 = &lbl_821BBD08;
-  uStack_40 = 0;
-  lbl_832765BC = 0;
-  fn_822A1CA8(auStack_50,auStack_70);
-  iVar1 = fn_82270B70();
-  puVar6 = *(undefined4 **)(iVar1 + 0xf8);
-  puVar7 = puVar6;
-  puVar4 = (undefined4 *)puVar6[1];
-  while (*(char *)((int)puVar4 + 0x11) == '\0') {
-    if (&UNK_82460eaf < (code *)puVar4[3]) {
-      if ((*(char *)((int)puVar6 + 0x11) != '\0') && (fn_82460EB0 < (code *)puVar4[3])) {
-        puVar6 = puVar4;
-      }
-      puVar7 = puVar4;
-      puVar4 = (undefined4 *)*puVar4;
+    Node_8245EF30 *it, *low, *high, *node;
+    low = tree->head;
+    high = tree->head;
+    node = tree->head->parent;
+    while (!node->isNil) {
+        if ((unsigned int)node->key < (unsigned int)key)
+            node = node->right;
+        else {
+            if (high->isNil && (unsigned int)key < (unsigned int)node->key)
+                high = node;
+            low = node;
+            node = node->left;
+        }
     }
-    else {
-      puVar4 = (undefined4 *)puVar4[2];
+    node = high->isNil ? tree->head->parent : high->left;
+    while (!node->isNil) {
+        if ((unsigned int)key < (unsigned int)node->key) {
+            high = node;
+            node = node->left;
+        } else
+            node = node->right;
     }
-  }
-  if (*(char *)((int)puVar6 + 0x11) == '\0') {
-    puVar4 = (undefined4 *)*puVar6;
-  }
-  else {
-    puVar4 = *(undefined4 **)(*(int *)(iVar1 + 0xf8) + 4);
-  }
-  while (apuStack_80[0] = puVar7, *(char *)((int)puVar4 + 0x11) == '\0') {
-    if ((uint)puVar4[3] < 0x82460eb1) {
-      puVar4 = (undefined4 *)puVar4[2];
+    for (it = low; it != high;)
+        fn_8259BDA8(&it);
+    fn_82272D90(&it, tree, low, high);
+}
+
+void fn_8245EF30(Manager_8245EF30 *self)
+{
+    struct {
+        Callback_8245EF30 b;
+        int pad[2];
+        Callback_8245EF30 a;
+    } callbacks;
+
+    Registry_8245EF30 *registry;
+    Tree_8245EF30 *tree;
+    void (*key)(void);
+    void *context, *list, *controller;
+    void **handle;
+    Channel_8245EF30 *channels;
+    char *objects;
+    Service_8245EF30 *service;
+    int i, value;
+    callbacks.b.impl = 0;
+    self->vt = lbl_821BBD08;
+    callbacks.a.impl = 0;
+    lbl_832765BC = 0;
+    fn_822A1CA8(&callbacks.a, &callbacks.b);
+    key = fn_82460EB0;
+    registry = fn_82270B70();
+    tree = &registry->callbacks;
+    Unregister(tree, key);
+    if (self->resource)
+        self->resource->vt->destroy(self->resource, 1);
+    context = self->context;
+    if (context) {
+        fn_82471FC8(context);
+        fn_8265CA20(context);
     }
-    else {
-      puVar6 = puVar4;
-      puVar4 = (undefined4 *)*puVar4;
+    channels = self->channels;
+    if (channels) {
+        void **channel;
+        lbl_832766D0 = 0;
+        channel = &channels->slots[1];
+        i = 2;
+        do {
+            if (*(channel - 1))
+                fn_8246B5D8(*(channel - 1));
+            if (*channel)
+                fn_8246B5D8(*channel);
+            channel = (void **)((char *)channel + sizeof(Channel_8245EF30));
+        } while (--i);
+        fn_8265CA20(channels);
     }
-  }
-  while (apuStack_80[0] != puVar6) {
-    fn_8259BDA8(apuStack_80);
-  }
-  fn_82272D90(apuStack_80,iVar1 + 0xf4,puVar7,puVar6);
-  puVar6 = (undefined4 *)param_1[0xe];
-  if (puVar6 != (undefined4 *)0x0) {
-    (**(code **)*puVar6)(puVar6,1);
-  }
-  pvVar2 = (void *)param_1[0x13];
-  if (pvVar2 != (void *)0x0) {
-    fn_82471FC8(pvVar2);
-    fn_8265CA20((int)pvVar2);
-  }
-  iVar1 = param_1[0x14];
-  if (iVar1 != 0) {
-    piVar8 = (int *)(iVar1 + 0x38);
-    lVar5 = 2;
-    lbl_832766D0 = 0;
-    do {
-      if (piVar8[-1] != 0) {
-        fn_8246B5D8();
-      }
-      if (*piVar8 != 0) {
-        fn_8246B5D8();
-      }
-      lVar5 = lVar5 + -1;
-      piVar8 = piVar8 + 0x10;
-    } while (lVar5 != 0);
-    fn_8265CA20(iVar1);
-  }
-  if (param_1[10] != 0) {
-    fn_8265CA20(param_1[10]);
-  }
-  piVar8 = (int *)param_1[0x26];
-  if (piVar8 != (int *)0x0) {
-    if (*piVar8 != 0) {
-      fn_8251FA58(*piVar8);
-      *piVar8 = 0;
+    if (self->buffer)
+        fn_8265CA20(self->buffer);
+    handle = self->handle;
+    if (handle) {
+        if (*handle) {
+            fn_8251FA58(*handle);
+            *handle = 0;
+        }
+        fn_8265CA20(handle);
     }
-    fn_8265CA20((int)piVar8);
-  }
-  iVar1 = param_1[0xd];
-  if (iVar1 != 0) {
-    lbl_832766CC = 0;
-    fn_824669A8((void *)(iVar1 + 0x60));
-    fn_824669A8((void *)(iVar1 + 0x50));
-    fn_824669A8((void *)(iVar1 + 0x40));
-    fn_824669A8((void *)(iVar1 + 0x30));
-    pvVar2 = (void *)(iVar1 + 0x30);
-    lVar5 = 1;
-    do {
-      pvVar2 = (void *)((int)pvVar2 + -0x14);
-      fn_82466950(pvVar2);
-      lVar5 = lVar5 + -1;
-    } while (-1 < lVar5);
-    fn_8265CA20(iVar1);
-  }
-  if (param_1[0x28] != 0) {
-    fn_8265CA20(param_1[0x28]);
-  }
-  pvVar2 = (void *)param_1[0x27];
-  if (pvVar2 != (void *)0x0) {
-    fn_82465548(pvVar2);
-    fn_8265CA20((int)pvVar2);
-  }
-  fn_82460C90(param_1,(void *)0x0);
-  lbl_832810E8 = 0;
-  pvVar2 = (void *)fn_8225BD88();
-  if (*(int *)((int)pvVar2 + 0x14) == 0) {
-    fn_8225BFE0(pvVar2);
-  }
-  else {
-    *(undefined4 *)((int)pvVar2 + 0x14) = 0;
-  }
-  iVar1 = fn_8249ABC0();
-  pvVar2 = *(void **)(iVar1 + 0x110);
-  uVar3 = 0xffffffff;
-  if (param_1[0x2f] != 0xffffffff) {
-    uVar3 = 0xffffffff;
-    fn_8249D980(pvVar2,param_1[0x2f]);
-    param_1[0x2f] = uVar3;
-  }
-  if (param_1[0x30] != 0xffffffff) {
-    fn_8249DA08(pvVar2,param_1[0x30]);
-    param_1[0x30] = uVar3;
-  }
-  param_1[0x2d] = 1;
-  param_1[0x2e] = 1;
-  uVar3 = param_1[0x2b];
-  iVar1 = fn_8225F160();
-  *(undefined4 *)(iVar1 + 8) = uVar3;
-  uVar3 = param_1[0x2c];
-  iVar1 = fn_8225F160();
-  *(undefined4 *)(iVar1 + 0x40) = uVar3;
-  if (param_1[0x31] != 0) {
-    fn_82512B70(param_1[0x31]);
-    param_1[0x31] = 0;
-  }
-  if (param_1[0xf] != 0) {
-    fn_8265CA20(param_1[0xf]);
-  }
-  param_1[0xf] = 0;
-  param_1[0x10] = 0;
-  param_1[0x11] = 0;
-  *param_1 = &lbl_821C2CCC;
-  fn_82230300(param_1 + 3,1,0);
-  return;
+    objects = self->objects;
+    if (objects) {
+        Item_8245EF30 *item;
+        lbl_832766CC = 0;
+        fn_824669A8(objects + 0x60);
+        fn_824669A8(objects + 0x50);
+        fn_824669A8(objects + 0x40);
+        fn_824669A8(objects + 0x30);
+        item = (Item_8245EF30 *)(objects + 8);
+        i = 1;
+        do {
+            fn_82466950(item + i);
+        } while (--i >= 0);
+        fn_8265CA20(objects);
+    }
+    if (self->data)
+        fn_8265CA20(self->data);
+    controller = self->controller;
+    if (controller) {
+        fn_82465548(controller);
+        fn_8265CA20(controller);
+    }
+    fn_82460C90(self, 0);
+    lbl_832810E8 = 0;
+    service = fn_8225BD88();
+    if (service->flag)
+        service->flag = 0;
+    else
+        fn_8225BFE0(service);
+    list = fn_8249ABC0()->list;
+    if (self->idA != -1) {
+        list = fn_8249D980(list, self->idA);
+        self->idA = -1;
+    }
+    if (self->idB != -1) {
+        fn_8249DA08(list, self->idB);
+        self->idB = -1;
+    }
+    self->activeA = 1;
+    self->activeB = 1;
+    value = self->savedA;
+    fn_8225F160()->a = value;
+    value = self->savedB;
+    fn_8225F160()->b = value;
+    if (self->pending) {
+        fn_82512B70(self->pending);
+        self->pending = 0;
+    }
+    if (self->first)
+        fn_8265CA20(self->first);
+    self->first = 0;
+    self->last = 0;
+    self->end = 0;
+    self->vt = lbl_821C2CCC;
+    fn_82230300(self->name, 1, 0);
 }

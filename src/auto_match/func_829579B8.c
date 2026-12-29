@@ -1,140 +1,102 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_8294B508();
-extern int fn_82951FC8();
-extern int fn_829636A8();
-extern int fn_8297AE90();
-extern void *memcpy(void *,const void *,unsigned);
+typedef struct Operand_829579B8 {
+    int pad[3];
+    unsigned index, component;
+} Operand_829579B8;
 
+typedef struct Instr_829579B8 {
+    unsigned opcode;
+    int pad[2];
+    unsigned count;
+    int *outputs;
+    int pad14[4];
+    unsigned mark;
+} Instr_829579B8;
 
-int fn_829579B8(int param_1,int param_2,undefined4 param_3,undefined4 param_4,
-                      uint param_5,int param_6,int param_7)
+typedef struct Pass_829579B8 {
+    int pad[5];
+    unsigned *map;
+} Pass_829579B8;
 
+typedef struct Compiler_829579B8 {
+    int pad[3];
+    unsigned count;
+    int pad10;
+    Operand_829579B8 **operands;
+    Instr_829579B8 **instrs;
+    int pad1c[20];
+    unsigned high : 29;
+    int noPass : 1;
+    unsigned low : 2;
+} Compiler_829579B8;
+
+extern int fn_829636A8(Instr_829579B8 *);
+extern int fn_8294B508(Compiler_829579B8 *, Instr_829579B8 **, Instr_829579B8 *, int);
+extern int fn_82951FC8(Compiler_829579B8 *, int, int);
+extern int fn_8297AE90(Compiler_829579B8 *, Pass_829579B8 *, int);
+extern void *memcpy(void *, const void *, unsigned);
+
+int fn_829579B8(Compiler_829579B8 *ctx, Pass_829579B8 *pass, Instr_829579B8 **saved, Instr_829579B8 **copy,
+                unsigned index, int other, int w)
 {
-  uint *puVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
-  int iVar5;
-  int lVar6;
-  int lVar7;
-  int uVar8;
-  int uVar9;
-  
-  lVar6 = 1;
-  if ((param_5 & 0xffffffff) != 0) {
-    puVar1 = *(uint **)((int)((param_5 & 0xffffffff) << 2) + *(int *)(param_1 + 0x18) + -4);
-    iVar2 = fn_829636A8(puVar1);
-    if (((iVar2 == 0) && (uVar4 = *puVar1, (uVar4 & 0xf0000000) != 0x60000000)) &&
-       ((uVar4 & 0xfff00000) != 0x11000000)) {
-      uVar8 = param_5 - 1;
-      if ((int)uVar8 < 0) {
+    Instr_829579B8 *instr;
+    unsigned i;
+    int hr = 1;
+    if (!index)
         return 1;
-      }
-      lVar7 = (uVar8 & 0x3fffffff) << 2;
-      do {
-        puVar1 = *(uint **)((int)lVar7 + *(int *)(param_1 + 0x18));
-        if ((uint)puVar1[9] != (param_5 & 0xffffffff)) {
-          uVar4 = *puVar1;
-          if ((uVar4 & 0xfff00000) != 0) {
-            if ((uVar4 & 0xf0000000) == 0x60000000) {
-              return lVar6;
-            }
-            if ((uVar4 & 0xfff00000) == 0x11000000) {
-              return lVar6;
-            }
-            fn_8294B508(param_1,param_4,puVar1,param_5);
-            iVar2 = 0;
-            uVar9=0; if((*puVar1 & 0xfff00000)==0x50000000)uVar9=1;
-            uVar4 = 0;
-            if (puVar1[3] != 0) {
-              iVar3 = 0;
-              do {
-                iVar5 = *(int *)(*(int *)(iVar3 + puVar1[4]) * 4 + *(int *)(param_1 + 0x14));
-                if (((int)(*(uint *)(param_1+0x6c)<<29) >>31) != 0) {
-                  iVar5 = *(int *)(iVar5 + 0x10);
-                }
-                else {
-                  iVar5 = *(int *)((*(int *)(iVar5 + 0xc) * 4 + *(int *)(iVar5 + 0x10)) * 4 +
-                                  *(int *)(param_2 + 0x14));
-                }
-                if ((unsigned)iVar5 == 3) {
-                  iVar2 = 1;
-                }
-                else {
-                  uVar9 = 1;
-                }
-                uVar4 = uVar4 + 1;
-                iVar3 = iVar3 + 4;
-              } while (uVar4 < puVar1[3]);
-            }
-            if ((uVar9 != param_6) && (iVar2 != param_7)) {
-              lVar6 = fn_82951FC8(param_1,param_5 - 1,uVar8);
-              if (lVar6 < 0) {
-                return lVar6;
-              }
-              if ((*(uint *)(param_1 + 0x6c) & 4) != 0) {
-                return 0;
-              }
-              iVar3 = fn_8297AE90(param_1,param_2,0);
-              if (iVar3 >= 0) {
-                uVar4 = 0;
-                if (puVar1[3] != 0) {
-                  iVar3 = 0;
-                  do {
-                    iVar5 = *(int *)(*(int *)(iVar3 + puVar1[4]) * 4 + *(int *)(param_1 + 0x14));
-                    if (*(int *)((*(int *)(iVar5 + 0xc) * 4 + *(int *)(iVar5 + 0x10)) * 4 +
-                                *(int *)(param_2 + 0x14)) == 3u) {
-                      iVar2 = 1;
-                    }
-                    else {
-                      uVar9 = 1;
-                    }
-                    uVar4 = uVar4 + 1;
-                    iVar3 = iVar3 + 4;
-                  } while (uVar4 < puVar1[3]);
-                }
-                if ((uVar9 != param_6) && (iVar2 != param_7)) {
-                  return 0;
-                }
-              }
-              memcpy(*(undefined4 *)(param_1 + 0x18),param_3,*(int *)(param_1 + 0xc) << 2);
-            }
-          }
+    instr = ctx->instrs[index - 1];
+    if (fn_829636A8(instr) || (instr->opcode & 0xf0000000) == 0x60000000 ||
+        (instr->opcode & 0xfff00000) == 0x11000000)
+        return 1;
+    for (i = index - 1; (int)i >= 0; --i) {
+        unsigned j;
+        int hasOther, hasW;
+        instr = ctx->instrs[i];
+        if (instr->mark == index || !(instr->opcode & 0xfff00000))
+            continue;
+        if ((instr->opcode & 0xf0000000) == 0x60000000 || (instr->opcode & 0xfff00000) == 0x11000000)
+            break;
+        fn_8294B508(ctx, copy, instr, index);
+        hasOther = 0;
+        hasW = 0;
+        if ((instr->opcode & 0xfff00000) == 0x50000000)
+            hasOther = 1;
+        for (j = 0; j < instr->count; ++j) {
+            Operand_829579B8 *op = ctx->operands[instr->outputs[j]];
+            unsigned component;
+            if (!ctx->noPass)
+                component = pass->map[op->index * 4 + op->component];
+            else
+                component = op->component;
+            if (component == 3)
+                hasW = 1;
+            else
+                hasOther = 1;
         }
-        uVar8 = uVar8 - 1;
-        lVar7 = lVar7 + -4;
-        if ((int)uVar8 < 0) {
-          return lVar6;
+        if (hasOther == other || hasW == w)
+            continue;
+        hr = fn_82951FC8(ctx, index - 1, i);
+        if (hr < 0)
+            break;
+        if (ctx->noPass) {
+            hr = 0;
+            break;
         }
-      } while( true );
+        if (fn_8297AE90(ctx, pass, 0) >= 0) {
+            for (j = 0; j < instr->count; ++j) {
+                Operand_829579B8 *op = ctx->operands[instr->outputs[j]];
+                if (pass->map[op->index * 4 + op->component] == 3)
+                    hasW = 1;
+                else
+                    hasOther = 1;
+            }
+            if (hasOther != other && hasW != w) {
+                hr = 0;
+                break;
+            }
+            memcpy(ctx->instrs, saved, ctx->count * sizeof(*saved));
+        } else {
+            memcpy(ctx->instrs, saved, ctx->count * sizeof(*saved));
+        }
     }
-  }
-  return 1;
+    return hr;
 }
-

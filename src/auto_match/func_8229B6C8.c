@@ -1,152 +1,172 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Panel_8229B6C8 Panel_8229B6C8;
 
-extern void fn_8229BA88();
-extern void fn_8229CAD0();
-extern void fn_8229CB40();
-extern int fn_82358FD8();
-extern int fn_8249ABC0();
-extern int fn_8249B4F0();
-extern void fn_824BF8A8();
-extern unsigned int fn_825129C8();
-extern int fn_8266C6D8();
-extern unsigned int fn_8266C700();
-extern int fn_8266C708();
-extern unsigned int fn_8266C728();
-extern int fn_8266EC60();
-extern void fn_8266F628();
-extern void fn_8266F640();
-extern unsigned int fn_82F4EC30();
-extern int fn_82F53380();
+struct Panel_8229B6C8 {
+    struct {
+        char pad[0x80];
+        void (*update)(Panel_8229B6C8 *);
+    } *vt;
+};
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Layer_8229B6C8 {
+    char pad[0x18];
+    Panel_8229B6C8 *panel;
+} Layer_8229B6C8;
 
-void fn_8229B6C8(double param_1,double param_2,int *param_3,int param_4,int param_5,
-                int param_6)
+typedef struct LayerState_8229B6C8 {
+    int owner;
+    Layer_8229B6C8 *layer;
+    int blocked;
+} LayerState_8229B6C8;
 
+typedef struct Layers_8229B6C8 {
+    char pad[0x10];
+    LayerState_8229B6C8 state;
+} Layers_8229B6C8;
+
+typedef struct List_8229B6C8 {
+    char entries[2][0x10];
+    int next;
+} List_8229B6C8;
+
+typedef struct Event_8229B6C8 {
+    int state, id;
+} Event_8229B6C8;
+
+typedef struct Manager_8229B6C8 {
+    char pad[0x1c];
+
+    struct {
+        char pad[0x10];
+        int active;
+    } **status;
+
+    char pad20[0x50];
+
+    struct {
+        char pad[0xd54];
+        Layers_8229B6C8 *layers;
+    } *window;
+
+    char pad74[0x110 - 0x74];
+    List_8229B6C8 *list;
+} Manager_8229B6C8;
+
+typedef struct Slot_8229B6C8 {
+    float time;
+    unsigned int handle;
+} Slot_8229B6C8;
+
+typedef struct Caption_8229B6C8 {
+    void *movie;
+    int field04, state, busy, subtitle, mode;
+    float duration;
+    int active, field20, field24;
+    char callback[12];
+    int field34, field38;
+    Slot_8229B6C8 slots[2];
+    void *strings;
+    int first, second, field58, field5c, enabled;
+    float delay;
+    int pending, waiting;
+    char lines[0x38];
+    void *context;
+    int saved, oldFirst, oldSecond;
+} Caption_8229B6C8;
+
+extern void fn_8229BA88(Caption_8229B6C8 *);
+extern void fn_8229CAD0(Caption_8229B6C8 *, const unsigned short *);
+extern void fn_8229CB40(Caption_8229B6C8 *, const unsigned short *, const unsigned short *);
+extern void fn_82358FD8(void *, unsigned short *, int, const char *);
+extern Manager_8229B6C8 *fn_8249ABC0(void);
+extern int fn_8249B4F0(Manager_8229B6C8 *, int, float);
+extern void fn_824BF8A8(void *, Event_8229B6C8 *);
+extern void *fn_825129C8(int);
+extern void fn_8266C6D8(void *, int, int);
+extern int fn_8266C700(void *);
+extern void fn_8266C708(void *, int, int);
+extern int fn_8266C728(void *);
+extern void *fn_8266EC60(void);
+extern void fn_8266F628(void *, int);
+extern void fn_8266F640(void *, int);
+extern void *fn_82F4EC30(unsigned int);
+extern unsigned int fn_82F53380(void *, void *, int, int);
+
+void fn_8229B6C8(Caption_8229B6C8 *self, float duration, float delay, int mode)
 {
-  int iVar1;
-  int *piVar2;
-  void *pvVar4;
-  float fVar5;
-  int iVar6;
-  uint uVar7;
-  int uVar3;
-  float fVar8;
-  float *pfVar9;
-  double dVar10;
-  undefined4 uStack_260;
-  int iStack_25c;
-  undefined1 auStack_250 [536];
-  
-  fn_8229BA88(param_3);
-  uVar7 = 0;
-  pfVar9 = (float *)(param_3 + 0xd);
-  dVar10 = 0.0;
-  do {
-    pvVar4 = (void *)fn_82F4EC30(uVar7);
-    fVar5 = (float)fn_82F53380(pvVar4,(int)(param_3 + 10),'\0',1);
-    fVar8 = 0.0;
-    if (fVar5 != 0.0) {
-      fVar8 = fVar5;
+    unsigned int i;
+    List_8229B6C8 *list;
+    fn_8229BA88(self);
+    for (i = 0; i < 2; ++i) {
+        void *port = fn_82F4EC30(i);
+        unsigned int handle = fn_82F53380(port, self->callback, 0, 1);
+        unsigned int value = 0;
+        if (handle)
+            value = handle;
+        self->slots[i].handle = value;
+        self->slots[i].time = 0.0f;
     }
-    uVar7 = uVar7 + 1;
-    pfVar9[3] = fVar8;
-    pfVar9 = pfVar9 + 2;
-    *pfVar9 = (float)dVar10;
-  } while (uVar7 < 2);
-  param_3[8] = 0;
-  param_3[9] = 0;
-  param_3[7] = 1;
-  iVar6 = fn_8249ABC0();
-  pvVar4 = *(void **)(iVar6 + 0x110);
-  uStack_260 = 0;
-  iVar6 = *(int *)((int)pvVar4 + 0x20);
-  *(int *)((int)pvVar4 + 0x20) = iVar6 + 1;
-  iStack_25c = iVar6;
-  fn_824BF8A8(pvVar4,&uStack_260);
-  param_3[0x14] = iVar6;
-  uStack_260 = 0;
-  iVar6 = *(int *)((int)pvVar4 + 0x20);
-  *(int *)((int)pvVar4 + 0x20) = iVar6 + 1;
-  iStack_25c = iVar6;
-  fn_824BF8A8((void *)((int)pvVar4 + 0x10),&uStack_260);
-  param_3[0x15] = iVar6;
-  if (param_6 != 0) {
-    iVar6 = fn_8266EC60();
-    uVar7 = fn_8266C700(iVar6);
-    param_3[0x2c] = uVar7;
-    iVar6 = fn_8266EC60();
-    uVar7 = fn_8266C728(iVar6);
-    param_3[0x2d] = uVar7;
-    uVar3 = fn_8266EC60();
-    fn_8266C6D8(uVar3,0xdf,1);
-    uVar3 = fn_8266EC60();
-    fn_8266C708(uVar3,0xdf,1);
-    param_3[0x2b] = 1;
-    if (param_3[0x2a] == 0) {
-      uVar7 = fn_825129C8(0);
-      param_3[0x2a] = uVar7;
+    self->field20 = 0;
+    self->field24 = 0;
+    self->active = 1;
+    list = fn_8249ABC0()->list;
+    {
+        Event_8229B6C8 event;
+        int id;
+        event.state = 0;
+        id = list->next++;
+        event.id = id;
+        fn_824BF8A8(list->entries[0], &event);
+        self->first = id;
     }
-  }
-  fn_8266F640(*param_3,0);
-  fn_8266F628(*param_3,0);
-  param_3[6] = (int)(float)param_1;
-  param_3[0x19] = (int)(float)param_2;
-  param_3[5] = param_6;
-  param_3[2] = 0;
-  param_3[3] = 1;
-  param_3[0xd] = 0;
-  param_3[0x18] = 1;
-  param_3[0x16] = 0;
-  param_3[0x17] = 0;
-  param_3[0x1b] = 0;
-  if (param_6 == 0) {
-    uVar3 = fn_8249ABC0();
-    iVar6 = fn_8249B4F0(param_2,uVar3,1);
-    param_3[0x1b] = iVar6;
-    if (iVar6 != 0) {
-      fn_82358FD8((void *)param_3[0x13],(int)auStack_250,0x100,-0x7de55048);
-      if (param_3[4] == 0) {
-        fn_8229CAD0(param_3,(uint)auStack_250);
-      }
-      else {
-        fn_8229CB40(param_3,(int)auStack_250,(int)auStack_250);
-      }
-      param_3[0x1a] = 1;
+    {
+        Event_8229B6C8 event;
+        int id;
+        event.state = 0;
+        id = list->next++;
+        event.id = id;
+        fn_824BF8A8(list->entries[1], &event);
+        self->second = id;
     }
-  }
-  else {
-    iVar6 = fn_8249ABC0();
-    *(undefined4 *)(**(int **)(iVar6 + 0x1c) + 0x10) = 1;
-    if (*(int *)(iVar6 + 0x70) != 0) {
-      iVar6 = *(int *)(*(int *)(iVar6 + 0x70) + 0xd54);
-      iVar1 = *(int *)(iVar6 + 0x14);
-      if ((iVar1 != 0) && (*(int *)(iVar6 + 0x18) == 0)) {
-        piVar2 = *(int **)(iVar1 + 0x18);
-        if (piVar2 != (int *)0x0) {
-          (**(code **)(*piVar2 + 0x80))();
+    if (mode) {
+        self->oldFirst = fn_8266C700(fn_8266EC60());
+        self->oldSecond = fn_8266C728(fn_8266EC60());
+        fn_8266C6D8(fn_8266EC60(), 0xdf, 1);
+        fn_8266C708(fn_8266EC60(), 0xdf, 1);
+        self->saved = 1;
+        if (!self->context)
+            self->context = fn_825129C8(0);
+    }
+    fn_8266F640(self->movie, 0);
+    fn_8266F628(self->movie, 0);
+    self->duration = duration;
+    self->delay = delay;
+    self->mode = mode;
+    self->state = 0;
+    self->busy = 1;
+    self->field34 = 0;
+    self->enabled = 1;
+    self->field58 = 0;
+    self->field5c = 0;
+    self->waiting = 0;
+    if (!mode) {
+        self->waiting = fn_8249B4F0(fn_8249ABC0(), 1, delay);
+        if (self->waiting) {
+            unsigned short text[256];
+            fn_82358FD8(self->strings, text, 256, "caption_tilt");
+            if (self->subtitle)
+                fn_8229CB40(self, text, text);
+            else
+                fn_8229CAD0(self, text);
+            self->pending = 1;
         }
-      }
+    } else {
+        Manager_8229B6C8 *manager = fn_8249ABC0();
+        (*manager->status)->active = 1;
+        if (manager->window) {
+            LayerState_8229B6C8 *state = &manager->window->layers->state;
+            Layer_8229B6C8 *layer = state->layer;
+            if (layer && !state->blocked && layer->panel)
+                layer->panel->vt->update(layer->panel);
+        }
     }
-  }
-  return;
 }

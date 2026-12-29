@@ -1,96 +1,152 @@
-typedef unsigned int uint;
-typedef int (*code)();
-extern void fn_82E83AC0(int, int);
-extern void fn_82E85268(int, int *, int *, int, int);
-extern void fn_82E85448(int, int, int);
-extern void fn_82E859B0(int);
-extern void fn_82E86EF8(int, int);
-extern void fn_82E89640(int, int);
-extern int fn_82EF6A40(int, int);
-extern void fn_82F00430(int);
-extern void fn_82F0F9A0(int, int);
-extern void fn_82F1DDA0(int, int);
-extern uint fn_82F65350(void);
-#define F(o) (*(int *)(param_1 + (o)))
-void fn_82E8D0A8(int param_1, int param_2)
+typedef struct Ctx_82E8D0A8 Ctx_82E8D0A8;
+typedef int (*Fn_82E8D0A8)(Ctx_82E8D0A8 *);
+
+struct Ctx_82E8D0A8 {
+    char pad0[0x2a4];
+    int f2a4;
+    char pad1[0x2d0 - 0x2a8];
+    int width;
+    char pad2[0x588 - 0x2d4];
+    int f588;
+    char pad3[0x618 - 0x58c];
+    int f618;
+    char pad4[0x634 - 0x61c];
+    int f634;
+    int f638;
+    char pad5[0x69c - 0x63c];
+    int firstRow;
+    int secondRow;
+    char pad6[0x84c - 0x6a4];
+    int f84c;
+    char pad7[0x9f4 - 0x850];
+    short *vectors;
+    char pad8[0xa04 - 0x9f8];
+    int fa04;
+    char pad9[0xa1c - 0xa08];
+    int level;
+    int defaultLevel;
+    char pad10[0xa3c - 0xa24];
+    int forcedLevel;
+    int maxLevel;
+    int minLevel;
+    int minLevelA;
+    int minLevelB;
+    char pad11[0xa58 - 0xa50];
+    int fa58;
+    char pad12[0x1a80 - 0xa5c];
+    int f1a80;
+    char pad13[0x1acc - 0x1a84];
+    int f1acc;
+    char pad14[0x1b90 - 0x1ad0];
+    Fn_82E8D0A8 f1b90;
+    char pad15[0x1be4 - 0x1b94];
+    int f1be4;
+    char pad16[0x200c - 0x1be8];
+    int f200c;
+    char pad17[0x4c00 - 0x2010];
+    int f4c00;
+    char pad18[0x51a4 - 0x4c04];
+    int f51a4;
+    char pad19[0x6d54 - 0x51a8];
+    int f6d54;
+    char pad20[0x6d64 - 0x6d58];
+    int f6d64;
+    char pad21[0x6d6c - 0x6d68];
+    int f6d6c;
+    char pad22[0x6de4 - 0x6d70];
+    int f6de4;
+    char pad23[0x7b38 - 0x6de8];
+    int f7b38;
+};
+
+extern void fn_82F00430(Ctx_82E8D0A8 *c);
+extern void fn_82E83AC0(Ctx_82E8D0A8 *c, int a);
+extern void fn_82F1DDA0(Ctx_82E8D0A8 *c, int a);
+extern int fn_82EF6A40(Ctx_82E8D0A8 *c, int a);
+extern void fn_82E859B0(Ctx_82E8D0A8 *c, int a);
+extern unsigned int fn_82F65350(void);
+extern void fn_82E86EF8(Ctx_82E8D0A8 *c, int a);
+extern void fn_82E85268(Ctx_82E8D0A8 *c, int *a, int *b, int d, int e);
+extern void fn_82E85448(Ctx_82E8D0A8 *c, int a, int b);
+extern void fn_82F0F9A0(Ctx_82E8D0A8 *c, int a);
+extern void fn_82E89640(Ctx_82E8D0A8 *c, int a);
+
+void fn_82E8D0A8(Ctx_82E8D0A8 *c, int allowSkip)
 {
-  int iVar1, iVar6, u;
-  int a, b;
-  int uVar2;
-  short sVar4;
-  int ia[2];
-  uint i;
-  uint ci;
-  fn_82F00430(param_1);
-  fn_82E83AC0(param_1, F(0x2a4));
-  fn_82F1DDA0(param_1, F(0x588));
-  uVar2 = fn_82EF6A40(param_1, F(0x588));
-  F(0x51a4) = uVar2;
-  if (F(0x7b38) != 0 || F(0x6d54) == 0) {
-    fn_82E859B0(param_1);
-  }
-  if (F(0xa58) == 0) {
-    F(0xa1c) = F(0xa20);
-  }
-  if (F(0xa3c) != -1) {
-    F(0xa1c) = F(0xa3c);
-  }
-  if (F(0xa04) != 0) {
-    if (F(0x1a80) != 0) {
-      F(0xa1c) = fn_82F65350() & 3;
+    Ctx_82E8D0A8 *self = c;
+    short fill;
+    int params[2];
+    unsigned int i;
+
+    fn_82F00430(self);
+    fn_82E83AC0(self, self->f2a4);
+    fn_82F1DDA0(self, self->f588);
+    self->f51a4 = fn_82EF6A40(self, self->f588);
+    if (self->f7b38 != 0 || self->f6d54 == 0) {
+        fn_82E859B0(self, self->f7b38);
     }
-    iVar1 = F(0xa40);
-    if (F(0xa1c) > iVar1) {
-      F(0xa1c) = iVar1;
+    if (self->fa58 == 0) {
+        self->level = self->defaultLevel;
     }
-    u = F(0xa1c);
-    if (F(0x7b38) != 0) {
-      if (F(0x6de4) == 0) iVar6 = F(0xa48);
-      else iVar6 = F(0xa4c);
-    } else {
-      iVar6 = F(0xa44);
+    if (self->forcedLevel != -1) {
+        self->level = self->forcedLevel;
     }
-    if (u < iVar6) {
-      F(0xa1c) = iVar6;
+    if (self->fa04 != 0) {
+        int level;
+        int lowerBound;
+        if (self->f1a80 != 0) {
+            self->level = fn_82F65350() & 3;
+        }
+        if (self->level > self->maxLevel) {
+            self->level = self->maxLevel;
+        }
+        level = self->level;
+        if (self->f7b38 != 0) {
+            lowerBound = self->f6de4 == 0 ? self->minLevelA : self->minLevelB;
+        } else {
+            lowerBound = self->minLevel;
+        }
+        if (level < lowerBound) {
+            self->level = lowerBound;
+        }
+        if (self->level > self->maxLevel) {
+            self->level = self->maxLevel;
+        }
+        fn_82E86EF8(self, self->level);
     }
-    if (F(0xa1c) > iVar1) {
-      F(0xa1c) = iVar1;
+    params[0] = 0;
+    params[1] = 0;
+    fn_82E85268(self, &params[0], &params[1], self->f1acc, self->f84c);
+    fn_82E85448(self, params[0], params[1] == 7);
+    self->f6d6c = 1;
+    if (self->f6d54 == 0) {
+        self->f200c = self->f618 != 0 ? self->f634 : self->f638;
     }
-    fn_82E86EF8(param_1, F(0xa1c));
-  }
-  ia[0] = 0;
-  ia[1] = 0;
-  fn_82E85268(param_1, &ia[0], &ia[1], F(0x1acc), F(0x84c));
-  fn_82E85448(param_1, ia[0], ia[1] == 7);
-  F(0x6d6c) = 1;
-  if (F(0x6d54) == 0) {
-    if (F(0x618) != 0) iVar1 = F(0x634);
-    else iVar1 = F(0x638);
-    F(0x200c) = iVar1;
-  }
-  F(0x4c00) = (*(code *)(param_1 + 0x1b90))(param_1);
-  if (F(0x69c) >= 0 && F(0x6a0) >= 0) {
-    if (F(0x6d64) != 0) sVar4 = 0;
-    else sVar4 = (((F(0x6de4) != 0) ? -1 : 0) & 0xfffe) + 1;
-    ci = 0;
-    if (((uint)F(0x2d0) << 1) != 0) {
-      do {
-        short *arr;
-        iVar1 = ((F(0x69c) * F(0x2d0)) * 4 + ci) * 2;
-        if (*(unsigned short *)(iVar1 + F(0x9f4)) != 0x4000) *(short *)(iVar1 + F(0x9f4)) = sVar4;
-        iVar1 = (((F(0x69c) * 2 + 1) * F(0x2d0)) * 2 + ci) * 2;
-        if (*(unsigned short *)(iVar1 + F(0x9f4)) != 0x4000) *(short *)(iVar1 + F(0x9f4)) = sVar4;
-        iVar1 = ((F(0x6a0) * F(0x2d0)) * 4 + ci) * 2;
-        if (*(unsigned short *)(iVar1 + F(0x9f4)) != 0x4000) *(short *)(iVar1 + F(0x9f4)) = sVar4;
-        iVar1 = (((F(0x6a0) * 2 + 1) * F(0x2d0)) * 2 + ci) * 2;
-        if (*(unsigned short *)(iVar1 + F(0x9f4)) != 0x4000) *(short *)(iVar1 + F(0x9f4)) = sVar4;
-        ci++;
-      } while (ci < ((uint)F(0x2d0) << 1));
+    self->f4c00 = self->f1b90(self);
+    if (self->firstRow >= 0 && self->secondRow >= 0) {
+        if (self->f6d64 != 0) {
+            fill = 0;
+        } else {
+            fill = (short)(self->f6de4 != 0 ? -1 : 1);
+        }
+        for (i = 0; i < (unsigned int)self->width * 2; i++) {
+            if (self->vectors[self->firstRow * self->width * 4 + i] != 0x4000) {
+                self->vectors[self->firstRow * self->width * 4 + i] = fill;
+            }
+            if (self->vectors[(self->firstRow * 2 + 1) * self->width * 2 + i] != 0x4000) {
+                self->vectors[(self->firstRow * 2 + 1) * self->width * 2 + i] = fill;
+            }
+            if (self->vectors[self->secondRow * self->width * 4 + i] != 0x4000) {
+                self->vectors[self->secondRow * self->width * 4 + i] = fill;
+            }
+            if (self->vectors[(self->secondRow * 2 + 1) * self->width * 2 + i] != 0x4000) {
+                self->vectors[(self->secondRow * 2 + 1) * self->width * 2 + i] = fill;
+            }
+        }
     }
-  }
-  if (F(0x1be4) == 0 || param_2 == 0) {
-    fn_82F0F9A0(param_1, 1);
-    fn_82E89640(param_1, F(0x2a4));
-  }
-  fn_82F00430(param_1);
+    if (self->f1be4 == 0 || allowSkip == 0) {
+        fn_82F0F9A0(self, 1);
+        fn_82E89640(self, self->f2a4);
+    }
+    fn_82F00430(self);
 }

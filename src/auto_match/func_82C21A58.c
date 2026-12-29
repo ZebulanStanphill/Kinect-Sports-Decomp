@@ -1,126 +1,136 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Source_82C21A58 Source_82C21A58;
 
-extern unsigned int DAT_0000000b;
-extern long fn_82C10AD0();
-extern int fn_82C1E938();
-extern int fn_82C1EAB8();
-extern int memset();
+struct Source_82C21A58 {
+    void *functions[3];                                       /* 0x00 */
+    int (*Begin)(Source_82C21A58 *source, unsigned int size); /* 0x0c */
+    void *function10;                                         /* 0x10 */
+    int (*Skip)(Source_82C21A58 *source, unsigned int size);  /* 0x14 */
+};
 
-/* WARNING: Inlined function: __savegprlr_23 */
+typedef struct Rate_82C21A58 {
+    unsigned short streamNumber;
+    unsigned int bitRate;
+} Rate_82C21A58;
 
-int fn_82C21A58(void *param_1,longlong param_2)
+typedef struct Rates_82C21A58 {
+    unsigned short count;
+    Rate_82C21A58 *entries;
+} Rates_82C21A58;
 
+typedef struct Header_82C21A58 {
+    char pad00[0x2e];
+    short rateObjectCount;
+    char pad30[0x68 - 0x30];
+    Rates_82C21A58 *rates;
+} Header_82C21A58;
+
+typedef struct Stream_82C21A58 {
+    Source_82C21A58 *source;   /* 0x00 */
+    Header_82C21A58 *header;   /* 0x04 */
+    unsigned __int64 position; /* 0x08 */
+    char pad10[0x44 - 0x10];
+    int hasRates;
+    char pad48[0xe0 - 0x48];
+    void *allocator; /* 0xe0 */
+} Stream_82C21A58;
+
+typedef struct Reader_82C21A58 {
+    char pad0[0x1c];
+    Stream_82C21A58 *stream; /* 0x1c */
+} Reader_82C21A58;
+
+extern int fn_82C10AD0(void *allocator, int tag, unsigned int size, void *out);
+extern int fn_82C1E938(Reader_82C21A58 *self, unsigned short *out, unsigned char **data, unsigned int *count,
+                       unsigned int *remaining);
+extern int fn_82C1EAB8(Reader_82C21A58 *self, unsigned int *out, unsigned char **data, unsigned int *count,
+                       unsigned int *remaining);
+extern void *memset(void *dst, int value, unsigned int size);
+
+int fn_82C21A58(Reader_82C21A58 *self, unsigned int objectSize)
 {
-  int *piVar1;
-  ushort uVar2;
-  int iVar3;
-  ulonglong uVar4;
-  longlong lVar5;
-  ulonglong uVar6;
-  ulonglong uVar7;
-  undefined4 *puVar8;
-  ulonglong uVar9;
-  ushort uStack_70;
-  undefined2 uStack_6e;
-  ushort *puStack_6c;
-  uint uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 auStack_5c [3];
-  
-  piVar1 = *(int **)((int)param_1 + 0x1c);
-  uVar9 = 0;
-  uStack_60 = 0;
-  uVar4 = param_2 - 0x18;
-  uStack_68 = 0;
-  puStack_6c = (ushort *)0x0;
-  uStack_64 = (undefined4)uVar4;
-  uStack_70 = 0;
-  auStack_5c[0] = 0;
-  uStack_6e = 0;
-  iVar3 = (**(code **)(*piVar1 + 0xc))(*piVar1,uVar4);
-  if (iVar3 < 0) {
-    return iVar3;
-  }
-  if (1 < (uVar4 & 0xffffffff)) {
-    iVar3 = fn_82C1E938(param_1,&uStack_70,&uStack_60,&uStack_68,&uStack_64);
-    uVar2 = uStack_70;
-    if (iVar3 < 0) {
-      return iVar3;
+    Stream_82C21A58 *stream;
+    unsigned int used, size, count, remaining, skip;
+    unsigned char *data;
+    Rates_82C21A58 *rates;
+    Rate_82C21A58 *entries;
+    unsigned short streamCount, streamNumber, n, i;
+    unsigned int bitRate;
+    int hr;
+
+    stream = self->stream;
+    skip = 0;
+    used = 0;
+    data = 0;
+    size = objectSize - 0x18;
+    count = 0;
+    rates = 0;
+    remaining = size;
+
+    streamCount = 0;
+    bitRate = 0;
+    streamNumber = 0;
+    hr = stream->source->Begin(stream->source, size);
+    if (hr < 0)
+        goto done;
+    if (size < 2) {
+        hr = 0x8050000c;
+        goto done;
     }
-    lVar5 = 2;
-    if (((*(short *)(piVar1[1] + 0x2e) < 1) &&
-        (uVar6 = (ulonglong)uStack_70, uVar6 * 6 + 2 <= (uVar4 & 0xffffffff))) && (uVar6 < 0x80)) {
-      iVar3 = fn_82C10AD0((void *)piVar1[0x38],&DAT_0000000b,8,&puStack_6c);
-      if (iVar3 < 0) {
-        return iVar3;
-      }
-      puStack_6c[0] = 0;
-      puStack_6c[1] = 0;
-      puStack_6c[2] = 0;
-      puStack_6c[3] = 0;
-      *(ushort **)(piVar1[1] + 0x68) = puStack_6c;
-      *puStack_6c = uVar2;
-      iVar3 = fn_82C10AD0((void *)piVar1[0x38],&DAT_0000000b,(uint)(uVar6 << 3),puStack_6c + 2);
-      if (iVar3 < 0) {
-        return iVar3;
-      }
-      memset(*(undefined4 *)(puStack_6c + 2),0,uVar6 << 3);
-      if (uVar6 != 0) {
-        uVar7 = 8;
-        puVar8 = (undefined4 *)(*(int *)(puStack_6c + 2) + -4);
-        do {
-          if ((uVar4 & 0xffffffff) < (uVar7 & 0xffffffff)) {
-            return -0x7faffff4;
-          }
-          iVar3 = fn_82C1E938(param_1,&uStack_6e,&uStack_60,&uStack_68,&uStack_64);
-          if (iVar3 < 0) {
-            return iVar3;
-          }
-          iVar3 = fn_82C1EAB8(param_1,auStack_5c,&uStack_60,&uStack_68,&uStack_64);
-          if (iVar3 < 0) {
-            return iVar3;
-          }
-          lVar5 = lVar5 + 6;
-          uVar7 = uVar7 + 6;
-          uVar9 = uVar9 + 1 & 0xffff;
-          *(undefined2 *)(puVar8 + 1) = uStack_6e;
-          puVar8 = puVar8 + 2;
-          *puVar8 = auStack_5c[0];
-        } while (uVar9 < uVar6);
-      }
-      piVar1[0x11] = 1;
-      *(short *)(piVar1[1] + 0x2e) = *(short *)(piVar1[1] + 0x2e) + 1;
-      uVar9 = (uVar4 - uStack_68) - lVar5;
-      if (uVar9 == 0) {
-        return iVar3;
-      }
-      iVar3 = (**(code **)(*piVar1 + 0x14))(*piVar1,uVar9);
-      if (-1 < iVar3) {
-        *(ulonglong *)(piVar1 + 2) = (uVar9 & 0xffffffff) + *(longlong *)(piVar1 + 2);
-        return iVar3;
-      }
-      return iVar3;
+    hr = fn_82C1E938(self, &streamCount, &data, &count, &remaining);
+    if (hr < 0)
+        goto done;
+    used = 2;
+    if (stream->header->rateObjectCount > 0) {
+        hr = 0x8050000c;
+        goto done;
     }
-  }
-  return -0x7faffff4;
+    n = streamCount;
+    if (size < n * 6 + 2) {
+        hr = 0x8050000c;
+        goto done;
+    }
+    if (n > 127) {
+        hr = 0x8050000c;
+        goto done;
+    }
+    hr = fn_82C10AD0(stream->allocator, 11, sizeof(*rates), &rates);
+    if (hr < 0)
+        goto done;
+    memset(rates, 0, sizeof(*rates));
+    stream->header->rates = rates;
+    rates->count = n;
+    hr = fn_82C10AD0(stream->allocator, 11, n * sizeof(*entries), &rates->entries);
+    if (hr < 0)
+        goto done;
+    memset(rates->entries, 0, n * sizeof(*entries));
+    entries = rates->entries;
+    {
+        unsigned int limit = n;
+        for (i = 0; i < limit; i++, entries++) {
+            if (used + 6 > size) {
+                hr = 0x8050000c;
+                goto done;
+            }
+            hr = fn_82C1E938(self, &streamNumber, &data, &count, &remaining);
+            if (hr < 0)
+                goto done;
+            hr = fn_82C1EAB8(self, &bitRate, &data, &count, &remaining);
+            if (hr < 0)
+                goto done;
+            entries->streamNumber = streamNumber;
+            entries->bitRate = bitRate;
+            used += 6;
+        }
+    }
+    stream->hasRates = 1;
+    stream->header->rateObjectCount++;
+    skip = size - count - used;
+    if (skip != 0) {
+        hr = stream->source->Skip(stream->source, skip);
+        if (hr < 0)
+            goto done;
+        stream->position += skip;
+    }
+done:
+    return hr;
 }
