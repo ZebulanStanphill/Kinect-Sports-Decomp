@@ -1,145 +1,96 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Source_82761620 Source_82761620;
 
-extern void fn_8275E9C0();
-extern void fn_8275EB28();
-extern void fn_8275EB90();
-extern int fn_8275FE18();
-extern int fn_8275FFC0();
+typedef struct SourceVtable_82761620 {
+    void *slots[17];
+    void (*readBounds)(Source_82761620 *, unsigned int *, unsigned int *);
+} SourceVtable_82761620;
 
-/* WARNING: Inlined function: __savegprlr_29 */
+struct Source_82761620 {
+    SourceVtable_82761620 *vtable;
+};
 
-undefined8 fn_82761620(int *param_1,int *param_2)
+typedef struct Path_82761620 {
+    Source_82761620 *source;
+    unsigned char *cursor;
+    int bounds[4];
+    unsigned int index;
+    unsigned int count;
+    float scale;
+} Path_82761620;
 
+typedef struct Reader_82761620 {
+    unsigned int reserved;
+    unsigned int index;
+    unsigned int count;
+    int x;
+    int y;
+    char padding[8];
+    unsigned char *next;
+    unsigned char *end;
+    float scale;
+} Reader_82761620;
+
+typedef struct Segment_82761620 {
+    int values[4];
+    unsigned int count;
+} Segment_82761620;
+
+extern void fn_8275EB28(Path_82761620 *path, Source_82761620 *source);
+extern void fn_8275FFC0(Path_82761620 *path, unsigned int *a, unsigned int *b, unsigned int *c);
+extern void fn_8275FE18(Reader_82761620 *reader, Path_82761620 *path);
+extern void fn_8275E9C0(Reader_82761620 *reader, Segment_82761620 *segment);
+extern void fn_8275EB90(Path_82761620 *path);
+
+extern int memcmp(const void *, const void *, unsigned int);
+
+unsigned char fn_82761620(Source_82761620 *self, Source_82761620 *other)
 {
-  byte bVar1;
-  byte bVar2;
-  uint uVar3;
-  uint uVar4;
-  undefined8 uVar5;
-  longlong lVar6;
-  byte *pbVar7;
-  byte *pbVar8;
-  byte *pbVar9;
-  int iStack_170;
-  int iStack_16c;
-  int iStack_168;
-  int iStack_164;
-  byte abStack_160 [4];
-  undefined1 auStack_15c [4];
-  undefined1 auStack_158 [8];
-  byte abStack_150 [4];
-  undefined1 auStack_14c [4];
-  undefined1 auStack_148 [4];
-  byte abStack_144 [4];
-  undefined1 auStack_140 [24];
-  uint uStack_128;
-  uint uStack_124;
-  undefined1 auStack_110 [4];
-  uint uStack_10c;
-  uint uStack_108;
-  int iStack_104;
-  int iStack_100;
-  float fStack_ec;
-  undefined1 auStack_e0 [4];
-  uint uStack_dc;
-  uint uStack_d8;
-  int iStack_d4;
-  int iStack_d0;
-  float fStack_bc;
-  longlong lStack_b8;
-  longlong lStack_b0;
-  undefined1 auStack_a0 [24];
-  uint uStack_88;
-  uint uStack_84;
-  longlong lStack_78;
-  longlong lStack_70;
-  byte abStack_60 [16];
-  int iStack_50;
-  byte abStack_40 [16];
-  int iStack_30;
-  
-  iStack_170 = 0;
-  iStack_168 = 0;
-  (**(code **)(*param_1 + 0x44))(param_1,&iStack_170,&iStack_168);
-  iStack_16c = 0;
-  iStack_164 = 0;
-  (**(code **)(*param_2 + 0x44))(param_2,&iStack_16c,&iStack_164);
-  if ((iStack_170 == iStack_16c) && (iStack_168 == iStack_164)) {
-    fn_8275EB28(auStack_140,param_1);
-    fn_8275EB28(auStack_a0,param_2);
-    while (uVar4 = uStack_88, uVar3 = uStack_128, uStack_128 < uStack_124) {
-      if (uStack_84 <= uStack_88) goto LAB_827617c4;
-      fn_8275FFC0(auStack_140,abStack_150,auStack_14c,auStack_148);
-      fn_8275FFC0(auStack_a0,abStack_160,auStack_15c,auStack_158);
-      pbVar9 = abStack_150;
-      pbVar7 = abStack_160;
-      do {
-        bVar1 = *pbVar9;
-        bVar2 = *pbVar7;
-        if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-        pbVar9 = pbVar9 + 1;
-        pbVar7 = pbVar7 + 1;
-      } while (pbVar9 != abStack_144);
-      if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) != 0) goto LAB_827617c4;
-      fn_8275FE18(auStack_e0,auStack_140);
-      fn_8275FE18(auStack_110,auStack_a0);
-      lStack_b0 = (longlong)iStack_d4;
-      lStack_70 = (longlong)iStack_104;
-      if ((float)lStack_b0 * fStack_bc != (float)lStack_70 * fStack_ec) goto LAB_827617c4;
-      lStack_b8 = (longlong)iStack_d0;
-      lStack_78 = (longlong)iStack_100;
-      if (((float)lStack_b8 * fStack_bc != (float)lStack_78 * fStack_ec) ||
-         (uStack_d8 != uStack_108)) goto LAB_827617c4;
-      while (uStack_dc < uStack_d8) {
-        if (uStack_108 <= uStack_10c) goto LAB_827617c4;
-        fn_8275E9C0(auStack_e0,abStack_60);
-        fn_8275E9C0(auStack_110,abStack_40);
-        if (iStack_50 != iStack_30) goto LAB_827617c4;
-        pbVar7 = abStack_40;
-        pbVar9 = abStack_60;
-        lVar6 = 0;
-        if (iStack_50 * 4 != 0) {
-          pbVar8 = pbVar9 + iStack_50 * 4;
-          do {
-            lVar6 = (ulonglong)*pbVar9 - (ulonglong)*pbVar7;
-            if (lVar6 != 0) break;
-            pbVar9 = pbVar9 + 1;
-            pbVar7 = pbVar7 + 1;
-          } while (pbVar9 != pbVar8);
+    unsigned int a = 0, c, b = 0, d;
+    Path_82761620 path, otherPath;
+    Reader_82761620 otherReader, reader;
+    Segment_82761620 segment, otherSegment;
+    unsigned int otherAttrs[3], attrs[3];
+    unsigned int index, otherIndex;
+    self->vtable->readBounds(self, &a, &b);
+    c = 0;
+    d = 0;
+    other->vtable->readBounds(other, &c, &d);
+    if (a != c || b != d)
+        return 0;
+    fn_8275EB28(&path, self);
+    fn_8275EB28(&otherPath, other);
+    while (path.index < path.count) {
+        index = path.index;
+        if (otherPath.index >= otherPath.count)
+            return 0;
+        otherIndex = otherPath.index;
+        fn_8275FFC0(&path, &attrs[0], &attrs[1], &attrs[2]);
+        fn_8275FFC0(&otherPath, &otherAttrs[0], &otherAttrs[1], &otherAttrs[2]);
+        if (memcmp(attrs, otherAttrs, sizeof(attrs)))
+            return 0;
+        fn_8275FE18(&reader, &path);
+        fn_8275FE18(&otherReader, &otherPath);
+        if ((float)reader.x * reader.scale != (float)otherReader.x * otherReader.scale ||
+            (float)reader.y * reader.scale != (float)otherReader.y * otherReader.scale ||
+            reader.count != otherReader.count)
+            return 0;
+        while (reader.index < reader.count) {
+            if (otherReader.index >= otherReader.count)
+                return 0;
+            fn_8275E9C0(&reader, &segment);
+            fn_8275E9C0(&otherReader, &otherSegment);
+            if (segment.count != otherSegment.count ||
+                memcmp(segment.values, otherSegment.values, segment.count * sizeof(int)))
+                return 0;
         }
-        if ((int)lVar6 != 0) goto LAB_827617c4;
-      }
-      uStack_128 = uVar3 + 1;
-      fn_8275EB90(auStack_140);
-      if (uStack_108 <= uStack_10c) {
-        uStack_88 = uVar4 + 1;
-        fn_8275EB90(auStack_a0);
-      }
+        path.cursor = reader.next ? reader.next : reader.end;
+        path.index = index + 1;
+        fn_8275EB90(&path);
+        if (otherReader.index >= otherReader.count) {
+            otherPath.cursor = otherReader.next ? otherReader.next : otherReader.end;
+            otherPath.index = otherIndex + 1;
+            fn_8275EB90(&otherPath);
+        }
     }
-    uVar5 = 1;
-  }
-  else {
-LAB_827617c4:
-    uVar5 = 0;
-  }
-  return uVar5;
+    return 1;
 }

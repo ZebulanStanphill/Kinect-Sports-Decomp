@@ -2,241 +2,166 @@
 
 void __dcbt(int offset, const void *base);
 
-extern int __restvmx_114();
-extern void fn_827F7230();
-extern void fn_827F8580();
-extern int fn_827F99E8();
-extern int fn_827F9B68();
-extern void fn_82800A48();
-extern int fn_82800A60();
-extern int fn_82A1D9A8();
-extern unsigned int lbl_83156AD0[];
+typedef struct Matrix_827F87A0 {
+    __vector4 row[4];
+} Matrix_827F87A0;
 
-__vector4 fn_827F87A0(unsigned int r3, unsigned int r4)
+typedef struct Node_827F87A0 {
+    __vector4 rotation, offset, scale;
+} Node_827F87A0;
+
+typedef struct Pose_827F87A0 {
+    float position[3];
+    char pad[0x1c];
+    unsigned short parent;
+    char tail[10];
+} Pose_827F87A0;
+
+typedef struct Skeleton_827F87A0 {
+    char pad[8];
+    Pose_827F87A0 *poses;
+    Matrix_827F87A0 *world;
+    char pad10[0x22];
+    unsigned short count;
+    char pad34[0x50];
+    Node_827F87A0 *nodes;
+} Skeleton_827F87A0;
+
+extern const __vector4 lbl_83156AD0;
+extern void fn_827F7230(Skeleton_827F87A0 *, Matrix_827F87A0 **);
+extern void fn_827F8580(Skeleton_827F87A0 *);
+extern int fn_827F99E8(Skeleton_827F87A0 *, unsigned int);
+extern int fn_827F9B68(Skeleton_827F87A0 *, unsigned short);
+extern void fn_82800A48(Skeleton_827F87A0 *, unsigned int, Matrix_827F87A0 **);
+extern int fn_82800A60(Skeleton_827F87A0 *);
+extern void fn_82A1D9A8(void *, int, unsigned int);
+
+static __forceinline __vector4 transform(__vector4 v, Matrix_827F87A0 m)
 {
-    __declspec(align(16)) unsigned char stack[432];
-    unsigned int r5, r10, r11, r12, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v27, v28, v29, v30, v31, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127;
+    __vector4 row = __vmulfp(__vspltw(v, 0), m.row[0]);
+    row = __vmaddfp(__vspltw(v, 1), m.row[1], row);
+    row = __vmaddfp(__vspltw(v, 2), m.row[2], row);
+    return __vmaddfp(__vspltw(v, 3), m.row[3], row);
+}
 
-    r12 = ((unsigned int)stack) + (-112);
-    r19 = r4;
-    r4 = ((unsigned int)stack) + (80);
-    r31 = r3;
-    fn_827F7230(r3, r4);
-    v0 = __vspltisw(0x0);
-    r10 = (unsigned int)&lbl_83156AD0;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r26 = 16;
-    r25 = 32;
-    r21 = 48;
-    v123 = __vupkd3d(v0, 0x4);
-    r10 = (unsigned int)&lbl_83156AD0;
-    v118 = __vspltw(v123, 0x3);
-    v119 = *(const __vector4 *)(r10);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    v117 = *(const __vector4 *)(r11);
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    v116 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (132))));
-    v115 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v114 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    __dcbt((int)(0), (const void *)(r28));
-    r11 = 128;
-    __dcbt((int)(r28), (const void *)(r11));
-    __dcbt((int)(0), (const void *)(r29));
-    __dcbt((int)(r29), (const void *)(r11));
-    r11 = r30 + (127);
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (50))));
-    r22 = 128;
-    r3 = (r11 & 0xFFFFFF80u);
-    r11 = r11 - r3;
-    r11 = r11 + r30;
-    if (((int)(r11) < (int)(128))) goto L_827F884C;
-    r5 = (r11 & 0xFFFFFF80u);
-    r4 = 0;
-    r3 = (unsigned int)fn_82A1D9A8(r3, r4, r5);
-L_827F884C:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (50))));
-    r27 = 0;
-    if (((r11) == (0))) goto L_827F8B10;
-    r24 = 0;
-    r23 = r30 + (32);
-    r29 = r29 + (40);
-    r20 = -16;
-L_827F886C:
-    r4 = r24;
-    r3 = r31;
-    r3 = (unsigned int)fn_827F99E8(r3, r4);
-    if (((r3) != (0))) goto L_827F8AEC;
-    if (((r22) < (128))) goto L_827F88A0;
-    r22 = r22 + (-128);
-    r11 = 256;
-    __dcbt((int)(r28), (const void *)(r11));
-    r11 = r29 + (-40);
-    r10 = 256;
-    __dcbt((int)(r11), (const void *)(r10));
-L_827F88A0:
-    r11 = r29 + (-40);
-    r4 = r27;
-    r3 = r31;
-    r22 = r22 + (48);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v13 = __lvrx((const void *)(r26), (int)(r11));
-    v120 = __vor(v0, v13);
-    r3 = (unsigned int)fn_827F9B68(r3, r4);
-    if (((r3) == (0))) goto L_827F89C0;
-    r11 = r28 + (32);
-    r4 = (unsigned int)(*(const unsigned short *)((r29)));
-    v127 = *(const __vector4 *)(r28);
-    r30 = r4;
-    v124 = *(const __vector4 *)(r11);
-    v121 = *(const __vector4 *)(((const char *)(r11) + (int)(r20)));
-    v122 = __vspltw(v124, 0x0);
-    v126 = __vspltw(v124, 0x1);
-    v125 = __vspltw(v124, 0x2);
-    if (((r4) == (65535))) goto L_827F893C;
-    r3 = r31;
-    r3 = (unsigned int)fn_827F9B68(r3, r4);
-    if (((r3) == (0))) goto L_827F893C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (132))));
-    r10 = (unsigned int)((int)r30 * (48));
-    v13 = v123;
-    v11 = __vspltw(v124, 0x3);
-    v12 = v119;
-    r11 = r10 + r11;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r25)));
-    v0 = __vsubfp(v12, v118);
-    v0 = __vmaddfp(v0, v11, v118);
-    v0 = __vrefp(v0);
-    v122 = __vmulfp(v122, v0);
-    v126 = __vmulfp(v126, v0);
-    v125 = __vmulfp(v125, v0);
-L_827F893C:
-    v12 = __vaddfp(v127, v127);
-    v13 = v123;
-    v0 = __vaddfp(v120, v121);
-    v124 = v119;
-    v10 = __vspltw(v127, 0x3);
-    v11 = __vpermwi(v127, 7);
-    v9 = __vpermwi(v123, 254);
-    v8 = __vmulfp(v127, v12);
-    v7 = __vpermwi(v12, 155);
-    v12 = __vpermwi(v12, 99);
-    v0 = __vmulfp(v11, v7);
-    v13 = __vmulfp(v10, v12);
-    v12 = __vpermwi(v8, 64);
-    v11 = __vpermwi(v8, 164);
-    v12 = __vsubfp(v9, v12);
-    v10 = __vaddfp(v0, v13);
-    v0 = __vsubfp(v0, v13);
-    v13 = __vsubfp(v12, v11);
-    v12 = __vpermwi(v10, 66);
-    v11 = __vsldoi(v0, v10, 8);
-    v12 = __vrlimi(v12, v0, 0x6, 3);
-    v0 = __vpermwi(v11, 136);
-    v13 = __vrlimi(v13, v123, 0x1, 3);
-    v11 = v13;
-    v10 = __vpermwi(v13, 7);
-    v0 = __vrlimi(v0, v13, 0x3, 0);
-    v11 = __vrlimi(v11, v12, 0x6, 3);
-    v13 = __vmrglw(v12, v10);
-    v125 = __vmulfp(v0, v125);
-    v126 = __vmulfp(v13, v126);
-    v127 = __vmulfp(v11, v122);
-    goto L_827F89DC;
-L_827F89C0:
-    v13 = v123;
-    v127 = __vpermwi(v123, 234);
-    v0 = v120;
-    v126 = __vpermwi(v123, 186);
-    v124 = v119;
-    v125 = __vpermwi(v123, 174);
-L_827F89DC:
-    r3 = r31;
-    r3 = (unsigned int)fn_82800A60(r3);
-    if (((r3) == (0))) goto L_827F8A14;
-    r5 = ((unsigned int)stack) + (84);
-    r4 = r24;
-    r3 = r31;
-    fn_82800A48(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r10 = r11;
-    *(__vector4 *)(r11) = v127;
-    *(__vector4 *)(((const char *)(r11) + (int)(r26))) = v126;
-    *(__vector4 *)(((const char *)(r11) + (int)(r25))) = v125;
-    *(__vector4 *)(((const char *)(r11) + (int)(r21))) = v124;
-L_827F8A14:
-    r11 = ((r19) & 0x00000002u);
-    if (((r11) != (0))) goto L_827F8AEC;
-    r10 = (unsigned int)(*(const unsigned short *)((r29)));
-    if (((r10) != (65535))) goto L_827F8A3C;
-    v0 = v117;
-    v13 = v116;
-    v12 = v115;
-    v11 = v114;
-    goto L_827F8A58;
-L_827F8A3C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r10 = (r10 << 6);
-    r11 = r10 + r11;
-    v0 = *(const __vector4 *)(r11);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r26)));
-    v12 = *(const __vector4 *)(((const char *)(r11) + (int)(r25)));
-    v11 = *(const __vector4 *)(((const char *)(r11) + (int)(r21)));
-L_827F8A58:
-    v10 = __vspltw(v127, 0x0);
-    r11 = -32;
-    v9 = __vspltw(v126, 0x0);
-    v8 = __vspltw(v125, 0x0);
-    v7 = __vspltw(v124, 0x0);
-    v28 = __vmulfp(v10, v0);
-    v29 = __vspltw(v127, 0x1);
-    v30 = __vmulfp(v9, v0);
-    v27 = __vspltw(v126, 0x1);
-    v1 = __vmulfp(v8, v0);
-    v31 = __vspltw(v125, 0x1);
-    v3 = __vmulfp(v7, v0);
-    v2 = __vspltw(v124, 0x1);
-    v4 = __vspltw(v127, 0x2);
-    v5 = __vspltw(v126, 0x2);
-    v6 = __vspltw(v125, 0x2);
-    v7 = __vspltw(v124, 0x2);
-    v8 = __vspltw(v127, 0x3);
-    v9 = __vspltw(v126, 0x3);
-    v10 = __vspltw(v125, 0x3);
-    v0 = __vspltw(v124, 0x3);
-    v29 = __vmaddfp(v29, v13, v28);
-    v30 = __vmaddfp(v27, v13, v30);
-    v1 = __vmaddfp(v31, v13, v1);
-    v3 = __vmaddfp(v2, v13, v3);
-    v4 = __vmaddfp(v4, v12, v29);
-    v5 = __vmaddfp(v5, v12, v30);
-    v13 = __vmaddfp(v6, v12, v1);
-    v7 = __vmaddfp(v7, v12, v3);
-    v8 = __vmaddfp(v8, v11, v4);
-    v12 = __vmaddfp(v9, v11, v5);
-    v13 = __vmaddfp(v10, v11, v13);
-    v0 = __vmaddfp(v0, v11, v7);
-    *(__vector4 *)(((const char *)(r23) + (-32))) = v8;
-    *(__vector4 *)(((const char *)(r23) + (int)(r20))) = v12;
-    *(__vector4 *)(r23) = v13;
-    *(__vector4 *)(((const char *)(r23) + (int)(r26))) = v0;
-L_827F8AEC:
-    r11 = r24 + (1);
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (50))));
-    r28 = r28 + (48);
-    r27 = (r11 & 0xFFFFu);
-    r23 = r23 + (64);
-    r29 = r29 + (52);
-    r24 = r27;
-    if (((r27) < (r10))) goto L_827F886C;
-L_827F8B10:
-    r11 = (r19 & 0x3u);
-    if (((r11) != (0))) goto L_827F8B20;
-    r3 = r31;
-    fn_827F8580(r3);
-L_827F8B20:
-    r12 = ((unsigned int)stack) + (-112);
-    r3 = (unsigned int)__restvmx_114(r3, r4, r5);
-    return v1;
+static __forceinline Matrix_827F87A0 rotationMatrix(__vector4 q, __vector4 unit)
+{
+    Matrix_827F87A0 result;
+    __vector4 twice = __vaddfp(q, q);
+    __vector4 squares = __vmulfp(q, twice);
+    __vector4 cross = __vmulfp(__vpermwi(q, 7), __vpermwi(twice, 155));
+    __vector4 w = __vmulfp(__vspltw(q, 3), __vpermwi(twice, 99));
+    __vector4 diagonal = __vsubfp(__vpermwi(unit, 254), __vpermwi(squares, 64));
+    __vector4 sum = __vaddfp(cross, w);
+    __vector4 diff = __vsubfp(cross, w);
+    __vector4 off, last;
+    diagonal = __vsubfp(diagonal, __vpermwi(squares, 164));
+    off = __vrlimi(__vpermwi(sum, 66), diff, 6, 3);
+    last = __vpermwi(__vsldoi(diff, sum, 8), 136);
+    diagonal = __vrlimi(diagonal, unit, 1, 3);
+    result.row[0] = __vrlimi(diagonal, off, 6, 3);
+    result.row[1] = __vmrglw(off, __vpermwi(diagonal, 7));
+    result.row[2] = __vrlimi(last, diagonal, 3, 0);
+    result.row[3] = unit;
+    return result;
+}
+
+void fn_827F87A0(Skeleton_827F87A0 *self, unsigned int flags)
+{
+    Matrix_827F87A0 *local, *root, *world, base;
+    Pose_827F87A0 *pose;
+    Node_827F87A0 *node;
+    __vector4 unit, one, mask;
+    unsigned int start, bytes;
+    int length;
+    unsigned short i;
+    fn_827F7230(self, &root);
+    unit = __vupkd3d(__vspltisw(0), 1);
+    one = __vspltw(unit, 3);
+    mask = lbl_83156AD0;
+    base.row[0] = root->row[0];
+    base.row[1] = root->row[1];
+    base.row[2] = root->row[2];
+    base.row[3] = root->row[3];
+    world = self->world;
+    pose = self->poses;
+    node = self->nodes;
+    __dcbt(0, node);
+    __dcbt(128, node);
+    __dcbt(0, pose);
+    __dcbt(128, pose);
+    bytes = 128;
+    start = ((unsigned int)world + 127) & ~127u;
+    length = self->count * sizeof(*world) - start + (unsigned int)world;
+    if (length >= 128)
+        fn_82A1D9A8((void *)start, 0, length & ~127u);
+    for (i = 0; i < self->count; ++i, ++node, ++world, ++pose) {
+        Matrix_827F87A0 m, parent;
+        __vector4 position;
+        unsigned short *parentSlot = &pose->parent;
+        unsigned short parentIndex;
+        if (fn_827F99E8(self, i))
+            continue;
+        if (bytes >= 128) {
+            bytes -= 128;
+            __dcbt(256, node);
+            __dcbt(256, pose);
+        }
+        bytes += sizeof(*node);
+        position = __vor(__lvlx(pose, 0), __lvrx(pose, 16));
+        if ((unsigned int)fn_827F9B68(self, i) != 0) {
+            __vector4 q = node->rotation, offset = node->offset, scale = node->scale;
+            __vector4 x = __vspltw(scale, 0), y = __vspltw(scale, 1), z = __vspltw(scale, 2);
+            unsigned short index = *parentSlot;
+            if (index != 0xffff && fn_827F9B68(self, index)) {
+                __vector4 inherited = __vsel(self->nodes[index].scale, unit, mask);
+                __vector4 factor = __vrefp(__vmaddfp(__vsubfp(inherited, one), __vspltw(scale, 3), one));
+                x = __vmulfp(x, factor);
+                y = __vmulfp(y, factor);
+                z = __vmulfp(z, factor);
+            }
+            {
+                Matrix_827F87A0 rot = rotationMatrix(q, unit);
+                m.row[0] = __vmulfp(rot.row[0], x);
+                m.row[1] = __vmulfp(rot.row[1], y);
+                m.row[2] = __vmulfp(rot.row[2], z);
+            }
+            m.row[3] = __vsel(__vaddfp(position, offset), unit, mask);
+        } else {
+            m.row[0] = __vpermwi(unit, 234);
+            m.row[1] = __vpermwi(unit, 186);
+            m.row[2] = __vpermwi(unit, 174);
+            m.row[3] = __vsel(position, unit, mask);
+        }
+        if (fn_82800A60(self)) {
+            fn_82800A48(self, i, &local);
+            {
+                Matrix_827F87A0 *dest = local;
+                dest->row[0] = m.row[0];
+                dest->row[1] = m.row[1];
+                dest->row[2] = m.row[2];
+                dest->row[3] = m.row[3];
+            }
+        }
+        if (flags & 2)
+            continue;
+        parentIndex = *parentSlot;
+        if (parentIndex == 0xffff) {
+            parent.row[0] = base.row[0];
+            parent.row[1] = base.row[1];
+            parent.row[2] = base.row[2];
+            parent.row[3] = base.row[3];
+        } else {
+            parent.row[0] = self->world[*parentSlot].row[0];
+            parent.row[1] = self->world[*parentSlot].row[1];
+            parent.row[2] = self->world[*parentSlot].row[2];
+            parent.row[3] = self->world[*parentSlot].row[3];
+        }
+        world->row[0] = transform(m.row[0], parent);
+        world->row[1] = transform(m.row[1], parent);
+        world->row[2] = transform(m.row[2], parent);
+        world->row[3] = transform(m.row[3], parent);
+    }
+    if (!(flags & 3))
+        fn_827F8580(self);
 }

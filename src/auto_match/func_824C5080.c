@@ -1,198 +1,196 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include "xdk/vectorintrinsics.h"
 
-extern int ABS();
-extern unsigned int DAT_832960a4;
-extern int fn_82230110();
-extern void fn_822310D0();
-extern void fn_822315A0();
-extern int fn_82250A18();
-extern int fn_8225C590();
-extern int fn_8225D760();
-extern unsigned __int64 fn_82297428();
-extern void fn_82297DB0();
-extern unsigned __int64 fn_822A32C0();
-extern int fn_8249ABC0();
-extern int fn_8249B5F0();
-extern int fn_824C04E0();
-extern int fn_824C4278();
-extern int fn_824C4370();
-extern int fn_824C4EC8();
-extern void fn_82517978();
-extern void fn_825541F8();
-extern void fn_82A1BFA0();
-extern unsigned int lbl_821C098C;
-extern unsigned int lbl_832766F7;
-extern unsigned int lbl_832975B0;
-extern int loadVectorLeftIndexed128();
+typedef struct String_824C5080 {
+    char data[32];
+} String_824C5080;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct State_824C5080 {
+    char pad0[0x58];
+    unsigned char ready;
+    unsigned char pad59;
+    unsigned char user;
+    char pad5b[0x21];
+    int status, connected;
+} State_824C5080;
 
-void fn_824C5080(int param_1)
+typedef struct Invite_824C5080 {
+    char pad0[0x70];
+    State_824C5080 *state;
+    int pad74, profile;
+} Invite_824C5080;
 
+typedef struct Ref_824C5080 {
+    Invite_824C5080 *invite;
+    int *rep;
+} Ref_824C5080;
+
+typedef struct Request_824C5080 {
+    const void *vt;
+    char pad4[12];
+    void *object;
+} Request_824C5080;
+
+typedef struct Owner_824C5080 {
+    char pad0[0x44];
+    void *invite;
+    void *rep;
+} Owner_824C5080;
+
+typedef struct Self_824C5080 {
+    int pad0;
+    Owner_824C5080 *owner;
+    int pad8;
+    int active, profile, user;
+    void *dialog;
+    unsigned int action;
+} Self_824C5080;
+
+typedef struct World_824C5080 {
+    char pad0[0x88];
+    int active;
+    char pad8c[0x60];
+    const float *bounds;
+} World_824C5080;
+
+extern int lbl_832960A0[];
+extern char lbl_821C098C[];
+extern unsigned char lbl_832766F7;
+extern void *lbl_832975B0;
+extern float lbl_8218E8E8;
+extern double fabs(double);
+extern void fn_82517978(Ref_824C5080 *, void *, void *, int);
+extern void *fn_8225C590(void);
+extern void fn_8225D760(void *, Request_824C5080 *);
+extern unsigned int fn_824C4278(int, int, void *);
+extern void fn_82A1BFA0(int, char *, int);
+extern void fn_825541F8(unsigned short *, const char *, int);
+extern void fn_82297428(String_824C5080 *, const unsigned short *);
+extern String_824C5080 *fn_822A32C0(String_824C5080 *, const String_824C5080 *);
+extern String_824C5080 *fn_82230110(String_824C5080 *, const char *);
+extern void fn_824C4370(Self_824C5080 *);
+extern void fn_824C4EC8(Self_824C5080 *, String_824C5080 *, String_824C5080 *, int, String_824C5080 *,
+                        String_824C5080 *);
+extern World_824C5080 *fn_8249ABC0(void);
+extern void fn_8249B5F0(World_824C5080 *, int, int, int, __vector4);
+extern void fn_82297DB0(String_824C5080 *, int, int);
+extern void *fn_82250A18(void);
+extern void fn_822310D0(void *);
+extern void fn_824C04E0(Owner_824C5080 *, int);
+extern void fn_822315A0(int *);
+
+static __forceinline unsigned char IsConnected(State_824C5080 *state)
 {
-  unsigned int stack0x00000000 = 0;
+    int status = state->status;
+    if (status <= 0)
+        return 0;
+    if (status <= 3)
+        return 0;
+    if (status == 4)
+        return state->connected == 1;
+    return 0;
+}
 
-  float fVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
-  bool bVar5;
-  undefined8 in_r0;
-  ulonglong uVar6;
-  undefined8 uVar7;
-  int iVar12;
-  ulonglong uVar8;
-  ulonglong uVar9;
-  undefined8 uVar10;
-  longlong lVar11;
-  void *pvVar13;
-  undefined8 uVar14;
-  int iStack_710;
-  void *pvStack_70c;
-  float fStack_708;
-  undefined1 auStack_700 [32];
-  undefined1 auStack_6e0 [32];
-  undefined *apuStack_6c0 [4];
-  undefined **ppuStack_6b0;
-  undefined1 auStack_340 [256];
-  undefined1 auStack_240 [536];
-  
-  uVar6 = ZEXT48(&stack0x00000000);
-  if (DAT_832960a4 != 0) {
-    return;
-  }
-  if (*(int *)(param_1 + 0xc) != 0) {
-    return;
-  }
-  iStack_710 = 0;
-  pvStack_70c = (void *)0x0;
-  fn_82517978(&iStack_710,*(void **)(*(int *)(param_1 + 4) + 0x44),
-              *(void **)(*(int *)(param_1 + 4) + 0x48),'\0');
-  iVar12 = iStack_710;
-  if (iStack_710 == 0) goto LAB_824c548c;
-  iVar2 = *(int *)(iStack_710 + 0x70);
-  iVar3 = *(int *)(iVar2 + 0x7c);
-  if (((iVar3 < 1) || (iVar3 < 4)) || (iVar3 != 4)) {
-    bVar5 = false;
-  }
-  else {
-    bVar5 = *(int *)(iVar2 + 0x80) == 1;
-  }
-  if ((!bVar5) || (*(char *)(iVar2 + 0x58) == '\0')) {
-    pvVar13 = lbl_832975B0;
-    if (lbl_832975B0 == (void *)0x0) {
-      pvVar13 = (void *)fn_82250A18();
+void fn_824C5080(Self_824C5080 *self)
+{
+    Ref_824C5080 ref;
+    Invite_824C5080 *invite;
+    if (lbl_832960A0[1] || self->active)
+        return;
+    ref.invite = 0;
+    ref.rep = 0;
+    fn_82517978(&ref, self->owner->invite, self->owner->rep, 0);
+    invite = ref.invite;
+    if (invite) {
+        if (IsConnected(invite->state) && invite->state->ready) {
+            void *service;
+            char name[256];
+            unsigned short wide[256];
+            String_824C5080 second, first;
+            self->active = 1;
+            self->profile = invite->profile;
+            service = fn_8225C590();
+            self->user = invite->state->user;
+            {
+                Request_824C5080 request;
+                request.object = &request;
+                request.vt = lbl_821C098C;
+                fn_8225D760(service, &request);
+            }
+            self->action = fn_824C4278(self->user, self->profile, service);
+            fn_82A1BFA0(self->profile, name, 256);
+            fn_825541F8(wide, name, 256);
+            fn_82297428(&first, wide);
+            fn_82297428(&second, wide);
+            {
+                String_824C5080 title6, format6, a6, b6;
+                String_824C5080 title5, format5, a5, b5;
+                String_824C5080 title4, format4, a4, b4;
+                String_824C5080 title3, format3, a3, b3;
+                String_824C5080 title2, format2, a2, b2;
+                String_824C5080 title1, format1, a1, b1;
+                String_824C5080 title0, format0, a0, b0;
+                switch (self->action) {
+                case 6: {
+                    fn_824C4EC8(self, fn_82230110(&title6, "liveConnectError"),
+                                fn_82230110(&format6, "liveinvite_PrimaryProfileSignedOut"), 0,
+                                fn_822A32C0(&a6, &first), fn_822A32C0(&b6, &second));
+                    break;
+                }
+                case 5: {
+                    fn_824C4EC8(self, fn_82230110(&title5, "liveConnectError"),
+                                fn_82230110(&format5, "liveinvite_ChangePrimaryRemoveSecondary"), 1,
+                                fn_822A32C0(&a5, &first), fn_822A32C0(&b5, &second));
+                    break;
+                }
+                case 4: {
+                    fn_824C4EC8(self, fn_82230110(&title4, "liveConnectError"),
+                                fn_82230110(&format4, "liveinvite_ChangePrimaryAddSecondary"), 1,
+                                fn_822A32C0(&a4, &first), fn_822A32C0(&b4, &second));
+                    break;
+                }
+                case 3: {
+                    fn_824C4EC8(self, fn_82230110(&title3, "liveConnectError"),
+                                fn_82230110(&format3, "liveinvite_ChangePrimarySecondaryCorrect"), 1,
+                                fn_822A32C0(&a3, &first), fn_822A32C0(&b3, &second));
+                    break;
+                }
+                case 2: {
+                    fn_824C4EC8(self, fn_82230110(&title2, "liveConnectError"),
+                                fn_82230110(&format2, "liveinvite_PrimaryCorrectRemoveSecondary"), 1,
+                                fn_822A32C0(&a2, &first), fn_822A32C0(&b2, &second));
+                    break;
+                }
+                case 1: {
+                    fn_824C4EC8(self, fn_82230110(&title1, "liveConnectError"),
+                                fn_82230110(&format1, "liveinvite_PrimaryCorrectAddSecondary"), 1,
+                                fn_822A32C0(&a1, &first), fn_822A32C0(&b1, &second));
+                    break;
+                }
+                case 0: {
+                    if (lbl_832766F7) {
+                        fn_824C4370(self);
+                        break;
+                    }
+                    fn_824C4EC8(self, fn_82230110(&title0, "liveConnectError"),
+                                fn_82230110(&format0, "liveConfirmInvite"), 1, fn_822A32C0(&a0, &first),
+                                fn_822A32C0(&b0, &second));
+                    break;
+                }
+                }
+            }
+            if (!fn_8249ABC0()->active) {
+                const float *bounds = fn_8249ABC0()->bounds;
+                float extent = (float)fabs((bounds[1] - bounds[3]) * lbl_8218E8E8 + bounds[3]);
+                __vector4 axis = __VMXGetReg(68);
+                fn_8249B5F0(fn_8249ABC0(), 1, 0, 0, __vmulfp(axis, __vspltw(__lvlx(&extent, 0), 0)));
+            }
+            fn_82297DB0(&second, 1, 0);
+            fn_82297DB0(&first, 1, 0);
+        } else {
+            fn_822310D0(lbl_832975B0 ? lbl_832975B0 : fn_82250A18());
+            fn_824C04E0(self->owner, 1);
+        }
     }
-    fn_822310D0(pvVar13);
-    fn_824C04E0(*(int *)(param_1 + 4),1);
-    goto LAB_824c548c;
-  }
-  *(undefined4 *)(param_1 + 0xc) = 1;
-  *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(iStack_710 + 0x78);
-  uVar7 = fn_8225C590();
-  ppuStack_6b0 = apuStack_6c0;
-  apuStack_6c0[0] = &lbl_821C098C;
-  *(uint *)(param_1 + 0x14) = (uint)*(byte *)(*(int *)(iVar12 + 0x70) + 0x5a);
-  fn_8225D760(uVar7,uVar6 - 0x6c0);
-  iVar12 = fn_824C4278(*(int *)(param_1 + 0x14),*(uint *)(param_1 + 0x10),(void *)uVar7);
-  *(int *)(param_1 + 0x1c) = iVar12;
-  fn_82A1BFA0();
-  fn_825541F8(auStack_240,auStack_340,0x100);
-  fn_82297428(uVar6 - 0x700,uVar6 - 0x240);
-  fn_82297428(uVar6 - 0x6e0,uVar6 - 0x240);
-  uVar4 = *(uint *)(param_1 + 0x1c);
-  if (uVar4 == 0) {
-    if (lbl_832766F7 == '\0') {
-      uVar8 = fn_822A32C0(uVar6 - 0x460,uVar6 - 0x6e0);
-      uVar9 = fn_822A32C0(uVar6 - 0x420,uVar6 - 0x700);
-      uVar7 = fn_82230110(uVar6 - 0x3e0,0xffffffff821c0874);
-      lVar11 = uVar6 - 0x3a0;
-      goto LAB_824c53bc;
-    }
-    fn_824C4370(param_1);
-  }
-  else {
-    if (uVar4 == 1) {
-      uVar8 = fn_822A32C0(uVar6 - 0x560,uVar6 - 0x6e0);
-      uVar9 = fn_822A32C0(uVar6 - 0x520,uVar6 - 0x700);
-      uVar7 = fn_82230110(uVar6 - 0x4e0,0xffffffff821c0888);
-      lVar11 = uVar6 - 0x4a0;
-LAB_824c53bc:
-      uVar10 = fn_82230110(lVar11,0xffffffff82196330);
-      uVar14 = 1;
-    }
-    else {
-      if (uVar4 < 3) {
-        uVar8 = fn_822A32C0(uVar6 - 0x660,uVar6 - 0x6e0);
-        uVar9 = fn_822A32C0(uVar6 - 0x620,uVar6 - 0x700);
-        uVar7 = fn_82230110(uVar6 - 0x5e0,0xffffffff821c08b0);
-        lVar11 = uVar6 - 0x5a0;
-        goto LAB_824c53bc;
-      }
-      if (uVar4 == 3) {
-        uVar8 = fn_822A32C0(uVar6 - 0x6a0,uVar6 - 0x6e0);
-        uVar9 = fn_822A32C0(uVar6 - 0x500,uVar6 - 0x700);
-        uVar7 = fn_82230110(uVar6 - 0x400,0xffffffff821c08dc);
-        lVar11 = uVar6 - 0x680;
-        goto LAB_824c53bc;
-      }
-      if (uVar4 < 5) {
-        uVar8 = fn_822A32C0(uVar6 - 0x3c0,uVar6 - 0x6e0);
-        uVar9 = fn_822A32C0(uVar6 - 0x580,uVar6 - 0x700);
-        uVar7 = fn_82230110(uVar6 - 0x440,0xffffffff821c0908);
-        lVar11 = uVar6 - 0x540;
-        goto LAB_824c53bc;
-      }
-      if (uVar4 == 5) {
-        uVar8 = fn_822A32C0(uVar6 - 0x380,uVar6 - 0x6e0);
-        uVar9 = fn_822A32C0(uVar6 - 0x600,uVar6 - 0x700);
-        uVar7 = fn_82230110(uVar6 - 0x480,0xffffffff821c0930);
-        lVar11 = uVar6 - 0x5c0;
-        goto LAB_824c53bc;
-      }
-      if (6 < uVar4) goto LAB_824c53e4;
-      uVar8 = fn_822A32C0(uVar6 - 0x6c0,uVar6 - 0x6e0);
-      uVar9 = fn_822A32C0(uVar6 - 0x360,uVar6 - 0x700);
-      uVar7 = fn_82230110(uVar6 - 0x4c0,0xffffffff821c0958);
-      uVar10 = fn_82230110(uVar6 - 0x640,0xffffffff82196330);
-      uVar14 = 0;
-    }
-    fn_824C4EC8(param_1,uVar10,uVar7,uVar14,uVar9,uVar8);
-  }
-LAB_824c53e4:
-  iVar12 = fn_8249ABC0();
-  if (*(int *)(iVar12 + 0x88) == 0) {
-    iVar12 = fn_8249ABC0();
-    fVar1 = *(float *)(*(int *)(iVar12 + 0xec) + 0xc);
-    fStack_708 = ABS((*(float *)(*(int *)(iVar12 + 0xec) + 4) - fVar1) * 0.5 + fVar1);
-    uVar7 = fn_8249ABC0();
-    loadVectorLeftIndexed128(in_r0,uVar6 - 0x708);
-    fn_8249B5F0(uVar7,1,0,0);
-  }
-  fn_82297DB0(auStack_6e0,'\x01',0);
-  fn_82297DB0(auStack_700,'\x01',0);
-LAB_824c548c:
-  if (pvStack_70c != (void *)0x0) {
-    fn_822315A0(pvStack_70c);
-  }
-  return;
+    if (ref.rep)
+        fn_822315A0(ref.rep);
 }

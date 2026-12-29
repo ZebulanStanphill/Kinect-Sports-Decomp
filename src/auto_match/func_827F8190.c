@@ -1,204 +1,153 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_827F8190 {
+    float rotation[4]; /* 0x00 */
+    float position[3]; /* 0x10 */
+    float pad1c;
+    float scale[3];    /* 0x20 */
+    float parentScale; /* 0x2c */
+} Node_827F8190;
 
-extern unsigned short fn_827F7210();
-extern unsigned short fn_827F7218();
-extern void fn_827F7230();
-extern void fn_827F98C8();
-extern unsigned __int64 fn_827F99E8();
-extern unsigned char fn_827F9B68();
-extern void fn_82800A48();
-extern int fn_82800A60();
-extern void fn_8280ACD8();
-extern void fn_8280AD30();
-extern void fn_8280B1E8();
-extern void fn_8280B240();
-extern void fn_8280CB70();
-extern int fn_8280CE38();
-extern void fn_8280D8B0();
-extern void fn_8280E168();
+typedef struct Pose_827F8190 {
+    float position[3]; /* 0x00 */
+    float pivot[3];
+    float orientation[4];
+    unsigned short slot; /* 0x28 */
+} Pose_827F8190;
 
-/* WARNING: Inlined function: __savegprlr_19 */
-/* WARNING: Inlined function: __savefpr_27 */
-/* WARNING: Inlined function: __restfpr_27 */
+typedef struct Matrix_827F8190 {
+    float m[16];
+} Matrix_827F8190;
 
-void fn_827F8190(void *param_1,ulonglong param_2)
+typedef struct Slot_827F8190 {
+    Pose_827F8190 pose;
+    char tail[8];
+} Slot_827F8190;
 
+typedef void (*Override_827F8190)(Matrix_827F8190 *parent, Matrix_827F8190 *local, Matrix_827F8190 *world,
+                                  void *context, Pose_827F8190 *pose, Slot_827F8190 *slot,
+                                  unsigned short index);
+
+typedef struct Skeleton_827F8190 {
+    char pad0[0x8];
+    Slot_827F8190 *slots;   /* 0x08 */
+    Matrix_827F8190 *world; /* 0x0c */
+    char pad10[0x10];
+    Override_827F8190 *overrides;  /* 0x20 */
+    void *overrideContext;         /* 0x24 */
+    unsigned short *overrideNodes; /* 0x28 */
+    char pad2c[0x58];
+    Node_827F8190 *nodes; /* 0x84 */
+} Skeleton_827F8190;
+
+extern unsigned short fn_827F7210(Skeleton_827F8190 *self);
+extern unsigned int fn_827F7218(Skeleton_827F8190 *self, unsigned int index);
+extern void fn_827F7230(Skeleton_827F8190 *self, Matrix_827F8190 **out);
+extern void fn_827F98C8(Skeleton_827F8190 *self, unsigned int index, Pose_827F8190 **out);
+extern int fn_827F99E8(Skeleton_827F8190 *self, unsigned int index);
+extern int fn_827F9B68(Skeleton_827F8190 *self, unsigned short index);
+extern int fn_82800A60(Skeleton_827F8190 *self);
+extern void fn_82800A48(Skeleton_827F8190 *self, unsigned int index, Matrix_827F8190 **out);
+extern void fn_8280B240(Matrix_827F8190 *out, float x, float y, float z);
+extern void fn_8280CB70(Matrix_827F8190 *parent, Matrix_827F8190 *local, Matrix_827F8190 *world);
+extern void fn_8280ACD8(Matrix_827F8190 *);
+extern void fn_8280CE38(Matrix_827F8190 *, const float *);
+extern void fn_8280AD30(Matrix_827F8190 *, const float *, float *);
+extern void fn_8280E168(float *, float, float, float, float);
+extern void fn_8280D8B0(const float *, float *);
+extern void fn_8280B1E8(Matrix_827F8190 *, float, float, float);
+
+void fn_827F8190(Skeleton_827F8190 *self, unsigned int flags)
 {
-  undefined4 uVar1;
-  ushort uVar5;
-  ulonglong uVar2;
-  int iVar3;
-  uchar uVar7;
-  uchar uVar8;
-  uint uVar4;
-  longlong lVar9;
-  int iVar10;
-  ushort *puVar11;
-  uint uVar12;
-  longlong lVar13;
-  undefined4 *puVar14;
-  float *pfVar15;
-  ulonglong uVar16;
-  float *pfVar17;
-  double dVar18;
-  double dVar19;
-  double dVar20;
-  double dVar21;
-  double dVar22;
-  double dVar23;
-  undefined1 *puStack_2e0;
-  float *pfStack_2dc;
-  uint auStack_2d8 [2];
-  float fStack_2d0;
-  float fStack_2cc;
-  float fStack_2c8;
-  undefined1 auStack_2c0 [16];
-  undefined1 auStack_2b0 [16];
-  undefined1 auStack_2a0 [64];
-  undefined1 auStack_260 [64];
-  undefined1 auStack_220 [64];
-  undefined1 auStack_1e0 [64];
-  undefined1 auStack_1a0 [64];
-  undefined1 auStack_160 [64];
-  undefined1 auStack_120 [64];
-  undefined1 auStack_e0 [112];
-  ushort uVar6;
-  
-  puVar14 = *(undefined4 **)((int)param_1 + 0x20);
-  uVar1 = *(undefined4 *)((int)param_1 + 0x24);
-  puVar11 = *(ushort **)((int)param_1 + 0x28);
-  iVar3 = *(int *)((int)param_1 + 0x84);
-  uVar5 = fn_827F7210((int)param_1);
-  uVar16 = 0;
-  uVar12 = 0;
-  if ((ulonglong)uVar5 != 0) {
-    pfVar15 = (float *)(iVar3 + 0x14);
-    dVar19 = -1.0;
-    dVar23 = 1.0;
-    do {
-      uVar4 = (uint)uVar16;
-      uVar2 = fn_827F99E8((int)param_1,uVar4);
-      if ((int)uVar2 == 0) {
-        lVar13 = uVar16 * 0x40 + (ulonglong)*(uint *)((int)param_1 + 0xc);
-        iVar3 = fn_82800A60((int)param_1);
-        if (iVar3 == 0) {
-          puStack_2e0 = auStack_e0;
+    Override_827F8190 *overrides = self->overrides;
+    void *overrideContext = self->overrideContext;
+    unsigned short *overrideNodes = self->overrideNodes;
+    Node_827F8190 *node = self->nodes;
+    unsigned short count = fn_827F7210(self);
+    unsigned short i = 0;
+    int overrideIndex = 0;
+    Matrix_827F8190 *local;
+    Matrix_827F8190 *parentWorld;
+    Pose_827F8190 *pose;
+    Matrix_827F8190 scratch;
+
+    for (; i < count; i++, node++) {
+        Matrix_827F8190 *world;
+        unsigned int parent;
+        int animated;
+        int overridden;
+
+        if (fn_827F99E8(self, i) != 0) {
+            continue;
         }
-        else {
-          fn_82800A48((int)param_1,uVar4,&puStack_2e0);
+        world = &self->world[i];
+        if (fn_82800A60(self) != 0) {
+            fn_82800A48(self, i, &local);
+        } else {
+            local = &scratch;
         }
-        uVar7 = fn_827F9B68((int)param_1,uVar4);
-        if (((puVar14 == (undefined4 *)0x0) || (puVar11 == (ushort *)0x0)) ||
-           ((ulonglong)*puVar11 == 0xffff)) {
-LAB_827f826c:
-          iVar3 = 0;
-        }
-        else {
-          iVar3 = 1;
-          if (*puVar11 != uVar16) goto LAB_827f826c;
-        }
-        fn_827F98C8((int)param_1,uVar4,&pfStack_2dc);
-        if (uVar7 == '\0') {
-          fn_8280B240(puStack_2e0,*pfStack_2dc,pfStack_2dc[1],pfStack_2dc[2]);
-        }
-        else {
-          fStack_2d0 = pfVar15[-1];
-          fStack_2cc = *pfVar15;
-          fStack_2c8 = pfVar15[1];
-          dVar22 = (double)pfVar15[3];
-          dVar21 = (double)pfVar15[4];
-          dVar20 = (double)pfVar15[5];
-          if (*(ushort *)(pfStack_2dc + 10) != 0xffff) {
-            uVar8 = fn_827F9B68((int)param_1,(uint)*(ushort *)(pfStack_2dc + 10));
-            if (uVar8 != '\0') {
-              dVar18 = (double)pfVar15[6];
-              iVar10 = (uint)*(ushort *)(pfStack_2dc + 10) * 0x30 + *(int *)((int)param_1 + 0x84);
-              dVar22 = (double)(float)(dVar22 / (double)(float)((double)(float)((double)*(float *)(
-                                                  iVar10 + 0x20) - dVar23) * dVar18 + dVar23));
-              dVar21 = (double)(float)(dVar21 / (double)(float)((double)(float)((double)*(float *)(
-                                                  iVar10 + 0x24) - dVar23) * dVar18 + dVar23));
-              dVar20 = (double)(float)(dVar20 / (double)(float)((double)(float)((double)*(float *)(
-                                                  iVar10 + 0x28) - dVar23) * dVar18 + dVar23));
+        animated = fn_827F9B68(self, i);
+        overridden = overrides != 0 && overrideNodes != 0 && *overrideNodes != 0xffff && *overrideNodes == i;
+        fn_827F98C8(self, i, &pose);
+        if (animated) {
+            float offset[3], inverse[4], rotation[4];
+            float sx, sy, sz;
+            Pose_827F8190 *ancestor;
+            unsigned short *link;
+            Matrix_827F8190 basis, orientation, step, rotate, scale, translate, undo;
+            offset[0] = node->position[0];
+            offset[1] = node->position[1];
+            offset[2] = node->position[2];
+            sx = node->scale[0];
+            sy = node->scale[1];
+            sz = node->scale[2];
+            if (pose->slot != 0xffff && fn_827F9B68(self, pose->slot)) {
+                Node_827F8190 *parentNode = &self->nodes[pose->slot];
+                sx /= (parentNode->scale[0] - 1.0f) * node->parentScale + 1.0f;
+                sy /= (parentNode->scale[1] - 1.0f) * node->parentScale + 1.0f;
+                sz /= (parentNode->scale[2] - 1.0f) * node->parentScale + 1.0f;
             }
-          }
-          pfVar17 = pfStack_2dc;
-          fn_8280ACD8(auStack_2a0);
-          while (*(short *)(pfVar17 + 10) != -1) {
-            pfVar17 = (float *)((uint)*(ushort *)(pfVar17 + 10) * 0x34 + *(int *)((int)param_1 + 8))
-            ;
-            fn_8280CE38(auStack_220,pfVar17 + 6);
-            fn_8280CB70(auStack_220,auStack_2a0,auStack_2a0);
-          }
-          fn_8280AD30(auStack_2a0,&fStack_2d0,&fStack_2d0);
-          fn_8280E168(auStack_2b0,pfVar15[-5],pfVar15[-4],pfVar15[-3],pfVar15[-2]);
-          fn_8280D8B0(pfStack_2dc + 6,auStack_2c0);
-          fn_8280CE38(auStack_120,auStack_2c0);
-          fn_8280B1E8(auStack_1a0,(float)dVar22,(float)dVar21,(float)dVar20);
-          fn_8280CE38(auStack_260,pfStack_2dc + 6);
-          fn_8280CE38(auStack_1e0,auStack_2b0);
-          fn_8280B240(auStack_160,pfStack_2dc[3] + fStack_2d0,pfStack_2dc[4] + fStack_2cc,
-                      pfStack_2dc[5] + fStack_2c8);
-          fn_8280B240(puStack_2e0,(float)((double)pfStack_2dc[3] * dVar19),
-                      (float)((double)pfStack_2dc[4] * dVar19),
-                      (float)((double)pfStack_2dc[5] * dVar19));
-          fn_8280CB70(auStack_120,puStack_2e0,puStack_2e0);
-          fn_8280CB70(auStack_1a0,puStack_2e0,puStack_2e0);
-          fn_8280CB70(auStack_260,puStack_2e0,puStack_2e0);
-          fn_8280CB70(auStack_1e0,puStack_2e0,puStack_2e0);
-          fn_8280CB70(auStack_160,puStack_2e0,puStack_2e0);
-        }
-        uVar6 = fn_827F7218((int)param_1,uVar4);
-        uVar4 = (uint)(short)uVar6;
-        if (uVar4 == 0xffff) {
-          fn_827F7230(param_1,auStack_2d8);
-          uVar2 = (ulonglong)auStack_2d8[0];
-        }
-        else {
-          fn_827F9B68((int)param_1,(uint)uVar6);
-          uVar2 = ((ulonglong)uVar4 & 0x3ffffff) * 0x40 + (ulonglong)*(uint *)((int)param_1 + 0xc);
-          auStack_2d8[0] = (uint)uVar2;
-        }
-        if ((param_2 & 2) == 0) {
-          if ((uVar7 == '\0') || (iVar3 == 0)) {
-            fn_8280CB70((void *)uVar2,puStack_2e0,(void *)lVar13);
-          }
-          else {
-            if (uVar4 == 0xffff) {
-              lVar9 = 0;
+            ancestor = pose;
+            fn_8280ACD8(&basis);
+            for (link = &ancestor->slot; ancestor->slot != 0xffff; link = &ancestor->slot) {
+                ancestor = &self->slots[*link].pose;
+                fn_8280CE38(&step, ancestor->orientation);
+                fn_8280CB70(&step, &basis, &basis);
             }
-            else {
-              lVar9 = (ulonglong)*(ushort *)(pfStack_2dc + 10) * 0x34 +
-                      (ulonglong)*(uint *)((int)param_1 + 8);
-            }
-            (*(code *)*puVar14)(uVar2,puStack_2e0,lVar13,uVar1,pfStack_2dc,lVar9,uVar12 & 0xffff);
-          }
-          puVar14 = puVar14 + iVar3;
-          puVar11 = puVar11 + iVar3;
-          uVar12 = iVar3 + uVar12;
+            fn_8280AD30(&basis, offset, offset);
+            fn_8280E168(rotation, node->rotation[0], node->rotation[1], node->rotation[2], node->rotation[3]);
+            fn_8280D8B0(pose->orientation, inverse);
+            fn_8280CE38(&undo, inverse);
+            fn_8280B1E8(&scale, sx, sy, sz);
+            fn_8280CE38(&orientation, pose->orientation);
+            fn_8280CE38(&rotate, rotation);
+            fn_8280B240(&translate, pose->pivot[0] + offset[0], pose->pivot[1] + offset[1],
+                        pose->pivot[2] + offset[2]);
+            fn_8280B240(local, pose->pivot[0] * -1.0f, pose->pivot[1] * -1.0f, pose->pivot[2] * -1.0f);
+            fn_8280CB70(&undo, local, local);
+            fn_8280CB70(&scale, local, local);
+            fn_8280CB70(&orientation, local, local);
+            fn_8280CB70(&rotate, local, local);
+            fn_8280CB70(&translate, local, local);
+        } else {
+            fn_8280B240(local, pose->position[0], pose->position[1], pose->position[2]);
         }
-      }
-      pfVar15 = pfVar15 + 0xc;
-      uVar16 = uVar16 + 1 & 0xffff;
-    } while (uVar16 < uVar5);
-  }
-  return;
+        parent = fn_827F7218(self, i);
+        if (parent == 0xffff) {
+            fn_827F7230(self, &parentWorld);
+        } else {
+            fn_827F9B68(self, parent);
+            parentWorld = &self->world[parent];
+        }
+        if (flags & 2) {
+            continue;
+        }
+        if (animated && overridden) {
+            (*overrides)(parentWorld, local, world, overrideContext, pose,
+                         parent == 0xffff ? 0 : &self->slots[pose->slot], overrideIndex);
+        } else {
+            fn_8280CB70(parentWorld, local, world);
+        }
+        overrides += overridden;
+        overrideNodes += overridden;
+        overrideIndex += overridden;
+    }
 }

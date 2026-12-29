@@ -1,165 +1,179 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern unsigned int *auStack_25e;
-extern unsigned int *auStack_45e;
-extern int fn_8225C590();
-extern int fn_8225CD18();
-extern int fn_8225CF60();
-extern int fn_8225DB68();
-extern int fn_82266230();
-extern int fn_82267460();
-extern int fn_82269440();
-extern int fn_82269B00();
-extern int fn_822847A8();
-extern int fn_82359C18();
-extern int fn_8251F720();
-extern int fn_82528BF8();
-extern int fn_8265C9E0();
-extern int fn_82BA02A8();
-extern int fn_82F68CC0();
-extern int fn_82F691F0();
-extern unsigned int lbl_820E975C;
-extern unsigned int lbl_82196288;
-extern unsigned int lbl_821A7D94;
-extern unsigned int lbl_821A7DAC;
-extern unsigned int lbl_821A7DC4;
-extern unsigned int lbl_821A7DDC;
-extern unsigned int lbl_821A7DF4;
-extern unsigned int lbl_821A7E0C;
-extern unsigned int lbl_821A8C90;
-extern unsigned int lbl_821CA460;
-extern unsigned int lbl_83265A28;
-extern unsigned int lbl_832766F6;
-extern unsigned int uStack_260;
-extern unsigned int uStack_460;
-extern unsigned int uStack_468;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct {
+    void *vtable;
+    void *owner;
+    void (*notify)(void);
+    void (*start)(void);
+    void (*stop)(void);
+} Callback_82268ED8;
 
-unsigned int *
-fn_82268ED8(unsigned int *param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,unsigned int *param_6,unsigned int *param_7,unsigned int param_8)
+extern void *lbl_821A8C90[];
+extern void fn_82BA02A8(void);
+extern void *fn_8265C9E0(unsigned);
+extern void *fn_82267460(void *, Callback_82268ED8 *, int, int *, int *, int, void *);
+extern int *fn_8251F720(int *, int);
+extern void fn_82266230(void *, const char *, int, int, int *, int *, float, float, __vector4, int *, int *,
+                        int *, __vector4, __vector4, int);
 
+static __forceinline int CountItems(int *p)
 {
-  int iVar2;
-  unsigned __int64 uVar1;
-  unsigned int uVar3;
-  unsigned short *puVar4;
-  int iVar5;
-  int *piVar6;
-  unsigned int *puVar7;
-  int iVar8;
-  unsigned char **ppuStack_4a0;
-  unsigned int *puStack_49c;
-  unsigned char ***pppuStack_490;
-  unsigned char **ppuStack_480;
-  unsigned int *puStack_47c;
-  unsigned char ***pppuStack_470;
-  unsigned __int64 uStack_468;
-  unsigned short uStack_460;
-  unsigned char auStack_45e [510];
-  unsigned short uStack_260;
-  unsigned char auStack_25e [606];
-  
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[0xad] = 1;
-  param_1[0xae] = 1;
-  param_1[0xb3] = 0;
-  param_1[0xb4] = &lbl_821A8C90;
-  fn_82F68CC0(param_1 + 0xbc,param_2,0x90);
-  param_1[0xe3] = param_8;
-  param_1[0xe2] = (int)param_5;
-  param_1[0xe4] = 0;
-  param_1[0xe5] = 0;
-  iVar2 = fn_8225C590();
-  param_1[0xb5] = param_1;
-  param_1[0xb6] = fn_82269B00;
-  param_1[0xb7] = fn_82BA02A8;
-  param_1[0xb8] = fn_82BA02A8;
-  uVar1 = fn_8265C9E0(0x78);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = fn_82267460(uVar1,param_1 + 0xb4,1,param_1 + 0xcf,param_1 + 0xd1,param_3,param_5);
-  }
-  param_1[0xb3] = uVar3;
-  uVar3 = fn_8251F720(param_2 + 0x58,0);
-  param_1[0xaf] = uVar3;
-  uVar3 = fn_8251F720(param_2 + 0x5c,0);
-  piVar6 = (int *)param_1[0xaf];
-  param_1[0xb0] = uVar3;
-  iVar5 = 0;
-  for (; (piVar6 != (int *)0x0 && (*piVar6 != 0));
-      piVar6 = (int *)(-(unsigned int)(piVar6[1] != 0) & (unsigned int)(piVar6 + 1))) {
-    iVar5 = iVar5 + 1;
-  }
-  lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
-  uStack_468 = CONCAT44(lbl_83265A28,iVar5) & 0x7fffffffffffff | 0x3f80000000000000;
-  param_1[0xe4] = (int)(((((unsigned __int64)(uStack_468) >> 0) & 0xFFFFFFFF) - lbl_821CA460) * (float)(__int64)iVar5);
-  if (param_6 == (unsigned int *)0x0) {
-    param_6 = &lbl_82196288;
-  }
-  param_1[0xb1] = *param_6;
-  puVar7 = &lbl_82196288;
-  if (param_7 != (unsigned int *)0x0) {
-    puVar7 = param_7;
-  }
-  iVar8 = param_2 + 0x48;
-  iVar5 = param_2 + 0x44;
-  param_1[0xb2] = *puVar7;
-  fn_82266230((double)*(float *)(param_2 + 0x30),(double)*(float *)(param_2 + 0x3c),
-                    param_1 + 4,0xffffffff821a7d58,0,0,iVar5,iVar8);
-  fn_82266230((double)*(float *)(param_2 + 0x34),(double)*(float *)(param_2 + 0x3c),
-                    param_1 + 0x3c,0xffffffff821a7d64,5,5,iVar5,iVar8);
-  fn_82266230((double)*(float *)(param_2 + 0x38),(double)*(float *)(param_2 + 0x3c),
-                    param_1 + 0x74,0xffffffff821a7d70,6,6,iVar5,iVar8);
-  pppuStack_490 = &ppuStack_4a0;
-  param_1[0x39] = 0;
-  param_1[0x71] = 0;
-  ppuStack_4a0 = &lbl_821A7D94;
-  param_1[0xa9] = 0;
-  param_1[0xa8] = param_1[0xd4];
-  puStack_49c = param_1;
-  fn_8225DB68(iVar2,&ppuStack_4a0);
-  fn_82269440(param_1);
-  if (param_1[0xd9] != 0) {
-    *(unsigned int *)(iVar2 + 0x6c) = 1;
-    fn_8225CD18(iVar2);
-    *(unsigned int *)(iVar2 + 0x6c) = 0;
-  }
-  ppuStack_4a0 = &lbl_821A7DC4;
-  pppuStack_490 = &ppuStack_4a0;
-  pppuStack_470 = &ppuStack_480;
-  ppuStack_480 = &lbl_821A7DAC;
-  puStack_49c = param_1;
-  puStack_47c = param_1;
-  uVar3 = fn_8225CF60(iVar2,&ppuStack_480,&ppuStack_4a0);
-  param_1[0xe1] = uVar3;
-  uStack_460 = lbl_820E975C;
-  fn_82F691F0(auStack_45e,0,0x1fe);
-  fn_82528BF8(param_1[0xe2],0xffffffff821a7d80,&uStack_460,0x100,0,1);
-  if (param_1[0xdc] == 0) {
-    pppuStack_490 = (unsigned char ***)0x0;
-    puVar4 = (unsigned short *)0x0;
-    ppuStack_480 = &lbl_821A7E0C;
-  }
-  else {
-    uStack_260 = lbl_820E975C;
-    fn_82F691F0(auStack_25e,0,0x1fe);
-    fn_82528BF8(param_1[0xe2],0xffffffff821a7d8c,&uStack_260,0x100,0,1);
-    ppuStack_480 = &lbl_821A7DF4;
-    pppuStack_490 = &ppuStack_4a0;
-    ppuStack_4a0 = &lbl_821A7DDC;
-    puVar4 = &uStack_260;
-    puStack_49c = param_1;
-  }
-  pppuStack_470 = &ppuStack_480;
-  puStack_47c = param_1;
-  uVar3 = fn_822847A8(puVar4,&ppuStack_4a0,&uStack_460,pppuStack_470,1,1);
-  param_1[0xe0] = uVar3;
-  lbl_832766F6 = 1;
-  fn_82359C18(param_4);
-  return param_1;
+    int n = 0;
+    while (p && (unsigned)*p) {
+        ++n;
+        if (p[1])
+            p = p + 1;
+        else
+            p = 0;
+    }
+    return n;
 }
 
+typedef struct {
+    __vector4 colors[3];
+    float x[3], y;
+    int pad40, a, b, source, pad50, other, first, second, icon;
+    int pad64[4], refresh, pad78[2], back, pad84[3];
+} Config_82268ED8;
+
+typedef struct {
+    char data[0xd0];
+    int icon, state;
+    char padD8[8];
+} Entry_82268ED8;
+
+typedef struct {
+    void *begin, *end, *capacity;
+    int padC;
+    Entry_82268ED8 entries[3];
+    int pad2B0, dirty, enabled;
+    int *first, *second;
+    int left, right;
+    void *list;
+    Callback_82268ED8 callback;
+    char pad2E4[12];
+    Config_82268ED8 config;
+    int request, token;
+    void *converter;
+    int mode, index, pad394;
+} Guests_82268ED8;
+
+typedef struct {
+    void *vtable;
+    Guests_82268ED8 *owner;
+    int pad[2];
+    void *target;
+    int storage;
+} Action_82268ED8;
+
+typedef struct {
+    char pad[0x6c];
+    int refreshing;
+} Manager_82268ED8;
+
+extern void fn_82269B00(void);
+extern Manager_82268ED8 *fn_8225C590(void);
+extern void fn_8225DB68(Manager_82268ED8 *, Action_82268ED8 *);
+extern void fn_82269440(Guests_82268ED8 *);
+extern void fn_8225CD18(Manager_82268ED8 *);
+extern int fn_8225CF60(Manager_82268ED8 *, Action_82268ED8 *, Action_82268ED8 *);
+extern void fn_82528BF8(void *, const char *, unsigned short *, int, int, int);
+extern int fn_822847A8(unsigned short *, Action_82268ED8 *, unsigned short *, Action_82268ED8 *, int, int);
+extern void fn_82359C18(void *);
+extern unsigned lbl_83265A28;
+extern int lbl_82196288;
+extern unsigned short lbl_820E975C;
+extern void *lbl_821A7D94[], *lbl_821A7DAC[], *lbl_821A7DC4[], *lbl_821A7DDC[];
+extern void *lbl_821A7DF4[], *lbl_821A7E0C[];
+extern unsigned char lbl_832766F6;
+
+static __forceinline void Bind(Action_82268ED8 *action, void *vtable, Guests_82268ED8 *owner)
+{
+    action->vtable = vtable;
+    action->owner = owner;
+    action->target = action;
+}
+
+Guests_82268ED8 *fn_82268ED8(Guests_82268ED8 *self, Config_82268ED8 *config, int user, void *arg,
+                             void *converter, int *left, int *right, int mode)
+{
+    Callback_82268ED8 *cb;
+    Manager_82268ED8 *manager;
+    void *list;
+    int count;
+
+    union {
+        unsigned bits;
+        float value;
+    } random;
+
+    Action_82268ED8 first, second;
+    self->begin = 0;
+    self->end = 0;
+    self->capacity = 0;
+    self->dirty = 1;
+    self->enabled = 1;
+    self->list = 0;
+    cb = &self->callback;
+    cb->vtable = lbl_821A8C90;
+    self->config = *config;
+    self->mode = mode;
+    self->converter = converter;
+    self->index = 0;
+    self->pad394 = 0;
+    manager = fn_8225C590();
+    cb->owner = self;
+    cb->notify = fn_82269B00;
+    cb->start = fn_82BA02A8;
+    cb->stop = fn_82BA02A8;
+    list = fn_8265C9E0(0x78);
+    self->list =
+        list ? fn_82267460(list, cb, 1, &self->config.source, &self->config.other, user, converter) : 0;
+    self->first = fn_8251F720(&config->first, 0);
+    self->second = fn_8251F720(&config->second, 0);
+    count = CountItems(self->first);
+    lbl_83265A28 = lbl_83265A28 * 0x19660d + 0x3c6ef35f;
+    random.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    self->index = (int)((random.value - 1.0f) * count);
+    self->left = *(left ? left : &lbl_82196288);
+    self->right = *(right ? right : &lbl_82196288);
+    fn_82266230(self->entries, "guestmale", 0, 0, &config->a, &config->b, config->x[0], config->y,
+                config->colors[0], left, right, 0, config->colors[0], config->colors[0], 0);
+    fn_82266230(self->entries + 1, "guestfemale", 5, 5, &config->a, &config->b, config->x[1], config->y,
+                config->colors[1], left, right, 0, config->colors[1], config->colors[1], 0);
+    fn_82266230(self->entries + 2, "signinplayer", 6, 6, &config->a, &config->b, config->x[2], config->y,
+                config->colors[2], left, right, 0, config->colors[1], config->colors[1], 0);
+    self->entries[0].state = 0;
+    self->entries[1].state = 0;
+    self->entries[2].state = 0;
+    self->entries[2].icon = self->config.icon;
+    Bind(&first, lbl_821A7D94, self);
+    fn_8225DB68(manager, &first);
+    fn_82269440(self);
+    if (self->config.refresh) {
+        manager->refreshing = 1;
+        fn_8225CD18(manager);
+        manager->refreshing = 0;
+    }
+    Bind(&first, lbl_821A7DC4, self);
+    Bind(&second, lbl_821A7DAC, self);
+    self->token = fn_8225CF60(manager, &second, &first);
+    {
+        unsigned short more[256] = {lbl_820E975C};
+        fn_82528BF8(self->converter, "more_guests", more, 256, 0, 1);
+        if ((unsigned)self->config.back) {
+            unsigned short back[256] = {lbl_820E975C};
+            fn_82528BF8(self->converter, "back", back, 256, 0, 1);
+            Bind(&second, lbl_821A7DF4, self);
+            Bind(&first, lbl_821A7DDC, self);
+            self->request = fn_822847A8(back, &first, more, &second, 1, 1);
+        } else {
+            Bind(&second, lbl_821A7E0C, self);
+            first.target = 0;
+            self->request = fn_822847A8(0, &first, more, &second, 1, 1);
+        }
+    }
+    lbl_832766F6 = 1;
+    fn_82359C18(arg);
+    return self;
+}

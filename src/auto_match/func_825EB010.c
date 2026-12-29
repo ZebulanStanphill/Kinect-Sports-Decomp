@@ -1,164 +1,111 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int XMemSet();
-extern int fn_8253B050();
-extern void fn_825E5218();
-extern int fn_825E52F8();
-extern void fn_825E5678();
-extern int fn_825E57E8();
-extern unsigned int lbl_831BFA7C[];
-extern float lbl_83296890;
+typedef struct Matrix_825EB010 {
+    __vector4 row[4];
+} Matrix_825EB010;
 
-void fn_825EB010(unsigned int r3)
+typedef struct Target_825EB010 {
+    char pad[0x50];
+    unsigned *data;
+    int count;
+} Target_825EB010;
+
+typedef struct Culler_825EB010 {
+    char pad[0x40];
+    __vector4 position;
+    char pad50[0x450];
+    void *source;
+    Target_825EB010 *targets[3];
+} Culler_825EB010;
+
+typedef struct Node_825EB010 {
+    void *source;
+    char pad04[0x74];
+    unsigned flags[2];
+} Node_825EB010;
+
+typedef struct Entry_825EB010 {
+    Node_825EB010 *node;
+    char pad04[0x14];
+} Entry_825EB010;
+
+typedef struct List_825EB010 {
+    int pad;
+    int counts[2];
+    Entry_825EB010 *entries[2];
+} List_825EB010;
+
+typedef struct Task_825EB010 {
+    int pad00;
+    char *frame;
+    List_825EB010 *list;
+    int pad0c;
+    int index;
+    char pad14[0x1c];
+    Culler_825EB010 *culler;
+} Task_825EB010;
+
+extern struct {
+    char pad[0x28];
+    int dirty;
+} lbl_831BFA7C;
+
+extern Matrix_825EB010 lbl_83296890[];
+extern void fn_825E5678(Culler_825EB010 *, void *);
+extern void fn_825E57E8(Culler_825EB010 *, void *);
+extern void XMemSet(void *, int, unsigned);
+extern void fn_825E5218(Culler_825EB010 *, int, const void *);
+extern Matrix_825EB010 *fn_8253B050(Matrix_825EB010 *, Matrix_825EB010);
+extern void fn_825E52F8(Culler_825EB010 *, const Matrix_825EB010 *, const void *, const void *);
+
+void fn_825EB010(Task_825EB010 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v11, v12, v13;
-    unsigned int ctr = 0;
+    int i;
+    int count = self->list->counts[self->index];
+    Matrix_825EB010 matrix, temp;
+    const Matrix_825EB010 *inverse;
+    for (i = 0; i < count; ++i) {
+        Node_825EB010 *node = self->list->entries[self->index][i].node;
+        if (node->flags[self->index] & 0x4000) {
+            Culler_825EB010 *grid = self->culler;
+            void *source = node->source;
+            if (grid->source != source || lbl_831BFA7C.dirty) {
+                fn_825E5678(grid, source);
+                fn_825E57E8(grid, source);
+                grid->source = source;
+                lbl_831BFA7C.dirty = 0;
+            }
+            break;
+        }
+    }
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r31 = r3;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r6 = 0;
-    r11 = r11 + (1);
-    r11 = (r11 << 2);
-    r5 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r8))));
-    if (((int)(r5) <= (int)(0))) goto L_825EB0CC;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r10 = 0;
-    r11 = r9 + (30);
-    r7 = (r11 << 2);
-L_825EB050:
-    r11 = r9 + (3);
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r7))));
-    r4 = (r4 & 0x00004000u);
-    if (((r4) != (0))) goto L_825EB080;
-    r6 = r6 + (1);
-    r10 = r10 + (24);
-    if (((int)(r6) < (int)(r5))) goto L_825EB050;
-    goto L_825EB0CC;
-L_825EB080:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r10 = (unsigned int)&lbl_831BFA7C;
-    r29 = (unsigned int)(*(const unsigned int *)((r11)));
-    r28 = (unsigned int)&lbl_831BFA7C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1184))));
-    if (((r11) != (r29))) goto L_825EB0A8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (40))));
-    if (((r11) == (0))) goto L_825EB0CC;
-L_825EB0A8:
-    r4 = r29;
-    r3 = r30;
-    fn_825E5678(r3, r4);
-    r4 = r29;
-    r3 = r30;
-    r3 = (unsigned int)fn_825E57E8(r3, r4, r5);
-    r11 = 0;
-    *(unsigned int *)(((char *)(r30) + (1184))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r28) + (40))) = (unsigned int)(r11);
-L_825EB0CC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r29 = 3;
-    r30 = r11 + (1188);
-L_825EB0D8:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (80))));
-    if (((r3) == (0))) goto L_825EB0F8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (84))));
-    r4 = 0;
-    r5 = (r11 << 2);
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-L_825EB0F8:
-    r29 = r29 + (-1);
-    r30 = r30 + (4);
-    if (((r29) != (0))) goto L_825EB0D8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r9 = 64;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r4 = 0;
-    r11 = (r11 << 9);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r11 = r11 + r10;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (64)));
-    *(__vector4 *)(((const char *)(r8) + (64))) = v0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (unsigned int)((int)r11 * (640));
-    r11 = r11 + r10;
-    r5 = r11 + (1320);
-    fn_825E5218(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r4 = 1;
-    r11 = (unsigned int)((int)r11 * (640));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r11 = r11 + r10;
-    r5 = r11 + (1640);
-    fn_825E5218(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r4 = 2;
-    r11 = (r11 << 9);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r11 = r11 + r10;
-    r5 = r11 + (396);
-    fn_825E5218(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3232))));
-    if (((r10) == (0))) goto L_825EB1A4;
-    r5 = r11 + (3388);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r4 = 3;
-    fn_825E5218(r3, r4, r5);
-L_825EB1A4:
-    r11 = (unsigned int)&lbl_83296890;
-    r10 = 8;
-    r11 = (unsigned int)&lbl_83296890;
-    r9 = ((unsigned int)stack) + (88);
-    r8 = r11 + (120);
-    ctr = r10;
-L_825EB1BC:
-    if (--ctr != 0) goto L_825EB1BC;
-    r30 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (184))));
-    r3 = ((unsigned int)stack) + (160);
-    r4 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (128))));
-    r5 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (136))));
-    r6 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (144))));
-    r7 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (152))));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r30);
-    r8 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (160))));
-    r9 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (168))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r11) + (176))));
-    r3 = (unsigned int)fn_8253B050(r3, r4, r5);
-    r11 = r3;
-    r8 = 16;
-    v0 = *(const __vector4 *)(r3);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r7 = 32;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r6 = 48;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r5 = ((unsigned int)stack) + (96);
-    r31 = ((unsigned int)stack) + (112);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    r8 = ((unsigned int)stack) + (144);
-    r30 = ((unsigned int)stack) + (128);
-    v12 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v11 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    r11 = (r9 << 9);
-    *(__vector4 *)(r5) = v0;
-    r4 = ((unsigned int)stack) + (96);
-    *(__vector4 *)(r31) = v13;
-    r11 = r11 + r10;
-    *(__vector4 *)(r8) = v11;
-    *(__vector4 *)(r30) = v12;
-    r6 = r11 + (64);
-    r5 = r11 + (144);
-    r3 = (unsigned int)fn_825E52F8(r3, r4, r5);
-    return;
+    {
+        Target_825EB010 **targets = self->culler->targets;
+        for (i = 0; i < 3; ++i) {
+            Target_825EB010 *target = targets[i];
+            if (target->data)
+                XMemSet(target->data, 0, target->count * sizeof(unsigned));
+        }
+    }
+    self->culler->position = *(__vector4 *)(self->frame + self->index * 0x200 + 0x40);
+    fn_825E5218(self->culler, 0, self->frame + self->index * 0x280 + 0x528);
+    fn_825E5218(self->culler, 1, self->frame + self->index * 0x280 + 0x668);
+    fn_825E5218(self->culler, 2, self->frame + self->index * 0x200 + 0x18c);
+    if (*(int *)(self->frame + 0xca0))
+        fn_825E5218(self->culler, 3, self->frame + 0xd3c);
+
+    matrix = lbl_83296890[2];
+    inverse = fn_8253B050(&temp, lbl_83296890[2]);
+    {
+        __vector4 row0 = inverse->row[0];
+        __vector4 row1 = inverse->row[1];
+        __vector4 row2 = inverse->row[2];
+        __vector4 row3 = inverse->row[3];
+        matrix.row[0] = row0;
+        matrix.row[1] = row1;
+        matrix.row[3] = row3;
+        matrix.row[2] = row2;
+    }
+    fn_825E52F8(self->culler, &matrix, self->frame + self->index * 0x200 + 0x90,
+                self->frame + self->index * 0x200 + 0x40);
 }

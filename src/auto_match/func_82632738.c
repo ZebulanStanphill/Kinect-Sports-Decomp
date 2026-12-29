@@ -1,248 +1,225 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Entry_82632738 {
+    unsigned op, swizzle, ext;
+} Entry_82632738;
 
-extern int fn_82633B28();
-extern int fn_82633E88();
-extern int memmove();
+typedef struct Group_82632738 {
+    unsigned top : 4, mask : 12, flag : 1, count : 3, first : 12;
+    unsigned high : 16, kind : 4, disabled : 1, mode : 1, key : 8, low : 2;
+} Group_82632738;
 
-/* WARNING: Inlined function: __savegprlr_19 */
+typedef struct Item_82632738 {
+    unsigned reserved : 9, solo : 1, link : 2, high : 4, low : 4, index : 12;
+} Item_82632738;
 
-void fn_82632738(int *param_1)
+typedef struct Binding_82632738 {
+    unsigned reserved : 16, mask : 4, slot : 4, index : 8;
+} Binding_82632738;
+typedef struct Sink_82632738 Sink_82632738;
 
+typedef struct Methods_82632738 {
+    void *pad[5];
+    void (*item)(Sink_82632738 *, unsigned, unsigned, unsigned, unsigned, int);
+    void (*binding)(Sink_82632738 *, unsigned, unsigned, unsigned);
+} Methods_82632738;
+
+struct Sink_82632738 {
+    Methods_82632738 *methods;
+};
+
+typedef struct Context_82632738 {
+    char pad[0x4db4];
+    unsigned padFlags : 29, skip : 1, other : 2;
+    Sink_82632738 *sink;
+} Context_82632738;
+
+typedef struct ItemArray_82632738 {
+    Item_82632738 *data;
+    unsigned count, capacity;
+} ItemArray_82632738;
+
+static __forceinline Item_82632738 *beginItem(ItemArray_82632738 *a)
 {
-  void *pvVar1;
-  uint uVar2;
-  uint uVar3;
-  uint uVar4;
-  bool bVar5;
-  bool bVar6;
-  uint uVar7;
-  uint *puVar8;
-  uint *puVar9;
-  uint *puVar10;
-  uint *puVar12;
-  undefined8 uVar11;
-  int iVar13;
-  int iVar14;
-  int *piVar15;
-  uint *puVar16;
-  int *piVar17;
-  uint *puVar18;
-  uint *puVar19;
-  uint *puVar20;
-  bool bVar21;
-  bool bVar22;
-  undefined1 auStack_90 [16];
-  uint auStack_80 [4];
-  
-  param_1[0x15] = 1;
-  if ((*(uint *)(*param_1 + 0x4db4) >> 2 & 1) == 0) {
-    piVar15 = param_1 + 0x4c;
-    iVar13 = param_1[0x4d];
-    puVar12 = (uint *)param_1[0x4c];
-    for (puVar8 = puVar12; puVar8 < puVar12 + iVar13; puVar8 = puVar8 + 1) {
-      uVar7 = *puVar8;
-      uVar2 = (uint)*(byte *)((int)param_1 + (uVar7 >> 8 & 0xf) + 0x140) & uVar7 >> 0xc & 0xf;
-      if (uVar2 != (uVar7 >> 0xc & 0xf)) {
-        if (uVar2 == 0) {
-          puVar12 = (uint *)*piVar15;
-          if ((puVar12 <= puVar8) && (puVar8 < puVar12 + param_1[0x4d])) {
-            memmove(puVar8,puVar8 + 1,
-                    ((int)puVar12 + (param_1[0x4d] * 4 - (int)puVar8) + -4 >> 2) << 2);
-            param_1[0x4d] = param_1[0x4d] + -1;
-          }
-          puVar8 = puVar8 + -1;
-        }
-        else {
-          *puVar8 = uVar2 << 0xc | uVar7 & 0xffff0fff;
-        }
-      }
-      iVar13 = param_1[0x4d];
-      puVar12 = (uint *)*piVar15;
+    return a->data;
+}
+
+static __forceinline Item_82632738 *endItem(ItemArray_82632738 *a)
+{
+    return a->data + a->count;
+}
+
+typedef struct BindingArray_82632738 {
+    Binding_82632738 *data;
+    unsigned count, capacity;
+} BindingArray_82632738;
+
+static __forceinline Binding_82632738 *beginBinding(BindingArray_82632738 *a)
+{
+    return a->data;
+}
+
+static __forceinline Binding_82632738 *endBinding(BindingArray_82632738 *a)
+{
+    return a->data + a->count;
+}
+
+typedef struct GroupArray_82632738 {
+    Group_82632738 *data;
+    unsigned count, capacity;
+} GroupArray_82632738;
+
+static __forceinline Group_82632738 *beginGroup(GroupArray_82632738 *a)
+{
+    return a->data;
+}
+
+static __forceinline Group_82632738 *endGroup(GroupArray_82632738 *a)
+{
+    unsigned end = (unsigned)a->data + a->count * sizeof(Group_82632738);
+    return (Group_82632738 *)end;
+}
+
+typedef struct Builder_82632738 {
+    Context_82632738 *ctx;
+    char pad04[0x50];
+    int done;
+    char pad58[8];
+    Entry_82632738 *entries;
+    unsigned count, capacity;
+    GroupArray_82632738 groups;
+    char pad78[0x88];
+    Entry_82632738 *first, *end;
+    char pad108[0x1c];
+    ItemArray_82632738 items;
+    BindingArray_82632738 bindings;
+    int pad13c;
+    unsigned char masks[16];
+} Builder_82632738;
+
+extern void *memmove(void *, const void *, unsigned);
+extern int fn_82633E88(Group_82632738 *, Entry_82632738 *);
+extern Entry_82632738 *fn_82633B28(Builder_82632738 *, unsigned, unsigned *);
+
+static __forceinline void finishLink(Item_82632738 *item, Entry_82632738 *entries)
+{
+    Entry_82632738 *e = entries + item->index;
+    unsigned link = 2;
+    if (((e->op >> 5) & 63) == ((e->op >> 12) & 63)) {
+        int channels[4];
+        channels[0] = e->swizzle & 7;
+        channels[1] = (e->swizzle >> 3) & 7;
+        channels[2] = (e->swizzle >> 6) & 7;
+        channels[3] = (e->swizzle >> 9) & 7;
+        if (channels[(e->op >> 30) & 3] != 7)
+            link = 3;
     }
-    piVar17 = param_1 + 0x49;
-    puVar12 = (uint *)param_1[0x49];
-    bVar6 = false;
-    puVar8 = puVar12 + param_1[0x4a];
-    if (puVar12 < puVar8) {
-      puVar18 = (uint *)0x0;
-      puVar10 = (uint *)0x0;
-      puVar9 = (uint *)0x0;
-      do {
-        puVar20 = puVar12;
-        puVar12 = (uint *)param_1[0x1b];
-        uVar7 = *puVar20 & 0xfff;
-        pvVar1 = (void *)param_1[0x18];
-        puVar8 = puVar12 + param_1[0x1c] * 2;
-        puVar16 = (uint *)(uVar7 * 0xc + (int)pvVar1);
-        for (puVar19 = puVar12; puVar19 < puVar8; puVar19 = puVar19 + 2) {
-          if (((1 << (puVar19[1] >> 0xc & 0xf) & 0x607eU) != 0) && ((puVar19[1] & 0x800) == 0)) {
-            uVar2 = *puVar19 & 0xfff;
-            if ((uVar2 <= uVar7) && (uVar7 < (*puVar19 >> 0xc & 7) + uVar2)) goto LAB_826328d4;
-          }
-        }
-        puVar19 = (uint *)0x0;
-LAB_826328d4:
-        bVar5 = false;
-        if (puVar9 != (uint *)0x0) {
-          if (((uVar7 != (puVar20[-1] & 0xfff) + 1) || ((*puVar10 & 0x400000) != 0)) ||
-             (bVar5 = true, (*puVar20 & 0x400000) != 0)) {
-            bVar5 = false;
-          }
-          if (bVar5) {
-            uVar2 = *puVar9;
-            uVar3 = *puVar16;
-            if (((((uVar3 ^ uVar2) & 0x7e0) != 0) || (((uVar3 ^ uVar2) & 0x800) != 0)) ||
-               (bVar5 = true, ((uVar3 ^ uVar2) & 0xc0000000) != 0)) goto LAB_82632948;
-          }
-          else {
-LAB_82632948:
-            bVar5 = false;
-          }
-          if ((!bVar5) ||
-             (bVar5 = true,
-             (2 << ((uVar7 - (*puVar19 & 0xfff)) * 2 & 0x3e) & *puVar19 >> 0x10 & 0xfff) != 0)) {
-            bVar5 = false;
-          }
-          if ((((int)puVar9[1] < 0) || ((puVar16[1] & 0x80000000) != 0)) &&
-             ((!bVar5 ||
-              (((-1 < (int)puVar9[1] || ((puVar16[1] & 0x80000000) == 0)) ||
-               (bVar5 = true, ((puVar16[2] ^ puVar9[2]) & 0x80000000) != 0)))))) {
-            bVar5 = false;
-          }
-          if ((bVar5) && (puVar18 != puVar19)) {
-            if ((puVar18 + 2 == puVar19) &&
-               (((puVar19[1] & 0xf000) != 0x1000 || ((*puVar19 & 0x8000) == 0)))) {
-              bVar5 = true;
-            }
+    item->link = link;
+}
+
+static __forceinline Group_82632738 *findGroup(Group_82632738 *begin, Group_82632738 *end, unsigned index)
+{
+    Group_82632738 *g;
+    for (g = begin; g < end; ++g)
+        if (((1u << g->kind) & 0x607e) && !g->disabled && g->first <= index && index < g->first + g->count)
+            return g;
+    return 0;
+}
+
+static __forceinline void eraseBinding(BindingArray_82632738 *a, Binding_82632738 *b)
+{
+    if (a->data <= b && b < (a->data + a->count)) {
+        memmove(b, b + 1, ((a->data + a->count) - (b + 1)) * sizeof(*b));
+        --a->count;
+    }
+}
+
+void fn_82632738(Builder_82632738 *self)
+{
+    Binding_82632738 *b;
+    Item_82632738 *item, *prevItem;
+    Group_82632738 *prevGroup;
+    Entry_82632738 *prev;
+    unsigned char linking;
+    self->done = 1;
+    if ((unsigned char)self->ctx->skip)
+        return;
+    for (b = beginBinding(&self->bindings); b < endBinding(&self->bindings); ++b) {
+        unsigned mask = self->masks[b->slot] & b->mask;
+        if (mask != b->mask) {
+            if (mask)
+                b->mask = mask;
             else {
-              bVar5 = false;
+                eraseBinding(&self->bindings, b);
+                --b;
             }
-            uVar7 = puVar18[1];
-            uVar2 = puVar19[1];
-            uVar3 = 1 << (uVar7 >> 0xc & 0xf);
-            uVar4 = 1 << (uVar2 >> 0xc & 0xf);
-            bVar21 = (uVar3 & 0x6018) == 0;
-            bVar22 = (uVar4 & 0x6018) == 0;
-            if (((!bVar21) || (!bVar22)) &&
-               ((!bVar5 ||
-                ((((bVar21 || (bVar22)) || (((uVar7 ^ uVar2) & 0x400) != 0)) ||
-                 (bVar5 = true, ((uVar7 ^ uVar2) & 0x3fc) != 0)))))) {
-              bVar5 = false;
-            }
-            bVar21 = (uVar3 & 0x60) != 0;
-            bVar22 = (uVar4 & 0x60) != 0;
-            if ((bVar21) || (bVar22)) {
-              if (((bVar5) && ((bVar21 && (bVar22)))) && (((uVar7 ^ uVar2) & 0x400) == 0)) {
-                uVar7 = fn_82633E88(puVar18,pvVar1);
-                bVar5 = true;
-                if ((uVar7 & 0xff) != 0) goto LAB_82632b14;
-              }
-              bVar5 = false;
-            }
-LAB_82632b14:
-            if (bVar5) {
-              iVar13 = (int)puVar19 - (int)puVar12;
-              while ((puVar12 < puVar8 && (bVar5))) {
-                if ((1 << (puVar12[1] >> 0xc & 0xf) & 0xb80U) != 0) {
-                  bVar5 = (longlong)(iVar13 >> 3) != ((ulonglong)*puVar12 & 0x1fff);
+        }
+    }
+    linking = 0;
+    prevGroup = 0;
+    prev = 0;
+    prevItem = 0;
+    for (item = beginItem(&self->items); item < endItem(&self->items); ++item) {
+        unsigned index = item->index;
+        Entry_82632738 *entries = self->entries;
+        Entry_82632738 *e = entries + index;
+        Group_82632738 *begin = beginGroup(&self->groups), *end = endGroup(&self->groups);
+        Group_82632738 *group = findGroup(begin, end, index);
+        unsigned char join = 0;
+        if (prev) {
+            join = index == (item - 1)->index + 1 && !prevItem->solo && !item->solo;
+            join = join && ((e->op >> 5) & 63) == ((prev->op >> 5) & 63) &&
+                   (e->op & 0x800) == (prev->op & 0x800) && (e->op >> 30) == (prev->op >> 30);
+            join = join && !(group->mask & (2 << ((index - group->first) * 2)));
+            if ((prev->swizzle >> 31) || (e->swizzle >> 31))
+                join = join && (prev->swizzle >> 31) && (e->swizzle >> 31) &&
+                       (e->ext >> 31) == (prev->ext >> 31);
+            if (join && prevGroup != group) {
+                unsigned char a, both;
+                join = prevGroup + 1 == group && (group->kind != 1 || !group->flag);
+                a = ((1 << prevGroup->kind) & 0x6018) != 0;
+                both = ((1 << group->kind) & 0x6018) != 0;
+                if (a || both)
+                    join =
+                        join && a && both && prevGroup->mode == group->mode && prevGroup->key == group->key;
+                a = ((1 << prevGroup->kind) & 0x60) != 0;
+                both = ((1 << group->kind) & 0x60) != 0;
+                if (a || both)
+                    join = join && a && both && prevGroup->mode == group->mode &&
+                           (unsigned char)fn_82633E88(prevGroup, entries);
+                if (join) {
+                    Group_82632738 *g;
+                    unsigned target = group - begin;
+                    for (g = begin; g < end && join; ++g)
+                        if (((1u << g->kind) & 0xb80) && (*(unsigned *)g & 0x1fff) == target)
+                            join = 0;
                 }
-                puVar12 = puVar12 + 2;
-              }
             }
-          }
         }
-        if (bVar6) {
-          if (!bVar5) {
-            iVar13 = 2;
-            iVar14 = (puVar20[-1] & 0xfff) * 0xc;
-            uVar7 = *(uint *)(iVar14 + (int)pvVar1);
-            if (((uVar7 >> 7 ^ uVar7) & 0x7e0) == 0) {
-              uVar2 = *(uint *)((int)pvVar1 + iVar14 + 4);
-              auStack_80[0] = uVar2 & 7;
-              auStack_80[1] = uVar2 >> 3 & 7;
-              auStack_80[2] = uVar2 >> 6 & 7;
-              auStack_80[3] = uVar2 >> 9 & 7;
-              if (*(int *)((int)auStack_80 + (uVar7 >> 0x1c & 0xc)) != 7) {
-                iVar13 = 3;
-              }
+        if (!linking) {
+            if (prevGroup && join) {
+                (item - 1)->link = 1;
+                linking = 1;
             }
-            uVar7 = iVar13 << 0x14 | puVar20[-1] & 0xffcfffff;
-            bVar6 = false;
-            goto LAB_82632c10;
-          }
+        } else if (!join) {
+            finishLink(item - 1, entries);
+            linking = 0;
         }
-        else if ((puVar18 != (uint *)0x0) && (bVar5)) {
-          bVar6 = true;
-          uVar7 = puVar20[-1] & 0xffcfffff | 0x100000;
-LAB_82632c10:
-          puVar20[-1] = uVar7;
-        }
-        puVar8 = (uint *)(param_1[0x4a] * 4 + *piVar17);
-        puVar18 = puVar19;
-        puVar12 = puVar20 + 1;
-        puVar10 = puVar20;
-        puVar9 = puVar16;
-      } while (puVar20 + 1 < puVar8);
+        prevItem = item;
+        prevGroup = group;
+        prev = e;
     }
-    if (bVar6) {
-      iVar13 = 2;
-      puVar12 = (uint *)((puVar8[-1] & 0xfff) * 0xc + param_1[0x18]);
-      uVar7 = *puVar12;
-      if (((uVar7 >> 7 ^ uVar7) & 0x7e0) == 0) {
-        uVar2 = puVar12[1];
-        auStack_80[0] = uVar2 & 7;
-        auStack_80[1] = uVar2 >> 3 & 7;
-        auStack_80[2] = uVar2 >> 6 & 7;
-        auStack_80[3] = uVar2 >> 9 & 7;
-        if (*(int *)((int)auStack_80 + (uVar7 >> 0x1c & 0xc)) != 7) {
-          iVar13 = 3;
+    if (linking)
+        finishLink(endItem(&self->items) - 1, self->entries);
+    if ((int)self->ctx->sink) {
+        for (b = beginBinding(&self->bindings); b < endBinding(&self->bindings); ++b)
+            self->ctx->sink->methods->binding(self->ctx->sink, b->slot, b->index, b->mask);
+        for (item = beginItem(&self->items); item < endItem(&self->items); ++item) {
+            unsigned mask;
+            int base = self->end - self->first;
+            Entry_82632738 *e = fn_82633B28(self, base + item->index, &mask);
+            unsigned swizzle =
+                (e->swizzle & 0xe00) + (e->swizzle & 0x1c0) + (e->swizzle & 0x38) + (e->swizzle & 7);
+            self->ctx->sink->methods->item(self->ctx->sink, base + item->index, (e->op >> 12) & 63, swizzle,
+                                           item->low * 16 + item->high, item->link == 2 || item->link == 3);
         }
-      }
-      puVar8[-1] = iVar13 << 0x14 | puVar8[-1] & 0xffcfffff;
     }
-    if (*(int *)(*param_1 + 0x4db8) != 0) {
-      for (puVar12 = (uint *)*piVar15; puVar12 < (uint *)(param_1[0x4d] * 4 + *piVar15);
-          puVar12 = puVar12 + 1) {
-        uVar7 = *puVar12;
-        (**(code **)(**(int **)(*param_1 + 0x4db8) + 0x18))
-                  (*(int **)(*param_1 + 0x4db8),uVar7 >> 8 & 0xf,uVar7 & 0xff,uVar7 >> 0xc & 0xf);
-      }
-      for (puVar12 = (uint *)*piVar17; puVar12 < (uint *)(param_1[0x4a] * 4 + *piVar17);
-          puVar12 = puVar12 + 1) {
-        iVar13 = (param_1[0x41] - param_1[0x40]) / 0xc;
-        puVar8 = (uint *)fn_82633B28(param_1,(*puVar12 & 0xfff) + iVar13,auStack_90);
-        uVar7 = puVar8[1];
-        uVar2 = *puVar12;
-        uVar3 = uVar2 >> 0x14 & 3;
-        if ((uVar3 == 2) || (uVar11 = 0, uVar3 == 3)) {
-          uVar11 = 1;
-        }
-        (**(code **)(**(int **)(*param_1 + 0x4db8) + 0x14))
-                  (*(int **)(*param_1 + 0x4db8),((ulonglong)uVar2 & 0xfff) + (longlong)iVar13,
-                   *puVar8 >> 0xc & 0x3f,
-                   (uVar7 & 0xe00) + (uVar7 & 0x1c0) + (uVar7 & 0x38) + (uVar7 & 7),
-                   (uVar2 >> 8 & 0xf0) + (uVar2 >> 0x10 & 0xf),uVar11);
-      }
-    }
-  }
-  return;
 }

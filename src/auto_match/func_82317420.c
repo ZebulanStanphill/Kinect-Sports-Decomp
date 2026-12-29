@@ -1,134 +1,95 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_822AA718();
-extern int fn_822B33B0(unsigned int, __vector4, double);
-extern int fn_822B40A0();
-extern int fn_822B4148();
-extern int fn_82526A20();
-extern float lbl_82193AD8;
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_8329EA20[];
-extern float ltcg_pool_0_0f;
-
-double fn_82317420(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2)
+static __forceinline __vector4 Normalize(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[336];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8, r9, r10, r11, r28, r29, r30, r31;
-    double f0, f1, f13, f31;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v77, v125, v126, v127;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    v127 = v1;
-    r31 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    v126 = v2;
-    r28 = r4;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f1 = f31;
-    r3 = (unsigned int)fn_822B33B0(r3, v1, f1);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_8231760C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r29 = 128;
-    r3 = ((unsigned int)stack) + (96);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    v125 = *(const __vector4 *)(((const char *)(r11) + (128)));
-    r3 = (unsigned int)fn_822AA718(r3, r4);
-    v0 = __vsubfp(v127, v125);
-    v13 = *(const __vector4 *)(r3);
-    r11 = ((unsigned int)stack) + (96);
-    v0 = __vmsum3fp(v0, v13);
-    *(__vector4 *)(r11) = v0;
-    f0 = (double)(*(const float *)((stack + (96))));
-    if (((f0) <= (f31))) goto L_8231760C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r10 = (unsigned int)&lbl_821954B0;
-    r9 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)&lbl_821954B0;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r29)));
-    v0 = __vsubfp(v0, v127);
-    f0 = (double)(*(const float *)(((char *)(r10) + (516))));
-    v0 = __vmsum3fp(v0, v0);
-    *(__vector4 *)(r9) = v0;
-    f13 = (double)(*(const float *)((stack + (96))));
-    if (((f13) <= (f0))) goto L_8231760C;
-    v1 = v126;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r3 = (unsigned int)fn_822B40A0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    v1 = v127;
-    r30 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    r3 = (unsigned int)fn_822B4148(r3, r4);
-    r4 = r3;
-    if (((r30) == (0))) goto L_8231760C;
-    if (((r3) == (0))) goto L_8231760C;
-    r3 = r30;
-    r3 = (unsigned int)fn_82526A20(r3, r4);
-    r11 = ((r11 >> 5) & 0x00000001u);
-    if (((r11) == (0))) goto L_8231760C;
-    if (((r28) == (0))) goto L_823175E0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    v0 = __vspltisw(0x1);
-    r10 = (unsigned int)&lbl_8329EA20;
-    v12 = v77;
-    v8 = __vspltisw(0x0);
-    r9 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)&lbl_8329EA20;
-    v9 = __vcfsx(v0, 0x1);
-    r8 = ((unsigned int)stack) + (80);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r29)));
-    r11 = (unsigned int)&lbl_821CA45C;
-    v0 = __vsubfp(v126, v13);
-    v7 = __vsubfp(v127, v13);
-    r11 = (unsigned int)&lbl_821CA45C;
-    v11 = *(const __vector4 *)(r10);
-    r10 = ((unsigned int)stack) + (96);
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    v6 = __vsel(v0, v12, v11);
-    v11 = __vmsum3fp(v6, v6);
-    v0 = __vrsqrtefp(v11);
-    v10 = v11;
-    v12 = __vmulfp(v11, v9);
-    v8 = __vcmpeqfp(v11, v8);
-    v11 = __vmulfp(v0, v0);
-    v9 = __vnmsubfp(v12, v11, v9);
-    v0 = __vmaddfp(v0, v9, v0);
-    v0 = __vmulfp(v6, v0);
-    v12 = __vsel(v0, v10, v8);
-    v0 = __vmsum3fp(v7, v12);
-    *(__vector4 *)(r9) = v0;
-    f13 = (double)(*(const float *)((stack + (96))));
-    *(float *)((stack + (80))) = (float)(f13);
-    v0 = __lvlx((const void *)(r8), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    v0 = __vmaddfp(v12, v0, v13);
-    v0 = __vsubfp(v127, v0);
-    v0 = __vmsum3fp(v0, v0);
-    *(__vector4 *)(r10) = v0;
-    f13 = (double)(*(const float *)((stack + (96))));
-    if (((f13) >= (f0))) goto L_8231760C;
-    r3 = 1;
-    goto L_82317610;
-L_823175E0:
-    v0 = __vsubfp(v127, v126);
-    r11 = (unsigned int)&lbl_82193AD8;
-    r10 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)&lbl_82193AD8;
-    r3 = 1;
-    f0 = (double)(*(const float *)(((char *)(r11) + (96))));
-    v0 = __vmsum3fp(v0, v0);
-    *(__vector4 *)(r10) = v0;
-    f13 = (double)(*(const float *)((stack + (96))));
-    if (((f13) < (f0))) goto L_82317610;
-L_8231760C:
-    r3 = 0;
-L_82317610:
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return f1;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline float Dot(__vector4 a, __vector4 b)
+{
+    __vector4 d = __vmsum3fp(a, b);
+    return d.vector4_f32[0];
+}
+
+typedef struct Player_82317420 {
+    char pad[0x1c];
+    void *list;
+    char pad20[0xc];
+    unsigned side;
+    char pad30[0x50];
+    __vector4 position;
+} Player_82317420;
+
+typedef struct Self_82317420 {
+    char pad[0xc];
+    Player_82317420 *player;
+    void *rules;
+    void *table;
+    void *state;
+} Self_82317420;
+
+extern const float lbl_821954B0[], lbl_821CA45C[], lbl_82193AD8[];
+extern const __vector4 lbl_8329EA20;
+extern unsigned char fn_822B33B0(void *, float);
+extern __vector4 *fn_822AA718(__vector4 *, void *);
+extern unsigned char *fn_822B40A0(void *, __vector4, unsigned);
+extern unsigned char *fn_822B4148(void *, __vector4, unsigned);
+extern int fn_82526A20(unsigned char *, unsigned char *);
+
+static __forceinline float Facing(__vector4 pos, Player_82317420 *player)
+{
+    __vector4 v;
+    void *list = player->list;
+    __vector4 origin = player->position;
+    return Dot(__vsubfp(pos, origin), *fn_822AA718(&v, list));
+}
+
+int fn_82317420(Self_82317420 *self, __vector4 pos, __vector4 target, int project)
+{
+    __vector4 origin, delta, direction, projected;
+    unsigned char *a, *b;
+    int equal;
+    float distance;
+    if (fn_822B33B0(self->state, 0.0f)) {
+        if (Facing(pos, self->player) > 0.0f) {
+            delta = __vsubfp(self->player->position, pos);
+            if (Dot(delta, delta) > lbl_821954B0[0x204 / 4]) {
+                a = fn_822B40A0(self->table, target, self->player->side);
+                b = fn_822B4148(self->table, pos, self->player->side);
+                equal = 0;
+                if (a && b)
+                    equal = !fn_82526A20(a, b);
+                if (equal) {
+                    if (project) {
+                        origin = self->player->position;
+                        direction =
+                            Normalize(__vsel(__vsubfp(target, origin), __VMXGetReg(77), lbl_8329EA20));
+                        distance = Dot(__vsubfp(pos, origin), direction);
+                        projected = __vmaddfp(direction, __vspltw(__lvlx(&distance, 0), 0), origin);
+                        delta = __vsubfp(pos, projected);
+                        if (Dot(delta, delta) < lbl_821CA45C[1])
+                            return 1;
+                    } else {
+                        delta = __vsubfp(pos, target);
+                        if (Dot(delta, delta) < lbl_82193AD8[0x60 / 4])
+                            return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

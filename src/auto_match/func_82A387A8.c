@@ -1,109 +1,108 @@
-extern int *piRam83219598;
-extern unsigned int *auStack_98;
-extern int fn_82A33E20();
-extern int fn_82A34278();
-extern int fn_82A37FF0();
-extern int fn_82A38740();
-extern unsigned int uStack_a0;
+typedef struct Attributes_82A387A8 {
+    void *root, *name;
+} Attributes_82A387A8;
 
+typedef struct FileOps_82A387A8 {
+    void *pad00;
+    int (*close)(int);
+    void *pad08;
+    int (*create)(int *, unsigned int, Attributes_82A387A8 *, void *, void *, unsigned int, unsigned int,
+                  unsigned int, unsigned int);
+    void *pad10[6];
+    int (*open)(int *, unsigned int, Attributes_82A387A8 *, void *, unsigned int, unsigned int);
+} FileOps_82A387A8;
 
-__int64 fn_82A387A8(unsigned int *param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,
-                      unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct Manager_82A387A8 {
+    FileOps_82A387A8 *ops;
+    char pad04[0x30];
+    int (*begin)(const char *, void *, unsigned int, void **);
+    void (*end)(int, int, void *);
+    char pad3c[0x10];
+    int checkHeader;
+    char table[0x30];
+} Manager_82A387A8;
 
+typedef struct Entry_82A387A8 {
+    int handle;
+} Entry_82A387A8;
+
+extern Manager_82A387A8 *lbl_83219598;
+extern int fn_82A37FF0(void *, Entry_82A387A8 **, int, unsigned int, unsigned int, unsigned int, unsigned int,
+                       unsigned int);
+extern int fn_82A38740(Manager_82A387A8 *, int);
+extern int fn_82A33E20(Manager_82A387A8 *, Entry_82A387A8 *, void *);
+extern int fn_82A34278(Manager_82A387A8 *, int);
+
+int fn_82A387A8(int *out, unsigned int access, Attributes_82A387A8 *attributes, void *io, void *size,
+                unsigned int flags, unsigned int share, unsigned int disposition, unsigned int options,
+                int create)
 {
-  int *piVar1;
-  int iVar4;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  unsigned char bVar5;
-  unsigned int in_stack_00000054;
-  int in_stack_0000005c;
-  unsigned int uStack_a0;
-  unsigned int *puStack_9c;
-  unsigned int auStack_98 [2];
-  int aiStack_90 [8];
+    Manager_82A387A8 *manager = lbl_83219598;
+    int handle = -1;
+    Entry_82A387A8 *entry = 0;
+    int trace = 0xc0000001;
+    void *context;
+    int status, compressed;
+    unsigned int header[4];
 
-  piVar1 = piRam83219598;
-  uStack_a0 = 0xffffffff;
-  puStack_9c = (unsigned int *)0x0;
-  iVar4 = -0x3fffffff;
-  if (((in_stack_00000054 & 0x8000) == 0) && ((param_8 & 0xffffffff) != 2)) {
-    if ((int (**)())piRam83219598[0xd] != (int (**)())0x0) {
-      bVar5 = (in_stack_00000054 & 0x20) != 0;
-      if ((in_stack_00000054 & 8) == 0) {
-        bVar5 = bVar5 | 2;
-      }
-      iVar4 = (*(int (**)())piRam83219598[0xd])
-                        (0xffffffff820893a4,*(unsigned int *)(param_3 + 4),bVar5,auStack_98);
-    }
-    if (in_stack_0000005c == 0) {
-      lVar2 = (**(int (***)())(*piVar1 + 0x28))
-                        (&uStack_a0,param_2 | 0xffffffff80120089,param_3,param_4,param_7 | 1,
-                         in_stack_00000054 & 0xffffffd7 | 8);
-    }
-    else {
-      lVar2 = (**(int (***)())(*piVar1 + 0xc))();
-    }
-    if ((-1 < (int)lVar2) &&
-       (lVar2 = fn_82A37FF0(piVar1 + 0x14,&puStack_9c,uStack_a0,param_2,param_6,param_7,param_8,
-                              in_stack_00000054), lVar2 < 0)) {
-      (**(int (***)())(*piVar1 + 4))(uStack_a0);
-    }
-    if (((int (**)())piVar1[0xe] != (int (**)())0x0) && (-1 < iVar4)) {
-      if ((int)lVar2 < 0) {
-        uVar3 = 0xffffffffffffffff;
-      }
-      else {
-        uVar3 = (unsigned __int64)*puStack_9c;
-      }
-      (*(int (**)())piVar1[0xe])(uVar3,lVar2,auStack_98[0]);
-    }
-    if (-1 < (int)lVar2) {
-      if ((piVar1[0x13] == 0) && (iVar4 = fn_82A38740(piVar1,uStack_a0), iVar4 != 2)) {
-        aiStack_90[0] = iVar4 + -1;
-LAB_82a389c4:
-        auStack_98[0] = (unsigned int)(aiStack_90[0] == 0);
-      }
-      else {
-        lVar2 = fn_82A33E20(piVar1,puStack_9c,aiStack_90);
-        if (-1 < lVar2) {
-          aiStack_90[0] = 0xff512ed - aiStack_90[0];
-          goto LAB_82a389c4;
+    if (!(options & 0x8000) && disposition != 2) {
+        if (manager->begin) {
+            unsigned int mode = 0;
+            if (options & 0x20)
+                mode = 1;
+            if (!(options & 8))
+                mode |= 2;
+            trace = manager->begin("XctdDecompression", attributes->name, mode, &context);
         }
-        fn_82A34278(piVar1,*puStack_9c);
-      }
-      if (-1 < (int)lVar2) goto LAB_82a389f0;
-    }
-LAB_82a389d8:
-    *param_1 = 0xffffffff;
-  }
-  else {
-    auStack_98[0] = 0;
-LAB_82a389f0:
-    if (auStack_98[0] == 0) {
-      if (puStack_9c == (unsigned int *)0x0) {
-        if (uStack_a0 != 0xffffffff) {
-          (**(int (***)())(*piVar1 + 4))();
+        if (create)
+            status = manager->ops->create(&handle, access | 0x80120089, attributes, io, size, flags,
+                                          share | 1, disposition, (options | 8) & ~0x20);
+        else
+            status = manager->ops->open(&handle, access | 0x80120089, attributes, io, share | 1,
+                                        (options | 8) & ~0x20);
+        if (status >= 0) {
+            status = fn_82A37FF0(manager->table, &entry, handle, access, flags, share, disposition, options);
+            if (status < 0)
+                manager->ops->close(handle);
         }
-      }
-      else {
-        fn_82A34278(piVar1,*puStack_9c);
-      }
-      if (in_stack_0000005c == 0) {
-        lVar2 = (**(int (***)())(*piVar1 + 0x28))
-                          (&uStack_a0,param_2 | 0xffffffff80120089,param_3,param_4,param_7 | 1,
-                           in_stack_00000054);
-      }
-      else {
-        lVar2 = (**(int (***)())(*piVar1 + 0xc))();
-      }
-      if ((int)lVar2 < 0) goto LAB_82a389d8;
+        if (manager->end && trace >= 0)
+            manager->end(status >= 0 ? entry->handle : -1, status, context);
+        if (status >= 0) {
+            int type = manager->checkHeader ? 2 : fn_82A38740(manager, handle);
+            if (type == 2) {
+                status = fn_82A33E20(manager, entry, header);
+                if (status < 0)
+                    fn_82A34278(manager, entry->handle);
+                else
+                    compressed = header[0] == 0x0ff512ed;
+            } else {
+                compressed = type == 1;
+            }
+        }
+        if (status < 0) {
+            *out = -1;
+            return status;
+        }
+    } else {
+        compressed = 0;
     }
-    else {
-      uStack_a0 = *puStack_9c;
+    if (compressed) {
+        handle = entry->handle;
+    } else {
+        if (entry)
+            fn_82A34278(manager, entry->handle);
+        else if (handle != -1)
+            manager->ops->close(handle);
+        if (create)
+            status = manager->ops->create(&handle, access | 0x80120089, attributes, io, size, flags,
+                                          share | 1, disposition, options);
+        else
+            status = manager->ops->open(&handle, access | 0x80120089, attributes, io, share | 1, options);
+        if (status < 0) {
+            *out = -1;
+            return status;
+        }
     }
-    *param_1 = uStack_a0;
-    lVar2 = 0;
-  }
-  return lVar2;
+    *out = handle;
+    return 0;
 }

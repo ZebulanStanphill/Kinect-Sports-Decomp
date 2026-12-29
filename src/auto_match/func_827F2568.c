@@ -1,195 +1,152 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_827F3A60();
-extern int fn_827F3B30();
-extern int fn_827F3B90();
-extern int fn_827F3BA8();
-extern int fn_827F3C08();
-extern int fn_827F3C18();
-extern int fn_82F68CC0();
+extern void *memset(void *, int, unsigned int);
 
+typedef struct Task_827F2568 {
+    void (**vtable)(void *);
+} Task_827F2568;
 
-void fn_827F2568(int param_1)
+typedef struct Factory_827F2568 {
+    struct {
+        void *pad[2];
+        unsigned int (*size)(void *);
+        void (*init)(void *, Task_827F2568 *, Task_827F2568 *);
+    } *vtable;
+} Factory_827F2568;
 
+typedef struct Mixer_827F2568 {
+    void *vtable;
+    Factory_827F2568 *factory;
+    char pad[24];
+    Task_827F2568 *tracks[4], *blends[4];
+    char pad40[0x12];
+    unsigned char shared[1], last, first;
+} Mixer_827F2568;
+
+extern unsigned int fn_827F3A60(void *);
+extern void fn_827F3B30(void *, void *);
+extern void fn_827F3B90(void *, void *, unsigned int);
+extern void *fn_827F3BA8(void *);
+extern char *fn_827F3C08(void *);
+extern unsigned int fn_827F3C18(void *);
+extern void *memcpy(void *, const void *, unsigned int);
+
+static __forceinline int shared(Mixer_827F2568 *self, unsigned int i)
 {
-  unsigned char bVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  bool bVar5;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  unsigned __int64 uVar12;
-  __int64 lVar13;
-  unsigned int uVar14;
-  unsigned int uVar16;
-  __int64 lVar15;
-  unsigned char bVar17;
-  unsigned __int64 uVar18;
-  unsigned int uVar19;
-  int iVar21;
-  unsigned __int64 uVar20;
-  int aiStack_80 [32];
-  
-  bVar1 = *(unsigned char *)(param_1 + 0x53);
-  if ((unsigned int)*(unsigned char *)(param_1 + 0x54) == (unsigned int)bVar1) {
-    piVar2 = *(int **)((bVar1 + 8) * 4 + param_1);
-    if ((*(unsigned char *)((unsigned int)(bVar1 >> 3) + param_1 + 0x52) >> (bVar1 & 7) & 1) != 0) {
-      uVar8 = fn_827F3A60(piVar2);
-      uVar9 = fn_827F3BA8(piVar2);
-      uVar10 = fn_827F3BA8(param_1);
-      fn_82F68CC0(uVar10,uVar9,uVar8);
-      return;
-    }
-    uVar8 = fn_827F3BA8(param_1);
-    fn_827F3B30(piVar2,uVar8);
-    uVar8 = fn_827F3C18(param_1);
-    uVar9 = fn_827F3C08(param_1);
-    fn_827F3B90(piVar2,uVar9,uVar8);
-    (**(int (***)())(*piVar2 + 0xc))(piVar2);
-    fn_827F3B30(piVar2,0);
-    fn_827F3B90(piVar2,0,0);
-    return;
-  }
-  bVar5 = false;
-  lVar11 = (**(int (***)())(**(int **)(param_1 + 4) + 8))();
-  uVar4 = lVar11 + 0xfU & 0xfffffff0;
-  uVar12 = fn_827F3A60(param_1);
-  bVar1 = *(unsigned char *)(param_1 + 0x54);
-  aiStack_80[0] = 0;
-  aiStack_80[1] = 0;
-  aiStack_80[2] = 0;
-  aiStack_80[3] = 0;
-  uVar18 = 0;
-  uVar16 = (unsigned int)bVar1;
-  uVar14 = ~(unsigned int)(*(unsigned char *)((unsigned int)(bVar1 >> 3) + param_1 + 0x52) >> (bVar1 & 7)) & 1;
-  while (uVar16 != *(unsigned char *)(param_1 + 0x53)) {
-    uVar16 = uVar16 + 1 & 3;
-    uVar14 = (~(unsigned int)(*(unsigned char *)(param_1 + 0x52) >> uVar16) & 1) + uVar14;
-  }
-  if ((int)uVar14 < 1) goto LAB_827f274c;
-  uVar16 = uVar14;
-  if ((int)uVar14 < 1) {
-LAB_827f2708:
-    uVar19 = uVar16;
-    iVar21 = 1;
-    if ((*(unsigned char *)((unsigned int)(bVar1 >> 3) + param_1 + 0x52) >> (bVar1 & 7) & 1) != 0) goto LAB_827f2728;
-  }
-  else {
-    uVar19 = 1;
-    uVar16 = 1;
-    if ((int)uVar14 < 2) goto LAB_827f2708;
-LAB_827f2728:
-    iVar21 = 0;
-  }
-  lVar11 = fn_827F3C18(param_1);
-  uVar18 = (lVar11 - (__int64)(int)(uVar19 - iVar21) * (__int64)(int)uVar12 & 0xffffffffU) /
-           (unsigned __int64)uVar19 - uVar4 & 0xfffffff0;
-LAB_827f274c:
-  lVar11 = fn_827F3C08(param_1);
-  uVar20 = (unsigned __int64)*(unsigned char *)(param_1 + 0x54);
-  iVar21 = 0;
-  while( true ) {
-    uVar14 = (unsigned int)uVar20;
-    if ((*(unsigned char *)((uVar14 >> 3) + param_1 + 0x52) >> (uVar14 & 7) & 1) == 0) {
-      lVar13 = lVar11;
-      if (uVar14 == *(unsigned char *)(param_1 + 0x54)) {
-        lVar13 = fn_827F3BA8(param_1);
-      }
-      iVar6 = (int)(uVar20 << 2);
-      iVar7 = (uVar14 + 8) * 4;
-      uVar3 = *(unsigned int *)(iVar7 + param_1);
-      lVar15 = (-(unsigned __int64)(*(unsigned char *)(param_1 + 0x54) != uVar20) & uVar12) + lVar11;
-      lVar11 = lVar15 + uVar18;
-      *(int *)((int)aiStack_80 + iVar6) = (int)lVar11;
-      lVar11 = lVar11 + uVar4;
-      fn_827F3B30(uVar3,lVar13);
-      fn_827F3B90(*(unsigned int *)(iVar7 + param_1),lVar15,uVar18);
-      piVar2 = *(int **)((int)aiStack_80 + iVar6);
-      (**(int (***)())(**(int **)(param_1 + 4) + 0xc))
-                (*(int **)(param_1 + 4),piVar2,*(unsigned int *)(iVar7 + param_1));
-      (**(int (***)())(*piVar2 + 4))(piVar2);
-      iVar21 = iVar21 + 1;
-    }
-    if (uVar14 == *(unsigned char *)(param_1 + 0x53)) break;
-    uVar20 = uVar20 + 1 & 3;
-    if (0 < iVar21) {
-LAB_827f2848:
-      if (aiStack_80[*(unsigned char *)(param_1 + 0x54)] == 0) {
-        uVar8 = fn_827F3A60(*(unsigned int *)((*(unsigned char *)(param_1 + 0x54) + 8) * 4 + param_1));
-        uVar9 = fn_827F3BA8(*(unsigned int *)((*(unsigned char *)(param_1 + 0x54) + 8) * 4 + param_1));
-        uVar10 = fn_827F3BA8(param_1);
-        fn_82F68CC0(uVar10,uVar9,uVar8);
-      }
-      bVar1 = *(unsigned char *)(param_1 + 0x54);
-      uVar14 = (unsigned int)bVar1;
-      uVar16 = (unsigned int)bVar1;
-      if (bVar1 != *(unsigned char *)(param_1 + 0x53)) {
-        do {
-          uVar19 = uVar14;
-          piVar2 = (int *)aiStack_80[uVar19];
-          if (piVar2 != (int *)0x0) {
-            (**(int (***)())(*piVar2 + 8))(piVar2);
-            (**(int (***)())(*piVar2 + 0xc))(piVar2);
-          }
-          if (uVar19 != uVar16) {
-            (**(int (***)())(**(int **)((uVar16 + 0xc) * 4 + param_1) + 0xc))();
-          }
-          if (piVar2 != (int *)0x0) {
-            if (!bVar5) {
-              bVar1 = *(unsigned char *)(((unsigned int)uVar20 >> 3) + param_1 + 0x52) >> ((unsigned int)uVar20 & 7);
-              bVar17 = bVar1 & 1;
-              if ((bVar1 & 1) != 0) {
-                do {
-                  if ((unsigned int)uVar20 == (unsigned int)*(unsigned char *)(param_1 + 0x53)) {
-                    bVar5 = true;
-                    break;
-                  }
-                  uVar20 = uVar20 + 1 & 3;
-                  bVar17 = *(unsigned char *)(param_1 + 0x52) & 1;
-                } while ((*(unsigned char *)(param_1 + 0x52) & 1) != 0);
-              }
-              if (bVar17 == 0) {
-                lVar13 = lVar11;
-                if (uVar19 != uVar16) {
-                  lVar13 = fn_827F3BA8(*(unsigned int *)((uVar19 + 8) * 4 + param_1));
-                }
-                lVar11 = (-(unsigned __int64)(uVar16 == uVar19) & uVar12) + lVar11;
-                uVar8 = fn_827F3C08(*(unsigned int *)((uVar19 + 8) * 4 + param_1));
-                iVar21 = ((unsigned int)uVar20 + 8) * 4;
-                uVar3 = *(unsigned int *)(iVar21 + param_1);
-                *(int **)((int)aiStack_80 + (int)(uVar20 << 2)) = piVar2;
-                fn_827F3B30(uVar3,lVar13);
-                fn_827F3B90(*(unsigned int *)(iVar21 + param_1),uVar8,uVar18);
-                (**(int (***)())(**(int **)(param_1 + 4) + 0xc))
-                          (*(int **)(param_1 + 4),piVar2,*(unsigned int *)(iVar21 + param_1));
-                (**(int (***)())(*piVar2 + 4))(piVar2);
-                if ((unsigned int)uVar20 == (unsigned int)*(unsigned char *)(param_1 + 0x53)) {
-                  bVar5 = true;
-                }
-                else {
-                  uVar20 = uVar20 + 1 & 3;
-                }
-              }
-            }
-            iVar21 = (uVar19 + 8) * 4;
-            fn_827F3B30(*(unsigned int *)(iVar21 + param_1),0);
-            fn_827F3B90(*(unsigned int *)(iVar21 + param_1),0,0);
-            aiStack_80[uVar19] = 0;
-          }
-          uVar14 = uVar19 + 1 & 3;
-          uVar16 = uVar19;
-        } while (uVar19 != *(unsigned char *)(param_1 + 0x53));
-      }
-      return;
-    }
-  }
-  bVar5 = true;
-  goto LAB_827f2848;
+    return (self->shared[i >> 3] >> (i & 7)) & 1;
 }
 
+static __forceinline void dispatch(Mixer_827F2568 *self, int i, Task_827F2568 *task, void *output, void *work,
+                                   unsigned int size)
+{
+    fn_827F3B30(self->tracks[i], output);
+    fn_827F3B90(self->tracks[i], work, size);
+    self->factory->vtable->init(self->factory, task, self->tracks[i]);
+    task->vtable[1](task);
+}
+
+void fn_827F2568(Mixer_827F2568 *self)
+{
+    Task_827F2568 *tasks[4];
+    unsigned int taskSize, outputSize, workSize;
+    unsigned char done;
+    int i, next, prev, count, active;
+    char *cursor;
+    if (self->first == self->last) {
+        Task_827F2568 *track = self->tracks[self->last];
+        if (shared(self, self->last)) {
+            memcpy(fn_827F3BA8(self), fn_827F3BA8(track), fn_827F3A60(track));
+        } else {
+            fn_827F3B30(track, fn_827F3BA8(self));
+            fn_827F3B90(track, fn_827F3C08(self), fn_827F3C18(self));
+            track->vtable[3](track);
+            fn_827F3B30(track, 0);
+            fn_827F3B90(track, 0, 0);
+        }
+        return;
+    }
+    done = 0;
+    taskSize = (self->factory->vtable->size(self->factory) + 15) & ~15u;
+    outputSize = fn_827F3A60(self);
+    memset(tasks, 0, sizeof(tasks));
+    workSize = 0;
+    i = self->first;
+    count = !shared(self, i);
+    while (i != self->last) {
+        i = (i + 1) & 3;
+        count += !shared(self, i);
+    }
+    if (count > 0) {
+        int slots = count < 1 ? count : 1;
+        int direct = count <= 1 && !shared(self, self->first);
+        workSize = ((fn_827F3C18(self) - (slots - direct) * outputSize) / slots - taskSize) & ~15u;
+    }
+    cursor = fn_827F3C08(self);
+    next = self->first;
+    active = 0;
+    while (active < 1) {
+        if (!shared(self, next)) {
+            void *output = next != self->first ? cursor : fn_827F3BA8(self);
+            char *work;
+            Task_827F2568 *task;
+            Task_827F2568 **slot = &tasks[next];
+            cursor += (next != self->first ? outputSize : 0);
+            work = cursor;
+            cursor += workSize;
+            *slot = (Task_827F2568 *)cursor;
+            cursor += taskSize;
+            fn_827F3B30(self->tracks[next], output);
+            fn_827F3B90(self->tracks[next], work, workSize);
+            task = *slot;
+            self->factory->vtable->init(self->factory, task, self->tracks[next]);
+            task->vtable[1](task);
+            ++active;
+        }
+        if (next == self->last) {
+            done = 1;
+            break;
+        }
+        next = (next + 1) & 3;
+    }
+    if (!tasks[self->first]) {
+        memcpy(fn_827F3BA8(self), fn_827F3BA8(self->tracks[self->first]),
+               fn_827F3A60(self->tracks[self->first]));
+    }
+    i = self->first;
+    prev = i;
+    while (prev != self->last) {
+        Task_827F2568 *task = tasks[i];
+        if (task) {
+            task->vtable[2](task);
+            task->vtable[3](task);
+        }
+        if (i != prev)
+            self->blends[prev]->vtable[3](self->blends[prev]);
+        if (task) {
+            if (!done) {
+                while (shared(self, next)) {
+                    if (next == self->last) {
+                        done = 1;
+                        break;
+                    }
+                    next = (next + 1) & 3;
+                }
+                if (!shared(self, next)) {
+                    void *output = i != prev ? fn_827F3BA8(self->tracks[i]) : cursor;
+                    char *work;
+                    cursor += i == prev ? outputSize : 0;
+                    work = fn_827F3C08(self->tracks[i]);
+                    tasks[next] = task;
+                    dispatch(self, next, task, output, work, workSize);
+                    if (next != self->last)
+                        next = (next + 1) & 3;
+                    else
+                        done = 1;
+                }
+            }
+            fn_827F3B30(self->tracks[i], 0);
+            fn_827F3B90(self->tracks[i], 0, 0);
+            tasks[i] = 0;
+        }
+        prev = i;
+        i = (i + 1) & 3;
+    }
+}
