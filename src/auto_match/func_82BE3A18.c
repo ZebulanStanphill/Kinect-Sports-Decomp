@@ -1,194 +1,229 @@
+typedef struct Rect_82BE3A18 {
+    unsigned int left;
+    unsigned int top;
+    unsigned int right;
+    unsigned int bottom;
+} Rect_82BE3A18;
+
+typedef struct ViewParams_82BE3A18 {
+    void *a;
+    void *b;
+    void *c;
+    Rect_82BE3A18 *rect;
+    float x;
+    float y;
+    float z;
+    unsigned short width;
+    unsigned short height;
+} ViewParams_82BE3A18;
+
+typedef struct Sub108_82BE3A18 {
+    char pad[0x14];
+    unsigned short flags;
+} Sub108_82BE3A18;
+
+typedef struct Task_82BE3A18 {
+    int pad0;
+    unsigned int error;
+    int pad8;
+    int padC;
+    int active;
+} Task_82BE3A18;
+
+typedef struct Client_82BE3A18 {
+    int pad0;
+    int error4; /* 0x04 */
+    int pad8;
+    int padC;
+    int state; /* 0x10 */
+    char pad14[0xcc];
+    int timer; /* 0xe0 */
+    char padE4[0x24];
+    Sub108_82BE3A18 sub108; /* 0x108 */
+    char pad11e[0x1a];
+    unsigned __int64 interval; /* 0x138 */
+    unsigned __int64 lastPoll; /* 0x140 */
+    unsigned __int64 prevTime; /* 0x148 */
+    unsigned __int64 curTime;  /* 0x150 */
+    char pad158[0x28];
+    Task_82BE3A18 *task; /* 0x180 */
+} Client_82BE3A18;
+
+typedef struct Queue_82BE3A18 {
+    int pad0;
+    unsigned int error;
+} Queue_82BE3A18;
+
+typedef struct Obj224_82BE3A18 {
+    char pad0[0x58];
+    int active;
+} Obj224_82BE3A18;
+
+extern int fn_82BEA200(void *lock, const char *name);
+extern void fn_82BEA230(void *lock, const char *name);
 extern unsigned int fn_82BE8F80(void);
-extern char lbl_8322B13C[];
-extern char lbl_82196582[];
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern unsigned int fStack_78;
-extern unsigned int fStack_7c;
-extern unsigned int fStack_80;
-extern int fn_82BE1E28();
-extern int fn_82BE2308();
-extern int fn_82BE3908();
-extern int fn_82BE5240();
-extern int fn_82BE8600();
-extern int fn_82BE9190();
-extern int fn_82BE91C8();
-extern int fn_82BE9220();
-extern int fn_82BE9320();
-extern int fn_82BE93D0();
-extern int fn_82BE9460();
-extern int fn_82BE94F0();
-extern int fn_82BE9510();
-extern int fn_82BE9548();
-extern int fn_82BE9560();
-extern int fn_82BE97E0();
-extern int fn_82BE99F0();
-extern int fn_82BEA200();
-extern int fn_82BEA230();
-extern int fn_82BEA938();
-extern unsigned __int64 fn_82BEB678(unsigned int);
-extern int fn_82BEE040();
-extern int fn_82F68CC0();
-extern unsigned int iStack_88;
-extern unsigned int iStack_8c;
-extern unsigned int iStack_90;
-extern unsigned int lbl_8322B130;
+extern unsigned int fn_82BE3908(Client_82BE3A18 *client);
+extern unsigned __int64 fn_82BEB678(void *timer);
+extern void fn_82BE9510(int flag);
+extern void fn_82BE9548(int flag);
+extern void fn_82BE9320(void *a);
+extern void fn_82BE93D0(void *b);
+extern void fn_82BE9460(void *c);
+extern void fn_82BE9220(Rect_82BE3A18 *rect);
+extern void fn_82BE9190(unsigned short width);
+extern void fn_82BE91C8(unsigned short height);
+extern int fn_82BE94F0(void);
+extern void fn_82BE9560(void);
+extern void fn_82BE97E0(float x, float y, float z);
+extern void fn_82BE99F0(void);
+extern void fn_82BE8600(Queue_82BE3A18 *q);
+extern void fn_82BE5240(Client_82BE3A18 *client, unsigned int err, const char *fmt, ...);
+extern void fn_82BE1E28(Client_82BE3A18 *client);
+extern int fn_82BEA938(Task_82BE3A18 *task);
+extern void fn_82BEE040(Obj224_82BE3A18 *obj);
+extern void fn_82BE2308(void);
+
+extern Client_82BE3A18 *lbl_8322B130;
 extern unsigned int lbl_8322B138;
-extern unsigned int lbl_8322B1C8;
-extern unsigned int lbl_8322B1DC;
-extern unsigned int lbl_8322B224;
-extern unsigned int uStack_72;
-extern unsigned int uStack_74;
+extern char lbl_8322B13C[];
+extern unsigned __int64 lbl_8322B1C8;
+extern Queue_82BE3A18 *lbl_8322B1DC;
+extern Obj224_82BE3A18 *lbl_8322B224;
+extern char lbl_82196582[];
 
-
-uint fn_82BE3A18(unsigned int param_1,int param_2)
-
+static __forceinline void ClearFlag400(Sub108_82BE3A18 *sub)
 {
-  uint uVar1;
-  int iVar4;
-  unsigned __int64 uVar2;
-  __int64 lVar3;
-  uint uVar5;
-  unsigned __int64 uVar6;
-  int lVar7;
-  int iStack_90;
-  int iStack_8c;
-  int iStack_88;
-  int *piStack_84;
-  float fStack_80;
-  float fStack_7c;
-  float fStack_78;
-  ushort uStack_74;
-  ushort uStack_72;
-  
-  iVar4 = fn_82BEA200(lbl_8322B13C,"XMassiveAdClient::Update");
-  if (iVar4 == 0) {
-    uVar5 = 0x69;
-  }
-  else {
-    if (lbl_8322B130 == 0) {
-      uVar5 = 200;
-    }
-    else {
-      lbl_8322B138 = fn_82BE8F80();
-      *(undefined4 *)(lbl_8322B130 + 4) = 0;
-      if ((*(int *)(lbl_8322B130 + 0x10) != 0) && (iVar4 = fn_82BE3908(), iVar4 == 0)) {
-        uVar2 = fn_82BEB678(lbl_8322B130 + 0xe0);
-        *(undefined8 *)(lbl_8322B130 + 0x150) = uVar2;
-        uVar6 = *(longlong *)(lbl_8322B130 + 0x150) - *(longlong *)(lbl_8322B130 + 0x148);
-        *(ushort *)(lbl_8322B130 + 0x11c) = *(ushort *)(lbl_8322B130 + 0x11c) & 0xfbff;
-        if (1000 < uVar6) {
-          *(ushort *)(lbl_8322B130 + 0x11c) = *(ushort *)(lbl_8322B130 + 0x11c) | 0x400;
-        }
-        uVar5 = 0;
-        lVar7 = 1;
-        if ((param_2 == 0) && (uVar6 < 2)) {
-          fn_82BEA230(lbl_8322B13C,"XMassiveAdClient::Update");
-          return 0xd0;
-        }
-        fn_82BE9510(0);
-        fn_82BE9548(0);
-        if ((param_1 & 0xffffffff) != 0) {
-          fn_82F68CC0(&iStack_90,param_1,0x20);
-          fn_82BE9320(iStack_90);
-          fn_82BE93D0(iStack_8c);
-          fn_82BE9460(iStack_88);
-          if (piStack_84 != (int *)0x0) {
-            fn_82BE9220(piStack_84);
-            fn_82BE9510(1);
-            if (((uint)uStack_74 < (uint)piStack_84[2]) || ((uint)uStack_72 < (uint)piStack_84[3]))
-            {
-              fn_82BE9510(0);
-            }
-            if ((piStack_84[2] == *piStack_84) || (piStack_84[3] == piStack_84[1])) {
-              fn_82BE9510(0);
-            }
-          }
-          fn_82BE9190((uint)uStack_74);
-          fn_82BE91C8((uint)uStack_72);
-          if ((((iStack_90 != 0) && (iStack_8c != 0)) && (iStack_88 != 0)) &&
-             ((piStack_84 != (int *)0x0 && (iVar4 = fn_82BE94F0(), iVar4 != 0)))) {
-            fn_82BE9560();
-            fn_82BE97E0((double)fStack_80,(double)fStack_7c,(double)fStack_78);
-            fn_82BE9548(1);
-            fn_82BE99F0();
-          }
-        }
-        fn_82BE8600(lbl_8322B1DC);
-        uVar1 = *(uint *)(lbl_8322B1DC + 4);
-        if (uVar1 != 0) {
-          fn_82BE5240(lbl_8322B130,uVar1,lbl_82196582);
-        }
-        fn_82BE1E28(lbl_8322B130);
-        iVar4 = *(int *)(lbl_8322B130 + 0x180);
-        if (iVar4 != 0) {
-          if (*(int *)(iVar4 + 0x10) == 0) {
-            fn_82BE5240(lbl_8322B130,*(undefined4 *)(iVar4 + 4),lbl_82196582);
-            lVar7 = 0;
-            *(undefined4 *)(lbl_8322B130 + 0x180) = 0;
-            if (lbl_8322B1C8 == 0) {
-              *(undefined4 *)(lbl_8322B130 + 0x10) = 0;
-            }
-            else {
-              *(undefined4 *)(lbl_8322B130 + 0x10) = 0xb;
-            }
-          }
-          else {
-            lVar7 = fn_82BEA938();
-            if (lVar7 == 0) {
-              uVar5 = *(uint *)(*(int *)(lbl_8322B130 + 0x180) + 4);
-            }
-          }
-        }
-        if ((lbl_8322B224 != 0) && (*(int *)(lbl_8322B224 + 0x58) != 0)) {
-          fn_82BEE040();
-        }
-        if (((*(longlong *)(lbl_8322B130 + 0x138) != 0) &&
-            (lVar3 = fn_82BEB678(lbl_8322B130 + 0xe0),
-            *(ulonglong *)(lbl_8322B130 + 0x138) <
-            (unsigned __int64)(lVar3 - *(longlong *)(lbl_8322B130 + 0x140)))) &&
-           (*(int *)(lbl_8322B130 + 0x10) != 4)) {
-          fn_82BE2308();
-          uVar2 = fn_82BEB678(lbl_8322B130 + 0xe0);
-          *(undefined8 *)(lbl_8322B130 + 0x140) = uVar2;
-        }
-        *(undefined8 *)(lbl_8322B130 + 0x148) = *(undefined8 *)(lbl_8322B130 + 0x150);
-        *(undefined8 *)(lbl_8322B130 + 0x150) = 0;
-        fn_82BEA230(lbl_8322B13C,"XMassiveAdClient::Update");
-        if (uVar1 != 0) {
-          return uVar1;
-        }
-        return -(uint)(lVar7 == 0) & uVar5;
-      }
-      uVar5 = 0xce;
-    }
-    fn_82BEA230(lbl_8322B13C,"XMassiveAdClient::Update");
-  }
-  return uVar5;
+    sub->flags &= (unsigned short)~0x400;
 }
 
+static __forceinline void SetFlag400(Sub108_82BE3A18 *sub)
+{
+    sub->flags |= 0x400;
+}
+
+unsigned int fn_82BE3A18(const ViewParams_82BE3A18 *params, int force)
+{
+    unsigned int err;
+    unsigned __int64 dt;
+    unsigned int queueErr;
+    int queueOk;
+    int taskOk;
+    unsigned int taskErr;
+
+    if (!fn_82BEA200(lbl_8322B13C, "XMassiveAdClient::Update")) {
+        return 0x69;
+    }
+    if (lbl_8322B130 == 0) {
+        fn_82BEA230(lbl_8322B13C, "XMassiveAdClient::Update");
+        return 200;
+    }
+    lbl_8322B138 = fn_82BE8F80();
+    lbl_8322B130->error4 = 0;
+    if (lbl_8322B130->state == 0) {
+        fn_82BEA230(lbl_8322B13C, "XMassiveAdClient::Update");
+        return 0xce;
+    }
+    if (fn_82BE3908(lbl_8322B130) != 0) {
+        fn_82BEA230(lbl_8322B13C, "XMassiveAdClient::Update");
+        return 0xce;
+    }
+    {
+        lbl_8322B130->curTime = fn_82BEB678(&lbl_8322B130->timer);
+        dt = lbl_8322B130->curTime - lbl_8322B130->prevTime;
+        ClearFlag400(&lbl_8322B130->sub108);
+        if (dt > 1000) {
+            SetFlag400(&lbl_8322B130->sub108);
+        }
+
+        taskErr = 0;
+        queueOk = 1;
+        taskOk = 1;
+        if (force == 0 && dt <= 1) {
+            fn_82BEA230(lbl_8322B13C, "XMassiveAdClient::Update");
+            return 0xd0;
+        }
+
+        fn_82BE9510(0);
+        fn_82BE9548(0);
+        if (params != 0) {
+            ViewParams_82BE3A18 local;
+            void *a;
+            void *b;
+            void *c;
+            Rect_82BE3A18 *rect;
+            unsigned short w;
+            unsigned short h;
+
+            local = *params;
+            a = local.a;
+            fn_82BE9320(a);
+            b = local.b;
+            fn_82BE93D0(b);
+            c = local.c;
+            fn_82BE9460(c);
+            rect = local.rect;
+            w = local.width;
+            h = local.height;
+            if (rect != 0) {
+                fn_82BE9220(rect);
+                fn_82BE9510(1);
+                if (rect->right > (unsigned int)w || rect->bottom > (unsigned int)h) {
+                    fn_82BE9510(0);
+                }
+                if (rect->right == rect->left || rect->bottom == rect->top) {
+                    fn_82BE9510(0);
+                }
+            }
+            fn_82BE9190(w);
+            fn_82BE91C8(h);
+            if (a != 0 && b != 0 && c != 0 && rect != 0 && fn_82BE94F0() != 0) {
+                fn_82BE9560();
+                fn_82BE97E0(local.x, local.y, local.z);
+                fn_82BE9548(1);
+                fn_82BE99F0();
+            }
+        }
+
+        fn_82BE8600(lbl_8322B1DC);
+        queueErr = lbl_8322B1DC->error;
+        if (queueErr != 0) {
+            queueOk = 0;
+            fn_82BE5240(lbl_8322B130, queueErr, lbl_82196582);
+        }
+        fn_82BE1E28(lbl_8322B130);
+        if (lbl_8322B130->task != 0) {
+            Task_82BE3A18 *task = lbl_8322B130->task;
+            if (task->active == 0) {
+                fn_82BE5240(lbl_8322B130, task->error, lbl_82196582);
+                taskOk = 0;
+                lbl_8322B130->task = 0;
+                if (lbl_8322B1C8 == 0) {
+                    lbl_8322B130->state = 0;
+                } else {
+                    lbl_8322B130->state = 0xb;
+                }
+            } else {
+                taskOk = fn_82BEA938(task);
+                if (!taskOk) {
+                    taskErr = lbl_8322B130->task->error;
+                }
+            }
+        }
+        if (lbl_8322B224 != 0 && lbl_8322B224->active != 0) {
+            fn_82BEE040(lbl_8322B224);
+        }
+        if (lbl_8322B130->interval > 0 &&
+            fn_82BEB678(&lbl_8322B130->timer) - lbl_8322B130->lastPoll > lbl_8322B130->interval &&
+            lbl_8322B130->state != 4) {
+            fn_82BE2308();
+            lbl_8322B130->lastPoll = fn_82BEB678(&lbl_8322B130->timer);
+        }
+        lbl_8322B130->prevTime = lbl_8322B130->curTime;
+        lbl_8322B130->curTime = 0;
+        fn_82BEA230(lbl_8322B13C, "XMassiveAdClient::Update");
+        if (!queueOk) {
+            return queueErr;
+        }
+        return taskOk ? 0 : taskErr;
+    }
+}

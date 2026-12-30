@@ -1,97 +1,141 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82FAB9C0(unsigned, unsigned);
-extern int fn_82FEF4C8(void *, int);
-extern int fn_82FEFC98(void *);
-extern int fn_82FEFCC8(void *);
+typedef struct Entry_83039278 {
+    void *obj;
+    int pad[2];
+    unsigned int f0c;
+    int pad2;
+} Entry_83039278;
+
+typedef struct Array_83039278 {
+    Entry_83039278 *begin;
+    Entry_83039278 *end;
+} Array_83039278;
+
+typedef struct Stack_83039278 {
+    int refs;
+    Array_83039278 items;
+} Stack_83039278;
+
+typedef struct Obj_83039278 Obj_83039278;
+
+typedef struct ObjVT_83039278 {
+    void *f0;
+    void *f4;
+    void (*Release)(Obj_83039278 *);
+} ObjVT_83039278;
+
+struct Obj_83039278 {
+    ObjVT_83039278 *vt;
+};
+
+typedef struct Query_83039278 {
+    char pad[0xc];
+    int key;
+} Query_83039278;
+
+typedef struct State_83039278 {
+    char pad0[0x188];
+    Stack_83039278 *stack;
+    unsigned int depth;
+    short values[32];
+    unsigned int validMask;
+    char pad1d4[8];
+    unsigned int id;
+    char pad1e0[4];
+    unsigned char flags;
+} State_83039278;
+
+extern Obj_83039278 *fn_82FAB9C0(unsigned int, unsigned int);
+extern void fn_82FEF4C8(State_83039278 *, Query_83039278 *);
+extern void fn_82FEFC98(State_83039278 *);
+extern void fn_82FEFCC8(State_83039278 *);
 extern unsigned char fn_830007F8(void *, int, int);
-extern int fn_83032BE0(void *);
-extern int fn_83032D88(void *);
-extern unsigned lbl_832642E0;
-typedef struct { unsigned f0; int pad[2]; unsigned f0c; int pad2; } E;
-typedef struct { int pad; E *begin; E *end; } Vec;
-typedef struct O O;
-typedef struct { int pad[2]; void (*f8)(O *); } OVT;
-struct O { OVT *vt; };
-typedef struct {
-  char pad[0x188]; Vec *v; int cnt; char pad1[0x1d0 - 0x190]; unsigned bits; char pad2[0x1dc - 0x1d4]; unsigned f1dc; char pad3[4]; unsigned char flags;
-} S;
-void fn_83039278(S *p, int q)
+extern void fn_83032BE0(Entry_83039278 *);
+extern void fn_83032D88(Stack_83039278 *);
+extern unsigned int lbl_832642E0;
+
+static __forceinline unsigned char IsValid_83039278(State_83039278 *self, unsigned int index)
 {
-  O *piVar2;
-  Vec *v;
-  int c;
-  unsigned uVar4;
-  unsigned char bVar6;
-  E *e, *e2;
-  fn_82FEFC98(p);
-  piVar2 = 0;
-  if (p->f1dc != 0) piVar2 = (O *)fn_82FAB9C0(lbl_832642E0 + 4, p->f1dc);
-  if ((p->flags & 0x20) == 0 || p->f1dc == 0 || fn_830007F8(piVar2, *(int *)(q + 0xc), 0) != 0) {
-    v = p->v;
-    p->f1dc = 0;
-    p->flags = p->flags & 0xdf;
-    if (v != 0) {
-      if (v->end != v->begin) {
-        do {
-          v = p->v;
-          if (v->end[-1].f0c == 0) {
-            if (fn_830007F8((void *)v->end[-1].f0, *(int *)(q + 0xc), 0) == 0) break;
-            c = p->cnt;
-            p->cnt = c - 1;
-            while (c != 1) {
-              uVar4 = p->cnt - 1;
-              if (uVar4 < 0x20) bVar6 = (p->bits & (1 << (uVar4 & 0x3f))) != 0; else bVar6 = 0;
-              if (bVar6) break;
-              c = p->cnt;
-              p->cnt = c - 1;
-            }
-            v = p->v;
-            fn_83032BE0(v->end - 1);
-            v->end = v->end - 1;
-          } else {
-            e = v->begin;
-            e2 = v->end;
-            if (e != e2) {
-              do {
-                fn_83032BE0(e);
-                e = e + 1;
-              } while (e != e2);
-            }
-            v->end = v->begin;
-          }
-        } while (p->v->end != p->v->begin);
-      }
-      v = p->v;
-      if ((v->end - v->begin) == 0 && (p->v = 0, v != 0)) fn_83032D88(v);
+    if (index < 32) {
+        return (self->validMask & (1 << index)) != 0;
     }
-  }
-  if (piVar2 != 0) piVar2->vt->f8(piVar2);
-  fn_82FEF4C8(p, q);
-  fn_82FEFCC8(p);
+    return 0;
+}
+
+static __forceinline void SetStack_83039278(Stack_83039278 **slot, Stack_83039278 *val)
+{
+    Stack_83039278 *old = *slot;
+    *slot = val;
+    if (old != 0) {
+        fn_83032D88(old);
+    }
+}
+
+static __forceinline void Decrement_83039278(unsigned int *value)
+{
+    (*value)--;
+}
+
+static __forceinline void ClearArray_83039278(Array_83039278 *arr)
+{
+    Entry_83039278 *it = arr->begin;
+    Entry_83039278 *end = arr->end;
+    while (it != end) {
+        fn_83032BE0(it);
+        it++;
+    }
+    arr->end = arr->begin;
+}
+
+static __forceinline void PopBack_83039278(Array_83039278 *arr)
+{
+    fn_83032BE0(arr->end - 1);
+    arr->end--;
+}
+
+void fn_83039278(State_83039278 *self, Query_83039278 *query)
+{
+    Obj_83039278 *obj;
+
+    fn_82FEFC98(self);
+    obj = 0;
+    if (self->id != 0) {
+        obj = fn_82FAB9C0(lbl_832642E0 + 4, self->id);
+    }
+
+    if ((self->flags & 0x20) == 0 || self->id == 0 || fn_830007F8(obj, query->key, 0) != 0) {
+        self->id = 0;
+        self->flags &= ~0x20;
+        /* the original tests the stack pointer with a signed compare */
+        if ((int)self->stack != 0) {
+            while (self->stack->items.end != self->stack->items.begin) {
+                if (self->stack->items.end[-1].f0c == 0) {
+                    if (fn_830007F8(self->stack->items.end[-1].obj, query->key, 0) == 0) {
+                        break;
+                    }
+                    Decrement_83039278(&self->depth);
+                    while (self->depth != 0) {
+                        if (IsValid_83039278(self, self->depth - 1)) {
+                            break;
+                        }
+                        {
+                            unsigned int *depth = &self->depth;
+                            (*depth)--;
+                        }
+                    }
+                    PopBack_83039278(&self->stack->items);
+                } else {
+                    ClearArray_83039278(&self->stack->items);
+                }
+            }
+            if ((self->stack->items.end - self->stack->items.begin) == 0) {
+                SetStack_83039278(&self->stack, 0);
+            }
+        }
+    }
+
+    if (obj != 0) {
+        obj->vt->Release(obj);
+    }
+    fn_82FEF4C8(self, query);
+    fn_82FEFCC8(self);
 }

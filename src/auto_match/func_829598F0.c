@@ -1,185 +1,146 @@
+typedef struct Type_829598F0 {
+    int pad;
+    unsigned flags;
+} Type_829598F0;
 
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_829536C8();
-extern int fn_82959138();
-extern int fn_82964628(unsigned, unsigned, unsigned, unsigned, double);
-extern int fn_82975BB8();
-extern double lbl_820380A0;
+typedef struct Operand_829598F0 {
+    unsigned flags, type, bank, reg, component;
+    int pad14[3];
+    double value;
+    int pad28[4], alias;
+    unsigned modifiers;
+    int pad40[2], first, pad4c, position, last, end;
+} Operand_829598F0;
 
+typedef struct Instr_829598F0 {
+    unsigned token, numInputs;
+    int *inputs;
+    unsigned numOutputs;
+    int *outputs;
+    int pad14[10];
+    void *line;
+} Instr_829598F0;
 
-int fn_829598F0(int param_1)
+typedef struct Compiler_829598F0 {
+    int pad[4];
+    Type_829598F0 **types;
+    Operand_829598F0 **operands;
+    int pad18[21];
+    unsigned flags;
+    int pad70[5];
+    unsigned outputType, tempType;
+    int pad8c[30];
+    Instr_829598F0 *current;
+    int pad108[22];
+    unsigned bias;
+} Compiler_829598F0;
 
+extern int fn_829536C8(Compiler_829598F0 *, unsigned, Instr_829598F0 *, Instr_829598F0 **, unsigned);
+extern int fn_82959138(Compiler_829598F0 *, unsigned, int, int *, unsigned, int, int);
+extern int fn_82964628(Compiler_829598F0 *, unsigned, unsigned, unsigned, double);
+extern void fn_82975BB8(Compiler_829598F0 *, void *, unsigned, const char *, ...);
+
+int fn_829598F0(Compiler_829598F0 *ctx)
 {
-  uint *puVar1;
-  uint uVar2;
-  uint *puVar3;
-  int iVar4;
-  uint uVar5;
-  double dVar6;
-  undefined8 uVar7;
-  int iVar8;
-  int *piVar9;
-  uint uVar10;
-  int *piVar11;
-  int *piVar12;
-  uint uVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  int iVar17;
-  int aiStack_60 [16];
-  
-  puVar1 = *(uint **)(param_1 + 0x104);
-  uVar2 = *puVar1;
-  if ((uVar2 & 0xfff00000) == 0x20400000) {
-    uVar13 = uVar2 & 0xfffff;
-    iVar14 = uVar13 * 4;
-    piVar11 = (int *)puVar1[2];
-    uVar5 = uVar2 & 0xfffff;
-    iVar15 = *(int *)(param_1 + 0x14);
-    iVar16 = *(int *)(param_1 + 0x10);
-    piVar9 = piVar11 + uVar13;
-    if ((*(uint *)(*(int *)(*(int *)(*(int *)(piVar11[uVar13] * 4 + iVar15) + 4) * 4 + iVar16) + 4)
-        & 0x100) == 0) {
-      if ((*(uint *)(*(int *)(*(int *)(*(int *)(*piVar11 * 4 + iVar15) + 4) * 4 + iVar16) + 4) &
-          0x100) == 0) {
-        return 1;
-      }
-      iVar17 = 1;
-      piVar12 = piVar11;
-    }
-    else {
-      iVar17 = 0;
-      piVar12 = piVar9;
-      piVar9 = piVar11;
-    }
-    uVar13 = 0;
-    *(undefined4 *)(param_1 + 0x160) = 0;
-    dVar6 = lbl_820380A0;
-    if ((uVar2 & 0xfffff) != 0) {
-      piVar11 = piVar9;
-      do {
-        if (*(double *)
-             (*(int *)(*(int *)(((int)piVar12 - (int)piVar9) + (int)piVar11) * 4 + iVar15) + 0x20)
-            != dVar6) {
-          return 1;
-        }
-        puVar3 = *(uint **)(*piVar11 * 4 + iVar15);
-        if ((((puVar3[0xf] & 0x200) == 0) && ((*puVar3 & 4) == 0)) &&
-           ((*(uint *)(param_1 + 0x6c) & 0x1000) != 0)) {
-          *(undefined4 *)(param_1 + 0x160) = 1;
-        }
-        uVar13 = uVar13 + 1;
-        piVar11 = piVar11 + 1;
-      } while (uVar13 < uVar5);
-    }
-    iVar8 = *(int *)(*(int *)(*(int *)puVar1[4] * 4 + iVar15) + 4);
-    if (iVar8 == *(int *)(param_1 + 0x88)) {
-      uVar7 = fn_82959138(param_1,0x20000,0,piVar9,0x20000,0,0);
-      if (*(int *)(param_1 + 0x160) == 2) {
-        fn_82975BB8(param_1,*(undefined4 *)(*(int *)(param_1 + 0x104) + 0x3c),0x125d,
-                          "_bias opportunity missed because source was not clamped 0 to 1");
-        return uVar7;
-      }
-      return uVar7;
-    }
-    if (iVar8 == *(int *)(param_1 + 0x84)) {
-      uVar7 = fn_829536C8(param_1,uVar5 | 0x20400000,puVar1,aiStack_60,2);
-      if ((int)uVar7 != 0) {
-        return uVar7;
-      }
-      iVar17 = aiStack_60[iVar17];
-      if (iVar17 != 0) {
-        uVar13 = 0;
-        if ((uVar2 & 0xfffff) != 0) {
-          iVar8 = 0;
-          do {
-            puVar1 = *(uint **)(*(int *)(*(int *)(iVar17 + 8) + iVar8) * 4 + iVar15);
-            if ((((puVar1[0xf] & 0x1f0000) != 0) ||
-                ((*(uint *)(*(int *)(puVar1[1] * 4 + iVar16) + 4) & 0x200) != 0)) ||
-               (((puVar1[0xf] & 0x200) == 0 && ((*puVar1 & 4) == 0)))) break;
-            uVar13 = uVar13 + 1;
-            iVar8 = iVar8 + 4;
-          } while (uVar13 < uVar5);
-        }
-        uVar10 = 0;
-        if (uVar13 != uVar5) {
-          uVar13 = 0;
-          if ((uVar2 & 0xfffff) != 0) {
-            do {
-              puVar1 = *(uint **)(*(int *)(*(int *)(iVar17 + 8) + iVar14) * 4 + iVar15);
-              if ((((puVar1[0xf] & 0x1f0000) != 0) ||
-                  ((*(uint *)(*(int *)(puVar1[1] * 4 + iVar16) + 4) & 0x200) != 0)) ||
-                 (((puVar1[0xf] & 0x200) == 0 && ((*puVar1 & 4) == 0)))) break;
-              uVar13 = uVar13 + 1;
-              iVar14 = iVar14 + 4;
-            } while (uVar13 < uVar5);
-          }
-          uVar10 = uVar5;
-          if (uVar13 == uVar5) {
-            return 1;
-          }
-        }
-        uVar13 = 0;
-        if ((uVar2 & 0xfffff) != 0) {
-          iVar15 = 0;
-          iVar16 = uVar10 << 2;
-          do {
-            iVar14 = *(int *)(*(int *)(iVar16 + *(int *)(iVar17 + 8)) * 4 + *(int *)(param_1 + 0x14)
-                             );
-            iVar8 = fn_82964628(param_1,
-                                      *(undefined4 *)(iVar14 + 4),*(undefined4 *)(iVar14 + 0xc),
-                                      *(undefined4 *)(iVar14 + 0x10),*(double *)(iVar14 + 0x20));
-            *(int *)((int)aiStack_60 + iVar15) = iVar8;
-            if (iVar8 == -1) {
-              return 0xffffffff8007000e;
-            }
-            uVar13 = uVar13 + 1;
-            iVar4 = *(int *)(iVar8 * 4 + *(int *)(param_1 + 0x14));
-            *(undefined4 *)(iVar4 + 0x38) = *(undefined4 *)(iVar16 + *(int *)(iVar17 + 8));
-            *(undefined4 *)(iVar4 + 0x48) = *(undefined4 *)(iVar14 + 0x48);
-            *(undefined4 *)(iVar4 + 0x50) = *(undefined4 *)(iVar14 + 0x50);
-            *(undefined4 *)(iVar4 + 0x54) = *(undefined4 *)(iVar14 + 0x54);
-            *(undefined4 *)(iVar4 + 0x58) = *(undefined4 *)(iVar14 + 0x54);
-            *(uint *)(iVar4 + 0x3c) = *(uint *)(iVar14 + 0x3c) | 0x20000;
-            *(int *)(iVar16 + *(int *)(iVar17 + 8)) = iVar8;
-            iVar16 = iVar16 + 4;
-            *(undefined4 *)(*(int *)(iVar17 + 0x10) + iVar15) =
-                 *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x104) + 0x10) + iVar15);
-            iVar15 = iVar15 + 4;
-          } while (uVar13 < uVar5);
-        }
-        **(undefined4 **)(param_1 + 0x104) = 0;
-        return 0;
-      }
-    }
-  }
-  return 1;
-}
+    Instr_829598F0 *instr = ctx->current;
+    Operand_829598F0 **operands;
+    Type_829598F0 **types;
+    unsigned off, count, i, side, offset, type;
+    int *values, *constants, *first, *second;
+    int hr;
 
+    union {
+        Instr_829598F0 *producers[2];
+        int replacements[4];
+    } work;
+
+    Instr_829598F0 *producer;
+    if ((instr->token & 0xfff00000) == 0x20400000) {
+        count = instr->token & 0xfffff;
+        first = instr->inputs;
+        second = first + count;
+        operands = ctx->operands;
+        types = ctx->types;
+        if (types[operands[*second]->type]->flags & 0x100) {
+            values = first;
+            side = 0;
+            constants = second;
+        } else {
+            if (!(types[operands[*first]->type]->flags & 0x100))
+                return 1;
+            side = 1;
+            values = second;
+            constants = first;
+        }
+        ctx->bias = 0;
+        for (i = 0; i < count; ++i) {
+            Operand_829598F0 *op;
+            if (operands[constants[i]]->value != -0.5)
+                return 1;
+            op = operands[values[i]];
+            if (!(op->modifiers & 0x200) && !(op->flags & 4) && (ctx->flags & 0x1000))
+                ctx->bias = 1;
+        }
+        type = operands[instr->outputs[0]]->type;
+        if (type == ctx->tempType) {
+            hr = fn_82959138(ctx, 0x20000, 0, values, 0x20000, 0, 0);
+            if (ctx->bias == 2)
+                fn_82975BB8(ctx, ctx->current->line, 0x125d,
+                            "_bias opportunity missed because source was not clamped 0 to 1");
+            return hr;
+        }
+        if (type != ctx->outputType)
+            return 1;
+        hr = fn_829536C8(ctx, (count & 0xfffff) | 0x20400000, instr, work.producers, 2);
+        if (hr != 0)
+            return hr;
+        producer = work.producers[side];
+        offset = 0;
+        if (!producer)
+            return 1;
+        i = 0;
+        if (i < count) {
+            for (off = 0; i < count; ++i, off += 4) {
+                Operand_829598F0 *op = operands[*(int *)((char *)producer->inputs + off)];
+                if ((op->modifiers & 0x1f0000) || (types[op->type]->flags & 0x200) ||
+                    (!(op->modifiers & 0x200) && !(op->flags & 4)))
+                    break;
+                offset = 0;
+            }
+        }
+        if (i != count) {
+            i = 0;
+            if (i < count) {
+                for (off = count * 4; i < count; ++i, off += 4) {
+                    Operand_829598F0 *op = operands[*(int *)((char *)producer->inputs + off)];
+                    if ((op->modifiers & 0x1f0000) || (types[op->type]->flags & 0x200) ||
+                        (!(op->modifiers & 0x200) && !(op->flags & 4)))
+                        break;
+                }
+            }
+            if (i == count)
+                return 1;
+            offset = count;
+        }
+        for (i = 0; i < count; ++i) {
+            Operand_829598F0 *src = ctx->operands[producer->inputs[offset + i]];
+            Operand_829598F0 *dst;
+            int result;
+            work.replacements[i] = result = fn_82964628(ctx, src->type, src->reg, src->component, src->value);
+            if (result == -1)
+                return 0x8007000e;
+            dst = ctx->operands[result];
+            dst->alias = producer->inputs[offset + i];
+            dst->first = src->first;
+            dst->position = src->position;
+            dst->last = src->last;
+            dst->end = src->last;
+            dst->modifiers = src->modifiers | 0x20000;
+            producer->inputs[offset + i] = result;
+            producer->outputs[i] = ctx->current->outputs[i];
+        }
+        ctx->current->token = 0;
+        return 0;
+    }
+    return 1;
+}

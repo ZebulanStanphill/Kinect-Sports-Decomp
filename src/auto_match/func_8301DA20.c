@@ -1,249 +1,267 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Hands the next decoded frame to the caller, splicing the tail of the
+   current stream onto the head of the next one when the formats agree. */
 
-extern int fn_82A1DDC0();
-extern int fn_83013E80();
-extern int fn_8301BCA0();
-extern int fn_8301BEA0();
-extern void fn_8301CFE8();
-extern void fn_83021D68();
-extern int fn_83021E80();
-extern void fn_83021FA0();
-extern int fn_83037510();
-extern int fn_83039958();
-extern int fn_83039B20();
-extern void fn_8303A720();
-extern unsigned int lbl_83264308;
+typedef struct Entry_8301DA20 {
+    void *owner;
+    int pad4[4];
+} Entry_8301DA20;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Frame_8301DA20 {
+    int *data;               /* 0x00 */
+    unsigned int mask;       /* 0x04 */
+    int kind;                /* 0x08 */
+    unsigned short stride;   /* 0x0C */
+    unsigned short len;      /* 0x0E */
+    unsigned short count;    /* 0x10 */
+    Entry_8301DA20 *entries; /* 0x14 */
+    int f18;                 /* 0x18 */
+    float scale;             /* 0x1C */
+    int f20;                 /* 0x20 */
+    int f24;                 /* 0x24 */
+} Frame_8301DA20;
 
-void fn_8301DA20(void *param_1,uint *param_2)
+typedef struct Out_8301DA20 {
+    Frame_8301DA20 frame; /* 0x000 */
+    char pad28[0x340 - 0x28];
+    int state; /* 0x340 */
+    char pad344[0x353 - 0x344];
+    unsigned char ended; /* 0x353 */
+} Out_8301DA20;
 
+typedef struct Format_8301DA20 {
+    char pad0[0x24];
+    unsigned int bits; /* 0x24 */
+} Format_8301DA20;
+
+struct Decoder_8301DA20;
+
+typedef struct DecoderVt_8301DA20 {
+    void *pad0[9];
+    void (*attach)(struct Decoder_8301DA20 *self, void *sink); /* 0x24 */
+    void *pad28[2];
+    unsigned int (*remaining)(struct Decoder_8301DA20 *self); /* 0x30 */
+} DecoderVt_8301DA20;
+
+typedef struct Decoder_8301DA20 {
+    DecoderVt_8301DA20 *vt;
+    char pad4[0x50 - 0x4];
+    int id; /* 0x050 */
+    char pad54[0x6c - 0x54];
+    Format_8301DA20 *format; /* 0x06C */
+    char pad70[0xda - 0x70];
+    unsigned char flags; /* 0x0DA */
+    char padDB[0x134 - 0xdb];
+    int skip; /* 0x134 */
+} Decoder_8301DA20;
+
+typedef struct Track_8301DA20 {
+    void *vt;
+    int pad4;
+    Decoder_8301DA20 *decoder; /* 0x08 */
+    unsigned char flags;       /* 0x0C */
+} Track_8301DA20;
+
+struct Notify_8301DA20;
+
+typedef struct NotifyVt_8301DA20 {
+    void *pad0[2];
+    void (*signal)(struct Notify_8301DA20 *self);
+} NotifyVt_8301DA20;
+
+typedef struct Notify_8301DA20 {
+    NotifyVt_8301DA20 *vt;
+} Notify_8301DA20;
+
+typedef struct Item_8301DA20 {
+    char pad0[0x10];
+    char f10[0xc0 - 0x10];  /* 0x010 */
+    Notify_8301DA20 notify; /* 0x0C0 */
+    char padC4[0xcc - 0xc4];
+    char fcc[0xfc - 0xcc]; /* 0x0CC */
+    Track_8301DA20 *track; /* 0x0FC */
+} Item_8301DA20;
+
+typedef struct Self_8301DA20 {
+    char pad0[0xc];
+    Item_8301DA20 *cur;  /* 0x00C */
+    Item_8301DA20 *next; /* 0x010 */
+    Frame_8301DA20 buf;  /* 0x014 */
+    char pad3C[0x160 - 0x3c];
+    char sink[4]; /* 0x160 */
+} Self_8301DA20;
+
+extern void *lbl_83264308;
+
+extern void fn_82A1DDC0(void *dst, const void *src, unsigned int size);
+extern void fn_83013E80(void *table, int id, int *slot, Self_8301DA20 *self);
+extern int fn_8301BCA0(Self_8301DA20 *self, Track_8301DA20 *track);
+extern int fn_8301BEA0(Self_8301DA20 *self, Item_8301DA20 *item);
+extern void fn_8301CFE8(Item_8301DA20 *item, int flags);
+extern void fn_83021D68(Frame_8301DA20 *src, unsigned short *count, Entry_8301DA20 **entries);
+extern int fn_83021E80(void *p, void *state);
+extern void fn_83021FA0(void *p, void *state);
+extern int fn_83037510(Frame_8301DA20 *frame, unsigned short stride, unsigned int mask);
+extern void fn_83039958(void *p, void *state);
+extern void fn_83039B20(void *p, void *state);
+extern void fn_8303A720(Track_8301DA20 *track);
+
+void fn_8301DA20(Self_8301DA20 *self, Out_8301DA20 *out)
 {
-  undefined4 uVar1;
-  void *pvVar2;
-  int *piVar3;
-  bool bVar4;
-  uint uVar5;
-  int iVar6;
-  int iVar7;
-  uint *puVar8;
-  uint *puVar9;
-  uint uVar10;
-  longlong lVar11;
-  undefined1 auStack_110 [64];
-  undefined1 auStack_d0 [120];
-  
-  if (param_2[6] != 0xffffffff) {
-    fn_83013E80(lbl_83264308,
-                *(uint *)(*(int *)(*(int *)(*(int *)((int)param_1 + 0xc) + 0xfc) + 8) + 0x50),
-                param_2 + 6,(uint)param_1);
-  }
-  uVar5 = (**(code **)(**(int **)(*(int *)(*(int *)((int)param_1 + 0xc) + 0xfc) + 8) + 0x30))();
-  if (uVar5 != 0xffffffff) {
-    if (uVar5 < *(ushort *)((int)param_2 + 0xe)) {
-      *(short *)((int)param_2 + 0xe) = (short)uVar5;
+    char state10[64];
+    char stateCC[120];
+    Frame_8301DA20 *buf;
+    Item_8301DA20 *item;
+    Track_8301DA20 *track;
+    Decoder_8301DA20 *decoder;
+    unsigned int remaining;
+    unsigned int channels;
+    unsigned int mask;
+    unsigned int i;
+    unsigned char mismatch;
+    int result;
+    int gap;
+
+    if (out->frame.f18 != -1) {
+        fn_83013E80(lbl_83264308, self->cur->track->decoder->id, &out->frame.f18, self);
     }
-    *(undefined1 *)((int)param_2 + 0x353) = 1;
-  }
-  puVar9 = (uint *)((int)param_1 + 0x14);
-  if (*(int *)((int)param_1 + 0x14) != 0) {
-    if (0x400 < (uint)*(ushort *)((int)param_2 + 0xe) + (uint)*(ushort *)((int)param_1 + 0x22)) {
-      *(ushort *)((int)param_2 + 0xe) = 0x400 - *(ushort *)((int)param_1 + 0x22);
-    }
-    uVar10 = 0;
-    for (uVar5 = *(uint *)((int)param_1 + 0x18); uVar5 != 0; uVar5 = uVar5 - 1 & uVar5) {
-      uVar10 = uVar10 + 1;
-    }
-    uVar5 = 0;
-    if (uVar10 != 0) {
-      do {
-        fn_82A1DDC0(((longlong)(int)(uint)*(ushort *)((int)param_1 + 0x20) * (longlong)(int)uVar5 +
-                     (ulonglong)*(ushort *)((int)param_1 + 0x22) & 0x3fffffff) * 4 +
-                    (ulonglong)*puVar9,
-                    ((longlong)(int)(uint)*(ushort *)(param_2 + 3) * (longlong)(int)uVar5 &
-                    0x3fffffffU) * 4 + (ulonglong)*param_2,
-                    (ulonglong)*(ushort *)((int)param_2 + 0xe) << 2);
-        uVar5 = uVar5 + 1;
-      } while (uVar5 < uVar10);
-    }
-    uVar5 = 0;
-    iVar6 = *(int *)((int)param_1 + 0xc);
-    *(short *)((int)param_1 + 0x22) =
-         *(short *)((int)param_1 + 0x22) + *(short *)((int)param_2 + 0xe);
-    uVar1 = *(undefined4 *)(*(int *)(iVar6 + 0xfc) + 8);
-    if (*(short *)((int)param_1 + 0x24) != 0) {
-      iVar7 = 0;
-      do {
-        uVar5 = uVar5 + 1;
-        *(undefined4 *)(iVar7 + *(int *)((int)param_1 + 0x28)) = uVar1;
-        iVar7 = iVar7 + 0x14;
-      } while (uVar5 < *(ushort *)((int)param_1 + 0x24));
-    }
-    fn_83021D68(param_2,(ushort *)((int)param_1 + 0x24),(void *)((int)param_1 + 0x28));
-    (**(code **)(*(int *)(iVar6 + 0xc0) + 8))(iVar6 + 0xc0);
-    puVar9 = (uint *)((int)param_1 + 0x10);
-    param_2 = param_2 + -1;
-    lVar11 = 10;
-    do {
-      puVar9 = puVar9 + 1;
-      param_2 = param_2 + 1;
-      *param_2 = *puVar9;
-      lVar11 = lVar11 + -1;
-    } while (lVar11 != 0);
-    return;
-  }
-  iVar6 = *(int *)((int)param_1 + 0x10);
-  if (iVar6 == 0) {
-    return;
-  }
-  if (param_2[0xd0] == 0x11) {
-    bVar4 = false;
-    iVar6 = *(int *)(*(int *)(iVar6 + 0xfc) + 8);
-    if ((*(uint *)(*(int *)(iVar6 + 0x6c) + 0x24) >> 0xe == param_2[1]) &&
-       (((*(byte *)(*(int *)(*(int *)(*(int *)((int)param_1 + 0xc) + 0xfc) + 8) + 0xda) ^
-         *(byte *)(iVar6 + 0xda)) & 2) == 0)) {
-      iVar6 = fn_83037510(puVar9,*(ushort *)(param_2 + 3),param_2[1]);
-      if (iVar6 != 1) goto LAB_8301dc34;
-      uVar10 = 0;
-      for (uVar5 = *(uint *)((int)param_1 + 0x18); uVar5 != 0; uVar5 = uVar5 - 1 & uVar5) {
-        uVar10 = uVar10 + 1;
-      }
-      uVar5 = 0;
-      if (uVar10 != 0) {
-        do {
-          fn_82A1DDC0(((longlong)(int)(uint)*(ushort *)((int)param_1 + 0x20) * (longlong)(int)uVar5
-                      & 0x3fffffffU) * 4 + (ulonglong)*puVar9,
-                      ((longlong)(int)(uint)*(ushort *)(param_2 + 3) * (longlong)(int)uVar5 &
-                      0x3fffffffU) * 4 + (ulonglong)*param_2,
-                      (ulonglong)*(ushort *)((int)param_2 + 0xe) << 2);
-          uVar5 = uVar5 + 1;
-        } while (uVar5 < uVar10);
-      }
-      *(undefined2 *)((int)param_1 + 0x22) = *(undefined2 *)((int)param_2 + 0xe);
-      *(undefined2 *)((int)param_1 + 0x24) = *(undefined2 *)(param_2 + 4);
-      *(uint *)((int)param_1 + 0x28) = param_2[5];
-    }
-    else {
-      bVar4 = true;
-      param_2[0xd0] = 0x2d;
-    }
-    iVar6 = *(int *)((int)param_1 + 0xc);
-    (**(code **)(*(int *)(iVar6 + 0xc0) + 8))(iVar6 + 0xc0);
-    fn_83039B20(iVar6 + 0x10,auStack_110);
-    fn_83021FA0((void *)(iVar6 + 0xcc),auStack_d0);
-    fn_8301CFE8(*(void **)((int)param_1 + 0xc));
-    iVar6 = *(int *)((int)param_1 + 0x10);
-    *(int *)((int)param_1 + 0xc) = iVar6;
-    *(undefined4 *)((int)param_1 + 0x10) = 0;
-    pvVar2 = *(void **)(iVar6 + 0xfc);
-    if ((*(byte *)((int)pvVar2 + 0xc) & 0x80) == 0) {
-      iVar7 = fn_8301BCA0(param_1,pvVar2);
-      if (iVar7 == 1) {
-        iVar7 = fn_8301BEA0(param_1,iVar6);
-        if (iVar7 != 1) {
-          param_2[0xd0] = 2;
-          return;
+    decoder = self->cur->track->decoder;
+    remaining = decoder->vt->remaining(decoder);
+    if (remaining != (unsigned int)-1) {
+        if (remaining < out->frame.len) {
+            out->frame.len = (unsigned short)remaining;
         }
-      }
-      else {
-        if (iVar7 == 0x3f) {
-          param_2[0xd0] = 0x11;
-          return;
+        out->ended = 1;
+    }
+
+    buf = &self->buf;
+    if (buf->data != 0) {
+        if (out->frame.len + self->buf.len > 0x400) {
+            out->frame.len = 0x400 - self->buf.len;
         }
-        if (iVar7 == 2) goto LAB_8301dc34;
-      }
-    }
-    fn_8303A720(pvVar2);
-    piVar3 = *(int **)((int)pvVar2 + 8);
-    (**(code **)(*piVar3 + 0x24))(piVar3,(int)param_1 + 0x160);
-    fn_83039958(iVar6 + 0x10,auStack_110);
-    uVar5 = fn_83021E80((void *)(iVar6 + 0xcc),auStack_d0);
-    if (uVar5 == 1) {
-      if (!bVar4) {
-        if ((uint)*(ushort *)((int)param_1 + 0x22) == (uint)*(ushort *)((int)param_1 + 0x20)) {
-          puVar9 = (uint *)((int)param_1 + 0x10);
-          puVar8 = param_2 + -1;
-          lVar11 = 10;
-          do {
-            puVar9 = puVar9 + 1;
-            puVar8 = puVar8 + 1;
-            *puVar8 = *puVar9;
-            lVar11 = lVar11 + -1;
-          } while (lVar11 != 0);
-          param_2[0xd0] = 0x2d;
+        channels = 0;
+        for (mask = self->buf.mask; mask != 0; mask &= mask - 1) {
+            channels++;
         }
-        else {
-          iVar6 = (uint)*(ushort *)((int)param_1 + 0x20) - (uint)*(ushort *)((int)param_1 + 0x22);
-          if (piVar3[0x4d] < iVar6) {
-            *param_2 = 0;
-            *(undefined2 *)((int)param_2 + 0xe) = 0;
-            *(undefined2 *)(param_2 + 4) = 0;
-            param_2[2] = 0x2b;
-            param_2[5] = 0;
-            param_2[6] = 0xffffffff;
-            param_2[7] = 0x3f800000;
-            param_2[8] = 0xffffffff;
-            param_2[9] = 1;
-            *(short *)(param_2 + 3) = (short)iVar6;
-            param_2[0xd0] = 0x2b;
-          }
-          else {
-            puVar9 = (uint *)((int)param_1 + 0x10);
-            piVar3[0x4d] = piVar3[0x4d] - iVar6;
-            puVar8 = param_2 + -1;
-            lVar11 = 10;
-            do {
-              puVar9 = puVar9 + 1;
-              puVar8 = puVar8 + 1;
-              *puVar8 = *puVar9;
-              lVar11 = lVar11 + -1;
-            } while (lVar11 != 0);
-            param_2[0xd0] = 0x2d;
-          }
+        for (i = 0; i < channels; i++) {
+            fn_82A1DDC0(&buf->data[buf->stride * i + self->buf.len], &out->frame.data[out->frame.stride * i],
+                        out->frame.len * 4);
         }
-      }
-    }
-    else {
-      param_2[0xd0] = uVar5;
-    }
-  }
-  else {
-    if ((*(byte *)((int)*(void **)(iVar6 + 0xfc) + 0xc) & 0x80) != 0) {
-      return;
-    }
-    iVar6 = fn_8301BCA0(param_1,*(void **)(iVar6 + 0xfc));
-    if (iVar6 != 1) {
-      if (iVar6 != 2) {
+        self->buf.len += out->frame.len;
+        item = self->cur;
+        decoder = item->track->decoder;
+        for (i = 0; i < self->buf.count; i++) {
+            self->buf.entries[i].owner = decoder;
+        }
+        fn_83021D68(&out->frame, &self->buf.count, &self->buf.entries);
+        item->notify.vt->signal(&item->notify);
+        out->frame = *buf;
         return;
-      }
-      param_2[0xd0] = 2;
-      return;
     }
-    iVar6 = fn_8301BEA0(param_1,*(undefined4 *)((int)param_1 + 0x10));
-    if (iVar6 == 1) {
-      return;
+
+    if (self->next == 0) {
+        return;
     }
-LAB_8301dc34:
-    param_2[0xd0] = 2;
-  }
-  return;
+
+    if (out->state != 0x11) {
+        track = self->next->track;
+        if ((track->flags & 0x80) == 0) {
+            result = fn_8301BCA0(self, track);
+            if (result == 1) {
+                if (fn_8301BEA0(self, self->next) == 1) {
+                    return;
+                }
+                out->state = 2;
+                return;
+            }
+            if (result == 2) {
+                out->state = 2;
+                return;
+            }
+        }
+        return;
+    }
+
+    decoder = self->next->track->decoder;
+    mismatch = 0;
+    if ((decoder->format->bits >> 14) == out->frame.mask &&
+        ((self->cur->track->decoder->flags ^ decoder->flags) & 2) == 0) {
+        if (fn_83037510(buf, out->frame.stride, out->frame.mask) != 1) {
+            out->state = 2;
+            return;
+        }
+        channels = 0;
+        for (mask = self->buf.mask; mask != 0; mask &= mask - 1) {
+            channels++;
+        }
+        for (i = 0; i < channels; i++) {
+            fn_82A1DDC0(&buf->data[buf->stride * i], &out->frame.data[out->frame.stride * i],
+                        out->frame.len * 4);
+        }
+        self->buf.len = out->frame.len;
+        self->buf.count = out->frame.count;
+        self->buf.entries = out->frame.entries;
+    } else {
+        mismatch = 1;
+        out->state = 0x2d;
+    }
+
+    item = self->cur;
+    item->notify.vt->signal(&item->notify);
+    fn_83039B20(item->f10, state10);
+    fn_83021FA0(item->fcc, stateCC);
+    fn_8301CFE8(self->cur, 0);
+    self->cur = self->next;
+    self->next = 0;
+    item = self->cur;
+    track = item->track;
+    if ((track->flags & 0x80) == 0) {
+        result = fn_8301BCA0(self, track);
+        if (result == 1) {
+            if (fn_8301BEA0(self, item) != 1) {
+                out->state = 2;
+                return;
+            }
+        } else if (result == 0x3f) {
+            out->state = 0x11;
+            return;
+        } else if (result == 2) {
+            out->state = 2;
+            return;
+        }
+    }
+    fn_8303A720(track);
+    decoder = track->decoder;
+    decoder->vt->attach(decoder, self->sink);
+    fn_83039958(item->f10, state10);
+    result = fn_83021E80(item->fcc, stateCC);
+    if (result != 1) {
+        out->state = result;
+        return;
+    }
+    if (mismatch) {
+        return;
+    }
+    if (self->buf.len == self->buf.stride) {
+        out->frame = *buf;
+        out->state = 0x2d;
+        return;
+    }
+    gap = self->buf.stride - self->buf.len;
+    if (decoder->skip >= gap) {
+        decoder->skip -= gap;
+        out->frame = *buf;
+        out->state = 0x2d;
+        return;
+    }
+    out->frame.data = 0;
+    out->frame.len = 0;
+    out->frame.count = 0;
+    out->frame.kind = 0x2b;
+    out->frame.entries = 0;
+    out->frame.f18 = -1;
+    out->frame.scale = 1.0f;
+    out->frame.f20 = -1;
+    out->frame.f24 = 1;
+    out->frame.stride = (unsigned short)gap;
+    out->state = 0x2b;
 }

@@ -1,126 +1,118 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_827F3C20();
-extern int fn_827F3C28();
-extern unsigned short fn_827F3C30();
-extern int fn_827F3C48();
-extern int fn_827F4058();
-extern int fn_827F4068();
-extern int fn_827FA918();
-extern int fn_827FA968();
-extern int fn_827FAB20();
-extern void *memcpy(void *,const void *,unsigned);
+typedef struct Xform_827F5250 {
+    float data[4];
+    float tx;
+    float ty;
+    float tz;
+    unsigned char hi : 1;
+    unsigned char rotFlags : 3;
+    unsigned char posFlags : 4;
+    unsigned char pad1d[3];
+} Xform_827F5250;
 
+typedef struct Pose_827F5250 {
+    char pad[0x34];
+    Xform_827F5250 xform;
+} Pose_827F5250;
 
-void fn_827F5250(int *param_1)
+typedef struct Node_827F5250 Node_827F5250;
 
+typedef struct NodeVtbl_827F5250 {
+    void *pad[23];
+    void (*Prepare)(Node_827F5250 *self);
+} NodeVtbl_827F5250;
+
+struct Node_827F5250 {
+    NodeVtbl_827F5250 *vtbl;
+    char pad4[0x1c];
+    unsigned short mode;
+    char pad22[0x1e];
+    unsigned int flag40;
+    char pad44[0x98];
+    unsigned char flags;
+};
+
+extern Pose_827F5250 *fn_827F3C20(Node_827F5250 *self);
+extern Pose_827F5250 *fn_827F3C28(void *input);
+extern unsigned short fn_827F3C30(Node_827F5250 *self);
+extern void *fn_827F3C48(Node_827F5250 *self, int index);
+extern void fn_827F4058(Node_827F5250 *self);
+extern void fn_827F4068(Node_827F5250 *self);
+extern void fn_827FA918(Pose_827F5250 *pose, Xform_827F5250 *xform);
+extern void fn_827FA968(Xform_827F5250 *a, Xform_827F5250 *b, Xform_827F5250 *out);
+extern void fn_827FAB20(Xform_827F5250 *a, Xform_827F5250 *b, Xform_827F5250 *out);
+extern void *memcpy(void *, const void *, unsigned int);
+
+void fn_827F5250(Node_827F5250 *self)
 {
-  ushort uVar1;
-  byte bVar2;
-  unsigned iVar4;
-  unsigned short sVar8;
-  unsigned iVar5;
-  unsigned iVar6;
-  int uVar3;
-  unsigned iVar7;
-  
-  iVar4 = fn_827F3C20(param_1);
-  iVar7 = iVar4 + 0x34;
-  sVar8 = fn_827F3C30(param_1);
-  if (sVar8 == 1) {
-    iVar5 = fn_827F3C28(fn_827F3C48(param_1,0));
-    if (iVar7 == iVar5 + 0x34) goto LAB_827f53c0;
-    iVar5 = fn_827F3C28(fn_827F3C48(param_1,0));
-    iVar5 = iVar5 + 0x34;
-LAB_827f538c:
-    memcpy((void *)iVar7,(void *)iVar5,0x20);
-  }
-  else {
-    iVar5 = fn_827F3C28(fn_827F3C48(param_1,0));
-    iVar5 = iVar5 + 0x34;
-    iVar6 = fn_827F3C28(fn_827F3C48(param_1,1));
-    iVar6 = iVar6 + 0x34;
-    if ((iVar7 != iVar5) && (iVar7 != iVar6)) {
-      fn_827F4058(param_1);
-    }
-    uVar1 = *(ushort *)(param_1 + 8);
-    if (uVar1 != 0) {
-      if (uVar1 == 1) {
-        if ((unsigned)param_1[0x10] != 0) {
-          bVar2 = *(byte *)(param_1 + 0x37) & 0x10;
-          goto LAB_827f533c;
-        }
-      }
-      else {
-        if (uVar1 < 3) {
-LAB_827f531c:
-          bVar2 = *(byte *)(param_1 + 0x37) & 0x40;
-          goto LAB_827f537c;
-        }
-        if (uVar1 != 3) {
-          if (uVar1 < 5) goto LAB_827f531c;
-          if (uVar1 != 5) goto LAB_827f53c0;
-        }
-        bVar2 = *(byte *)(param_1 + 0x37) & 0x40;
-LAB_827f533c:
-        if (bVar2 == 0) goto LAB_827f5380;
-      }
-      ((code)(*(int *)(*param_1 + 0x5c)))(param_1);
-      fn_827FAB20(iVar5,iVar6,iVar7);
-      goto LAB_827f53c0;
-    }
-    if ((unsigned)param_1[0x10] != 0) {
-      bVar2 = *(byte *)(param_1 + 0x37) & 0x10;
-LAB_827f537c:
-      if (bVar2 == 0) {
-LAB_827f5380:
-        if (iVar7 == iVar5) goto LAB_827f53c0;
-        goto LAB_827f538c;
-      }
-    }
-    ((code)(*(int *)(*param_1 + 0x5c)))(param_1);
-    fn_827FA968(iVar5,iVar6,iVar7);
-  }
-LAB_827f53c0:
-  if ((*(byte *)(param_1 + 0x37) & 1) != 0) {
-    iVar5 = fn_827F3C28(fn_827F3C48(param_1,*(byte *)(param_1 + 0x37) >> 1 & 1));
-    uVar3 = fn_827F3C20(param_1);
-    fn_827FA918(uVar3,iVar7);
-    *(byte *)(iVar4 + 0x50) = *(byte *)(iVar4 + 0x50) & 0xf0 | *(byte *)(iVar5 + 0x50) & 0xf;
-  }
-  if ((*(byte *)(param_1 + 0x37) & 4) != 0) {
-    iVar7 = fn_827F3C28(fn_827F3C48(param_1,*(byte *)(param_1 + 0x37) >> 3 & 1));
-    *(float *)(iVar4 + 0x44) = *(float *)(iVar7 + 0x44);
-    *(float *)(iVar4 + 0x48) = *(float *)(iVar7 + 0x48);
-    *(float *)(iVar4 + 0x4c) = *(float *)(iVar7 + 0x4c);
-    *(byte *)(iVar4 + 0x50) = *(byte *)(iVar7 + 0x50) & 0x70 | *(byte *)(iVar4 + 0x50) & 0x8f;
-  }
-  fn_827F4068(param_1);
-  return;
-}
+    Xform_827F5250 *out = &fn_827F3C20(self)->xform;
 
+    if (fn_827F3C30(self) == 1) {
+        if (out != &fn_827F3C28(fn_827F3C48(self, 0))->xform) {
+            *out = fn_827F3C28(fn_827F3C48(self, 0))->xform;
+        }
+    } else {
+        Xform_827F5250 *a = &fn_827F3C28(fn_827F3C48(self, 0))->xform;
+        Xform_827F5250 *b = &fn_827F3C28(fn_827F3C48(self, 1))->xform;
+
+        if (out != a && out != b) {
+            fn_827F4058(self);
+        }
+        switch (self->mode) {
+        case 0:
+            if (self->flag40 != 0 && (self->flags & 0x10) == 0) {
+                if (out != a) {
+                    *out = *a;
+                }
+            } else {
+                self->vtbl->Prepare(self);
+                fn_827FA968(a, b, out);
+            }
+            break;
+        case 1:
+            if (self->flag40 != 0 && (self->flags & 0x10) == 0) {
+                if (out != a) {
+                    *out = *a;
+                }
+            } else {
+                self->vtbl->Prepare(self);
+                fn_827FAB20(a, b, out);
+            }
+            break;
+        case 2:
+        case 4:
+            if ((self->flags & 0x40) == 0) {
+                if (out != a) {
+                    *out = *a;
+                }
+            } else {
+                self->vtbl->Prepare(self);
+                fn_827FA968(a, b, out);
+            }
+            break;
+        case 3:
+        case 5:
+            if ((self->flags & 0x40) != 0) {
+                self->vtbl->Prepare(self);
+                fn_827FAB20(a, b, out);
+            } else if (out != a) {
+                *out = *a;
+            }
+            break;
+        }
+    }
+    if ((self->flags & 1) != 0) {
+        Xform_827F5250 *src = &fn_827F3C28(fn_827F3C48(self, (self->flags >> 1) & 1))->xform;
+
+        fn_827FA918(fn_827F3C20(self), out);
+        out->posFlags = src->posFlags;
+    }
+    if ((self->flags & 4) != 0) {
+        Xform_827F5250 *src = &fn_827F3C28(fn_827F3C48(self, (self->flags >> 3) & 1))->xform;
+
+        out->tx = src->tx;
+        out->ty = src->ty;
+        out->tz = src->tz;
+        out->rotFlags = src->rotFlags;
+    }
+    fn_827F4068(self);
+}

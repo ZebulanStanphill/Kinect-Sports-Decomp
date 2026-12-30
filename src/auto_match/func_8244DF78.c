@@ -1,133 +1,144 @@
+typedef struct Singleton_8244DF78 {
+    char pad[4];
+    unsigned char flag;
+} Singleton_8244DF78;
 
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern int fn_82250A18();
-extern int fn_822922E8();
-extern int fn_8229A000();
-extern int fn_8229F5A8();
-extern void fn_8229F758(unsigned int,double,double,double);
-extern int fn_822ABA88();
-extern int fn_82337B90();
-extern int fn_82337BE0();
-extern int fn_82450238();
-extern int fn_824CD030();
-extern int fn_82560708();
+typedef struct Entry_8244DF78 {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    int f10;
+    int score;
+} Entry_8244DF78;
 
-extern double lbl_821CC160;
-extern unsigned int lbl_832975B0;
+typedef struct Slot_8244DF78 {
+    int *arr;
+    int pad[3];
+    int idx;
+} Slot_8244DF78;
 
+typedef struct Item_8244DF78 {
+    char pad[0x24];
+    int f24;
+} Item_8244DF78;
 
-void fn_8244DF78(int param_1)
+typedef struct SubD4_8244DF78 {
+    char pad0[0xc];
+    unsigned int fc;
+    char pad10[0x40];
+    int f50;
+    int f54;
+    int f58;
+    int f5c;
+    int f60;
+    int f64;
+    int f68;
+    int f6c;
+    int f70;
+} SubD4_8244DF78;
 
+typedef struct Sub174_8244DF78 {
+    char pad[0xbc];
+    int count;
+} Sub174_8244DF78;
+
+typedef struct World_8244DF78 {
+    char pad0[8];
+    Slot_8244DF78 ***slots;
+    char padC[0xc8];
+    SubD4_8244DF78 *d4;
+    char padD8[0x9c];
+    Sub174_8244DF78 *sub174;
+} World_8244DF78;
+
+typedef struct Ctx40_8244DF78 {
+    World_8244DF78 *world;
+    char pad4[0x200];
+    int startIdx;
+} Ctx40_8244DF78;
+
+typedef struct Ctx44_8244DF78 {
+    char pad0[5];
+    unsigned char active;
+    char pad6[0x22];
+    float threshold;
+    char pad2c[0x8c];
+    Entry_8244DF78 *entries;
+} Ctx44_8244DF78;
+
+typedef struct Obj_8244DF78 {
+    char pad0[0x38];
+    float time;
+    char pad3c[4];
+    Ctx40_8244DF78 *c40;
+    Ctx44_8244DF78 *c44;
+} Obj_8244DF78;
+
+extern Singleton_8244DF78 *fn_82250A18(void);
+extern void fn_822922E8(SubD4_8244DF78 *, int, unsigned int);
+extern void fn_8229A000(int);
+extern void fn_8229F5A8(unsigned int);
+extern void fn_8229F758(unsigned int, float, float, float, int);
+extern Item_8244DF78 *fn_822ABA88(int, int);
+extern int fn_82337B90(Item_8244DF78 *);
+extern int fn_82337BE0(Item_8244DF78 *);
+extern unsigned int fn_82450238(Obj_8244DF78 *, Item_8244DF78 *);
+extern int fn_824CD030(int);
+extern int fn_82560708(void);
+
+extern Singleton_8244DF78 *lbl_832975B0;
+
+void fn_8244DF78(Obj_8244DF78 *self)
 {
-  undefined4 uVar1;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar2;
-  int iVar5;
-  int iVar6;
-  uint uVar7;
-  int *piVar8;
-  double dVar9;
-  double dVar10;
-  
-  iVar4 = **(int **)(param_1 + 0x40);
-  uVar7 = (*(int **)(param_1 + 0x40))[0x81];
-  if ((int)uVar7 < *(int *)(*(int *)(iVar4 + 0x174) + 0xbc)) {
-    iVar6 = uVar7 * 0x18;
-    dVar9 = (double)lbl_821CC160;
-    dVar10 = (double)100.0f;
-    iVar5 = uVar7 << 2;
-    do {
-      piVar8 = *(int **)(**(int **)(iVar4 + 8) + iVar5);
-      iVar3 = fn_822ABA88(*(undefined4 *)(piVar8[4] * 4 + *piVar8),0);
-      iVar4 = lbl_832975B0;
-      if (lbl_832975B0 == 0) {
-        iVar4 = fn_82250A18();
-      }
-      if (((*(char *)(iVar4 + 4) == '\0') && (iVar4 = fn_82337B90(iVar3), iVar4 == 0)) &&
-         (iVar4 = fn_82337BE0(iVar3), iVar4 == 0)) break;
-      piVar8 = (int *)(*(int *)(*(int *)(param_1 + 0x44) + 0xb8) + iVar6);
-      if ((*(int *)(iVar3 + 0x24) != 0) && (*piVar8 == 0)) {
-        piVar8[5] = (int)((double)*(float *)(param_1 + 0x38) * dVar10);
-        iVar4 = fn_824CD030(*(undefined4 *)(iVar3 + 0x24));
-        if (iVar4 != 0) {
-          iVar4 = lbl_832975B0;
-          if (lbl_832975B0 == 0) {
-            iVar4 = fn_82250A18();
-          }
-          if (*(char *)(iVar4 + 4) == '\0') {
-            iVar4 = uVar7 + (((int)uVar7 >> 1) + (uint)((int)uVar7 < 0 && (uVar7 & 1) != 0) &
-                            0x7fffffff) * -2;
-          }
-          else {
-            iVar4 = 0;
-          }
-          fn_8229F758(*(undefined4 *)(*(int *)(**(int **)(param_1 + 0x40) + 0xd4) + 0xc),dVar9,(double)(piVar8[5] / 100),(double)(piVar8[5] % 100));
-          uVar2 = fn_82450238(param_1,iVar3);
-          fn_822922E8(*(undefined4 *)(**(int **)(param_1 + 0x40) + 0xd4),iVar4,uVar2);
-        }
-      }
-      uVar7 = uVar7 + 1;
-      iVar5 = iVar5 + 4;
-      iVar6 = iVar6 + 0x18;
-      iVar4 = **(int **)(param_1 + 0x40);
-    } while ((int)uVar7 < *(int *)(*(int *)(iVar4 + 0x174) + 0xbc));
-  }
-  iVar4 = *(int *)(param_1 + 0x44);
-  if ((*(float *)(iVar4 + 0x28) < *(float *)(param_1 + 0x38)) && (*(char *)(iVar4 + 5) != '\0')) {
-    *(undefined1 *)(iVar4 + 5) = 0;
-    iVar4 = fn_82560708();
-    if (iVar4 == 0) {
-      uVar1 = *(undefined4 *)(*(int *)(**(int **)(param_1 + 0x40) + 0xd4) + 0x68);
-    }
-    else {
-      iVar4 = *(int *)(**(int **)(param_1 + 0x40) + 0xd4);
-      fn_8229A000(*(undefined4 *)(iVar4 + 0x50));
-      fn_8229A000(*(undefined4 *)(iVar4 + 0x5c));
-      iVar4 = *(int *)(**(int **)(param_1 + 0x40) + 0xd4);
-      fn_8229A000(*(undefined4 *)(iVar4 + 0x54));
-      uVar1 = *(undefined4 *)(iVar4 + 0x60);
-    }
-    fn_8229A000(uVar1);
-    fn_8229A000(*(undefined4 *)(*(int *)(**(int **)(param_1 + 0x40) + 0xd4) + 100));
-    iVar5 = fn_82560708();
-    iVar4 = *(int *)(**(int **)(param_1 + 0x40) + 0xd4);
-    if (iVar5 == 0) {
-      uVar1 = *(undefined4 *)(iVar4 + 0x68);
-    }
-    else {
-      fn_8229A000(*(undefined4 *)(iVar4 + 0x6c));
-      uVar1 = *(undefined4 *)(*(int *)(**(int **)(param_1 + 0x40) + 0xd4) + 0x70);
-    }
-    fn_8229A000(uVar1);
-    fn_8229F5A8(*(undefined4 *)(*(int *)(**(int **)(param_1 + 0x40) + 0xd4) + 0xc));
-  }
-  return;
-}
+    int i;
+    Ctx44_8244DF78 *c44;
 
+    for (i = self->c40->startIdx; i < self->c40->world->sub174->count; i++) {
+        Slot_8244DF78 *slot = (*self->c40->world->slots)[i];
+        Item_8244DF78 *item = fn_822ABA88(slot->arr[slot->idx], 0);
+        Entry_8244DF78 *entry;
+
+        if ((lbl_832975B0 != 0 ? lbl_832975B0 : fn_82250A18())->flag == 0 && fn_82337B90(item) == 0 &&
+            fn_82337BE0(item) == 0) {
+            break;
+        }
+        entry = &self->c44->entries[i];
+        if (item->f24 != 0 && entry->f0 == 0) {
+            entry->score = (int)(self->time * 100.0f);
+            if (fn_824CD030(item->f24) != 0) {
+                int lane;
+                if ((lbl_832975B0 != 0 ? lbl_832975B0 : fn_82250A18())->flag == 0) {
+                    lane = i % 2;
+                } else {
+                    lane = 0;
+                }
+                fn_8229F758(self->c40->world->d4->fc, 0.0f, (float)(entry->score / 100),
+                            (float)(entry->score % 100), lane);
+                fn_822922E8(self->c40->world->d4, lane, fn_82450238(self, item));
+            }
+        }
+    }
+    c44 = self->c44;
+    if (self->time > c44->threshold && c44->active != 0) {
+        c44->active = 0;
+        if (fn_82560708() != 0) {
+            SubD4_8244DF78 *d4 = self->c40->world->d4;
+            fn_8229A000(d4->f50);
+            fn_8229A000(d4->f5c);
+            d4 = self->c40->world->d4;
+            fn_8229A000(d4->f54);
+            fn_8229A000(d4->f60);
+        } else {
+            fn_8229A000(self->c40->world->d4->f68);
+        }
+        fn_8229A000(self->c40->world->d4->f64);
+        if (fn_82560708() != 0) {
+            fn_8229A000(self->c40->world->d4->f6c);
+            fn_8229A000(self->c40->world->d4->f70);
+        } else {
+            fn_8229A000(self->c40->world->d4->f68);
+        }
+        fn_8229F5A8(self->c40->world->d4->fc);
+    }
+}

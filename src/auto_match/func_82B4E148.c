@@ -142,7 +142,6 @@ void fn_82B4E148(Compiler_82B4E148 *compiler, const void *value, unsigned int in
         Operand_82B4E148 *normalized;
         Instruction_82B4E148 **position;
         Instruction_82B4E148 *instruction;
-        InstructionFlags_82B4E148 branchFlags;
         unsigned int *branchData;
 
         if ((options->flags & 0x200) == 0)
@@ -166,14 +165,16 @@ void fn_82B4E148(Compiler_82B4E148 *compiler, const void *value, unsigned int in
         position = &compiler->insertionBlock->insertion20;
         normalized = fn_82AC9F80(compiler, operand, 7);
         instruction = fn_82B1B3F8(compiler, compiler->insertionBlock, position, normalized);
-        /* The repeat mode does not change the opcode or operand counts. */
-        branchFlags = instruction->flags;
-        instruction->flags.word = branchFlags.word | 0x60000;
-        branchData =
-            (unsigned int *)((char *)instruction +
-                             fn_82ABDD90(compiler, branchFlags.fields.opcode, branchFlags.fields.resultCount,
-                                         branchFlags.fields.operandCount) -
-                             0x10);
+        {
+            /* __restrict: newly emitted branch instruction does not alias compiler state. */
+            Instruction_82B4E148 *__restrict inst = instruction;
+            inst->flags.fields.repeatMode = 3;
+            branchData = (unsigned int *)((char *)instruction +
+                                          fn_82ABDD90(compiler, inst->flags.fields.opcode,
+                                                      inst->flags.fields.resultCount,
+                                                      inst->flags.fields.operandCount) -
+                                          0x10);
+        }
         branchData[0] = (unsigned int)nextBlock;
         branchData[3] |= 4;
         branchData = (unsigned int *)((char *)instruction +

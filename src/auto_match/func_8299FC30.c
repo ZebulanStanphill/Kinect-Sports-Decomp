@@ -1,281 +1,291 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Shader compiler: fold texreg2rgb / texreg2ar / texreg2gb source swizzles into one
+ * texture instruction. */
 
-extern int fn_829632A0();
-extern int fn_82963998();
-extern void fn_829639F0();
-extern int fn_82963A30();
-extern int fn_82963FA8();
-extern int fn_829644B8();
-extern int fn_82964628();
-extern int fn_82975B00();
-extern int fn_8299F910();
-extern int fn_8299FA58();
-extern void fn_82BA02A8();
+typedef struct Node_8299FC30 {
+    char pad00[0x4];
+    unsigned int reg; /* 0x04 */
+    char pad08[0x4];
+    unsigned int slot;      /* 0x0c */
+    unsigned int component; /* 0x10 */
+    char pad14[0x28];
+    unsigned int modifier; /* 0x3c */
+    char pad40[0x2c];
+    unsigned int key; /* 0x6c */
+} Node_8299FC30;
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+typedef struct Instr_8299FC30 {
+    unsigned int opcode;   /* 0x00: kind in the top 12 bits, width in the low 20 */
+    unsigned int srcCount; /* 0x04 */
+    unsigned int *srcs;    /* 0x08 */
+    unsigned int dstCount; /* 0x0c */
+    unsigned int *dsts;    /* 0x10 */
+    char pad14[0x28];
+    unsigned int line; /* 0x3c */
+} Instr_8299FC30;
 
-int fn_8299FC30(void *param_1,int *param_2,uint param_3,void *param_4)
+typedef struct Reg_8299FC30 {
+    char pad00[0x4];
+    unsigned int flags; /* 0x04 */
+} Reg_8299FC30;
 
+typedef struct Compiler_8299FC30 {
+    char pad00[0x10];
+    Reg_8299FC30 **regs;   /* 0x10 */
+    Node_8299FC30 **nodes; /* 0x14 */
+    char pad18[0x68];
+    unsigned int pool; /* 0x80 */
+    char pad84[0x44];
+    unsigned int version; /* 0xc8 */
+    char padCC[0x158];
+    unsigned int setCount; /* 0x224 */
+    char pad228[0x8];
+    Instr_8299FC30 **sets; /* 0x230 */
+} Compiler_8299FC30;
+
+extern Instr_8299FC30 *fn_8299F910(Compiler_8299FC30 *self, Instr_8299FC30 **sets, unsigned int setCount,
+                                   unsigned int *ids, unsigned int idCount, int loose);
+extern int fn_8299FA58(Compiler_8299FC30 *self, Instr_8299FC30 **sets, unsigned int setCount,
+                       Instr_8299FC30 *group, unsigned int *outFormat, unsigned int *outOffset,
+                       Instr_8299FC30 **outSet, int vector, int unordered);
+extern void fn_82975B00(Compiler_8299FC30 *self, unsigned int line, int code, const char *format, ...);
+extern void *fn_82963998(unsigned int size);
+extern Instr_8299FC30 *fn_829632A0(void *mem);
+extern void fn_82BA02A8(Instr_8299FC30 *instr);
+extern void fn_829639F0(Instr_8299FC30 *instr);
+extern int fn_82963A30(Instr_8299FC30 *instr, unsigned int opcode, unsigned int srcCount,
+                       unsigned int dstCount, int noCheck);
+extern int fn_82964628(Compiler_8299FC30 *self, unsigned int pool, unsigned int slot, unsigned int component,
+                       double value);
+extern int fn_82963FA8(Node_8299FC30 *dst, Node_8299FC30 *src);
+extern int fn_829644B8(Compiler_8299FC30 *self, Instr_8299FC30 *instr);
+
+int fn_8299FC30(Compiler_8299FC30 *paramSelf, Instr_8299FC30 **groups, unsigned int groupCount,
+                Instr_8299FC30 **sets)
 {
-  uint *puVar1;
-  int iVar2;
-  uint uVar3;
-  void *pvVar4;
-  void *pvVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  void *pvVar9;
-  uint uVar10;
-  uint uVar11;
-  int uVar12;
-  uint uVar13;
-  bool bVar14;
-  int *piVar15;
-  int *piVar16;
-  uint uVar17;
-  int iVar18;
-  bool bVar20;
-  uint uVar19;
-  int lVar21;
-  double dVar22;
-  int *piStack0000001c;
-  uint uStack00000024;
-  int in_stack_fffffed8;
-  int iStack_d0;
-  uint uStack_cc;
-  undefined1 auStack_c8 [4];
-  uint uStack_c4;
-  int aiStack_c0 [2];
-  int aiStack_b8 [8];
-  
-  uStack_c4 = 0;
-  piStack0000001c = param_2;
-  uStack00000024 = param_3;
-  if (param_3 != 0) {
-    dVar22 = 0.0;
-    piVar16 = param_2;
-    do {
-      uVar17 = uStack_c4;
-      puVar1 = (uint *)*param_2;
-      pvVar4 = (void *)0x0;
-      pvVar5 = (void *)0x0;
-      if (puVar1 != (uint *)0x0) {
-        uVar10 = *puVar1;
-        uVar3 = uVar10 & 0xfffff;
-        fn_8299FA58(param_1,param_4,4,puVar1,&uStack_cc,auStack_c8,&iStack_d0,1,in_stack_fffffed8);
-        if (iStack_d0 == 0) {
-          if (uVar3 == 2) {
-            pvVar4 = (void *)fn_8299F910(param_1,*(undefined4 *)((int)param_1 + 0x230),
-                                         *(undefined4 *)((int)param_1 + 0x224),
-                                         (ulonglong)puVar1[2] + 8,1,0);
-            pvVar5 = (void *)fn_8299F910(param_1);
-            if ((pvVar4 != (void *)0x0) && (pvVar5 != (void *)0x0)) {
-              uVar11 = 4;
-              pvVar9 = param_4;
-              fn_8299FA58(param_1,param_4,4,pvVar4,&uStack_cc,auStack_c8,aiStack_c0,1,
-                          in_stack_fffffed8);
-              iVar7 = aiStack_c0[0];
-              if ((aiStack_c0[0] != 0) &&
-                 (fn_8299FA58(param_1,pvVar9,uVar11,pvVar5,&uStack_cc,auStack_c8,&iStack_d0,1,
-                              in_stack_fffffed8), iVar7 == iStack_d0)) goto LAB_8299fd90;
-            }
-          }
+    Compiler_8299FC30 *self = paramSelf;
+    unsigned int i;
+    unsigned int j;
+    unsigned int k;
+    unsigned int opcode;
+    unsigned int width;
+    unsigned int reg;
+    unsigned int offset;
+    unsigned int slot;
+    unsigned int srcCount;
+    int hr;
+    int index;
+    int compIndex;
+    int allA;
+    int allB;
+    unsigned int *ids;
+    Instr_8299FC30 *group;
+    Instr_8299FC30 *found;
+    Instr_8299FC30 *foundA;
+    Instr_8299FC30 *match;
+    Instr_8299FC30 *matchA;
+    Instr_8299FC30 *setA;
+    Instr_8299FC30 *setB;
+    Instr_8299FC30 *instr;
+    Node_8299FC30 *node;
+    Node_8299FC30 *source;
+    Node_8299FC30 *dst;
+    void *mem;
+
+    instr = 0;
+    for (i = 0; i < groupCount; i++) {
+        group = groups[i];
+        setA = 0;
+        setB = 0;
+        if (group == 0) {
+            continue;
         }
-        else if (uVar3 != 2) {
-LAB_8299fd90:
-          iVar7 = iStack_d0;
-          if (iStack_d0 != 0) {
-            if (uVar3 == 3) {
-              if (((uVar10 & 0xfff00000) == 0x60f00000) || ((uVar10 & 0xfff00000) == 0x60a00000)) {
-                bVar14 = true;
-                uVar13 = 0;
-                uVar10 = 0xc;
-                do {
-                  iVar18 = *(int *)(*(int *)(uVar10 + puVar1[2]) * 4 + *(int *)((int)param_1 + 0x14)
-                                   );
-                  iVar6 = *(int *)(iVar18 + 0x3c);
-                  bVar14 = (bool)(uVar13 == *(uint *)(iVar18 + 0x10) & bVar14);
-                  if ((iVar6 != 0) && (iVar6 != 0x60000)) {
-                    uVar12 = 0xffffffff820515b0;
-                    goto LAB_829a01b8;
-                  }
-                  uVar10 = uVar10 + 4;
-                  uVar13 = uVar13 + 1;
-                } while (uVar10 < 0x18);
-                if (bVar14) {
-                  if ((*(uint *)((int)param_1 + 200) & 0xffff) < 0x102) {
-                    fn_82975B00(param_1,*(undefined4 *)(piVar16[uVar17] + 0x3c),0x11b8,
-                                0xffffffff82051558,*(uint *)((int)param_1 + 200) & 0xff);
-                    return -0x7fffbffb;
-                  }
-                  iVar6 = fn_82963998(0x74);
-                  if (iVar6 == 0) {
-                    pvVar4 = (void *)0x0;
-                  }
-                  else {
-                    pvVar4 = (void *)fn_829632A0();
-                  }
-                  if (pvVar4 != (void *)0x0) {
-                    uVar11 = 6;
-                    uVar10 = 0x72600003;
-                    goto LAB_8299ff6c;
-                  }
-LAB_829a0210:
-                  iVar6 = -0x7ff8fff2;
-                  goto LAB_829a0188;
-                }
-              }
+        opcode = group->opcode;
+        width = opcode & 0xfffff;
+        fn_8299FA58(self, sets, 4, group, &reg, &offset, &match, 1, 1);
+        found = match;
+        if (found == 0) {
+            if (width != 2) {
+                continue;
             }
-            else if ((uVar3 == 2) && ((uVar10 & 0xfff00000) == 0x60500000)) {
-              aiStack_b8[1] = 0;
-              aiStack_b8[2] = 1;
-              aiStack_b8[3] = 2;
-              bVar14 = true;
-              aiStack_b8[0] = 3;
-              bVar20 = true;
-              uVar10 = 0;
-              do {
-                if (uVar10 == 0) {
-                  piVar15 = *(int **)((int)pvVar4 + 8);
-                }
-                else {
-                  piVar15 = *(int **)((int)pvVar5 + 8);
-                }
-                iVar18 = *(int *)(*piVar15 * 4 + *(int *)((int)param_1 + 0x14));
-                iVar6 = *(int *)(iVar18 + 0x10);
-                bVar14 = (bool)(aiStack_b8[uVar10] == iVar6 & bVar14);
-                bVar20 = (bool)(aiStack_b8[uVar10 + 2] == iVar6 & bVar20);
-                if (*(int *)(iVar18 + 0x3c) != 0) {
-                  uVar12 = 0xffffffff82051500;
-LAB_829a01b8:
-                  fn_82975B00(param_1,*(undefined4 *)(piVar16[uVar17] + 0x3c),0x11b7,uVar12);
-                  return -0x7fffbffb;
-                }
-                uVar10 = uVar10 + 1;
-              } while (uVar10 < 2);
-              if ((bVar14) || (bVar20)) {
-                iVar6 = fn_82963998(0x74);
-                if (iVar6 == 0) {
-                  pvVar4 = (void *)0x0;
-                }
-                else {
-                  pvVar4 = (void *)fn_829632A0();
-                }
-                if (pvVar4 == (void *)0x0) goto LAB_829a0210;
-                uVar10 = 0x72800000;
-                if (!bVar20) {
-                  uVar10 = 0x72700000;
-                }
-                uVar10 = uVar10 | 2;
-                uVar11 = 4;
-LAB_8299ff6c:
-                iVar6 = fn_82963A30(pvVar4,uVar10,uVar11,4,0);
-                uVar10 = uStack_cc;
-                if (iVar6 < 0) goto LAB_829a0188;
-                iVar6 = 0;
-                lVar21 = 4;
-                do {
-                  *(undefined4 *)(*(int *)((int)pvVar4 + 0x10) + iVar6) =
-                       *(undefined4 *)(*(int *)(*param_2 + 0x10) + iVar6);
-                  iVar6 = iVar6 + 4;
-                  lVar21 = lVar21 + -1;
-                } while (lVar21 != 0);
-                pvVar5 = *(void **)(*(int *)(*(int *)(iVar7 + 8) + 0xc) * 4 +
-                                   *(int *)((int)param_1 + 0x14));
-                iVar7 = *(int *)(**(int **)(*param_2 + 8) * 4 + *(int *)((int)param_1 + 0x14));
-                if ((*(uint *)(*(int *)(*(int *)(iVar7 + 4) * 4 + *(int *)((int)param_1 + 0x10)) + 4
-                              ) & 0x800) == 0) {
-                  uVar11 = uStack_cc;
-                  if (uStack_cc < 4) {
-                    piVar15 = (int *)(uStack_cc * 4 + (int)param_4);
-                    do {
-                      if (*piVar15 == 0) break;
-                      uVar11 = uVar11 + 1;
-                      piVar15 = piVar15 + 1;
-                    } while (uVar11 < 4);
-                  }
-                  if (uVar11 == 4) goto LAB_829a0010;
-                  *(uint *)(iVar7 + 0xc) = uVar11;
-                }
-                else {
-                  uVar11 = *(uint *)(iVar7 + 0xc);
-                  if ((3 < uVar11) || (*(int *)(uVar11 * 4 + (int)param_4) != 0)) {
-LAB_829a0010:
-                    iVar6 = -0x7fffbffb;
-                    goto LAB_829a0188;
-                  }
-                }
-                iVar7 = fn_82964628((int)param_1,*(int *)((int)param_1 + 0x80),uVar11,0,dVar22);
-                if (iVar7 == -1) goto LAB_829a0210;
-                pvVar9 = *(void **)(iVar7 * 4 + *(int *)((int)param_1 + 0x14));
-                fn_82963FA8(pvVar9,pvVar5);
-                *(uint *)((int)pvVar9 + 0xc) = uVar11;
-                uVar19 = 0;
-                *(uint *)((int)pvVar9 + 0x6c) = uVar11 << 8 | 3;
-                if (uVar3 != 0) {
-                  iVar18 = 0;
-                  iVar6 = uVar3 * 4;
-                  do {
-                    iVar8 = fn_82964628((int)param_1,*(int *)((int)param_1 + 0x80),uVar10,uVar19,
-                                        dVar22);
-                    if (iVar8 == -1) goto LAB_829a0210;
-                    pvVar9 = *(void **)(iVar8 * 4 + *(int *)((int)param_1 + 0x14));
-                    iVar2 = *(int *)(*(int *)(*(int *)(*param_2 + 8) + uVar3 * 4) * 4 +
-                                    *(int *)((int)param_1 + 0x14));
-                    fn_82963FA8(pvVar9,pvVar5);
-                    *(uint *)((int)pvVar9 + 0x10) = uVar19;
-                    uVar19 = uVar19 + 1;
-                    *(uint *)((int)pvVar9 + 0xc) = uVar10;
-                    *(undefined4 *)((int)pvVar9 + 0x3c) = *(undefined4 *)(iVar2 + 0x3c);
-                    *(int *)(*(int *)((int)pvVar4 + 8) + iVar18) = iVar7;
-                    iVar18 = iVar18 + 4;
-                    *(int *)(*(int *)((int)pvVar4 + 8) + iVar6) = iVar8;
-                    iVar6 = iVar6 + 4;
-                    uVar17 = uStack_c4;
-                    piVar16 = piStack0000001c;
-                  } while (uVar19 < uVar3);
-                }
-                *(void **)(uVar11 * 4 + (int)param_4) = pvVar4;
-                iVar6 = fn_829644B8(param_1,pvVar4);
-                if (iVar6 < 0) goto LAB_829a0188;
-                *param_2 = 0;
-                param_3 = uStack00000024;
-              }
+            ids = &group->srcs[2];
+            setA = fn_8299F910(self, self->sets, self->setCount, ids, 1, 0);
+            setB = fn_8299F910(self, self->sets, self->setCount, ids + 1, 1, 0);
+            if (setA == 0 || setB == 0) {
+                continue;
             }
-          }
+            fn_8299FA58(self, sets, 4, setA, &reg, &offset, &matchA, 1, 1);
+            foundA = matchA;
+            if (foundA == 0) {
+                continue;
+            }
+            fn_8299FA58(self, sets, 4, setB, &reg, &offset, &match, 1, 1);
+            found = match;
+            if (foundA != found) {
+                continue;
+            }
+        } else if (width == 2) {
+            continue;
         }
-      }
-      uStack_c4 = uVar17 + 1;
-      param_2 = param_2 + 1;
-    } while (uStack_c4 < param_3);
-  }
-  pvVar4 = (void *)0x0;
-  iVar6 = 0;
-LAB_829a0188:
-  if (pvVar4 != (void *)0x0) {
-    fn_82BA02A8();
-    fn_829639F0((uint)pvVar4);
-  }
-  return iVar6;
+        if (found == 0) {
+            continue;
+        }
+        instr = 0;
+        if (width == 3) {
+            if ((opcode & 0xfff00000) != 0x60f00000 && (opcode & 0xfff00000) != 0x60a00000) {
+                continue;
+            }
+            allA = 1;
+            for (k = 0; k < 3; k++) {
+                node = self->nodes[group->srcs[k + 3]];
+                if (node->component != k) {
+                    allA = 0;
+                }
+                if (node->modifier != 0 && node->modifier != 0x60000) {
+                    fn_82975B00(
+                        self, groups[i]->line, 0x11b7,
+                        "cannot match to texreg2rgb instruction because can only have input modifier _bx2");
+                    hr = 0x80004005;
+                    goto Cleanup;
+                }
+            }
+            if (!allA) {
+                continue;
+            }
+            if ((self->version & 0xffff) < 0x102) {
+                fn_82975B00(
+                    self, groups[i]->line, 0x11b8,
+                    "expression can only be map to texreg2rgb, but this instruction is not supported on 1_%i",
+                    self->version & 0xff);
+                hr = 0x80004005;
+                goto Cleanup;
+            }
+            mem = fn_82963998(0x74);
+            if (mem != 0) {
+                instr = fn_829632A0(mem);
+            } else {
+                instr = 0;
+            }
+            if (instr == 0) {
+                goto OutOfMemory;
+            }
+            opcode = 0x72600003;
+            srcCount = 6;
+        } else if (width == 2 && (opcode & 0xfff00000) == 0x60500000) {
+            unsigned int arA[2] = {3, 0};
+            unsigned int arB[2] = {1, 2};
+
+            allA = 1;
+            allB = 1;
+            for (k = 0; k < 2; k++) {
+                if (k == 0) {
+                    node = self->nodes[setA->srcs[0]];
+                } else {
+                    node = self->nodes[setB->srcs[0]];
+                }
+                if (node->component != arA[k]) {
+                    allA = 0;
+                }
+                if (node->component != arB[k]) {
+                    allB = 0;
+                }
+                if (node->modifier != 0) {
+                    fn_82975B00(self, groups[i]->line, 0x11b7,
+                                "cannot match to texreg2ar or texreg2gb instruction "
+                                "because cannot have input modifiers");
+                    hr = 0x80004005;
+                    goto Cleanup;
+                }
+            }
+            if (!allA && !allB) {
+                continue;
+            }
+            mem = fn_82963998(0x74);
+            if (mem != 0) {
+                instr = fn_829632A0(mem);
+            } else {
+                instr = 0;
+            }
+            if (instr == 0) {
+                goto OutOfMemory;
+            }
+            opcode = allB ? 0x72800002 : 0x72700002;
+            srcCount = 4;
+        } else {
+            continue;
+        }
+
+        hr = fn_82963A30(instr, opcode, srcCount, 4, 0);
+        if (hr < 0) {
+            goto Cleanup;
+        }
+        {
+            Instr_8299FC30 *p = instr;
+            for (j = 0; j < 4; j++) {
+                p->dsts[j] = groups[i]->dsts[j];
+            }
+        }
+        source = self->nodes[found->srcs[3]];
+        node = self->nodes[groups[i]->srcs[0]];
+        if (self->regs[node->reg]->flags & 0x800) {
+            slot = node->slot;
+            if (slot > 3 || sets[slot] != 0) {
+                goto Fail;
+            }
+        } else {
+            for (slot = reg; slot < 4; slot++) {
+                if (sets[slot] == 0) {
+                    break;
+                }
+            }
+            if (slot == 4) {
+                goto Fail;
+            }
+            node->slot = slot;
+        }
+        index = fn_82964628(self, self->pool, slot, 0, 0.0);
+        if (index == -1) {
+            goto OutOfMemory;
+        }
+        dst = self->nodes[index];
+        fn_82963FA8(dst, source);
+        dst->slot = slot;
+        dst->key = (slot << 8) | 3;
+        for (j = 0; j < width; j++) {
+            compIndex = fn_82964628(self, self->pool, reg, j, 0.0);
+            if (compIndex == -1) {
+                goto OutOfMemory;
+            }
+            dst = self->nodes[compIndex];
+            node = self->nodes[groups[i]->srcs[width]];
+            fn_82963FA8(dst, source);
+            dst->component = j;
+            dst->slot = reg;
+            dst->modifier = node->modifier;
+            instr->srcs[j] = index;
+            instr->srcs[width + j] = compIndex;
+        }
+        sets[slot] = instr;
+        hr = fn_829644B8(self, instr);
+        if (hr < 0) {
+            goto Cleanup;
+        }
+        instr = 0;
+        groups[i] = 0;
+    }
+    hr = 0;
+    goto Cleanup;
+
+Fail:
+    hr = 0x80004005;
+    goto Cleanup;
+
+OutOfMemory:
+    hr = 0x8007000e;
+
+Cleanup:
+    if (instr != 0) {
+        fn_82BA02A8(instr);
+        fn_829639F0(instr);
+    }
+    return hr;
 }

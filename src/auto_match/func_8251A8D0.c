@@ -1,122 +1,132 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Flags_8251A8D0 {
+    unsigned char f0;
+    unsigned char f1;
+    unsigned char f2;
+    unsigned char f3;
+    unsigned char f4;
+    unsigned char f5;
+    unsigned char f6;
+    unsigned char f7;
+} Flags_8251A8D0;
 
-extern void fn_822315A0();
-extern unsigned int * fn_82517A50();
-extern unsigned char fn_828ACC40();
-extern unsigned char fn_828AE130();
-extern int fn_828B62F0();
-extern void fn_828B6300();
-extern void fn_828B6318();
-extern void fn_828B6380();
-extern int fn_828B6458();
-extern int fn_828B6720();
-extern void fn_828B6758();
-extern int fn_828B7DC0();
-extern __int64 fn_828B8F50();
-extern int fn_828C3D70();
-extern void fn_828C40D8();
-extern unsigned int fn_828C4360();
-extern unsigned int fn_828EA820();
-extern unsigned int lbl_83265988;
+typedef struct Context_8251A8D0 {
+    int pad0;
+    int pad4;
+    void *session; /* 0x08 */
+    int padc;
+    Flags_8251A8D0 flags; /* 0x10 */
+} Context_8251A8D0;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct SharedPtr_8251A8D0 {
+    void *ptr; /* 0x00 */
+    void *rep; /* 0x04 */
+} SharedPtr_8251A8D0;
 
-void fn_8251A8D0(int param_1)
+typedef struct Owner_8251A8D0 {
+    void *vt;
+    Context_8251A8D0 *context; /* 0x04 */
+    int pad8;
+    int value; /* 0x0c */
+    int mode;  /* 0x10 */
+    char pad14[0x44 - 0x14];
+    SharedPtr_8251A8D0 config; /* 0x44 */
+    unsigned int maxPlayers;   /* 0x4c */
+    unsigned int state;        /* 0x50 */
+    unsigned int nextState;    /* 0x54 */
+    unsigned int previous;     /* 0x58 */
+    unsigned char active;      /* 0x5c */
+} Owner_8251A8D0;
 
+typedef struct Enum_8251A8D0 {
+    int state;
+} Enum_8251A8D0;
+
+typedef int Result_8251A8D0;
+
+extern void *lbl_83265988;
+extern void fn_822315A0(void *rep);
+extern void *fn_82517A50(SharedPtr_8251A8D0 *dst, void *cfg);
+extern unsigned char fn_828ACC40(void *session);
+extern unsigned char fn_828AE130(void *session, SharedPtr_8251A8D0 *config, unsigned int kind,
+                                 unsigned int minPlayers, unsigned int maxPlayers, unsigned int arg5,
+                                 unsigned char f0, unsigned char f1, unsigned char f2, unsigned char f3,
+                                 unsigned char f5, unsigned char f6, unsigned char f7, void *peer,
+                                 unsigned char f20, unsigned char f21, unsigned char f22);
+extern unsigned char fn_828B62F0(Enum_8251A8D0 *it);
+extern void fn_828B6300(Enum_8251A8D0 *it);
+extern void fn_828B6318(Enum_8251A8D0 *it);
+extern void fn_828B6380(Enum_8251A8D0 *it);
+extern unsigned char fn_828B6458(void *item);
+extern void *fn_828B6720(void *item);
+extern void fn_828B6758(void **out, void *item);
+extern void fn_828B7DC0(Result_8251A8D0 *out, void *item, void **cfg);
+extern void *fn_828B8F50(void *cfg);
+extern void fn_828C3D70(Enum_8251A8D0 *it, void *session);
+extern void fn_828C40D8(void *session);
+extern void *fn_828C4360(Enum_8251A8D0 *it);
+extern unsigned int fn_828EA820(void *mgr);
+
+static __forceinline void ResetPtr(SharedPtr_8251A8D0 *p)
 {
-  undefined4 uVar1;
-  bool bVar2;
-  int iVar3;
-  uchar uVar8;
-  uint uVar4;
-  void *pvVar5;
-  int iVar6;
-  uint uVar7;
-  void *pvVar9;
-  undefined1 auStack_50 [4];
-  void *pvStack_4c;
-  undefined8 uStack_48;
-  
-  if ((*(int *)(param_1 + 0x58) == *(int *)(param_1 + 0x50)) && (*(char *)(param_1 + 0x5c) != '\0'))
-  {
-    fn_828C40D8(*(int *)(*(int *)(param_1 + 4) + 8));
-    pvVar9 = *(void **)(param_1 + 0x48);
-    *(undefined4 *)(param_1 + 0x48) = 0;
-    *(undefined4 *)(param_1 + 0x44) = 0;
-    if (pvVar9 == (void *)0x0) {
-      return;
+    void *newPtr = 0;
+    void *newRep = 0;
+    void **pRep2 = &p->rep;
+    void *oldRep = (*pRep2);
+    (*pRep2) = newRep;
+    p->ptr = newPtr;
+    if (oldRep != 0)
+        fn_822315A0(oldRep);
+}
+
+void fn_8251A8D0(Owner_8251A8D0 *self)
+{
+    void *mgr;
+
+    if (self->previous == self->state && self->active != 0) {
+        fn_828C40D8(self->context->session);
+        ResetPtr(&self->config);
+        return;
     }
-    fn_822315A0(pvVar9);
-    return;
-  }
-  uVar8 = fn_828ACC40(*(void **)(*(int *)(param_1 + 4) + 8));
-  iVar3 = lbl_83265988;
-  if (uVar8 == '\0') {
-    return;
-  }
-  if (lbl_83265988 == 0) {
-    if (*(int *)(param_1 + 0x50) == 2) {
-      return;
+
+    if (!fn_828ACC40(self->context->session))
+        return;
+
+    if (lbl_83265988 == 0) {
+        if (self->state != 2) {
+            self->value = 1;
+            self->nextState = 2;
+        }
+        return;
     }
-    *(undefined4 *)(param_1 + 0xc) = 1;
-    *(undefined4 *)(param_1 + 0x54) = 2;
-    return;
-  }
-  if (*(int *)(param_1 + 0x10) != 0) goto LAB_8251aa28;
-  pvVar9 = *(void **)(*(int *)(param_1 + 4) + 8);
-  fn_828C3D70(auStack_50);
-  uVar4 = fn_828B62F0(auStack_50);
-  if ((uVar4 & 0xff) == 0) {
-LAB_8251a9cc:
-    bVar2 = false;
-  }
-  else {
-    pvVar5 = (void *)fn_828C4360(auStack_50);
-    uVar4 = fn_828B6458(pvVar5);
-    if ((uVar4 & 0xff) == 0) goto LAB_8251a9cc;
-    uVar4 = fn_828C4360(auStack_50);
-    iVar6 = fn_828B6720(uVar4);
-    bVar2 = true;
-    if (iVar6 == 0) goto LAB_8251a9cc;
-  }
-  if (!bVar2) {
-    *(undefined4 *)(param_1 + 0x54) = 4;
-    fn_828B6380(auStack_50);
-    return;
-  }
-  fn_828B6300(auStack_50,pvVar9);
-  fn_828B6318(auStack_50,pvVar9);
-  uVar4 = fn_828C4360(auStack_50);
-  fn_828B6758(&pvStack_4c,uVar4);
-  fn_82517A50((void *)(param_1 + 0x44),pvStack_4c);
-  uVar4 = fn_828C4360(auStack_50);
-  fn_828B7DC0(&uStack_48,uVar4,&pvStack_4c);
-  fn_828B6380(auStack_50);
-LAB_8251aa28:
-  uStack_48 = *(undefined8 *)(*(int *)(param_1 + 4) + 0x10);
-  uVar1 = *(undefined4 *)(*(int *)(param_1 + 4) + 8);
-  fn_828B8F50((ulonglong)*(uint *)(param_1 + 0x44));
-  uVar4 = *(uint *)(param_1 + 0x4c);
-  uVar7 = fn_828EA820(iVar3);
-  fn_828AE130(uVar1,param_1 + 0x44,uVar7,1,(ulonglong)uVar4 + 1,0,(*((unsigned char *)(&(uStack_48)) + 0)),(*((unsigned char *)(&(uStack_48)) + 1)));
-  return;
+    mgr = lbl_83265988;
+
+    if (self->mode == 0) {
+        Enum_8251A8D0 it;
+        void *cfg;
+        unsigned char valid;
+
+        fn_828C3D70(&it, self->context->session);
+        valid = fn_828B62F0(&it) && fn_828B6458(fn_828C4360(&it)) && fn_828B6720(fn_828C4360(&it)) != 0;
+        if (valid) {
+            Result_8251A8D0 res;
+            fn_828B6300(&it);
+            fn_828B6318(&it);
+            fn_828B6758(&cfg, fn_828C4360(&it));
+            fn_82517A50(&self->config, cfg);
+            fn_828B7DC0(&res, fn_828C4360(&it), &cfg);
+            fn_828B6380(&it);
+        } else {
+            self->nextState = 4;
+            fn_828B6380(&it);
+            return;
+        }
+    }
+
+    {
+        Flags_8251A8D0 flags = self->context->flags;
+        void *session = self->context->session;
+
+        fn_828AE130(session, &self->config, fn_828EA820(mgr), 1, self->maxPlayers + 1, 0, flags.f0, flags.f1,
+                    flags.f2, flags.f3, flags.f5, flags.f6, flags.f7, fn_828B8F50(self->config.ptr), 0, 0, 0);
+    }
 }

@@ -1,123 +1,166 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Texture_8248D3C0 {
+    unsigned int pad00[8];
+    unsigned int f20;
+    unsigned int pad24[3];
+    unsigned int f30;
+} Texture_8248D3C0;
 
-extern int fn_82230110();
-extern unsigned char fn_82580E60();
-extern unsigned char fn_82580EF8();
-extern void fn_8262FBD8();
-extern int fn_8262FEC8();
-extern int fn_82631BF8();
-extern int fn_8263BDD8();
-extern int fn_8263C7F0();
-extern int fn_8263C910();
-extern int fn_826438C0();
-extern int fn_82A94798();
+typedef struct LockedRect_8248D3C0 {
+    unsigned int pitch;
+    void *bits;
+} LockedRect_8248D3C0;
+
+typedef struct SurfaceInfo_8248D3C0 {
+    unsigned int f00;
+    unsigned int width;
+    unsigned int height;
+    unsigned int pad0C[12];
+} SurfaceInfo_8248D3C0;
+
+typedef struct VideoModulator_8248D3C0 {
+    void *vtbl;
+    Texture_8248D3C0 *tex1;
+    LockedRect_8248D3C0 rect1;
+    SurfaceInfo_8248D3C0 info1;
+    Texture_8248D3C0 *tex2;
+    LockedRect_8248D3C0 rect2;
+    SurfaceInfo_8248D3C0 info2;
+    void *pixelShader;
+    void *vertexShader;
+    void *renderTarget;
+    float color[4];
+} VideoModulator_8248D3C0;
+
+typedef struct VertexElem_8248D3C0 {
+    unsigned short stream;
+    unsigned short offset;
+    unsigned int type;
+    unsigned char method;
+    unsigned char usage;
+    unsigned char usageIndex;
+    unsigned char pad;
+} VertexElem_8248D3C0;
+
+typedef struct SurfaceParams_8248D3C0 {
+    unsigned int base;
+    unsigned int colorExpBias;
+    unsigned int hiZFunc;
+    unsigned int hiZBase;
+} SurfaceParams_8248D3C0;
+
+extern void *fn_82230110(void *out, const char *str);
+extern unsigned char fn_82580E60(void *name, void **out);
+extern unsigned char fn_82580EF8(void *name, void **out);
+extern void fn_8262FBD8(Texture_8248D3C0 *tex, unsigned int a, unsigned int b);
+extern void fn_8262FEC8(void *decl);
+extern void *fn_82631BF8(const VertexElem_8248D3C0 *elems);
+extern void fn_8263BDD8(Texture_8248D3C0 *tex, int a, int b, int c, void **outPtr, unsigned int *outPitch,
+                        int *outD1, int *outD2);
+extern Texture_8248D3C0 *fn_8263C7F0(unsigned int w, unsigned int h, int levels, int usage, int flags,
+                                     unsigned int format, int pool, int type);
+extern void *fn_8263C910(unsigned int w, unsigned int h, unsigned int format, int msaa,
+                         const SurfaceParams_8248D3C0 *params);
+extern void fn_826438C0(void *vs, int idx, void *decl, unsigned int *stride, int flags);
+extern void fn_82A94798(Texture_8248D3C0 *tex, int level, SurfaceInfo_8248D3C0 *info);
+extern void *memset(void *dst, int c, unsigned int n);
+
 extern unsigned int lbl_821BEAC4;
 extern unsigned int lbl_83281124;
-extern int memset();
 
-/* WARNING: Inlined function: __savegprlr_28 */
-
-undefined4 * fn_8248D3C0(undefined4 *param_1)
-
+static __forceinline int CreateTexture_8248D3C0(unsigned int w, unsigned int h, int levels, int usage,
+                                                unsigned int format, int pool, Texture_8248D3C0 **out)
 {
-  undefined4 uVar2;
-  void *pvVar3;
-  longlong lVar1;
-  uint uStack_60;
-  uint uStack_5c;
-  undefined1 auStack_58 [4];
-  undefined1 auStack_54 [4];
-  undefined4 auStack_50 [2];
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined1 uStack_3c;
-  undefined1 uStack_3b;
-  undefined1 uStack_3a;
-  undefined2 uStack_38;
-  undefined2 uStack_36;
-  undefined4 uStack_34;
-  undefined1 uStack_30;
-  undefined1 uStack_2f;
-  undefined1 uStack_2e;
-  
-  *param_1 = &lbl_821BEAC4;
-  param_1[0x28] = 0x3f800000;
-  param_1[0x29] = 0x3f800000;
-  param_1[0x2a] = 0x3f800000;
-  param_1[0x2b] = 0x3f800000;
-  uVar2 = fn_8263C7F0(0x140,0x100,1,1,0x200,0x18280186,0,3);
-  param_1[1] = uVar2;
-  fn_8263BDD8(uVar2,0,0,0,&uStack_5c,&uStack_60,auStack_54,auStack_58);
-  param_1[2] = uStack_60;
-  param_1[3] = uStack_5c;
-  memset(uStack_5c,0,((ulonglong)uStack_60 & 0xffffff) << 8);
-  pvVar3 = (void *)param_1[1];
-  fn_8262FBD8(pvVar3,*(uint *)((int)pvVar3 + 0x20) & 0xfffff000,
-              *(uint *)((int)pvVar3 + 0x30) & 0xfffff000);
-  fn_82A94798(param_1[1],0,param_1 + 4);
-  uVar2 = fn_8263C7F0(0x280,0x1e0,1,1,0x200,0x18280186,0,3);
-  param_1[0x13] = uVar2;
-  fn_8263BDD8(uVar2,0,0,0,&uStack_60,&uStack_5c,auStack_58,auStack_54);
-  param_1[0x14] = uStack_5c;
-  param_1[0x15] = uStack_60;
-  memset(uStack_60,0,(ulonglong)uStack_5c * 0x1e0);
-  pvVar3 = (void *)param_1[0x13];
-  fn_8262FBD8(pvVar3,*(uint *)((int)pvVar3 + 0x20) & 0xfffff000,
-              *(uint *)((int)pvVar3 + 0x30) & 0xfffff000);
-  fn_82A94798(param_1[0x13],0,param_1 + 0x16);
-  if (lbl_83281124 != 0) {
-    pvVar3 = (void *)fn_82230110(auStack_50,0xffffffff821bea7c);
-    fn_82580EF8(pvVar3,param_1 + 0x25);
-    pvVar3 = (void *)fn_82230110(auStack_50,0xffffffff821beaa0);
-    fn_82580E60(pvVar3,param_1 + 0x26);
-  }
-  auStack_50[0] = 0;
-  (*((unsigned short *)(&(uStack_48)) + 1)) = (*((unsigned short *)(&(uStack_48)) + 1)) & 0xff;
-  uStack_48 = (uint)(*((unsigned short *)(&(uStack_48)) + 1));
-  uStack_44 = 8;
-  uStack_40 = 0x2c23a5;
-  uStack_3c = 0;
-  uStack_3b = 5;
-  uStack_3a = 0;
-  uStack_38 = 0xff;
-  uStack_36 = 0;
-  uStack_34 = 0xffffffff;
-  uStack_30 = 0;
-  uStack_2f = 0;
-  uStack_2e = 0;
-  lVar1 = fn_82631BF8(auStack_50);
-  if (lVar1 != 0) {
-    uStack_5c = 0x10;
-    fn_826438C0(param_1[0x26],0,lVar1,&uStack_5c,0);
-    fn_8262FEC8((void *)lVar1);
-  }
-  uStack_48 = 0;
-  uStack_44 = 0;
-  auStack_50[0] =
-       (undefined4)
-       ((((longlong)(int)(param_1[0x18] + 0xf & 0xfffffff0) *
-          (longlong)(int)(((param_1[0x17] + 0x4f) / 0x50) * 0x50) & 0x3fffffffU) << 2) / 0x1400);
-  uVar2 = fn_8263C910(param_1[0x17],param_1[0x18],0x18280186,0,auStack_50);
-  param_1[0x27] = uVar2;
-  return param_1;
+    *out = fn_8263C7F0(w, h, 1, levels, usage, format, pool, 3);
+    return (*out != 0) ? 0 : -1;
+}
+
+static __forceinline void LockRect_8248D3C0(Texture_8248D3C0 *tex, LockedRect_8248D3C0 *out)
+{
+    void *bits;
+    unsigned int pitch;
+    int d1;
+    int d2;
+    fn_8263BDD8(tex, 0, 0, 0, &bits, &pitch, &d1, &d2);
+    out->pitch = pitch;
+    out->bits = bits;
+}
+
+static __forceinline unsigned int BytesPerPixel_8248D3C0(unsigned int fmt)
+{
+    int f = fmt & 0x3f;
+    if (f == 0x15 || f == 0x20 || f == 0x25)
+        return 8;
+    return 4;
+}
+
+VideoModulator_8248D3C0 *fn_8248D3C0(VideoModulator_8248D3C0 *self)
+{
+    void *decl;
+
+    self->vtbl = &lbl_821BEAC4;
+    self->color[0] = 1.0f;
+    self->color[1] = 1.0f;
+    self->color[2] = 1.0f;
+    self->color[3] = 1.0f;
+
+    CreateTexture_8248D3C0(0x140, 0x100, 1, 0x200, 0x18280186, 0, &self->tex1);
+    LockRect_8248D3C0(self->tex1, &self->rect1);
+    memset(self->rect1.bits, 0, self->rect1.pitch * 0x100);
+    fn_8262FBD8(self->tex1, self->tex1->f20 & ~0xfffu, self->tex1->f30 & ~0xfffu);
+    fn_82A94798(self->tex1, 0, &self->info1);
+
+    CreateTexture_8248D3C0(0x280, 0x1e0, 1, 0x200, 0x18280186, 0, &self->tex2);
+    LockRect_8248D3C0(self->tex2, &self->rect2);
+    memset(self->rect2.bits, 0, self->rect2.pitch * 0x1e0);
+    fn_8262FBD8(self->tex2, self->tex2->f20 & ~0xfffu, self->tex2->f30 & ~0xfffu);
+    fn_82A94798(self->tex2, 0, &self->info2);
+
+    if (lbl_83281124 != 0) {
+        struct {
+            char s[0x1c];
+        } tmp;
+
+        fn_82580EF8(fn_82230110(&tmp, "globalPixelShader_videoModulator"), &self->pixelShader);
+        fn_82580E60(fn_82230110(&tmp, "globalVertexShader_videoModulator"), &self->vertexShader);
+    }
+    {
+        VertexElem_8248D3C0 elems[3];
+        elems[0].stream = 0;
+        elems[0].offset = 0;
+        elems[0].type = 0x2c23a5;
+        elems[0].method = 0;
+        elems[0].usage = 0;
+        elems[0].usageIndex = 0;
+        elems[1].stream = 0;
+        elems[1].offset = 8;
+        elems[1].type = 0x2c23a5;
+        elems[1].method = 0;
+        elems[1].usage = 5;
+        elems[1].usageIndex = 0;
+        elems[2].stream = 0xff;
+        elems[2].offset = 0;
+        elems[2].type = 0xffffffff;
+        elems[2].method = 0;
+        elems[2].usage = 0;
+        elems[2].usageIndex = 0;
+        decl = fn_82631BF8(elems);
+    }
+    if (decl != 0) {
+        unsigned int stride = 0x10;
+        fn_826438C0(self->vertexShader, 0, decl, &stride, 0);
+        fn_8262FEC8(decl);
+    }
+    {
+        unsigned int w = self->info2.width;
+        unsigned int h = self->info2.height;
+        unsigned int aw = ((w + 0x4f) / 0x50) * 0x50;
+        unsigned int ah = (h + 0xf) & ~0xfu;
+        SurfaceParams_8248D3C0 params = {0};
+        params.colorExpBias = 0;
+        params.hiZFunc = 0;
+        params.hiZBase = 0;
+        params.base = (ah * aw * BytesPerPixel_8248D3C0(0x18280186)) / 0x1400;
+        self->renderTarget = fn_8263C910(w, h, 0x18280186, 0, &params);
+    }
+    return self;
 }

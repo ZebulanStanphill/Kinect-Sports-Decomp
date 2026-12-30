@@ -1,150 +1,155 @@
-typedef unsigned char undefined1;
-typedef unsigned char byte;
-typedef unsigned char undefined;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef unsigned short undefined2;
-typedef unsigned short ushort;
-typedef unsigned short word;
-typedef unsigned int undefined4;
-typedef unsigned int uint;
-typedef unsigned int dword;
-typedef unsigned int ulong;
-typedef unsigned __int64 undefined8;
-typedef unsigned __int64 ulonglong;
-typedef unsigned __int64 qword;
-typedef __int64 longlong;
-typedef int (*code)();
-typedef unsigned char U8;
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned __int64 U64;
-typedef signed char S8;
-typedef signed short S16;
-typedef signed int S32;
-typedef __int64 S64;
-typedef struct { U64 lo, hi; } V16;
-extern void fn_8265C990(unsigned, unsigned);
-extern void fn_82A1CFC8();
-extern void Sleep(int);
-extern void SetEvent();
-extern void fn_82A1FB60(unsigned);
-extern void fn_82A20BD8(int);
-extern void fn_82BA02A8();
-extern void *memset(void *, int, unsigned);
-extern unsigned lbl_83219D38;
-extern unsigned lbl_8315D2EC;
-extern unsigned lbl_8315D3D0;
-extern unsigned lbl_83219B8C[];
+typedef struct FreeVT_82A21FC0 {
+    int pad;
+    void (*freeFn)(void *);
+} FreeVT_82A21FC0;
 
-#define G lbl_83219B8C
-/* offsets from lbl_83219B8C / 4 */
+typedef struct Arr_82A21FC0 {
+    void **items;
+    unsigned int count;
+} Arr_82A21FC0;
+
+typedef struct ListNode_82A21FC0 {
+    struct ListNode_82A21FC0 *next;
+    struct ListNode_82A21FC0 *prev;
+} ListNode_82A21FC0;
+
+typedef struct SListNode_82A21FC0 {
+    struct SListNode_82A21FC0 *next;
+} SListNode_82A21FC0;
+
+typedef struct SList_82A21FC0 {
+    int pad[3];
+    SListNode_82A21FC0 *head;
+} SList_82A21FC0;
+
+typedef struct StateSub_82A21FC0 {
+    SList_82A21FC0 *slist; /* 0x00 (0x04) */
+    unsigned int f8;       /* 0x04 (0x08) */
+    void *fc;              /* 0x08 (0x0c) */
+    Arr_82A21FC0 *arr10;   /* 0x0c (0x10) */
+    char pad14[0x1c];
+    void *f30; /* 0x2c (0x30) */
+    int pad34;
+    void *f38; /* 0x34 (0x38) */
+    char pad3c[0x70];
+    void *fac; /* 0xa8 (0xac) */
+    char padb0[0x10];
+    int fc0; /* 0xbc (0xc0) */
+    int fc4; /* 0xc0 (0xc4) */
+    int padc8;
+    int fcc; /* 0xc8 (0xcc) */
+    char padd0[0x30];
+    void *f100;                 /* 0xfc (0x100) */
+    ListNode_82A21FC0 listHead; /* 0x100 (0x104) */
+    char pad10c[0x14];
+    Arr_82A21FC0 *arr120; /* 0x11c (0x120) */
+    Arr_82A21FC0 *arr124; /* 0x120 (0x124) */
+    char pad128[0x24];
+} StateSub_82A21FC0;
+
+typedef struct State_82A21FC0 {
+    FreeVT_82A21FC0 *vt;
+    StateSub_82A21FC0 sub;
+} State_82A21FC0;
+
+extern void fn_8265C990(void *, unsigned int);
+extern void fn_82A1CFC8(void);
+extern void Sleep(int);
+extern void SetEvent(void *);
+extern void fn_82A1FB60(unsigned int);
+extern void fn_82A20BD8(int);
+extern void fn_82BA02A8(void);
+extern void *memset(void *, int, unsigned int);
+extern void (*lbl_83219D38)(void);
+extern unsigned int lbl_8315D2EC;
+extern void **lbl_8315D3D0;
+extern State_82A21FC0 lbl_83219B8C;
+
+static __forceinline void FreeArr_82A21FC0(Arr_82A21FC0 *arr)
+{
+    unsigned int i;
+
+    for (i = 0; i < arr->count; i++) {
+        fn_8265C990(arr->items[i], lbl_8315D2EC);
+    }
+    if (arr->items != 0) {
+        void **items;
+        items = arr->items;
+        fn_8265C990(items, lbl_8315D2EC);
+    }
+}
+
 void fn_82A21FC0(void)
 {
-  unsigned *piVar1;
-  unsigned *piVar4;
-  unsigned *puVar2;
-  unsigned uVar3;
-  unsigned uVar5;
-  int iVar6;
+    StateSub_82A21FC0 *sub = &lbl_83219B8C.sub;
+    SList_82A21FC0 *slist;
+    void *fc;
 
-  if (G[0x38/4] != 0) {
-    if (G[0x30/4] == 0) goto L58;
-    G[0xcc/4] = 0;
-    G[0xc0/4] = 1;
-    while ((int)G[0xc4/4] == 0) {
-      SetEvent();
-      Sleep(100);
+    if (sub->f38 != 0 && sub->f30 != 0) {
+        sub->fcc = 0;
+        sub->fc0 = 1;
+        while (sub->fc4 == 0) {
+            SetEvent(sub->f38);
+            Sleep(100);
+        }
+        sub->fc0 = 0;
+        sub->fc4 = 0;
     }
-    G[0xc0/4] = 0;
-    G[0xc4/4] = 0;
-  }
-  if (G[0x30/4] != 0) {
-    (*(void (**)(unsigned))(G[0] + 4))(G[0x30/4]);
-  }
-L58:
-  if (G[0x38/4] != 0) {
-    (*(void (**)(unsigned))(G[0] + 4))(G[0x38/4]);
-  }
-  G[0x30/4] = 0;
-  G[0x38/4] = 0;
-  fn_82A20BD8(1);
-  while (piVar4 = (unsigned *)G[0x104/4], piVar1 = (unsigned *)G[0x10/4], uVar3 = lbl_8315D2EC,
-         piVar4 != &G[0x104/4]) {
-    iVar6 = *piVar4;
-    piVar1 = (unsigned *)piVar4[1];
-    *piVar1 = iVar6;
-    *(unsigned **)(iVar6 + 4) = piVar1;
-    fn_8265C990((unsigned)piVar4, uVar3);
-  }
-  if (G[0x10/4] != 0) {
-    uVar5 = 0;
-    if (piVar1[1] != 0) {
-      iVar6 = 0;
-      do {
-        fn_8265C990(*(unsigned *)(*piVar1 + iVar6), lbl_8315D2EC);
-        uVar5 = uVar5 + 1;
-        iVar6 = iVar6 + 4;
-      } while (uVar5 < piVar1[1]);
+    if (sub->f30 != 0) {
+        lbl_83219B8C.vt->freeFn(sub->f30);
     }
-    if (*piVar1 != 0) {
-      fn_8265C990(*piVar1, lbl_8315D2EC);
+    if (sub->f38 != 0) {
+        lbl_83219B8C.vt->freeFn(sub->f38);
     }
-    fn_8265C990((unsigned)piVar1, lbl_8315D2EC);
-  }
-  if (G[0xac/4] != 0) {
-    fn_8265C990(G[0xac/4], lbl_8315D2EC);
-  }
-  if (G[0x100/4] != 0) {
-    fn_8265C990(G[0x100/4], lbl_8315D2EC);
-  }
-  piVar1 = (unsigned *)G[0x120/4];
-  if (G[0x120/4] != 0) {
-    uVar5 = 0;
-    if (piVar1[1] != 0) {
-      iVar6 = 0;
-      do {
-        fn_8265C990(*(unsigned *)(iVar6 + *piVar1), lbl_8315D2EC);
-        uVar5 = uVar5 + 1;
-        iVar6 = iVar6 + 4;
-      } while (uVar5 < piVar1[1]);
+    sub->f30 = 0;
+    sub->f38 = 0;
+    fn_82A20BD8(1);
+    while (sub->listHead.next != &sub->listHead) {
+        ListNode_82A21FC0 *node = sub->listHead.next;
+        ListNode_82A21FC0 *next = node->next;
+        ListNode_82A21FC0 *prev = node->prev;
+        unsigned int alloc = lbl_8315D2EC;
+        prev->next = next;
+        next->prev = prev;
+        fn_8265C990(node, alloc);
     }
-    if (*piVar1 != 0) {
-      fn_8265C990(*piVar1, lbl_8315D2EC);
+    if (sub->arr10 != 0) {
+        Arr_82A21FC0 *arr = sub->arr10;
+        FreeArr_82A21FC0(arr);
+        fn_8265C990(arr, lbl_8315D2EC);
     }
-    fn_8265C990(G[0x120/4], lbl_8315D2EC);
-  }
-  piVar1 = (unsigned *)G[0x124/4];
-  iVar6 = G[4/4];
-  if (G[0x124/4] != 0) {
-    uVar5 = 0;
-    if (piVar1[1] != 0) {
-      iVar6 = 0;
-      do {
-        fn_8265C990(*(unsigned *)(iVar6 + *piVar1), lbl_8315D2EC);
-        uVar5 = uVar5 + 1;
-        iVar6 = iVar6 + 4;
-      } while (uVar5 < piVar1[1]);
+    if (sub->fac != 0) {
+        fn_8265C990(sub->fac, lbl_8315D2EC);
     }
-    if (*piVar1 != 0) {
-      fn_8265C990(*piVar1, lbl_8315D2EC);
+    if (sub->f100 != 0) {
+        fn_8265C990(sub->f100, lbl_8315D2EC);
     }
-    fn_8265C990(G[0x124/4], lbl_8315D2EC);
-    iVar6 = G[4/4];
-  }
-  while (uVar3 = lbl_8315D2EC, *(int *)(iVar6 + 0xc) != 0) {
-    puVar2 = *(unsigned **)(iVar6 + 0xc);
-    *(unsigned *)(iVar6 + 0xc) = *puVar2;
-    fn_8265C990((unsigned)puVar2, uVar3);
-  }
-  fn_82A1FB60(G[8/4]);
-  iVar6 = G[0xc/4];
-  if (G[0xc/4] != 0) {
-    fn_82A1CFC8();
-    fn_8265C990(iVar6, lbl_8315D2EC);
-  }
-  lbl_8315D3D0 = *(unsigned *)lbl_8315D3D0;
-  lbl_83219D38 = (unsigned)fn_82BA02A8;
-  memset(&G[1], 0, 0x148);
+    if (sub->arr120 != 0) {
+        FreeArr_82A21FC0(sub->arr120);
+        fn_8265C990(sub->arr120, lbl_8315D2EC);
+    }
+    if (sub->arr124 != 0) {
+        FreeArr_82A21FC0(sub->arr124);
+        fn_8265C990(sub->arr124, lbl_8315D2EC);
+    }
+    slist = sub->slist;
+    while (slist->head != 0) {
+        SListNode_82A21FC0 *n = slist->head;
+        unsigned int alloc = lbl_8315D2EC;
+        slist->head = n->next;
+        fn_8265C990(n, alloc);
+    }
+    fn_82A1FB60(sub->f8);
+    fc = sub->fc;
+    if (sub->fc != 0) {
+        fn_82A1CFC8();
+        fn_8265C990(fc, lbl_8315D2EC);
+        lbl_8315D3D0 = (void **)*lbl_8315D3D0;
+        lbl_83219D38 = fn_82BA02A8;
+        memset(sub, 0, sizeof(*sub));
+    } else {
+        lbl_8315D3D0 = (void **)*lbl_8315D3D0;
+        lbl_83219D38 = fn_82BA02A8;
+        memset(sub, 0, sizeof(*sub));
+    }
 }

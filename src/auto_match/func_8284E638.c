@@ -1,142 +1,148 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct SubA_8284E638 {
+    char pad0[0x18];
+    unsigned int *offsetPtr; /* 0x18 */
+    int count1c;             /* 0x1c */
+    char pad20[0x28 - 0x20];
+    float f28; /* 0x28 */
+    float f2c; /* 0x2c */
+    char pad30[0x3c - 0x30];
+    float f3c; /* 0x3c */
+    char pad40[0x48 - 0x40];
+    int i48;   /* 0x48 */
+    float f4c; /* 0x4c */
+    int pad50;
+    int i54; /* 0x54 */
+    int i58; /* 0x58 */
+    int i5c; /* 0x5c */
+    int i60; /* 0x60 */
+} SubA_8284E638;
 
-extern int fn_8280CD00();
-extern unsigned int fn_8284E5C0();
-extern int memcpy();
-extern int memset();
+typedef struct SubB_8284E638 {
+    char f0[0x10];
+    int f10;
+    int f14;
+    int f18;
+    int f1c;
+} SubB_8284E638;
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Node_8284E638 {
+    unsigned int unk0;
+    unsigned int unk4;
+    int countA;            /* 0x08 */
+    SubA_8284E638 *itemsA; /* 0x0c */
+    int countB;            /* 0x10 */
+    SubB_8284E638 *itemsB; /* 0x14 */
+} Node_8284E638;
 
-void fn_8284E638(void *param_1,undefined4 *param_2,ulonglong param_3,undefined4 param_4,
-                longlong param_5,int param_6)
+typedef struct OutA_8284E638 {
+    char pad0[0x40];
+    char mat40[0x40];   /* 0x40 */
+    SubA_8284E638 *src; /* 0x80 */
+    char pad84[0x8c - 0x84];
+    float f8c; /* 0x8c */
+    char pad90[0xa8 - 0x90];
+    float fa8; /* 0xa8 */
+    int fac;   /* 0xac */
+    float fb0; /* 0xb0 */
+    float fb4; /* 0xb4 */
+    float fb8; /* 0xb8 */
+    char padbc[0xd4 - 0xbc];
+    int fd4;   /* 0xd4 */
+    float fd8; /* 0xd8 */
+    float fdc; /* 0xdc */
+    float fe0; /* 0xe0 */
+    float fe4; /* 0xe4 */
+    char pade8[0xf0 - 0xe8];
+} OutA_8284E638;
 
+typedef struct OutB_8284E638 {
+    void *p0;
+    void *p4;
+    void *p8;
+    void *pc;
+    void *p10;
+} OutB_8284E638;
+
+typedef struct Inst_8284E638 {
+    Node_8284E638 *node; /* 0x00 */
+    char *base;          /* 0x04 */
+    OutA_8284E638 *outA; /* 0x08 */
+    OutB_8284E638 *outB; /* 0x0c */
+    char pad10[0x28 - 0x10];
+    struct Inst_8284E638 **childInsts; /* 0x28 */
+    int childCount;                    /* 0x2c */
+    Node_8284E638 **children;          /* 0x30 */
+    char pad34[0x40 - 0x34];
+} Inst_8284E638;
+
+extern char lbl_821960D0[];
+extern unsigned int fn_8284E5C0(Node_8284E638 *node, Node_8284E638 **children, int count);
+extern int fn_8280CD00(void *mat);
+extern void *memset(void *dst, int val, unsigned int size);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+
+static __forceinline void Set_8284E638(int *p, int v)
 {
-  uint uVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  int iVar5;
-  longlong lVar6;
-  int iVar7;
-  int iVar8;
-  ulonglong uVar9;
-  int iVar10;
-  double dVar11;
-  double dVar12;
-  
-  iVar3 = (int)param_3;
-  lVar6 = param_5;
-  uVar1 = fn_8284E5C0(param_1,param_2,iVar3);
-  memset(lVar6,0,uVar1);
-  puVar4 = (undefined4 *)param_5;
-  *puVar4 = param_1;
-  puVar4[2] = (int)(param_5 + 0x40);
-  iVar10 = 0;
-  puVar4[1] = param_4;
-  lVar6 = (ulonglong)*(uint *)((int)param_1 + 8) * 0xf0 + param_5 + 0x40;
-  puVar4[3] = (int)lVar6;
-  lVar6 = (ulonglong)*(uint *)((int)param_1 + 0x10) * 0x14 + lVar6;
-  puVar4[10] = (int)lVar6;
-  uVar9 = (param_3 & 0x3fffffff) * 4 + lVar6 + 0xf & 0xfffffff0;
-  if (0 < *(int *)((int)param_1 + 8)) {
-    iVar8 = 0;
-    iVar5 = 0;
-    dVar11 = 0.5;
-    dVar12 = 1.0;
-    do {
-      *(int *)(iVar8 + puVar4[2] + 0x80) = iVar5 + *(int *)((int)param_1 + 0xc);
-      *(float *)(iVar8 + puVar4[2] + 0xb8) =
-           (float)(longlong)*(int *)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x60);
-      *(float *)(iVar8 + puVar4[2] + 0xb0) =
-           (float)(longlong)*(int *)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x48);
-      *(float *)(iVar8 + puVar4[2] + 0xb4) =
-           (float)(dVar12 / (double)*(float *)(iVar8 + puVar4[2] + 0xb0));
-      if (*(int *)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x58) != 0) {
-        *(float *)(iVar8 + puVar4[2] + 0x8c) =
-             (float)((double)*(float *)(iVar8 + puVar4[2] + 0xb4) * dVar11);
-      }
-      *(float *)(iVar8 + puVar4[2] + 0xa8) = (float)dVar12;
-      *(undefined4 *)(iVar8 + puVar4[2] + 0xd4) =
-           *(undefined4 *)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x54);
-      *(undefined4 *)(iVar8 + puVar4[2] + 0xd8) =
-           *(undefined4 *)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x4c);
-      iVar7 = iVar8 + puVar4[2];
-      *(float *)(iVar7 + 0x8c) =
-           (float)(longlong)*(int *)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x5c) *
-           *(float *)(iVar7 + 0xb4) + *(float *)(iVar7 + 0x8c);
-      *(undefined4 *)(iVar8 + puVar4[2] + 0xdc) =
-           *(undefined4 *)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x28);
-      *(undefined4 *)(iVar8 + puVar4[2] + 0xe0) =
-           *(undefined4 *)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x2c);
-      *(undefined4 *)(iVar8 + puVar4[2] + 0xe4) =
-           *(undefined4 *)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x3c);
-      lVar6 = -0x7de69f30;
-      if (0 < *(int *)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x1c)) {
-        lVar6 = (ulonglong)**(uint **)(iVar5 + *(int *)((int)param_1 + 0xc) + 0x18) +
-                (ulonglong)(uint)puVar4[1];
-      }
-      memcpy(iVar8 + puVar4[2] + 0x40,lVar6,0x40);
-      iVar2 = fn_8280CD00((void *)(iVar8 + puVar4[2] + 0x40));
-      iVar10 = iVar10 + 1;
-      iVar7 = iVar8 + puVar4[2];
-      iVar5 = iVar5 + 100;
-      iVar8 = iVar8 + 0xf0;
-      *(int *)(iVar7 + 0xac) = iVar2;
-    } while (iVar10 < *(int *)((int)param_1 + 8));
-  }
-  iVar10 = 0;
-  if (0 < *(int *)((int)param_1 + 0x10)) {
-    iVar8 = 0;
-    iVar5 = 0;
-    do {
-      iVar10 = iVar10 + 1;
-      *(int *)(iVar8 + puVar4[3]) = iVar5 + *(int *)((int)param_1 + 0x14);
-      *(int *)(iVar8 + puVar4[3] + 4) = iVar5 + *(int *)((int)param_1 + 0x14) + 0x10;
-      *(int *)(iVar8 + puVar4[3] + 8) = iVar5 + *(int *)((int)param_1 + 0x14) + 0x14;
-      *(int *)(iVar8 + puVar4[3] + 0xc) = iVar5 + *(int *)((int)param_1 + 0x14) + 0x18;
-      iVar2 = iVar5 + *(int *)((int)param_1 + 0x14);
-      iVar5 = iVar5 + 0x20;
-      iVar7 = iVar8 + puVar4[3];
-      iVar8 = iVar8 + 0x14;
-      *(int *)(iVar7 + 0x10) = iVar2 + 0x1c;
-    } while (iVar10 < *(int *)((int)param_1 + 0x10));
-  }
-  puVar4[0xb] = iVar3;
-  puVar4[0xc] = param_2;
-  if (0 < iVar3) {
-    iVar3 = 0;
-    param_6 = param_6 - (int)param_2;
-    do {
-      if ((void *)*param_2 != (void *)0x0) {
-        uVar1 = fn_8284E5C0((void *)*param_2,(void *)0x0,0);
-        *(int *)(iVar3 + puVar4[10]) = (int)uVar9;
-        uVar9 = (longlong)(int)uVar1 + uVar9;
-        fn_8284E638(*param_2,0,0,*(undefined4 *)(param_6 + (int)param_2),
-                    *(undefined4 *)(iVar3 + puVar4[10]),0);
-      }
-      param_3 = param_3 - 1;
-      iVar3 = iVar3 + 4;
-      param_2 = param_2 + 1;
-    } while (param_3 != 0);
-  }
-  return;
+    *p = v;
+}
+
+void fn_8284E638(Node_8284E638 *node, Node_8284E638 **children, int count, char *base, Inst_8284E638 *out,
+                 char **childBases)
+{
+    unsigned int size;
+    char *next;
+    int i;
+    struct Inst_8284E638 ***pChildInsts;
+
+    size = fn_8284E5C0(node, children, count);
+    memset(out, 0, size);
+    out->node = node;
+    out->base = base;
+    out->outA = (OutA_8284E638 *)(out + 1);
+    out->outB = (OutB_8284E638 *)(out->outA + node->countA);
+    pChildInsts = &out->childInsts;
+    (*pChildInsts) = (Inst_8284E638 **)(out->outB + node->countB);
+    next = (char *)(((unsigned int)((*pChildInsts) + count) + 0xf) & ~0xfu);
+
+    for (i = 0; i < node->countA; i++) {
+        out->outA[i].src = &node->itemsA[i];
+        out->outA[i].fb8 = (float)node->itemsA[i].i60;
+        out->outA[i].fb0 = (float)node->itemsA[i].i48;
+        out->outA[i].fb4 = 1.0f / out->outA[i].fb0;
+        if (node->itemsA[i].i58 != 0) {
+            out->outA[i].f8c = out->outA[i].fb4 * 0.5f;
+        }
+        out->outA[i].fa8 = 1.0f;
+        out->outA[i].fd4 = node->itemsA[i].i54;
+        out->outA[i].fd8 = node->itemsA[i].f4c;
+        out->outA[i].f8c += (float)node->itemsA[i].i5c * out->outA[i].fb4;
+        out->outA[i].fdc = node->itemsA[i].f28;
+        out->outA[i].fe0 = node->itemsA[i].f2c;
+        out->outA[i].fe4 = node->itemsA[i].f3c;
+        if (node->itemsA[i].count1c > 0) {
+            memcpy(out->outA[i].mat40, out->base + *node->itemsA[i].offsetPtr, 0x40);
+        } else {
+            memcpy(out->outA[i].mat40, lbl_821960D0, 0x40);
+        }
+        Set_8284E638(&out->outA[i].fac, fn_8280CD00(out->outA[i].mat40));
+    }
+
+    for (i = 0; i < node->countB; i++) {
+        out->outB[i].p0 = &node->itemsB[i];
+        out->outB[i].p4 = &node->itemsB[i].f10;
+        out->outB[i].p8 = &node->itemsB[i].f14;
+        out->outB[i].pc = &node->itemsB[i].f18;
+        out->outB[i].p10 = &node->itemsB[i].f1c;
+    }
+
+    out->childCount = count;
+    out->children = children;
+    for (i = 0; i < count; i++) {
+        if (children[i] != 0) {
+            unsigned int childSize = fn_8284E5C0(children[i], 0, 0);
+            (*pChildInsts)[i] = (Inst_8284E638 *)next;
+            next += childSize;
+            fn_8284E638(children[i], 0, 0, childBases[i], (*pChildInsts)[i], 0);
+        }
+    }
 }

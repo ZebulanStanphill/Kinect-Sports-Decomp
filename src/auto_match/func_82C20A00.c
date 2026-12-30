@@ -1,233 +1,227 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Source_82C20A00 Source_82C20A00;
 
-extern unsigned int DAT_0000000b;
-extern long fn_82C10AD0();
-extern int fn_82C1E938();
-extern int fn_82C1EAB8();
-extern int fn_82C1EC50();
-extern int fn_82C1EE20();
-extern int fn_82C1EFD0();
-extern int memset();
+struct Source_82C20A00 {
+    void *functions[3];                                       /* 0x00 */
+    int (*Begin)(Source_82C20A00 *source, unsigned int size); /* 0x0c */
+    void *function10;                                         /* 0x10 */
+    int (*Skip)(Source_82C20A00 *source, unsigned int size);  /* 0x14 */
+};
 
-/* WARNING: Inlined function: __savegprlr_22 */
+typedef struct Marker_82C20A00 {
+    unsigned __int64 offset;           /* 0x00 */
+    unsigned __int64 presentationTime; /* 0x08 */
+    unsigned short entryLength;        /* 0x10 */
+    unsigned short pad12;
+    unsigned int sendTime;          /* 0x14 */
+    unsigned int flags;             /* 0x18 */
+    unsigned int descriptionLength; /* 0x1c */
+    unsigned short *description;    /* 0x20 */
+    unsigned int pad24;
+} Marker_82C20A00;
 
-int fn_82C20A00(void *param_1,uint param_2)
+typedef struct Header_82C20A00 {
+    char pad00[0x34];
+    short markerObjectCount; /* 0x34 */
+    char pad36[0x58 - 0x36];
+    Marker_82C20A00 *markers; /* 0x58 */
+    unsigned int markerCount; /* 0x5c */
+} Header_82C20A00;
 
+typedef struct Stream_82C20A00 {
+    Source_82C20A00 *source;   /* 0x00 */
+    Header_82C20A00 *header;   /* 0x04 */
+    unsigned __int64 position; /* 0x08 */
+    char pad10[0xe0 - 0x10];
+    void *allocator; /* 0xe0 */
+} Stream_82C20A00;
+
+typedef struct Reader_82C20A00 {
+    char pad0[0x1c];
+    Stream_82C20A00 *stream; /* 0x1c */
+} Reader_82C20A00;
+
+extern int fn_82C10AD0(void *allocator, int tag, unsigned int size, void *out);
+extern int fn_82C1E938(Reader_82C20A00 *self, unsigned short *out, unsigned char **data, unsigned int *count,
+                       unsigned int *remaining);
+extern int fn_82C1EAB8(Reader_82C20A00 *self, unsigned int *out, unsigned char **data, unsigned int *count,
+                       unsigned int *remaining);
+extern int fn_82C1EC50(Reader_82C20A00 *self, unsigned __int64 *out, unsigned char **data,
+                       unsigned int *count, unsigned int *remaining);
+extern int fn_82C1EE20(Reader_82C20A00 *self, unsigned char *out, unsigned char **data, unsigned int *count,
+                       unsigned int *remaining);
+extern int fn_82C1EFD0(Reader_82C20A00 *self, void *dst, unsigned int limit, unsigned char **data,
+                       unsigned int *count, unsigned int *remaining);
+extern void *memset(void *dst, int value, unsigned int size);
+
+int fn_82C20A00(Reader_82C20A00 *self, unsigned int objectSize)
 {
-  int *piVar1;
-  int iVar2;
-  uint uVar3;
-  uint uVar4;
-  uint uVar5;
-  uint uVar6;
-  uint lVar7;
-  int iVar8;
-  uint uVar9;
-  uint uVar10;
-  uint uVar11;
-  ushort auStack_90 [2];
-  undefined8 *puStack_8c;
-  uint uStack_88;
-  undefined4 uStack_84;
-  undefined4 uStack_80;
-  undefined4 uStack_7c;
-  uint uStack_78;
-  undefined4 uStack_74;
-  undefined1 auStack_70 [24];
-  
-  piVar1 = *(int **)((int)param_1 + 0x1c);
-  uStack_80 = 0;
-  uVar6 = param_2 - 0x18;
-  uStack_88 = 0;
-  puStack_8c = (undefined8 *)0x0;
-  uStack_84 = (undefined4)uVar6;
-  uStack_7c = 0;
-  uStack_78 = 0;
-  iVar2 = (**(code **)(*piVar1 + 0xc))(*piVar1,uVar6);
-  if (iVar2 < 0) {
-    return iVar2;
-  }
-  if ((uVar6 & 0xffffffff) >= 0x18) {
-    iVar2 = fn_82C1EE20(param_1,auStack_70,&uStack_80,&uStack_88,&uStack_84);
-    if (iVar2 < 0) {
-      return iVar2;
+    Stream_82C20A00 *stream;
+    unsigned int size;
+    unsigned int used;
+    unsigned int next;
+    unsigned char *data;
+    unsigned int count;
+    Marker_82C20A00 *marker;
+    unsigned int remaining;
+    unsigned int dword;
+    unsigned int markerCount;
+    unsigned __int64 position;
+    unsigned short word;
+    unsigned char reserved[16];
+    unsigned int markers;
+    unsigned int rest;
+    unsigned int skip;
+    unsigned int i;
+    unsigned int k;
+    int hr;
+    Source_82C20A00 *source;
+
+    stream = self->stream;
+    used = 0;
+    dword = 0;
+    data = 0;
+    size = objectSize - 0x18;
+    count = 0;
+    marker = 0;
+    remaining = size;
+    source = stream->source;
+    markerCount = 0;
+    hr = source->Begin(source, size);
+    if (hr < 0)
+        goto exit;
+    if (size < 24) {
+        hr = 0x8050000c;
+        goto exit;
     }
-    iVar2 = fn_82C1EAB8(param_1,&uStack_78,&uStack_80,&uStack_88,&uStack_84);
-    if (iVar2 < 0) {
-      return iVar2;
+    hr = fn_82C1EE20(self, reserved, &data, &count, &remaining);
+    if (hr < 0)
+        goto exit;
+    hr = fn_82C1EAB8(self, &markerCount, &data, &count, &remaining);
+    if (hr < 0)
+        goto exit;
+    hr = fn_82C1E938(self, &word, &data, &count, &remaining);
+    if (hr < 0)
+        goto exit;
+    hr = fn_82C1E938(self, &word, &data, &count, &remaining);
+    if (hr < 0)
+        goto exit;
+    used = 24;
+    if (stream->header->markerObjectCount > 0) {
+        hr = 0x8050000c;
+        goto exit;
     }
-    iVar2 = fn_82C1E938(param_1,auStack_90,&uStack_80,&uStack_88,&uStack_84);
-    if (iVar2 < 0) {
-      return iVar2;
+    markers = markerCount;
+    stream->header->markerCount = markers;
+    if (markers == 0) {
+        skip = size - count - used;
+        if (skip == 0)
+            goto exit;
+        hr = stream->source->Skip(stream->source, skip);
+        if (hr < 0)
+            goto exit;
+        stream->position += skip;
+        goto exit;
     }
-    iVar2 = fn_82C1E938(param_1,auStack_90,&uStack_80,&uStack_88,&uStack_84);
-    uVar11 = uStack_78;
-    if (iVar2 < 0) {
-      return iVar2;
+    if (word != 0) {
+        used = word + 24;
+        if (used > size) {
+            hr = 0x8050000c;
+            goto exit;
+        }
+        hr = fn_82C1EFD0(self, 0, word, &data, &count, &remaining);
+        if (hr < 0)
+            goto exit;
     }
-    uVar9 = 0x18;
-    if (*(short *)(piVar1[1] + 0x34) <= 0) {
-      uVar5 = (ulonglong)uStack_78;
-      *(uint *)(piVar1[1] + 0x5c) = uStack_78;
-      if (uVar5 == 0) {
-        uVar6 = (uVar6 - uStack_88) - 0x18;
-        if (uVar6 == 0) {
-          return iVar2;
-        }
-        iVar2 = (**(code **)(*piVar1 + 0x14))(*piVar1,uVar6);
-        if (iVar2 >= 0) {
-          *(ulonglong *)(piVar1 + 2) = (uVar6 & 0xffffffff) + *(longlong *)(piVar1 + 2);
-          return iVar2;
-        }
-        return iVar2;
-      }
-      if ((ulonglong)auStack_90[0] != 0) {
-        uVar9 = (ulonglong)auStack_90[0] + 0x18;
-        if ((uVar6 & 0xffffffff) < uVar9) {
-          return -0x7faffff4;
-        }
-        iVar2 = fn_82C1EFD0(param_1,(void *)0x0,(uint)auStack_90[0],&uStack_80,&uStack_88,&uStack_84
-                           );
-        if (iVar2 < 0) {
-          return iVar2;
-        }
-      }
-      if (((uVar5 + ((ulonglong)uVar11 & 0x1fffffff) * 8 & 0x7fffffff) * 2 + uVar9 & 0xffffffff) <=
-          (uVar6 & 0xffffffff)) {
-        lVar7 = (uVar5 + ((ulonglong)uVar11 & 0x3fffffff) * 4 & 0x1fffffff) << 3;
-        iVar2 = fn_82C10AD0((void *)piVar1[0x38],&DAT_0000000b,(uint)lVar7,&puStack_8c);
-        if (iVar2 < 0) {
-          return iVar2;
-        }
-        memset(puStack_8c,0,lVar7);
-        uVar4 = 0;
-        *(undefined8 **)(piVar1[1] + 0x58) = puStack_8c;
-        puStack_8c = *(undefined8 **)(piVar1[1] + 0x58);
-        uVar10 = uVar9;
-        if (uVar11 != 0) {
-          do {
-            uVar9 = uVar10 + 0x12;
-            if ((uVar6 & 0xffffffff) < (uVar9 & 0xffffffff)) {
-              return -0x7faffff4;
-            }
-            iVar2 = fn_82C1EC50(param_1,&uStack_78,&uStack_80,&uStack_88,&uStack_84);
-            if (iVar2 < 0) {
-              return iVar2;
-            }
-            *puStack_8c = CONCAT44(uStack_78,uStack_74);
-            iVar2 = fn_82C1EC50(param_1,&uStack_78,&uStack_80,&uStack_88,&uStack_84);
-            if (iVar2 < 0) {
-              return iVar2;
-            }
-            puStack_8c[1] = CONCAT44(uStack_78,uStack_74);
-            iVar2 = fn_82C1E938(param_1,auStack_90,&uStack_80,&uStack_88,&uStack_84);
-            if (iVar2 < 0) {
-              return iVar2;
-            }
-            *(ushort *)(puStack_8c + 2) = auStack_90[0];
-            if (*(ushort *)(puStack_8c + 2) >= 0xc) {
-              uVar9 = uVar10 + 0x1e;
-              if ((uVar6 & 0xffffffff) < (uVar9 & 0xffffffff)) {
-                return -0x7faffff4;
-              }
-              iVar2 = fn_82C1EAB8(param_1,&uStack_7c,&uStack_80,&uStack_88,&uStack_84);
-              if (iVar2 < 0) {
-                return iVar2;
-              }
-              *(undefined4 *)((int)puStack_8c + 0x14) = uStack_7c;
-              iVar2 = fn_82C1EAB8(param_1,&uStack_7c,&uStack_80,&uStack_88,&uStack_84);
-              if (iVar2 < 0) {
-                return iVar2;
-              }
-              *(undefined4 *)(puStack_8c + 3) = uStack_7c;
-              iVar2 = fn_82C1EAB8(param_1,&uStack_7c,&uStack_80,&uStack_88,&uStack_84);
-              if (iVar2 < 0) {
-                return iVar2;
-              }
-              *(undefined4 *)((int)puStack_8c + 0x1c) = uStack_7c;
-              uVar11 = *(uint *)((int)puStack_8c + 0x1c);
-              if ((uint)*(ushort *)(puStack_8c + 2) < (uVar11 + 6) * 2) {
-                return -0x7faffff4;
-              }
-              uVar3 = 0;
-              if (uVar11 != 0) {
-                lVar7 = ((ulonglong)uVar11 & 0x7fffffff) * 2;
-                uVar9 = lVar7 + uVar9;
-                if ((uVar6 & 0xffffffff) < (uVar9 & 0xffffffff)) {
-                  return -0x7faffff4;
-                }
-                iVar2 = fn_82C10AD0((void *)piVar1[0x38],&DAT_0000000b,(uint)lVar7,puStack_8c + 4);
-                if (iVar2 < 0) {
-                  return iVar2;
-                }
-                memset(*(undefined4 *)(puStack_8c + 4),0,*(int *)((int)puStack_8c + 0x1c) << 1);
-                uVar11 = 0;
-                uVar3 = 0;
-                if (*(int *)((int)puStack_8c + 0x1c) != 0) {
-                  iVar8 = 0;
-                  do {
-                    iVar2 = fn_82C1E938(param_1,auStack_90,&uStack_80,&uStack_88,&uStack_84);
-                    if (iVar2 < 0) {
-                      return iVar2;
-                    }
-                    uVar11 = uVar11 + 1;
-                    *(ushort *)(*(int *)(puStack_8c + 4) + iVar8) = auStack_90[0];
-                    iVar8 = iVar8 + 2;
-                    uVar3 = *(uint *)((int)puStack_8c + 0x1c);
-                  } while (uVar11 < uVar3);
-                }
-              }
-              lVar7 = (ulonglong)*(ushort *)(puStack_8c + 2) + ((ulonglong)uVar3 & 0x7fffffff) * -2
-                      + -0xc;
-              if (lVar7 != 0) {
-                uVar9 = lVar7 + uVar9;
-                if ((uVar6 & 0xffffffff) < (uVar9 & 0xffffffff)) {
-                  return -0x7faffff4;
-                }
-                iVar2 = fn_82C1EFD0(param_1,(void *)0x0,(uint)lVar7,&uStack_80,&uStack_88,&uStack_84
-                                   );
-                if (iVar2 < 0) {
-                  return iVar2;
-                }
-              }
-            }
-            uVar4 = uVar4 + 1;
-            puStack_8c = puStack_8c + 5;
-            uVar10 = uVar9;
-          } while ((uVar4 & 0xffffffff) < uVar5);
-        }
-        *(short *)(piVar1[1] + 0x34) = *(short *)(piVar1[1] + 0x34) + 1;
-        uVar9 = (uVar6 - uStack_88) - uVar9;
-        if (uVar9 == 0) {
-          return iVar2;
-        }
-        iVar2 = (**(code **)(*piVar1 + 0x14))(*piVar1,uVar9);
-        if (iVar2 >= 0) {
-          *(ulonglong *)(piVar1 + 2) = (uVar9 & 0xffffffff) + *(longlong *)(piVar1 + 2);
-          return iVar2;
-        }
-        return iVar2;
-      }
+    if (markers * 18 + used > size) {
+        hr = 0x8050000c;
+        goto exit;
     }
-  }
-  return -0x7faffff4;
+    hr = fn_82C10AD0(stream->allocator, 0xb, markers * sizeof(Marker_82C20A00), &marker);
+    if (hr < 0)
+        goto exit;
+    memset(marker, 0, markers * sizeof(Marker_82C20A00));
+    stream->header->markers = marker;
+    marker = stream->header->markers;
+    for (i = 0; i < markers; i++, marker++) {
+        used += 18;
+        if (used > size) {
+            hr = 0x8050000c;
+            goto exit;
+        }
+        hr = fn_82C1EC50(self, &position, &data, &count, &remaining);
+        if (hr < 0)
+            goto exit;
+        marker->offset = position;
+        hr = fn_82C1EC50(self, &position, &data, &count, &remaining);
+        if (hr < 0)
+            goto exit;
+        marker->presentationTime = position;
+        hr = fn_82C1E938(self, &word, &data, &count, &remaining);
+        if (hr < 0)
+            goto exit;
+        marker->entryLength = word;
+        if (marker->entryLength < 12)
+            continue;
+        used += 12;
+        if (used > size) {
+            hr = 0x8050000c;
+            goto exit;
+        }
+        hr = fn_82C1EAB8(self, &dword, &data, &count, &remaining);
+        if (hr < 0)
+            goto exit;
+        marker->sendTime = dword;
+        hr = fn_82C1EAB8(self, &dword, &data, &count, &remaining);
+        if (hr < 0)
+            goto exit;
+        marker->flags = dword;
+        hr = fn_82C1EAB8(self, &dword, &data, &count, &remaining);
+        if (hr < 0)
+            goto exit;
+        marker->descriptionLength = dword;
+        if (marker->descriptionLength * 2 + 12 > marker->entryLength) {
+            hr = 0x8050000c;
+            goto exit;
+        }
+        if (marker->descriptionLength != 0) {
+            next = marker->descriptionLength * 2 + used;
+            if (next > size) {
+                hr = 0x8050000c;
+                goto exit;
+            }
+            hr = fn_82C10AD0(stream->allocator, 0xb, marker->descriptionLength * 2, &marker->description);
+            if (hr < 0)
+                goto exit;
+            memset(marker->description, 0, marker->descriptionLength * 2);
+            for (k = 0; k < marker->descriptionLength; k++) {
+                hr = fn_82C1E938(self, &word, &data, &count, &remaining);
+                if (hr < 0)
+                    goto exit;
+                marker->description[k] = word;
+            }
+            used = next;
+        }
+        rest = marker->entryLength - marker->descriptionLength * 2 - 12;
+        if (rest != 0) {
+            next = used + rest;
+            if (next > size) {
+                hr = 0x8050000c;
+                goto exit;
+            }
+            hr = fn_82C1EFD0(self, 0, rest, &data, &count, &remaining);
+            if (hr < 0)
+                goto exit;
+            used = next;
+        }
+    }
+    stream->header->markerObjectCount++;
+    skip = size - count - used;
+    if (skip != 0) {
+        hr = stream->source->Skip(stream->source, skip);
+        if (hr < 0)
+            goto exit;
+        stream->position += skip;
+    }
+exit:
+    return hr;
 }

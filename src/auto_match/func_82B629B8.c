@@ -1,342 +1,463 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct ReaderVtbl_82B629B8 {
+    void *pad00[3];
+    void *(*getData)(void *self);
+} ReaderVtbl_82B629B8;
 
-extern int LZCOUNT();
-extern int fn_82637088();
-extern void fn_82930A78();
-extern void fn_82931F90();
-extern int fn_82AA66A8();
-extern int fn_82ABDD90();
-extern int fn_82AC6560();
-extern int fn_82AE60E8();
-extern int fn_82B46770();
-extern int fn_82B467D8();
-extern int fn_82B46830();
-extern int fn_82B46928();
-extern int fn_82B46D58();
-extern int fn_82B4A2A0();
-extern int fn_82B4A7C0();
-extern void fn_82B4A978();
-extern void fn_82B4AA78();
-extern int fn_82B5EA40();
-extern int fn_82B61D78();
-extern int fn_82B8AC10();
-extern void fn_82B8F328();
+typedef struct Reader_82B629B8 {
+    ReaderVtbl_82B629B8 *vtbl;
+} Reader_82B629B8;
 
-/* WARNING: Inlined function: __savegprlr_16 */
+typedef struct Header_82B629B8 {
+    unsigned int magic; /* 0x00 */
+    unsigned int pad04[3];
+    unsigned int ctabOffset; /* 0x10 */
+    unsigned int pad14;
+    unsigned int infoOffset; /* 0x18 */
+} Header_82B629B8;
 
-void fn_82B629B8(ulonglong param_1,undefined8 param_2,int *param_3)
+typedef struct ShaderInfo_82B629B8 {
+    unsigned int pad00[2];
+    unsigned int f08; /* 0x08 */
+    unsigned int f0c; /* 0x0c */
+    unsigned int pad10;
+    unsigned int f14; /* 0x14 */
+    unsigned int f18; /* 0x18 */
+    unsigned int f1c; /* 0x1c */
+    unsigned int f20[1];
+} ShaderInfo_82B629B8;
 
+typedef struct ConstDesc_82B629B8 {
+    unsigned int nameOff;    /* 0x00 */
+    unsigned short regSet;   /* 0x04 */
+    unsigned short regIndex; /* 0x06 */
+    unsigned short regCount; /* 0x08 */
+    unsigned short pad0A;    /* 0x0a */
+    unsigned int typeOff;    /* 0x0c */
+    unsigned int defaultOff; /* 0x10 */
+} ConstDesc_82B629B8;
+
+typedef struct TypeDesc_82B629B8 {
+    unsigned short cls;      /* 0x00 */
+    unsigned short type;     /* 0x02 */
+    unsigned short rows;     /* 0x04 */
+    unsigned short cols;     /* 0x06 */
+    unsigned short elements; /* 0x08 */
+} TypeDesc_82B629B8;
+
+typedef struct ConstTable_82B629B8 {
+    unsigned int pad00[3];
+    unsigned int count;   /* 0x0c */
+    unsigned int descOff; /* 0x10 */
+} ConstTable_82B629B8;
+
+typedef struct TypeNode_82B629B8 {
+    unsigned int f00;
+    int kind; /* 0x04 */
+    unsigned int pad08[2];
+    unsigned int cls; /* 0x10 */
+    unsigned int pad14[4];
+    unsigned int pad24_hi : 20; /* 0x24 */
+    unsigned int matrixOrder : 2;
+    unsigned int pad24_lo : 10;
+} TypeNode_82B629B8;
+
+typedef struct SymNode_82B629B8 {
+    unsigned int f00;
+    int kind; /* 0x04 */
+    unsigned int pad08[3];
+    void *f14; /* 0x14 */
+    unsigned int pad18[6];
+    TypeNode_82B629B8 *type; /* 0x30 */
+    unsigned int pad34;
+    void *f38; /* 0x38 */
+    unsigned int pad3C;
+    void *f40; /* 0x40 */
+} SymNode_82B629B8;
+
+typedef struct DeclRes_82B629B8 {
+    unsigned int pad00[6];
+    SymNode_82B629B8 *sym; /* 0x18 */
+} DeclRes_82B629B8;
+
+typedef struct FuncNode_82B629B8 {
+    unsigned int f00;
+    unsigned int f04;
+    unsigned int pad08[9];
+    void *f2c; /* 0x2c */
+    void *f30; /* 0x30 */
+    unsigned int pad34[7];
+} FuncNode_82B629B8;
+
+typedef struct RootNode_82B629B8 {
+    unsigned int f00;
+    unsigned int f04;
+    unsigned int pad08[5];
+    unsigned int f1c; /* 0x1c */
+    unsigned int pad20[2];
+    void *f28; /* 0x28 */
+} RootNode_82B629B8;
+
+typedef struct Edge_82B629B8 {
+    unsigned int target; /* 0x00 */
+    unsigned int pad04;
+    struct Edge_82B629B8 *next; /* 0x08 */
+} Edge_82B629B8;
+
+typedef struct Inst_82B629B8 {
+    unsigned int pad00[2];
+    unsigned int pad08_hi : 10; /* 0x08 */
+    unsigned int f08_a : 3;
+    unsigned int pad08_mid : 2;
+    unsigned int f08_b : 3;
+    unsigned int opcode : 7;
+    unsigned int pad08_lo : 7;
+    unsigned int pad0C;
+    unsigned int labelId; /* 0x10 */
+} Inst_82B629B8;
+
+typedef struct Block_82B629B8 {
+    unsigned int pad00;
+    unsigned int next; /* 0x04 */
+    unsigned int pad08;
+    Edge_82B629B8 *succs; /* 0x0c */
+    unsigned int pad10[3];
+    unsigned int firstInst; /* 0x1c */
+    unsigned int lastLink;  /* 0x20 */
+    unsigned int lastFlag;  /* 0x24 */
+} Block_82B629B8;
+
+typedef struct Compiler_82B629B8 {
+    unsigned int pad00;
+    unsigned int firstBlock; /* 0x04 */
+    RootNode_82B629B8 *root; /* 0x08 */
+    void *f0c;               /* 0x0c */
+    unsigned int f10;        /* 0x10 */
+    unsigned int f14;        /* 0x14 */
+    unsigned int pad18[6];
+    unsigned int target; /* 0x30 */
+} Compiler_82B629B8;
+
+unsigned int _CountLeadingZeros(long);
+
+extern int fn_82637088(void *data, Compiler_82B629B8 *ctx, void *cb);
+extern void fn_82930A78(unsigned int *out);
+extern void fn_82931F90(unsigned int *out);
+__declspec(noreturn) extern void fn_82AA66A8(Compiler_82B629B8 *ctx, int code, ...);
+extern int fn_82ABDD90(Compiler_82B629B8 *ctx, unsigned int op, unsigned int a, unsigned int b);
+extern void *fn_82AC6560(Compiler_82B629B8 *ctx, unsigned int size, int kind);
+extern void *fn_82AE60E8(Compiler_82B629B8 *ctx, unsigned int a, int b);
+extern void *fn_82B46770(Compiler_82B629B8 *ctx, int a, const char *name, void *node);
+extern void *fn_82B467D8(Compiler_82B629B8 *ctx, void *a, int b, const char *name);
+extern void *fn_82B46830(Compiler_82B629B8 *ctx, void *data, void *type);
+extern void *fn_82B46928(Compiler_82B629B8 *ctx, void *val, void *type);
+extern void *fn_82B46D58(Compiler_82B629B8 *ctx, void *arg);
+extern void *fn_82B4A2A0(Compiler_82B629B8 *ctx, int ch, unsigned int index);
+extern DeclRes_82B629B8 *fn_82B4A7C0(Compiler_82B629B8 *ctx, const char *name, unsigned int reg,
+                                     unsigned int count, int regType, unsigned int elems, unsigned int cols,
+                                     void **list);
+extern void fn_82B4A978(Compiler_82B629B8 *ctx, const char *name, unsigned int idx, unsigned int mask,
+                        unsigned int reg, void **a, void **b);
+extern void fn_82B4AA78(Compiler_82B629B8 *ctx, const char *name, unsigned int idx, unsigned int mask,
+                        unsigned int a, unsigned int b, void **list);
+extern void fn_82B4B7A8(void);
+extern void fn_82B5EA40(Compiler_82B629B8 *ctx, void *a, int b);
+extern void *fn_82B61D78(Compiler_82B629B8 *ctx, RootNode_82B629B8 *root, FuncNode_82B629B8 *func);
+extern void fn_82B8AC10(Compiler_82B629B8 *ctx, Inst_82B629B8 *inst, int a, int b);
+extern void fn_82B8F328(Block_82B629B8 *from, Block_82B629B8 *to, Compiler_82B629B8 *ctx);
+
+static __forceinline Block_82B629B8 *FirstBlock_82B629B8(Compiler_82B629B8 *ctx)
 {
-  ushort uVar1;
-  int iVar2;
-  uint uVar3;
-  void *pvVar4;
-  ushort *puVar5;
-  bool bVar6;
-  uint *puVar8;
-  undefined4 *puVar9;
-  undefined4 uVar10;
-  undefined8 uVar7;
-  int iVar11;
-  int iVar12;
-  char *pcVar13;
-  longlong lVar14;
-  uint uVar15;
-  uint uVar16;
-  uint uVar17;
-  ulonglong uVar18;
-  undefined4 *puVar19;
-  undefined8 uVar20;
-  undefined2 *puVar21;
-  uint *puVar22;
-  ulonglong uVar23;
-  undefined4 auStack_110 [12];
-  undefined4 auStack_e0 [22];
-  
-  puVar8 = (uint *)(**(code **)(*param_3 + 0xc))(param_3);
-  if ((*puVar8 & 0xffffff00) != 0x102a1100) {
-    fn_82AA66A8(param_1,0x12c1);
-    return;
-  }
-  uVar16 = puVar8[6];
-  iVar12 = 0;
-  if (puVar8[4] != 0) {
-    iVar12 = (int)puVar8 + puVar8[4] + 4;
-  }
-  pvVar4 = (void *)param_1;
-  if ((*puVar8 & 1) == 1) {
-    *(undefined4 *)((int)pvVar4 + 0x30) = 0xfffe0000;
-  }
-  else {
-    *(undefined4 *)((int)pvVar4 + 0x30) = 0xffff0000;
-  }
-  if ((*(uint *)((int)puVar8 + uVar16 + 0xc) & 2) != 0) {
-    fn_82AA66A8(param_1,0xdac,0xffffffff820d8c84);
-    return;
-  }
-  if ((*(uint *)((int)puVar8 + uVar16 + 8) & 0x40000) != 0) {
-    fn_82AA66A8(param_1,0xdac,0xffffffff820d8c78);
-    return;
-  }
-  puVar9 = (undefined4 *)fn_82AC6560(param_1,0x50,0xb);
-  fn_82931F90(auStack_e0);
-  puVar9[1] = 10;
-  puVar19 = puVar9 + 0xc;
-  *puVar9 = auStack_e0[0];
-  uVar10 = fn_82B46D58(param_1,param_2);
-  puVar9[0xc] = uVar10;
-  uVar10 = fn_82AC6560(param_1,0x2c,0xd);
-  *(undefined4 *)((int)pvVar4 + 8) = uVar10;
-  fn_82930A78(auStack_110);
-  **(undefined4 **)((int)pvVar4 + 8) = auStack_110[0];
-  *(undefined4 *)(*(int *)((int)pvVar4 + 8) + 4) = 4;
-  *(undefined4 *)(*(int *)((int)pvVar4 + 8) + 0x1c) = 0x2d7;
-  uVar7 = fn_82B46770(param_1,2,0xffffffff820d8c68,puVar9);
-  uVar10 = fn_82B467D8(param_1,uVar7,0,0xffffffff8202df2c);
-  *(undefined4 *)(*(int *)((int)pvVar4 + 8) + 0x28) = uVar10;
-  *(undefined4 *)((int)pvVar4 + 0x10) = 0x2d7;
-  *(undefined4 *)((int)pvVar4 + 0x14) = 0x2d7;
-  uVar10 = fn_82AE60E8(param_1,0x7198,0);
-  *(undefined4 *)((int)pvVar4 + 0xc) = uVar10;
-  uVar7 = (**(code **)(*param_3 + 0xc))(param_3);
-  iVar11 = fn_82637088(uVar7,param_1,0xffffffff82b4b7a8);
-  if (iVar11 < 0) {
-    fn_82AA66A8(param_1,0x12c1);
-    return;
-  }
-  if ((iVar12 != 0) && (uVar17 = *(uint *)(iVar12 + 0xc), uVar17 != 0)) {
-    uVar15 = 0;
-    if (uVar17 != 0) {
-      puVar21 = (undefined2 *)(*(int *)(iVar12 + 0x10) + iVar12 + -0xe);
-      do {
-        uVar1 = puVar21[9];
-        uVar18 = (ulonglong)(ushort)puVar21[10];
-        puVar5 = (ushort *)(*(int *)(puVar21 + 0xd) + iVar12);
-        if (uVar1 == 0) {
-          if ((*(uint *)((int)pvVar4 + 0x30) & 0xffff0000) == 0xffff0000) {
-            uVar18 = uVar18 + 0x80;
-          }
-          lVar14 = uVar18 + 0x160;
-          uVar7 = 0;
-          uVar20 = 0x62;
-        }
-        else if (uVar1 == 1) {
-          if ((*(uint *)((int)pvVar4 + 0x30) & 0xffff0000) == 0xffff0000) {
-            uVar18 = uVar18 + 0x10;
-          }
-          lVar14 = uVar18 + 0x140;
-          uVar7 = 5;
-          uVar20 = 0x69;
-        }
-        else if (uVar1 < 3) {
-          lVar14 = uVar18 + 0x40;
-          uVar7 = 0xc;
-          uVar20 = 99;
-        }
-        else {
-          if (uVar1 != 3) {
-            fn_82AA66A8(param_1,0x12c1);
-            return;
-          }
-          lVar14 = uVar18 + 0x2b0;
-          uVar7 = 0x21;
-          uVar20 = 0x73;
-        }
-        iVar11 = fn_82B4A7C0(param_1,*(int *)(puVar21 + 7) + iVar12,lVar14,puVar21[0xb],uVar7,
-                             (longlong)(int)(uint)puVar5[4] * (longlong)(int)(uint)puVar5[2],
-                             puVar5[3],(ulonglong)*(uint *)((int)pvVar4 + 8) + 0x28);
-        iVar11 = *(int *)(iVar11 + 0x18);
-        if ((iVar11 == 0) || (*(int *)(iVar11 + 4) != 0xb)) {
-          fn_82AA66A8(param_1,0x12c1);
-          return;
-        }
-        if (*(int *)(puVar21 + 0xf) != 0) {
-          uVar10 = *(undefined4 *)(iVar11 + 0x14);
-          uVar7 = fn_82B46830(param_1,*(int *)(puVar21 + 0xf) + iVar12,uVar10);
-          uVar10 = fn_82B46928(param_1,uVar7,uVar10);
-          *(undefined4 *)(iVar11 + 0x38) = uVar10;
-        }
-        iVar2 = *(int *)(iVar11 + 0x30);
-        if ((iVar2 == 0) || (*(int *)(iVar2 + 4) != 9)) {
-          fn_82AA66A8(param_1,0x12c1);
-          return;
-        }
-        uVar1 = *puVar5;
-        if (uVar1 == 0) {
-          uVar10 = 0;
-LAB_82b62d3c:
-          *(undefined4 *)(iVar2 + 0x10) = uVar10;
-        }
-        else if (uVar1 == 1) {
-          *(undefined4 *)(iVar2 + 0x10) = 1;
-        }
-        else if (uVar1 < 3) {
-          *(undefined4 *)(iVar2 + 0x10) = 2;
-        }
-        else if (uVar1 == 3) {
-          *(undefined4 *)(iVar2 + 0x10) = 2;
-          *(uint *)(iVar2 + 0x24) = *(uint *)(iVar2 + 0x24) & 0xfffff3ff | 0x800;
-        }
-        else if (uVar1 < 5) {
-          uVar10 = 3;
-          goto LAB_82b62d3c;
-        }
-        puVar21 = puVar21 + 10;
-        uVar7 = fn_82B4A2A0(param_1,uVar20,*puVar21);
-        uVar10 = fn_82B467D8(param_1,uVar7,0,0xffffffff820d2998);
-        uVar15 = uVar15 + 1;
-        *(undefined4 *)(iVar11 + 0x40) = uVar10;
-      } while (uVar15 < uVar17);
+    if (ctx->firstBlock & 1) {
+        return 0;
     }
-  }
-  uVar17 = *(uint *)((int)puVar8 + uVar16 + 8);
-  uVar18 = (ulonglong)(uVar17 >> 8);
-  if ((*(uint *)((int)pvVar4 + 0x30) & 0xffff0000) != 0xffff0000) {
-    uVar18 = CONCAT44(uVar17,uVar17);
-  }
-  uVar23 = 0;
-  do {
-    fn_82B4A7C0(param_1,0,uVar23,1,0xc,1,4,puVar19);
-    uVar23 = uVar23 + 1;
-  } while ((uVar23 & 0xffffffff) <= (uVar18 & 0x3f));
-  fn_82B4A7C0(param_1,0,0x2d3,1,0xc,1,1,puVar19);
-  if ((*(uint *)((int)pvVar4 + 0x30) & 0xffff0000) == 0xffff0000) {
-    uVar15 = 0;
-    uVar17 = *(uint *)((int)puVar8 + uVar16 + 0x14) >> 5 & 0x1f;
-    if (uVar17 != 0) {
-      puVar22 = (uint *)((int)puVar8 + uVar16 + 0x1c);
-      do {
-        puVar22 = puVar22 + 1;
-        fn_82B4A978(pvVar4,"interpolator input component mask",uVar15,*puVar22 >> 0xc & 0xf,
-                    *puVar22 & 0xff,puVar9 + 0xb,puVar19);
-        uVar15 = uVar15 + 1;
-      } while (uVar15 < uVar17);
+    return (Block_82B629B8 *)ctx->firstBlock;
+}
+
+static __forceinline Block_82B629B8 *NextBlock_82B629B8(Block_82B629B8 *b)
+{
+    unsigned int n = ((Block_82B629B8 *)((unsigned int)b & ~1u))->next;
+    if (n & 1) {
+        return 0;
     }
-  }
-  if ((*(uint *)((int)pvVar4 + 0x30) & 0xffff0000) != 0xffff0000) {
-    uVar17 = *(uint *)((int)puVar8 + uVar16 + 0x18);
-    uVar15 = 0;
-    if (uVar17 != 0) {
-      puVar22 = (uint *)((int)puVar8 + uVar16 + 0x20);
-      do {
-        puVar22 = puVar22 + 1;
-        fn_82B4A978(pvVar4,"index component mask",uVar15,*puVar22 >> 9 & 0xf,*puVar22 & 0xff,
-                    puVar9 + 0xb,puVar19);
-        uVar15 = uVar15 + 1;
-      } while (uVar15 < uVar17);
+    return (Block_82B629B8 *)n;
+}
+
+static __forceinline Inst_82B629B8 *FirstInst_82B629B8(Block_82B629B8 *b)
+{
+    if (b->firstInst & 1) {
+        return 0;
     }
-  }
-  if ((*(uint *)((int)pvVar4 + 0x30) & 0xffff0000) != 0xffff0000) {
-    uVar15 = 0;
-    uVar17 = *(uint *)((int)puVar8 + uVar16 + 0x14) >> 5 & 0x1f;
-    if (uVar17 != 0) {
-      puVar22 = (uint *)((int)puVar8 +
-                        (*(int *)((int)puVar8 + uVar16 + 0x1c) +
-                         *(int *)((int)puVar8 + uVar16 + 0x18) + 9) * 4 + uVar16 + -4);
-      do {
-        puVar22 = puVar22 + 1;
-        uVar3 = *puVar22;
-        fn_82B4AA78(pvVar4,"interpolator export component mask",uVar15,uVar3 >> 0xc & 0xf,
-                    uVar3 >> 4 & 0xf,uVar3 & 0xf,puVar9 + 0xb);
-        uVar15 = uVar15 + 1;
-      } while (uVar15 < uVar17);
+    return (Inst_82B629B8 *)b->firstInst;
+}
+
+static __forceinline Inst_82B629B8 *LastInst_82B629B8(Block_82B629B8 *b)
+{
+    if (b->lastFlag & 1) {
+        return 0;
     }
-  }
-  if ((*(uint *)((int)pvVar4 + 0x30) & 0xffff0000) == 0xffff0000) {
-    for (uVar17 = *(uint *)((int)puVar8 + uVar16 + 0x1c) & 0xf; uVar17 != 0;
-        uVar17 = uVar17 - (uVar17 & ~(uVar17 - 1))) {
-      uVar15 = 0x1f - (int)LZCOUNT(uVar17 & ~(uVar17 - 1));
-      fn_82B4AA78(pvVar4,"color export component mask",uVar15,0xf,10,uVar15,puVar9 + 0xb);
-    }
-    if ((*(uint *)((int)puVar8 + uVar16 + 0x1c) & 0x10) == 0) goto LAB_82b62ff8;
-    uVar15 = 0xc;
-    pcVar13 = "depth export component mask";
-    uVar17 = 1;
-    uVar16 = 0x3d;
-  }
-  else {
-    uVar15 = 0;
-    pcVar13 = "position component mask";
-    uVar17 = 0xf;
-    uVar16 = 0x3e;
-  }
-  fn_82B4AA78(pvVar4,pcVar13,uVar16,uVar17,uVar15,0,puVar9 + 0xb);
-LAB_82b62ff8:
-  uVar7 = fn_82B61D78(param_1,*(undefined4 *)((int)pvVar4 + 8),puVar9);
-  fn_82B5EA40(param_1,uVar7,0);
-  uVar16 = *(uint *)((int)pvVar4 + 4);
-  do {
-    if (((uVar16 & 1) != 0) || (uVar16 == 0)) {
-      for (uVar16 = *(uint *)((int)pvVar4 + 4); ((uVar16 & 1) == 0 && (uVar16 != 0));
-          uVar16 = *(uint *)((uVar16 & 0xfffffffe) + 4)) {
-        uVar17 = *(uint *)(uVar16 + 0x1c);
-        if (((uVar17 & 1) == 0) && ((uVar17 != 0 && ((*(uint *)(uVar17 + 8) & 0x3f80) == 0x3f00))))
-        {
-          fn_82B8AC10(param_1,uVar17,0,1);
+    return (Inst_82B629B8 *)((b->lastLink & ~1u) - 0x28);
+}
+
+static __forceinline unsigned char HasSucc_82B629B8(Block_82B629B8 *blk, Block_82B629B8 *target)
+{
+    Edge_82B629B8 *edge = blk->succs;
+    unsigned char found;
+    for (;;) {
+        int ok;
+        if (edge != 0)
+            ok = 1;
+        else
+            ok = 0;
+        if (ok) {
+            if ((unsigned int)target == edge->target) {
+                found = 1;
+                break;
+            }
+            edge = edge->next;
+            continue;
         }
-      }
-      return;
+        found = 0;
+        break;
     }
-    if (((*(uint *)(uVar16 + 0x24) & 1) == 0) &&
-       (uVar17 = *(uint *)(uVar16 + 0x20) & 0xfffffffe, uVar17 != 0x28)) {
-      uVar15 = *(uint *)(uVar17 - 0x20) >> 7 & 0x7f;
-      if (((((uVar15 == 0x56) || (uVar15 == 0x57)) || (uVar15 == 0x59)) ||
-          ((uVar15 == 0x5a || (uVar15 == 0x54)))) || (bVar6 = false, uVar15 == 0x55)) {
-        bVar6 = true;
-      }
-      if (bVar6) {
-        uVar15 = *(uint *)(uVar17 - 0x20);
-        iVar12 = fn_82ABDD90((int)pvVar4,uVar15 >> 7 & 0x7f,uVar15 >> 0x13 & 7,uVar15 >> 0xe & 7);
-        uVar15 = *(uint *)((int)pvVar4 + 4);
-        puVar8 = (uint *)(iVar12 + (uVar17 - 0x38));
-        if (((uVar15 & 1) != 0) || (uVar15 == 0)) {
-LAB_82b631fc:
-          fn_82AA66A8(param_1,0x12c1);
-          return;
-        }
-        do {
-          uVar17 = *(uint *)(uVar15 + 0x1c);
-          if (((uVar17 & 1) == 0) &&
-             (((uVar17 != 0 && ((*(uint *)(uVar17 + 8) & 0x3f80) == 0x3f00)) &&
-              ((*puVar8 & 0xfffffffc) == *(uint *)(uVar17 + 0x10))))) break;
-          uVar15 = *(uint *)((uVar15 & 0xfffffffe) + 4);
-          if ((uVar15 & 1) != 0) goto LAB_82b631fc;
-        } while (uVar15 != 0);
-        if (uVar15 == 0) goto LAB_82b631fc;
-        for (puVar22 = *(uint **)(uVar16 + 0xc); puVar22 != (uint *)0x0;
-            puVar22 = (uint *)puVar22[2]) {
-          if (uVar15 == *puVar22) {
-            bVar6 = true;
-            goto LAB_82b63154;
-          }
-        }
-        bVar6 = false;
-LAB_82b63154:
-        if (!bVar6) {
-          fn_82B8F328(uVar16,uVar15,param_1);
-        }
-        *puVar8 = uVar15;
-      }
+    return found;
+}
+
+static __forceinline unsigned char IsBranchOp_82B629B8(unsigned int op)
+{
+    return op == 0x56 || op == 0x57 || op == 0x59 || op == 0x5a || op == 0x54 || op == 0x55;
+}
+
+void fn_82B629B8(Compiler_82B629B8 *ctx, void *arg1, Reader_82B629B8 *reader)
+{
+    Header_82B629B8 *hdr;
+    ShaderInfo_82B629B8 *info;
+    ConstTable_82B629B8 *ctab;
+    FuncNode_82B629B8 *func;
+    unsigned int buf50[12];
+    unsigned int buf80[22];
+    unsigned int i;
+    unsigned int maxReg;
+    Block_82B629B8 *blk;
+
+    hdr = (Header_82B629B8 *)reader->vtbl->getData(reader);
+    if ((hdr->magic & 0xffffff00u) != 0x102a1100u) {
+        fn_82AA66A8(ctx, 0x12c1);
     }
-    uVar16 = *(uint *)((uVar16 & 0xfffffffe) + 4);
-  } while( true );
+    info = (ShaderInfo_82B629B8 *)((unsigned char *)hdr + hdr->infoOffset);
+    ctab = 0;
+    if (hdr->ctabOffset != 0) {
+        ctab = (ConstTable_82B629B8 *)((unsigned char *)hdr + hdr->ctabOffset + 4);
+    }
+    if ((hdr->magic & 1) == 1) {
+        ctx->target = 0xfffe0000u;
+    } else {
+        ctx->target = 0xffff0000u;
+    }
+    if (info->f0c & 2) {
+        fn_82AA66A8(ctx, 0xdac, "OutputScreenXY");
+    }
+    if (info->f08 & 0x40000) {
+        fn_82AA66A8(ctx, 0xdac, "ParamGen");
+    }
+    func = (FuncNode_82B629B8 *)fn_82AC6560(ctx, 0x50, 0xb);
+    fn_82931F90(buf80);
+    func->f00 = buf80[0];
+    func->f04 = 10;
+    func->f30 = fn_82B46D58(ctx, arg1);
+    ctx->root = (RootNode_82B629B8 *)fn_82AC6560(ctx, 0x2c, 0xd);
+    fn_82930A78(buf50);
+    ctx->root->f00 = buf50[0];
+    ctx->root->f04 = 4;
+    ctx->root->f1c = 0x2d7;
+    ctx->root->f28 = fn_82B467D8(ctx, fn_82B46770(ctx, 2, "___microcode___", func), 0, "Stmts");
+    ctx->f10 = 0x2d7;
+    ctx->f14 = 0x2d7;
+    ctx->f0c = fn_82AE60E8(ctx, 0x7198, 0);
+    if (fn_82637088(reader->vtbl->getData(reader), ctx, (void *)fn_82B4B7A8) < 0) {
+        fn_82AA66A8(ctx, 0x12c1);
+    }
+
+    if (ctab != 0) {
+        unsigned int count = ctab->count;
+        if (count != 0) {
+            ConstDesc_82B629B8 *descs = (ConstDesc_82B629B8 *)((unsigned char *)ctab + ctab->descOff);
+            for (i = 0; i < count; i++) {
+                ConstDesc_82B629B8 *desc = &descs[i];
+                TypeDesc_82B629B8 *td = (TypeDesc_82B629B8 *)((unsigned char *)ctab + desc->typeOff);
+                unsigned int reg = desc->regIndex;
+                int regType;
+                int ch;
+                DeclRes_82B629B8 *decl;
+                SymNode_82B629B8 *sym;
+                TypeNode_82B629B8 *ty;
+
+                switch (desc->regSet) {
+                case 0:
+                    if ((ctx->target & 0xffff0000u) == 0xffff0000u) {
+                        reg += 0x80;
+                    }
+                    reg += 0x160;
+                    regType = 0;
+                    ch = 'b';
+                    break;
+                case 1:
+                    if ((ctx->target & 0xffff0000u) == 0xffff0000u) {
+                        reg += 0x10;
+                    }
+                    reg += 0x140;
+                    regType = 5;
+                    ch = 'i';
+                    break;
+                case 2:
+                    reg += 0x40;
+                    regType = 0xc;
+                    ch = 'c';
+                    break;
+                case 3:
+                    reg += 0x2b0;
+                    regType = 0x21;
+                    ch = 's';
+                    break;
+                default:
+                    fn_82AA66A8(ctx, 0x12c1);
+                }
+
+                decl = fn_82B4A7C0(ctx, (const char *)((unsigned char *)ctab + desc->nameOff), reg,
+                                   desc->regCount, regType, (unsigned int)td->elements * td->rows, td->cols,
+                                   &ctx->root->f28);
+                sym = decl->sym;
+                if (sym == 0 || sym->kind != 0xb) {
+                    fn_82AA66A8(ctx, 0x12c1);
+                }
+                if (desc->defaultOff != 0) {
+                    void *t = sym->f14;
+                    sym->f38 =
+                        fn_82B46928(ctx, fn_82B46830(ctx, (unsigned char *)ctab + desc->defaultOff, t), t);
+                }
+                ty = sym->type;
+                if (ty == 0 || ty->kind != 9) {
+                    fn_82AA66A8(ctx, 0x12c1);
+                }
+                switch (td->cls) {
+                case 0:
+                    ty->cls = 0;
+                    break;
+                case 1:
+                    ty->cls = 1;
+                    break;
+                case 2:
+                    ty->cls = 2;
+                    break;
+                case 3:
+                    ty->cls = 2;
+                    ty->matrixOrder = 2;
+                    break;
+                case 4:
+                    ty->cls = 3;
+                    break;
+                }
+                sym->f40 = fn_82B467D8(ctx, fn_82B4A2A0(ctx, ch, desc->regIndex), 0, "Register");
+            }
+        }
+    }
+
+    if ((ctx->target & 0xffff0000u) == 0xffff0000u) {
+        maxReg = (info->f08 >> 8) & 0x3f;
+    } else {
+        maxReg = info->f08 & 0x3f;
+    }
+    for (i = 0; i <= maxReg; i++) {
+        fn_82B4A7C0(ctx, 0, i, 1, 0xc, 1, 4, &func->f30);
+    }
+    fn_82B4A7C0(ctx, 0, 0x2d3, 1, 0xc, 1, 1, &func->f30);
+
+    if ((ctx->target & 0xffff0000u) == 0xffff0000u) {
+        unsigned int count = (info->f14 >> 5) & 0x1f;
+        unsigned int *entries = info->f20;
+        for (i = 0; i < count; i++) {
+            unsigned int entry = entries[i];
+            fn_82B4A978(ctx, "interpolator input component mask", i, (entry >> 12) & 0xf, entry & 0xff,
+                        &func->f2c, &func->f30);
+        }
+    }
+    if ((ctx->target & 0xffff0000u) != 0xffff0000u) {
+        unsigned int count = info->f18;
+        unsigned int *entries = &info->f20[1];
+        for (i = 0; i < count; i++) {
+            unsigned int entry = entries[i];
+            fn_82B4A978(ctx, "index component mask", i, (entry >> 9) & 0xf, entry & 0xff, &func->f2c,
+                        &func->f30);
+        }
+    }
+    if ((ctx->target & 0xffff0000u) != 0xffff0000u) {
+        unsigned int count = (info->f14 >> 5) & 0x1f;
+        unsigned int *entries = (unsigned int *)info + info->f1c + info->f18 + 9;
+        for (i = 0; i < count; i++) {
+            unsigned int entry = entries[i];
+            fn_82B4AA78(ctx, "interpolator export component mask", i, (entry >> 12) & 0xf, (entry >> 4) & 0xf,
+                        entry & 0xf, &func->f2c);
+        }
+    }
+
+    if ((ctx->target & 0xffff0000u) == 0xffff0000u) {
+        unsigned int mask = info->f1c & 0xf;
+        for (;;) {
+            int ok;
+            if (mask != 0)
+                ok = 1;
+            else
+                ok = 0;
+            if (!ok) {
+                break;
+            }
+            {
+                unsigned int idx = 31 - _CountLeadingZeros(mask & ~(mask - 1));
+                fn_82B4AA78(ctx, "color export component mask", idx, 0xf, 10, idx, &func->f2c);
+                mask -= mask & ~(mask - 1);
+            }
+        }
+        if (info->f1c & 0x10) {
+            fn_82B4AA78(ctx, "depth export component mask", 0x3d, 1, 0xc, 0, &func->f2c);
+        }
+    } else {
+        fn_82B4AA78(ctx, "position component mask", 0x3e, 0xf, 0, 0, &func->f2c);
+    }
+
+    {
+        void *node = fn_82B61D78(ctx, ctx->root, func);
+        fn_82B5EA40(ctx, node, 0);
+    }
+
+    for (blk = FirstBlock_82B629B8(ctx); blk != 0; blk = NextBlock_82B629B8(blk)) {
+        Inst_82B629B8 *last = LastInst_82B629B8(blk);
+        if (last != 0 && IsBranchOp_82B629B8(last->opcode)) {
+            int off = fn_82ABDD90(ctx, last->opcode, last->f08_a, last->f08_b);
+            unsigned int *slot = (unsigned int *)((unsigned char *)last - 0x10 + off);
+            unsigned int targetId = *slot & ~3u;
+            Block_82B629B8 *target;
+            Edge_82B629B8 *edge;
+            unsigned char found;
+
+            for (target = FirstBlock_82B629B8(ctx); target != 0; target = NextBlock_82B629B8(target)) {
+                Inst_82B629B8 *first = FirstInst_82B629B8(target);
+                if (first != 0 && first->opcode == 0x7e && targetId == first->labelId) {
+                    break;
+                }
+            }
+            if (target == 0) {
+                fn_82AA66A8(ctx, 0x12c1);
+            }
+            if (!HasSucc_82B629B8(blk, target)) {
+                fn_82B8F328(blk, target, ctx);
+            }
+            *slot = (unsigned int)target;
+        }
+    }
+
+    for (blk = FirstBlock_82B629B8(ctx); blk != 0; blk = NextBlock_82B629B8(blk)) {
+        Inst_82B629B8 *first = FirstInst_82B629B8(blk);
+        if (first != 0 && first->opcode == 0x7e) {
+            fn_82B8AC10(ctx, first, 0, 1);
+        }
+    }
 }

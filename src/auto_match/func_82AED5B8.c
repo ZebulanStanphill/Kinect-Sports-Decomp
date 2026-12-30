@@ -1,296 +1,323 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Instruction_82AED5B8 Instruction_82AED5B8;
 
-extern int LZCOUNT();
-extern int fn_82AA66A8();
-extern void fn_82AD1270();
-extern void fn_82AD17B0();
-extern void fn_82AD18C0();
-extern unsigned int * fn_82AD1918();
-extern void fn_82AD1B28();
-extern int fn_82AE93B0();
-extern int fn_82AE9B78();
-extern int fn_82AEAB00();
-extern unsigned int fn_82AEB480();
-extern int fn_82AEB678();
-extern int fn_82AEB750();
-extern int fn_82AEB828();
-extern void fn_82AEC860();
-extern void fn_82AECA70();
-extern int fn_82AECC50();
-extern void fn_82B0FC78();
-extern float fn_82B80C68();
-extern unsigned int fn_82B84350();
+typedef struct Link_82AED5B8 {
+    unsigned int prev;
+    unsigned int tag;
+    unsigned int val;
+} Link_82AED5B8;
 
-/* WARNING: Inlined function: __savegprlr_15 */
+typedef struct Operand_82AED5B8 {
+    unsigned int unknown28 : 4;
+    unsigned int kind : 3;
+    unsigned int unknown13 : 12;
+    unsigned int swizzle : 8;
+    unsigned int reg : 5;
+    int unknown4;
+    int unknown8;
+    Instruction_82AED5B8 *def; /* 0xc */
+} Operand_82AED5B8;
 
-void fn_82AED5B8(ulonglong param_1,void *param_2,uint *param_3)
+struct Instruction_82AED5B8 {
+    void *uses; /* 0x00 */
+    char unknown04[4];
+    unsigned int unknown25 : 7; /* 0x08 */
+    unsigned int moved : 1;
+    unsigned int unknown17 : 7;
+    unsigned int count : 3;
+    unsigned int opcode : 7;
+    unsigned int unknown6 : 1;
+    unsigned int noTemp : 1;
+    unsigned int writeMask : 4;
+    unsigned int saturate : 1;
+    char unknown0C[0x10];
+    void *block; /* 0x1c */
+    char unknown20[0xc];
+    Operand_82AED5B8 *sources[2]; /* 0x2c */
+};
 
+typedef struct Context_82AED5B8 {
+    char unknown00[0x2c];
+    unsigned int unknown8 : 24; /* 0x2c */
+    unsigned int byCount : 1;
+    unsigned int unknown0 : 7;
+} Context_82AED5B8;
+
+unsigned int _CountLeadingZeros(long);
+
+__declspec(noreturn) extern void fn_82AA66A8(void *ctx, int code, ...);
+extern Operand_82AED5B8 *fn_82AD1270(Operand_82AED5B8 *operand, unsigned int reg);
+extern Operand_82AED5B8 *fn_82AD17B0(Context_82AED5B8 *context, Instruction_82AED5B8 *def);
+extern Operand_82AED5B8 *fn_82AD18C0(Context_82AED5B8 *context, Instruction_82AED5B8 *def,
+                                     unsigned int select);
+extern Operand_82AED5B8 *fn_82AD1918(Context_82AED5B8 *context, Instruction_82AED5B8 *def,
+                                     unsigned int select, unsigned int reg);
+extern void fn_82AD1B28(Instruction_82AED5B8 *instruction);
+extern void fn_82AE93B0(Instruction_82AED5B8 *instruction);
+extern unsigned char fn_82AE9B78(Instruction_82AED5B8 *instruction, unsigned char *direct);
+extern void fn_82AEAB00(Context_82AED5B8 *context, Instruction_82AED5B8 *created,
+                        Instruction_82AED5B8 *instruction, unsigned int temp, int index, int component);
+extern Instruction_82AED5B8 *fn_82AEB480(Context_82AED5B8 *context, void *block, unsigned int *list,
+                                         Operand_82AED5B8 *operand);
+extern Instruction_82AED5B8 *fn_82AEB678(Context_82AED5B8 *context, void *block, unsigned int *list,
+                                         Operand_82AED5B8 *a, Operand_82AED5B8 *b);
+extern Instruction_82AED5B8 *fn_82AEB750(Context_82AED5B8 *context, void *block, unsigned int *list,
+                                         Operand_82AED5B8 *a, Operand_82AED5B8 *b);
+extern Instruction_82AED5B8 *fn_82AEB828(Context_82AED5B8 *context, void *block, unsigned int *list,
+                                         Operand_82AED5B8 *a, Operand_82AED5B8 *b);
+extern void fn_82AEC860(Context_82AED5B8 *context, Instruction_82AED5B8 *instruction, int opcode,
+                        unsigned int *list);
+extern void fn_82AECA70(Context_82AED5B8 *context, Instruction_82AED5B8 *instruction, int opcode,
+                        unsigned int *list);
+extern void fn_82AECC50(Context_82AED5B8 *context, Instruction_82AED5B8 *instruction, int opcode,
+                        unsigned int *list, unsigned char direct);
+extern void fn_82B0FC78(Context_82AED5B8 *context, Instruction_82AED5B8 *instruction);
+extern float fn_82B80C68(float value, unsigned int flags);
+extern unsigned int fn_82B84350(Context_82AED5B8 *context, void *block, unsigned int *list,
+                                unsigned int count);
+
+static __forceinline void linkInsert(unsigned int *h, unsigned int r)
 {
-  uint *puVar1;
-  void *pvVar2;
-  undefined4 uVar3;
-  uint *puVar4;
-  void *pvVar5;
-  uint uVar6;
-  bool bVar7;
-  void *pvVar10;
-  char cVar16;
-  uint uVar11;
-  void *pvVar12;
-  ulonglong uVar8;
-  uint *puVar13;
-  uint uVar14;
-  ulonglong uVar9;
-  int iVar17;
-  undefined8 uVar18;
-  ulonglong uVar19;
-  longlong lVar20;
-  ulonglong uVar21;
-  ulonglong uVar22;
-  uint uVar23;
-  double dVar24;
-  float fVar25;
-  char acStack_a0 [16];
-  void *pvVar15;
-  
-  uVar14 = *(uint *)((int)param_2 + 8) >> 7 & 0x7f;
-  pvVar10 = (void *)param_1;
-  switch(uVar14) {
-  case 1:
-  case 2:
-    puVar4 = *(uint **)((int)param_2 + 0x30);
-    puVar1 = *(uint **)((int)param_2 + 0x2c);
-    pvVar5 = *(void **)((int)param_2 + 0x1c);
-    acStack_a0[0] = '\x01';
-    uVar23 = puVar4[3];
-    pvVar2 = (void *)puVar1[3];
-    uVar11 = *(uint *)(uVar23 + 8) >> 7 & 0x7f;
-    if ((uVar11 == 0x7d) || (bVar7 = false, uVar11 == 0x7c)) {
-      bVar7 = true;
+    Link_82AED5B8 *l = (Link_82AED5B8 *)((r & 0xfffffffe) + 0x24);
+
+    l->prev = *h;
+    *(unsigned int *)(*h & 0xfffffffe) = (unsigned int)l - 0x24;
+    l->tag = ((unsigned int)h - 0x24) | 1;
+    *h = (unsigned int)&l->tag;
+}
+
+static __forceinline unsigned char IsSingleBit_82AED5B8(unsigned int mask)
+{
+    return mask != 0 && mask - (mask & ~(mask - 1)) == 0;
+}
+
+static __forceinline unsigned int BitCount_82AED5B8(unsigned int mask)
+{
+    return (unsigned int)(0x8DA691691448ULL >> mask >> mask >> mask) & 7;
+}
+
+static __forceinline unsigned char IsLiteral_82AED5B8(Instruction_82AED5B8 *def)
+{
+    return def->opcode == 0x7d || def->opcode == 0x7c;
+}
+
+/* A copy of one component of a source, replicated to x and y (z and w stay). */
+static __forceinline Operand_82AED5B8 *Replicate_82AED5B8(Context_82AED5B8 *context,
+                                                          Instruction_82AED5B8 *def, unsigned int select,
+                                                          unsigned int reg)
+{
+    Operand_82AED5B8 *operand = fn_82AD17B0(context, def);
+
+    operand->kind = 2;
+    fn_82AD1270(operand, reg);
+    operand->swizzle = 0xe0 | (select << 2) | select;
+    return operand;
+}
+
+static __forceinline Instruction_82AED5B8 *ListFirst_82AED5B8(unsigned int *list)
+{
+    if (list[1] & 1) {
+        return 0;
     }
-    if (bVar7) {
-      uVar11 = *(uint *)((int)pvVar2 + 8) >> 7 & 0x7f;
-      if ((uVar11 == 0x7d) || (bVar7 = false, uVar11 == 0x7c)) {
-        bVar7 = true;
-      }
-      if (!bVar7) {
-        if (((((*puVar1 ^ *puVar4) & 0x1e) == 0) ||
-            ((uVar14 == 1 && (((*puVar1 ^ *puVar4) & 0x1a) == 0)))) &&
-           (cVar16 = fn_82AE9B78(param_2,acStack_a0), cVar16 != '\0')) {
-          uVar14 = *(uint *)((int)param_2 + 8);
-          if ((*(uint *)((int)pvVar10 + 0x2c) >> 7 & 1) == 0) {
-            uVar22 = (ulonglong)(uVar14 >> 1) & 0xf;
-          }
-          else {
-            uVar22 = (ulonglong)(uint)(1 << (uVar14 >> 0xe & 7)) - 1;
-          }
-          uVar11 = 0;
-          if (((uVar22 & 0xffffffff) == 0) || (bVar7 = true, uVar22 != (uVar22 & ~(uVar22 - 1)))) {
-            bVar7 = false;
-          }
-          if ((!bVar7) && ((uVar14 >> 5 & 1) == 0)) {
-            uVar11 = fn_82B84350((uint)pvVar10,(uint)pvVar5,(void *)0x0,
-                                 (uint)(((0x8da691691448U >> (uVar22 & 0x7f)) >> (uVar22 & 0x7f)) >>
-                                       (uVar22 & 0x7f)) & 7);
-          }
-          lVar20 = 0;
-          cVar16 = acStack_a0[0];
-          while ((uVar22 & 0xffffffff) != 0) {
-            uVar19 = uVar22 & ~(uVar22 - 1);
-            uVar22 = uVar22 - uVar19;
-            uVar21 = 0x1f - LZCOUNT((int)uVar19);
-            uVar6 = (uint)((uVar21 & 0xffffffff) << 1);
-            pvVar12 = fn_82AD1918(param_1,(ulonglong)uVar23,
-                                  (*puVar4 >> 5 & 0xff) >> (uVar6 & 0x3e) & 3,
-                                  (ulonglong)*puVar4 & 0x1f);
-            uVar14 = *puVar1;
-            uVar9 = (ulonglong)((uVar14 >> 5 & 0xff) >> (uVar6 & 0x3e));
-            uVar19 = uVar9 & 3;
-            if ((cVar16 == '\0') || ((*(uint *)((int)pvVar2 + 8) & 0x1c000) != 0x10000)) {
-              uVar9 = param_1;
-              fn_82AD18C0(param_1,ZEXT48(pvVar2),(uint)uVar19);
-              *(uint *)uVar9 = *(uint *)uVar9 & 0xffffffe0 | *puVar1 & 0x1f;
+    return (Instruction_82AED5B8 *)list[1];
+}
+
+static __forceinline Instruction_82AED5B8 *ListNext_82AED5B8(Instruction_82AED5B8 *instruction)
+{
+    unsigned int next = *(unsigned int *)(((unsigned int)instruction & ~1u) + 0x28);
+
+    if (next & 1) {
+        return 0;
+    }
+    return (Instruction_82AED5B8 *)next;
+}
+
+/* Splits a vector instruction into one scalar instruction per written component. */
+void fn_82AED5B8(Context_82AED5B8 *context, Instruction_82AED5B8 *instruction, unsigned int *list)
+{
+    Operand_82AED5B8 *first;
+    Operand_82AED5B8 *second;
+    Instruction_82AED5B8 *firstDef;
+    Instruction_82AED5B8 *secondDef;
+    Instruction_82AED5B8 *created;
+    Operand_82AED5B8 *a;
+    Operand_82AED5B8 *b;
+    void *block;
+    unsigned char direct;
+    unsigned char move;
+    unsigned int mask;
+    unsigned int temp;
+    unsigned int low;
+    unsigned int shift;
+    unsigned int select;
+    unsigned int count;
+    unsigned int i;
+    int index;
+    int component;
+    int opcode;
+    Instruction_82AED5B8 *scalar;
+
+    switch (instruction->opcode) {
+    case 1:
+    case 2:
+        direct = 1;
+        first = instruction->sources[0];
+        block = instruction->block;
+        second = instruction->sources[1];
+        secondDef = second->def;
+        firstDef = first->def;
+        if (IsLiteral_82AED5B8(secondDef) && !IsLiteral_82AED5B8(firstDef) &&
+            ((first->reg & 0x1e) == (second->reg & 0x1e) ||
+             (instruction->opcode == 1 && (first->reg & 0x1a) == (second->reg & 0x1a))) &&
+            fn_82AE9B78(instruction, &direct)) {
+            if ((unsigned char)context->byCount) {
+                mask = (1 << instruction->count) - 1;
+            } else {
+                mask = instruction->writeMask;
             }
-            else {
-              uVar8 = param_1;
-              fn_82AD17B0((uint)pvVar10,pvVar2);
-              puVar13 = (uint *)uVar8;
-              *puVar13 = *puVar13 & 0xf1ffffff | 0x4000000;
-              fn_82AD1270(puVar13,uVar14 & 1);
-              *puVar13 = (uint)(((uVar9 & 3) << 2 | 0xe0 | uVar19) << 5) | *puVar13 & 0xfffffc1f;
-              uVar14 = fn_82AEB480(pvVar10,pvVar5,param_3,puVar13);
-              pvVar15 = fn_82AD1918(param_1,(longlong)(int)uVar14,0,(ulonglong)*puVar1 & 0x1e);
-              uVar9 = (ulonglong)(int)pvVar15;
-              cVar16 = '\0';
+            temp = 0;
+            if (!IsSingleBit_82AED5B8(mask) && !(unsigned char)instruction->noTemp) {
+                temp = fn_82B84350(context, block, 0, BitCount_82AED5B8(mask));
             }
-            if ((*(uint *)((int)param_2 + 8) & 0x3f80) == 0x80) {
-              if (((*puVar4 ^ *puVar1) & 0x1e) == 0) {
-                uVar18 = fn_82AEB750(param_1,pvVar5,param_3,pvVar12,uVar9);
-              }
-              else {
-                puVar13 = (uint *)uVar9;
-                if ((*puVar4 >> 2 & 1) == 0) {
-                  *puVar13 = *puVar13 & 0xffffffe0 | *puVar13 - 4 & 0x1f;
+            index = 0;
+            if (mask != 0) {
+                move = direct;
+                do {
+                    low = mask & ~(mask - 1);
+                    mask -= low;
+                    component = 31 - _CountLeadingZeros(low);
+                    shift = component * 2;
+                    a = fn_82AD1918(context, secondDef, (second->swizzle >> shift) & 3, second->reg);
+                    select = (first->swizzle >> shift) & 3;
+                    if (move && firstDef->count == 4) {
+                        created = fn_82AEB480(context, block, list,
+                                              Replicate_82AED5B8(context, firstDef, select, first->reg & 1));
+                        b = fn_82AD1918(context, created, 0, first->reg & 0x1e);
+                        move = 0;
+                    } else {
+                        b = fn_82AD18C0(context, firstDef, select);
+                        b->reg = first->reg;
+                    }
+                    if (instruction->opcode == 1) {
+                        if (((second->reg ^ first->reg) & 0x1e) != 0) {
+                            unsigned char high = (second->reg >> 2) & 1;
+
+                            if (high) {
+                                fn_82AD1270(b, 4);
+                            } else {
+                                b->reg -= 4;
+                            }
+                            created = fn_82AEB828(context, block, list, a, b);
+                        } else {
+                            created = fn_82AEB750(context, block, list, a, b);
+                        }
+                    } else {
+                        created = fn_82AEB678(context, block, list, a, b);
+                    }
+                    fn_82AEAB00(context, created, instruction, temp, index, component);
+                    index++;
+                } while (mask != 0);
+            }
+            if (temp != 0) {
+                linkInsert(list, temp);
+            }
+            goto after_switch;
+        }
+        if (firstDef == secondDef) {
+            if (first->reg == second->reg) {
+                opcode = 0x20;
+                if (instruction->opcode != 1) {
+                    opcode = 0x22;
                 }
-                else {
-                  fn_82AD1270(puVar13,4);
+            } else if (instruction->opcode == 1 && ((first->reg ^ second->reg) & 0x1b) == 0) {
+                if (first->reg & 4) {
+                    Operand_82AED5B8 *swap = instruction->sources[0];
+
+                    instruction->sources[0] = instruction->sources[1];
+                    instruction->sources[1] = swap;
                 }
-                uVar18 = fn_82AEB828(param_1,pvVar5,param_3,pvVar12,uVar9);
-              }
+                opcode = 0x39;
+            } else {
+                goto split;
             }
-            else {
-              uVar18 = fn_82AEB678(param_1,pvVar5,param_3,pvVar12,uVar9);
+            fn_82AECA70(context, instruction, opcode, list);
+            goto after_switch;
+        }
+    split:
+        opcode = instruction->opcode == 1 ? 0x21 : 0x23;
+        fn_82AECC50(context, instruction, opcode, list, 1);
+        goto after_switch;
+    case 3:
+    case 4:
+        opcode = 0x25 + ((instruction->opcode == 3) ^ 1);
+        first = instruction->sources[0];
+        second = instruction->sources[1];
+        if (first->def == second->def && first->reg == second->reg) {
+            fn_82AECA70(context, instruction, opcode, list);
+        } else {
+            fn_82AECC50(context, instruction, opcode, list, 0);
+        }
+        goto after_switch;
+    case 5:
+        opcode = 0x27;
+        break;
+    case 6:
+        opcode = 0x28;
+        break;
+    case 7:
+        opcode = 0x29;
+        break;
+    case 8:
+        opcode = 0x2a;
+        break;
+    case 0x19:
+        second = instruction->sources[1];
+        count = second->kind;
+        for (i = 0, shift = 0; i < count; i++, shift += 2) {
+            if ((double)fn_82B80C68(((const float *)second->def)[11 + ((second->swizzle >> shift) & 3)],
+                                    second->reg) != 1.0) {
+                break;
             }
-            fn_82AEAB00(param_1,uVar18,param_2,uVar11,lVar20,uVar21);
-            lVar20 = lVar20 + 1;
-          }
-          if (uVar11 != 0) {
-            uVar11 = uVar11 & 0xfffffffe;
-            *(uint *)(uVar11 + 0x24) = *param_3;
-            *(uint *)(*param_3 & 0xfffffffe) = uVar11;
-            *(uint *)(uVar11 + 0x28) = (uint)(param_3 + -9) | 1;
-            *param_3 = uVar11 + 0x28;
-          }
-          goto LAB_82aedb48;
         }
-      }
-    }
-    if (ZEXT48(pvVar2) == (ulonglong)uVar23) {
-      uVar14 = *puVar1;
-      if (((uVar14 ^ *puVar4) & 0x1f) == 0) {
-        iVar17 = 0x20;
-        if ((*(uint *)((int)param_2 + 8) & 0x3f80) != 0x80) {
-          iVar17 = 0x22;
+        if (i == count) {
+            opcode = 0x47;
+        } else {
+            opcode = 0x43;
         }
-      }
-      else {
-        if (((*(uint *)((int)param_2 + 8) & 0x3f80) != 0x80) || (((uVar14 ^ *puVar4) & 0x1b) != 0))
-        goto LAB_82aed9fc;
-        if ((uVar14 & 4) != 0) {
-          uVar3 = *(undefined4 *)((int)param_2 + 0x30);
-          *(undefined4 *)((int)param_2 + 0x30) = *(undefined4 *)((int)param_2 + 0x2c);
-          *(undefined4 *)((int)param_2 + 0x2c) = uVar3;
+
+        break;
+    case 0x1a:
+        opcode = 0x44;
+        break;
+    case 0x1b:
+        opcode = 0x45;
+        break;
+    case 0x1c:
+        opcode = 0x46;
+        break;
+    case 9:
+        opcode = 0x2b;
+        break;
+    case 10:
+        opcode = 0x2c;
+        break;
+    case 11:
+        opcode = 0x2d;
+        break;
+    default:
+        fn_82AA66A8(context, 0xdac, "smash vector instruction to scalars");
+    }
+
+    fn_82AEC860(context, instruction, opcode, list);
+after_switch:
+    for (scalar = ListFirst_82AED5B8(list); scalar != 0 && ListNext_82AED5B8(scalar) != 0;
+         scalar = ListNext_82AED5B8(scalar)) {
+        fn_82AE93B0(scalar);
+        if (scalar->opcode == 0x6e) {
+            fn_82B0FC78(context, scalar);
+            scalar->moved = 1;
+        } else {
+            fn_82AD1B28(scalar);
+            scalar->moved = 1;
         }
-        iVar17 = 0x39;
-      }
-LAB_82aed9e8:
-      fn_82AECA70(pvVar10,param_2,iVar17,param_3);
-      goto LAB_82aedb48;
     }
-LAB_82aed9fc:
-    iVar17 = 0x21;
-    if ((*(uint *)((int)param_2 + 8) & 0x3f80) != 0x80) {
-      iVar17 = 0x23;
-    }
-    uVar18 = 1;
-    goto LAB_82aeda18;
-  case 3:
-  case 4:
-    iVar17 = (uVar14 == 3 ^ 1) + 0x25;
-    if (((*(uint **)((int)param_2 + 0x2c))[3] == (*(uint **)((int)param_2 + 0x30))[3]) &&
-       (((**(uint **)((int)param_2 + 0x2c) ^ **(uint **)((int)param_2 + 0x30)) & 0x1f) == 0))
-    goto LAB_82aed9e8;
-    uVar18 = 0;
-LAB_82aeda18:
-    fn_82AECC50(param_1,param_2,iVar17,param_3,uVar18);
-    goto LAB_82aedb48;
-  case 5:
-    iVar17 = 0x27;
-    break;
-  case 6:
-    iVar17 = 0x28;
-    break;
-  case 7:
-    iVar17 = 0x29;
-    break;
-  case 8:
-    iVar17 = 0x2a;
-    break;
-  case 9:
-    iVar17 = 0x2b;
-    break;
-  case 10:
-    iVar17 = 0x2c;
-    break;
-  case 0xb:
-    iVar17 = 0x2d;
-    break;
-  default:
-    fn_82AA66A8(param_1,0xdac,0xffffffff820d7cd8);
-    return;
-  case 0x19:
-    puVar4 = *(uint **)((int)param_2 + 0x30);
-    uVar23 = 0;
-    uVar14 = *puVar4 >> 0x19 & 7;
-    if (uVar14 != 0) {
-      uVar11 = 0;
-      dVar24 = 1.0;
-      do {
-        fVar25 = fn_82B80C68(*(float *)((((*puVar4 >> 5 & 0xff) >> (uVar11 & 0x3f) & 3) + 0xb) * 4 +
-                                       puVar4[3]),(uint)param_1);
-        if ((double)fVar25 != dVar24) break;
-        uVar23 = uVar23 + 1;
-        uVar11 = uVar11 + 2;
-      } while (uVar23 < uVar14);
-    }
-    if (uVar23 == uVar14) {
-      iVar17 = 0x47;
-    }
-    else {
-      iVar17 = 0x43;
-    }
-    break;
-  case 0x1a:
-    iVar17 = 0x44;
-    break;
-  case 0x1b:
-    iVar17 = 0x45;
-    break;
-  case 0x1c:
-    iVar17 = 0x46;
-  }
-  fn_82AEC860(pvVar10,param_2,iVar17,param_3);
-LAB_82aedb48:
-  pvVar5 = (void *)param_3[1];
-  if ((((uint)pvVar5 & 1) == 0) && (pvVar5 != (void *)0x0)) {
-    while( true ) {
-      uVar14 = *(uint *)(((uint)pvVar5 & 0xfffffffe) + 0x28);
-      if (((uVar14 & 1) != 0) || (uVar14 == 0)) break;
-      fn_82AE93B0(pvVar5);
-      if ((*(uint *)((int)pvVar5 + 8) & 0x3f80) == 0x3700) {
-        fn_82B0FC78(pvVar10,pvVar5);
-      }
-      else {
-        fn_82AD1B28(pvVar5);
-      }
-      *(uint *)((int)pvVar5 + 8) = *(uint *)((int)pvVar5 + 8) | 0x1000000;
-      pvVar5 = *(void **)(((uint)pvVar5 & 0xfffffffe) + 0x28);
-      if (((uint)pvVar5 & 1) != 0) {
-        return;
-      }
-      if (pvVar5 == (void *)0x0) {
-        return;
-      }
-    }
-  }
-  return;
 }

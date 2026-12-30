@@ -1,183 +1,188 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Source_82C1F3F8 Source_82C1F3F8;
 
-extern unsigned int DAT_0000000b;
-extern long fn_82C10AD0();
-extern unsigned __int64 fn_82C10B28();
-extern int fn_82C1EAB8();
-extern int fn_82C1EFD0();
-extern unsigned int lbl_820ED318;
-extern int memset();
+struct Source_82C1F3F8 {
+    void *functions[3];                                       /* 0x00 */
+    int (*Begin)(Source_82C1F3F8 *source, unsigned int size); /* 0x0c */
+    void *function10;                                         /* 0x10 */
+    int (*Skip)(Source_82C1F3F8 *source, unsigned int size);  /* 0x14 */
+};
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct Content_82C1F3F8 {
+    unsigned int typeLength;  /* 0x00 */
+    char *type;               /* 0x04 */
+    unsigned int nameLength;  /* 0x08 */
+    void *name;               /* 0x0c */
+    unsigned int keyLength;   /* 0x10 */
+    void *key;                /* 0x14 */
+    unsigned int reserved[2]; /* 0x18 */
+} Content_82C1F3F8;
 
-int fn_82C1F3F8(void *param_1,longlong param_2)
+typedef struct Extension_82C1F3F8 {
+    Content_82C1F3F8 *content; /* 0x00 */
+    int fields[3];             /* 0x04 */
+} Extension_82C1F3F8;
 
+typedef struct Header_82C1F3F8 {
+    char pad0[0x3c];
+    short contentCount; /* 0x3c */
+    char pad3e[0x44 - 0x3e];
+    int protectedContent; /* 0x44 */
+    char pad48[0x78 - 0x48];
+    Extension_82C1F3F8 *extension; /* 0x78 */
+} Header_82C1F3F8;
+
+typedef struct Stream_82C1F3F8 {
+    Source_82C1F3F8 *source;   /* 0x00 */
+    Header_82C1F3F8 *header;   /* 0x04 */
+    unsigned __int64 position; /* 0x08 */
+    char pad10[0xe0 - 0x10];
+    void *allocator; /* 0xe0 */
+} Stream_82C1F3F8;
+
+typedef struct Reader_82C1F3F8 {
+    char pad0[0x1c];
+    Stream_82C1F3F8 *stream; /* 0x1c */
+} Reader_82C1F3F8;
+
+extern int fn_82C10AD0(void *allocator, int tag, unsigned int size, void *out);
+extern int fn_82C10B28(void *allocator, int tag, void *p);
+extern int fn_82C1EAB8(Reader_82C1F3F8 *self, unsigned int *out, unsigned char **data, unsigned int *count,
+                       unsigned int *remaining);
+extern int fn_82C1EFD0(Reader_82C1F3F8 *self, void *dst, unsigned int limit, unsigned char **data,
+                       unsigned int *count, unsigned int *remaining);
+extern void *memset(void *dst, int value, unsigned int size);
+extern int strcmp(const char *a, const char *b);
+extern char lbl_820ED318[];
+
+int fn_82C1F3F8(Reader_82C1F3F8 *self, unsigned int objectSize)
 {
-  byte bVar1;
-  byte bVar2;
-  int *piVar3;
-  int *piVar4;
-  uint *puVar5;
-  int iVar6;
-  byte *pbVar7;
-  undefined4 *puVar9;
-  ulonglong uVar8;
-  byte *pbVar10;
-  ulonglong uVar11;
-  uint *puVar12;
-  uint *puVar13;
-  longlong lVar14;
-  uint uStack_60;
-  undefined4 uStack_5c;
-  undefined4 auStack_58 [4];
-  
-  piVar3 = *(int **)((int)param_1 + 0x1c);
-  uVar11 = param_2 - 0x18;
-  auStack_58[0] = 0;
-  uStack_60 = 0;
-  uStack_5c = (undefined4)uVar11;
-  iVar6 = (**(code **)(*piVar3 + 0xc))(*piVar3,uVar11);
-  if (iVar6 < 0) {
-    return iVar6;
-  }
-  iVar6 = piVar3[1];
-  if (0 < *(short *)(iVar6 + 0x3c)) {
-    return -0x7faffff4;
-  }
-  if (*(int *)(iVar6 + 0x78) == 0) {
-    iVar6 = fn_82C10AD0((void *)piVar3[0x38],&DAT_0000000b,0x10,(void *)(iVar6 + 0x78));
-    if (iVar6 < 0) {
-      return iVar6;
+    Stream_82C1F3F8 *stream = self->stream;
+    unsigned int size = objectSize - 0x18;
+    unsigned int used = 0;
+    unsigned int next = 0;
+    unsigned int count = 0;
+    unsigned int remaining = size;
+    unsigned char *data = 0;
+    Content_82C1F3F8 *content = 0;
+    Extension_82C1F3F8 *extension;
+    unsigned int skip;
+    unsigned int *words;
+    int i;
+    int hr;
+
+    hr = stream->source->Begin(stream->source, size);
+    if (hr < 0)
+        goto exit;
+    if (stream->header->contentCount > 0) {
+        hr = 0x8050000c;
+        goto exit;
     }
-    puVar9 = *(undefined4 **)(piVar3[1] + 0x78);
-    *puVar9 = 0;
-    puVar9[1] = 0;
-    puVar9[2] = 0;
-    puVar9[3] = 0;
-  }
-  piVar4 = *(int **)(piVar3[1] + 0x78);
-  if (*piVar4 != 0) {
-    return -0x7faffff4;
-  }
-  iVar6 = fn_82C10AD0((void *)piVar3[0x38],&DAT_0000000b,0x20,piVar4);
-  if (iVar6 < 0) {
-    return iVar6;
-  }
-  puVar9 = (undefined4 *)(*piVar4 + -4);
-  lVar14 = 8;
-  do {
-    puVar9 = puVar9 + 1;
-    *puVar9 = 0;
-    lVar14 = lVar14 + -1;
-  } while (lVar14 != 0);
-  puVar5 = (uint *)*piVar4;
-  if (3 < (uVar11 & 0xffffffff)) {
-    puVar12 = puVar5 + 4;
-    iVar6 = fn_82C1EAB8(param_1,puVar12,auStack_58,&uStack_60,&uStack_5c);
-    if (iVar6 < 0) goto LAB_82c1f7ac;
-    uVar8 = 4;
-    if (*puVar12 != 0) {
-      puVar13 = puVar5 + 5;
-      iVar6 = fn_82C10AD0((void *)piVar3[0x38],&DAT_0000000b,*puVar12,puVar13);
-      if (iVar6 < 0) goto LAB_82c1f7ac;
-      memset(*puVar13,0,*puVar12);
-      uVar8 = (ulonglong)*puVar12 + 4;
-      if ((uVar11 & 0xffffffff) < (uVar8 & 0xffffffff)) goto LAB_82c1f7a4;
-      iVar6 = fn_82C1EFD0(param_1,(void *)*puVar13,*puVar12,auStack_58,&uStack_60,&uStack_5c);
-      if (iVar6 < 0) goto LAB_82c1f7ac;
+    if (stream->header->extension == 0) {
+        hr = fn_82C10AD0(stream->allocator, 0xb, 0x10, &stream->header->extension);
+        if (hr < 0)
+            goto exit;
+        extension = stream->header->extension;
+        extension->content = 0;
+        extension->fields[0] = 0;
+        extension->fields[1] = 0;
+        extension->fields[2] = 0;
     }
-    uVar8 = uVar8 + 4;
-    if ((uVar8 & 0xffffffff) <= (uVar11 & 0xffffffff)) {
-      iVar6 = fn_82C1EAB8(param_1,puVar5,auStack_58,&uStack_60,&uStack_5c);
-      if (iVar6 < 0) goto LAB_82c1f7ac;
-      if (*puVar5 != 0) {
-        puVar12 = puVar5 + 1;
-        iVar6 = fn_82C10AD0((void *)piVar3[0x38],&DAT_0000000b,*puVar5,puVar12);
-        if (iVar6 < 0) goto LAB_82c1f7ac;
-        memset(*puVar12,0,*puVar5);
-        uVar8 = uVar8 + *puVar5;
-        if ((uVar11 & 0xffffffff) < (uVar8 & 0xffffffff)) goto LAB_82c1f7a4;
-        iVar6 = fn_82C1EFD0(param_1,(void *)*puVar12,*puVar5,auStack_58,&uStack_60,&uStack_5c);
-        if (iVar6 < 0) goto LAB_82c1f7ac;
-      }
-      uVar8 = uVar8 + 4;
-      if ((uVar8 & 0xffffffff) <= (uVar11 & 0xffffffff)) {
-        puVar12 = puVar5 + 2;
-        iVar6 = fn_82C1EAB8(param_1,puVar12,auStack_58,&uStack_60,&uStack_5c);
-        if (iVar6 < 0) goto LAB_82c1f7ac;
-        if (*puVar12 != 0) {
-          puVar13 = puVar5 + 3;
-          iVar6 = fn_82C10AD0((void *)piVar3[0x38],&DAT_0000000b,*puVar12,puVar13);
-          if (iVar6 < 0) goto LAB_82c1f7ac;
-          memset(*puVar13,0,*puVar12);
-          uVar8 = uVar8 + *puVar12;
-          if ((uVar11 & 0xffffffff) < (uVar8 & 0xffffffff)) goto LAB_82c1f7a4;
-          iVar6 = fn_82C1EFD0(param_1,(void *)*puVar13,*puVar12,auStack_58,&uStack_60,&uStack_5c);
-          if (iVar6 < 0) goto LAB_82c1f7ac;
-        }
-        pbVar10 = (byte *)puVar5[1];
-        if (pbVar10 != (byte *)0x0) {
-          pbVar7 = &lbl_820ED318;
-          do {
-            bVar1 = *pbVar10;
-            bVar2 = *pbVar7;
-            if (bVar1 == 0) break;
-            pbVar10 = pbVar10 + 1;
-            pbVar7 = pbVar7 + 1;
-          } while (bVar1 == bVar2);
-          if (bVar1 == bVar2) {
-            *(undefined4 *)(piVar3[1] + 0x44) = 1;
-          }
-        }
-        uVar8 = (uVar11 - uStack_60) - uVar8;
-        if (uVar8 == 0) {
-LAB_82c1f788:
-          *(short *)(piVar3[1] + 0x3c) = *(short *)(piVar3[1] + 0x3c) + 1;
-          return iVar6;
-        }
-        iVar6 = (**(code **)(*piVar3 + 0x14))(*piVar3,uVar8);
-        if (-1 < iVar6) {
-          *(ulonglong *)(piVar3 + 2) = (uVar8 & 0xffffffff) + *(longlong *)(piVar3 + 2);
-          goto LAB_82c1f788;
-        }
-        goto LAB_82c1f7ac;
-      }
+    extension = stream->header->extension;
+    if (extension->content != 0) {
+        hr = 0x8050000c;
+        goto exit;
     }
-  }
-LAB_82c1f7a4:
-  iVar6 = -0x7faffff4;
-LAB_82c1f7ac:
-  if (puVar5 == (uint *)0x0) {
-    return iVar6;
-  }
-  if (puVar5[1] != 0) {
-    fn_82C10B28((ulonglong)(uint)piVar3[0x38],0xb,puVar5 + 1);
-  }
-  if (puVar5[3] != 0) {
-    fn_82C10B28((ulonglong)(uint)piVar3[0x38],0xb,puVar5 + 3);
-  }
-  if (puVar5[5] != 0) {
-    fn_82C10B28((ulonglong)(uint)piVar3[0x38],0xb,puVar5 + 5);
-    return iVar6;
-  }
-  return iVar6;
+    hr = fn_82C10AD0(stream->allocator, 0xb, 0x20, &extension->content);
+    if (hr < 0)
+        goto exit;
+    words = (unsigned int *)extension->content;
+    for (i = 0; i < 8; i++)
+        words[i] = 0;
+    content = extension->content;
+
+    if (size >= 4) {
+        hr = fn_82C1EAB8(self, &content->keyLength, &data, &count, &remaining);
+        if (hr < 0)
+            goto fail;
+        used = 4;
+        if (content->keyLength != 0) {
+            hr = fn_82C10AD0(stream->allocator, 0xb, content->keyLength, &content->key);
+            if (hr < 0)
+                goto fail;
+            memset(content->key, 0, content->keyLength);
+            next = content->keyLength + 4;
+            if (next > size)
+                goto bad;
+            hr = fn_82C1EFD0(self, content->key, content->keyLength, &data, &count, &remaining);
+            if (hr < 0)
+                goto fail;
+            used = next;
+        }
+
+        used += 4;
+        if (used > size)
+            goto bad;
+        hr = fn_82C1EAB8(self, &content->typeLength, &data, &count, &remaining);
+        if (hr < 0)
+            goto fail;
+        if (content->typeLength != 0) {
+            hr = fn_82C10AD0(stream->allocator, 0xb, content->typeLength, &content->type);
+            if (hr < 0)
+                goto fail;
+            memset(content->type, 0, content->typeLength);
+            used += content->typeLength;
+            if (used > size)
+                goto bad;
+            hr = fn_82C1EFD0(self, content->type, content->typeLength, &data, &count, &remaining);
+            if (hr < 0)
+                goto fail;
+        }
+
+        if (used + 4 > size)
+            goto bad;
+        hr = fn_82C1EAB8(self, &content->nameLength, &data, &count, &remaining);
+        if (hr < 0)
+            goto fail;
+        used += 4;
+        if (content->nameLength != 0) {
+            hr = fn_82C10AD0(stream->allocator, 0xb, content->nameLength, &content->name);
+            if (hr < 0)
+                goto fail;
+            memset(content->name, 0, content->nameLength);
+            next = used + content->nameLength;
+            if (next > size)
+                goto bad;
+            hr = fn_82C1EFD0(self, content->name, content->nameLength, &data, &count, &remaining);
+            if (hr < 0)
+                goto fail;
+            used = next;
+        }
+
+        if (content->type != 0 && strcmp(content->type, lbl_820ED318) == 0)
+            stream->header->protectedContent = 1;
+
+        skip = size - count - used;
+        if (skip != 0) {
+            hr = stream->source->Skip(stream->source, skip);
+            if (hr < 0)
+                goto fail;
+            stream->position += skip;
+        }
+        stream->header->contentCount++;
+        return hr;
+    }
+
+bad:
+    hr = 0x8050000c;
+fail:
+    if (content != 0) {
+        if (content->type != 0)
+            fn_82C10B28(stream->allocator, 0xb, &content->type);
+        if (content->name != 0)
+            fn_82C10B28(stream->allocator, 0xb, &content->name);
+        if (content->key != 0)
+            fn_82C10B28(stream->allocator, 0xb, &content->key);
+    }
+exit:
+    return hr;
 }

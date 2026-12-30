@@ -1,140 +1,217 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Event_822A98E0 {
+    const char *name;
+    int kind;
+} Event_822A98E0;
 
-extern void fn_822A96A8();
-extern int fn_822A9B80();
+typedef struct EventVector_822A98E0 {
+    Event_822A98E0 *first;
+    Event_822A98E0 *last;
+    Event_822A98E0 *end;
+} EventVector_822A98E0;
 
-/* WARNING: Inlined function: __savegprlr_24 */
-/* WARNING: Removing unreachable block (ram,0x822a992c) */
+typedef struct ItemData_822A98E0 {
+    char name[0xa0];
+    unsigned int bit; /* 0xa0 */
+} ItemData_822A98E0;
 
-void fn_822A98E0(void *param_1,int *param_2)
+typedef struct Item_822A98E0 {
+    ItemData_822A98E0 *data;
+    int f4;
+    int f8;
+    int fC;
+} Item_822A98E0;
 
+typedef struct ItemVector_822A98E0 {
+    Item_822A98E0 *first;
+    Item_822A98E0 *last;
+    Item_822A98E0 *end;
+} ItemVector_822A98E0;
+
+typedef struct String_822A98E0 {
+    union {
+        char buf[16];
+        const char *ptr;
+    } bx;
+    unsigned int size;
+    unsigned int res;
+} String_822A98E0;
+
+typedef struct BitSet_822A98E0 {
+    char pad0[8];
+    unsigned char *bits;
+} BitSet_822A98E0;
+
+typedef struct Ctx_822A98E0 {
+    char pad0[0xf0];
+    BitSet_822A98E0 *bs;
+} Ctx_822A98E0;
+
+typedef struct Self_822A98E0 {
+    char pad0[0x38];
+    int f38;                     /* 0x38 */
+    char pad3c[0x68 - 0x3c];
+    int f68;                     /* 0x68 */
+    int pad6c;
+    String_822A98E0 name;        /* 0x70 */
+    int pad88;
+    ItemVector_822A98E0 items;   /* 0x8c */
+    int pad98;
+    EventVector_822A98E0 events; /* 0x9c */
+} Self_822A98E0;
+
+typedef struct Source_822A98E0 Source_822A98E0;
+
+typedef struct SourceVtbl_822A98E0 {
+    char pad0[0xac];
+    void (*GetEvents)(Source_822A98E0 *source, const char **name, EventVector_822A98E0 *out);
+} SourceVtbl_822A98E0;
+
+struct Source_822A98E0 {
+    SourceVtbl_822A98E0 *vt;
+};
+
+extern void fn_822A96A8(Self_822A98E0 *self, unsigned int index, int flag);
+extern Ctx_822A98E0 *fn_822A9B80(void);
+
+static __forceinline const char *StringData(const String_822A98E0 *s)
 {
-  char cVar1;
-  char *pcVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  int iVar5;
-  char *pcVar6;
-  uint uVar7;
-  char cVar8;
-  char cVar9;
-  uint uVar10;
-  int iVar11;
-  int *piVar12;
-  uint uVar13;
-  int *piVar14;
-  undefined4 *apuStack_50 [2];
-  
-  apuStack_50[0] = (undefined4 *)((int)param_1 + 0x70);
-  if (0xf < *(uint *)((int)param_1 + 0x84)) {
-    apuStack_50[0] = (undefined4 *)*apuStack_50[0];
-  }
-  piVar12 = (int *)((int)param_1 + 0x9c);
-  iVar3 = *(int *)((int)param_1 + 0x9c);
-  if (iVar3 != *(int *)((int)param_1 + 0xa0)) {
-    for (iVar11 = iVar3; iVar11 != *(int *)((int)param_1 + 0xa0); iVar11 = iVar11 + 8) {
+    return s->res >= 16 ? s->bx.ptr : s->bx.buf;
+}
+
+static __forceinline Event_822A98E0 *CopyEvents(Event_822A98E0 *src, Event_822A98E0 *end,
+                                                Event_822A98E0 *dst)
+{
+    for (; src != end; src++, dst++) {
+        *dst = *src;
     }
-    *(int *)((int)param_1 + 0xa0) = iVar3;
-  }
-  (**(code **)(*param_2 + 0xac))(param_2,apuStack_50,piVar12);
-  iVar3 = *piVar12;
-  uVar10 = 0;
-  if (*(int *)((int)param_1 + 0xa0) - iVar3 >> 3 != 0) {
-    iVar11 = 0;
-    do {
-      iVar5 = ((undefined4 *)(iVar11 + iVar3))[1];
-      if ((iVar5 != 1) && (iVar5 != 2)) {
-        if (iVar5 == 3) {
-          iVar3 = *(int *)((int)param_1 + 0x8c);
-          uVar7 = 0;
-          if (*(int *)((int)param_1 + 0x90) - iVar3 >> 4 != 0) {
-            iVar5 = 0;
-            do {
-              iVar3 = iVar5 + iVar3;
-              uVar7 = uVar7 + 1;
-              iVar5 = iVar5 + 0x10;
-              *(undefined4 *)(iVar3 + 0xc) = 0;
-              *(undefined4 *)(iVar3 + 8) = 0;
-              iVar3 = *(int *)((int)param_1 + 0x8c);
-            } while (uVar7 < (uint)(*(int *)((int)param_1 + 0x90) - iVar3 >> 4));
-          }
+    return dst;
+}
+
+static __forceinline void DestroyEvents(Event_822A98E0 *first, Event_822A98E0 *last)
+{
+    for (; first != last; first++) {
+    }
+}
+
+static __forceinline void EraseEvents(EventVector_822A98E0 *vec, Event_822A98E0 *first,
+                                      Event_822A98E0 *last)
+{
+    if (first != last) {
+        Event_822A98E0 *newLast = CopyEvents(last, vec->last, first);
+
+        DestroyEvents(newLast, vec->last);
+        vec->last = newLast;
+    }
+}
+
+static __forceinline void ClearEvents(EventVector_822A98E0 *vec)
+{
+    EraseEvents(vec, vec->first, vec->last);
+}
+
+static __forceinline unsigned int EventCount(EventVector_822A98E0 *vec)
+{
+    Event_822A98E0 *first = vec->first;
+
+    return (unsigned int)(vec->last - first);
+}
+
+static __forceinline unsigned int ItemCount(ItemVector_822A98E0 *vec)
+{
+    Item_822A98E0 *first = vec->first;
+
+    return (unsigned int)(vec->last - first);
+}
+
+static __forceinline int StrCmp(const char *a, const char *b)
+{
+    unsigned char cb = (unsigned char)*b;
+    unsigned char ca = (unsigned char)*a;
+
+    while (cb == ca) {
+        b++;
+        a++;
+        if (cb == 0) {
+            return 0;
         }
-        else {
-          pcVar2 = *(char **)(iVar11 + iVar3);
-          if (pcVar2 != (char *)0x0) {
-            puVar4 = *(undefined4 **)((int)param_1 + 0x8c);
-            uVar13 = 0;
-            uVar7 = *(int *)((int)param_1 + 0x90) - (int)puVar4 >> 4;
-            if (uVar7 != 0) {
-              cVar1 = *pcVar2;
-              do {
-                cVar9 = *(char *)*puVar4;
-                cVar8 = cVar1;
-                if (cVar1 == cVar9) {
-                  pcVar6 = pcVar2;
-                  do {
-                    pcVar6 = pcVar6 + 1;
-                    if (cVar8 == '\0') goto LAB_822a9a9c;
-                    cVar8 = *pcVar6;
-                    cVar9 = pcVar6[(int)*puVar4 - (int)pcVar2];
-                  } while (cVar8 == cVar9);
+        cb = (unsigned char)*b;
+        ca = (unsigned char)*a;
+    }
+    return cb - ca;
+}
+
+static __forceinline int FindItem(Self_822A98E0 *self, const char *name)
+{
+    unsigned int i;
+    unsigned int count;
+
+    if (name != 0) {
+        count = ItemCount(&self->items);
+        for (i = 0; i < count; i++) {
+            if (StrCmp(self->items.first[i].data->name, name) == 0) {
+                return (int)i;
+            }
+        }
+    }
+    return -1;
+}
+
+void fn_822A98E0(Self_822A98E0 *self, Source_822A98E0 *source)
+{
+    const char *name;
+    unsigned int i;
+
+    name = StringData(&self->name);
+    ClearEvents(&self->events);
+    source->vt->GetEvents(source, &name, &self->events);
+    for (i = 0; i < EventCount(&self->events); i++) {
+        int kind = self->events.first[i].kind;
+
+        if (kind == 1 || kind == 2) {
+            continue;
+        }
+        if (kind == 3) {
+            ItemVector_822A98E0 *items = &self->items;
+            unsigned int j;
+
+            for (j = 0; j < ItemCount(items); j++) {
+                Item_822A98E0 *item = &items->first[j];
+
+                item->f8 = 0;
+                item->fC = 0;
+            }
+        } else {
+            int idx = FindItem(self, self->events.first[i].name);
+
+            if (idx != -1) {
+                Item_822A98E0 *item = &self->items.first[idx];
+
+                if (kind == 7) {
+                    if (item->fC == 0) {
+                        Ctx_822A98E0 *ctx;
+
+                        item->fC = 1;
+                        item->f8 = 1;
+                        ctx = fn_822A9B80();
+                        if (ctx != 0) {
+                            unsigned int bit = item->data->bit;
+
+                            if (bit != 0) {
+                                BitSet_822A98E0 *bs = ctx->bs;
+                                bs->bits[bit >> 3] |= 1 << (bit & 7);
+                            }
+                        }
+                        if (self->f68 != 0) {
+                            fn_822A96A8(self, (unsigned int)idx, 0);
+                        }
+                    } else if (item->f8 == 0 && self->f38 == 0) {
+                        item->f8 = 1;
+                        if (self->f68 != 0) {
+                            fn_822A96A8(self, (unsigned int)idx, 1);
+                        }
+                    }
                 }
-                if (cVar8 == cVar9) goto LAB_822a9a9c;
-                uVar13 = uVar13 + 1;
-                puVar4 = puVar4 + 4;
-              } while (uVar13 < uVar7);
             }
-          }
-          uVar13 = 0xffffffff;
-LAB_822a9a9c:
-          if ((uVar13 != 0xffffffff) &&
-             (piVar14 = (int *)(uVar13 * 0x10 + *(int *)((int)param_1 + 0x8c)), iVar5 == 7)) {
-            if (piVar14[3] == 0) {
-              piVar14[3] = 1;
-              piVar14[2] = 1;
-              iVar3 = fn_822A9B80();
-              if ((iVar3 != 0) && (uVar7 = *(uint *)(*piVar14 + 0xa0), uVar7 != 0)) {
-                iVar3 = *(int *)(*(int *)(iVar3 + 0xf0) + 8);
-                *(byte *)((uVar7 >> 3) + iVar3) =
-                     (byte)(1 << (uVar7 & 7)) | *(byte *)((uVar7 >> 3) + iVar3);
-              }
-              if (*(int *)((int)param_1 + 0x68) != 0) {
-                iVar3 = 0;
-LAB_822a9b48:
-                fn_822A96A8(param_1,uVar13,iVar3);
-              }
-            }
-            else if (((piVar14[2] == 0) && (*(int *)((int)param_1 + 0x38) == 0)) &&
-                    (piVar14[2] = 1, *(int *)((int)param_1 + 0x68) != 0)) {
-              iVar3 = 1;
-              goto LAB_822a9b48;
-            }
-          }
         }
-      }
-      iVar3 = *piVar12;
-      uVar10 = uVar10 + 1;
-      iVar11 = iVar11 + 8;
-    } while (uVar10 < (uint)(*(int *)((int)param_1 + 0xa0) - iVar3 >> 3));
-  }
-  return;
+    }
 }

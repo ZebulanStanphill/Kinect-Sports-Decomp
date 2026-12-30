@@ -1,324 +1,350 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Value_826B3E08 {
+    unsigned char type;
+    char data[15];
+} Value_826B3E08;
 
-extern void fn_826944C8();
-extern unsigned __int64 fn_82695370();
-extern int fn_826959C8();
-extern int fn_82695FA0();
-extern void fn_82696330();
-extern void fn_82696480();
-extern unsigned int fn_82696610();
-extern int fn_82696AD0();
-extern int fn_826A18A8();
-extern int fn_826A8C78();
-extern int fn_826B3660();
-extern int fn_826B3798();
-extern int fn_826BD868();
-extern unsigned int lbl_83155AA0;
+typedef struct String_826B3E08 {
+    const char *text; /* 0x0 */
+    int pad4;
+    int refs; /* 0x8 */
+    int padc;
+    unsigned int length; /* 0x10 */
+} String_826B3E08;
 
-/* WARNING: Inlined function: __savegprlr_20 */
+typedef struct Object_826B3E08 Object_826B3E08;
 
-int fn_826B3E08(void *param_1,undefined4 *param_2,char param_3,int *param_4)
+typedef struct ObjectVtbl_826B3E08 {
+    void *slots0[2];
+    int (*GetKind)(Object_826B3E08 *self); /* 0x8 */
+    void *slots1[1];
+    unsigned char (*FindMember)(Object_826B3E08 *self, void *env, String_826B3E08 **name,
+                                Value_826B3E08 *out); /* 0x10 */
+    void *slots2[16];
+    void *(*GetRoot)(Object_826B3E08 *self, int arg); /* 0x54 */
+    void *slots3[37];
+    void *(*GetMember)(Object_826B3E08 *self, String_826B3E08 **name, int first); /* 0xec */
+} ObjectVtbl_826B3E08;
 
+struct Object_826B3E08 {
+    ObjectVtbl_826B3E08 *vtbl;
+};
+
+typedef struct State_826B3E08 {
+    char pad0[8];
+    String_826B3E08 *emptyString; /* 0x8 */
+    char padc[0xbc];
+    String_826B3E08 *thisName; /* 0xc8 */
+    char padcc[0x38];
+    char names[4]; /* 0x104 */
+} State_826B3E08;
+
+typedef struct Env_826B3E08 {
+    char pad0[0x74];
+    Object_826B3E08 *target; /* 0x74 */
+    State_826B3E08 *state;   /* 0x78 */
+    unsigned char version;   /* 0x7c */
+} Env_826B3E08;
+
+typedef struct Scope_826B3E08 {
+    char *object;
+    unsigned int flags;
+} Scope_826B3E08;
+
+typedef struct ScopeList_826B3E08 {
+    Scope_826B3E08 *data;
+    unsigned int count;
+} ScopeList_826B3E08;
+
+typedef struct PathArgs_826B3E08 {
+    String_826B3E08 **path;     /* 0x0 */
+    Value_826B3E08 *result;     /* 0x4 */
+    ScopeList_826B3E08 *scopes; /* 0x8 */
+    void **outObject;           /* 0xc */
+    Value_826B3E08 *outValue;   /* 0x10 */
+} PathArgs_826B3E08;
+
+typedef struct Tokenizer_826B3E08 {
+    const char *cur;
+    const char *end;
+    const char *seps;
+    String_826B3E08 *name;
+} Tokenizer_826B3E08;
+
+typedef struct Lookup_826B3E08 {
+    String_826B3E08 **name;
+    Value_826B3E08 *out;
+    ScopeList_826B3E08 *scopes;
+    int a;
+    int b;
+    int c;
+} Lookup_826B3E08;
+
+extern const char *lbl_83155AA0[2];
+
+extern void fn_826944C8(String_826B3E08 *s);
+extern Object_826B3E08 *fn_82695370(Value_826B3E08 *v, Env_826B3E08 *env);
+extern void fn_826959C8(Value_826B3E08 *v);
+extern void fn_82695FA0(Value_826B3E08 *dst, Value_826B3E08 *src);
+extern void fn_82696330(Value_826B3E08 *v);
+extern void fn_82696480(Value_826B3E08 *dst, void *object);
+extern unsigned int fn_82696610(Value_826B3E08 *v, Env_826B3E08 *env, Object_826B3E08 *object,
+                                Value_826B3E08 *out);
+extern Object_826B3E08 *fn_82696AD0(Value_826B3E08 *v, Env_826B3E08 *env);
+extern unsigned char fn_826A18A8(void *names, String_826B3E08 **name, int caseSensitive);
+extern unsigned char fn_826A8C78(Tokenizer_826B3E08 *tok, char *delim);
+extern Value_826B3E08 *fn_826B3660(Value_826B3E08 *out, Env_826B3E08 *env, Value_826B3E08 *v);
+extern unsigned char fn_826B3798(Env_826B3E08 *env, Lookup_826B3E08 *lookup);
+extern void *fn_826BD868(Object_826B3E08 *object);
+
+static __forceinline void ClearValue(Value_826B3E08 *v)
 {
-  undefined1 *puVar1;
-  undefined4 *puVar2;
-  bool bVar3;
-  int uVar4;
-  void *pvVar6;
-  char cVar10;
-  int iVar7;
-  int *piVar8;
-  uint uVar9;
-  char cVar11;
-  uint uVar5;
-  int lVar12;
-  int iVar13;
-  char *pcVar14;
-  char *pcVar15;
-  char cVar16;
-  char acStack_d0 [16];
-  char acStack_c0 [16];
-  char *pcStack_b0;
-  char *pcStack_ac;
-  char *pcStack_a8;
-  int iStack_a4;
-  char acStack_a0 [16];
-  undefined1 auStack_90 [16];
-  int *piStack_80;
-  char *pcStack_7c;
-  undefined4 uStack_78;
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  
-  if (*(int *)(*(int *)*param_2 + 0x10) == 0) {
-    if ((void *)param_2[1] != (void *)0x0) {
-      fn_82696480((void *)param_2[1],*(void **)((int)param_1 + 0x74));
+    fn_826959C8(v);
+    v->type = 0;
+}
+
+static __forceinline void Release(String_826B3E08 *s)
+{
+    if (--s->refs == 0) {
+        fn_826944C8(s);
     }
-    uVar4 = 1;
-  }
-  else {
-    puVar1 = (undefined1 *)param_2[4];
-    acStack_c0[0] = '\0';
-    cVar16 = '\0';
-    puVar2 = *(undefined4 **)*param_2;
-    pcVar15 = ":./";
-    pcVar14 = (char *)*puVar2;
-    iVar7 = puVar2[4];
-    if (puVar1 != (undefined1 *)0x0) {
-      fn_826959C8(puVar1);
-      *puVar1 = 0;
+}
+
+static __forceinline void AssignString(String_826B3E08 **dst, String_826B3E08 *src)
+{
+    src->refs++;
+    Release(*dst);
+    *dst = src;
+}
+
+static __forceinline void ResetOutputs(PathArgs_826B3E08 *args)
+{
+    Value_826B3E08 *value = args->outValue;
+
+    if (value != 0) {
+        ClearValue(value);
     }
-    if ((undefined4 *)param_2[3] != (undefined4 *)0x0) {
-      *(undefined4 *)param_2[3] = 0;
+    if (args->outObject != 0) {
+        *args->outObject = 0;
     }
-    if (*pcVar14 == '/') {
-      pvVar6 = (void *)(**(code **)(**(int **)((int)param_1 + 0x74) + 0x54))
-                                 (*(int **)((int)param_1 + 0x74),0);
-      fn_82696480(acStack_c0,pvVar6);
-      pcVar15 = lbl_83155AA0;
-      cVar16 = '\x01';
-      pcVar14 = pcVar14 + 1;
-      iVar7 = iVar7 + -1;
-      if (param_2[4] != 0) {
-        fn_82695FA0(param_2[4],acStack_c0);
-      }
+}
+
+static __forceinline unsigned char IsNumberType(unsigned char type)
+{
+    return type == 3 || type == 4;
+}
+
+static __forceinline unsigned char IsFunctionType(unsigned char type)
+{
+    return type == 8 || type == 11;
+}
+
+static __forceinline unsigned char IsEmptyType(unsigned char type)
+{
+    return type == 0 || type == 10;
+}
+
+static __forceinline unsigned char IsSpriteKind(int kind)
+{
+    return kind >= 2 && kind <= 5;
+}
+
+static __forceinline unsigned char IsSpecialName(Env_826B3E08 *env, String_826B3E08 **name)
+{
+    return env->state->thisName == *name || fn_826A18A8(env->state->names, name, env->version > 6);
+}
+
+static __forceinline unsigned char IsWithScope(Scope_826B3E08 *scope)
+{
+    return (unsigned char)(scope->flags >> 31);
+}
+
+static __forceinline Object_826B3E08 *ScopeObject(Scope_826B3E08 *scope)
+{
+    if (IsWithScope(scope)) {
+        return scope->object ? (Object_826B3E08 *)(scope->object + 0x10) : 0;
     }
-    else if (*pcVar14 == '.') {
-      pcVar15 = lbl_83155AA0;
-    }
-    pcStack_ac = pcVar14 + iVar7;
-    uVar4 = 1;
-    acStack_d0[0] = '\0';
-    iStack_a4 = *(int *)(*(int *)((int)param_1 + 0x78) + 8);
-    *(int *)(iStack_a4 + 8) = *(int *)(iStack_a4 + 8) + 1;
-    pcStack_b0 = pcVar14;
-    pcStack_a8 = pcVar15;
-    while (cVar11 = fn_826A8C78(&pcStack_b0,acStack_d0), iVar7 = iStack_a4, cVar11 != '\0') {
-      if (*(int *)(iStack_a4 + 0x10) != 0) {
-        if (param_4 != (int *)0x0) {
-          *(int *)(iStack_a4 + 8) = *(int *)(iStack_a4 + 8) + 1;
-          iVar13 = *param_4;
-          lVar12 = (ulonglong)*(uint *)(iVar13 + 8) - 1;
-          *(int *)(iVar13 + 8) = (int)lVar12;
-          if (lVar12 == 0) {
-            fn_826944C8(iVar13);
-          }
-          *param_4 = iVar7;
+    return scope->object ? (Object_826B3E08 *)(scope->object + 0x68) : 0;
+}
+
+int fn_826B3E08(Env_826B3E08 *env, PathArgs_826B3E08 *args, unsigned char strict, String_826B3E08 **outName)
+{
+    Value_826B3E08 target;
+    Tokenizer_826B3E08 tok;
+    char delim;
+    char sep;
+    const char *text;
+    const char *seps;
+    int length;
+    unsigned char haveTarget;
+    int first;
+    Value_826B3E08 *outValue;
+
+    if ((*args->path)->length == 0) {
+        if (args->result != 0) {
+            fn_82696480(args->result, env->target);
         }
-        cVar11 = '\0';
-        acStack_a0[0] = '\0';
-        if (acStack_c0[0] == '\a') {
-LAB_826b3fec:
-          if (cVar16 == '\0') {
-            if ((param_2[2] != 0) && (*(int *)(param_2[2] + 4) != 0)) {
-              iVar13 = ((int *)param_2[2])[1] * 8 + *(int *)param_2[2];
-              iVar7 = *(int *)(iVar13 + -8);
-              if (*(int *)(iVar13 + -4) < 0) {
-                if (iVar7 == 0) {
-LAB_826b4048:
-                  piVar8 = (int *)0x0;
+        return 1;
+    }
+
+    target.type = 0;
+    haveTarget = 0;
+    seps = ":./";
+    text = (*args->path)->text;
+    length = (*args->path)->length;
+    ResetOutputs(args);
+    if (*text == '/') {
+        fn_82696480(&target, env->target->vtbl->GetRoot(env->target, 0));
+        haveTarget = 1;
+        text++;
+        length--;
+        seps = lbl_83155AA0[0];
+        if (args->outValue != 0) {
+            fn_82695FA0(args->outValue, &target);
+        }
+    } else if (*text == '.') {
+        seps = lbl_83155AA0[0];
+    }
+
+    tok.cur = text;
+    tok.end = text + length;
+    tok.seps = seps;
+    tok.name = env->state->emptyString;
+    delim = 0;
+    first = 1;
+    tok.name->refs++;
+    while (fn_826A8C78(&tok, &delim)) {
+        if (tok.name->length != 0) {
+            Value_826B3E08 member;
+            unsigned char found;
+
+            if (outName != 0) {
+                AssignString(outName, tok.name);
+            }
+            found = 0;
+            member.type = 0;
+            if (target.type == 7 || (!haveTarget && IsSpecialName(env, &tok.name))) {
+                Object_826B3E08 *object;
+
+                if (!haveTarget) {
+                    if (args->scopes != 0 && args->scopes->count > 0) {
+                        Object_826B3E08 *scope = ScopeObject(&args->scopes->data[args->scopes->count - 1]);
+
+                        if (IsSpriteKind(scope->vtbl->GetKind(scope))) {
+                            fn_82696480(&target, fn_826BD868(scope));
+                        }
+                    }
+                    if (IsEmptyType(target.type)) {
+                        fn_82696480(&target, env->target);
+                    }
+                    haveTarget = 1;
                 }
-                else {
-                  piVar8 = (int *)(iVar7 + 0x10);
+                object = fn_82695370(&target, env);
+                if (object != 0) {
+                    void *member_object = object->vtbl->GetMember(object, &tok.name, first);
+
+                    if (member_object != 0) {
+                        fn_82696480(&member, member_object);
+                        found = 1;
+                    }
                 }
-              }
-              else {
-                piVar8 = (int *)(iVar7 + 0x68);
-                if (iVar7 == 0) goto LAB_826b4048;
-              }
-              iVar7 = (**(code **)(*piVar8 + 8))(piVar8);
-              if ((iVar7 < 2) || (bVar3 = true, 5 < iVar7)) {
-                bVar3 = false;
-              }
-              if (bVar3) {
-                pvVar6 = (void *)fn_826BD868(piVar8);
-                fn_82696480(acStack_c0,pvVar6);
-              }
             }
-            if ((acStack_c0[0] == '\0') || (bVar3 = false, acStack_c0[0] == '\n')) {
-              bVar3 = true;
+            if (!found) {
+                if (!haveTarget) {
+                    Lookup_826B3E08 lookup;
+
+                    lookup.name = &tok.name;
+                    lookup.out = &member;
+                    lookup.scopes = args->scopes;
+                    lookup.a = 0;
+                    lookup.b = 0;
+                    lookup.c = 0;
+                    found = fn_826B3798(env, &lookup);
+                } else {
+                    if (IsNumberType(target.type) || target.type == 2 || target.type == 5) {
+                        Value_826B3E08 converted;
+
+                        fn_82695FA0(&target, fn_826B3660(&converted, env, &target));
+                        fn_82696330(&converted);
+                    }
+                    if (target.type == 6 || target.type == 7 || IsFunctionType(target.type)) {
+                        Object_826B3E08 *object = fn_82696AD0(&target, env);
+
+                        if (object == 0) {
+                            goto lookedUp;
+                        }
+                        found = object->vtbl->FindMember(object, env, &tok.name, &member);
+                        if (found) {
+                            goto lookedUp;
+                        }
+                    }
+                    ClearValue(&member);
+                    found = 0;
+                }
             }
-            if (bVar3) {
-              fn_82696480(acStack_c0,*(void **)((int)param_1 + 0x74));
+        lookedUp:
+            if (args->outValue != 0) {
+                fn_82695FA0(args->outValue, &target);
             }
-            cVar16 = '\x01';
-          }
-          uVar5 = fn_82695370(acStack_c0,(uint)param_1);
-          if (((uVar5 & 0xffffffff) != 0) &&
-             (lVar12 = (**(code **)(*(int *)uVar5 + 0xec))(uVar5,&iStack_a4,uVar4), lVar12 != 0)) {
-            fn_82696480(acStack_a0,(void *)lVar12);
-            cVar11 = '\x01';
-          }
+            if ((strict && member.type != 7) || !found) {
+                ClearValue(&target);
+                haveTarget = 0;
+                if (fn_826A8C78(&tok, &delim)) {
+                    ResetOutputs(args);
+                    if (outName != 0) {
+                        AssignString(outName, env->state->emptyString);
+                    }
+                }
+                fn_82696330(&member);
+                break;
+            }
+            if (member.type == 9) {
+                fn_82696610(&member, env, fn_82696AD0(&target, env), &target);
+            } else {
+                fn_82695FA0(&target, &member);
+            }
+            haveTarget = found;
+            fn_82696330(&member);
         }
-        else if (cVar16 == '\0') {
-          if (*(int *)(*(int *)((int)param_1 + 0x78) + 200) == iStack_a4) {
-LAB_826b3fe0:
-            bVar3 = true;
-          }
-          else {
-            cVar10 = fn_826A18A8(*(int *)((int)param_1 + 0x78) + 0x104,&iStack_a4,
-                                 -(6 < *(byte *)((int)param_1 + 0x7c)) & 1);
-            bVar3 = false;
-            if (cVar10 != '\0') goto LAB_826b3fe0;
-          }
-          if (bVar3) goto LAB_826b3fec;
-        }
-        if (cVar11 == '\0') {
-          if (cVar16 == '\0') {
-            uStack_78 = param_2[2];
-            piStack_80 = &iStack_a4;
-            pcStack_7c = acStack_a0;
-            uStack_74 = 0;
-            uStack_70 = 0;
-            uStack_6c = 0;
-            cVar11 = fn_826B3798(param_1,&piStack_80);
-          }
-          else {
-            if ((acStack_c0[0] == '\x03') || (bVar3 = false, acStack_c0[0] == '\x04')) {
-              bVar3 = true;
+        sep = delim;
+        if (seps == lbl_83155AA0[0]) {
+            if (sep == ':') {
+                seps = ":./";
+                tok.seps = seps;
+                goto checkObject;
             }
-            if (((bVar3) || (acStack_c0[0] == '\x02')) || (acStack_c0[0] == '\x05')) {
-              uVar4 = fn_826B3660(auStack_90,param_1,acStack_c0);
-              fn_82695FA0(acStack_c0,uVar4);
-              fn_82696330(auStack_90);
+        } else if (sep == '.') {
+        checkObject:
+            if (args->outObject != 0 && target.type == 7) {
+                *args->outObject = fn_82695370(&target, env);
             }
-            if ((acStack_c0[0] == '\x06') || (acStack_c0[0] == '\a')) {
-LAB_826b41dc:
-              piVar8 = (int *)fn_82696AD0(acStack_c0,param_1);
-              if (piVar8 != (int *)0x0) {
-                cVar11 = (**(code **)(*piVar8 + 0x10))(piVar8,param_1,&iStack_a4,acStack_a0);
-                if (cVar11 == '\0') goto LAB_826b4218;
-              }
-            }
-            else {
-              if ((acStack_c0[0] == '\b') || (bVar3 = false, acStack_c0[0] == '\v')) {
-                bVar3 = true;
-              }
-              if (bVar3) goto LAB_826b41dc;
-LAB_826b4218:
-              fn_826959C8(acStack_a0);
-              acStack_a0[0] = '\0';
-              cVar11 = '\0';
-            }
-          }
         }
-        cVar16 = cVar11;
-        if (param_2[4] != 0) {
-          fn_82695FA0(param_2[4],acStack_c0);
+        if (sep == '/') {
+            tok.seps = lbl_83155AA0[0];
+            seps = lbl_83155AA0[0];
         }
-        if (((param_3 != '\0') && (acStack_a0[0] != '\a')) || (cVar16 == '\0')) {
-          fn_826959C8(acStack_c0);
-          acStack_c0[0] = '\0';
-          cVar16 = '\0';
-          cVar11 = fn_826A8C78(&pcStack_b0,acStack_d0);
-          if (cVar11 != '\0') {
-            puVar1 = (undefined1 *)param_2[4];
-            if (puVar1 != (undefined1 *)0x0) {
-              fn_826959C8(puVar1);
-              *puVar1 = 0;
-            }
-            if ((undefined4 *)param_2[3] != (undefined4 *)0x0) {
-              *(undefined4 *)param_2[3] = 0;
-            }
-            if (param_4 != (int *)0x0) {
-              iVar7 = *(int *)(*(int *)((int)param_1 + 0x78) + 8);
-              *(int *)(iVar7 + 8) = *(int *)(iVar7 + 8) + 1;
-              iVar13 = *param_4;
-              lVar12 = (ulonglong)*(uint *)(iVar13 + 8) - 1;
-              *(int *)(iVar13 + 8) = (int)lVar12;
-              if (lVar12 == 0) {
-                fn_826944C8(iVar13);
-              }
-              *param_4 = iVar7;
-            }
-          }
-          fn_82696330(acStack_a0);
-          break;
-        }
-        if (acStack_a0[0] == '\t') {
-          uVar9 = fn_82696AD0(acStack_c0,param_1);
-          fn_82696610(acStack_a0,param_1,uVar9,acStack_c0);
-        }
-        else {
-          fn_82695FA0(acStack_c0,acStack_a0);
-        }
-        fn_82696330(acStack_a0);
-      }
-      cVar11 = acStack_d0[0];
-      pcVar14 = lbl_83155AA0;
-      if (pcVar15 == lbl_83155AA0) {
-        if (acStack_d0[0] == ':') {
-          pcStack_a8 = ":./";
-          pcVar15 = ":./";
-LAB_826b42cc:
-          if ((param_2[3] != 0) && (acStack_c0[0] == '\a')) {
-            uVar5 = fn_82695370(acStack_c0,(uint)param_1);
-            pcVar14 = lbl_83155AA0;
-            *(int *)param_2[3] = (int)uVar5;
-          }
-        }
-      }
-      else if (acStack_d0[0] == '.') goto LAB_826b42cc;
-      if (cVar11 == '/') {
-        pcVar15 = pcVar14;
-        pcStack_a8 = pcVar14;
-      }
-      uVar4 = 0;
+        first = 0;
     }
-    if ((param_2[3] != 0) && (acStack_c0[0] == '\a')) {
-      uVar5 = fn_82695370(acStack_c0,(uint)param_1);
-      *(int *)param_2[3] = (int)uVar5;
+
+    if (args->outObject != 0 && target.type == 7) {
+        *args->outObject = fn_82695370(&target, env);
     }
-    pcVar14 = (char *)param_2[4];
-    if (((pcVar14 != (char *)0x0) && (cVar11 = *pcVar14, cVar11 != '\x06')) && (cVar11 != '\a')) {
-      if ((cVar11 == '\b') || (bVar3 = false, cVar11 == '\v')) {
-        bVar3 = true;
-      }
-      if (!bVar3) {
-        fn_826959C8(pcVar14);
-        *pcVar14 = '\0';
-      }
+    outValue = args->outValue;
+    if (outValue != 0) {
+        unsigned int type = outValue->type;
+
+        if (type != 6 && type != 7 && !IsFunctionType(type)) {
+            ClearValue(outValue);
+        }
     }
-    if (cVar16 == '\0') {
-      lVar12 = (ulonglong)*(uint *)(iStack_a4 + 8) - 1;
-      *(int *)(iStack_a4 + 8) = (int)lVar12;
-      if (lVar12 == 0) {
-        fn_826944C8(iStack_a4);
-      }
-      uVar4 = 0;
+    if (!haveTarget) {
+        Release(tok.name);
+        fn_82696330(&target);
+        return 0;
     }
-    else {
-      if (param_2[1] != 0) {
-        fn_82695FA0(param_2[1],acStack_c0);
-      }
-      lVar12 = (ulonglong)*(uint *)(iStack_a4 + 8) - 1;
-      *(int *)(iStack_a4 + 8) = (int)lVar12;
-      if (lVar12 == 0) {
-        fn_826944C8(iStack_a4);
-      }
-      uVar4 = 1;
+    if (args->result != 0) {
+        fn_82695FA0(args->result, &target);
     }
-    fn_82696330(acStack_c0);
-  }
-  return uVar4;
+    Release(tok.name);
+    fn_82696330(&target);
+    return 1;
 }

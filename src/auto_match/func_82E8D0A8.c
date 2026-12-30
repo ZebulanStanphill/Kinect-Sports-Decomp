@@ -92,22 +92,23 @@ void fn_82E8D0A8(Ctx_82E8D0A8 *c, int allowSkip)
         self->level = self->forcedLevel;
     }
     if (self->fa04 != 0) {
-        int level;
-        int lowerBound;
         if (self->f1a80 != 0) {
             self->level = fn_82F65350() & 3;
         }
         if (self->level > self->maxLevel) {
             self->level = self->maxLevel;
         }
-        level = self->level;
         if (self->f7b38 != 0) {
-            lowerBound = self->f6de4 == 0 ? self->minLevelA : self->minLevelB;
+            if (self->f6de4 == 0) {
+                if (self->level < self->minLevelA)
+                    self->level = self->minLevelA;
+            } else {
+                if (self->level < self->minLevelB)
+                    self->level = self->minLevelB;
+            }
         } else {
-            lowerBound = self->minLevel;
-        }
-        if (level < lowerBound) {
-            self->level = lowerBound;
+            if (self->level < self->minLevel)
+                self->level = self->minLevel;
         }
         if (self->level > self->maxLevel) {
             self->level = self->maxLevel;
