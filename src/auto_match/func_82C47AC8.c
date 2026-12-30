@@ -1,121 +1,136 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82C58F30();
-extern int fn_82C69448();
-extern int fn_82C7D380();
+typedef struct Frame_82C47AC8 {
+    char pad00[0x25c];
+    unsigned int field25c; /* 0x25c */
+    unsigned int field260; /* 0x260 */
+    unsigned int field264; /* 0x264 */
+} Frame_82C47AC8;
 
+typedef struct Decoder_82C47AC8 {
+    char pad0000[0x9c];
+    unsigned int f009c; /* 0x009c */
+    unsigned int f00a0; /* 0x00a0 */
+    char pad00a4[0x7c];
+    int picType; /* 0x0120 */
+    char pad0124[0xc38];
+    int f0d5c; /* 0x0d5c */
+    char pad0d60[0x8];
+    int f0d68; /* 0x0d68 */
+    char pad0d6c[0x4];
+    int f0d70; /* 0x0d70 */
+    int f0d74; /* 0x0d74 */
+    int f0d78; /* 0x0d78 */
+    char pad0d7c[0x28];
+    int f0da4; /* 0x0da4 */
+    char pad0da8[0x88];
+    __int64 frameCount; /* 0x0e30 */
+    char pad0e38[0x68];
+    Frame_82C47AC8 *frameA; /* 0x0ea0 */
+    char pad0ea4[0x4];
+    Frame_82C47AC8 *frameB; /* 0x0ea8 */
+    char pad0eac[0x4];
+    Frame_82C47AC8 *frameC; /* 0x0eb0 */
+    Frame_82C47AC8 *frameD; /* 0x0eb4 */
+    char pad0eb8[0x4];
+    char queue[0x2b38]; /* 0x0ebc */
+    int f39f4;          /* 0x39f4 */
+    char pad39f8[0x2b8];
+    int f3cb0; /* 0x3cb0 */
+    char pad3cb4[0x58];
+    int f3d0c; /* 0x3d0c */
+    char pad3d10[0x179c];
+    unsigned int f54ac; /* 0x54ac */
+    unsigned int f54b0; /* 0x54b0 */
+    unsigned int f54b4; /* 0x54b4 */
+    char pad54b8[0xc8];
+    int f5580; /* 0x5580 */
+    char pad5584[0x18c];
+    int f5710; /* 0x5710 */
+} Decoder_82C47AC8;
 
-void fn_82C47AC8(int param_1)
+extern void fn_82C58F30(Decoder_82C47AC8 *dec);
+extern void fn_82C69448(void *queue, Frame_82C47AC8 *frame);
+extern void fn_82C7D380(Decoder_82C47AC8 *dec);
 
+void fn_82C47AC8(Decoder_82C47AC8 *dec)
 {
-  int iVar1;
-  int iVar2;
-  bool bVar3;
-  bool bVar4;
-  unsigned int uVar5;
-  
-  bVar4 = false;
-  bVar3 = false;
-  if (*(int *)(param_1 + 0x5710) != 0) {
-    fn_82C7D380();
-  }
-  if (*(int *)(param_1 + 0x3d0c) == 0) {
-    *(unsigned int *)(*(int *)(param_1 + 0xea0) + 0x25c) = *(unsigned int *)(param_1 + 0x9c);
-    *(unsigned int *)(*(int *)(param_1 + 0xea0) + 0x260) = *(unsigned int *)(param_1 + 0xa0);
-    *(unsigned int *)(*(int *)(param_1 + 0xea0) + 0x264) = *(unsigned int *)(param_1 + 0x54ac);
-  }
-  else {
-    *(unsigned int *)(*(int *)(param_1 + 0xeb0) + 0x25c) = *(unsigned int *)(param_1 + 0x9c);
-    *(unsigned int *)(*(int *)(param_1 + 0xeb0) + 0x260) = *(unsigned int *)(param_1 + 0xa0);
-    *(unsigned int *)(*(int *)(param_1 + 0xeb0) + 0x264) = *(unsigned int *)(param_1 + 0x54ac);
-  }
-  if ((*(int *)(param_1 + 0x39f4) <= 0) ||
-     (((*(int *)(param_1 + 0xd74) == 0 && (*(int *)(param_1 + 0xd5c) == 0)) &&
-      (*(int *)(param_1 + 0xda4) == 0)))) {
-    if (*(int *)(param_1 + 0x3d0c) == 0) {
-      uVar5 = *(unsigned int *)(param_1 + 0xea0);
-    }
-    else {
-      uVar5 = *(unsigned int *)(param_1 + 0xeb0);
-    }
-    fn_82C69448(param_1 + 0xebc,uVar5);
-  }
-  iVar1 = *(int *)(param_1 + 0x120);
-  if ((iVar1 != 2) && (iVar1 != 4)) {
-    bVar3 = bVar4;
-    if ((*(__int64 *)(param_1 + 0xe30) >= 2) &&
-       ((*(int *)(param_1 + 0xd70) == 0 && (*(int *)(param_1 + 0x3d0c) == 1)))) {
-      bVar3 = true;
-    }
-    *(unsigned int *)(param_1 + 0xd70) = *(unsigned int *)(param_1 + 0x3d0c);
-  }
-  if (*(int *)(param_1 + 0x3cb0) != 7) {
-    *(unsigned int *)(param_1 + 0x5580) = 0;
-  }
-  iVar2 = *(int *)(param_1 + 0x39f4);
-  if (iVar2 == 0) goto LAB_82c47d48;
-  if ((*(__int64 *)(param_1 + 0xe30) == 1) && ((iVar1 == 0 || (iVar1 == 1)))) {
-    if (*(int *)(param_1 + 0x3d0c) == 0) {
-      uVar5 = *(unsigned int *)(param_1 + 0xea0);
-    }
-    else {
-      fn_82C58F30(param_1);
-      uVar5 = *(unsigned int *)(param_1 + 0xeb4);
-      *(unsigned int *)(param_1 + 0xd78) = 1;
-    }
-  }
-  else {
-    if (iVar2 == 0) goto LAB_82c47d48;
-    if (((*(int *)(param_1 + 0xd74) == 0) && (*(int *)(param_1 + 0xd5c) == 0)) &&
-       (*(int *)(param_1 + 0xda4) == 0)) {
-      if ((iVar2 == 0) || (((iVar1 != 0 && (iVar1 != 1)) && (iVar1 != 5)))) goto LAB_82c47d48;
-      if (*(int *)(param_1 + 0xd78) != 0) {
-        fn_82C69448(param_1 + 0xebc,*(unsigned int *)(param_1 + 0xeb4));
-        *(unsigned int *)(param_1 + 0xd78) = 0;
-        if (*(int *)(param_1 + 0x3d0c) != 0) {
-          fn_82C58F30(param_1);
-          *(unsigned int *)(param_1 + 0xd78) = 1;
-        }
-        goto LAB_82c47d48;
-      }
-      if (*(int *)(param_1 + 0x3d0c) == 0) {
-        if (iVar1 == 5) goto LAB_82c47d48;
-        goto LAB_82c47d3c;
-      }
-      if (iVar1 == 5) goto LAB_82c47d48;
-      fn_82C58F30(param_1);
-      *(unsigned int *)(param_1 + 0xd78) = 1;
-      if (!bVar3) goto LAB_82c47c98;
-      uVar5 = *(unsigned int *)(param_1 + 0xea8);
-    }
-    else {
-      if (*(int *)(param_1 + 0xd5c) == 0) goto LAB_82c47d48;
-      if ((iVar1 == 5) && (*(int *)(param_1 + 0xd68) != 0)) {
-        if (*(int *)(param_1 + 0x3d0c) == 0) {
-          uVar5 = *(unsigned int *)(param_1 + 0xea0);
-        }
-        else {
-LAB_82c47c98:
-          uVar5 = *(unsigned int *)(param_1 + 0xeb0);
-        }
-      }
-      else {
-LAB_82c47d3c:
-        uVar5 = *(unsigned int *)(param_1 + 0xea8);
-      }
-    }
-  }
-  fn_82C69448(param_1 + 0xebc,uVar5);
-LAB_82c47d48:
-  if (((*(int *)(param_1 + 0x39f4) <= 0) || (*(int *)(param_1 + 0x120) == 2)) ||
-     (*(int *)(param_1 + 0x120) == 4)) {
-    *(unsigned int *)(param_1 + 0x54b0) = *(unsigned int *)(param_1 + 0x54ac);
-  }
-  else {
-    *(unsigned int *)(param_1 + 0x54b0) = *(unsigned int *)(param_1 + 0x54b4);
-    *(unsigned int *)(param_1 + 0x54b4) = *(unsigned int *)(param_1 + 0x54ac);
-  }
-  return;
-}
+    int picType;
+    int switched = 0;
 
+    if (dec->f5710 != 0) {
+        fn_82C7D380(dec);
+    }
+    if (dec->f3d0c != 0) {
+        dec->frameC->field25c = dec->f009c;
+        dec->frameC->field260 = dec->f00a0;
+        dec->frameC->field264 = dec->f54ac;
+    } else {
+        dec->frameA->field25c = dec->f009c;
+        dec->frameA->field260 = dec->f00a0;
+        dec->frameA->field264 = dec->f54ac;
+    }
+    if (dec->f39f4 <= 0 || (dec->f0d74 == 0 && dec->f0d5c == 0 && dec->f0da4 == 0)) {
+        if (dec->f3d0c != 0) {
+            fn_82C69448(dec->queue, dec->frameC);
+        } else {
+            fn_82C69448(dec->queue, dec->frameA);
+        }
+    }
+    picType = dec->picType;
+    if (picType != 2 && picType != 4) {
+        if (dec->frameCount > 1 && dec->f0d70 == 0 && dec->f3d0c == 1) {
+            switched = 1;
+        }
+        dec->f0d70 = dec->f3d0c;
+    }
+    if (dec->f3cb0 != 7) {
+        dec->f5580 = 0;
+    }
+    if (dec->f39f4 != 0 && dec->frameCount == 1 && (picType == 0 || picType == 1)) {
+        if (dec->f3d0c != 0) {
+            fn_82C58F30(dec);
+            dec->f0d78 = 1;
+            fn_82C69448(dec->queue, dec->frameD);
+        } else {
+            fn_82C69448(dec->queue, dec->frameA);
+        }
+    } else if (dec->f39f4 != 0 && (dec->f0d74 != 0 || dec->f0d5c != 0 || dec->f0da4 != 0)) {
+        if (dec->f0d5c != 0) {
+            if (picType == 5 && dec->f0d68 != 0) {
+                if (dec->f3d0c != 0) {
+                    fn_82C69448(dec->queue, dec->frameC);
+                } else {
+                    fn_82C69448(dec->queue, dec->frameA);
+                }
+            } else {
+                fn_82C69448(dec->queue, dec->frameB);
+            }
+        }
+    } else if (dec->f39f4 != 0 && (picType == 0 || picType == 1 || picType == 5)) {
+        if (dec->f0d78 != 0) {
+            fn_82C69448(dec->queue, dec->frameD);
+            dec->f0d78 = 0;
+            if (dec->f3d0c != 0) {
+                fn_82C58F30(dec);
+                dec->f0d78 = 1;
+            }
+        } else if (dec->f3d0c != 0) {
+            if (picType != 5) {
+                fn_82C58F30(dec);
+                dec->f0d78 = 1;
+                if (switched) {
+                    fn_82C69448(dec->queue, dec->frameB);
+                } else {
+                    fn_82C69448(dec->queue, dec->frameC);
+                }
+            }
+        } else if (picType != 5) {
+            fn_82C69448(dec->queue, dec->frameB);
+        }
+    }
+    if (dec->f39f4 <= 0 || dec->picType == 2 || dec->picType == 4) {
+        dec->f54b0 = dec->f54ac;
+    } else {
+        dec->f54b0 = dec->f54b4;
+        dec->f54b4 = dec->f54ac;
+    }
+}

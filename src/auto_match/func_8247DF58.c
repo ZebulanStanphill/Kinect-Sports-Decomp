@@ -1,254 +1,289 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_10f8;
-extern unsigned int *auStack_11fc;
-extern unsigned int *auStack_12fc;
-extern unsigned int *auStack_13fc;
-extern unsigned int *auStack_14fc;
-extern unsigned int *auStack_15fc;
-extern unsigned int *auStack_16fc;
-extern unsigned int *auStack_17fc;
-extern unsigned int *auStack_18fc;
-extern unsigned int *auStack_1b60;
-extern unsigned int *auStack_1c60;
-extern unsigned int *auStack_1d60;
-extern unsigned int *auStack_1d80;
-extern unsigned int *auStack_1da4;
-extern int fn_82230300();
-extern int fn_82230E20();
-extern int fn_822315A0();
-extern int fn_8223AAC0();
-extern int fn_82248AE8();
-extern int fn_82250A18();
-extern int fn_82365BD8();
-extern int fn_8247E4D8();
-extern int fn_82486B08();
-extern int fn_824C24B0();
-extern int fn_8251CF80();
-extern int fn_825200F0();
-extern int fn_82520158();
-extern int fn_82558B08();
-extern int fn_8256BF18();
-extern int fn_8256CC50();
-extern int fn_8265BF48();
-extern int fn_827D5650();
-extern int fn_827D5740();
-extern int XMemCpy();
-extern int Sleep();
-extern int memmove();
-extern unsigned int iStack_1d9c;
-extern unsigned int iStack_1da0;
-extern unsigned int iStack_1dac;
+char *strstr(const char *haystack, const char *needle);
+void *memmove(void *dst, const void *src, unsigned int size);
+
+typedef struct Mgr_8247DF58 Mgr_8247DF58;
+
+typedef struct MgrVtbl_8247DF58 {
+    void *slots[2];
+    char *(*GetData)(Mgr_8247DF58 *mgr); /* 0x8 */
+} MgrVtbl_8247DF58;
+
+struct Mgr_8247DF58 {
+    MgrVtbl_8247DF58 *vtbl;
+};
+
+typedef struct SubObjInfo_8247DF58 {
+    char pad0[0x204];
+    unsigned int count; /* 0x204 */
+} SubObjInfo_8247DF58;
+
+typedef struct SubObj_8247DF58 {
+    char pad0[0x8];
+    SubObjInfo_8247DF58 *info; /* 0x8 */
+    char padc[0x2c];
+    int mgr; /* 0x38 */
+} SubObj_8247DF58;
+
+typedef struct WeakPtr_8247DF58 {
+    SubObj_8247DF58 *ptr; /* 0x0 */
+    void *ref;            /* 0x4 */
+} WeakPtr_8247DF58;
+
+typedef struct Tracker_8247DF58 {
+    char pad0[0x44];
+    int field44;          /* 0x44 (0x8c in Self) */
+    WeakPtr_8247DF58 obj; /* 0x48 (0x90 in Self) */
+} Tracker_8247DF58;
+
+typedef struct Self_8247DF58 {
+    char pad0[0x40];
+    unsigned char notified; /* 0x40 */
+    char pad41[0x7];
+    Tracker_8247DF58 tracker; /* 0x48 */
+    char pad98[0x40];
+    int ticks;          /* 0xd8 */
+    unsigned char done; /* 0xdc */
+} Self_8247DF58;
+
+typedef struct Triple_8247DF58 {
+    unsigned int words[3];
+} Triple_8247DF58;
+
+typedef struct Info_8247DF58 {
+    char text[4][0x100];  /* 0x0..0x3ff */
+    Triple_8247DF58 meta; /* 0x400..0x40b */
+    unsigned int pad40C;
+    unsigned int extra0;    /* 0x410 */
+    unsigned int extra1;    /* 0x414 */
+    unsigned int extra2;    /* 0x418 */
+    unsigned int extra3;    /* 0x41c */
+    unsigned int pad420[2]; /* 0x420..0x427 (total 0x428) */
+} Info_8247DF58;
+
+typedef struct Item420_8247DF58 {
+    unsigned char pad0[0x400];
+    unsigned char tail[0x20]; /* 0x400 */
+} Item420_8247DF58;
+
+typedef struct Payload_8247DF58 {
+    unsigned int id0;   /* 0x00 (0x4d0) */
+    unsigned int zero0; /* 0x04 (0x4d4) */
+    unsigned int id1;   /* 0x08 (0x4d8) */
+    unsigned int zero1; /* 0x0c (0x4dc) */
+    unsigned int id2;   /* 0x10 (0x4e0) */
+    unsigned int zero2; /* 0x14 (0x4e4) */
+    unsigned int id3;   /* 0x18 (0x4e8) */
+    unsigned int pad1C;
+    unsigned int pad20;
+    Triple_8247DF58 meta; /* 0x24 (0x4f4) */
+    unsigned int pad30;
+    char textA[4][0x100]; /* 0x34 (0x504) */
+    char textB[4][0x100]; /* 0x434 (0x904) */
+    unsigned int pad834;
+    Item420_8247DF58 items[4]; /* 0x838 (0xd08) */
+    unsigned int tail0;        /* 0x18b8 (0x1d88) */
+    unsigned int pad18BC;
+    unsigned int tail1; /* 0x18c0 (0x1d90) */
+    unsigned int tail2; /* 0x18c4 (0x1d94) */
+    unsigned int tail3; /* 0x18c8 (0x1d98) */
+    unsigned int pad18CC;
+    unsigned __int64 tail64; /* 0x18d0 (0x1da0) */
+} Payload_8247DF58;
+
+typedef struct Vec_8247DF58 {
+    WeakPtr_8247DF58 *begin;
+    WeakPtr_8247DF58 *end;
+    WeakPtr_8247DF58 *cap;
+} Vec_8247DF58;
+
+typedef struct Bundle_8247DF58 {
+    unsigned char data[0x20];
+} Bundle_8247DF58;
+
+typedef union Slot50_8247DF58 {
+    unsigned int id;
+    WeakPtr_8247DF58 entry;
+} Slot50_8247DF58;
+
+typedef struct Handles_8247DF58 {
+    unsigned int idA;
+    unsigned int frontend;
+} Handles_8247DF58;
+
+typedef union Slot60_8247DF58 {
+    Bundle_8247DF58 bundle;
+    Vec_8247DF58 vec;
+} Slot60_8247DF58;
+
+extern void *lbl_83265A24;
+extern void *lbl_832975B0;
 extern unsigned int lbl_82196288;
-extern unsigned int lbl_83265A24;
-extern unsigned int lbl_832975B0;
-extern unsigned int stack0x00000388;
-extern unsigned int uRam832766f0;
-extern unsigned int uStack_1904;
-extern unsigned int uStack_1908;
-extern unsigned int uStack_1918;
-extern unsigned int uStack_191c;
-extern unsigned int uStack_1920;
-extern unsigned int uStack_1924;
-extern unsigned int uStack_1928;
-extern unsigned int uStack_192c;
-extern unsigned int uStack_1930;
-extern unsigned int uStack_1944;
-extern unsigned int uStack_1948;
-extern unsigned int uStack_194c;
-extern unsigned int uStack_1950;
-extern unsigned int uStack_1958;
-extern unsigned int uStack_195c;
-extern unsigned int uStack_1d98;
-extern unsigned int uStack_1da8;
-extern unsigned int uStack_1db0;
-extern unsigned int uStack_60;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_78;
+extern unsigned char lbl_83290060[];
+extern unsigned char lbl_832766F0;
 
+int fn_827D5740(void *mgr);
+int fn_827D5650(void *mgr);
+void fn_824C24B0(Tracker_8247DF58 *tracker, float dt);
+void *fn_82250A18(void);
+void fn_82230E20(void *sys, int id);
+unsigned char fn_8223AAC0(void *ref);
+void fn_822315A0(void *ref);
+void fn_8247E4D8(Info_8247DF58 *out, char *src);
+void fn_82520158(const char *name, unsigned int *handle, int flags);
+void fn_82486B08(Item420_8247DF58 *item);
+void fn_82230300(void *str, int a, int b);
+void XMemCpy(void *dst, const void *src, unsigned int size);
+unsigned int fn_8265BF48(const char *name, int flags);
+void fn_825200F0(Bundle_8247DF58 *bundle, unsigned int *id);
+void *fn_8256BF18(void);
+void fn_8256CC50(void *mgr, Bundle_8247DF58 *a, Bundle_8247DF58 *b, unsigned int handle);
+void fn_82558B08(void);
+unsigned char fn_82248AE8(Vec_8247DF58 *vec, int count);
+void fn_82365BD8(WeakPtr_8247DF58 *dst, WeakPtr_8247DF58 *src);
+void fn_8251CF80(unsigned int *handle, int flags, Vec_8247DF58 *vec);
+void Sleep(unsigned int ms);
 
-void fn_8247DF58(unsigned __int64 param_1,int param_2)
-
+static __forceinline void LockWeak(WeakPtr_8247DF58 *weak, SubObj_8247DF58 **outPtr, void **outRef)
 {
-  unsigned int uVar1;
-  bool bVar2;
-  int iVar5;
-  char cVar7;
-  __int64 lVar3;
-  char *pcVar6;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  unsigned int uVar12;
-  unsigned char *puVar13;
-  struct { unsigned int first; int second; } stack_pair_1db0;
+    void *ref = weak->ref;
+    SubObj_8247DF58 *ptr = weak->ptr;
 
-  unsigned int uStack_1da8;
-  unsigned char auStack_1da4 [4];
-  int iStack_1da0;
-  int iStack_1d9c;
-  unsigned int uStack_1d98;
-  unsigned char auStack_1d80 [32];
-  unsigned char auStack_1d60 [256];
-  unsigned char auStack_1c60 [256];
-  unsigned char auStack_1b60 [256];
-  char acStack_1a60 [260];
-  unsigned int uStack_195c;
-  unsigned int uStack_1958;
-  unsigned int uStack_1950;
-  unsigned int uStack_194c;
-  unsigned int uStack_1948;
-  unsigned int uStack_1944;
-  struct { unsigned int first; unsigned int second; } stack_pair_1930;
-
-  unsigned int uStack_1928;
-  unsigned int uStack_1924;
-  unsigned int uStack_1920;
-  unsigned int uStack_191c;
-  unsigned int uStack_1918;
-  unsigned int uStack_1908;
-  unsigned int uStack_1904;
-  unsigned char auStack_18fc [256];
-  unsigned char auStack_17fc [256];
-  unsigned char auStack_16fc [256];
-  unsigned char auStack_15fc [256];
-  unsigned char auStack_14fc [256];
-  unsigned char auStack_13fc [256];
-  unsigned char auStack_12fc [256];
-  unsigned char auStack_11fc [260];
-  unsigned char auStack_10f8 [4224];
-  unsigned int uStack_78;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  unsigned __int64 uStack_60;
-
-  if (*(char *)(param_2 + 0xdc) == '\0') {
-    if (*(int *)(param_2 + 0xd8) < 4) {
-      *(int *)(param_2 + 0xd8) = *(int *)(param_2 + 0xd8) + 1;
+    *outPtr = 0;
+    *outRef = 0;
+    if (ref != 0 && fn_8223AAC0(ref) != 0) {
+        *outRef = ref;
+        *outPtr = ptr;
     }
-    else {
-      iVar5 = fn_827D5740(lbl_83265A24);
-      if ((iVar5 != 0) && (iVar5 = fn_827D5650(lbl_83265A24), iVar5 != 0)) {
-        fn_824C24B0(param_1,param_2 + 0x48);
-        if ((*(char *)(param_2 + 0x40) == '\0') && (*(int *)(param_2 + 0x8c) != 0)) {
-          *(unsigned char *)(param_2 + 0x40) = 1;
-          uVar8 = (unsigned __int64)lbl_832975B0;
-          if (uVar8 == 0) {
-            uVar8 = fn_82250A18();
-          }
-          fn_82230E20(uVar8,0x25);
+}
+
+void fn_8247DF58(Self_8247DF58 *self, float dt)
+{
+    if (self->done != 0) {
+        return;
+    }
+
+    if (self->ticks > 3) {
+        if (fn_827D5740(lbl_83265A24) != 0 && fn_827D5650(lbl_83265A24) != 0) {
+            Tracker_8247DF58 *tracker = &self->tracker;
+
+            fn_824C24B0(tracker, dt);
+            if (self->notified == 0 && self->tracker.field44 != 0) {
+                self->notified = 1;
+                fn_82230E20(lbl_832975B0 != 0 ? lbl_832975B0 : fn_82250A18(), 0x25);
+            } else {
+                SubObj_8247DF58 *cur = tracker->obj.ptr;
+                unsigned char ready = ((int)cur != 0 && cur->info->count > 1) ? 1 : 0;
+
+                if (ready != 0) {
+                    SubObj_8247DF58 *locked;
+                    void *ref;
+
+                    LockWeak(&self->tracker.obj, &locked, &ref);
+                    if (locked->mgr != 0) {
+                        Mgr_8247DF58 *mgrObj = (Mgr_8247DF58 *)locked->mgr;
+                        Info_8247DF58 info;
+
+                        fn_8247E4D8(&info, mgrObj->vtbl->GetData(mgrObj) + 0xf0);
+                        if (strstr(info.text[3], "live") != 0) {
+                            Slot50_8247DF58 s50;
+                            Handles_8247DF58 handles;
+                            Slot60_8247DF58 s60;
+                            Bundle_8247DF58 bundleB;
+                            Payload_8247DF58 payload;
+                            Item420_8247DF58 *p;
+                            int i;
+
+                            fn_82520158("frontend", &handles.frontend, 0);
+                            p = payload.items;
+                            i = 3;
+                            do {
+                                fn_82486B08(p);
+                                i--;
+                                p++;
+                            } while (i >= 0);
+                            payload.zero2 = 0;
+                            payload.zero1 = 0;
+                            payload.zero0 = 0;
+                            payload.tail64 = 0;
+                            payload.id2 = lbl_82196288;
+                            payload.id3 = lbl_82196288;
+                            payload.id0 = lbl_82196288;
+                            payload.id1 = lbl_82196288;
+                            memmove(payload.textA[0], info.text[0], 0x100);
+                            memmove(payload.textA[1], info.text[1], 0x100);
+                            memmove(payload.textA[2], info.text[2], 0x100);
+                            memmove(payload.textA[3], info.text[3], 0x100);
+                            {
+                                int k;
+                                for (k = 0; k < 3; k++) {
+                                    payload.meta.words[k] = info.meta.words[k];
+                                }
+                            }
+                            memmove(payload.textB[0], info.text[0], 0x100);
+                            memmove(payload.textB[1], info.text[1], 0x100);
+                            memmove(payload.textB[2], info.text[2], 0x100);
+                            memmove(payload.textB[3], info.text[3], 0x100);
+                            payload.tail0 = info.extra0;
+                            payload.tail1 = info.extra1;
+                            payload.tail2 = info.extra2;
+                            payload.tail3 = info.extra3;
+                            XMemCpy(lbl_83290060, &payload, sizeof(payload));
+                            lbl_832766F0 = 1;
+                            handles.idA =
+                                fn_8265BF48("AMID_BRS_bundle_incubation_olympus_costume_bundle_bin", 0);
+                            s50.id =
+                                fn_8265BF48("AMID_BRS_bundle_incubation_olympus_costume_streambundle_bin", 0);
+                            fn_825200F0(&s60.bundle, &handles.idA);
+                            fn_825200F0(&bundleB, &s50.id);
+                            fn_82520158("frontend", &s50.id, 0);
+                            {
+                                void *mgr = fn_8256BF18();
+                                fn_8256CC50(mgr, &s60.bundle, &bundleB, s50.id);
+                            }
+                            while (fn_827D5740(lbl_83265A24) == 0 || fn_827D5650(lbl_83265A24) == 0) {
+                                fn_82558B08();
+                            }
+                            {
+                                SubObj_8247DF58 *innerPtr;
+                                void *innerRef;
+
+                                LockWeak(&self->tracker.obj, &innerPtr, &innerRef);
+                                s60.vec.cap = 0;
+                                s60.vec.begin = 0;
+                                s60.vec.end = 0;
+                                s50.entry.ptr = innerPtr;
+                                s50.entry.ref = innerRef;
+                                if (fn_82248AE8(&s60.vec, 1) != 0) {
+                                    WeakPtr_8247DF58 *begin = s60.vec.begin;
+
+                                    if (begin != 0) {
+                                        fn_82365BD8(begin, &s50.entry);
+                                    }
+                                    s60.vec.end = begin + 1;
+                                }
+                                fn_8251CF80(&handles.frontend, 0, &s60.vec);
+                                if (innerRef != 0) {
+                                    fn_822315A0(innerRef);
+                                }
+                            }
+                            self->done = 1;
+                            p = payload.items + 4;
+                            i = 3;
+                            do {
+                                p--;
+                                fn_82230300(p->tail, 1, 0);
+                                i--;
+                            } while (i >= 0);
+                        }
+                    }
+                    if (ref != 0) {
+                        fn_822315A0(ref);
+                    }
+                }
+            }
         }
-        else {
-          if ((*(int *)(param_2 + 0x90) == 0) ||
-             (bVar2 = true, *(unsigned int *)(*(int *)(*(int *)(param_2 + 0x90) + 8) + 0x204) < 2)) {
-            bVar2 = false;
-          }
-          if (bVar2) {
-            iVar5 = *(int *)(param_2 + 0x94);
-            iVar10 = *(int *)(param_2 + 0x90);
-            iVar11 = 0;
-            iVar9 = 0;
-            if ((iVar5 != 0) && (cVar7 = fn_8223AAC0(iVar5), cVar7 != '\0')) {
-              iVar11 = iVar10;
-              iVar9 = iVar5;
-            }
-            if (*(int **)(iVar11 + 0x38) != (int *)0x0) {
-              lVar3 = (**(int (***)())(**(int **)(iVar11 + 0x38) + 8))();
-              fn_8247E4D8(auStack_1d60,lVar3 + 0xf0);
-              pcVar6 = strstr(acStack_1a60,"live");
-              if (pcVar6 != (char *)0x0) {
-                fn_82520158(0xffffffff821bd350,auStack_1da4,0);
-                puVar13 = auStack_10f8;
-                lVar3 = 3;
-                do {
-                  fn_82486B08(puVar13);
-                  lVar3 = lVar3 + -1;
-                  puVar13 = puVar13 + 0x420;
-                } while (-1 < lVar3);
-                uStack_191c = 0;
-                uStack_1924 = 0;
-                stack_pair_1930.second = 0;
-                uStack_60 = 0;
-                uStack_1920 = lbl_82196288;
-                uStack_1918 = lbl_82196288;
-                stack_pair_1930.first = lbl_82196288;
-                uStack_1928 = lbl_82196288;
-                memmove(auStack_18fc,auStack_1d60,0x100);
-                memmove(auStack_17fc,auStack_1c60,0x100);
-                memmove(auStack_16fc,auStack_1b60,0x100);
-                memmove(auStack_15fc,acStack_1a60,0x100);
-                uStack_1908 = uStack_195c;
-                uStack_1904 = uStack_1958;
-                memmove(auStack_14fc,auStack_1d60,0x100);
-                memmove(auStack_13fc,auStack_1c60,0x100);
-                memmove(auStack_12fc,auStack_1b60,0x100);
-                memmove(auStack_11fc,acStack_1a60,0x100);
-                uStack_70 = uStack_194c;
-                uStack_6c = uStack_1948;
-                uStack_68 = uStack_1944;
-                uStack_78 = uStack_1950;
-                XMemCpy(0xffffffff83290060,&stack_pair_1930.first,0x18d8);
-                uRam832766f0 = 1;
-                uStack_1da8 = fn_8265BF48(0xffffffff821bd35c,0);
-                stack_pair_1db0.first = fn_8265BF48(0xffffffff821bd394,0);
-                fn_825200F0(&iStack_1da0,&uStack_1da8);
-                fn_825200F0(auStack_1d80,&stack_pair_1db0.first);
-                fn_82520158(0xffffffff821bd350,&stack_pair_1db0.first,0);
-                uVar4 = fn_8256BF18();
-                fn_8256CC50(uVar4,&iStack_1da0,auStack_1d80,stack_pair_1db0.first);
-                while ((iVar5 = fn_827D5740(lbl_83265A24), iVar5 == 0 ||
-                       (iVar5 = fn_827D5650(lbl_83265A24), iVar5 == 0))) {
-                  fn_82558B08();
-                }
-                iVar5 = *(int *)(param_2 + 0x94);
-                uVar1 = *(unsigned int *)(param_2 + 0x90);
-                uVar12 = 0;
-                iVar10 = 0;
-                if ((iVar5 != 0) && (cVar7 = fn_8223AAC0(iVar5), cVar7 != '\0')) {
-                  uVar12 = uVar1;
-                  iVar10 = iVar5;
-                }
-                iStack_1da0 = 0;
-                iStack_1d9c = 0;
-                uStack_1d98 = 0;
-                stack_pair_1db0.first = uVar12;
-                stack_pair_1db0.second = iVar10;
-                cVar7 = fn_82248AE8(&iStack_1da0,1);
-                iVar5 = iStack_1da0;
-                if (cVar7 != '\0') {
-                  if (iStack_1da0 != 0) {
-                    fn_82365BD8(iStack_1da0,&stack_pair_1db0.first);
-                  }
-                  iStack_1d9c = iVar5 + 8;
-                }
-                fn_8251CF80(auStack_1da4,0,&iStack_1da0);
-                if (iVar10 != 0) {
-                  fn_822315A0(iVar10);
-                }
-                lVar3 = 3;
-                *(unsigned char *)(param_2 + 0xdc) = 1;
-                puVar13 = &stack0x00000388;
-                do {
-                  puVar13 = puVar13 + -0x420;
-                  fn_82230300(puVar13,1,0);
-                  lVar3 = lVar3 + -1;
-                } while (-1 < lVar3);
-              }
-            }
-            if (iVar9 != 0) {
-              fn_822315A0(iVar9);
-            }
-          }
-        }
-      }
+    } else {
+        self->ticks++;
     }
     Sleep(0x14);
-  }
-  return;
 }

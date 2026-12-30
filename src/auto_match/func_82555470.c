@@ -1,319 +1,220 @@
+// Lays out a model node from its source description: carves the node's arrays out of the
+// allocator (a local one sized by the source when the caller gives none), copies the
+// matrices and points, resolves the entry index tables and sets up every entry.
+
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82555328();
-extern int fn_825569F8();
-extern void fn_825A2688();
+typedef struct Float3_82555470 {
+    float x, y, z;
+} Float3_82555470;
 
-double fn_82555470(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8)
+typedef struct Matrix_82555470 {
+    __vector4 r[4];
+} Matrix_82555470;
+
+typedef struct Item_82555470 {
+    int index;      // 0x00
+    int index4;     // 0x04
+    int index8;     // 0x08
+    int indexC;     // 0x0c
+    int range[2];   // 0x10
+    int value18;    // 0x18
+    int block1C[4]; // 0x1c
+    float scale2C;  // 0x2c
+    int value30;    // 0x30
+    float scale34;  // 0x34
+    int value38;    // 0x38
+    int tail[66];   // 0x3c
+} Item_82555470;    // 0x144
+
+typedef struct Source_82555470 {
+    int unk0;                  // 0x00
+    int entryCount;            // 0x04
+    int matrixCount;           // 0x08
+    int pointCount;            // 0x0c
+    int groupCount;            // 0x10
+    int linkCount;             // 0x14
+    unsigned int *handles;     // 0x18
+    Item_82555470 *items;      // 0x1c
+    Matrix_82555470 *matrices; // 0x20
+    Float3_82555470 *points;   // 0x24
+    int *groups;               // 0x28
+    int *links;                // 0x2c
+} Source_82555470;
+
+typedef struct Allocator_82555470 {
+    int unk0;          // 0x00
+    int unk4;          // 0x04
+    int unk8;          // 0x08
+    int blockC;        // 0x0c
+    int block10;       // 0x10
+    char *cursor;      // 0x14
+    int unk18;         // 0x18
+    int unk1C;         // 0x1c
+    int unk20;         // 0x20
+    int unk24;         // 0x24
+    int unk28;         // 0x28
+    unsigned int used; // 0x2c
+    int unk30;         // 0x30
+    int unk34;         // 0x34
+} Allocator_82555470;  // 0x38
+
+typedef struct Entry_82555470 {
+    int words[104];
+} Entry_82555470; // 0x1a0
+
+typedef struct Node_82555470 {
+    Entry_82555470 *entries; // 0x00
+    int entryCount;          // 0x04
+    Matrix_82555470 *world;  // 0x08
+    Matrix_82555470 *bind;   // 0x0c
+    int matrixCount;         // 0x10
+    __vector4 *points;       // 0x14
+    int pointCount;          // 0x18
+    Entry_82555470 **groups; // 0x1c
+    int groupCount;          // 0x20
+    Entry_82555470 **links;  // 0x24
+    int linkCount;           // 0x28
+    char *block;             // 0x2c
+    int blockC;              // 0x30
+    int block10;             // 0x34
+} Node_82555470;
+
+extern void fn_82555328(Source_82555470 *source, Allocator_82555470 *allocator, unsigned char flag);
+extern void fn_825A2688(Allocator_82555470 *allocator);
+extern void fn_825569F8(Node_82555470 *node, Entry_82555470 *entry, unsigned int *handle,
+                        unsigned int *handle4, unsigned int *handle8, float scale34, int value38,
+                        unsigned int *handleC, int *range, int value18, int *block1C, float scale2C,
+                        int value30, int *tail, Allocator_82555470 *allocator, unsigned char flag, int owner);
+
+static __forceinline void *Allocate_82555470(Allocator_82555470 *allocator, unsigned int size)
 {
-    __declspec(align(16)) unsigned char stack_buf[592];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13, v67, v77;
+    char *p = allocator->cursor;
 
-    r25 = 0;
-    r31 = r4;
-    r29 = r5;
-    *(unsigned int *)((stack + (160))) = (unsigned int)(r25);
-    r30 = r6;
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r25);
-    r24 = r7;
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r25);
-    r23 = r8;
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (176))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (180))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (184))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (192))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (196))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (200))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (204))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (208))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (212))) = (unsigned int)(r25);
-    if (((r6) != (0))) goto L_82555508;
-    r5 = r7;
-    r4 = ((unsigned int)stack) + (160);
-    r3 = r29;
-    fn_82555328(r3, r4, r5);
-    r3 = ((unsigned int)stack) + (160);
-    fn_825A2688(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (180))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (172))));
-    r30 = ((unsigned int)stack) + (160);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (176))));
-    *(unsigned int *)(((char *)(r31) + (44))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r9);
-L_82555508:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r25;
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (20))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r10 = (r10 << 6);
-    r8 = r10 + (-1);
-    r8 = (r8 & 0xFu);
-    r10 = r10 - r8;
-    r10 = r10 + (15);
-    r8 = r11 + r10;
-    r10 = r10 + r9;
-    *(unsigned int *)(((char *)(r30) + (20))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r30) + (44))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (20))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r11 = (r11 << 6);
-    r8 = r11 + (-1);
-    r8 = (r8 & 0xFu);
-    r11 = r11 - r8;
-    r11 = r11 + (15);
-    r8 = r10 + r11;
-    r11 = r11 + r9;
-    *(unsigned int *)(((char *)(r30) + (20))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r30) + (44))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r10);
-    if (((int)(r11) <= (int)(0))) goto L_82555650;
-    r7 = r25;
-    r8 = 16;
-    r9 = 32;
-    r10 = 48;
-    r4 = 64;
-L_8255559C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (32))));
-    r5 = r5 + (1);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = r7 + r11;
-    r6 = r6 + r7;
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v0 = __lvrx((const void *)(r8), (int)(r11));
-    v0 = __vor(v13, v0);
-    v12 = __lvrx((const void *)(r9), (int)(r11));
-    v13 = __lvlx((const void *)(r8), (int)(r11));
-    v13 = __vor(v13, v12);
-    v11 = __lvrx((const void *)(r10), (int)(r11));
-    v12 = __lvlx((const void *)(r9), (int)(r11));
-    v12 = __vor(v12, v11);
-    v10 = __lvrx((const void *)(r4), (int)(r11));
-    v11 = __lvlx((const void *)(r10), (int)(r11));
-    *(__vector4 *)(r6) = v0;
-    v11 = __vor(v11, v10);
-    *(__vector4 *)(((const char *)(r6) + (int)(r8))) = v13;
-    *(__vector4 *)(((const char *)(r6) + (int)(r9))) = v12;
-    *(__vector4 *)(((const char *)(r6) + (int)(r10))) = v11;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (32))));
-    r11 = r7 + r11;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    v12 = __lvrx((const void *)(r9), (int)(r11));
-    r6 = r6 + r7;
-    v11 = __lvlx((const void *)(r8), (int)(r11));
-    r7 = r7 + (64);
-    v10 = __lvrx((const void *)(r8), (int)(r11));
-    v9 = __lvlx((const void *)(r11), (int)(0));
-    v8 = __lvrx((const void *)(r10), (int)(r11));
-    v7 = __lvlx((const void *)(r9), (int)(r11));
-    v0 = __lvrx((const void *)(r4), (int)(r11));
-    v13 = __lvlx((const void *)(r10), (int)(r11));
-    v0 = __vor(v13, v0);
-    v8 = __vor(v7, v8);
-    *(__vector4 *)(((const char *)(r6) + (int)(r10))) = v0;
-    v10 = __vor(v9, v10);
-    v12 = __vor(v11, v12);
-    *(__vector4 *)(((const char *)(r6) + (int)(r9))) = v8;
-    *(__vector4 *)(r6) = v10;
-    *(__vector4 *)(((const char *)(r6) + (int)(r8))) = v12;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    if (((int)(r5) < (int)(r11))) goto L_8255559C;
-L_82555650:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    r9 = r25;
-    *(unsigned int *)(((char *)(r31) + (24))) = (unsigned int)(r11);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (20))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    r10 = (r10 << 4);
-    r7 = r10 + (-1);
-    r7 = (r7 & 0xFu);
-    r10 = r10 - r7;
-    r10 = r10 + (15);
-    r7 = r11 + r10;
-    r10 = r10 + r8;
-    *(unsigned int *)(((char *)(r30) + (20))) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r30) + (44))) = (unsigned int)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    *(unsigned int *)(((char *)(r31) + (20))) = (unsigned int)(r11);
-    if (((int)(r10) <= (int)(0))) goto L_825556EC;
-    r10 = r25;
-    r11 = r25;
-L_825556A4:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (36))));
-    r7 = 12;
-    v12 = v67;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r8 = r8 + r11;
-    v0 = v77;
-    r9 = r9 + (1);
-    r11 = r11 + (12);
-    v13 = __lvrx((const void *)(r7), (int)(r8));
-    v11 = __lvlx((const void *)(r8), (int)(0));
-    v13 = __vsldoi(v13, v13, 4);
-    v13 = __vor(v11, v13);
-    v12 = __vsel(v13, v0, v12);
-    *(__vector4 *)(((const char *)(r6) + (int)(r10))) = v12;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r10 = r10 + (16);
-    if (((int)(r9) < (int)(r8))) goto L_825556A4;
-L_825556EC:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r9 = r25;
-    r11 = (unsigned int)((int)r10 * (416));
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r10);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    r10 = r11 + (-1);
-    r10 = (r10 & 0xFu);
-    r11 = r11 - r10;
-    r10 = r11 + (15);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (20))));
-    r7 = r11 + r10;
-    r10 = r10 + r8;
-    *(unsigned int *)(((char *)(r30) + (20))) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r30) + (44))) = (unsigned int)(r10);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (20))));
-    r11 = (r10 << 2);
-    *(unsigned int *)(((char *)(r31) + (40))) = (unsigned int)(r10);
-    r8 = r11 + (-1);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (20))));
-    r8 = (r8 & 0xFu);
-    r11 = r11 - r8;
-    r11 = r11 + (15);
-    r7 = r10 + r11;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    *(unsigned int *)(((char *)(r30) + (20))) = (unsigned int)(r7);
-    r11 = r11 + r8;
-    *(unsigned int *)(((char *)(r30) + (44))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (36))) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    if (((int)(r11) <= (int)(0))) goto L_825557A0;
-    r11 = r25;
-L_82555770:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (44))));
-    r9 = r9 + (1);
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r11))));
-    r8 = (unsigned int)((int)r8 * (416));
-    r10 = r8 + r10;
-    *(unsigned int *)(((const char *)(r7) + (int)(r11))) = (unsigned int)(r10);
-    r11 = r11 + (4);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    if (((int)(r9) < (int)(r10))) goto L_82555770;
-L_825557A0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
-    *(unsigned int *)(((char *)(r31) + (32))) = (unsigned int)(r11);
-    if (((r11) == (0))) goto L_82555828;
-    r10 = (r11 << 2);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (20))));
-    r9 = r25;
-    r7 = r10 + (-1);
-    r7 = (r7 & 0xFu);
-    r10 = r10 - r7;
-    r10 = r10 + (15);
-    r8 = r10 + r8;
-    r10 = r11 + r10;
-    *(unsigned int *)(((char *)(r30) + (44))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r30) + (20))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    if (((int)(r10) <= (int)(0))) goto L_8255582C;
-    r11 = r25;
-L_825557F4:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (40))));
-    r9 = r9 + (1);
-    r8 = (unsigned int)(*(const unsigned int *)((r31)));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r10 = (unsigned int)((int)r10 * (416));
-    r10 = r10 + r8;
-    *(unsigned int *)(((const char *)(r7) + (int)(r11))) = (unsigned int)(r10);
-    r11 = r11 + (4);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    if (((int)(r9) < (int)(r10))) goto L_825557F4;
-    goto L_8255582C;
-L_82555828:
-    *(unsigned int *)(((char *)(r31) + (28))) = (unsigned int)(r25);
-L_8255582C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r26 = r25;
-    if (((int)(r11) <= (int)(0))) goto L_8255592C;
-    r27 = r25;
-    r28 = r25;
-L_82555844:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (28))));
-    r11 = r11 + r28;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r5 = (unsigned int)(*(const unsigned int *)((r11)));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((int)(r10) < (int)(0))) goto L_82555874;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (24))));
-    r11 = (r10 << 2);
-    r10 = r11 + r9;
-    goto L_82555878;
-L_82555874:
-    r10 = r25;
-L_82555878:
-    if (((int)(r8) < (int)(0))) goto L_82555890;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (24))));
-    r11 = (r8 << 2);
-    r7 = r11 + r9;
-    goto L_82555894;
-L_82555890:
-    r7 = r25;
-L_82555894:
-    if (((int)(r6) < (int)(0))) goto L_825558AC;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (24))));
-    r11 = (r6 << 2);
-    r6 = r11 + r9;
-    goto L_825558B0;
-L_825558AC:
-    r6 = r25;
-L_825558B0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (28))));
-    r8 = (r5 << 2);
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r30);
-    r3 = r31;
-    r11 = r11 + r28;
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (24))));
-    r22 = r11 + (60);
-    *(unsigned char *)((stack + (143))) = (unsigned char)(r24);
-    r4 = r11 + (28);
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r23);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r22);
-    r21 = r11 + (16);
-    r20 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    r5 = r8 + r5;
-    r19 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (48))));
-    f2 = (double)(*(const float *)(((char *)(r11) + (44))));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r4);
-    r4 = r9 + r27;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (56))));
-    f1 = (double)(*(const float *)(((char *)(r11) + (52))));
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r21);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r20);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r19);
-    r3 = (unsigned int)fn_825569F8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r26 = r26 + (1);
-    r28 = r28 + (324);
-    r27 = r27 + (416);
-    if (((int)(r26) < (int)(r11))) goto L_82555844;
-L_8255592C:
-    return f1;
+    size += 15 - ((size - 1) & 15);
+    allocator->cursor += size;
+    allocator->used += size;
+    return p;
+}
+
+static __forceinline __vector4 LoadUnaligned_82555470(const void *src, int offset)
+{
+    int offsetCopy = offset;
+    return __vor(__lvlx(src, offsetCopy), __lvrx(src, offsetCopy + 16));
+}
+
+static __forceinline void LoadMatrix_82555470(Matrix_82555470 *dst, const Matrix_82555470 *src)
+{
+    __vector4 r0 = LoadUnaligned_82555470(src, 0);
+    __vector4 r1 = LoadUnaligned_82555470(src, 16);
+    __vector4 r2 = LoadUnaligned_82555470(src, 32);
+    __vector4 r3 = LoadUnaligned_82555470(src, 48);
+
+    dst->r[0] = r0;
+    dst->r[1] = r1;
+    dst->r[2] = r2;
+    dst->r[3] = r3;
+}
+
+static __forceinline __vector4 LoadFloat3_82555470(const Float3_82555470 *src)
+{
+    __vector4 vl, vr;
+
+    vr = __lvrx(src, 12);
+    vl = __lvlx(src, 0);
+    vr = __vsldoi(vr, vr, 1 << 2);
+    return __vor(vl, vr);
+}
+
+static __forceinline unsigned int *Handle_82555470(Source_82555470 *source, int index)
+{
+    if (index >= 0) {
+        return &source->handles[index];
+    }
+    return 0;
+}
+
+void fn_82555470(void *controller, Node_82555470 *node, Source_82555470 *source,
+                 Allocator_82555470 *allocator, unsigned char flag, int owner)
+{
+    Allocator_82555470 local;
+    Item_82555470 *item;
+    unsigned int *handle4;
+    unsigned int *handle8;
+    unsigned int *handleC;
+    int index;
+    int index4;
+    int index8;
+    int indexC;
+    __vector4 v;
+    __vector4 mask;
+    __vector4 one;
+    int i;
+
+    local.unk0 = 0;
+    local.unk4 = 0;
+    local.unk8 = 0;
+    local.blockC = 0;
+    local.block10 = 0;
+    local.cursor = 0;
+    local.unk18 = 0;
+    local.unk1C = 0;
+    local.unk20 = 0;
+    local.unk24 = 0;
+    local.unk28 = 0;
+    local.used = 0;
+    local.unk30 = 0;
+    local.unk34 = 0;
+    if (allocator == 0) {
+        fn_82555328(source, &local, flag);
+        fn_825A2688(&local);
+        allocator = &local;
+        node->block = local.cursor;
+        node->blockC = local.blockC;
+        node->block10 = local.block10;
+    }
+    node->matrixCount = source->matrixCount;
+    node->world = Allocate_82555470(allocator, source->matrixCount * sizeof(Matrix_82555470));
+    node->bind = Allocate_82555470(allocator, source->matrixCount * sizeof(Matrix_82555470));
+    for (i = 0; i < node->matrixCount; i++) {
+        LoadMatrix_82555470(&node->world[i], &source->matrices[i]);
+        LoadMatrix_82555470(&node->bind[i], &source->matrices[i]);
+    }
+    node->pointCount = source->pointCount;
+    node->points = Allocate_82555470(allocator, source->pointCount * sizeof(__vector4));
+    for (i = 0; i < node->pointCount; i++) {
+        mask = __VMXGetReg(67);
+        one = __VMXGetReg(77);
+        v = LoadFloat3_82555470(&source->points[i]);
+        node->points[i] = __vsel(v, one, mask);
+    }
+    node->entryCount = source->entryCount;
+    node->entries = Allocate_82555470(allocator, node->entryCount * sizeof(Entry_82555470));
+    node->linkCount = source->linkCount;
+    node->links = Allocate_82555470(allocator, node->linkCount * sizeof(Entry_82555470 *));
+    for (i = 0; i < node->linkCount; i++) {
+        node->links[i] = &node->entries[source->links[i]];
+    }
+    node->groupCount = source->groupCount;
+    if (node->groupCount != 0) {
+        node->groups = Allocate_82555470(allocator, node->groupCount * sizeof(Entry_82555470 *));
+        for (i = 0; i < node->groupCount; i++) {
+            node->groups[i] = &node->entries[source->groups[i]];
+        }
+    } else {
+        node->groups = 0;
+    }
+    for (i = 0; i < source->entryCount; i++) {
+        index = source->items[i].index;
+        index4 = source->items[i].index4;
+        index8 = source->items[i].index8;
+        indexC = source->items[i].indexC;
+        handleC = Handle_82555470(source, indexC);
+        handle8 = Handle_82555470(source, index8);
+        handle4 = Handle_82555470(source, index4);
+        item = &source->items[i];
+        fn_825569F8(node, &node->entries[i], &source->handles[index], handle4, handle8, item->scale34,
+                    item->value38, handleC, item->range, item->value18, item->block1C, item->scale2C,
+                    item->value30, item->tail, allocator, flag, owner);
+    }
 }

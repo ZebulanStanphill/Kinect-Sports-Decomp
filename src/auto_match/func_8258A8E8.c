@@ -1,129 +1,107 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_60;
-extern int fn_82536690();
-extern int fn_825E7E30();
-extern unsigned __int64 storeWordConditionalIndexed();
+typedef struct Queue_8258A8E8 {
+    int unk0;
+    int unk4;
+    char **tail; /* 0x08: tail[-1] + 0x10 */
+    int unkC;
+    int unk10;
+    long volatile ready; /* 0x14: volatile for _InterlockedExchange */
+} Queue_8258A8E8;
 
+typedef struct State_8258A8E8 {
+    char pad0[0x14];
+    unsigned int flags; /* 0x14 */
+    char pad18[0xbab0 - 0x18];
+    int active[2];              /* 0xbab0 */
+    Queue_8258A8E8 *queue;      /* 0xbab8 */
+    unsigned int vBABC[2];      /* 0xbabc */
+    unsigned int pair[2][2];    /* 0xbac4 */
+    unsigned int vBAD4[2];      /* 0xbad4 */
+    unsigned int vBADC[2];      /* 0xbadc */
+    unsigned int grid[3][2][4]; /* 0xbae4 */
+    unsigned int vBB44[2];      /* 0xbb44 */
+    unsigned int vBB4C[2];      /* 0xbb4c */
+    unsigned int vBB54[2];      /* 0xbb54 */
+    unsigned int vBB5C[2];      /* 0xbb5c */
+    unsigned int vBB64;         /* 0xbb64 */
+    unsigned int vBB68[2];      /* 0xbb68 */
+    unsigned int vBB70[2];      /* 0xbb70 */
+    unsigned int vBB78[2];      /* 0xbb78 */
+    unsigned int vBB80;         /* 0xbb80 */
+    unsigned int vBB84;         /* 0xbb84 */
+    unsigned int vBB88;         /* 0xbb88 */
+    unsigned int vBB8C[2];      /* 0xbb8c */
+    unsigned int vBB94[2];      /* 0xbb94 */
+    unsigned int vBB9C[2];      /* 0xbb9c */
+    unsigned int vBBA4[2];      /* 0xbba4 */
+    unsigned int vBBAC[2];      /* 0xbbac */
+    unsigned int vBBB4[2];      /* 0xbbb4 */
+} State_8258A8E8;
 
-void fn_8258A8E8(int param_1)
+extern void __emit(unsigned int);
+extern long _InterlockedExchange(long volatile *target, long value);
+extern void fn_82536690(void *dst, unsigned int *value);
+extern void fn_825E7E30(Queue_8258A8E8 *queue);
 
+static __forceinline void Push_8258A8E8(State_8258A8E8 *self, unsigned int value)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  bool bVar3;
-  __int64 lVar4;
-  __int64 lVar5;
-  int iVar6;
-  unsigned int *puVar7;
-  int iVar8;
-  unsigned int *puVar9;
-  int *piVar10;
-  char in_RESERVE;
-  unsigned char bVar11;
-  unsigned int auStack_60 [24];
-  
-  bVar3 = true;
-  puVar9 = (unsigned int *)(param_1 + 0xbb94);
-  lVar4 = 2;
-  do {
-    if (puVar9[-0x39] != 0) {
-      auStack_60[0] = *puVar9;
-      piVar10 = (int *)(param_1 + 0xbab8);
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*(int *)(param_1 + 0xbab8) + 8) + -4) + 0x10,
-                        auStack_60);
-      fn_825E7E30(*(unsigned int *)(param_1 + 0xbab8));
-      auStack_60[0] = puVar9[-0x36];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*(int *)(param_1 + 0xbab8) + 8) + -4) + 0x10,
-                        auStack_60);
-      fn_825E7E30(*(unsigned int *)(param_1 + 0xbab8));
-      auStack_60[0] = puVar9[-2];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*(int *)(param_1 + 0xbab8) + 8) + -4) + 0x10,
-                        auStack_60);
-      iVar6 = (-0x8cdb - param_1) + (int)puVar9;
-      lVar5 = 3;
-      do {
-        iVar8 = 0;
-        do {
-          auStack_60[0] = *(unsigned int *)((iVar6 + iVar8) * 4 + param_1);
-          fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-          iVar8 = iVar8 + 1;
-        } while (iVar8 < 4);
-        lVar5 = lVar5 + -1;
-        iVar6 = iVar6 + 8;
-      } while (lVar5 != 0);
-      puVar7 = puVar9 + -0x36;
-      lVar5 = 2;
-      do {
-        puVar7 = puVar7 + 2;
-        auStack_60[0] = *puVar7;
-        fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-        lVar5 = lVar5 + -1;
-      } while (lVar5 != 0);
-      if ((*(unsigned int *)(param_1 + 0x14) & 0x80000000) != 0) {
-        auStack_60[0] = puVar9[-0x30];
-        fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      }
-      if (bVar3) {
-        auStack_60[0] = *(unsigned int *)(param_1 + 0xbb64);
-        fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-        if ((*(unsigned int *)(param_1 + 0x14) & 0x2000000) != 0) {
-          auStack_60[0] = *(unsigned int *)(param_1 + 48000);
-          fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-          auStack_60[0] = *(unsigned int *)(param_1 + 0xbb84);
-          fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-        }
-        if ((*(unsigned int *)(param_1 + 0x14) & 0x1000000) != 0) {
-          auStack_60[0] = *(unsigned int *)(param_1 + 0xbb88);
-          fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-        }
-        bVar3 = false;
-      }
-      if ((*(unsigned int *)(param_1 + 0x14) & 0x8000000) != 0) {
-        auStack_60[0] = puVar9[-0xb];
-        fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-        auStack_60[0] = puVar9[-9];
-        fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      }
-      if ((*(unsigned int *)(param_1 + 0x14) & 0x4000000) != 0) {
-        auStack_60[0] = puVar9[-7];
-        fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      }
-      auStack_60[0] = puVar9[-0x2e];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      auStack_60[0] = puVar9[-0x14];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      auStack_60[0] = puVar9[-0x10];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      auStack_60[0] = puVar9[-0x12];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      auStack_60[0] = puVar9[-0xe];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      auStack_60[0] = puVar9[2];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      auStack_60[0] = puVar9[4];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      auStack_60[0] = puVar9[6];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-      auStack_60[0] = puVar9[8];
-      fn_82536690((unsigned __int64)*(unsigned int *)(*(int *)(*piVar10 + 8) + -4) + 0x10,auStack_60);
-    }
-    lVar4 = lVar4 + -1;
-    bVar11 = (lVar4 == 0) << 1;
-    puVar9 = puVar9 + 1;
-  } while (lVar4 != 0);
-  uVar1 = *(unsigned int *)(param_1 + 0xbab8);
-  fn_825E7E30((unsigned __int64)uVar1);
-  sync(0);
-  lVar4 = (unsigned __int64)uVar1 + 0x14;
-  do {
-    if (in_RESERVE != '\0') {
-      uVar2 = storeWordConditionalIndexed(1,0,lVar4);
-      *(unsigned int *)lVar4 = uVar2;
-      bVar11 = 2;
-    }
-  } while (!(bool)(bVar11 >> 1 & 1));
-  return;
+    fn_82536690(self->queue->tail[-1] + 0x10, &value);
 }
 
+void fn_8258A8E8(State_8258A8E8 *self)
+{
+    unsigned char first = 1;
+    int i, j, k;
+    Queue_8258A8E8 *queue;
+
+    for (i = 0; i < 2; i++) {
+        if (self->active[i] != 0) {
+            Push_8258A8E8(self, self->vBB94[i]);
+            fn_825E7E30(self->queue);
+            Push_8258A8E8(self, self->vBABC[i]);
+            fn_825E7E30(self->queue);
+            Push_8258A8E8(self, self->vBB8C[i]);
+            for (j = 0; j < 3; j++) {
+                for (k = 0; k < 4; k++) {
+                    Push_8258A8E8(self, self->grid[j][i][k]);
+                }
+            }
+            for (j = 0; j < 2; j++) {
+                Push_8258A8E8(self, self->pair[j][i]);
+            }
+            if ((self->flags & 0x80000000u) != 0) {
+                Push_8258A8E8(self, self->vBAD4[i]);
+            }
+            if (first) {
+                Push_8258A8E8(self, self->vBB64);
+                if ((self->flags & 0x02000000u) != 0) {
+                    Push_8258A8E8(self, self->vBB80);
+                    Push_8258A8E8(self, self->vBB84);
+                }
+                if ((self->flags & 0x01000000u) != 0) {
+                    Push_8258A8E8(self, self->vBB88);
+                }
+                first = 0;
+            }
+            if ((self->flags & 0x08000000u) != 0) {
+                Push_8258A8E8(self, self->vBB68[i]);
+                Push_8258A8E8(self, self->vBB70[i]);
+            }
+            if ((self->flags & 0x04000000u) != 0) {
+                Push_8258A8E8(self, self->vBB78[i]);
+            }
+            Push_8258A8E8(self, self->vBADC[i]);
+            Push_8258A8E8(self, self->vBB44[i]);
+            Push_8258A8E8(self, self->vBB54[i]);
+            Push_8258A8E8(self, self->vBB4C[i]);
+            Push_8258A8E8(self, self->vBB5C[i]);
+            Push_8258A8E8(self, self->vBB9C[i]);
+            Push_8258A8E8(self, self->vBBA4[i]);
+            Push_8258A8E8(self, self->vBBAC[i]);
+            Push_8258A8E8(self, self->vBBB4[i]);
+        }
+    }
+    queue = self->queue;
+    fn_825E7E30(queue);
+    __emit(0x7c0004ac);
+    _InterlockedExchange(&queue->ready, 1);
+}

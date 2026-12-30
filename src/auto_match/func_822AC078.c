@@ -1,127 +1,196 @@
-#define true 1
-extern int fn_822315A0();
-extern int fn_82248B90();
-extern int fn_8225C590();
-extern int fn_823AB158();
-extern int fn_82511928();
-extern int fn_825138E0();
-extern int fn_8288B760();
-extern int fn_8288F948();
-extern int fn_828A12E8();
-extern int fn_828AD740();
-extern int memcpy();
-extern unsigned int iStack_34;
-extern unsigned int iStack_38;
-extern unsigned int iStack_3c;
-extern unsigned int lbl_83297810;
+typedef struct Config_822AC078 {
+    int pad00;
+    int enabled; /* 0x04 */
+    void *sub;   /* 0x08 */
+} Config_822AC078;
 
+typedef struct Arg3_822AC078 {
+    char pad00[0x90];
+    Config_822AC078 *config; /* 0x90 */
+} Arg3_822AC078;
 
-unsigned __int64 fn_822AC078(int param_1,int param_2,int param_3)
+typedef struct Slot_822AC078 {
+    int mode; /* 0x00 */
+    char pad04[0x2c];
+    int copied; /* 0x30 */
+    char pad34[0xc];
+    char buf[1000]; /* 0x40 */
+} Slot_822AC078;
 
+typedef struct Arg2_822AC078 {
+    char pad00[0x48];
+    Slot_822AC078 *slot; /* 0x48 */
+} Arg2_822AC078;
+
+typedef struct Self_822AC078 {
+    char pad00[0x10];
+    int index; /* 0x10 */
+} Self_822AC078;
+
+typedef struct Vec_822AC078 {
+    void **first;
+    void **last;
+    void **end;
+} Vec_822AC078;
+
+typedef struct Pool_822AC078 {
+    char pad00[0x10];
+    Vec_822AC078 items; /* 0x10 */
+    char pad1c[0x14];
+    unsigned int cursor; /* 0x30 */
+} Pool_822AC078;
+
+typedef struct Holder_822AC078 {
+    char pad00[0x08];
+    void *owner; /* 0x08 */
+} Holder_822AC078;
+
+typedef struct Ref_822AC078 {
+    Holder_822AC078 *ptr;
+    void *rep;
+} Ref_822AC078;
+
+typedef struct Entry_822AC078 {
+    char pad00[0x88];
+    char dataA[0x3e8]; /* 0x88 */
+    int hasA;          /* 0x470 */
+    char pad474;
+    char dataB[0x3e8]; /* 0x475 */
+    char pad85d[3];
+    int hasB;   /* 0x860 */
+    void *item; /* 0x864 */
+} Entry_822AC078;
+
+typedef struct Node_822AC078 {
+    struct Node_822AC078 *next; /* 0x00 */
+    char pad04[0x10];
+    Entry_822AC078 *entry; /* 0x14 */
+} Node_822AC078;
+
+typedef struct PlayerIter_822AC078 {
+    void *owner;
+    Node_822AC078 *node;
+} PlayerIter_822AC078;
+
+typedef struct Map_822AC078 {
+    int pad00;
+    Node_822AC078 *head; /* 0x04 */
+} Map_822AC078;
+
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void fn_822315A0(void *rep);
+extern void fn_82248B90(Node_822AC078 **it);
+extern Pool_822AC078 *fn_8225C590(void);
+extern void *fn_823AB158(Entry_822AC078 *entry);
+extern void *fn_82511928(void);
+extern Ref_822AC078 *fn_825138E0(Ref_822AC078 *out, void *mgr, int kind);
+extern unsigned char fn_8288B760(Entry_822AC078 *entry);
+extern Map_822AC078 *fn_8288F948(void *list, int kind);
+extern void *fn_828A12E8(void *owner);
+extern unsigned char fn_828AD740(void *sub);
+extern void *lbl_83297810;
+
+static __forceinline int HasNext(Node_822AC078 *node, void *owner)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  char cVar8;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar9;
-  int iStack_3c;
-  struct { int first; int second; } stack_pair_38;
-
-  
-  if (*(int *)(*(int *)(param_3 + 0x90) + 4) == 0) {
-    return 0;
-  }
-  if ((*(int *)(*(int *)(param_3 + 0x90) + 8) == 0) ||
-     ((*(int *)(param_1 + 0x10) != 0 && (*(int *)(param_1 + 0x10) != 1)))) {
-    iVar7 = fn_8225C590();
-    uVar2 = *(unsigned int *)(iVar7 + 0x30);
-    if (uVar2 < (unsigned int)(*(int *)(iVar7 + 0x14) - *(int *)(iVar7 + 0x10) >> 2)) {
-      uVar3 = *(unsigned int *)(uVar2 * 4 + *(int *)(iVar7 + 0x10));
-      *(unsigned int *)(iVar7 + 0x30) = uVar2 + 1;
-      return (unsigned __int64)uVar3;
+    if (node != fn_8288F948(fn_828A12E8(owner), 1)->head) {
+        return 1;
     }
     return 0;
-  }
-  cVar8 = fn_828AD740();
-  iVar7 = *(int *)(param_1 + 0x10);
-  if (cVar8 == '\0') {
-    iVar7 = iVar7 + -1;
-  }
-  uVar2 = (unsigned int)_CountLeadingZeros(iVar7) >> 5;
-  uVar9 = (unsigned __int64)lbl_83297810;
-  if (uVar9 == 0) {
-    uVar9 = fn_82511928();
-  }
-  fn_825138E0(&stack_pair_38.first,uVar9,1);
-  if (stack_pair_38.first != 0) {
-    uVar1 = *(unsigned int *)(stack_pair_38.first + 8);
-    iVar7 = 0;
-    uVar4 = fn_828A12E8(uVar1);
-    iVar5 = fn_8288F948(uVar4,1);
-    iStack_3c = **(int **)(iVar5 + 4);
-    while( true ) {
-      iVar5 = iStack_3c;
-      uVar4 = fn_828A12E8(uVar1);
-      iVar6 = fn_8288F948(uVar4,1);
-      if (iVar5 == *(int *)(iVar6 + 4)) break;
-      iVar7 = *(int *)(iVar5 + 0x14);
-      if (uVar2 == 0) {
-        cVar8 = fn_8288B760(iVar7);
-        if (cVar8 == '\0') goto LAB_822ac168;
-      }
-      else {
-        cVar8 = fn_8288B760(iVar7);
-        if (cVar8 != '\0') {
-LAB_822ac168:
-          if (**(int **)(param_2 + 0x48) == 0) {
-            if (*(int *)(iVar7 + 0x470) == 0) {
-LAB_822ac1bc:
-              iVar5 = 0;
-            }
-            else {
-              iVar5 = iVar7 + 0x88;
-            }
-          }
-          else {
-            iVar5 = iVar7 + 0x475;
-            if (*(int *)(iVar7 + 0x860) == 0) goto LAB_822ac1bc;
-          }
-          if (iVar5 != 0) {
-            memcpy(*(int **)(param_2 + 0x48) + 0x10,iVar5,1000);
-            *(unsigned int *)(*(int *)(param_2 + 0x48) + 0x30) = 1;
-          }
-          break;
-        }
-      }
-      fn_82248B90(&iStack_3c);
-    }
-    if (((uVar2 == 0) && (iVar7 != 0)) && (cVar8 = fn_8288B760(iVar7), cVar8 == '\0')) {
-      if (**(int **)(param_2 + 0x48) == 0) {
-        uVar9 = fn_823AB158(iVar7);
-      }
-      else {
-        uVar9 = (unsigned __int64)*(unsigned int *)(iVar7 + 0x864);
-      }
-      if ((uVar9 & 0xffffffff) != 0) goto LAB_822ac268;
-    }
-  }
-  iVar7 = fn_8225C590();
-  uVar2 = *(unsigned int *)(iVar7 + 0x30);
-  if (uVar2 < (unsigned int)(*(int *)(iVar7 + 0x14) - *(int *)(iVar7 + 0x10) >> 2)) {
-    uVar9 = (unsigned __int64)*(unsigned int *)(uVar2 * 4 + *(int *)(iVar7 + 0x10));
-    *(unsigned int *)(iVar7 + 0x30) = uVar2 + 1;
-  }
-  else {
-    uVar9 = 0;
-  }
-LAB_822ac268:
-  if (stack_pair_38.second != 0) {
-    fn_822315A0();
-  }
-  return uVar9;
 }
 
+static __forceinline unsigned int VecSize(const Vec_822AC078 *v)
+{
+    return (unsigned int)(v->last - v->first);
+}
+
+static __forceinline void **VecAt(Vec_822AC078 *v, unsigned int idx)
+{
+    return v->first + idx;
+}
+
+static __forceinline void *NextFallback(void)
+{
+    Pool_822AC078 *pool = fn_8225C590();
+    if (pool->cursor < VecSize(&pool->items)) {
+        void *res = *VecAt(&pool->items, pool->cursor);
+        pool->cursor++;
+        return res;
+    }
+    return 0;
+}
+
+void *fn_822AC078(Self_822AC078 *self, Arg2_822AC078 *arg2, Arg3_822AC078 *arg3)
+{
+    Config_822AC078 *cfg = arg3->config;
+
+    if (cfg->enabled != 0) {
+        int wantActive;
+        void *mgr;
+        Ref_822AC078 ref;
+        void *result;
+
+        if (cfg->sub == 0 || (self->index != 0 && self->index != 1)) {
+            return NextFallback();
+        }
+
+        wantActive = (fn_828AD740(cfg->sub) != 0) ? (self->index == 0) : (self->index == 1);
+        mgr = lbl_83297810 != 0 ? lbl_83297810 : fn_82511928();
+        fn_825138E0(&ref, mgr, 1);
+
+        if (ref.ptr != 0) {
+            PlayerIter_822AC078 iter;
+            void *owner = ref.ptr->owner;
+            Entry_822AC078 *found = 0;
+            Node_822AC078 *node;
+            iter.owner = owner;
+            node = fn_8288F948(fn_828A12E8(owner), 1)->head->next;
+            iter.node = node;
+            while (HasNext(node, owner)) {
+                found = node->entry;
+                if ((wantActive != 0 && fn_8288B760(found) != 0) ||
+                    (wantActive == 0 && fn_8288B760(found) == 0)) {
+                    Slot_822AC078 *slot = arg2->slot;
+                    void *src;
+                    if (slot->mode == 0) {
+                        src = found->hasA != 0 ? found->dataA : 0;
+                    } else {
+                        src = found->hasB != 0 ? found->dataB : 0;
+                    }
+                    if (src != 0) {
+                        memcpy(slot->buf, src, 1000);
+                        arg2->slot->copied = 1;
+                    }
+                    break;
+                }
+                fn_82248B90(&iter.node);
+                node = iter.node;
+                owner = iter.owner;
+            }
+            if (wantActive == 0 && found != 0 && fn_8288B760(found) == 0) {
+                if (arg2->slot->mode == 0) {
+                    result = fn_823AB158(found);
+                } else {
+                    result = found->item;
+                }
+                if (result != 0) {
+                    goto release;
+                }
+            }
+        }
+
+        {
+            void *fb = NextFallback();
+            if (ref.rep != 0) {
+                fn_822315A0(ref.rep);
+            }
+            return fb;
+        }
+
+    release:
+        if (ref.rep != 0) {
+            fn_822315A0(ref.rep);
+        }
+        return result;
+    }
+    return 0;
+}

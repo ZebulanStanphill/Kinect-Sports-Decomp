@@ -1,533 +1,262 @@
-#include "xdk/vectorintrinsics.h"
-
 void __dcbt(int offset, const void *base);
 
-extern int fn_82C8F130();
-extern int fn_82C8F560();
+typedef struct EdgeSub_82C75FE0 {
+    signed char edge0; /* 0x00 */
+    signed char edge1; /* 0x01 */
+    char pad02[0x2];
+    int offset0; /* 0x04 */
+    int offset1; /* 0x08 */
+} EdgeSub_82C75FE0;
 
-void fn_82C75FE0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+typedef struct EdgeInfo_82C75FE0 {
+    char pad00[0xb4];
+    EdgeSub_82C75FE0 sub; /* 0xb4 */
+} EdgeInfo_82C75FE0;
+
+typedef struct Picture_82C75FE0 {
+    char pad00[0x32];
+    unsigned short mbWidth2;  /* 0x032 */
+    unsigned short mbHeight2; /* 0x034 */
+    char pad36[0x14];
+    unsigned short strideY;  /* 0x04a */
+    unsigned short strideUV; /* 0x04c */
+    char pad4e[0x4];
+    unsigned short rowStepY;  /* 0x052 */
+    unsigned short rowStepUV; /* 0x054 */
+    char pad56[0x486];
+    unsigned char qp; /* 0x4dc */
+    char pad4dd[0x6f];
+    EdgeInfo_82C75FE0 *edgeInfo; /* 0x54c */
+    char pad550[0xc];
+    int fieldMode; /* 0x55c */
+} Picture_82C75FE0;
+
+typedef struct Decoder_82C75FE0 {
+    char pad0000[0x50c8];
+    int isInterlaced; /* 0x50c8 */
+    int isFieldPic;   /* 0x50cc */
+    char pad50d0[0x4e4];
+    int hasSlices; /* 0x55b4 */
+    char pad55b8[0x18];
+    int *curSliceFlags;  /* 0x55d0 */
+    int *baseSliceFlags; /* 0x55d4 */
+} Decoder_82C75FE0;
+
+extern void fn_82C8F130(unsigned char *ptr, unsigned int stride, unsigned char qp, int size);
+extern void fn_82C8F560(unsigned char *ptr, unsigned int stride, unsigned char qp, int size);
+
+#define PREFETCH_Y(p, p8, p16, s)                                                                            \
+    do {                                                                                                     \
+        int _s = (s);                                                                                        \
+        int _s3 = _s * 3;                                                                                    \
+        int _ns4 = -4 * _s;                                                                                  \
+        int _ns3 = -_s3;                                                                                     \
+        int _s2;                                                                                             \
+        int _ns2;                                                                                            \
+        int _ns1;                                                                                            \
+        const unsigned char *_p8 = (p8);                                                                     \
+        const unsigned char *_p16;                                                                           \
+        __dcbt(_ns4, _p8);                                                                                   \
+        __dcbt(_ns3, _p8);                                                                                   \
+        _s2 = _s * 2;                                                                                        \
+        _ns2 = -_s2;                                                                                         \
+        __dcbt(_ns2, _p8);                                                                                   \
+        _ns1 = -_s;                                                                                          \
+        __dcbt(_ns1, _p8);                                                                                   \
+        __dcbt(0, _p8);                                                                                      \
+        __dcbt(_s, _p8);                                                                                     \
+        __dcbt(_s2, _p8);                                                                                    \
+        __dcbt(_s3, _p8);                                                                                    \
+        _p16 = (p16);                                                                                        \
+        __dcbt(_ns4, _p16);                                                                                  \
+        __dcbt(_ns3, _p16);                                                                                  \
+        __dcbt(_ns2, _p16);                                                                                  \
+        __dcbt(_ns1, _p16);                                                                                  \
+        __dcbt(0, _p16);                                                                                     \
+        __dcbt(_s, _p16);                                                                                    \
+        __dcbt(_s2, _p16);                                                                                   \
+        __dcbt(_s3, _p16);                                                                                   \
+        __dcbt(0, (p));                                                                                      \
+        __dcbt(_s, (p));                                                                                     \
+        __dcbt(_s2, (p));                                                                                    \
+        __dcbt(_s3, (p));                                                                                    \
+    } while (0)
+
+#define PREFETCH_UV(p8, p4, s)                                                                               \
+    do {                                                                                                     \
+        int _s = (s);                                                                                        \
+        int _s3 = _s * 3;                                                                                    \
+        int _ns4 = -4 * _s;                                                                                  \
+        int _ns3 = -_s3;                                                                                     \
+        int _s2;                                                                                             \
+        int _ns2;                                                                                            \
+        int _ns1;                                                                                            \
+        const unsigned char *_p8 = (p8);                                                                     \
+        const unsigned char *_p4;                                                                            \
+        __dcbt(_ns4, _p8);                                                                                   \
+        __dcbt(_ns3, _p8);                                                                                   \
+        _s2 = _s * 2;                                                                                        \
+        _ns2 = -_s2;                                                                                         \
+        __dcbt(_ns2, _p8);                                                                                   \
+        _ns1 = -_s;                                                                                          \
+        __dcbt(_ns1, _p8);                                                                                   \
+        __dcbt(0, _p8);                                                                                      \
+        __dcbt(_s, _p8);                                                                                     \
+        __dcbt(_s2, _p8);                                                                                    \
+        __dcbt(_s3, _p8);                                                                                    \
+        _p4 = (p4);                                                                                          \
+        __dcbt(0, _p4);                                                                                      \
+        __dcbt(_s, _p4);                                                                                     \
+        __dcbt(_s2, _p4);                                                                                    \
+        __dcbt(_s3, _p4);                                                                                    \
+    } while (0)
+
+static __forceinline void FilterVertY(Picture_82C75FE0 *pic, EdgeSub_82C75FE0 *sub, unsigned char *ptr)
 {
-    __declspec(align(16)) unsigned char stack[240];
-    unsigned int r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned char qp = pic->qp;
+    unsigned int stride = pic->strideY;
+    fn_82C8F560(ptr + sub->offset0, stride, qp, sub->edge0);
+    if (sub->edge1 >= 0) {
+        fn_82C8F560(ptr + sub->offset1, stride, qp, sub->edge1);
+    }
+}
 
-    r15 = r8;
-    *(unsigned int *)((stack + (300))) = (unsigned int)(r8);
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (52))));
-    r29 = r9;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (74))));
-    r25 = r7;
-    *(unsigned int *)((stack + (308))) = (unsigned int)(r9);
-    r28 = (r8 >> 1);
-    r9 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (50))));
-    *(unsigned int *)((stack + (292))) = (unsigned int)(r7);
-    r31 = r4;
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (76))));
-    r30 = r6;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (1356))));
-    *(unsigned int *)((stack + (284))) = (unsigned int)(r6);
-    r6 = (r9 >> 1);
-    *(unsigned int *)((stack + (260))) = (unsigned int)(r3);
-    r19 = r3;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r6);
-    r9 = r11 + r10;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r28);
-    r10 = r22 + r5;
-    r3 = (unsigned int)(-(int)r4);
-    __dcbt((int)(r10), (const void *)(r3));
-    r7 = (unsigned int)(-(int)r9);
-    __dcbt((int)(r10), (const void *)(r7));
-    r4 = (unsigned int)(-(int)r6);
-    __dcbt((int)(r10), (const void *)(r4));
-    r27 = (unsigned int)(-(int)r11);
-    __dcbt((int)(r10), (const void *)(r27));
-    __dcbt((int)(r5), (const void *)(r22));
-    __dcbt((int)(r10), (const void *)(r11));
-    __dcbt((int)(r10), (const void *)(r6));
-    __dcbt((int)(r10), (const void *)(r9));
-    r10 = r20 + r5;
-    __dcbt((int)(r10), (const void *)(r3));
-    __dcbt((int)(r10), (const void *)(r7));
-    __dcbt((int)(r10), (const void *)(r4));
-    __dcbt((int)(r10), (const void *)(r27));
-    __dcbt((int)(r5), (const void *)(r20));
-    __dcbt((int)(r10), (const void *)(r11));
-    __dcbt((int)(r10), (const void *)(r6));
-    __dcbt((int)(r10), (const void *)(r9));
-    __dcbt((int)(0), (const void *)(r5));
-    __dcbt((int)(r5), (const void *)(r11));
-    __dcbt((int)(r5), (const void *)(r6));
-    __dcbt((int)(r5), (const void *)(r9));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (20680))));
-    if (((r3) == (0))) goto L_82C760F4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (20684))));
-    if (((r11) == (0))) goto L_82C760F4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1372))));
-    if (((r11) != (1))) goto L_82C760F4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (21972))));
-    r11 = (r28 << 2);
-    r11 = r10 + r11;
-    goto L_82C760F8;
-L_82C760F4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (21972))));
-L_82C760F8:
-    *(unsigned int *)(((char *)(r19) + (21968))) = (unsigned int)(r11);
-    r24 = r5;
-    if (((r15) >= (r29))) goto L_82C76420;
-    r29 = r8 + (180);
-    r23 = r28 + (-1);
-    r25 = (r15 << 2);
-L_82C76114:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (21940))));
-    if (((r11) == (0))) goto L_82C7614C;
-    if (((r15) >= (r23))) goto L_82C76144;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (21968))));
-    r11 = r11 + r25;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r10) != (0))) goto L_82C76144;
-    r18 = 0;
-    goto L_82C76158;
-L_82C76144:
-    r18 = 1;
-    goto L_82C76158;
-L_82C7614C:
-    r10 = -1;
-    r18 = r10;
-L_82C76158:
-    r3 = r24 + r22;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r6 = 16;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (74))));
-    r17 = r24;
-    r3 = (unsigned int)fn_82C8F130(r3, r4, r5);
-    if (((r18) != (0))) goto L_82C7618C;
-    r3 = r24 + r20;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r6 = 16;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (74))));
-    r3 = (unsigned int)fn_82C8F130(r3, r4, r5);
-L_82C7618C:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r11 = 1;
-    if (((r10) <= (1))) goto L_82C7631C;
-    r30 = r24 + (16);
-    r19 = r22 + (-16);
-    r16 = r20 + (-16);
-L_82C761A8:
-    r21 = r11 + (1);
-    if (((r21) != (0))) goto L_82C76238;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (74))));
-    r11 = r30 + r22;
-    r8 = (unsigned int)(-(int)r10);
-    r9 = r10 + r9;
-    r11 = r11 + (16);
-    r7 = (r8 << 2);
-    __dcbt((int)(r11), (const void *)(r7));
-    r6 = (unsigned int)(-(int)r9);
-    __dcbt((int)(r11), (const void *)(r6));
-    r4 = (unsigned int)(-(int)r5);
-    __dcbt((int)(r11), (const void *)(r4));
-    r3 = (unsigned int)(-(int)r10);
-    __dcbt((int)(r11), (const void *)(r3));
-    __dcbt((int)(0), (const void *)(r11));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-    r11 = r30 + r20;
-    r11 = r11 + (16);
-    __dcbt((int)(r11), (const void *)(r7));
-    __dcbt((int)(r11), (const void *)(r6));
-    __dcbt((int)(r11), (const void *)(r4));
-    __dcbt((int)(r11), (const void *)(r3));
-    __dcbt((int)(0), (const void *)(r11));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-    r11 = r30 + (16);
-    __dcbt((int)(0), (const void *)(r11));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-L_82C76238:
-    r28 = r30 + (16);
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r6 = 16;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (74))));
-    r3 = r19 + r28;
-    r3 = (unsigned int)fn_82C8F130(r3, r4, r5);
-    if (((r18) != (0))) goto L_82C7626C;
-    r6 = 16;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r3 = r16 + r28;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (74))));
-    r3 = (unsigned int)fn_82C8F130(r3, r4, r5);
-L_82C7626C:
-    r28 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r27 = r30 + (-13);
-    r26 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (74))));
-    r10 = (unsigned int)(*(const unsigned char *)((r29)));
-    r5 = r28;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r4 = r26;
-    r6 = (unsigned int)(signed char)r10;
-    r3 = r27 + r11;
-    r3 = (unsigned int)fn_82C8F560(r3, r4, r5);
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (1))));
-    r6 = (unsigned int)(signed char)r9;
-    if (((int)(r6) < (int)(0))) goto L_82C762B8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r28;
-    r4 = r26;
-    r3 = r11 + r27;
-    r3 = (unsigned int)fn_82C8F560(r3, r4, r5);
-L_82C762B8:
-    r28 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r27 = r30 + (-5);
-    r26 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (74))));
-    r10 = (unsigned int)(*(const unsigned char *)((r29)));
-    r5 = r28;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r4 = r26;
-    r6 = (unsigned int)(signed char)r10;
-    r3 = r27 + r11;
-    r3 = (unsigned int)fn_82C8F560(r3, r4, r5);
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (1))));
-    r6 = (unsigned int)(signed char)r9;
-    if (((int)(r6) < (int)(0))) goto L_82C76304;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r28;
-    r4 = r26;
-    r3 = r11 + r27;
-    r3 = (unsigned int)fn_82C8F560(r3, r4, r5);
-L_82C76304:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r17 = r17 + (16);
-    r30 = r30 + (16);
-    r11 = r21;
-    if (((r21) < (r10))) goto L_82C761A8;
-L_82C7631C:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (82))));
-    r24 = r11 + r24;
-    if (((r18) != (0))) goto L_82C763A8;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (74))));
-    r11 = r24 + r22;
-    r8 = (unsigned int)(-(int)r10);
-    r9 = r10 + r9;
-    r7 = (r8 << 2);
-    __dcbt((int)(r11), (const void *)(r7));
-    r6 = (unsigned int)(-(int)r9);
-    __dcbt((int)(r11), (const void *)(r6));
-    r4 = (unsigned int)(-(int)r5);
-    __dcbt((int)(r11), (const void *)(r4));
-    r3 = (unsigned int)(-(int)r10);
-    __dcbt((int)(r11), (const void *)(r3));
-    __dcbt((int)(r22), (const void *)(r24));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-    r11 = r24 + r20;
-    __dcbt((int)(r11), (const void *)(r7));
-    __dcbt((int)(r11), (const void *)(r6));
-    __dcbt((int)(r11), (const void *)(r4));
-    __dcbt((int)(r11), (const void *)(r3));
-    __dcbt((int)(r20), (const void *)(r24));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-    __dcbt((int)(0), (const void *)(r24));
-    __dcbt((int)(r24), (const void *)(r10));
-    __dcbt((int)(r24), (const void *)(r5));
-    __dcbt((int)(r24), (const void *)(r9));
-L_82C763A8:
-    r30 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r28 = r17 + (3);
-    r27 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (74))));
-    r10 = (unsigned int)(*(const unsigned char *)((r29)));
-    r5 = r30;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r4 = r27;
-    r6 = (unsigned int)(signed char)r10;
-    r3 = r28 + r11;
-    r3 = (unsigned int)fn_82C8F560(r3, r4, r5);
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (1))));
-    r6 = (unsigned int)(signed char)r9;
-    if (((int)(r6) < (int)(0))) goto L_82C763F4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r5 = r30;
-    r4 = r27;
-    r3 = r11 + r28;
-    r3 = (unsigned int)fn_82C8F560(r3, r4, r5);
-L_82C763F4:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (308))));
-    r15 = r15 + (1);
-    r19 = (unsigned int)(*(const unsigned int *)((stack + (260))));
-    r25 = r25 + (4);
-    if (((r15) < (r11))) goto L_82C76114;
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r29 = (r11 & 0xFFFFFFFFu);
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (284))));
-    r25 = (unsigned int)(*(const unsigned int *)((stack + (292))));
-    r15 = (unsigned int)(*(const unsigned int *)((stack + (300))));
-L_82C76420:
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r11 = r14 + r30;
-    r9 = r10 + r9;
-    r7 = (unsigned int)(-(int)r8);
-    __dcbt((int)(r11), (const void *)(r7));
-    r6 = (unsigned int)(-(int)r9);
-    __dcbt((int)(r11), (const void *)(r6));
-    r4 = (unsigned int)(-(int)r5);
-    __dcbt((int)(r11), (const void *)(r4));
-    r3 = (unsigned int)(-(int)r10);
-    __dcbt((int)(r11), (const void *)(r3));
-    __dcbt((int)(r30), (const void *)(r14));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-    __dcbt((int)(0), (const void *)(r30));
-    __dcbt((int)(r30), (const void *)(r10));
-    __dcbt((int)(r30), (const void *)(r5));
-    __dcbt((int)(r30), (const void *)(r9));
-    r22 = r30;
-    r24 = r15;
-    if (((r15) >= (r29))) goto L_82C76648;
-    r20 = r28 + (-1);
-    r21 = (r15 << 2);
-L_82C76490:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (21940))));
-    if (((r11) == (0))) goto L_82C764C8;
-    if (((r24) >= (r20))) goto L_82C764C0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (21968))));
-    r11 = r11 + r21;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r10) != (0))) goto L_82C764C0;
-    r27 = 0;
-    goto L_82C764D8;
-L_82C764C0:
-    r27 = 1;
-    goto L_82C764EC;
-L_82C764C8:
-    r10 = -1;
-    r27 = r10;
-    if (((r27) != (0))) goto L_82C764EC;
-L_82C764D8:
-    r6 = 8;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r3 = r22 + r14;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r3 = (unsigned int)fn_82C8F130(r3, r4, r5);
-L_82C764EC:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r26 = r22 + (8);
-    r11 = 1;
-    if (((r10) <= (1))) goto L_82C765CC;
-    r30 = r26 + (8);
-    r28 = r14 + (-8);
-L_82C76508:
-    r29 = r11 + (1);
-    if (((r29) != (0))) goto L_82C7656C;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r11 = r26 + r14;
-    r8 = (unsigned int)(-(int)r10);
-    r9 = r10 + r9;
-    r11 = r11 + (8);
-    r7 = (r8 << 2);
-    __dcbt((int)(r11), (const void *)(r7));
-    r6 = (unsigned int)(-(int)r9);
-    __dcbt((int)(r11), (const void *)(r6));
-    r4 = (unsigned int)(-(int)r5);
-    __dcbt((int)(r11), (const void *)(r4));
-    r3 = (unsigned int)(-(int)r10);
-    __dcbt((int)(r11), (const void *)(r3));
-    __dcbt((int)(0), (const void *)(r11));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-    __dcbt((int)(0), (const void *)(r30));
-    __dcbt((int)(r30), (const void *)(r10));
-    __dcbt((int)(r30), (const void *)(r5));
-    __dcbt((int)(r30), (const void *)(r9));
-L_82C7656C:
-    if (((r27) != (0))) goto L_82C76588;
-    r6 = 8;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r3 = r28 + r30;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r3 = (unsigned int)fn_82C8F130(r3, r4, r5);
-L_82C76588:
-    r6 = 8;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r3 = r30 + (-13);
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r3 = (unsigned int)fn_82C8F560(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r26 = r26 + (8);
-    r30 = r30 + (8);
-    r11 = r29;
-    if (((r29) < (r10))) goto L_82C76508;
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r19 = (unsigned int)(*(const unsigned int *)((stack + (260))));
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (284))));
-    r25 = (unsigned int)(*(const unsigned int *)((stack + (292))));
-    r15 = (unsigned int)(*(const unsigned int *)((stack + (300))));
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (308))));
-L_82C765CC:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (84))));
-    r22 = r11 + r22;
-    if (((r27) != (0))) goto L_82C76634;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r11 = r22 + r14;
-    r8 = (unsigned int)(-(int)r10);
-    r9 = r10 + r9;
-    r7 = (r8 << 2);
-    __dcbt((int)(r11), (const void *)(r7));
-    r6 = (unsigned int)(-(int)r9);
-    __dcbt((int)(r11), (const void *)(r6));
-    r4 = (unsigned int)(-(int)r5);
-    __dcbt((int)(r11), (const void *)(r4));
-    r3 = (unsigned int)(-(int)r10);
-    __dcbt((int)(r11), (const void *)(r3));
-    __dcbt((int)(r14), (const void *)(r22));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-    __dcbt((int)(0), (const void *)(r22));
-    __dcbt((int)(r22), (const void *)(r10));
-    __dcbt((int)(r22), (const void *)(r5));
-    __dcbt((int)(r22), (const void *)(r9));
-L_82C76634:
-    r24 = r24 + (1);
-    r21 = r21 + (4);
-    if (((r24) < (r29))) goto L_82C76490;
-    goto L_82C7664C;
-L_82C76648:
-    r26 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-L_82C7664C:
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r11 = r14 + r25;
-    r9 = r10 + r9;
-    r7 = (unsigned int)(-(int)r8);
-    __dcbt((int)(r11), (const void *)(r7));
-    r6 = (unsigned int)(-(int)r9);
-    __dcbt((int)(r11), (const void *)(r6));
-    r4 = (unsigned int)(-(int)r5);
-    __dcbt((int)(r11), (const void *)(r4));
-    r3 = (unsigned int)(-(int)r10);
-    __dcbt((int)(r11), (const void *)(r3));
-    __dcbt((int)(r25), (const void *)(r14));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-    __dcbt((int)(0), (const void *)(r30));
-    __dcbt((int)(r30), (const void *)(r10));
-    __dcbt((int)(r30), (const void *)(r5));
-    __dcbt((int)(r30), (const void *)(r9));
-    r23 = r15;
-    if (((r15) >= (r29))) goto L_82C76860;
-    r20 = r28 + (-1);
-    r21 = (r15 << 2);
-L_82C766B8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (21940))));
-    if (((r11) == (0))) goto L_82C766F0;
-    if (((r23) >= (r20))) goto L_82C766E8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r19) + (21968))));
-    r11 = r11 + r21;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r10) != (0))) goto L_82C766E8;
-    r24 = 0;
-    goto L_82C76700;
-L_82C766E8:
-    r24 = 1;
-    goto L_82C76714;
-L_82C766F0:
-    r10 = -1;
-    r24 = r10;
-    if (((r24) != (0))) goto L_82C76714;
-L_82C76700:
-    r6 = 8;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r3 = r25 + r14;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r3 = (unsigned int)fn_82C8F130(r3, r4, r5);
-L_82C76714:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r30 = r25 + (8);
-    r11 = 1;
-    if (((r10) <= (1))) goto L_82C767E8;
-    r29 = r30 + r14;
-    r27 = (unsigned int)(-5 - (int)r14);
-L_82C76730:
-    r28 = r11 + (1);
-    if (((r28) != (0))) goto L_82C76798;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r11 = r30 + r14;
-    r8 = (unsigned int)(-(int)r10);
-    r9 = r10 + r9;
-    r11 = r11 + (8);
-    r7 = (r8 << 2);
-    __dcbt((int)(r11), (const void *)(r7));
-    r6 = (unsigned int)(-(int)r9);
-    __dcbt((int)(r11), (const void *)(r6));
-    r4 = (unsigned int)(-(int)r5);
-    __dcbt((int)(r11), (const void *)(r4));
-    r3 = (unsigned int)(-(int)r10);
-    __dcbt((int)(r11), (const void *)(r3));
-    __dcbt((int)(0), (const void *)(r11));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-    r11 = r26 + (8);
-    __dcbt((int)(0), (const void *)(r11));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-L_82C76798:
-    if (((r24) != (0))) goto L_82C767B4;
-    r6 = 8;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r3 = r29;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r3 = (unsigned int)fn_82C8F130(r3, r4, r5);
-L_82C767B4:
-    r6 = 8;
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r3 = r27 + r29;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1244))));
-    r3 = (unsigned int)fn_82C8F560(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r30 = r30 + (8);
-    r29 = r29 + (8);
-    r11 = r28;
-    if (((r28) < (r10))) goto L_82C76730;
-    r19 = (unsigned int)(*(const unsigned int *)((stack + (260))));
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (308))));
-L_82C767E8:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (84))));
-    r25 = r11 + r25;
-    if (((r24) != (0))) goto L_82C76850;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (76))));
-    r11 = r25 + r14;
-    r8 = (unsigned int)(-(int)r10);
-    r9 = r10 + r9;
-    r7 = (r8 << 2);
-    __dcbt((int)(r11), (const void *)(r7));
-    r6 = (unsigned int)(-(int)r9);
-    __dcbt((int)(r11), (const void *)(r6));
-    r4 = (unsigned int)(-(int)r5);
-    __dcbt((int)(r11), (const void *)(r4));
-    r3 = (unsigned int)(-(int)r10);
-    __dcbt((int)(r11), (const void *)(r3));
-    __dcbt((int)(r14), (const void *)(r25));
-    __dcbt((int)(r11), (const void *)(r10));
-    __dcbt((int)(r11), (const void *)(r5));
-    __dcbt((int)(r11), (const void *)(r9));
-    __dcbt((int)(0), (const void *)(r22));
-    __dcbt((int)(r22), (const void *)(r10));
-    __dcbt((int)(r22), (const void *)(r5));
-    __dcbt((int)(r22), (const void *)(r9));
-L_82C76850:
-    r23 = r23 + (1);
-    r21 = r21 + (4);
-    if (((r23) < (r29))) goto L_82C766B8;
-L_82C76860:
-    return;
+void fn_82C75FE0(Decoder_82C75FE0 *ctx, Picture_82C75FE0 *pic, unsigned char *pY, unsigned char *pU,
+                 unsigned char *pV, unsigned int startRow, unsigned int endRow)
+{
+    unsigned int mbHeight = pic->mbHeight2 >> 1;
+    unsigned int mbWidth = pic->mbWidth2 >> 1;
+    int strideY8 = pic->strideY * 8;
+    int strideY16 = pic->strideY * 16;
+    int strideUV8 = pic->strideUV * 8;
+    EdgeInfo_82C75FE0 *edgeInfo = pic->edgeInfo;
+    unsigned char *rowY;
+    unsigned char *rowU;
+    unsigned char *rowV;
+    unsigned char *colU;
+    unsigned int row;
+    unsigned int col;
+    int skipBottom;
+
+    PREFETCH_Y(pY, pY + strideY8, pY + strideY16, pic->strideY);
+
+    if (ctx->isInterlaced != 0 && ctx->isFieldPic != 0 && pic->fieldMode == 1) {
+        ctx->curSliceFlags = ctx->baseSliceFlags + mbHeight;
+    } else {
+        ctx->curSliceFlags = ctx->baseSliceFlags;
+    }
+
+    rowY = pY;
+    for (row = startRow; row < endRow; row++) {
+        EdgeSub_82C75FE0 *edgeSub = &edgeInfo->sub;
+        unsigned char *colY = rowY;
+
+        if (ctx->hasSlices != 0) {
+            if (row >= mbHeight - 1 || ctx->curSliceFlags[row + 1] != 0) {
+                skipBottom = 1;
+            } else {
+                skipBottom = 0;
+            }
+        } else {
+            skipBottom = (row >= mbHeight - 1);
+        }
+
+        fn_82C8F130(colY + strideY8, pic->strideY, pic->qp, 16);
+        if (skipBottom == 0) {
+            fn_82C8F130(colY + strideY16, pic->strideY, pic->qp, 16);
+        }
+
+        for (col = 1; col < mbWidth; col++) {
+            colY += 16;
+            if (col + 1 == 0) {
+                PREFETCH_Y(colY + 16, colY + strideY8 + 16, colY + strideY16 + 16, pic->strideY);
+            }
+            fn_82C8F130(colY + strideY8, pic->strideY, pic->qp, 16);
+            if (skipBottom == 0) {
+                fn_82C8F130(colY + strideY16, pic->strideY, pic->qp, 16);
+            }
+            FilterVertY(pic, edgeSub, colY - 13);
+            FilterVertY(pic, edgeSub, colY - 5);
+        }
+
+        rowY += pic->rowStepY;
+        if (skipBottom == 0) {
+            PREFETCH_Y(rowY, rowY + strideY8, rowY + strideY16, pic->strideY);
+        }
+        FilterVertY(pic, edgeSub, colY + 3);
+    }
+
+    PREFETCH_UV(pU + strideUV8, pU, pic->strideUV);
+
+    rowU = pU;
+    for (row = startRow; row < endRow; row++) {
+        if (ctx->hasSlices != 0) {
+            if (row >= mbHeight - 1 || ctx->curSliceFlags[row + 1] != 0) {
+                skipBottom = 1;
+            } else {
+                skipBottom = 0;
+            }
+        } else {
+            skipBottom = (row >= mbHeight - 1);
+        }
+
+        if (skipBottom == 0) {
+            fn_82C8F130(rowU + strideUV8, pic->strideUV, pic->qp, 8);
+        }
+
+        colU = rowU + 8;
+        for (col = 1; col < mbWidth; col++) {
+            if (col + 1 == 0) {
+                PREFETCH_UV(colU + strideUV8 + 8, colU + 8, pic->strideUV);
+            }
+            if (skipBottom == 0) {
+                fn_82C8F130(colU + strideUV8, pic->strideUV, pic->qp, 8);
+            }
+            fn_82C8F560(colU - 5, pic->strideUV, pic->qp, 8);
+            colU += 8;
+        }
+
+        rowU += pic->rowStepUV;
+        if (skipBottom == 0) {
+            PREFETCH_UV(rowU + strideUV8, rowU, pic->strideUV);
+        }
+    }
+
+    PREFETCH_UV(pV + strideUV8, pU, pic->strideUV);
+
+    rowV = pV;
+    for (row = startRow; row < endRow; row++) {
+        unsigned char *colV;
+
+        if (ctx->hasSlices != 0) {
+            if (row >= mbHeight - 1 || ctx->curSliceFlags[row + 1] != 0) {
+                skipBottom = 1;
+            } else {
+                skipBottom = 0;
+            }
+        } else {
+            skipBottom = (row >= mbHeight - 1);
+        }
+
+        if (skipBottom == 0) {
+            fn_82C8F130(rowV + strideUV8, pic->strideUV, pic->qp, 8);
+        }
+
+        colV = rowV + 8;
+        for (col = 1; col < mbWidth; col++) {
+            if (col + 1 == 0) {
+                PREFETCH_UV(colV + strideUV8 + 8, colU + 8, pic->strideUV);
+            }
+            if (skipBottom == 0) {
+                fn_82C8F130(colV + strideUV8, pic->strideUV, pic->qp, 8);
+            }
+            fn_82C8F560(colV - 5, pic->strideUV, pic->qp, 8);
+            colV += 8;
+        }
+
+        rowV += pic->rowStepUV;
+        if (skipBottom == 0) {
+            PREFETCH_UV(rowV + strideUV8, rowU, pic->strideUV);
+        }
+    }
 }

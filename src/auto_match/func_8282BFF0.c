@@ -1,182 +1,125 @@
-#include "xdk/vectorintrinsics.h"
 
-extern void fn_82820EF8();
-extern void fn_828252D0();
-extern void fn_828252D8();
-extern int fn_82827770();
-extern int memcpy();
-extern int strncpy();
-extern unsigned int lbl_8201ED38[];
+void *memcpy(void *dst, const void *src, unsigned int n);
+char *strncpy(char *dst, const char *src, unsigned int n);
+int strcmp(const char *a, const char *b);
+#pragma intrinsic(strcmp)
 
-void fn_8282BFF0(unsigned int r3, unsigned int r4)
+typedef struct VerStr_8282BFF0 {
+    char s[14];
+} VerStr_8282BFF0;
+
+typedef struct Section_8282BFF0 {
+    unsigned int f00;
+    unsigned int f04;
+    unsigned int f08;
+    unsigned int f0c;
+    unsigned int f10;
+} Section_8282BFF0;
+
+typedef struct Caff_8282BFF0 {
+    char magic[4];           /* 0x00 */
+    char version[16];        /* 0x04 */
+    unsigned int f14;        /* 0x14 */
+    unsigned int f18;        /* 0x18 */
+    unsigned int f1c;        /* 0x1c */
+    unsigned int f20;        /* 0x20 */
+    unsigned int f24;        /* 0x24 */
+    unsigned int f28;        /* 0x28 */
+    unsigned int f2c;        /* 0x2c */
+    unsigned int f30;        /* 0x30 */
+    unsigned int f34;        /* 0x34 */
+    unsigned int f38;        /* 0x38 */
+    unsigned int f3c;        /* 0x3c */
+    unsigned int f40;        /* 0x40 */
+    unsigned int f44;        /* 0x44 */
+    unsigned int f48;        /* 0x48 */
+    unsigned int f4c;        /* 0x4c */
+    unsigned char f50;       /* 0x50 */
+    unsigned char f51;       /* 0x51 */
+    unsigned char f52;       /* 0x52 */
+    unsigned char f53;       /* 0x53 */
+    unsigned int f54;        /* 0x54 */
+    Section_8282BFF0 sec[2]; /* 0x58 .. 0x7f */
+    char pad80[0xc4 - 0x80];
+    unsigned int total;  /* 0xc4 */
+    unsigned int fc8;    /* 0xc8 */
+    unsigned int offset; /* 0xcc */
+    char padD0[0x134 - 0xd0];
+    unsigned char flags; /* 0x134 */
+} Caff_8282BFF0;
+
+typedef struct Stream_8282BFF0 {
+    void *ctx;
+    int (*seek)(void *ctx, unsigned int pos);
+    int (*read)(void *ctx, unsigned int size, void *buf);
+    void *pad0c;
+    void (*close)(void *ctx);
+} Stream_8282BFF0;
+
+extern void *fn_828252D0(unsigned int size);
+extern void fn_828252D8(void *ptr);
+extern unsigned char fn_82827770(Caff_8282BFF0 *self);
+extern void fn_82820EF8(void *ptr, int size);
+extern const char lbl_8201ED38[];
+
+int fn_8282BFF0(Caff_8282BFF0 *self, Stream_8282BFF0 *stream)
 {
-    __declspec(align(16)) unsigned char stack[192];
-    unsigned int r5, r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    char magic[5];
+    VerStr_8282BFF0 expectedVer;
+    char ver[17];
+    char *buf;
+    int i;
 
-    r11 = (unsigned int)&lbl_8201ED38;
-    r31 = r3;
-    r30 = (unsigned int)&lbl_8201ED38;
-    r29 = r4;
-    r3 = ((unsigned int)stack) + (88);
-    r5 = 14;
-    r4 = r30 + (-16);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (204))));
-    r3 = (unsigned int)(*(const unsigned int *)((r29)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) == (0))) goto L_8282C040;
-L_8282C038:
-    r3 = 3;
-    goto L_8282C274;
-L_8282C040:
-    r3 = 128;
-    fn_828252D0(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r27 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)((r29)));
-    r4 = 128;
-    r5 = r27;
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) != (0))) goto L_8282C038;
-    r5 = 4;
-    r4 = r27;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)strncpy(r3, r4, r5);
-    r28 = 0;
-    r10 = r30;
-    *(unsigned char *)((stack + (84))) = (unsigned char)(r28);
-    r11 = ((unsigned int)stack) + (80);
-L_8282C08C:
-    r9 = (unsigned int)(*(const unsigned char *)((r11)));
-    r8 = (unsigned int)(*(const unsigned char *)((r10)));
-    r9 = r9 - r8;
-    if (((r9) == (0))) goto L_8282C0B0;
-    r11 = r11 + (1);
-    r10 = r10 + (1);
-    if (((r9) == (0))) goto L_8282C08C;
-L_8282C0B0:
-    if (((r9) == (0))) goto L_8282C0DC;
-    r31 = 1;
-L_8282C0BC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
-    r3 = (unsigned int)(*(const unsigned int *)((r29)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = r27;
-    fn_828252D8(r3);
-    r3 = r31;
-    goto L_8282C274;
-L_8282C0DC:
-    r5 = 16;
-    r4 = r27 + (4);
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)strncpy(r3, r4, r5);
-    r10 = ((unsigned int)stack) + (88);
-    *(unsigned char *)((stack + (128))) = (unsigned char)(r28);
-    r11 = ((unsigned int)stack) + (112);
-L_8282C0F8:
-    r9 = (unsigned int)(*(const unsigned char *)((r11)));
-    r8 = (unsigned int)(*(const unsigned char *)((r10)));
-    r9 = r9 - r8;
-    if (((r9) == (0))) goto L_8282C11C;
-    r11 = r11 + (1);
-    r10 = r10 + (1);
-    if (((r9) == (0))) goto L_8282C0F8;
-L_8282C11C:
-    if (((r9) == (0))) goto L_8282C12C;
-    r31 = 2;
-    goto L_8282C0BC;
-L_8282C12C:
-    r5 = 128;
-    r4 = r27;
-    r3 = r31;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r3 = r31;
-    r3 = (unsigned int)fn_82827770(r3);
-    r11 = (r3 & 0xFFu);
-    if (((r11) == (0))) goto L_8282C238;
-    r4 = 4;
-    r3 = r31 + (28);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (36);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (44);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (48);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (60);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (64);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (52);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (56);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (68);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (72);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (84);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (40);
-    fn_82820EF8(r3, r4);
-    r4 = 1;
-    r3 = r31 + (82);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r31 + (76);
-    fn_82820EF8(r3, r4);
-    r4 = 1;
-    r3 = r31 + (83);
-    fn_82820EF8(r3, r4);
-    r30 = r31 + (104);
-    r29 = 2;
-L_8282C208:
-    r4 = 4;
-    r3 = r30 + (-16);
-    fn_82820EF8(r3, r4);
-    r4 = 4;
-    r3 = r30;
-    fn_82820EF8(r3, r4);
-    r29 = r29 + (-1);
-    r30 = r30 + (20);
-    if (((r29) != (0))) goto L_8282C208;
-    r4 = 4;
-    r3 = r31 + (20);
-    fn_82820EF8(r3, r4);
-L_8282C238:
-    r10 = 2;
-    *(unsigned int *)(((char *)(r31) + (196))) = (unsigned int)(r28);
-    r11 = r31 + (68);
-    ctr = r10;
-L_8282C248:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    r11 = (unsigned int)(((char *)(r11) + (20)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (196))));
-    r10 = r9 + r10;
-    *(unsigned int *)(((char *)(r31) + (196))) = (unsigned int)(r10);
-    if (--ctr != 0) goto L_8282C248;
-    r3 = r27;
-    fn_828252D8(r3);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (308))));
-    r3 = 0;
-    r11 = r11 | 0x40u;
-    *(unsigned char *)(((char *)(r31) + (308))) = (unsigned char)(r11);
-L_8282C274:
-    return;
+    expectedVer = *(const VerStr_8282BFF0 *)(lbl_8201ED38 - 0x10);
+    if (stream->seek(stream->ctx, self->offset) != 0) {
+        return 3;
+    }
+    buf = (char *)fn_828252D0(0x80);
+    if (stream->read(stream->ctx, 0x80, buf) != 0) {
+        return 3;
+    }
+    strncpy(magic, buf, 4);
+    magic[4] = '\0';
+    if (strcmp(magic, lbl_8201ED38) != 0) {
+        stream->close(stream->ctx);
+        fn_828252D8(buf);
+        return 1;
+    }
+    strncpy(ver, buf + 4, 16);
+    ver[16] = '\0';
+    if (strcmp(ver, expectedVer.s) != 0) {
+        stream->close(stream->ctx);
+        fn_828252D8(buf);
+        return 2;
+    }
+    memcpy(self, buf, 0x80);
+    if (fn_82827770(self)) {
+        fn_82820EF8(&self->f1c, 4);
+        fn_82820EF8(&self->f24, 4);
+        fn_82820EF8(&self->f2c, 4);
+        fn_82820EF8(&self->f30, 4);
+        fn_82820EF8(&self->f3c, 4);
+        fn_82820EF8(&self->f40, 4);
+        fn_82820EF8(&self->f34, 4);
+        fn_82820EF8(&self->f38, 4);
+        fn_82820EF8(&self->f44, 4);
+        fn_82820EF8(&self->f48, 4);
+        fn_82820EF8(&self->f54, 4);
+        fn_82820EF8(&self->f28, 4);
+        fn_82820EF8(&self->f52, 1);
+        fn_82820EF8(&self->f4c, 4);
+        fn_82820EF8(&self->f53, 1);
+        for (i = 0; i < 2; i++) {
+            fn_82820EF8(&self->sec[i].f00, 4);
+            fn_82820EF8(&self->sec[i].f10, 4);
+        }
+        fn_82820EF8(&self->f14, 4);
+    }
+    self->total = 0;
+    for (i = 0; i < 2; i++) {
+        self->total += self->sec[i].f00;
+    }
+    fn_828252D8(buf);
+    self->flags |= 0x40;
+    return 0;
 }

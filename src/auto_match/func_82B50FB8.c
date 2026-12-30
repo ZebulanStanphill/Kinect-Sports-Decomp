@@ -1,354 +1,460 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_88;
-extern int fn_82AA66A8();
-extern int fn_82ABDD90();
-extern int fn_82AD1978();
-extern int fn_82AD1A40();
-extern int fn_82AD2128();
-extern int fn_82B24700();
-extern int fn_82B45740();
-extern int fn_82B477E0();
-extern int fn_82B4A030();
-extern int fn_82B4A218();
-extern int fn_82B4B1D8();
-extern int fn_82B4BAA8();
-extern int fn_82B4BC48();
-extern int fn_82B50498();
-extern int fn_82B50558();
-extern int fn_82B50698();
-extern int fn_82B841E8();
-extern int fn_82B860F0();
-extern int fn_82B8A350();
-extern int fn_82B8AB60();
-extern int fn_82B8F328();
-extern unsigned int iStack_90;
-extern unsigned int iStack_98;
-extern unsigned int iStack_9c;
-extern unsigned int iStack_a0;
-extern unsigned int iStack_a4;
-extern unsigned int iStack_a8;
-extern unsigned int iStack_ac;
-extern unsigned int iStack_b0;
+typedef struct Link_82B50FB8 {
+    struct Link_82B50FB8 *next;
+} Link_82B50FB8;
 
+typedef struct Pool_82B50FB8 {
+    int count;
+    Link_82B50FB8 *head;
+} Pool_82B50FB8;
 
-void fn_82B50FB8(int param_1,unsigned __int64 param_2,unsigned int param_3,char param_4)
+typedef struct Node_82B50FB8 {
+    unsigned int pad00;
+    int kind;
+    struct Node_82B50FB8 *child;
+    unsigned int field0c;
+    unsigned int pad10[5];
+    struct Node_82B50FB8 *field24;
+} Node_82B50FB8;
 
+typedef union InstFlags_82B50FB8 {
+    unsigned int raw;
+
+    struct {
+        unsigned int pad31 : 6;
+        unsigned int flag25 : 1;
+        unsigned int pad24 : 25;
+    } bits;
+} InstFlags_82B50FB8;
+
+typedef struct Inst_82B50FB8 {
+    unsigned int pad00[2];
+    InstFlags_82B50FB8 flags;
+} Inst_82B50FB8;
+
+typedef union UseFlags_82B50FB8 {
+    unsigned int raw;
+
+    struct {
+        unsigned int pad31 : 4;
+        unsigned int count : 3;
+        unsigned int pad24 : 12;
+        unsigned int swizzle : 8;
+        unsigned int modifiers : 5;
+    } bits;
+} UseFlags_82B50FB8;
+
+typedef struct Use_82B50FB8 {
+    UseFlags_82B50FB8 flags;
+    unsigned int pad04[2];
+    Inst_82B50FB8 *value;
+} Use_82B50FB8;
+
+typedef struct Ref_82B50FB8 {
+    void *target;
+    unsigned int bits;
+} Ref_82B50FB8;
+
+typedef struct Entry_82B50FB8 {
+    void *target;
+    unsigned int info;
+} Entry_82B50FB8;
+
+typedef struct Cursor_82B50FB8 {
+    void *list;
+    void *chunk;
+    unsigned int index;
+} Cursor_82B50FB8;
+
+typedef struct Block_82B50FB8 {
+    unsigned int pad00[6];
+    unsigned int head18;
+    unsigned int pad1c;
+    unsigned int head20;
+    unsigned int pad24[3];
+    unsigned int flags30;
+    unsigned int pad34[6];
+    unsigned int flags4c;
+    unsigned int pad50[5];
+    Inst_82B50FB8 *field64;
+} Block_82B50FB8;
+
+typedef struct ScopeEntry_82B50FB8 {
+    unsigned int pad00[3];
+    Block_82B50FB8 *block;
+    unsigned int pad10[4];
+} ScopeEntry_82B50FB8;
+
+typedef struct ScopeChunk_82B50FB8 {
+    unsigned int next;
+    unsigned int prev;
+    unsigned int count;
+    unsigned int cap;
+    ScopeEntry_82B50FB8 entries[1];
+} ScopeChunk_82B50FB8;
+
+typedef struct ScopeList_82B50FB8 {
+    unsigned int tail;
+    unsigned int head;
+} ScopeList_82B50FB8;
+
+typedef struct DebugInfo_82B50FB8 {
+    unsigned int flags;
+    unsigned int pad04[6];
+    unsigned int field1c;
+} DebugInfo_82B50FB8;
+
+typedef struct Ctx_82B50FB8 {
+    unsigned int pad00[10];
+    unsigned int flags28; /* 0x28 */
+    unsigned int flags2c; /* 0x2c */
+    unsigned int pad30[2];
+    DebugInfo_82B50FB8 *debug38; /* 0x38 */
+    char pad3c[0x230 - 0x3c];
+    unsigned int counter230; /* 0x230 */
+    Block_82B50FB8 *block;   /* 0x234 */
+    unsigned int pad238[4];
+    ScopeList_82B50FB8 *list248; /* 0x248 */
+    unsigned int pad24c[6];
+    unsigned int field264; /* 0x264 */
+    char pad268[0x3cc - 0x268];
+    Pool_82B50FB8 pool3cc; /* 0x3cc */
+} Ctx_82B50FB8;
+
+typedef struct Walker_82B50FB8 {
+    Ctx_82B50FB8 *ctx;
+    Link_82B50FB8 *stack;
+} Walker_82B50FB8;
+
+__declspec(noreturn) extern void fn_82AA66A8(Ctx_82B50FB8 *ctx, int code, ...);
+extern int fn_82ABDD90(Ctx_82B50FB8 *ctx, unsigned int opcode, unsigned int opCount, unsigned int extraCount);
+extern Use_82B50FB8 *fn_82AD1978(Inst_82B50FB8 *inst, Use_82B50FB8 *use);
+extern void fn_82AD1A40(Inst_82B50FB8 *inst, Inst_82B50FB8 *prev, Ctx_82B50FB8 *ctx);
+extern void fn_82AD2128(Inst_82B50FB8 *inst, int kind, Inst_82B50FB8 *other, Ctx_82B50FB8 *ctx);
+extern void fn_82B24700(Cursor_82B50FB8 *it, void *list);
+extern unsigned char fn_82B45740(Ctx_82B50FB8 *ctx, Node_82B50FB8 *node, unsigned int *rows,
+                                 unsigned int *cols);
+extern unsigned char fn_82B457C0(Ctx_82B50FB8 *ctx, Node_82B50FB8 *node, unsigned int *rows,
+                                 unsigned int *cols);
+extern Block_82B50FB8 *fn_82B477E0(Ctx_82B50FB8 *ctx);
+extern void *fn_82B4A030(Ctx_82B50FB8 *ctx, Ref_82B50FB8 v1, Ref_82B50FB8 v2);
+extern Entry_82B50FB8 *fn_82B4A218(Block_82B50FB8 *block, unsigned int idx, Ctx_82B50FB8 *ctx);
+extern void fn_82B4B1D8(Cursor_82B50FB8 *it, unsigned int count);
+extern Use_82B50FB8 *fn_82B4BAA8(Ctx_82B50FB8 *ctx, Ref_82B50FB8 *ref);
+extern Use_82B50FB8 *fn_82B4BC48(Ctx_82B50FB8 *ctx, Cursor_82B50FB8 *it, unsigned int count,
+                                 unsigned char restore, unsigned char split);
+extern Walker_82B50FB8 *fn_82B50498(Walker_82B50FB8 *w, Node_82B50FB8 *root, Ctx_82B50FB8 *ctx);
+extern Node_82B50FB8 *fn_82B50558(Walker_82B50FB8 *w);
+extern void fn_82B50698(Walker_82B50FB8 *w, Node_82B50FB8 *root);
+extern Inst_82B50FB8 *fn_82B841E8(Ctx_82B50FB8 *ctx, Block_82B50FB8 *block, unsigned int *head, int opcode,
+                                  int opCount, int extraCount);
+
+typedef struct ExportReg_82B50FB8 {
+    unsigned int reg : 28;
+    unsigned int mask : 4;
+} ExportReg_82B50FB8;
+
+extern Use_82B50FB8 *fn_82B860F0(Ctx_82B50FB8 *ctx, Use_82B50FB8 *use, ExportReg_82B50FB8 op,
+                                 Inst_82B50FB8 *owner, unsigned char clone);
+extern Ref_82B50FB8 *fn_82B8A350(Ref_82B50FB8 *out, Ctx_82B50FB8 *ctx, unsigned int val, int flag);
+extern Ref_82B50FB8 *fn_82B8AB60(Ref_82B50FB8 *out, Ctx_82B50FB8 *ctx, unsigned int slot, int flag);
+extern void fn_82B8F328(Block_82B50FB8 *from, Block_82B50FB8 *to, Ctx_82B50FB8 *ctx);
+
+static __forceinline void PoolPush_82B50FB8(Pool_82B50FB8 *pool, Link_82B50FB8 *l)
 {
-  unsigned int uVar1;
-  int iVar2;
-  bool bVar3;
-  int iVar6;
-  int iVar7;
-  unsigned __int64 uVar4;
-  char cVar15;
-  int iVar8;
-  unsigned int *puVar9;
-  int iVar10;
-  unsigned __int64 uVar5;
-  unsigned __int64 *puVar11;
-  unsigned __int64 *puVar12;
-  unsigned int uVar13;
-  unsigned int *puVar14;
-  unsigned __int64 uVar16;
-  unsigned __int64 uVar17;
-  __int64 lVar18;
-  unsigned __int64 uVar19;
-  unsigned __int64 uVar20;
-  unsigned __int64 uVar21;
-  __int64 lVar22;
-  unsigned int uVar24;
-  unsigned __int64 uVar23;
-  int iStack_b0;
-  int iStack_ac;
-  int iStack_a8;
-  int iStack_a4;
-  int iStack_a0;
-  int iStack_9c;
-  int iStack_98;
-  unsigned int *puStack_94;
-  int iStack_90;
-  unsigned int *puStack_8c;
-  unsigned char auStack_88 [8];
-  unsigned char auStack_80 [128];
-  
-  if (((*(unsigned int **)(param_1 + 0x248))[1] & 1) == 0) {
-    iVar6 = (**(unsigned int **)(param_1 + 0x248) & 0xfffffffe) - 4;
-  }
-  else {
-    iVar6 = 0;
-  }
-  uVar1 = *(unsigned int *)(*(int *)(iVar6 + 8) * 0x20 + iVar6 + -4);
-  *(unsigned int *)(*(int *)(param_1 + 0x234) + 0x4c) =
-       *(unsigned int *)(*(int *)(param_1 + 0x234) + 0x4c) | 0x10000000;
-  *(unsigned int *)(*(int *)(param_1 + 0x234) + 0x30) =
-       *(unsigned int *)(*(int *)(param_1 + 0x234) + 0x30) | 0x10000000;
-  iVar6 = fn_82B841E8(param_1,(unsigned __int64)*(unsigned int *)(param_1 + 0x234),
-                            (unsigned __int64)*(unsigned int *)(param_1 + 0x234) + 0x18,0x75,0,0);
-  *(unsigned int *)(iVar6 + 8) = *(unsigned int *)(iVar6 + 8) | 0x2000000;
-  iVar7 = fn_82B841E8(param_1,(unsigned __int64)*(unsigned int *)(param_1 + 0x234),
-                            (unsigned __int64)*(unsigned int *)(param_1 + 0x234) + 0x18,0x75,0,0);
-  *(unsigned int *)(iVar7 + 8) = *(unsigned int *)(iVar7 + 8) | 0x2000000;
-  fn_82AD1A40(iVar7,iVar6,param_1);
-  *(int *)(param_1 + 0x230) = *(int *)(param_1 + 0x230) + 1;
-  *(unsigned int *)(param_1 + 0x2c) = *(unsigned int *)(param_1 + 0x2c) | 0x1000000;
-  uVar24 = param_3;
-  if (param_4 == '\0') {
-    iVar6 = *(int *)(param_3 + 0x24);
-    if ((iVar6 == 0) || (*(int *)(iVar6 + 4) != 1)) {
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_1,0x12c1);
-    }
-    uVar24 = *(unsigned int *)(iVar6 + 8);
-    if ((uVar24 == 0) || (*(int *)(uVar24 + 4) != 1)) {
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_1,0x12c1);
-    }
-  }
-  lVar22 = 0;
-  fn_82B50498(&iStack_98,uVar24,param_1);
-  if (param_4 == '\0') {
-    fn_82B50558(&iStack_98);
-  }
-  while (iVar6 = fn_82B50558(&iStack_98), iVar6 != 0) {
-    if (*(int *)(iVar6 + 4) == 1) {
-      if (*(int *)(iVar6 + 0xc) == 0) {
-        cVar15 = thunk_FUN_82b457d4(param_1,*(unsigned int *)(iVar6 + 8),&iStack_ac,&iStack_b0);
-      }
-      else {
-        cVar15 = '\0';
-      }
-    }
-    else {
-      cVar15 = fn_82B45740(param_1,iVar6,&iStack_ac,&iStack_b0);
-    }
-    if (cVar15 == '\0') {
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_1,0x12c1);
-    }
-    lVar22 = (__int64)iStack_ac * (__int64)iStack_b0 + lVar22;
-  }
-  puVar9 = *(unsigned int **)(param_1 + 0x38);
-  if (((puVar9 == (unsigned int *)0x0) || ((*puVar9 & 0x800) == 0)) &&
-     ((param_4 == '\0' || ((puVar9 != (unsigned int *)0x0 && ((*puVar9 & 0x1000) != 0)))))) {
-    bVar3 = false;
-  }
-  else {
-    bVar3 = true;
-  }
-  if (bVar3) {
-    uVar4 = fn_82B477E0(param_1);
-    fn_82B8F328(*(unsigned int *)(param_1 + 0x234),uVar4,param_1);
-    uVar21 = 0;
-    lVar18 = 0;
-    iVar6 = 0;
-    uVar23 = 0;
-    uVar19 = 0;
-    fn_82B50498(&iStack_90,uVar24,param_1);
-    if (param_4 == '\0') {
-      fn_82B50558(&iStack_90);
-    }
-    fn_82B24700(auStack_80,param_2);
-    fn_82B4B1D8(auStack_80,lVar22);
-    while (iVar7 = fn_82B50558(&iStack_90), iVar7 != 0) {
-      if (*(int *)(iVar7 + 4) == 1) {
-        if (*(int *)(iVar7 + 0xc) == 0) {
-          cVar15 = thunk_FUN_82b457d4(param_1,*(unsigned int *)(iVar7 + 8),&iStack_a4,&iStack_a8);
-        }
-        else {
-          cVar15 = '\0';
-        }
-      }
-      else {
-        cVar15 = fn_82B45740(param_1,iVar7,&iStack_a4,&iStack_a8);
-      }
-      if (cVar15 == '\0') {
-                    /* WARNING: Subroutine does not return */
-        fn_82AA66A8(param_1,0x12c1);
-      }
-      for (uVar17 = (__int64)iStack_a4 * (__int64)iStack_a8; (uVar17 & 0xffffffff) != 0;
-          uVar17 = uVar17 - uVar16) {
-        uVar20 = uVar19;
-        iVar7 = iVar6;
-        if ((uVar21 & 0xffffffff) == 0) {
-LAB_82b51340:
-          iVar8 = fn_82B841E8(param_1,(unsigned __int64)*(unsigned int *)(param_1 + 0x234),
-                                    (unsigned __int64)*(unsigned int *)(param_1 + 0x234) + 0x18,0x5e,0,0);
-          iVar6 = fn_82ABDD90(param_1,0x5e,0,0);
-          puVar9 = (unsigned int *)(iVar6 + iVar8 + -0xc);
-          puVar9[1] = param_3;
-          *puVar9 = *puVar9 & 0xfffffff0 | 10;
-          puVar9[2] = *(unsigned int *)(param_1 + 0x230);
-          iVar6 = *(int *)(param_1 + 0x234);
-          iVar10 = *(int *)(iVar6 + 100);
-          if (iVar10 != 0) {
-            fn_82AD2128(iVar8,2,iVar10,param_1);
-          }
-          *(int *)(iVar6 + 100) = iVar8;
-          *(unsigned int *)(iVar8 + 8) = *(unsigned int *)(iVar8 + 8) | 0x2000000;
-          uVar21 = 0x14;
-          uVar23 = 0x21;
-          iVar6 = fn_82B841E8(param_1,(unsigned __int64)*(unsigned int *)(param_1 + 0x234),
-                                    (unsigned __int64)*(unsigned int *)(param_1 + 0x234) + 0x20,0x75,0,0);
-          *(unsigned int *)(iVar6 + 8) = *(unsigned int *)(iVar6 + 8) | 0x2000000;
-          if (iVar7 == 0) {
-            fn_82B8A350(auStack_88,param_1,*(unsigned int *)(param_1 + 0x230),0);
-            puVar9 = (unsigned int *)fn_82B4BAA8(param_1,auStack_88);
-            uVar19 = (unsigned __int64)*puVar9 & 0xfffffffff1ffffff;
-            uVar21 = uVar19 >> 5 & 3;
-            *puVar9 = (unsigned int)((((uVar19 >> 3 & 0xc | uVar21) << 2 | uVar21) << 2 | uVar21) << 5) |
-                      *puVar9 & 0xf1ffe01f | 0x8000000;
-            iVar10 = fn_82B860F0(param_1,puVar9,0x21f,iVar6,1);
-            iVar7 = *(int *)(param_1 + 0x234);
-            iVar10 = *(int *)(iVar10 + 0xc);
-            iVar8 = *(int *)(iVar7 + 100);
-            if (iVar8 != 0) {
-              fn_82AD2128(iVar10,2,iVar8,param_1);
-            }
-            *(int *)(iVar7 + 100) = iVar10;
-            lVar18 = lVar18 + 1;
-            uVar21 = 0x10;
-            *(unsigned int *)(iVar10 + 8) = *(unsigned int *)(iVar10 + 8) | 0x2000000;
-            uVar23 = 0x22;
-            *(unsigned int *)(param_1 + 0x28) = *(unsigned int *)(param_1 + 0x28) | 0x200000;
-          }
-        }
-        uVar16 = uVar17;
-        if ((uVar21 & 0xffffffff) <= (uVar17 & 0xffffffff)) {
-          uVar16 = uVar21;
-        }
-        uVar19 = uVar16 + uVar20;
-        if (3 < (uVar19 & 0xffffffff)) {
-          uVar5 = fn_82B4BC48(param_1,auStack_80,4,0,1);
-          iVar10 = fn_82B860F0(param_1,uVar5,(uVar23 & 0xfffffff) << 4 | 0xf,iVar6,1);
-          iVar7 = *(int *)(param_1 + 0x234);
-          iVar10 = *(int *)(iVar10 + 0xc);
-          iVar8 = *(int *)(iVar7 + 100);
-          if (iVar8 != 0) {
-            fn_82AD2128(iVar10,2,iVar8,param_1);
-          }
-          *(int *)(iVar7 + 100) = iVar10;
-          uVar16 = 4 - uVar20;
-          lVar18 = lVar18 + 1;
-          uVar19 = 0;
-          uVar23 = uVar23 + 1;
-          uVar21 = uVar21 - 4;
-          *(unsigned int *)(iVar10 + 8) = *(unsigned int *)(iVar10 + 8) | 0x2000000;
-        }
-      }
-    }
-    if ((uVar19 & 0xffffffff) != 0) {
-      uVar5 = fn_82B4BC48(param_1,auStack_80,uVar19,0,1);
-      iVar10 = fn_82B860F0(param_1,uVar5,
-                                 (uVar23 & 0xfffffff) << 4 |
-                                 (unsigned __int64)(unsigned int)(1 << ((unsigned int)uVar19 & 0x3f)) - 1 &
-                                 0xffffffff0000000f,iVar6,1);
-      iVar7 = *(int *)(param_1 + 0x234);
-      iVar10 = *(int *)(iVar10 + 0xc);
-      iVar8 = *(int *)(iVar7 + 100);
-      if (iVar8 != 0) {
-        fn_82AD2128(iVar10,2,iVar8,param_1);
-      }
-      *(int *)(iVar7 + 100) = iVar10;
-      lVar18 = lVar18 + 1;
-      *(unsigned int *)(iVar10 + 8) = *(unsigned int *)(iVar10 + 8) | 0x2000000;
-    }
-    if (iVar6 == 0) {
-      uVar17 = 0;
-      uVar20 = uVar19;
-      iVar7 = iVar6;
-      goto LAB_82b51340;
-    }
-    *(int *)(param_1 + 0x234) = (int)uVar4;
-    puVar11 = (unsigned __int64 *)fn_82B8A350(auStack_88,param_1,lVar18,0);
-    puVar12 = (unsigned __int64 *)fn_82B8AB60(auStack_80,param_1,*(unsigned int *)(param_1 + 0x264),0)
-    ;
-    uVar13 = fn_82B4A030(param_1,*puVar12,*puVar11);
-    puVar14 = (unsigned int *)
-              fn_82B4A218(*(unsigned int *)(param_1 + 0x234),*(unsigned int *)(param_1 + 0x264),
-                                param_1);
-    *puVar14 = uVar13;
-    puVar14[1] = puVar14[1] & 0x10000 | 1;
-    *puStack_8c = *(unsigned int *)(iStack_90 + 0x3d0);
-    *(unsigned int **)(iStack_90 + 0x3d0) = puStack_8c;
-  }
-  else if ((puVar9 != (unsigned int *)0x0) && ((*puVar9 & 0x1000) != 0)) {
-    fn_82B50698(&iStack_98,uVar24);
-    if (param_4 == '\0') {
-      fn_82B50558(&iStack_98);
-    }
-    fn_82B24700(auStack_80,param_2);
-    fn_82B4B1D8(auStack_80,lVar22);
-    iVar10 = fn_82B50558(&iStack_98);
-    iVar6 = iVar7;
-    if (iVar10 != 0) {
-      do {
-        if (*(int *)(iVar10 + 4) == 1) {
-          if (*(int *)(iVar10 + 0xc) == 0) {
-            cVar15 = thunk_FUN_82b457d4(param_1,*(unsigned int *)(iVar10 + 8),&iStack_9c,&iStack_a0);
-          }
-          else {
-            cVar15 = '\0';
-          }
-        }
-        else {
-          cVar15 = fn_82B45740(param_1,iVar10,&iStack_9c,&iStack_a0);
-        }
-        if (cVar15 == '\0') {
-                    /* WARNING: Subroutine does not return */
-          fn_82AA66A8(param_1,0x12c1);
-        }
-        uVar19 = (__int64)iStack_9c * (__int64)iStack_a0;
-        if (uVar19 != 0) {
-          iVar10 = fn_82ABDD90(param_1,0x75,0,0);
-          iVar10 = iVar10 + -0x10;
-          iVar8 = iVar6;
-          do {
-            uVar21 = 4;
-            if ((uVar19 & 0xffffffff) < 5) {
-              uVar21 = uVar19;
-            }
-            uVar4 = fn_82B4BC48(param_1,auStack_80,uVar21,0,1);
-            iVar6 = fn_82B841E8(param_1,(unsigned __int64)*(unsigned int *)(param_1 + 0x234),
-                                      (unsigned __int64)*(unsigned int *)(param_1 + 0x234) + 0x18,0x75,0,0);
-            iVar2 = iVar10 + iVar6;
-            uVar24 = *(unsigned int *)(iVar10 + iVar6);
-            *(unsigned int *)(iVar2 + 4) = 3;
-            *(unsigned int *)(iVar10 + iVar6) = uVar24 | 7;
-            uVar13 = *(unsigned int *)(param_1 + 0x230);
-            *(unsigned int *)(iVar2 + 0xc) = param_3;
-            *(unsigned int *)(iVar2 + 8) = uVar13;
-            fn_82AD1978(iVar6,uVar4);
-            uVar19 = uVar19 - uVar21;
-            fn_82AD1A40(iVar6,iVar8,param_1);
-            *(unsigned int *)(iVar6 + 8) = *(unsigned int *)(iVar6 + 8) | 0x2000000;
-            iVar8 = iVar6;
-          } while ((uVar19 & 0xffffffff) != 0);
-        }
-        iVar10 = fn_82B50558(&iStack_98);
-      } while (iVar10 != 0);
-      if (iVar6 != iVar7) goto LAB_82b51810;
-    }
-    iVar7 = fn_82B841E8(param_1,(unsigned __int64)*(unsigned int *)(param_1 + 0x234),
-                              (unsigned __int64)*(unsigned int *)(param_1 + 0x234) + 0x18,0x75,0,0);
-    iVar10 = fn_82ABDD90(param_1,0x75,0,0);
-    puVar9 = (unsigned int *)(iVar10 + iVar7 + -0x10);
-    puVar9[1] = 3;
-    *puVar9 = *puVar9 | 7;
-    puVar9[2] = *(unsigned int *)(param_1 + 0x230);
-    puVar9[3] = param_3;
-    fn_82AD1A40(iVar7,iVar6,param_1);
-    *(unsigned int *)(iVar7 + 8) = *(unsigned int *)(iVar7 + 8) | 0x2000000;
-  }
-LAB_82b51810:
-  fn_82B8F328(*(unsigned int *)(param_1 + 0x234),uVar1,param_1);
-  if (*(int *)(param_1 + 0x38) != 0) {
-    *(unsigned int *)(*(int *)(param_1 + 0x38) + 0x1c) = 1;
-  }
-  *puStack_94 = *(unsigned int *)(iStack_98 + 0x3d0);
-  *(unsigned int **)(iStack_98 + 0x3d0) = puStack_94;
-  return;
+    l->next = pool->head;
+    pool->head = l;
 }
 
+static __forceinline unsigned char GetDims_82B50FB8(Ctx_82B50FB8 *ctx, Node_82B50FB8 *node,
+                                                    unsigned int *rows, unsigned int *cols)
+{
+    if (node->kind == 1) {
+        if (node->field0c != 0) {
+            return 0;
+        }
+        return fn_82B457C0(ctx, node->child, rows, cols);
+    }
+    return fn_82B45740(ctx, node, rows, cols);
+}
+
+static __forceinline void LinkDebug_82B50FB8(Ctx_82B50FB8 *ctx, Inst_82B50FB8 *inst)
+{
+    Block_82B50FB8 *b = ctx->block;
+    if (b->field64 != 0) {
+        fn_82AD2128(inst, 2, b->field64, ctx);
+    }
+    b->field64 = inst;
+}
+
+void fn_82B50FB8(Ctx_82B50FB8 *ctx, void *arg4, Node_82B50FB8 *node, unsigned char flag)
+{
+    ScopeList_82B50FB8 *scopeList = ctx->list248;
+    ScopeChunk_82B50FB8 *scopeChunk;
+    Block_82B50FB8 *savedBlock;
+    Inst_82B50FB8 *instA;
+    Inst_82B50FB8 *instB;
+    Node_82B50FB8 *root;
+    Walker_82B50FB8 walker1;
+    unsigned int totalElems;
+    Node_82B50FB8 *cur;
+    DebugInfo_82B50FB8 *dbg;
+    unsigned char useNewBlock;
+
+    if (scopeList->head & 1) {
+        scopeChunk = 0;
+    } else {
+        scopeChunk = (ScopeChunk_82B50FB8 *)((scopeList->tail & ~1u) - 4);
+    }
+    savedBlock = scopeChunk->entries[scopeChunk->count - 1].block;
+
+    ctx->block->flags4c |= 0x10000000u;
+    ctx->block->flags30 |= 0x10000000u;
+
+    instA = fn_82B841E8(ctx, ctx->block, &ctx->block->head18, 0x75, 0, 0);
+    instA->flags.raw |= 0x2000000u;
+    instB = fn_82B841E8(ctx, ctx->block, &ctx->block->head18, 0x75, 0, 0);
+    instB->flags.raw |= 0x2000000u;
+    fn_82AD1A40(instB, instA, ctx);
+
+    ctx->counter230++;
+    ctx->flags2c |= 0x1000000u;
+
+    if (flag != 0) {
+        root = node;
+    } else {
+        Node_82B50FB8 *n = node->field24;
+        if (n == 0 || n->kind != 1) {
+            fn_82AA66A8(ctx, 0x12c1);
+        }
+        n = n->child;
+        if (n == 0 || n->kind != 1) {
+            fn_82AA66A8(ctx, 0x12c1);
+        }
+        root = n;
+    }
+
+    totalElems = 0;
+    fn_82B50498(&walker1, root, ctx);
+    if (flag == 0) {
+        fn_82B50558(&walker1);
+    }
+    while ((cur = fn_82B50558(&walker1)) != 0) {
+        unsigned int cols;
+        unsigned int rows;
+        if (!GetDims_82B50FB8(ctx, cur, &rows, &cols)) {
+            fn_82AA66A8(ctx, 0x12c1);
+        }
+        totalElems += rows * cols;
+    }
+
+    dbg = ctx->debug38;
+    useNewBlock = (unsigned char)((dbg != 0 && (dbg->flags & 0x800u) != 0) ||
+                                  (flag != 0 && (dbg == 0 || (dbg->flags & 0x1000u) == 0)));
+    if (useNewBlock) {
+        Block_82B50FB8 *newBlock = fn_82B477E0(ctx);
+        Walker_82B50FB8 walker2;
+        unsigned int exportCount;
+
+        fn_82B8F328(ctx->block, newBlock, ctx);
+        {
+            Cursor_82B50FB8 cursor;
+            unsigned int slotBudget = 0;
+            Inst_82B50FB8 *owner;
+            unsigned int regIdx;
+            unsigned int pending = 0;
+
+            owner = 0;
+
+            regIdx = 0;
+
+            exportCount = 0;
+            fn_82B50498(&walker2, root, ctx);
+            if (flag == 0) {
+                fn_82B50558(&walker2);
+            }
+            fn_82B24700(&cursor, arg4);
+            fn_82B4B1D8(&cursor, totalElems);
+
+            for (;;) {
+                unsigned int rem;
+                cur = fn_82B50558(&walker2);
+                if (cur != 0) {
+                    unsigned int cols;
+                    unsigned int rows;
+                    if (!GetDims_82B50FB8(ctx, cur, &rows, &cols)) {
+                        fn_82AA66A8(ctx, 0x12c1);
+                    }
+                    rem = rows * cols;
+                } else {
+                    if (pending != 0) {
+                        ExportReg_82B50FB8 op;
+                        Use_82B50FB8 *u;
+                        Use_82B50FB8 *res;
+                        Inst_82B50FB8 *resInst;
+                        op.mask = (1u << pending) - 1;
+                        op.reg = regIdx;
+                        u = fn_82B4BC48(ctx, &cursor, pending, 0, 1);
+                        res = fn_82B860F0(ctx, u, op, owner, 1);
+                        resInst = res->value;
+                        LinkDebug_82B50FB8(ctx, resInst);
+                        resInst->flags.raw |= 0x2000000u;
+                        exportCount++;
+                    }
+                    if (owner != 0) {
+                        break;
+                    }
+                    rem = 0;
+                    goto emit_header;
+                }
+                while (rem != 0) {
+                    unsigned int take;
+                    if (slotBudget == 0) {
+                    emit_header:
+                        {
+                            Block_82B50FB8 *block2 = ctx->block;
+                            Inst_82B50FB8 *marker = fn_82B841E8(ctx, ctx->block, &block2->head18, 0x5e, 0, 0);
+                            int sz = fn_82ABDD90(ctx, 0x5e, 0, 0);
+                            unsigned int *tail = (unsigned int *)((char *)marker + sz - 0xc);
+                            Inst_82B50FB8 *syncInst;
+
+                            tail[1] = (unsigned int)node;
+                            tail[0] = (tail[0] & ~0xfu) | 0xa;
+                            tail[2] = ctx->counter230;
+                            LinkDebug_82B50FB8(ctx, marker);
+                            marker->flags.raw |= 0x2000000u;
+
+                            slotBudget = 0x14;
+                            regIdx = 0x21;
+                            syncInst = fn_82B841E8(ctx, ctx->block, &ctx->block->head20, 0x75, 0, 0);
+                            syncInst->flags.raw |= 0x2000000u;
+                            if (owner == 0) {
+                                Ref_82B50FB8 ref;
+                                Use_82B50FB8 *u;
+                                Use_82B50FB8 *res;
+                                Inst_82B50FB8 *resInst;
+                                unsigned int c0;
+
+                                fn_82B8A350(&ref, ctx, ctx->counter230, 0);
+                                u = fn_82B4BAA8(ctx, &ref);
+                                u->flags.bits.count = 4;
+                                {
+                                    unsigned int c0 = u->flags.bits.swizzle & 3;
+                                    unsigned int s = c0;
+                                    s = s * 4 | c0;
+                                    s = s * 4 | c0;
+                                    s = s * 4 | c0;
+                                    u->flags.bits.swizzle = s;
+                                }
+                                {
+                                    ExportReg_82B50FB8 op;
+                                    op.reg = 0x21;
+                                    op.mask = 0xf;
+                                    res = fn_82B860F0(ctx, u, op, syncInst, 1);
+                                }
+                                resInst = res->value;
+                                LinkDebug_82B50FB8(ctx, resInst);
+                                resInst->flags.raw |= 0x2000000u;
+                                exportCount++;
+                                regIdx = 0x22;
+                                ctx->flags28 |= 0x200000u;
+                                slotBudget = 0x10;
+                            }
+                            owner = syncInst;
+                        }
+                    }
+                    take = (rem < slotBudget) ? rem : slotBudget;
+                    if (take + pending >= 4) {
+                        ExportReg_82B50FB8 op;
+                        Use_82B50FB8 *u;
+                        Use_82B50FB8 *res;
+                        Inst_82B50FB8 *resInst;
+                        op.reg = regIdx;
+                        op.mask = 0xf;
+                        u = fn_82B4BC48(ctx, &cursor, 4, 0, 1);
+                        res = fn_82B860F0(ctx, u, op, owner, 1);
+                        resInst = res->value;
+                        LinkDebug_82B50FB8(ctx, resInst);
+                        take = 4 - pending;
+                        exportCount++;
+                        pending = 0;
+                        regIdx++;
+                        slotBudget -= 4;
+                        resInst->flags.raw |= 0x2000000u;
+                    } else {
+                        pending = take + pending;
+                    }
+                    rem -= take;
+                }
+            }
+        }
+
+        ctx->block = newBlock;
+        {
+            Ref_82B50FB8 r1;
+            Ref_82B50FB8 r2;
+            Ref_82B50FB8 *p1 = fn_82B8A350(&r1, ctx, exportCount, 0);
+            Ref_82B50FB8 *p2 = fn_82B8AB60(&r2, ctx, ctx->field264, 0);
+            void *val = fn_82B4A030(ctx, *p2, *p1);
+            Entry_82B50FB8 *e = fn_82B4A218(ctx->block, ctx->field264, ctx);
+            e->target = val;
+            e->info = (e->info & 0x10000u) | 1;
+        }
+        PoolPush_82B50FB8(&walker2.ctx->pool3cc, walker2.stack);
+    } else if (dbg != 0 && (dbg->flags & 0x1000u) != 0) {
+        Cursor_82B50FB8 cursor;
+        Inst_82B50FB8 *prev;
+
+        fn_82B50698(&walker1, root);
+        if (flag == 0) {
+            fn_82B50558(&walker1);
+        }
+        fn_82B24700(&cursor, arg4);
+        fn_82B4B1D8(&cursor, totalElems);
+        prev = instB;
+
+        while ((cur = fn_82B50558(&walker1)) != 0) {
+            unsigned int cols;
+            unsigned int rows;
+            unsigned int rem;
+            if (!GetDims_82B50FB8(ctx, cur, &rows, &cols)) {
+                fn_82AA66A8(ctx, 0x12c1);
+            }
+            rem = rows * cols;
+            if (rem != 0) {
+                int off = fn_82ABDD90(ctx, 0x75, 0, 0) - 0x10;
+                do {
+                    unsigned int take = (rem > 4) ? 4 : rem;
+                    Use_82B50FB8 *u = fn_82B4BC48(ctx, &cursor, take, 0, 1);
+                    Inst_82B50FB8 *inst = fn_82B841E8(ctx, ctx->block, &ctx->block->head18, 0x75, 0, 0);
+                    unsigned int *tail = (unsigned int *)((char *)inst + off);
+                    tail[0] |= 7;
+                    tail[1] = 3;
+                    tail[2] = ctx->counter230;
+                    tail[3] = (unsigned int)node;
+                    fn_82AD1978(inst, u);
+                    rem -= take;
+                    fn_82AD1A40(inst, prev, ctx);
+                    inst->flags.raw |= 0x2000000u;
+                    prev = inst;
+                } while (rem != 0);
+            }
+        }
+        if (prev == instB) {
+            Inst_82B50FB8 *inst = fn_82B841E8(ctx, ctx->block, &ctx->block->head18, 0x75, 0, 0);
+            int sz = fn_82ABDD90(ctx, 0x75, 0, 0);
+            unsigned int *tail = (unsigned int *)((char *)inst + sz - 0x10);
+            tail[1] = 3;
+            tail[0] |= 7;
+            tail[2] = ctx->counter230;
+            tail[3] = (unsigned int)node;
+            fn_82AD1A40(inst, prev, ctx);
+            inst->flags.raw |= 0x2000000u;
+        }
+    }
+
+    fn_82B8F328(ctx->block, savedBlock, ctx);
+    if (ctx->debug38 != 0) {
+        ctx->debug38->field1c = 1;
+    }
+    PoolPush_82B50FB8(&walker1.ctx->pool3cc, walker1.stack);
+}

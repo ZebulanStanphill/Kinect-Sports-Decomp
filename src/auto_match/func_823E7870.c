@@ -1,185 +1,132 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int fn_822ABA88();
-extern unsigned int fn_822ACC48(unsigned int, unsigned int, unsigned int, __vector4);
-extern int fn_823D2A18();
-extern int fn_823DC098();
-extern int fn_82526C70();
+typedef struct Player_823E7870 {
+    char pad0[0x28];
+    unsigned int slot; /* 0x28 */
+    char pad2c[0x80 - 0x2c];
+    __vector4 position; /* 0x80 */
+    char pad90[0x1ec - 0x90];
+    int isKeeper; /* 0x1ec */
+} Player_823E7870;
 
-void fn_823E7870(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Roster_823E7870 {
+    char pad0[8];
+    unsigned int count; /* 0x08 */
+    char padc[0x48 - 0xc];
+    void *zones; /* 0x48 */
+} Roster_823E7870;
+
+typedef struct Side_823E7870 {
+    Roster_823E7870 **items; /* 0x00 */
+    char pad4[0xc];
+    unsigned int current; /* 0x10 */
+} Side_823E7870;
+
+typedef struct Selector_823E7870 Selector_823E7870;
+
+typedef struct SelectorVtbl_823E7870 {
+    unsigned int (*pick)(Selector_823E7870 *self, Player_823E7870 *carrier, const __vector4 *zonePos,
+                         const unsigned int *zoneIds, unsigned int zoneCount); /* 0x00 */
+} SelectorVtbl_823E7870;
+
+struct Selector_823E7870 {
+    SelectorVtbl_823E7870 *vt; /* 0x00 */
+};
+
+typedef struct Match_823E7870 {
+    unsigned int player;
+    unsigned int zone;
+} Match_823E7870;
+
+extern const char *fn_823D2A18(unsigned int formation);
+extern int fn_82526C70(char *buf, int size, const char *fmt, ...);
+extern unsigned int fn_822ACC48(void *zones, const char *name, unsigned int count, __vector4 *out);
+extern Player_823E7870 *fn_822ABA88(Roster_823E7870 *roster, unsigned int index);
+extern unsigned int fn_823DC098(const __vector4 *a, unsigned int na, const __vector4 *b, unsigned int nb,
+                                Match_823E7870 *out);
+
+void fn_823E7870(unsigned int formation, Side_823E7870 *side, Player_823E7870 *carrier,
+                 Selector_823E7870 *selector, unsigned int *out)
 {
-    __declspec(align(16)) unsigned char stack[768];
-    unsigned int r8, r9, r10, r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    __vector4 v0, v1;
-    unsigned int ctr;
+    unsigned int zoneIds[8];
+    unsigned int playerIds[8];
+    __vector4 zonePos[7];
+    __vector4 playerPos[7];
+    unsigned int playerCount;
+    unsigned int zoneCount;
+    unsigned int count;
+    unsigned int i;
+    unsigned int j;
+    int keeper;
+    unsigned int pickedZone;
+    unsigned int matched;
+    unsigned int found;
 
-    r22 = r3;
-    r30 = r4;
-    r23 = r5;
-    r25 = r6;
-    r19 = r7;
-    r3 = (unsigned int)fn_823D2A18(r3);
-    r6 = r3;
-    r4 = 128;
-    r3 = ((unsigned int)stack) + (528);
-    r3 = (unsigned int)fn_82526C70(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r6 = ((unsigned int)stack) + (192);
-    r11 = (r11 << 2);
-    r5 = 7;
-    r4 = ((unsigned int)stack) + (528);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (72))));
-    r3 = (unsigned int)fn_822ACC48(r3, r4, r5, v1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r20 = 0;
-    r8 = (unsigned int)(*(const unsigned int *)((r30)));
-    r21 = -1;
-    r7 = (r11 << 2);
-    r31 = r20;
-    r24 = r20;
-    r4 = r20;
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r8))));
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((r28) == (0))) goto L_823E7998;
-    r11 = ((unsigned int)stack) + (128);
-    r10 = ((unsigned int)stack) + (160);
-    r27 = r11 + (-4);
-    r6 = ((unsigned int)stack) + (304);
-    r29 = ((unsigned int)stack) + (192);
-    r26 = r10 + (-4);
-    r5 = ((unsigned int)stack) + (416);
-L_823E791C:
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r8))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (492))));
-    if (((r11) == (0))) goto L_823E7934;
-    r21 = r4;
-L_823E7934:
-    r10 = r23 - r3;
-    r10 = ((r10 >> 5) & 0x00000001u);
-    if (((r10) != (0))) goto L_823E7964;
-    if (((r11) != (0))) goto L_823E796C;
-    r9 = 128;
-    *(unsigned int *)(((char *)(r26) + (4))) = (unsigned int)(r4);
-    r26 = (unsigned int)(((char *)(r26) + (4)));
-    r24 = r24 + (1);
-    v0 = *(const __vector4 *)(((const char *)(r3) + (128)));
-    *(__vector4 *)(r5) = v0;
-    r5 = r5 + (16);
-L_823E7964:
-    if (((r11) == (0))) goto L_823E7974;
-L_823E796C:
-    if (((r10) == (0))) goto L_823E7988;
-L_823E7974:
-    v0 = *(const __vector4 *)(r29);
-    *(unsigned int *)(((char *)(r27) + (4))) = (unsigned int)(r4);
-    r27 = (unsigned int)(((char *)(r27) + (4)));
-    *(__vector4 *)(r6) = v0;
-    r31 = r31 + (1);
-    r6 = r6 + (16);
-L_823E7988:
-    r4 = r4 + (1);
-    r29 = r29 + (16);
-    if (((r4) < (r28))) goto L_823E791C;
-L_823E7998:
-    r28 = -1;
-    r29 = r28;
-    if (((r23) == (0))) goto L_823E7A10;
-    if (((r25) == (0))) goto L_823E7A10;
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r7 = r31;
-    r6 = ((unsigned int)stack) + (128);
-    r5 = ((unsigned int)stack) + (304);
-    r4 = r23;
-    r3 = r25;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = r31 + (-1);
-    r8 = ((unsigned int)stack) + (128);
-    r7 = (r11 << 2);
-    r10 = ((unsigned int)stack) + (128);
-    r9 = (r3 << 2);
-    r6 = (r11 << 4);
-    r5 = ((unsigned int)stack) + (304);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r8))));
-    r7 = (r3 << 4);
-    r4 = ((unsigned int)stack) + (304);
-    r29 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r10))));
-    r31 = r11;
-    v0 = *(const __vector4 *)(((const char *)(r6) + (int)(r5)));
-    *(unsigned int *)(((const char *)(r9) + (int)(r10))) = (unsigned int)(r8);
-    *(__vector4 *)(((const char *)(r7) + (int)(r4))) = v0;
-L_823E7A10:
-    r10 = 7;
-    r11 = ((unsigned int)stack) + (188);
-    ctr = r10;
-L_823E7A1C:
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r20);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r20);
-    r11 = (unsigned int)(((char *)(r11) + (8)));
-    if (--ctr != 0) goto L_823E7A1C;
-    r7 = ((unsigned int)stack) + (192);
-    r6 = r31;
-    r5 = ((unsigned int)stack) + (304);
-    r4 = r24;
-    r3 = ((unsigned int)stack) + (416);
-    r3 = (unsigned int)fn_823DC098(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r8 = r20;
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((r11) <= (0))) goto L_823E7B14;
-    r7 = r19 + (4);
-L_823E7A64:
-    if (((r23) == (0))) goto L_823E7A80;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (40))));
-    if (((r8) != (r11))) goto L_823E7A80;
-    *(unsigned int *)((r7)) = (unsigned int)(r29);
-    goto L_823E7AF0;
-L_823E7A80:
-    if (((r8) != (r21))) goto L_823E7A90;
-    *(unsigned int *)((r7)) = (unsigned int)(r20);
-    goto L_823E7AF0;
-L_823E7A90:
-    r9 = r28;
-    r11 = r20;
-    if (((r3) == (0))) goto L_823E7AD4;
-    r10 = ((unsigned int)stack) + (192);
-L_823E7AA4:
-    r6 = (unsigned int)(*(const unsigned int *)((r10)));
-    r5 = ((unsigned int)stack) + (160);
-    r6 = (r6 << 2);
-    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r5))));
-    if (((r6) == (r8))) goto L_823E7AD0;
-    r11 = r11 + (1);
-    r10 = r10 + (8);
-    if (((r11) < (r3))) goto L_823E7AA4;
-    goto L_823E7AD4;
-L_823E7AD0:
-    r9 = r11;
-L_823E7AD4:
-    r11 = (r9 << 3);
-    r10 = ((unsigned int)stack) + (196);
-    r9 = ((unsigned int)stack) + (128);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    *(unsigned int *)((r7)) = (unsigned int)(r11);
-L_823E7AF0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r8 = r8 + (1);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r7 = r7 + (4);
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((r8) < (r11))) goto L_823E7A64;
-L_823E7B14:
-    *(unsigned int *)((r19)) = (unsigned int)(r22);
-    return;
+    {
+        char name[0x80];
+        __vector4 zones[7];
+
+        fn_82526C70(name, sizeof(name), "zone%sattack", fn_823D2A18(formation));
+        fn_822ACC48(side->items[side->current]->zones, name, 7, zones);
+        keeper = -1;
+        zoneCount = 0;
+        playerCount = 0;
+        count = side->items[side->current]->count;
+        for (i = 0; i < count; i++) {
+            Player_823E7870 *player = fn_822ABA88(side->items[side->current], i);
+            int isKeeper = player->isKeeper;
+            signed char isCarrier;
+
+            if (isKeeper != 0) {
+                keeper = i;
+            }
+            isCarrier = player == carrier;
+            if (!isCarrier && isKeeper == 0) {
+                playerPos[playerCount] = player->position;
+                playerIds[playerCount] = i;
+                playerCount++;
+            }
+            if (isKeeper == 0 || isCarrier) {
+                zonePos[zoneCount] = zones[i];
+                zoneIds[zoneCount] = i;
+                zoneCount++;
+            }
+        }
+    }
+    pickedZone = -1;
+    if (carrier != 0 && selector != 0) {
+        unsigned int pick = selector->vt->pick(selector, carrier, zonePos, zoneIds, zoneCount);
+
+        unsigned int last = zoneCount - 1;
+        pickedZone = zoneIds[pick];
+        zoneIds[pick] = zoneIds[last];
+        zonePos[pick] = zonePos[last];
+        zoneCount = last;
+    }
+    {
+        Match_823E7870 matches[7];
+
+        for (i = 0; i < 7; i++) {
+            matches[i].player = 0;
+            matches[i].zone = 0;
+        }
+        matched = fn_823DC098(playerPos, playerCount, zonePos, zoneCount, matches);
+        for (i = 0; i < side->items[side->current]->count; i++) {
+            if (carrier != 0 && i == carrier->slot) {
+                out[i + 1] = pickedZone;
+            } else if (i == keeper) {
+                out[i + 1] = 0;
+            } else {
+                found = -1;
+                for (j = 0; j < matched; j++) {
+                    if (playerIds[matches[j].player] == i) {
+                        found = j;
+                        break;
+                    }
+                }
+                out[i + 1] = zoneIds[matches[found].zone];
+            }
+        }
+    }
+    out[0] = formation;
 }

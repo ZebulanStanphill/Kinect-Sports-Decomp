@@ -1,223 +1,207 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_198;
-extern unsigned int *auStack_19c;
-extern int fn_82AA8E20();
-extern int fn_82AA9058();
-extern int fn_82AA9308();
-extern int fn_82AAA9E0();
-extern int fn_82AAABA0();
-extern int fn_82AAAD30();
-extern int fn_82AAAE68();
-extern int fn_82AAB348();
-extern unsigned int iStack_1a0;
+typedef struct Info_82AAB5D8 {
+    char pad00[0x20];
+    int xOff;           /* 0x20 */
+    int arg;            /* 0x24 */
+    int level;          /* 0x28 */
+    int quarterLevel;   /* 0x2c */
+    int pad30;          /* 0x30 */
+    int enableLuma;     /* 0x34 */
+    int enableChroma;   /* 0x38 */
+    int extraEnable[3]; /* 0x3c */
+    void *plane0;       /* 0x48 */
+    void *plane1;       /* 0x4c */
+    char pad50[0x0c];
+    int buffers; /* 0x5c */
+} Info_82AAB5D8;
 
+typedef struct Self_82AAB5D8 {
+    char pad00[0x28];
+    int enc;          /* 0x28 */
+    int pad2c;        /* 0x2c */
+    unsigned int f30; /* 0x30 */
+    char pad34[0x0a];
+    unsigned short flags; /* 0x3e */
+    char pad40[0x1c];
+    unsigned short components; /* 0x5c */
+    char pad5e[0x0a];
+    unsigned int f68; /* 0x68 */
+    char pad6c[0x10];
+    int stream; /* 0x7c */
+    char pad80[0x40];
+    int *yBuf; /* 0xc0 */
+    int *cBuf; /* 0xc4 */
+    char padc8[0x08];
+    int width;  /* 0xd0 */
+    int height; /* 0xd4 */
+    char padd8[0x08];
+    Info_82AAB5D8 *info; /* 0xe0 */
+} Self_82AAB5D8;
 
-__int64 fn_82AAB5D8(int param_1)
+extern int fn_82AA8E20(Self_82AAB5D8 *self, int arg);
+extern void fn_82AA9058(void *enc, int comp, int *a, int *b, int *skip);
+extern int fn_82AA9308(Self_82AAB5D8 *self, int blockIdx, int height, int components, int **yRows,
+                       int **cRows);
+extern void fn_82AAA9E0(void *enc, void *plane, int arg, int x, int height, int *data, void *stream,
+                        int kind);
+extern void fn_82AAABA0(int height, int offset, int **rows, int flip, int kind);
+extern void fn_82AAAD30(int height, int offset, int **rows, int isLast, int flip);
+extern void fn_82AAAE68(int height, int offset, int ringPos, int **rows, int isLast, int flip, int kind);
+extern void fn_82AAB348(void *enc, void *planes, void *enable, int width, int height, int xOff, int arg,
+                        int level, int quarterLevel, void *buffers, void *stream);
 
+int fn_82AAB5D8(Self_82AAB5D8 *self)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  bool bVar4;
-  int iVar7;
-  __int64 lVar5;
-  __int64 lVar6;
-  unsigned int uVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  unsigned int uVar12;
-  unsigned char bVar13;
-  int iVar14;
-  unsigned __int64 uVar15;
-  unsigned __int64 uVar16;
-  unsigned __int64 uVar17;
-  int iVar18;
-  unsigned __int64 uVar19;
-  __int64 lVar20;
-  __int64 lVar21;
-  int iStack_1a0;
-  unsigned char auStack_19c [4];
-  unsigned char auStack_198 [8];
-  int aiStack_190 [32];
-  int aiStack_110 [68];
-  
-  if ((*(unsigned short *)(param_1 + 0x3e) & 0xf0) == 0x40) {
-    uVar12 = 4;
-    bVar13 = 0;
-    iVar14 = *(int *)(param_1 + 0xd0) >> 1;
-    *(unsigned short *)(param_1 + 0x5c) = 4;
-    uVar16 = (unsigned __int64)(*(int *)(param_1 + 0xd4) >> 1);
-  }
-  else {
-    iVar14 = *(int *)(param_1 + 0xd0);
-    uVar16 = (unsigned __int64)*(unsigned int *)(param_1 + 0xd4);
-    uVar12 = (unsigned int)*(unsigned short *)(param_1 + 0x5c);
-    bVar13 = -((*(unsigned short *)(param_1 + 0x3e) & 0x800) == 0) & 1;
-  }
-  iVar11 = uVar12 * (int)uVar16;
-  iVar7 = fn_82AA8E20(param_1,0);
-  if (iVar7 < 0) {
-    lVar5 = -0x3d;
-  }
-  else {
-    iVar7 = *(int *)(param_1 + 0xc4);
-    lVar21 = 0x20;
-    iVar9 = 0;
-    lVar5 = ((unsigned __int64)*(unsigned int *)(param_1 + 0x30) + 0x11 & 0x3fffffff) * 4 +
-            (unsigned __int64)*(unsigned int *)(param_1 + 0x68);
-    iVar18 = *(int *)(*(int *)(param_1 + 0xe0) + 0x38);
-    iVar3 = *(int *)(param_1 + 0xc0) - iVar7;
-    do {
-      *(int *)((int)aiStack_190 + iVar9) = iVar3 + iVar7;
-      if (iVar18 != 0) {
-        *(int *)((int)aiStack_110 + iVar9) = iVar7;
-      }
-      iVar7 = iVar11 * 4 + iVar7;
-      iVar9 = iVar9 + 4;
-      lVar21 = lVar21 + -1;
-    } while (lVar21 != 0);
-    uVar15 = 0;
-    uVar19 = 0x10;
-    lVar21 = 0;
-    uVar17 = 0;
-    iVar7 = 2;
-    if (iVar14 >= 1) {
-      do {
-        iVar18 = (int)uVar17;
-        if (iVar18 == 0) {
-          uVar19 = 0x10;
-          lVar6 = fn_82AA9308(param_1,lVar21,uVar16,uVar12,aiStack_190,aiStack_110);
-          lVar5 = lVar6 + lVar5;
-          lVar21 = lVar21 + 1;
-          lVar6 = 0;
-          if (*(short *)(param_1 + 0x5c) != 0) {
-            lVar20 = 0;
-            do {
-              fn_82AA9058(param_1 + 0x28,lVar6,auStack_19c,auStack_198,&iStack_1a0);
-              if (iStack_1a0 == 0) {
-                if (*(int *)(*(int *)(param_1 + 0xe0) + 0x34) != 0) {
-                  fn_82AAABA0(uVar16,lVar20,aiStack_190,bVar13,0);
-                }
-                if (*(int *)(*(int *)(param_1 + 0xe0) + 0x38) != 0) {
-                  fn_82AAABA0(uVar16,lVar20,aiStack_110,bVar13,1);
-                }
-              }
-              lVar6 = lVar6 + 1;
-              lVar20 = lVar20 + uVar16;
-            } while ((int)lVar6 < (int)(unsigned int)*(unsigned short *)(param_1 + 0x5c));
-            goto LAB_82aab7a4;
-          }
-LAB_82aab7ac:
-          uVar15 = uVar15 + 0x10;
-          iVar3 = *(int *)(param_1 + 0xc4);
-          iVar9 = *(int *)(param_1 + 0xc0);
-          iVar10 = 0;
-          iVar1 = *(int *)(*(int *)(param_1 + 0xe0) + 0x38);
-          lVar6 = 0x20;
-          uVar15 = uVar15 + ((__int64)((int)uVar15 >> 5) +
-                             (unsigned __int64)((int)uVar15 < 0 && (uVar15 & 0x1f) != 0) & 0x7ffffff) *
-                            -0x20;
-          uVar19 = uVar15;
-          do {
-            iVar2 = (int)uVar19 * iVar11 * 4;
-            *(int *)((int)aiStack_190 + iVar10) = iVar2 + iVar9;
-            if (iVar1 != 0) {
-              *(int *)((int)aiStack_110 + iVar10) = iVar2 + iVar3;
-            }
-            iVar10 = iVar10 + 4;
-            uVar19 = -(unsigned __int64)(uVar19 != 0x1f) & uVar19 + 1;
-            lVar6 = lVar6 + -1;
-          } while (lVar6 != 0);
-          uVar19 = 0;
-          if (iVar18 != iVar14 + -0x10) {
-            bVar4 = iVar14 + -0x20 == iVar18;
-            lVar6 = fn_82AA9308(param_1,lVar21,uVar16,uVar12,aiStack_190,aiStack_110);
-            lVar5 = lVar6 + lVar5;
-            lVar21 = lVar21 + 1;
-            lVar6 = 0;
-            if (*(short *)(param_1 + 0x5c) != 0) {
-              lVar20 = 0;
-              do {
-                fn_82AA9058(param_1 + 0x28,lVar6,auStack_19c,auStack_198,&iStack_1a0);
-                if (iStack_1a0 == 0) {
-                  if (*(int *)(*(int *)(param_1 + 0xe0) + 0x34) != 0) {
-                    fn_82AAAD30(uVar16,lVar20,aiStack_190,bVar4,bVar13);
-                  }
-                  if (*(int *)(*(int *)(param_1 + 0xe0) + 0x38) != 0) {
-                    fn_82AAAD30(uVar16,lVar20,aiStack_110,bVar4,bVar13);
-                  }
-                }
-                lVar6 = lVar6 + 1;
-                lVar20 = lVar20 + uVar16;
-              } while ((int)lVar6 < (int)(unsigned int)*(unsigned short *)(param_1 + 0x5c));
-            }
-          }
-        }
-        else {
-LAB_82aab7a4:
-          if ((int)uVar19 == 0x10) goto LAB_82aab7ac;
-        }
-        if ((iVar7 == 4) && (iVar18 != iVar14 + -2)) {
-          lVar6 = 0;
-          bVar4 = iVar14 + -6 == iVar18;
-          if (*(short *)(param_1 + 0x5c) != 0) {
-            lVar20 = 0;
-            do {
-              fn_82AA9058(param_1 + 0x28,lVar6,auStack_19c,auStack_198,&iStack_1a0);
-              if (iStack_1a0 == 0) {
-                if (*(int *)(*(int *)(param_1 + 0xe0) + 0x34) != 0) {
-                  fn_82AAAE68(uVar16,lVar20,uVar19,aiStack_190,bVar4,bVar13,0);
-                }
-                if (*(int *)(*(int *)(param_1 + 0xe0) + 0x38) != 0) {
-                  fn_82AAAE68(uVar16,lVar20,uVar19,aiStack_110,bVar4,bVar13,1);
-                }
-              }
-              lVar6 = lVar6 + 1;
-              lVar20 = lVar20 + uVar16;
-            } while ((int)lVar6 < (int)(unsigned int)*(unsigned short *)(param_1 + 0x5c));
-          }
-          iVar7 = 0;
-        }
-        iVar3 = *(int *)(param_1 + 0xe0);
-        if ((int)*(unsigned int *)(iVar3 + 0x20) <= iVar18) {
-          if (*(int *)(iVar3 + 0x34) != 0) {
-            fn_82AAA9E0(param_1 + 0x28,*(unsigned int *)(iVar3 + 0x48),*(unsigned int *)(iVar3 + 0x24)
-                          ,uVar17 - *(unsigned int *)(iVar3 + 0x20),*(unsigned int *)(param_1 + 0xd4),
-                          *(unsigned int *)((int)aiStack_190 + (int)((uVar19 & 0xffffffff) << 2)),
-                          param_1 + 0x7c,0);
-          }
-          iVar3 = *(int *)(param_1 + 0xe0);
-          if ((*(int *)(iVar3 + 0x38) != 0) && ((uVar17 & 1) == 0)) {
-            uVar8 = iVar18 - *(int *)(iVar3 + 0x20);
-            fn_82AAA9E0(param_1 + 0x28,*(unsigned int *)(iVar3 + 0x4c),*(unsigned int *)(iVar3 + 0x24)
-                          ,(__int64)((int)uVar8 >> 1) +
-                           (unsigned __int64)((int)uVar8 < 0 && (uVar8 & 1) != 0),
-                          *(unsigned int *)(param_1 + 0xd4),
-                          *(unsigned int *)((int)aiStack_110 + (int)((uVar19 & 0xffffffff) << 2)),
-                          param_1 + 0x7c,1);
-          }
-        }
-        uVar17 = uVar17 + 1;
-        iVar7 = iVar7 + 1;
-        uVar19 = uVar19 + 1;
-      } while ((int)uVar17 < iVar14);
-    }
-    if ((*(unsigned short *)(param_1 + 0x3e) & 0xf0) == 0x40) {
-      *(unsigned short *)(param_1 + 0x5c) = 1;
-    }
-    iVar14 = *(int *)(param_1 + 0xe0);
-    iVar7 = 0x3c;
-    do {
-      if (*(int *)(iVar7 + iVar14) != 0) {
-        fn_82AAB348(param_1 + 0x28,iVar14 + 0x48,iVar14 + 0x34,*(unsigned int *)(param_1 + 0xd0),
-                      *(unsigned int *)(param_1 + 0xd4),*(unsigned int *)(iVar14 + 0x20),
-                      *(unsigned int *)(iVar14 + 0x24),*(unsigned int *)(iVar14 + 0x28));
-        return lVar5;
-      }
-      iVar7 = iVar7 + 4;
-    } while (iVar7 <= 0x44);
-  }
-  return lVar5;
-}
+    int skip;
+    int tmpA;
+    int tmpB;
+    int *yRows[32];
+    int *cRows[32];
+    int width;
+    int height;
+    int components;
+    int flip;
+    int rowStride;
+    int result;
+    int ringStart;
+    int ringPos;
+    int blockIdx;
+    int x;
+    int subIdx;
+    int i;
 
+    if ((self->flags & 0xf0) == 0x40) {
+        width = self->width >> 1;
+        height = self->height >> 1;
+        components = 4;
+        self->components = 4;
+        flip = 0;
+    } else {
+        width = self->width;
+        height = self->height;
+        components = self->components;
+        flip = 1;
+        if (self->flags & 0x800) {
+            flip = 0;
+        }
+    }
+
+    rowStride = components * height;
+    if (fn_82AA8E20(self, 0) < 0) {
+        return -0x3d;
+    }
+
+    result = (int)((self->f30 + 0x11) * 4 + self->f68);
+    {
+        int *cBuf = self->cBuf;
+        int *yBuf = self->yBuf;
+        int hasChroma = self->info->enableChroma;
+
+        for (i = 0; i < 32; i++) {
+            yRows[i] = yBuf + i * rowStride;
+            if (hasChroma != 0) {
+                cRows[i] = cBuf + i * rowStride;
+            }
+        }
+    }
+
+    ringStart = 0;
+    ringPos = 16;
+    blockIdx = 0;
+    x = 0;
+    subIdx = 2;
+    for (; x < width; x++) {
+        int c;
+
+        if (x == 0) {
+            ringPos = 16;
+            result += fn_82AA9308(self, blockIdx, height, components, yRows, cRows);
+            blockIdx++;
+            for (c = 0; c < self->components; c++) {
+                fn_82AA9058(&self->enc, c, &tmpA, &tmpB, &skip);
+                if (skip == 0) {
+                    if (self->info->enableLuma != 0) {
+                        fn_82AAABA0(height, c * height, yRows, flip, 0);
+                    }
+                    if (self->info->enableChroma != 0) {
+                        fn_82AAABA0(height, c * height, cRows, flip, 1);
+                    }
+                }
+            }
+        }
+        if (ringPos == 16) {
+            int nextStart = (ringStart + 16) % 32;
+            int *cBuf = self->cBuf;
+            int *yBuf = self->yBuf;
+            int hasChroma = self->info->enableChroma;
+            int idx = nextStart;
+
+            for (i = 0; i < 32; i++) {
+                yRows[i] = yBuf + idx * rowStride;
+                if (hasChroma != 0) {
+                    cRows[i] = cBuf + idx * rowStride;
+                }
+                idx = (idx + 1 == 32) ? 0 : idx + 1;
+            }
+            ringStart = nextStart;
+            ringPos = 0;
+            if (x != width - 16) {
+                int isLast = (x == width - 32);
+
+                result += fn_82AA9308(self, blockIdx, height, components, yRows, cRows);
+                blockIdx++;
+                for (c = 0; c < self->components; c++) {
+                    fn_82AA9058(&self->enc, c, &tmpA, &tmpB, &skip);
+                    if (skip == 0) {
+                        if (self->info->enableLuma != 0) {
+                            fn_82AAAD30(height, c * height, yRows, isLast, flip);
+                        }
+                        if (self->info->enableChroma != 0) {
+                            fn_82AAAD30(height, c * height, cRows, isLast, flip);
+                        }
+                    }
+                }
+            }
+        }
+        if (subIdx == 4 && x != width - 2) {
+            int isLast = (x == width - 6);
+
+            for (c = 0; c < self->components; c++) {
+                fn_82AA9058(&self->enc, c, &tmpA, &tmpB, &skip);
+                if (skip == 0) {
+                    if (self->info->enableLuma != 0) {
+                        fn_82AAAE68(height, c * height, ringPos, yRows, isLast, flip, 0);
+                    }
+                    if (self->info->enableChroma != 0) {
+                        fn_82AAAE68(height, c * height, ringPos, cRows, isLast, flip, 1);
+                    }
+                }
+            }
+            subIdx = 0;
+        }
+        if (x >= self->info->xOff) {
+            if (self->info->enableLuma != 0) {
+                fn_82AAA9E0(&self->enc, self->info->plane0, self->info->arg, x - self->info->xOff,
+                            self->height, yRows[ringPos], &self->stream, 0);
+            }
+            if (self->info->enableChroma != 0 && (x & 1) == 0) {
+                fn_82AAA9E0(&self->enc, self->info->plane1, self->info->arg, (x - self->info->xOff) / 2,
+                            self->height, cRows[ringPos], &self->stream, 1);
+            }
+        }
+        subIdx++;
+        ringPos++;
+    }
+
+    if ((self->flags & 0xf0) == 0x40) {
+        self->components = 1;
+    }
+    for (i = 0; i <= 2; i++) {
+        if (self->info->extraEnable[i] != 0) {
+            fn_82AAB348(&self->enc, &self->info->plane0, &self->info->enableLuma, self->width, self->height,
+                        self->info->xOff, self->info->arg, self->info->level, self->info->quarterLevel,
+                        &self->info->buffers, &self->stream);
+            break;
+        }
+    }
+    return result;
+}

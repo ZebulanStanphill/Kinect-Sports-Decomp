@@ -1,149 +1,164 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82441EF0();
-extern int fn_82442B90();
-extern int fn_82444580();
-extern int fn_824447D8();
-extern int fn_8255E0B0();
-extern void fn_82573988();
-extern int fn_82573AE0();
+__vector4 __vspltisw(int value);
+__vector4 __vcfsx(__vector4 v, int bits);
+__vector4 __vmsum3fp(__vector4 a, __vector4 b);
+__vector4 __vrsqrtefp(__vector4 v);
+__vector4 __vmulfp(__vector4 a, __vector4 b);
+__vector4 __vcmpeqfp(__vector4 a, __vector4 b);
+__vector4 __vnmsubfp(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vmaddfp(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __VMXGetReg(int n);
 
-void fn_82442968(unsigned int r3, unsigned int r4, double f1)
+typedef struct Entry_82442968 {
+    char pad0[0x3c];
+    unsigned int id; /* 0x3c */
+    char pad40[0x20];
+} Entry_82442968;
+
+typedef struct Holder_82442968 {
+    char pad0[0x50];
+    __vector4 pos; /* 0x50 */
+    char pad60[0x1d0];
+    Entry_82442968 *begin; /* 0x230 */
+    Entry_82442968 *end;   /* 0x234 */
+} Holder_82442968;
+
+typedef struct Node_82442968 {
+    char pad0[0x190];
+    int active; /* 0x190 */
+} Node_82442968;
+
+typedef struct NodeSlot_82442968 {
+    Node_82442968 *node;
+    int extra;
+} NodeSlot_82442968;
+
+typedef struct Filter_82442968 {
+    int idCount;                /* 0x0 */
+    unsigned int ids[8];        /* 0x4 */
+    int nodeCount;              /* 0x24 */
+    NodeSlot_82442968 nodes[1]; /* 0x28 */
+} Filter_82442968;
+
+typedef struct State_82442968 {
+    char pad0[0x2c];
+    unsigned char flag2C; /* 0x2c */
+    char pad2d[0x67];
+    int mode94; /* 0x94 */
+    char pad98[0x34];
+    unsigned int counter; /* 0xcc */
+    unsigned int limit;   /* 0xd0 */
+    char padd4[0x8];
+    char timer[0x60];       /* 0xdc */
+    Filter_82442968 filter; /* 0x13c */
+} State_82442968;
+
+typedef struct Self_82442968 Self_82442968;
+
+typedef struct SelfVtbl_82442968 {
+    void *slots[3];
+    __vector4 *(*GetDir)(__vector4 *out, Self_82442968 *self); /* 0xc */
+} SelfVtbl_82442968;
+
+struct Self_82442968 {
+    SelfVtbl_82442968 *vtbl; /* 0x0 */
+    Holder_82442968 **slot;  /* 0x4 */
+    char pad8[0xc];
+    State_82442968 *state; /* 0x14 */
+};
+
+void fn_82441EF0(void *timer);
+void fn_824447D8(Self_82442968 *self);
+void fn_82444580(Self_82442968 *self, void *arg, float dt);
+void fn_82573988(Holder_82442968 *holder, Filter_82442968 *filter);
+void fn_82442B90(Self_82442968 *self, void *arg, float dt);
+void fn_8255E0B0(Holder_82442968 *holder, int mode, __vector4 *pos);
+void fn_82573AE0(Holder_82442968 *holder, Filter_82442968 *filter, __vector4 *pos, __vector4 *dir);
+
+static __forceinline int HasActiveEntry(Filter_82442968 *filter, Holder_82442968 *holder)
 {
-    __declspec(align(16)) unsigned char stack_buf[272];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r30, r31;
-    double f31;
-    __vector4 v0, v8, v9, v10, v11, v12, v13, v77;
-    unsigned int ctr;
+    int i;
 
-    *(double *)((stack + (-32))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r31 = r3;
-    r30 = r4;
-    f31 = f1;
-    r3 = r11 + (220);
-    r3 = (unsigned int)fn_82441EF0(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r11) == (0))) goto L_82442B70;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r5 = 0;
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (44))));
-    if (((r10) == (0))) goto L_824429CC;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (204))));
-    r10 = r10 + (1);
-    *(unsigned int *)(((char *)(r11) + (204))) = (unsigned int)(r10);
-    goto L_824429D0;
-L_824429CC:
-    *(unsigned int *)(((char *)(r11) + (204))) = (unsigned int)(r5);
-L_824429D0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r9 = r5;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = r11 + (316);
-    r7 = (unsigned int)(*(const unsigned int *)((r10)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    if (((int)(r10) <= (int)(0))) goto L_82442A14;
-    r8 = r11 + (40);
-L_824429F4:
-    r6 = (unsigned int)(*(const unsigned int *)((r8)));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (400))));
-    if (((r6) != (0))) goto L_82442A80;
-    r9 = r9 + (1);
-    r8 = r8 + (8);
-    if (((int)(r9) < (int)(r10))) goto L_824429F4;
-L_82442A14:
-    r4 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((int)(r4) <= (int)(0))) goto L_82442A64;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (560))));
-    r10 = r11 + (4);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (564))));
-L_82442A2C:
-    r11 = r6;
-    if (((r6) >= (r9))) goto L_82442A54;
-    r8 = (unsigned int)(*(const unsigned int *)((r10)));
-L_82442A3C:
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    if (((r7) == (r8))) goto L_82442A80;
-    r11 = r11 + (96);
-    if (((r11) < (r9))) goto L_82442A3C;
-L_82442A54:
-    r5 = r5 + (1);
-    r10 = r10 + (4);
-    if (((int)(r5) < (int)(r4))) goto L_82442A2C;
-L_82442A64:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (204))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (208))));
-    if (((r10) <= (r11))) goto L_82442A80;
-    r3 = r31;
-    r3 = (unsigned int)fn_824447D8(r3, r4, r5);
-L_82442A80:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r4 = r30;
-    f1 = f31;
-    r3 = r31;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (148))));
-    if (((r11) == (0))) goto L_82442AB8;
-    r3 = (unsigned int)fn_82444580(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r4 = r11 + (316);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = (unsigned int)(*(const unsigned int *)((r11)));
-    fn_82573988(r3, r4);
-    goto L_82442B70;
-L_82442AB8:
-    r3 = (unsigned int)fn_82442B90(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r11) == (0))) goto L_82442AE0;
-    r10 = 80;
-    r9 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (80)));
-    *(__vector4 *)(r9) = v0;
-    goto L_82442AE8;
-L_82442AE0:
-    r11 = ((unsigned int)stack) + (80);
-    *(__vector4 *)(r11) = v77;
-L_82442AE8:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    v8 = *(const __vector4 *)(r3);
-    v0 = __vspltisw(0x1);
-    v12 = __vmsum3fp(v8, v8);
-    v9 = __vspltisw(0x0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = ((unsigned int)stack) + (96);
-    r5 = ((unsigned int)stack) + (80);
-    v10 = __vcfsx(v0, 0x1);
-    r4 = 4;
-    r3 = (unsigned int)(*(const unsigned int *)((r11)));
-    v0 = __vrsqrtefp(v12);
-    v13 = v12;
-    v11 = __vmulfp(v12, v10);
-    v9 = __vcmpeqfp(v12, v9);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v11, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v12 = __vsel(v0, v13, v9);
-    *(__vector4 *)(r10) = v12;
-    r3 = (unsigned int)fn_8255E0B0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r6 = ((unsigned int)stack) + (96);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r11 + (316);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r3 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = (unsigned int)fn_82573AE0(r3, r4, r5);
-L_82442B70:
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    for (i = 0; i < filter->nodeCount; i++) {
+        if (filter->nodes[i].node->active != 0) {
+            return 1;
+        }
+    }
+    for (i = 0; i < filter->idCount; i++) {
+        Entry_82442968 *cur = holder->begin;
+
+        while (cur < holder->end) {
+            if (cur->id == filter->ids[i]) {
+                return 1;
+            }
+            cur++;
+        }
+    }
+    return 0;
+}
+
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 dot = __vmsum3fp(v, v);
+    __vector4 rsqrt = __vrsqrtefp(dot);
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 zero = __vspltisw(0);
+    __vector4 mask = __vcmpeqfp(dot, zero);
+    __vector4 scaled = __vmulfp(dot, half);
+    __vector4 sq = __vmulfp(rsqrt, rsqrt);
+    __vector4 err = __vnmsubfp(scaled, sq, half);
+    __vector4 refined = __vmaddfp(rsqrt, err, rsqrt);
+
+    return __vsel(__vmulfp(v, refined), dot, mask);
+}
+
+void fn_82442968(Self_82442968 *self, void *arg, float dt)
+{
+    State_82442968 *state;
+
+    fn_82441EF0(self->state->timer);
+    if (*(int *)self->slot == 0) {
+        return;
+    }
+    state = self->state;
+    if (state->flag2C != 0) {
+        state->counter++;
+    } else {
+        state->counter = 0;
+    }
+    if (!HasActiveEntry(&self->state->filter, *self->slot)) {
+        if (self->state->counter > self->state->limit) {
+            fn_824447D8(self);
+        }
+    }
+    if (self->state->mode94 != 0) {
+        fn_82444580(self, arg, dt);
+        fn_82573988(*self->slot, &self->state->filter);
+    } else {
+        __vector4 pos;
+        __vector4 dir;
+        Holder_82442968 *holder;
+
+        fn_82442B90(self, arg, dt);
+        holder = *self->slot;
+        if (holder != 0) {
+            pos = holder->pos;
+        } else {
+            pos = __VMXGetReg(77);
+        }
+        {
+            __vector4 raw = *self->vtbl->GetDir(&dir, self);
+            Holder_82442968 *h = *self->slot;
+            dir = Normalize3(raw);
+            fn_8255E0B0(h, 4, &pos);
+        }
+        {
+            Filter_82442968 *f = &self->state->filter;
+            fn_82573AE0(*self->slot, f, &pos, &dir);
+        }
+    }
 }

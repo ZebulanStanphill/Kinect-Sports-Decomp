@@ -1,249 +1,235 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82823728();
-extern int fn_82823848();
-extern int fn_82825030();
-extern int fn_82825230();
 
+typedef struct Header_828239D0 {
+    int count;        /* 0x00 */
+    unsigned int pos; /* 0x04 */
+    int newSize;      /* 0x08 */
+} Header_828239D0;
 
-unsigned __int64 fn_828239D0(int *param_1,unsigned __int64 param_2,int param_3,int *param_4)
+typedef struct State_828239D0 {
+    Header_828239D0 *header;      /* 0x00 */
+    int pad4;                     /* 0x04 */
+    const unsigned char *oldData; /* 0x08 */
+    int oldSize;                  /* 0x0c */
+    const unsigned char *newData; /* 0x10 */
+    unsigned char *outBuf;        /* 0x14 */
+    unsigned int capacity;        /* 0x18 */
+    int start;                    /* 0x1c */
+    int minPos;                   /* 0x20 */
+} State_828239D0;
 
+extern int fn_82823728(unsigned char *records, State_828239D0 *state, unsigned int len, unsigned int *size);
+extern int fn_82823848(unsigned char *records, State_828239D0 *state, int type, int len, unsigned int *size);
+extern int fn_82825030(int *suffixes, const unsigned char *oldData, int oldSize, const unsigned char *newData,
+                       int newSize, int start, int end, int minPos, int *position);
+extern void fn_82825230(int value, unsigned char *out);
+
+int fn_828239D0(State_828239D0 *state, int *suffixes, unsigned char *buf, unsigned int *size)
 {
-  char cVar1;
-  char cVar2;
-  int iVar3;
-  int iVar4;
-  bool bVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  int iVar11;
-  __int64 lVar12;
-  __int64 lVar13;
-  __int64 lVar14;
-  __int64 lVar15;
-  __int64 lVar16;
-  int iVar17;
-  int iVar18;
-  __int64 lVar19;
-  int iVar20;
-  __int64 lVar21;
-  unsigned int uVar22;
-  __int64 lVar23;
-  __int64 lVar24;
-  char *pcVar25;
-  __int64 lVar26;
-  
-  iVar3 = *param_4;
-  lVar19 = 0;
-  *(unsigned int *)*param_1 = 0;
-  lVar14 = 0;
-  lVar16 = 0;
-  pcVar25 = (char *)(*param_4 + param_3);
-  uVar10 = *(unsigned int *)(*param_1 + 8);
-  lVar15 = 0;
-  lVar23 = 0;
-  if (0 < (int)uVar10) {
-    do {
-      lVar19 = lVar14 + lVar19;
-      iVar7 = 0;
-      if ((int)lVar19 < (int)uVar10) {
-        lVar21 = lVar23 + lVar19;
-        lVar24 = lVar19;
-        do {
-          lVar14 = fn_82825030(param_2,param_1[2],param_1[3],
-                                     (unsigned __int64)(unsigned int)param_1[4] + lVar19,(unsigned __int64)uVar10 - lVar19
-                                     ,0,param_1[3],param_1[8]);
-          iVar20 = (int)lVar14;
-          iVar17 = (int)lVar19;
-          iVar18 = (int)lVar23;
-          if ((int)lVar24 < iVar20 + iVar17) {
-            do {
-              iVar11 = (int)lVar24;
-              if ((iVar11 + iVar18 < param_1[3]) &&
-                 (*(char *)(param_1[2] + iVar11 + iVar18) == *(char *)(param_1[4] + iVar11))) {
-                iVar7 = iVar7 + 1;
-              }
-              lVar24 = lVar24 + 1;
-            } while ((int)lVar24 < iVar20 + iVar17);
-          }
-          if (((iVar20 == iVar7) && (iVar20 != 0)) || (iVar7 + 8 < iVar20)) break;
-          if (((int)lVar21 < param_1[3]) &&
-             (*(char *)(param_1[2] + iVar18 + iVar17) == *(char *)(param_1[4] + iVar17))) {
-            iVar7 = iVar7 + -1;
-          }
-          lVar19 = lVar19 + 1;
-          lVar21 = lVar21 + 1;
-          uVar10 = *(unsigned int *)(*param_1 + 8);
-        } while ((int)lVar19 < (int)uVar10);
-      }
-      iVar20 = (int)lVar19;
-      if (((int)lVar14 != iVar7) || (lVar24 = lVar16, iVar20 == *(int *)(*param_1 + 8))) {
-        lVar23 = 0;
-        lVar24 = 0;
-        iVar17 = (int)lVar16;
-        iVar7 = (int)lVar15;
-        if (iVar17 < iVar20) {
-          iVar18 = 0;
-          iVar11 = 0;
-          do {
-            iVar6 = (int)lVar24;
-            if (param_1[3] <= iVar7 + iVar6) break;
-            if (*(char *)(param_1[2] + iVar6 + iVar7) == *(char *)(param_1[4] + iVar6 + iVar17)) {
-              iVar11 = iVar11 + 2;
-            }
-            lVar24 = lVar24 + 1;
-            if (iVar18 - (int)lVar23 < iVar11 - (int)lVar24) {
-              lVar23 = lVar24;
-              iVar18 = iVar11;
-            }
-          } while ((int)lVar24 + iVar17 < iVar20);
-        }
-        lVar21 = 0;
-        if ((iVar20 < *(int *)(*param_1 + 8)) && (lVar24 = 1, iVar17 + 1 <= iVar20)) {
-          iVar11 = 0;
-          iVar18 = 0;
-          do {
-            iVar6 = (int)lVar24;
-            if (0 < iVar6) break;
-            if (*(char *)(param_1[2] - iVar6) == *(char *)((param_1[4] - iVar6) + iVar20)) {
-              iVar11 = iVar11 + 2;
-            }
-            if (iVar18 - (int)lVar21 < iVar11 - iVar6) {
-              lVar21 = lVar24;
-              iVar18 = iVar11;
-            }
-            lVar24 = lVar24 + 1;
-          } while ((int)lVar24 + iVar17 <= iVar20);
-        }
-        iVar11 = (int)lVar21;
-        iVar18 = (int)lVar23;
-        if (iVar20 - iVar11 < iVar18 + iVar17) {
-          iVar8 = 0;
-          iVar6 = 0;
-          lVar13 = (lVar21 - lVar19) + lVar23 + lVar16;
-          lVar24 = 0;
-          lVar12 = 0;
-          if (0 < lVar13) {
-            lVar26 = lVar13;
-            do {
-              iVar4 = (int)lVar12;
-              if (*(char *)((param_1[4] - (int)lVar13) + iVar4 + iVar18 + iVar17) ==
-                  *(char *)((param_1[2] - (int)lVar13) + iVar4 + iVar18 + iVar7)) {
-                iVar8 = iVar8 + 1;
-              }
-              if (*(char *)((param_1[4] - iVar11) + iVar4 + iVar20) ==
-                  *(char *)((param_1[2] - iVar11) + iVar4)) {
-                iVar8 = iVar8 + -1;
-              }
-              if (iVar6 < iVar8) {
-                lVar24 = lVar12 + 1;
-                iVar6 = iVar8;
-              }
-              lVar12 = lVar12 + 1;
-              lVar26 = lVar26 + -1;
-            } while (lVar26 != 0);
-          }
-          lVar21 = lVar21 - lVar24;
-          lVar23 = (lVar24 - lVar13) + lVar23;
-        }
-        uVar22 = 0;
-        uVar10 = 0;
-        iVar11 = 0;
-        iVar18 = (int)lVar23;
-        if (0 < iVar18) {
-          do {
-            cVar1 = *(char *)(param_1[2] + iVar11 + iVar7);
-            cVar2 = *(char *)(param_1[4] + iVar11 + iVar17);
-            if (cVar2 == cVar1) {
-              if ((uVar22 == 0) && (0 < (int)uVar10)) {
-                iVar6 = fn_82823848(pcVar25,param_1,1,uVar10,param_4);
-                if (iVar6 != 0) goto LAB_82823f3c;
-                uVar10 = 0;
-              }
-              uVar22 = uVar22 + 1;
-              *(char *)(*(int *)(*param_1 + 4) + param_1[5] + uVar10) = cVar1;
-            }
-            else {
-              if (0 < (int)uVar22) {
-                if (5 < uVar22) {
-                  iVar6 = fn_82823848(pcVar25,param_1,0,uVar22,param_4);
-                  if (iVar6 != 0) goto LAB_82823f3c;
-                  uVar10 = 0;
-                }
-                uVar22 = 0;
-              }
-              *(char *)(*(int *)(*param_1 + 4) + param_1[5] + uVar10) = cVar2;
-            }
-            iVar11 = iVar11 + 1;
-            uVar10 = uVar10 + 1;
-          } while (iVar11 < iVar18);
-          if (uVar22 < 6) {
-            if ((int)uVar10 < 1) goto LAB_82823e00;
-            uVar9 = 1;
-          }
-          else {
-            uVar9 = 0;
-            uVar10 = uVar22;
-          }
-          iVar7 = fn_82823848(pcVar25,param_1,uVar9,uVar10,param_4);
-          if (iVar7 != 0) goto LAB_82823f3c;
-        }
-LAB_82823e00:
-        lVar24 = lVar19 - lVar21;
-        iVar7 = 0;
-        lVar16 = (lVar24 - lVar23) - lVar16;
-        lVar12 = lVar16;
-        if (0 < lVar16) {
-          do {
-            *(unsigned char *)(*(int *)(*param_1 + 4) + param_1[5] + iVar7) =
-                 *(unsigned char *)(param_1[4] + iVar7 + iVar18 + iVar17);
-            iVar7 = iVar7 + 1;
-            lVar12 = lVar12 + -1;
-          } while (lVar12 != 0);
-          if ((0 < (int)lVar16) &&
-             (iVar7 = fn_82823848(pcVar25,param_1,2,lVar16,param_4), iVar7 != 0))
-          goto LAB_82823f3c;
-        }
-        lVar15 = (-lVar23 - lVar21) - lVar15;
-        if ((lVar15 != 0) && (iVar7 = fn_82823848(pcVar25,param_1,3,lVar15,param_4), iVar7 != 0))
-        goto LAB_82823f3c;
-        lVar15 = -lVar21;
-        lVar23 = -lVar19;
-      }
-      uVar10 = *(unsigned int *)(*param_1 + 8);
-      lVar16 = lVar24;
-    } while (iVar20 < (int)uVar10);
-  }
-  iVar7 = fn_82823728(pcVar25,param_1,0,param_4);
-  if (iVar7 == 0) {
-    bVar5 = true;
-    iVar7 = 0;
-    if (0 < *(int *)*param_1) {
-      do {
-        if ((*pcVar25 == '\x02') || (*pcVar25 == '\x01')) {
-          bVar5 = false;
-        }
-        fn_82825230(*(unsigned int *)(pcVar25 + 1),pcVar25 + 1);
-        iVar7 = iVar7 + 1;
-        pcVar25 = pcVar25 + 5;
-      } while (iVar7 < *(int *)*param_1);
-    }
-    if (bVar5) {
-      *param_4 = iVar3;
-      uVar9 = 1;
-    }
-    else {
-      uVar9 = 0;
-    }
-  }
-  else {
-LAB_82823f3c:
-    uVar9 = 2;
-  }
-  return uVar9;
-}
+    int scan = 0;
+    int len;
+    int pos;
+    int lastscan;
+    int lastpos;
+    int lastoffset;
+    int oldscore;
+    int scsc;
+    int s, Sf, lenf, Sb, lenb;
+    int overlap, Ss, lens;
+    int i;
+    unsigned int origSize;
+    unsigned char *records;
+    unsigned char identical;
+    int rc;
 
+    pos = 0;
+    origSize = *size;
+    state->header->count = 0;
+    records = buf + *size;
+    len = 0;
+    lastscan = 0;
+    lastpos = 0;
+    lastoffset = 0;
+
+    while (scan < state->header->newSize) {
+        oldscore = 0;
+        for (scsc = scan += len; scan < state->header->newSize; scan++) {
+            len = fn_82825030(suffixes, state->oldData, state->oldSize, state->newData + scan,
+                              state->header->newSize - scan, 0, state->oldSize, state->minPos, &pos);
+
+            for (; scsc < scan + len; scsc++) {
+                if ((scsc + lastoffset < state->oldSize) &&
+                    (state->oldData[scsc + lastoffset] == state->newData[scsc])) {
+                    oldscore++;
+                }
+            }
+
+            if (((len == oldscore) && (len != 0)) || (len > oldscore + 8)) {
+                break;
+            }
+
+            if ((scan + lastoffset < state->oldSize) &&
+                (state->oldData[scan + lastoffset] == state->newData[scan])) {
+                oldscore--;
+            }
+        }
+
+        if ((len != oldscore) || (scan == state->header->newSize)) {
+            s = 0;
+            Sf = 0;
+            lenf = 0;
+            for (i = 0; (lastscan + i < scan) && (lastpos + i < state->oldSize);) {
+                if (state->oldData[lastpos + i] == state->newData[lastscan + i]) {
+                    s++;
+                }
+                i++;
+                if (s * 2 - i > Sf * 2 - lenf) {
+                    Sf = s;
+                    lenf = i;
+                }
+            }
+
+            lenb = 0;
+            if (scan < state->header->newSize) {
+                s = 0;
+                Sb = 0;
+                for (i = 1; (scan >= lastscan + i) && (pos >= i); i++) {
+                    if (state->oldData[pos - i] == state->newData[scan - i]) {
+                        s++;
+                    }
+                    if (s * 2 - i > Sb * 2 - lenb) {
+                        Sb = s;
+                        lenb = i;
+                    }
+                }
+            }
+
+            if (lastscan + lenf > scan - lenb) {
+                overlap = (lastscan + lenf) - (scan - lenb);
+                s = 0;
+                Ss = 0;
+                lens = 0;
+                for (i = 0; i < overlap; i++) {
+                    if (state->newData[lastscan + lenf - overlap + i] ==
+                        state->oldData[lastpos + lenf - overlap + i]) {
+                        s++;
+                    }
+                    if (state->oldData[pos - lenb + i] == state->newData[scan - lenb + i]) {
+                        s--;
+                    }
+                    if (s > Ss) {
+                        Ss = s;
+                        lens = i + 1;
+                    }
+                }
+                lenf += lens - overlap;
+                lenb -= lens;
+            }
+
+            {
+                int runSame = 0;
+                int runTotal = 0;
+                for (i = 0; i < lenf; i++) {
+                    unsigned char oldByte = state->oldData[lastpos + i];
+                    unsigned char newByte = state->newData[lastscan + i];
+                    if ((unsigned char)(newByte - oldByte) == 0) {
+                        if (runSame == 0 && runTotal > 0) {
+                            if (fn_82823848(records, state, 1, runTotal, size) != 0) {
+                                {
+                                    rc = 2;
+                                    goto done;
+                                }
+                            }
+                            runTotal = 0;
+                        }
+                        runSame++;
+                        state->outBuf[state->header->pos + runTotal] = oldByte;
+                    } else {
+                        if (runSame > 0) {
+                            if (runSame > 5u) {
+                                if (fn_82823848(records, state, 0, runSame, size) != 0) {
+                                    {
+                                        rc = 2;
+                                        goto done;
+                                    }
+                                }
+                                runTotal = 0;
+                            }
+                            runSame = 0;
+                        }
+                        state->outBuf[state->header->pos + runTotal] = newByte;
+                    }
+                    runTotal++;
+                }
+                if (runSame > 5u) {
+                    if (fn_82823848(records, state, 0, runSame, size) != 0) {
+                        {
+                            rc = 2;
+                            goto done;
+                        }
+                    }
+                } else if (runTotal > 0) {
+                    if (fn_82823848(records, state, 1, runTotal, size) != 0) {
+                        {
+                            rc = 2;
+                            goto done;
+                        }
+                    }
+                }
+            }
+
+            {
+                int extraLen = (scan - lenb) - (lastscan + lenf);
+                for (i = 0; i < extraLen; i++) {
+                    state->outBuf[state->header->pos + i] = state->newData[lastscan + lenf + i];
+                }
+                if (extraLen > 0) {
+                    if (fn_82823848(records, state, 2, extraLen, size) != 0) {
+                        {
+                            rc = 2;
+                            goto done;
+                        }
+                    }
+                }
+            }
+
+            {
+                int seekLen = (pos - lenb) - (lastpos + lenf);
+                if (seekLen != 0) {
+                    if (fn_82823848(records, state, 3, seekLen, size) != 0) {
+                        {
+                            rc = 2;
+                            goto done;
+                        }
+                    }
+                }
+            }
+
+            lastscan = scan - lenb;
+            lastpos = pos - lenb;
+            lastoffset = pos - scan;
+        }
+    }
+
+    if (fn_82823728(records, state, 0, size) != 0) {
+        {
+            rc = 2;
+            goto done;
+        }
+    }
+
+    identical = 1;
+    for (i = 0; i < state->header->count; i++) {
+        if (records[i * 5] == 2 || records[i * 5] == 1) {
+            identical = 0;
+        }
+        fn_82825230(*(int *)(records + i * 5 + 1), records + i * 5 + 1);
+    }
+    if (identical) {
+        *size = origSize;
+        rc = 1;
+    } else {
+        rc = 0;
+    }
+done:
+    return rc;
+}
