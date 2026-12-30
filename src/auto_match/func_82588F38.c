@@ -1,256 +1,117 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_8253FDC8();
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
+typedef struct {
+    float x, y, z;
+} Vec3;
 
-unsigned int fn_82588F38(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, double f4)
+typedef struct {
+    Vec3 normal;
+    float distance;
+} Plane;
+
+typedef struct {
+    Vec3 points[6];
+    Plane planes[6];
+} Frustum;
+
+typedef struct {
+    __vector4 row[4];
+} Matrix;
+
+extern void fn_8253FDC8(float angle, float *s, float *c);
+extern double __frsqrte(double);
+
+static __forceinline void Set(Vec3 *p, float x, float y, float z)
 {
-    __declspec(align(16)) unsigned char stack_buf[576];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f11, f12, f13, f29, f30, f31;
-    __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77;
-    unsigned int ctr;
+    p->x = x;
+    p->y = y;
+    p->z = z;
+}
 
-    *(double *)((stack + (-88))) = (double)(f29);
-    *(double *)((stack + (-80))) = (double)(f30);
-    *(double *)((stack + (-72))) = (double)(f31);
-    r11 = (unsigned int)&lbl_821954B0;
-    f31 = f2;
-    r5 = ((unsigned int)stack) + (80);
-    f30 = f3;
-    r11 = (unsigned int)&lbl_821954B0;
-    f29 = f4;
-    r4 = ((unsigned int)stack) + (84);
-    r31 = r7;
-    r30 = r8;
-    f0 = (double)(*(const float *)(((char *)(r11) + (76))));
-    f1 = (double)(float)(f1 * f0);
-    fn_8253FDC8(f1, r3, r4);
-    f12 = (double)(*(const float *)((stack + (80))));
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    f11 = (double)(*(const float *)((stack + (84))));
-    f0 = (-f30);
-    f12 = (double)(float)(f11 / f12);
-    *(float *)((stack + (180))) = (float)(f0);
-    f13 = (-f29);
-    *(float *)((stack + (120))) = (float)(f13);
-    *(float *)((stack + (132))) = (float)(f13);
-    r10 = 6;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = ((unsigned int)stack) + (176);
-    *(float *)((stack + (160))) = (float)(f0);
-    *(float *)((stack + (164))) = (float)(f0);
-    *(float *)((stack + (168))) = (float)(f0);
-    *(float *)((stack + (172))) = (float)(f0);
-    ctr = r10;
-    *(float *)((stack + (176))) = (float)(f0);
-    *(float *)((stack + (188))) = (float)(f0);
-    *(float *)((stack + (204))) = (float)(f0);
-    *(float *)((stack + (216))) = (float)(f0);
-    *(float *)((stack + (232))) = (float)(f0);
-    *(float *)((stack + (248))) = (float)(f0);
-    *(float *)((stack + (252))) = (float)(f0);
-    *(float *)((stack + (264))) = (float)(f0);
-    *(float *)((stack + (268))) = (float)(f0);
-    f0 = (double)(float)(f12 * f31);
-    *(float *)((stack + (144))) = (float)(f13);
-    *(float *)((stack + (156))) = (float)(f13);
-    *(float *)((stack + (184))) = (float)(f13);
-    *(float *)((stack + (236))) = (float)(f13);
-    *(float *)((stack + (256))) = (float)(f13);
-    f13 = (double)(float)(f12 * f29);
-    *(float *)((stack + (116))) = (float)(f13);
-    *(float *)((stack + (128))) = (float)(f13);
-    *(float *)((stack + (224))) = (float)(f13);
-    *(float *)((stack + (240))) = (float)(f13);
-    f0 = (double)(float)(f0 * f29);
-    *(float *)((stack + (124))) = (float)(f0);
-    *(float *)((stack + (148))) = (float)(f0);
-    *(float *)((stack + (192))) = (float)(f0);
-    *(float *)((stack + (208))) = (float)(f0);
-    *(float *)((stack + (200))) = (float)(f29);
-    f13 = (-f13);
-    *(float *)((stack + (220))) = (float)(f29);
-    *(float *)((stack + (272))) = (float)(f30);
-    *(float *)((stack + (140))) = (float)(f13);
-    *(float *)((stack + (152))) = (float)(f13);
-    f0 = (-f0);
-    *(float *)((stack + (112))) = (float)(f0);
-    *(float *)((stack + (136))) = (float)(f0);
-L_8258904C:
-    f0 = (double)(*(const float *)(((char *)(r11) + (8))));
-    f13 = (double)(float)(f0 * f0);
-    f12 = (double)(*(const float *)(((char *)(r11) + (16))));
-    f11 = (double)(*(const float *)(((char *)(r11) + (12))));
-    f13 = (double)(float)(f12 * f12 + f13);
-    f13 = (double)(float)(f11 * f11 + f13);
-    f13 = ((double)(float)(f13));
-    f0 = (double)(float)(f0 * f13);
-    *(float *)(((char *)(r11) + (8))) = (float)(f0);
-    f0 = (double)(float)(f11 * f13);
-    *(float *)(((char *)(r11) + (12))) = (float)(f0);
-    f0 = (double)(float)(f12 * f13);
-    *(float *)(((char *)(r11) + (16))) = (float)(f0);
-    if (--ctr != 0) goto L_8258904C;
-    r29 = r30 + (72);
-    r10 = ((unsigned int)stack) + (112);
-    r11 = r29;
-    r10 = r10 - r30;
-    r8 = 6;
-    r9 = 12;
-    r3 = 32;
-    r4 = 16;
-    r5 = 4;
-    r6 = 8;
-L_825890B0:
-    r28 = ((unsigned int)stack) + (304);
-    v0 = *(const __vector4 *)(((const char *)(r31) + (int)(r4)));
-    r27 = ((unsigned int)stack) + (304);
-    v7 = __lvlx((const void *)(r10), (int)(r11));
-    r26 = ((unsigned int)stack) + (288);
-    v12 = *(const __vector4 *)(r31);
-    r25 = ((unsigned int)stack) + (320);
-    v13 = v77;
-    r7 = r10 + r11;
-    v11 = v67;
-    *(__vector4 *)(r28) = v0;
-    r28 = ((unsigned int)stack) + (288);
-    v9 = *(const __vector4 *)(r27);
-    r27 = ((unsigned int)stack) + (320);
-    *(__vector4 *)(r26) = v12;
-    v12 = v77;
-    v6 = *(const __vector4 *)(((const char *)(r31) + (int)(r3)));
-    v10 = v67;
-    v0 = __lvrx((const void *)(r9), (int)(r7));
-    r7 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (48))));
-    v8 = *(const __vector4 *)(r28);
-    r28 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (56))));
-    v0 = __vsldoi(v0, v0, 4);
-    *(__vector4 *)(r25) = v6;
-    v6 = *(const __vector4 *)(r27);
-    r27 = ((unsigned int)stack) + (336);
-    r8 = r8 + (-1);
-    v0 = __vor(v7, v0);
-    *(unsigned __int64 *)((r27)) = (unsigned __int64)(r7);
-    *(unsigned __int64 *)(((char *)(r27) + (8))) = (unsigned __int64)(r28);
-    v11 = __vsel(v0, v13, v11);
-    v13 = __vspltw(v11, 0x2);
-    v0 = __vspltw(v11, 0x1);
-    v11 = __vspltw(v11, 0x0);
-    v13 = __vmulfp(v13, v6);
-    v0 = __vmaddfp(v0, v9, v13);
-    v0 = __vmaddfp(v11, v8, v0);
-    v13 = __vsel(v0, v12, v10);
-    v0 = __vspltw(v13, 0x0);
-    v12 = __vspltw(v13, 0x1);
-    v13 = __vspltw(v13, 0x2);
-    __stvewx(v0, (void *)(r11), (int)(0));
-    __stvewx(v12, (void *)(r11), (int)(r5));
-    __stvewx(v13, (void *)(r11), (int)(r6));
-    r11 = r11 + (16);
-    if (((r8) != (0))) goto L_825890B0;
-    r11 = r30;
-    r8 = 6;
-L_82589170:
-    r7 = r11 + r10;
-    v0 = __lvlx((const void *)(r11), (int)(r10));
-    v13 = v77;
-    r28 = 48;
-    v11 = v67;
-    v8 = *(const __vector4 *)(((const char *)(r31) + (int)(r3)));
-    v7 = *(const __vector4 *)(((const char *)(r31) + (int)(r4)));
-    v12 = v77;
-    v10 = *(const __vector4 *)(r31);
-    v6 = v67;
-    v5 = __lvrx((const void *)(r9), (int)(r7));
-    r8 = r8 + (-1);
-    v9 = *(const __vector4 *)(((const char *)(r31) + (48)));
-    v5 = __vsldoi(v5, v5, 4);
-    v0 = __vor(v0, v5);
-    v11 = __vsel(v0, v13, v11);
-    v0 = __vspltw(v11, 0x2);
-    v13 = __vspltw(v11, 0x1);
-    v11 = __vspltw(v11, 0x0);
-    v0 = __vmaddfp(v8, v0, v9);
-    v0 = __vmaddfp(v13, v7, v0);
-    v0 = __vmaddfp(v11, v10, v0);
-    v13 = __vsel(v0, v12, v6);
-    v0 = __vspltw(v13, 0x0);
-    v12 = __vspltw(v13, 0x1);
-    v13 = __vspltw(v13, 0x2);
-    __stvewx(v0, (void *)(r11), (int)(0));
-    __stvewx(v12, (void *)(r11), (int)(r5));
-    __stvewx(v13, (void *)(r11), (int)(r6));
-    r11 = r11 + (12);
-    if (((r8) != (0))) goto L_82589170;
-    r10 = r30 + (48);
-    ctr = r5;
-    r11 = r29;
-L_825891F8:
-    v0 = __lvrx((const void *)(r9), (int)(r11));
-    v13 = v77;
-    v12 = __lvrx((const void *)(r9), (int)(r10));
-    v10 = v67;
-    v0 = __vsldoi(v0, v0, 4);
-    v8 = __lvlx((const void *)(r11), (int)(0));
-    v12 = __vsldoi(v12, v12, 4);
-    v7 = __lvlx((const void *)(r10), (int)(0));
-    v9 = v67;
-    r8 = ((unsigned int)stack) + (96);
-    v11 = v77;
-    v0 = __vor(v8, v0);
-    v12 = __vor(v7, v12);
-    v10 = __vsel(v0, v13, v10);
-    v0 = __vsel(v12, v11, v9);
-    v0 = __vmsum3fp(v10, v0);
-    *(__vector4 *)(r8) = v0;
-    f0 = (double)(*(const float *)((stack + (96))));
-    *(float *)(((char *)(r11) + (12))) = (float)(f0);
-    r11 = r11 + (16);
-    if (--ctr != 0) goto L_825891F8;
-    v0 = __lvrx((const void *)(r9), (int)(r30));
-    r11 = r30 + (136);
-    v12 = __lvlx((const void *)(r30), (int)(0));
-    v8 = v67;
-    v0 = __vsldoi(v0, v0, 4);
-    v7 = v67;
-    r8 = ((unsigned int)stack) + (96);
-    v10 = v77;
-    r10 = r30 + (60);
-    v6 = v67;
-    v9 = __lvrx((const void *)(r9), (int)(r11));
-    r7 = ((unsigned int)stack) + (96);
-    v12 = __vor(v12, v0);
-    v4 = __lvlx((const void *)(r11), (int)(0));
-    v0 = __vsldoi(v9, v9, 4);
-    r11 = r30 + (152);
-    v5 = v67;
-    v9 = v77;
-    v0 = __vor(v4, v0);
-    v8 = __vsel(v0, v13, v8);
-    v0 = __vsel(v12, v11, v7);
-    v0 = __vmsum3fp(v8, v0);
-    *(__vector4 *)(r8) = v0;
-    f0 = (double)(*(const float *)((stack + (96))));
-    *(float *)(((char *)(r30) + (148))) = (float)(f0);
-    v0 = __lvrx((const void *)(r9), (int)(r10));
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    v12 = __lvlx((const void *)(r10), (int)(0));
-    v11 = __lvrx((const void *)(r9), (int)(r11));
-    v11 = __vsldoi(v11, v11, 4);
-    v8 = __vsldoi(v0, v0, 4);
-    v0 = __vor(v13, v11);
-    v13 = __vor(v12, v8);
-    v12 = __vsel(v0, v10, v6);
-    v0 = __vsel(v13, v9, v5);
-    v0 = __vmsum3fp(v12, v0);
-    *(__vector4 *)(r7) = v0;
-    f0 = (double)(*(const float *)((stack + (96))));
-    *(float *)(((char *)(r30) + (164))) = (float)(f0);
-    f29 = (double)(*(const double *)((stack + (-88))));
-    f30 = (double)(*(const double *)((stack + (-80))));
-    f31 = (double)(*(const double *)((stack + (-72))));
-    return r3;
+static __forceinline __vector4 XYZ(__vector4 v)
+{
+    __vector4 w = __VMXGetReg(77), mask = __VMXGetReg(67);
+    return __vsel(v, w, mask);
+}
+
+static __forceinline __vector4 Load(const Vec3 *p)
+{
+    __vector4 r = __lvrx(p, 12);
+    __vector4 v = __vor(__lvlx(p, 0), __vsldoi(r, r, 4));
+    return XYZ(v);
+}
+
+static __forceinline void Store(Vec3 *p, __vector4 v)
+{
+    v = XYZ(v);
+    __stvewx(__vspltw(v, 0), p, 0);
+    __stvewx(__vspltw(v, 1), p, 4);
+    __stvewx(__vspltw(v, 2), p, 8);
+}
+
+static __forceinline __vector4 TransformNormal(Matrix m, __vector4 v)
+{
+    __vector4 a = __vmulfp(__vspltw(v, 2), m.row[2]);
+    a = __vmaddfp(__vspltw(v, 1), m.row[1], a);
+    return __vmaddfp(__vspltw(v, 0), m.row[0], a);
+}
+
+static __forceinline __vector4 TransformPoint(const Matrix *m, __vector4 v)
+{
+    __vector4 a = __vmaddfp(m->row[2], __vspltw(v, 2), m->row[3]);
+    a = __vmaddfp(__vspltw(v, 1), m->row[1], a);
+    return __vmaddfp(__vspltw(v, 0), m->row[0], a);
+}
+
+static __forceinline float Distance(Plane *p, Vec3 *point)
+{
+    __vector4 a = Load(&p->normal);
+    __vector4 b = Load(point);
+    __vector4 dot = __vmsum3fp(a, b);
+    return dot.x;
+}
+
+void fn_82588F38(float fov, float aspect, float nearPlane, float farPlane, const Matrix *m, Frustum *out)
+{
+    float s, c, tanHalf, w, h;
+    Frustum local;
+    int i;
+    fn_8253FDC8(fov * 0.008726646f, &s, &c);
+    tanHalf = s / c;
+    w = tanHalf * aspect * farPlane;
+    h = tanHalf * farPlane;
+    Set(&local.points[0], -(tanHalf * aspect * farPlane), h, -farPlane);
+    Set(&local.points[1], w, h, -farPlane);
+    Set(&local.points[2], -w, -(tanHalf * farPlane), -farPlane);
+    Set(&local.points[3], w, -h, -farPlane);
+    Set(&local.points[4], 0, 0, 0);
+    Set(&local.points[5], 0, 0, -nearPlane);
+    Set(&local.planes[0].normal, -farPlane, 0, w);
+    Set(&local.planes[1].normal, farPlane, 0, w);
+    Set(&local.planes[2].normal, 0, farPlane, h);
+    Set(&local.planes[3].normal, 0, -farPlane, h);
+    Set(&local.planes[4].normal, 0, 0, -farPlane);
+    Set(&local.planes[5].normal, 0, 0, nearPlane);
+    for (i = 0; i < 6; i++) {
+        Vec3 *p = &local.planes[i].normal;
+        float inv = (float)__frsqrte(p->x * p->x + p->y * p->y + p->z * p->z);
+        p->x *= inv;
+        p->y *= inv;
+        p->z *= inv;
+    }
+    for (i = 0; i < 6; i++) {
+        __vector4 normal = Load(&local.planes[i].normal);
+        __vector4 result = TransformNormal(*m, normal);
+        Store(&out->planes[i].normal, result);
+    }
+    for (i = 0; i < 6; i++) {
+        __vector4 point = Load(&local.points[i]);
+        __vector4 result = TransformPoint(m, point);
+        Store(&out->points[i], result);
+    }
+    for (i = 0; i < 4; i++) {
+        out->planes[i].distance = Distance(&out->planes[i], &out->points[4]);
+    }
+    out->planes[4].distance = Distance(&out->planes[4], &out->points[0]);
+    out->planes[5].distance = Distance(&out->planes[5], &out->points[5]);
 }

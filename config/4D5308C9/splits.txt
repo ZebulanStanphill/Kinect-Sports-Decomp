@@ -176269,7 +176269,7 @@ auto_match/func_82FE2A38.c:
 	.pdata      start:0x82223D40 end:0x82223D48
 	.text       start:0x82FE2A38 end:0x82FE2A88
 
-auto_match/func_82FE2A88.c:
+auto_match/func_82FE2A88.cpp:
 	.pdata      start:0x82223D48 end:0x82223D50
 	.text       start:0x82FE2A88 end:0x82FE2D48
 

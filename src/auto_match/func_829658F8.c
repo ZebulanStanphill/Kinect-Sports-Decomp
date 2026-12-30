@@ -1,158 +1,134 @@
-extern unsigned int lbl_82002C40;
-extern unsigned int lbl_82005758;
+typedef struct Type_829658F8 {
+    int unk00;          /* 0x00 */
+    unsigned int flags; /* 0x04 */
+} Type_829658F8;
 
+typedef struct Node_829658F8 {
+    int unk00;         /* 0x00 */
+    unsigned int type; /* 0x04 */
+    int source;        /* 0x08 */
+    unsigned char pad0c[0x14];
+    double constant;    /* 0x20 */
+    double cachedValue; /* 0x28 */
+    unsigned char pad30[0x10];
+    unsigned int cachedReg; /* 0x40 */
+    int unk44;              /* 0x44 */
+    unsigned int expr;      /* 0x48 */
+} Node_829658F8;
 
-unsigned __int64 fn_829658F8(int param_1,int param_2,int *param_3,double *param_4)
+typedef struct Expr_829658F8 {
+    unsigned int op;    /* 0x00 */
+    int unk04;          /* 0x04 */
+    unsigned int *src;  /* 0x08 */
+    unsigned int count; /* 0x0c */
+    unsigned int *dst;  /* 0x10 */
+} Expr_829658F8;
 
+typedef struct Context_829658F8 {
+    unsigned char pad00[0x10];
+    Type_829658F8 **types; /* 0x10 */
+    Node_829658F8 **nodes; /* 0x14 */
+    Expr_829658F8 **exprs; /* 0x18 */
+} Context_829658F8;
+
+int fn_829658F8(Context_829658F8 *ctx, unsigned int index, unsigned int *pReg, double *pValue)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  unsigned __int64 uVar5;
-  unsigned int uVar9;
-  int iVar10;
-  double dVar11;
-  double dVar12;
-  int aiStack_70 [2];
-  double dStack_68;
-  double dStack_60;
-  double adStack_58 [11];
-  
-  iVar2 = *(int *)(param_2 * 4 + *(int *)(param_1 + 0x14));
-  dVar12 = lbl_82005758;
-  iVar8 = param_2;
-  if (param_2 != *param_3) {
-    if (*(int *)(iVar2 + 0x40) == -1) {
-      iVar8 = param_2;
-      if ((*(int *)(iVar2 + 8) == -1) &&
-         (iVar8 = param_2,
-         (*(unsigned int *)(*(int *)(*(int *)(iVar2 + 4) * 4 + *(int *)(param_1 + 0x10)) + 4) & 2) != 0)) {
-        uVar9 = 0;
-        puVar3 = *(unsigned int **)(*(int *)(iVar2 + 0x48) * 4 + *(int *)(param_1 + 0x18));
-        uVar1 = puVar3[3];
-        if (uVar1 != 0) {
-          iVar8 = 0;
-          do {
-            if (*(int *)(iVar8 + puVar3[4]) == param_2) break;
-            uVar9 = uVar9 + 1;
-            iVar8 = iVar8 + 4;
-          } while (uVar9 < uVar1);
-        }
-        iVar8 = param_2;
-        if (uVar9 != uVar1) {
-          uVar4 = *puVar3 & 0xfff00000;
-          if (uVar4 == 0x10000000) {
-            aiStack_70[0] = -1;
-            iVar6 = fn_829658F8(param_1,*(unsigned int *)(uVar9 * 4 + puVar3[2]),aiStack_70,
-                                  &dStack_68);
-            dVar12 = lbl_82005758;
-            iVar8 = param_2;
-            if (-1 < iVar6) goto LAB_82965c1c;
-          }
-          else if (uVar4 == 0x10100000) {
-            aiStack_70[0] = -1;
-            iVar6 = fn_829658F8(param_1,*(unsigned int *)(uVar9 * 4 + puVar3[2]),aiStack_70,
-                                  &dStack_68);
-            dVar12 = lbl_82005758;
-            iVar8 = param_2;
-            if (-1 < iVar6) {
-              dVar12 = -dStack_68;
-              iVar8 = aiStack_70[0];
-            }
-          }
-          else if (uVar4 == 0x20400000) {
-            iVar6 = *(int *)(uVar9 * 4 + puVar3[2]);
-            iVar8 = *(int *)((uVar1 + uVar9) * 4 + puVar3[2]);
-            if (iVar6 == iVar8) {
-              aiStack_70[0] = -1;
-              iVar6 = fn_829658F8(param_1,iVar6,aiStack_70,&dStack_68);
-              dVar11 = lbl_82002C40;
-              dVar12 = lbl_82005758;
-              iVar8 = param_2;
-              if (-1 < iVar6) {
-LAB_82965a9c:
-                dVar12 = dStack_68 * dVar11;
-                iVar8 = aiStack_70[0];
-              }
-            }
-            else {
-              aiStack_70[0] = -1;
-              iVar7 = fn_829658F8(param_1,iVar6,aiStack_70,&dStack_60);
-              if ((iVar7 < 0) ||
-                 (iVar7 = fn_829658F8(param_1,iVar8,aiStack_70,adStack_58), iVar7 < 0)) {
-                aiStack_70[0] = -1;
-                iVar7 = fn_829658F8(param_1,iVar8,aiStack_70,adStack_58);
-                dVar12 = lbl_82005758;
-                iVar8 = param_2;
-                if ((iVar7 < 0) ||
-                   (iVar6 = fn_829658F8(param_1,iVar6,aiStack_70,&dStack_60),
-                   dVar12 = lbl_82005758, iVar8 = param_2, iVar6 < 0)) goto LAB_82965c18;
-              }
-              dVar12 = adStack_58[0] + dStack_60;
-              iVar8 = aiStack_70[0];
-            }
-          }
-          else {
-            iVar8 = param_2;
-            if (uVar4 == 0x20500000) {
-              iVar6 = *(int *)(uVar9 * 4 + puVar3[2]);
-              iVar7 = *(int *)((uVar1 + uVar9) * 4 + puVar3[2]);
-              iVar8 = param_2;
-              if (iVar6 != iVar7) {
-                iVar10 = iVar7 * 4;
-                iVar8 = *(int *)(iVar10 + *(int *)(param_1 + 0x14));
-                if (((*(unsigned int *)(*(int *)(*(int *)(iVar8 + 4) * 4 + *(int *)(param_1 + 0x10)) + 4) &
-                     0x100) != 0) && (*(int *)(iVar8 + 8) == -1)) {
-                  aiStack_70[0] = -1;
-                  iVar8 = fn_829658F8(param_1,iVar6,aiStack_70,&dStack_68);
-                  if (iVar8 < 0) goto LAB_82965bb8;
-LAB_82965ba4:
-                  dVar11 = dStack_68;
-                  dStack_68 = *(double *)(*(int *)(iVar10 + *(int *)(param_1 + 0x14)) + 0x20);
-                  goto LAB_82965a9c;
-                }
-LAB_82965bb8:
-                iVar10 = iVar6 * 4;
-                iVar6 = *(int *)(iVar10 + *(int *)(param_1 + 0x14));
-                dVar12 = lbl_82005758;
-                iVar8 = param_2;
-                if (((*(unsigned int *)(*(int *)(*(int *)(iVar6 + 4) * 4 + *(int *)(param_1 + 0x10)) + 4) &
-                     0x100) != 0) && (iVar8 = param_2, *(int *)(iVar6 + 8) == -1)) {
-                  aiStack_70[0] = -1;
-                  iVar6 = fn_829658F8(param_1,iVar7,aiStack_70,&dStack_68);
-                  dVar12 = lbl_82005758;
-                  iVar8 = param_2;
-                  if (-1 < iVar6) goto LAB_82965ba4;
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-    else {
-      dVar12 = *(double *)(iVar2 + 0x28);
-      iVar8 = *(int *)(iVar2 + 0x40);
-    }
-  }
-LAB_82965c18:
-  aiStack_70[0] = iVar8;
-  dStack_68 = dVar12;
-LAB_82965c1c:
-  if ((*param_3 == -1) || (aiStack_70[0] == *param_3)) {
-    uVar5 = 0;
-    *(int *)(iVar2 + 0x40) = aiStack_70[0];
-    *param_3 = aiStack_70[0];
-    *(double *)(iVar2 + 0x28) = dStack_68;
-    *param_4 = dStack_68;
-  }
-  else {
-    uVar5 = 0xffffffff80004005;
-  }
-  return uVar5;
-}
+    Node_829658F8 *node = ctx->nodes[index];
+    unsigned int reg;
+    double value;
+    double a;
+    double b;
 
+    if (index != *pReg) {
+        if (node->cachedReg != -1) {
+            reg = node->cachedReg;
+            value = node->cachedValue;
+            goto check;
+        }
+        if (node->source == -1 && (ctx->types[node->type]->flags & 2)) {
+            Expr_829658F8 *expr = ctx->exprs[node->expr];
+            unsigned int i = 0;
+            unsigned int op;
+
+            if (expr->count != 0) {
+                do {
+                    if (expr->dst[i] == index) {
+                        break;
+                    }
+                    i++;
+                } while (i < expr->count);
+            }
+            if (i != expr->count) {
+                op = expr->op & 0xfff00000;
+                if (op == 0x10000000) {
+                    reg = -1;
+                    if (fn_829658F8(ctx, expr->src[i], &reg, &value) >= 0) {
+                        goto check;
+                    }
+                } else if (op == 0x10100000) {
+                    reg = -1;
+                    if (fn_829658F8(ctx, expr->src[i], &reg, &value) >= 0) {
+                        value = -value;
+                        goto check;
+                    }
+                } else if (op == 0x20400000) {
+                    unsigned int left = expr->src[i];
+                    unsigned int right = expr->src[i + expr->count];
+
+                    if (left == right) {
+                        reg = -1;
+                        if (fn_829658F8(ctx, left, &reg, &value) >= 0) {
+                            value = value * 2.0;
+                            goto check;
+                        }
+                    } else {
+                        reg = -1;
+                        if (fn_829658F8(ctx, left, &reg, &a) >= 0 && fn_829658F8(ctx, right, &reg, &b) >= 0) {
+                            value = b + a;
+                            goto check;
+                        }
+                        reg = -1;
+                        if (fn_829658F8(ctx, right, &reg, &b) >= 0 && fn_829658F8(ctx, left, &reg, &a) >= 0) {
+                            value = b + a;
+                            goto check;
+                        }
+                    }
+                } else if (op == 0x20500000) {
+                    unsigned int left = expr->src[i];
+                    unsigned int right = expr->src[i + expr->count];
+
+                    if (left != right) {
+                        Node_829658F8 *other = ctx->nodes[right];
+
+                        if ((ctx->types[other->type]->flags & 0x100) && other->source == -1) {
+                            reg = -1;
+                            if (fn_829658F8(ctx, left, &reg, &value) >= 0) {
+                                value = ctx->nodes[right]->constant * value;
+                                goto check;
+                            }
+                        }
+                        other = ctx->nodes[left];
+                        if ((ctx->types[other->type]->flags & 0x100) && other->source == -1) {
+                            reg = -1;
+                            if (fn_829658F8(ctx, right, &reg, &value) >= 0) {
+                                value = ctx->nodes[left]->constant * value;
+                                goto check;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    reg = index;
+    value = 1.0;
+check:
+    if (*pReg != -1 && reg != *pReg) {
+        return 0x80004005;
+    }
+    node->cachedReg = reg;
+    *pReg = reg;
+    *pValue = value;
+    node->cachedValue = value;
+    return 0;
+}

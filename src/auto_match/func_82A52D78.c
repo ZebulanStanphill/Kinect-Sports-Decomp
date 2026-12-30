@@ -1,367 +1,343 @@
-extern int fn_82A69BD8();
-extern int fn_82A69D38();
-extern int fn_82A6D090();
-extern int fn_82A6D330();
-extern int fn_82A6D378();
-extern int fn_82A6E1C0();
-extern int fn_82A6E738();
-extern int fn_82C2C380();
-extern int fn_82C30098();
-extern int fn_82C31808();
-extern int fn_82C34630();
-extern unsigned int iStack_9c;
+/* Decode one step, keeping the current state when a bit read has to resume. */
+typedef struct History_82A52D78 {
+    short count;
+    char pad2[6];
+    short *samples;
+    short *flags;
+} History_82A52D78;
 
+typedef struct Track_82A52D78 {
+    char pad0[0x70];
+    short gain, position, offset;
+    char pad76[0x1a8 - 0x76];
+    History_82A52D78 *history;
+    char pad1ac[0x1ea - 0x1ac];
+    short active;
+    char pad1ec[0x6f0 - 0x1ec];
+} Track_82A52D78;
 
-unsigned __int64 fn_82A52D78(int *param_1,unsigned short *param_2,short *param_3)
+typedef struct Context_82A52D78 {
+    char pad0[0x22];
+    unsigned short count;
+    char pad24[0x18];
+    int version;
+    char pad40[8];
+    int type, adjust;
+    char pad50[0x60];
+    int mode;
+    char padb4[0x1e];
+    short index;
+    int keepHistory;
+    char padd8[0x68];
+    Track_82A52D78 *tracks;
+    char pad144[0x20];
+    int *values;
+    int *skip;
+    char pad16c[8];
+    int ready;
+    int pad178;
+    unsigned int trim;
+    int pad180;
+    int start, end;
+    char pad18c[0x2c];
+    int frames, down, up, pad1c4, shift;
+    char pad1cc[8];
+    int capacity;
+    char pad1d8[0x6c];
+    short activeCount;
+    short pad246;
+    short *active;
+    char pad24c[0x8e];
+    short initialized;
+} Context_82A52D78;
 
+typedef struct Decoder_82A52D78 {
+    Context_82A52D78 *ctx;
+    char pad4[12];
+    short remaining;
+    char pad12[14];
+    int state, phase, part;
+    char pad2c[8];
+    int stage;
+    char pad38[0x58];
+    unsigned char flush;
+    char pad91[5];
+    short low, high;
+    char pad9a[10];
+    int pending;
+    char pada8[16];
+    __int64 total;
+    char padc0[24];
+    int complete;
+    short blocks;
+    char padde[2];
+    char stream[0x40];
+    int consumed;
+    char pad124[0xd4];
+    int (*decode)(struct Decoder_82A52D78 *);
+    char pad1fc[0xb8];
+    int status, pad2b8, samples, drain, finalBlock;
+} Decoder_82A52D78;
+
+extern void fn_82A69BD8(Context_82A52D78 *, int *);
+extern void fn_82A69D38(Context_82A52D78 *, unsigned short *, int, int, int);
+extern int fn_82A6D090(void *, unsigned int, unsigned int *);
+extern int fn_82A6D330(Decoder_82A52D78 *);
+extern void fn_82A6D378(Decoder_82A52D78 *, int);
+extern void fn_82A6E1C0(Context_82A52D78 *, int, short, short, short *, short *);
+extern int fn_82A6E738(Decoder_82A52D78 *);
+extern void fn_82C2C380(Context_82A52D78 *);
+extern int fn_82C30098(void *);
+extern void fn_82C31808(Context_82A52D78 *, int);
+extern void fn_82C34630(Context_82A52D78 *);
+
+static __forceinline unsigned int Trim_82A52D78(Context_82A52D78 *ctx)
 {
-  unsigned short uVar1;
-  unsigned short uVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned short *puVar5;
-  short *psVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned int uVar9;
-  int iVar10;
-  int iVar11;
-  short sVar12;
-  unsigned __int64 uVar13;
-  short sStack_a0;
-  short sStack_9e;
-  int iStack_9c;
-  int aiStack_98;
-  
-  uVar13 = 0;
-  if (((param_1 == (int *)0x0) || (param_2 == (unsigned short *)0x0)) || (iVar3 = *param_1, iVar3 == 0)) {
-    uVar13 = 0xffffffff80070057;
-  }
-  else {
-    *param_2 = 0;
-    if (param_3 != (short *)0x0) {
-      *param_3 = 0;
-    }
-switchD_82a52e10_caseD_1:
-    switch(param_1[8]) {
-    case 0:
-      param_1[8] = 2;
-      param_1[0xd] = 2;
-      if (0 < param_1[0x29]) {
-        param_1[0x29] = param_1[0x29] + -1;
-      }
-    default:
-      goto switchD_82a52e10_caseD_1;
-    case 2:
-      *(int *)(*param_1 + 0x1b8) = *(int *)(*param_1 + 0x1b8) + 1;
-      param_1[0x36] = 0;
-      *(unsigned short *)(param_1 + 0x37) = 0;
-      *(unsigned int *)(iVar3 + 0x17c) = 0;
-      param_1[0x48] = 0;
-      if (*(int *)(*param_1 + 0xb0) == 1) {
-        *(unsigned short *)(iVar3 + 0xd2) = 0;
-      }
-      else {
-        iVar10 = *(int *)(iVar3 + 0x184);
-        if (iVar10 < *(int *)(iVar3 + 0x188)) {
-          *param_2 = (short)*(int *)(iVar3 + 0x188) - (short)iVar10;
-          goto switchD_82a52e10_caseD_1;
-        }
-        uVar9 = *(unsigned int *)(iVar3 + 0x1d4);
-        if ((int)(((int)uVar9 >> 1) + (unsigned int)((int)uVar9 < 0 && (uVar9 & 1) != 0)) <= iVar10) {
-          *(unsigned int *)(iVar3 + 0x188) = 0;
-          *(unsigned int *)(iVar3 + 0x184) = 0;
-        }
-      }
-      if (*(short *)(iVar3 + 0x22) != 0) {
-        iVar10 = 0;
-        do {
-          *(unsigned short *)(iVar10 * 0x6f0 + *(int *)(iVar3 + 0x140) + 0x72) = 0;
-          if (*(int *)(iVar3 + 0xb0) == 1) {
-            *(unsigned int *)(iVar10 * 4 + *(int *)(iVar3 + 0x164)) = 0;
-          }
-          sVar12 = (short)iVar10 + 1;
-          iVar10 = (int)sVar12;
-        } while ((int)sVar12 < (int)(unsigned int)*(unsigned short *)(iVar3 + 0x22));
-      }
-      param_1[8] = 3;
-      goto switchD_82a52e10_caseD_1;
-    case 3:
-      if (*(short *)(param_1 + 4) == 0) goto LAB_82a535e0;
-      uVar13 = fn_82A6E738(param_1);
-      if ((int)uVar13 < 0) goto LAB_82a535f8;
-      if (*(short *)(iVar3 + 0x22) != 0) {
-        iVar10 = 0;
-        do {
-          iVar11 = iVar10 * 0x6f0;
-          sVar12 = (short)iVar10 + 1;
-          iVar10 = (int)sVar12;
-          *(unsigned short *)(iVar11 + *(int *)(iVar3 + 0x140) + 0x74) = 0;
-        } while ((int)sVar12 < (int)(unsigned int)*(unsigned short *)(iVar3 + 0x22));
-      }
-      param_1[8] = 4;
-      goto switchD_82a52e10_caseD_1;
-    case 4:
-      if (param_1[0x36] == 0) {
-        if (0 < *(short *)(iVar3 + 0x244)) {
-          iVar11 = 0;
-          iVar10 = 0;
-          do {
-            sVar12 = (short)iVar11 + 1;
-            iVar11 = (int)sVar12;
-            psVar6 = (short *)(iVar10 + *(int *)(iVar3 + 0x248));
-            iVar10 = iVar11 << 1;
-            *(unsigned short *)(*psVar6 * 0x6f0 + *(int *)(iVar3 + 0x140) + 0x70) = 0x7fff;
-          } while (sVar12 < *(short *)(iVar3 + 0x244));
-        }
-        param_1[8] = 5;
-        param_1[9] = 0;
-        param_1[10] = 0;
-        *(unsigned short *)((int)param_1 + 0x96) = 0;
-        *(unsigned short *)(param_1 + 0x26) = 0;
-      }
-      if (0 < *(short *)(iVar3 + 0x244)) {
-        iVar11 = 0;
-        iVar10 = 0;
-        do {
-          sVar12 = (short)iVar11 + 1;
-          iVar11 = (int)sVar12;
-          psVar6 = (short *)(iVar10 + *(int *)(iVar3 + 0x248));
-          iVar10 = iVar11 << 1;
-          *(unsigned short *)(*psVar6 * 0x6f0 + *(int *)(iVar3 + 0x140) + 0x1ea) = 1;
-        } while (sVar12 < *(short *)(iVar3 + 0x244));
-      }
-      *(unsigned short *)(iVar3 + 0x2da) = 1;
-      break;
-    case 6:
-      goto switchD_82a52e10_caseD_6;
-    case 7:
-      goto switchD_82a52e10_caseD_7;
-    case 8:
-      goto switchD_82a52e10_caseD_8;
-    case 9:
-      goto switchD_82a52e10_caseD_9;
-    }
-    if (*(int *)(*param_1 + 0xb0) != 1) {
-      uVar13 = (*(int (**)())param_1[0x7e])(param_1);
-      if ((uVar13 & 0xffffffff) != 0x80040004) {
-        if (-1 < (int)uVar13) goto LAB_82a52f64;
-        goto LAB_82a535f8;
-      }
-      iVar10 = fn_82C30098(param_1 + 0x38);
-      if ((iVar10 == 0) || (param_1[0xb0] == 0)) goto LAB_82a535f8;
-      param_1[8] = 8;
-      uVar13 = 4;
-      param_1[0x36] = 1;
-      *(unsigned short *)(param_1 + 4) = 0;
-      goto switchD_82a52e10_caseD_1;
-    }
-LAB_82a52f64:
-    if (param_1[9] == 8) {
-      if (param_1[0x36] != 0) {
-        if (*(int *)(*param_1 + 0xb0) == 1) {
-          param_1[8] = 7;
-          goto switchD_82a52e10_caseD_1;
-        }
-        if (*(char *)(param_1 + 0x24) == '\0') {
-          param_1[8] = 6;
-          goto switchD_82a52e10_caseD_6;
-        }
-      }
-      param_1[8] = 8;
-      goto switchD_82a52e10_caseD_1;
-    }
-switchD_82a52e10_caseD_6:
-    if (2 < *(int *)(iVar3 + 0x3c)) {
-      iStack_9c = 0;
-      do {
-        uVar13 = fn_82A6D090(param_1 + 0x38,1,&iStack_9c);
-        if ((int)uVar13 < 0) goto LAB_82a535f8;
-      } while (iStack_9c != 1);
-    }
-    param_1[8] = 7;
-switchD_82a52e10_caseD_7:
-    if (*(int *)(iVar3 + 0x3c) < 3) {
-      *(short *)(param_1 + 4) = *(short *)(param_1 + 4) + -1;
-    }
-    else {
-      uVar13 = fn_82A6D330(param_1);
-    }
-    if ((int)uVar13 < 0) goto LAB_82a535f8;
-    if (param_1[0xb0] != 0) {
-      *(unsigned short *)(param_1 + 4) = 0;
-    }
-    param_1[8] = 8;
-switchD_82a52e10_caseD_8:
-    if (param_3 == (short *)0x0) {
-      param_3 = &sStack_a0;
-    }
-    if (*(int *)(*param_1 + 0xb0) == 1) {
-      fn_82A69D38(iVar3,param_2,0,0,param_1[0xb1]);
-      if (param_3 != (short *)0x0) {
-        *param_3 = 0;
-      }
-    }
-    else {
-      fn_82C34630(iVar3);
-    }
-    *(short *)(param_1 + 0x37) = *(short *)(param_1 + 0x37) + 1;
-    if (0 < *(short *)(iVar3 + 0x244)) {
-      iVar11 = 0;
-      iVar10 = 0;
-      do {
-        iVar10 = *(short *)(iVar10 + *(int *)(iVar3 + 0x248)) * 0x6f0 + *(int *)(iVar3 + 0x140);
-        if (**(short **)(iVar10 + 0x1a8) <= *(short *)(iVar10 + 0x72)) goto LAB_82a5341c;
-        sVar12 = (short)iVar11 + 1;
-        *(short *)(iVar10 + 0x72) = *(short *)(iVar10 + 0x72) + 1;
-        iVar11 = (int)sVar12;
-        iVar10 = iVar11 << 1;
-      } while (sVar12 < *(short *)(iVar3 + 0x244));
-    }
-switchD_82a52e10_caseD_9:
-    if ((*(int *)(*param_1 + 0xb0) == 0) && (*(int *)(iVar3 + 0x48) == 3)) {
-      if (*(char *)(param_1 + 0x24) != '\0') {
-        *(unsigned int *)(*param_1 + 0x174) = 1;
-      }
-      fn_82C31808(iVar3,param_1[0xb1]);
-    }
-    if (param_1[0x36] == 0) {
-      param_1[8] = 4;
-      goto LAB_82a535f8;
-    }
-    if (*(int *)(*param_1 + 0xb0) == 0) {
-      iVar10 = *(int *)(iVar3 + 0x184);
-      if (iVar10 < *(int *)(iVar3 + 0x188)) {
-        *param_2 = (short)*(int *)(iVar3 + 0x188) - (short)iVar10;
-        goto switchD_82a52e10_caseD_1;
-      }
-      if ((iVar10 < 0) ||
-         (uVar9 = *(unsigned int *)(iVar3 + 0x1d4),
-         (int)(((int)uVar9 >> 1) + (unsigned int)((int)uVar9 < 0 && (uVar9 & 1) != 0)) <= iVar10)) {
-        uVar13 = 0xffffffff80004005;
-        goto LAB_82a535f8;
-      }
-      if (param_1[0xb1] == 0) {
-        fn_82A69BD8(iVar3,&aiStack_98);
-      }
-      else {
-        aiStack_98 = uVar9 - iVar10;
-      }
-      piVar4 = *(int **)(iVar3 + 0x168);
-      *(int *)(iVar3 + 0x188) = *(int *)(iVar3 + 0x184) + aiStack_98;
-      iVar10 = *piVar4;
-      if ((0 < iVar10) && (param_1[0xb1] == 0)) {
-        if (iVar10 < aiStack_98) {
-          *(int *)(iVar3 + 0x184) = *(int *)(iVar3 + 0x184) + *piVar4;
-          *piVar4 = 0;
-        }
-        else {
-          *piVar4 = iVar10 - aiStack_98;
-          *(unsigned int *)(iVar3 + 0x184) = *(unsigned int *)(iVar3 + 0x188);
-        }
-        fn_82C2C380(iVar3);
-        if ((2 < *(int *)(iVar3 + 0x3c)) && (uVar9 = *(unsigned int *)(iVar3 + 0x17c), uVar9 != 0)) {
-          if (*(int *)(iVar3 + 0x1bc) == 0) {
-            if (*(int *)(iVar3 + 0x1c0) != 0) {
-              uVar9 = uVar9 << (*(unsigned int *)(iVar3 + 0x1c8) & 0x3f);
-            }
-          }
-          else {
-            uVar9 = uVar9 >> (*(unsigned int *)(iVar3 + 0x1c8) & 0x3f);
-          }
-          if ((int)(*(int *)(iVar3 + 0x188) - uVar9) < *(int *)(iVar3 + 0x184)) {
-            *(unsigned int *)(iVar3 + 0x184) = 0;
-            *(unsigned int *)(iVar3 + 0x188) = 0;
-            *(unsigned int *)(iVar3 + 0x17c) = 0;
-          }
-        }
-      }
-      if ((2 < *(int *)(iVar3 + 0x3c)) && (param_1[0xb1] == 0)) {
-        if (*(int *)(iVar3 + 0x1bc) == 0) {
-          uVar9 = *(unsigned int *)(iVar3 + 0x17c);
-          if (*(int *)(iVar3 + 0x1c0) != 0) {
-            uVar9 = uVar9 << (*(unsigned int *)(iVar3 + 0x1c8) & 0x3f);
-          }
-        }
-        else {
-          uVar9 = *(unsigned int *)(iVar3 + 0x17c) >> (*(unsigned int *)(iVar3 + 0x1c8) & 0x3f);
-        }
-        *(unsigned int *)(iVar3 + 0x188) = *(int *)(iVar3 + 0x188) - uVar9;
-      }
-      if (*(int *)(iVar3 + 0x188) < *(int *)(iVar3 + 0x184)) {
-LAB_82a5341c:
-        uVar13 = 0xffffffff80040002;
-        goto LAB_82a535f8;
-      }
-      *param_2 = (short)*(int *)(iVar3 + 0x188) - (short)*(int *)(iVar3 + 0x184);
-      if (*(int *)(iVar3 + 0x4c) != 0) {
-        if (param_3 == (short *)0x0) {
-          param_3 = &sStack_a0;
-        }
-        *param_3 = 0;
-        if (*(int *)(iVar3 + 0x3c) < 3) {
-          puVar5 = *(unsigned short **)(*(int *)(*(int *)(iVar3 + 0x140) + 0x1a8) + 8);
-          uVar1 = puVar5[-1];
-          uVar7 = (unsigned __int64)uVar1;
-          uVar2 = *puVar5;
-          uVar8 = (unsigned __int64)uVar2;
-          if (*(int *)(iVar3 + 0x1bc) == 0) {
-            if (*(int *)(iVar3 + 0x1c0) != 0) {
-              uVar9 = (unsigned int)(short)*(unsigned int *)(iVar3 + 0x1c8);
-              uVar8 = (unsigned __int64)(short)((int)(short)uVar2 << (uVar9 & 0x3f));
-              uVar7 = (unsigned __int64)(short)((int)(short)uVar1 << (uVar9 & 0x3f));
-            }
-          }
-          else {
-            uVar9 = (unsigned int)(short)*(unsigned int *)(iVar3 + 0x1c8);
-            uVar8 = (unsigned __int64)((int)(short)uVar2 >> (uVar9 & 0x3f));
-            uVar7 = (unsigned __int64)((int)(short)uVar1 >> (uVar9 & 0x3f));
-          }
-          fn_82A6E1C0(iVar3,1,uVar7,uVar8,&sStack_9e,&iStack_9c);
-          *param_3 = (*param_3 - sStack_9e) + (((unsigned __int64)(iStack_9c) >> 0) & 0xFFFF);
-        }
-        *(unsigned int *)(iVar3 + 0x4c) = 0;
-        *(__int64 *)(param_1 + 0x2e) = (__int64)*param_3 + *(__int64 *)(param_1 + 0x2e);
-      }
-    }
-    if ((*(int *)(iVar3 + 0xd4) != 0) && (*(short *)(iVar3 + 0x22) != 0)) {
-      iVar10 = 0;
-      do {
-        psVar6 = *(short **)(iVar10 * 0x6f0 + *(int *)(iVar3 + 0x140) + 0x1a8);
-        iVar11 = (int)*psVar6;
-        if (*(int *)(iVar3 + 0x3c) < 3) {
-          *(unsigned short *)(*(int *)(psVar6 + 4) + -2) =
-               *(unsigned short *)(*(int *)(psVar6 + 4) + iVar11 * 2 + -2);
-          **(unsigned short **)(psVar6 + 4) = (*(unsigned short **)(psVar6 + 4))[iVar11];
-          **(unsigned short **)(psVar6 + 6) = 0;
-          *psVar6 = 1;
-        }
-        else {
-          *(unsigned short *)(*(int *)(psVar6 + 4) + -2) =
-               *(unsigned short *)(iVar11 * 2 + *(int *)(psVar6 + 4) + -2);
-        }
-        sVar12 = (short)iVar10 + 1;
-        iVar10 = (int)sVar12;
-      } while ((int)sVar12 < (int)(unsigned int)*(unsigned short *)(iVar3 + 0x22));
-    }
-    param_1[0xd] = 1;
-    param_1[8] = 2;
-    if (2 < *(int *)(iVar3 + 0x3c)) {
-      fn_82A6D378(param_1,0);
-    }
-    if (*(short *)(param_1 + 4) < 1) {
-LAB_82a535e0:
-      uVar13 = 4;
-    }
-  }
-LAB_82a535f8:
-  if ((param_2 == (unsigned short *)0x0) || (*param_2 == 0)) {
-    param_1[0xad] = 2;
-  }
-  else {
-    param_1[0xad] = 3;
-    param_1[0xaf] = (unsigned int)*param_2;
-  }
-  return uVar13;
+    if (ctx->down)
+        return ctx->trim >> ctx->shift;
+    if (ctx->up)
+        return ctx->trim << ctx->shift;
+    return ctx->trim;
 }
 
+int fn_82A52D78(Decoder_82A52D78 *self, unsigned short *samples, short *change)
+{
+    Context_82A52D78 *ctx;
+    short temp;
+    short i;
+    int result = 0;
+    if (!self || !samples || !(ctx = self->ctx)) {
+        result = 0x80070057;
+        goto done;
+    }
+    *samples = 0;
+    if (change)
+        *change = 0;
+    for (;;) {
+        switch (self->state) {
+        /* Fall through the decode phases until more input is needed. */
+        case 4:
+            if (!self->complete) {
+                for (i = 0; i < ctx->activeCount; i++)
+                    ctx->tracks[ctx->active[i]].gain = 0x7fff;
+                self->state = 5;
+                self->phase = 0;
+                self->part = 0;
+                self->low = 0;
+                self->high = 0;
+            }
+            for (i = 0; i < ctx->activeCount; i++)
+                ctx->tracks[ctx->active[i]].active = 1;
+            ctx->initialized = 1;
+        case 5:
+            if (self->ctx->mode != 1) {
+                result = self->decode(self);
+                if (result == 0x80040004) {
+                    if (!fn_82C30098(self->stream) || !self->drain)
+                        goto done;
+                    self->state = 8;
+                    result = 4;
+                    self->complete = 1;
+                    self->remaining = 0;
+                    break;
+                }
+                if (result < 0)
+                    goto done;
+            }
+            if (self->phase == 8) {
+                if (self->complete) {
+                    if (self->ctx->mode == 1) {
+                        self->state = 7;
+                        break;
+                    }
+                    if (self->flush) {
+                        self->state = 8;
+                        break;
+                    }
+                    self->state = 6;
+                } else {
+                    self->state = 8;
+                    break;
+                }
+            }
+        case 6:
+            if (ctx->version >= 3) {
+                unsigned int bit = 0;
+                do {
+                    result = fn_82A6D090(self->stream, 1, &bit);
+                    if (result < 0)
+                        goto done;
+                } while (bit != 1);
+            }
+            self->state = 7;
+        case 7:
+            if (ctx->version <= 2)
+                --self->remaining;
+            else
+                result = fn_82A6D330(self);
+            if (result < 0)
+                goto done;
+            if (self->drain)
+                self->remaining = 0;
+            self->state = 8;
+        case 8:
+            if (!change)
+                change = &temp;
+            if (self->ctx->mode == 1) {
+                fn_82A69D38(ctx, samples, 0, 0, self->finalBlock);
+                if (change)
+                    *change = 0;
+            } else
+                fn_82C34630(ctx);
+            ++self->blocks;
+            for (i = 0; i < ctx->activeCount; i++) {
+                Track_82A52D78 *track = &ctx->tracks[ctx->active[i]];
+                if (track->position >= track->history->count) {
+                    result = 0x80040002;
+                    goto done;
+                }
+                ++track->position;
+            }
+        case 9:
+            if (self->ctx->mode == 0 && ctx->type == 3) {
+                if (self->flush)
+                    self->ctx->ready = 1;
+                fn_82C31808(ctx, self->finalBlock);
+            }
+            if (self->complete) {
+                if (self->ctx->mode == 0) {
+                    int length;
+                    if (ctx->end > ctx->start) {
+                        *samples = (unsigned short)(ctx->end - ctx->start);
+                        break;
+                    }
+                    if (ctx->start < 0 || ctx->start >= ctx->capacity / 2) {
+                        result = 0x80004005;
+                        goto done;
+                    }
+                    if (self->finalBlock)
+                        length = ctx->capacity - ctx->start;
+                    else
+                        fn_82A69BD8(ctx, &length);
+                    ctx->end = ctx->start + length;
+                    if (*ctx->skip > 0 && !self->finalBlock) {
+                        if (*ctx->skip >= length) {
+                            *ctx->skip -= length;
+                            ctx->start = ctx->end;
+                        } else {
+                            ctx->start += *ctx->skip;
+                            *ctx->skip = 0;
+                        }
+                        fn_82C2C380(ctx);
+                        if (ctx->version >= 3 && ctx->trim &&
+                            (int)(ctx->end - Trim_82A52D78(ctx)) < ctx->start) {
+                            ctx->start = 0;
+                            ctx->end = 0;
+                            ctx->trim = 0;
+                        }
+                    }
+                    if (ctx->version >= 3 && !self->finalBlock)
+                        ctx->end -= Trim_82A52D78(ctx);
+                    if (ctx->end < ctx->start) {
+                        result = 0x80040002;
+                        goto done;
+                    }
+                    *samples = (unsigned short)(ctx->end - ctx->start);
+                    if (ctx->adjust) {
+                        if (!change)
+                            change = &temp;
+                        *change = 0;
+                        if (ctx->version <= 2) {
+                            short *p = ctx->tracks[0].history->samples;
+                            /* The history pointer has one saved sample before index zero. */
+                            short lo = p[-1], hi = p[0];
+                            short span, center;
+                            if (ctx->down) {
+                                hi >>= (short)ctx->shift;
+                                lo >>= (short)ctx->shift;
+                            } else if (ctx->up) {
+                                hi <<= (short)ctx->shift;
+                                lo <<= (short)ctx->shift;
+                            }
+                            fn_82A6E1C0(ctx, 1, lo, hi, &span, &center);
+                            *change = *change - span + center;
+                        }
+                        ctx->adjust = 0;
+                        self->total += *change;
+                    }
+                }
+                if (ctx->keepHistory) {
+                    for (i = 0; i < ctx->count; i++) {
+                        History_82A52D78 *h = ctx->tracks[i].history;
+                        int count = h->count;
+                        if (ctx->version <= 2) {
+                            h->samples[-1] = h->samples[count - 1];
+                            h->samples[0] = h->samples[count];
+                            h->flags[0] = 0;
+                            h->count = 1;
+                        } else
+                            h->samples[-1] = h->samples[count - 1];
+                    }
+                }
+                self->state = 2;
+                self->stage = 1;
+                if (ctx->version > 2)
+                    fn_82A6D378(self, 0);
+                if (self->remaining <= 0)
+                    result = 4;
+            } else
+                self->state = 4;
+            goto done;
+        case 0:
+            self->state = 2;
+            self->stage = 2;
+            if (self->pending > 0)
+                --self->pending;
+            break;
+        case 2:
+            ++self->ctx->frames;
+            self->complete = 0;
+            self->blocks = 0;
+            ctx->trim = 0;
+            self->consumed = 0;
+            if (self->ctx->mode == 1)
+                ctx->index = 0;
+            else {
+                if (ctx->end > ctx->start) {
+                    *samples = (unsigned short)(ctx->end - ctx->start);
+                    break;
+                }
+                if (ctx->start >= ctx->capacity / 2) {
+                    ctx->end = 0;
+                    ctx->start = 0;
+                }
+            }
+            for (i = 0; i < ctx->count; i++) {
+                ctx->tracks[i].position = 0;
+                if (ctx->mode == 1)
+                    ctx->values[i] = 0;
+            }
+            self->state = 3;
+            break;
+        case 3:
+            if (!self->remaining) {
+                result = 4;
+                goto done;
+            }
+            result = fn_82A6E738(self);
+            if (result < 0)
+                goto done;
+            for (i = 0; i < ctx->count; i++)
+                ctx->tracks[i].offset = 0;
+            self->state = 4;
+            break;
+        }
+    }
+done:
+    if (samples && *samples) {
+        self->status = 3;
+        self->samples = *samples;
+    } else
+        self->status = 2;
+    return result;
+}

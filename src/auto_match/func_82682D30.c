@@ -1,166 +1,204 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8267B890();
-extern int fn_8267C4F0();
-extern int fn_82681FE0();
-extern int fn_82682190();
-extern int fn_82682748();
-extern int fn_82693A98();
-extern int fn_826944C8();
-extern int fn_82695608();
-extern int fn_82696AD0();
-extern int fn_82696D38();
-extern int fn_826972E0();
-extern int fn_8269F500();
-extern int fn_826BD868();
-extern int fn_826BD8C8();
-extern unsigned int iStack_40;
+typedef struct StringNode_82682D30 {
+    const char *data;      /* 0x00 */
+    int unk04;             /* 0x04 */
+    unsigned int refCount; /* 0x08 */
+} StringNode_82682D30;
 
+typedef struct ASValue_82682D30 {
+    unsigned char type; /* 0x00 */
+} ASValue_82682D30;
 
-void fn_82682D30(int param_1,unsigned __int64 param_2,unsigned char *param_3,unsigned int *param_4)
+typedef struct GFxValue_82682D30 {
+    void *objectInterface; /* 0x00 */
+    unsigned int type;     /* 0x04 */
 
+    union {
+        unsigned char b;
+        double n;
+        void *p;
+    } value; /* 0x08 */
+} GFxValue_82682D30;
+
+typedef struct Object_82682D30 Object_82682D30;
+
+typedef struct ObjectVtable_82682D30 {
+    void *slot00;
+    void *slot04;
+    int (*GetObjectType)(Object_82682D30 *self); /* 0x08 */
+} ObjectVtable_82682D30;
+
+struct Object_82682D30 {
+    ObjectVtable_82682D30 *vtable;
+};
+
+typedef struct ArrayObject_82682D30 {
+    unsigned char pad00[0x10];
+    Object_82682D30 base; /* 0x10 */
+} ArrayObject_82682D30;
+
+typedef struct Character_82682D30 {
+    unsigned char pad00[0x80];
+    int handle; /* 0x80 */
+} Character_82682D30;
+
+typedef struct WideString_82682D30 {
+    unsigned char pad00[0x0c];
+    unsigned short data[1]; /* 0x0c */
+} WideString_82682D30;
+
+typedef struct MovieRoot_82682D30 {
+    unsigned char pad00[0x10];
+    void *objectInterface; /* 0x10 */
+    void *heap;            /* 0x14 */
+} MovieRoot_82682D30;
+
+extern void fn_82682748(void *objectInterface, GFxValue_82682D30 *value, void *data);
+extern void fn_82681FE0(void *objectInterface, GFxValue_82682D30 *value, void *data);
+extern void fn_826944C8(StringNode_82682D30 *node);
+extern void fn_82696D38(StringNode_82682D30 **out, ASValue_82682D30 *value, void *env, int precision,
+                        int flags);
+extern unsigned char fn_82695608(ASValue_82682D30 *value, void *env);
+extern double fn_826972E0(ASValue_82682D30 *value, void *env);
+extern Object_82682D30 *fn_82696AD0(ASValue_82682D30 *value, void *env);
+extern ArrayObject_82682D30 *fn_826BD8C8(Object_82682D30 *object);
+extern Character_82682D30 *fn_826BD868(Object_82682D30 *object);
+extern int fn_8269F500(Character_82682D30 *character);
+extern int fn_82693A98(StringNode_82682D30 **str);
+extern void *fn_8267B890(void *heap, unsigned int size, int flags);
+extern WideString_82682D30 *fn_82682190(void *mem, StringNode_82682D30 *node, int length);
+extern void fn_8267C4F0(WideString_82682D30 *str);
+
+static __forceinline unsigned char IsArrayLike(int kind)
 {
-  bool bVar1;
-  unsigned char uVar6;
-  __int64 lVar2;
-  unsigned __int64 uVar3;
-  int iVar4;
-  int *piVar5;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  int iStack_40;
-  int aiStack_3c [15];
-  
-  uVar8 = param_4[1];
-  if ((uVar8 & 0x80) == 0) {
-    switch(*param_3) {
-    case 0:
-    case 10:
-      uVar7 = 0;
-      break;
-    case 1:
-      uVar7 = 1;
-      break;
-    case 2:
-      uVar7 = 2;
-      break;
-    case 3:
-    case 4:
-      uVar7 = 3;
-      break;
-    default:
-      uVar7 = 4;
-      break;
-    case 6:
-    case 8:
-      uVar7 = 6;
-      break;
-    case 7:
-      uVar7 = 8;
-    }
-  }
-  else {
-    uVar7 = uVar8 & 0xf;
-  }
-  if ((uVar8 >> 6 & 1) != 0) {
-    fn_82682748(*param_4,param_4,param_4[2]);
-    *param_4 = 0;
-  }
-  if (8 < uVar7) {
-    return;
-  }
-  if (uVar7 == 1) {
-LAB_82682e18:
-    param_4[1] = uVar7;
-  }
-  else {
-    if (uVar7 == 2) {
-      param_4[1] = 2;
-      uVar6 = fn_82695608(param_3,param_2);
-      *(unsigned char *)(param_4 + 2) = uVar6;
-      return;
-    }
-    if (uVar7 == 3) {
-      param_4[1] = 3;
-      uVar9 = fn_826972E0(param_3,param_2);
-      *(unsigned __int64 *)(param_4 + 2) = uVar9;
-      return;
-    }
-    if (uVar7 == 4) {
-      fn_82696D38(aiStack_3c,param_3,param_2,0xffffffffffffffff,0);
-      param_4[1] = 0x44;
-      param_4[2] = aiStack_3c[0];
-      *param_4 = *(unsigned int *)(param_1 + 0x10);
-      fn_82681FE0(*(unsigned int *)(param_1 + 0x10),param_4);
-    }
-    else {
-      if (uVar7 != 5) {
-        if (uVar7 == 6) {
-          uVar8 = 6;
-          piVar5 = (int *)fn_82696AD0(param_3,param_2);
-          iVar4 = (**(int (***)())(*piVar5 + 8))();
-          if ((iVar4 < 6) || (bVar1 = true, 0x2a < iVar4)) {
-            bVar1 = false;
-          }
-          if (bVar1) {
-            iVar4 = fn_826BD8C8(piVar5);
-            iVar4 = (**(int (***)())(*(int *)(iVar4 + 0x10) + 8))(iVar4 + 0x10);
-            if (iVar4 == 7) {
-              uVar8 = 7;
-            }
-          }
-          param_4[2] = piVar5;
-          param_4[1] = uVar8 | 0x40;
-LAB_82683004:
-          *param_4 = *(unsigned int *)(param_1 + 0x10);
-          fn_82681FE0(*(unsigned int *)(param_1 + 0x10),param_4,piVar5);
-          return;
-        }
-        if (uVar7 == 7) {
-          return;
-        }
-        if (uVar7 != 0) {
-          fn_82696AD0(param_3,param_2);
-          iVar4 = fn_826BD868();
-          param_4[1] = 0x48;
-          piVar5 = *(int **)(iVar4 + 0x80);
-          if (piVar5 == (int *)0x0) {
-            piVar5 = (int *)fn_8269F500();
-          }
-          param_4[2] = piVar5;
-          goto LAB_82683004;
-        }
-        goto LAB_82682e18;
-      }
-      fn_82696D38(&iStack_40,param_3,param_2,0xffffffffffffffff,0);
-      iVar4 = iStack_40;
-      lVar2 = fn_82693A98(&iStack_40);
-      uVar3 = fn_8267B890(*(unsigned int *)(param_1 + 0x14),(lVar2 + 1U & 0x7fffffff) * 2 + 0xf,
-                                0);
-      param_4[1] = 0x45;
-      if ((uVar3 & 0xffffffff) == 0) {
-        uVar3 = 0;
-      }
-      else {
-        uVar3 = fn_82682190(uVar3,iVar4,lVar2 + 1U);
-      }
-      param_4[2] = (int)uVar3 + 0xc;
-      *param_4 = *(unsigned int *)(param_1 + 0x10);
-      fn_82681FE0(*(unsigned int *)(param_1 + 0x10),param_4);
-      aiStack_3c[0] = iStack_40;
-      if ((uVar3 & 0xffffffff) != 0) {
-        fn_8267C4F0(uVar3);
-        aiStack_3c[0] = iStack_40;
-      }
-    }
-    lVar2 = (unsigned __int64)*(unsigned int *)(aiStack_3c[0] + 8) - 1;
-    *(int *)(aiStack_3c[0] + 8) = (int)lVar2;
-    if (lVar2 == 0) {
-      fn_826944C8(aiStack_3c[0]);
-    }
-  }
-  return;
+    return kind >= 6 && kind <= 42;
 }
 
+static __forceinline unsigned char IsManaged(unsigned int type)
+{
+    return (type & 0x40) != 0;
+}
+
+static __forceinline void ReleaseString(StringNode_82682D30 *node)
+{
+    if (--node->refCount == 0) {
+        fn_826944C8(node);
+    }
+}
+
+void fn_82682D30(MovieRoot_82682D30 *self, void *env, ASValue_82682D30 *value, GFxValue_82682D30 *dest)
+{
+    unsigned int toType;
+    StringNode_82682D30 *wstr;
+    StringNode_82682D30 *str;
+    unsigned int type = dest->type;
+
+    if (type & 0x80) {
+        toType = type & 0xf;
+    } else {
+        switch (value->type) {
+        case 0:
+        case 10:
+            toType = 0;
+            break;
+        case 2:
+            toType = 2;
+            break;
+        case 1:
+            toType = 1;
+            break;
+        case 3:
+        case 4:
+            toType = 3;
+            break;
+        case 6:
+        case 8:
+            toType = 6;
+            break;
+        case 7:
+            toType = 8;
+            break;
+        default:
+            toType = 4;
+            break;
+        }
+    }
+
+    if (IsManaged(type)) {
+        fn_82682748(dest->objectInterface, dest, dest->value.p);
+        dest->objectInterface = 0;
+    }
+
+    switch (toType) {
+    case 0:
+    case 1:
+        dest->type = toType;
+        break;
+    case 2:
+        dest->type = 2;
+        dest->value.b = fn_82695608(value, env);
+        break;
+    case 3:
+        dest->type = 3;
+        dest->value.n = fn_826972E0(value, env);
+        break;
+    case 4: {
+        fn_82696D38(&str, value, env, -1, 0);
+        dest->type = 0x44;
+        dest->value.p = str;
+        dest->objectInterface = self->objectInterface;
+        fn_82681FE0(self->objectInterface, dest, str);
+        ReleaseString(str);
+        break;
+    }
+    case 5: {
+        StringNode_82682D30 *node;
+        int length;
+        void *mem;
+        WideString_82682D30 *wide;
+
+        fn_82696D38(&wstr, value, env, -1, 0);
+        node = wstr;
+        length = fn_82693A98(&wstr) + 1;
+        mem = fn_8267B890(self->heap, length * 2 + 0xf, 0);
+        dest->type = 0x45;
+        if (mem != 0) {
+            wide = fn_82682190(mem, node, length);
+        } else {
+            wide = 0;
+        }
+        dest->value.p = wide->data;
+        dest->objectInterface = self->objectInterface;
+        fn_82681FE0(self->objectInterface, dest, wide->data);
+        if (wide != 0) {
+            fn_8267C4F0(wide);
+        }
+        ReleaseString(wstr);
+        break;
+    }
+    case 6: {
+        unsigned int objType = 6;
+        Object_82682D30 *object = fn_82696AD0(value, env);
+        if (IsArrayLike(object->vtable->GetObjectType(object))) {
+            ArrayObject_82682D30 *array = fn_826BD8C8(object);
+            if (array->base.vtable->GetObjectType(&array->base) == 7) {
+                objType = 7;
+            }
+        }
+        dest->value.p = object;
+        dest->type = objType | 0x40;
+        dest->objectInterface = self->objectInterface;
+        fn_82681FE0(self->objectInterface, dest, dest->value.p);
+        break;
+    }
+    case 7:
+        break;
+    case 8: {
+        Character_82682D30 *character = fn_826BD868(fn_82696AD0(value, env));
+        dest->type = 0x48;
+        dest->value.p = (void *)(character->handle != 0 ? character->handle : fn_8269F500(character));
+        dest->objectInterface = self->objectInterface;
+        fn_82681FE0(self->objectInterface, dest, dest->value.p);
+        break;
+    }
+    }
+}

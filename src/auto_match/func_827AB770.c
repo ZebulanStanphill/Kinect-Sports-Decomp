@@ -1,201 +1,223 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Glyph_827AB770 {
+    unsigned short index;   /* 0x00 */
+    unsigned short advance; /* 0x02 */
+    unsigned short unk04;   /* 0x04 */
+    unsigned short flags;   /* 0x06 */
+} Glyph_827AB770;
 
-extern int fn_82755510();
-extern float fn_82755588();
-extern void fn_827555D8();
-extern void fn_82756488();
-extern int fn_82756F70();
+typedef struct GlyphIter_827AB770 {
+    Glyph_827AB770 *cur;       /* 0x00 */
+    Glyph_827AB770 *end;       /* 0x04 */
+    unsigned char pad08[0x58]; /* 0x08..0x5f */
+} GlyphIter_827AB770;
 
-void fn_827AB770(unsigned int r3, double f1)
+typedef struct LineData8_827AB770 {
+    unsigned int flags;     /* 0x00 */
+    int unk04;              /* 0x04 */
+    int unk08;              /* 0x08 */
+    int offsetX;            /* 0x0c */
+    int offsetY;            /* 0x10 */
+    unsigned short width;   /* 0x14 */
+    unsigned short height;  /* 0x16 */
+    unsigned short unk18;   /* 0x18 */
+    unsigned short leading; /* 0x1a */
+    unsigned char unk1c;    /* 0x1c */
+    signed char baseLine;   /* 0x1d */
+} LineData8_827AB770;
+
+typedef struct Size_827AB770 {
+    int width;
+    int height;
+} Size_827AB770;
+
+typedef struct LineData32_827AB770 {
+    unsigned int flags; /* 0x00 */
+    int unk04;          /* 0x04 */
+    int unk08;          /* 0x08 */
+    int offsetX;        /* 0x0c */
+    int offsetY;        /* 0x10 */
+    Size_827AB770 size; /* 0x14 */
+    unsigned char pad1c[0x0a];
+    unsigned short leading; /* 0x26 */
+    short baseLine;         /* 0x28 */
+} LineData32_827AB770;
+
+typedef union Line_827AB770 {
+    LineData8_827AB770 d8;
+    LineData32_827AB770 d32;
+} Line_827AB770;
+
+typedef struct Flags_827AB770 {
+    unsigned char pad00[0x60];
+    unsigned char flags; /* 0x60 */
+} Flags_827AB770;
+
+typedef struct Lines_827AB770 {
+    Line_827AB770 **data; /* 0x00 */
+    unsigned int count;   /* 0x04 */
+    unsigned char pad08[0x0c];
+    Flags_827AB770 state; /* 0x14 */
+} Lines_827AB770;
+
+extern void fn_82756F70(GlyphIter_827AB770 *it, Line_827AB770 *line);
+extern void fn_827555D8(GlyphIter_827AB770 *it);
+extern void fn_82756488(GlyphIter_827AB770 *it);
+extern float fn_82755588(Glyph_827AB770 *glyph);
+extern void fn_82755510(Glyph_827AB770 *glyph, float size);
+
+static __forceinline unsigned char LineIterDone(Lines_827AB770 *lines, int index)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
+    return lines == 0 || (unsigned int)index >= lines->count || index < 0;
+}
 
-    *(double *)((stack + (-48))) = (double)(f31);
-    r30 = r3;
-    f31 = f1;
-    r29 = 0;
-    r28 = 0;
-L_827AB790:
-    if (((r30) == (0))) goto L_827AB7B0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    if (((r29) >= (r11))) goto L_827AB7B0;
-    r11 = 0;
-    if (((int)(r29) >= (int)(0))) goto L_827AB7B4;
-L_827AB7B0:
-    r11 = 1;
-L_827AB7B4:
-    r11 = (r11 & 0xFFu);
-    if (((r11) != (0))) goto L_827ABA54;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r28))));
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r10 = (r11 >> 31);
-    if (((r10) == (0))) goto L_827AB7DC;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (29))));
-    r11 = (unsigned int)(signed char)r11;
-    goto L_827AB7E0;
-L_827AB7DC:
-    r11 = (unsigned int)(*(const short *)(((char *)(r4) + (40))));
-L_827AB7E0:
-    r11 = r11;
-    *(unsigned __int64 *)((stack + (152))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (152))));
-    f0 = ((double)(float)(f0));
-    f0 = (double)(float)(f0 * f31);
-    if (((r10) == (0))) goto L_827AB808;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (20))));
-    goto L_827AB80C;
-L_827AB808:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (20))));
-L_827AB80C:
-    r11 = r11;
-    *(unsigned __int64 *)((stack + (120))) = (unsigned __int64)(r11);
-    f13 = (double)(*(const double *)((stack + (120))));
-    f13 = ((double)(float)(f13));
-    f13 = (double)(float)(f13 * f31);
-    if (((r10) == (0))) goto L_827AB834;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (22))));
-    goto L_827AB838;
-L_827AB834:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (24))));
-L_827AB838:
-    r9 = r11;
-    *(double *)((stack + (88))) = (double)(f0);
-    *(unsigned __int64 *)((stack + (136))) = (unsigned __int64)(r9);
-    f0 = (double)(*(const double *)((stack + (136))));
-    f0 = ((double)(float)(f0));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    f0 = (double)(float)(f0 * f31);
-    if (((r10) == (0))) goto L_827AB86C;
-    *(unsigned char *)(((char *)(r4) + (29))) = (unsigned char)(r11);
-    goto L_827AB870;
-L_827AB86C:
-    *(unsigned short *)(((char *)(r4) + (40))) = (unsigned short)(r11);
-L_827AB870:
-    *(double *)((stack + (80))) = (double)(f0);
-    *(double *)((stack + (88))) = (double)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r10) == (0))) goto L_827AB89C;
-    *(unsigned short *)(((char *)(r4) + (20))) = (unsigned short)(r11);
-    *(unsigned short *)(((char *)(r4) + (22))) = (unsigned short)(r10);
-    goto L_827AB8A4;
-L_827AB89C:
-    *(unsigned int *)(((char *)(r4) + (20))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r4) + (24))) = (unsigned int)(r10);
-L_827AB8A4:
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r10 = (r11 >> 31);
-    if (((r10) == (0))) goto L_827AB8C4;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (26))));
-    r11 = r11;
-    *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (96))));
-    goto L_827AB8D4;
-L_827AB8C4:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (38))));
-    r11 = r11;
-    *(unsigned __int64 *)((stack + (104))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (104))));
-L_827AB8D4:
-    f0 = ((double)(float)(f0));
-    f0 = (double)(float)(f0 * f31);
-    if (((r10) == (0))) goto L_827AB8FC;
-    *(double *)((stack + (80))) = (double)(f0);
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (86))));
-    *(unsigned short *)(((char *)(r4) + (26))) = (unsigned short)(r11);
-    goto L_827AB908;
-L_827AB8FC:
-    *(double *)((stack + (80))) = (double)(f0);
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (86))));
-    *(unsigned short *)(((char *)(r4) + (38))) = (unsigned short)(r11);
-L_827AB908:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (12))));
-    r3 = ((unsigned int)stack) + (160);
-    r11 = r11;
-    *(unsigned __int64 *)((stack + (112))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (112))));
-    f0 = ((double)(float)(f0));
-    f0 = (double)(float)(f0 * f31);
-    *(double *)((stack + (80))) = (double)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    *(unsigned int *)(((char *)(r4) + (12))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (16))));
-    r11 = r11;
-    *(unsigned __int64 *)((stack + (128))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (128))));
-    f0 = ((double)(float)(f0));
-    f0 = (double)(float)(f0 * f31);
-    *(double *)((stack + (80))) = (double)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    *(unsigned int *)(((char *)(r4) + (16))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82756F70(r3, r4);
-L_827AB970:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (160))));
-    if (((r11) == (0))) goto L_827AB98C;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (164))));
-    r10 = 0;
-    if (((r11) < (r10))) goto L_827AB990;
-L_827AB98C:
-    r10 = 1;
-L_827AB990:
-    r10 = (r10 & 0xFFu);
-    if (((r10) != (0))) goto L_827ABA34;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (6))));
-    r9 = r11 + (6);
-    r31 = r11;
-    r11 = r11 + (2);
-    r10 = (r10 >> 6);
-    r10 = (r10 & 0x1u);
-    r10 = (unsigned int)(*(const unsigned short *)((r11)));
-    if (((r10) == (0))) goto L_827AB9BC;
-    r10 = (unsigned int)(-(int)r10);
-L_827AB9BC:
-    r10 = r10;
-    *(unsigned __int64 *)((stack + (144))) = (unsigned __int64)(r10);
-    f0 = (double)(*(const double *)((stack + (144))));
-    f0 = ((double)(float)(f0));
-    f0 = (double)(float)(f0 * f31);
-    *(double *)((stack + (80))) = (double)(f0);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((int)(r10) < (int)(0))) goto L_827AB9F8;
-    r8 = (unsigned int)(*(const unsigned short *)((r9)));
-    r8 = r8 & 0xFFBFu;
-    *(unsigned short *)((r9)) = (unsigned short)(r8);
-    goto L_827ABA10;
-L_827AB9F8:
-    r7 = (unsigned int)(*(const unsigned short *)((r9)));
-    r8 = (unsigned int)((int)r10 >> 31);
-    r10 = (r10 ^ r8);
-    r7 = r7 | 0x40u;
-    r10 = r10 - r8;
-    *(unsigned short *)((r9)) = (unsigned short)(r7);
-L_827ABA10:
-    *(unsigned short *)((r11)) = (unsigned short)(r10);
-    r3 = r31;
-    f1 = fn_82755588(r3);
-    r3 = r31;
-    f1 = (double)(float)(f1 * f31);
-    r3 = (unsigned int)fn_82755510(r3, r4);
-    r3 = ((unsigned int)stack) + (160);
-    fn_827555D8(r3);
-    goto L_827AB970;
-L_827ABA34:
-    r3 = ((unsigned int)stack) + (160);
-    fn_82756488(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    if (((r29) >= (r11))) goto L_827AB790;
-    r29 = r29 + (1);
-    r28 = r28 + (4);
-    goto L_827AB790;
-L_827ABA54:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (116))));
-    r11 = r30 + (20);
-    r11 = r10 | 0x1u;
-    *(unsigned char *)(((char *)(r30) + (116))) = (unsigned char)(r11);
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return;
+static __forceinline unsigned char GlyphIterDone(GlyphIter_827AB770 *it)
+{
+    return it->cur == 0 || it->cur >= it->end;
+}
+
+static __forceinline int IsShort(Line_827AB770 *line)
+{
+    return line->d32.flags >> 31;
+}
+
+static __forceinline int GetBaseLine(Line_827AB770 *line)
+{
+    return IsShort(line) ? (int)line->d8.baseLine : (int)line->d32.baseLine;
+}
+
+static __forceinline int GetWidth(Line_827AB770 *line)
+{
+    return IsShort(line) ? (int)line->d8.width : line->d32.size.width;
+}
+
+static __forceinline int GetHeight(Line_827AB770 *line)
+{
+    return IsShort(line) ? (int)line->d8.height : line->d32.size.height;
+}
+
+static __forceinline float GetLeading(Line_827AB770 *line)
+{
+    return IsShort(line) ? (float)line->d8.leading : (float)line->d32.leading;
+}
+
+static __forceinline void SetBaseLine(Line_827AB770 *line, int v)
+{
+    if (IsShort(line)) {
+        line->d8.baseLine = (signed char)v;
+    } else {
+        line->d32.baseLine = (short)v;
+    }
+}
+
+static __forceinline void SetDimensions(Size_827AB770 *size, int w, int h)
+{
+    size->width = w;
+    size->height = h;
+}
+
+static __forceinline void SetSize(Line_827AB770 *line, int w, int h)
+{
+    if (IsShort(line)) {
+        line->d8.width = (unsigned short)w;
+        line->d8.height = (unsigned short)h;
+    } else {
+        SetDimensions(&line->d32.size, w, h);
+    }
+}
+
+static __forceinline void SetLeading(Line_827AB770 *line, float v)
+{
+    if (IsShort(line)) {
+        line->d8.leading = (unsigned short)v;
+    } else {
+        line->d32.leading = (unsigned short)v;
+    }
+}
+
+static __forceinline int GetOffsetX(Line_827AB770 *line)
+{
+    return IsShort(line) ? line->d8.offsetX : line->d32.offsetX;
+}
+
+static __forceinline int GetOffsetY(Line_827AB770 *line)
+{
+    return IsShort(line) ? line->d8.offsetY : line->d32.offsetY;
+}
+
+static __forceinline void SetOffsetX(Line_827AB770 *line, int v)
+{
+    if (IsShort(line)) {
+        line->d8.offsetX = v;
+    } else {
+        line->d32.offsetX = v;
+    }
+}
+
+static __forceinline void SetOffsetY(Line_827AB770 *line, int v)
+{
+    if (IsShort(line)) {
+        line->d8.offsetY = v;
+    } else {
+        line->d32.offsetY = v;
+    }
+}
+
+static __forceinline int Abs(int v)
+{
+    return v >= 0 ? v : -v;
+}
+
+static __forceinline void Invalidate(Flags_827AB770 *state)
+{
+    state->flags |= 1;
+}
+
+static __forceinline void SetAdvance(Glyph_827AB770 *glyph, int scaled)
+{
+    if (scaled >= 0) {
+        glyph->flags &= ~0x40;
+        glyph->advance = (unsigned short)scaled;
+    } else {
+        glyph->flags |= 0x40;
+        glyph->advance = (unsigned short)Abs(scaled);
+    }
+}
+
+void fn_827AB770(Lines_827AB770 *self, float scale)
+{
+    int index = 0;
+    unsigned int off = 0;
+
+    while (!LineIterDone(self, index)) {
+        Line_827AB770 *line = *(Line_827AB770 **)((char *)self->data + off);
+        GlyphIter_827AB770 it;
+
+        float baseLine = (float)GetBaseLine(line) * scale;
+        float width = (float)GetWidth(line) * scale;
+        float height = (float)GetHeight(line) * scale;
+
+        SetBaseLine(line, (int)baseLine);
+        SetSize(line, (int)width, (int)height);
+        SetLeading(line, GetLeading(line) * scale);
+        SetOffsetX(line, (int)((float)GetOffsetX(line) * scale));
+        SetOffsetY(line, (int)((float)GetOffsetY(line) * scale));
+
+        fn_82756F70(&it, line);
+        while (!GlyphIterDone(&it)) {
+            Glyph_827AB770 *glyph = it.cur;
+            int advance =
+                ((unsigned char)(it.cur->flags >> 6) & 1) ? -(int)it.cur->advance : (int)it.cur->advance;
+            int scaled = (int)((float)advance * scale);
+
+            SetAdvance(glyph, scaled);
+            fn_82755510(glyph, fn_82755588(glyph) * scale);
+            fn_827555D8(&it);
+        }
+        fn_82756488(&it);
+        if ((unsigned int)index < self->count) {
+            index++;
+            off += sizeof(*self->data);
+        }
+    }
+    Invalidate(&self->state);
 }

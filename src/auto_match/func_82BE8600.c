@@ -1,185 +1,207 @@
-extern unsigned int *puRam8322b1e0;
-extern unsigned int *auStack_30;
-extern int fn_82BE5A48();
-extern int fn_82BE5B38();
-extern int fn_82BE5B70();
-extern int fn_82BE6638();
-extern int fn_82BE72C0();
-extern int fn_82BE7908();
-extern int fn_82BE79F0();
-extern int fn_82BE7F48();
-extern int fn_82BE7C48();
-extern int fn_82BE7D10();
-extern int fn_82BE7F48();
-extern int fn_82BE80F8();
-extern int fn_82BE81A8();
-extern int fn_82BE82F0();
-extern int fn_82BE8E38();
-extern int fn_82BE8EA0();
-extern int fn_82BEE7D0();
-extern int fn_82BF2A50();
-extern int fn_82BE81A8();
-extern int fn_82F65350();
-extern unsigned int lbl_8317523C;
-extern unsigned int lbl_8322B1C8;
-extern unsigned int lbl_8322B1D8;
-extern unsigned int lbl_8322B224;
+typedef struct Server_82BE8600 {
+    char pad0[0x14];
+    int type; /* 0x14 */
+    char pad18[0x4];
+    char *host; /* 0x1c */
+    char pad20[0x4];
+    int port; /* 0x24 */
+} Server_82BE8600;
 
+typedef struct Handler_82BE8600 Handler_82BE8600;
 
-void fn_82BE8600(int param_1)
+typedef struct HandlerVtbl_82BE8600 {
+    void *slot0;
+    void (*OnServer)(Handler_82BE8600 *self, Server_82BE8600 *server); /* 0x4 */
+    void (*OnConnected)(Handler_82BE8600 *self);                       /* 0x8 */
+} HandlerVtbl_82BE8600;
 
+struct Handler_82BE8600 {
+    HandlerVtbl_82BE8600 *vtbl;
+};
+
+typedef struct Object_82BE8600 Object_82BE8600;
+
+typedef struct ObjectVtbl_82BE8600 {
+    void (*destroy)(Object_82BE8600 *self, int flags);
+} ObjectVtbl_82BE8600;
+
+struct Object_82BE8600 {
+    ObjectVtbl_82BE8600 *vtbl;
+};
+
+typedef struct Manager_82BE8600 {
+    char pad0[0x5c];
+    int pending; /* 0x5c */
+} Manager_82BE8600;
+
+typedef struct Connection_82BE8600 {
+    char pad0[0x4];
+    int field4; /* 0x4 */
+    char pad8[0x30];
+    unsigned __int64 now;           /* 0x38 */
+    unsigned __int64 last;          /* 0x40 */
+    unsigned __int64 lookupTime;    /* 0x48 */
+    unsigned __int64 connectTime;   /* 0x50 */
+    __int64 retryTime;              /* 0x58 */
+    __int64 idleTime;               /* 0x60 */
+    __int64 idleLimit;              /* 0x68 */
+    __int64 keepAliveTime;          /* 0x70 */
+    __int64 keepAliveLimit;         /* 0x78 */
+    Server_82BE8600 *server;        /* 0x80 */
+    unsigned int idleDisabled;      /* 0x84 */
+    unsigned int keepAliveDisabled; /* 0x88 */
+    Handler_82BE8600 *handler;      /* 0x8c */
+    unsigned int address;           /* 0x90 */
+    unsigned short port;            /* 0x94 */
+    char pad96[0x2];
+    int received;                 /* 0x98 */
+    unsigned int state;           /* 0x9c */
+    char session[0x18];           /* 0xa0 */
+    unsigned int resolvedAddress; /* 0xb8 */
+    unsigned short resolvedPort;  /* 0xbc */
+    char padbe[0x2];
+    int secure; /* 0xc0 */
+} Connection_82BE8600;
+
+extern unsigned __int64 lbl_8322B1C8;
+extern Manager_82BE8600 *lbl_8322B224;
+extern Object_82BE8600 *lbl_8322B1E0;
+extern int lbl_8317523C;
+extern void *lbl_8322B1D8;
+
+extern unsigned int fn_82BE8E38(void);
+extern unsigned __int64 fn_82BE8EA0(void);
+extern void fn_82BE7C48(Connection_82BE8600 *self);
+extern void fn_82BE7D10(Connection_82BE8600 *self);
+extern int fn_82BE5B70(Server_82BE8600 *server);
+extern Server_82BE8600 *fn_82BE72C0(void *manager);
+extern int fn_82BE5A48(Server_82BE8600 *server);
+extern void fn_82BE6638(Server_82BE8600 *server, int reason);
+extern int fn_82BE7F48(Connection_82BE8600 *self);
+extern int fn_82BE81A8(Connection_82BE8600 *self);
+extern int fn_82BE80F8(Connection_82BE8600 *self, char *host, int port);
+extern void fn_82BE7AE0(Connection_82BE8600 *self);
+extern int fn_82BE5B38(Server_82BE8600 *server);
+extern int fn_82BE7908(int index, unsigned int *address);
+extern int fn_82BE79F0(Server_82BE8600 *server);
+extern int fn_82BF2A50(void *session);
+extern char *fn_82BEE7D0(int family, unsigned int *address, char *buffer, int size);
+extern int fn_82BE82F0(Connection_82BE8600 *self);
+extern void fn_82F65320(unsigned int seed);
+extern int fn_82F65350(void);
+
+void fn_82BE8600(Connection_82BE8600 *self)
 {
-  unsigned int uVar1;
-  __int64 lVar2;
-  int iVar4;
-  unsigned __int64 uVar3;
-  short sVar5;
-  unsigned __int64 uVar6;
-  int aiStack_40 [4];
-  unsigned char auStack_30 [16];
+    unsigned int address;
+    unsigned __int64 *pConnectTime;
 
-  *(unsigned int *)(param_1 + 4) = 0;
-  if (*(__int64 *)(param_1 + 0x40) == 0) {
-    fn_82BE8E38();
-    lVar2 = fn_82BE8EA0();
-    *(__int64 *)(param_1 + 0x40) = lVar2;
-  }
-  else {
-    *(unsigned __int64 *)(param_1 + 0x40) = *(unsigned __int64 *)(param_1 + 0x38);
-    fn_82BE8E38();
-    lVar2 = fn_82BE8EA0();
-  }
-  *(__int64 *)(param_1 + 0x38) = lVar2;
-  if (lbl_8322B1C8 != 0) {
-    if (((0 < *(__int64 *)(param_1 + 0x68)) &&
-        (lVar2 = (*(__int64 *)(param_1 + 0x60) - *(__int64 *)(param_1 + 0x40)) + lVar2,
-        *(__int64 *)(param_1 + 0x60) = lVar2, *(__int64 *)(param_1 + 0x68) < lVar2)) &&
-       (*(int *)(param_1 + 0x84) == 0)) {
-      fn_82BE7C48(param_1);
+    self->field4 = 0;
+    if (self->last == 0) {
+        fn_82BE8E38();
+        self->now = self->last = fn_82BE8EA0();
+    } else {
+        self->last = self->now;
+        fn_82BE8E38();
+        self->now = fn_82BE8EA0();
     }
-    if (((lbl_8322B1C8 != 0) && (0 < *(__int64 *)(param_1 + 0x78))) &&
-       ((lVar2 = (*(__int64 *)(param_1 + 0x38) - *(__int64 *)(param_1 + 0x40)) +
-                 *(__int64 *)(param_1 + 0x70), *(__int64 *)(param_1 + 0x70) = lVar2,
-        *(__int64 *)(param_1 + 0x78) < lVar2 && (*(int *)(param_1 + 0x88) == 0)))) {
-      if ((lbl_8322B224 != 0) && (*(int *)(lbl_8322B224 + 0x5c) != 0)) {
-        fn_82BE7D10(param_1);
-      }
-      *(unsigned __int64 *)(param_1 + 0x70) = 0;
-      if (lbl_8322B224 != 0) {
-        *(unsigned int *)(lbl_8322B224 + 0x5c) = 0;
-      }
-    }
-  }
-  if ((puRam8322b1e0 != (unsigned int *)0x0) && (lbl_8317523C == 0)) {
-    (**(int (***)())*puRam8322b1e0)(puRam8322b1e0,1);
-    puRam8322b1e0 = (unsigned int *)0x0;
-  }
-  if ((*(int *)(param_1 + 0x80) == 0) || (iVar4 = fn_82BE5B70(), iVar4 != 0)) {
-    iVar4 = fn_82BE72C0(lbl_8322B1D8);
-    *(unsigned int *)(param_1 + 0x98) = 0;
-    *(int *)(param_1 + 0x80) = iVar4;
-    if (iVar4 != 0) {
-      iVar4 = fn_82BE5A48();
-      if (iVar4 == 0) {
-        fn_82BE6638(*(unsigned int *)(param_1 + 0x80),7);
-        *(unsigned int *)(param_1 + 0x80) = 0;
-      }
-      else {
-        (**(int (***)())(**(int **)(param_1 + 0x8c) + 4))
-                  (*(int **)(param_1 + 0x8c),*(unsigned int *)(param_1 + 0x80));
-      }
-    }
-  }
-  uVar1 = *(unsigned int *)(param_1 + 0x9c);
-  if (uVar1 == 0) {
-    lVar2 = (*(__int64 *)(param_1 + 0x58) - *(__int64 *)(param_1 + 0x38)) +
-            *(__int64 *)(param_1 + 0x40);
-    *(__int64 *)(param_1 + 0x58) = lVar2;
-    if (*(int *)(param_1 + 0x80) == 0) {
-      return;
-    }
-    if (0 < lVar2) {
-      return;
-    }
-    fn_82BE82F0(param_1);
-    *(unsigned __int64 *)(param_1 + 0x50) = 0;
-    return;
-  }
-  if (uVar1 == 1) {
-    *(__int64 *)(param_1 + 0x50) =
-         (*(__int64 *)(param_1 + 0x38) - *(__int64 *)(param_1 + 0x40)) +
-         *(__int64 *)(param_1 + 0x50);
-    iVar4 = fn_82BF2A50(param_1 + 0xa0);
-    if (iVar4 == 0) {
-      if (*(unsigned __int64 *)(param_1 + 0x50) < 0x7531) {
-        return;
-      }
-      fn_82BE7F48(param_1);
-      fn_82BE81A8(*(unsigned __int64 *)(param_1 + 0x38) & 0xffffffff);
-      uVar6 = fn_82F65350();
-      *(unsigned __int64 *)(param_1 + 0x58) = uVar6 + ((uVar6 & 0xffffffff) / 30000) * -30000 & 0xffffffff;
-      return;
-    }
-    aiStack_40[0] = *(int *)(param_1 + 0xb8);
-    *(int *)(param_1 + 0x90) = aiStack_40[0];
-    *(unsigned short *)(param_1 + 0x94) = *(unsigned short *)(param_1 + 0xbc);
-    fn_82BEE7D0(2,aiStack_40,auStack_30,0x10);
-LAB_82be8900:
-    *(unsigned int *)(param_1 + 0x9c) = 3;
-  }
-  else {
-    if (2 < uVar1) {
-      if (uVar1 == 3) {
-        if (*(int *)(param_1 + 0x80) == 0) {
-          return;
+    if (lbl_8322B1C8 != 0) {
+        if (self->idleLimit > 0) {
+            int flag;
+            self->idleTime = self->idleTime - self->last + self->now;
+            flag = self->idleTime > self->idleLimit && self->idleDisabled == 0;
+            if (flag) {
+                fn_82BE7C48(self);
+            }
         }
-        *(unsigned __int64 *)(param_1 + 0x48) = 0;
-        (**(int (***)())(**(int **)(param_1 + 0x8c) + 8))();
-        fn_82BE7F48(param_1);
-        fn_82BE80F8(param_1,*(unsigned int *)(*(int *)(param_1 + 0x80) + 0x1c),
-                      *(unsigned int *)(*(int *)(param_1 + 0x80) + 0x24));
-        iVar4 = *(int *)(*(int *)(param_1 + 0x80) + 0x14);
-        if (iVar4 == 0x54) {
-          return;
+        if (lbl_8322B1C8 != 0 && self->keepAliveLimit > 0) {
+            self->keepAliveTime = self->now - self->last + self->keepAliveTime;
+            if (self->keepAliveTime > self->keepAliveLimit && self->keepAliveDisabled == 0) {
+                if (lbl_8322B224 != 0 && lbl_8322B224->pending != 0) {
+                    fn_82BE7D10(self);
+                }
+                self->keepAliveTime = 0;
+                if (lbl_8322B224 != 0) {
+                    lbl_8322B224->pending = 0;
+                }
+            }
         }
-        if (iVar4 == 0x1011) {
-          return;
+    }
+    if (lbl_8322B1E0 != 0 && lbl_8317523C == 0) {
+        lbl_8322B1E0->vtbl->destroy(lbl_8322B1E0, 1);
+        lbl_8322B1E0 = 0;
+    }
+    if (self->server == 0 || fn_82BE5B70(self->server) != 0) {
+        self->server = fn_82BE72C0(lbl_8322B1D8);
+        self->received = 0;
+        if (self->server != 0) {
+            if (fn_82BE5A48(self->server) != 0) {
+                self->handler->vtbl->OnServer(self->handler, self->server);
+            } else {
+                fn_82BE6638(self->server, 7);
+                self->server = 0;
+            }
         }
-        *(unsigned __int64 *)(param_1 + 0x60) = 0;
-        return;
-      }
-      if (4 < uVar1) {
-        return;
-      }
-      if (*(int *)(param_1 + 0x80) == 0) {
-        return;
-      }
-      *(unsigned __int64 *)(param_1 + 0x48) = 0;
-      fn_82BE7F48(param_1);
-      fn_82BE81A8(param_1);
-      return;
     }
-    if (*(int *)(param_1 + 0x80) == 0) {
-      uVar6 = (*(__int64 *)(param_1 + 0x48) - *(__int64 *)(param_1 + 0x40)) +
-              *(__int64 *)(param_1 + 0x38);
-      *(unsigned __int64 *)(param_1 + 0x48) = uVar6;
-      if (uVar6 < 0x1d4c1) {
-        return;
-      }
+    pConnectTime = &self->connectTime;
+    {
+        char text[16];
+        switch (self->state) {
+        case 0:
+            self->retryTime = self->retryTime - self->now + self->last;
+            if (self->server != 0 && self->retryTime <= 0) {
+                fn_82BE82F0(self);
+                (*pConnectTime) = 0;
+            }
+            break;
+        case 1:
+            (*pConnectTime) = self->now - self->last + (*pConnectTime);
+            if (fn_82BF2A50(self->session) != 0) {
+                address = self->address = self->resolvedAddress;
+                self->port = self->resolvedPort;
+                fn_82BEE7D0(2, &address, text, 16);
+                self->state = 3;
+            } else if ((*pConnectTime) > 30000) {
+                fn_82BE7AE0(self);
+                fn_82F65320((unsigned int)self->now);
+                self->retryTime = (unsigned int)fn_82F65350() % 30000;
+            }
+            break;
+        case 2:
+            if (self->server == 0) {
+                self->lookupTime = self->lookupTime - self->last + self->now;
+                if (self->lookupTime <= 120000) {
+                    break;
+                }
+            } else {
+                if (fn_82BE7908(fn_82BE5B38(self->server), &address) == 0) {
+                    break;
+                }
+                if (self->address == address && self->port == (unsigned short)fn_82BE79F0(self->server) &&
+                    ((self->server->type & 0xf000) != 0x1000 || self->secure != 0)) {
+                    self->state = 3;
+                    break;
+                }
+            }
+            fn_82BE7AE0(self);
+            break;
+        case 3:
+            if (self->server != 0) {
+                self->lookupTime = 0;
+                self->handler->vtbl->OnConnected(self->handler);
+                fn_82BE7F48(self);
+                fn_82BE80F8(self, self->server->host, self->server->port);
+                if (self->server->type != 0x54 && self->server->type != 0x1011) {
+                    self->idleTime = 0;
+                }
+            }
+            break;
+        case 4:
+            if (self->server != 0) {
+                self->lookupTime = 0;
+                fn_82BE7F48(self);
+                fn_82BE81A8(self);
+            }
+            break;
+        }
     }
-    else {
-      uVar3 = fn_82BE5B38();
-      iVar4 = fn_82BE7908(uVar3,aiStack_40);
-      if (iVar4 == 0) {
-        return;
-      }
-      if (((*(int *)(param_1 + 0x90) == aiStack_40[0]) &&
-          (sVar5 = fn_82BE79F0(*(unsigned int *)(param_1 + 0x80)),
-          *(short *)(param_1 + 0x94) == sVar5)) &&
-         (((*(unsigned int *)(*(int *)(param_1 + 0x80) + 0x14) & 0xf000) != 0x1000 ||
-          (*(int *)(param_1 + 0xc0) != 0)))) goto LAB_82be8900;
-    }
-    fn_82BE7F48(param_1);
-  }
-  return;
 }

@@ -1,247 +1,184 @@
 #include "xdk/vectorintrinsics.h"
 
+typedef struct MixParams_82A61478 {
+    const float *source;       /* 0x0 */
+    float *destination;        /* 0x4 */
+    const float *volumes;      /* 0x8 */
+    const float *volumeDeltas; /* 0xC */
+    int reserved10;            /* 0x10 */
+    unsigned int sampleCount;  /* 0x14 */
+    unsigned int channels;     /* 0x18 */
+    unsigned int destChannels; /* 0x1C */
+    int accumulate;            /* 0x20 */
+    int singleVolume;          /* 0x24 */
+} MixParams_82A61478;
+
 void __dcbt(int offset, const void *base);
+void *memcpy(void *dst, const void *src, unsigned int size);
 
-void fn_82A61478(unsigned int r3)
+/* Scales a float stream by a volume (ramped by per-sample deltas when given) and stores or adds it to
+ * the destination, for one, two or four interleaved channels. Four samples go through one vector:
+ * the lanes hold the volumes of the next four samples and the deltas advance them by four samples.
+ * Single samples are mixed until the destination is aligned, then blocks of sixteen, then the rest. */
+void fn_82A61478(MixParams_82A61478 *params)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r29, r30, r31;
-    double f0, f6, f7, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr;
+    int singleVolume = params->singleVolume;
+    const float *source = params->source;
+    float *destination = params->destination;
+    unsigned int samples = params->sampleCount;
+    unsigned int channels = params->channels;
+    int accumulate = params->accumulate;
 
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    r9 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));
-    if (((r10) != (0))) goto L_82A615B0;
-    if (((r10) == (1))) goto L_82A615B0;
-    if (((r10) == (2))) goto L_82A61528;
-    if (((r10) != (4))) goto L_82A6163C;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    f0 = (double)(*(const float *)((r8)));
-    f13 = (double)(*(const float *)(((char *)(r8) + (20))));
-    f12 = (double)(*(const float *)(((char *)(r8) + (40))));
-    f11 = (double)(*(const float *)(((char *)(r8) + (60))));
-    *(float *)((stack + (-80))) = (float)(f0);
-    *(float *)((stack + (-76))) = (float)(f13);
-    *(float *)((stack + (-72))) = (float)(f12);
-    *(float *)((stack + (-68))) = (float)(f11);
-    if (((r10) != (0))) goto L_82A61504;
-    r8 = ((unsigned int)stack) + (-64);
-    r10 = 0;
-    *(unsigned int *)((r8)) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r8) + (4))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r8) + (8))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r8) + (12))) = (unsigned int)(r10);
-    goto L_82A6163C;
-L_82A61504:
-    f0 = (double)(*(const float *)((r10)));
-    f13 = (double)(*(const float *)(((char *)(r10) + (20))));
-    f12 = (double)(*(const float *)(((char *)(r10) + (40))));
-    f11 = (double)(*(const float *)(((char *)(r10) + (60))));
-    *(float *)((stack + (-64))) = (float)(f0);
-    *(float *)((stack + (-60))) = (float)(f13);
-    *(float *)((stack + (-56))) = (float)(f12);
-    *(float *)((stack + (-52))) = (float)(f11);
-    goto L_82A6163C;
-L_82A61528:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    f0 = (double)(*(const float *)((r10)));
-    f13 = (double)(*(const float *)(((char *)(r10) + (12))));
-    *(float *)((stack + (-80))) = (float)(f0);
-    *(float *)((stack + (-76))) = (float)(f13);
-    if (((r8) != (0))) goto L_82A6156C;
-    r8 = (unsigned int)(*(const unsigned __int64 *)((stack + (-80))));
-    r7 = ((unsigned int)stack) + (-64);
-    r10 = 0;
-    *(unsigned __int64 *)((stack + (-72))) = (unsigned __int64)(r8);
-    *(unsigned int *)((r7)) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r7) + (4))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r7) + (8))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r7) + (12))) = (unsigned int)(r10);
-    goto L_82A6163C;
-L_82A6156C:
-    f13 = (double)(*(const float *)((r8)));
-    f12 = (double)(*(const float *)(((char *)(r8) + (12))));
-    f11 = (double)(*(const float *)((r10)));
-    f10 = (double)(*(const float *)(((char *)(r10) + (12))));
-    f9 = (double)(float)(f13 + f11);
-    f8 = (double)(float)(f10 + f12);
-    *(float *)((stack + (-72))) = (float)(f9);
-    f7 = (double)(float)(f13 * f0);
-    *(float *)((stack + (-68))) = (float)(f8);
-    f6 = (double)(float)(f12 * f0);
-    *(float *)((stack + (-64))) = (float)(f7);
-    *(float *)((stack + (-60))) = (float)(f6);
-    *(float *)((stack + (-56))) = (float)(f7);
-    *(float *)((stack + (-52))) = (float)(f6);
-    goto L_82A6163C;
-L_82A615B0:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    f0 = (double)(*(const float *)((r10)));
-    *(float *)((stack + (-80))) = (float)(f0);
-    if (((r8) != (0))) goto L_82A615F0;
-    r8 = ((unsigned int)stack) + (-64);
-    *(float *)((stack + (-76))) = (float)(f0);
-    r10 = 0;
-    r7 = (unsigned int)(*(const unsigned __int64 *)((stack + (-80))));
-    *(unsigned __int64 *)((stack + (-72))) = (unsigned __int64)(r7);
-    *(unsigned int *)((r8)) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r8) + (4))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r8) + (8))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r8) + (12))) = (unsigned int)(r10);
-    goto L_82A6163C;
-L_82A615F0:
-    f12 = (double)(*(const float *)((r8)));
-    f11 = (double)(*(const float *)((r10)));
-    f10 = (double)(float)(f11 + f12);
-    *(float *)((stack + (-76))) = (float)(f10);
-    f9 = (double)(float)(f12 * f0);
-    f8 = (double)(float)(f12 * f13 + f11);
-    f7 = (double)(float)(f12 * f0 + f11);
-    *(float *)((stack + (-72))) = (float)(f8);
-    *(float *)((stack + (-68))) = (float)(f7);
-    *(float *)((stack + (-64))) = (float)(f9);
-    *(float *)((stack + (-60))) = (float)(f9);
-    *(float *)((stack + (-56))) = (float)(f9);
-    *(float *)((stack + (-52))) = (float)(f9);
-L_82A6163C:
-    r6 = 16;
-    r4 = ((unsigned int)stack) + (-80);
-    r3 = ((unsigned int)stack) + (-80);
-    r10 = ((unsigned int)stack) + (-64);
-    r8 = ((unsigned int)stack) + (-64);
-    *(float *)((stack + (-48))) = (float)(f13);
-    r7 = ((unsigned int)stack) + (-48);
-    *(float *)((stack + (-44))) = (float)(f0);
-    r5 = ((unsigned int)stack) + (-48);
-    *(float *)((stack + (-40))) = (float)(f0);
-    r31 = ((r11) & 0x0000003Cu);
-    *(float *)((stack + (-36))) = (float)(f0);
-    v61 = __lvrx((const void *)(r6), (int)(r4));
-    v60 = __lvlx((const void *)(r3), (int)(0));
-    v59 = __lvrx((const void *)(r6), (int)(r10));
-    v58 = __lvlx((const void *)(r8), (int)(0));
-    v63 = __lvrx((const void *)(r6), (int)(r7));
-    v62 = __lvlx((const void *)(r5), (int)(0));
-    v5 = __vor(v62, v63);
-    v0 = __vor(v58, v59);
-    v13 = __vor(v60, v61);
-    if (((r31) == (0))) goto L_82A61700;
-    if (((r29) <= (15))) goto L_82A61800;
-L_82A616B0:
-    v12 = __vmaddfp(v0, v5, v13);
-    v57 = v0;
-    v56 = __lvlx((const void *)(r9), (int)(0));
-    v63 = __vmulfp(v56, v13);
-    v57 = __vrlimi(v57, v0, 0xf, 1);
-    v0 = v57;
-    v13 = v12;
-    v13 = __vrlimi(v13, v12, 0xf, 1);
-    if (((r30) == (0))) goto L_82A616E0;
-    v55 = __lvlx((const void *)(r11), (int)(0));
-    v63 = __vaddfp(v63, v55);
-L_82A616E0:
-    v54 = __vspltw(v63, 0x0);
-    r29 = r29 + (-1);
-    r9 = r9 + (4);
-    __stvewx(v54, (void *)(r11), (int)(0));
-    r11 = r11 + (4);
-    r10 = ((r11) & 0x0000003Cu);
-    if (((r10) != (0))) goto L_82A616B0;
-L_82A61700:
-    if (((r29) <= (15))) goto L_82A61800;
-    r10 = ((r29 << 2) & 0xFFFFFFC0u);
-    r29 = (r29 & 0xFu);
-    if (((r10) == (0))) goto L_82A61800;
-    r10 = r10 + (-1);
-    r7 = r6;
-    r8 = (r10 >> 6);
-    r10 = r9 + (32);
-    r8 = r8 + (1);
-    r31 = 480;
-    r3 = 512;
-    r4 = 32;
-    r5 = 48;
-    ctr = r8;
-L_82A61740:
-    v53 = __lvrx((const void *)(r7), (int)(r9));
-    r8 = r10 + (-16);
-    r7 = r10 + (16);
-    v52 = __lvlx((const void *)(r9), (int)(0));
-    v51 = __lvlx((const void *)(r10), (int)(0));
-    v11 = __vor(v52, v53);
-    v50 = __lvrx((const void *)(r6), (int)(r10));
-    v7 = __vor(v51, v50);
-    v49 = __lvrx((const void *)(r6), (int)(r8));
-    v48 = __lvlx((const void *)(r8), (int)(0));
-    v47 = __lvrx((const void *)(r6), (int)(r7));
-    v8 = __vor(v48, v49);
-    v46 = __lvlx((const void *)(r7), (int)(0));
-    v6 = __vor(v46, v47);
-    __dcbt((int)(r31), (const void *)(r10));
-    __dcbt((int)(r3), (const void *)(r11));
-    if (((r30) == (0))) goto L_82A617BC;
-    v12 = *(const __vector4 *)(r11);
-    v12 = __vmaddfp(v11, v13, v12);
-    v11 = *(const __vector4 *)(((const char *)(r11) + (int)(r6)));
-    v13 = __vaddfp(v13, v0);
-    v10 = *(const __vector4 *)(((const char *)(r11) + (int)(r4)));
-    v9 = *(const __vector4 *)(((const char *)(r11) + (int)(r5)));
-    v11 = __vmaddfp(v8, v13, v11);
-    v13 = __vaddfp(v13, v0);
-    v10 = __vmaddfp(v7, v13, v10);
-    v13 = __vaddfp(v13, v0);
-    v9 = __vmaddfp(v6, v13, v9);
-    v13 = __vaddfp(v13, v0);
-    goto L_82A617DC;
-L_82A617BC:
-    v45 = __vaddfp(v13, v0);
-    v12 = __vmulfp(v11, v13);
-    v44 = __vaddfp(v45, v0);
-    v11 = __vmulfp(v8, v45);
-    v43 = __vaddfp(v44, v0);
-    v10 = __vmulfp(v7, v44);
-    v9 = __vmulfp(v6, v43);
-    v13 = __vaddfp(v43, v0);
-L_82A617DC:
-    *(__vector4 *)(((const char *)(r11) + (int)(r6))) = v11;
-    r7 = r6;
-    *(__vector4 *)(r11) = v12;
-    r9 = r9 + (64);
-    *(__vector4 *)(((const char *)(r11) + (int)(r4))) = v10;
-    r10 = r10 + (64);
-    *(__vector4 *)(((const char *)(r11) + (int)(r5))) = v9;
-    r11 = r11 + (64);
-    if (--ctr != 0) goto L_82A61740;
-L_82A61800:
-    if (((r29) == (0))) goto L_82A61850;
-    r10 = r9 - r11;
-    ctr = r29;
-L_82A61810:
-    v12 = __vmaddfp(v0, v5, v13);
-    v42 = v0;
-    v41 = __lvlx((const void *)(r10), (int)(r11));
-    v63 = __vmulfp(v41, v13);
-    v42 = __vrlimi(v42, v0, 0xf, 1);
-    v0 = v42;
-    v13 = v12;
-    v13 = __vrlimi(v13, v12, 0xf, 1);
-    if (((r30) == (0))) goto L_82A61840;
-    v40 = __lvlx((const void *)(r11), (int)(0));
-    v63 = __vaddfp(v63, v40);
-L_82A61840:
-    v39 = __vspltw(v63, 0x0);
-    __stvewx(v39, (void *)(r11), (int)(0));
-    r11 = r11 + (4);
-    if (--ctr != 0) goto L_82A61810;
-L_82A61850:
-    return;
+    struct {
+        float volume[4];
+        float delta[4];
+        float first[4];
+    } lanes;
+
+    __vector4 cur;
+    __vector4 step;
+    __vector4 unit;
+    __vector4 s;
+    unsigned int n;
+    unsigned int i;
+
+    if (singleVolume != 0) {
+        channels = 1;
+    }
+    switch (channels) {
+    case 1: {
+        const float *volumes = params->volumes;
+        const float *deltas = params->volumeDeltas;
+        lanes.volume[0] = params->volumes[0];
+        if (deltas == 0) {
+            lanes.volume[1] = lanes.volume[0];
+            memcpy(&lanes.volume[2], &lanes.volume[0], 8);
+            for (i = 0; i < 4; i++) {
+                lanes.delta[i] = 0.0f;
+            }
+        } else {
+            lanes.volume[1] = volumes[0] + deltas[0];
+            lanes.volume[2] = volumes[0] + deltas[0] * 2.0f;
+            lanes.volume[3] = volumes[0] + deltas[0] * 3.0f;
+            lanes.delta[0] = deltas[0] * 4.0f;
+            lanes.delta[1] = deltas[0] * 4.0f;
+            lanes.delta[2] = deltas[0] * 4.0f;
+            lanes.delta[3] = deltas[0] * 4.0f;
+        }
+        break;
+    }
+    case 2: {
+        float right = params->volumes[3];
+        const float *deltas = params->volumeDeltas;
+        const float *volumes = params->volumes;
+        lanes.volume[0] = params->volumes[0];
+        lanes.volume[1] = right;
+        if (deltas == 0) {
+            memcpy(&lanes.volume[2], &lanes.volume[0], 8);
+            for (i = 0; i < 4; i++) {
+                lanes.delta[i] = 0.0f;
+            }
+        } else {
+            lanes.volume[2] = volumes[0] + deltas[0];
+            lanes.volume[3] = volumes[3] + deltas[3];
+            lanes.delta[0] = deltas[0] * 2.0f;
+            lanes.delta[1] = deltas[3] * 2.0f;
+            lanes.delta[2] = deltas[0] * 2.0f;
+            lanes.delta[3] = deltas[3] * 2.0f;
+        }
+        break;
+    }
+    case 4: {
+        const float *volumes = params->volumes;
+        const float *deltas = params->volumeDeltas;
+        lanes.volume[0] = volumes[0];
+        lanes.volume[1] = volumes[5];
+        lanes.volume[2] = volumes[10];
+        lanes.volume[3] = volumes[15];
+        if (deltas == 0) {
+            for (i = 0; i < 4; i++) {
+                lanes.delta[i] = 0.0f;
+            }
+        } else {
+            lanes.delta[0] = deltas[0];
+            lanes.delta[1] = deltas[5];
+            lanes.delta[2] = deltas[10];
+            lanes.delta[3] = deltas[15];
+        }
+        break;
+    }
+    }
+    lanes.first[0] = 1.0f;
+    lanes.first[1] = 0.0f;
+    lanes.first[2] = 0.0f;
+    lanes.first[3] = 0.0f;
+    cur = __vor(__lvlx(lanes.volume, 0), __lvrx(lanes.volume, 16));
+    step = __vor(__lvlx(lanes.delta, 0), __lvrx(lanes.delta, 16));
+    unit = __vor(__lvlx(lanes.first, 0), __lvrx(lanes.first, 16));
+
+    if (((unsigned int)destination & 0x3c) != 0 && samples > 15) {
+        do {
+            s = __vmulfp(__lvlx(source, 0), cur);
+            cur = __vmaddfp(step, unit, cur);
+            step = __vrlimi(step, step, 15, 1);
+            cur = __vrlimi(cur, cur, 15, 1);
+            if (accumulate != 0) {
+                s = __vaddfp(s, __lvlx(destination, 0));
+            }
+            __stvewx(__vspltw(s, 0), destination, 0);
+            samples--;
+            source++;
+            destination++;
+        } while (((unsigned int)destination & 0x3c) != 0);
+    }
+    if (samples > 15) {
+        n = (samples & ~15) * sizeof(float);
+        samples &= 15;
+        for (i = 0; i < n; i += 16 * sizeof(float)) {
+            __vector4 s0 = __vor(__lvlx(source, 0), __lvrx(source, 16));
+            __vector4 s1 = __vor(__lvlx(source + 4, 0), __lvrx(source + 4, 16));
+            __vector4 s2 = __vor(__lvlx(source + 8, 0), __lvrx(source + 8, 16));
+            __vector4 s3 = __vor(__lvlx(source + 12, 0), __lvrx(source + 12, 16));
+            __vector4 o0, o1, o2, o3;
+            __dcbt(0, source + 128);
+            __dcbt(0, destination + 128);
+            if (accumulate != 0) {
+                o0 = __vmaddfp(s0, cur, *(__vector4 *)(destination + 0));
+                cur = __vaddfp(cur, step);
+                o1 = __vmaddfp(s1, cur, *(__vector4 *)(destination + 4));
+                cur = __vaddfp(cur, step);
+                o2 = __vmaddfp(s2, cur, *(__vector4 *)(destination + 8));
+                cur = __vaddfp(cur, step);
+                o3 = __vmaddfp(s3, cur, *(__vector4 *)(destination + 12));
+                cur = __vaddfp(cur, step);
+            } else {
+                o0 = __vmulfp(s0, cur);
+                cur = __vaddfp(cur, step);
+                o1 = __vmulfp(s1, cur);
+                cur = __vaddfp(cur, step);
+                o2 = __vmulfp(s2, cur);
+                cur = __vaddfp(cur, step);
+                o3 = __vmulfp(s3, cur);
+                cur = __vaddfp(cur, step);
+            }
+            *(__vector4 *)(destination + 0) = o0;
+            *(__vector4 *)(destination + 4) = o1;
+            *(__vector4 *)(destination + 8) = o2;
+            *(__vector4 *)(destination + 12) = o3;
+            source += 16;
+            destination += 16;
+        }
+    }
+    for (; samples != 0; samples--) {
+        s = __vmulfp(__lvlx(source, 0), cur);
+        cur = __vmaddfp(step, unit, cur);
+        step = __vrlimi(step, step, 15, 1);
+        cur = __vrlimi(cur, cur, 15, 1);
+        if (accumulate != 0) {
+            s = __vaddfp(s, __lvlx(destination, 0));
+        }
+        __stvewx(__vspltw(s, 0), destination, 0);
+        source++;
+        destination++;
+    }
 }
