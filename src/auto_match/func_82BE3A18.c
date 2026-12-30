@@ -103,7 +103,6 @@ static __forceinline void SetFlag400(Sub108_82BE3A18 *sub)
 
 unsigned int fn_82BE3A18(const ViewParams_82BE3A18 *params, int force)
 {
-    unsigned int err;
     unsigned __int64 dt;
     unsigned int queueErr;
     int queueOk;
@@ -138,92 +137,92 @@ unsigned int fn_82BE3A18(const ViewParams_82BE3A18 *params, int force)
         taskErr = 0;
         queueOk = 1;
         taskOk = 1;
-        if (force == 0 && dt <= 1) {
-            fn_82BEA230(lbl_8322B13C, "XMassiveAdClient::Update");
-            return 0xd0;
-        }
+        if (force != 0 || dt > 1) {
 
-        fn_82BE9510(0);
-        fn_82BE9548(0);
-        if (params != 0) {
-            ViewParams_82BE3A18 local;
-            void *a;
-            void *b;
-            void *c;
-            Rect_82BE3A18 *rect;
-            unsigned short w;
-            unsigned short h;
+            fn_82BE9510(0);
+            fn_82BE9548(0);
+            if (params != 0) {
+                ViewParams_82BE3A18 local;
+                void *a;
+                void *b;
+                void *c;
+                Rect_82BE3A18 *rect;
+                unsigned short w;
+                unsigned short h;
 
-            local = *params;
-            a = local.a;
-            fn_82BE9320(a);
-            b = local.b;
-            fn_82BE93D0(b);
-            c = local.c;
-            fn_82BE9460(c);
-            rect = local.rect;
-            w = local.width;
-            h = local.height;
-            if (rect != 0) {
-                fn_82BE9220(rect);
-                fn_82BE9510(1);
-                if (rect->right > (unsigned int)w || rect->bottom > (unsigned int)h) {
-                    fn_82BE9510(0);
+                local = *params;
+                a = local.a;
+                fn_82BE9320(a);
+                b = local.b;
+                fn_82BE93D0(b);
+                c = local.c;
+                fn_82BE9460(c);
+                rect = local.rect;
+                w = local.width;
+                h = local.height;
+                if (rect != 0) {
+                    fn_82BE9220(rect);
+                    fn_82BE9510(1);
+                    if (rect->right > (unsigned int)w || rect->bottom > (unsigned int)h) {
+                        fn_82BE9510(0);
+                    }
+                    if (rect->right == rect->left || rect->bottom == rect->top) {
+                        fn_82BE9510(0);
+                    }
                 }
-                if (rect->right == rect->left || rect->bottom == rect->top) {
-                    fn_82BE9510(0);
+                fn_82BE9190(w);
+                fn_82BE91C8(h);
+                if (a != 0 && b != 0 && c != 0 && rect != 0 && fn_82BE94F0() != 0) {
+                    fn_82BE9560();
+                    fn_82BE97E0(local.x, local.y, local.z);
+                    fn_82BE9548(1);
+                    fn_82BE99F0();
                 }
             }
-            fn_82BE9190(w);
-            fn_82BE91C8(h);
-            if (a != 0 && b != 0 && c != 0 && rect != 0 && fn_82BE94F0() != 0) {
-                fn_82BE9560();
-                fn_82BE97E0(local.x, local.y, local.z);
-                fn_82BE9548(1);
-                fn_82BE99F0();
-            }
-        }
 
-        fn_82BE8600(lbl_8322B1DC);
-        queueErr = lbl_8322B1DC->error;
-        if (queueErr != 0) {
-            queueOk = 0;
-            fn_82BE5240(lbl_8322B130, queueErr, lbl_82196582);
-        }
-        fn_82BE1E28(lbl_8322B130);
-        if (lbl_8322B130->task != 0) {
-            Task_82BE3A18 *task = lbl_8322B130->task;
-            if (task->active == 0) {
-                fn_82BE5240(lbl_8322B130, task->error, lbl_82196582);
-                taskOk = 0;
-                lbl_8322B130->task = 0;
-                if (lbl_8322B1C8 == 0) {
-                    lbl_8322B130->state = 0;
+            fn_82BE8600(lbl_8322B1DC);
+            queueErr = lbl_8322B1DC->error;
+            if (queueErr != 0) {
+                queueOk = 0;
+                fn_82BE5240(lbl_8322B130, queueErr, lbl_82196582);
+            }
+            fn_82BE1E28(lbl_8322B130);
+            if (lbl_8322B130->task != 0) {
+                Task_82BE3A18 *task = lbl_8322B130->task;
+                if (task->active == 0) {
+                    fn_82BE5240(lbl_8322B130, task->error, lbl_82196582);
+                    taskOk = 0;
+                    lbl_8322B130->task = 0;
+                    if (lbl_8322B1C8 == 0) {
+                        lbl_8322B130->state = 0;
+                    } else {
+                        lbl_8322B130->state = 0xb;
+                    }
                 } else {
-                    lbl_8322B130->state = 0xb;
-                }
-            } else {
-                taskOk = fn_82BEA938(task);
-                if (!taskOk) {
-                    taskErr = lbl_8322B130->task->error;
+                    taskOk = fn_82BEA938(task);
+                    if (!taskOk) {
+                        taskErr = lbl_8322B130->task->error;
+                    }
                 }
             }
+            if (lbl_8322B224 != 0 && lbl_8322B224->active != 0) {
+                fn_82BEE040(lbl_8322B224);
+            }
+            if (lbl_8322B130->interval > 0 &&
+                fn_82BEB678(&lbl_8322B130->timer) - lbl_8322B130->lastPoll > lbl_8322B130->interval &&
+                lbl_8322B130->state != 4) {
+                fn_82BE2308();
+                lbl_8322B130->lastPoll = fn_82BEB678(&lbl_8322B130->timer);
+            }
+            lbl_8322B130->prevTime = lbl_8322B130->curTime;
+            lbl_8322B130->curTime = 0;
+            fn_82BEA230(lbl_8322B13C, "XMassiveAdClient::Update");
+            if (!queueOk) {
+                return queueErr;
+            }
+            return taskOk ? 0 : taskErr;
         }
-        if (lbl_8322B224 != 0 && lbl_8322B224->active != 0) {
-            fn_82BEE040(lbl_8322B224);
-        }
-        if (lbl_8322B130->interval > 0 &&
-            fn_82BEB678(&lbl_8322B130->timer) - lbl_8322B130->lastPoll > lbl_8322B130->interval &&
-            lbl_8322B130->state != 4) {
-            fn_82BE2308();
-            lbl_8322B130->lastPoll = fn_82BEB678(&lbl_8322B130->timer);
-        }
-        lbl_8322B130->prevTime = lbl_8322B130->curTime;
-        lbl_8322B130->curTime = 0;
         fn_82BEA230(lbl_8322B13C, "XMassiveAdClient::Update");
-        if (!queueOk) {
-            return queueErr;
-        }
-        return taskOk ? 0 : taskErr;
+        return 0xd0;
     }
 }

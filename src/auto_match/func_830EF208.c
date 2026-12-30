@@ -1,274 +1,224 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Loop filter for one picture (or one field of it): horizontal then vertical
+   edges of the luma plane, then the same for both chroma planes. */
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+typedef void (*EdgeFilter_830EF208)(unsigned char *p, int stride, int strength, int len);
 
-void fn_830EF208(int param_1,uint param_2,uint param_3,uint param_4,int param_5)
+typedef struct MbInfo_830EF208 {
+    unsigned char flags; /* 0x80: coded as a whole, 0x7f: partial edge */
+    signed char top;
+    signed char left;
+    signed char right;
+    signed char cb;
+    signed char cr;
+} MbInfo_830EF208;
 
+typedef struct Decoder_830EF208 {
+    char pad0[0x88];
+    unsigned int mbWidth;  /* 0x0088 */
+    unsigned int mbHeight; /* 0x008C */
+    char pad90[0xcc - 0x90];
+    unsigned int strideY;  /* 0x00CC */
+    unsigned int strideUV; /* 0x00D0 */
+    char padD4[0xe4 - 0xd4];
+    unsigned int rowStrideY;  /* 0x00E4 */
+    unsigned int rowStrideUV; /* 0x00E8 */
+    char padEC[0xf8 - 0xec];
+    int strength; /* 0x00F8 */
+    char padFC[0xf88 - 0xfc];
+    MbInfo_830EF208 *mbInfo; /* 0x0F88 */
+    char padF8C[0x3e38 - 0xf8c];
+    EdgeFilter_830EF208 filterH; /* 0x3E38 */
+    EdgeFilter_830EF208 filterV; /* 0x3E3C */
+    char pad3E40[0x55b4 - 0x3e40];
+    int multiSlice; /* 0x55B4 */
+    char pad55B8[0x55d4 - 0x55b8];
+    int *sliceStart; /* 0x55D4 */
+} Decoder_830EF208;
+
+void fn_830EF208(Decoder_830EF208 *dec, unsigned char *pY, unsigned char *pU, unsigned char *pV,
+                 unsigned int field)
 {
-  byte bVar1;
-  byte bVar2;
-  uint uVar3;
-  uint uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  ulonglong uVar8;
-  longlong lVar9;
-  longlong lVar10;
-  longlong lVar11;
-  int iVar12;
-  byte *pbVar13;
-  uint uVar14;
-  uint uVar15;
-  int iVar16;
-  uint uVar17;
-  int iVar18;
-  int iVar19;
-  ulonglong uVar20;
-  uint uVar21;
-  ulonglong uVar22;
-  ulonglong uVar23;
-  uint uStack00000024;
-  uint uStack0000002c;
-  int iStack00000034;
-  uint uStack_cc;
-  uint uStack_c8;
-  uint uStack_c4;
-  int iStack_c0;
-  uint uStack_bc;
-  
-  uVar3 = *(uint *)(param_1 + 0x88);
-  uVar4 = *(uint *)(param_1 + 0xcc);
-  iVar5 = *(int *)(param_1 + 0xd0);
-  pbVar13 = *(byte **)(param_1 + 0xf88);
-  iVar6 = uVar3 * 6;
-  iVar7 = iVar5 << 1;
-  iVar19 = uVar4 << 1;
-  lVar11 = ((ulonglong)uVar4 & 0x1fffffff) * 8;
-  lVar9 = ((ulonglong)uVar4 & 0xfffffff) * 0x10;
-  lVar10 = ((ulonglong)uVar4 + ((ulonglong)uVar4 & 0x3fffffff) * 4 & 0x3fffffff) * 4;
-  if (param_5 == 0) {
-    uVar22 = 0;
-    uStack_cc = 0;
-    uStack_c8 = 1;
-  }
-  else {
-    uStack_cc = *(uint *)(param_1 + 0xd0);
-    uVar22 = (ulonglong)*(uint *)(param_1 + 0xcc);
-    uStack_c8 = 0x11;
-  }
-  uVar21 = *(uint *)(param_1 + 0x8c);
-  uVar8 = 0;
-  uStack_c4 = 0;
-  uStack00000024 = param_3;
-  uStack0000002c = param_4;
-  iStack00000034 = param_5;
-  if (uVar21 != 0) {
-    iStack_c0 = 0;
-    uStack_bc = param_2;
-    do {
-      if (*(int *)(param_1 + 0x55b4) == 0) {
-        iVar12 = -((uVar8 < (ulonglong)*(uint *)(param_1 + 0x8c) - 1) - 1);
-      }
-      else if ((uVar8 < ((ulonglong)*(uint *)(param_1 + 0x8c) - 1 & 0xffffffff)) &&
-              (*(int *)(*(int *)(param_1 + 0x55d4) + iStack_c0 + 4) == 0)) {
-        iVar12 = 0;
-      }
-      else {
-        iVar12 = 1;
-      }
-      uVar23 = (ulonglong)uStack_bc;
-      uVar14 = 0;
-      if (uVar3 != 0) {
-        do {
-          uVar20 = (ulonglong)(char)pbVar13[1];
-          uVar17 = (uint)(char)pbVar13[2];
-          bVar1 = pbVar13[param_5];
-          uVar15 = (uint)(char)pbVar13[3];
-          bVar2 = pbVar13[iVar6];
-          uVar8 = (ulonglong)bVar2;
-          if ((*pbVar13 & 0x80) == 0) {
-            (**(code **)(param_1 + 0x3e38))
-                      (uVar23 + uVar22 + lVar11,iVar19,*(undefined4 *)(param_1 + 0xf8),0x10);
-            if (iVar12 == 0) {
-              if ((uVar20 & 0xffffffff) != 0) {
-                (**(code **)(param_1 + 0x3e38))
-                          (((uVar20 & 0xffffffff) >> 1 & 0x7ffffff8) + uVar23 + uVar22 +
-                           ((ulonglong)uVar4 + ((ulonglong)uVar4 & 0x7fffffff) * 2 & 0x3fffffff) * 4
-                           ,iVar19,*(undefined4 *)(param_1 + 0xf8),(uVar20 & 0xf) << 3);
-              }
-              (**(code **)(param_1 + 0x3e38))
-                        (uVar23 + uVar22 + lVar9,iVar19,*(undefined4 *)(param_1 + 0xf8),0x10);
-              if (((bVar2 & 0x80) == 0) && ((bVar2 & 0x7f) != 0)) {
-                (**(code **)(param_1 + 0x3e38))
-                          (((uVar8 & 0x7f) >> 1 & 0x7ffffff8) + uVar23 + uVar22 + lVar10,iVar19,
-                           *(undefined4 *)(param_1 + 0xf8),(uVar8 & 0xf) << 3);
-              }
+    unsigned char *p;
+    unsigned int pitchUV;
+    unsigned int offUV;
+    unsigned int edgeMode;
+    unsigned int row;
+    unsigned char *rowY;
+    unsigned int nextRow;
+    unsigned int mbWidth;
+    unsigned int stride12UV;
+    unsigned int stride12Y;
+    unsigned int mbHeight;
+    unsigned int stride8UV;
+    MbInfo_830EF208 *info;
+    unsigned int pitchY;
+    unsigned int stride8Y;
+    unsigned int stride16Y;
+    unsigned int stride20Y;
+    unsigned int offY;
+    unsigned int col;
+    int lastRow;
+    int lastRow2;
+    unsigned int flags;
+    unsigned int partial;
+    unsigned int below;
+    int belowIntra;
+    unsigned int top;
+    unsigned int left;
+    unsigned int right;
+    unsigned char *rowU;
+    unsigned char *rowV;
+    unsigned char *qU;
+    unsigned char *qV;
+
+    mbWidth = dec->mbWidth;
+    info = dec->mbInfo;
+    nextRow = mbWidth * 6;
+    pitchY = dec->strideY * 2;
+    pitchUV = dec->strideUV * 2;
+    stride8Y = dec->strideY * 8;
+    stride8UV = dec->strideUV * 8;
+    stride12Y = dec->strideY * 12;
+    stride12UV = dec->strideUV * 12;
+    stride16Y = dec->strideY * 16;
+    stride20Y = dec->strideY * 20;
+
+    if (field != 0) {
+        offUV = dec->strideUV;
+        offY = dec->strideY;
+        edgeMode = 0x11;
+    } else {
+        offY = 0;
+        offUV = 0;
+        edgeMode = 1;
+    }
+
+    mbHeight = dec->mbHeight;
+    rowY = pY;
+    for (row = 0; row < mbHeight; row++) {
+        if (dec->multiSlice != 0) {
+            if (row < dec->mbHeight - 1 && dec->sliceStart[row + 1] == 0) {
+                lastRow = 0;
+            } else {
+                lastRow = 1;
             }
-            if (uVar14 != 0) {
-              (**(code **)(param_1 + 0x3e3c))
-                        (uVar23 + uVar22 + -5,iVar19,*(undefined4 *)(param_1 + 0xf8),8);
-            }
-            if (uVar17 != 0) {
-              (**(code **)(param_1 + 0x3e3c))
-                        ((longlong)(int)(uVar17 >> 4) * (longlong)(int)lVar11 + uVar23 + uVar22 + -1
-                         ,iVar19,*(undefined4 *)(param_1 + 0xf8),(uVar17 & 0xf) << 2);
-            }
-            (**(code **)(param_1 + 0x3e3c))
-                      (uVar22 + 3 + uVar23,iVar19,*(undefined4 *)(param_1 + 0xf8),8);
-            if (uVar15 != 0) {
-              iVar16 = (uVar15 & 0xf) << 2;
-              uVar8 = (longlong)(int)(uVar15 >> 4) * (longlong)(int)lVar11 + uVar23;
-LAB_830ef614:
-              (**(code **)(param_1 + 0x3e3c))
-                        (uVar8 + uVar22 + 7,iVar19,*(undefined4 *)(param_1 + 0xf8),iVar16);
-            }
-          }
-          else {
-            if ((bVar1 & 0x7f) != 0) {
-              (**(code **)(param_1 + 0x3e38))
-                        ((((ulonglong)bVar1 & 0x7f) >> 1 & 0x7ffffff8) + uVar23 + uVar22 + lVar11,
-                         iVar19,*(undefined4 *)(param_1 + 0xf8),((ulonglong)bVar1 & 0xf) << 3);
-            }
-            if (((iVar12 == 0) &&
-                ((**(code **)(param_1 + 0x3e38))
-                           (uVar23 + uVar22 + lVar9,iVar19,*(undefined4 *)(param_1 + 0xf8),0x10),
-                (bVar2 & 0x80) == 0)) && ((bVar2 & 0x7f) != 0)) {
-              (**(code **)(param_1 + 0x3e38))
-                        (((uVar8 & 0x7f) >> 1 & 0x7ffffff8) + uVar23 + uVar22 + lVar10,iVar19,
-                         *(undefined4 *)(param_1 + 0xf8),(uVar8 & 0xf) << 3);
-            }
-            if (uVar14 != 0) {
-              (**(code **)(param_1 + 0x3e3c))
-                        (uVar23 + uVar22 + -5,iVar19,*(undefined4 *)(param_1 + 0xf8),8);
-            }
-            if ((uVar17 == uStack_c8) || (uVar17 == 2)) {
-              (**(code **)(param_1 + 0x3e3c))
-                        (uVar23 + uVar22 + -1,iVar19,*(undefined4 *)(param_1 + 0xf8),8);
-            }
-            (**(code **)(param_1 + 0x3e3c))
-                      (uVar22 + 3 + uVar23,iVar19,*(undefined4 *)(param_1 + 0xf8),8);
-            if ((uVar15 == uStack_c8) || (uVar15 == 2)) {
-              iVar16 = 8;
-              uVar8 = uVar23;
-              goto LAB_830ef614;
-            }
-          }
-          uVar14 = uVar14 + 1;
-          pbVar13 = pbVar13 + 6;
-          uVar23 = uVar23 + 0x10;
-        } while (uVar14 < uVar3);
-        uVar8 = (ulonglong)uStack_c4;
-        param_5 = iStack00000034;
-      }
-      uStack_c4 = (int)uVar8 + 1;
-      iStack_c0 = iStack_c0 + 4;
-      uStack_bc = *(int *)(param_1 + 0xe4) + uStack_bc;
-      if (uVar21 <= uStack_c4) break;
-      uVar8 = (ulonglong)uStack_c4;
-    } while( true );
-  }
-  uVar3 = *(uint *)(param_1 + 0x8c);
-  uVar23 = 0;
-  uVar8 = (ulonglong)uStack00000024;
-  iVar19 = *(int *)(param_1 + 0xf88);
-  uVar22 = (ulonglong)uStack0000002c;
-  uVar4 = *(uint *)(param_1 + 0x88);
-  if (uVar3 != 0) {
-    iVar12 = 0;
-    do {
-      if (*(int *)(param_1 + 0x55b4) == 0) {
-        iVar16 = -((uVar23 < (ulonglong)*(uint *)(param_1 + 0x8c) - 1) - 1);
-        iVar18 = -((uVar23 < (ulonglong)*(uint *)(param_1 + 0x8c) - 2) - 1);
-      }
-      else {
-        if (((uVar23 & 0xffffffff) < (ulonglong)(*(int *)(param_1 + 0x8c) - 1)) &&
-           (*(int *)(*(int *)(param_1 + 0x55d4) + iVar12 + 4) == 0)) {
-          iVar16 = 0;
-          iVar18 = 0;
-          if (((uVar23 & 0xffffffff) < (ulonglong)(*(int *)(param_1 + 0x8c) - 2)) &&
-             (*(int *)(*(int *)(param_1 + 0x55d4) + iVar12 + 8) == 0)) {
-            iVar18 = 0;
-            goto LAB_830ef728;
-          }
+        } else {
+            lastRow = row >= dec->mbHeight - 1;
         }
-        else {
-          iVar18 = 1;
+        p = rowY;
+        for (col = 0; col < mbWidth; col++) {
+            flags = info->flags;
+            top = info->top;
+            left = info->left;
+            right = info->right;
+            partial = ((unsigned char *)info)[field] & 0x7f;
+            below = ((unsigned char *)info)[nextRow] & 0x7f;
+            belowIntra = ((unsigned char *)info)[nextRow] & 0x80;
+            if ((flags & 0x80) == 0) {
+                dec->filterH(p + offY + stride8Y, pitchY, dec->strength, 16);
+                if (!lastRow) {
+                    if (top != 0) {
+                        dec->filterH((top >> 4) * 8 + p + offY + stride12Y, pitchY, dec->strength,
+                                     (top & 0xf) * 8);
+                    }
+                    dec->filterH(p + offY + stride16Y, pitchY, dec->strength, 16);
+                    if (belowIntra == 0 && below != 0) {
+                        dec->filterH((below >> 4) * 8 + p + offY + stride20Y, pitchY, dec->strength,
+                                     (below & 0xf) * 8);
+                    }
+                }
+                if (col != 0) {
+                    dec->filterV(p + offY - 5, pitchY, dec->strength, 8);
+                }
+                if (left != 0) {
+                    dec->filterV((left >> 4) * stride8Y + p + offY - 1, pitchY, dec->strength,
+                                 (left & 0xf) * 4);
+                }
+                dec->filterV(p + offY + 3, pitchY, dec->strength, 8);
+                if (right != 0) {
+                    dec->filterV((right >> 4) * stride8Y + p + offY + 7, pitchY, dec->strength,
+                                 (right & 0xf) * 4);
+                }
+            } else {
+                if (partial != 0) {
+                    dec->filterH((partial >> 4) * 8 + p + offY + stride8Y, pitchY, dec->strength,
+                                 (partial & 0xf) * 8);
+                }
+                if (!lastRow) {
+                    dec->filterH(p + offY + stride16Y, pitchY, dec->strength, 16);
+                    if (belowIntra == 0 && below != 0) {
+                        dec->filterH((below >> 4) * 8 + p + offY + stride20Y, pitchY, dec->strength,
+                                     (below & 0xf) * 8);
+                    }
+                }
+                if (col != 0) {
+                    dec->filterV(p + offY - 5, pitchY, dec->strength, 8);
+                }
+                if (left == edgeMode || left == 2) {
+                    dec->filterV(p + offY - 1, pitchY, dec->strength, 8);
+                }
+                dec->filterV(p + offY + 3, pitchY, dec->strength, 8);
+                if (right == edgeMode || right == 2) {
+                    dec->filterV(p + offY + 7, pitchY, dec->strength, 8);
+                }
+            }
+            info++;
+            p += 16;
         }
-        iVar16 = iVar18;
-        iVar18 = 1;
-      }
-LAB_830ef728:
-      uVar21 = 0;
-      if (uVar4 != 0) {
-        lVar9 = uVar22 - uVar8;
-        uVar20 = uVar8;
-        do {
-          if (iVar16 == 0) {
-            lVar10 = (ulonglong)uStack_cc + (ulonglong)(uint)(iVar5 << 3);
-            (**(code **)(param_1 + 0x3e38))(lVar10 + uVar20,iVar7,*(undefined4 *)(param_1 + 0xf8),8)
-            ;
-            (**(code **)(param_1 + 0x3e38))
-                      (lVar10 + lVar9 + uVar20,iVar7,*(undefined4 *)(param_1 + 0xf8),8);
-          }
-          if (iVar18 == 0) {
-            if ((*(byte *)(iVar6 + iVar19 + 4) & 0xf0) != 0) {
-              (**(code **)(param_1 + 0x3e38))
-                        (uVar20 + uStack_cc + (ulonglong)(uint)(iVar5 * 0xc),iVar7,
-                         *(undefined4 *)(param_1 + 0xf8),8);
+        rowY += dec->rowStrideY;
+    }
+
+    mbHeight = dec->mbHeight;
+    rowU = pU;
+    info = dec->mbInfo;
+    rowV = pV;
+    mbWidth = dec->mbWidth;
+    for (row = 0; row < mbHeight; row++) {
+        if (dec->multiSlice != 0) {
+            if (row < dec->mbHeight - 1 && dec->sliceStart[row + 1] == 0) {
+                lastRow = 0;
+            } else {
+                lastRow = 1;
             }
-            if ((*(byte *)(iVar6 + iVar19 + 5) & 0xf0) != 0) {
-              (**(code **)(param_1 + 0x3e38))
-                        (lVar9 + uVar20 + (ulonglong)uStack_cc + (ulonglong)(uint)(iVar5 * 0xc),
-                         iVar7,*(undefined4 *)(param_1 + 0xf8),8);
+            if (lastRow == 0 && row < dec->mbHeight - 2 && dec->sliceStart[row + 2] == 0) {
+                lastRow2 = 0;
+            } else {
+                lastRow2 = 1;
             }
-          }
-          if (uVar21 != 0) {
-            (**(code **)(param_1 + 0x3e3c))
-                      (((ulonglong)uStack_cc - 5) + uVar20,iVar7,*(undefined4 *)(param_1 + 0xf8),4);
-            (**(code **)(param_1 + 0x3e3c))
-                      (((ulonglong)uStack_cc - 5) + lVar9 + uVar20,iVar7,
-                       *(undefined4 *)(param_1 + 0xf8),4);
-          }
-          if ((*(byte *)(iVar19 + 4) & 0xf) != 0) {
-            (**(code **)(param_1 + 0x3e3c))
-                      (uVar20 + uStack_cc + -1,iVar7,*(undefined4 *)(param_1 + 0xf8),4);
-          }
-          if ((*(byte *)(iVar19 + 5) & 0xf) != 0) {
-            (**(code **)(param_1 + 0x3e3c))
-                      (lVar9 + uVar20 + (ulonglong)uStack_cc + -1,iVar7,
-                       *(undefined4 *)(param_1 + 0xf8),4);
-          }
-          uVar21 = uVar21 + 1;
-          iVar19 = iVar19 + 6;
-          uVar20 = uVar20 + 8;
-        } while (uVar21 < uVar4);
-      }
-      uVar23 = uVar23 + 1;
-      iVar12 = iVar12 + 4;
-      uVar8 = *(uint *)(param_1 + 0xe8) + uVar8;
-      uVar22 = *(uint *)(param_1 + 0xe8) + uVar22;
-    } while ((uVar23 & 0xffffffff) < (ulonglong)uVar3);
-  }
-  return;
+        } else {
+            lastRow = row >= dec->mbHeight - 1;
+            lastRow2 = row >= dec->mbHeight - 2;
+        }
+        qU = rowU;
+        qV = rowV;
+        for (col = 0; col < mbWidth; col++) {
+            if (!lastRow) {
+                dec->filterH(qU + offUV + stride8UV, pitchUV, dec->strength, 8);
+                dec->filterH(qV + offUV + stride8UV, pitchUV, dec->strength, 8);
+            }
+            if (!lastRow2) {
+                if ((signed char)(((MbInfo_830EF208 *)((unsigned char *)info + nextRow))->cb & ~0xf) != 0) {
+                    dec->filterH(qU + offUV + stride12UV, pitchUV, dec->strength, 8);
+                }
+                if ((signed char)(((MbInfo_830EF208 *)((unsigned char *)info + nextRow))->cr & ~0xf) != 0) {
+                    dec->filterH(qV + offUV + stride12UV, pitchUV, dec->strength, 8);
+                }
+            }
+            if (col != 0) {
+                dec->filterV(qU + offUV - 5, pitchUV, dec->strength, 4);
+                dec->filterV(qV + offUV - 5, pitchUV, dec->strength, 4);
+            }
+            if ((info->cb & 0xf) != 0) {
+                dec->filterV(qU + offUV - 1, pitchUV, dec->strength, 4);
+            }
+            if ((info->cr & 0xf) != 0) {
+                dec->filterV(qV + offUV - 1, pitchUV, dec->strength, 4);
+            }
+            info++;
+            qU += 8;
+            qV += 8;
+        }
+        rowU += dec->rowStrideUV;
+        rowV += dec->rowStrideUV;
+    }
 }

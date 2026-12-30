@@ -1,142 +1,111 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Ctx_82E9E258 {
+    char pad000[0x564];
+    int refStride;
+    char pad568[0x618 - 0x568];
+    int mcParam;
+    char pad61c[0x9b8 - 0x61c];
+    void (*mc1)(unsigned char *ref, int refStride, void *dst, int dstStride, int dx, int dy, int mode,
+                int param, int size);
+    int pad9bc;
+    void (*mc2)(unsigned char *ref, int refStride, void *dst, int dstStride, int dx, int dy, int mode,
+                int param, int size);
+    char pad9c4[0xa2c - 0x9c4];
+    int maxX;
+    int maxY;
+    char padA34[0xb1c - 0xa34];
+    void (*avg)(void *a, int aStride, void *b, int bStride, void *dst, int dstStride, int w, int h);
+} Ctx_82E9E258;
 
-extern int fn_82E9AB00();
-extern unsigned int lbl_831898B8;
+typedef struct Metrics_82E9E258 {
+    int pad[3];
+    int (*sad)(void *src, int srcStride, void *dst, int dstStride, int size);
+} Metrics_82E9E258;
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+extern int fn_82E9AB00(Ctx_82E9E258 *ctx, int dx, int dy, const int *costTab);
+extern int lbl_831898B8[];
 
-void fn_82E9E258(int param_1,undefined8 param_2,uint param_3,undefined8 param_4,int *param_5,
-                int param_6,int param_7,int param_8)
-
+static __forceinline int AbsInt(int v)
 {
-  code *pcVar1;
-  uint uVar2;
-  uint uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  longlong lVar9;
-  int iVar10;
-  int iVar11;
-  int *piVar12;
-  uint uVar13;
-  uint uVar14;
-  uint uStack00000024;
-  int in_stack_00000054;
-  int in_stack_0000005c;
-  undefined4 in_stack_00000064;
-  int in_stack_0000006c;
-  int in_stack_00000074;
-  int in_stack_0000007c;
-  int *in_stack_00000084;
-  int *in_stack_0000008c;
-  int *in_stack_00000094;
-  
-  pcVar1 = *(code **)(in_stack_0000007c + 0xc);
-  iVar11 = 0;
-  iVar10 = 0;
-  lVar9 = 4;
-  piVar12 = param_5;
-  uStack00000024 = param_3;
-  do {
-    uVar14 = *piVar12 + param_6;
-    uVar13 = piVar12[1] + param_7;
-    if (((int)uVar14 < *(int *)(param_1 + 0xa2c)) && (-*(int *)(param_1 + 0xa2c) <= (int)uVar14)) {
-      if (((int)uVar13 < *(int *)(param_1 + 0xa30)) && (-*(int *)(param_1 + 0xa30) <= (int)uVar13))
-      {
-        if (in_stack_0000006c == 1) {
-          (**(code **)(param_1 + 0x9b8))();
+    return v < 0 ? -v : v;
+}
+
+void fn_82E9E258(Ctx_82E9E258 *ctx, void *src, unsigned char *ref, void *pred, const int *offsets, int baseX,
+                 int baseY, int bestCost, int predX, int predY, void *tmpBuf, int subpelMode,
+                 const int *costTab, Metrics_82E9E258 *metrics, int *outX, int *outY, int *outCost)
+{
+    int (*sad)(void *, int, void *, int, int) = metrics->sad;
+    int bestDx = 0;
+    int bestDy = 0;
+    const int *p = offsets;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        int x = p[0] + baseX;
+        int y = p[1] + baseY;
+
+        if (x < ctx->maxX && x >= -ctx->maxX && y < ctx->maxY && y >= -ctx->maxY) {
+            unsigned char *refPtr = ref + (y >> 2) * ctx->refStride + (x >> 2);
+            int sadCost;
+            int mvCost;
+
+            if (subpelMode == 1) {
+                ctx->mc1(refPtr, ctx->refStride, tmpBuf, 16, x & 3, y & 3, 1, ctx->mcParam, 16);
+            } else {
+                ctx->mc2(refPtr, ctx->refStride, tmpBuf, 16, x & 3, y & 3, subpelMode, ctx->mcParam, 16);
+            }
+            ctx->avg(tmpBuf, 16, pred, 16, tmpBuf, 16, 16, 16);
+            sadCost = sad(src, 16, tmpBuf, 16, 16);
+            sadCost += fn_82E9AB00(ctx, x - predX, y - predY, costTab);
+            if (sadCost < bestCost) {
+                bestDx = p[0];
+                bestDy = p[1];
+                bestCost = sadCost;
+            }
         }
-        else {
-          (**(code **)(param_1 + 0x9c0))
-                    ((longlong)((int)uVar13 >> 2) * (longlong)*(int *)(param_1 + 0x564) +
-                     (longlong)((int)uVar14 >> 2) + (ulonglong)uStack00000024,
-                     *(int *)(param_1 + 0x564),in_stack_00000064,0x10,uVar14 & 3,uVar13 & 3,
-                     in_stack_0000006c,*(undefined4 *)(param_1 + 0x618));
-        }
-        (**(code **)(param_1 + 0xb1c))
-                  (in_stack_00000064,0x10,param_4,0x10,in_stack_00000064,0x10,0x10,0x10);
-        iVar4 = (*pcVar1)(param_2,0x10,in_stack_00000064,0x10,0x10);
-        iVar5 = fn_82E9AB00(param_1,uVar14 - in_stack_00000054,uVar13 - in_stack_0000005c,
-                            in_stack_00000074);
-        if (iVar5 + iVar4 < param_8) {
-          iVar11 = *piVar12;
-          iVar10 = piVar12[1];
-          param_8 = iVar5 + iVar4;
-        }
-      }
+        p += 2;
     }
-    lVar9 = lVar9 + -1;
-    piVar12 = piVar12 + 2;
-  } while (lVar9 != 0);
-  param_5 = param_5 + 8;
-  iVar5 = 0;
-  iVar4 = 0;
-  lVar9 = 4;
-  do {
-    uVar14 = *param_5 + iVar11 + param_6;
-    uVar13 = param_5[1] + iVar10 + param_7;
-    if (((int)uVar14 < *(int *)(param_1 + 0xa2c)) && (-*(int *)(param_1 + 0xa2c) <= (int)uVar14)) {
-      if (((int)uVar13 < *(int *)(param_1 + 0xa30)) && (-*(int *)(param_1 + 0xa30) <= (int)uVar13))
-      {
-        if (in_stack_0000006c == 1) {
-          (**(code **)(param_1 + 0x9b8))();
+
+    baseX += bestDx;
+    baseY += bestDy;
+    bestDy = 0;
+    bestDx = 0;
+    p = offsets + 8;
+
+    for (i = 0; i < 4; i++) {
+        int x = p[0] + baseX;
+        int y = p[1] + baseY;
+
+        if (x < ctx->maxX && x >= -ctx->maxX && y < ctx->maxY && y >= -ctx->maxY) {
+            unsigned char *refPtr = ref + (y >> 2) * ctx->refStride + (x >> 2);
+            int sadCost;
+            int mvCost;
+            int ax;
+            int ay;
+
+            if (subpelMode == 1) {
+                ctx->mc1(refPtr, ctx->refStride, tmpBuf, 16, x & 3, y & 3, 1, ctx->mcParam, 16);
+            } else {
+                ctx->mc2(refPtr, ctx->refStride, tmpBuf, 16, x & 3, y & 3, subpelMode, ctx->mcParam, 16);
+            }
+            ctx->avg(tmpBuf, 16, pred, 16, tmpBuf, 16, 16, 16);
+            sadCost = sad(src, 16, tmpBuf, 16, 16);
+            ax = AbsInt(x - predX);
+            ay = AbsInt(y - predY);
+            if (ax <= 0x9e && ay <= 0x9e) {
+                mvCost = costTab[lbl_831898B8[ay]] + costTab[lbl_831898B8[ax]];
+            } else {
+                mvCost = costTab[5] << 1;
+            }
+            if (mvCost + sadCost < bestCost) {
+                bestDx = p[0];
+                bestDy = p[1];
+                bestCost = mvCost + sadCost;
+            }
         }
-        else {
-          (**(code **)(param_1 + 0x9c0))
-                    ((longlong)((int)uVar13 >> 2) * (longlong)*(int *)(param_1 + 0x564) +
-                     (longlong)((int)uVar14 >> 2) + (ulonglong)uStack00000024,
-                     *(int *)(param_1 + 0x564),in_stack_00000064,0x10,uVar14 & 3,uVar13 & 3,
-                     in_stack_0000006c,*(undefined4 *)(param_1 + 0x618));
-        }
-        (**(code **)(param_1 + 0xb1c))
-                  (in_stack_00000064,0x10,param_4,0x10,in_stack_00000064,0x10,0x10,0x10);
-        iVar6 = (*pcVar1)(param_2,0x10,in_stack_00000064,0x10,0x10);
-        uVar2 = (int)(uVar14 - in_stack_00000054) >> 0x1f;
-        uVar3 = (int)(uVar13 - in_stack_0000005c) >> 0x1f;
-        iVar8 = (uVar14 - in_stack_00000054 ^ uVar2) - uVar2;
-        iVar7 = (uVar13 - in_stack_0000005c ^ uVar3) - uVar3;
-        if ((iVar8 < 0x9f) && (iVar7 < 0x9f)) {
-          iVar7 = *(int *)((&lbl_831898B8)[iVar7] * 4 + in_stack_00000074) +
-                  *(int *)((&lbl_831898B8)[iVar8] * 4 + in_stack_00000074);
-        }
-        else {
-          iVar7 = *(int *)(in_stack_00000074 + 0x14) << 1;
-        }
-        if (iVar7 + iVar6 < param_8) {
-          iVar4 = *param_5;
-          iVar5 = param_5[1];
-          param_8 = iVar7 + iVar6;
-        }
-      }
+        p += 2;
     }
-    lVar9 = lVar9 + -1;
-    param_5 = param_5 + 2;
-  } while (lVar9 != 0);
-  *in_stack_00000084 = iVar4 + iVar11 + param_6;
-  *in_stack_0000008c = iVar5 + iVar10 + param_7;
-  *in_stack_00000094 = param_8;
-  return;
+
+    *outX = bestDx + baseX;
+    *outY = bestDy + baseY;
+    *outCost = bestCost;
 }

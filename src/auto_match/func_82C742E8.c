@@ -1,355 +1,320 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Dec_82C742E8 {
+    unsigned char pad0000[0x124];
+    int valid; /* 0x0124 */
+    unsigned char pad0128[0xec0 - 0x128];
+    void *src1Y; /* 0x0ec0 */
+    void *src1U; /* 0x0ec4 */
+    void *src1V; /* 0x0ec8 */
+    void *src2Y; /* 0x0ecc */
+    void *src2U; /* 0x0ed0 */
+    void *src2V; /* 0x0ed4 */
+    void *tmp1Y; /* 0x0ed8 */
+    void *tmp1U; /* 0x0edc */
+    void *tmp1V; /* 0x0ee0 */
+    unsigned char pad0EE4[0xef8 - 0xee4];
+    void *outY;  /* 0x0ef8 */
+    void *outU;  /* 0x0efc */
+    void *outV;  /* 0x0f00 */
+    void *tmp2Y; /* 0x0f04 */
+    void *tmp2U; /* 0x0f08 */
+    void *tmp2V; /* 0x0f0c */
+    unsigned char pad0F10[0x3c08 - 0xf10];
+    int numLayers; /* 0x3c08 */
+    int width;     /* 0x3c0c */
+    int height;    /* 0x3c10 */
+    unsigned char pad3C14[0x3c20 - 0x3c14];
+    int strideW; /* 0x3c20 */
+    int strideH; /* 0x3c24 */
+    unsigned char pad3C28[0x3c44 - 0x3c28];
+    int warpType; /* 0x3c44 */
+    int pad3C48;
+    void *filter;        /* 0x3c4c */
+    int effectType;      /* 0x3c50 */
+    int firstCount;      /* 0x3c54 */
+    float *firstParams;  /* 0x3c58 */
+    int secondCount;     /* 0x3c5c */
+    float *secondParams; /* 0x3c60 */
+    int effectFlag;      /* 0x3c64 */
+    int warpType1;       /* 0x3c68 */
+    int warpType2;       /* 0x3c6c */
+    float prevA[7];      /* 0x3c70 */
+    float prevB[7];      /* 0x3c8c */
+} Dec_82C742E8;
 
-extern int fn_82C45200();
-extern void fn_82C6E7B0();
-extern int fn_82C6E8E0();
-extern int fn_82C6F130();
-extern int fn_82C6F290();
-extern int fn_82C73C88();
-extern int fn_82CC0E98();
-extern int fn_82CC1258();
-extern int fn_82CC1600();
-extern int fn_82CC1848();
-extern int fn_82CC1E70();
-extern int fn_82CC2510();
-extern int fn_82CC2BD8();
-extern int fn_82CC3240();
+extern int fn_82C45200(Dec_82C742E8 *d, float *p0, float *p1, float *p2, float *p3, float *p4, float *p5,
+                       float *p6);
+extern int fn_82C6F290(Dec_82C742E8 *d, int *effectType, int *firstCount, float *firstParams,
+                       int *secondCount, float *secondParams, int *flag);
+extern int fn_82C6F130(Dec_82C742E8 *d, void *s0, void *s1, void *s2, void *d0, void *d1, void *d2, double sx,
+                       double rx, double tx, double ry, double sy, double ty, double scale);
+extern int fn_82C73C88(void *filter, int width, int height, int mode, int count, const float *params,
+                       void *p0, void *p1, void *p2, void *p3, void *p4, void *p5, void *p6, void *p7,
+                       void *p8);
+extern void fn_82C6E7B0(void *a, void *b, void *dst, int count);
+extern void fn_82C6E8E0(void *a, void *b, void *dst, int count);
+extern void fn_82CC2510(int w, int h, void *s0, void *s1, void *s2, void *s3, void *s4, void *s5, void *d0,
+                        void *d1, void *d2, int a1, int a2);
+extern void fn_82CC3240(int w, int h, void *s0, void *s1, void *s2, void *s3, void *s4, void *s5, void *d0,
+                        void *d1, void *d2, int a1, int a2);
+extern void fn_82CC2BD8(int w, int h, void *s0, void *s1, void *s2, void *s3, void *s4, void *s5, void *d0,
+                        void *d1, void *d2, int a1, int a2);
+extern void fn_82CC1E70(int w, int h, void *s0, void *s1, void *s2, void *s3, void *s4, void *s5, void *d0,
+                        void *d1, void *d2, int a1, int a2);
+extern void fn_82CC1848(int w, int h, void *s0, void *s1, void *s2, void *s3, void *s4, void *s5, void *d0,
+                        void *d1, void *d2, int a1, int a2);
+extern void fn_82CC1600(int w, int h, void *s0, void *s1, void *s2, void *s3, void *s4, void *s5, void *d0,
+                        void *d1, void *d2, int a1, int a2);
+extern void fn_82CC1258(int w, int h, void *s0, void *s1, void *s2, void *s3, void *s4, void *s5, void *d0,
+                        void *d1, void *d2, int a1, int a2);
+extern void fn_82CC0E98(int w, int h, void *s0, void *s1, void *s2, void *s3, void *s4, void *s5, void *d0,
+                        void *d1, void *d2, int a1, int a2);
 
-/* WARNING: Inlined function: __savegprlr_24 */
-/* WARNING: Inlined function: __savefpr_27 */
-/* WARNING: Inlined function: __restfpr_27 */
-
-int fn_82C742E8(void *param_1,int param_2)
-
+int fn_82C742E8(Dec_82C742E8 *d, int oldLayers)
 {
-  int iVar1;
-  float *pfVar2;
-  void *pvVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 uVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  undefined4 uVar9;
-  int iVar10;
-  int iVar11;
-  int *piVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  double dVar17;
-  double dVar18;
-  double dVar19;
-  double dVar20;
-  double dVar21;
-  double dVar22;
-  double dVar23;
-  double dVar24;
-  double dVar25;
-  float fStack_b0;
-  float fStack_ac;
-  float fStack_a8;
-  float fStack_a4;
-  float fStack_a0;
-  float fStack_9c;
-  float fStack_98;
-  float fStack_94;
-  float fStack_90;
-  float fStack_8c;
-  float fStack_88;
-  float fStack_84;
-  float fStack_80;
-  float fStack_7c;
-  longlong lStack_78;
-  
-  if (param_1 == (void *)0x0) {
-    return -3;
-  }
-  iVar10 = fn_82C45200(param_1,&fStack_9c,&fStack_98,&fStack_a0,&fStack_94,&fStack_90,&fStack_a4,
-                       &fStack_a8);
-  if (iVar10 != 0) {
-    return iVar10;
-  }
-  iVar10 = *(int *)((int)param_1 + 0x3c44);
-  if ((*(int *)((int)param_1 + 0x3c08) == 2) &&
-     (iVar11 = fn_82C45200(param_1,&fStack_7c,&fStack_88,&fStack_8c,&fStack_84,&fStack_80,&fStack_ac
-                           ,&fStack_b0), iVar11 != 0)) {
-    return iVar11;
-  }
-  piVar12 = (int *)((int)param_1 + 0x3c50);
-  iVar11 = fn_82C6F290(param_1,piVar12,(int *)((int)param_1 + 0x3c54),
-                       *(void **)((int)param_1 + 0x3c58),(undefined4 *)((int)param_1 + 0x3c5c),
-                       *(void **)((int)param_1 + 0x3c60),(void *)((int)param_1 + 0x3c64));
-  if (iVar11 != 0) {
-    return iVar11;
-  }
-  iVar11 = *piVar12;
-  if (iVar11 < 1) {
-LAB_82c744fc:
-    dVar20 = (double)fStack_a4;
-    dVar17 = (double)fStack_a0;
-    dVar14 = (double)fStack_9c;
-    dVar13 = (double)fStack_a8;
-  }
-  else {
-    iVar1 = *(int *)((int)param_1 + 0x3c54);
-    if (iVar1 == 2) {
-      dVar20 = (double)fStack_a4;
-      dVar17 = (double)fStack_a0;
-      dVar14 = (double)fStack_9c;
-      fStack_a8 = **(float **)((int)param_1 + 0x3c58);
-      dVar13 = (double)fStack_a8;
-      fStack_b0 = (*(float **)((int)param_1 + 0x3c58))[1];
+    float a00, a01, tx, a10, a11, ty, scale;
+    float b00, b01, btx, b10, b11, bty, bscale;
+    int warpType;
+    int rc;
+    void *dst0;
+    void *dst1;
+    void *dst2;
+
+    if (d == 0) {
+        return -3;
     }
-    else {
-      if (iVar1 == 7) {
-        pfVar2 = *(float **)((int)param_1 + 0x3c58);
-        iVar10 = *(int *)((int)param_1 + 0x3c68);
-        *(undefined4 *)((int)param_1 + 0x3c08) = 1;
-        fStack_9c = *pfVar2;
-        fStack_98 = pfVar2[1];
-        fStack_a0 = pfVar2[2];
-        fStack_94 = pfVar2[3];
-        fStack_90 = pfVar2[4];
-        fStack_a4 = pfVar2[5];
-        fStack_a8 = pfVar2[6];
-        goto LAB_82c744fc;
-      }
-      if (iVar1 != 0xe) {
-        return 1;
-      }
-      pfVar2 = *(float **)((int)param_1 + 0x3c58);
-      iVar10 = *(int *)((int)param_1 + 0x3c6c);
-      *(undefined4 *)((int)param_1 + 0x3c08) = 2;
-      fStack_9c = *pfVar2;
-      dVar14 = (double)fStack_9c;
-      fStack_98 = pfVar2[1];
-      fStack_a0 = pfVar2[2];
-      dVar17 = (double)fStack_a0;
-      fStack_94 = pfVar2[3];
-      fStack_90 = pfVar2[4];
-      fStack_a4 = pfVar2[5];
-      dVar20 = (double)fStack_a4;
-      fStack_a8 = pfVar2[6];
-      dVar13 = (double)fStack_a8;
-      fStack_7c = pfVar2[7];
-      fStack_88 = pfVar2[8];
-      fStack_8c = pfVar2[9];
-      fStack_84 = pfVar2[10];
-      fStack_80 = pfVar2[0xb];
-      fStack_ac = pfVar2[0xc];
-      fStack_b0 = pfVar2[0xd];
+
+    rc = fn_82C45200(d, &a00, &a01, &tx, &a10, &a11, &ty, &scale);
+    if (rc != 0) {
+        return rc;
     }
-  }
-  pvVar3 = *(void **)((int)param_1 + 0xef8);
-  uVar4 = *(undefined4 *)((int)param_1 + 0xefc);
-  uVar5 = *(undefined4 *)((int)param_1 + 0xf00);
-  if (*(int *)((int)param_1 + 0x3c08) == 2) {
-    pvVar3 = *(void **)((int)param_1 + 0xed8);
-    uVar4 = *(undefined4 *)((int)param_1 + 0xedc);
-    uVar5 = *(undefined4 *)((int)param_1 + 0xee0);
-  }
-  dVar25 = 0.0;
-  dVar24 = 1.0;
-  dVar23 = 1.0;
-  dVar22 = 90.0;
-  dVar21 = 0.0;
-  if ((((((dVar14 != (double)*(float *)((int)param_1 + 0x3c70)) ||
-         (fStack_98 != *(float *)((int)param_1 + 0x3c74))) ||
-        (dVar17 != (double)*(float *)((int)param_1 + 0x3c78))) ||
-       ((fStack_94 != *(float *)((int)param_1 + 0x3c7c) ||
-        (fStack_90 != *(float *)((int)param_1 + 0x3c80))))) ||
-      (((dVar20 != (double)*(float *)((int)param_1 + 0x3c84) ||
-        ((dVar13 != (double)*(float *)((int)param_1 + 0x3c88) ||
-         (*(int *)((int)param_1 + 0x124) == 0)))) || (param_2 != *(int *)((int)param_1 + 0x3c08)))))
-     || (iVar11 == 0x12)) {
-    if (iVar11 == 0x12) {
-      iVar11 = *(int *)((int)param_1 + 0x3c60);
-      if (((*(float *)(iVar11 + 0x10) == 0.0) && (*(float *)(iVar11 + 8) <= 90.0)) ||
-         ((*(float *)(iVar11 + 0x10) == 1.0 && (90.0 < *(float *)(iVar11 + 8))))) goto LAB_82c74680;
+
+    warpType = d->warpType;
+    if (d->numLayers == 2) {
+        rc = fn_82C45200(d, &b00, &b01, &btx, &b10, &b11, &bty, &bscale);
+        if (rc != 0) {
+            return rc;
+        }
     }
-    dVar15 = dVar24;
-    dVar16 = dVar25;
-    dVar18 = dVar25;
-    dVar19 = dVar24;
-    if ((iVar10 != 0) && (dVar15 = dVar14, dVar19 = dVar14, iVar10 != 1)) {
-      dVar16 = (double)fStack_98;
-      dVar18 = (double)fStack_94;
-      dVar19 = (double)fStack_90;
+
+    rc = fn_82C6F290(d, &d->effectType, &d->firstCount, d->firstParams, &d->secondCount, d->secondParams,
+                     &d->effectFlag);
+    if (rc != 0) {
+        return rc;
     }
-    iVar10 = fn_82C6F130(dVar15,dVar16,dVar17,dVar18,dVar19,dVar20,dVar13,param_1,
-                         *(undefined4 *)((int)param_1 + 0xec0),*(undefined4 *)((int)param_1 + 0xec4)
-                         ,*(undefined4 *)((int)param_1 + 0xec8),pvVar3,uVar4,uVar5);
-    if (iVar10 != 0) {
-      return iVar10;
+
+    if (d->effectType > 0) {
+        switch (d->firstCount) {
+        case 2:
+            scale = d->firstParams[0];
+            bscale = d->firstParams[1];
+            break;
+        case 7:
+            d->numLayers = 1;
+            a00 = d->firstParams[0];
+            a01 = d->firstParams[1];
+            tx = d->firstParams[2];
+            a10 = d->firstParams[3];
+            a11 = d->firstParams[4];
+            ty = d->firstParams[5];
+            scale = d->firstParams[6];
+            warpType = d->warpType1;
+            break;
+        case 14:
+            d->numLayers = 2;
+            a00 = d->firstParams[0];
+            a01 = d->firstParams[1];
+            tx = d->firstParams[2];
+            a10 = d->firstParams[3];
+            a11 = d->firstParams[4];
+            ty = d->firstParams[5];
+            scale = d->firstParams[6];
+            b00 = d->firstParams[7];
+            b01 = d->firstParams[8];
+            btx = d->firstParams[9];
+            b10 = d->firstParams[10];
+            b11 = d->firstParams[11];
+            bty = d->firstParams[12];
+            bscale = d->firstParams[13];
+            warpType = d->warpType2;
+            break;
+        default:
+            return 1;
+        }
     }
-    dVar13 = (double)fStack_a8;
-    dVar20 = (double)fStack_a4;
-    dVar17 = (double)fStack_a0;
-    dVar14 = (double)fStack_9c;
-  }
-LAB_82c74680:
-  *(float *)((int)param_1 + 0x3c70) = (float)dVar14;
-  *(float *)((int)param_1 + 0x3c74) = fStack_98;
-  *(float *)((int)param_1 + 0x3c78) = (float)dVar17;
-  *(float *)((int)param_1 + 0x3c7c) = fStack_94;
-  *(float *)((int)param_1 + 0x3c80) = fStack_90;
-  *(float *)((int)param_1 + 0x3c84) = (float)dVar20;
-  *(float *)((int)param_1 + 0x3c88) = (float)dVar13;
-  if (*(int *)((int)param_1 + 0x3c08) != 2) goto LAB_82c74824;
-  dVar13 = (double)fStack_7c;
-  if ((((((dVar13 != (double)*(float *)((int)param_1 + 0x3c8c)) ||
-         (fStack_88 != *(float *)((int)param_1 + 0x3c90))) ||
-        ((double)fStack_8c != (double)*(float *)((int)param_1 + 0x3c94))) ||
-       (((fStack_84 != *(float *)((int)param_1 + 0x3c98) ||
-         (fStack_80 != *(float *)((int)param_1 + 0x3c9c))) ||
-        ((fStack_ac != *(float *)((int)param_1 + 0x3ca0) ||
-         ((fStack_b0 != *(float *)((int)param_1 + 0x3ca4) || (*(int *)((int)param_1 + 0x124) == 0)))
-         ))))) || (param_2 != 2)) || (*piVar12 == 0x12)) {
-    if (*piVar12 == 0x12) {
-      iVar10 = *(int *)((int)param_1 + 0x3c60);
-      if ((((double)*(float *)(iVar10 + 0x10) == dVar21) &&
-          (dVar22 < (double)*(float *)(iVar10 + 8))) ||
-         (((double)*(float *)(iVar10 + 0x10) == dVar23 && ((double)*(float *)(iVar10 + 8) <= dVar22)
-          ))) goto LAB_82c747f0;
+
+    dst0 = d->outY;
+    dst1 = d->outU;
+    dst2 = d->outV;
+    if (d->numLayers == 2) {
+        dst0 = d->tmp1Y;
+        dst1 = d->tmp1U;
+        dst2 = d->tmp1V;
     }
-    dVar14 = dVar25;
-    dVar17 = dVar24;
-    if ((*(int *)((int)param_1 + 0x3c44) != 0) &&
-       (dVar24 = dVar13, dVar17 = dVar13, *(int *)((int)param_1 + 0x3c44) != 1)) {
-      dVar25 = (double)fStack_88;
-      dVar14 = (double)fStack_84;
-      dVar17 = (double)fStack_80;
+
+    if (a00 != d->prevA[0] || a01 != d->prevA[1] || tx != d->prevA[2] || a10 != d->prevA[3] ||
+        a11 != d->prevA[4] || ty != d->prevA[5] || scale != d->prevA[6] || d->valid == 0 ||
+        oldLayers != d->numLayers || d->effectType == 0x12) {
+        int skip = 0;
+        if (d->effectType == 0x12) {
+            float *p = d->secondParams;
+            if ((p[4] == 0.0f && p[2] <= 90.0f) || (p[4] == 1.0f && p[2] > 90.0f)) {
+                skip = 1;
+            }
+        }
+        if (!skip) {
+            if (warpType == 0) {
+                void *src1U;
+                src1U = d->src1U;
+                rc = fn_82C6F130(d, d->src1Y, src1U, d->src1V, dst0, dst1, dst2, 1.0, 0.0, tx, 0.0, 1.0,
+                                 ty, scale);
+            } else if (warpType == 1) {
+                void *src1Y;
+                src1Y = d->src1Y;
+                rc = fn_82C6F130(d, src1Y, d->src1U, d->src1V, dst0, dst1, dst2, a00, 0.0, tx, 0.0, a00,
+                                 ty, scale);
+            } else {
+                rc = fn_82C6F130(d, d->src1Y, d->src1U, d->src1V, dst0, dst1, dst2, a00, a01, tx, a10, a11,
+                                 ty, scale);
+            }
+            if (rc != 0) {
+                return rc;
+            }
+        }
     }
-    iVar10 = fn_82C6F130(dVar24,dVar25,(double)fStack_8c,dVar14,dVar17,(double)fStack_ac,param_1,
-                         *(undefined4 *)((int)param_1 + 0xecc),*(undefined4 *)((int)param_1 + 0xed0)
-                         ,*(undefined4 *)((int)param_1 + 0xed4),
-                         *(undefined4 *)((int)param_1 + 0xf04),*(undefined4 *)((int)param_1 + 0xf08)
-                         ,*(undefined4 *)((int)param_1 + 0xf0c));
-    if (iVar10 != 0) {
-      return iVar10;
+
+    d->prevA[0] = a00;
+    d->prevA[1] = a01;
+    d->prevA[2] = tx;
+    d->prevA[3] = a10;
+    d->prevA[4] = a11;
+    d->prevA[5] = ty;
+    d->prevA[6] = scale;
+
+    if (d->numLayers == 2) {
+        if (b00 != d->prevB[0] || b01 != d->prevB[1] || btx != d->prevB[2] || b10 != d->prevB[3] ||
+            b11 != d->prevB[4] || bty != d->prevB[5] || bscale != d->prevB[6] || d->valid == 0 ||
+            oldLayers != 2 || d->effectType == 0x12) {
+            int skip = 0;
+            if (d->effectType == 0x12) {
+                float *p = d->secondParams;
+                if ((p[4] == 0.0f && p[2] > 90.0f) || (p[4] == 1.0f && p[2] <= 90.0f)) {
+                    skip = 1;
+                }
+            }
+            if (!skip) {
+                if (d->warpType == 0) {
+                    rc = fn_82C6F130(d, d->src2Y, d->src2U, d->src2V, d->tmp2Y, d->tmp2U, d->tmp2V, 1.0, 0.0,
+                                     btx, 0.0, 1.0, bty, bscale);
+                } else if (d->warpType == 1) {
+                    rc = fn_82C6F130(d, d->src2Y, d->src2U, d->src2V, d->tmp2Y, d->tmp2U, d->tmp2V, b00, 0.0,
+                                     btx, 0.0, b00, bty, bscale);
+                } else {
+                    rc = fn_82C6F130(d, d->src2Y, d->src2U, d->src2V, d->tmp2Y, d->tmp2U, d->tmp2V, b00, b01,
+                                     btx, b10, b11, bty, bscale);
+                }
+                if (rc != 0) {
+                    return rc;
+                }
+            }
+        }
+
+        d->prevB[0] = b00;
+        d->prevB[1] = b01;
+        d->prevB[2] = btx;
+        d->prevB[3] = b10;
+        d->prevB[4] = b11;
+        d->prevB[5] = bty;
+        d->prevB[6] = bscale;
     }
-  }
-LAB_82c747f0:
-  *(float *)((int)param_1 + 0x3c8c) = fStack_7c;
-  *(float *)((int)param_1 + 0x3c90) = fStack_88;
-  *(float *)((int)param_1 + 0x3c94) = fStack_8c;
-  *(float *)((int)param_1 + 0x3c98) = fStack_84;
-  *(float *)((int)param_1 + 0x3c9c) = fStack_80;
-  *(float *)((int)param_1 + 0x3ca0) = fStack_ac;
-  *(float *)((int)param_1 + 0x3ca4) = fStack_b0;
-LAB_82c74824:
-  switch(*piVar12) {
-  case 0xb:
-  case 0xc:
-  case 0xe:
-  case 0xf:
-  case 0x10:
-  case 0x11:
-  case 0x12:
-  case 0x13:
-  case 0x14:
-  case 0x17:
-  case 0x18:
-  case 0x1b:
-  case 0x1d:
-  case 0x1e:
-  case 0x1f:
-    iVar10 = fn_82C73C88(*(undefined4 *)((int)param_1 + 0x3c4c),
-                         *(undefined4 *)((int)param_1 + 0x3c0c),
-                         *(undefined4 *)((int)param_1 + 0x3c10),*piVar12,
-                         *(undefined4 *)((int)param_1 + 0x3c5c),
-                         *(undefined4 *)((int)param_1 + 0x3c60),
-                         *(undefined4 *)((int)param_1 + 0xf04),*(undefined4 *)((int)param_1 + 0xf08)
-                        );
-    if (iVar10 != 0) {
-      return iVar10;
+
+    switch (d->effectType) {
+    case 0xb:
+    case 0xc:
+    case 0xe:
+    case 0xf:
+    case 0x10:
+    case 0x11:
+    case 0x12:
+    case 0x13:
+    case 0x14:
+    case 0x17:
+    case 0x18:
+    case 0x1b:
+    case 0x1d:
+    case 0x1e:
+    case 0x1f:
+        rc = fn_82C73C88(d->filter, d->width, d->height, d->effectType, d->secondCount, d->secondParams,
+                         d->tmp2Y, d->tmp2U, d->tmp2V, d->tmp1Y, d->tmp1U, d->tmp1V, d->outY, d->outU,
+                         d->outV);
+        if (rc != 0) {
+            return rc;
+        }
+        break;
+    case 0x15: {
+        float *p = d->secondParams;
+        int subType = (int)p[0];
+        int arg1 = (int)p[1];
+        int arg2 = (int)p[2];
+        void *s0, *s1, *s2, *s3, *s4, *s5;
+        if (p[3] == 0.0f) {
+            s0 = d->tmp2Y;
+            s1 = d->tmp2U;
+            s2 = d->tmp2V;
+            s3 = d->tmp1Y;
+            s4 = d->tmp1U;
+            s5 = d->tmp1V;
+        } else {
+            s0 = d->tmp1Y;
+            s1 = d->tmp1U;
+            s2 = d->tmp1V;
+            s3 = d->tmp2Y;
+            s4 = d->tmp2U;
+            s5 = d->tmp2V;
+        }
+        if (subType == 1) {
+            fn_82CC2510(d->width, d->height, s0, s1, s2, s3, s4, s5, d->outY, d->outU, d->outV, arg1, arg2);
+            return 0;
+        }
+        if (subType == 2) {
+            fn_82CC3240(d->width, d->height, s0, s1, s2, s3, s4, s5, d->outY, d->outU, d->outV, arg1, arg2);
+            return 0;
+        }
+        if (subType == 3) {
+            fn_82CC2BD8(d->width, d->height, s0, s1, s2, s3, s4, s5, d->outY, d->outU, d->outV, arg1, arg2);
+            return 0;
+        }
+        if (subType == 4) {
+            fn_82CC1E70(d->width, d->height, s0, s1, s2, s3, s4, s5, d->outY, d->outU, d->outV, arg1, arg2);
+            return 0;
+        }
+        if (subType == 5) {
+            fn_82CC1848(d->width, d->height, s0, s1, s2, s3, s4, s5, d->outY, d->outU, d->outV, arg1, arg2);
+            return 0;
+        }
+        if (subType == 6) {
+            fn_82CC1600(d->width, d->height, s0, s1, s2, s3, s4, s5, d->outY, d->outU, d->outV, arg1, arg2);
+            return 0;
+        }
+        if (subType == 7) {
+            fn_82CC1258(d->width, d->height, s0, s1, s2, s3, s4, s5, d->outY, d->outU, d->outV, arg1, arg2);
+            return 0;
+        }
+        if (subType == 8) {
+            fn_82CC0E98(d->width, d->height, s0, s1, s2, s3, s4, s5, d->outY, d->outU, d->outV, arg1, arg2);
+            return 0;
+        }
+        break;
     }
-    break;
-  default:
-    if (*(int *)((int)param_1 + 0x3c08) == 2) {
-      iVar10 = *(int *)((int)param_1 + 0x3c24) * *(int *)((int)param_1 + 0x3c20);
-      fn_82C6E7B0(pvVar3,*(void **)((int)param_1 + 0xf04),*(void **)((int)param_1 + 0xef8),iVar10);
-      iVar10 = iVar10 >> 2;
-      fn_82C6E8E0(uVar4,*(undefined4 *)((int)param_1 + 0xf08),*(undefined4 *)((int)param_1 + 0xefc),
-                  iVar10);
-      fn_82C6E8E0(uVar5,*(undefined4 *)((int)param_1 + 0xf0c),*(undefined4 *)((int)param_1 + 0xf00),
-                  iVar10);
+    default:
+        if (d->numLayers == 2) {
+            int count = d->strideH * d->strideW;
+            fn_82C6E7B0(dst0, d->tmp2Y, d->outY, count);
+            count >>= 2;
+            fn_82C6E8E0(dst1, d->tmp2U, d->outU, count);
+            fn_82C6E8E0(dst2, d->tmp2V, d->outV, count);
+        }
+        break;
     }
-    break;
-  case 0x15:
-    pfVar2 = *(float **)((int)param_1 + 0x3c60);
-    iVar10 = (int)*pfVar2;
-    lStack_78 = (longlong)(int)pfVar2[2];
-    if ((double)pfVar2[3] == dVar21) {
-      uVar4 = *(undefined4 *)((int)param_1 + 0xf04);
-      uVar5 = *(undefined4 *)((int)param_1 + 0xf08);
-      uVar6 = *(undefined4 *)((int)param_1 + 0xf0c);
-      uVar7 = *(undefined4 *)((int)param_1 + 0xed8);
-      uVar8 = *(undefined4 *)((int)param_1 + 0xedc);
-      uVar9 = *(undefined4 *)((int)param_1 + 0xee0);
-    }
-    else {
-      uVar4 = *(undefined4 *)((int)param_1 + 0xed8);
-      uVar5 = *(undefined4 *)((int)param_1 + 0xedc);
-      uVar6 = *(undefined4 *)((int)param_1 + 0xee0);
-      uVar7 = *(undefined4 *)((int)param_1 + 0xf04);
-      uVar8 = *(undefined4 *)((int)param_1 + 0xf08);
-      uVar9 = *(undefined4 *)((int)param_1 + 0xf0c);
-    }
-    if (iVar10 == 1) {
-      fn_82CC2510(*(undefined4 *)((int)param_1 + 0x3c0c),*(undefined4 *)((int)param_1 + 0x3c10));
-      return 0;
-    }
-    if (iVar10 == 2) {
-      fn_82CC3240(*(undefined4 *)((int)param_1 + 0x3c0c),*(undefined4 *)((int)param_1 + 0x3c10));
-      return 0;
-    }
-    if (iVar10 == 3) {
-      fn_82CC2BD8(*(undefined4 *)((int)param_1 + 0x3c0c),*(undefined4 *)((int)param_1 + 0x3c10));
-      return 0;
-    }
-    if (iVar10 == 4) {
-      fn_82CC1E70(*(undefined4 *)((int)param_1 + 0x3c0c),*(undefined4 *)((int)param_1 + 0x3c10));
-      return 0;
-    }
-    if (iVar10 == 5) {
-      fn_82CC1848(*(undefined4 *)((int)param_1 + 0x3c0c),*(undefined4 *)((int)param_1 + 0x3c10));
-      return 0;
-    }
-    if (iVar10 == 6) {
-      fn_82CC1600(*(undefined4 *)((int)param_1 + 0x3c0c),*(undefined4 *)((int)param_1 + 0x3c10));
-      return 0;
-    }
-    if (iVar10 == 7) {
-      fn_82CC1258(*(undefined4 *)((int)param_1 + 0x3c0c),*(undefined4 *)((int)param_1 + 0x3c10));
-      return 0;
-    }
-    if (iVar10 == 8) {
-      fn_82CC0E98(*(undefined4 *)((int)param_1 + 0x3c0c),*(undefined4 *)((int)param_1 + 0x3c10),
-                  uVar4,uVar5,uVar6,uVar7,uVar8,uVar9);
-      return 0;
-    }
-  }
-  return 0;
+
+    return 0;
 }

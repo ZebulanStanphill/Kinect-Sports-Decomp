@@ -1,153 +1,176 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Sub_83026CE0 {
+    char pad0[0xd0];
+    int fD0;
+    char padD4[0x7];
+    unsigned char fDB;
+    char padDC[0x134 - 0xdc];
+    int f134;
+} Sub_83026CE0;
 
-extern unsigned int fn_82FA5060();
-extern int fn_830266D8();
-extern void fn_83026B40();
-extern void fn_83027078();
-extern double fn_83039928();
-extern int fn_83039F30();
-extern unsigned char fn_83039FF0();
-extern int fn_8303A030();
+typedef struct Marker_83026CE0 {
+    int f0;
+    float f4;
+    unsigned int f8;
+    unsigned int fC;
+} Marker_83026CE0;
+
+typedef struct Buf_83026CE0 {
+    void *data;             /* 0x00 */
+    unsigned int mask;      /* 0x04 */
+    unsigned int f8;        /* 0x08 */
+    unsigned short fC;      /* 0x0C */
+    unsigned short fE;      /* 0x0E */
+    unsigned int f10;       /* 0x10 */
+    unsigned int f14;       /* 0x14 */
+    Marker_83026CE0 marker; /* 0x18 */
+} Buf_83026CE0;
+
+typedef struct Obj_83026CE0 {
+    char pad0[0x10];
+    char decoder[0x18];
+    unsigned int f28;
+    int f2C;
+    char pad30[0x30];
+    Buf_83026CE0 buf60; /* 0x60..0x88 */
+    Buf_83026CE0 ring;  /* 0x88..0xB0 */
+    char padB0[4];
+    Sub_83026CE0 *sub; /* 0xB4 */
+    unsigned char fB8; /* 0xB8 */
+    unsigned char fB9; /* 0xB9 */
+    unsigned char fBA; /* 0xBA */
+    char padBB;
+    unsigned short fBC; /* 0xBC */
+    unsigned short fBE; /* 0xBE */
+} Obj_83026CE0;
+
+typedef struct Arg_83026CE0 {
+    Buf_83026CE0 buf;
+    char pad28[0x340 - 0x28];
+    int status;
+} Arg_83026CE0;
+
+extern void *fn_82FA5060(unsigned int heap, unsigned int size);
+extern void fn_830266D8(Obj_83026CE0 *, Arg_83026CE0 *);
+extern void fn_83026B40(Obj_83026CE0 *, void *, void *, unsigned int, unsigned short);
+extern void fn_83027078(Buf_83026CE0 *, int);
+extern float fn_83039928(void *);
+extern int fn_83039F30(void *, void *, void *, unsigned short);
+extern unsigned char fn_83039FF0(void *);
+extern void fn_8303A030(void *, void *);
 extern unsigned int lbl_831BC770;
-extern int memset();
+extern void *memset(void *, int, unsigned int);
 
-/* WARNING: Inlined function: __savegprlr_24 */
-
-void fn_83026CE0(void *param_1,void *param_2)
-
+static unsigned int count_bits(unsigned int mask)
 {
-  ushort uVar1;
-  uint uVar2;
-  uchar uVar4;
-  int iVar3;
-  undefined4 *puVar5;
-  int iVar6;
-  undefined4 *puVar7;
-  uint *puVar8;
-  void *pvVar9;
-  longlong lVar10;
-  double dVar11;
-  
-  if (*(int *)((int)param_2 + 0x340) == 0x11) {
-    *(undefined1 *)((int)param_1 + 0xb8) = 1;
-  }
-  if (*(short *)((int)param_1 + 0x6e) == 0) {
-    puVar5 = (undefined4 *)((int)param_1 + 0x5c);
-    puVar7 = (undefined4 *)((int)param_2 + -4);
-    lVar10 = 10;
-    do {
-      puVar7 = puVar7 + 1;
-      puVar5 = puVar5 + 1;
-      *puVar5 = *puVar7;
-      lVar10 = lVar10 + -1;
-    } while (lVar10 != 0);
-  }
-  puVar8 = (uint *)((int)param_1 + 0x88);
-  if (*(int *)((int)param_1 + 0x88) == 0) {
-    iVar6 = 0;
-    for (uVar2 = *(uint *)((int)param_1 + 100); uVar2 != 0; uVar2 = uVar2 - 1 & uVar2) {
-      iVar6 = iVar6 + 1;
+    unsigned int n = 0;
+    while (mask != 0) {
+        mask &= mask - 1;
+        n++;
     }
-    uVar2 = fn_82FA5060(lbl_831BC770,(*(ushort *)((int)param_1 + 0xbe) + 4) * iVar6 * 4);
-    if (uVar2 == 0) {
-      *(undefined4 *)((int)param_2 + 0x340) = 2;
-      return;
+    return n;
+}
+
+static __forceinline void init_ring(Buf_83026CE0 *r, void *mem, unsigned short maxFrames, unsigned int mask)
+{
+    r->data = mem;
+    r->fE = 0;
+    r->mask = mask;
+    r->fC = maxFrames;
+}
+
+static __forceinline void zero_ring(Buf_83026CE0 *r, unsigned int n)
+{
+    if (n != 0) {
+        unsigned int c = count_bits(r->mask);
+        memset(r->data, 0, c * n * 4);
     }
-    *puVar8 = uVar2;
-    *(undefined2 *)((int)param_1 + 0x96) = 0;
-    *(undefined4 *)((int)param_1 + 0x8c) = *(undefined4 *)((int)param_1 + 100);
-    *(undefined2 *)((int)param_1 + 0x94) = *(undefined2 *)((int)param_1 + 0xbe);
-    if (*(char *)((int)param_1 + 0xba) != '\0') {
-      iVar6 = *(int *)(*(int *)((int)param_1 + 0xb4) + 0x134);
-      if (0 < iVar6) {
-        uVar4 = fn_83039FF0((void *)((int)param_1 + 0x10));
-        if (uVar4 == '\0') {
-          fn_83027078(puVar8,iVar6);
+}
+
+void fn_83026CE0(Obj_83026CE0 *self, Arg_83026CE0 *arg)
+{
+    int status;
+    unsigned int prev28;
+    unsigned short prev6e;
+    Sub_83026CE0 *sub;
+    int skip;
+
+    if (arg->status == 0x11) {
+        self->fB8 = 1;
+    }
+
+    if (self->buf60.fE == 0) {
+        self->buf60 = arg->buf;
+    }
+
+    if (self->ring.data == 0) {
+        unsigned int ch = count_bits(self->buf60.mask);
+        void *mem = fn_82FA5060(lbl_831BC770, (self->fBE + 4) * ch * 4);
+        if (mem != 0) {
+            init_ring(&self->ring, mem, self->fBE, self->buf60.mask);
+            if (self->fBA != 0) {
+                int delay = self->sub->f134;
+                if (delay > 0) {
+                    if (fn_83039FF0(self->decoder) != 0) {
+                        zero_ring(&self->ring, (unsigned int)delay);
+                    } else {
+                        fn_83027078(&self->ring, delay);
+                    }
+                    self->f2C = delay;
+                }
+                self->fBA = 0;
+            }
+        } else {
+            arg->status = 2;
+            return;
         }
-        else if (iVar6 != 0) {
-          iVar3 = 0;
-          for (uVar2 = *(uint *)((int)param_1 + 0x8c); uVar2 != 0; uVar2 = uVar2 - 1 & uVar2) {
-            iVar3 = iVar3 + 1;
-          }
-          memset(*puVar8,0,((longlong)iVar3 * (longlong)iVar6 & 0x3fffffffU) << 2);
+    }
+
+    sub = self->sub;
+    skip = sub->fD0;
+    if (skip != 0) {
+        if ((int)self->buf60.fE > skip) {
+            unsigned char b;
+            self->f28 = skip;
+            self->buf60.fE -= (unsigned short)skip;
+            b = (unsigned char)(sub->fDB & 0x7f);
+            sub->fD0 = 0;
+            sub->fDB = b;
+        } else {
+            sub->fD0 = skip - self->buf60.fE;
+            sub->fDB &= 0x7f;
+            self->buf60.fE = 0;
+            arg->buf.fE = 0;
+            fn_830266D8(self, arg);
+            arg->status = self->fB8 ? 0x11 : 0x2b;
+            return;
         }
-        *(int *)((int)param_1 + 0x2c) = iVar6;
-      }
-      *(undefined1 *)((int)param_1 + 0xba) = 0;
     }
-  }
-  iVar6 = *(int *)((int)param_1 + 0xb4);
-  iVar3 = *(int *)(iVar6 + 0xd0);
-  if (iVar3 != 0) {
-    uVar1 = *(ushort *)((int)param_1 + 0x6e);
-    if ((int)(uint)uVar1 <= iVar3) {
-      *(uint *)(iVar6 + 0xd0) = iVar3 - (uint)uVar1;
-      *(byte *)(iVar6 + 0xdb) = *(byte *)(iVar6 + 0xdb) & 0x7f;
-      *(undefined2 *)((int)param_1 + 0x6e) = 0;
-      *(undefined2 *)((int)param_2 + 0xe) = 0;
-      fn_830266D8(param_1,param_2);
-      *(uint *)((int)param_2 + 0x340) =
-           (-(uint)(*(char *)((int)param_1 + 0xb8) != '\0') & 0xffffffe6) + 0x2b;
-      return;
+
+    prev28 = self->f28;
+    prev6e = self->buf60.fE;
+    status = fn_83039F30(self->decoder, &self->buf60, &self->ring, self->fBC);
+    fn_83026B40(self, &self->buf60, &self->ring, prev28, (unsigned short)(prev6e - self->buf60.fE));
+
+    if (self->buf60.marker.f0 != -1 && self->fB9 == 0) {
+        self->ring.marker = self->buf60.marker;
+        self->fB9 = 1;
+        self->ring.marker.f0 = self->buf60.marker.f0 + prev28;
     }
-    *(int *)((int)param_1 + 0x28) = iVar3;
-    *(ushort *)((int)param_1 + 0x6e) = uVar1 - (short)iVar3;
-    *(undefined4 *)(iVar6 + 0xd0) = 0;
-    *(byte *)(iVar6 + 0xdb) = *(byte *)(iVar6 + 0xdb) & 0x7f;
-  }
-  uVar2 = *(uint *)((int)param_1 + 0x28);
-  pvVar9 = (void *)((int)param_1 + 0x10);
-  uVar1 = *(ushort *)((int)param_1 + 0x6e);
-  iVar3 = fn_83039F30((int)pvVar9,(int)param_1 + 0x60,(int)puVar8,
-                      (uint)*(ushort *)((int)param_1 + 0xbc));
-  fn_83026B40(param_1,(void *)((int)param_1 + 0x60),puVar8,uVar2,
-              (uint)uVar1 - (uint)*(ushort *)((int)param_1 + 0x6e) & 0xffff);
-  iVar6 = *(int *)((int)param_1 + 0x78);
-  if ((iVar6 != -1) && (*(char *)((int)param_1 + 0xb9) == '\0')) {
-    *(int *)((int)param_1 + 0xa0) = iVar6;
-    *(undefined1 *)((int)param_1 + 0xb9) = 1;
-    *(undefined4 *)((int)param_1 + 0xa4) = *(undefined4 *)((int)param_1 + 0x7c);
-    *(undefined4 *)((int)param_1 + 0xa8) = *(undefined4 *)((int)param_1 + 0x80);
-    *(undefined4 *)((int)param_1 + 0xac) = *(undefined4 *)((int)param_1 + 0x84);
-    *(uint *)((int)param_1 + 0xa0) = iVar6 + uVar2;
-  }
-  dVar11 = fn_83039928((int)pvVar9);
-  *(float *)((int)param_1 + 0xa4) = (float)dVar11;
-  if ((*(short *)((int)param_1 + 0x6e) == 0) &&
-     (fn_830266D8(param_1,param_2), *(char *)((int)param_1 + 0xb8) == '\x01')) {
-    iVar3 = 0x11;
-  }
-  else if ((iVar3 != 0x2d) && (iVar3 != 0x11)) goto LAB_83026fcc;
-  fn_8303A030(pvVar9,puVar8);
-  puVar7 = (undefined4 *)((int)param_1 + 0x84);
-  puVar5 = (undefined4 *)((int)param_2 + -4);
-  lVar10 = 10;
-  do {
-    puVar7 = puVar7 + 1;
-    puVar5 = puVar5 + 1;
-    *puVar5 = *puVar7;
-    lVar10 = lVar10 + -1;
-  } while (lVar10 != 0);
-LAB_83026fcc:
-  *(int *)((int)param_2 + 0x340) = iVar3;
-  return;
+
+    self->ring.marker.f4 = fn_83039928(self->decoder);
+
+    if (self->buf60.fE == 0) {
+        fn_830266D8(self, arg);
+        if (self->fB8 == 1) {
+            status = 0x11;
+            goto finish;
+        }
+    }
+    if (status == 0x2d || status == 0x11) {
+    finish:
+        fn_8303A030(self->decoder, &self->ring);
+        arg->buf = self->ring;
+    }
+
+    arg->status = status;
 }

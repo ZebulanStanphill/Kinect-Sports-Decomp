@@ -1,172 +1,171 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Cell_8258AF18 Cell_8258AF18;
 
-extern int fn_8258B170();
-extern int fn_8258B3F8();
-extern int fn_826237C0();
-extern int fn_82A1EFC0();
+struct Cell_8258AF18 {
+    unsigned int freeCount;
+    void *entries[30];
+    Cell_8258AF18 *next;
+};
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+typedef struct FreeList_8258AF18 {
+    Cell_8258AF18 **head;
+    Cell_8258AF18 **tail;
+} FreeList_8258AF18;
 
-void fn_8258AF18(int param_1,int param_2)
+typedef struct Pool_8258AF18 {
+    int allocSize;
+    int recycled;
+    int allocAlign;
+    char allocator[0x2c];
+    FreeList_8258AF18 freeCells;
+} Pool_8258AF18;
 
+typedef struct Grid_8258AF18 {
+    char pad00[0x18];
+    int yStride;
+    int zStride;
+    char pad20[0x10];
+    Cell_8258AF18 **cells;
+    int pad34;
+    Pool_8258AF18 pool;
+} Grid_8258AF18;
+
+typedef struct SpatialIndex_8258AF18 {
+    char pad00[8];
+    Grid_8258AF18 grid;
+} SpatialIndex_8258AF18;
+
+typedef struct Item_8258AF18 {
+    char boundsMin[0x10];
+    char boundsMax[0x10];
+    int firstCell;
+    int lastCell;
+} Item_8258AF18;
+
+extern void fn_8258B3F8(Grid_8258AF18 *grid, void *minPos, void *maxPos, int *firstCell, int *lastCell);
+extern void fn_8258B170(SpatialIndex_8258AF18 *self, Item_8258AF18 *item, const int *minimum,
+                        const int *maximum);
+extern Cell_8258AF18 *fn_826237C0(void *allocator, int size, int align);
+extern void XMemSet(void *dst, int val, unsigned int size);
+
+static __forceinline Cell_8258AF18 **FreeList_Pop(FreeList_8258AF18 *list)
 {
-  int iVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  uint uVar7;
-  uint uVar8;
-  undefined4 *puVar9;
-  uint uVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  int *piVar15;
-  ulonglong uVar14;
-  int iVar16;
-  int iVar17;
-  longlong lVar18;
-  int *piVar19;
-  int *piVar20;
-  int *piVar21;
-  uint *puVar22;
-  uint uStack_b0;
-  uint uStack_ac;
-  int iStack_a8;
-  uint *puStack_a4;
-  
-  fn_8258B3F8(param_1 + 8,param_2,param_2 + 0x10,&uStack_b0,&uStack_ac);
-  puVar22 = (uint *)(param_2 + 0x20);
-  puStack_a4 = puVar22;
-  fn_8258B170(param_1,param_2,puVar22,(uint *)(param_2 + 0x24));
-  uVar8 = uStack_ac;
-  uVar7 = uStack_b0;
-  iVar11 = *(int *)(param_1 + 0x24);
-  iVar4 = (int)(uStack_b0 << 0xb | uStack_b0 >> 0x15) >> 0x16;
-  iVar5 = (int)uStack_b0 >> 0x15;
-  iVar17 = (int)(uStack_ac << 0x15 | uStack_ac >> 0xb) >> 0x15;
-  iVar6 = (int)(uStack_ac << 0xb | uStack_ac >> 0x15) >> 0x16;
-  uVar10 = (int)uStack_ac >> 0x15;
-  iVar12 = (int)(uStack_b0 << 0x15 | uStack_b0 >> 0xb) >> 0x15;
-  iVar1 = *(int *)(param_1 + 0x38);
-  iVar2 = *(int *)(param_1 + 0x20);
-  if (iVar12 <= iVar17) {
-    iVar16 = iVar12 * iVar11;
-    uStack_b0 = (iVar17 - iVar12) + 1;
-    uStack_ac = uVar10;
-    iStack_a8 = iVar11;
+    Cell_8258AF18 **node = list->head;
+    if (node == list->tail) {
+        list->tail = 0;
+    }
+    if (node != 0) {
+        Cell_8258AF18 **next = (Cell_8258AF18 **)*node;
+        *node = 0;
+        list->head = next;
+    }
+    return node;
+}
+
+static __forceinline Cell_8258AF18 *Pool_Alloc(Pool_8258AF18 *pool)
+{
+    Cell_8258AF18 **node = FreeList_Pop(&pool->freeCells);
+    if (node != 0) {
+        --pool->recycled;
+        return (Cell_8258AF18 *)((char *)node - 4);
+    }
+    return fn_826237C0(pool->allocator, pool->allocSize, pool->allocAlign);
+}
+
+static __forceinline void Cell_Insert(Cell_8258AF18 *cell, Item_8258AF18 *item)
+{
+    void **entry = cell->entries;
+    int i = 0;
     do {
-      if (iVar4 <= iVar6) {
-        lVar18 = ((longlong)iVar6 - (longlong)iVar4) + 1;
-        piVar20 = (int *)((iVar2 * iVar4 + iVar16 + iVar5) * 4 + iVar1);
-        do {
-          if (iVar5 <= (int)uVar10) {
-            iVar17 = (uVar10 - iVar5) + 1;
-            piVar19 = piVar20;
-LAB_8258affc:
-            piVar15 = (int *)*piVar19;
-            piVar21 = piVar19;
-            if (piVar15 != (int *)0x0) {
-              iVar12 = *piVar15;
-              if (iVar12 == 0) {
-                piVar21 = piVar15 + 0x1f;
-                piVar15 = (int *)piVar15[0x1f];
-                while (piVar15 != (int *)0x0) {
-                  iVar12 = *piVar15;
-                  piVar21 = piVar15 + 0x1f;
-                  if (iVar12 != 0) {
-                    iVar13 = 0;
-                    piVar21 = piVar15;
-                    goto LAB_8258b0c4;
-                  }
-                  piVar15 = (int *)*piVar21;
+        ++i;
+        if ((*entry) == 0) {
+            cell->entries[i - 1] = item;
+            break;
+        }
+        ++entry;
+    } while (i < 30);
+    --cell->freeCount;
+}
+
+void fn_8258AF18(SpatialIndex_8258AF18 *self, Item_8258AF18 *item)
+{
+    int first;
+    int last;
+    int lowX;
+    int lowY;
+    int lowZ;
+    int highX;
+    int highY;
+    int highZ;
+    int y;
+    int x;
+    int zCount;
+    int zOffset;
+    Grid_8258AF18 *grid = &self->grid;
+    int *firstPtr;
+    int *lastPtr;
+    Cell_8258AF18 **cells;
+    int yStride;
+    int zStride;
+
+    fn_8258B3F8(grid, item->boundsMin, item->boundsMax, &first, &last);
+    firstPtr = &item->firstCell;
+    lastPtr = &item->lastCell;
+    fn_8258B170(self, item, firstPtr, lastPtr);
+
+    {
+        int f = first;
+        int l = last;
+        zStride = grid->zStride;
+        highY = (int)((unsigned int)l << 11) >> 22;
+        lowX = f >> 21;
+        highZ = (int)((unsigned int)l << 21) >> 21;
+        lowY = (int)((unsigned int)f << 11) >> 22;
+        yStride = grid->yStride;
+        highX = l >> 21;
+        lowZ = (int)((unsigned int)f << 21) >> 21;
+
+        if (lowZ <= highZ) {
+            cells = grid->cells;
+            zOffset = lowZ * zStride;
+            zCount = highZ - lowZ + 1;
+            do {
+                for (y = lowY; y <= highY; ++y) {
+                    Cell_8258AF18 **slot = cells + (y * yStride + zOffset + lowX);
+                    for (x = lowX; x <= highX; ++x) {
+                        Cell_8258AF18 **link = &slot[x - lowX];
+                        Cell_8258AF18 *cell = *link;
+                        if (cell != 0) {
+                            if (cell->freeCount != 0) {
+                                Cell_Insert(cell, item);
+                                continue;
+                            }
+                            link = &cell->next;
+                            cell = cell->next;
+                            while (cell != 0) {
+                                link = &cell->next;
+                                if (cell->freeCount != 0) {
+                                    Cell_Insert(cell, item);
+                                    goto next_x;
+                                }
+                                cell = *link;
+                            }
+                        }
+                        cell = Pool_Alloc(&grid->pool);
+                        XMemSet(cell, 0, sizeof(Cell_8258AF18));
+                        cell->entries[0] = item;
+                        cell->freeCount = 29;
+                        *link = cell;
+                    next_x:;
+                    }
                 }
-                goto LAB_8258b068;
-              }
-              iVar13 = 0;
-              piVar21 = piVar15;
-              do {
-                piVar21 = piVar21 + 1;
-                iVar13 = iVar13 + 1;
-                if (*piVar21 == 0) goto LAB_8258b0e4;
-              } while (iVar13 < 0x1e);
-              goto LAB_8258b0ec;
-            }
-LAB_8258b068:
-            puVar9 = *(undefined4 **)(param_1 + 0x78);
-            if (puVar9 == *(undefined4 **)(param_1 + 0x7c)) {
-              *(undefined4 *)(param_1 + 0x7c) = 0;
-            }
-            if (puVar9 == (undefined4 *)0x0) {
-              puVar9 = (undefined4 *)
-                       fn_826237C0(param_1 + 0x4c,*(undefined4 *)(param_1 + 0x40),
-                                   *(undefined4 *)(param_1 + 0x48));
-            }
-            else {
-              uVar3 = *puVar9;
-              *puVar9 = 0;
-              *(undefined4 *)(param_1 + 0x78) = uVar3;
-              puVar9 = puVar9 + -1;
-              *(int *)(param_1 + 0x44) = *(int *)(param_1 + 0x44) + -1;
-            }
-            fn_82A1EFC0(puVar9,0,0x80);
-            puVar9[1] = param_2;
-            *puVar9 = 0x1d;
-            *piVar21 = (int)puVar9;
-            uVar10 = uStack_ac;
-            iVar11 = iStack_a8;
-            goto LAB_8258b130;
-          }
-LAB_8258b140:
-          lVar18 = lVar18 + -1;
-          piVar20 = piVar20 + iVar2;
-        } while (lVar18 != 0);
-      }
-      uVar14 = (ulonglong)uStack_b0;
-      iVar16 = iVar16 + iVar11;
-      uStack_b0 = (uint)(uVar14 - 1);
-    } while (uVar14 - 1 != 0);
-  }
-  *puVar22 = uVar7;
-  *(uint *)(param_2 + 0x24) = uVar8;
-  return;
-  while (iVar13 < 0x1e) {
-LAB_8258b0c4:
-    piVar21 = piVar21 + 1;
-    iVar13 = iVar13 + 1;
-    if (*piVar21 == 0) goto LAB_8258b0e4;
-  }
-LAB_8258b0ec:
-  *piVar15 = iVar12 + -1;
-LAB_8258b130:
-  iVar17 = iVar17 + -1;
-  piVar19 = piVar19 + 1;
-  puVar22 = puStack_a4;
-  if (iVar17 == 0) goto LAB_8258b140;
-  goto LAB_8258affc;
-LAB_8258b0e4:
-  piVar15[iVar13] = param_2;
-  goto LAB_8258b0ec;
+                zOffset += zStride;
+            } while (--zCount);
+            *firstPtr = f;
+            *lastPtr = l;
+        } else {
+            cells = grid->cells;
+            *firstPtr = f;
+            *lastPtr = l;
+        }
+    }
 }

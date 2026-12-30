@@ -1,178 +1,149 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Pred_82EC8EC0 {
+    int valid;
+    int unk04;
+    int x0;
+    int y0;
+    int x1;
+    int y1;
+} Pred_82EC8EC0;
 
-extern int fn_82E9AC18();
-extern int fn_82E9B140();
-extern int fn_82EAE4B0();
-extern int fn_82F261D8();
+typedef struct Cost_82EC8EC0 {
+    char pad00[0x6c];
+    int lambda;
+} Cost_82EC8EC0;
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+typedef struct Enc_82EC8EC0 {
+    char pad0000[0x564];
+    int stride;
+    char pad0568[0x618 - 0x568];
+    int m618;
+    char pad061C[0x9b8 - 0x61c];
+    void (*interpFn)(unsigned char *src, int srcStride, unsigned char *dst, int dstStride, int x, int y,
+                     int flag, int m618, int size);
+    char pad09BC[0xa2c - 0x9bc];
+    int mvRangeX;
+    int mvRangeY;
+    unsigned int mvMaskX;
+    unsigned int mvMaskY;
+    char pad0A3C[0x6d74 - 0xa3c];
+    int m6d74;
+    char pad6D78[0x6d84 - 0x6d78];
+    int m6d84;
+    char pad6D88[0x6dd4 - 0x6d88];
+    int m6dd4;
+} Enc_82EC8EC0;
 
-void fn_82EC8EC0(void *param_1,undefined4 param_2,uint param_3,undefined8 param_4,int *param_5,
-                int *param_6,int param_7,int param_8)
+extern void fn_82EAE4B0(Enc_82EC8EC0 *enc, unsigned char *curBlock, unsigned char *refFrame, void *p4,
+                        int mbX, int mbY, int p0x0, int p0y0, int p0x1, int p0y1, int p1x0, int p1y0,
+                        int p1x1, int p1y1, int p10, int p11, int p12, int p13, int p0Valid, int p1Valid,
+                        int m6dd4, int p14, int p15, int p16, int p17, int *mvX0, int *mvY0, int *cost0,
+                        int *mvX1, int *mvY1, int *cost1);
+extern void fn_82F261D8(Enc_82EC8EC0 *enc, int *x, int *y, int mbX, int mbY);
+extern void fn_82E9AC18(Enc_82EC8EC0 *enc, unsigned char *curBlock, int curStride, unsigned char *predBlock,
+                        int predStride, int w, int h, Cost_82EC8EC0 *cost, int *bitsOut, int *sadOut,
+                        int *hybridOut, int mbX, int mbY);
+extern int fn_82E9B140(Enc_82EC8EC0 *enc, int dx, int dy, int hybrid, int halfPel);
 
+static __forceinline int WrapDiff_82EC8EC0(int range, unsigned int mask, int pred, int mv)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  uint uVar5;
-  uint uVar6;
-  undefined4 uVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  uint uVar13;
-  int iVar14;
-  ulonglong uVar15;
-  int iVar16;
-  undefined4 uStack0000001c;
-  uint uStack00000024;
-  int *piStack0000003c;
-  int iStack00000044;
-  int iStack0000004c;
-  int in_stack_00000054;
-  int *in_stack_0000009c;
-  int *in_stack_000000a4;
-  uint *in_stack_000000ac;
-  int *in_stack_000000b4;
-  int *in_stack_000000bc;
-  int *in_stack_000000c4;
-  int iStack_370;
-  uint uStack_36c;
-  uint uStack_368;
-  int iStack_364;
-  uint uStack_360;
-  int iStack_35c;
-  int iStack_358;
-  int iStack_354;
-  int iStack_350;
-  int iStack_34c;
-  int iStack_348;
-  undefined1 auStack_340 [680];
-  
-  uStack0000001c = param_2;
-  uStack00000024 = param_3;
-  piStack0000003c = param_6;
-  iStack00000044 = param_7;
-  iStack0000004c = param_8;
-  fn_82EAE4B0(param_1);
-  iVar16 = iStack_350;
-  iVar14 = iStack_354;
-  iVar3 = iStack0000004c;
-  if ((*(int *)((int)param_1 + 0x6d74) != 0) && (*(int *)((int)param_1 + 0x6d84) == 0)) {
-    iStack_370 = iStack_34c;
-    iStack_364 = iStack_348;
-    fn_82F261D8(param_1,&iStack_370,&iStack_364,iStack0000004c,in_stack_00000054);
-    uVar15 = (ulonglong)uStack00000024;
-    (**(code **)((int)param_1 + 0x9b8))
-              ((longlong)(iStack_364 >> 2) * (longlong)*(int *)((int)param_1 + 0x564) +
-               (longlong)(iStack_370 >> 2) + uVar15,*(int *)((int)param_1 + 0x564),auStack_340,0x10,
-               iStack_370,iStack_364,1,*(undefined4 *)((int)param_1 + 0x618));
-    iVar8 = iStack00000044;
-    uVar7 = uStack0000001c;
-    fn_82E9AC18(param_1,uStack0000001c,0x10,auStack_340,0x10,0x10,0x10,iStack00000044);
-    iVar4 = iStack_35c;
-    iVar12 = *param_5;
-    iVar10 = param_5[3];
-    iVar11 = param_5[2];
-    if (iVar12 != 0) {
-      uStack_368 = *(uint *)((int)param_1 + 0xa38);
-      iVar14 = *(int *)((int)param_1 + 0xa30);
-      iVar16 = *(int *)((int)param_1 + 0xa2c);
-      uStack_36c = *(uint *)((int)param_1 + 0xa34);
-      iVar1 = param_5[5];
-      iVar2 = param_5[4];
-      iVar9 = fn_82E9B140(param_1,((iVar16 - iVar11) + iStack_34c & uStack_36c) - iVar16,
-                          ((iVar14 - iVar10) + iStack_348 & uStack_368) - iVar14,iStack_35c,0);
-      uVar13 = (iVar16 - iVar2) + iStack_34c & uStack_36c;
-      uStack_36c = iVar9;
-      iVar9 = fn_82E9B140(param_1,uVar13 - iVar16,
-                          ((iVar14 - iVar1) + iStack_348 & uStack_368) - iVar14,iVar4,0);
-      iVar14 = iStack_354;
-      iVar16 = iStack_350;
-      if (iVar9 <= (int)uStack_36c) {
-        iVar11 = iVar2;
-        iVar10 = iVar1;
-      }
+    return (int)(((unsigned int)(range - pred + mv)) & mask) - range;
+}
+
+static __forceinline int EvalCost_82EC8EC0(Enc_82EC8EC0 *enc, unsigned char *curBlock,
+                                           unsigned char *refFrame, unsigned char *alignedBuf,
+                                           Pred_82EC8EC0 *pred, Cost_82EC8EC0 *cost, int mbX, int mbY,
+                                           int mvX, int mvY, int *x, int *y, int *bitsOut, int *sadOut,
+                                           int *hybridOut)
+{
+    int valid;
+    int px;
+    int py;
+    int hybrid;
+    int bits;
+
+    *x = mvX;
+    *y = mvY;
+    fn_82F261D8(enc, x, y, mbX, mbY);
+    enc->interpFn(refFrame + (*y >> 2) * enc->stride + (*x >> 2), enc->stride, alignedBuf, 16, *x, *y, 1,
+                  enc->m618, 16);
+    fn_82E9AC18(enc, curBlock, 16, alignedBuf, 16, 16, 16, cost, bitsOut, sadOut, hybridOut, mbX, mbY);
+    valid = pred->valid;
+    hybrid = *hybridOut;
+    py = pred->y0;
+    px = pred->x0;
+    if (valid != 0) {
+        int rangeY = enc->mvRangeY;
+        int rangeX = enc->mvRangeX;
+        unsigned int maskY = enc->mvMaskY;
+        unsigned int maskX = enc->mvMaskX;
+        int y1 = pred->y1;
+        int x1 = pred->x1;
+        int r0 = fn_82E9B140(enc, WrapDiff_82EC8EC0(rangeX, maskX, px, mvX),
+                             WrapDiff_82EC8EC0(rangeY, maskY, py, mvY), hybrid, 0);
+        int r1 = fn_82E9B140(enc, WrapDiff_82EC8EC0(rangeX, maskX, x1, mvX),
+                             WrapDiff_82EC8EC0(rangeY, maskY, y1, mvY), hybrid, 0);
+        if (r0 >= r1) {
+            px = x1;
+            py = y1;
+        }
     }
-    iVar10 = fn_82E9B140(param_1,((*(int *)((int)param_1 + 0xa2c) - iVar11) + iStack_34c &
-                                 *(uint *)((int)param_1 + 0xa34)) - *(int *)((int)param_1 + 0xa2c),
-                         ((*(int *)((int)param_1 + 0xa30) - iVar10) + iStack_348 &
-                         *(uint *)((int)param_1 + 0xa38)) - *(int *)((int)param_1 + 0xa30),iVar4,0);
-    iVar10 = iVar10 + uStack_360;
-    if (iVar12 != 0) {
-      iVar10 = iVar10 + 1;
+    bits = fn_82E9B140(enc, WrapDiff_82EC8EC0(enc->mvRangeX, enc->mvMaskX, px, mvX),
+                       WrapDiff_82EC8EC0(enc->mvRangeY, enc->mvMaskY, py, mvY), hybrid, 0) +
+           *bitsOut;
+    if (valid != 0) {
+        bits++;
     }
-    uVar13 = *(int *)(iVar8 + 0x6c) * iVar10 + iStack_358;
-    iStack_370 = iVar14;
-    iStack_364 = iVar16;
-    uStack_360 = uVar13;
-    fn_82F261D8(param_1,&iStack_370,&iStack_364,iVar3,in_stack_00000054);
-    (**(code **)((int)param_1 + 0x9b8))
-              ((longlong)(iStack_364 >> 2) * (longlong)*(int *)((int)param_1 + 0x564) +
-               (longlong)(iStack_370 >> 2) + uVar15,*(int *)((int)param_1 + 0x564),auStack_340,0x10,
-               iStack_370,iStack_364,1,*(undefined4 *)((int)param_1 + 0x618));
-    fn_82E9AC18(param_1,uVar7,0x10,auStack_340,0x10,0x10,0x10,iVar8);
-    iVar3 = *piStack0000003c;
-    iVar12 = piStack0000003c[3];
-    iVar10 = piStack0000003c[2];
-    if (iVar3 != 0) {
-      iVar11 = *(int *)((int)param_1 + 0xa30);
-      iVar4 = *(int *)((int)param_1 + 0xa2c);
-      uVar5 = *(uint *)((int)param_1 + 0xa38);
-      uVar6 = *(uint *)((int)param_1 + 0xa34);
-      iVar1 = piStack0000003c[5];
-      iVar2 = piStack0000003c[4];
-      iVar9 = fn_82E9B140(param_1,((iVar4 - iVar10) + iVar14 & uVar6) - iVar4,
-                          ((iVar11 - iVar12) + iVar16 & uVar5) - iVar11,iStack_35c,0);
-      iVar11 = fn_82E9B140(param_1,((iVar4 - iVar2) + iVar14 & uVar6) - iVar4,
-                           ((iVar11 - iVar1) + iVar16 & uVar5) - iVar11,iStack_35c,0);
-      if (iVar11 <= iVar9) {
-        iVar10 = iVar2;
-        iVar12 = iVar1;
-      }
+    return cost->lambda * bits + *sadOut;
+}
+
+void fn_82EC8EC0(Enc_82EC8EC0 *enc, unsigned char *curBlock, unsigned char *refFrame, void *p4,
+                 Pred_82EC8EC0 *pred0, Pred_82EC8EC0 *pred1, Cost_82EC8EC0 *cost, int mbX, int mbY, int p10,
+                 int p11, int p12, int p13, int p14, int p15, int p16, int p17, int *outMvX0, int *outMvY0,
+                 int *outCost0, int *outMvX1, int *outMvY1, int *outCost1)
+{
+    int mvX0;
+    int mvY0;
+    int cost0;
+    int mvX1;
+    int mvY1;
+    int cost1;
+    int x0;
+    int y0;
+    int x1;
+    int y1;
+    int c0Final;
+    int c1Final;
+
+    fn_82EAE4B0(enc, curBlock, refFrame, p4, mbX, mbY, pred0->x0, pred0->y0, pred0->x1, pred0->y1, pred1->x0,
+                pred1->y0, pred1->x1, pred1->y1, p10, p11, p12, p13, pred0->valid, pred1->valid, enc->m6dd4,
+                p14, p15, p16, p17, &mvX0, &mvY0, &cost0, &mvX1, &mvY1, &cost1);
+
+    x0 = mvX0;
+    y0 = mvY0;
+    x1 = mvX1;
+    y1 = mvY1;
+    if (enc->m6d74 != 0 && enc->m6d84 == 0) {
+        unsigned char rawBuf[656];
+        unsigned char *alignedBuf = (unsigned char *)(((unsigned int)rawBuf + 31) & ~31u);
+        int x;
+        int y;
+        int bitsOut;
+        int sadOut;
+        int hybridOut;
+
+        c0Final = EvalCost_82EC8EC0(enc, curBlock, refFrame, alignedBuf, pred0, cost, mbX, mbY, x0, y0, &x,
+                                    &y, &bitsOut, &sadOut, &hybridOut);
+        c1Final = EvalCost_82EC8EC0(enc, curBlock, refFrame, alignedBuf, pred1, cost, mbX, mbY, x1, y1, &x,
+                                    &y, &bitsOut, &sadOut, &hybridOut);
+    } else {
+        c0Final = cost0;
+        c1Final = cost1;
     }
-    iVar12 = fn_82E9B140(param_1,((*(int *)((int)param_1 + 0xa2c) - iVar10) + iVar14 &
-                                 *(uint *)((int)param_1 + 0xa34)) - *(int *)((int)param_1 + 0xa2c),
-                         ((*(int *)((int)param_1 + 0xa30) - iVar12) + iVar16 &
-                         *(uint *)((int)param_1 + 0xa38)) - *(int *)((int)param_1 + 0xa30),
-                         iStack_35c,0);
-    iVar12 = iVar12 + uStack_360;
-    if (iVar3 != 0) {
-      iVar12 = iVar12 + 1;
-    }
-    uStack_36c = *(int *)(iVar8 + 0x6c) * iVar12 + iStack_358;
-    uStack_368 = uVar13;
-    iStack_354 = iVar14;
-    iStack_350 = iVar16;
-  }
-  *in_stack_0000009c = iStack_34c;
-  *in_stack_000000a4 = iStack_348;
-  *in_stack_000000ac = uStack_368;
-  *in_stack_000000b4 = iStack_354;
-  *in_stack_000000bc = iStack_350;
-  *in_stack_000000c4 = uStack_36c;
-  return;
+
+    *outMvX0 = x0;
+    *outMvY0 = y0;
+    *outCost0 = c0Final;
+    *outMvX1 = x1;
+    *outMvY1 = y1;
+    *outCost1 = c1Final;
 }

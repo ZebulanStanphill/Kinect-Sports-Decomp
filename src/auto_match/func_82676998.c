@@ -1,131 +1,122 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+extern void *memcpy(void *dst, const void *src, unsigned int size);
 
-extern void fn_8263C620();
-extern void fn_8263C7D8();
-extern int fn_8263CBB0();
-extern int fn_8267A5F0();
-extern int memcpy();
+typedef struct Renderer_82676998 {
+    unsigned char pad00[0x24];
+    unsigned int flags;
+    unsigned char pad28[0xB0];
+    void *device;
+} Renderer_82676998;
 
-/* WARNING: Inlined function: __savegprlr_19 */
+typedef struct Texture_82676998 {
+    unsigned char pad00[0x1C];
+    Renderer_82676998 *renderer;
+    unsigned char pad20[0x8];
+    void *tex;
+} Texture_82676998;
 
-void fn_82676998(void *param_1,int param_2,longlong param_3,int param_4,int *param_5)
+typedef struct UpdateRect_82676998 {
+    int destX;
+    int destY;
+    int srcX1;
+    int srcY1;
+    int srcX2;
+    int srcY2;
+} UpdateRect_82676998;
 
+typedef struct Image_82676998 {
+    int format;
+    int width;
+    int height;
+    int pitch;
+    unsigned char *data;
+} Image_82676998;
+
+typedef struct LockedRect_82676998 {
+    int pitch;
+    unsigned char *bits;
+} LockedRect_82676998;
+
+typedef struct Rect_82676998 {
+    int left;
+    int top;
+    int right;
+    int bottom;
+} Rect_82676998;
+
+extern unsigned char fn_8267A5F0(Texture_82676998 *self);
+extern int fn_8263CBB0(void *device, int stage, void *tex, unsigned __int64 flags);
+extern void fn_8263C7D8(void *tex, int level, LockedRect_82676998 *locked, Rect_82676998 *rect,
+                        unsigned int flags);
+extern void fn_8263C620(void *tex, int level);
+
+void fn_82676998(Texture_82676998 *self, int level, int count, UpdateRect_82676998 *rects,
+                 Image_82676998 *img)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  bool bVar4;
-  uint uVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  int *piVar13;
-  int iVar14;
-  int iStack_90;
-  int iStack_8c;
-  int iStack_80;
-  int iStack_7c;
-  int iStack_78;
-  int iStack_74;
-  
-  iVar1 = *param_5;
-  iVar11 = 0;
-  bVar4 = false;
-  if (iVar1 != 1) {
-    if (iVar1 != 2) {
-      if (iVar1 == 9) {
-        iVar11 = 1;
-      }
-      goto LAB_826769ec;
+    int bpp = 0;
+    unsigned int convertRgb = 0;
+    int i;
+
+    if (img->format == 1) {
+        bpp = 4;
+    } else if (img->format == 2) {
+        convertRgb = 1;
+        bpp = 4;
+    } else if (img->format == 9) {
+        bpp = 1;
     }
-    bVar4 = true;
-  }
-  iVar11 = 4;
-LAB_826769ec:
-  if ((*(int *)((int)param_1 + 0x28) != 0) || (uVar5 = fn_8267A5F0(param_1), (uVar5 & 0xff) != 0)) {
-    fn_8263CBB0(*(undefined4 *)(*(int *)((int)param_1 + 0x1c) + 0xd8),0,0,0x80000000);
-    fn_8263CBB0(*(undefined4 *)(*(int *)((int)param_1 + 0x1c) + 0xd8),1,0,0x40000000);
-    if (0 < (int)param_3) {
-      piVar13 = (int *)(param_4 + 0x10);
-      do {
-        iStack_80 = piVar13[-4];
-        iStack_7c = piVar13[-3];
-        iVar1 = piVar13[-2];
-        iVar2 = piVar13[-1];
-        iVar12 = piVar13[1] - iVar2;
-        iVar14 = *piVar13 - iVar1;
-        iStack_74 = iVar12 + iStack_7c + -1;
-        iStack_78 = iVar14 + iStack_80 + -1;
-        fn_8263C7D8(*(int *)((int)param_1 + 0x28),param_2,&iStack_90,&iStack_80,
-                    (*(uint *)(*(int *)((int)param_1 + 0x1c) + 0x24) & 2) << 0xb);
-        iVar8 = iStack_8c;
-        if ((bVar4) && (*param_5 == 2)) {
-          iVar8 = 0;
-          if (0 < iVar12) {
-            do {
-              iVar6 = 0;
-              if (0 < iVar14) {
-                iVar7 = iVar2 + iVar8;
-                iVar10 = 0;
-                iVar9 = iVar1 * 3;
-                do {
-                  iVar6 = iVar6 + 1;
-                  *(undefined1 *)(iStack_90 * iVar8 + iVar10 + iStack_8c) =
-                       *(undefined1 *)(iVar7 * param_5[3] + param_5[4] + iVar9);
-                  *(undefined1 *)(iStack_90 * iVar8 + iVar10 + iStack_8c + 1) =
-                       *(undefined1 *)(iVar7 * param_5[3] + param_5[4] + iVar9 + 1);
-                  iVar3 = iVar7 * param_5[3] + param_5[4] + iVar9;
-                  iVar9 = iVar9 + 3;
-                  *(undefined1 *)(iStack_90 * iVar8 + iVar10 + iStack_8c + 2) =
-                       *(undefined1 *)(iVar3 + 2);
-                  iVar3 = iStack_90 * iVar8 + iVar10;
-                  iVar10 = iVar10 + iVar11;
-                  *(undefined1 *)(iVar3 + iStack_8c + 3) = 0xff;
-                } while (iVar6 < iVar14);
-              }
-              iVar8 = iVar8 + 1;
-            } while (iVar8 < iVar12);
-          }
+
+    if (self->tex != 0 || fn_8267A5F0(self)) {
+        fn_8263CBB0(self->renderer->device, 0, 0, 0x80000000u);
+        fn_8263CBB0(self->renderer->device, 1, 0, 0x40000000u);
+
+        for (i = 0; i < count; i++) {
+            LockedRect_82676998 locked;
+            Rect_82676998 rc;
+            unsigned int lockFlags = (self->renderer->flags & 2) ? 0x1000 : 0;
+            int srcX;
+            int srcY;
+            int h;
+            int w;
+            rc.left = rects[i].destX;
+            rc.top = rects[i].destY;
+            w = rects[i].srcX2 - rects[i].srcX1;
+            h = rects[i].srcY2 - rects[i].srcY1;
+            srcX = rects[i].srcX1;
+            srcY = rects[i].srcY1;
+            rc.bottom = h + rc.top - 1;
+            rc.right = w + rc.left - 1;
+
+            fn_8263C7D8(self->tex, level, &locked, &rc, lockFlags);
+
+            if (convertRgb && img->format == 2) {
+                unsigned char *dst = locked.bits;
+                int y;
+                for (y = 0; y < h; y++) {
+                    int x;
+                    x = 0;
+                    if (w > 0) {
+                        do {
+                            *(dst + y * locked.pitch + x * bpp + 0) =
+                                *(img->data + (srcY + y) * img->pitch + (srcX + x) * 3 + 0);
+                            *(dst + y * locked.pitch + x * bpp + 1) =
+                                *(img->data + (srcY + y) * img->pitch + (srcX + x) * 3 + 1);
+                            *(dst + y * locked.pitch + x * bpp + 2) =
+                                *(img->data + (srcY + y) * img->pitch + (srcX + x) * 3 + 2);
+                            *(dst + y * locked.pitch + x * bpp + 3) = 0xFF;
+                            x++;
+                        } while (x < w);
+                    }
+                }
+            } else {
+                unsigned char *dst = locked.bits;
+                int y;
+                for (y = 0; y < h; y++) {
+                    memcpy(dst + y * locked.pitch,
+                           img->data + (y + srcY) * img->pitch + srcX * bpp, w * bpp);
+                }
+            }
+
+            fn_8263C620(self->tex, level);
         }
-        else {
-          iVar6 = 0;
-          if (0 < iVar12) {
-            do {
-              memcpy(iVar6 * iStack_90 + iVar8,
-                     (longlong)(iVar6 + iVar2) * (longlong)param_5[3] + (ulonglong)(uint)param_5[4]
-                     + (longlong)iVar1 * (longlong)iVar11,(longlong)iVar14 * (longlong)iVar11);
-              iVar6 = iVar6 + 1;
-            } while (iVar6 < iVar12);
-          }
-        }
-        fn_8263C620(*(int *)((int)param_1 + 0x28));
-        param_3 = param_3 + -1;
-        piVar13 = piVar13 + 6;
-      } while (param_3 != 0);
     }
-  }
-  return;
 }

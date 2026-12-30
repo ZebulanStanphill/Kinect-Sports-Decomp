@@ -1,105 +1,90 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include "xdk/vectorintrinsics.h"
 
-extern float fn_8306E828();
-extern float fn_8306E888();
-extern void fn_8306F598();
-extern void fn_8306F768();
-extern void fn_83075D30();
-extern void fn_83075D80();
+typedef struct State_8306F850 {
+    char pad00[0x54];
+    float f54;
+    char pad58[0x74 - 0x58];
+    unsigned char active;
+    char pad75[0x80 - 0x75];
+    __vector4 v[3];
+    char padB0[0xe0 - 0xb0];
+    float timer;
+    float t[3];
+    float e[3];
+    char padFC[0x110 - 0xfc];
+} State_8306F850;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Self_8306F850 {
+    char pad00[0xa20];
+    State_8306F850 left;
+    State_8306F850 right;
+    char padC40[0xd20 - 0xc40];
+    float timeScale;
+    int enabled;
+} Self_8306F850;
 
-void fn_8306F850(double param_1,void *param_2,void *param_3,undefined8 param_4,void *param_5)
+typedef struct Data_8306F850 {
+    char pad00[0xc];
+    int flag;
+} Data_8306F850;
 
+extern float fn_8306E828(float a, float b, float c);
+extern float fn_8306E888(float x);
+extern void fn_8306F598(Self_8306F850 *self, void *points, int index, float dt, State_8306F850 *state,
+                        unsigned char check);
+extern void fn_8306F768(void *points, int first, int second, __vector4 *out, float *timer, float *elapsed,
+                        float dt);
+extern __vector4 *fn_83075D30(__vector4 *out, void *points, int index);
+extern void fn_83075D80(void *points, int index, __vector4 v);
+extern const float lbl_82186E20;
+
+void fn_8306F850(Self_8306F850 *self, void *points, float dt, Data_8306F850 *data)
 {
-  float fVar1;
-  int iVar2;
-  void *pvVar3;
-  double dVar4;
-  float fVar5;
-  undefined1 in_stack_ffffff58 [16];
-  undefined1 auStack_60 [4];
-  float fStack_5c;
-  undefined1 auStack_50 [4];
-  float fStack_4c;
-  
-  if (*(int *)((int)param_2 + 0xd24) != 0) {
-    pvVar3 = param_5;
-    fn_83075D30(auStack_50,param_3,0xe);
-    fn_83075D30(auStack_60,param_3,0x12);
-    if (*(int *)((int)param_5 + 0xc) != 0) {
-      fn_8306F598(param_2,param_3,0xe,(float)param_1,pvVar3,(char)param_2 + ' ');
-      fn_8306F598(param_2,param_3,0x12,(float)param_1,pvVar3,(char)param_2 + '0');
-    }
-    if ((*(char *)((int)param_2 + 0xa94) == '\0') || (*(char *)((int)param_2 + 0xba4) == '\0')) {
-      fn_83075D30(auStack_50,param_3,0xe);
-      fn_83075D30(auStack_60,param_3,0x12);
-      if (*(char *)((int)param_2 + 0xa94) == '\0') {
-        if ((*(char *)((int)param_2 + 0xba4) == '\0') || (fStack_5c <= fStack_4c))
-        goto LAB_8306fa28;
-        fStack_4c = fStack_5c;
-        iVar2 = 0xe;
-      }
-      else {
-        if (fStack_4c <= fStack_5c) goto LAB_8306fa28;
-        iVar2 = 0x12;
-      }
-      fStack_5c = fStack_4c;
-      fn_83075D80(param_3,iVar2,in_stack_ffffff58);
-    }
-    else {
-      dVar4 = (double)(0.047 / *(float *)((int)param_2 + 0xd20));
-      fVar5 = fn_8306E888(*(float *)((int)param_2 + 0xa74) - *(float *)((int)param_2 + 0xb84));
-      if ((double)fVar5 < dVar4) {
-        fVar5 = *(float *)((int)param_2 + 0xa74);
-        fVar1 = *(float *)((int)param_2 + 0xb84);
-        if (fVar1 <= fVar5) {
-          fVar5 = fn_8306E828(fVar5,fVar1,(float)(param_1 * 0.20000000298023224));
-          *(float *)((int)param_2 + 0xa74) = fVar5;
+    if (self->enabled != 0) {
+        __vector4 v1;
+        __vector4 v2;
+        float dy = fn_83075D30(&v1, points, 0xe)->y - fn_83075D30(&v2, points, 0x12)->y;
+        float thresh = 0.1f / self->timeScale;
+
+        if (data->flag != 0) {
+            fn_8306F598(self, points, 0xe, dt, &self->left, (unsigned char)(dy < thresh));
+            fn_8306F598(self, points, 0x12, dt, &self->right, (unsigned char)(dy > -thresh));
         }
-        else {
-          fVar5 = fn_8306E828(fVar1,fVar5,(float)(param_1 * 0.20000000298023224));
-          *(float *)((int)param_2 + 0xb84) = fVar5;
+
+        if (self->left.active != 0 && self->right.active != 0) {
+            float limit = lbl_82186E20 / self->timeScale;
+            if (fn_8306E888(self->left.f54 - self->right.f54) < limit) {
+                if (self->left.f54 < self->right.f54) {
+                    self->right.f54 = fn_8306E828(self->right.f54, self->left.f54, dt * 0.2f);
+                } else {
+                    self->left.f54 = fn_8306E828(self->left.f54, self->right.f54, dt * 0.2f);
+                }
+            }
+        } else {
+            fn_83075D30(&v1, points, 0xe);
+            fn_83075D30(&v2, points, 0x12);
+            if (self->left.active != 0) {
+                if (v2.y < v1.y) {
+                    v2.y = v1.y;
+                    fn_83075D80(points, 0x12, v2);
+                }
+            } else if (self->right.active != 0) {
+                if (v1.y < v2.y) {
+                    v1.y = v2.y;
+                    fn_83075D80(points, 0xe, v1);
+                }
+            }
         }
-      }
     }
-  }
-LAB_8306fa28:
-  dVar4 = -1.0;
-  if (*(float *)((int)param_2 + 0xb00) <= -1.0) {
-    fn_8306F768(param_3,0xd,0xc,(void *)((int)param_2 + 0xaa0),(void *)((int)param_2 + 0xb04),
-                (void *)((int)param_2 + 0xb10),(float)param_1);
-    fn_8306F768(param_3,0xe,0xd,(void *)((int)param_2 + 0xab0),(void *)((int)param_2 + 0xb08),
-                (void *)((int)param_2 + 0xb14),(float)param_1);
-    fn_8306F768(param_3,0xf,0xe,(void *)((int)param_2 + 0xac0),(void *)((int)param_2 + 0xb0c),
-                (void *)((int)param_2 + 0xb18),(float)param_1);
-  }
-  if ((double)*(float *)((int)param_2 + 0xc10) <= dVar4) {
-    fn_8306F768(param_3,0x11,0x10,(void *)((int)param_2 + 0xbb0),(void *)((int)param_2 + 0xc14),
-                (void *)((int)param_2 + 0xc20),(float)param_1);
-    fn_8306F768(param_3,0x12,0x11,(void *)((int)param_2 + 0xbc0),(void *)((int)param_2 + 0xc18),
-                (void *)((int)param_2 + 0xc24),(float)param_1);
-    fn_8306F768(param_3,0x13,0x12,(void *)((int)param_2 + 0xbd0),(void *)((int)param_2 + 0xc1c),
-                (void *)((int)param_2 + 0xc28),(float)param_1);
-  }
-  return;
+
+    if (self->left.timer <= -1.0f) {
+        fn_8306F768(points, 0xd, 0xc, &self->left.v[0], &self->left.t[0], &self->left.e[0], dt);
+        fn_8306F768(points, 0xe, 0xd, &self->left.v[1], &self->left.t[1], &self->left.e[1], dt);
+        fn_8306F768(points, 0xf, 0xe, &self->left.v[2], &self->left.t[2], &self->left.e[2], dt);
+    }
+    if (self->right.timer <= -1.0f) {
+        fn_8306F768(points, 0x11, 0x10, &self->right.v[0], &self->right.t[0], &self->right.e[0], dt);
+        fn_8306F768(points, 0x12, 0x11, &self->right.v[1], &self->right.t[1], &self->right.e[1], dt);
+        fn_8306F768(points, 0x13, 0x12, &self->right.v[2], &self->right.t[2], &self->right.e[2], dt);
+    }
 }

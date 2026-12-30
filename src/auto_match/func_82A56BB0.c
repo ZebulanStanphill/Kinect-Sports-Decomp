@@ -1,183 +1,73 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+extern void *memcpy(void *dst, const void *src, unsigned int size);
 
-extern int memcpy();
+typedef struct Channel_82A56BB0 {
+    unsigned char pad00[0x3C];
+    float *buf;
+    unsigned char pad40[0x6B0];
+} Channel_82A56BB0;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Device_82A56BB0 {
+    unsigned char pad00[0x22];
+    unsigned short numChannels;
+    unsigned char pad24[0x11C];
+    Channel_82A56BB0 *channels;
+} Device_82A56BB0;
 
-undefined8 fn_82A56BB0(int *param_1,undefined8 param_2,uint param_3)
+typedef struct State_82A56BB0 {
+    Device_82A56BB0 *device;
+    unsigned char pad004[0x17C];
+    float *tmpSamples;
+    float **channelPtrs;
+    unsigned char pad188[0x30];
+    int pending;
+    unsigned char pad1BC[0x4];
+    float *targetMatrix;
+    unsigned char pad1C4[0x8];
+    int ramp;
+    float *prevMatrix;
+    float *curMatrix;
+} State_82A56BB0;
 
+int fn_82A56BB0(State_82A56BB0 *self, void *unused, unsigned short count)
 {
-  float fVar1;
-  ushort uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int *piVar11;
-  int iVar12;
-  uint uVar13;
-  uint uVar14;
-  uint uVar15;
-  double dVar16;
-  double dVar17;
-  double dVar18;
-  double dVar19;
-  double dVar20;
-  
-  iVar12 = *param_1;
-  uVar2 = *(ushort *)(iVar12 + 0x22);
-  uVar13 = (uint)uVar2;
-  if (uVar2 != 0) {
-    iVar7 = 0;
-    iVar3 = 0;
-    uVar14 = uVar13;
-    do {
-      iVar10 = *(int *)(iVar12 + 0x140) + iVar3;
-      iVar3 = iVar3 + 0x6f0;
-      *(undefined4 *)(param_1[0x61] + iVar7) = *(undefined4 *)(iVar10 + 0x3c);
-      iVar7 = iVar7 + 4;
-      uVar14 = uVar14 - 1;
-    } while (uVar14 != 0);
-  }
-  if (param_1[0x6e] != 0) {
-    param_3 = param_3 & 0xffff;
-    iVar12 = 0;
-    if (param_3 != 0) {
-      uVar14 = (uint)uVar2;
-      iVar7 = uVar2 * uVar14;
-      dVar20 = 0.0;
-      dVar19 = 1.0;
-      do {
-        if (param_1[0x73] == 0) {
-          memcpy(param_1[0x75],param_1[0x70],iVar7 * 4);
-        }
-        else {
-          iVar3 = 0;
-          dVar16 = (double)((float)(longlong)iVar12 / (float)(longlong)(int)param_3);
-          fVar1 = (float)(dVar19 - dVar16);
-          if (3 < iVar7) {
-            iVar10 = 0;
-            do {
-              iVar8 = iVar10 + 0xc;
-              iVar3 = iVar3 + 4;
-              iVar6 = iVar10 + 8;
-              *(float *)(param_1[0x75] + iVar10) =
-                   (float)((double)*(float *)(iVar10 + param_1[0x70]) * dVar16 +
-                          (double)(*(float *)(param_1[0x74] + iVar10) * fVar1));
-              iVar5 = param_1[0x74] + iVar10;
-              iVar9 = iVar10 + param_1[0x70];
-              iVar4 = param_1[0x75] + iVar10;
-              iVar10 = iVar10 + 0x10;
-              *(float *)(iVar4 + 4) =
-                   (float)((double)*(float *)(iVar9 + 4) * dVar16 +
-                          (double)(*(float *)(iVar5 + 4) * fVar1));
-              *(float *)(iVar6 + param_1[0x75]) =
-                   (float)((double)*(float *)(iVar6 + param_1[0x70]) * dVar16 +
-                          (double)(*(float *)(iVar6 + param_1[0x74]) * fVar1));
-              *(float *)(iVar8 + param_1[0x75]) =
-                   (float)((double)*(float *)(iVar8 + param_1[0x70]) * dVar16 +
-                          (double)(*(float *)(iVar8 + param_1[0x74]) * fVar1));
-            } while (iVar3 < iVar7 + -3);
-          }
-          if (iVar3 < iVar7) {
-            iVar10 = iVar7 - iVar3;
-            iVar3 = iVar3 << 2;
-            do {
-              *(float *)(iVar3 + param_1[0x75]) =
-                   (float)((double)*(float *)(iVar3 + param_1[0x70]) * dVar16 +
-                          (double)(*(float *)(iVar3 + param_1[0x74]) * fVar1));
-              iVar3 = iVar3 + 4;
-              iVar10 = iVar10 + -1;
-            } while (iVar10 != 0);
-          }
-        }
-        iVar3 = 0;
-        if (3 < uVar14) {
-          iVar10 = 0;
-          do {
-            iVar6 = iVar10 + 0xc;
-            iVar3 = iVar3 + 4;
-            iVar4 = iVar10 + 8;
-            *(undefined4 *)(iVar10 + param_1[0x60]) = **(undefined4 **)(iVar10 + param_1[0x61]);
-            iVar5 = iVar10 + param_1[0x61];
-            iVar9 = iVar10 + param_1[0x60];
-            iVar10 = iVar10 + 0x10;
-            *(undefined4 *)(iVar9 + 4) = **(undefined4 **)(iVar5 + 4);
-            *(undefined4 *)(param_1[0x60] + iVar4) = **(undefined4 **)(param_1[0x61] + iVar4);
-            *(undefined4 *)(param_1[0x60] + iVar6) = **(undefined4 **)(param_1[0x61] + iVar6);
-          } while (iVar3 < (int)(uVar2 - 3));
-        }
-        if (iVar3 < (int)uVar14) {
-          iVar10 = uVar13 - iVar3;
-          iVar3 = iVar3 << 2;
-          do {
-            *(undefined4 *)(param_1[0x60] + iVar3) = **(undefined4 **)(param_1[0x61] + iVar3);
-            iVar3 = iVar3 + 4;
-            iVar10 = iVar10 + -1;
-          } while (iVar10 != 0);
-        }
-        if (uVar14 != 0) {
-          iVar3 = 0;
-          iVar10 = 0;
-          uVar15 = uVar13;
-          do {
-            iVar9 = 0;
-            iVar5 = param_1[0x75] + iVar10;
-            dVar16 = dVar20;
-            dVar18 = dVar20;
-            if (1 < uVar2) {
-              iVar4 = 0;
-              do {
-                iVar6 = param_1[0x60] + iVar4;
-                iVar8 = iVar4 + iVar5;
-                iVar9 = iVar9 + 2;
-                dVar16 = (double)(float)((double)*(float *)(iVar4 + iVar5) *
-                                         (double)*(float *)(param_1[0x60] + iVar4) + dVar16);
-                iVar4 = iVar4 + 8;
-                dVar18 = (double)(float)((double)*(float *)(iVar8 + 4) *
-                                         (double)*(float *)(iVar6 + 4) + dVar18);
-              } while (iVar9 < (int)(uVar2 - 1));
-            }
-            dVar17 = dVar20;
-            if (iVar9 < (int)(uint)uVar2) {
-              dVar17 = (double)(*(float *)(param_1[0x60] + iVar9 * 4) *
-                               *(float *)(iVar9 * 4 + iVar5));
-            }
-            iVar10 = uVar13 * 4 + iVar10;
-            **(float **)(param_1[0x61] + iVar3) = (float)((double)(float)(dVar18 + dVar16) + dVar17)
-            ;
-            piVar11 = (int *)(param_1[0x61] + iVar3);
-            iVar3 = iVar3 + 4;
-            *piVar11 = *piVar11 + 4;
-            uVar15 = uVar15 - 1;
-          } while (uVar15 != 0);
-        }
-        iVar12 = iVar12 + 1;
-      } while (iVar12 < (int)param_3);
+    Device_82A56BB0 *dev = self->device;
+    int ch = dev->numChannels;
+    int i;
+    int s;
+    (void)unused;
+
+    for (i = 0; i < ch; i++) {
+        self->channelPtrs[i] = dev->channels[i].buf;
     }
-  }
-  return 0;
+
+    if (self->pending != 0) {
+        int n = count;
+        for (s = 0; s < n; s++) {
+            if (self->ramp != 0) {
+                float invT = 1.0f - ((float)s / (float)n);
+                for (i = 0; i < ch * ch; i++) {
+                    self->curMatrix[i] =
+                        self->prevMatrix[i] * invT + self->targetMatrix[i] * ((float)s / (float)n);
+                }
+            } else {
+                memcpy(self->curMatrix, self->targetMatrix, ch * ch * 4);
+            }
+
+            for (i = 0; i < ch; i++) {
+                self->tmpSamples[i] = *self->channelPtrs[i];
+            }
+
+            for (i = 0; i < ch; i++) {
+                float sum = 0.0f;
+                float *row = &self->curMatrix[i * ch];
+                int j;
+                for (j = 0; j < ch; j++) {
+                    sum += row[j] * self->tmpSamples[j];
+                }
+                *self->channelPtrs[i]++ = sum;
+            }
+        }
+    }
+
+    return 0;
 }

@@ -1,3 +1,4 @@
+void *memcpy(void *, const void *, unsigned int);
 void *memset(void *, int, unsigned int);
 
 typedef struct Format_82A57930 {
@@ -285,7 +286,7 @@ int fn_82A57930(Decoder_82A57930 *decoder, Format_82A57930 *format, Details_82A5
         goto fail;
 
     if (options != 0)
-        decoder->options = *options;
+        memcpy(&decoder->options, options, sizeof(decoder->options));
     else
         memset(&decoder->options, 0, sizeof(decoder->options));
     flags = decoder->options.flags;
@@ -298,7 +299,7 @@ int fn_82A57930(Decoder_82A57930 *decoder, Format_82A57930 *format, Details_82A5
     }
 
     bitsPerSample = format->bitsPerSample;
-    minimumBytes = (bitsPerSample + 7) / 8;
+    minimumBytes = ((unsigned short)bitsPerSample + 7U) / 8U;
     bytesPerBlock = details->bytesPerBlock;
     if (bytesPerBlock <= minimumBytes)
         bytesPerBlock = minimumBytes;
@@ -356,9 +357,11 @@ int fn_82A57930(Decoder_82A57930 *decoder, Format_82A57930 *format, Details_82A5
             decoder->foldDown = 0;
             if (codec->channels != 6 || codec->channelMask != 0x3f) {
                 hr = fn_82A566A8(decoder, 0, codec->channels, codec->channelMask, 6, 0x3f);
-                if (hr < 0)
+                if (hr >= 0) {
+                    decoder->foldDown = 1;
+                } else {
                     goto done;
-                decoder->foldDown = 1;
+                }
             }
             decoder->limiter = fn_82C2B580(0xa8);
             if (decoder->limiter == 0)
@@ -373,11 +376,14 @@ int fn_82A57930(Decoder_82A57930 *decoder, Format_82A57930 *format, Details_82A5
     }
 
     decoder->matrixA = 0;
-    decoder->matrixReady = 0;
     decoder->matrixC = 0;
     decoder->matrixB = 0;
+    {
+        int *pr = &decoder->matrixReady;
+        *pr = 0;
+    }
     decoder->matrixCount = 0;
-    if (codec->version > 2) {
+    if (2 < codec->version) {
         decoder->matrixA = fn_82C2B580(codec->channels * codec->channels * sizeof(float));
         if (decoder->matrixA == 0)
             goto outOfMemory;
@@ -405,19 +411,18 @@ int fn_82A57930(Decoder_82A57930 *decoder, Format_82A57930 *format, Details_82A5
     decoder->mixBCurrent = decoder->mixB;
 
     fn_82A527B8(decoder, details);
-    outputRate = details->sampleRate;
+    decoder->outputRate = details->sampleRate;
     decoder->downsample = 0;
     decoder->resample = 0;
     decoder->upsampleBelow = 0;
-    decoder->outputRate = outputRate;
-    if ((int)outputRate == codec->sampleRate * 2) {
+    if ((int)decoder->outputRate == codec->sampleRate * 2) {
         decoder->downsample = 1;
-    } else if ((int)outputRate != codec->sampleRate) {
+    } else if ((int)decoder->outputRate != codec->sampleRate) {
         decoder->resample = 1;
-        if ((int)outputRate < codec->sampleRate)
+        if ((int)decoder->outputRate < codec->sampleRate)
             decoder->upsampleBelow = 1;
     }
-    fn_82A53638(decoder, codec->sampleRate, outputRate);
+    fn_82A53638(decoder, codec->sampleRate, decoder->outputRate);
     decoder->rateStep = decoder->rateDenominator;
     if (decoder->rateNumerator >= 10000 || decoder->rateDenominator >= 10000)
         goto fail;
