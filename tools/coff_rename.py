@@ -134,6 +134,8 @@ def rename(data: bytes, mapping: Dict[str, str], strict: bool = True) -> bytes:
             if da:
                 retarget(ib, ia)
                 swaps[oa], swaps[ob] = new, old
+                # Later aliases of NEW must target the definition after the swap.
+                by_name[new] = [oa]
             else:
                 retarget(ia, ib)
 
