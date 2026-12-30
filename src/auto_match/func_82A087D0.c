@@ -1,143 +1,105 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_829F4D48();
-extern void fn_829F4D58();
-extern void fn_829F4D70();
-extern void fn_82A05998();
-extern void fn_82A05A90(unsigned int, __vector4);
-extern int memset();
+void *memset(void *, int, unsigned int);
+#pragma function(memset)
 
-__vector4 fn_82A087D0(unsigned int r3)
+typedef struct Sample_82A087D0 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Sample_82A087D0;
+
+typedef struct Entry_82A087D0 {
+    char pad00[0x68];
+    int samples;        /* 0x68 */
+    int steady;         /* 0x6c */
+    __vector4 anchor;   /* 0x70 */
+    __vector4 previous; /* 0x80 */
+    char pad90[0x54];   /* 0x90..0xe4 */
+    int bestIdx;        /* 0xe4 */
+    int secondIdx;      /* 0xe8 */
+    unsigned int count; /* 0xec */
+    __vector4 pts[16];  /* 0xf0..0x1f0 */
+} Entry_82A087D0;
+
+typedef struct State_82A087D0 {
+    char pad000[0x410];
+    unsigned int counts[31];    /* 0x0410..0x048c */
+    char pad48c[4];             /* 0x048c..0x0490 */
+    Entry_82A087D0 entries[31]; /* 0x0490..0x40a0 */
+    char pad40a0[0xa4];         /* 0x40a0..0x4144 */
+    unsigned int param4144;     /* 0x4144 */
+    int flag4148;               /* 0x4148 */
+} State_82A087D0;
+
+extern void fn_829F4D48(unsigned int param);
+extern void fn_829F4D58(unsigned int idx, Sample_82A087D0 *out);
+extern void fn_829F4D70(void);
+extern void fn_82A05998(Entry_82A087D0 *entry, float key, float sample, unsigned int mode);
+extern void fn_82A05A90(Entry_82A087D0 *entry, __vector4 point);
+
+void fn_82A087D0(State_82A087D0 *self)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f1, f2, f13, f31;
-    __vector4 v1, v59, v60, v61, v62, v63;
+    unsigned int i;
 
-    *(double *)((stack + (-120))) = (double)(f31);
-    r31 = r3 + (1040);
-    r27 = r3;
-    r3 = r31;
-    r5 = 124;
-    r4 = 0;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (16708))));
-    fn_829F4D48(r3);
-    r24 = 0;
-    r26 = r31;
-    r21 = r24;
-    r28 = r24;
-    r29 = r27 + (1404);
-    r22 = -1;
-    r23 = 16;
-    r19 = -124;
-    r20 = -108;
-L_82A0882C:
-    r25 = r29 + (4);
-    r5 = 256;
-    r4 = 0;
-    r3 = r25;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    *(unsigned int *)((r29)) = (unsigned int)(r24);
-    *(unsigned int *)(((char *)(r29) + (-8))) = (unsigned int)(r22);
-    r31 = r24;
-    *(unsigned int *)(((char *)(r29) + (-4))) = (unsigned int)(r22);
-    r30 = r29 + (-1404);
-L_82A08854:
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r21;
-    fn_829F4D58(r3, r4);
-    f0 = (double)(*(const float *)((stack + (92))));
-    if (((f0) <= (f31))) goto L_82A08908;
-    if (((r31) != (0))) goto L_82A0887C;
-    *(unsigned int *)(((char *)(r30) + (1396))) = (unsigned int)(r24);
-    goto L_82A088CC;
-L_82A0887C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1396))));
-    r10 = r11 + r28;
-    r10 = (r10 << 4);
-    r9 = r10 + r27;
-    f13 = (double)(*(const float *)(((char *)(r9) + (1420))));
-    if (((f0) <= (f13))) goto L_82A088A4;
-    *(unsigned int *)(((char *)(r30) + (1400))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r30) + (1396))) = (unsigned int)(r31);
-    goto L_82A088CC;
-L_82A088A4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (1400))));
-    if (((r11) == (-1))) goto L_82A088C8;
-    r11 = r11 + r28;
-    r11 = (r11 << 4);
-    r10 = r11 + r27;
-    f13 = (double)(*(const float *)(((char *)(r10) + (1420))));
-    if (((f0) <= (f13))) goto L_82A088CC;
-L_82A088C8:
-    *(unsigned int *)(((char *)(r30) + (1400))) = (unsigned int)(r31);
-L_82A088CC:
-    r10 = ((unsigned int)stack) + (80);
-    r9 = ((unsigned int)stack) + (80);
-    r11 = r28 + r31;
-    r31 = r31 + (1);
-    r8 = r11 + (88);
-    v63 = __lvrx((const void *)(r23), (int)(r10));
-    v62 = __lvlx((const void *)(r9), (int)(0));
-    r7 = (r8 << 4);
-    v61 = __vor(v62, v63);
-    *(__vector4 *)(((const char *)(r7) + (int)(r27))) = v61;
-    r11 = (unsigned int)(*(const unsigned int *)((r26)));
-    r11 = r11 + (1);
-    *(unsigned int *)((r26)) = (unsigned int)(r11);
-    if (((r31) < (8))) goto L_82A08854;
-L_82A08908:
-    *(unsigned int *)((r29)) = (unsigned int)(r31);
-    if (((r31) == (0))) goto L_82A08944;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (-8))));
-    r10 = ((unsigned int)stack) + (96);
-    r6 = r31;
-    r11 = r11 + r28;
-    r3 = r29 + (-236);
-    r9 = r11 + (88);
-    r8 = (r9 << 4);
-    v60 = *(const __vector4 *)(((const char *)(r8) + (int)(r27)));
-    *(__vector4 *)(r10) = v60;
-    f2 = (double)(*(const float *)((stack + (108))));
-    f1 = (double)(*(const float *)((stack + (104))));
-    fn_82A05998(r3, f1, f2, r4);
-L_82A08944:
-    if (((r31) != (1))) goto L_82A0895C;
-    r3 = r29 + (-236);
-    v1 = *(const __vector4 *)(r25);
-    fn_82A05A90(r3, v1);
-    goto L_82A089C4;
-L_82A0895C:
-    v59 = __vspltisw(0x0);
-    *(unsigned int *)(((char *)(r29) + (-132))) = (unsigned int)(r24);
-    *(unsigned int *)(((char *)(r29) + (-128))) = (unsigned int)(r24);
-    *(__vector4 *)(((const char *)(r29) + (int)(r19))) = v59;
-    *(__vector4 *)(((const char *)(r29) + (int)(r20))) = v59;
-    if (((r31) != (8))) goto L_82A089C4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (16712))));
-    if (((r11) != (0))) goto L_82A089C4;
-    if (((r21) == (12))) goto L_82A08994;
-    if (((r21) != (13))) goto L_82A089C4;
-L_82A08994:
-    r4 = ((unsigned int)stack) + (112);
-    r3 = r21;
-    fn_829F4D58(r3, r4);
-    f0 = (double)(*(const float *)((stack + (124))));
-    if (((f0) <= (f31))) goto L_82A089C4;
-    r11 = (unsigned int)(*(const unsigned int *)((r26)));
-    r31 = r31 + (1);
-    r11 = r11 + (1);
-    *(unsigned int *)((r26)) = (unsigned int)(r11);
-    if (((r31) < (14))) goto L_82A08994;
-L_82A089C4:
-    r28 = r28 + (31);
-    r21 = r21 + (1);
-    r29 = r29 + (496);
-    r26 = r26 + (4);
-    if (((r28) < (961))) goto L_82A0882C;
+    memset(self->counts, 0, sizeof(self->counts));
+    fn_829F4D48(self->param4144);
+
+    for (i = 0; i < 31; i++) {
+        unsigned int count;
+
+        memset(self->entries[i].pts, 0, sizeof(self->entries[i].pts));
+        self->entries[i].count = 0;
+        self->entries[i].bestIdx = -1;
+        self->entries[i].secondIdx = -1;
+
+        for (count = 0; count < 8; count++) {
+            Sample_82A087D0 sample;
+            fn_829F4D58(i, &sample);
+            if (sample.w <= 0.0f) {
+                break;
+            }
+            if (count == 0) {
+                self->entries[i].bestIdx = 0;
+            } else if (sample.w > self->entries[i].pts[self->entries[i].bestIdx].w) {
+                self->entries[i].secondIdx = self->entries[i].bestIdx;
+                self->entries[i].bestIdx = (int)count;
+            } else if (self->entries[i].secondIdx == -1 ||
+                       sample.w > self->entries[i].pts[self->entries[i].secondIdx].w) {
+                self->entries[i].secondIdx = (int)count;
+            }
+            self->entries[i].pts[count] = __vor(__lvlx(&sample, 0), __lvrx(&sample, 16));
+            self->counts[i]++;
+        }
+
+        self->entries[i].count = count;
+        if (count != 0) {
+            __vector4 best = self->entries[i].pts[self->entries[i].bestIdx];
+            fn_82A05998(&self->entries[i], best.z, best.w, count);
+        }
+
+        if (count == 1) {
+            fn_82A05A90(&self->entries[i], self->entries[i].pts[0]);
+        } else {
+            __vector4 zero = __vspltisw(0);
+            self->entries[i].samples = 0;
+            self->entries[i].steady = 0;
+            self->entries[i].anchor = zero;
+            self->entries[i].previous = zero;
+            if (count == 8 && self->flag4148 == 0 && (i == 12 || i == 13)) {
+                do {
+                    Sample_82A087D0 extra;
+                    fn_829F4D58(i, &extra);
+                    if (extra.w <= 0.0f) {
+                        break;
+                    }
+                    self->counts[i]++;
+                    count++;
+                } while (count < 14);
+            }
+        }
+    }
+
     fn_829F4D70();
-    f31 = (double)(*(const double *)((stack + (-120))));
-    return v1;
 }

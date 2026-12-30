@@ -1,123 +1,162 @@
-extern unsigned int *auStack_40;
-extern int fn_8225F160();
-extern int fn_8225F670();
-extern int fn_8225FDE0();
-extern int fn_82279AF0();
-extern int fn_822848B8();
-extern int fn_8229E090();
-extern int fn_8249ABC0();
-extern int fn_8249B450();
-extern int fn_8249D128();
-extern int fn_8249D278();
-extern int fn_8249D980();
-extern int fn_8249DA08();
-extern int fn_82E1CAD0();
-extern int fn_82E1CB08();
-extern int fn_82E1CB88();
-extern int fn_82E1CC60();
-extern int fn_82E1CCA8();
-extern int fn_82F64020();
-extern unsigned int lbl_821A8B24;
-extern unsigned int lbl_8329618C;
+typedef struct Menu_82283498 {
+    const void *vt;
+    char pad4[0x140];
+    void *message, *resource;
+    int id14c, id150, id154, id158;
+    float elapsed;
+    unsigned int option;
+    int selection;
+} Menu_82283498;
+typedef struct Service_82283498 Service_82283498;
 
+struct Service_82283498 {
+    struct {
+        void *pad[35];
+        void (*notify)(Service_82283498 *);
+    } *vt;
+};
 
-void fn_82283498(unsigned int *param_1)
+typedef struct LayerState_82283498 {
+    int owner;
 
+    struct Link_82283498 {
+        char pad[0x18];
+        Service_82283498 *service;
+    } *link;
+
+    int busy;
+} LayerState_82283498;
+
+typedef struct Player_82283498 {
+    char pad[0xd54];
+
+    struct Context_82283498 {
+        char pad[0x10];
+        LayerState_82283498 state;
+    } *context;
+} Player_82283498;
+
+typedef struct Globals_82283498 {
+    char pad[0xec];
+
+    struct {
+        int pad;
+        Player_82283498 *player;
+    } *game;
+} Globals_82283498;
+
+typedef struct Game_82283498 {
+    char pad[0xec];
+    void *list1;
+    char padf0[0x20];
+    void *list2;
+} Game_82283498;
+
+typedef struct Counter_82283498 {
+    char pad[0x50];
+    unsigned int status;
+    int count;
+} Counter_82283498;
+
+extern const char lbl_821A8B24[];
+extern Globals_82283498 lbl_832960A0;
+extern void fn_822848B8(void *);
+extern void fn_8229E090(void *, int, int);
+extern Game_82283498 *fn_8249ABC0(void);
+extern void fn_8249D980(void *, int);
+extern void fn_8249DA08(void *, int);
+extern void fn_8249D128(void *, int);
+extern void fn_8249D278(void *, int);
+extern Counter_82283498 *fn_8225F160(void);
+extern void fn_8249B450(Game_82283498 *);
+extern void fn_82279AF0(Menu_82283498 *);
+extern void fn_82F64020(char *dst, unsigned int size, const char *src);
+extern const unsigned char *fn_8225F670(void);
+extern int fn_8225FDE0(int event, int one);
+extern unsigned char fn_82E1CAD0(int event);
+extern void fn_82E1CC60(const char *key, float value);
+extern void fn_82E1CB08(const char *key, const char *value, int flags);
+extern void fn_82E1CB88(const char *key, int value);
+extern void fn_82E1CCA8(void);
+
+void fn_82283498(Menu_82283498 *self)
 {
-  int iVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  int iVar5;
-  char *pcVar6;
-  char cVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  double dVar10;
-  unsigned char auStack_40 [40];
-  
-  *param_1 = &lbl_821A8B24;
-  if (lbl_8329618C == 0) {
-    iVar5 = 0;
-  }
-  else {
-    iVar5 = *(int *)(lbl_8329618C + 4);
-  }
-  if (iVar5 != 0) {
-    iVar1 = *(int *)(*(int *)(iVar5 + 0xd54) + 0x14);
-    if (((iVar1 != 0) && (*(int *)(*(int *)(iVar5 + 0xd54) + 0x18) == 0)) &&
-       (piVar2 = *(int **)(iVar1 + 0x18), piVar2 != (int *)0x0)) {
-      (**(int (***)())(*piVar2 + 0x8c))();
+    Player_82283498 *player;
+    void *list;
+    Counter_82283498 *counter;
+    char name[20];
+    float elapsed;
+    int selection;
+    self->vt = lbl_821A8B24;
+    player = lbl_832960A0.game ? lbl_832960A0.game->player : 0;
+    if (player != 0) {
+        LayerState_82283498 *state = &player->context->state;
+        struct Link_82283498 *link = state->link;
+        if (link != 0 && state->busy == 0 && link->service != 0) {
+            link->service->vt->notify(link->service);
+        }
     }
-  }
-  if (param_1[0x52] != 0) {
-    fn_822848B8();
-    param_1[0x52] = 0;
-  }
-  if (param_1[0x51] != 0) {
-    fn_8229E090(param_1[0x51],1,0);
-    param_1[0x51] = 0;
-  }
-  iVar5 = fn_8249ABC0();
-  if (param_1[0x53] != -1) {
-    fn_8249D980(*(unsigned int *)(iVar5 + 0x110));
-    param_1[0x53] = 0xffffffff;
-  }
-  if (param_1[0x54] != -1) {
-    fn_8249DA08();
-    param_1[0x54] = 0xffffffff;
-  }
-  iVar5 = fn_8249ABC0();
-  if (param_1[0x55] != -1) {
-    fn_8249D128(*(unsigned int *)(iVar5 + 0xec));
-    param_1[0x55] = 0xffffffff;
-  }
-  if (param_1[0x56] != -1) {
-    fn_8249D278();
-    param_1[0x56] = 0xffffffff;
-  }
-  iVar5 = fn_8225F160();
-  lVar9 = (unsigned __int64)*(unsigned int *)(iVar5 + 0x54) - 1;
-  *(int *)(iVar5 + 0x54) = (int)lVar9;
-  if (lVar9 == 0) {
-    *(unsigned int *)(iVar5 + 0x50) = 0xffffffff;
-  }
-  fn_8249ABC0();
-  fn_8249B450();
-  uVar3 = param_1[0x58];
-  if (uVar3 == 0) {
-    uVar8 = 0xffffffff821a8ae0;
-  }
-  else if (uVar3 == 1) {
-    uVar8 = 0xffffffff821a8ae8;
-  }
-  else if (uVar3 < 3) {
-    uVar8 = 0xffffffff821a8af8;
-  }
-  else if (uVar3 == 3) {
-    uVar8 = 0xffffffff821a8b04;
-  }
-  else if (uVar3 < 5) {
-    uVar8 = 0xffffffff821a8b0c;
-  }
-  else if (uVar3 == 5) {
-    uVar8 = 0xffffffff821a8b14;
-  }
-  else {
-    uVar8 = 0xffffffff821a6774;
-  }
-  fn_82F64020(auStack_40,0x14,uVar8);
-  uVar4 = param_1[0x59];
-  dVar10 = (double)(float)param_1[0x57];
-  pcVar6 = (char *)fn_8225F670();
-  if (((*pcVar6 != '\0') && (iVar5 = fn_8225FDE0(100,1), iVar5 == 0)) &&
-     (cVar7 = fn_82E1CAD0(100), cVar7 != '\0')) {
-    fn_82E1CC60(dVar10,0xffffffff821a6d44);
-    fn_82E1CB08(0xffffffff821a79d8,auStack_40,0);
-    fn_82E1CB88(0xffffffff821a79ec,uVar4);
-    fn_82E1CCA8();
-  }
-  fn_82279AF0(param_1);
-  return;
-}
+    if (self->resource) {
+        fn_822848B8(self->resource);
+        self->resource = 0;
+    }
+    if (self->message) {
+        fn_8229E090(self->message, 1, 0);
+        self->message = 0;
+    }
+    list = fn_8249ABC0()->list2;
+    if (self->id14c != -1) {
+        fn_8249D980(list, self->id14c);
+        self->id14c = -1;
+    }
+    if (self->id150 != -1) {
+        fn_8249DA08(list, self->id150);
+        self->id150 = -1;
+    }
+    list = fn_8249ABC0()->list1;
+    if (self->id154 != -1) {
+        fn_8249D128(list, self->id154);
+        self->id154 = -1;
+    }
+    if (self->id158 != -1) {
+        fn_8249D278(list, self->id158);
+        self->id158 = -1;
+    }
+    counter = fn_8225F160();
+    if (!--counter->count)
+        counter->status = 0xffffffffu;
+    fn_8249B450(fn_8249ABC0());
+    switch (self->option) {
+    case 0:
+        fn_82F64020(name, sizeof(name), "Quit");
+        break;
+    case 1:
+        fn_82F64020(name, sizeof(name), "Restart Game");
+        break;
+    case 2:
+        fn_82F64020(name, sizeof(name), "Resume Game");
+        break;
+    case 3:
+        fn_82F64020(name, sizeof(name), "Concede");
+        break;
+    case 4:
+        fn_82F64020(name, sizeof(name), "Guide");
+        break;
+    case 5:
+        fn_82F64020(name, sizeof(name), "Troubleshooter");
+        break;
+    default:
+        fn_82F64020(name, sizeof(name), "Unknown");
+        break;
+    }
 
+    selection = self->selection;
+    elapsed = self->elapsed;
+    if (*fn_8225F670() != 0 && fn_8225FDE0(0x64, 1) == 0 && fn_82E1CAD0(0x64)) {
+        fn_82E1CC60("Duration", elapsed);
+        fn_82E1CB08("LastOptionSelected", name, 0);
+        fn_82E1CB88("NumberOfOptionsSelected", selection);
+        fn_82E1CCA8();
+    }
+    fn_82279AF0(self);
+}

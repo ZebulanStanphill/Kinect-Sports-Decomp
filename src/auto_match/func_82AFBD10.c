@@ -1,297 +1,284 @@
-extern int fn_82ABDBE8();
-extern int fn_82AD18C0();
-extern int fn_82AD1978();
-extern int fn_82AD6090();
-extern int fn_82ADD120();
-extern int fn_82AF4E80();
-extern int fn_82AF6BC8();
-extern int fn_82AFA378();
-extern int fn_82B0FC78();
-extern int fn_82B84350();
-extern int fn_82B8AC10();
-extern int fn_82B8D3D0();
-extern unsigned int iStack00000014;
-extern unsigned int uStack0000003c;
+#include "xdk/ucode_ir.h"
 
+typedef XdkUcodeInstr Instr;
+typedef XdkUcodeUse Use;
+typedef XdkUcodeLinks Stack;
 
-void fn_82AFBD10(int param_1,unsigned int param_2,unsigned int param_3,int param_4,unsigned int param_5,unsigned int param_6,
-                  unsigned int param_7,unsigned __int64 param_8)
+typedef struct Chunk_82AFBD10 {
+    XdkUcodeLinks links;
+    unsigned int count;
+    unsigned int capacity;
+    Instr *items[1];
+} Chunk_82AFBD10;
 
+typedef struct Compiler_82AFBD10 {
+    char pad00[0x28c];
+    void *list28c; /* 0x28c */
+    char pad290[4];
+    Stack *bound; /* 0x294 */
+} Compiler_82AFBD10;
+
+typedef struct Binding_82AFBD10 {
+    unsigned int pad : 13;
+    unsigned int kind : 3;
+    unsigned int index : 16;
+} Binding_82AFBD10;
+
+extern unsigned char fn_82ABDBE8(Use *a, Use *b);
+extern Use *fn_82AD18C0(Compiler_82AFBD10 *ctx, Instr *inst, unsigned int comp);
+extern Use *fn_82AD1978(Instr *inst, Use *src);
+extern Chunk_82AFBD10 *fn_82AD6090(Stack *stack, unsigned int count);
+extern unsigned short fn_82ADD120(Instr *inst);
+extern unsigned int fn_82AF4E80(Compiler_82AFBD10 *ctx, Instr *a, Instr *srcA, Instr *b, Instr *srcB);
+extern unsigned int fn_82AF6BC8(Compiler_82AFBD10 *ctx, Instr *from, Instr *to, unsigned int count,
+                                Instr *srcA, Instr *srcB);
+extern void fn_82AFA378(Compiler_82AFBD10 *ctx, Instr *inst);
+extern void fn_82B0FC78(Compiler_82AFBD10 *ctx, Instr *inst);
+extern Instr *fn_82B84350(Compiler_82AFBD10 *ctx, XdkUcodeBlock *block, int a3, unsigned int count);
+extern void fn_82B8AC10(Compiler_82AFBD10 *ctx, Instr *inst, void *list, int flag);
+extern void fn_82B8D3D0(Compiler_82AFBD10 *ctx, Instr *a, Instr *b, int f1, int f2);
+
+static __forceinline void push_82AFBD10(Stack *stack, Instr *value)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  int iVar4;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  char cVar14;
-  unsigned int uVar9;
-  unsigned __int64 uVar5;
-  unsigned int uVar10;
-  unsigned short uVar13;
-  int iVar11;
-  int iVar12;
-  unsigned __int64 uVar15;
-  int *piVar17;
-  unsigned __int64 uVar16;
-  unsigned int *puVar18;
-  unsigned int *puVar20;
-  unsigned __int64 uVar19;
-  unsigned int uVar21;
-  unsigned int uVar22;
-  int *piVar23;
-  unsigned int *puVar24;
-  unsigned int uVar25;
-  unsigned int *puVar26;
-  unsigned int uVar27;
-  unsigned int *puVar28;
-  int iStack00000014;
-  unsigned int uStack0000003c;
-  
-  iStack00000014 = param_1;
-  uStack0000003c = param_6;
-  if ((param_2 != 0) && (param_5 != 0)) {
-    if (param_2 == param_5) {
-      if (param_6 != 0) {
-        return;
-      }
-    }
-    else {
-      fn_82B8D3D0(param_1,param_2,param_5,1,0);
-    }
-  }
-  uVar6 = fn_82AF4E80(param_1,param_2,param_3,param_5,param_6);
-  uVar7 = fn_82B84350(param_1,*(unsigned int *)(param_3 + 0x1c),0,uVar6);
-  uVar22 = param_3;
-  uVar10 = param_5;
-  if (param_5 == 0) {
-    uVar22 = param_6;
-    uVar10 = param_2;
-  }
-  uVar27 = uVar7 & 0xfffffffe;
-  puVar20 = (unsigned int *)((uVar10 & 0xfffffffe) + 0x24);
-  uVar21 = 0;
-  uVar9 = 0;
-  *(unsigned int *)(uVar27 + 0x24) = *puVar20;
-  *(unsigned int *)(*puVar20 & 0xfffffffe) = uVar27;
-  *(unsigned int *)(uVar27 + 0x28) = uVar10 & 0xfffffffe;
-  *puVar20 = uVar27 + 0x28;
-  if ((param_2 == 0) || (param_5 == 0)) {
-    uVar27 = *(unsigned int *)(uVar10 + 8) >> 0x13;
-    uVar19 = (unsigned __int64)uVar27 & 7;
-    if ((uVar27 & 7) != 0) {
-      uVar27 = 0;
-      puVar26 = (unsigned int *)(uVar7 + 0x28);
-      puVar28 = (unsigned int *)(uVar10 + 0x2c);
-      do {
-        uVar25 = 0;
-        if (uVar9 != 0) {
-          uVar8 = *puVar28;
-          puVar24 = (unsigned int *)(uVar7 + 0x2c);
-          do {
-            cVar14 = fn_82ABDBE8(uVar8,*puVar24);
-            if (cVar14 != '\0') break;
-            uVar25 = uVar25 + 1;
-            puVar24 = puVar24 + 1;
-          } while (uVar25 < uVar9);
+    Chunk_82AFBD10 *chunk;
+    if (!(stack->prev & 1)) {
+        chunk = (Chunk_82AFBD10 *)((stack->next & ~1u) - 4);
+        if (chunk && chunk->count + 1 <= chunk->capacity) {
+            goto append;
         }
-        if (uVar25 == uVar9) {
-          uVar8 = fn_82AD1978(uVar7,*puVar28);
-          uVar9 = uVar9 + 1;
-          puVar26 = puVar26 + 1;
-          *puVar26 = uVar8;
-        }
-        uVar19 = uVar19 - 1;
-        uVar21 = uVar21 & ~(3 << (uVar27 & 0x3f)) | uVar25 << (uVar27 & 0x3f);
-        puVar28 = puVar28 + 1;
-        uVar27 = uVar27 + 2;
-      } while (uVar19 != 0);
     }
-    uVar19 = 0;
-    uVar27 = *(unsigned int *)(uVar22 + 8) >> 0xe;
-    if ((uVar27 & 7) != 0) {
-      puVar26 = (unsigned int *)((uVar9 + 10) * 4 + uVar7);
-      do {
-        uVar16 = 0;
-        uVar15 = uVar19;
-        if (uVar22 == uStack0000003c) {
-          if ((param_8 & 0xffffffff) != 0) {
-            uVar25 = 0;
-            do {
-              uVar15 = uVar16;
-              if ((int)uVar19 + param_4 == (param_7 >> (uVar25 & 0x3f) & 3)) break;
-              uVar16 = uVar16 + 1;
-              uVar25 = uVar25 + 2;
-              uVar15 = uVar19;
-            } while ((uVar16 & 0xffffffff) < (param_8 & 0xffffffff));
-          }
-LAB_82afc110:
-          uVar5 = fn_82AD18C0(iStack00000014,uVar22,uVar15);
-          uVar8 = fn_82AD1978(uVar7,uVar5);
-          uVar9 = uVar9 + 1;
-          puVar26 = puVar26 + 1;
-          *puVar26 = uVar8;
-        }
-        else {
-          if ((param_8 & 0xffffffff) == 0) goto LAB_82afc110;
-          uVar25 = 0;
-          do {
-            if (((unsigned __int64)(param_7 >> (uVar25 & 0x3f)) & 3) == (uVar19 & 0xffffffff)) break;
-            uVar16 = uVar16 + 1;
-            uVar25 = uVar25 + 2;
-          } while ((uVar16 & 0xffffffff) < (param_8 & 0xffffffff));
-          if ((param_8 & 0xffffffff) <= (uVar16 & 0xffffffff)) goto LAB_82afc110;
-        }
-        uVar19 = uVar19 + 1;
-      } while ((uVar19 & 0xffffffff) < ((unsigned __int64)uVar27 & 7));
+    chunk = fn_82AD6090(stack, 1);
+append:
+    {
+        Instr **slot = chunk->items + chunk->count++;
+        *slot = value;
     }
-  }
-  else {
-    if (param_2 != param_5) {
-      puVar26 = (unsigned int *)(uVar7 + 0x2c);
-      for (uVar22 = 0; uVar9 = *(unsigned int *)(param_2 + 8) >> 0x13 & 7, uVar22 < uVar9;
-          uVar22 = uVar22 + 1) {
-        uVar8 = fn_82AD1978(uVar7,*(unsigned int *)((param_2 - uVar7) + (int)puVar26));
-        *puVar26 = uVar8;
-        puVar26 = puVar26 + 1;
-      }
-    }
-    uVar27 = 0;
-    puVar26 = (unsigned int *)((uVar9 + 10) * 4 + uVar7);
-    piVar23 = (int *)(param_5 + 0x2c);
-    for (uVar22 = 0; iVar1 = iStack00000014, uVar22 < (*(unsigned int *)(param_5 + 8) >> 0x13 & 7);
-        uVar22 = uVar22 + 1) {
-      iVar1 = *piVar23;
-      if (*(unsigned int *)(iVar1 + 0xc) == param_3) {
-        uVar25 = 0;
-        if (uVar9 != 0) {
-          puVar28 = (unsigned int *)(uVar7 + 0x2c);
-          do {
-            cVar14 = fn_82ABDBE8(*puVar28,iVar1);
-            if (cVar14 != '\0') {
-              uVar21 = uVar21 & ~(3 << (uVar27 & 0x3f)) | uVar25 << (uVar27 & 0x3f);
-              break;
-            }
-            uVar25 = uVar25 + 1;
-            puVar28 = puVar28 + 1;
-          } while (uVar25 < uVar9);
-        }
-        if ((param_2 == param_5) && (uVar9 <= uVar25)) goto LAB_82afbeec;
-      }
-      else {
-LAB_82afbeec:
-        uVar8 = fn_82AD1978(uVar7,iVar1);
-        uVar25 = uVar9 << (uVar27 & 0x3f);
-        puVar26 = puVar26 + 1;
-        *puVar26 = uVar8;
-        uVar9 = uVar9 + 1;
-        uVar21 = uVar21 & ~(3 << (uVar27 & 0x3f)) | uVar25;
-      }
-      piVar23 = piVar23 + 1;
-      uVar27 = uVar27 + 2;
-    }
-    if (param_2 != param_5) {
-      piVar23 = (int *)(param_2 + 4);
-      while (iVar11 = *piVar23, iVar11 != 0) {
-        if (*(int *)(iVar11 + 0x10) != 0) {
-          piVar17 = (int *)(*(int *)(iVar11 + 0xc) + 4);
-          for (iVar12 = *piVar17; iVar12 != iVar11; iVar12 = *(int *)(iVar12 + 8)) {
-            piVar17 = (int *)(iVar12 + 8);
-          }
-          *piVar17 = *(int *)(iVar11 + 8);
-          *(unsigned int *)(iVar11 + 8) = *(unsigned int *)(uVar7 + 4);
-          *(int *)(uVar7 + 4) = iVar11;
-          *(unsigned int *)(iVar11 + 0xc) = uVar7;
-        }
-        if (*piVar23 == iVar11) {
-          piVar23 = (int *)(iVar11 + 8);
-        }
-      }
-      if (uVar9 < uVar6) {
-        uVar9 = fn_82AF6BC8(iStack00000014,param_2,uVar7,uVar9,param_3,uStack0000003c);
-      }
-      fn_82B8AC10(iVar1,param_2,*(unsigned int *)(iVar1 + 0x28c),1);
-    }
-  }
-  if (uVar9 < uVar6) {
-    fn_82AF6BC8(iStack00000014,uVar10,uVar7,uVar9,param_3,uStack0000003c);
-  }
-  iVar1 = iStack00000014;
-  puVar20 = (unsigned int *)(uVar10 + 4);
-  while (puVar2 = (unsigned int *)*puVar20, puVar2 != (unsigned int *)0x0) {
-    if (puVar2[4] != 0) {
-      puVar18 = (unsigned int *)(puVar2[3] + 4);
-      for (puVar3 = (unsigned int *)*puVar18; puVar3 != puVar2; puVar3 = (unsigned int *)puVar3[2]) {
-        puVar18 = puVar3 + 2;
-      }
-      *puVar18 = puVar2[2];
-      puVar2[2] = *(unsigned int *)(uVar7 + 4);
-      *(unsigned int **)(uVar7 + 4) = puVar2;
-      uVar22 = *puVar2;
-      puVar2[3] = uVar7;
-      *puVar2 = ((((uVar21 >> (uVar22 >> 10 & 6) & 3) << 2 | uVar21 >> (uVar22 >> 8 & 6) & 3) << 2 |
-                 uVar21 >> (uVar22 >> 6 & 6) & 3) << 2 | uVar21 >> (uVar22 >> 4 & 6) & 3) << 5 |
-                uVar22 & 0xffffe01f;
-    }
-    if ((unsigned int *)*puVar20 == puVar2) {
-      puVar20 = puVar2 + 2;
-    }
-  }
-  fn_82B8AC10(iStack00000014,uVar10,*(unsigned int *)(iStack00000014 + 0x28c),1);
-  fn_82B0FC78(iVar1,uVar7);
-  uVar22 = *(unsigned int *)(uVar7 + 8);
-  *(unsigned int *)(uVar7 + 8) = uVar22 | 0x1000000;
-  if ((((*(unsigned int *)(uVar10 + 8) >> 0x17 & 1) == 0) &&
-      (uVar10 = param_3, (*(unsigned int *)(param_3 + 8) >> 0x17 & 1) == 0)) &&
-     ((uStack0000003c == 0 ||
-      (uVar10 = uStack0000003c, (*(unsigned int *)(uStack0000003c + 8) >> 0x17 & 1) == 0))))
-  goto LAB_82afc2e8;
-  *(unsigned int *)(uVar7 + 8) = uVar22 | 0x1800000;
-  uVar13 = fn_82ADD120(uVar10);
-  *(unsigned short *)(uVar7 + 0x12) = uVar13;
-  puVar20 = *(unsigned int **)(iVar1 + 0x294);
-  if ((puVar20[1] & 1) == 0) {
-    uVar22 = *puVar20 & 0xfffffffe;
-    iVar11 = uVar22 - 4;
-    if ((iVar11 == 0) || (*(unsigned int *)(uVar22 + 8) < *(int *)(uVar22 + 4) + 1U)) goto LAB_82afc2c4;
-  }
-  else {
-LAB_82afc2c4:
-    iVar11 = fn_82AD6090(puVar20,1);
-  }
-  iVar12 = *(int *)(iVar11 + 8);
-  *(int *)(iVar11 + 8) = iVar12 + 1;
-  *(unsigned int *)((iVar12 + 4) * 4 + iVar11) = uVar7;
-LAB_82afc2e8:
-  if ((*(unsigned int *)(uVar7 + 8) >> 0x17 & 1) != 0) {
-    piVar23 = (int *)(uVar7 + 0x2c);
-    for (uVar22 = 0; uVar22 < (*(unsigned int *)(uVar7 + 8) >> 0x13 & 7); uVar22 = uVar22 + 1) {
-      iVar11 = *(int *)(*piVar23 + 0xc);
-      if ((*(unsigned int *)(iVar11 + 8) >> 0x17 & 1) == 0) {
-        *(unsigned int *)(iVar11 + 8) = *(unsigned int *)(iVar11 + 8) | 0x800000;
-        uVar13 = fn_82ADD120(uVar7);
-        *(unsigned short *)(iVar11 + 0x12) = uVar13;
-        *(unsigned int *)(iVar11 + 0x10) = *(unsigned int *)(iVar11 + 0x10) & 0xfff8ffff;
-        puVar20 = *(unsigned int **)(iVar1 + 0x294);
-        if ((puVar20[1] & 1) == 0) {
-          uVar10 = *puVar20 & 0xfffffffe;
-          iVar12 = uVar10 - 4;
-          if ((iVar12 == 0) || (*(unsigned int *)(uVar10 + 8) < *(int *)(uVar10 + 4) + 1U))
-          goto LAB_82afc374;
-        }
-        else {
-LAB_82afc374:
-          iVar12 = fn_82AD6090(puVar20,1);
-        }
-        iVar4 = *(int *)(iVar12 + 8);
-        *(int *)(iVar12 + 8) = iVar4 + 1;
-        *(int *)((iVar4 + 4) * 4 + iVar12) = iVar11;
-      }
-      piVar23 = piVar23 + 1;
-    }
-  }
-  fn_82AFA378(iVar1,uVar7);
-  return;
 }
 
+static __forceinline void retarget_82AFBD10(Use *use, Instr *value)
+{
+    Use **link = &use->value->users;
+    Use *cur = *link;
+    while (cur != use) {
+        link = &cur->nextUser;
+        cur = *link;
+    }
+    *link = use->nextUser;
+    use->nextUser = value->users;
+    value->users = use;
+    use->value = value;
+}
+
+static __forceinline unsigned int compose_82AFBD10(unsigned int a, unsigned int b)
+{
+    return ((((a >> ((b >> 5) & 6) & 3) << 2 | (a >> ((b >> 3) & 6) & 3)) << 2 | (a >> ((b >> 1) & 6) & 3))
+            << 2) |
+           (a >> ((b & 3) * 2) & 3);
+}
+
+static __forceinline int hasUse_82AFBD10(Use *use)
+{
+    if (use) {
+        return 1;
+    }
+    return 0;
+}
+
+static __forceinline int inRange_82AFBD10(unsigned int i, unsigned int count)
+{
+    if (i < count) {
+        return 1;
+    }
+    return 0;
+}
+
+static __forceinline void insertAfter_82AFBD10(XdkUcodeLinks *pos, XdkUcodeLinks *node)
+{
+    node->next = pos->next;
+    *(unsigned int *)(pos->next & ~1u) = (unsigned int)node - 0x24;
+    node->prev = (unsigned int)pos - 0x24;
+    pos->next = (unsigned int)&node->prev;
+}
+
+void fn_82AFBD10(Compiler_82AFBD10 *ctx, Instr *a, Instr *srcA, int offset, Instr *b, Instr *srcB,
+                 unsigned int swiz, unsigned int swizCount)
+{
+    unsigned int total;
+    Instr *merged;
+    Instr *base;
+    Instr *extra;
+    unsigned int count;
+    unsigned int map;
+    unsigned int i;
+    unsigned int j;
+
+    if (a != 0 && b != 0) {
+        if (a != b) {
+            fn_82B8D3D0(ctx, a, b, 1, 0);
+        } else if (srcB != 0) {
+            return;
+        }
+    }
+
+    total = fn_82AF4E80(ctx, a, srcA, b, srcB);
+    merged = fn_82B84350(ctx, srcA->block, 0, total);
+    extra = srcB;
+    if (b == 0) {
+        base = a;
+    } else {
+        base = b;
+        extra = srcA;
+    }
+
+    insertAfter_82AFBD10(&((Instr *)((unsigned int)base & ~1u))->links,
+                         &((Instr *)((unsigned int)merged & ~1u))->links);
+    map = 0;
+    count = 0;
+
+    if (a != 0 && b != 0) {
+        if (a != b) {
+            for (i = 0; inRange_82AFBD10(i, a->flags.operandCount); i++) {
+                ((Use **)(merged + 1))[i] = fn_82AD1978(merged, ((Use **)(a + 1))[i]);
+            }
+            count = a->flags.operandCount;
+        }
+        for (i = 0; inRange_82AFBD10(i, b->flags.operandCount); i++) {
+            Use *op = ((Use **)(b + 1))[i];
+            if (op->value == srcA) {
+                for (j = 0; j < count; j++) {
+                    if (fn_82ABDBE8(((Use **)(merged + 1))[j], op)) {
+                        map = (map & ~(3u << (i * 2))) | (j << (i * 2));
+                        break;
+                    }
+                }
+                if (a == b && j >= count) {
+                    goto add_op;
+                }
+            } else {
+            add_op:
+                ((Use **)(merged + 1))[count] = fn_82AD1978(merged, op);
+                map = (map & ~(3u << (i * 2))) | (count << (i * 2));
+                count++;
+            }
+        }
+        if (a != b) {
+            Use **link = &a->users;
+            Use *use;
+            while (hasUse_82AFBD10(use = *link)) {
+                if (use->user != 0) {
+                    retarget_82AFBD10(use, merged);
+                }
+                if (*link == use) {
+                    link = &use->nextUser;
+                }
+            }
+            if (count < total) {
+                count = fn_82AF6BC8(ctx, a, merged, count, srcA, srcB);
+            }
+            fn_82B8AC10(ctx, a, ctx->list28c, 1);
+        }
+    } else {
+        unsigned int n = base->flags.operandCount;
+        for (i = 0; i < n; i++) {
+            j = 0;
+            if (j < count) {
+                Use *op = ((Use **)(base + 1))[i];
+                do {
+                    if (fn_82ABDBE8(op, ((Use **)(merged + 1))[j])) {
+                        break;
+                    }
+                    j++;
+                } while (j < count);
+            }
+            if (j == count) {
+                ((Use **)(merged + 1))[count] = fn_82AD1978(merged, ((Use **)(base + 1))[i]);
+                count++;
+            }
+            map = (map & ~(3u << (i * 2))) | (j << (i * 2));
+        }
+        {
+            unsigned int extraCount = extra->flags.extraCount;
+            for (i = 0; i < extraCount; i++) {
+                unsigned int comp = i;
+                if (extra == srcB) {
+                    for (j = 0; j < swizCount; j++) {
+                        if ((int)i + offset == (int)((swiz >> (j * 2)) & 3)) {
+                            comp = j;
+                            break;
+                        }
+                    }
+                } else {
+                    for (j = 0; j < swizCount; j++) {
+                        if (((swiz >> (j * 2)) & 3) == i) {
+                            break;
+                        }
+                    }
+                    if (j < swizCount) {
+                        continue;
+                    }
+                }
+                ((Use **)(merged + 1))[count] = fn_82AD1978(merged, fn_82AD18C0(ctx, extra, comp));
+                count++;
+            }
+        }
+    }
+
+    if (count < total) {
+        fn_82AF6BC8(ctx, base, merged, count, srcA, srcB);
+    }
+
+    {
+        Use **link = &base->users;
+        Use *use;
+        while (hasUse_82AFBD10(use = *link)) {
+            if (use->user != 0) {
+                retarget_82AFBD10(use, merged);
+                use->flags.swizzle = compose_82AFBD10(map, use->flags.swizzle);
+            }
+            if (*link == use) {
+                link = &use->nextUser;
+            }
+        }
+    }
+
+    fn_82B8AC10(ctx, base, ctx->list28c, 1);
+    fn_82B0FC78(ctx, merged);
+    merged->flags.pad22 |= 4;
+
+    {
+        Instr *marked;
+        if ((unsigned char)((base->flags.pad22 >> 1) & 1)) {
+            marked = base;
+            goto mark_merged;
+        }
+        if ((unsigned char)((srcA->flags.pad22 >> 1) & 1)) {
+            marked = srcA;
+            goto mark_merged;
+        }
+        if (srcB != 0 && (unsigned char)((srcB->flags.pad22 >> 1) & 1)) {
+            marked = srcB;
+        mark_merged:
+            {
+                Binding_82AFBD10 *binding = (Binding_82AFBD10 *)&merged->pad0c[1];
+                merged->flags.pad22 |= 2;
+                binding->index = fn_82ADD120(marked);
+                push_82AFBD10(ctx->bound, merged);
+            }
+        }
+    }
+
+    if ((unsigned char)((merged->flags.pad22 >> 1) & 1)) {
+        for (i = 0; inRange_82AFBD10(i, merged->flags.operandCount); i++) {
+            Instr *def = ((Use **)(merged + 1))[i]->value;
+            if (!(unsigned char)((def->flags.pad22 >> 1) & 1)) {
+                Binding_82AFBD10 *binding = (Binding_82AFBD10 *)&def->pad0c[1];
+                def->flags.pad22 |= 2;
+                binding->index = fn_82ADD120(merged);
+                def->pad0c[1] &= ~0x70000u;
+                push_82AFBD10(ctx->bound, def);
+            }
+        }
+    }
+
+    fn_82AFA378(ctx, merged);
+}

@@ -1,306 +1,378 @@
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82AD1978();
-extern int fn_82AD6090();
-extern int fn_82ADD120();
-extern int fn_82AFE520();
-extern int fn_82B161E8();
-extern int fn_82B168F8();
-extern int fn_82B16910();
-extern int fn_82B841E8();
-extern int fn_82B84350();
-extern int fn_82B8AC10();
-extern unsigned int iStack00000014;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_b0;
+extern unsigned int _CountLeadingZeros(unsigned int);
 
+typedef struct Inst_82AFF840 Inst_82AFF840;
+typedef struct Block_82AFF840 Block_82AFF840;
+typedef struct Context_82AFF840 Context_82AFF840;
 
-unsigned int * fn_82AFF840(int param_1,unsigned __int64 *param_2,unsigned int *param_3,int param_4,unsigned int *param_5)
+typedef struct Link_82AFF840 {
+    unsigned int prev;
+    unsigned int next;
+} Link_82AFF840;
 
+typedef union UseFlags_82AFF840 {
+    unsigned int word;
+
+    struct {
+        unsigned int pad0 : 4;
+        unsigned int count : 3;
+        unsigned int pad7 : 12;
+        unsigned int swizzle : 8;
+        unsigned int pad27 : 5;
+    } bits;
+} UseFlags_82AFF840;
+
+typedef struct Use_82AFF840 {
+    UseFlags_82AFF840 flags;
+    struct Use_82AFF840 *nextIn;
+    struct Use_82AFF840 *nextOut;
+    Inst_82AFF840 *def;
+    Inst_82AFF840 *user;
+} Use_82AFF840;
+
+typedef union InstFlags_82AFF840 {
+    unsigned int word;
+
+    struct {
+        unsigned int pad0 : 7;
+        unsigned int dirty : 1;
+        unsigned int indexed : 1;
+        unsigned int pad9 : 1;
+        unsigned int numSrcs : 3;
+        unsigned int pad13 : 2;
+        unsigned int numDsts : 3;
+        unsigned int opcode : 7;
+        unsigned int pad25 : 2;
+        unsigned int mask : 4;
+        unsigned int flag0 : 1;
+    } bits;
+} InstFlags_82AFF840;
+
+struct Inst_82AFF840 {
+    Use_82AFF840 *ins;
+    Use_82AFF840 *uses;
+    InstFlags_82AFF840 flags;
+    unsigned short f0c;
+    unsigned short f0e;
+    unsigned short f10;
+    unsigned short f12;
+    unsigned int f14;
+    unsigned int pad18;
+    Block_82AFF840 *block;
+    unsigned int pad20;
+    Link_82AFF840 link;
+    Use_82AFF840 *operands[1];
+};
+
+typedef struct Chunk_82AFF840 {
+    unsigned int next;
+    unsigned int prev;
+    unsigned int count;
+    unsigned int capacity;
+    Inst_82AFF840 *items[1];
+} Chunk_82AFF840;
+
+typedef struct Pool_82AFF840 {
+    unsigned int tail;
+    unsigned int head;
+} Pool_82AFF840;
+
+struct Context_82AFF840 {
+    unsigned char pad00[0x28c];
+    unsigned int format;
+    unsigned int pad290;
+    Pool_82AFF840 *pool;
+};
+
+typedef struct PairInfo_82AFF840 {
+    unsigned __int64 bits[1];
+    unsigned int pad0 : 24;
+    unsigned int dupCount : 3;
+    unsigned int count : 5;
+} PairInfo_82AFF840;
+
+extern Use_82AFF840 *fn_82AD1978(Inst_82AFF840 *inst, Use_82AFF840 *use);
+extern Chunk_82AFF840 *fn_82AD6090(Pool_82AFF840 *pool, int count);
+extern unsigned short fn_82ADD120(Inst_82AFF840 *inst);
+extern void fn_82AFE520(Context_82AFF840 *ctx, Inst_82AFF840 *src, Inst_82AFF840 *dst, unsigned int swizzle,
+                        int a, int b);
+extern void fn_82B161E8(Context_82AFF840 *ctx, Inst_82AFF840 *inst, Pool_82AFF840 *pool);
+extern unsigned int fn_82B168F8(Inst_82AFF840 *inst, unsigned int idx);
+extern void fn_82B16910(Inst_82AFF840 *inst, unsigned int dstIdx, int mask, unsigned int val);
+extern Inst_82AFF840 *fn_82B841E8(Context_82AFF840 *ctx, Block_82AFF840 *blk, int a, unsigned int op,
+                                  unsigned int numSrcs, unsigned int numDsts);
+extern Inst_82AFF840 *fn_82B84350(Context_82AFF840 *ctx, Block_82AFF840 *blk, int a, unsigned int numSrcs);
+extern void fn_82B8AC10(Context_82AFF840 *ctx, Inst_82AFF840 *inst, unsigned int format, int flag);
+
+static int NotNull(void *p)
 {
-  int iVar1;
-  unsigned int *puVar3;
-  unsigned __int64 uVar2;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  unsigned int *puVar6;
-  unsigned short uVar8;
-  int iVar7;
-  unsigned int uVar9;
-  int iVar10;
-  unsigned __int64 uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  unsigned __int64 uVar14;
-  unsigned int uVar15;
-  unsigned int *puVar16;
-  unsigned int *puVar17;
-  unsigned int *puVar18;
-  unsigned int uVar19;
-  unsigned int *puVar20;
-  unsigned int uVar21;
-  int *piVar22;
-  unsigned __int64 uVar23;
-  unsigned int uVar24;
-  unsigned int uVar25;
-  unsigned __int64 uVar26;
-  unsigned __int64 uVar27;
-  unsigned int uVar28;
-  unsigned __int64 uVar29;
-  int iStack00000014;
-  unsigned int *puStack00000034;
-  unsigned int uStack_b0;
-  unsigned __int64 uStack_a8;
-  
-  uVar27 = 0;
-  uVar21 = *(unsigned int *)(param_2 + 1);
-  uStack_b0 = 0;
-  uStack_a8 = *param_2;
-  uVar5 = 0;
-  uVar9 = 0;
-  uVar28 = param_3[2] >> 0xe;
-  uVar26 = (unsigned __int64)uVar28 & 7;
-  if ((uVar21 & 0x1f) != 0) {
-    uVar14 = 0;
-    do {
-      uVar11 = ((2L << (uVar14 + 3 & 0x3f)) - 1U &
-                *(unsigned __int64 *)((int)&uStack_a8 + ((unsigned int)uVar14 >> 3 & 0x1ffffff8)) &
-               -1L << (uVar14 & 0x3f)) >> (uVar14 & 0x3f);
-      uVar23 = (uVar11 & 0xffffffff) >> 2;
-      uVar11 = uVar11 & 3;
-      uVar29 = uVar11;
-      iVar10 = (int)uVar23;
-      if (param_4 == 0) {
-        uVar29 = uVar23;
-        iVar10 = (int)uVar11;
-      }
-      uVar12 = (unsigned int)(uVar29 << 1);
-      uVar9 = uVar9 + 1;
-      uVar27 = (unsigned int)(1 << ((unsigned int)uVar29 & 0x3f)) | uVar27;
-      uVar5 = uVar5 & ~(3 << (uVar12 & 0x3e)) | iVar10 << (uVar12 & 0x3e);
-      uVar14 = uVar14 + 4;
-    } while (uVar9 < (uVar21 & 0x1f));
-    uStack_b0 = (unsigned int)uVar27;
-  }
-  uVar11 = 0;
-  uVar14 = ((0x8da691691448U >> (uVar27 & 0x7f)) >> (uVar27 & 0x7f)) >> (uVar27 & 0x7f) & 7;
-  uVar23 = uVar26 - uVar14;
-  *(unsigned int *)(param_2 + 1) = (unsigned int)(uVar14 << 5) | uVar21 & 0xffffff1f;
-  uStack_a8 = CONCAT44((int)uVar23,(int)*param_2);
-  if (param_5 == (unsigned int *)0x0) {
-    uVar21 = 0xe4;
-  }
-  else {
-    uVar21 = *param_5;
-  }
-  uVar9 = 0;
-  if ((uVar28 & 7) != 0) {
-    uVar12 = 0;
-    uVar13 = 0;
-    uVar29 = uVar26;
-    do {
-      if (((unsigned int)(1 << (uVar9 & 0x3f)) & uVar27) == 0) {
-        uVar15 = uVar12 & 0x3f;
-        uVar24 = uVar12 & 0x3f;
-        uVar12 = uVar12 + 2;
-        uVar11 = uVar11 & ~(unsigned __int64)(unsigned int)(3 << uVar15) | (unsigned __int64)(uVar9 << uVar24);
-      }
-      else {
-        uVar15 = uVar5 >> (uVar13 & 0x3f) & 3;
-        if (param_5 == (unsigned int *)0x0) {
-          uVar15 = uVar21 >> (uVar15 << 1) & 3;
-        }
-        uVar24 = (1 << (uVar13 & 0x3f)) - 1;
-        uVar21 = (uVar21 & ~uVar24 & 0x3f) << 2 | uVar24 & uVar21 | uVar15 << (uVar13 & 0x3f);
-      }
-      uVar9 = uVar9 + 1;
-      uVar13 = uVar13 + 2;
-      uVar29 = uVar29 - 1;
-    } while (uVar29 != 0);
-  }
-  if (param_5 != (unsigned int *)0x0) {
-    *param_5 = uVar21;
-  }
-  if ((uVar23 & 0xffffffff) == 0) {
-    return (unsigned int *)0x0;
-  }
-  iStack00000014 = param_1;
-  puStack00000034 = param_5;
-  if (param_5 == (unsigned int *)0x0) {
-    puVar3 = param_3 + 1;
-    while (puVar16 = (unsigned int *)*puVar3, puVar16 != (unsigned int *)0x0) {
-      uVar9 = puVar16[4];
-      if (((uVar9 != 0) && ((*puVar16 & 0xe000000) != 0)) &&
-         ((*(unsigned int *)(uVar9 + 8) & 0x3f80) == 0x3700)) {
-        fn_82B161E8(param_1,uVar9,*(unsigned int *)(param_1 + 0x294));
-      }
-      if ((unsigned int *)*puVar3 == puVar16) {
-        puVar3 = puVar16 + 2;
-      }
+    if (p != 0) {
+        return 1;
     }
-  }
-  puVar3 = (unsigned int *)fn_82B841E8(param_1,param_3[7],0,param_3[2] >> 7 & 0x7f,
-                                     param_3[2] >> 0x13 & 7,uVar23);
-  if ((*(short *)((int)param_3 + 0xe) != 0) && (uVar27 = 0, (uVar28 & 7) != 0)) {
-    uVar28 = 0;
-    do {
-      uVar2 = fn_82B168F8(param_3,uVar27);
-      fn_82B16910(puVar3,uVar21 >> (uVar28 & 0x3f) & 3,0xf,uVar2);
-      uVar27 = uVar27 + 1;
-      uVar28 = uVar28 + 2;
-    } while ((uVar27 & 0xffffffff) < uVar26);
-  }
-  uVar28 = (unsigned int)puVar3 & 0xfffffffe;
-  puVar16 = (unsigned int *)(((unsigned int)param_3 & 0xfffffffe) + 0x24);
-  *(unsigned int *)(uVar28 + 0x24) = *puVar16;
-  *(unsigned int *)(*puVar16 & 0xfffffffe) = uVar28;
-  *(unsigned int *)(uVar28 + 0x28) = (unsigned int)param_3 & 0xfffffffe;
-  *puVar16 = uVar28 + 0x28;
-  puVar3[5] = puVar3[5] & 0xfffffff8;
-  puVar3[4] = puVar3[4] & 0x7fffffff;
-  if ((param_3[2] & 1) != 0) {
-    puVar3[2] = puVar3[2] | 1;
-  }
-  puVar16 = puVar3 + 0xb;
-  for (uVar28 = 0; puVar4 = param_3, uVar28 < (param_3[2] >> 0x13 & 7); uVar28 = uVar28 + 1) {
-    puVar4 = (unsigned int *)fn_82AD1978(puVar3,*(unsigned int *)
-                                               (((int)param_3 - (int)puVar3) + (int)puVar16));
-    *puVar16 = (unsigned int)puVar4;
-    uVar9 = *puVar4 >> 5 & 0xff;
-    puVar16 = puVar16 + 1;
-    *puVar4 = (unsigned int)((((((unsigned __int64)(uVar9 >> ((unsigned int)uVar11 >> 5 & 6)) & 3 | (uVar23 & 7) << 0xe) <<
-                        2 | (unsigned __int64)(uVar9 >> ((unsigned int)uVar11 >> 3 & 6)) & 0xffffffff00000003) << 2
-                      | (unsigned __int64)(uVar9 >> ((unsigned int)(uVar11 >> 1) & 6)) & 0xffffffff00000003) << 2 |
-                     (unsigned __int64)(uVar9 >> ((unsigned int)(uVar11 << 1) & 6)) & 0xffffffff00000003) << 5) |
-              *puVar4 & 0xf1ffe01f;
-  }
-  while (puVar16 = (unsigned int *)*puVar4, puVar16 != (unsigned int *)0x0) {
-    if ((*puVar16 & 0xe000000) == 0) {
-      puVar17 = (unsigned int *)puVar16[4];
-      for (puVar20 = (unsigned int *)*puVar17; puVar20 != puVar16; puVar20 = (unsigned int *)puVar20[1]) {
-        puVar17 = puVar20 + 1;
-      }
-      *puVar17 = puVar16[1];
-      puVar16[1] = *puVar3;
-      *puVar3 = (unsigned int)puVar16;
-      puVar16[4] = (unsigned int)puVar3;
-    }
-    if ((unsigned int *)*puVar4 == puVar16) {
-      puVar4 = puVar16 + 1;
-    }
-  }
-  puVar16 = param_3 + 1;
-  while (puVar4 = (unsigned int *)*puVar16, puVar4 != (unsigned int *)0x0) {
-    uVar28 = puVar4[4];
-    if (uVar28 != 0) {
-      if ((puStack00000034 == (unsigned int *)0x0) && (uVar9 = *puVar4, (uVar9 & 0xe000000) != 0)) {
-        if (((*(unsigned int *)(uVar28 + 8) & 0x3f80) == 0x3700) &&
-           ((1 << (uVar9 >> 5 & 3) & uStack_b0) != 0)) {
-          uVar5 = fn_82B84350(iStack00000014,*(unsigned int *)(uVar28 + 0x1c),0,
-                                    ((unsigned __int64)(*(unsigned int *)(uVar28 + 8) >> 0x13) & 7) - uVar14);
-          uVar9 = uVar5 & 0xfffffffe;
-          puVar17 = (unsigned int *)((uVar28 & 0xfffffffe) + 0x24);
-          uVar25 = 0;
-          iVar10 = 0;
-          uVar13 = 0;
-          uVar12 = 0;
-          *(unsigned int *)(uVar9 + 0x24) = *puVar17;
-          uVar24 = 0;
-          uVar15 = 0;
-          *(unsigned int *)(*puVar17 & 0xfffffffe) = uVar9;
-          *(unsigned int *)(uVar9 + 0x28) = uVar28 & 0xfffffffe;
-          *puVar17 = uVar9 + 0x28;
-          if ((*(unsigned int *)(uVar28 + 8) & 0x380000) != 0) {
-            uVar9 = 0;
-            puVar17 = (unsigned int *)(uVar5 + 0x2c);
-            piVar22 = (int *)(uVar28 + 0x2c);
-            do {
-              puVar20 = (unsigned int *)*piVar22;
-              uVar19 = *puVar20 >> 5 & 3;
-              if (((unsigned int *)puVar20[3] == param_3) && ((1 << uVar19 & uStack_b0) != 0)) {
-                uVar12 = 1 << (uVar15 & 0x3f) | uVar12;
-                uVar13 = uVar13 & ~(3 << (uVar9 & 0x3f)) | uVar19 << (uVar9 & 0x3f);
-              }
-              else {
-                uVar25 = uVar25 & ~(3 << (uVar9 & 0x3f)) | iVar10 << (uVar9 & 0x3f);
-                puVar6 = (unsigned int *)fn_82AD1978(uVar5,puVar20);
-                *puVar17 = (unsigned int)puVar6;
-                puVar18 = (unsigned int *)puVar6[3];
-                if (puVar18 == param_3) {
-                  uVar26 = (unsigned __int64)(uVar21 >> (uVar19 << 1));
-                  iVar7 = (int)((uVar26 & 3) << 1);
-                  puVar18 = puVar18 + 1;
-                  *puVar6 = (unsigned int)((uVar26 & 3) << 5) | 0x1c80 | *puVar6 & 0xfffffc9f;
-                  uVar24 = uVar24 & ~(3 << iVar7) | iVar10 << iVar7;
-                  for (puVar20 = (unsigned int *)*puVar18; puVar20 != puVar6; puVar20 = (unsigned int *)puVar20[2])
-                  {
-                    puVar18 = puVar20 + 2;
-                  }
-                  *puVar18 = puVar6[2];
-                  puVar6[2] = puVar3[1];
-                  puVar3[1] = (unsigned int)puVar6;
-                  puVar6[3] = (unsigned int)puVar3;
-                }
-                else if (puVar18 == puVar3) {
-                  uVar19 = *puVar20 >> 4 & 6;
-                  uVar24 = uVar24 & ~(3 << uVar19) | iVar10 << uVar19;
-                }
-                iVar10 = iVar10 + 1;
-                puVar17 = puVar17 + 1;
-              }
-              uVar15 = uVar15 + 1;
-              piVar22 = piVar22 + 1;
-              uVar9 = uVar9 + 2;
-            } while (uVar15 < (*(unsigned int *)(uVar28 + 8) >> 0x13 & 7));
-          }
-          for (; uVar12 != 0; uVar12 = uVar12 - (uVar12 & ~(uVar12 - 1))) {
-            uVar9 = (unsigned int)((0x1fU - LZCOUNT(uVar12 & ~(uVar12 - 1)) & 0xffffffff) << 1);
-            uVar25 = (uVar24 >> ((uVar21 >> ((uVar13 >> (uVar9 & 0x3e) & 3) << 1) & 3) << 1) & 3) <<
-                     (uVar9 & 0x3e) | uVar25 & ~(3 << (uVar9 & 0x3e));
-          }
-          fn_82AFE520(iStack00000014,uVar28,uVar5,uVar25,1,1);
-          goto LAB_82afff64;
-        }
-        *puVar4 = ((((uVar21 >> (uVar9 >> 10 & 6) & 3) << 2 | uVar21 >> (uVar9 >> 8 & 6) & 3) << 2 |
-                   uVar21 >> (uVar9 >> 6 & 6) & 3) << 2 | uVar21 >> (uVar9 >> 4 & 6) & 3) << 5 |
-                  uVar9 & 0xffffe01f;
-      }
-      puVar20 = (unsigned int *)(puVar4[3] + 4);
-      for (puVar17 = (unsigned int *)*puVar20; puVar17 != puVar4; puVar17 = (unsigned int *)puVar17[2]) {
-        puVar20 = puVar17 + 2;
-      }
-      *puVar20 = puVar4[2];
-      puVar4[2] = puVar3[1];
-      puVar3[1] = (unsigned int)puVar4;
-      puVar4[3] = (unsigned int)puVar3;
-    }
-LAB_82afff64:
-    if ((unsigned int *)*puVar16 == puVar4) {
-      puVar16 = puVar4 + 2;
-    }
-  }
-  uVar21 = ((1 << ((((unsigned __int64)(uStack_a8) >> 0) & 0xFFFFFFFF) & 0x3f)) + -1) * 2 & 0x1eU | 0x1000000 | puVar3[2] & 0xffffffe1;
-  puVar3[2] = uVar21;
-  iVar10 = iStack00000014;
-  if ((param_3[2] >> 0x17 & 1) == 0) goto LAB_82b00024;
-  puVar3[2] = uVar21 | 0x800000;
-  uVar8 = fn_82ADD120(param_3);
-  iVar10 = iStack00000014;
-  *(unsigned short *)((int)puVar3 + 0x12) = uVar8;
-  puVar16 = *(unsigned int **)(iStack00000014 + 0x294);
-  if ((puVar16[1] & 1) == 0) {
-    uVar21 = *puVar16 & 0xfffffffe;
-    iVar7 = uVar21 - 4;
-    if ((iVar7 == 0) || (*(unsigned int *)(uVar21 + 8) < *(int *)(uVar21 + 4) + 1U)) goto LAB_82affff8;
-  }
-  else {
-LAB_82affff8:
-    iVar7 = fn_82AD6090(puVar16,1);
-  }
-  iVar1 = *(int *)(iVar7 + 8);
-  *(int *)(iVar7 + 8) = iVar1 + 1;
-  *(unsigned int **)((iVar1 + 4) * 4 + iVar7) = puVar3;
-LAB_82b00024:
-  fn_82B8AC10(iVar10,param_3,*(unsigned int *)(iVar10 + 0x28c),1);
-  return puVar3;
+    return 0;
 }
 
+static int Below(unsigned int i, unsigned int n)
+{
+    if (i < n) {
+        return 1;
+    }
+    return 0;
+}
+
+static int NotZero(unsigned int x)
+{
+    if (x != 0) {
+        return 1;
+    }
+    return 0;
+}
+
+static __forceinline void InsertBefore(Inst_82AFF840 *pos, Inst_82AFF840 *node)
+{
+    Link_82AFF840 *at = (Link_82AFF840 *)(((unsigned int)pos & ~1u) + 0x24);
+    Link_82AFF840 *item = (Link_82AFF840 *)(((unsigned int)node & ~1u) + 0x24);
+
+    item->prev = at->prev;
+    *(unsigned int *)(at->prev & ~1u) = (unsigned int)item - 0x24;
+    item->next = (unsigned int)at - 0x24;
+    at->prev = (unsigned int)&item->next;
+}
+
+static __forceinline void RelinkUse(Use_82AFF840 *use, Inst_82AFF840 *newDef)
+{
+    Use_82AFF840 **link = &use->def->uses;
+    Use_82AFF840 *cur;
+
+    for (cur = *link; cur != use; cur = *link) {
+        link = &cur->nextOut;
+    }
+    *link = use->nextOut;
+    use->nextOut = newDef->uses;
+    newDef->uses = use;
+    use->def = newDef;
+}
+
+Inst_82AFF840 *fn_82AFF840(Context_82AFF840 *ctx, PairInfo_82AFF840 *pair, Inst_82AFF840 *inst,
+                           unsigned int swap, unsigned int *outSwizzle)
+{
+    unsigned __int64 localBits[1];
+    unsigned int dupMask = 0;
+    unsigned int pairMap = 0;
+    unsigned int numDsts = inst->flags.bits.numDsts;
+    unsigned int dupCount;
+    unsigned int newDsts;
+    unsigned int swizzle;
+    unsigned int keepMap;
+    unsigned int i;
+    Inst_82AFF840 *newInst;
+    Use_82AFF840 **ulink;
+    Use_82AFF840 *use;
+
+    localBits[0] = pair->bits[0];
+    for (i = 0; i < pair->count; i++) {
+        unsigned int bit = i * 4;
+        unsigned int val =
+            (unsigned int)((((2ULL << ((bit + 3) & 63)) - 1) & localBits[bit >> 6] & (~0ULL << (bit & 63))) >>
+                           (bit & 63));
+        unsigned int src = val >> 2;
+        unsigned int dst = val & 3;
+        if (swap == 0) {
+            unsigned int tmp = src;
+            src = dst;
+            dst = tmp;
+        }
+        dupMask |= 1u << dst;
+        pairMap = (pairMap & ~(3u << (dst * 2))) | (src << (dst * 2));
+    }
+
+    keepMap = 0;
+    dupCount = (unsigned int)((((0x8da691691448ULL >> dupMask) >> dupMask) >> dupMask) & 7);
+    pair->dupCount = dupCount;
+    newDsts = numDsts - dupCount;
+    swizzle = (outSwizzle != 0) ? *outSwizzle : 0xe4;
+
+    i = 0;
+    if (numDsts != 0) {
+        unsigned int keepShift = 0;
+        for (; i < numDsts; i++) {
+            unsigned int shift = i * 2;
+            if ((dupMask & (1u << i)) != 0) {
+                unsigned int ch = (pairMap >> shift) & 3;
+                unsigned int loMask;
+                if (outSwizzle == 0) {
+                    ch = (swizzle >> (ch * 2)) & 3;
+                }
+                loMask = (1u << shift) - 1;
+                swizzle = (((swizzle & ~loMask) & 0x3f) << 2) | (swizzle & loMask) | (ch << shift);
+            } else {
+                keepMap = (keepMap & ~(3u << keepShift)) | (i << keepShift);
+                keepShift += 2;
+            }
+        }
+    }
+
+    if (outSwizzle != 0) {
+        *outSwizzle = swizzle;
+    }
+    if (newDsts == 0) {
+        return 0;
+    }
+
+    if (outSwizzle == 0) {
+        ulink = &inst->uses;
+        while (NotNull(use = *ulink)) {
+            Inst_82AFF840 *user = use->user;
+            if (user != 0 && (use->flags.word & 0xe000000) != 0 && (user->flags.word & 0x3f80) == 0x3700) {
+                fn_82B161E8(ctx, user, ctx->pool);
+            }
+            if (*ulink == use) {
+                ulink = &use->nextOut;
+            }
+        }
+    }
+
+    newInst = fn_82B841E8(ctx, inst->block, 0, inst->flags.bits.opcode, inst->flags.bits.numSrcs, newDsts);
+    if (inst->f0e != 0) {
+        for (i = 0; i < numDsts; i++) {
+            unsigned int info = fn_82B168F8(inst, i);
+            fn_82B16910(newInst, (swizzle >> (i * 2)) & 3, 0xf, info);
+        }
+    }
+
+    InsertBefore(inst, newInst);
+    *(unsigned int *)&newInst->f10 &= 0x7fffffff;
+    newInst->f14 &= ~7u;
+    if (inst->flags.bits.flag0) {
+        newInst->flags.bits.flag0 = 1;
+    }
+
+    for (i = 0; Below(i, inst->flags.bits.numSrcs); i++) {
+        Use_82AFF840 *op = fn_82AD1978(newInst, inst->operands[i]);
+        unsigned int oldSwiz;
+        newInst->operands[i] = op;
+        oldSwiz = op->flags.bits.swizzle;
+        op->flags.bits.swizzle =
+            ((((oldSwiz >> ((keepMap >> 5) & 6)) & 3) << 2 | ((oldSwiz >> ((keepMap >> 3) & 6)) & 3)) << 2 |
+             ((oldSwiz >> ((keepMap >> 1) & 6)) & 3))
+                << 2 |
+            ((oldSwiz >> ((keepMap << 1) & 6)) & 3);
+        op->flags.bits.count = newDsts;
+    }
+
+    ulink = &inst->ins;
+    while (NotNull(use = *ulink)) {
+        if ((use->flags.word & 0xe000000) == 0) {
+            Use_82AFF840 **link = &use->user->ins;
+            Use_82AFF840 *cur;
+            for (cur = *link; cur != use; cur = *link) {
+                link = &cur->nextIn;
+            }
+            *link = use->nextIn;
+            use->nextIn = newInst->ins;
+            newInst->ins = use;
+            use->user = newInst;
+        }
+        if (*ulink == use) {
+            ulink = &use->nextIn;
+        }
+    }
+
+    ulink = &inst->uses;
+    while (NotNull(use = *ulink)) {
+        Inst_82AFF840 *user = use->user;
+        if (user != 0) {
+            if (outSwizzle == 0 && (use->flags.word & 0xe000000) != 0) {
+                if ((user->flags.word & 0x3f80) == 0x3700 &&
+                    ((1u << ((use->flags.word >> 5) & 3)) & dupMask)) {
+                    Inst_82AFF840 *comb =
+                        fn_82B84350(ctx, user->block, 0, user->flags.bits.numSrcs - dupCount);
+                    unsigned int combSwiz = 0;
+                    unsigned int newIdx = 0;
+                    unsigned int dupSrcs = 0;
+                    unsigned int dupIndices = 0;
+                    unsigned int chanToNew = 0;
+                    unsigned int j;
+
+                    InsertBefore(user, comb);
+                    for (j = 0; j < user->flags.bits.numSrcs; j++) {
+                        Use_82AFF840 *cop = user->operands[j];
+                        unsigned int ch = (cop->flags.word >> 5) & 3;
+                        if (cop->def == inst && ((1u << ch) & dupMask)) {
+                            dupIndices |= 1u << j;
+                            dupSrcs = (dupSrcs & ~(3u << (j * 2))) | (ch << (j * 2));
+                        } else {
+                            Use_82AFF840 *nop;
+                            combSwiz = (combSwiz & ~(3u << (j * 2))) | (newIdx << (j * 2));
+                            nop = fn_82AD1978(comb, cop);
+                            comb->operands[newIdx] = nop;
+                            if (nop->def == inst) {
+                                unsigned int mapped = (swizzle >> (ch * 2)) & 3;
+                                nop->flags.bits.swizzle = 0xe4 | mapped;
+                                chanToNew = (chanToNew & ~(3u << (mapped * 2))) | (newIdx << (mapped * 2));
+                                RelinkUse(nop, newInst);
+                            } else if (nop->def == newInst) {
+                                unsigned int c2 = (cop->flags.word >> 4) & 6;
+                                chanToNew = (chanToNew & ~(3u << c2)) | (newIdx << c2);
+                            }
+                            newIdx++;
+                        }
+                    }
+
+                    {
+                        unsigned int rem = dupIndices;
+                        while (NotZero(rem)) {
+                            unsigned int lsb = rem & ~(rem - 1);
+                            unsigned int pos = (31 - _CountLeadingZeros(lsb)) * 2;
+                            unsigned int oldCh = (dupSrcs >> pos) & 3;
+                            unsigned int mappedCh = (swizzle >> (oldCh * 2)) & 3;
+                            unsigned int targetIdx = (chanToNew >> (mappedCh * 2)) & 3;
+                            rem -= rem & ~(rem - 1);
+                            combSwiz = (combSwiz & ~(3u << pos)) | (targetIdx << pos);
+                        }
+                    }
+                    fn_82AFE520(ctx, user, comb, combSwiz, 1, 1);
+                    goto next_use;
+                }
+                {
+                    unsigned int w = use->flags.word;
+                    use->flags.word =
+                        ((((swizzle >> (w >> 10 & 6) & 3) << 2 | swizzle >> (w >> 8 & 6) & 3) << 2 |
+                          swizzle >> (w >> 6 & 6) & 3)
+                             << 2 |
+                         swizzle >> (w >> 4 & 6) & 3)
+                            << 5 |
+                        (w & 0xffffe01f);
+                }
+            }
+            RelinkUse(use, newInst);
+        }
+    next_use:
+        if (*ulink == use) {
+            ulink = &use->nextOut;
+        }
+    }
+
+    newInst->flags.bits.mask = (1u << newDsts) - 1;
+    newInst->flags.bits.dirty = 1;
+    if ((unsigned char)inst->flags.bits.indexed) {
+        Pool_82AFF840 *pool;
+        Chunk_82AFF840 *chunk;
+        newInst->flags.bits.indexed = 1;
+        newInst->f12 = fn_82ADD120(inst);
+        pool = ctx->pool;
+        if ((pool->head & 1) == 0) {
+            chunk = (Chunk_82AFF840 *)((pool->tail & ~1u) - 4);
+            if (chunk != 0 && chunk->count + 1 <= chunk->capacity) {
+                goto append;
+            }
+        }
+        chunk = fn_82AD6090(pool, 1);
+    append:
+        {
+            Inst_82AFF840 **slot = chunk->items + chunk->count++;
+            *slot = newInst;
+        }
+    }
+    fn_82B8AC10(ctx, inst, ctx->format, 1);
+    return newInst;
+}

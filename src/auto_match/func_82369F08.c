@@ -1,126 +1,117 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int fn_822ABA88();
-extern int fn_822C47A8();
-extern int fn_823CC7F0(__vector4, __vector4);
-extern float lbl_8218E8FC;
-extern double lbl_821954B0;
-extern unsigned int lbl_8329EA20[];
+typedef struct Map_82369F08 {
+    char pad00[0x8];
+    unsigned int count; /* 0x08 */
+} Map_82369F08;
 
-void fn_82369F08(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, __vector4 v1)
+typedef struct Roster_82369F08 {
+    Map_82369F08 **maps; /* 0x00 */
+    char pad04[0x10 - 0x04];
+    unsigned int current; /* 0x10 */
+} Roster_82369F08;
+
+typedef struct Actor_82369F08 {
+    char pad00[0x1c];
+    Roster_82369F08 *roster; /* 0x1c */
+    char pad20[0x80 - 0x20];
+    __vector4 position; /* 0x80 */
+} Actor_82369F08;
+
+typedef struct Candidate_82369F08 {
+    Actor_82369F08 *actor; /* 0x00 */
+    char pad04[0x10 - 0x04];
+    __vector4 position; /* 0x10 */
+    float distSq;       /* 0x20 */
+    char pad24[0x30 - 0x24];
+} Candidate_82369F08;
+
+extern Actor_82369F08 *fn_822ABA88(Map_82369F08 *map, unsigned int index);
+extern int fn_822C47A8(Actor_82369F08 *actor);
+extern int fn_823CC7F0(__vector4 dir, __vector4 targetDir);
+
+extern const __vector4 lbl_8329EA20;
+
+static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[672];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f13, f30, f31;
-    __vector4 v0, v2, v8, v9, v10, v11, v12, v13, v77, v125, v126, v127;
-    unsigned int ctr;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-112))) = (double)(f30);
-    *(double *)((stack + (-104))) = (double)(f31);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r23 = 128;
-    r30 = r3;
-    v125 = v1;
-    r24 = r4;
-    f30 = (double)(float)(f1 * f1);
-    r21 = r6;
-    r28 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    v126 = *(const __vector4 *)(((const char *)(r3) + (128)));
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r27 = 0;
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    if (((r26) == (0))) goto L_8236A064;
-    r10 = (unsigned int)&lbl_8218E8FC;
-    r11 = (unsigned int)&lbl_8329EA20;
-    r25 = ((unsigned int)stack) + (112);
-    r22 = (unsigned int)&lbl_8329EA20;
-    f31 = (double)(*(const float *)((&lbl_8218E8FC)));
-L_82369F8C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r4 = r27;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (r11 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r29 = r3;
-    if (((r3) == (r30))) goto L_8236A058;
-    r3 = (unsigned int)fn_822C47A8(r3, r4);
-    if (((r3) == (0))) goto L_8236A058;
-    v127 = *(const __vector4 *)(((const char *)(r29) + (int)(r23)));
-    v13 = v77;
-    v0 = __vsubfp(v127, v126);
-    v12 = *(const __vector4 *)(r22);
-    v11 = __vspltisw(0x1);
-    v1 = v125;
-    v9 = __vspltisw(0x0);
-    v10 = __vcfsx(v11, 0x1);
-    v8 = __vsel(v0, v13, v12);
-    v11 = __vmsum3fp(v8, v8);
-    v0 = __vrsqrtefp(v11);
-    v13 = v11;
-    v12 = __vmulfp(v11, v10);
-    v9 = __vcmpeqfp(v11, v9);
-    v11 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v12, v11, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v2 = __vsel(v0, v13, v9);
-    r3 = (unsigned int)fn_823CC7F0(v1, v2);
-    r11 = 1;
-    r10 = (r24 & 0xFFu);
-    r11 = (r11 << (r3 & 31));
-    r11 = (r11 & r10);
-    if (((r11) == (0))) goto L_8236A058;
-    v0 = __vsubfp(v126, v127);
-    r11 = ((unsigned int)stack) + (80);
-    v0 = __vmsum3fp(v0, v0);
-    *(__vector4 *)(r11) = v0;
-    f0 = (double)(*(const float *)((stack + (80))));
-    if (((f0) <= (f31))) goto L_8236A058;
-    if (((f0) >= (f30))) goto L_8236A058;
-    *(float *)(((char *)(r25) + (16))) = (float)(f0);
-    *(unsigned int *)(((char *)(r25) + (-16))) = (unsigned int)(r29);
-    *(__vector4 *)(r25) = v127;
-    r28 = r28 + (1);
-    r25 = r25 + (48);
-L_8236A058:
-    r27 = r27 + (1);
-    if (((r27) < (r26))) goto L_82369F8C;
-L_8236A064:
-    r11 = (unsigned int)&lbl_821954B0;
-    r9 = -1;
-    r10 = (unsigned int)&lbl_821954B0;
-    r11 = 0;
-    f13 = (double)(*(const float *)(((char *)(r10) + (128))));
-    if (((r28) == (0))) goto L_8236A0CC;
-    r10 = ((unsigned int)stack) + (128);
-    ctr = r28;
-L_8236A088:
-    f0 = (double)(*(const float *)((r10)));
-    if (((f0) >= (f13))) goto L_8236A09C;
-    f13 = f0;
-    r9 = r11;
-L_8236A09C:
-    r11 = r11 + (1);
-    r10 = r10 + (48);
-    if (--ctr != 0) goto L_8236A088;
-    if (((r9) == (-1))) goto L_8236A0CC;
-    r11 = (unsigned int)((int)r9 * (48));
-    r10 = ((unsigned int)stack) + (112);
-    r9 = ((unsigned int)stack) + (96);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r10)));
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    *(__vector4 *)(r21) = v0;
-    goto L_8236A0D4;
-L_8236A0CC:
-    *(__vector4 *)(r21) = v77;
-    r3 = 0;
-L_8236A0D4:
-    f30 = (double)(*(const double *)((stack + (-112))));
-    f31 = (double)(*(const double *)((stack + (-104))));
-    return;
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    d = __vmsum3fp(v, v);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+Actor_82369F08 *fn_82369F08(Actor_82369F08 *self, unsigned char mask, float maxDist, __vector4 dir,
+                            __vector4 *outPos)
+{
+    Candidate_82369F08 candidates[6];
+    Roster_82369F08 *roster = self->roster;
+    __vector4 selfPos = self->position;
+    float maxDistSq = maxDist * maxDist;
+    unsigned int count = roster->maps[roster->current]->count;
+    unsigned int numFound = 0;
+    unsigned int i;
+    Candidate_82369F08 *out = candidates;
+    int bestIndex;
+    float bestDist;
+
+    for (i = 0; i < count; i++) {
+        Actor_82369F08 *other = fn_822ABA88(roster->maps[roster->current], i);
+        __vector4 otherPos;
+        __vector4 delta;
+        __vector4 flat;
+        __vector4 distVec;
+        __vector4 dotVec;
+        float distSq;
+        int sector;
+
+        if (other == self) {
+            continue;
+        }
+        if (fn_822C47A8(other) == 0) {
+            continue;
+        }
+        otherPos = other->position;
+        delta = __vsubfp(otherPos, selfPos);
+        flat = __vsel(delta, __VMXGetReg(77), lbl_8329EA20);
+        sector = fn_823CC7F0(dir, Normalize3(flat));
+        if (((1 << sector) & mask) == 0) {
+            continue;
+        }
+        distVec = __vsubfp(selfPos, otherPos);
+        dotVec = __vmsum3fp(distVec, distVec);
+        distSq = dotVec.vector4_f32[0];
+        if (distSq <= 4.0f || distSq >= maxDistSq) {
+            continue;
+        }
+        out->distSq = distSq;
+        out->actor = other;
+        out->position = otherPos;
+        numFound++;
+        out++;
+    }
+
+    bestIndex = -1;
+    bestDist = 3.402823466e+38f;
+    for (i = 0; i < numFound; i++) {
+        if (candidates[i].distSq < bestDist) {
+            bestDist = candidates[i].distSq;
+            bestIndex = (int)i;
+        }
+    }
+    if (bestIndex != -1) {
+        *outPos = candidates[bestIndex].position;
+        return candidates[bestIndex].actor;
+    }
+    *outPos = __VMXGetReg(77);
+    return 0;
 }

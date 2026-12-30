@@ -1,246 +1,210 @@
-#include "xdk/vectorintrinsics.h"
+typedef long HRESULT;
 
-extern void fn_82E4FE40();
-extern void fn_82E50BE8();
-extern int fn_82E57620();
-extern void fn_82E576A8();
-extern int fn_82E57738();
-extern int fn_82E577A0();
-extern int fn_82E57820();
-extern void fn_82E59EC8();
-extern int fn_82EF2C40();
-extern int memset();
-extern unsigned int lbl_820F8EF8[];
+typedef struct Guid_82EF2E50 {
+    unsigned char bytes[0x10];
+} Guid_82EF2E50;
 
-void fn_82EF2E50(unsigned int r3, unsigned int r4)
+typedef struct CodecEntry_82EF2E50 {
+    unsigned short type;    /* 0x00 (0x60) */
+    unsigned short nameLen; /* 0x02 (0x62) */
+    unsigned short *name;   /* 0x04 (0x64) */
+    unsigned short *desc;   /* 0x08 (0x68) */
+    unsigned short descLen; /* 0x0c (0x6c) */
+    unsigned short pad0e;
+    unsigned char *info;    /* 0x10 (0x70) */
+    unsigned short infoLen; /* 0x14 (0x74) */
+    unsigned short pad16;
+} CodecEntry_82EF2E50;
+
+typedef struct Parser_82EF2E50 Parser_82EF2E50;
+
+typedef struct ParserVtbl_82EF2E50 {
+    void *slots[11];
+    unsigned __int64 (*GetSize)(Parser_82EF2E50 *self);
+} ParserVtbl_82EF2E50;
+
+struct Parser_82EF2E50 {
+    ParserVtbl_82EF2E50 *vtbl;
+    int pad04[2];
+    unsigned int ready;         /* 0x0c */
+    Guid_82EF2E50 hdr10;        /* 0x10 */
+    unsigned char hdr20[8];     /* 0x20 */
+    unsigned char stream[0x18]; /* 0x28 */
+    unsigned int avail;         /* 0x40 */
+    int pad44;
+    Guid_82EF2E50 guid48;        /* 0x48 */
+    unsigned char list58[0x210]; /* 0x58 */
+};
+
+extern void *memset(void *, int, unsigned int);
+extern int memcmp(const void *, const void *, unsigned int);
+extern const Guid_82EF2E50 lbl_820F8EF8;
+extern HRESULT fn_82E57620(void *dst, void *stream);
+extern void fn_82E576A8(void *dst, void *stream);
+extern HRESULT fn_82E57738(unsigned short *dst, void *stream);
+extern HRESULT fn_82E577A0(unsigned short *dst, void *stream, unsigned int count);
+extern HRESULT fn_82E57820(unsigned char *dst, void *stream, unsigned int count);
+extern HRESULT fn_82E59EC8(unsigned int *dst, void *stream);
+extern void *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern void fn_82E4FE40(void *p);
+extern int fn_82EF2C40(void *list, CodecEntry_82EF2E50 value, unsigned int *outIndex);
+
+static __forceinline void *allocWstr_82EF2E50(unsigned int n)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    return fn_82E50BE8(n <= 0x7FFFFFFF ? n * 2 : 0xFFFFFFFF, 0, 0, 0, 0);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r22 = 0;
-    r21 = r3;
-    r27 = r4;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r22);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r22);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r22);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r22);
-    if (((r11) != (0))) goto L_82EF2E90;
-    r31 = 0xC00D0000u;
-    r31 = r31 | 0x36B6u;
-    goto L_82EF31EC;
-L_82EF2E90:
-    if (((r27) != (0))) goto L_82EF2EA4;
-    r31 = 0x80070000u;
-    r31 = r31 | 0x57u;
-    goto L_82EF31EC;
-L_82EF2EA4:
-    *(unsigned int *)((r27)) = (unsigned int)(r22);
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (64))));
-    if (((r25) >= (44))) goto L_82EF2EC8;
-    r11 = 44;
-    r31 = 0xC00D0000u;
-    *(unsigned int *)((r27)) = (unsigned int)(r11);
-    r31 = r31 | 0x36B1u;
-    goto L_82EF31EC;
-L_82EF2EC8:
-    r29 = r21 + (40);
-    r3 = r21 + (16);
-    r4 = r29;
-    r3 = (unsigned int)fn_82E57620(r3, r4);
-    r4 = r29;
-    r3 = r21 + (32);
-    fn_82E576A8(r3, r4);
-    r30 = r21 + (72);
-    r4 = r29;
-    r3 = r30;
-    r3 = (unsigned int)fn_82E57620(r3, r4);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82EF31EC;
-    r10 = (unsigned int)&lbl_820F8EF8;
-    r11 = r30;
-    r10 = (unsigned int)&lbl_820F8EF8;
-    r8 = r30 + (16);
-L_82EF2F0C:
-    r9 = (unsigned int)(*(const unsigned char *)((r11)));
-    r7 = (unsigned int)(*(const unsigned char *)((r10)));
-    r9 = r9 - r7;
-    if (((r9) != (0))) goto L_82EF2F2C;
-    r11 = r11 + (1);
-    r10 = r10 + (1);
-    if (((r11) != (r8))) goto L_82EF2F0C;
-L_82EF2F2C:
-    if (((r9) == (0))) goto L_82EF2F40;
-    r31 = 0xC00D0000u;
-    r31 = r31 | 0x3A9Au;
-    goto L_82EF31EC;
-L_82EF2F40:
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (80);
-    fn_82E59EC8(r3, r4);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82EF31EC;
-    r24 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r28 = r22;
-    if (((r24) == (0))) goto L_82EF3188;
-    r11 = 0x7FFF0000u;
-    r23 = -1;
-    r26 = r11 | 0xFFFFu;
-L_82EF2F70:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (64))));
-    if (((r11) < (2))) goto L_82EF315C;
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82E57738(r3, r4);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82EF3188;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (64))));
-    if (((r11) < (2))) goto L_82EF315C;
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (98);
-    r3 = (unsigned int)fn_82E57738(r3, r4);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82EF3188;
-    r10 = (unsigned int)(*(const unsigned short *)((stack + (98))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (64))));
-    r30 = r10;
-    if (((r31) > (r11))) goto L_82EF3174;
-    r11 = r10 + (1);
-    r3 = (r11 << 1);
-    if (((r11) <= (r26))) goto L_82EF2FDC;
-    r3 = r23;
-L_82EF2FDC:
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-    r4 = 0;
-    fn_82E50BE8(r3, r4);
-    r20 = r3;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r20);
-    if (((r20) == (0))) goto L_82EF3180;
-    r5 = r31 + (2);
-    r4 = 0;
-    r3 = r20;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r5 = r30;
-    r4 = r29;
-    r3 = r20;
-    r3 = (unsigned int)fn_82E577A0(r3, r4, r5);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82EF3188;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (64))));
-    if (((r11) < (2))) goto L_82EF315C;
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (108);
-    r3 = (unsigned int)fn_82E57738(r3, r4);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82EF3188;
-    r10 = (unsigned int)(*(const unsigned short *)((stack + (108))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (64))));
-    r30 = r10;
-    if (((r31) > (r11))) goto L_82EF3174;
-    r11 = r10 + (1);
-    r3 = (r11 << 1);
-    if (((r11) <= (r26))) goto L_82EF3070;
-    r3 = r23;
-L_82EF3070:
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-    r4 = 0;
-    fn_82E50BE8(r3, r4);
-    r20 = r3;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r20);
-    if (((r20) == (0))) goto L_82EF3180;
-    r5 = r31 + (2);
-    r4 = 0;
-    r3 = r20;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r5 = r30;
-    r4 = r29;
-    r3 = r20;
-    r3 = (unsigned int)fn_82E577A0(r3, r4, r5);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82EF3188;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (64))));
-    if (((r11) < (2))) goto L_82EF315C;
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (116);
-    r3 = (unsigned int)fn_82E57738(r3, r4);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82EF3188;
-    r31 = (unsigned int)(*(const unsigned short *)((stack + (116))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (64))));
-    if (((r31) > (r11))) goto L_82EF3174;
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-    r4 = 0;
-    r3 = r31 + (1);
-    fn_82E50BE8(r3, r4);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_82EF3180;
-    r5 = r31;
-    r4 = r29;
-    r3 = (unsigned int)fn_82E57820(r3, r4, r5);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82EF3188;
-    r7 = 0;
-    r4 = (unsigned int)(*(const unsigned __int64 *)((stack + (96))));
-    r3 = r21 + (88);
-    r5 = (unsigned int)(*(const unsigned __int64 *)((stack + (104))));
-    r6 = (unsigned int)(*(const unsigned __int64 *)((stack + (112))));
-    r3 = (unsigned int)fn_82EF2C40(r3, r4, r5);
-    if (((r3) == (0))) goto L_82EF3180;
-    r28 = r28 + (1);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r22);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r22);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r22);
-    if (((r28) < (r24))) goto L_82EF2F70;
-    goto L_82EF3188;
-L_82EF315C:
-    r11 = r25 - r11;
-    r11 = r11 + (2);
-L_82EF3164:
-    r31 = 0xC00D0000u;
-    *(unsigned int *)((r27)) = (unsigned int)(r11);
-    r31 = r31 | 0x36B1u;
-    goto L_82EF3188;
-L_82EF3174:
-    r11 = r31 - r11;
-    r11 = r11 + r25;
-    goto L_82EF3164;
-L_82EF3180:
-    r31 = 0x80070000u;
-    r31 = r31 | 0xEu;
-L_82EF3188:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (64))));
-    r3 = r21;
-    r11 = r25 - r11;
-    *(unsigned int *)((r27)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r21)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    if (((r28) == (r24))) goto L_82EF31BC;
-    r31 = 0xC00D0000u;
-    r31 = r31 | 0x3A9Au;
-L_82EF31BC:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    if (((r3) == (0))) goto L_82EF31CC;
-    fn_82E4FE40(r3);
-L_82EF31CC:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    if (((r3) == (0))) goto L_82EF31DC;
-    fn_82E4FE40(r3);
-L_82EF31DC:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    if (((r3) == (0))) goto L_82EF31EC;
-    fn_82E4FE40(r3);
-L_82EF31EC:
-    r3 = r31;
-    return;
+HRESULT fn_82EF2E50(Parser_82EF2E50 *self, unsigned int *pcb)
+{
+    HRESULT hr;
+    unsigned int avail;
+    unsigned int count;
+    unsigned int i;
+    CodecEntry_82EF2E50 entry;
+
+    entry.name = 0;
+    entry.desc = 0;
+    count = 0;
+    entry.info = 0;
+
+    if (self->ready == 0) {
+        hr = 0xC00D36B6;
+        goto ret;
+    }
+    if (pcb == 0) {
+        hr = 0x80070057;
+        goto ret;
+    }
+    *pcb = 0;
+    avail = self->avail;
+    if (avail < 0x2c) {
+        *pcb = 0x2c;
+        hr = 0xC00D36B1;
+        goto ret;
+    }
+
+    fn_82E57620(&self->hdr10, self->stream);
+    fn_82E576A8(self->hdr20, self->stream);
+    hr = fn_82E57620(&self->guid48, self->stream);
+    if (hr < 0) {
+        goto ret;
+    }
+    if (memcmp(&self->guid48, &lbl_820F8EF8, sizeof(Guid_82EF2E50)) != 0) {
+        hr = 0xC00D3A9A;
+        goto ret;
+    }
+    hr = fn_82E59EC8(&count, self->stream);
+    if (hr < 0) {
+        goto ret;
+    }
+
+    for (i = 0; i < count; i++) {
+
+        if (self->avail < 2) {
+            *pcb = avail - self->avail + 2;
+            hr = 0xC00D36B1;
+            break;
+        }
+        hr = fn_82E57738(&entry.type, self->stream);
+        if (hr < 0) {
+            break;
+        }
+        if (self->avail < 2) {
+            *pcb = avail - self->avail + 2;
+            hr = 0xC00D36B1;
+            break;
+        }
+        hr = fn_82E57738(&entry.nameLen, self->stream);
+        if (hr < 0) {
+            break;
+        }
+        if ((unsigned int)entry.nameLen * 2 > self->avail) {
+            *pcb = (unsigned int)entry.nameLen * 2 - self->avail + avail;
+            hr = 0xC00D36B1;
+            break;
+        }
+        entry.name = (unsigned short *)allocWstr_82EF2E50(entry.nameLen + 1);
+        if (entry.name == 0) {
+            hr = 0x8007000E;
+            break;
+        }
+        memset(entry.name, 0, (unsigned int)entry.nameLen * 2 + 2);
+        hr = fn_82E577A0(entry.name, self->stream, entry.nameLen);
+        if (hr < 0) {
+            break;
+        }
+
+        if (self->avail < 2) {
+            *pcb = avail - self->avail + 2;
+            hr = 0xC00D36B1;
+            break;
+        }
+        hr = fn_82E57738(&entry.descLen, self->stream);
+        if (hr < 0) {
+            break;
+        }
+        if ((unsigned int)entry.descLen * 2 > self->avail) {
+            *pcb = (unsigned int)entry.descLen * 2 - self->avail + avail;
+            hr = 0xC00D36B1;
+            break;
+        }
+        entry.desc = (unsigned short *)allocWstr_82EF2E50(entry.descLen + 1);
+        if (entry.desc == 0) {
+            hr = 0x8007000E;
+            break;
+        }
+        memset(entry.desc, 0, (unsigned int)entry.descLen * 2 + 2);
+        hr = fn_82E577A0(entry.desc, self->stream, entry.descLen);
+        if (hr < 0) {
+            break;
+        }
+
+        if (self->avail < 2) {
+            *pcb = avail - self->avail + 2;
+            hr = 0xC00D36B1;
+            break;
+        }
+        hr = fn_82E57738(&entry.infoLen, self->stream);
+        if (hr < 0) {
+            break;
+        }
+        if (entry.infoLen > self->avail) {
+            *pcb = entry.infoLen - self->avail + avail;
+            hr = 0xC00D36B1;
+            break;
+        }
+        entry.info = (unsigned char *)fn_82E50BE8(entry.infoLen + 1, 0, 0, 0, 0);
+        if (entry.info == 0) {
+            hr = 0x8007000E;
+            break;
+        }
+        hr = fn_82E57820(entry.info, self->stream, entry.infoLen);
+        if (hr < 0) {
+            break;
+        }
+
+        if (!fn_82EF2C40(self->list58, entry, 0)) {
+            hr = 0x8007000E;
+            break;
+        }
+        entry.name = 0;
+        entry.desc = 0;
+        entry.info = 0;
+    }
+
+    *pcb = avail - self->avail;
+    if (self->vtbl->GetSize(self) != (unsigned __int64)*pcb) {
+        hr = 0xC00D3A9A;
+    }
+    if (entry.name != 0) {
+        fn_82E4FE40(entry.name);
+    }
+    if (entry.desc != 0) {
+        fn_82E4FE40(entry.desc);
+    }
+    if (entry.info != 0) {
+        fn_82E4FE40(entry.info);
+    }
+ret:
+    return hr;
 }

@@ -1,302 +1,324 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Inst_82B18558 Inst_82B18558;
+typedef struct Block_82B18558 Block_82B18558;
+typedef struct Program_82B18558 Program_82B18558;
 
-extern void fn_82ABE650();
-extern void fn_82AD20C0();
-extern int fn_82B8AC10();
-extern void fn_82B8F1B0();
+typedef struct Use_82B18558 {
+    unsigned int pad00;
+    unsigned int pad04;
+    struct Use_82B18558 *next;
+    Inst_82B18558 *def;
+    Inst_82B18558 *user;
+} Use_82B18558;
 
-void fn_82B18558(unsigned int r3, unsigned int r4)
+typedef struct ListHead_82B18558 {
+    unsigned int prev;
+    unsigned int next;
+} ListHead_82B18558;
+
+typedef struct InstFlags_82B18558 {
+    unsigned int pad0 : 6;
+    unsigned int flag25 : 1;
+    unsigned int pad7 : 11;
+    unsigned int opcode : 7;
+    unsigned int pad25 : 7;
+} InstFlags_82B18558;
+
+struct Inst_82B18558 {
+    unsigned int pad00;
+    Use_82B18558 *uses;
+    InstFlags_82B18558 flags;
+    unsigned char pad0C[0x18];
+    unsigned int prev;
+    unsigned int next;
+};
+
+typedef struct PredEdge_82B18558 {
+    unsigned int pad00;
+    Block_82B18558 *pred;
+    unsigned int pad08;
+    struct PredEdge_82B18558 *next;
+} PredEdge_82B18558;
+
+typedef struct SuccEdge_82B18558 {
+    Block_82B18558 *block;
+    unsigned int pad04;
+    struct SuccEdge_82B18558 *next;
+} SuccEdge_82B18558;
+
+typedef struct LoopInfo_82B18558 {
+    unsigned int pad00[3];
+    unsigned int f0c;
+    unsigned int f10;
+    unsigned int f14;
+} LoopInfo_82B18558;
+
+typedef struct BlockFlags_82B18558 {
+    unsigned int pad0 : 9;
+    unsigned int dead : 1;
+    unsigned int flag21 : 1;
+    unsigned int flag20 : 1;
+    unsigned int isHeader : 1;
+    unsigned int pad13 : 19;
+} BlockFlags_82B18558;
+
+struct Block_82B18558 {
+    unsigned int prev;
+    unsigned int next;
+    PredEdge_82B18558 *preds;
+    SuccEdge_82B18558 *succs;
+    ListHead_82B18558 lists[3];
+    unsigned int pad28;
+    unsigned int mark;
+    BlockFlags_82B18558 flags;
+    unsigned char pad34[0x1c];
+    unsigned int f50;
+    unsigned char pad54[0x20];
+    LoopInfo_82B18558 *loopInfo;
+};
+
+typedef struct ProgFlags_82B18558 {
+    unsigned int pad0 : 19;
+    unsigned int flag12 : 1;
+    unsigned int pad20 : 12;
+} ProgFlags_82B18558;
+
+struct Program_82B18558 {
+    unsigned int prev;
+    unsigned int next;
+    unsigned char pad08[0x20];
+    ProgFlags_82B18558 flags28;
+};
+
+extern void fn_82ABE650(Program_82B18558 *prog, unsigned int flag);
+extern void fn_82AD20C0(Inst_82B18558 *user, Use_82B18558 *use, Program_82B18558 *prog);
+extern void fn_82B8AC10(Program_82B18558 *prog, Inst_82B18558 *inst, int a, int b);
+extern void fn_82B8F1B0(Block_82B18558 *from, Block_82B18558 *to, Program_82B18558 *prog);
+
+static int NotNull(void *p)
 {
-    unsigned int r5, r6, r8, r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
+    if (p != 0) {
+        return 1;
+    }
+    return 0;
+}
 
-    r26 = r3;
-    r24 = r4;
-    r25 = 0;
-L_82B18570:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    r9 = r25;
-    r10 = (r11 & 0x1u);
-    r10 = r10 + (-1);
-    r11 = (r10 & r11);
-    goto L_82B185D0;
-L_82B1858C:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    if (((r10) == (r24))) goto L_82B185D0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (48))));
-    r10 = ((r10 >> 19) & 0x00000001u);
-    if (((r10) != (0))) goto L_82B185D0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-L_82B185A8:
-    if (((r10) == (0))) goto L_82B185C8;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (44))));
-    if (((r8) != (r24))) goto L_82B185D0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
-    goto L_82B185A8;
-L_82B185C8:
-    *(unsigned int *)(((char *)(r11) + (44))) = (unsigned int)(r24);
-    r9 = 1;
-L_82B185D0:
-    r11 = (r11 & 0xFFFFFFFEu);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = (r11 & 0x1u);
-    if (((r10) != (0))) goto L_82B185E8;
-    if (((r11) != (0))) goto L_82B1858C;
-L_82B185E8:
-    r11 = (r9 & 0xFFu);
-    if (((r11) != (0))) goto L_82B18570;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    r10 = (r11 & 0x1u);
-    if (((r10) != (0))) goto L_82B187E8;
-    r27 = r11;
-    if (((r11) == (0))) goto L_82B187E8;
-L_82B18608:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (44))));
-    if (((r11) != (r24))) goto L_82B187CC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (48))));
-    r10 = ((r11 >> 20) & 0x00000001u);
-    if (((r10) == (0))) goto L_82B1862C;
-    r11 = ((r11) & 0xFFEFFFFFu);
-    *(unsigned int *)(((char *)(r27) + (48))) = (unsigned int)(r11);
-    goto L_82B18644;
-L_82B1862C:
-    r11 = ((r11 >> 19) & 0x00000001u);
-    if (((r11) == (0))) goto L_82B18644;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (116))));
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r11) + (16))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r11) + (20))) = (unsigned int)(r25);
-L_82B18644:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82B18674;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (28))));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82B18668;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (36))));
-    r29 = r27 + (32);
-    goto L_82B1867C;
-L_82B18668:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (28))));
-    r29 = r27 + (24);
-    goto L_82B1867C;
-L_82B18674:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (20))));
-    r29 = r27 + (16);
-L_82B1867C:
-    r10 = (r11 & 0x1u);
-    r10 = r10 + (-1);
-    r30 = (r10 & r11);
-    goto L_82B18724;
-L_82B18690:
-    r28 = r30 + (4);
-L_82B18694:
-    r31 = (unsigned int)(*(const unsigned int *)((r28)));
-    if (((r31) == (0))) goto L_82B186CC;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    if (((r3) == (0))) goto L_82B186B8;
-    r5 = r26;
-    r4 = r31;
-    fn_82AD20C0(r3, r4, r5);
-L_82B186B8:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    if (((r11) != (r31))) goto L_82B18694;
-    r28 = r31 + (8);
-    goto L_82B18694;
-L_82B186CC:
-    r11 = (r30 & 0xFFFFFFFEu);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    r11 = (r30 & 0x1u);
-    if (((r11) != (0))) goto L_82B186E4;
-    if (((r30) != (0))) goto L_82B18690;
-L_82B186E4:
-    r10 = r27 + (32);
-    if (((r29) == (r10))) goto L_82B1872C;
-    r11 = r27 + (24);
-    if (((r29) == (r11))) goto L_82B18714;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (28))));
-    r9 = (r9 & 0x1u);
-    if (((r9) != (0))) goto L_82B18714;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r29 = r11;
-    goto L_82B1871C;
-L_82B18714:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r29 = r10;
-L_82B1871C:
-    r11 = (r30 & 0x1u);
-    if (((r11) != (0))) goto L_82B1872C;
-L_82B18724:
-    if (((r30) != (0))) goto L_82B18690;
-L_82B1872C:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (12))));
-    r29 = r27 + (12);
-L_82B18734:
-    if (((r30) == (0))) goto L_82B187CC;
-    r31 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = r26;
-    r3 = r27;
-    r4 = r31;
-    fn_82B8F1B0(r3, r4);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r11 = ((r10 >> 21) & 0x00000001u);
-    if (((r11) == (0))) goto L_82B187B4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    if (((r11) == (r24))) goto L_82B187B4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (36))));
-    r11 = (r11 & 0x1u);
-    if (((r11) != (0))) goto L_82B187B4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (32))));
-    r11 = (r11 & 0xFFFFFFFEu);
-    r11 = r11 + (-40);
-    if (((r11) == (0))) goto L_82B187B4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r11 = ((r11 >> 7) & 0x0000007Fu);
-    if (((r11) == (86))) goto L_82B187A0;
-    r11 = r25;
-    if (((r11) != (87))) goto L_82B187A4;
-L_82B187A0:
-    r11 = 1;
-L_82B187A4:
-    r11 = (r11 & 0xFFu);
-    if (((r11) == (0))) goto L_82B187B4;
-    r11 = ((r10) & 0xFFDFFFFFu);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r11);
-L_82B187B4:
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    if (((r11) != (r30))) goto L_82B187C4;
-    r29 = r30 + (8);
-L_82B187C4:
-    r30 = (unsigned int)(*(const unsigned int *)((r29)));
-    goto L_82B18734;
-L_82B187CC:
-    r11 = (r27 & 0xFFFFFFFEu);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = (r11 & 0x1u);
-    if (((r10) != (0))) goto L_82B187E8;
-    r27 = r11;
-    if (((r11) != (0))) goto L_82B18608;
-L_82B187E8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (40))));
-    r28 = r25;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    r10 = r11 | 0x1000u;
-    r9 = (r30 & 0x1u);
-    r27 = ((r11 >> 12) & 0x00000001u);
-    *(unsigned int *)(((char *)(r26) + (40))) = (unsigned int)(r10);
-    if (((r9) != (0))) goto L_82B189A8;
-    if (((r30) == (0))) goto L_82B189A8;
-L_82B18810:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    if (((r11) != (r24))) goto L_82B1892C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82B1884C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82B18840;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (20))));
-    r29 = r30 + (16);
-    goto L_82B18854;
-L_82B18840:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r29 = r30 + (24);
-    goto L_82B18854;
-L_82B1884C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    r29 = r30 + (32);
-L_82B18854:
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82B188E4;
-    r31 = r25;
-    goto L_82B188F0;
-L_82B18864:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r6 = 1;
-    r5 = 0;
-    r11 = ((r11) & 0xFDFFFFFFu);
-    r4 = r31;
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    r3 = r26;
-    r3 = (unsigned int)fn_82B8AC10(r3, r4, r5);
-    r11 = (r31 & 0xFFFFFFFEu);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    r10 = (r11 & 0x1u);
-    if (((r10) != (0))) goto L_82B188A0;
-    r11 = (r11 & 0xFFFFFFFEu);
-    r31 = r11 + (-40);
-    if (((r31) != (0))) goto L_82B18864;
-L_82B188A0:
-    r10 = r30 + (16);
-    if (((r29) == (r10))) goto L_82B188F8;
-    r11 = r30 + (24);
-    if (((r29) == (r11))) goto L_82B188D4;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    r9 = (r9 & 0x1u);
-    if (((r9) != (0))) goto L_82B188D4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r29 = r11;
-    r11 = (r10 & 0x1u);
-    goto L_82B188E0;
-L_82B188D4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r29 = r10;
-    r11 = (r11 & 0x1u);
-L_82B188E0:
-    if (((r11) != (0))) goto L_82B188F8;
-L_82B188E4:
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    r11 = (r11 & 0xFFFFFFFEu);
-    r31 = r11 + (-40);
-L_82B188F0:
-    if (((r31) != (0))) goto L_82B18864;
-L_82B188F8:
-    r11 = (r30 & 0xFFFFFFFEu);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 & 0xFFFFFFFEu);
-    *(unsigned int *)((r10)) = (unsigned int)(r9);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (r11 & 0xFFFFFFFEu);
-    *(unsigned int *)((r11)) = (unsigned int)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (48))));
-    r11 = r11 | 0x400000u;
-    *(unsigned int *)(((char *)(r30) + (48))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r30) + (80))) = (unsigned int)(r25);
-L_82B1892C:
-    if (((r28) == (0))) goto L_82B18960;
-    r11 = (r28 & 0xFFFFFFFEu);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = (r11 & 0x1u);
-    r10 = r10 + (-1);
-    r10 = (r10 & r11);
-    if (((r30) == (r10))) goto L_82B1897C;
-    r10 = (r11 & 0x1u);
-    if (((r10) != (0))) goto L_82B189A8;
-    goto L_82B1899C;
-L_82B18960:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    r10 = (r11 & 0x1u);
-    r9 = r10 + (-1);
-    r9 = (r9 & r11);
-    if (((r30) != (r9))) goto L_82B18994;
-L_82B1897C:
-    r11 = (r30 & 0xFFFFFFFEu);
-    r28 = r30;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (r30 & 0x1u);
-    if (((r11) != (0))) goto L_82B189A8;
-    goto L_82B189A0;
-L_82B18994:
-    if (((r10) != (0))) goto L_82B189A8;
-L_82B1899C:
-    r30 = r11;
-L_82B189A0:
-    if (((r30) != (0))) goto L_82B18810;
-L_82B189A8:
-    r4 = r27;
-    r3 = r26;
-    fn_82ABE650(r3, r4);
-    return;
+static __forceinline Block_82B18558 *FirstBlock(Program_82B18558 *prog)
+{
+    if (prog->next & 1) {
+        return 0;
+    }
+    return (Block_82B18558 *)prog->next;
+}
+
+static __forceinline Block_82B18558 *NextBlock(Block_82B18558 *block)
+{
+    unsigned int next = ((Block_82B18558 *)((unsigned int)block & ~1u))->next;
+    if (next & 1) {
+        return 0;
+    }
+    return (Block_82B18558 *)next;
+}
+
+static __forceinline Inst_82B18558 *FirstInst(ListHead_82B18558 *head)
+{
+    if (head->next & 1) {
+        return 0;
+    }
+    return (Inst_82B18558 *)head->next;
+}
+
+static __forceinline Inst_82B18558 *NextInst(Inst_82B18558 *inst)
+{
+    unsigned int next = ((Inst_82B18558 *)((unsigned int)inst & ~1u))->next;
+    if (next & 1) {
+        return 0;
+    }
+    return (Inst_82B18558 *)next;
+}
+
+static __forceinline Inst_82B18558 *LastInst(ListHead_82B18558 *head)
+{
+    if (head->next & 1) {
+        return 0;
+    }
+    return (Inst_82B18558 *)((head->prev & ~1u) - 0x28);
+}
+
+static __forceinline Inst_82B18558 *PrevInst(Inst_82B18558 *inst)
+{
+    unsigned int prev = ((Inst_82B18558 *)((unsigned int)inst & ~1u))->prev;
+    if (prev & 1) {
+        return 0;
+    }
+    return (Inst_82B18558 *)((prev & ~1u) - 0x28);
+}
+
+static __forceinline unsigned char IsCondBranch(Inst_82B18558 *inst)
+{
+    unsigned int op = inst->flags.opcode;
+    return op == 0x56 || op == 0x57;
+}
+
+static __forceinline Inst_82B18558 *InitIter(Block_82B18558 *block, ListHead_82B18558 **outList)
+{
+    if ((block->lists[0].next & 1) != 0) {
+        if ((block->lists[1].next & 1) != 0) {
+            *outList = &block->lists[2];
+            return FirstInst(&block->lists[2]);
+        }
+        *outList = &block->lists[1];
+        return FirstInst(&block->lists[1]);
+    }
+    *outList = &block->lists[0];
+    return FirstInst(&block->lists[0]);
+}
+
+static __forceinline Inst_82B18558 *InitRevIter(Block_82B18558 *block, ListHead_82B18558 **outList)
+{
+    if ((block->lists[2].next & 1) != 0) {
+        if ((block->lists[1].next & 1) != 0) {
+            *outList = &block->lists[0];
+            return LastInst(&block->lists[0]);
+        }
+        *outList = &block->lists[1];
+        return LastInst(&block->lists[1]);
+    }
+    *outList = &block->lists[2];
+    return LastInst(&block->lists[2]);
+}
+
+void fn_82B18558(Program_82B18558 *prog, unsigned int mark)
+{
+    unsigned char changed;
+    Block_82B18558 *block;
+    Block_82B18558 *prev;
+    unsigned int savedFlag;
+
+    do {
+        changed = 0;
+        for (block = NextBlock(FirstBlock(prog)); block != 0; block = NextBlock(block)) {
+            if (block->mark != mark && !(unsigned char)block->flags.isHeader) {
+                PredEdge_82B18558 *edge;
+                for (edge = block->preds; NotNull(edge); edge = edge->next) {
+                    if (edge->pred->mark != mark) {
+                        goto next_block;
+                    }
+                }
+                block->mark = mark;
+                changed = 1;
+            }
+        next_block:;
+        }
+    } while (changed);
+
+    for (block = FirstBlock(prog); block != 0; block = NextBlock(block)) {
+        if (block->mark == mark) {
+            ListHead_82B18558 *curList;
+            Inst_82B18558 *inst;
+            SuccEdge_82B18558 **slink;
+            SuccEdge_82B18558 *succ;
+
+            if ((unsigned char)block->flags.flag20) {
+                block->flags.flag20 = 0;
+            } else if ((unsigned char)block->flags.isHeader) {
+                LoopInfo_82B18558 *info = block->loopInfo;
+                info->f0c = 0;
+                info->f10 = 0;
+                info->f14 = 0;
+            }
+
+            for (inst = InitIter(block, &curList); inst != 0;) {
+                Use_82B18558 **ulink = &inst->uses;
+                Use_82B18558 *use;
+                while (NotNull(use = *ulink)) {
+                    if (use->user != 0) {
+                        fn_82AD20C0(use->user, use, prog);
+                    }
+                    if (*ulink == use) {
+                        ulink = &use->next;
+                    }
+                }
+                inst = NextInst(inst);
+                if (inst == 0) {
+                    if (curList == &block->lists[2]) {
+                        break;
+                    }
+                    if (curList != &block->lists[1] && (block->lists[1].next & 1) == 0) {
+                        curList = &block->lists[1];
+                        inst = FirstInst(curList);
+                    } else {
+                        curList = &block->lists[2];
+                        inst = FirstInst(curList);
+                    }
+                }
+            }
+
+            slink = &block->succs;
+            for (succ = *slink; NotNull(succ); succ = *slink) {
+                Block_82B18558 *target = succ->block;
+                fn_82B8F1B0(block, target, prog);
+                if ((unsigned char)target->flags.flag21 && target->mark != mark) {
+                    Inst_82B18558 *last = LastInst(&block->lists[2]);
+                    if (last != 0 && IsCondBranch(last)) {
+                        target->flags.flag21 = 0;
+                    }
+                }
+                if (*slink == succ) {
+                    slink = &succ->next;
+                }
+            }
+        }
+    }
+
+    savedFlag = prog->flags28.flag12;
+    prog->flags28.flag12 = 1;
+    prev = 0;
+    block = FirstBlock(prog);
+    while (block != 0) {
+        if (block->mark == mark) {
+            ListHead_82B18558 *curList;
+            Inst_82B18558 *inst;
+            Block_82B18558 *node;
+
+            for (inst = InitRevIter(block, &curList); inst != 0;) {
+                inst->flags.flag25 = 0;
+                fn_82B8AC10(prog, inst, 0, 1);
+                inst = PrevInst(inst);
+                if (inst == 0) {
+                    if (curList == &block->lists[0]) {
+                        break;
+                    }
+                    if (curList != &block->lists[1] && (block->lists[1].next & 1) == 0) {
+                        curList = &block->lists[1];
+                        inst = LastInst(curList);
+                    } else {
+                        curList = &block->lists[0];
+                        inst = LastInst(curList);
+                    }
+                }
+            }
+
+            node = (Block_82B18558 *)((unsigned int)block & ~1u);
+            *(unsigned int *)(node->next & ~1u) = node->prev;
+            *(unsigned int *)(node->prev & ~1u) = node->next;
+            block->flags.dead = 1;
+            block->f50 = 0;
+        }
+        if (prev != 0) {
+            if (block == NextBlock(prev)) {
+                prev = block;
+                block = NextBlock(block);
+            } else {
+                block = NextBlock(prev);
+            }
+        } else {
+            if (block == FirstBlock(prog)) {
+                prev = block;
+                block = NextBlock(block);
+            } else {
+                block = FirstBlock(prog);
+            }
+        }
+    }
+    fn_82ABE650(prog, savedFlag);
 }

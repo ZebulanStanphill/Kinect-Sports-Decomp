@@ -1,243 +1,227 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_822315A0();
-extern int fn_822C09B0();
-extern int fn_82330C48();
-extern int fn_824BD858();
-extern int fn_82564458();
-extern void fn_82F63108();
+typedef struct Item_82330618 Item_82330618;
 
-__vector4 fn_82330618(unsigned int r3, double f1)
+typedef struct ItemVt_82330618 {
+    void *pad0;
+    int (*checkHit)(Item_82330618 *self, __vector4 pos, float radius); /* 0x04 */
+} ItemVt_82330618;
+
+struct Item_82330618 {
+    ItemVt_82330618 *vt; /* 0x00 */
+    char pad04[0x0c];
+    void *f10; /* 0x10 */
+    char pad14[0x90 - 0x14];
+    int highlighted; /* 0x90 */
+};
+
+typedef struct SharedItem_82330618 {
+    Item_82330618 *px;
+    void *rep;
+} SharedItem_82330618;
+
+typedef struct FuncImpl_82330618 FuncImpl_82330618;
+
+typedef struct FuncImplVt_82330618 {
+    void *pad0;
+    void (*doCall)(FuncImpl_82330618 *self); /* 0x04 */
+} FuncImplVt_82330618;
+
+struct FuncImpl_82330618 {
+    FuncImplVt_82330618 *vt;
+};
+
+typedef struct Function_82330618 {
+    int storage[4];
+    FuncImpl_82330618 *impl; /* 0x10 */
+} Function_82330618;
+
+typedef struct Owner_82330618 {
+    char pad000[0x78c];
+    unsigned int state; /* 0x78c */
+} Owner_82330618;
+
+typedef struct Tracker_82330618 {
+    float val; /* 0x00 */
+    char pad04[0xbc];
+    float scale; /* 0xc0 */
+} Tracker_82330618;
+
+typedef struct TrackerMgr_82330618 {
+    char pad000[0x560];
+    Tracker_82330618 *t0; /* 0x560 */
+    char pad564[0x9e0 - 0x564];
+    Tracker_82330618 *t1; /* 0x9e0 */
+} TrackerMgr_82330618;
+
+typedef struct AudioMgr_82330618 {
+    char pad00[0xb0];
+    int f_b0; /* 0xb0 */
+} AudioMgr_82330618;
+
+typedef struct Audio_82330618 {
+    char pad00[0x84];
+    int f84; /* 0x84 */
+    int pad88;
+    float f8c; /* 0x8c */
+    float f90; /* 0x90 */
+    char pad94[0xf4 - 0x94];
+    AudioMgr_82330618 *mgr; /* 0xf4 */
+} Audio_82330618;
+
+typedef struct Obj_82330618 {
+    SharedItem_82330618 *begin; /* 0x00 */
+    SharedItem_82330618 *end;   /* 0x04 */
+    char pad08[0x08];
+    Function_82330618 onHit; /* 0x10 */
+    int pad24;
+    Owner_82330618 *owner;           /* 0x28 */
+    TrackerMgr_82330618 *trackerMgr; /* 0x2c */
+    int canHitA;                     /* 0x30 */
+    int canHitB;                     /* 0x34 */
+    char pad38[0x0c];
+    float radius;         /* 0x44 */
+    float hitThreshold;   /* 0x48 */
+    float resetThreshold; /* 0x4c */
+    float highlightTime;  /* 0x50 */
+    char pad54[0xe8 - 0x54];
+    Audio_82330618 *audio; /* 0xe8 */
+    int audioDone;         /* 0xec */
+    unsigned int *flags;   /* 0xf0 */
+    float timer;           /* 0xf4 */
+    int hit;               /* 0xf8 */
+    int highlighted;       /* 0xfc */
+} Obj_82330618;
+
+extern void fn_82330C48(Item_82330618 *item, float dt);
+extern __vector4 *fn_822C09B0(__vector4 *out, Owner_82330618 *owner, int hand);
+extern void fn_824BD858(AudioMgr_82330618 *mgr, float f1, int f_b0, float f2, int f84, int zero);
+extern void fn_82564458(void *obj, int id, int zero);
+extern void fn_822315A0(void *rep);
+extern __declspec(noreturn) void fn_82F63108(void);
+
+static __forceinline void CallFunc_82330618(Function_82330618 *fn)
 {
-    __declspec(align(16)) unsigned char stack_buf[352];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f2, f13, f30, f31;
-    __vector4 v1;
-    unsigned int ctr;
+    if (fn->impl == 0)
+        fn_82F63108();
+    fn->impl->vt->doCall(fn->impl);
+}
 
-    *(double *)((stack + (-96))) = (double)(f30);
-    *(double *)((stack + (-88))) = (double)(f31);
-    f0 = (double)(*(const float *)(((char *)(r3) + (244))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (248))));
-    f0 = (double)(float)(f1 + f0);
-    *(float *)(((char *)(r3) + (244))) = (float)(f0);
-    r31 = r3;
-    f30 = f1;
-    r23 = 1;
-    if (((r11) != (0))) goto L_8233069C;
-    f13 = (double)(*(const float *)(((char *)(r3) + (80))));
-    if (((f0) < (f13))) goto L_8233069C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (252))));
-    if (((r11) != (0))) goto L_8233069C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1932))));
-    if (((r11) != (1))) goto L_8233069C;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    goto L_82330690;
-L_82330684:
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = r11 + (8);
-    *(unsigned int *)(((char *)(r9) + (144))) = (unsigned int)(r23);
-L_82330690:
-    if (((r11) != (r10))) goto L_82330684;
-    *(unsigned int *)(((char *)(r31) + (252))) = (unsigned int)(r23);
-L_8233069C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    f0 = (double)(*(const float *)(((char *)(r31) + (72))));
-    r27 = (unsigned int)(*(const unsigned int *)((r31)));
-    r26 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1376))));
-    r24 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2528))));
-    f13 = (double)(*(const float *)(((char *)(r25) + (192))));
-    f31 = (double)(float)(f0 * f13);
-    if (((r27) == (r10))) goto L_823308F8;
-L_823306C8:
-    r3 = (unsigned int)(*(const unsigned int *)((r27)));
-    f1 = f30;
-    r3 = (unsigned int)fn_82330C48(r3);
-    f0 = (double)(*(const float *)((r25)));
-    if (((f0) <= (f31))) goto L_823306F0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r11 = r23;
-    if (((r11) != (0))) goto L_823306F4;
-L_823306F0:
-    r11 = r26;
-L_823306F4:
-    f0 = (double)(*(const float *)((r24)));
-    if (((f0) <= (f31))) goto L_82330710;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r28 = r23;
-    if (((r10) != (0))) goto L_82330714;
-L_82330710:
-    r28 = r26;
-L_82330714:
-    if (((r11) == (0))) goto L_8233075C;
-    r29 = (unsigned int)(*(const unsigned int *)((r27)));
-    r5 = 1;
-    r3 = ((unsigned int)stack) + (96);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    r30 = (unsigned int)(*(const unsigned int *)((r29)));
-    r3 = (unsigned int)fn_822C09B0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r10 = r3;
-    r3 = r29;
-    f1 = (double)(*(const float *)(((char *)(r31) + (68))));
-    v1 = *(const __vector4 *)(r10);
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r23;
-    if (((r3) != (0))) goto L_82330760;
-L_8233075C:
-    r29 = r26;
-L_82330760:
-    if (((r28) == (0))) goto L_823307A8;
-    r28 = (unsigned int)(*(const unsigned int *)((r27)));
-    r5 = 0;
-    r3 = ((unsigned int)stack) + (112);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    r30 = (unsigned int)(*(const unsigned int *)((r28)));
-    r3 = (unsigned int)fn_822C09B0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r10 = r3;
-    r3 = r28;
-    f1 = (double)(*(const float *)(((char *)(r31) + (68))));
-    v1 = *(const __vector4 *)(r10);
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = r23;
-    if (((r3) != (0))) goto L_823307AC;
-L_823307A8:
-    r11 = r26;
-L_823307AC:
-    if (((r29) != (0))) goto L_823307C4;
-    if (((r11) != (0))) goto L_823307C4;
-    r27 = r27 + (8);
-    goto L_823308EC;
-L_823307C4:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (240))));
-    *(unsigned int *)(((char *)(r31) + (248))) = (unsigned int)(r23);
-    r9 = (unsigned int)(*(const unsigned int *)((r10)));
-    r9 = r9 | 0x200u;
-    *(unsigned int *)((r10)) = (unsigned int)(r9);
-    if (((r29) == (0))) goto L_823307E4;
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r26);
-L_823307E4:
-    if (((r11) == (0))) goto L_823307F0;
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r26);
-L_823307F0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (236))));
-    if (((r11) != (0))) goto L_82330820;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (232))));
-    r8 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (244))));
-    f2 = (double)(*(const float *)(((char *)(r11) + (144))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (132))));
-    f1 = (double)(*(const float *)(((char *)(r11) + (140))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (176))));
-    r3 = (unsigned int)fn_824BD858(r3, f1, r4, f2, r5, r6);
-    *(unsigned int *)(((char *)(r31) + (236))) = (unsigned int)(r23);
-L_82330820:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    if (((r11) == (0))) goto L_82330850;
-    r10 = (r11 & 0xFFFFFFFFu);
-    r11 = r31 + (16);
-    if (((r10) == (0))) goto L_8233091C;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_82330850:
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r5 = 0;
-    r4 = 36;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r3 = (unsigned int)fn_82564458(r3, r4, r5);
-    r30 = r27 + (8);
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    goto L_823308B0;
-L_82330870:
-    r9 = ((unsigned int)stack) + (80);
-    r10 = r26;
-    r11 = r26;
-    if (((r9) == (r30))) goto L_82330894;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r26);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    *(unsigned int *)((r30)) = (unsigned int)(r26);
-L_82330894:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (-4))));
-    *(unsigned int *)(((char *)(r30) + (-4))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r30) + (-8))) = (unsigned int)(r10);
-    if (((r3) == (0))) goto L_823308AC;
-    fn_822315A0(r3);
-L_823308AC:
-    r30 = r30 + (8);
-L_823308B0:
-    if (((r30) != (r29))) goto L_82330870;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r30 = r29 + (-8);
-    goto L_823308D8;
-L_823308C4:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    if (((r3) == (0))) goto L_823308D4;
-    fn_822315A0(r3);
-L_823308D4:
-    r30 = r30 + (8);
-L_823308D8:
-    if (((r30) != (r29))) goto L_823308C4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = r11 + (-8);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r11);
-L_823308EC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r27) != (r11))) goto L_823306C8;
-L_823308F8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (248))));
-    if (((r11) == (0))) goto L_82330938;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (252))));
-    if (((r11) == (0))) goto L_82330938;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    goto L_8233092C;
-L_8233091C:
-    fn_82F63108();
-L_82330920:
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = r11 + (8);
-    *(unsigned int *)(((char *)(r9) + (144))) = (unsigned int)(r26);
-L_8233092C:
-    if (((r11) != (r10))) goto L_82330920;
-    *(unsigned int *)(((char *)(r31) + (252))) = (unsigned int)(r26);
-L_82330938:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    if (((r11) != (0))) goto L_82330968;
-    f13 = (double)(*(const float *)(((char *)(r25) + (192))));
-    r11 = r23;
-    f0 = (double)(*(const float *)(((char *)(r31) + (76))));
-    f0 = (double)(float)(f0 * f13);
-    f13 = (double)(*(const float *)((r25)));
-    if (((f13) < (f0))) goto L_82330964;
-    r11 = r26;
-L_82330964:
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r11);
-L_82330968:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    if (((r11) != (0))) goto L_82330998;
-    f13 = (double)(*(const float *)(((char *)(r31) + (76))));
-    r11 = r23;
-    f0 = (double)(*(const float *)(((char *)(r24) + (192))));
-    f0 = (double)(float)(f0 * f13);
-    f13 = (double)(*(const float *)((r24)));
-    if (((f13) < (f0))) goto L_82330994;
-    r11 = r26;
-L_82330994:
-    *(unsigned int *)(((char *)(r31) + (52))) = (unsigned int)(r11);
-L_82330998:
-    f30 = (double)(*(const double *)((stack + (-96))));
-    f31 = (double)(*(const double *)((stack + (-88))));
-    return v1;
+static __forceinline void MoveAssignShared_82330618(SharedItem_82330618 *dst, SharedItem_82330618 *src)
+{
+    SharedItem_82330618 tmp;
+    void **pRep = &src->rep;
+    tmp.px = 0;
+    tmp.rep = 0;
+    if (&tmp != src) {
+        tmp.rep = *pRep;
+        *pRep = 0;
+        tmp.px = src->px;
+        src->px = 0;
+    }
+    {
+        void *oldRep = dst->rep;
+        dst->rep = tmp.rep;
+        dst->px = tmp.px;
+        if (oldRep != 0)
+            fn_822315A0(oldRep);
+    }
+}
+
+static __forceinline void EraseItem_82330618(Obj_82330618 *self, SharedItem_82330618 *it)
+{
+    SharedItem_82330618 *dst = it;
+    SharedItem_82330618 *src = it;
+    SharedItem_82330618 *end = self->end;
+    while (++src != end) {
+        MoveAssignShared_82330618(dst, src);
+        dst++;
+    }
+    end = self->end;
+    for (src = end - 1; src != end; src++) {
+        if (src->rep != 0)
+            fn_822315A0(src->rep);
+    }
+    self->end--;
+}
+
+void fn_82330618(Obj_82330618 *self, float dt)
+{
+    Tracker_82330618 *t0;
+    Tracker_82330618 *t1;
+    float thresh;
+    SharedItem_82330618 *it;
+
+    self->timer += dt;
+    if (self->hit == 0 && self->timer >= self->highlightTime && self->highlighted == 0 &&
+        self->owner->state == 1) {
+        SharedItem_82330618 *p = self->begin;
+        SharedItem_82330618 *end = self->end;
+        for (; p != end; p++) {
+            p->px->highlighted = 1;
+        }
+        self->highlighted = 1;
+    }
+
+    t0 = self->trackerMgr->t0;
+    t1 = self->trackerMgr->t1;
+    thresh = self->hitThreshold * t0->scale;
+    it = self->begin;
+    while (it != self->end) {
+        int readyA;
+        int readyB;
+        int hitA;
+        int hitB;
+        Item_82330618 *item;
+        __vector4 vA;
+        __vector4 vB;
+
+        fn_82330C48(it->px, dt);
+        readyA = (t0->val > thresh && self->canHitA != 0);
+        readyB = (t1->val > thresh && self->canHitB != 0);
+        hitA = readyA && ((item = it->px),
+                          item->vt->checkHit(item, *fn_822C09B0(&vA, self->owner, 1), self->radius) != 0);
+        hitB = readyB && ((item = it->px),
+                          item->vt->checkHit(item, *fn_822C09B0(&vB, self->owner, 0), self->radius) != 0);
+
+        if (!hitA && !hitB) {
+            it++;
+            continue;
+        }
+        self->hit = 1;
+        *self->flags |= 0x200;
+        if (hitA)
+            self->canHitA = 0;
+        if (hitB)
+            self->canHitB = 0;
+        if (self->audioDone == 0) {
+            Audio_82330618 *a = self->audio;
+            fn_824BD858(a->mgr, a->f8c, a->mgr->f_b0, a->f90, a->f84, 0);
+            self->audioDone = 1;
+        }
+        if (self->onHit.impl != 0) {
+            CallFunc_82330618(&self->onHit);
+        }
+        fn_82564458(it->px->f10, 0x24, 0);
+        EraseItem_82330618(self, it);
+    }
+
+    if (self->hit != 0 && self->highlighted != 0) {
+        SharedItem_82330618 *p = self->begin;
+        SharedItem_82330618 *end = self->end;
+        for (; p != end; p++) {
+            p->px->highlighted = 0;
+        }
+        self->highlighted = 0;
+    }
+
+    if (self->canHitA == 0) {
+        self->canHitA = (t0->val < self->resetThreshold * t0->scale);
+    }
+    if (self->canHitB == 0) {
+        int ok = 1;
+        if (!(t1->val < self->resetThreshold * t1->scale))
+            ok = 0;
+        self->canHitB = ok;
+    }
 }

@@ -1,163 +1,135 @@
-#include "xdk/vectorintrinsics.h"
+/* Aligned heap allocation (TLSF-style): rounds the requested size, grabs free
+   chunks until one can hold an aligned block (splitting any leading gap >= 16 B
+   and trimming any trailing slack), then frees up to 8 rejected chunks back
+   into the heap with backward and forward coalescing. */
 
-extern void fn_82FA5CA0();
-extern void fn_82FA5D50();
-extern void fn_82FA5F90();
-extern int fn_82FA60D8();
-extern int fn_82FA61A0();
+typedef struct Chunk_82FA6830 {
+    struct Chunk_82FA6830 *prev; /* 0x0 */
+    int head;                    /* 0x4 */
+} Chunk_82FA6830;
 
-void fn_82FA6830(unsigned int r3, unsigned int r4, unsigned int r5)
+extern Chunk_82FA6830 *fn_82FA61A0(void *heap, unsigned int size);
+extern Chunk_82FA6830 *fn_82FA60D8(void *heap, Chunk_82FA6830 *chunk, int gap);
+extern void fn_82FA5F90(void *heap, Chunk_82FA6830 *chunk, unsigned int size);
+extern void fn_82FA5CA0(void *heap, Chunk_82FA6830 *chunk);
+extern void fn_82FA5D50(void *heap, Chunk_82FA6830 *chunk);
+
+static __forceinline unsigned int ChunkSize(Chunk_82FA6830 *chunk)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    return chunk->head & ~3;
+}
 
-    r27 = r4;
-    r29 = r3;
-    r4 = 0;
-    if (((r5) == (0))) goto L_82FA6870;
-    r11 = 0x40000000u;
-    if (((r5) >= (r11))) goto L_82FA6870;
-    r11 = r5 + (3);
-    r4 = (r11 & 0xFFFFFFFCu);
-    if (((r4) > (12))) goto L_82FA6870;
-    r4 = 12;
-L_82FA6870:
-    r3 = r29;
-    r30 = r4;
-    r25 = 0;
-    r26 = -1;
-    r3 = (unsigned int)fn_82FA61A0(r3, r4);
-    r11 = ((unsigned int)stack) + (80);
-    r31 = r3;
-    r28 = r11 + (-4);
-L_82FA6890:
-    if (((r31) == (0))) goto L_82FA6990;
-    if (((r25) != (0))) goto L_82FA6990;
-    r11 = r31 + (8);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r7 = r27 + (-1);
-    r10 = r11 + r27;
-    r8 = (r9 & 0xFFFFFFFCu);
-    r6 = r10 + (-1);
-    r4 = r8 + r11;
-    r10 = (r6 & ~r7);
-    r3 = r10 + r30;
-    r5 = r10 - r11;
-    if (((r3) > (r4))) goto L_82FA694C;
-    if (((r5) == (0))) goto L_82FA68F0;
-    if (((int)(r5) < (int)(16))) goto L_82FA694C;
-    r4 = r31;
-    r3 = r29;
-    r3 = (unsigned int)fn_82FA60D8(r3, r4, r5);
-    r31 = r3;
-L_82FA68F0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = (r11 & 0xFFFFFFFCu);
-    r10 = r10 - r30;
-    if (((r10) == (0))) goto L_82FA690C;
-    if (((int)(r10) > (int)(16))) goto L_82FA690C;
-    r30 = (r11 & 0xFFFFFFFCu);
-L_82FA690C:
-    r5 = r30;
-    r4 = r31;
-    r3 = r29;
-    fn_82FA5F90(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r25 = r31 + (8);
-    r11 = (r11 & 0xFFFFFFFCu);
-    r11 = r11 + r31;
-    r10 = r11 + (4);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r9 = (r10 & 0xFFFFFFFDu);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r9);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r7 = (r8 & 0xFFFFFFFEu);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r7);
-    goto L_82FA6988;
-L_82FA694C:
-    r10 = (r9 & 0xFFFFFFFCu);
-    *(unsigned int *)(((char *)(r28) + (4))) = (unsigned int)(r11);
-    r28 = (unsigned int)(((char *)(r28) + (4)));
-    r4 = r30;
-    r11 = r10 + r31;
-    r3 = r29;
-    r10 = r11 + (4);
-    r26 = r26 + (1);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r9 = (r10 & 0xFFFFFFFDu);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r9);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r7 = (r8 & 0xFFFFFFFEu);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r7);
-    r3 = (unsigned int)fn_82FA61A0(r3, r4, r5);
-    r31 = r3;
-L_82FA6988:
-    if (((int)(r26) < (int)(8))) goto L_82FA6890;
-L_82FA6990:
-    if (((int)(r26) < (int)(0))) goto L_82FA6A88;
-    r11 = (r26 << 2);
-    r10 = ((unsigned int)stack) + (80);
-    r28 = r11 + r10;
-L_82FA69A4:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    if (((r11) == (0))) goto L_82FA6A7C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (-4))));
-    r31 = r11 + (-8);
-    r11 = (r10 & 0xFFFFFFFCu);
-    r30 = r31;
-    r11 = r11 + r31;
-    r10 = r11 + (4);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r31);
-    r8 = r9 | 0x2u;
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r8);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r6 = r7 | 0x1u;
-    r5 = (r6 & 0x00000002u);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r6);
-    if (((r5) == (0))) goto L_82FA6A24;
-    r3 = r29;
-    r4 = (unsigned int)(*(const unsigned int *)((r31)));
-    fn_82FA5CA0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-    r30 = r4;
-    r11 = (r11 & 0xFFFFFFFCu);
-    r11 = r11 + r10;
-    r11 = r11 + (4);
-    r10 = (r11 & 0xFFFFFFFCu);
-    *(unsigned int *)(((char *)(r4) + (4))) = (unsigned int)(r11);
-    r10 = r10 + r4;
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r4);
-L_82FA6A24:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r11 = (r11 & 0xFFFFFFFCu);
-    r11 = r11 + r30;
-    r4 = r11 + (4);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r9 = (r10 & 0x1u);
-    if (((r9) == (0))) goto L_82FA6A70;
-    r3 = r29;
-    fn_82FA5CA0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r11 = (r11 & 0xFFFFFFFCu);
-    r11 = r11 + r10;
-    r11 = r11 + (4);
-    r10 = (r11 & 0xFFFFFFFCu);
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r11);
-    r10 = r10 + r30;
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r30);
-L_82FA6A70:
-    r4 = r30;
-    r3 = r29;
-    fn_82FA5D50(r3, r4);
-L_82FA6A7C:
-    r26 = r26 + (-1);
-    r28 = r28 + (-4);
-    if (((int)(r26) >= (int)(0))) goto L_82FA69A4;
-L_82FA6A88:
-    r3 = r25;
-    return;
+static __forceinline Chunk_82FA6830 *NextChunk(Chunk_82FA6830 *chunk)
+{
+    return (Chunk_82FA6830 *)((char *)chunk + ChunkSize(chunk) + 4);
+}
+
+static __forceinline void MarkUsed(Chunk_82FA6830 *chunk)
+{
+    Chunk_82FA6830 *next = NextChunk(chunk);
+    next->head &= ~2;
+    chunk->head &= ~1;
+}
+
+static __forceinline Chunk_82FA6830 *MergePrev(void *heap, Chunk_82FA6830 *chunk)
+{
+    if ((chunk->head & 2) != 0) {
+        Chunk_82FA6830 *prev = chunk->prev;
+        fn_82FA5CA0(heap, prev);
+        prev->head = (chunk->head & ~3) + prev->head + 4;
+        NextChunk(prev)->prev = prev;
+        chunk = prev;
+    }
+    return chunk;
+}
+
+static __forceinline Chunk_82FA6830 *MergeNext(void *heap, Chunk_82FA6830 *chunk)
+{
+    Chunk_82FA6830 *next = NextChunk(chunk);
+    if ((next->head & 1) != 0) {
+        fn_82FA5CA0(heap, next);
+        chunk->head = (next->head & ~3) + chunk->head + 4;
+        NextChunk(chunk)->prev = chunk;
+    }
+    return chunk;
+}
+
+static __forceinline void FreeChunk(void *heap, void *ptr)
+{
+    if (ptr != 0) {
+        Chunk_82FA6830 *chunk = (Chunk_82FA6830 *)((char *)ptr - 8);
+        Chunk_82FA6830 *next = NextChunk(chunk);
+        next->prev = chunk;
+        next->head |= 2;
+        chunk->head |= 1;
+        chunk = MergePrev(heap, chunk);
+        chunk = MergeNext(heap, chunk);
+        fn_82FA5D50(heap, chunk);
+    }
+}
+
+static __forceinline unsigned int AdjustSize(unsigned int size)
+{
+    unsigned int req = 0;
+    if (size != 0 && size < 0x40000000u) {
+        req = (size + 3u) & ~3u;
+        if (req <= 0xcu) {
+            req = 0xcu;
+        }
+    }
+    return req;
+}
+
+void *fn_82FA6830(void *heap, unsigned int align, unsigned int size)
+{
+    void *saved[8];
+    unsigned int req;
+    void *result;
+    int savedCount;
+    Chunk_82FA6830 *chunk;
+
+    req = AdjustSize(size);
+
+    result = 0;
+    savedCount = -1;
+    chunk = fn_82FA61A0(heap, req);
+    do {
+        unsigned int start;
+        unsigned int chunkSize;
+        unsigned int aligned;
+        int gap;
+
+        if (chunk == 0 || result != 0) {
+            break;
+        }
+        start = (unsigned int)chunk + 8;
+        chunkSize = ChunkSize(chunk);
+        aligned = (start + align - 1) & ~(align - 1);
+        gap = (int)(aligned - start);
+
+        if (aligned + req <= start + chunkSize && (gap == 0 || gap >= 16)) {
+            int rem;
+            if (gap != 0) {
+                chunk = fn_82FA60D8(heap, chunk, gap);
+            }
+            rem = (int)(ChunkSize(chunk) - req);
+            if (rem != 0 && rem <= 16) {
+                req = ChunkSize(chunk);
+            }
+            fn_82FA5F90(heap, chunk, req);
+            result = (char *)chunk + 8;
+            MarkUsed(chunk);
+        } else {
+            saved[++savedCount] = (void *)start;
+            MarkUsed(chunk);
+            chunk = fn_82FA61A0(heap, req);
+        }
+    } while (savedCount < 8);
+
+    while (savedCount >= 0) {
+        FreeChunk(heap, saved[savedCount]);
+        savedCount--;
+    }
+
+    return result;
 }

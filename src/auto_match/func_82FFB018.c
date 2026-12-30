@@ -1,123 +1,133 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82FF8938();
-extern int fn_82FF8988();
-extern int fn_82FFAB30();
-extern int fn_82FFAC60();
-extern int fn_82FFAD90();
-extern int fn_82FFAEF8();
-extern int fn_82FFE810();
-extern int fn_82FFE980();
-extern int fn_82FFEA78();
-extern int fn_82FFEB70();
-extern int fn_82FFEC68();
-extern int fn_82FFED60();
-extern int fn_82FFEE58();
-extern int fn_82FFEF50();
-extern int fn_82FFF050();
-extern int fn_8301A5D0();
-extern unsigned int iStack_5c;
-extern unsigned int iStack_60;
-extern unsigned int lbl_832642E0;
-extern int (*lbl_83264338)();
-extern unsigned int uStack_70;
+/* Soundbank HIRC section loader: reads the object count, dispatches each
+   8-byte object header through the object-type switch (or optional external
+   fallback hook), and skips any unrecognized object payload. */
 
+typedef struct Reader_82FFB018 {
+    int unk0;
+    char stream[4]; /* 0x04 */
+} Reader_82FFB018;
 
-/* WARNING: Type propagation algorithm not settling */
+typedef struct Context_82FFB018 {
+    char pad0[0x34];
+    char check[4]; /* 0x34 */
+} Context_82FFB018;
 
-__int64 fn_82FFB018(__int64 param_1,__int64 param_2,unsigned __int64 param_3)
+typedef struct Header_82FFB018 {
+    int type;          /* 0x00 */
+    unsigned int size; /* 0x04 */
+} Header_82FFB018;
 
+typedef struct Index_82FFB018 {
+    char pad0000[0x4];
+    char table0004[0xfdc];
+    char table0fe0[0x648];
+    char table1628[4];
+} Index_82FFB018;
+
+typedef int (*FallbackFn_82FFB018)(Header_82FFB018 *header, Context_82FFB018 *ctx, void *arg3);
+
+extern int fn_82FF8938(void *stream, void *dst, unsigned int size);
+extern void fn_82FF8988(void *stream, unsigned int size, unsigned int *skipped);
+extern unsigned char fn_8301A5D0(void *vec, unsigned int count);
+extern int fn_82FFAD90(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx);
+extern int fn_82FFAEF8(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx);
+extern int fn_82FFE810(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx, void *arg3);
+extern int fn_82FFE980(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx, void *table);
+extern int fn_82FFEA78(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx, void *table);
+extern int fn_82FFEB70(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx, void *table);
+extern int fn_82FFEC68(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx, void *table);
+extern int fn_82FFAB30(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx,
+                       unsigned int *out, int flag, unsigned int id);
+extern int fn_82FFAC60(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx);
+extern int fn_82FFED60(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx, void *table);
+extern int fn_82FFEE58(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx, void *table);
+extern int fn_82FFEF50(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx, void *table);
+extern int fn_82FFF050(Reader_82FFB018 *reader, Header_82FFB018 *header, Context_82FFB018 *ctx, void *arg3);
+
+extern Index_82FFB018 *lbl_832642E0;
+extern FallbackFn_82FFB018 lbl_83264338;
+
+int fn_82FFB018(Reader_82FFB018 *reader, Context_82FFB018 *ctx, void *arg3)
 {
-  bool bVar1;
-  __int64 lVar2;
-  char cVar3;
-  unsigned int uVar4;
-  __int64 lVar5;
-  unsigned int uStack_70;
-  int aiStack_6c [3];
-  int iStack_60;
-  int iStack_5c;
-  
-  lVar5 = param_1 + 4;
-  uStack_70 = 0;
-  lVar2 = fn_82FF8938(lVar5,&uStack_70,4);
-  if (((int)lVar2 == 1) && (uStack_70 != 0)) {
-    cVar3 = fn_8301A5D0(param_2 + 0x34);
-    lVar2 = (unsigned __int64)(cVar3 == '\0') + 1;
-  }
-  bVar1 = false;
-  uVar4 = 0;
-  if (uStack_70 != 0) {
-    do {
-      if ((int)lVar2 != 1) {
-        return lVar2;
-      }
-      lVar2 = fn_82FF8938(lVar5,&iStack_60,8);
-      if ((int)lVar2 == 1) {
-        switch(iStack_60) {
-        case 1:
-          aiStack_6c[1] = 0;
-          lVar2 = fn_82FFAB30(param_1,&iStack_60,param_2,aiStack_6c + 1,1,0);
-          break;
-        case 2:
-          lVar2 = fn_82FFE810(param_1,&iStack_60,param_2,param_3);
-          break;
-        case 3:
-          lVar2 = fn_82FFAD90(param_1,&iStack_60,param_2);
-          break;
-        case 4:
-          lVar2 = fn_82FFAEF8(param_1,&iStack_60,param_2);
-          break;
-        case 5:
-          lVar2 = fn_82FFE980(param_1,&iStack_60,param_2,(unsigned __int64)lbl_832642E0 + 4);
-          break;
-        case 6:
-          lVar2 = fn_82FFEA78(param_1,&iStack_60,param_2,(unsigned __int64)lbl_832642E0 + 4);
-          break;
-        case 7:
-          lVar2 = fn_82FFEC68(param_1,&iStack_60,param_2,(unsigned __int64)lbl_832642E0 + 4);
-          break;
-        case 8:
-          lVar2 = fn_82FFAC60(param_1,&iStack_60,param_2);
-          break;
-        case 9:
-          lVar2 = fn_82FFEB70(param_1,&iStack_60,param_2,(unsigned __int64)lbl_832642E0 + 4);
-          break;
-        default:
-          if (lbl_83264338 == (int (**)())0x0) {
-            if ((!bVar1) &&
-               ((((iStack_60 == 10 || (iStack_60 == 0xb)) || (iStack_60 == 0xc)) ||
-                (iStack_60 == 0xd)))) {
-              bVar1 = true;
-            }
-          }
-          else {
-            lVar2 = (*lbl_83264338)(&iStack_60,param_2,param_3);
-            if ((int)lVar2 != 3) break;
-          }
-          aiStack_6c[0] = 0;
-          fn_82FF8988(lVar5,iStack_5c,aiStack_6c);
-          if (aiStack_6c[0] != iStack_5c) {
-            lVar2 = 7;
-          }
-          break;
-        case 0xe:
-          lVar2 = fn_82FFED60(param_1,&iStack_60,param_2,(unsigned __int64)lbl_832642E0 + 0xfe0);
-          break;
-        case 0xf:
-          lVar2 = fn_82FFEE58(param_1,&iStack_60,param_2,(unsigned __int64)lbl_832642E0 + 0x1628);
-          break;
-        case 0x10:
-          lVar2 = fn_82FFEF50(param_1,&iStack_60,param_2,(unsigned __int64)lbl_832642E0 + 4);
-          break;
-        case 0x11:
-          lVar2 = fn_82FFF050(param_1,&iStack_60,param_2,param_3);
-        }
-      }
-      uVar4 = uVar4 + 1;
-    } while (uVar4 < uStack_70);
-  }
-  return lVar2;
-}
+    unsigned int count = 0;
+    unsigned int skipped;
+    unsigned int outId;
+    Header_82FFB018 header;
+    int status;
+    unsigned int i;
+    unsigned char warned;
 
+    status = fn_82FF8938(reader->stream, &count, 4);
+    if (status == 1 && count != 0) {
+        status = fn_8301A5D0(ctx->check, count) ? 1 : 2;
+    }
+
+    warned = 0;
+    for (i = 0; i < count && status == 1; i++) {
+        status = fn_82FF8938(reader->stream, &header, 8);
+        if (status == 1) {
+            switch (header.type) {
+            case 3:
+                status = fn_82FFAD90(reader, &header, ctx);
+                break;
+            case 4:
+                status = fn_82FFAEF8(reader, &header, ctx);
+                break;
+            case 2:
+                status = fn_82FFE810(reader, &header, ctx, arg3);
+                break;
+            case 5:
+                status = fn_82FFE980(reader, &header, ctx, lbl_832642E0->table0004);
+                break;
+            case 6:
+                status = fn_82FFEA78(reader, &header, ctx, lbl_832642E0->table0004);
+                break;
+            case 9:
+                status = fn_82FFEB70(reader, &header, ctx, lbl_832642E0->table0004);
+                break;
+            case 7:
+                status = fn_82FFEC68(reader, &header, ctx, lbl_832642E0->table0004);
+                break;
+            case 1:
+                outId = 0;
+                status = fn_82FFAB30(reader, &header, ctx, &outId, 1, 0);
+                break;
+            case 8:
+                status = fn_82FFAC60(reader, &header, ctx);
+                break;
+            case 14:
+                status = fn_82FFED60(reader, &header, ctx, lbl_832642E0->table0fe0);
+                break;
+            case 15:
+                status = fn_82FFEE58(reader, &header, ctx, lbl_832642E0->table1628);
+                break;
+            case 16:
+                status = fn_82FFEF50(reader, &header, ctx, lbl_832642E0->table0004);
+                break;
+            case 17:
+                status = fn_82FFF050(reader, &header, ctx, arg3);
+                break;
+            default:
+                if (lbl_83264338 != 0) {
+                    status = lbl_83264338(&header, ctx, arg3);
+                    if (status != 3) {
+                        break;
+                    }
+                } else {
+                    if (!warned &&
+                        (header.type == 10 || header.type == 11 || header.type == 12 || header.type == 13)) {
+                        warned = 1;
+                    }
+                }
+                skipped = 0;
+                fn_82FF8988(reader->stream, header.size, &skipped);
+                if (skipped != header.size) {
+                    status = 7;
+                }
+                break;
+            }
+        }
+    }
+
+    return status;
+}

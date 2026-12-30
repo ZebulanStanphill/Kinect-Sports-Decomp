@@ -1,227 +1,189 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int XMemSet();
-extern int fn_82501778();
-extern unsigned int fn_827F3A60();
-extern int fn_827F3BA8();
-extern unsigned int fn_827F3EB0();
-extern void fn_82837A40();
-extern int fn_82F4EBC0();
-extern void fn_82F50108();
-extern int memcpy();
-extern unsigned int lbl_82196750[];
-extern unsigned int lbl_831D4A40[];
-extern unsigned int lbl_831D4C80[];
+typedef struct Transform_82501438 {
+    __vector4 a;
+    __vector4 b;
+    __vector4 c;
+} Transform_82501438;
 
-void fn_82501438(unsigned int r3)
+typedef struct Matrix_82501438 {
+    __vector4 r[4];
+} Matrix_82501438;
+
+typedef struct JointMap_82501438 {
+    unsigned int pad0;
+    unsigned short boneA;
+    unsigned short boneB;
+    int enabled;
+    char pad0c[0x20 - 0x0c];
+} JointMap_82501438;
+
+typedef struct BoneTable_82501438 BoneTable_82501438;
+
+typedef struct BoneTableVtbl_82501438 {
+    void *s0;
+    void *s1;
+    void *s2;
+    void (*slot3)(BoneTable_82501438 *, int);
+    void *s4;
+    int (*getBone)(BoneTable_82501438 *, unsigned short);
+} BoneTableVtbl_82501438;
+
+struct BoneTable_82501438 {
+    const BoneTableVtbl_82501438 *vt;
+};
+
+typedef struct Skeleton_82501438 Skeleton_82501438;
+
+typedef struct SkeletonVtbl_82501438 {
+    void *slots[23];
+    void *(*getRig)(Skeleton_82501438 *);
+} SkeletonVtbl_82501438;
+
+struct Skeleton_82501438 {
+    const SkeletonVtbl_82501438 *vt;
+    char pad04[0x1b4 - 0x04];
+    BoneTable_82501438 *boneTable;
+};
+
+typedef struct Actor_82501438 {
+    char pad00[0x8c0];
+    Skeleton_82501438 *skeleton;
+} Actor_82501438;
+
+typedef struct Config_82501438 {
+    char pad00[0xb60];
+    unsigned int playerIdx;
+    char padb64[0xb74 - 0xb64];
+    unsigned char useAltTable;
+    char padb75[0xba4 - 0xb75];
+    int flagBA4;
+} Config_82501438;
+
+typedef struct Self_82501438 {
+    char pad00[0xb4];
+    Actor_82501438 *actor;
+    Config_82501438 *config;
+    Skeleton_82501438 *skeleton;
+    Matrix_82501438 *matrices;
+} Self_82501438;
+
+extern const __vector4 lbl_82196750;
+extern const JointMap_82501438 lbl_831D4A40[18];
+extern const JointMap_82501438 lbl_831D4C80[18];
+
+extern void *XMemSet(void *, int, unsigned int);
+extern void fn_82837A40(void *, void **);
+extern unsigned int fn_827F3EB0(Self_82501438 *);
+extern unsigned int fn_827F3A60(Self_82501438 *);
+extern Transform_82501438 *fn_827F3BA8(Self_82501438 *);
+extern void *fn_82F4EBC0(unsigned char);
+extern void fn_82F50108(void *, int, int, void *, int, int, __vector4 *);
+extern void fn_82501778(void *, int, Matrix_82501438, Matrix_82501438, Transform_82501438 *, unsigned char);
+
+static __forceinline int FindBone(Actor_82501438 *actor, unsigned short id)
 {
-    __declspec(align(16)) unsigned char stack_buf[608];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v8, v9, v10, v11, v12, v13, v75, v77;
-    unsigned int ctr = 0;
+    Skeleton_82501438 *skel = actor->skeleton;
+    if (skel != 0) {
+        BoneTable_82501438 *bt = skel->boneTable;
+        if (bt != 0) {
+            return bt->vt->getBone(bt, id);
+        }
+    }
+    return -1;
+}
 
-    r31 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (188))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (92))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r4 = ((unsigned int)stack) + (176);
-    fn_82837A40(r3, r4);
-    r3 = r31;
-    r3 = (unsigned int)fn_827F3EB0(r3);
-    r30 = (unsigned int)((int)r3 * (48));
-    r3 = r31;
-    r3 = (unsigned int)fn_827F3A60(r3);
-    r29 = r3 - r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_827F3BA8(r3);
-    r3 = r3 + r30;
-    r5 = r29;
-    r4 = 0;
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r3 = r31;
-    r30 = 0;
-    r3 = (unsigned int)fn_827F3EB0(r3);
-    r25 = 16;
-    r26 = 32;
-    if (((r3) == (0))) goto L_825014F0;
-    r11 = (unsigned int)&lbl_82196750;
-    r29 = 0;
-    r28 = (unsigned int)&lbl_82196750;
-L_825014BC:
-    r3 = r31;
-    r3 = (unsigned int)fn_827F3BA8(r3);
-    r11 = r3 + r29;
-    v0 = *(const __vector4 *)(r28);
-    r3 = r31;
-    r30 = r30 + (1);
-    r29 = r29 + (48);
-    *(__vector4 *)(r11) = v0;
-    *(__vector4 *)(((const char *)(r11) + (int)(r25))) = v77;
-    *(__vector4 *)(((const char *)(r11) + (int)(r26))) = v75;
-    r3 = (unsigned int)fn_827F3EB0(r3);
-    if (((r30) < (r3))) goto L_825014BC;
-L_825014F0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (184))));
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (2932))));
-    if (((r11) == (0))) goto L_8250150C;
-    r11 = (unsigned int)&lbl_831D4C80;
-    r11 = (unsigned int)&lbl_831D4C80;
-    goto L_82501514;
-L_8250150C:
-    r11 = (unsigned int)&lbl_831D4A40;
-    r11 = (unsigned int)&lbl_831D4A40;
-L_82501514:
-    r28 = r11 + (4);
-    r27 = 18;
-L_8250151C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    if (((r11) != (0))) goto L_82501538;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (184))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2980))));
-    if (((r11) != (0))) goto L_82501760;
-L_82501538:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (180))));
-    r4 = (unsigned int)(*(const unsigned short *)((r28)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2240))));
-    if (((r11) == (0))) goto L_82501570;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (436))));
-    if (((r3) == (0))) goto L_82501570;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r29 = r3;
-    goto L_82501574;
-L_82501570:
-    r29 = -1;
-L_82501574:
-    if (((r29) == (-1))) goto L_82501760;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (188))));
-    r4 = r29;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (184))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (436))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (2980))));
-    r10 = r11 + (-1);
-    r9 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (12))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (180))));
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r28) + (2))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2240))));
-    if (((r11) == (0))) goto L_825015DC;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (436))));
-    if (((r3) == (0))) goto L_825015DC;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    goto L_825015E0;
-L_825015DC:
-    r3 = -1;
-L_825015E0:
-    if (((r3) != (-1))) goto L_825016B8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (184))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2912))));
-    r3 = (r11 & 0xFFu);
-    r3 = (unsigned int)fn_82F4EBC0(r3, r4, r5);
-    if (((r3) == (0))) goto L_825016F8;
-    r9 = ((unsigned int)stack) + (192);
-    r8 = 0;
-    r7 = 0;
-    r6 = ((unsigned int)stack) + (208);
-    r5 = 2;
-    r4 = 0;
-    fn_82F50108(r3, r4, r5, r6, r7, r8, r9);
-    r11 = ((unsigned int)stack) + (192);
-    v13 = __vspltisw(0x0);
-    r10 = ((unsigned int)stack) + (272);
-    r9 = ((unsigned int)stack) + (224);
-    r8 = ((unsigned int)stack) + (256);
-    r7 = ((unsigned int)stack) + (240);
-    v0 = *(const __vector4 *)(r11);
-    v13 = __vupkd3d(v13, 0x4);
-    v12 = __vaddfp(v0, v0);
-    v10 = __vspltw(v0, 0x3);
-    v11 = __vpermwi(v0, 7);
-    v8 = __vpermwi(v13, 171);
-    v9 = __vpermwi(v13, 254);
-    *(__vector4 *)(r10) = v8;
-    v0 = __vmulfp(v0, v12);
-    v8 = __vpermwi(v12, 155);
-    v12 = __vpermwi(v12, 99);
-    v11 = __vmulfp(v11, v8);
-    v12 = __vmulfp(v10, v12);
-    v10 = __vpermwi(v0, 64);
-    v0 = __vpermwi(v0, 164);
-    v10 = __vsubfp(v9, v10);
-    v9 = __vaddfp(v11, v12);
-    v12 = __vsubfp(v11, v12);
-    v0 = __vsubfp(v10, v0);
-    v11 = __vpermwi(v9, 66);
-    v10 = __vsldoi(v12, v9, 8);
-    v11 = __vrlimi(v11, v12, 0x6, 3);
-    v12 = __vpermwi(v10, 136);
-    v0 = __vrlimi(v0, v13, 0x1, 3);
-    v10 = __vpermwi(v0, 7);
-    v13 = v0;
-    v12 = __vrlimi(v12, v0, 0x3, 0);
-    v0 = __vmrglw(v11, v10);
-    v13 = __vrlimi(v13, v11, 0x6, 3);
-    *(__vector4 *)(r8) = v12;
-    *(__vector4 *)(r9) = v13;
-    *(__vector4 *)(r7) = v0;
-    goto L_825016F8;
-L_825016B8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (192))));
-    r10 = (r3 << 6);
-    r9 = 48;
-    r11 = r10 + r11;
-    r10 = ((unsigned int)stack) + (224);
-    r8 = ((unsigned int)stack) + (240);
-    r7 = ((unsigned int)stack) + (256);
-    r6 = ((unsigned int)stack) + (272);
-    v0 = *(const __vector4 *)(r11);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r25)));
-    v12 = *(const __vector4 *)(((const char *)(r11) + (int)(r26)));
-    v11 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    *(__vector4 *)(r10) = v0;
-    *(__vector4 *)(r8) = v13;
-    *(__vector4 *)(r7) = v12;
-    *(__vector4 *)(r6) = v11;
-L_825016F8:
-    r3 = r31;
-    r3 = (unsigned int)fn_827F3BA8(r3);
-    r11 = (unsigned int)((int)r29 * (48));
-    *(unsigned char *)((stack + (175))) = (unsigned char)(r30);
-    r11 = r3 + r11;
-    r3 = ((unsigned int)stack) + (96);
-    r4 = ((unsigned int)stack) + (224);
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r11);
-    r5 = 64;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (192))));
-    r10 = (r29 << 6);
-    r3 = ((unsigned int)stack) + (80);
-    r30 = r10 + r11;
-    r5 = 16;
-    r4 = r30 + (48);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r4 = r29;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (176))));
-    r5 = (unsigned int)(*(const unsigned __int64 *)((r30)));
-    r6 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r30) + (8))));
-    r7 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r30) + (16))));
-    r8 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r30) + (24))));
-    r9 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r30) + (32))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r30) + (40))));
-    r3 = (unsigned int)fn_82501778(r3, r4, r5);
-L_82501760:
-    r27 = r27 + (-1);
-    r28 = r28 + (32);
-    if (((r27) != (0))) goto L_8250151C;
-    return;
+static __forceinline void RotationQuaternion(Matrix_82501438 *m, __vector4 q)
+{
+    __vector4 id = __vupkd3d(__vspltisw(0), 1);
+    __vector4 q2 = __vaddfp(q, q);
+    __vector4 qw = __vspltw(q, 3);
+    __vector4 q_yzx = __vpermwi(q, 7);
+    __vector4 r3 = __vpermwi(id, 171);
+    __vector4 one = __vpermwi(id, 254);
+    __vector4 qq = __vmulfp(q, q2);
+    __vector4 q2_zxy = __vpermwi(q2, 155);
+    __vector4 q2_yzx = __vpermwi(q2, 99);
+    __vector4 t0 = __vmulfp(q_yzx, q2_zxy);
+    __vector4 t1 = __vmulfp(qw, q2_yzx);
+    __vector4 qq_yxx = __vpermwi(qq, 64);
+    __vector4 qq_zzy = __vpermwi(qq, 164);
+    __vector4 diag = __vsubfp(__vsubfp(one, qq_yxx), qq_zzy);
+    __vector4 add = __vaddfp(t0, t1);
+    __vector4 sub = __vsubfp(t0, t1);
+    __vector4 p0 = __vpermwi(add, 66);
+    __vector4 p1 = __vsldoi(sub, add, 8);
+    __vector4 p2;
+    p0 = __vrlimi(p0, sub, 6, 3);
+    p2 = __vpermwi(p1, 136);
+    diag = __vrlimi(diag, id, 1, 3);
+    p1 = __vpermwi(diag, 7);
+    m->r[3] = r3;
+    m->r[2] = __vrlimi(p2, diag, 3, 0);
+    m->r[1] = __vmrglw(p0, p1);
+    m->r[0] = __vrlimi(diag, p0, 6, 3);
+}
+
+void fn_82501438(Self_82501438 *self)
+{
+    void *rig;
+    unsigned int usedBytes;
+    unsigned int remainBytes;
+    unsigned int i;
+    const JointMap_82501438 *map;
+    int count;
+
+    fn_82837A40(self->skeleton->vt->getRig(self->skeleton), &rig);
+    usedBytes = fn_827F3EB0(self) * sizeof(Transform_82501438);
+    remainBytes = fn_827F3A60(self) - usedBytes;
+    {
+        void *base = (char *)fn_827F3BA8(self) + usedBytes;
+        XMemSet(base, 0, remainBytes);
+    }
+
+    for (i = 0; i < fn_827F3EB0(self); i++) {
+        Transform_82501438 *t = &fn_827F3BA8(self)[i];
+        t->a = lbl_82196750;
+        t->b = __VMXGetReg(77);
+        t->c = __VMXGetReg(75);
+    }
+
+    map = self->config->useAltTable != 0 ? lbl_831D4C80 : lbl_831D4A40;
+    for (count = 0; count < 18; count++, map++) {
+        int boneA;
+        int boneB;
+        unsigned char flag;
+        Matrix_82501438 mat;
+        if (map->enabled == 0 && self->config->flagBA4 != 0) {
+            continue;
+        }
+        boneA = FindBone(self->actor, map->boneA);
+        if (boneA == -1) {
+            continue;
+        }
+        flag = self->config->flagBA4 != 0;
+        self->skeleton->boneTable->vt->slot3(self->skeleton->boneTable, boneA);
+        boneB = FindBone(self->actor, map->boneB);
+        if (boneB == -1) {
+            void *dev = fn_82F4EBC0((unsigned char)self->config->playerIdx);
+            if (dev != 0) {
+                __vector4 quat;
+                unsigned char tmp[16];
+                fn_82F50108(dev, 0, 2, tmp, 0, 0, &quat);
+                RotationQuaternion(&mat, quat);
+            }
+        } else {
+            {
+                const Matrix_82501438 *src = &self->matrices[boneB];
+                mat.r[0] = src->r[0];
+                mat.r[1] = src->r[1];
+                mat.r[2] = src->r[2];
+                mat.r[3] = src->r[3];
+            }
+        }
+        {
+            Transform_82501438 *dst = &fn_827F3BA8(self)[boneA];
+            fn_82501778(rig, boneA, self->matrices[boneA], mat, dst, flag);
+        }
+    }
 }

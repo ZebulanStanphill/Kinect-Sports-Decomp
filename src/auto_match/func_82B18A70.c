@@ -1,189 +1,296 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82AA66A8();
-extern int fn_82ABDD90();
-extern int fn_82AD2020();
-extern int fn_82B8D5B0();
+typedef struct Inst_82B18A70 Inst_82B18A70;
+typedef struct Block_82B18A70 Block_82B18A70;
+typedef struct Program_82B18A70 Program_82B18A70;
 
+typedef struct Use_82B18A70 {
+    unsigned int pad00;
+    struct Use_82B18A70 *nextOp;
+} Use_82B18A70;
 
-void fn_82B18A70(int param_1,int param_2)
+typedef struct ListHead_82B18A70 {
+    unsigned int prev;
+    unsigned int next;
+} ListHead_82B18A70;
 
+typedef struct InstFlags_82B18A70 {
+    unsigned int pad0 : 5;
+    unsigned int live : 1;
+    unsigned int pad6 : 4;
+    unsigned int numSrcs : 3;
+    unsigned int pad13 : 2;
+    unsigned int numDsts : 3;
+    unsigned int opcode : 7;
+    unsigned int flag6 : 1;
+    unsigned int pad26 : 6;
+} InstFlags_82B18A70;
+
+struct Inst_82B18A70 {
+    Use_82B18A70 *operands;
+    unsigned int pad04;
+    InstFlags_82B18A70 flags;
+    unsigned char pad0C[0x18];
+    unsigned int prev;
+    unsigned int next;
+};
+
+typedef struct PredEdge_82B18A70 {
+    unsigned int pad00;
+    Block_82B18A70 *pred;
+    unsigned int pad08;
+    struct PredEdge_82B18A70 *next;
+} PredEdge_82B18A70;
+
+typedef struct SuccEdge_82B18A70 {
+    Block_82B18A70 *block;
+    unsigned int pad04;
+    struct SuccEdge_82B18A70 *next;
+} SuccEdge_82B18A70;
+
+typedef struct BlockFlags_82B18A70 {
+    unsigned int pad0 : 4;
+    unsigned int flag27 : 1;
+    unsigned int flag26 : 1;
+    unsigned int pad6 : 26;
+} BlockFlags_82B18A70;
+
+struct Block_82B18A70 {
+    unsigned int prev;
+    unsigned int next;
+    PredEdge_82B18A70 *preds;
+    SuccEdge_82B18A70 *succs;
+    ListHead_82B18A70 lists[3];
+    unsigned int pad28;
+    unsigned int mark;
+    BlockFlags_82B18A70 flags;
+    unsigned char pad34[0x10];
+    unsigned int f44;
+};
+
+struct Program_82B18A70 {
+    unsigned int prev;
+    unsigned int next;
+    unsigned char pad08[0x24];
+    unsigned int flags2c;
+};
+
+extern __declspec(noreturn) void fn_82AA66A8(Program_82B18A70 *prog, int code, ...);
+extern int fn_82ABDD90(Program_82B18A70 *prog, unsigned int op, unsigned int numSrcs, unsigned int numDsts);
+extern Inst_82B18A70 *fn_82AD2020(Program_82B18A70 *prog, Block_82B18A70 *block);
+extern void fn_82B8D5B0(Program_82B18A70 *prog, Use_82B18A70 *use, int flag);
+
+static int NotNull(void *p)
 {
-  bool bVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  int *piVar8;
-  
-  do {
-    for (uVar6 = *(unsigned int *)(param_1 + 4); ((uVar6 & 1) == 0 && (uVar6 != 0));
-        uVar6 = *(unsigned int *)((uVar6 & 0xfffffffe) + 4)) {
-      if (*(int *)(uVar6 + 0x2c) != param_2) {
-        if ((*(unsigned int *)(uVar6 + 0x14) & 1) == 0) {
-          uVar5 = *(unsigned int *)(uVar6 + 0x14);
-          iVar2 = uVar6 + 0x10;
-        }
-        else if ((*(unsigned int *)(uVar6 + 0x1c) & 1) == 0) {
-          uVar5 = *(unsigned int *)(uVar6 + 0x1c);
-          iVar2 = uVar6 + 0x18;
-        }
-        else {
-          uVar5 = *(unsigned int *)(uVar6 + 0x24);
-          iVar2 = uVar6 + 0x20;
-        }
-        uVar5 = -(unsigned int)((uVar5 & 1) == 0) & uVar5;
-        while (uVar5 != 0) {
-          do {
-            if ((*(unsigned int *)(uVar5 + 8) >> 0x1a & 1) != 0) {
-              *(int *)(uVar6 + 0x2c) = param_2;
-              goto LAB_82b18b68;
-            }
-            uVar5 = *(unsigned int *)((uVar5 & 0xfffffffe) + 0x28);
-          } while (((uVar5 & 1) == 0) && (uVar5 != 0));
-          iVar3 = uVar6 + 0x20;
-          if (iVar2 == iVar3) break;
-          if ((iVar2 == uVar6 + 0x18) || ((*(unsigned int *)(uVar6 + 0x1c) & 1) != 0)) {
-            uVar5 = *(unsigned int *)(uVar6 + 0x24);
-          }
-          else {
-            uVar5 = *(unsigned int *)(uVar6 + 0x1c);
-            iVar3 = uVar6 + 0x18;
-          }
-          iVar2 = iVar3;
-          if ((uVar5 & 1) != 0) break;
-        }
-      }
-LAB_82b18b68:
-      if (*(int *)(uVar6 + 0x2c) == param_2) {
-        bVar1 = false;
-        iVar2 = fn_82AD2020(param_1,uVar6);
-        if (((iVar2 != 0) && ((*(unsigned int *)(iVar2 + 8) & 0x3f80) == 0x2a00)) &&
-           ((*(unsigned int *)(iVar2 + 8) >> 0x1a & 1) != 0)) {
-          bVar1 = true;
-        }
-        if ((*(unsigned int *)(uVar6 + 0x30) >> 0x1a & 1) == 0) {
-          uVar5 = *(unsigned int *)(uVar6 + 0x30) >> 0x1b;
-LAB_82b18bcc:
-          if ((uVar5 & 1) != 0) {
-            bVar1 = true;
-          }
-        }
-        else if (iVar2 != 0) {
-          uVar5 = *(unsigned int *)(iVar2 + 8) >> 0x1a;
-          goto LAB_82b18bcc;
-        }
-        if (bVar1) {
-          for (piVar8 = *(int **)(uVar6 + 0xc); piVar8 != (int *)0x0; piVar8 = (int *)piVar8[2]) {
-            if (*(int *)(*piVar8 + 0x2c) != param_2) {
-              *(int *)(*piVar8 + 0x2c) = param_2;
-            }
-          }
-          if (iVar2 != 0) {
-            uVar5 = *(unsigned int *)(iVar2 + 8);
-            iVar3 = fn_82ABDD90(param_1,uVar5 >> 7 & 0x7f,uVar5 >> 0x13 & 7,uVar5 >> 0xe & 7);
-            iVar2 = *(int *)(iVar3 + iVar2 + -0x10);
-            if (*(int *)(iVar2 + 0x2c) != param_2) {
-              *(int *)(iVar2 + 0x2c) = param_2;
-            }
-          }
-        }
-      }
+    if (p != 0) {
+        return 1;
     }
-    for (uVar6 = *(unsigned int *)((-(unsigned int)((*(unsigned int *)(param_1 + 4) & 1) == 0) & *(unsigned int *)(param_1 + 4)) +
-                          0x14); ((uVar6 & 1) == 0 && (uVar6 != 0));
-        uVar6 = *(unsigned int *)((uVar6 & 0xfffffffe) + 0x28)) {
-      if ((*(unsigned int *)(uVar6 + 8) >> 0x1a & 1) != 0) {
-        *(unsigned int *)(uVar6 + 8) = *(unsigned int *)(uVar6 + 8) & 0xfbffffff;
-      }
-    }
-    uVar6 = *(unsigned int *)(param_1 + 4);
-    uVar5 = uVar6 & 1;
-    uVar4 = -(unsigned int)(uVar5 == 0) & uVar6;
-    if ((*(unsigned int *)((-(unsigned int)(uVar5 == 0) & uVar6) + 0x1c) & 1) == 0) {
-      uVar4 = *(unsigned int *)(uVar4 + 0x1c);
-      uVar4 = -(unsigned int)((uVar4 & 1) == 0) & uVar4;
-      iVar2 = (-(unsigned int)(uVar5 == 0) & uVar6) + 0x18;
-    }
-    else {
-      uVar4 = *(unsigned int *)(uVar4 + 0x24);
-      uVar4 = -(unsigned int)((uVar4 & 1) == 0) & uVar4;
-      iVar2 = (-(unsigned int)(uVar5 == 0) & uVar6) + 0x20;
-    }
-    if (uVar4 != 0) {
-      do {
-        do {
-          uVar6 = *(unsigned int *)(uVar4 + 8);
-          if ((uVar6 >> 0x1a & 1) != 0) {
-            if ((uVar6 >> 6 & 1) == 0) {
-              uVar5 = uVar6 >> 7 & 0x7f;
-              if ((uVar5 < 0x53) || (bVar1 = true, 0x5f < uVar5)) {
-                bVar1 = false;
-              }
-              if (!bVar1) goto LAB_82b18d6c;
-            }
-            *(unsigned int *)(uVar4 + 8) = uVar6 & 0xfbffffff;
-          }
-LAB_82b18d6c:
-          uVar4 = *(unsigned int *)((uVar4 & 0xfffffffe) + 0x28);
-        } while (((uVar4 & 1) == 0) && (uVar4 != 0));
-        uVar6 = *(unsigned int *)(param_1 + 4);
-        uVar5 = uVar6 & 1;
-        if (iVar2 == (-(unsigned int)(uVar5 == 0) & uVar6) + 0x20) break;
-        uVar4 = -(unsigned int)(uVar5 == 0) & uVar6;
-        iVar2 = uVar4 + 0x20;
-        uVar4 = *(unsigned int *)(uVar4 + 0x24);
-        if (((uVar4 & 1) != 0) || (uVar4 == 0)) break;
-      } while( true );
-    }
-    if ((*(unsigned int *)(param_1 + 0x2c) & 0x800000) == 0) {
-      return;
-    }
-    bVar1 = false;
-    while ((uVar5 == 0 && (uVar6 != 0))) {
-      if ((*(int *)(uVar6 + 0x2c) == param_2) &&
-         (((*(int *)(uVar6 + 8) != 0 && (iVar2 = *(int *)(*(int *)(uVar6 + 8) + 4), iVar2 != 0)) &&
-          ((*(unsigned int *)(iVar2 + 0x44) & 0x40000000) != 0)))) {
-        if (*(int *)(iVar2 + 0x2c) != param_2) {
-          *(int *)(iVar2 + 0x2c) = param_2;
-        }
-        for (iVar2 = *(int *)(iVar2 + 8); iVar2 != 0; iVar2 = *(int *)(iVar2 + 0xc)) {
-          if (((*(unsigned int *)(*(int *)(iVar2 + 4) + 0x1c) & 1) != 0) ||
-             (piVar8 = (int *)((*(unsigned int *)(*(int *)(iVar2 + 4) + 0x18) & 0xfffffffe) - 0x28),
-             piVar8 == (int *)0x0)) {
-LAB_82b18f34:
-                    /* WARNING: Subroutine does not return */
-            fn_82AA66A8(param_1,0x12c0);
-          }
-          do {
-            if ((piVar8[2] & 0x3f80U) == 0x3a80) {
-              iVar3 = fn_82ABDD90(param_1,0x75,0,0);
-              puVar7 = (unsigned int *)((int)piVar8 + iVar3 + -0x10);
-              if (((*puVar7 & 7) == 7) && (puVar7[1] == 2)) break;
-            }
-            if ((piVar8[9] & 1U) != 0) goto LAB_82b18f34;
-            piVar8 = (int *)((piVar8[9] & 0xfffffffeU) - 0x28);
-          } while (piVar8 != (int *)0x0);
-          if (piVar8 == (int *)0x0) goto LAB_82b18f34;
-          if (((unsigned int)piVar8[2] >> 0x1a & 1) == 0) {
-            iVar3 = *piVar8;
-            piVar8[2] = piVar8[2] | 0x4000000;
-            for (; iVar3 != 0; iVar3 = *(int *)(iVar3 + 4)) {
-              fn_82B8D5B0(param_1,iVar3,0);
-            }
-            bVar1 = true;
-          }
-        }
-      }
-      uVar6 = *(unsigned int *)((uVar6 & 0xfffffffe) + 4);
-      uVar5 = uVar6 & 1;
-    }
-    if (!bVar1) {
-      return;
-    }
-  } while( true );
+    return 0;
 }
 
+static __forceinline Block_82B18A70 *FirstBlock(Program_82B18A70 *prog)
+{
+    if (prog->next & 1) {
+        return 0;
+    }
+    return (Block_82B18A70 *)prog->next;
+}
+
+static __forceinline Block_82B18A70 *NextBlock(Block_82B18A70 *block)
+{
+    unsigned int next = ((Block_82B18A70 *)((unsigned int)block & ~1u))->next;
+    if (next & 1) {
+        return 0;
+    }
+    return (Block_82B18A70 *)next;
+}
+
+static __forceinline Inst_82B18A70 *FirstInst(ListHead_82B18A70 *head)
+{
+    if (head->next & 1) {
+        return 0;
+    }
+    return (Inst_82B18A70 *)head->next;
+}
+
+static __forceinline Inst_82B18A70 *NextInst(Inst_82B18A70 *inst)
+{
+    unsigned int next = ((Inst_82B18A70 *)((unsigned int)inst & ~1u))->next;
+    if (next & 1) {
+        return 0;
+    }
+    return (Inst_82B18A70 *)next;
+}
+
+static __forceinline Inst_82B18A70 *LastInst(ListHead_82B18A70 *head)
+{
+    if (head->next & 1) {
+        return 0;
+    }
+    return (Inst_82B18A70 *)((head->prev & ~1u) - 0x28);
+}
+
+static __forceinline Inst_82B18A70 *PrevInst(Inst_82B18A70 *inst)
+{
+    unsigned int prev = ((Inst_82B18A70 *)((unsigned int)inst & ~1u))->prev;
+    if (prev & 1) {
+        return 0;
+    }
+    return (Inst_82B18A70 *)((prev & ~1u) - 0x28);
+}
+
+static __forceinline unsigned char IsControlOp(Inst_82B18A70 *inst)
+{
+    unsigned int op = inst->flags.opcode;
+    return op >= 0x53 && op <= 0x5f;
+}
+
+static __forceinline Inst_82B18A70 *InitIter(Block_82B18A70 *block, ListHead_82B18A70 **outList)
+{
+    if ((block->lists[0].next & 1) != 0) {
+        if ((block->lists[1].next & 1) != 0) {
+            *outList = &block->lists[2];
+            return FirstInst(&block->lists[2]);
+        }
+        *outList = &block->lists[1];
+        return FirstInst(&block->lists[1]);
+    }
+    *outList = &block->lists[0];
+    return FirstInst(&block->lists[0]);
+}
+
+void fn_82B18A70(Program_82B18A70 *prog, unsigned int mark)
+{
+    unsigned char changed;
+    Block_82B18A70 *block;
+    Inst_82B18A70 *inst;
+    ListHead_82B18A70 *curList;
+
+    do {
+        for (block = FirstBlock(prog); block != 0; block = NextBlock(block)) {
+            if (block->mark != mark) {
+                inst = InitIter(block, &curList);
+                while (inst != 0) {
+                    do {
+                        if ((unsigned char)inst->flags.live) {
+                            block->mark = mark;
+                            goto done_insts;
+                        }
+                        inst = NextInst(inst);
+                    } while (inst != 0);
+                    if (curList == &block->lists[2]) {
+                        break;
+                    }
+                    if (curList != &block->lists[1] && (block->lists[1].next & 1) == 0) {
+                        curList = &block->lists[1];
+                        inst = FirstInst(curList);
+                    } else {
+                        curList = &block->lists[2];
+                        inst = FirstInst(curList);
+                    }
+                }
+            }
+        done_insts:
+            if (block->mark == mark) {
+                Inst_82B18A70 *term;
+                unsigned char propagate = 0;
+                term = fn_82AD2020(prog, block);
+                if (term != 0 && (*(unsigned int *)&term->flags & 0x3f80) == 0x2a00 &&
+                    (unsigned char)term->flags.live) {
+                    propagate = 1;
+                }
+                if ((unsigned char)block->flags.flag26) {
+                    if (term != 0 && (unsigned char)term->flags.live) {
+                        propagate = 1;
+                    }
+                } else if ((unsigned char)block->flags.flag27) {
+                    propagate = 1;
+                }
+                if (propagate) {
+                    SuccEdge_82B18A70 *succ;
+                    for (succ = block->succs; NotNull(succ); succ = succ->next) {
+                        if (succ->block->mark != mark) {
+                            succ->block->mark = mark;
+                        }
+                    }
+                    if (term != 0) {
+                        Block_82B18A70 *target =
+                            *(Block_82B18A70 **)(fn_82ABDD90(prog, term->flags.opcode, term->flags.numSrcs,
+                                                             term->flags.numDsts) +
+                                                 ((char *)term - 0x10));
+                        if (target->mark != mark) {
+                            target->mark = mark;
+                        }
+                    }
+                }
+            }
+        }
+
+        for (inst = FirstInst(&FirstBlock(prog)->lists[0]); inst != 0; inst = NextInst(inst)) {
+            if ((unsigned char)inst->flags.live) {
+                inst->flags.live = 0;
+            }
+        }
+
+        if ((FirstBlock(prog)->lists[1].next & 1) != 0) {
+            inst = FirstInst(&FirstBlock(prog)->lists[2]);
+            curList = &FirstBlock(prog)->lists[2];
+        } else {
+            inst = FirstInst(&FirstBlock(prog)->lists[1]);
+            curList = &FirstBlock(prog)->lists[1];
+        }
+        while (inst != 0) {
+            do {
+                if ((unsigned char)inst->flags.live) {
+                    if ((unsigned char)inst->flags.flag6 || IsControlOp(inst)) {
+                        inst->flags.live = 0;
+                    }
+                }
+                inst = NextInst(inst);
+            } while (inst != 0);
+            if (curList == &FirstBlock(prog)->lists[2]) {
+                break;
+            }
+            curList = &FirstBlock(prog)->lists[2];
+            inst = FirstInst(curList);
+        }
+
+        if ((prog->flags2c & 0x800000) == 0) {
+            return;
+        }
+
+        changed = 0;
+        for (block = FirstBlock(prog); block != 0; block = NextBlock(block)) {
+            if (block->mark == mark && block->preds != 0 && block->preds->pred != 0 &&
+                (block->preds->pred->f44 & 0x40000000) != 0) {
+                Block_82B18A70 *predBlock = block->preds->pred;
+                PredEdge_82B18A70 *edge;
+                if (predBlock->mark != mark) {
+                    predBlock->mark = mark;
+                }
+                for (edge = predBlock->preds; NotNull(edge); edge = edge->next) {
+                    Inst_82B18A70 *cur = LastInst(&edge->pred->lists[1]);
+                    while (cur != 0) {
+                        if ((*(unsigned int *)&cur->flags & 0x3f80) == 0x3a80) {
+                            int off = fn_82ABDD90(prog, 0x75, 0, 0);
+                            unsigned int *tail = (unsigned int *)((char *)cur + off - 0x10);
+                            if ((tail[0] & 7) == 7 && (int)tail[1] == 2) {
+                                break;
+                            }
+                        }
+                        cur = PrevInst(cur);
+                    }
+                    if (cur == 0) {
+                        fn_82AA66A8(prog, 0x12c0);
+                    }
+                    if (!(unsigned char)cur->flags.live) {
+                        Use_82B18A70 *op;
+                        cur->flags.live = 1;
+                        for (op = cur->operands; NotNull(op); op = op->nextOp) {
+                            fn_82B8D5B0(prog, op, 0);
+                        }
+                        changed = 1;
+                    }
+                }
+            }
+        }
+    } while (changed);
+}

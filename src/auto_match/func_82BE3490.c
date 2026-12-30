@@ -1,134 +1,215 @@
-extern int fn_82BE5240();
-extern int fn_82BE5340();
-extern int fn_82BE5350();
-extern int fn_82BE5378();
-extern int fn_82BE5478();
-extern int fn_82BE8020();
-extern int fn_82BE8B10();
-extern int fn_82BEB650();
-extern int fn_82BEB678();
-extern int fn_82BEB838();
-extern int fn_82BEC2C8();
-extern int fn_82BEC378();
-extern int fn_82BEE708();
-extern unsigned int lbl_8322B130;
-extern unsigned int lbl_8322B1C8;
-extern unsigned int lbl_8322B1D0;
-extern unsigned int lbl_8322B1DC;
-extern unsigned int *lbl_8322B224;
+typedef struct Object_82BE3490 Object_82BE3490;
 
+typedef struct ObjectVtbl_82BE3490 {
+    void *(*Destroy)(Object_82BE3490 *self, int flags);
+} ObjectVtbl_82BE3490;
 
-void fn_82BE3490(int param_1,int param_2)
+struct Object_82BE3490 {
+    ObjectVtbl_82BE3490 *vtbl;
+};
 
+typedef struct GlobalObj_82BE3490 GlobalObj_82BE3490;
+
+typedef struct GlobalObjVtbl_82BE3490 {
+    void *f00;
+    void *f04;
+    void *f08;
+    void *f0c;
+    void (*f10)(GlobalObj_82BE3490 *self);
+} GlobalObjVtbl_82BE3490;
+
+struct GlobalObj_82BE3490 {
+    GlobalObjVtbl_82BE3490 *vtbl;
+};
+
+typedef struct List_82BE3490 {
+    unsigned int f00;
+    unsigned int f04;
+    int count;
+    unsigned int f0c;
+} List_82BE3490;
+
+typedef struct Logger_82BE3490 {
+    unsigned char pad00[0x10];
+    unsigned int f10;
+    unsigned char pad14[0x138 - 0x14];
+    unsigned __int64 f138;
+} Logger_82BE3490;
+
+typedef struct DnsMgr_82BE3490 {
+    unsigned char pad00[0x68];
+    __int64 f68;
+    unsigned char pad70[0x78 - 0x70];
+    __int64 f78;
+} DnsMgr_82BE3490;
+
+typedef struct SubObj_82BE3490 {
+    unsigned char pad00[0x14];
+    unsigned short flags;
+    unsigned short pad16;
+} SubObj_82BE3490;
+
+typedef struct Self_82BE3490 {
+    unsigned char pad00[0x10];
+    unsigned int state;
+    unsigned char pad14[0xe0 - 0x14];
+    unsigned char timer[0x18];
+    unsigned __int64 f_f8;
+    unsigned __int64 f100;
+    SubObj_82BE3490 sub108;
+    SubObj_82BE3490 sub120;
+    __int64 f138;
+    unsigned __int64 f140;
+    unsigned __int64 f148;
+} Self_82BE3490;
+
+typedef struct Msg_82BE3490 {
+    unsigned char pad00[0x14];
+    int type;
+    unsigned char pad18[0x50 - 0x18];
+    unsigned __int64 f50;
+    unsigned __int64 f58;
+    unsigned char pad60[0x70 - 0x60];
+    unsigned __int64 f70;
+    unsigned short f78;
+    unsigned short f7a;
+    int f7c;
+    unsigned char f80;
+    unsigned char pad81[3];
+    int f84;
+    unsigned char f88;
+    unsigned char pad89[3];
+    int f8c;
+    unsigned char pad90[4];
+    int f94;
+} Msg_82BE3490;
+
+extern void *fn_82BE56B0(unsigned int size);
+extern void fn_82BE56C0(void *p);
+extern unsigned int fn_82BE5240(Logger_82BE3490 *logger, unsigned int code, const char *msg, ...);
+extern void fn_82BE5340(List_82BE3490 *list);
+extern void fn_82BE5350(List_82BE3490 *list);
+extern void *fn_82BE5378(List_82BE3490 *list);
+extern void fn_82BE5478(List_82BE3490 *list);
+extern void fn_82BE54C0(List_82BE3490 *list);
+extern int fn_82BE8020(DnsMgr_82BE3490 *mgr, List_82BE3490 *list);
+extern void fn_82BE8B10(GlobalObj_82BE3490 *obj, int arg);
+extern unsigned __int64 fn_82BEB650(void *timer);
+extern unsigned __int64 fn_82BEB678(void *timer);
+extern void fn_82BEB838(Self_82BE3490 *self, Msg_82BE3490 *msg);
+extern void fn_82BEC2C8(Msg_82BE3490 *msg, List_82BE3490 *list);
+extern void fn_82BEC378(Msg_82BE3490 *msg, List_82BE3490 *list);
+extern void fn_82BEE708(List_82BE3490 *list);
+
+extern Logger_82BE3490 *lbl_8322B130;
+extern unsigned __int64 lbl_8322B1C8;
+extern unsigned __int64 lbl_8322B1D0;
+extern DnsMgr_82BE3490 *lbl_8322B1DC;
+extern GlobalObj_82BE3490 *lbl_8322B224;
+extern const char lbl_82196582[];
+
+static __forceinline List_82BE3490 *allocList_82BE3490(void)
 {
-  int iVar1;
-  unsigned short uVar2;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  
-  iVar1 = *(int *)(param_2 + 0x14);
-  if (iVar1 == 0x1011) {
-    if (*(int *)(param_2 + 0x94) != 0) {
-      *(unsigned short *)(param_1 + 0x134) = *(unsigned short *)(param_1 + 0x134) | 4;
+    List_82BE3490 *p = (List_82BE3490 *)fn_82BE56B0(sizeof(List_82BE3490));
+    if (p != 0) {
+        p->f00 = 0;
+        p->f04 = 0;
+        p->count = 0;
+        p->f0c = 0;
+        return p;
     }
-    puVar5 = (unsigned int *)thunk_FUN_82be5550(0x10);
-    if (puVar5 == (unsigned int *)0x0) {
-      puVar5 = (unsigned int *)0x0;
-    }
-    else {
-      *puVar5 = 0;
-      puVar5[1] = 0;
-      puVar5[2] = 0;
-      puVar5[3] = 0;
-    }
-    if (puVar5 != (unsigned int *)0x0) {
-      fn_82BEC2C8(param_2,puVar5);
-      puVar6 = (unsigned int *)thunk_FUN_82be5550(0x10);
-      if (puVar6 == (unsigned int *)0x0) {
-        puVar6 = (unsigned int *)0x0;
-      }
-      else {
-        *puVar6 = 0;
-        puVar6[1] = 0;
-        puVar6[2] = 0;
-        puVar6[3] = 0;
-      }
-      if (puVar6 != (unsigned int *)0x0) {
-        fn_82BEC378(param_2,puVar6);
-        fn_82BEE708(puVar6);
-        lVar3 = fn_82BE8020(lbl_8322B1DC,puVar5);
-        if (lVar3 != 0) {
-          *(unsigned int *)(lbl_8322B130 + 0x10) = 0;
-          fn_82BE5240(lbl_8322B130,lVar3,0xffffffff820e8f28);
-          fn_82BE5340(puVar5);
-          while (puVar5[2] != 0) {
-            puVar6 = (unsigned int *)fn_82BE5378(puVar5);
-            if (puVar6 != (unsigned int *)0x0) {
-              (**(int (***)())*puVar6)(puVar6,1);
-            }
-            fn_82BE5350(puVar5);
-          }
-          fn_82BE5478();
-          fn_82BE5478(puVar5);
-          thunk_FUN_82be5558(puVar5);
-        }
-        if (*(int *)(param_2 + 0x84) != 0) {
-          *(__int64 *)(lbl_8322B1DC + 0x68) =
-               (__int64)(int)((unsigned int)*(unsigned char *)(param_2 + 0x80) * 60000);
-        }
-        if (*(int *)(param_2 + 0x8c) != 0) {
-          *(__int64 *)(lbl_8322B1DC + 0x78) =
-               (__int64)(int)((unsigned int)*(unsigned char *)(param_2 + 0x88) * 60000);
-        }
-        *(unsigned __int64 *)(param_1 + 0xf8) = *(unsigned __int64 *)(param_2 + 0x70);
-        uVar4 = fn_82BEB650(param_1 + 0xe0);
-        *(unsigned __int64 *)(param_1 + 0x100) = uVar4;
-        uVar4 = fn_82BEB678(param_1 + 0xe0);
-        *(unsigned __int64 *)(param_1 + 0x140) = uVar4;
-        *(unsigned __int64 *)(param_1 + 0x148) = uVar4;
-        if (*(int *)(param_2 + 0x7c) != 0) {
-          *(__int64 *)(param_1 + 0x138) = (__int64)(int)((unsigned int)*(unsigned short *)(param_2 + 0x7a) * 1000)
-          ;
-        }
-        uVar2 = *(unsigned short *)(param_2 + 0x78) | *(unsigned short *)(param_1 + 0x11c);
-        *(unsigned short *)(param_1 + 0x11c) = uVar2;
-        if ((uVar2 & 1) != 0) {
-          *(unsigned int *)(param_1 + 0x10) = 6;
-          return;
-        }
-        if ((uVar2 & 4) != 0) {
-          *(unsigned __int64 *)(lbl_8322B130 + 0x138) = 0;
-        }
-        if (lbl_8322B224 != (int *)0x0) {
-          if ((*(unsigned short *)(param_1 + 0x11c) & 8) == 0) {
-            (**(int (***)())(*lbl_8322B224 + 0x10))();
-          }
-          else {
-            fn_82BE8B10(lbl_8322B224,0);
-          }
-        }
-        *(unsigned int *)(param_1 + 0x10) = 10;
-        goto LAB_82be3764;
-      }
-    }
-    fn_82BEB838(param_1,param_2);
-    *(unsigned int *)(lbl_8322B130 + 0x10) = 0;
-    fn_82BE5240(lbl_8322B130,0x65,0xffffffff82196582);
-  }
-  else {
-    if (iVar1 == 0x1023) {
-      lbl_8322B1D0 = *(unsigned __int64 *)(param_2 + 0x50);
-      lbl_8322B1C8 = *(unsigned __int64 *)(param_2 + 0x58);
-      *(unsigned int *)(param_1 + 0x10) = 0xb;
-    }
-    else if (iVar1 == 0x1073) {
-      lbl_8322B1C8 = 0;
-    }
-LAB_82be3764:
-    fn_82BEB838(param_1,param_2);
-  }
-  return;
+    return 0;
 }
 
+static __forceinline void setSubFlags_82BE3490(SubObj_82BE3490 *sub, unsigned short bits)
+{
+    sub->flags |= bits;
+}
+
+void fn_82BE3490(Self_82BE3490 *self, Msg_82BE3490 *msg)
+{
+    int type = msg->type;
+
+    if (type == 0x1011) {
+        List_82BE3490 *list1;
+        List_82BE3490 *list2;
+        int err;
+        unsigned __int64 t;
+
+        if (msg->f94 != 0) {
+            setSubFlags_82BE3490(&self->sub120, 4);
+        }
+        list1 = allocList_82BE3490();
+        if (list1 == 0) {
+            fn_82BEB838(self, msg);
+            lbl_8322B130->f10 = 0;
+            fn_82BE5240(lbl_8322B130, 0x65, lbl_82196582);
+            return;
+        }
+        fn_82BEC2C8(msg, list1);
+        list2 = allocList_82BE3490();
+        if (list2 == 0) {
+            fn_82BEB838(self, msg);
+            lbl_8322B130->f10 = 0;
+            fn_82BE5240(lbl_8322B130, 0x65, lbl_82196582);
+            return;
+        }
+        fn_82BEC378(msg, list2);
+        fn_82BEE708(list2);
+        err = fn_82BE8020(lbl_8322B1DC, list1);
+        if (err != 0) {
+            lbl_8322B130->f10 = 0;
+            fn_82BE5240(lbl_8322B130, err, "Failed to spawn the DNS thread");
+            fn_82BE5340(list1);
+            while (list1->count != 0) {
+                Object_82BE3490 *obj = (Object_82BE3490 *)fn_82BE5378(list1);
+                if (obj != 0) {
+                    obj->vtbl->Destroy(obj, 1);
+                }
+                fn_82BE5350(list1);
+            }
+            fn_82BE5478(list1);
+            fn_82BE54C0(list1);
+            fn_82BE56C0(list1);
+        }
+        if (msg->f84 != 0) {
+            lbl_8322B1DC->f68 = (__int64)(int)((unsigned int)msg->f80 * 60000);
+        }
+        if (msg->f8c != 0) {
+            lbl_8322B1DC->f78 = (__int64)(int)((unsigned int)msg->f88 * 60000);
+        }
+        self->f_f8 = msg->f70;
+        self->f100 = fn_82BEB650(self->timer);
+        t = fn_82BEB678(self->timer);
+        self->f140 = t;
+        self->f148 = t;
+        if (msg->f7c != 0) {
+            self->f138 = (__int64)(int)((unsigned int)msg->f7a * 1000);
+        }
+        setSubFlags_82BE3490(&self->sub108, msg->f78);
+        if ((self->sub108.flags & 1) != 0) {
+            self->state = 6;
+            return;
+        }
+        if ((self->sub108.flags & 4) != 0) {
+            lbl_8322B130->f138 = 0;
+        }
+        if ((self->sub108.flags & 8) != 0) {
+            if (lbl_8322B224 != 0) {
+                fn_82BE8B10(lbl_8322B224, 0);
+            }
+        } else {
+            if (lbl_8322B224 != 0) {
+                lbl_8322B224->vtbl->f10(lbl_8322B224);
+            }
+        }
+        self->state = 10;
+    } else if (type == 0x1023) {
+        lbl_8322B1D0 = msg->f50;
+        lbl_8322B1C8 = msg->f58;
+        self->state = 0xb;
+    } else if (type == 0x1073) {
+        lbl_8322B1C8 = 0;
+    }
+    fn_82BEB838(self, msg);
+}
