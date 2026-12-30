@@ -12,7 +12,7 @@ unit that holds it now, the original file, and the evidence.
 | `upstream` | The function is an exact twin of a function of an open-source library's upstream file: the same instructions, with only relocation targets differing (`km/libmatch.py identify`). The file is given as the folder this project uses for that copy of the library, followed by the upstream file name (see [licenses/README.md](licenses/README.md)). |
 | `upstream-ambiguous` | As `upstream`, but the function is a twin of functions in more than one upstream file (small functions that compile to the same code). All candidates are listed, separated by ` \| `. |
 
-The `assert` paths fall into five groups:
+Assertion paths include `.hpp` headers. The `assert` paths fall into five groups:
 
 | Paths | Code |
 | --- | --- |
@@ -37,6 +37,8 @@ linked.
 | `strong` | `between-anchors` | The function lies between two functions with direct evidence for one file, with no other file's function between them, in code that was linked from whole object files (the XDK, Havok and the open-source libraries), where a file's functions are contiguous. |
 | `strong` | `assert-ltcg` | An `assert` path in the game's own code. That code was built with link-time code generation, so the path can belong to a function that was inlined into this one. |
 | `strong` | `havok-typeinfo`, `havok-typeinfo-init`, `havok-getvtable` | A function of the reflection object that Havok generates for a class (`<header>Class.cpp`): the class's `hkTypeInfo` record points at it, or it returns exactly the class's vtable. |
+| `strong` | `havok-class-init` | The initializer constructs the reflection class identified by its `hkClass` record and name. |
+| `strong` | `havok-class-member-init` | The initializer stores an enum pointer in a member of that reflection class. |
 
 Weaker inferences (`probable`, `possible`), such as a Havok class's other members, are not
 used: those units stay in `src/auto_match/` until better evidence turns up.
@@ -58,9 +60,12 @@ Folder names keep the spelling of the path in the game, which is lower case for 
 
 A folder holds per-function units until the whole file is known. That needs every function
 between the file's first and last one to be placed and matching, and the file's edges to be
-known; only Havok's reflection objects have edges that the code shows. The folder's units are
-then merged into one unit named after the file, beside the folder (`jcparam/` becomes
+known. The folder's units are then merged into one unit named after the file, beside
+the folder (`jcparam/` becomes
 `jcparam.c`), and one row for that unit replaces their rows in `source_layout.tsv`.
+
+Havok static initializers in the `0x8312xxxx` and `0x8313xxxx` ranges stay in
+`<header>Class/` beside the merged main-text unit `<header>Class.cpp`.
 
 Run `python3 scripts/source_files.py --check-layout` to check that each placed unit
 has exactly one row in `source_layout.tsv` after a move, merge or language change.

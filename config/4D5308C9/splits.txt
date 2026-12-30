@@ -135609,7 +135609,7 @@ auto_match/func_82CE3E28.c:
 auto_match/func_82CE3E48.c:
 	.text       start:0x82CE3E48 end:0x82CE3E84
 
-Havok/Common/Base/Object/hkBaseObjectClass/func_82CE3E88.cpp:
+Havok/Common/Base/Object/hkBaseObjectClass.cpp:
 	.text       start:0x82CE3E88 end:0x82CE3E94
 
 auto_match/func_82CE3E98.c:
@@ -135661,31 +135661,9 @@ auto_match/func_82CE4530.cpp:
 	.pdata      start:0x82215640 end:0x82215648
 	.text       start:0x82CE4530 end:0x82CE4590
 
-Havok/Common/Base/Types/Geometry/LocalFrame/hkLocalFrameClass/func_82CE4590.cpp:
-	.text       start:0x82CE4590 end:0x82CE45A4
-
-Havok/Common/Base/Types/Geometry/LocalFrame/hkLocalFrameClass/func_82CE45A8.c:
-	.text       start:0x82CE45A8 end:0x82CE45B4
-
-Havok/Common/Base/Types/Geometry/LocalFrame/hkLocalFrameClass/func_82CE45B8.cpp:
-	.text       start:0x82CE45B8 end:0x82CE45CC
-
-Havok/Common/Base/Types/Geometry/LocalFrame/hkLocalFrameClass/func_82CE45D0.c:
-	.text       start:0x82CE45D0 end:0x82CE45DC
-
-Havok/Common/Base/Types/Geometry/LocalFrame/hkLocalFrameClass/func_82CE45E0.cpp:
-	.text       start:0x82CE45E0 end:0x82CE4604
-
-Havok/Common/Base/Types/Geometry/LocalFrame/hkLocalFrameClass/func_82CE4608.cpp:
-	.pdata      start:0x82215648 end:0x82215650
-	.text       start:0x82CE4608 end:0x82CE4640
-
-Havok/Common/Base/Types/Geometry/LocalFrame/hkLocalFrameClass/func_82CE4640.cpp:
-	.text       start:0x82CE4640 end:0x82CE4664
-
-Havok/Common/Base/Types/Geometry/LocalFrame/hkLocalFrameClass/func_82CE4668.cpp:
-	.pdata      start:0x82215650 end:0x82215658
-	.text       start:0x82CE4668 end:0x82CE46A0
+Havok/Common/Base/Types/Geometry/LocalFrame/hkLocalFrameClass.cpp:
+	.pdata      start:0x82215648 end:0x82215658
+	.text       start:0x82CE4590 end:0x82CE46A0
 
 auto_match/func_82CE46A0.cpp:
 	.pdata      start:0x82215658 end:0x82215660
@@ -135725,26 +135703,8 @@ auto_match/func_82CE47E8.c:
 auto_match/func_82CE47F8.c:
 	.text       start:0x82CE47F8 end:0x82CE4804
 
-Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_82CE4808.cpp:
-	.text       start:0x82CE4808 end:0x82CE481C
-
-Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_82CE4820.c:
-	.text       start:0x82CE4820 end:0x82CE482C
-
-Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_82CE4830.c:
-	.text       start:0x82CE4830 end:0x82CE4840
-
-Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_82CE4840.c:
-	.text       start:0x82CE4840 end:0x82CE4848
-
-Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_82CE4848.c:
-	.text       start:0x82CE4848 end:0x82CE484C
-
-Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_82CE4850.cpp:
-	.text       start:0x82CE4850 end:0x82CE4868
-
-Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_82CE4868.cpp:
-	.text       start:0x82CE4868 end:0x82CE4874
+Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass.cpp:
+	.text       start:0x82CE4808 end:0x82CE4874
 
 auto_match/func_82CE4878.c:
 	.text       start:0x82CE4878 end:0x82CE487C
@@ -139379,18 +139339,9 @@ auto_match/func_82D06EE8.c:
 	.pdata      start:0x82216748 end:0x82216750
 	.text       start:0x82D06EE8 end:0x82D06F78
 
-Havok/Common/GeometryUtilities/Mesh/Memory/hkMemoryMeshShapeClass/func_82D06F78.cpp:
-	.text       start:0x82D06F78 end:0x82D06F8C
-
-Havok/Common/GeometryUtilities/Mesh/Memory/hkMemoryMeshShapeClass/func_82D06F90.c:
-	.text       start:0x82D06F90 end:0x82D06F9C
-
-Havok/Common/GeometryUtilities/Mesh/Memory/hkMemoryMeshShapeClass/func_82D06FA0.cpp:
-	.text       start:0x82D06FA0 end:0x82D06FC4
-
-Havok/Common/GeometryUtilities/Mesh/Memory/hkMemoryMeshShapeClass/func_82D06FC8.cpp:
+Havok/Common/GeometryUtilities/Mesh/Memory/hkMemoryMeshShapeClass.cpp:
 	.pdata      start:0x82216750 end:0x82216758
-	.text       start:0x82D06FC8 end:0x82D07000
+	.text       start:0x82D06F78 end:0x82D07000
 
 auto_match/func_82D07000.c:
 	.text       start:0x82D07000 end:0x82D0700C
@@ -140986,14 +140937,8 @@ Havok/Physics/Collide/Shape/Convex/Capsule/hkpCapsuleShapeClass.cpp:
 auto_match/func_82D393A0.c:
 	.text       start:0x82D393A0 end:0x82D393A8
 
-Havok/Physics/Collide/Filter/List/hkpCollisionFilterListClass/func_82D393A8.cpp:
-	.text       start:0x82D393A8 end:0x82D393BC
-
-Havok/Physics/Collide/Filter/List/hkpCollisionFilterListClass/func_82D393C0.c:
-	.text       start:0x82D393C0 end:0x82D393CC
-
-Havok/Physics/Collide/Filter/List/hkpCollisionFilterListClass/func_82D393D0.c:
-	.text       start:0x82D393D0 end:0x82D393E0
+Havok/Physics/Collide/Filter/List/hkpCollisionFilterListClass.cpp:
+	.text       start:0x82D393A8 end:0x82D393E0
 
 auto_match/func_82D393E0.c:
 	.pdata      start:0x82217120 end:0x82217128
@@ -141033,18 +140978,9 @@ auto_match/func_82D39538.c:
 auto_match/func_82D39548.c:
 	.text       start:0x82D39548 end:0x82D39554
 
-Havok/Physics/Collide/Shape/Compound/Collection/CompressedMesh/hkpCompressedMeshShapeClass/func_82D39558.cpp:
-	.text       start:0x82D39558 end:0x82D3956C
-
-Havok/Physics/Collide/Shape/Compound/Collection/CompressedMesh/hkpCompressedMeshShapeClass/func_82D39570.c:
-	.text       start:0x82D39570 end:0x82D3957C
-
-Havok/Physics/Collide/Shape/Compound/Collection/CompressedMesh/hkpCompressedMeshShapeClass/func_82D39580.cpp:
-	.text       start:0x82D39580 end:0x82D39590
-
-Havok/Physics/Collide/Shape/Compound/Collection/CompressedMesh/hkpCompressedMeshShapeClass/func_82D39590.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/CompressedMesh/hkpCompressedMeshShapeClass.cpp:
 	.pdata      start:0x82217130 end:0x82217138
-	.text       start:0x82D39590 end:0x82D395BC
+	.text       start:0x82D39558 end:0x82D395BC
 
 auto_match/func_82D395C0.c:
 	.text       start:0x82D395C0 end:0x82D395C4
@@ -141093,18 +141029,9 @@ auto_match/func_82D39A90.cpp:
 	.pdata      start:0x82217158 end:0x82217160
 	.text       start:0x82D39A90 end:0x82D39AF8
 
-Havok/Physics/Collide/Shape/Deprecated/ConvexPieceMesh/hkpConvexPieceMeshShapeClass/func_82D39AF8.cpp:
-	.text       start:0x82D39AF8 end:0x82D39B0C
-
-Havok/Physics/Collide/Shape/Deprecated/ConvexPieceMesh/hkpConvexPieceMeshShapeClass/func_82D39B10.c:
-	.text       start:0x82D39B10 end:0x82D39B1C
-
-Havok/Physics/Collide/Shape/Deprecated/ConvexPieceMesh/hkpConvexPieceMeshShapeClass/func_82D39B20.cpp:
-	.text       start:0x82D39B20 end:0x82D39B30
-
-Havok/Physics/Collide/Shape/Deprecated/ConvexPieceMesh/hkpConvexPieceMeshShapeClass/func_82D39B30.cpp:
+Havok/Physics/Collide/Shape/Deprecated/ConvexPieceMesh/hkpConvexPieceMeshShapeClass.cpp:
 	.pdata      start:0x82217160 end:0x82217168
-	.text       start:0x82D39B30 end:0x82D39B5C
+	.text       start:0x82D39AF8 end:0x82D39B5C
 
 auto_match/func_82D39B70.cpp:
 	.text       start:0x82D39B70 end:0x82D39B78
@@ -141154,27 +141081,12 @@ auto_match/func_82D3A070.c:
 auto_match/func_82D3A078.c:
 	.text       start:0x82D3A078 end:0x82D3A084
 
-Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesShapeClass/func_82D3A088.cpp:
-	.text       start:0x82D3A088 end:0x82D3A09C
-
-Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesShapeClass/func_82D3A0A0.c:
-	.text       start:0x82D3A0A0 end:0x82D3A0AC
-
-Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesShapeClass/func_82D3A0B0.cpp:
-	.text       start:0x82D3A0B0 end:0x82D3A0C0
-
-Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesShapeClass/func_82D3A0C0.cpp:
+Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesShapeClass.cpp:
 	.pdata      start:0x82217198 end:0x822171A0
-	.text       start:0x82D3A0C0 end:0x82D3A0EC
+	.text       start:0x82D3A088 end:0x82D3A0EC
 
-Havok/Physics/Collide/Shape/Convex/Cylinder/hkpCylinderShapeClass/func_82D3A0F0.cpp:
-	.text       start:0x82D3A0F0 end:0x82D3A104
-
-Havok/Physics/Collide/Shape/Convex/Cylinder/hkpCylinderShapeClass/func_82D3A108.c:
-	.text       start:0x82D3A108 end:0x82D3A114
-
-Havok/Physics/Collide/Shape/Convex/Cylinder/hkpCylinderShapeClass/func_82D3A118.c:
-	.text       start:0x82D3A118 end:0x82D3A128
+Havok/Physics/Collide/Shape/Convex/Cylinder/hkpCylinderShapeClass.cpp:
+	.text       start:0x82D3A0F0 end:0x82D3A128
 
 auto_match/func_82D3A128.c:
 	.pdata      start:0x822171A0 end:0x822171A8
@@ -141201,15 +141113,9 @@ auto_match/func_82D3A1D8.c:
 auto_match/func_82D3A1E8.c:
 	.text       start:0x82D3A1E8 end:0x82D3A1F4
 
-Havok/Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShapeClass/func_82D3A1F8.cpp:
-	.text       start:0x82D3A1F8 end:0x82D3A208
-
-Havok/Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShapeClass/func_82D3A208.cpp:
-	.text       start:0x82D3A208 end:0x82D3A21C
-
-Havok/Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShapeClass/func_82D3A220.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShapeClass.cpp:
 	.pdata      start:0x822171A8 end:0x822171B0
-	.text       start:0x82D3A220 end:0x82D3A24C
+	.text       start:0x82D3A1F8 end:0x82D3A24C
 
 auto_match/func_82D3A250.c:
 	.text       start:0x82D3A250 end:0x82D3A25C
@@ -141223,18 +141129,9 @@ auto_match/func_82D3A268.c:
 auto_match/func_82D3A270.cpp:
 	.text       start:0x82D3A270 end:0x82D3A274
 
-Havok/Physics/Collide/Shape/Deprecated/FastMesh/hkpFastMeshShapeClass/func_82D3A278.cpp:
-	.text       start:0x82D3A278 end:0x82D3A28C
-
-Havok/Physics/Collide/Shape/Deprecated/FastMesh/hkpFastMeshShapeClass/func_82D3A290.c:
-	.text       start:0x82D3A290 end:0x82D3A29C
-
-Havok/Physics/Collide/Shape/Deprecated/FastMesh/hkpFastMeshShapeClass/func_82D3A2A0.cpp:
-	.text       start:0x82D3A2A0 end:0x82D3A2B0
-
-Havok/Physics/Collide/Shape/Deprecated/FastMesh/hkpFastMeshShapeClass/func_82D3A2B0.cpp:
+Havok/Physics/Collide/Shape/Deprecated/FastMesh/hkpFastMeshShapeClass.cpp:
 	.pdata      start:0x822171B0 end:0x822171B8
-	.text       start:0x82D3A2B0 end:0x82D3A2DC
+	.text       start:0x82D3A278 end:0x82D3A2DC
 
 auto_match/func_82D3A2E0.cpp:
 	.pdata      start:0x822171B8 end:0x822171C0
@@ -141251,18 +141148,9 @@ auto_match/func_82D3A410.cpp:
 	.pdata      start:0x822171C8 end:0x822171D0
 	.text       start:0x82D3A410 end:0x82D3A478
 
-Havok/Physics/Collide/Filter/Group/hkpGroupFilterClass/func_82D3A478.cpp:
-	.text       start:0x82D3A478 end:0x82D3A48C
-
-Havok/Physics/Collide/Filter/Group/hkpGroupFilterClass/func_82D3A490.c:
-	.text       start:0x82D3A490 end:0x82D3A49C
-
-Havok/Physics/Collide/Filter/Group/hkpGroupFilterClass/func_82D3A4A0.cpp:
-	.text       start:0x82D3A4A0 end:0x82D3A4B0
-
-Havok/Physics/Collide/Filter/Group/hkpGroupFilterClass/func_82D3A4B0.cpp:
+Havok/Physics/Collide/Filter/Group/hkpGroupFilterClass.cpp:
 	.pdata      start:0x822171D0 end:0x822171D8
-	.text       start:0x82D3A4B0 end:0x82D3A4DC
+	.text       start:0x82D3A478 end:0x82D3A4DC
 
 auto_match/func_82D3A4E0.cpp:
 	.text       start:0x82D3A4E0 end:0x82D3A560
@@ -141289,18 +141177,9 @@ auto_match/func_82D3A5E8.c:
 auto_match/func_82D3A5F0.c:
 	.text       start:0x82D3A5F0 end:0x82D3A5FC
 
-Havok/Physics/Collide/Shape/Compound/Collection/List/hkpListShapeClass/func_82D3A600.cpp:
-	.text       start:0x82D3A600 end:0x82D3A614
-
-Havok/Physics/Collide/Shape/Compound/Collection/List/hkpListShapeClass/func_82D3A618.c:
-	.text       start:0x82D3A618 end:0x82D3A624
-
-Havok/Physics/Collide/Shape/Compound/Collection/List/hkpListShapeClass/func_82D3A628.cpp:
-	.text       start:0x82D3A628 end:0x82D3A638
-
-Havok/Physics/Collide/Shape/Compound/Collection/List/hkpListShapeClass/func_82D3A638.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/List/hkpListShapeClass.cpp:
 	.pdata      start:0x822171E0 end:0x822171E8
-	.text       start:0x82D3A638 end:0x82D3A664
+	.text       start:0x82D3A600 end:0x82D3A664
 
 auto_match/func_82D3A668.c:
 	.text       start:0x82D3A668 end:0x82D3A66C
@@ -141308,31 +141187,16 @@ auto_match/func_82D3A668.c:
 auto_match/func_82D3A670.c:
 	.text       start:0x82D3A670 end:0x82D3A67C
 
-Havok/Physics/Collide/Shape/Deprecated/Mesh/hkpMeshShapeClass/func_82D3A680.cpp:
-	.text       start:0x82D3A680 end:0x82D3A690
-
-Havok/Physics/Collide/Shape/Deprecated/Mesh/hkpMeshShapeClass/func_82D3A690.cpp:
-	.text       start:0x82D3A690 end:0x82D3A6A4
-
-Havok/Physics/Collide/Shape/Deprecated/Mesh/hkpMeshShapeClass/func_82D3A6A8.cpp:
+Havok/Physics/Collide/Shape/Deprecated/Mesh/hkpMeshShapeClass.cpp:
 	.pdata      start:0x822171E8 end:0x822171F0
-	.text       start:0x82D3A6A8 end:0x82D3A6D4
+	.text       start:0x82D3A680 end:0x82D3A6D4
 
 auto_match/func_82D3A6D8.c:
 	.text       start:0x82D3A6D8 end:0x82D3A6E4
 
-Havok/Physics/Collide/Shape/Compound/Tree/Mopp/hkpMoppBvTreeShapeClass/func_82D3A6E8.cpp:
-	.text       start:0x82D3A6E8 end:0x82D3A6FC
-
-Havok/Physics/Collide/Shape/Compound/Tree/Mopp/hkpMoppBvTreeShapeClass/func_82D3A700.c:
-	.text       start:0x82D3A700 end:0x82D3A70C
-
-Havok/Physics/Collide/Shape/Compound/Tree/Mopp/hkpMoppBvTreeShapeClass/func_82D3A710.cpp:
-	.text       start:0x82D3A710 end:0x82D3A720
-
-Havok/Physics/Collide/Shape/Compound/Tree/Mopp/hkpMoppBvTreeShapeClass/func_82D3A720.cpp:
+Havok/Physics/Collide/Shape/Compound/Tree/Mopp/hkpMoppBvTreeShapeClass.cpp:
 	.pdata      start:0x822171F0 end:0x822171F8
-	.text       start:0x82D3A720 end:0x82D3A74C
+	.text       start:0x82D3A6E8 end:0x82D3A74C
 
 auto_match/func_82D3A750.cpp:
 	.pdata      start:0x822171F8 end:0x82217200
@@ -141368,18 +141232,9 @@ auto_match/func_82D3AA00.cpp:
 Havok/Physics/Collide/Shape/Deprecated/MultiSphere/hkpMultiSphereShapeClass.cpp:
 	.text       start:0x82D3AA68 end:0x82D3AADC
 
-Havok/Physics/Collide/Filter/Null/hkpNullCollisionFilterClass/func_82D3AAE0.cpp:
-	.text       start:0x82D3AAE0 end:0x82D3AAF4
-
-Havok/Physics/Collide/Filter/Null/hkpNullCollisionFilterClass/func_82D3AAF8.c:
-	.text       start:0x82D3AAF8 end:0x82D3AB04
-
-Havok/Physics/Collide/Filter/Null/hkpNullCollisionFilterClass/func_82D3AB08.cpp:
-	.text       start:0x82D3AB08 end:0x82D3AB18
-
-Havok/Physics/Collide/Filter/Null/hkpNullCollisionFilterClass/func_82D3AB18.cpp:
+Havok/Physics/Collide/Filter/Null/hkpNullCollisionFilterClass.cpp:
 	.pdata      start:0x82217218 end:0x82217220
-	.text       start:0x82D3AB18 end:0x82D3AB44
+	.text       start:0x82D3AAE0 end:0x82D3AB44
 
 auto_match/func_82D3AB48.cpp:
 	.text       start:0x82D3AB48 end:0x82D3ABC8
@@ -141430,18 +141285,9 @@ auto_match/func_82D3AF40.c:
 auto_match/func_82D3AF48.c:
 	.text       start:0x82D3AF48 end:0x82D3AF54
 
-Havok/Physics/Collide/Shape/Compound/Collection/SimpleMesh/hkpSimpleMeshShapeClass/func_82D3AF58.cpp:
-	.text       start:0x82D3AF58 end:0x82D3AF6C
-
-Havok/Physics/Collide/Shape/Compound/Collection/SimpleMesh/hkpSimpleMeshShapeClass/func_82D3AF70.c:
-	.text       start:0x82D3AF70 end:0x82D3AF7C
-
-Havok/Physics/Collide/Shape/Compound/Collection/SimpleMesh/hkpSimpleMeshShapeClass/func_82D3AF80.cpp:
-	.text       start:0x82D3AF80 end:0x82D3AF90
-
-Havok/Physics/Collide/Shape/Compound/Collection/SimpleMesh/hkpSimpleMeshShapeClass/func_82D3AF90.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/SimpleMesh/hkpSimpleMeshShapeClass.cpp:
 	.pdata      start:0x82217240 end:0x82217248
-	.text       start:0x82D3AF90 end:0x82D3AFBC
+	.text       start:0x82D3AF58 end:0x82D3AFBC
 
 auto_match/func_82D3AFC0.cpp:
 	.text       start:0x82D3AFC0 end:0x82D3B04C
@@ -141485,67 +141331,16 @@ auto_match/func_82D3B300.c:
 auto_match/func_82D3B308.c:
 	.text       start:0x82D3B308 end:0x82D3B314
 
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B318.cpp:
-	.text       start:0x82D3B318 end:0x82D3B328
-
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B328.cpp:
-	.text       start:0x82D3B328 end:0x82D3B33C
-
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B340.cpp:
-	.pdata      start:0x82217260 end:0x82217268
-	.text       start:0x82D3B340 end:0x82D3B36C
-
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B370.c:
-	.text       start:0x82D3B370 end:0x82D3B37C
-
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B380.c:
-	.text       start:0x82D3B380 end:0x82D3B390
-
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B390.cpp:
-	.text       start:0x82D3B390 end:0x82D3B3A4
-
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B3A8.c:
-	.pdata      start:0x82217268 end:0x82217270
-	.text       start:0x82D3B3A8 end:0x82D3B3D4
-
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B3D8.c:
-	.text       start:0x82D3B3D8 end:0x82D3B3E4
-
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B3E8.cpp:
-	.text       start:0x82D3B3E8 end:0x82D3B3F8
-
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B3F8.cpp:
-	.text       start:0x82D3B3F8 end:0x82D3B40C
-
-Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_82D3B410.cpp:
-	.pdata      start:0x82217270 end:0x82217278
-	.text       start:0x82D3B410 end:0x82D3B43C
+Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass.cpp:
+	.pdata      start:0x82217260 end:0x82217278
+	.text       start:0x82D3B318 end:0x82D3B43C
 
 auto_match/func_82D3B440.c:
 	.text       start:0x82D3B440 end:0x82D3B44C
 
-Havok/Physics/Collide/Shape/Deprecated/StorageMesh/hkpStorageMeshShapeClass/func_82D3B450.c:
-	.text       start:0x82D3B450 end:0x82D3B460
-
-Havok/Physics/Collide/Shape/Deprecated/StorageMesh/hkpStorageMeshShapeClass/func_82D3B460.cpp:
-	.text       start:0x82D3B460 end:0x82D3B474
-
-Havok/Physics/Collide/Shape/Deprecated/StorageMesh/hkpStorageMeshShapeClass/func_82D3B478.c:
-	.pdata      start:0x82217278 end:0x82217280
-	.text       start:0x82D3B478 end:0x82D3B4A4
-
-Havok/Physics/Collide/Shape/Deprecated/StorageMesh/hkpStorageMeshShapeClass/func_82D3B4A8.c:
-	.text       start:0x82D3B4A8 end:0x82D3B4B4
-
-Havok/Physics/Collide/Shape/Deprecated/StorageMesh/hkpStorageMeshShapeClass/func_82D3B4B8.cpp:
-	.text       start:0x82D3B4B8 end:0x82D3B4C8
-
-Havok/Physics/Collide/Shape/Deprecated/StorageMesh/hkpStorageMeshShapeClass/func_82D3B4C8.cpp:
-	.text       start:0x82D3B4C8 end:0x82D3B4DC
-
-Havok/Physics/Collide/Shape/Deprecated/StorageMesh/hkpStorageMeshShapeClass/func_82D3B4E0.cpp:
-	.pdata      start:0x82217280 end:0x82217288
-	.text       start:0x82D3B4E0 end:0x82D3B50C
+Havok/Physics/Collide/Shape/Deprecated/StorageMesh/hkpStorageMeshShapeClass.cpp:
+	.pdata      start:0x82217278 end:0x82217288
+	.text       start:0x82D3B450 end:0x82D3B50C
 
 auto_match/func_82D3B510.c:
 	.text       start:0x82D3B510 end:0x82D3B51C
@@ -141580,18 +141375,9 @@ auto_match/func_82D3B800.cpp:
 auto_match/func_82D3B870.cpp:
 	.text       start:0x82D3B870 end:0x82D3B884
 
-Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeightFieldCollectionClass/func_82D3B888.cpp:
-	.text       start:0x82D3B888 end:0x82D3B89C
-
-Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeightFieldCollectionClass/func_82D3B8A0.c:
-	.text       start:0x82D3B8A0 end:0x82D3B8AC
-
-Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeightFieldCollectionClass/func_82D3B8B0.cpp:
-	.text       start:0x82D3B8B0 end:0x82D3B8C0
-
-Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeightFieldCollectionClass/func_82D3B8C0.cpp:
+Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeightFieldCollectionClass.cpp:
 	.pdata      start:0x822172A0 end:0x822172A8
-	.text       start:0x82D3B8C0 end:0x82D3B8EC
+	.text       start:0x82D3B888 end:0x82D3B8EC
 
 auto_match/func_82D3B8F0.cpp:
 	.text       start:0x82D3B8F0 end:0x82D3B978
@@ -145660,18 +145446,9 @@ auto_match/func_82D7DB70.c:
 	.pdata      start:0x82218958 end:0x82218960
 	.text       start:0x82D7DB70 end:0x82D7E174
 
-Havok/Physics/Dynamics/Phantom/hkpAabbPhantomClass/func_82D7E178.cpp:
-	.text       start:0x82D7E178 end:0x82D7E18C
-
-Havok/Physics/Dynamics/Phantom/hkpAabbPhantomClass/func_82D7E190.c:
-	.text       start:0x82D7E190 end:0x82D7E19C
-
-Havok/Physics/Dynamics/Phantom/hkpAabbPhantomClass/func_82D7E1A0.cpp:
-	.text       start:0x82D7E1A0 end:0x82D7E1B0
-
-Havok/Physics/Dynamics/Phantom/hkpAabbPhantomClass/func_82D7E1B0.cpp:
+Havok/Physics/Dynamics/Phantom/hkpAabbPhantomClass.cpp:
 	.pdata      start:0x82218960 end:0x82218968
-	.text       start:0x82D7E1B0 end:0x82D7E1DC
+	.text       start:0x82D7E178 end:0x82D7E1DC
 
 auto_match/func_82D7E1E0.cpp:
 	.pdata      start:0x82218968 end:0x82218970
@@ -145721,15 +145498,9 @@ auto_match/func_82D7E568.c:
 auto_match/func_82D7E570.c:
 	.text       start:0x82D7E570 end:0x82D7E57C
 
-Havok/Physics/Dynamics/Constraint/Chain/BallSocket/hkpBallSocketChainDataClass/func_82D7E580.cpp:
-	.text       start:0x82D7E580 end:0x82D7E590
-
-Havok/Physics/Dynamics/Constraint/Chain/BallSocket/hkpBallSocketChainDataClass/func_82D7E590.cpp:
-	.text       start:0x82D7E590 end:0x82D7E5A4
-
-Havok/Physics/Dynamics/Constraint/Chain/BallSocket/hkpBallSocketChainDataClass/func_82D7E5A8.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/BallSocket/hkpBallSocketChainDataClass.cpp:
 	.pdata      start:0x82218998 end:0x822189A0
-	.text       start:0x82D7E5A8 end:0x82D7E5D4
+	.text       start:0x82D7E580 end:0x82D7E5D4
 
 auto_match/func_82D7E5D8.c:
 	.text       start:0x82D7E5D8 end:0x82D7E5E4
@@ -145737,31 +145508,13 @@ auto_match/func_82D7E5D8.c:
 Havok/Physics/Dynamics/Motion/Rigid/hkpBoxMotionClass.cpp:
 	.text       start:0x82D7E5E8 end:0x82D7E664
 
-Havok/Physics/Dynamics/Constraint/Breakable/hkpBreakableConstraintDataClass/func_82D7E668.cpp:
-	.text       start:0x82D7E668 end:0x82D7E67C
-
-Havok/Physics/Dynamics/Constraint/Breakable/hkpBreakableConstraintDataClass/func_82D7E680.c:
-	.text       start:0x82D7E680 end:0x82D7E68C
-
-Havok/Physics/Dynamics/Constraint/Breakable/hkpBreakableConstraintDataClass/func_82D7E690.cpp:
-	.text       start:0x82D7E690 end:0x82D7E6A0
-
-Havok/Physics/Dynamics/Constraint/Breakable/hkpBreakableConstraintDataClass/func_82D7E6A0.cpp:
+Havok/Physics/Dynamics/Constraint/Breakable/hkpBreakableConstraintDataClass.cpp:
 	.pdata      start:0x822189A0 end:0x822189A8
-	.text       start:0x82D7E6A0 end:0x82D7E6CC
+	.text       start:0x82D7E668 end:0x82D7E6CC
 
-Havok/Physics/Dynamics/Phantom/hkpCachingShapePhantomClass/func_82D7E6D0.cpp:
-	.text       start:0x82D7E6D0 end:0x82D7E6E4
-
-Havok/Physics/Dynamics/Phantom/hkpCachingShapePhantomClass/func_82D7E6E8.c:
-	.text       start:0x82D7E6E8 end:0x82D7E6F4
-
-Havok/Physics/Dynamics/Phantom/hkpCachingShapePhantomClass/func_82D7E6F8.cpp:
-	.text       start:0x82D7E6F8 end:0x82D7E708
-
-Havok/Physics/Dynamics/Phantom/hkpCachingShapePhantomClass/func_82D7E708.cpp:
+Havok/Physics/Dynamics/Phantom/hkpCachingShapePhantomClass.cpp:
 	.pdata      start:0x822189A8 end:0x822189B0
-	.text       start:0x82D7E708 end:0x82D7E734
+	.text       start:0x82D7E6D0 end:0x82D7E734
 
 auto_match/func_82D7E738.cpp:
 	.pdata      start:0x822189B0 end:0x822189B8
@@ -145777,18 +145530,9 @@ Havok/Physics/Dynamics/Constraint/Motor/Callback/hkpCallbackConstraintMotorClass
 Havok/Physics/Dynamics/Motion/Rigid/hkpCharacterMotionClass.cpp:
 	.text       start:0x82D7E858 end:0x82D7E8D4
 
-Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceClass/func_82D7E8D8.cpp:
-	.text       start:0x82D7E8D8 end:0x82D7E8EC
-
-Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceClass/func_82D7E8F0.c:
-	.text       start:0x82D7E8F0 end:0x82D7E8FC
-
-Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceClass/func_82D7E900.cpp:
-	.text       start:0x82D7E900 end:0x82D7E910
-
-Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceClass/func_82D7E910.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceClass.cpp:
 	.pdata      start:0x822189C0 end:0x822189C8
-	.text       start:0x82D7E910 end:0x82D7E93C
+	.text       start:0x82D7E8D8 end:0x82D7E93C
 
 auto_match/func_82D7E940.cpp:
 	.pdata      start:0x822189C8 end:0x822189D0
@@ -145805,19 +145549,9 @@ auto_match/func_82D7EA18.cpp:
 	.pdata      start:0x822189D8 end:0x822189E0
 	.text       start:0x82D7EA18 end:0x82D7EA80
 
-Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceActionClass/func_82D7EA80.cpp:
-	.text       start:0x82D7EA80 end:0x82D7EA94
-
-Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceActionClass/func_82D7EA98.c:
-	.text       start:0x82D7EA98 end:0x82D7EAA4
-
-Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceActionClass/func_82D7EAA8.cpp:
-	.pdata      start:0x822189E0 end:0x822189E8
-	.text       start:0x82D7EAA8 end:0x82D7EAF8
-
-Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceActionClass/func_82D7EAF8.cpp:
-	.pdata      start:0x822189E8 end:0x822189F0
-	.text       start:0x82D7EAF8 end:0x82D7EB34
+Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceActionClass.cpp:
+	.pdata      start:0x822189E0 end:0x822189F0
+	.text       start:0x82D7EA80 end:0x82D7EB34
 
 auto_match/func_82D7EB38.cpp:
 	.pdata      start:0x822189F0 end:0x822189F8
@@ -145829,19 +145563,9 @@ auto_match/func_82D7EBC0.c:
 auto_match/func_82D7EBC8.c:
 	.text       start:0x82D7EBC8 end:0x82D7EBD4
 
-Havok/Physics/Dynamics/Constraint/hkpConstraintInstanceClass/func_82D7EBD8.cpp:
-	.text       start:0x82D7EBD8 end:0x82D7EBEC
-
-Havok/Physics/Dynamics/Constraint/hkpConstraintInstanceClass/func_82D7EBF0.c:
-	.text       start:0x82D7EBF0 end:0x82D7EBFC
-
-Havok/Physics/Dynamics/Constraint/hkpConstraintInstanceClass/func_82D7EC00.cpp:
-	.pdata      start:0x822189F8 end:0x82218A00
-	.text       start:0x82D7EC00 end:0x82D7EC60
-
-Havok/Physics/Dynamics/Constraint/hkpConstraintInstanceClass/func_82D7EC60.cpp:
-	.pdata      start:0x82218A00 end:0x82218A08
-	.text       start:0x82D7EC60 end:0x82D7ECA8
+Havok/Physics/Dynamics/Constraint/hkpConstraintInstanceClass.cpp:
+	.pdata      start:0x822189F8 end:0x82218A08
+	.text       start:0x82D7EBD8 end:0x82D7ECA8
 
 Havok/Physics/Dynamics/World/Memory/Default/hkpDefaultWorldMemoryWatchDogClass.cpp:
 	.text       start:0x82D7ECA8 end:0x82D7ECF4
@@ -145861,21 +145585,9 @@ auto_match/func_82D7ED18.c:
 auto_match/func_82D7ED28.c:
 	.text       start:0x82D7ED28 end:0x82D7ED34
 
-Havok/Physics/Dynamics/Entity/hkpEntityClass/func_82D7ED38.cpp:
-	.text       start:0x82D7ED38 end:0x82D7ED4C
-
-Havok/Physics/Dynamics/Entity/hkpEntityClass/func_82D7ED50.c:
-	.text       start:0x82D7ED50 end:0x82D7ED5C
-
-Havok/Physics/Dynamics/Entity/hkpEntityClass/func_82D7ED60.c:
-	.text       start:0x82D7ED60 end:0x82D7ED64
-
-Havok/Physics/Dynamics/Entity/hkpEntityClass/func_82D7ED68.cpp:
-	.text       start:0x82D7ED68 end:0x82D7ED78
-
-Havok/Physics/Dynamics/Entity/hkpEntityClass/func_82D7ED78.cpp:
+Havok/Physics/Dynamics/Entity/hkpEntityClass.cpp:
 	.pdata      start:0x82218A08 end:0x82218A10
-	.text       start:0x82D7ED78 end:0x82D7EDA4
+	.text       start:0x82D7ED38 end:0x82D7EDA4
 
 auto_match/func_82D7EDA8.cpp:
 	.text       start:0x82D7EDA8 end:0x82D7EDAC
@@ -145891,18 +145603,9 @@ auto_match/func_82D7EEB0.cpp:
 	.pdata      start:0x82218A18 end:0x82218A20
 	.text       start:0x82D7EEB0 end:0x82D7EF18
 
-Havok/Physics/Dynamics/Constraint/ConstraintKit/hkpGenericConstraintDataClass/func_82D7EF18.cpp:
-	.text       start:0x82D7EF18 end:0x82D7EF2C
-
-Havok/Physics/Dynamics/Constraint/ConstraintKit/hkpGenericConstraintDataClass/func_82D7EF30.c:
-	.text       start:0x82D7EF30 end:0x82D7EF3C
-
-Havok/Physics/Dynamics/Constraint/ConstraintKit/hkpGenericConstraintDataClass/func_82D7EF40.cpp:
-	.text       start:0x82D7EF40 end:0x82D7EF50
-
-Havok/Physics/Dynamics/Constraint/ConstraintKit/hkpGenericConstraintDataClass/func_82D7EF50.cpp:
+Havok/Physics/Dynamics/Constraint/ConstraintKit/hkpGenericConstraintDataClass.cpp:
 	.pdata      start:0x82218A20 end:0x82218A28
-	.text       start:0x82D7EF50 end:0x82D7EF7C
+	.text       start:0x82D7EF18 end:0x82D7EF7C
 
 auto_match/func_82D7EF80.c:
 	.text       start:0x82D7EF80 end:0x82D7EF84
@@ -145922,29 +145625,8 @@ auto_match/func_82D7EFF8.c:
 Havok/Physics/Dynamics/Constraint/Chain/HingeLimits/hkpHingeLimitsDataClass.cpp:
 	.text       start:0x82D7F008 end:0x82D7F05C
 
-Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass/func_82D7F060.cpp:
-	.text       start:0x82D7F060 end:0x82D7F074
-
-Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass/func_82D7F078.c:
-	.text       start:0x82D7F078 end:0x82D7F084
-
-Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass/func_82D7F088.cpp:
-	.text       start:0x82D7F088 end:0x82D7F09C
-
-Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass/func_82D7F0A0.c:
-	.text       start:0x82D7F0A0 end:0x82D7F0AC
-
-Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass/func_82D7F0B0.cpp:
-	.text       start:0x82D7F0B0 end:0x82D7F0F4
-
-Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass/func_82D7F0F8.cpp:
-	.text       start:0x82D7F0F8 end:0x82D7F104
-
-Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass/func_82D7F108.cpp:
-	.text       start:0x82D7F108 end:0x82D7F14C
-
-Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass/func_82D7F150.cpp:
-	.text       start:0x82D7F150 end:0x82D7F15C
+Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass.cpp:
+	.text       start:0x82D7F060 end:0x82D7F15C
 
 auto_match/func_82D7F160.c:
 	.text       start:0x82D7F160 end:0x82D7F164
@@ -145970,31 +145652,13 @@ auto_match/func_82D7F340.cpp:
 	.pdata      start:0x82218A38 end:0x82218A40
 	.text       start:0x82D7F340 end:0x82D7F3A8
 
-Havok/Physics/Dynamics/Constraint/Malleable/hkpMalleableConstraintDataClass/func_82D7F3A8.cpp:
-	.text       start:0x82D7F3A8 end:0x82D7F3BC
-
-Havok/Physics/Dynamics/Constraint/Malleable/hkpMalleableConstraintDataClass/func_82D7F3C0.c:
-	.text       start:0x82D7F3C0 end:0x82D7F3CC
-
-Havok/Physics/Dynamics/Constraint/Malleable/hkpMalleableConstraintDataClass/func_82D7F3D0.cpp:
-	.text       start:0x82D7F3D0 end:0x82D7F3E0
-
-Havok/Physics/Dynamics/Constraint/Malleable/hkpMalleableConstraintDataClass/func_82D7F3E0.cpp:
+Havok/Physics/Dynamics/Constraint/Malleable/hkpMalleableConstraintDataClass.cpp:
 	.pdata      start:0x82218A40 end:0x82218A48
-	.text       start:0x82D7F3E0 end:0x82D7F40C
+	.text       start:0x82D7F3A8 end:0x82D7F40C
 
-Havok/Physics/Dynamics/World/hkpPhysicsSystemClass/func_82D7F410.cpp:
-	.text       start:0x82D7F410 end:0x82D7F424
-
-Havok/Physics/Dynamics/World/hkpPhysicsSystemClass/func_82D7F428.c:
-	.text       start:0x82D7F428 end:0x82D7F434
-
-Havok/Physics/Dynamics/World/hkpPhysicsSystemClass/func_82D7F438.cpp:
-	.text       start:0x82D7F438 end:0x82D7F45C
-
-Havok/Physics/Dynamics/World/hkpPhysicsSystemClass/func_82D7F460.cpp:
+Havok/Physics/Dynamics/World/hkpPhysicsSystemClass.cpp:
 	.pdata      start:0x82218A48 end:0x82218A50
-	.text       start:0x82D7F460 end:0x82D7F498
+	.text       start:0x82D7F410 end:0x82D7F498
 
 auto_match/func_82D7F498.cpp:
 	.pdata      start:0x82218A50 end:0x82218A58
@@ -146025,15 +145689,9 @@ auto_match/func_82D7F690.c:
 auto_match/func_82D7F698.c:
 	.text       start:0x82D7F698 end:0x82D7F6A4
 
-Havok/Physics/Dynamics/Constraint/Chain/Powered/hkpPoweredChainDataClass/func_82D7F6A8.cpp:
-	.text       start:0x82D7F6A8 end:0x82D7F6B8
-
-Havok/Physics/Dynamics/Constraint/Chain/Powered/hkpPoweredChainDataClass/func_82D7F6B8.cpp:
-	.text       start:0x82D7F6B8 end:0x82D7F6CC
-
-Havok/Physics/Dynamics/Constraint/Chain/Powered/hkpPoweredChainDataClass/func_82D7F6D0.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/Powered/hkpPoweredChainDataClass.cpp:
 	.pdata      start:0x82218A60 end:0x82218A68
-	.text       start:0x82D7F6D0 end:0x82D7F6FC
+	.text       start:0x82D7F6A8 end:0x82D7F6FC
 
 auto_match/func_82D7F700.c:
 	.text       start:0x82D7F700 end:0x82D7F70C
@@ -146084,19 +145742,9 @@ Havok/Physics/Dynamics/Constraint/Chain/RagdollLimits/hkpRagdollLimitsDataClass.
 	.pdata      start:0x82218A80 end:0x82218A88
 	.text       start:0x82D7F988 end:0x82D7FA1C
 
-Havok/Physics/Dynamics/Entity/hkpRigidBodyClass/func_82D7FA20.cpp:
-	.text       start:0x82D7FA20 end:0x82D7FA34
-
-Havok/Physics/Dynamics/Entity/hkpRigidBodyClass/func_82D7FA38.c:
-	.text       start:0x82D7FA38 end:0x82D7FA44
-
-Havok/Physics/Dynamics/Entity/hkpRigidBodyClass/func_82D7FA48.cpp:
-	.pdata      start:0x82218A88 end:0x82218A90
-	.text       start:0x82D7FA48 end:0x82D7FA88
-
-Havok/Physics/Dynamics/Entity/hkpRigidBodyClass/func_82D7FA88.cpp:
-	.pdata      start:0x82218A90 end:0x82218A98
-	.text       start:0x82D7FA88 end:0x82D7FAB8
+Havok/Physics/Dynamics/Entity/hkpRigidBodyClass.cpp:
+	.pdata      start:0x82218A88 end:0x82218A98
+	.text       start:0x82D7FA20 end:0x82D7FAB8
 
 auto_match/func_82D7FAB8.cpp:
 	.pdata      start:0x82218A98 end:0x82218AA0
@@ -146117,18 +145765,9 @@ auto_match/func_82D7FB90.c:
 auto_match/func_82D7FB98.c:
 	.text       start:0x82D7FB98 end:0x82D7FBA4
 
-Havok/Physics/Dynamics/Phantom/hkpSimpleShapePhantomClass/func_82D7FBA8.cpp:
-	.text       start:0x82D7FBA8 end:0x82D7FBBC
-
-Havok/Physics/Dynamics/Phantom/hkpSimpleShapePhantomClass/func_82D7FBC0.c:
-	.text       start:0x82D7FBC0 end:0x82D7FBCC
-
-Havok/Physics/Dynamics/Phantom/hkpSimpleShapePhantomClass/func_82D7FBD0.cpp:
-	.text       start:0x82D7FBD0 end:0x82D7FBE0
-
-Havok/Physics/Dynamics/Phantom/hkpSimpleShapePhantomClass/func_82D7FBE0.cpp:
+Havok/Physics/Dynamics/Phantom/hkpSimpleShapePhantomClass.cpp:
 	.pdata      start:0x82218AA0 end:0x82218AA8
-	.text       start:0x82D7FBE0 end:0x82D7FC0C
+	.text       start:0x82D7FBA8 end:0x82D7FC0C
 
 auto_match/func_82D7FC10.cpp:
 	.pdata      start:0x82218AA8 end:0x82218AB0
@@ -146157,15 +145796,9 @@ auto_match/func_82D7FE68.c:
 auto_match/func_82D7FE70.c:
 	.text       start:0x82D7FE70 end:0x82D7FE7C
 
-Havok/Physics/Dynamics/Constraint/Chain/StiffSpring/hkpStiffSpringChainDataClass/func_82D7FE80.cpp:
-	.text       start:0x82D7FE80 end:0x82D7FE90
-
-Havok/Physics/Dynamics/Constraint/Chain/StiffSpring/hkpStiffSpringChainDataClass/func_82D7FE90.cpp:
-	.text       start:0x82D7FE90 end:0x82D7FEA4
-
-Havok/Physics/Dynamics/Constraint/Chain/StiffSpring/hkpStiffSpringChainDataClass/func_82D7FEA8.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/StiffSpring/hkpStiffSpringChainDataClass.cpp:
 	.pdata      start:0x82218AC0 end:0x82218AC8
-	.text       start:0x82D7FEA8 end:0x82D7FED4
+	.text       start:0x82D7FE80 end:0x82D7FED4
 
 auto_match/func_82D7FED8.c:
 	.text       start:0x82D7FED8 end:0x82D7FEE4
@@ -146194,24 +145827,15 @@ auto_match/func_82D80030.c:
 Havok/Physics/Dynamics/Constraint/Bilateral/Wheel/hkpWheelConstraintDataClass.cpp:
 	.text       start:0x82D80040 end:0x82D80094
 
-Havok/Physics/Dynamics/World/hkpWorldClass/func_82D80098.cpp:
-	.text       start:0x82D80098 end:0x82D800A8
-
-Havok/Physics/Dynamics/World/hkpWorldClass/func_82D800A8.cpp:
-	.text       start:0x82D800A8 end:0x82D800BC
-
-Havok/Physics/Dynamics/World/hkpWorldClass/func_82D800C0.cpp:
+Havok/Physics/Dynamics/World/hkpWorldClass.cpp:
 	.pdata      start:0x82218AC8 end:0x82218AD0
-	.text       start:0x82D800C0 end:0x82D800EC
+	.text       start:0x82D80098 end:0x82D800EC
 
 auto_match/func_82D800F0.c:
 	.text       start:0x82D800F0 end:0x82D800FC
 
-Havok/Physics/Dynamics/World/hkpWorldCinfoClass/func_82D80100.c:
-	.text       start:0x82D80100 end:0x82D80110
-
-Havok/Physics/Dynamics/World/hkpWorldCinfoClass/func_82D80110.cpp:
-	.text       start:0x82D80110 end:0x82D80124
+Havok/Physics/Dynamics/World/hkpWorldCinfoClass.cpp:
+	.text       start:0x82D80100 end:0x82D80124
 
 auto_match/func_82D80128.c:
 	.pdata      start:0x82218AD0 end:0x82218AD8
@@ -151691,29 +151315,16 @@ auto_match/func_82DE3A68.cpp:
 	.pdata      start:0x8221A700 end:0x8221A708
 	.text       start:0x82DE3A68 end:0x82DE3AD0
 
-Havok/Physics/Utilities/Actions/AngularDashpot/hkpAngularDashpotActionClass/func_82DE3AD0.cpp:
-	.pdata      start:0x8221A708 end:0x8221A710
-	.text       start:0x82DE3AD0 end:0x82DE3B20
-
-Havok/Physics/Utilities/Actions/AngularDashpot/hkpAngularDashpotActionClass/func_82DE3B20.cpp:
-	.text       start:0x82DE3B20 end:0x82DE3B34
-
-Havok/Physics/Utilities/Actions/AngularDashpot/hkpAngularDashpotActionClass/func_82DE3B38.cpp:
-	.pdata      start:0x8221A710 end:0x8221A718
-	.text       start:0x82DE3B38 end:0x82DE3B74
+Havok/Physics/Utilities/Actions/AngularDashpot/hkpAngularDashpotActionClass.cpp:
+	.pdata      start:0x8221A708 end:0x8221A718
+	.text       start:0x82DE3AD0 end:0x82DE3B74
 
 auto_match/func_82DE3B78.c:
 	.text       start:0x82DE3B78 end:0x82DE3B84
 
-Havok/Physics/Utilities/Weapons/hkpBallGunClass/func_82DE3B88.cpp:
-	.text       start:0x82DE3B88 end:0x82DE3B98
-
-Havok/Physics/Utilities/Weapons/hkpBallGunClass/func_82DE3B98.cpp:
-	.text       start:0x82DE3B98 end:0x82DE3BAC
-
-Havok/Physics/Utilities/Weapons/hkpBallGunClass/func_82DE3BB0.cpp:
+Havok/Physics/Utilities/Weapons/hkpBallGunClass.cpp:
 	.pdata      start:0x8221A718 end:0x8221A720
-	.text       start:0x82DE3BB0 end:0x82DE3BDC
+	.text       start:0x82DE3B88 end:0x82DE3BDC
 
 auto_match/func_82DE3BE0.c:
 	.text       start:0x82DE3BE0 end:0x82DE3BEC
@@ -151743,16 +151354,9 @@ auto_match/func_82DE3D48.cpp:
 auto_match/func_82DE3D50.cpp:
 	.text       start:0x82DE3D50 end:0x82DE3D58
 
-Havok/Physics/Utilities/Actions/Dashpot/hkpDashpotActionClass/func_82DE3D58.cpp:
-	.pdata      start:0x8221A728 end:0x8221A730
-	.text       start:0x82DE3D58 end:0x82DE3DA8
-
-Havok/Physics/Utilities/Actions/Dashpot/hkpDashpotActionClass/func_82DE3DA8.cpp:
-	.text       start:0x82DE3DA8 end:0x82DE3DBC
-
-Havok/Physics/Utilities/Actions/Dashpot/hkpDashpotActionClass/func_82DE3DC0.cpp:
-	.pdata      start:0x8221A730 end:0x8221A738
-	.text       start:0x82DE3DC0 end:0x82DE3DFC
+Havok/Physics/Utilities/Actions/Dashpot/hkpDashpotActionClass.cpp:
+	.pdata      start:0x8221A728 end:0x8221A738
+	.text       start:0x82DE3D58 end:0x82DE3DFC
 
 auto_match/func_82DE3E00.c:
 	.text       start:0x82DE3E00 end:0x82DE3E0C
@@ -151802,28 +151406,16 @@ auto_match/func_82DE4320.cpp:
 	.pdata      start:0x8221A760 end:0x8221A768
 	.text       start:0x82DE4320 end:0x82DE4388
 
-Havok/Physics/Utilities/Weapons/hkpFirstPersonGunClass/func_82DE4388.cpp:
-	.text       start:0x82DE4388 end:0x82DE4398
-
-Havok/Physics/Utilities/Weapons/hkpFirstPersonGunClass/func_82DE4398.cpp:
-	.text       start:0x82DE4398 end:0x82DE43AC
-
-Havok/Physics/Utilities/Weapons/hkpFirstPersonGunClass/func_82DE43B0.cpp:
+Havok/Physics/Utilities/Weapons/hkpFirstPersonGunClass.cpp:
 	.pdata      start:0x8221A768 end:0x8221A770
-	.text       start:0x82DE43B0 end:0x82DE43DC
+	.text       start:0x82DE4388 end:0x82DE43DC
 
 auto_match/func_82DE43E0.c:
 	.text       start:0x82DE43E0 end:0x82DE43EC
 
-Havok/Physics/Utilities/Weapons/hkpGravityGunClass/func_82DE43F0.cpp:
-	.text       start:0x82DE43F0 end:0x82DE4400
-
-Havok/Physics/Utilities/Weapons/hkpGravityGunClass/func_82DE4400.cpp:
-	.text       start:0x82DE4400 end:0x82DE4414
-
-Havok/Physics/Utilities/Weapons/hkpGravityGunClass/func_82DE4418.cpp:
+Havok/Physics/Utilities/Weapons/hkpGravityGunClass.cpp:
 	.pdata      start:0x8221A770 end:0x8221A778
-	.text       start:0x82DE4418 end:0x82DE4444
+	.text       start:0x82DE43F0 end:0x82DE4444
 
 auto_match/func_82DE4448.c:
 	.text       start:0x82DE4448 end:0x82DE4454
@@ -151844,46 +151436,23 @@ auto_match/func_82DE4520.cpp:
 	.pdata      start:0x8221A778 end:0x8221A780
 	.text       start:0x82DE4520 end:0x82DE45B4
 
-Havok/Physics/Utilities/Actions/Motor/hkpMotorActionClass/func_82DE45B8.cpp:
-	.pdata      start:0x8221A780 end:0x8221A788
-	.text       start:0x82DE45B8 end:0x82DE4608
-
-Havok/Physics/Utilities/Actions/Motor/hkpMotorActionClass/func_82DE4608.cpp:
-	.text       start:0x82DE4608 end:0x82DE461C
-
-Havok/Physics/Utilities/Actions/Motor/hkpMotorActionClass/func_82DE4620.cpp:
-	.pdata      start:0x8221A788 end:0x8221A790
-	.text       start:0x82DE4620 end:0x82DE465C
+Havok/Physics/Utilities/Actions/Motor/hkpMotorActionClass.cpp:
+	.pdata      start:0x8221A780 end:0x8221A790
+	.text       start:0x82DE45B8 end:0x82DE465C
 
 auto_match/func_82DE4660.c:
 	.text       start:0x82DE4660 end:0x82DE466C
 
-Havok/Physics/Utilities/Weapons/hkpMountedBallGunClass/func_82DE4670.cpp:
-	.text       start:0x82DE4670 end:0x82DE4680
-
-Havok/Physics/Utilities/Weapons/hkpMountedBallGunClass/func_82DE4680.cpp:
-	.text       start:0x82DE4680 end:0x82DE4694
-
-Havok/Physics/Utilities/Weapons/hkpMountedBallGunClass/func_82DE4698.cpp:
+Havok/Physics/Utilities/Weapons/hkpMountedBallGunClass.cpp:
 	.pdata      start:0x8221A790 end:0x8221A798
-	.text       start:0x82DE4698 end:0x82DE46C4
+	.text       start:0x82DE4670 end:0x82DE46C4
 
 auto_match/func_82DE46C8.c:
 	.text       start:0x82DE46C8 end:0x82DE46D4
 
-Havok/Physics/Utilities/Actions/MouseSpring/hkpMouseSpringActionClass/func_82DE46D8.cpp:
-	.text       start:0x82DE46D8 end:0x82DE46EC
-
-Havok/Physics/Utilities/Actions/MouseSpring/hkpMouseSpringActionClass/func_82DE46F0.c:
-	.text       start:0x82DE46F0 end:0x82DE46FC
-
-Havok/Physics/Utilities/Actions/MouseSpring/hkpMouseSpringActionClass/func_82DE4700.cpp:
-	.pdata      start:0x8221A798 end:0x8221A7A0
-	.text       start:0x82DE4700 end:0x82DE4764
-
-Havok/Physics/Utilities/Actions/MouseSpring/hkpMouseSpringActionClass/func_82DE4768.cpp:
-	.pdata      start:0x8221A7A0 end:0x8221A7A8
-	.text       start:0x82DE4768 end:0x82DE47A4
+Havok/Physics/Utilities/Actions/MouseSpring/hkpMouseSpringActionClass.cpp:
+	.pdata      start:0x8221A798 end:0x8221A7A8
+	.text       start:0x82DE46D8 end:0x82DE47A4
 
 auto_match/func_82DE47A8.cpp:
 	.pdata      start:0x8221A7A8 end:0x8221A7B0
@@ -151896,19 +151465,9 @@ auto_match/func_82DE4898.cpp:
 	.pdata      start:0x8221A7B0 end:0x8221A7B8
 	.text       start:0x82DE4898 end:0x82DE4900
 
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpPhysicsSystemWithContactsClass/func_82DE4900.cpp:
-	.text       start:0x82DE4900 end:0x82DE4914
-
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpPhysicsSystemWithContactsClass/func_82DE4918.c:
-	.text       start:0x82DE4918 end:0x82DE4924
-
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpPhysicsSystemWithContactsClass/func_82DE4928.cpp:
-	.pdata      start:0x8221A7B8 end:0x8221A7C0
-	.text       start:0x82DE4928 end:0x82DE4978
-
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpPhysicsSystemWithContactsClass/func_82DE4978.cpp:
-	.pdata      start:0x8221A7C0 end:0x8221A7C8
-	.text       start:0x82DE4978 end:0x82DE49B4
+Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpPhysicsSystemWithContactsClass.cpp:
+	.pdata      start:0x8221A7B8 end:0x8221A7C8
+	.text       start:0x82DE4900 end:0x82DE49B4
 
 auto_match/func_82DE49B8.cpp:
 	.pdata      start:0x8221A7C8 end:0x8221A7D0
@@ -151933,29 +151492,16 @@ auto_match/func_82DE4AA0.cpp:
 	.pdata      start:0x8221A7D0 end:0x8221A7D8
 	.text       start:0x82DE4AA0 end:0x82DE4B08
 
-Havok/Physics/Utilities/Weapons/hkpProjectileGunClass/func_82DE4B08.cpp:
-	.text       start:0x82DE4B08 end:0x82DE4B18
-
-Havok/Physics/Utilities/Weapons/hkpProjectileGunClass/func_82DE4B18.cpp:
-	.text       start:0x82DE4B18 end:0x82DE4B2C
-
-Havok/Physics/Utilities/Weapons/hkpProjectileGunClass/func_82DE4B30.cpp:
+Havok/Physics/Utilities/Weapons/hkpProjectileGunClass.cpp:
 	.pdata      start:0x8221A7D8 end:0x8221A7E0
-	.text       start:0x82DE4B30 end:0x82DE4B5C
+	.text       start:0x82DE4B08 end:0x82DE4B5C
 
 auto_match/func_82DE4B60.c:
 	.text       start:0x82DE4B60 end:0x82DE4B6C
 
-Havok/Physics/Utilities/Actions/Reorient/hkpReorientActionClass/func_82DE4B70.cpp:
-	.pdata      start:0x8221A7E0 end:0x8221A7E8
-	.text       start:0x82DE4B70 end:0x82DE4BC0
-
-Havok/Physics/Utilities/Actions/Reorient/hkpReorientActionClass/func_82DE4BC0.cpp:
-	.text       start:0x82DE4BC0 end:0x82DE4BD4
-
-Havok/Physics/Utilities/Actions/Reorient/hkpReorientActionClass/func_82DE4BD8.cpp:
-	.pdata      start:0x8221A7E8 end:0x8221A7F0
-	.text       start:0x82DE4BD8 end:0x82DE4C14
+Havok/Physics/Utilities/Actions/Reorient/hkpReorientActionClass.cpp:
+	.pdata      start:0x8221A7E0 end:0x8221A7F0
+	.text       start:0x82DE4B70 end:0x82DE4C14
 
 auto_match/func_82DE4C18.c:
 	.text       start:0x82DE4C18 end:0x82DE4C24
@@ -151970,30 +151516,9 @@ auto_match/func_82DE4C90.c:
 auto_match/func_82DE4CA0.c:
 	.text       start:0x82DE4CA0 end:0x82DE4CAC
 
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClass/func_82DE4CB0.cpp:
-	.text       start:0x82DE4CB0 end:0x82DE4CC4
-
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClass/func_82DE4CC8.c:
-	.text       start:0x82DE4CC8 end:0x82DE4CD4
-
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClass/func_82DE4CD8.cpp:
-	.text       start:0x82DE4CD8 end:0x82DE4CDC
-
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClass/func_82DE4CE0.cpp:
-	.text       start:0x82DE4CE0 end:0x82DE4CE4
-
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClass/func_82DE4CE8.c:
-	.text       start:0x82DE4CE8 end:0x82DE4CEC
-
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClass/func_82DE4CF0.c:
-	.text       start:0x82DE4CF0 end:0x82DE4CF4
-
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClass/func_82DE4CF8.cpp:
-	.text       start:0x82DE4CF8 end:0x82DE4D1C
-
-Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClass/func_82DE4D20.cpp:
+Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClass.cpp:
 	.pdata      start:0x8221A7F8 end:0x8221A800
-	.text       start:0x82DE4D20 end:0x82DE4D58
+	.text       start:0x82DE4CB0 end:0x82DE4D58
 
 auto_match/func_82DE4D58.cpp:
 	.pdata      start:0x8221A800 end:0x8221A808
@@ -152026,16 +151551,9 @@ auto_match/func_82DE4FE0.cpp:
 	.pdata      start:0x8221A818 end:0x8221A820
 	.text       start:0x82DE4FE0 end:0x82DE5048
 
-Havok/Physics/Utilities/Actions/Spring/hkpSpringActionClass/func_82DE5048.cpp:
-	.pdata      start:0x8221A820 end:0x8221A828
-	.text       start:0x82DE5048 end:0x82DE5098
-
-Havok/Physics/Utilities/Actions/Spring/hkpSpringActionClass/func_82DE5098.cpp:
-	.text       start:0x82DE5098 end:0x82DE50AC
-
-Havok/Physics/Utilities/Actions/Spring/hkpSpringActionClass/func_82DE50B0.cpp:
-	.pdata      start:0x8221A828 end:0x8221A830
-	.text       start:0x82DE50B0 end:0x82DE50EC
+Havok/Physics/Utilities/Actions/Spring/hkpSpringActionClass.cpp:
+	.pdata      start:0x8221A820 end:0x8221A830
+	.text       start:0x82DE5048 end:0x82DE50EC
 
 auto_match/func_82DE50F0.c:
 	.text       start:0x82DE50F0 end:0x82DE50FC
@@ -153119,19 +152637,9 @@ auto_match/func_82DF9C28.c:
 auto_match/func_82DF9C30.c:
 	.text       start:0x82DF9C30 end:0x82DF9C3C
 
-Havok/Physics/Vehicle/hkpVehicleInstanceClass/func_82DF9C40.cpp:
-	.text       start:0x82DF9C40 end:0x82DF9C54
-
-Havok/Physics/Vehicle/hkpVehicleInstanceClass/func_82DF9C58.c:
-	.text       start:0x82DF9C58 end:0x82DF9C64
-
-Havok/Physics/Vehicle/hkpVehicleInstanceClass/func_82DF9C68.cpp:
-	.pdata      start:0x8221AEB8 end:0x8221AEC0
-	.text       start:0x82DF9C68 end:0x82DF9CB8
-
-Havok/Physics/Vehicle/hkpVehicleInstanceClass/func_82DF9CB8.cpp:
-	.pdata      start:0x8221AEC0 end:0x8221AEC8
-	.text       start:0x82DF9CB8 end:0x82DF9CF4
+Havok/Physics/Vehicle/hkpVehicleInstanceClass.cpp:
+	.pdata      start:0x8221AEB8 end:0x8221AEC8
+	.text       start:0x82DF9C40 end:0x82DF9CF4
 
 auto_match/func_82DF9CF8.cpp:
 	.pdata      start:0x8221AEC8 end:0x8221AED0
@@ -153745,11 +153253,8 @@ auto_match/func_82E01F38.cpp:
 	.pdata      start:0x8221B1D8 end:0x8221B1E0
 	.text       start:0x82E01F38 end:0x82E01FB0
 
-Havok/Common/SceneData/AlignScene/hkAlignSceneToNodeOptionsClass/func_82E01FB0.c:
-	.text       start:0x82E01FB0 end:0x82E01FC0
-
-Havok/Common/SceneData/AlignScene/hkAlignSceneToNodeOptionsClass/func_82E01FC0.cpp:
-	.text       start:0x82E01FC0 end:0x82E01FD4
+Havok/Common/SceneData/AlignScene/hkAlignSceneToNodeOptionsClass.cpp:
+	.text       start:0x82E01FB0 end:0x82E01FD4
 
 auto_match/func_82E01FD8.c:
 	.pdata      start:0x8221B1E0 end:0x8221B1E8
@@ -153851,11 +153356,8 @@ auto_match/func_82E02890.c:
 auto_match/func_82E028E0.c:
 	.text       start:0x82E028E0 end:0x82E028EC
 
-Havok/Common/SceneData/Environment/hkxEnvironmentClass/func_82E028F0.c:
-	.text       start:0x82E028F0 end:0x82E02900
-
-Havok/Common/SceneData/Environment/hkxEnvironmentClass/func_82E02900.cpp:
-	.text       start:0x82E02900 end:0x82E02914
+Havok/Common/SceneData/Environment/hkxEnvironmentClass.cpp:
+	.text       start:0x82E028F0 end:0x82E02914
 
 auto_match/func_82E02918.c:
 	.pdata      start:0x8221B248 end:0x8221B250
@@ -153885,42 +153387,17 @@ Havok/Common/SceneData/Light/hkxLightClass.cpp:
 auto_match/func_82E02B50.c:
 	.text       start:0x82E02B50 end:0x82E02B5C
 
-Havok/Common/SceneData/Material/hkxMaterialClass/func_82E02B60.cpp:
-	.text       start:0x82E02B60 end:0x82E02B74
-
-Havok/Common/SceneData/Material/hkxMaterialClass/func_82E02B78.c:
-	.text       start:0x82E02B78 end:0x82E02B84
-
-Havok/Common/SceneData/Material/hkxMaterialClass/func_82E02B88.c:
-	.text       start:0x82E02B88 end:0x82E02B8C
-
-Havok/Common/SceneData/Material/hkxMaterialClass/func_82E02B90.c:
-	.pdata      start:0x8221B268 end:0x8221B270
-	.text       start:0x82E02B90 end:0x82E02BD0
-
-Havok/Common/SceneData/Material/hkxMaterialClass/func_82E02BD0.cpp:
-	.text       start:0x82E02BD0 end:0x82E02BF4
-
-Havok/Common/SceneData/Material/hkxMaterialClass/func_82E02BF8.cpp:
-	.pdata      start:0x8221B270 end:0x8221B278
-	.text       start:0x82E02BF8 end:0x82E02C30
+Havok/Common/SceneData/Material/hkxMaterialClass.cpp:
+	.pdata      start:0x8221B268 end:0x8221B278
+	.text       start:0x82E02B60 end:0x82E02C30
 
 auto_match/func_82E02C30.cpp:
 	.pdata      start:0x8221B278 end:0x8221B280
 	.text       start:0x82E02C30 end:0x82E02C98
 
-Havok/Common/SceneData/Material/hkxMaterialEffectClass/func_82E02C98.cpp:
-	.text       start:0x82E02C98 end:0x82E02CAC
-
-Havok/Common/SceneData/Material/hkxMaterialEffectClass/func_82E02CB0.c:
-	.text       start:0x82E02CB0 end:0x82E02CBC
-
-Havok/Common/SceneData/Material/hkxMaterialEffectClass/func_82E02CC0.cpp:
-	.text       start:0x82E02CC0 end:0x82E02CE4
-
-Havok/Common/SceneData/Material/hkxMaterialEffectClass/func_82E02CE8.cpp:
+Havok/Common/SceneData/Material/hkxMaterialEffectClass.cpp:
 	.pdata      start:0x8221B280 end:0x8221B288
-	.text       start:0x82E02CE8 end:0x82E02D20
+	.text       start:0x82E02C98 end:0x82E02D20
 
 auto_match/func_82E02D20.cpp:
 	.pdata      start:0x8221B288 end:0x8221B290
@@ -153930,14 +153407,8 @@ auto_match/func_82E02D98.cpp:
 	.pdata      start:0x8221B290 end:0x8221B298
 	.text       start:0x82E02D98 end:0x82E02E00
 
-Havok/Common/SceneData/Material/hkxMaterialShaderClass/func_82E02E00.cpp:
-	.text       start:0x82E02E00 end:0x82E02E14
-
-Havok/Common/SceneData/Material/hkxMaterialShaderClass/func_82E02E18.c:
-	.text       start:0x82E02E18 end:0x82E02E24
-
-Havok/Common/SceneData/Material/hkxMaterialShaderClass/func_82E02E28.c:
-	.text       start:0x82E02E28 end:0x82E02E38
+Havok/Common/SceneData/Material/hkxMaterialShaderClass.cpp:
+	.text       start:0x82E02E00 end:0x82E02E38
 
 auto_match/func_82E02E38.c:
 	.pdata      start:0x8221B298 end:0x8221B2A0
@@ -153955,11 +153426,8 @@ auto_match/func_82E02F68.cpp:
 	.pdata      start:0x8221B2B0 end:0x8221B2B8
 	.text       start:0x82E02F68 end:0x82E02FD0
 
-Havok/Common/SceneData/Material/hkxMaterialShaderSetClass/func_82E02FD0.c:
-	.text       start:0x82E02FD0 end:0x82E02FE0
-
-Havok/Common/SceneData/Material/hkxMaterialShaderSetClass/func_82E02FE0.cpp:
-	.text       start:0x82E02FE0 end:0x82E02FF4
+Havok/Common/SceneData/Material/hkxMaterialShaderSetClass.cpp:
+	.text       start:0x82E02FD0 end:0x82E02FF4
 
 auto_match/func_82E02FF8.c:
 	.pdata      start:0x8221B2B8 end:0x8221B2C0
@@ -153968,32 +153436,9 @@ auto_match/func_82E02FF8.c:
 auto_match/func_82E03028.c:
 	.text       start:0x82E03028 end:0x82E03034
 
-Havok/Common/SceneData/Mesh/hkxMeshClass/func_82E03038.cpp:
-	.text       start:0x82E03038 end:0x82E0304C
-
-Havok/Common/SceneData/Mesh/hkxMeshClass/func_82E03050.c:
-	.text       start:0x82E03050 end:0x82E0305C
-
-Havok/Common/SceneData/Mesh/hkxMeshClass/func_82E03060.c:
-	.text       start:0x82E03060 end:0x82E03070
-
-Havok/Common/SceneData/Mesh/hkxMeshClass/func_82E03070.cpp:
-	.text       start:0x82E03070 end:0x82E03084
-
-Havok/Common/SceneData/Mesh/hkxMeshClass/func_82E03088.c:
-	.pdata      start:0x8221B2C0 end:0x8221B2C8
-	.text       start:0x82E03088 end:0x82E030B4
-
-Havok/Common/SceneData/Mesh/hkxMeshClass/func_82E030B8.c:
-	.text       start:0x82E030B8 end:0x82E030C4
-
-Havok/Common/SceneData/Mesh/hkxMeshClass/func_82E030C8.cpp:
-	.pdata      start:0x8221B2C8 end:0x8221B2D0
-	.text       start:0x82E030C8 end:0x82E03124
-
-Havok/Common/SceneData/Mesh/hkxMeshClass/func_82E03128.cpp:
-	.pdata      start:0x8221B2D0 end:0x8221B2D8
-	.text       start:0x82E03128 end:0x82E03178
+Havok/Common/SceneData/Mesh/hkxMeshClass.cpp:
+	.pdata      start:0x8221B2C0 end:0x8221B2D8
+	.text       start:0x82E03038 end:0x82E03178
 
 auto_match/func_82E03178.cpp:
 	.pdata      start:0x8221B2D8 end:0x8221B2E0
@@ -154016,39 +153461,17 @@ auto_match/func_82E033F8.c:
 auto_match/func_82E03410.c:
 	.text       start:0x82E03410 end:0x82E0341C
 
-Havok/Common/SceneData/Graph/hkxNodeClass/func_82E03420.cpp:
-	.text       start:0x82E03420 end:0x82E03434
-
-Havok/Common/SceneData/Graph/hkxNodeClass/func_82E03438.c:
-	.text       start:0x82E03438 end:0x82E03444
-
-Havok/Common/SceneData/Graph/hkxNodeClass/func_82E03448.c:
-	.text       start:0x82E03448 end:0x82E03450
-
-Havok/Common/SceneData/Graph/hkxNodeClass/func_82E03450.cpp:
-	.pdata      start:0x8221B2F0 end:0x8221B2F8
-	.text       start:0x82E03450 end:0x82E034AC
-
-Havok/Common/SceneData/Graph/hkxNodeClass/func_82E034B0.cpp:
-	.pdata      start:0x8221B2F8 end:0x8221B300
-	.text       start:0x82E034B0 end:0x82E03500
+Havok/Common/SceneData/Graph/hkxNodeClass.cpp:
+	.pdata      start:0x8221B2F0 end:0x8221B300
+	.text       start:0x82E03420 end:0x82E03500
 
 auto_match/func_82E03500.cpp:
 	.pdata      start:0x8221B300 end:0x8221B308
 	.text       start:0x82E03500 end:0x82E03568
 
-Havok/Common/SceneData/Selection/hkxNodeSelectionSetClass/func_82E03568.cpp:
-	.text       start:0x82E03568 end:0x82E0357C
-
-Havok/Common/SceneData/Selection/hkxNodeSelectionSetClass/func_82E03580.c:
-	.text       start:0x82E03580 end:0x82E0358C
-
-Havok/Common/SceneData/Selection/hkxNodeSelectionSetClass/func_82E03590.cpp:
-	.text       start:0x82E03590 end:0x82E035B4
-
-Havok/Common/SceneData/Selection/hkxNodeSelectionSetClass/func_82E035B8.cpp:
+Havok/Common/SceneData/Selection/hkxNodeSelectionSetClass.cpp:
 	.pdata      start:0x8221B308 end:0x8221B310
-	.text       start:0x82E035B8 end:0x82E035F0
+	.text       start:0x82E03568 end:0x82E035F0
 
 auto_match/func_82E035F0.cpp:
 	.pdata      start:0x8221B310 end:0x8221B318
@@ -154058,19 +153481,9 @@ auto_match/func_82E03698.cpp:
 	.pdata      start:0x8221B318 end:0x8221B320
 	.text       start:0x82E03698 end:0x82E03700
 
-Havok/Common/SceneData/Scene/hkxSceneClass/func_82E03700.cpp:
-	.text       start:0x82E03700 end:0x82E03714
-
-Havok/Common/SceneData/Scene/hkxSceneClass/func_82E03718.c:
-	.text       start:0x82E03718 end:0x82E03724
-
-Havok/Common/SceneData/Scene/hkxSceneClass/func_82E03728.cpp:
-	.pdata      start:0x8221B320 end:0x8221B328
-	.text       start:0x82E03728 end:0x82E03784
-
-Havok/Common/SceneData/Scene/hkxSceneClass/func_82E03788.cpp:
-	.pdata      start:0x8221B328 end:0x8221B330
-	.text       start:0x82E03788 end:0x82E037D8
+Havok/Common/SceneData/Scene/hkxSceneClass.cpp:
+	.pdata      start:0x8221B320 end:0x8221B330
+	.text       start:0x82E03700 end:0x82E037D8
 
 auto_match/func_82E037D8.cpp:
 	.pdata      start:0x8221B330 end:0x8221B338
@@ -154112,14 +153525,8 @@ auto_match/func_82E03CB0.cpp:
 	.pdata      start:0x8221B360 end:0x8221B368
 	.text       start:0x82E03CB0 end:0x82E03D18
 
-Havok/Common/SceneData/Material/hkxTextureFileClass/func_82E03D18.cpp:
-	.text       start:0x82E03D18 end:0x82E03D2C
-
-Havok/Common/SceneData/Material/hkxTextureFileClass/func_82E03D30.c:
-	.text       start:0x82E03D30 end:0x82E03D3C
-
-Havok/Common/SceneData/Material/hkxTextureFileClass/func_82E03D40.c:
-	.text       start:0x82E03D40 end:0x82E03D50
+Havok/Common/SceneData/Material/hkxTextureFileClass.cpp:
+	.text       start:0x82E03D18 end:0x82E03D50
 
 auto_match/func_82E03D50.c:
 	.pdata      start:0x8221B368 end:0x8221B370
@@ -154133,19 +153540,9 @@ auto_match/func_82E03DE8.cpp:
 	.pdata      start:0x8221B378 end:0x8221B380
 	.text       start:0x82E03DE8 end:0x82E03E70
 
-Havok/Common/SceneData/Material/hkxTextureInplaceClass/func_82E03E70.cpp:
-	.text       start:0x82E03E70 end:0x82E03E84
-
-Havok/Common/SceneData/Material/hkxTextureInplaceClass/func_82E03E88.c:
-	.text       start:0x82E03E88 end:0x82E03E94
-
-Havok/Common/SceneData/Material/hkxTextureInplaceClass/func_82E03E98.cpp:
-	.pdata      start:0x8221B380 end:0x8221B388
-	.text       start:0x82E03E98 end:0x82E03EF4
-
-Havok/Common/SceneData/Material/hkxTextureInplaceClass/func_82E03EF8.cpp:
-	.pdata      start:0x8221B388 end:0x8221B390
-	.text       start:0x82E03EF8 end:0x82E03F48
+Havok/Common/SceneData/Material/hkxTextureInplaceClass.cpp:
+	.pdata      start:0x8221B380 end:0x8221B390
+	.text       start:0x82E03E70 end:0x82E03F48
 
 auto_match/func_82E03F48.cpp:
 	.pdata      start:0x8221B390 end:0x8221B398
@@ -154169,11 +153566,8 @@ auto_match/func_82E040F0.cpp:
 auto_match/func_82E04158.c:
 	.text       start:0x82E04158 end:0x82E04164
 
-Havok/Common/SceneData/Mesh/hkxVertexBufferClass/func_82E04168.c:
-	.text       start:0x82E04168 end:0x82E04178
-
-Havok/Common/SceneData/Mesh/hkxVertexBufferClass/func_82E04178.cpp:
-	.text       start:0x82E04178 end:0x82E0418C
+Havok/Common/SceneData/Mesh/hkxVertexBufferClass.cpp:
+	.text       start:0x82E04168 end:0x82E0418C
 
 auto_match/func_82E04190.c:
 	.pdata      start:0x8221B3B0 end:0x8221B3B8
@@ -200530,25 +199924,25 @@ Havok/Common/Base/Types/Geometry/LocalFrame/hkLocalFrameClass/func_8312ADE8.cpp:
 	.pdata      start:0x8222B2A0 end:0x8222B2A8
 	.text       start:0x8312ADE8 end:0x8312AE50
 
-auto_match/func_8312AE50.cpp:
+Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_8312AE50.cpp:
 	.pdata      start:0x8222B2A8 end:0x8222B2B0
 	.text       start:0x8312AE50 end:0x8312AEC0
 
-auto_match/func_8312AEC0.cpp:
+Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_8312AEC0.cpp:
 	.pdata      start:0x8222B2B0 end:0x8222B2B8
 	.text       start:0x8312AEC0 end:0x8312AF30
 
-auto_match/func_8312AF30.c:
+Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_8312AF30.c:
 	.text       start:0x8312AF30 end:0x8312AF48
 
-auto_match/func_8312AF48.cpp:
+Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_8312AF48.cpp:
 	.pdata      start:0x8222B2B8 end:0x8222B2C0
 	.text       start:0x8312AF48 end:0x8312AFBC
 
-auto_match/func_8312AFC0.c:
+Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_8312AFC0.c:
 	.text       start:0x8312AFC0 end:0x8312AFD8
 
-auto_match/func_8312AFD8.cpp:
+Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/func_8312AFD8.cpp:
 	.pdata      start:0x8222B2C0 end:0x8222B2C8
 	.text       start:0x8312AFD8 end:0x8312B048
 
@@ -200556,19 +199950,19 @@ Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzerClass/fun
 	.pdata      start:0x8222B2C8 end:0x8222B2D0
 	.text       start:0x8312B048 end:0x8312B0C4
 
-auto_match/func_8312B0C8.cpp:
+Havok/Common/Base/System/Io/OStream/hkOStreamClass/func_8312B0C8.cpp:
 	.pdata      start:0x8222B2D0 end:0x8222B2D8
 	.text       start:0x8312B0C8 end:0x8312B13C
 
-auto_match/func_8312B140.cpp:
+Havok/Common/Base/Object/hkReferencedObjectClass/func_8312B140.cpp:
 	.pdata      start:0x8222B2D8 end:0x8222B2E0
 	.text       start:0x8312B140 end:0x8312B1BC
 
-auto_match/func_8312B1C0.cpp:
+Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass/func_8312B1C0.cpp:
 	.pdata      start:0x8222B2E0 end:0x8222B2E8
 	.text       start:0x8312B1C0 end:0x8312B230
 
-auto_match/func_8312B230.cpp:
+Havok/Common/Base/DebugUtil/TraceStream/hkTraceStreamClass/func_8312B230.cpp:
 	.pdata      start:0x8222B2E8 end:0x8222B2F0
 	.text       start:0x8312B230 end:0x8312B2B0
 
@@ -200580,65 +199974,65 @@ Havok/Common/Base/Types/Geometry/Aabb/hkAabbClass/func_8312B320.cpp:
 	.pdata      start:0x8222B2F8 end:0x8222B300
 	.text       start:0x8312B320 end:0x8312B390
 
-auto_match/func_8312B390.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B390.cpp:
 	.pdata      start:0x8222B300 end:0x8222B308
 	.text       start:0x8312B390 end:0x8312B400
 
-auto_match/func_8312B400.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B400.cpp:
 	.pdata      start:0x8222B308 end:0x8222B310
 	.text       start:0x8312B400 end:0x8312B470
 
-auto_match/func_8312B470.c:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B470.c:
 	.text       start:0x8312B470 end:0x8312B488
 
-auto_match/func_8312B488.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B488.cpp:
 	.pdata      start:0x8222B310 end:0x8222B318
 	.text       start:0x8312B488 end:0x8312B508
 
-auto_match/func_8312B508.c:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B508.c:
 	.text       start:0x8312B508 end:0x8312B520
 
-auto_match/func_8312B520.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B520.cpp:
 	.pdata      start:0x8222B318 end:0x8222B320
 	.text       start:0x8312B520 end:0x8312B594
 
-auto_match/func_8312B598.c:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B598.c:
 	.text       start:0x8312B598 end:0x8312B5B0
 
-auto_match/func_8312B5B0.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B5B0.cpp:
 	.pdata      start:0x8222B320 end:0x8222B328
 	.text       start:0x8312B5B0 end:0x8312B624
 
-auto_match/func_8312B628.c:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B628.c:
 	.text       start:0x8312B628 end:0x8312B640
 
-auto_match/func_8312B640.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B640.cpp:
 	.pdata      start:0x8222B328 end:0x8222B330
 	.text       start:0x8312B640 end:0x8312B6B4
 
-auto_match/func_8312B6B8.c:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B6B8.c:
 	.text       start:0x8312B6B8 end:0x8312B6D0
 
-auto_match/func_8312B6D0.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B6D0.cpp:
 	.pdata      start:0x8222B330 end:0x8222B338
 	.text       start:0x8312B6D0 end:0x8312B744
 
-auto_match/func_8312B748.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B748.cpp:
 	.pdata      start:0x8222B338 end:0x8222B340
 	.text       start:0x8312B748 end:0x8312B7B8
 
-auto_match/func_8312B7B8.c:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B7B8.c:
 	.text       start:0x8312B7B8 end:0x8312B7D0
 
-auto_match/func_8312B7D0.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B7D0.cpp:
 	.pdata      start:0x8222B340 end:0x8222B348
 	.text       start:0x8312B7D0 end:0x8312B844
 
-auto_match/func_8312B848.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B848.cpp:
 	.pdata      start:0x8222B348 end:0x8222B350
 	.text       start:0x8312B848 end:0x8312B8B8
 
-auto_match/func_8312B8B8.cpp:
+Havok/Common/Base/Reflection/Attributes/hkAttributesClass/func_8312B8B8.cpp:
 	.pdata      start:0x8222B350 end:0x8222B358
 	.text       start:0x8312B8B8 end:0x8312B928
 
@@ -200653,7 +200047,7 @@ Havok/Common/Base/Reflection/hkClassClass/func_8312B9B0.cpp:
 	.pdata      start:0x8222B360 end:0x8222B368
 	.text       start:0x8312B9B0 end:0x8312BA24
 
-auto_match/func_8312BA28.cpp:
+Havok/Common/Base/Reflection/hkClassEnumClass/func_8312BA28.cpp:
 	.pdata      start:0x8222B368 end:0x8222B370
 	.text       start:0x8312BA28 end:0x8312BA98
 
@@ -200683,7 +200077,7 @@ Havok/Common/Base/Types/Physics/ContactPoint/hkContactPointMaterialClass/func_83
 	.pdata      start:0x8222B390 end:0x8222B398
 	.text       start:0x8312BCA0 end:0x8312BD14
 
-auto_match/func_8312BD18.cpp:
+Havok/Common/Base/Reflection/hkCustomAttributesClass/func_8312BD18.cpp:
 	.pdata      start:0x8222B398 end:0x8222B3A0
 	.text       start:0x8312BD18 end:0x8312BD88
 
@@ -200691,7 +200085,7 @@ Havok/Common/Base/Reflection/hkCustomAttributesClass/func_8312BD88.cpp:
 	.pdata      start:0x8222B3A0 end:0x8222B3A8
 	.text       start:0x8312BD88 end:0x8312BDF8
 
-auto_match/func_8312BDF8.cpp:
+Havok/Common/Base/Types/Geometry/hkGeometryClass/func_8312BDF8.cpp:
 	.pdata      start:0x8222B3A8 end:0x8222B3B0
 	.text       start:0x8312BDF8 end:0x8312BE68
 
@@ -200794,17 +200188,17 @@ Havok/Common/GeometryUtilities/Mesh/hkMeshMaterialClass/func_8312CA10.cpp:
 	.pdata      start:0x8222B438 end:0x8222B440
 	.text       start:0x8312CA10 end:0x8312CA78
 
-auto_match/func_8312CA78.c:
+Havok/Common/GeometryUtilities/Mesh/hkMeshShapeClass/func_8312CA78.c:
 	.text       start:0x8312CA78 end:0x8312CA9C
 
-auto_match/func_8312CAA0.cpp:
+Havok/Common/GeometryUtilities/Mesh/hkMeshShapeClass/func_8312CAA0.cpp:
 	.pdata      start:0x8222B440 end:0x8222B448
 	.text       start:0x8312CAA0 end:0x8312CB20
 
-auto_match/func_8312CB20.c:
+Havok/Common/GeometryUtilities/Mesh/hkMeshShapeClass/func_8312CB20.c:
 	.text       start:0x8312CB20 end:0x8312CB44
 
-auto_match/func_8312CB48.cpp:
+Havok/Common/GeometryUtilities/Mesh/hkMeshShapeClass/func_8312CB48.cpp:
 	.pdata      start:0x8222B448 end:0x8222B450
 	.text       start:0x8312CB48 end:0x8312CBBC
 
@@ -200816,15 +200210,15 @@ Havok/Common/GeometryUtilities/Mesh/hkMeshVertexBufferClass/func_8312CC30.cpp:
 	.pdata      start:0x8222B458 end:0x8222B460
 	.text       start:0x8312CC30 end:0x8312CC9C
 
-auto_match/func_8312CCA0.cpp:
+Havok/Physics/Collide/Shape/Convex/Box/hkpBoxShapeClass/func_8312CCA0.cpp:
 	.pdata      start:0x8222B460 end:0x8222B468
 	.text       start:0x8312CCA0 end:0x8312CD1C
 
-auto_match/func_8312CD20.cpp:
+Havok/Physics/Collide/Shape/Misc/Bv/hkpBvShapeClass/func_8312CD20.cpp:
 	.pdata      start:0x8222B468 end:0x8222B470
 	.text       start:0x8312CD20 end:0x8312CD9C
 
-auto_match/func_8312CDA0.cpp:
+Havok/Physics/Collide/Shape/Convex/Capsule/hkpCapsuleShapeClass/func_8312CDA0.cpp:
 	.pdata      start:0x8222B470 end:0x8222B478
 	.text       start:0x8312CDA0 end:0x8312CE20
 
@@ -200836,15 +200230,15 @@ Havok/Physics/Collide/Filter/List/hkpCollisionFilterListClass/func_8312CEA0.cpp:
 	.pdata      start:0x8222B480 end:0x8222B488
 	.text       start:0x8312CEA0 end:0x8312CEFC
 
-auto_match/func_8312CF00.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/CompressedMesh/hkpCompressedMeshShapeClass/func_8312CF00.cpp:
 	.pdata      start:0x8222B488 end:0x8222B490
 	.text       start:0x8312CF00 end:0x8312CF74
 
-auto_match/func_8312CF78.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/CompressedMesh/hkpCompressedMeshShapeClass/func_8312CF78.cpp:
 	.pdata      start:0x8222B490 end:0x8222B498
 	.text       start:0x8312CF78 end:0x8312CFEC
 
-auto_match/func_8312CFF0.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/CompressedMesh/hkpCompressedMeshShapeClass/func_8312CFF0.cpp:
 	.pdata      start:0x8222B498 end:0x8222B4A0
 	.text       start:0x8312CFF0 end:0x8312D064
 
@@ -200859,11 +200253,11 @@ Havok/Physics/Collide/Shape/Compound/Collection/CompressedMesh/hkpCompressedMesh
 	.pdata      start:0x8222B4A8 end:0x8222B4B0
 	.text       start:0x8312D110 end:0x8312D16C
 
-auto_match/func_8312D170.cpp:
+Havok/Physics/Collide/Shape/HeightField/CompressedSampledHeightField/hkpCompressedSampledHeightFieldShapeClass/func_8312D170.cpp:
 	.pdata      start:0x8222B4B0 end:0x8222B4B8
 	.text       start:0x8312D170 end:0x8312D1EC
 
-auto_match/func_8312D1F0.cpp:
+Havok/Physics/Collide/Shape/Misc/ConvexList/hkpConvexListShapeClass/func_8312D1F0.cpp:
 	.pdata      start:0x8222B4B8 end:0x8222B4C0
 	.text       start:0x8312D1F0 end:0x8312D26C
 
@@ -200875,19 +200269,19 @@ Havok/Physics/Collide/Shape/Deprecated/ConvexPieceMesh/hkpConvexPieceMeshShapeCl
 	.pdata      start:0x8222B4C8 end:0x8222B4D0
 	.text       start:0x8312D2F0 end:0x8312D34C
 
-auto_match/func_8312D350.cpp:
+Havok/Physics/Collide/Shape/Convex/ConvexTransform/hkpConvexTransformShapeClass/func_8312D350.cpp:
 	.pdata      start:0x8222B4D0 end:0x8222B4D8
 	.text       start:0x8312D350 end:0x8312D3CC
 
-auto_match/func_8312D3D0.cpp:
+Havok/Physics/Collide/Shape/Convex/ConvexTranslate/hkpConvexTranslateShapeClass/func_8312D3D0.cpp:
 	.pdata      start:0x8222B4D8 end:0x8222B4E0
 	.text       start:0x8312D3D0 end:0x8312D44C
 
-auto_match/func_8312D450.cpp:
+Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesConnectivityClass/func_8312D450.cpp:
 	.pdata      start:0x8222B4E0 end:0x8222B4E8
 	.text       start:0x8312D450 end:0x8312D4CC
 
-auto_match/func_8312D4D0.cpp:
+Havok/Physics/Collide/Shape/Convex/ConvexVertices/hkpConvexVerticesShapeClass/func_8312D4D0.cpp:
 	.pdata      start:0x8222B4E8 end:0x8222B4F0
 	.text       start:0x8312D4D0 end:0x8312D540
 
@@ -200907,25 +200301,25 @@ Havok/Physics/Collide/Shape/Convex/Cylinder/hkpCylinderShapeClass/func_8312D6A0.
 	.pdata      start:0x8222B508 end:0x8222B510
 	.text       start:0x8312D6A0 end:0x8312D6FC
 
-auto_match/func_8312D700.cpp:
+Havok/Physics/Collide/Filter/DefaultConvexList/hkpDefaultConvexListFilterClass/func_8312D700.cpp:
 	.pdata      start:0x8222B510 end:0x8222B518
 	.text       start:0x8312D700 end:0x8312D768
 
-auto_match/func_8312D768.c:
+Havok/Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShapeClass/func_8312D768.c:
 	.text       start:0x8312D768 end:0x8312D78C
 
-auto_match/func_8312D790.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShapeClass/func_8312D790.cpp:
 	.pdata      start:0x8222B518 end:0x8222B520
 	.text       start:0x8312D790 end:0x8312D800
 
-auto_match/func_8312D800.c:
+Havok/Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShapeClass/func_8312D800.c:
 	.text       start:0x8312D800 end:0x8312D818
 
-auto_match/func_8312D818.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShapeClass/func_8312D818.cpp:
 	.pdata      start:0x8222B520 end:0x8222B528
 	.text       start:0x8312D818 end:0x8312D898
 
-auto_match/func_8312D898.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/ExtendedMeshShape/hkpExtendedMeshShapeClass/func_8312D898.cpp:
 	.pdata      start:0x8222B528 end:0x8222B530
 	.text       start:0x8312D898 end:0x8312D918
 
@@ -200956,7 +200350,7 @@ Havok/Physics/Collide/Filter/Group/hkpGroupFilterClass/func_8312DB60.cpp:
 	.pdata      start:0x8222B558 end:0x8222B560
 	.text       start:0x8312DB60 end:0x8312DBBC
 
-auto_match/func_8312DBC0.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/List/hkpListShapeClass/func_8312DBC0.cpp:
 	.pdata      start:0x8222B560 end:0x8222B568
 	.text       start:0x8312DBC0 end:0x8312DC30
 
@@ -200968,10 +200362,10 @@ Havok/Physics/Collide/Shape/Compound/Collection/List/hkpListShapeClass/func_8312
 	.pdata      start:0x8222B570 end:0x8222B578
 	.text       start:0x8312DCB0 end:0x8312DD0C
 
-auto_match/func_8312DD10.c:
+Havok/Physics/Collide/Shape/Deprecated/Mesh/hkpMeshShapeClass/func_8312DD10.c:
 	.text       start:0x8312DD10 end:0x8312DD34
 
-auto_match/func_8312DD38.cpp:
+Havok/Physics/Collide/Shape/Deprecated/Mesh/hkpMeshShapeClass/func_8312DD38.cpp:
 	.pdata      start:0x8222B578 end:0x8222B580
 	.text       start:0x8312DD38 end:0x8312DDB8
 
@@ -200998,15 +200392,15 @@ Havok/Physics/Collide/Shape/Compound/Tree/Mopp/hkpMoppBvTreeShapeClass/func_8312
 	.pdata      start:0x8222B5A0 end:0x8222B5A8
 	.text       start:0x8312DFB0 end:0x8312E00C
 
-auto_match/func_8312E010.cpp:
+Havok/Physics/Collide/Shape/Misc/MultiRay/hkpMultiRayShapeClass/func_8312E010.cpp:
 	.pdata      start:0x8222B5A8 end:0x8222B5B0
 	.text       start:0x8312E010 end:0x8312E080
 
-auto_match/func_8312E080.cpp:
+Havok/Physics/Collide/Shape/Misc/MultiRay/hkpMultiRayShapeClass/func_8312E080.cpp:
 	.pdata      start:0x8222B5B0 end:0x8222B5B8
 	.text       start:0x8312E080 end:0x8312E0FC
 
-auto_match/func_8312E100.cpp:
+Havok/Physics/Collide/Shape/Deprecated/MultiSphere/hkpMultiSphereShapeClass/func_8312E100.cpp:
 	.pdata      start:0x8222B5B8 end:0x8222B5C0
 	.text       start:0x8312E100 end:0x8312E17C
 
@@ -201018,19 +200412,19 @@ Havok/Physics/Collide/Filter/Null/hkpNullCollisionFilterClass/func_8312E1E8.cpp:
 	.pdata      start:0x8222B5C8 end:0x8222B5D0
 	.text       start:0x8312E1E8 end:0x8312E244
 
-auto_match/func_8312E248.cpp:
+Havok/Physics/Collide/Shape/HeightField/Plane/hkpPlaneShapeClass/func_8312E248.cpp:
 	.pdata      start:0x8222B5D0 end:0x8222B5D8
 	.text       start:0x8312E248 end:0x8312E2C4
 
-auto_match/func_8312E2C8.cpp:
+Havok/Physics/Collide/Shape/Compound/Tree/Mopp/Modifiers/hkpRemoveTerminalsMoppModifierClass/func_8312E2C8.cpp:
 	.pdata      start:0x8222B5D8 end:0x8222B5E0
 	.text       start:0x8312E2C8 end:0x8312E344
 
-auto_match/func_8312E348.cpp:
+Havok/Physics/Collide/Util/ShapeInfo/hkpShapeInfoClass/func_8312E348.cpp:
 	.pdata      start:0x8222B5E0 end:0x8222B5E8
 	.text       start:0x8312E348 end:0x8312E3C4
 
-auto_match/func_8312E3C8.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/SimpleMesh/hkpSimpleMeshShapeClass/func_8312E3C8.cpp:
 	.pdata      start:0x8222B5E8 end:0x8222B5F0
 	.text       start:0x8312E3C8 end:0x8312E438
 
@@ -201045,19 +200439,19 @@ Havok/Physics/Collide/Shape/Compound/Collection/SimpleMesh/hkpSimpleMeshShapeCla
 	.pdata      start:0x8222B5F8 end:0x8222B600
 	.text       start:0x8312E4D0 end:0x8312E52C
 
-auto_match/func_8312E530.cpp:
+Havok/Physics/Collide/Shape/hkpShapeContainerClass/func_8312E530.cpp:
 	.pdata      start:0x8222B600 end:0x8222B608
 	.text       start:0x8312E530 end:0x8312E594
 
-auto_match/func_8312E598.cpp:
+Havok/Physics/Collide/Shape/hkpShapeContainerClass/func_8312E598.cpp:
 	.pdata      start:0x8222B608 end:0x8222B610
 	.text       start:0x8312E598 end:0x8312E614
 
-auto_match/func_8312E618.cpp:
+Havok/Physics/Collide/Shape/Convex/Sphere/hkpSphereShapeClass/func_8312E618.cpp:
 	.pdata      start:0x8222B610 end:0x8222B618
 	.text       start:0x8312E618 end:0x8312E694
 
-auto_match/func_8312E698.cpp:
+Havok/Physics/Collide/Shape/Compound/Collection/StorageExtendedMesh/hkpStorageExtendedMeshShapeClass/func_8312E698.cpp:
 	.pdata      start:0x8222B618 end:0x8222B620
 	.text       start:0x8312E698 end:0x8312E718
 
@@ -201101,15 +200495,15 @@ Havok/Physics/Collide/Shape/Deprecated/StorageMesh/hkpStorageMeshShapeClass/func
 	.pdata      start:0x8222B668 end:0x8222B670
 	.text       start:0x8312EB18 end:0x8312EB74
 
-auto_match/func_8312EB78.cpp:
+Havok/Physics/Collide/Shape/HeightField/StorageSampledHeightField/hkpStorageSampledHeightFieldShapeClass/func_8312EB78.cpp:
 	.pdata      start:0x8222B670 end:0x8222B678
 	.text       start:0x8312EB78 end:0x8312EBF4
 
-auto_match/func_8312EBF8.cpp:
+Havok/Physics/Collide/Shape/Misc/Transform/hkpTransformShapeClass/func_8312EBF8.cpp:
 	.pdata      start:0x8222B678 end:0x8222B680
 	.text       start:0x8312EBF8 end:0x8312EC74
 
-auto_match/func_8312EC78.cpp:
+Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeightFieldBvTreeShapeClass/func_8312EC78.cpp:
 	.pdata      start:0x8222B680 end:0x8222B688
 	.text       start:0x8312EC78 end:0x8312ECF4
 
@@ -201121,14 +200515,14 @@ Havok/Physics/Collide/Shape/HeightField/TriSampledHeightField/hkpTriSampledHeigh
 	.pdata      start:0x8222B690 end:0x8222B698
 	.text       start:0x8312ED78 end:0x8312EDD4
 
-auto_match/func_8312EDD8.c:
+Havok/Physics/Collide/Shape/Convex/Triangle/hkpTriangleShapeClass/func_8312EDD8.c:
 	.text       start:0x8312EDD8 end:0x8312EDF0
 
-auto_match/func_8312EDF0.cpp:
+Havok/Physics/Collide/Shape/Convex/Triangle/hkpTriangleShapeClass/func_8312EDF0.cpp:
 	.pdata      start:0x8222B698 end:0x8222B6A0
 	.text       start:0x8312EDF0 end:0x8312EE6C
 
-auto_match/func_8312EE70.cpp:
+Havok/Physics/Internal/Collide/Agent3/Machine/1n/hkpAgent1nTrackClass/func_8312EE70.cpp:
 	.pdata      start:0x8222B6A0 end:0x8222B6A8
 	.text       start:0x8312EE70 end:0x8312EEE0
 
@@ -201140,7 +200534,7 @@ Havok/Physics/Collide/Agent/Collidable/hkpCdBodyClass/func_8312EF50.cpp:
 	.pdata      start:0x8222B6B0 end:0x8222B6B8
 	.text       start:0x8312EF50 end:0x8312EFC4
 
-auto_match/func_8312EFC8.cpp:
+Havok/Physics/Collide/Agent/Collidable/hkpCollidableClass/func_8312EFC8.cpp:
 	.pdata      start:0x8222B6B8 end:0x8222B6C0
 	.text       start:0x8312EFC8 end:0x8312F038
 
@@ -201251,15 +200645,15 @@ Havok/Physics/Dynamics/Phantom/hkpAabbPhantomClass/func_8312FAC0.cpp:
 	.pdata      start:0x8222B770 end:0x8222B778
 	.text       start:0x8312FAC0 end:0x8312FB1C
 
-auto_match/func_8312FB20.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/BallAndSocket/hkpBallAndSocketConstraintDataClass/func_8312FB20.cpp:
 	.pdata      start:0x8222B778 end:0x8222B780
 	.text       start:0x8312FB20 end:0x8312FB90
 
-auto_match/func_8312FB90.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/BallAndSocket/hkpBallAndSocketConstraintDataClass/func_8312FB90.cpp:
 	.pdata      start:0x8222B780 end:0x8222B788
 	.text       start:0x8312FB90 end:0x8312FC0C
 
-auto_match/func_8312FC10.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/BallSocket/hkpBallSocketChainDataClass/func_8312FC10.cpp:
 	.pdata      start:0x8222B788 end:0x8222B790
 	.text       start:0x8312FC10 end:0x8312FC80
 
@@ -201271,7 +200665,7 @@ Havok/Physics/Dynamics/Constraint/Chain/BallSocket/hkpBallSocketChainDataClass/f
 	.pdata      start:0x8222B798 end:0x8222B7A0
 	.text       start:0x8312FD00 end:0x8312FD5C
 
-auto_match/func_8312FD60.cpp:
+Havok/Physics/Dynamics/Motion/Rigid/hkpBoxMotionClass/func_8312FD60.cpp:
 	.pdata      start:0x8222B7A0 end:0x8222B7A8
 	.text       start:0x8312FD60 end:0x8312FDC8
 
@@ -201291,14 +200685,14 @@ Havok/Physics/Dynamics/Phantom/hkpCachingShapePhantomClass/func_8312FF28.cpp:
 	.pdata      start:0x8222B7C0 end:0x8222B7C8
 	.text       start:0x8312FF28 end:0x8312FF84
 
-auto_match/func_8312FF88.c:
+Havok/Physics/Dynamics/Constraint/Motor/Callback/hkpCallbackConstraintMotorClass/func_8312FF88.c:
 	.text       start:0x8312FF88 end:0x8312FFA0
 
-auto_match/func_8312FFA0.cpp:
+Havok/Physics/Dynamics/Constraint/Motor/Callback/hkpCallbackConstraintMotorClass/func_8312FFA0.cpp:
 	.pdata      start:0x8222B7C8 end:0x8222B7D0
 	.text       start:0x8312FFA0 end:0x83130020
 
-auto_match/func_83130020.cpp:
+Havok/Physics/Dynamics/Motion/Rigid/hkpCharacterMotionClass/func_83130020.cpp:
 	.pdata      start:0x8222B7D0 end:0x8222B7D8
 	.text       start:0x83130020 end:0x83130088
 
@@ -201318,7 +200712,7 @@ Havok/Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstanceActionClass/fu
 	.pdata      start:0x8222B7F0 end:0x8222B7F8
 	.text       start:0x83130208 end:0x83130274
 
-auto_match/func_83130278.cpp:
+Havok/Physics/Dynamics/Constraint/hkpConstraintInstanceClass/func_83130278.cpp:
 	.pdata      start:0x8222B7F8 end:0x8222B800
 	.text       start:0x83130278 end:0x831302EC
 
@@ -201333,19 +200727,19 @@ Havok/Physics/Dynamics/Constraint/hkpConstraintInstanceClass/func_83130398.cpp:
 	.pdata      start:0x8222B808 end:0x8222B810
 	.text       start:0x83130398 end:0x83130410
 
-auto_match/func_83130410.cpp:
+Havok/Physics/Dynamics/World/Memory/Default/hkpDefaultWorldMemoryWatchDogClass/func_83130410.cpp:
 	.pdata      start:0x8222B810 end:0x8222B818
 	.text       start:0x83130410 end:0x83130484
 
-auto_match/func_83130488.cpp:
+Havok/Physics/Dynamics/Entity/hkpEntityClass/func_83130488.cpp:
 	.pdata      start:0x8222B818 end:0x8222B820
 	.text       start:0x83130488 end:0x831304FC
 
-auto_match/func_83130500.cpp:
+Havok/Physics/Dynamics/Entity/hkpEntityClass/func_83130500.cpp:
 	.pdata      start:0x8222B820 end:0x8222B828
 	.text       start:0x83130500 end:0x83130570
 
-auto_match/func_83130570.cpp:
+Havok/Physics/Dynamics/Entity/hkpEntityClass/func_83130570.cpp:
 	.pdata      start:0x8222B828 end:0x8222B830
 	.text       start:0x83130570 end:0x831305E0
 
@@ -201357,7 +200751,7 @@ Havok/Physics/Dynamics/Entity/hkpEntityClass/func_83130660.cpp:
 	.pdata      start:0x8222B838 end:0x8222B840
 	.text       start:0x83130660 end:0x831306BC
 
-auto_match/func_831306C0.cpp:
+Havok/Physics/Dynamics/Motion/Rigid/hkpFixedRigidMotionClass/func_831306C0.cpp:
 	.pdata      start:0x8222B840 end:0x8222B848
 	.text       start:0x831306C0 end:0x83130728
 
@@ -201369,19 +200763,19 @@ Havok/Physics/Dynamics/Constraint/ConstraintKit/hkpGenericConstraintDataClass/fu
 	.pdata      start:0x8222B850 end:0x8222B858
 	.text       start:0x831307A8 end:0x83130804
 
-auto_match/func_83130808.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/Hinge/hkpHingeConstraintDataClass/func_83130808.cpp:
 	.pdata      start:0x8222B858 end:0x8222B860
 	.text       start:0x83130808 end:0x83130878
 
-auto_match/func_83130878.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/Hinge/hkpHingeConstraintDataClass/func_83130878.cpp:
 	.pdata      start:0x8222B860 end:0x8222B868
 	.text       start:0x83130878 end:0x831308F4
 
-auto_match/func_831308F8.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/HingeLimits/hkpHingeLimitsDataClass/func_831308F8.cpp:
 	.pdata      start:0x8222B868 end:0x8222B870
 	.text       start:0x831308F8 end:0x83130968
 
-auto_match/func_83130968.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/HingeLimits/hkpHingeLimitsDataClass/func_83130968.cpp:
 	.pdata      start:0x8222B870 end:0x8222B878
 	.text       start:0x83130968 end:0x831309E4
 
@@ -201393,15 +200787,15 @@ Havok/Physics/Dynamics/Motion/Rigid/hkpKeyframedRigidMotionClass/func_83130A50.c
 	.pdata      start:0x8222B880 end:0x8222B888
 	.text       start:0x83130A50 end:0x83130AB8
 
-auto_match/func_83130AB8.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/LimitedHinge/hkpLimitedHingeConstraintDataClass/func_83130AB8.cpp:
 	.pdata      start:0x8222B888 end:0x8222B890
 	.text       start:0x83130AB8 end:0x83130B28
 
-auto_match/func_83130B28.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/LimitedHinge/hkpLimitedHingeConstraintDataClass/func_83130B28.cpp:
 	.pdata      start:0x8222B890 end:0x8222B898
 	.text       start:0x83130B28 end:0x83130BA4
 
-auto_match/func_83130BA8.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpLinearParametricCurveClass/func_83130BA8.cpp:
 	.pdata      start:0x8222B898 end:0x8222B8A0
 	.text       start:0x83130BA8 end:0x83130C24
 
@@ -201421,26 +200815,26 @@ Havok/Physics/Dynamics/World/hkpPhysicsSystemClass/func_83130D88.cpp:
 	.pdata      start:0x8222B8B8 end:0x8222B8C0
 	.text       start:0x83130D88 end:0x83130DF0
 
-auto_match/func_83130DF0.c:
+Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintDataClass/func_83130DF0.c:
 	.text       start:0x83130DF0 end:0x83130E08
 
-auto_match/func_83130E08.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/PointToPath/hkpPointToPathConstraintDataClass/func_83130E08.cpp:
 	.pdata      start:0x8222B8C0 end:0x8222B8C8
 	.text       start:0x83130E08 end:0x83130E88
 
-auto_match/func_83130E88.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/PointToPlane/hkpPointToPlaneConstraintDataClass/func_83130E88.cpp:
 	.pdata      start:0x8222B8C8 end:0x8222B8D0
 	.text       start:0x83130E88 end:0x83130EF8
 
-auto_match/func_83130EF8.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/PointToPlane/hkpPointToPlaneConstraintDataClass/func_83130EF8.cpp:
 	.pdata      start:0x8222B8D0 end:0x8222B8D8
 	.text       start:0x83130EF8 end:0x83130F74
 
-auto_match/func_83130F78.cpp:
+Havok/Physics/Dynamics/Constraint/Motor/Position/hkpPositionConstraintMotorClass/func_83130F78.cpp:
 	.pdata      start:0x8222B8D8 end:0x8222B8E0
 	.text       start:0x83130F78 end:0x83130FF4
 
-auto_match/func_83130FF8.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/Powered/hkpPoweredChainDataClass/func_83130FF8.cpp:
 	.pdata      start:0x8222B8E0 end:0x8222B8E8
 	.text       start:0x83130FF8 end:0x83131068
 
@@ -201452,35 +200846,35 @@ Havok/Physics/Dynamics/Constraint/Chain/Powered/hkpPoweredChainDataClass/func_83
 	.pdata      start:0x8222B8F0 end:0x8222B8F8
 	.text       start:0x831310E0 end:0x8313113C
 
-auto_match/func_83131140.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/Prismatic/hkpPrismaticConstraintDataClass/func_83131140.cpp:
 	.pdata      start:0x8222B8F8 end:0x8222B900
 	.text       start:0x83131140 end:0x831311B0
 
-auto_match/func_831311B0.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/Prismatic/hkpPrismaticConstraintDataClass/func_831311B0.cpp:
 	.pdata      start:0x8222B900 end:0x8222B908
 	.text       start:0x831311B0 end:0x8313122C
 
-auto_match/func_83131230.cpp:
+Havok/Physics/Dynamics/Constraint/Pulley/hkpPulleyConstraintDataClass/func_83131230.cpp:
 	.pdata      start:0x8222B908 end:0x8222B910
 	.text       start:0x83131230 end:0x831312A0
 
-auto_match/func_831312A0.cpp:
+Havok/Physics/Dynamics/Constraint/Pulley/hkpPulleyConstraintDataClass/func_831312A0.cpp:
 	.pdata      start:0x8222B910 end:0x8222B918
 	.text       start:0x831312A0 end:0x8313131C
 
-auto_match/func_83131320.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/Ragdoll/hkpRagdollConstraintDataClass/func_83131320.cpp:
 	.pdata      start:0x8222B918 end:0x8222B920
 	.text       start:0x83131320 end:0x83131390
 
-auto_match/func_83131390.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/Ragdoll/hkpRagdollConstraintDataClass/func_83131390.cpp:
 	.pdata      start:0x8222B920 end:0x8222B928
 	.text       start:0x83131390 end:0x8313140C
 
-auto_match/func_83131410.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/RagdollLimits/hkpRagdollLimitsDataClass/func_83131410.cpp:
 	.pdata      start:0x8222B928 end:0x8222B930
 	.text       start:0x83131410 end:0x83131480
 
-auto_match/func_83131480.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/RagdollLimits/hkpRagdollLimitsDataClass/func_83131480.cpp:
 	.pdata      start:0x8222B930 end:0x8222B938
 	.text       start:0x83131480 end:0x831314FC
 
@@ -201492,15 +200886,15 @@ Havok/Physics/Dynamics/Entity/hkpRigidBodyClass/func_83131568.cpp:
 	.pdata      start:0x8222B940 end:0x8222B948
 	.text       start:0x83131568 end:0x831315C8
 
-auto_match/func_831315C8.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/rotational/hkpRotationalConstraintDataClass/func_831315C8.cpp:
 	.pdata      start:0x8222B948 end:0x8222B950
 	.text       start:0x831315C8 end:0x83131638
 
-auto_match/func_83131638.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/rotational/hkpRotationalConstraintDataClass/func_83131638.cpp:
 	.pdata      start:0x8222B950 end:0x8222B958
 	.text       start:0x83131638 end:0x831316B4
 
-auto_match/func_831316B8.cpp:
+Havok/Physics/Dynamics/Phantom/hkpSimpleShapePhantomClass/func_831316B8.cpp:
 	.pdata      start:0x8222B958 end:0x8222B960
 	.text       start:0x831316B8 end:0x83131728
 
@@ -201512,22 +200906,22 @@ Havok/Physics/Dynamics/Phantom/hkpSimpleShapePhantomClass/func_831317A8.cpp:
 	.pdata      start:0x8222B968 end:0x8222B970
 	.text       start:0x831317A8 end:0x83131804
 
-auto_match/func_83131808.c:
+Havok/Physics/Dynamics/World/Simulation/hkpSimulationClass/func_83131808.c:
 	.text       start:0x83131808 end:0x83131820
 
-auto_match/func_83131820.cpp:
+Havok/Physics/Dynamics/World/Simulation/hkpSimulationClass/func_83131820.cpp:
 	.pdata      start:0x8222B970 end:0x8222B978
 	.text       start:0x83131820 end:0x8313189C
 
-auto_match/func_831318A0.cpp:
+Havok/Physics/Dynamics/Motion/Rigid/hkpSphereMotionClass/func_831318A0.cpp:
 	.pdata      start:0x8222B978 end:0x8222B980
 	.text       start:0x831318A0 end:0x83131908
 
-auto_match/func_83131908.cpp:
+Havok/Physics/Dynamics/Constraint/Motor/SpringDamper/hkpSpringDamperConstraintMotorClass/func_83131908.cpp:
 	.pdata      start:0x8222B980 end:0x8222B988
 	.text       start:0x83131908 end:0x83131984
 
-auto_match/func_83131988.cpp:
+Havok/Physics/Dynamics/Constraint/Chain/StiffSpring/hkpStiffSpringChainDataClass/func_83131988.cpp:
 	.pdata      start:0x8222B988 end:0x8222B990
 	.text       start:0x83131988 end:0x831319F8
 
@@ -201539,27 +200933,27 @@ Havok/Physics/Dynamics/Constraint/Chain/StiffSpring/hkpStiffSpringChainDataClass
 	.pdata      start:0x8222B998 end:0x8222B9A0
 	.text       start:0x83131A78 end:0x83131AD4
 
-auto_match/func_83131AD8.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/StiffSpring/hkpStiffSpringConstraintDataClass/func_83131AD8.cpp:
 	.pdata      start:0x8222B9A0 end:0x8222B9A8
 	.text       start:0x83131AD8 end:0x83131B48
 
-auto_match/func_83131B48.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/StiffSpring/hkpStiffSpringConstraintDataClass/func_83131B48.cpp:
 	.pdata      start:0x8222B9A8 end:0x8222B9B0
 	.text       start:0x83131B48 end:0x83131BC4
 
-auto_match/func_83131BC8.cpp:
+Havok/Physics/Dynamics/Motion/Rigid/ThinBoxMotion/hkpThinBoxMotionClass/func_83131BC8.cpp:
 	.pdata      start:0x8222B9B0 end:0x8222B9B8
 	.text       start:0x83131BC8 end:0x83131C30
 
-auto_match/func_83131C30.cpp:
+Havok/Physics/Dynamics/Constraint/Motor/Velocity/hkpVelocityConstraintMotorClass/func_83131C30.cpp:
 	.pdata      start:0x8222B9B8 end:0x8222B9C0
 	.text       start:0x83131C30 end:0x83131CAC
 
-auto_match/func_83131CB0.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/Wheel/hkpWheelConstraintDataClass/func_83131CB0.cpp:
 	.pdata      start:0x8222B9C0 end:0x8222B9C8
 	.text       start:0x83131CB0 end:0x83131D20
 
-auto_match/func_83131D20.cpp:
+Havok/Physics/Dynamics/Constraint/Bilateral/Wheel/hkpWheelConstraintDataClass/func_83131D20.cpp:
 	.pdata      start:0x8222B9C8 end:0x8222B9D0
 	.text       start:0x83131D20 end:0x83131D9C
 
@@ -201582,7 +200976,7 @@ Havok/Physics/Dynamics/World/hkpWorldCinfoClass/func_83131F40.cpp:
 	.pdata      start:0x8222B9E8 end:0x8222B9F0
 	.text       start:0x83131F40 end:0x83131F9C
 
-auto_match/func_83131FA0.cpp:
+Havok/Physics/Dynamics/Constraint/ConstraintKit/hkpGenericConstraintSchemeClass/func_83131FA0.cpp:
 	.pdata      start:0x8222B9F0 end:0x8222B9F8
 	.text       start:0x83131FA0 end:0x83132010
 
@@ -201597,7 +200991,7 @@ Havok/Physics/Dynamics/Common/hkpMaterialClass/func_83132098.cpp:
 	.pdata      start:0x8222BA00 end:0x8222BA08
 	.text       start:0x83132098 end:0x8313210C
 
-auto_match/func_83132110.cpp:
+Havok/Physics/Dynamics/Common/hkpPropertyClass/func_83132110.cpp:
 	.pdata      start:0x8222BA08 end:0x8222BA10
 	.text       start:0x83132110 end:0x83132180
 
@@ -201711,35 +201105,35 @@ Havok/Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtomClass/func_83132
 	.pdata      start:0x8222BAD8 end:0x8222BAE0
 	.text       start:0x83132DC8 end:0x83132E44
 
-auto_match/func_83132E48.cpp:
+Havok/Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtomClass/func_83132E48.cpp:
 	.pdata      start:0x8222BAE0 end:0x8222BAE8
 	.text       start:0x83132E48 end:0x83132EC4
 
-auto_match/func_83132EC8.cpp:
+Havok/Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtomClass/func_83132EC8.cpp:
 	.pdata      start:0x8222BAE8 end:0x8222BAF0
 	.text       start:0x83132EC8 end:0x83132F44
 
-auto_match/func_83132F48.cpp:
+Havok/Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtomClass/func_83132F48.cpp:
 	.pdata      start:0x8222BAF0 end:0x8222BAF8
 	.text       start:0x83132F48 end:0x83132FC8
 
-auto_match/func_83132FC8.cpp:
+Havok/Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtomClass/func_83132FC8.cpp:
 	.pdata      start:0x8222BAF8 end:0x8222BB00
 	.text       start:0x83132FC8 end:0x83133044
 
-auto_match/func_83133048.cpp:
+Havok/Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtomClass/func_83133048.cpp:
 	.pdata      start:0x8222BB00 end:0x8222BB08
 	.text       start:0x83133048 end:0x831330B0
 
-auto_match/func_831330B0.cpp:
+Havok/Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtomClass/func_831330B0.cpp:
 	.pdata      start:0x8222BB08 end:0x8222BB10
 	.text       start:0x831330B0 end:0x8313312C
 
-auto_match/func_83133130.cpp:
+Havok/Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtomClass/func_83133130.cpp:
 	.pdata      start:0x8222BB10 end:0x8222BB18
 	.text       start:0x83133130 end:0x83133198
 
-auto_match/func_83133198.cpp:
+Havok/Physics/ConstraintSolver/Constraint/Contact/hkpSimpleContactConstraintInfoClass/func_83133198.cpp:
 	.pdata      start:0x8222BB18 end:0x8222BB20
 	.text       start:0x83133198 end:0x83133208
 
@@ -201817,22 +201211,22 @@ Havok/Physics/Dynamics/World/Simulation/hkpSimulationIslandClass/func_831339C8.c
 	.pdata      start:0x8222BBA0 end:0x8222BBA8
 	.text       start:0x831339C8 end:0x83133A30
 
-auto_match/func_83133A30.cpp:
+Havok/Physics/Internal/Collide/ConvexPieceMesh/hkpConvexPieceStreamDataClass/func_83133A30.cpp:
 	.pdata      start:0x8222BBA8 end:0x8222BBB0
 	.text       start:0x83133A30 end:0x83133AAC
 
-auto_match/func_83133AB0.cpp:
+Havok/Physics/Internal/Collide/Mopp/Code/hkpMoppCodeClass/func_83133AB0.cpp:
 	.pdata      start:0x8222BBB0 end:0x8222BBB8
 	.text       start:0x83133AB0 end:0x83133B20
 
-auto_match/func_83133B20.cpp:
+Havok/Physics/Internal/Collide/Mopp/Code/hkpMoppCodeClass/func_83133B20.cpp:
 	.pdata      start:0x8222BBB8 end:0x8222BBC0
 	.text       start:0x83133B20 end:0x83133B90
 
-auto_match/func_83133B90.c:
+Havok/Physics/Internal/Collide/Mopp/Code/hkpMoppCodeClass/func_83133B90.c:
 	.text       start:0x83133B90 end:0x83133BA8
 
-auto_match/func_83133BA8.cpp:
+Havok/Physics/Internal/Collide/Mopp/Code/hkpMoppCodeClass/func_83133BA8.cpp:
 	.pdata      start:0x8222BBC0 end:0x8222BBC8
 	.text       start:0x83133BA8 end:0x83133C28
 
@@ -201856,7 +201250,7 @@ Havok/Physics/Utilities/Weapons/hkpBallGunClass/func_83133DF8.cpp:
 	.pdata      start:0x8222BBE8 end:0x8222BBF0
 	.text       start:0x83133DF8 end:0x83133E54
 
-auto_match/func_83133E58.cpp:
+Havok/Physics/Utilities/Collide/Filter/ConstrainedSystem/hkpConstrainedSystemFilterClass/func_83133E58.cpp:
 	.pdata      start:0x8222BBF0 end:0x8222BBF8
 	.text       start:0x83133E58 end:0x83133ED4
 
@@ -201868,19 +201262,19 @@ Havok/Physics/Utilities/Actions/Dashpot/hkpDashpotActionClass/func_83133F58.cpp:
 	.pdata      start:0x8222BC00 end:0x8222BC08
 	.text       start:0x83133F58 end:0x83133FC4
 
-auto_match/func_83133FC8.cpp:
+Havok/Physics/Utilities/Deprecated/DisableEntity/hkpDisableEntityCollisionFilterClass/func_83133FC8.cpp:
 	.pdata      start:0x8222BC08 end:0x8222BC10
 	.text       start:0x83133FC8 end:0x83134044
 
-auto_match/func_83134048.cpp:
+Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_83134048.cpp:
 	.pdata      start:0x8222BC10 end:0x8222BC18
 	.text       start:0x83134048 end:0x831340C8
 
-auto_match/func_831340C8.cpp:
+Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_831340C8.cpp:
 	.pdata      start:0x8222BC18 end:0x8222BC20
 	.text       start:0x831340C8 end:0x83134148
 
-auto_match/func_83134148.cpp:
+Havok/Physics/Utilities/Serialize/hkpDisplayBindingDataClass/func_83134148.cpp:
 	.pdata      start:0x8222BC20 end:0x8222BC28
 	.text       start:0x83134148 end:0x831341C8
 
@@ -201903,7 +201297,7 @@ Havok/Physics/Utilities/Weapons/hkpGravityGunClass/func_83134338.cpp:
 	.pdata      start:0x8222BC40 end:0x8222BC48
 	.text       start:0x83134338 end:0x83134394
 
-auto_match/func_83134398.cpp:
+Havok/Physics/Utilities/Deprecated/H1Group/hkpGroupCollisionFilterClass/func_83134398.cpp:
 	.pdata      start:0x8222BC48 end:0x8222BC50
 	.text       start:0x83134398 end:0x83134414
 
@@ -201931,7 +201325,7 @@ Havok/Physics/Utilities/Actions/MouseSpring/hkpMouseSpringActionClass/func_83134
 	.pdata      start:0x8222BC78 end:0x8222BC80
 	.text       start:0x83134660 end:0x831346CC
 
-auto_match/func_831346D0.cpp:
+Havok/Physics/Utilities/Serialize/hkpPhysicsDataClass/func_831346D0.cpp:
 	.pdata      start:0x8222BC80 end:0x8222BC88
 	.text       start:0x831346D0 end:0x8313474C
 
@@ -201943,15 +201337,15 @@ Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpPhysicsSystemWithContactsC
 	.pdata      start:0x8222BC90 end:0x8222BC98
 	.text       start:0x831347D0 end:0x8313483C
 
-auto_match/func_83134840.cpp:
+Havok/Physics/Utilities/Constraint/Chain/hkpPoweredChainMapperClass/func_83134840.cpp:
 	.pdata      start:0x8222BC98 end:0x8222BCA0
 	.text       start:0x83134840 end:0x831348B0
 
-auto_match/func_831348B0.cpp:
+Havok/Physics/Utilities/Constraint/Chain/hkpPoweredChainMapperClass/func_831348B0.cpp:
 	.pdata      start:0x8222BCA0 end:0x8222BCA8
 	.text       start:0x831348B0 end:0x83134920
 
-auto_match/func_83134920.cpp:
+Havok/Physics/Utilities/Constraint/Chain/hkpPoweredChainMapperClass/func_83134920.cpp:
 	.pdata      start:0x8222BCA8 end:0x8222BCB0
 	.text       start:0x83134920 end:0x8313499C
 
@@ -201990,19 +201384,19 @@ Havok/Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntryClas
 	.pdata      start:0x8222BCE8 end:0x8222BCF0
 	.text       start:0x83134CF0 end:0x83134D58
 
-auto_match/func_83134D58.cpp:
+Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerClass/func_83134D58.cpp:
 	.pdata      start:0x8222BCF0 end:0x8222BCF8
 	.text       start:0x83134D58 end:0x83134DD4
 
-auto_match/func_83134DD8.cpp:
+Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayMarkerListClass/func_83134DD8.cpp:
 	.pdata      start:0x8222BCF8 end:0x8222BD00
 	.text       start:0x83134DD8 end:0x83134E54
 
-auto_match/func_83134E58.cpp:
+Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayRbTransformsClass/func_83134E58.cpp:
 	.pdata      start:0x8222BD00 end:0x8222BD08
 	.text       start:0x83134E58 end:0x83134EC8
 
-auto_match/func_83134EC8.cpp:
+Havok/Physics/Utilities/Serialize/Display/hkpSerializedDisplayRbTransformsClass/func_83134EC8.cpp:
 	.pdata      start:0x8222BD08 end:0x8222BD10
 	.text       start:0x83134EC8 end:0x83134F44
 
@@ -202022,75 +201416,75 @@ Havok/Physics/Utilities/Dynamics/Inertia/hkpInertiaTensorComputerClass/func_8313
 	.pdata      start:0x8222BD28 end:0x8222BD30
 	.text       start:0x831350A0 end:0x83135110
 
-auto_match/func_83135110.cpp:
+Havok/Physics/Vehicle/WheelCollide/RejectChassisListener/hkpRejectChassisListenerClass/func_83135110.cpp:
 	.pdata      start:0x8222BD30 end:0x8222BD38
 	.text       start:0x83135110 end:0x83135184
 
-auto_match/func_83135188.cpp:
+Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass/func_83135188.cpp:
 	.pdata      start:0x8222BD38 end:0x8222BD40
 	.text       start:0x83135188 end:0x831351F8
 
-auto_match/func_831351F8.cpp:
+Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass/func_831351F8.cpp:
 	.pdata      start:0x8222BD40 end:0x8222BD48
 	.text       start:0x831351F8 end:0x83135274
 
-auto_match/func_83135278.cpp:
+Havok/Physics/Vehicle/TyreMarks/hkpTyremarksInfoClass/func_83135278.cpp:
 	.pdata      start:0x8222BD48 end:0x8222BD50
 	.text       start:0x83135278 end:0x831352F4
 
-auto_match/func_831352F8.cpp:
+Havok/Physics/Vehicle/hkpVehicleDataClass/func_831352F8.cpp:
 	.pdata      start:0x8222BD50 end:0x8222BD58
 	.text       start:0x831352F8 end:0x83135368
 
-auto_match/func_83135368.cpp:
+Havok/Physics/Vehicle/hkpVehicleDataClass/func_83135368.cpp:
 	.pdata      start:0x8222BD58 end:0x8222BD60
 	.text       start:0x83135368 end:0x831353E0
 
-auto_match/func_831353E0.cpp:
+Havok/Physics/Vehicle/AeroDynamics/Default/hkpVehicleDefaultAerodynamicsClass/func_831353E0.cpp:
 	.pdata      start:0x8222BD60 end:0x8222BD68
 	.text       start:0x831353E0 end:0x8313545C
 
-auto_match/func_83135460.cpp:
+Havok/Physics/Vehicle/DriverInput/Default/hkpVehicleDefaultAnalogDriverInputClass/func_83135460.cpp:
 	.pdata      start:0x8222BD68 end:0x8222BD70
 	.text       start:0x83135460 end:0x831354DC
 
-auto_match/func_831354E0.cpp:
+Havok/Physics/Vehicle/DriverInput/Default/hkpVehicleDefaultAnalogDriverInputClass/func_831354E0.cpp:
 	.pdata      start:0x8222BD70 end:0x8222BD78
 	.text       start:0x831354E0 end:0x8313555C
 
-auto_match/func_83135560.cpp:
+Havok/Physics/Vehicle/Brake/Default/hkpVehicleDefaultBrakeClass/func_83135560.cpp:
 	.pdata      start:0x8222BD78 end:0x8222BD80
 	.text       start:0x83135560 end:0x831355D0
 
-auto_match/func_831355D0.cpp:
+Havok/Physics/Vehicle/Brake/Default/hkpVehicleDefaultBrakeClass/func_831355D0.cpp:
 	.pdata      start:0x8222BD80 end:0x8222BD88
 	.text       start:0x831355D0 end:0x8313564C
 
-auto_match/func_83135650.cpp:
+Havok/Physics/Vehicle/Engine/Default/hkpVehicleDefaultEngineClass/func_83135650.cpp:
 	.pdata      start:0x8222BD88 end:0x8222BD90
 	.text       start:0x83135650 end:0x831356CC
 
-auto_match/func_831356D0.cpp:
+Havok/Physics/Vehicle/Steering/Default/hkpVehicleDefaultSteeringClass/func_831356D0.cpp:
 	.pdata      start:0x8222BD90 end:0x8222BD98
 	.text       start:0x831356D0 end:0x8313574C
 
-auto_match/func_83135750.cpp:
+Havok/Physics/Vehicle/Suspension/Default/hkpVehicleDefaultSuspensionClass/func_83135750.cpp:
 	.pdata      start:0x8222BD98 end:0x8222BDA0
 	.text       start:0x83135750 end:0x831357C0
 
-auto_match/func_831357C0.cpp:
+Havok/Physics/Vehicle/Suspension/Default/hkpVehicleDefaultSuspensionClass/func_831357C0.cpp:
 	.pdata      start:0x8222BDA0 end:0x8222BDA8
 	.text       start:0x831357C0 end:0x8313583C
 
-auto_match/func_83135840.cpp:
+Havok/Physics/Vehicle/Transmission/Default/hkpVehicleDefaultTransmissionClass/func_83135840.cpp:
 	.pdata      start:0x8222BDA8 end:0x8222BDB0
 	.text       start:0x83135840 end:0x831358BC
 
-auto_match/func_831358C0.cpp:
+Havok/Physics/Vehicle/VelocityDamper/Default/hkpVehicleDefaultVelocityDamperClass/func_831358C0.cpp:
 	.pdata      start:0x8222BDB0 end:0x8222BDB8
 	.text       start:0x831358C0 end:0x8313593C
 
-auto_match/func_83135940.cpp:
+Havok/Physics/Vehicle/hkpVehicleInstanceClass/func_83135940.cpp:
 	.pdata      start:0x8222BDB8 end:0x8222BDC0
 	.text       start:0x83135940 end:0x831359B4
 
@@ -202102,31 +201496,31 @@ Havok/Physics/Vehicle/hkpVehicleInstanceClass/func_83135A38.cpp:
 	.pdata      start:0x8222BDC8 end:0x8222BDD0
 	.text       start:0x83135A38 end:0x83135AA4
 
-auto_match/func_83135AA8.cpp:
+Havok/Physics/Vehicle/Manager/LinearCastBatchingManager/hkpVehicleLinearCastBatchingManagerClass/func_83135AA8.cpp:
 	.pdata      start:0x8222BDD0 end:0x8222BDD8
 	.text       start:0x83135AA8 end:0x83135B10
 
-auto_match/func_83135B10.cpp:
+Havok/Physics/Vehicle/WheelCollide/LinearCast/hkpVehicleLinearCastWheelCollideClass/func_83135B10.cpp:
 	.pdata      start:0x8222BDD8 end:0x8222BDE0
 	.text       start:0x83135B10 end:0x83135B80
 
-auto_match/func_83135B80.cpp:
+Havok/Physics/Vehicle/WheelCollide/LinearCast/hkpVehicleLinearCastWheelCollideClass/func_83135B80.cpp:
 	.pdata      start:0x8222BDE0 end:0x8222BDE8
 	.text       start:0x83135B80 end:0x83135BFC
 
-auto_match/func_83135C00.cpp:
+Havok/Physics/Vehicle/Manager/hkpVehicleManagerClass/func_83135C00.cpp:
 	.pdata      start:0x8222BDE8 end:0x8222BDF0
 	.text       start:0x83135C00 end:0x83135C7C
 
-auto_match/func_83135C80.cpp:
+Havok/Physics/Vehicle/Manager/RayCastBatchingManager/hkpVehicleRayCastBatchingManagerClass/func_83135C80.cpp:
 	.pdata      start:0x8222BDF0 end:0x8222BDF8
 	.text       start:0x83135C80 end:0x83135CE8
 
-auto_match/func_83135CE8.cpp:
+Havok/Physics/Vehicle/WheelCollide/RayCast/hkpVehicleRaycastWheelCollideClass/func_83135CE8.cpp:
 	.pdata      start:0x8222BDF8 end:0x8222BE00
 	.text       start:0x83135CE8 end:0x83135D68
 
-auto_match/func_83135D68.cpp:
+Havok/Physics/Vehicle/Friction/hkpVehicleFrictionClass/func_83135D68.cpp:
 	.pdata      start:0x8222BE00 end:0x8222BE08
 	.text       start:0x83135D68 end:0x83135DD8
 
@@ -202142,7 +201536,7 @@ Havok/Physics/Vehicle/Friction/hkpVehicleFrictionClass/func_83135EB8.cpp:
 	.pdata      start:0x8222BE18 end:0x8222BE20
 	.text       start:0x83135EB8 end:0x83135F28
 
-auto_match/func_83135F28.cpp:
+Havok/Physics/Vehicle/Suspension/hkpVehicleSuspensionClass/func_83135F28.cpp:
 	.pdata      start:0x8222BE20 end:0x8222BE28
 	.text       start:0x83135F28 end:0x83135F98
 
@@ -202198,56 +201592,56 @@ Havok/Common/SceneData/AlignScene/hkAlignSceneToNodeOptionsClass/func_831364D8.c
 	.pdata      start:0x8222BE88 end:0x8222BE90
 	.text       start:0x831364D8 end:0x83136534
 
-auto_match/func_83136538.c:
+Havok/Common/SceneData/Attributes/hkxAnimatedFloatClass/func_83136538.c:
 	.text       start:0x83136538 end:0x83136550
 
-auto_match/func_83136550.cpp:
+Havok/Common/SceneData/Attributes/hkxAnimatedFloatClass/func_83136550.cpp:
 	.pdata      start:0x8222BE90 end:0x8222BE98
 	.text       start:0x83136550 end:0x831365D0
 
-auto_match/func_831365D0.c:
+Havok/Common/SceneData/Attributes/hkxAnimatedMatrixClass/func_831365D0.c:
 	.text       start:0x831365D0 end:0x831365E8
 
-auto_match/func_831365E8.cpp:
+Havok/Common/SceneData/Attributes/hkxAnimatedMatrixClass/func_831365E8.cpp:
 	.pdata      start:0x8222BE98 end:0x8222BEA0
 	.text       start:0x831365E8 end:0x83136668
 
-auto_match/func_83136668.cpp:
+Havok/Common/SceneData/Attributes/hkxAnimatedQuaternionClass/func_83136668.cpp:
 	.pdata      start:0x8222BEA0 end:0x8222BEA8
 	.text       start:0x83136668 end:0x831366DC
 
-auto_match/func_831366E0.c:
+Havok/Common/SceneData/Attributes/hkxAnimatedVectorClass/func_831366E0.c:
 	.text       start:0x831366E0 end:0x831366F8
 
-auto_match/func_831366F8.cpp:
+Havok/Common/SceneData/Attributes/hkxAnimatedVectorClass/func_831366F8.cpp:
 	.pdata      start:0x8222BEA8 end:0x8222BEB0
 	.text       start:0x831366F8 end:0x83136778
 
-auto_match/func_83136778.cpp:
+Havok/Common/SceneData/Attributes/hkxAttributeHolderClass/func_83136778.cpp:
 	.pdata      start:0x8222BEB0 end:0x8222BEB8
 	.text       start:0x83136778 end:0x831367EC
 
-auto_match/func_831367F0.cpp:
+Havok/Common/SceneData/Camera/hkxCameraClass/func_831367F0.cpp:
 	.pdata      start:0x8222BEB8 end:0x8222BEC0
 	.text       start:0x831367F0 end:0x83136870
 
-auto_match/func_83136870.cpp:
+Havok/Common/SceneData/Mesh/Channels/hkxEdgeSelectionChannelClass/func_83136870.cpp:
 	.pdata      start:0x8222BEC0 end:0x8222BEC8
 	.text       start:0x83136870 end:0x831368E4
 
-auto_match/func_831368E8.cpp:
+Havok/Common/SceneData/Attributes/hkxSparselyAnimatedEnumClass/func_831368E8.cpp:
 	.pdata      start:0x8222BEC8 end:0x8222BED0
 	.text       start:0x831368E8 end:0x83136958
 
-auto_match/func_83136958.cpp:
+Havok/Common/SceneData/Attributes/hkxSparselyAnimatedEnumClass/func_83136958.cpp:
 	.pdata      start:0x8222BED0 end:0x8222BED8
 	.text       start:0x83136958 end:0x831369D4
 
-auto_match/func_831369D8.cpp:
+Havok/Common/SceneData/Attributes/hkxSparselyAnimatedEnumClass/func_831369D8.cpp:
 	.pdata      start:0x8222BED8 end:0x8222BEE0
 	.text       start:0x831369D8 end:0x83136A4C
 
-auto_match/func_83136A50.cpp:
+Havok/Common/SceneData/Environment/hkxEnvironmentClass/func_83136A50.cpp:
 	.pdata      start:0x8222BEE0 end:0x8222BEE8
 	.text       start:0x83136A50 end:0x83136AC0
 
@@ -202259,24 +201653,24 @@ Havok/Common/SceneData/Environment/hkxEnvironmentClass/func_83136B38.cpp:
 	.pdata      start:0x8222BEF0 end:0x8222BEF8
 	.text       start:0x83136B38 end:0x83136B94
 
-auto_match/func_83136B98.c:
+Havok/Common/SceneData/Mesh/hkxIndexBufferClass/func_83136B98.c:
 	.text       start:0x83136B98 end:0x83136BB0
 
-auto_match/func_83136BB0.cpp:
+Havok/Common/SceneData/Mesh/hkxIndexBufferClass/func_83136BB0.cpp:
 	.pdata      start:0x8222BEF8 end:0x8222BF00
 	.text       start:0x83136BB0 end:0x83136C2C
 
-auto_match/func_83136C30.c:
+Havok/Common/SceneData/Light/hkxLightClass/func_83136C30.c:
 	.text       start:0x83136C30 end:0x83136C48
 
-auto_match/func_83136C48.cpp:
+Havok/Common/SceneData/Light/hkxLightClass/func_83136C48.cpp:
 	.pdata      start:0x8222BF00 end:0x8222BF08
 	.text       start:0x83136C48 end:0x83136CC4
 
-auto_match/func_83136CC8.c:
+Havok/Common/SceneData/Material/hkxMaterialClass/func_83136CC8.c:
 	.text       start:0x83136CC8 end:0x83136CE0
 
-auto_match/func_83136CE0.cpp:
+Havok/Common/SceneData/Material/hkxMaterialClass/func_83136CE0.cpp:
 	.pdata      start:0x8222BF08 end:0x8222BF10
 	.text       start:0x83136CE0 end:0x83136D60
 
@@ -202334,11 +201728,11 @@ Havok/Common/SceneData/Mesh/hkxMeshClass/func_83137298.cpp:
 	.pdata      start:0x8222BF68 end:0x8222BF70
 	.text       start:0x83137298 end:0x831372F4
 
-auto_match/func_831372F8.cpp:
+Havok/Common/SceneData/Mesh/hkxMeshSectionClass/func_831372F8.cpp:
 	.pdata      start:0x8222BF70 end:0x8222BF78
 	.text       start:0x831372F8 end:0x83137378
 
-auto_match/func_83137378.cpp:
+Havok/Common/SceneData/Graph/hkxNodeClass/func_83137378.cpp:
 	.pdata      start:0x8222BF78 end:0x8222BF80
 	.text       start:0x83137378 end:0x831373E8
 
@@ -202366,19 +201760,19 @@ Havok/Common/SceneData/Scene/hkxSceneClass/func_83137648.cpp:
 	.pdata      start:0x8222BFA8 end:0x8222BFB0
 	.text       start:0x83137648 end:0x831376C8
 
-auto_match/func_831376C8.cpp:
+Havok/Common/SceneData/Skin/hkxSkinBindingClass/func_831376C8.cpp:
 	.pdata      start:0x8222BFB0 end:0x8222BFB8
 	.text       start:0x831376C8 end:0x83137748
 
-auto_match/func_83137748.cpp:
+Havok/Common/SceneData/Attributes/hkxSparselyAnimatedBoolClass/func_83137748.cpp:
 	.pdata      start:0x8222BFB8 end:0x8222BFC0
 	.text       start:0x83137748 end:0x831377C8
 
-auto_match/func_831377C8.cpp:
+Havok/Common/SceneData/Attributes/hkxSparselyAnimatedIntClass/func_831377C8.cpp:
 	.pdata      start:0x8222BFC0 end:0x8222BFC8
 	.text       start:0x831377C8 end:0x83137848
 
-auto_match/func_83137848.cpp:
+Havok/Common/SceneData/Attributes/hkxSparselyAnimatedStringClass/func_83137848.cpp:
 	.pdata      start:0x8222BFC8 end:0x8222BFD0
 	.text       start:0x83137848 end:0x831378BC
 
@@ -202398,11 +201792,11 @@ Havok/Common/SceneData/Material/hkxTextureInplaceClass/func_83137A50.cpp:
 	.pdata      start:0x8222BFE8 end:0x8222BFF0
 	.text       start:0x83137A50 end:0x83137AD0
 
-auto_match/func_83137AD0.cpp:
+Havok/Common/SceneData/Mesh/Channels/hkxTriangleSelectionChannelClass/func_83137AD0.cpp:
 	.pdata      start:0x8222BFF0 end:0x8222BFF8
 	.text       start:0x83137AD0 end:0x83137B44
 
-auto_match/func_83137B48.cpp:
+Havok/Common/SceneData/Mesh/hkxVertexBufferClass/func_83137B48.cpp:
 	.pdata      start:0x8222BFF8 end:0x8222C000
 	.text       start:0x83137B48 end:0x83137BB8
 
@@ -202414,22 +201808,22 @@ Havok/Common/SceneData/Mesh/hkxVertexBufferClass/func_83137C38.cpp:
 	.pdata      start:0x8222C008 end:0x8222C010
 	.text       start:0x83137C38 end:0x83137C94
 
-auto_match/func_83137C98.c:
+Havok/Common/SceneData/Mesh/Channels/hkxVertexFloatDataChannelClass/func_83137C98.c:
 	.text       start:0x83137C98 end:0x83137CB0
 
-auto_match/func_83137CB0.cpp:
+Havok/Common/SceneData/Mesh/Channels/hkxVertexFloatDataChannelClass/func_83137CB0.cpp:
 	.pdata      start:0x8222C010 end:0x8222C018
 	.text       start:0x83137CB0 end:0x83137D2C
 
-auto_match/func_83137D30.cpp:
+Havok/Common/SceneData/Mesh/Channels/hkxVertexIntDataChannelClass/func_83137D30.cpp:
 	.pdata      start:0x8222C018 end:0x8222C020
 	.text       start:0x83137D30 end:0x83137DA4
 
-auto_match/func_83137DA8.cpp:
+Havok/Common/SceneData/Mesh/Channels/hkxVertexSelectionChannelClass/func_83137DA8.cpp:
 	.pdata      start:0x8222C020 end:0x8222C028
 	.text       start:0x83137DA8 end:0x83137E1C
 
-auto_match/func_83137E20.cpp:
+Havok/Common/SceneData/Mesh/Channels/hkxVertexVectorDataChannelClass/func_83137E20.cpp:
 	.pdata      start:0x8222C028 end:0x8222C030
 	.text       start:0x83137E20 end:0x83137E94
 
@@ -202441,10 +201835,10 @@ Havok/Common/SceneData/Attributes/hkxAttributeGroupClass/func_83137F08.cpp:
 	.pdata      start:0x8222C038 end:0x8222C040
 	.text       start:0x83137F08 end:0x83137F78
 
-auto_match/func_83137F78.c:
+Havok/Common/SceneData/Mesh/hkxVertexDescriptionClass/func_83137F78.c:
 	.text       start:0x83137F78 end:0x83137F9C
 
-auto_match/func_83137FA0.cpp:
+Havok/Common/SceneData/Mesh/hkxVertexDescriptionClass/func_83137FA0.cpp:
 	.pdata      start:0x8222C040 end:0x8222C048
 	.text       start:0x83137FA0 end:0x83138014
 
@@ -202452,31 +201846,31 @@ Havok/Common/SceneData/Mesh/hkxVertexDescriptionClass/func_83138018.cpp:
 	.pdata      start:0x8222C048 end:0x8222C050
 	.text       start:0x83138018 end:0x83138088
 
-auto_match/func_83138088.cpp:
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandleClass/func_83138088.cpp:
 	.pdata      start:0x8222C050 end:0x8222C058
 	.text       start:0x83138088 end:0x831380F4
 
-auto_match/func_831380F8.cpp:
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandleClass/func_831380F8.cpp:
 	.pdata      start:0x8222C058 end:0x8222C060
 	.text       start:0x831380F8 end:0x83138160
 
-auto_match/func_83138160.cpp:
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandleClass/func_83138160.cpp:
 	.pdata      start:0x8222C060 end:0x8222C068
 	.text       start:0x83138160 end:0x831381C8
 
-auto_match/func_831381C8.cpp:
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandleClass/func_831381C8.cpp:
 	.pdata      start:0x8222C068 end:0x8222C070
 	.text       start:0x831381C8 end:0x8313823C
 
-auto_match/func_83138240.cpp:
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandleClass/func_83138240.cpp:
 	.pdata      start:0x8222C070 end:0x8222C078
 	.text       start:0x83138240 end:0x831382C0
 
-auto_match/func_831382C0.cpp:
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandleClass/func_831382C0.cpp:
 	.pdata      start:0x8222C078 end:0x8222C080
 	.text       start:0x831382C0 end:0x8313831C
 
-auto_match/func_83138320.cpp:
+Havok/Common/Serialize/ResourceDatabase/hkResourceHandleClass/func_83138320.cpp:
 	.pdata      start:0x8222C080 end:0x8222C088
 	.text       start:0x83138320 end:0x831383A0
 
@@ -202492,7 +201886,7 @@ Havok/Common/Serialize/Packfile/Binary/hkPackfileSectionHeaderClass/func_8313847
 	.pdata      start:0x8222C098 end:0x8222C0A0
 	.text       start:0x83138470 end:0x831384E0
 
-auto_match/func_831384E0.cpp:
+Havok/Common/Serialize/Util/hkRootLevelContainerClass/func_831384E0.cpp:
 	.pdata      start:0x8222C0A0 end:0x8222C0A8
 	.text       start:0x831384E0 end:0x83138550
 
