@@ -1,217 +1,186 @@
-extern int fn_82A29A38();
-extern int fn_82ABAB58();
-extern unsigned int uStack_70;
+extern void fn_82A29A38(void);
+extern unsigned int fn_82ABAB58(unsigned int token);
 
-
-unsigned int * fn_82ABACE8(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int *param_4,int param_5,
-                    unsigned int param_6,char param_7,unsigned int param_8)
-
+unsigned int *fn_82ABACE8(unsigned int *out, unsigned int token, unsigned int relToken,
+                          unsigned int *maxConst, int numConsts, unsigned int opcode, unsigned char flag,
+                          unsigned int version, int *count)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar3;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar11;
-  int *in_stack_00000054;
-  unsigned int uStack_70;
-  unsigned int uVar10;
-  
-  uVar4 = ((unsigned int)((param_2 & 0xffffffff) >> 0x14) & 0x700 | (unsigned int)param_2 & 0x1800) >> 8;
-  uVar11 = (unsigned int)(param_2 & 0x7ff);
-  uVar8 = 0;
-  uVar6 = 0;
-  uVar5 = 0;
-  uVar10 = 0;
-  uVar9 = 0;
-  uVar1 = (unsigned int)param_3;
-  if (uVar4 == 1) {
-    uVar7 = 5;
-    if (((param_2 & 0x2000) == 0x2000) && (0x2ff < param_8)) {
-      uVar8 = 0x800000;
-      if (((param_3 & 0xffffffff) >> 0x14 & 0x700 | param_3 & 0x1800) == 0xf00) {
-        uVar5 = 0x10000;
-        uVar9 = 0;
-      }
-      else {
-        fn_82A29A38();
-      }
-    }
-  }
-  else if (uVar4 == 2) {
-    uVar7 = 1;
-    if ((param_2 & 0x2000) == 0x2000) {
-      uVar8 = 0x800000;
-      if (0x1ff < param_8) {
-        uVar5 = ((unsigned int)((param_3 & 0xffffffff) >> 0x14) & 0x700 | uVar1 & 0x1800) >> 8;
-        if (uVar5 == 3) {
-          uVar3 = (param_3 & 0xffffffff) >> 0x10 & 3;
-          uVar6 = 0;
-          if (uVar3 == 0) goto LAB_82abadd8;
-          if (uVar3 == 1) {
-            uVar10 = 0x20000;
-          }
-          else if (uVar3 < 3) {
-            uVar10 = 0x40000;
-          }
-          else {
-            if (uVar3 != 3) goto LAB_82abadd8;
-            uVar10 = 0x60000;
-          }
-        }
-        else if (uVar5 == 0xf) {
-          uVar6 = 0x10000;
-LAB_82abadd8:
-          uVar10 = 0;
-        }
-        else {
-          fn_82A29A38();
-        }
-      }
-      uVar4 = param_5 - 1;
-      uVar5 = uVar6;
-      uVar9 = uVar10;
-    }
-    else {
-      uVar8 = 0;
-      uVar4 = *param_4;
-      uVar5 = uVar6;
-      uVar9 = uVar10;
-      if ((unsigned __int64)*param_4 <= (param_2 & 0x7ff)) {
-        uVar4 = uVar11;
-      }
-    }
-    *param_4 = uVar4;
-  }
-  else if (uVar4 == 3) {
-    uVar7 = 3;
-  }
-  else if (uVar4 == 7) {
-    uVar7 = 2;
-  }
-  else if (uVar4 == 10) {
-    fn_82A29A38();
-    uVar7 = (unsigned __int64)uStack_70;
-  }
-  else if (uVar4 == 0xe) {
-    uVar7 = 0;
-  }
-  else {
-    uVar7 = 4;
-    if (uVar4 == 0x13) {
-      uVar11 = 0x20;
-    }
-  }
-  if ((param_2 & 0xff0000) == 0xe40000) {
-    uVar4 = 0x3210;
-  }
-  else {
-    uVar4 = fn_82ABAB58(param_2);
-  }
-  param_2 = param_2 & 0xf000000;
-  if (param_2 < 0x7000001) {
-    if (param_2 == 0x7000000) {
-      uVar6 = 0x40000;
-    }
-    else if (param_2 == 0x1000000) {
-      uVar6 = 0;
-LAB_82abaf94:
-      uVar6 = uVar6 | 0x8888;
-    }
-    else if (param_2 == 0x2000000) {
-      uVar6 = 0x20000;
-    }
-    else {
-      if (param_2 == 0x3000000) {
-        uVar6 = 0x20000;
-        goto LAB_82abaf94;
-      }
-      if (param_2 == 0x4000000) {
-        uVar6 = 0x80000;
-      }
-      else {
-        if (param_2 == 0x5000000) {
-          uVar6 = 0x80000;
-          goto LAB_82abaf94;
-        }
-        if (param_2 != 0x6000000) goto LAB_82abaf68;
-        uVar6 = 0x10000;
-      }
-    }
-  }
-  else {
-    if (param_2 == 0x8000000) {
-      uVar6 = 0x40000;
-      goto LAB_82abaf94;
-    }
-    if (param_2 == 0x9000000) {
-      uVar6 = 0x400000;
-    }
-    else if (param_2 == 0xa000000) {
-      uVar6 = 0x600000;
-    }
-    else if (param_2 == 0xb000000) {
-      uVar6 = 0x100000;
-    }
-    else {
-      if (param_2 == 0xc000000) {
-        uVar6 = 0x100000;
-        goto LAB_82abaf94;
-      }
-LAB_82abaf68:
-      uVar6 = 0;
-    }
-  }
-  if ((param_6 == 9) || (param_6 == 0x35)) {
-LAB_82abb0c8:
-    *param_1 = (unsigned int)(uVar7 << 0x10) | uVar11;
-LAB_82abb0d0:
-    iVar2 = *in_stack_00000054 + 1;
-LAB_82abb0dc:
-    *in_stack_00000054 = iVar2;
-  }
-  else {
-    if (param_6 < 0x3c) goto LAB_82abafe0;
-    if (param_6 < 0x3e) goto LAB_82abafdc;
-    if (param_6 == 0x3e) goto LAB_82abb0c8;
-    if (param_6 == 0x4e) {
-      if (param_7 == '\0') goto LAB_82abafdc;
-    }
-    else if (param_6 == 0x55) {
-LAB_82abafdc:
-      uVar6 = uVar6 | 0x100000;
-    }
-LAB_82abafe0:
-    if (uVar8 == 0x800000) {
-      if ((uVar4 == 0x3210) && (uVar6 == 0)) {
-        *param_1 = (unsigned int)((uVar7 & 0xffffffbf) << 0x10) | 0x800000 | uVar11;
-        param_1 = param_1 + 1;
-        *param_1 = uVar1 & 0x7ff | uVar9 | uVar5;
-        iVar2 = *in_stack_00000054 + 2;
-        goto LAB_82abb0dc;
-      }
-      *param_1 = (unsigned int)(uVar7 << 0x10) | 0xc00000 | uVar11;
-      param_1[1] = uVar6 | uVar4;
-      param_1 = param_1 + 2;
-      *param_1 = uVar1 & 0x7ff | uVar9 | uVar5;
-      iVar2 = *in_stack_00000054 + 3;
-    }
-    else {
-      if ((uVar4 == 0x3210) && (uVar6 == 0)) {
-        *param_1 = (unsigned int)(uVar7 << 0x10) & 0xffbf0000 | uVar11 | uVar8;
-        goto LAB_82abb0d0;
-      }
-      *param_1 = (unsigned int)(uVar7 << 0x10) | 0x400000 | uVar11 | uVar8;
-      param_1 = param_1 + 1;
-      *param_1 = uVar6 | uVar4;
-      iVar2 = *in_stack_00000054 + 2;
-    }
-    *in_stack_00000054 = iVar2;
-  }
-  return param_1 + 1;
-}
+    int regType = (int)((((token & 0x70000000) >> 20) | (token & 0x1800)) >> 8);
+    unsigned int index = token & 0x7ff;
+    unsigned int hasRel = 0;
+    unsigned int relFlag = 0;
+    unsigned int relComp = 0;
+    unsigned int type;
+    unsigned int swizzle;
+    unsigned int mod;
 
+    switch (regType) {
+    case 1:
+        type = 5;
+        if ((token & 0x2000) == 0x2000 && version >= 0x300) {
+            hasRel = 0x800000;
+            switch (((relToken & 0x70000000) >> 20) | (relToken & 0x1800)) {
+            case 0xf00:
+                relFlag = 0x10000;
+                relComp = 0;
+                break;
+            default:
+                fn_82A29A38();
+                break;
+            }
+        }
+        break;
+    case 2:
+        type = 1;
+        if ((token & 0x2000) == 0x2000) {
+            if (version >= 0x200) {
+                hasRel = 0x800000;
+                switch ((int)((((relToken & 0x70000000) >> 20) | (relToken & 0x1800)) >> 8)) {
+                case 3:
+                    relFlag = 0;
+                    switch ((relToken >> 16) & 3) {
+                    case 0:
+                        relComp = 0;
+                        break;
+                    case 1:
+                        relComp = 0x20000;
+                        break;
+                    case 2:
+                        relComp = 0x40000;
+                        break;
+                    case 3:
+                        relComp = 0x60000;
+                        break;
+                    default:
+                        relComp = 0;
+                        break;
+                    }
+                    break;
+                case 0xf:
+                    relFlag = 0x10000;
+                    relComp = 0;
+                    break;
+                default:
+                    fn_82A29A38();
+                    break;
+                }
+            } else {
+                hasRel = 0x800000;
+            }
+            *maxConst = numConsts - 1;
+        } else {
+            hasRel = 0;
+            *maxConst = (index >= *maxConst) ? index : *maxConst;
+        }
+        break;
+    case 3:
+        type = 3;
+        break;
+    case 7:
+        type = 2;
+        break;
+    case 10:
+        fn_82A29A38();
+        break;
+    case 14:
+        type = 0;
+        break;
+    case 19:
+        type = 4;
+        index = 0x20;
+        break;
+    default:
+        type = 4;
+        break;
+    }
+
+    if ((token & 0xff0000) == 0xe40000) {
+        swizzle = 0x3210;
+    } else {
+        swizzle = fn_82ABAB58(token);
+    }
+
+    switch (token & 0x0f000000) {
+    case 0x01000000:
+        mod = 0x00008888;
+        break;
+    case 0x02000000:
+        mod = 0x00020000;
+        break;
+    case 0x03000000:
+        mod = 0x00028888;
+        break;
+    case 0x04000000:
+        mod = 0x00080000;
+        break;
+    case 0x05000000:
+        mod = 0x00088888;
+        break;
+    case 0x06000000:
+        mod = 0x00010000;
+        break;
+    case 0x07000000:
+        mod = 0x00040000;
+        break;
+    case 0x08000000:
+        mod = 0x00048888;
+        break;
+    case 0x09000000:
+        mod = 0x00400000;
+        break;
+    case 0x0a000000:
+        mod = 0x00600000;
+        break;
+    case 0x0b000000:
+        mod = 0x00100000;
+        break;
+    case 0x0c000000:
+        mod = 0x00108888;
+        break;
+    default:
+        mod = 0;
+        break;
+    }
+
+    switch (opcode) {
+    case 0x09:
+    case 0x35:
+    case 0x3e:
+        *out++ = (type << 16) | (index & 0xffff);
+        *count += 1;
+        return out;
+    case 0x3c:
+    case 0x3d:
+    case 0x55:
+        mod |= 0x00100000;
+        break;
+    case 0x4e:
+        if (!flag) {
+            mod |= 0x00100000;
+        }
+        break;
+    }
+
+    if (hasRel == 0x800000) {
+        if (swizzle == 0x3210 && mod == 0) {
+            *out++ = ((type & ~0x40u) << 16) | 0x800000 | (index & 0xffff);
+            *out++ = (relToken & 0x7ff) | relComp | relFlag;
+            *count += 2;
+        } else {
+            *out++ = (type << 16) | 0xc00000 | (index & 0xffff);
+            *out++ = mod | swizzle;
+            *out++ = (relToken & 0x7ff) | relComp | relFlag;
+            *count += 3;
+        }
+    } else {
+        if (swizzle == 0x3210 && mod == 0) {
+            *out++ = (((type << 16) | (index & 0xffff) | hasRel) & ~0x400000u);
+            *count += 1;
+        } else {
+            *out++ = (type << 16) | 0x400000 | (index & 0xffff) | hasRel;
+            *out++ = mod | swizzle;
+            *count += 2;
+        }
+    }
+    return out;
+}

@@ -1,139 +1,141 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restvmx_122();
-extern int fn_82230360();
-extern void fn_82261088(unsigned int, unsigned int, __vector4, double, __vector4, double, double);
-extern void fn_823414A0();
-extern int fn_8243D2D8();
-extern int fn_8243D6E0();
-extern float fn_824E17D8();
-extern int fn_8252AFE0();
-extern float fn_82539560();
-extern float lbl_821922C0;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+typedef struct Metrics_823462C8 {
+    char pad0[0x08];
+    float strength; /* 0x08 */
+} Metrics_823462C8;
 
-double fn_823462C8(unsigned int r3, __vector4 v1)
+typedef struct SessionInfo_823462C8 {
+    char pad0[0x1ec];
+    int sessionId; /* 0x1ec */
+} SessionInfo_823462C8;
+
+typedef struct Holder_823462C8 {
+    char pad0[0x08];
+    int stats; /* 0x08 */
+    char pad0c[0x5c - 0x0c];
+    SessionInfo_823462C8 *sessionInfo; /* 0x5c */
+    char pad60[0x64 - 0x60];
+    Metrics_823462C8 *metrics; /* 0x64 */
+} Holder_823462C8;
+
+typedef struct World_823462C8 {
+    char pad0[0x174];
+    Holder_823462C8 *holder; /* 0x174 */
+} World_823462C8;
+
+typedef struct Active_823462C8 {
+    char pad0[0x04];
+    void **target; /* 0x04 */
+} Active_823462C8;
+
+typedef struct Session_823462C8 {
+    float distance; /* 0x00 */
+    char pad04[0x0c - 0x04];
+    World_823462C8 *world;   /* 0x0c */
+    Active_823462C8 *active; /* 0x10 */
+} Session_823462C8;
+
+typedef struct Anim_823462C8 {
+    char pad0[0x34];
+    int tag; /* 0x34 */
+} Anim_823462C8;
+
+typedef struct Player_823462C8 {
+    char pad0[0x24];
+    void *runUp; /* 0x24 */
+    char pad28[0x2c - 0x28];
+    int playerId; /* 0x2c */
+    char pad30[0x80 - 0x30];
+    __vector4 position; /* 0x80 */
+    char pad90[0x118 - 0x90];
+    Anim_823462C8 *anim; /* 0x118 */
+    char pad11c[0x1a0 - 0x11c];
+    Session_823462C8 *session; /* 0x1a0 */
+} Player_823462C8;
+
+typedef struct ThrowConfig_823462C8 {
+    char pad0[0x08];
+    float maxSpeed; /* 0x08 */
+} ThrowConfig_823462C8;
+
+typedef struct Self_823462C8 {
+    char pad0[0x0c];
+    Player_823462C8 **playerRef; /* 0x0c */
+    char pad10[0x1c - 0x10];
+    ThrowConfig_823462C8 *cfg; /* 0x1c */
+} Self_823462C8;
+
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+extern void fn_8243D2D8(void *stats, const char *event, int a, int b);
+extern void fn_8243D6E0(void *stats, const char *event, const char *key, float value);
+extern void fn_823414A0(Self_823462C8 *self);
+extern void fn_82230360(void *tag, const char *str, unsigned int len);
+extern void fn_8252AFE0(void *target, float value);
+extern float fn_824E17D8(void *runUp);
+extern void fn_82261088(int sessionId, int playerId, __vector4 playerPos, float distanceFromMarkerLine,
+                        __vector4 throwDirection, float throwSpeed, float averageRunUpSpeed);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r8, r9, r10, r11, r12, r29, r30, r31;
-    double f0, f1, f2, f3, f4, f5, f30, f31;
-    __vector4 v0, v2, v9, v10, v11, v12, v13, v122, v123, v124, v125, v126, v127;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-48))) = (double)(f30);
-    *(double *)((stack + (-40))) = (double)(f31);
-    r12 = ((unsigned int)stack) + (-48);
-    v123 = v1;
-    v13 = __vspltisw(0x1);
-    v124 = __vspltisw(0x0);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    v127 = __vmsum3fp(v123, v123);
-    v126 = __vcfsx(v13, 0x1);
-    r30 = r3;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f3 = (double)(*(const float *)(((char *)(r10) + (8))));
-    f4 = f31;
-    f2 = f31;
-    v10 = v126;
-    v0 = __vrsqrtefp(v127);
-    v11 = v127;
-    v13 = __vmulfp(v127, v126);
-    v9 = __vcmpeqfp(v127, v124);
-    v12 = __vmulfp(v0, v0);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v127, v0);
-    v13 = __vsel(v0, v11, v9);
-    *(__vector4 *)(r8) = v13;
-    f1 = (double)(*(const float *)((stack + (96))));
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r6 = 0;
-    f30 = f1;
-    r5 = 0;
-    r4 = r29;
-    r31 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (372))));
-    r3 = r11 + (8);
-    r3 = (unsigned int)fn_8243D2D8(r3, r4, r5);
-    r4 = r29;
-    f1 = f30;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (372))));
-    r3 = r11 + (8);
-    r3 = (unsigned int)fn_8243D6E0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    r3 = r30;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (372))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (100))));
-    *(float *)(((char *)(r11) + (8))) = (float)(f31);
-    fn_823414A0(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (280))));
-    r5 = 9;
-    r3 = r11 + (52);
-    r3 = (unsigned int)fn_82230360(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r3 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r3) == (0))) goto L_82346408;
-    r11 = (unsigned int)&lbl_821CA45C;
-    f1 = (double)(*(const float *)(((char *)(r11) + (4))));
-    r3 = (unsigned int)fn_8252AFE0(r3, r4, r5);
-L_82346408:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    if (((r3) == (0))) goto L_823464C0;
-    v0 = __vrsqrtefp(v127);
-    v9 = v126;
-    v12 = __vmulfp(v127, v126);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (416))));
-    v10 = __vcmpeqfp(v127, v124);
-    v13 = v127;
-    r9 = 128;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    r10 = ((unsigned int)stack) + (96);
-    v125 = __vrsqrtefp(v127);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    f31 = (double)(*(const float *)((r11)));
-    v122 = *(const __vector4 *)(((const char *)(r31) + (128)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (372))));
-    v11 = __vmulfp(v0, v0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (92))));
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (492))));
-    v0 = __vmaddfp(v0, v9, v0);
-    v0 = __vmulfp(v127, v0);
-    v12 = __vsel(v0, v13, v10);
-    *(__vector4 *)(r10) = v12;
-    f1 = fn_824E17D8(r3);
-    v13 = __vmulfp(v125, v125);
-    v10 = v126;
-    v12 = __vmulfp(v127, v126);
-    r11 = (unsigned int)&lbl_821922C0;
-    v11 = __vcmpeqfp(v127, v124);
-    v0 = v127;
-    r11 = (unsigned int)&lbl_821922C0;
-    v1 = v122;
-    r4 = r30;
-    f3 = f1;
-    r3 = r31;
-    f2 = (double)(*(const float *)((stack + (96))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (20))));
-    f1 = (double)(float)(f0 - f31);
-    v13 = v10;
-    v13 = __vmaddfp(v13, v125, v125);
-    v13 = __vmulfp(v123, v13);
-    v2 = __vsel(v13, v0, v11);
-    fn_82261088(r3, r4, v1, f1, v2, f2, f3);
-L_823464C0:
-    r12 = ((unsigned int)stack) + (-48);
-    r3 = (unsigned int)__restvmx_122(r3, r4, r5);
-    f30 = (double)(*(const double *)((stack + (-48))));
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return f1;
+    h = __vspltisw(1);
+    d = __vmsum3fp(v, v);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    zero = __vspltisw(0);
+    mask = __vcmpeqfp(d, zero);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
+
+    h = __vspltisw(1);
+    d = __vmsum3fp(v, v);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    zero = __vspltisw(0);
+    mask = __vcmpeqfp(d, zero);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+void fn_823462C8(Self_823462C8 *self, __vector4 vel)
+{
+    float strength;
+    Player_823462C8 *player;
+    void *target;
+
+    strength = fn_82539560(Length3(vel).vector4_f32[0], 0.0f, self->cfg->maxSpeed, 0.0f, 100.0f);
+    player = *self->playerRef;
+    fn_8243D2D8(&player->session->world->holder->stats, "sportsman_javelin_throw", 0, 0);
+    fn_8243D6E0(&player->session->world->holder->stats, "sportsman_javelin_throw",
+                "athletics_javelin_throw_strength", strength);
+    player->session->world->holder->metrics->strength = 0.0f;
+    fn_823414A0(self);
+    fn_82230360(&player->anim->tag, "untracked", 9);
+    target = *player->session->active->target;
+    if (target != 0) {
+        fn_8252AFE0(target, 1.0f);
+    }
+    if (player->runUp != 0) {
+        int playerId = player->playerId;
+        float dist = player->session->distance;
+        __vector4 pos = player->position;
+        int sessionId = player->session->world->holder->sessionInfo->sessionId;
+        fn_82261088(sessionId, playerId, pos, 20.0f - dist, Normalize3(vel), Length3(vel).vector4_f32[0],
+                    fn_824E17D8(player->runUp));
+    }
 }

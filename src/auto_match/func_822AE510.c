@@ -1,128 +1,133 @@
-#define true 1
-extern unsigned int *auStack_250;
-extern int fn_8225C590();
-extern int fn_8225DA70();
-extern int fn_8225F160();
-extern int fn_822AE7C8();
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_825200A8();
-extern int fn_82528BF8();
-extern int fn_82528EE0();
-extern int XMemCpy();
-extern int fn_82A81CC0();
-extern int fn_82E1DAA0();
-extern unsigned int lbl_821A7C80;
-extern unsigned int lbl_831CD2FC;
-extern unsigned int lbl_83276540;
+typedef struct StdStr_822AE510 {
+    union {
+        char buf[16];
+        char *ptr;
+    } u;
 
+    unsigned int size;
+    unsigned int cap;
+} StdStr_822AE510;
 
-unsigned __int64 fn_822AE510(__int64 param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4,
-                       __int64 param_5,unsigned __int64 param_6,unsigned int *param_7)
+typedef struct Entry_822AE510 {
+    char name[0x20];
+    char id[0x8];
+} Entry_822AE510;
 
+typedef struct GlobalCfg_822AE510 {
+    char pad0[0x14];
+    unsigned int f14;
+    char pad18[0x12c - 0x18];
+
+    struct {
+        char name[0x20];
+        int pad20;
+        int valid;
+    } presets[4];
+} GlobalCfg_822AE510;
+
+typedef struct Mgr_822AE510 {
+    char pad0[0x34];
+    unsigned int usedCount;
+    Entry_822AE510 *used[35];
+    char padC4[0x124 - 0xc4];
+    int slotCount;
+    char slots[35][1000];
+    char pad8B78[0x8e44 - (0x128 + 35 * 1000)];
+    int hasGender;
+    int forceGender;
+} Mgr_822AE510;
+
+extern int lbl_831CD2FC;
+extern void *lbl_83276540;
+
+extern StdStr_822AE510 *fn_82E1DAA0(void *);
+extern int fn_82528BF8(void *, const char *, unsigned short *, int, int, int);
+extern int fn_82528EE0(unsigned short *, int, const unsigned short *, ...);
+extern void *fn_8225C590(void);
+extern int fn_8225DA70(void *, void *, void *, int);
+extern unsigned char fn_82A81CC0(void *);
+extern GlobalCfg_822AE510 *fn_8225F160(void);
+extern Entry_822AE510 *fn_822AE7C8(Mgr_822AE510 *, unsigned int, unsigned int);
+extern int fn_825200A8(const void *, const void *);
+extern void *fn_8251F720(const void *, int);
+extern void fn_8251FA58(void *);
+extern void XMemCpy(void *, const void *, unsigned int);
+
+int fn_822AE510(Mgr_822AE510 *self, unsigned short *outName, void *player, unsigned int gender, int slot,
+                void *outData, int *outOk)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int *puVar5;
-  unsigned __int64 uVar3;
-  int iVar6;
-  char cVar8;
-  __int64 lVar4;
-  int iVar7;
-  unsigned char *puVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  unsigned __int64 uVar12;
-  unsigned char auStack_250 [592];
-  
-  iVar2 = (int)param_1;
-  if (param_3 != 0) {
-    if (*(char *)(param_3 + 0xd8) == '\0') {
-      puVar5 = (unsigned int *)fn_82E1DAA0(param_3);
-      if (0xf < (unsigned int)puVar5[5]) {
-        puVar5 = (unsigned int *)*puVar5;
-      }
-      puVar9 = &lbl_821A7C80;
-    }
-    else {
-      if ((lbl_83276540 == 0) ||
-         (iVar6 = fn_82528BF8(lbl_83276540,0xffffffff821ac4e0,auStack_250,0x100,0,1),
-         iVar6 == 0)) {
-        fn_82528EE0(auStack_250,0x100,0xffffffff821ac4f0);
-      }
-      puVar9 = auStack_250;
-      puVar5 = lbl_831CD2FC;
-    }
-    fn_82528EE0(param_2,0x20,puVar9,puVar5);
-    lbl_831CD2FC = (unsigned int *)((int)lbl_831CD2FC + 1);
-    uVar3 = fn_8225C590();
-    iVar6 = fn_8225DA70(uVar3,param_6,param_3,0);
-    if (iVar6 == 0) {
-      *param_7 = 0;
-      return 0xffffffffffffffff;
-    }
-    *param_7 = 1;
-    cVar8 = fn_82A81CC0(param_6);
-    if (cVar8 == '\x01') {
-      *(unsigned int *)(iVar2 + 0x8e44) = 1;
-    }
-    goto LAB_822ae628;
-  }
-  if (((int)param_5 < 0) || (3 < (int)param_5)) {
-LAB_822ae6ac:
-    while( true ) {
-      if (*(int *)(iVar2 + 0x8e48) == 0) {
-        iVar6 = fn_8225F160();
-        uVar3 = param_4;
-      }
-      else if (*(int *)(iVar2 + 0x8e44) == 0) {
-        iVar6 = fn_8225F160();
-        uVar3 = 0;
-      }
-      else {
-        iVar6 = fn_8225F160();
-        uVar3 = 1;
-      }
-      uVar12 = fn_822AE7C8(param_1,*(unsigned int *)(iVar6 + 0x14),uVar3);
-      iVar6 = *(int *)(iVar2 + 0x34);
-      uVar10 = 0;
-      if (iVar6 == 0) break;
-      lVar4 = uVar12 + 0x20;
-      lVar11 = param_1 + 0x38;
-      while (iVar7 = fn_825200A8(lVar4,(unsigned __int64)*(unsigned int *)lVar11 + 0x20), iVar7 == 0) {
-        uVar10 = uVar10 + 1;
-        lVar11 = lVar11 + 4;
-        if ((unsigned __int64)*(unsigned int *)(iVar2 + 0x34) <= (uVar10 & 0xffffffff)) goto LAB_822ae74c;
-      }
-    }
-LAB_822ae74c:
-    *(int *)((iVar6 + 0xe) * 4 + iVar2) = (int)uVar12;
-    *(int *)(iVar2 + 0x34) = *(int *)(iVar2 + 0x34) + 1;
-  }
-  else {
-    lVar4 = fn_8225F160();
-    lVar4 = param_5 * 0x28 + lVar4;
-    uVar12 = lVar4 + 300;
-    if (*(int *)((int)lVar4 + 0x150) == 0) {
-      uVar12 = 0;
-    }
-    if ((uVar12 & 0xffffffff) == 0) goto LAB_822ae6ac;
-  }
-  fn_82528EE0(param_2,0x20,0xffffffff821a7c80,uVar12);
-  uVar3 = fn_8251F720(uVar12 + 0x20,1);
-  XMemCpy(param_6,uVar3,1000);
-  fn_8251FA58(uVar3);
-  *param_7 = 1;
-  if (0x22 < *(unsigned int *)(iVar2 + 0x34)) {
-    *(unsigned int *)(iVar2 + 0x34) = 0x22;
-  }
-LAB_822ae628:
-  if (0x22 < (int)*(unsigned int *)(iVar2 + 0x124)) {
-    return 0xffffffffffffffff;
-  }
-  XMemCpy((unsigned __int64)*(unsigned int *)(iVar2 + 0x124) * 1000 + param_1 + 0x128,param_6,1000);
-  uVar1 = *(unsigned int *)(iVar2 + 0x124);
-  *(unsigned int *)(iVar2 + 0x124) = uVar1 + 1;
-  return (unsigned __int64)uVar1;
-}
+    int ok = 0;
 
+    if (player != 0) {
+        unsigned short buf[256];
+        if (*((unsigned char *)player + 0xd8) == 0) {
+            StdStr_822AE510 *s = fn_82E1DAA0(player);
+            const char *cs = (s->cap >= 0x10) ? s->u.ptr : s->u.buf;
+            fn_82528EE0(outName, 0x20, L"%hs", cs);
+        } else {
+            if (lbl_83276540 == 0 || fn_82528BF8(lbl_83276540, "competitor_name", buf, 0x100, 0, 1) == 0) {
+                fn_82528EE0(buf, 0x100, L"Player %%d");
+            }
+            fn_82528EE0(outName, 0x20, buf, lbl_831CD2FC);
+        }
+        lbl_831CD2FC++;
+        if (fn_8225DA70(fn_8225C590(), outData, player, 0) != 0) {
+            *outOk = 1;
+            if (fn_82A81CC0(outData) == 1) {
+                self->hasGender = 1;
+            }
+            ok = 1;
+        } else {
+            *outOk = 0;
+        }
+    } else {
+        Entry_822AE510 *entry = 0;
+        void *res;
+
+        if (slot > -1 && slot < 4) {
+            GlobalCfg_822AE510 *cfg = fn_8225F160();
+            entry = (cfg->presets[slot].valid != 0) ? (Entry_822AE510 *)&cfg->presets[slot] : 0;
+        }
+        if (entry == 0) {
+            for (;;) {
+                unsigned int i;
+                int dup = 0;
+                if (self->forceGender != 0) {
+                    if (self->hasGender != 0) {
+                        entry = fn_822AE7C8(self, fn_8225F160()->f14, 1);
+                    } else {
+                        entry = fn_822AE7C8(self, fn_8225F160()->f14, 0);
+                    }
+                } else {
+                    entry = fn_822AE7C8(self, fn_8225F160()->f14, gender);
+                }
+                for (i = 0; i < self->usedCount; ++i) {
+                    if (fn_825200A8(entry->id, self->used[i]->id) != 0) {
+                        dup = 1;
+                        break;
+                    }
+                }
+                if (!dup) {
+                    break;
+                }
+            }
+            self->used[self->usedCount] = entry;
+            self->usedCount++;
+        }
+        fn_82528EE0(outName, 0x20, L"%hs", entry->name);
+        res = fn_8251F720(entry->id, 1);
+        XMemCpy(outData, res, 1000);
+        fn_8251FA58(res);
+        *outOk = 1;
+        if (self->usedCount >= 35) {
+            self->usedCount = 34;
+        }
+        ok = 1;
+    }
+
+    if (ok && self->slotCount < 35) {
+        XMemCpy(self->slots[self->slotCount], outData, 1000);
+        return self->slotCount++;
+    }
+    return -1;
+}

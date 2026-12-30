@@ -1,404 +1,377 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82250A18();
-extern void fn_822A3918();
-extern int fn_8240EF10();
-extern int fn_82416A58();
-extern int fn_82417F58();
-extern void fn_8241AED8();
-extern int fn_82420678();
-extern void fn_82420AF0();
-extern int fn_82422090();
-extern int fn_824221D0();
-extern int fn_82422530();
-extern int fn_82422830();
-extern int fn_825200A8();
-extern int fn_82560100();
-extern int fn_8288B760();
-extern float lbl_82196288;
-extern unsigned int lbl_821962E0[];
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_832975B0[];
-extern float ltcg_pool_0_0f;
+typedef struct Mgr_82418F68 {
+    unsigned int pad00;
+    unsigned char enabled;
+} Mgr_82418F68;
 
-__vector4 fn_82418F68(unsigned int r3, double f1)
+typedef struct NetObj_82418F68 {
+    unsigned char pad00[0x0c];
+    int node;
+} NetObj_82418F68;
+
+typedef struct BallObj_82418F68 {
+    unsigned char pad000[0x168];
+    void *sub168;
+    int flag16c;
+} BallObj_82418F68;
+
+typedef struct PinBody_82418F68 {
+    unsigned char pad00[0x4c];
+    void *owner4c;
+    __vector4 pos;
+    unsigned char pad60[0x60];
+    __vector4 quat;
+} PinBody_82418F68;
+
+typedef struct Lane_82418F68 Lane_82418F68;
+
+typedef struct Game_82418F68 {
+    unsigned char pad000[0x8c];
+    NetObj_82418F68 *net;
+    unsigned char pad090[0xc24 - 0x90];
+    int flagC24;
+    unsigned char padC28[0x14];
+    int flagC3C;
+    unsigned char padC40[0xd4c - 0xc40];
+    unsigned int fxD4C;
+    float pinHeightD50;
+    unsigned int fxD54;
+    unsigned char padD58[0x2b20 - 0xd58];
+    Lane_82418F68 *activeLane;
+    unsigned char pad2b24[0x84];
+    void *hud2ba8;
+    unsigned char pad2bac[0x2cd8 - 0x2bac];
+    void *arg2cd8;
+} Game_82418F68;
+
+typedef struct PinOwner_82418F68 {
+    Game_82418F68 *game;
+} PinOwner_82418F68;
+
+typedef struct Pin_82418F68 {
+    unsigned char pad00[0x0c];
+    PinOwner_82418F68 *owner;
+    PinBody_82418F68 *body;
+    unsigned char pad14[0x0c];
+    __vector4 vec20;
+    int state;
+    unsigned char pad34[0x08];
+    int slot;
+} Pin_82418F68;
+
+typedef struct SubObjA0_82418F68 {
+    unsigned char pad00[0x0c];
+    int active;
+    unsigned char pad10[0x60];
+} SubObjA0_82418F68;
+
+typedef struct SweepInner_82418F68 {
+    unsigned char pad000[0x9a8];
+    float f9a8;
+} SweepInner_82418F68;
+
+typedef struct SweepOwner_82418F68 {
+    SweepInner_82418F68 *inner;
+} SweepOwner_82418F68;
+
+typedef struct Sweep_82418F68 {
+    SweepOwner_82418F68 *owner;
+    unsigned char pad04[0x10];
+    int flag14;
+    unsigned char pad18[0xb4];
+} Sweep_82418F68;
+
+typedef struct LaneEntry_82418F68 {
+    unsigned char data[0x1ac];
+} LaneEntry_82418F68;
+
+typedef struct Scoring_82418F68 Scoring_82418F68;
+
+typedef struct ScoringVtbl_82418F68 {
+    void *slots[12];
+    void (*onPinsFallen)(Scoring_82418F68 *self, LaneEntry_82418F68 *entry, unsigned char newlyFallen,
+                         unsigned char standing, int *outTriggered);
+} ScoringVtbl_82418F68;
+
+struct Scoring_82418F68 {
+    ScoringVtbl_82418F68 *vt;
+};
+
+struct Lane_82418F68 {
+    Game_82418F68 *game;
+    Scoring_82418F68 *scoring;
+    LaneEntry_82418F68 *entries;
+    unsigned char pad00c[0x0c];
+    int curEntry;
+    unsigned int pad01c;
+    void **ballsBegin;
+    void **ballsEnd;
+    unsigned char pad028[0x60];
+    Pin_82418F68 **pinsBegin;
+    Pin_82418F68 **pinsEnd;
+    unsigned char pad090[0x10];
+    SubObjA0_82418F68 subA0;
+    SubObjA0_82418F68 sub110;
+    unsigned char pad180[0x08];
+    Sweep_82418F68 sweep;
+    int totalPins;
+    int fallenCount;
+    int standingCount;
+    int flag260;
+    int allStill;
+    unsigned char pad268[0x10];
+    int flag278;
+    int state27c;
+    unsigned char pad280[0x30];
+    int flag2b0;
+};
+
+extern Mgr_82418F68 *lbl_832975B0;
+extern const float ltcg_pool_0_0f;
+extern const __vector4 lbl_821962E0;
+extern const unsigned int lbl_82196288[];
+
+extern void fn_82416A58(SubObjA0_82418F68 *sub, void *arg);
+extern void fn_8240EF10(void *ball, float dt);
+extern int fn_82422830(Sweep_82418F68 *sweep);
+extern Mgr_82418F68 *fn_82250A18(void);
+extern unsigned char fn_8288B760(void *obj);
+extern BallObj_82418F68 *fn_82417F58(Lane_82418F68 *self);
+extern void fn_82420678(Pin_82418F68 *pin, int allowCheck, int *outStill);
+extern int fn_82422530(Sweep_82418F68 *sweep, PinBody_82418F68 *body, __vector4 vec, int arg5, int arg6,
+                       float dt, int *outFlag, __vector4 *outPos, int *outHit);
+extern int fn_825200A8(unsigned int *fxId, const unsigned int *cmp);
+extern void *fn_82560100(void *owner, unsigned int *fxId, const __vector4 *pos, float factor,
+                         const __vector4 *dir, int id, int options, int extra);
+extern void fn_82420AF0(Pin_82418F68 *pin, float val, int flag);
+extern void fn_82422090(Sweep_82418F68 *sweep, int arg);
+extern void fn_822A3918(void *hud, int *standing);
+extern int fn_824221D0(Sweep_82418F68 *sweep, float dt);
+extern void fn_8241AED8(Lane_82418F68 *self);
+
+static __forceinline __vector4 MakeVecY(const float *py)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f30, f31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v77;
-    unsigned int ctr;
+    __vector4 vz = __lvlx(&ltcg_pool_0_0f, 0);
+    __vector4 vy = __lvlx(py, 0);
+    __vector4 zx = __vrlimi(vz, vz, 0x4, 3);
+    __vector4 xy = __vrlimi(vz, vy, 0x4, 3);
+    return __vrlimi(xy, zx, 0x3, 2);
+}
 
-    *(double *)((stack + (-144))) = (double)(f30);
-    *(double *)((stack + (-136))) = (double)(f31);
-    r31 = r3;
-    f30 = f1;
-    r3 = r3 + (160);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (172))));
-    if (((r11) == (0))) goto L_82418FA0;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (11480))));
-    r3 = (unsigned int)fn_82416A58(r3, r4);
-L_82418FA0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (284))));
-    r3 = r31 + (272);
-    if (((r11) == (0))) goto L_82418FBC;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (11480))));
-    r3 = (unsigned int)fn_82416A58(r3, r4);
-L_82418FBC:
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    goto L_82418FD4;
-L_82418FC4:
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    f1 = f30;
-    r3 = (unsigned int)fn_8240EF10(r3, r4);
-    r30 = r30 + (4);
-L_82418FD4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    if (((r30) != (r11))) goto L_82418FC4;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r18 = 1;
-    r17 = r18;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3108))));
-    if (((r11) != (0))) goto L_82419004;
-    r3 = r31 + (392);
-    r3 = (unsigned int)fn_82422830(r3, r4);
-    r17 = r3;
-L_82419004:
-    r11 = (unsigned int)&lbl_832975B0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (596))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (412))));
-    r20 = 0;
-    *(unsigned int *)(((char *)(r31) + (612))) = (unsigned int)(r18);
-    *(unsigned int *)(((char *)(r31) + (600))) = (unsigned int)(r20);
-    r19 = r20;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_832975B0)));
-    r21 = ((r9 >> 5) & 0x00000001u);
-    *(unsigned int *)(((char *)(r31) + (604))) = (unsigned int)(r10);
-    if (((r11) != (0))) goto L_82419040;
-    r3 = (unsigned int)fn_82250A18(r3, r4);
-    r11 = r3;
-L_82419040:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (4))));
-    if (((r11) == (0))) goto L_8241917C;
-    if (((r21) == (0))) goto L_824190E4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (636))));
-    r11 = r11 + (-1);
-    r21 = (r11 & r21);
-    if (((r21) == (0))) goto L_824190E4;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (140))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    if (((r11) == (0))) goto L_82419098;
-    r3 = r11 + (-104);
-    r3 = (unsigned int)fn_8288B760(r3);
-    r11 = (r3 & 0xFFu);
-    r11 = (unsigned int)(0 - (int)r11);
-    r21 = (r11 & r21);
-L_82419098:
-    if (((r21) == (0))) goto L_824190E4;
-    r3 = r31;
-    r3 = (unsigned int)fn_82417F58(r3, r4);
-    if (((r3) == (0))) goto L_824190E4;
-    r3 = r31;
-    r3 = (unsigned int)fn_82417F58(r3, r4);
-    r11 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (360))));
-    if (((r3) == (0))) goto L_824190D4;
-    r3 = (unsigned int)fn_8288B760(r3);
-    r11 = (r3 & 0xFFu);
-    goto L_824190D8;
-L_824190D4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (364))));
-L_824190D8:
-    if (((r11) != (0))) goto L_824190E4;
-L_824190E0:
-    r21 = r20;
-L_824190E4:
-    r11 = 10;
-    r10 = ((unsigned int)stack) + (172);
-    r9 = r18;
-    ctr = r11;
-L_824190F4:
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_824190F4;
-    r23 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (136))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (140))));
-    if (((r23) == (r11))) goto L_82419500;
-    r10 = (unsigned int)&lbl_821CA45C;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)&lbl_82196288;
-    r9 = (unsigned int)&lbl_821962E0;
-    r22 = r31 + (392);
-    r26 = 80;
-    f31 = (double)(*(const float *)(((char *)(r8) + (4))));
-    r24 = (unsigned int)&ltcg_pool_0_0f;
-    r27 = (unsigned int)&lbl_82196288;
-    r25 = (unsigned int)&lbl_821962E0;
-L_82419138:
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r20);
-    r5 = ((unsigned int)stack) + (96);
-    r30 = (unsigned int)(*(const unsigned int *)((r23)));
-    r4 = r21;
-    r3 = r30;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (48))));
-    r3 = (unsigned int)fn_82420678(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (48))));
-    if (((r11) < (1))) goto L_824191C4;
-    if (((r11) == (1))) goto L_8241919C;
-    if (((r11) >= (3))) goto L_82419204;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (604))));
-    r11 = r11 + (-1);
-    *(unsigned int *)(((char *)(r31) + (604))) = (unsigned int)(r11);
-    goto L_82419204;
-L_8241917C:
-    if (((r11) == (3))) goto L_824190E0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (636))));
-    if (((r11) == (0))) goto L_82419194;
-    if (((r11) != (1))) goto L_824190E0;
-L_82419194:
-    r21 = r18;
-    goto L_824190E4;
-L_8241919C:
-    if (((r29) != (0))) goto L_824191A8;
-    r19 = r19 + (1);
-L_824191A8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (600))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (604))));
-    r11 = r11 + (1);
-    r10 = r10 + (-1);
-    *(unsigned int *)(((char *)(r31) + (600))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r31) + (604))) = (unsigned int)(r10);
-    goto L_82419204;
-L_824191C4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (608))));
-    if (((r11) == (0))) goto L_82419204;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (60))));
-    if (((r11) == (-1))) goto L_82419204;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (688))));
-    if (((r10) == (0))) goto L_824191F8;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (3132))));
-    if (((r10) == (0))) goto L_82419204;
-L_824191F8:
-    r11 = (r11 << 2);
-    r10 = ((unsigned int)stack) + (176);
-    *(unsigned int *)(((const char *)(r11) + (int)(r10))) = (unsigned int)(r20);
-L_82419204:
-    if (((r21) == (0))) goto L_8241921C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (612))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r11 = (r11 & r10);
-    *(unsigned int *)(((char *)(r31) + (612))) = (unsigned int)(r11);
-L_8241921C:
-    r10 = ((unsigned int)stack) + (112);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (48))));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r20);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r20);
-    *(__vector4 *)(r10) = v77;
-    if (((r11) != (0))) goto L_82419244;
-    r5 = r18;
-    if (((r17) != (0))) goto L_82419248;
-L_82419244:
-    r5 = r20;
-L_82419248:
-    r11 = r11 + (-1);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r7 = 32;
-    f1 = f30;
-    r10 = ((unsigned int)stack) + (96);
-    r9 = ((unsigned int)stack) + (112);
-    r8 = ((unsigned int)stack) + (100);
-    r6 = ((r11 >> 5) & 0x00000001u);
-    v1 = *(const __vector4 *)(((const char *)(r30) + (32)));
-    r3 = r22;
-    r3 = (unsigned int)fn_82422530(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r28 = r3;
-    if (((r11) == (0))) goto L_82419408;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    r10 = ((unsigned int)stack) + (128);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r4 = r27;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    v0 = *(const __vector4 *)(((const char *)(r6) + (int)(r26)));
-    r29 = r11 + (3404);
-    *(__vector4 *)(r10) = v0;
-    r3 = r29;
-    r3 = (unsigned int)fn_825200A8(r3, r4);
-    if (((r3) != (0))) goto L_824192DC;
-    r7 = r25;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (76))));
-    r10 = 0;
-    f1 = f31;
-    r9 = 0;
-    r8 = 0;
-    r5 = ((unsigned int)stack) + (128);
-    r4 = r29;
-    r3 = (unsigned int)fn_82560100(r3, r4, r5);
-L_824192DC:
-    v0 = __vspltisw(-0x1);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r10 = 192;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r9 = 3408;
-    v13 = __lvlx((const void *)(r24), (int)(0));
-    v12 = v13;
-    v11 = __vspltisw(0x0);
-    v0 = __vslw(v0, v0);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    v10 = v13;
-    v9 = *(const __vector4 *)(((const char *)(r6) + (int)(r26)));
-    v8 = *(const __vector4 *)(((const char *)(r6) + (192)));
-    r10 = ((unsigned int)stack) + (144);
-    v7 = __lvlx((const void *)(r11), (int)(3408));
-    r4 = r27;
-    v6 = __vxor(v8, v0);
-    v5 = __vpermwi(v8, 177);
-    v10 = __vrlimi(v10, v13, 0x4, 3);
-    v13 = __vpermwi(v8, 228);
-    v12 = __vrlimi(v12, v7, 0x4, 3);
-    v7 = __vpermwi(v8, 78);
-    r11 = (unsigned int)(*(const unsigned int *)((r8)));
-    v6 = __vrlimi(v6, v8, 0x1, 0);
-    r29 = r11 + (3404);
-    v12 = __vrlimi(v12, v10, 0x3, 2);
-    r3 = r29;
-    v10 = __vxor(v6, v0);
-    v11 = __vrlimi(v11, v12, 0xe, 0);
-    v12 = v10;
-    v4 = v10;
-    v3 = v10;
-    v2 = __vpermwi(v11, 177);
-    v10 = __vrlimi(v10, v6, 0xb, 0);
-    v1 = __vpermwi(v11, 78);
-    v12 = __vrlimi(v12, v6, 0x1, 0);
-    v31 = __vpermwi(v11, 228);
-    v4 = __vrlimi(v4, v6, 0xd, 0);
-    v3 = __vrlimi(v3, v6, 0x7, 0);
-    v12 = __vmsum4fp(v12, v11);
-    v11 = __vmsum4fp(v4, v2);
-    v10 = __vmsum4fp(v10, v31);
-    v6 = __vmsum4fp(v3, v1);
-    v12 = __vmrghw(v11, v12);
-    v11 = __vmrghw(v10, v6);
-    v12 = __vmrghw(v11, v12);
-    v0 = __vxor(v12, v0);
-    v11 = v0;
-    v10 = v0;
-    v6 = v0;
-    v0 = __vrlimi(v0, v12, 0xb, 0);
-    v11 = __vrlimi(v11, v12, 0x1, 0);
-    v10 = __vrlimi(v10, v12, 0xd, 0);
-    v6 = __vrlimi(v6, v12, 0x7, 0);
-    v0 = __vmsum4fp(v0, v13);
-    v12 = __vmsum4fp(v11, v8);
-    v11 = __vmsum4fp(v10, v5);
-    v10 = __vmsum4fp(v6, v7);
-    v13 = __vmrghw(v11, v12);
-    v0 = __vmrghw(v0, v10);
-    v0 = __vmrghw(v0, v13);
-    v0 = __vaddfp(v9, v0);
-    *(__vector4 *)(r10) = v0;
-    r3 = (unsigned int)fn_825200A8(r3, r4);
-    if (((r3) != (0))) goto L_82419408;
-    r7 = r25;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (76))));
-    r10 = 0;
-    f1 = f31;
-    r9 = 0;
-    r8 = 0;
-    r5 = ((unsigned int)stack) + (144);
-    r4 = r29;
-    r3 = (unsigned int)fn_82560100(r3, r4, r5);
-L_82419408:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    if (((r11) == (0))) goto L_82419468;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    r10 = ((unsigned int)stack) + (112);
-    r9 = ((unsigned int)stack) + (160);
-    r4 = r27;
-    r6 = (unsigned int)(*(const unsigned int *)((r11)));
-    v0 = *(const __vector4 *)(r10);
-    *(__vector4 *)(r9) = v0;
-    r3 = r6 + (3404);
-    r3 = (unsigned int)fn_825200A8(r3, r4);
-    if (((r3) != (0))) goto L_82419468;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r7 = r25;
-    r10 = 0;
-    f1 = f31;
-    r9 = 0;
-    r8 = 0;
-    r5 = ((unsigned int)stack) + (160);
-    r4 = r6 + (3412);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (76))));
-    r3 = (unsigned int)fn_82560100(r3, r4, r5);
-L_82419468:
-    if (((r28) == (0))) goto L_82419494;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r30;
-    r10 = (unsigned int)(*(const unsigned int *)((r22)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3108))));
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r5 = ((r11 >> 5) & 0x00000001u);
-    f1 = (double)(*(const float *)(((char *)(r10) + (2472))));
-    fn_82420AF0(r3, f1, r4);
-L_82419494:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (140))));
-    r23 = r23 + (4);
-    if (((r23) != (r11))) goto L_82419138;
-    if (((r19) == (0))) goto L_82419500;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r20);
-    r7 = ((unsigned int)stack) + (100);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r5 = (r19 & 0xFFu);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (604))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r10 = (unsigned int)((int)r10 * (428));
-    r8 = (unsigned int)(*(const unsigned int *)((r3)));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (48))));
-    r6 = (r9 & 0xFFu);
-    ctr = r8;
-    r4 = r10 + r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    if (((r11) == (0))) goto L_82419500;
-    *(unsigned int *)(((char *)(r31) + (632))) = (unsigned int)(r18);
-    r4 = 0;
-    r3 = r22;
-    r3 = (unsigned int)fn_82422090(r3, r4, r5);
-L_82419500:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (11176))));
-    if (((r3) == (0))) goto L_82419524;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (11040))));
-    if (((r11) != (r31))) goto L_82419524;
-    r4 = ((unsigned int)stack) + (176);
-    fn_822A3918(r3, r4);
-L_82419524:
-    r3 = r31 + (392);
-    f1 = f30;
-    r3 = (unsigned int)fn_824221D0(r3, r4, r5);
-    if (((r3) == (0))) goto L_8241956C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (632))));
-    if (((r11) == (0))) goto L_8241956C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (688))));
-    if (((r11) == (0))) goto L_82419560;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3132))));
-    if (((r11) == (0))) goto L_8241956C;
-L_82419560:
-    *(unsigned int *)(((char *)(r31) + (632))) = (unsigned int)(r20);
-    r3 = r31;
-    fn_8241AED8(r3);
-L_8241956C:
-    f30 = (double)(*(const double *)((stack + (-144))));
-    f31 = (double)(*(const double *)((stack + (-136))));
-    return v1;
+static __forceinline __vector4 QuatMul(__vector4 a, __vector4 b, __vector4 negMask)
+{
+    __vector4 b177 = __vpermwi(b, 177);
+    __vector4 b228 = __vpermwi(b, 228);
+    __vector4 b78 = __vpermwi(b, 78);
+    __vector4 na = __vxor(a, negMask);
+    __vector4 ax = __vrlimi(na, a, 0xb, 0);
+    __vector4 aw = __vrlimi(na, a, 0x1, 0);
+    __vector4 ay = __vrlimi(na, a, 0xd, 0);
+    __vector4 az = __vrlimi(na, a, 0x7, 0);
+    __vector4 rw = __vmsum4fp(aw, b);
+    __vector4 ry = __vmsum4fp(ay, b177);
+    __vector4 rx = __vmsum4fp(ax, b228);
+    __vector4 rz = __vmsum4fp(az, b78);
+    __vector4 hi = __vmrghw(ry, rw);
+    __vector4 lo = __vmrghw(rx, rz);
+    return __vmrghw(lo, hi);
+}
+
+static __forceinline __vector4 QuatRotate(__vector4 q, __vector4 v)
+{
+    __vector4 ones = __vspltisw(-1);
+    __vector4 negMask = __vslw(ones, ones);
+    __vector4 pure = __vrlimi(__vspltisw(0), v, 0xe, 0);
+    __vector4 conj = __vrlimi(__vxor(q, negMask), q, 0x1, 0);
+    __vector4 tmp = QuatMul(conj, pure, negMask);
+    return QuatMul(tmp, q, negMask);
+}
+
+void fn_82418F68(Lane_82418F68 *self, float dt)
+{
+    void **ballIt;
+    int sweepFlag;
+    int allowCheck;
+    int newlyFallen;
+    int pinStanding[10];
+    int i;
+
+    {
+        SubObjA0_82418F68 *sub = &self->subA0;
+        if (sub->active != 0) {
+            fn_82416A58(sub, self->game->arg2cd8);
+        }
+    }
+    {
+        SubObjA0_82418F68 *sub = &self->sub110;
+        if (sub->active != 0) {
+            fn_82416A58(sub, self->game->arg2cd8);
+        }
+    }
+
+    for (ballIt = self->ballsBegin; ballIt != self->ballsEnd; ballIt++) {
+        fn_8240EF10(*ballIt, dt);
+    }
+
+    sweepFlag = 1;
+    if (self->game->flagC24 == 0) {
+        sweepFlag = fn_82422830(&self->sweep);
+    }
+
+    self->allStill = 1;
+    self->fallenCount = 0;
+    newlyFallen = 0;
+    allowCheck = self->sweep.flag14 == 0;
+    self->standingCount = self->totalPins;
+
+    {
+        Mgr_82418F68 *mgr = lbl_832975B0 != 0 ? lbl_832975B0 : fn_82250A18();
+        if (mgr->enabled != 0) {
+            if (allowCheck != 0) {
+                allowCheck = (self->state27c == 0) ? allowCheck : 0;
+                if (allowCheck != 0) {
+                    int node = self->game->net->node;
+                    if (node != 0) {
+                        allowCheck = fn_8288B760((char *)node - 0x68) ? allowCheck : 0;
+                    }
+                    if (allowCheck != 0 && fn_82417F58(self) != 0) {
+                        BallObj_82418F68 *b = fn_82417F58(self);
+                        int ok;
+                        if (b->sub168 != 0) {
+                            ok = fn_8288B760(b->sub168);
+                        } else {
+                            ok = b->flag16c;
+                        }
+                        if (ok == 0) {
+                            allowCheck = 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (allowCheck != 0 && (self->state27c == 0 || self->state27c == 1)) {
+                allowCheck = 1;
+            } else {
+                allowCheck = 0;
+            }
+        }
+    }
+
+    for (i = 0; i < 10; i++) {
+        pinStanding[i] = 1;
+    }
+
+    {
+        Pin_82418F68 **pinIt = self->pinsBegin;
+        if (pinIt != self->pinsEnd) {
+            do {
+                Pin_82418F68 *pin = *pinIt;
+                int prevState = pin->state;
+                int res;
+
+                {
+                    int pinStill = 0;
+                    fn_82420678(pin, allowCheck, &pinStill);
+
+                    switch ((unsigned int)pin->state) {
+                    case 0:
+                        if (self->flag260 != 0 && pin->slot != -1 &&
+                            (self->flag2b0 == 0 || self->game->flagC3C != 0)) {
+                            pinStanding[pin->slot] = 0;
+                        }
+                        break;
+                    case 1:
+                        if (prevState == 0) {
+                            newlyFallen++;
+                        }
+                        self->fallenCount++;
+                        self->standingCount--;
+                        break;
+                    case 2:
+                        self->standingCount--;
+                        break;
+                    default:
+                        break;
+                    }
+
+                    if (allowCheck != 0) {
+                        self->allStill &= pinStill;
+                    }
+                }
+
+                {
+                    int outHit;
+                    int outFlag;
+                    __vector4 outPos;
+                    int st;
+                    int a5;
+                    int a6;
+                    outFlag = 0;
+                    outHit = 0;
+                    outPos = __VMXGetReg(77);
+                    st = pin->state;
+                    a5 = (st == 0 && sweepFlag != 0) ? 1 : 0;
+                    a6 = (st == 1) ? 1 : 0;
+                    res = fn_82422530(&self->sweep, pin->body, pin->vec20, a5, a6, dt, &outFlag, &outPos,
+                                      &outHit);
+
+                    if (outHit != 0) {
+                        {
+                            PinBody_82418F68 *body = pin->body;
+                            __vector4 fxPos1 = body->pos;
+                            unsigned int *fxId = &pin->owner->game->fxD4C;
+                            if (fn_825200A8(fxId, lbl_82196288) == 0) {
+                                fn_82560100(body->owner4c, fxId, &fxPos1, 1.0f, &lbl_821962E0, 0, 0, 0);
+                            }
+                        }
+                        {
+                            PinBody_82418F68 *body = pin->body;
+                            __vector4 offset = MakeVecY(&self->game->pinHeightD50);
+                            __vector4 rot = QuatRotate(body->quat, offset);
+                            __vector4 fxPos2 = __vaddfp(body->pos, rot);
+                            unsigned int *fxId = &pin->owner->game->fxD4C;
+                            if (fn_825200A8(fxId, lbl_82196288) == 0) {
+                                fn_82560100(body->owner4c, fxId, &fxPos2, 1.0f, &lbl_821962E0, 0, 0, 0);
+                            }
+                        }
+                    }
+
+                    if (outFlag != 0) {
+                        Game_82418F68 *g = pin->owner->game;
+                        __vector4 fxPos3 = outPos;
+                        if (fn_825200A8(&g->fxD4C, lbl_82196288) == 0) {
+                            fn_82560100(pin->body->owner4c, &g->fxD54, &fxPos3, 1.0f, &lbl_821962E0, 0, 0, 0);
+                        }
+                    }
+                }
+
+                if (res != 0) {
+                    fn_82420AF0(pin, self->sweep.owner->inner->f9a8, self->game->flagC24 == 0);
+                }
+                pinIt++;
+            } while (pinIt != self->pinsEnd);
+
+            if ((unsigned int)newlyFallen != 0) {
+                int triggered = 0;
+                self->scoring->vt->onPinsFallen(self->scoring, &self->entries[self->curEntry],
+                                                (unsigned char)newlyFallen,
+                                                (unsigned char)self->standingCount, &triggered);
+                if (triggered != 0) {
+                    self->flag278 = 1;
+                    fn_82422090(&self->sweep, 0);
+                }
+            }
+        }
+    }
+
+    if (self->game->hud2ba8 != 0 && self->game->activeLane == self) {
+        fn_822A3918(self->game->hud2ba8, pinStanding);
+    }
+
+    if (fn_824221D0(&self->sweep, dt) != 0 && self->flag278 != 0 &&
+        (self->flag2b0 == 0 || self->game->flagC3C != 0)) {
+        self->flag278 = 0;
+        fn_8241AED8(self);
+    }
 }

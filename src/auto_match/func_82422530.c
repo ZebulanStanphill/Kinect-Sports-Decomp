@@ -1,195 +1,169 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_8253C548(unsigned int, __vector4, unsigned int);
-extern void fn_82563800();
-extern void fn_82563B08(unsigned int, __vector4, __vector4);
-extern void fn_82D8B6C8();
-extern unsigned int lbl_821962C0[];
-extern unsigned int lbl_821CA1A0[];
-extern float ltcg_pool_0_0f;
+typedef struct Game82422530 {
+    unsigned char pad000[0x980];
+    float vec980[3];
+    float f98c;
+    unsigned char pad990[0xc24 - 0x990];
+    int flagC24;
+    unsigned char padc28[0xd58 - 0xc28];
+    float fD58;
+} Game82422530;
 
-void fn_82422530(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1, __vector4 v1)
+typedef struct Owner82422530 {
+    Game82422530 *game;
+} Owner82422530;
+
+typedef struct Body82422530 {
+    unsigned char pad00[0xe8];
+    unsigned char state;
+} Body82422530;
+
+typedef struct Pin82422530 {
+    unsigned char pad000[0x50];
+    __vector4 pos;
+    unsigned char pad060[0x60];
+    __vector4 rot;
+    unsigned char pad0d0[0x100];
+    int flag1d0;
+    unsigned char pad1d4[0x7c0 - 0x1d4];
+    Body82422530 *body;
+} Pin82422530;
+
+typedef struct State82422530 {
+    Owner82422530 *owner;
+    unsigned int pad04;
+    int mode;
+    int waiting;
+    unsigned int pad10;
+    int dirty;
+    float duration;
+} State82422530;
+
+extern void fn_82D8B6C8(Body82422530 *, int, int, int);
+extern void fn_8253C548(Pin82422530 *, const __vector4 *, const void *);
+extern void fn_82563B08(Body82422530 *, __vector4, __vector4);
+extern void fn_82563800(Body82422530 *, const __vector4 *);
+extern const __vector4 lbl_821962C0;
+extern const unsigned char lbl_821CA1A0[];
+extern const float ltcg_pool_0_0f;
+
+static __forceinline __vector4 QuatMul(__vector4 q1, __vector4 q2)
 {
-    __declspec(align(16)) unsigned char stack[192];
-    unsigned int r11, r26, r27, r28, r29, r30, r31;
-    double f0, f13;
-    __vector4 v0, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v67, v77, v127;
+    __vector4 negMask = __vslw(__vspltisw(-1), __vspltisw(-1));
+    __vector4 negQ1 = __vxor(q1, negMask);
+    __vector4 c0 = __vrlimi(negQ1, q1, 0xb, 0);
+    __vector4 c1 = __vrlimi(negQ1, q1, 0xd, 0);
+    __vector4 c3 = __vrlimi(negQ1, q1, 0x1, 0);
+    __vector4 c2 = __vrlimi(negQ1, q1, 0x7, 0);
+    __vector4 w = __vmsum4fp(c3, q2);
+    __vector4 y = __vmsum4fp(c1, __vpermwi(q2, 177));
+    __vector4 z = __vmsum4fp(c2, __vpermwi(q2, 78));
+    __vector4 x = __vmsum4fp(c0, __vpermwi(q2, 228));
+    __vector4 yw = __vmrghw(y, w);
+    __vector4 xz = __vmrghw(x, z);
+    return __vmrghw(xz, yw);
+}
 
-    r11 = ((unsigned int)stack) + (224);
-    v127 = v1;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r28 = 0;
-    *(float *)((stack + (260))) = (float)(f1);
-    r30 = r3;
-    r31 = r4;
-    *(unsigned int *)((r8)) = (unsigned int)(r28);
-    r29 = r10;
-    *(__vector4 *)(r9) = v77;
-    *(__vector4 *)(r11) = v127;
-    r26 = r6;
-    *(unsigned int *)((r10)) = (unsigned int)(r28);
-    if (((r7) == (0))) goto L_82422818;
-    r27 = 80;
-    if (((r5) == (0))) goto L_8242277C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    if (((int)(r11) <= (int)(0))) goto L_8242277C;
-    if (((int)(r11) <= (int)(3))) goto L_82422600;
-    if (((r11) != (4))) goto L_8242277C;
-    *(unsigned int *)(((char *)(r4) + (464))) = (unsigned int)(r28);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (1984))));
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (232))));
-    if (((r11) != (4))) goto L_8242277C;
-    r6 = 0;
-    r5 = 1;
-    r4 = 1;
-    fn_82D8B6C8(r3, r4, r5, r6);
-    r11 = (unsigned int)&lbl_821CA1A0;
-    r4 = ((unsigned int)stack) + (224);
-    r5 = (unsigned int)&lbl_821CA1A0;
-    r3 = r31;
-    fn_8253C548(r3, v1, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3108))));
-    if (((r11) != (0))) goto L_8242277C;
-    r11 = 1;
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-    goto L_8242277C;
-L_82422600:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1984))));
-    r29 = 1;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (232))));
-    if (((r11) == (4))) goto L_82422738;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3108))));
-    if (((r10) != (0))) goto L_82422710;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = __vspltisw(-0x1);
-    r7 = 192;
-    v13 = __vspltisw(0x0);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    v12 = *(const __vector4 *)(((const char *)(r31) + (int)(r27)));
-    r6 = 3416;
-    v0 = __vslw(v0, v0);
-    v11 = *(const __vector4 *)(((const char *)(r31) + (192)));
-    v10 = __lvlx((const void *)(r10), (int)(0));
-    *(unsigned int *)((r8)) = (unsigned int)(r29);
-    v9 = v10;
-    v8 = __lvlx((const void *)(r11), (int)(3416));
-    v7 = v10;
-    v4 = __vpermwi(v11, 78);
-    v5 = __vxor(v11, v0);
-    v3 = __vpermwi(v11, 228);
-    v6 = __vpermwi(v11, 177);
-    v9 = __vrlimi(v9, v8, 0x4, 3);
-    v7 = __vrlimi(v7, v10, 0x4, 3);
-    v5 = __vrlimi(v5, v11, 0x1, 0);
-    v9 = __vrlimi(v9, v7, 0x3, 2);
-    v10 = __vxor(v5, v0);
-    v13 = __vrlimi(v13, v9, 0xe, 0);
-    v9 = v10;
-    v8 = v10;
-    v7 = v10;
-    v2 = __vpermwi(v13, 177);
-    v10 = __vrlimi(v10, v5, 0xb, 0);
-    v9 = __vrlimi(v9, v5, 0x1, 0);
-    v1 = __vpermwi(v13, 78);
-    v8 = __vrlimi(v8, v5, 0xd, 0);
-    v31 = __vpermwi(v13, 228);
-    v7 = __vrlimi(v7, v5, 0x7, 0);
-    v13 = __vmsum4fp(v9, v13);
-    v9 = __vmsum4fp(v8, v2);
-    v10 = __vmsum4fp(v10, v31);
-    v8 = __vmsum4fp(v7, v1);
-    v13 = __vmrghw(v9, v13);
-    v10 = __vmrghw(v10, v8);
-    v13 = __vmrghw(v10, v13);
-    v0 = __vxor(v13, v0);
-    v10 = v0;
-    v9 = v0;
-    v8 = v0;
-    v0 = __vrlimi(v0, v13, 0xb, 0);
-    v10 = __vrlimi(v10, v13, 0x1, 0);
-    v9 = __vrlimi(v9, v13, 0xd, 0);
-    v8 = __vrlimi(v8, v13, 0x7, 0);
-    v0 = __vmsum4fp(v0, v3);
-    v13 = __vmsum4fp(v10, v11);
-    v11 = __vmsum4fp(v9, v6);
-    v10 = __vmsum4fp(v8, v4);
-    v13 = __vmrghw(v11, v13);
-    v0 = __vmrghw(v0, v10);
-    v0 = __vmrghw(v0, v13);
-    v0 = __vaddfp(v12, v0);
-    *(__vector4 *)(r9) = v0;
-L_82422710:
-    r6 = 0;
-    r5 = 1;
-    r4 = 4;
-    fn_82D8B6C8(r3, r4, r5, r6);
-    r11 = (unsigned int)&lbl_821962C0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1984))));
-    r11 = (unsigned int)&lbl_821962C0;
-    v2 = *(const __vector4 *)(r11);
-    v1 = v2;
-    fn_82563B08(r3, v1, v2);
-L_82422738:
-    r11 = ((unsigned int)stack) + (80);
-    f0 = (double)(*(const float *)(((char *)(r30) + (24))));
-    r10 = (unsigned int)&lbl_821CA1A0;
-    r4 = ((unsigned int)stack) + (80);
-    r5 = (unsigned int)&lbl_821CA1A0;
-    r3 = r31;
-    *(__vector4 *)(r11) = v127;
-    f13 = (double)(*(const float *)((stack + (84))));
-    f0 = (double)(float)(f0 + f13);
-    *(float *)((stack + (84))) = (float)(f0);
-    fn_8253C548(r3, v1, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    if (((r11) != (1))) goto L_82422778;
-    *(unsigned int *)(((char *)(r31) + (464))) = (unsigned int)(r29);
-    goto L_8242277C;
-L_82422778:
-    *(unsigned int *)(((char *)(r31) + (464))) = (unsigned int)(r28);
-L_8242277C:
-    if (((r26) == (0))) goto L_82422818;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    if (((r11) == (1))) goto L_824227A0;
-    if (((r11) != (2))) goto L_82422818;
-    r3 = 1;
-    goto L_8242281C;
-L_824227A0:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r9 = ((unsigned int)stack) + (260);
-    r10 = 12;
-    v12 = v67;
-    v13 = v77;
-    r8 = ((unsigned int)stack) + (96);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1984))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    v0 = __lvlx((const void *)(r9), (int)(0));
-    r11 = r11 + (2432);
-    v11 = __vspltw(v0, 0x0);
-    v0 = __lvrx((const void *)(r10), (int)(r11));
-    v10 = __lvlx((const void *)(r11), (int)(0));
-    v0 = __vsldoi(v0, v0, 4);
-    v0 = __vor(v10, v0);
-    v12 = __vsel(v0, v13, v12);
-    v0 = __vmulfp(v12, v11);
-    *(__vector4 *)(r8) = v0;
-    fn_82563800(r3, r4);
-    r11 = ((unsigned int)stack) + (80);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    v0 = *(const __vector4 *)(((const char *)(r31) + (int)(r27)));
-    r3 = 1;
-    *(__vector4 *)(r11) = v0;
-    f0 = (double)(*(const float *)((stack + (88))));
-    r11 = (unsigned int)(*(const unsigned int *)((r10)));
-    f13 = (double)(*(const float *)(((char *)(r11) + (2444))));
-    if (((f0) < (f13))) goto L_8242281C;
-L_82422818:
-    r3 = 0;
-L_8242281C:
-    return;
+static __forceinline __vector4 QuatRotate(__vector4 v, __vector4 q)
+{
+    __vector4 zero = __vspltisw(0);
+    __vector4 pure = __vrlimi(zero, v, 0xe, 0);
+    __vector4 negMask = __vslw(__vspltisw(-1), __vspltisw(-1));
+    __vector4 conj = __vrlimi(__vxor(q, negMask), q, 0x1, 0);
+    __vector4 tmp = QuatMul(conj, pure);
+    return QuatMul(tmp, q);
+}
+
+static __forceinline __vector4 LoadFloat3(const float *p)
+{
+    __vector4 lo = __lvlx(p, 0);
+    __vector4 hi = __lvrx(p, 12);
+    __vector4 shifted = __vsldoi(hi, hi, 4);
+    __vector4 combined = __vor(lo, shifted);
+    __vector4 zero = __VMXGetReg(77);
+    __vector4 mask = __VMXGetReg(67);
+    return __vsel(combined, zero, mask);
+}
+
+/* __restrict models LTCG non-aliasing between caller params and distinct stack out-params in fn_82418F68 */
+int fn_82422530(State82422530 *__restrict self, Pin82422530 *__restrict pin, __vector4 pos, int arg5,
+                int arg6, float dt, int *outHit, __vector4 *__restrict outPos, int *__restrict outFlag)
+{
+    __vector4 tmp;
+    *outHit = 0;
+    *outPos = __VMXGetReg(77);
+    *outFlag = 0;
+
+    if (self->dirty == 0) {
+        return 0;
+    }
+
+    if (arg5 != 0) {
+        switch (self->waiting) {
+        case 1:
+        case 2:
+        case 3: {
+            Body82422530 *body = pin->body;
+            if (body->state != 4) {
+                Game82422530 *game = self->owner->game;
+                if (game->flagC24 == 0) {
+                    __vector4 pinPos = pin->pos;
+                    __vector4 pinRot = pin->rot;
+                    __vector4 vx = __lvlx(&ltcg_pool_0_0f, 0);
+                    *outHit = 1;
+                    {
+                        __vector4 vy = __lvlx(&game->fD58, 0);
+                        __vector4 vxy = __vrlimi(vx, vy, 0x4, 3);
+                        __vector4 vzw = __vrlimi(vx, vx, 0x4, 3);
+                        __vector4 off = __vrlimi(vxy, vzw, 0x3, 2);
+                        __vector4 rot = QuatRotate(off, pinRot);
+                        *outPos = __vaddfp(pinPos, rot);
+                    }
+                }
+                fn_82D8B6C8(body, 4, 1, 0);
+                fn_82563B08(pin->body, lbl_821962C0, lbl_821962C0);
+            }
+            tmp = pos;
+            tmp.y = self->duration + tmp.y;
+            fn_8253C548(pin, &tmp, lbl_821CA1A0);
+            if (self->waiting == 1) {
+                pin->flag1d0 = 1;
+            } else {
+                pin->flag1d0 = 0;
+            }
+        } break;
+        case 4: {
+            int *pFlag1d0 = &pin->flag1d0;
+            *pFlag1d0 = 0;
+        }
+            if (pin->body->state == 4) {
+                fn_82D8B6C8(pin->body, 1, 1, 0);
+                fn_8253C548(pin, &pos, lbl_821CA1A0);
+                if (self->owner->game->flagC24 == 0) {
+                    *outFlag = 1;
+                }
+            }
+            break;
+        }
+    }
+
+    if (arg6 != 0) {
+        switch (self->mode) {
+        case 1: {
+            __vector4 vdt = __vspltw(__lvlx(&dt, 0), 0);
+            __vector4 dir = LoadFloat3(self->owner->game->vec980);
+            __vector4 vel = __vmulfp(dir, vdt);
+            fn_82563800(pin->body, &vel);
+            tmp = pin->pos;
+            if (tmp.z < self->owner->game->f98c) {
+                return 1;
+            }
+        } break;
+        case 2:
+            return 1;
+        }
+    }
+
+    return 0;
 }
