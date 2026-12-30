@@ -1,98 +1,66 @@
-extern int sprintf();
-extern int fn_82F66368();
-extern int fn_82F668D8();
+typedef unsigned int size_t;
+size_t strlen(const char *s);
 
+typedef struct Paths_82876E38 {
+  int unk0;
+  char root[0x104];
+  char banks[0x104];
+  char media[0x104];
+  char lang[0x104];
+} Paths_82876E38;
 
-unsigned __int64 fn_82876E38(int param_1,unsigned __int64 param_2,int *param_3,char *param_4)
+typedef struct Options_82876E38 {
+  unsigned int isUser;
+  unsigned int codecId;
+  int unk8[2];
+  unsigned char useLang;
+} Options_82876E38;
 
-{
-  char cVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  char *pcVar4;
-  char *pcVar5;
-  char *pcVar6;
-  char *pcVar7;
-  char *pcVar8;
-  
-  if ((param_3 != (int *)0x0) && (*param_3 == 0)) {
-    pcVar8 = (char *)(param_1 + 4);
-    pcVar6 = pcVar8;
-    do {
-      cVar1 = *pcVar6;
-      pcVar6 = pcVar6 + 1;
-    } while (cVar1 != '\0');
-    fn_82F66368(param_4,0x104,pcVar8,0x103);
-    pcVar5 = param_4;
-    if (param_3[1] == 0) {
-      pcVar4 = (char *)(param_1 + 0x108);
-      pcVar7 = pcVar4;
-      do {
-        cVar1 = *pcVar7;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 != '\0');
-      pcVar6 = pcVar6 + (int)(pcVar7 + (-1 - (int)pcVar8) + (-1 - (int)pcVar4));
-      if ((char *)0x103 < pcVar6) {
-        return 2;
-      }
-      do {
-        cVar1 = *pcVar5;
-        pcVar5 = pcVar5 + 1;
-      } while (cVar1 != '\0');
-    }
-    else {
-      pcVar4 = (char *)(param_1 + 0x20c);
-      pcVar7 = pcVar4;
-      do {
-        cVar1 = *pcVar7;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 != '\0');
-      pcVar6 = pcVar6 + (int)(pcVar7 + (-1 - (int)pcVar8) + (-1 - (int)pcVar4));
-      if ((char *)0x103 < pcVar6) {
-        return 2;
-      }
-      do {
-        cVar1 = *pcVar5;
-        pcVar5 = pcVar5 + 1;
-      } while (cVar1 != '\0');
-    }
-    fn_82F668D8(param_4,0x104,pcVar4,0x103 - (int)(pcVar5 + (-1 - (int)param_4)));
-    if (*(char *)(param_3 + 4) != '\0') {
-      pcVar5 = (char *)(param_1 + 0x310);
-      pcVar8 = pcVar5;
-      do {
-        cVar1 = *pcVar8;
-        pcVar8 = pcVar8 + 1;
-      } while (cVar1 != '\0');
-      pcVar6 = pcVar8 + (int)(pcVar6 + (-1 - (int)pcVar5));
-      pcVar8 = param_4;
-      if ((char *)0x103 < pcVar6) {
-        return 2;
-      }
-      do {
-        cVar1 = *pcVar8;
-        pcVar8 = pcVar8 + 1;
-      } while (cVar1 != '\0');
-      fn_82F668D8(param_4,0x104,pcVar5,0x103 - (int)(pcVar8 + (-1 - (int)param_4)));
-    }
-    if (pcVar6 + 0xf < (char *)0x105) {
-      iVar2 = param_3[1];
-      if (iVar2 == 0) {
-        uVar3 = 0xffffffff82022708;
-      }
-      else if (iVar2 == 3) {
-        uVar3 = 0xffffffff82022710;
-      }
-      else {
-        uVar3 = 0xffffffff82022718;
-        if (iVar2 != 4) {
-          uVar3 = 0xffffffff82022720;
-        }
-      }
-      sprintf(param_4 + (int)pcVar6,uVar3,param_2);
-      return 1;
-    }
+extern int fn_82F66368(char *dst, size_t size, const char *src, size_t count);
+extern int fn_82F668D8(char *dst, size_t size, const char *src, size_t count);
+extern int sprintf(char *dst, const char *fmt, ...);
+
+int fn_82876E38(Paths_82876E38 *paths, unsigned int fileId,
+                Options_82876E38 *opts, char *out) {
+  size_t len;
+
+  if (opts == 0 || opts->isUser != 0) {
+    return 2;
   }
-  return 2;
+  len = strlen(paths->root);
+  fn_82F66368(out, 0x104, paths->root, 0x103);
+  if (opts->codecId == 0) {
+    len += strlen(paths->banks);
+    if (len >= 0x104) {
+      return 2;
+    }
+    fn_82F668D8(out, 0x104, paths->banks, 0x103 - strlen(out));
+  } else {
+    len += strlen(paths->media);
+    if (len >= 0x104) {
+      return 2;
+    }
+    fn_82F668D8(out, 0x104, paths->media, 0x103 - strlen(out));
+  }
+  if (opts->useLang) {
+    len += strlen(paths->lang);
+    if (len >= 0x104) {
+      return 2;
+    }
+    fn_82F668D8(out, 0x104, paths->lang, 0x103 - strlen(out));
+  }
+  if (len + 0xf > 0x104) {
+    return 2;
+  }
+  out += len;
+  if (opts->codecId == 0) {
+    sprintf(out, "%u.bnk", fileId);
+  } else if (opts->codecId == 3) {
+    sprintf(out, "%u.xma", fileId);
+  } else if (opts->codecId == 4) {
+    sprintf(out, "%u.ogg", fileId);
+  } else {
+    sprintf(out, "%u.wav", fileId);
+  }
+  return 1;
 }
-

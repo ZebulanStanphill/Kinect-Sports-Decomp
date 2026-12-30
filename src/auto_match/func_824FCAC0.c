@@ -1,120 +1,124 @@
-extern unsigned int *auStack_60;
-extern int fn_824A1C90();
-extern int fn_824FCD30();
-extern int fn_8250DA48();
-extern int fn_8265C9E0();
-extern int fn_827F04B0();
-extern int fn_827F0FB8();
-extern int fn_827F1148();
-extern int fn_827F2038();
-extern int fn_827F2D60();
-extern int fn_827F2DD0();
-extern int fn_827F3070();
-extern int fn_827F46E8();
-extern int fn_827F4818();
-extern int fn_827F5708();
-extern unsigned int lbl_8218E8E8;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int uStack_30;
-extern unsigned int uStack_34;
+typedef struct ObjVtbl {
+    void (*dtor)(void *, int);
+} ObjVtbl;
 
+typedef struct Obj {
+    ObjVtbl *vtbl;
+} Obj;
 
-void fn_824FCAC0(int *param_1)
+typedef struct CtxVtbl {
+    void *pad[19];
+    void *(*getMgr)(void *);
+} CtxVtbl;
 
+typedef struct Ctx {
+    CtxVtbl *vtbl;
+} Ctx;
+
+typedef struct Sub824FCAC0 {
+    unsigned char pad[0xc];
+    void *mgr;
+} Sub824FCAC0;
+
+typedef struct Owner824FCAC0 {
+    unsigned char pad0[0x180];
+    Sub824FCAC0 sub;
+    unsigned char pad1[0x8c0 - 0x190];
+    Ctx *ctx;
+} Owner824FCAC0;
+
+typedef struct State824FCAC0 {
+    Owner824FCAC0 *owner;
+    Obj *f04;
+    Obj *f08;
+    Obj *f0c;
+    Obj *f10;
+    void *f14;
+} State824FCAC0;
+
+typedef struct Desc824FCAC0 {
+    unsigned char pad[0x2c];
+    int f2c;
+    float f30;
+} Desc824FCAC0;
+
+extern void *fn_827F04B0(unsigned int);
+extern Obj *fn_827F1148(void *, void *, int);
+extern void *fn_827F2038(unsigned int);
+extern Obj *fn_827F3070(void *, void *);
+extern void fn_827F4818(Desc824FCAC0 *, int, Obj *, Obj *);
+extern void *fn_827F46E8(unsigned int);
+extern Obj *fn_8250DA48(void *, Desc824FCAC0 *);
+extern void fn_827F5708(Obj *, float);
+extern void fn_827F0FB8(Obj *, Obj *, int);
+extern void fn_827F2DD0(void *, Obj *, float, int, int);
+extern void *fn_8265C9E0(unsigned int);
+extern void *fn_824A1C90(void *, Ctx *, void *);
+extern void fn_827F2D60(Obj *, void *, float, int, int);
+extern void fn_824FCD30(State824FCAC0 *);
+
+extern const float lbl_8218E8E8;
+extern const float lbl_821CA45C[];
+extern const float ltcg_pool_0_0f;
+
+static __forceinline void reset_obj(Obj **slot, Obj *val)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar5;
-  unsigned __int64 uVar3;
-  unsigned int *puVar6;
-  unsigned __int64 uVar4;
-  double dVar7;
-  unsigned char auStack_60 [44];
-  unsigned int uStack_34;
-  unsigned int uStack_30;
-  
-  iVar1 = *param_1;
-  if (*(int *)(iVar1 + 0x18c) == 0) {
-    uVar5 = (**(int (***)())(**(int **)(iVar1 + 0x8c0) + 0x4c))();
-    *(unsigned int *)(iVar1 + 0x18c) = uVar5;
-  }
-  uVar5 = *(unsigned int *)(iVar1 + 0x18c);
-  uVar3 = fn_827F04B0(0x18c);
-  if ((uVar3 & 0xffffffff) == 0) {
-    puVar6 = (unsigned int *)0x0;
-  }
-  else {
-    puVar6 = (unsigned int *)fn_827F1148(uVar3,uVar5,0);
-  }
-  puVar2 = (unsigned int *)param_1[1];
-  if (puVar6 != puVar2) {
-    if (puVar2 != (unsigned int *)0x0) {
-      (**(int (***)())*puVar2)(puVar2,1);
+    if (val != *slot) {
+        if (*slot != 0) {
+            (*slot)->vtbl->dtor(*slot, 1);
+        }
+        *slot = val;
     }
-    param_1[1] = (int)puVar6;
-  }
-  uVar3 = fn_827F2038(0x110);
-  if ((uVar3 & 0xffffffff) == 0) {
-    puVar6 = (unsigned int *)0x0;
-  }
-  else {
-    puVar6 = (unsigned int *)fn_827F3070(uVar3,uVar5);
-  }
-  puVar2 = (unsigned int *)param_1[2];
-  if (puVar6 != puVar2) {
-    if (puVar2 != (unsigned int *)0x0) {
-      (**(int (***)())*puVar2)(puVar2,1);
-    }
-    param_1[2] = (int)puVar6;
-  }
-  uVar3 = fn_827F2038(0x110);
-  if ((uVar3 & 0xffffffff) == 0) {
-    puVar6 = (unsigned int *)0x0;
-  }
-  else {
-    puVar6 = (unsigned int *)fn_827F3070(uVar3,uVar5);
-  }
-  puVar2 = (unsigned int *)param_1[3];
-  if (puVar6 != puVar2) {
-    if (puVar2 != (unsigned int *)0x0) {
-      (**(int (***)())*puVar2)(puVar2,1);
-    }
-    param_1[3] = (int)puVar6;
-  }
-  fn_827F4818(auStack_60,0,param_1[2],param_1[3]);
-  uStack_34 = 1;
-  uStack_30 = lbl_8218E8E8;
-  uVar3 = fn_827F46E8(0x118);
-  if ((uVar3 & 0xffffffff) == 0) {
-    puVar6 = (unsigned int *)0x0;
-  }
-  else {
-    puVar6 = (unsigned int *)fn_8250DA48(uVar3,auStack_60);
-  }
-  puVar2 = (unsigned int *)param_1[4];
-  if (puVar6 != puVar2) {
-    if (puVar2 != (unsigned int *)0x0) {
-      (**(int (***)())*puVar2)(puVar2,1);
-    }
-    param_1[4] = (int)puVar6;
-  }
-  fn_827F5708((double)lbl_821CA460,param_1[4]);
-  fn_827F0FB8(param_1[1],param_1[2],1);
-  fn_827F0FB8(param_1[1],param_1[3],1);
-  fn_827F0FB8(param_1[1],param_1[4],1);
-  dVar7 = (double)ltcg_pool_0_0f;
-  fn_827F2DD0(dVar7,uVar5,param_1[1]);
-  uVar5 = *(unsigned int *)(*param_1 + 0x8c0);
-  uVar3 = fn_8265C9E0(0xe0);
-  if ((uVar3 & 0xffffffff) == 0) {
-    uVar4 = 0;
-  }
-  else {
-    uVar4 = fn_824A1C90(uVar3,uVar5,param_1[5]);
-  }
-  fn_827F2D60(dVar7,param_1[3],uVar4);
-  fn_824FCD30(param_1);
-  return;
 }
 
+void fn_824FCAC0(State824FCAC0 *self)
+{
+    Owner824FCAC0 *owner;
+    Sub824FCAC0 *sub;
+    void *mgr;
+    void *mem;
+    Obj *obj;
+    Desc824FCAC0 desc;
+    Ctx *ctx;
+    void *extra;
+    float zero;
+
+    owner = self->owner;
+    sub = &owner->sub;
+    if (sub->mgr == 0) {
+        sub->mgr = owner->ctx->vtbl->getMgr(owner->ctx);
+    }
+    mgr = sub->mgr;
+
+    mem = fn_827F04B0(0x18c);
+    obj = (mem != 0) ? fn_827F1148(mem, mgr, 0) : 0;
+    reset_obj(&self->f04, obj);
+
+    mem = fn_827F2038(0x110);
+    obj = (mem != 0) ? fn_827F3070(mem, mgr) : 0;
+    reset_obj(&self->f08, obj);
+
+    mem = fn_827F2038(0x110);
+    obj = (mem != 0) ? fn_827F3070(mem, mgr) : 0;
+    reset_obj(&self->f0c, obj);
+
+    fn_827F4818(&desc, 0, self->f08, self->f0c);
+    desc.f2c = 1;
+    desc.f30 = lbl_8218E8E8;
+    mem = fn_827F46E8(0x118);
+    obj = (mem != 0) ? fn_8250DA48(mem, &desc) : 0;
+    reset_obj(&self->f10, obj);
+
+    fn_827F5708(self->f10, lbl_821CA45C[1]);
+    fn_827F0FB8(self->f04, self->f08, 1);
+    fn_827F0FB8(self->f04, self->f0c, 1);
+    fn_827F0FB8(self->f04, self->f10, 1);
+    zero = ltcg_pool_0_0f;
+    fn_827F2DD0(mgr, self->f04, zero, 0x12, 0);
+
+    ctx = self->owner->ctx;
+    mem = fn_8265C9E0(0xe0);
+    extra = (mem != 0) ? fn_824A1C90(mem, ctx, self->f14) : 0;
+    fn_827F2D60(self->f0c, extra, zero, 0x12, 0);
+    fn_824FCD30(self);
+}

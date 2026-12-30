@@ -1,169 +1,85 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int XMemSet();
-extern int fn_825A2410();
-extern int fn_82601590();
-extern int fn_82601668();
-extern int fn_827E9A68();
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float lbl_83297910;
-extern unsigned int lbl_83297920[];
-extern float ltcg_pool_0_0f;
+typedef __declspec(align(16)) struct Matrix_82600D90 {
+    __vector4 r[4];
+} Matrix_82600D90;
 
-void fn_82600D90(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1)
+typedef struct HitRecord_82600D90 {
+    __vector4 pos;    /* 0x00 */
+    __vector4 normal; /* 0x10 */
+} HitRecord_82600D90;
+
+extern float fn_82601590(void *shape, int a, int b, __vector4 *outCenter);
+extern int fn_827E9A68(const __vector4 *origin, const __vector4 *velocity, const __vector4 *center,
+                       float radius, const __vector4 *otherVelocity, float maxTime, float *hitTime);
+extern HitRecord_82600D90 *fn_825A2410(void *hitList);
+extern void *XMemSet(void *dst, int val, unsigned int size);
+extern void fn_82601668(HitRecord_82600D90 *hitInfo, void *shape, const Matrix_82600D90 *worldMatrix,
+                        const __vector4 *hitPos, const __vector4 *center, float radius);
+
+extern const float ltcg_pool_0_0f;
+extern const float lbl_821CA45C[2];
+extern __vector4 lbl_83297910;
+extern unsigned int lbl_83297920;
+
+static __forceinline __vector4 TransformPoint(__vector4 v, const Matrix_82600D90 *m)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10, r11, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f2, f30, f31;
-    __vector4 v0, v2, v3, v4, v6, v7, v8, v9, v10, v11, v12, v13, v67, v77;
-    unsigned int ctr;
+    __vector4 res = __vmaddfp(m->r[2], __vspltw(v, 2), m->r[3]);
 
-    *(double *)((stack + (-80))) = (double)(f30);
-    *(double *)((stack + (-72))) = (double)(f31);
-    v0 = *(const __vector4 *)(r7);
-    r11 = r5;
-    r26 = 48;
-    v10 = v67;
-    r27 = 32;
-    v8 = __vspltw(v0, 0x2);
-    r28 = 16;
-    v7 = __vspltw(v0, 0x1);
-    v6 = __vspltw(v0, 0x0);
-    v0 = v77;
-    v13 = *(const __vector4 *)(r11);
-    r30 = r8;
-    v12 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    r8 = ((unsigned int)stack) + (96);
-    v11 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    r10 = 8;
-    v12 = __vmaddfp(v11, v8, v12);
-    v9 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    r29 = r9;
-    r9 = ((unsigned int)stack) + (136);
-    r25 = r3;
-    r31 = r4;
-    ctr = r10;
-    r5 = r6;
-    r11 = r11 + (-8);
-    v12 = __vmaddfp(v7, v9, v12);
-    v13 = __vmaddfp(v6, v13, v12);
-    v12 = __vsel(v13, v0, v10);
-    *(__vector4 *)(r8) = v12;
-L_82600E18:
-    if (--ctr != 0) goto L_82600E18;
-    r6 = ((unsigned int)stack) + (128);
-    v4 = *(const __vector4 *)(r30);
-    r4 = 0;
-    v3 = v67;
-    r3 = r25;
-    v2 = v77;
-    r3 = (unsigned int)fn_82601590(r3, r4, r5);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f31 = f1;
-    f30 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((f1) == (f30))) goto L_82600FD8;
-    r11 = ((unsigned int)stack) + (192);
-    v13 = __vspltw(v4, 0x2);
-    r9 = ((unsigned int)stack) + (176);
-    v10 = __vspltw(v4, 0x1);
-    r8 = ((unsigned int)stack) + (160);
-    v12 = __vspltw(v4, 0x0);
-    r7 = ((unsigned int)stack) + (144);
-    r6 = ((unsigned int)stack) + (96);
-    v11 = *(const __vector4 *)(r11);
-    r10 = (unsigned int)&lbl_83297920;
-    v9 = *(const __vector4 *)(r9);
-    r11 = (unsigned int)&lbl_83297910;
-    v9 = __vmaddfp(v9, v13, v11);
-    v11 = *(const __vector4 *)(r8);
-    v13 = *(const __vector4 *)(r7);
-    r9 = ((unsigned int)stack) + (112);
-    v8 = *(const __vector4 *)(r6);
-    r7 = (unsigned int)&lbl_83297910;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_83297920)));
-    r8 = (r11 & 0x1u);
-    v11 = __vmaddfp(v10, v11, v9);
-    v13 = __vmaddfp(v12, v13, v11);
-    v12 = __vsel(v13, v2, v3);
-    v0 = __vsubfp(v12, v8);
-    *(__vector4 *)(r9) = v0;
-    if (((r8) != (0))) goto L_82600ECC;
-    v0 = v77;
-    r11 = r11 | 0x1u;
-    *(unsigned int *)((&lbl_83297920)) = (unsigned int)(r11);
-    *(__vector4 *)(r7) = v0;
-L_82600ECC:
-    r11 = (unsigned int)&lbl_821CA45C;
-    f1 = f31;
-    r9 = ((unsigned int)stack) + (80);
-    r11 = (unsigned int)&lbl_821CA45C;
-    r5 = ((unsigned int)stack) + (128);
-    r4 = ((unsigned int)stack) + (112);
-    r3 = ((unsigned int)stack) + (96);
-    f2 = (double)(*(const float *)(((char *)(r11) + (4))));
-    r3 = (unsigned int)fn_827E9A68(r3, r4, r5, f1, r6, f2, r7);
-    if (((r3) == (0))) goto L_82600FD8;
-    f0 = (double)(*(const float *)((stack + (80))));
-    if (((f0) <= (f30))) goto L_82600FD8;
-    r11 = ((unsigned int)stack) + (80);
-    v10 = *(const __vector4 *)(((const char *)(r31) + (int)(r26)));
-    r10 = ((unsigned int)stack) + (96);
-    v9 = *(const __vector4 *)(((const char *)(r31) + (int)(r27)));
-    r9 = ((unsigned int)stack) + (112);
-    v8 = *(const __vector4 *)(((const char *)(r31) + (int)(r28)));
-    r8 = ((unsigned int)stack) + (96);
-    v12 = *(const __vector4 *)(r31);
-    v11 = v67;
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v13 = v77;
-    v7 = *(const __vector4 *)(r10);
-    v0 = __vspltw(v0, 0x0);
-    v6 = *(const __vector4 *)(r9);
-    v0 = __vmaddfp(v6, v0, v7);
-    v6 = __vspltw(v0, 0x2);
-    *(__vector4 *)(r8) = v0;
-    v7 = __vspltw(v0, 0x1);
-    v0 = __vspltw(v0, 0x0);
-    v10 = __vmaddfp(v9, v6, v10);
-    v10 = __vmaddfp(v7, v8, v10);
-    v0 = __vmaddfp(v0, v12, v10);
-    v12 = __vsel(v0, v13, v11);
-    *(__vector4 *)(r30) = v12;
-    if (((r29) == (0))) goto L_82600FD0;
-    r3 = r29;
-    r3 = (unsigned int)fn_825A2410(r3, r4, r5);
-    r5 = 128;
-    r4 = 0;
-    r29 = r3;
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r7 = ((unsigned int)stack) + (128);
-    r6 = ((unsigned int)stack) + (96);
-    f1 = f31;
-    r5 = r31;
-    r4 = r25;
-    r3 = r29;
-    r3 = (unsigned int)fn_82601668(r3, r4, r5);
-    r11 = (unsigned int)&lbl_821954B0;
-    r10 = 960;
-    v0 = *(const __vector4 *)(((const char *)(r29) + (int)(r28)));
-    r11 = (unsigned int)&lbl_821954B0;
-    v12 = *(const __vector4 *)(r29);
-    v13 = __lvlx((const void *)(r11), (int)(960));
-    v13 = __vspltw(v13, 0x0);
-    v12 = __vmaddfp(v0, v13, v12);
-    *(__vector4 *)(r29) = v12;
-    v12 = *(const __vector4 *)(r30);
-    v0 = __vmaddfp(v0, v13, v12);
-    *(__vector4 *)(r30) = v0;
-L_82600FD0:
-    r3 = 1;
-    goto L_82600FDC;
-L_82600FD8:
-    r3 = 0;
-L_82600FDC:
-    f30 = (double)(*(const double *)((stack + (-80))));
-    f31 = (double)(*(const double *)((stack + (-72))));
-    return;
+    res = __vmaddfp(__vspltw(v, 1), m->r[1], res);
+    res = __vmaddfp(__vspltw(v, 0), m->r[0], res);
+    return __vsel(res, __VMXGetReg(77), __VMXGetReg(67));
+}
+
+static __forceinline __vector4 ReplicateFloat(float x)
+{
+    return __vspltw(__lvlx(&x, 0), 0);
+}
+
+int fn_82600D90(void *shape, const Matrix_82600D90 *worldMatrix, const Matrix_82600D90 *invMatrix, int flags,
+                const __vector4 *startPos, __vector4 *endPos, void *hitList)
+{
+    float hitTime;
+    __vector4 localStart;
+    __vector4 localVel;
+    __vector4 sphereCenter;
+    Matrix_82600D90 localInv;
+    float radius;
+    float zero;
+
+    localStart = TransformPoint(*startPos, invMatrix);
+    localInv = *invMatrix;
+    radius = fn_82601590(shape, 0, flags, &sphereCenter);
+    zero = ltcg_pool_0_0f;
+    if (radius != zero) {
+        __vector4 localEnd = TransformPoint(*endPos, &localInv);
+
+        localVel = __vsubfp(localEnd, localStart);
+        if ((lbl_83297920 & 1) == 0) {
+            lbl_83297920 |= 1;
+            lbl_83297910 = __VMXGetReg(77);
+        }
+        if (fn_827E9A68(&localStart, &localVel, &sphereCenter, radius, &lbl_83297910, lbl_821CA45C[1],
+                        &hitTime) != 0 &&
+            hitTime > zero) {
+            __vector4 t = __vspltw(__lvlx(&hitTime, 0), 0);
+
+            localStart = __vmaddfp(localVel, t, localStart);
+            *endPos = TransformPoint(localStart, worldMatrix);
+            if (hitList != 0) {
+                HitRecord_82600D90 *rec = fn_825A2410(hitList);
+                __vector4 n;
+                __vector4 eps;
+
+                XMemSet(rec, 0, 0x80);
+                fn_82601668(rec, shape, worldMatrix, &localStart, &sphereCenter, radius);
+                n = rec->normal;
+                eps = ReplicateFloat(5.0e-05f);
+                rec->pos = __vmaddfp(n, eps, rec->pos);
+                *endPos = __vmaddfp(n, eps, *endPos);
+            }
+            return 1;
+        }
+    }
+    return 0;
 }

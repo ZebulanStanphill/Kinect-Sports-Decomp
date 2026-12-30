@@ -1,379 +1,362 @@
+// Updates the active volleyball player controller state, net-crossing check,
+// team busy flags, commentary cooldown, timing UI panel, and position record.
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_822315A0();
-extern unsigned int fn_822ABA88();
-extern float fn_822FC0E0();
-extern int fn_8230C220();
-extern int fn_8230DEC8();
-extern int fn_8230E570();
-extern int fn_8230E960();
-extern int fn_8230F100();
-extern int fn_8230F388();
-extern void fn_82310E28();
-extern int fn_82356F98();
-extern int fn_82368750();
-extern int fn_823695C0();
-extern int fn_8236C288();
-extern void fn_823DB6B8(unsigned int, unsigned int, unsigned int, __vector4, __vector4, double, double);
-extern float fn_82539560();
-extern int fn_8288B760();
-extern float lbl_821917A8;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_8329EA20[];
-extern float ltcg_pool_0_0f;
+typedef struct Ref_8230D900 {
+    void *obj; /* 0x00 */
+    void *rep; /* 0x04 */
+} Ref_8230D900;
 
-__vector4 fn_8230D900(unsigned int r3, double f1)
+typedef struct Key_8230D900 {
+    int slot; /* 0x00 */
+    int team; /* 0x04 */
+} Key_8230D900;
+
+typedef struct Map_8230D900 {
+    int pad00[2];
+    unsigned int size;
+} Map_8230D900;
+
+typedef struct Stack_8230D900 {
+    Map_8230D900 **maps;
+    int pad04[3];
+    int top;
+} Stack_8230D900;
+
+typedef struct Teams_8230D900 {
+    Stack_8230D900 **stacks;
+} Teams_8230D900;
+
+typedef struct Ball_8230D900 {
+    char pad00[0x50];
+    __vector4 pos; /* 0x50 */
+} Ball_8230D900;
+
+typedef struct Record_8230D900 {
+    __vector4 pos; /* 0x00 */
+    char pad10[0x10];
+    int active; /* 0x20 */
+    char pad24[0xc];
+    int mode;   /* 0x30 */
+    int key;    /* 0x34 */
+    float time; /* 0x38 */
+    int pad3c;
+} Record_8230D900;
+
+typedef struct Rules_8230D900 {
+    char pad00[0x30];
+    char queueA[0x10]; /* 0x30 */
+    char queueB[0x10]; /* 0x40 */
+} Rules_8230D900;
+
+typedef struct Game_8230D900 {
+    char pad000[0x8];
+    Teams_8230D900 *teams; /* 0x008 */
+    char pad00c[0x48];
+    unsigned int stateA; /* 0x054 */
+    unsigned int stateB; /* 0x058 */
+    char pad05c[0x454];
+    void *panel; /* 0x4b0 */
+    char pad4b4[0x10];
+    Record_8230D900 *records; /* 0x4c4 */
+    char pad4c8[0x530];
+    Rules_8230D900 rules; /* 0x9f8 */
+    char pada48[0x3c8];
+    Ball_8230D900 *ball; /* 0xe10 */
+    char pade14[0x188];
+    int f9c; /* 0xf9c */
+    int fa0; /* 0xfa0 */
+    int fa4; /* 0xfa4 */
+    char padfa8[0x8];
+    float fb0; /* 0xfb0 */
+} Game_8230D900;
+
+typedef struct Player_8230D900 {
+    char pad000[0x28];
+    int slot; /* 0x028 */
+    int team; /* 0x02c */
+    char pad030[0x50];
+    __vector4 pos; /* 0x080 */
+    char pad090[0xd8];
+    void *f168; /* 0x168 */
+    int f16c;   /* 0x16c */
+    char pad170[0x90];
+    int busy; /* 0x200 */
+} Player_8230D900;
+
+typedef struct Self_8230D900 {
+    char pad000[0xc];
+    Player_8230D900 *player; /* 0x00c */
+    Game_8230D900 *game;     /* 0x010 */
+    char pad014[0x10];
+    float minVal; /* 0x024 */
+    float maxVal; /* 0x028 */
+    int pad02c;
+    char slotA[0x38]; /* 0x030 */
+    char slotB[0xe0]; /* 0x068 */
+    int state;        /* 0x148 */
+    int pad14c;
+    int f150; /* 0x150 */
+    int f154; /* 0x154 */
+    int f158; /* 0x158 */
+    int pad15c;
+    float targetX; /* 0x160 */
+    int pad164;
+    float targetZ; /* 0x168 */
+    char pad16c[0x294];
+    __vector4 basePos; /* 0x400 */
+    char pad410[0x20];
+    __vector4 panelPos;      /* 0x430 */
+    unsigned char trackBall; /* 0x440 */
+    unsigned char quiet;     /* 0x441 */
+    char pad442[0xe];
+    __vector4 curBallPos;  /* 0x450 */
+    __vector4 prevBallPos; /* 0x460 */
+    char pad470[0x10];
+    float f480; /* 0x480 */
+    int f484;   /* 0x484 */
+    int pad488;
+    int f48c;       /* 0x48c */
+    int resetPanel; /* 0x490 */
+    char pad494[0x10];
+    void *f4a4; /* 0x4a4 */
+    char pad4a8[0x21];
+    unsigned char marked; /* 0x4c9 */
+    char pad4ca[0x2];
+    float cueTimer; /* 0x4cc */
+} Self_8230D900;
+
+extern const float lbl_821917A8[];
+extern const float lbl_821CA45C[];
+extern const float ltcg_pool_0_0f;
+extern const __vector4 lbl_8329EA20;
+
+extern Player_8230D900 *fn_8236C288(Game_8230D900 *game, int role);
+extern unsigned char fn_8230C220(void *queue, Key_8230D900 *key);
+extern int fn_8230F100(Self_8230D900 *self);
+extern void fn_82310E28(Self_8230D900 *self, int flag);
+extern void fn_8230DEC8(Self_8230D900 *self, float dt);
+extern unsigned char fn_8288B760(void *p);
+extern void fn_8230E960(Self_8230D900 *self, float dt);
+extern void fn_8230E570(Self_8230D900 *self, float dt);
+extern void fn_8230F388(Self_8230D900 *self, float dt, int flag);
+extern Player_8230D900 *fn_822ABA88(Map_8230D900 *map, unsigned int key);
+extern int fn_823695C0(Game_8230D900 *game, Player_8230D900 *player, int cue, float volume, float cooldown,
+                       int arg);
+extern float fn_82539560(float val, float inMin, float inMax, float outMax, float outMin);
+extern Ref_8230D900 *fn_82368750(Ref_8230D900 *out, Game_8230D900 *game, int team);
+extern Ref_8230D900 *fn_82356F98(Ref_8230D900 *out);
+extern void fn_823DB6B8(void *panel, Ref_8230D900 *ref, int mode, __vector4 a, __vector4 b, float x, float y);
+extern void fn_822315A0(void *rep);
+extern float fn_822FC0E0(int key);
+
+static __forceinline __vector4 MakeVecXZ(const float *px, const float *pz)
 {
-    __declspec(align(16)) unsigned char stack_buf[352];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    double f0, f2, f3, f4, f5, f12, f13, f29, f30, f31;
-    __vector4 v0, v1, v2, v6, v7, v8, v9, v10, v11, v12, v13, v75, v77, v126, v127;
+    __vector4 vz0 = __lvlx(&ltcg_pool_0_0f, 0);
+    __vector4 vx = __lvlx(px, 0);
+    __vector4 vz = __lvlx(pz, 0);
+    __vector4 xy = __vrlimi(vx, vz0, 4, 3);
+    __vector4 zw = __vrlimi(vz, vz0, 4, 3);
+    return __vrlimi(xy, zw, 3, 2);
+}
 
-    *(double *)((stack + (-72))) = (double)(f29);
-    *(double *)((stack + (-64))) = (double)(f30);
-    *(double *)((stack + (-56))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (336))));
-    r31 = r3;
-    f30 = f1;
-    r3 = 0;
-    if (((r11) == (0))) goto L_8230D948;
-    r4 = 5;
-    goto L_8230D96C;
-L_8230D948:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (340))));
-    if (((r11) == (0))) goto L_8230D95C;
-    r4 = 4;
-    goto L_8230D96C;
-L_8230D95C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (344))));
-    if (((r11) == (0))) goto L_8230D974;
-    r4 = 16;
-L_8230D96C:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r3 = (unsigned int)fn_8236C288(r3, r4);
-L_8230D974:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (88))));
-    if (((r10) == (17))) goto L_8230D9F0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (84))));
-    if (((r10) == (17))) goto L_8230D9F0;
-    if (((r3) == (0))) goto L_8230D9C0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (40))));
-    r11 = r11 + (2552);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (44))));
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r11 + (64);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r9);
-    r3 = (unsigned int)fn_8230C220(r3, r4);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_8230DEA0;
-L_8230D9C0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r4 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = r11 + (2552);
-    r3 = r11 + (48);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (40))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (44))));
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_8230C220(r3, r4);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_8230DEA0;
-L_8230D9F0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (328))));
-    r28 = 1;
-    r27 = 0;
-    if (((r11) != (0))) goto L_8230DA44;
-    r3 = r31;
-    r3 = (unsigned int)fn_8230F100(r3, r4);
-    if (((r3) == (0))) goto L_8230DA24;
-    r4 = 1;
-    r3 = r31;
-    fn_82310E28(r3, r4);
-    goto L_8230DA9C;
-L_8230DA24:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (344))));
-    if (((r11) == (0))) goto L_8230DA9C;
-    r3 = r31;
-    f1 = f30;
-    r3 = (unsigned int)fn_8230DEC8(r3, r4);
-    r27 = r28;
-    goto L_8230DA9C;
-L_8230DA44:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (360))));
-    if (((r3) == (0))) goto L_8230DA60;
-    r3 = (unsigned int)fn_8288B760(r3);
-    r11 = (r3 & 0xFFu);
-    goto L_8230DA64;
-L_8230DA60:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (364))));
-L_8230DA64:
-    f1 = f30;
-    if (((r11) == (0))) goto L_8230DA90;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (328))));
-    r3 = r31;
-    if (((r11) != (1))) goto L_8230DA88;
-    r3 = (unsigned int)fn_8230E960(r3, r4);
-    goto L_8230DA9C;
-L_8230DA88:
-    r3 = (unsigned int)fn_8230E570(r3, r4);
-    goto L_8230DA9C;
-L_8230DA90:
-    r5 = 1;
-    r3 = r31;
-    r3 = (unsigned int)fn_8230F388(r3, r4, r5);
-L_8230DA9C:
-    r10 = (unsigned int)&lbl_821CA45C;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (328))));
-    r11 = (unsigned int)&lbl_821917A8;
-    r6 = (unsigned int)&lbl_821CA45C;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r9 = (unsigned int)&lbl_8329EA20;
-    r7 = (unsigned int)&lbl_821917A8;
-    f29 = (double)(*(const float *)(((char *)(r6) + (4))));
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    r29 = (unsigned int)&lbl_8329EA20;
-    if (((r8) == (2))) goto L_8230DBD8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1156))));
-    if (((r11) == (0))) goto L_8230DBD8;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1089))));
-    if (((r11) != (0))) goto L_8230DBD8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4004))));
-    if (((r10) == (0))) goto L_8230DBD8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4000))));
-    if (((r10) != (0))) goto L_8230DBD8;
-    r10 = 352;
-    v11 = __lvlx((const void *)(r8), (int)(0));
-    r9 = 1024;
-    v13 = v77;
-    r6 = 360;
-    v12 = *(const __vector4 *)(r29);
-    v10 = __vspltisw(0x1);
-    r5 = ((unsigned int)stack) + (96);
-    v7 = __vspltisw(0x0);
-    f13 = (double)(*(const float *)(((char *)(r7) + (9032))));
-    v9 = __lvlx((const void *)(r31), (int)(352));
-    v9 = __vrlimi(v9, v11, 0x4, 3);
-    v0 = *(const __vector4 *)(((const char *)(r31) + (1024)));
-    v6 = __lvlx((const void *)(r31), (int)(360));
-    v12 = __vsel(v0, v13, v12);
-    v6 = __vrlimi(v6, v11, 0x4, 3);
-    v8 = __vcfsx(v10, 0x1);
-    v13 = v9;
-    v13 = __vrlimi(v13, v6, 0x3, 2);
-    v9 = __vsubfp(v12, v13);
-    v6 = __vmsum3fp(v9, v9);
-    v0 = __vrsqrtefp(v6);
-    v12 = __vmulfp(v6, v8);
-    v7 = __vcmpeqfp(v6, v7);
-    v11 = __vmulfp(v0, v0);
-    v8 = __vnmsubfp(v12, v11, v8);
-    v0 = __vmaddfp(v0, v8, v0);
-    v0 = __vmulfp(v6, v0);
-    v12 = __vsel(v0, v6, v7);
-    *(__vector4 *)(r5) = v12;
-    f0 = (double)(*(const float *)((stack + (96))));
-    if (((f0) < (f13))) goto L_8230DBD8;
-    r10 = ((unsigned int)stack) + (96);
-    f0 = (double)(float)(f29 / f0);
-    *(float *)((stack + (96))) = (float)(f0);
-    r9 = 1104;
-    r6 = ((unsigned int)stack) + (96);
-    f0 = (double)(*(const float *)(((char *)(r7) + (9544))));
-    r5 = ((unsigned int)stack) + (96);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    v0 = __vmulfp(v9, v0);
-    v12 = *(const __vector4 *)(((const char *)(r31) + (1104)));
-    v12 = __vmsum3fp(v12, v0);
-    v0 = __vmsum3fp(v0, v13);
-    *(__vector4 *)(r6) = v12;
-    f13 = (double)(*(const float *)((stack + (96))));
-    *(__vector4 *)(r5) = v0;
-    f12 = (double)(*(const float *)((stack + (96))));
-    f0 = (double)(float)(f12 - f0);
-    if (((f13) >= (f0))) goto L_8230DBD8;
-    *(unsigned int *)(((char *)(r11) + (4000))) = (unsigned int)(r28);
-L_8230DBD8:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1225))));
-    if (((r11) != (0))) goto L_8230DC48;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4004))));
-    if (((r11) == (0))) goto L_8230DC48;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(unsigned int *)(((char *)(r11) + (512))) = (unsigned int)(r28);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (344))));
-    if (((r11) != (0))) goto L_8230DC44;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r4 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    r11 = ((((r11 << 29) | (r11 >> 3))) & 0x00000004u);
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = (r10 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    *(unsigned int *)(((char *)(r3) + (512))) = (unsigned int)(r28);
-L_8230DC44:
-    *(unsigned char *)(((char *)(r31) + (1225))) = (unsigned char)(r28);
-L_8230DC48:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1088))));
-    if (((r11) == (0))) goto L_8230DC78;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = r31 + (1104);
-    r9 = 80;
-    r6 = 1120;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (3600))));
-    v0 = *(const __vector4 *)(r11);
-    v13 = *(const __vector4 *)(((const char *)(r10) + (80)));
-    *(__vector4 *)(((const char *)(r31) + (1120))) = v0;
-    *(__vector4 *)(r11) = v13;
-L_8230DC78:
-    f31 = (double)(*(const float *)((r8)));
-    f0 = (double)(*(const float *)(((char *)(r31) + (1228))));
-    if (((f0) <= (f31))) goto L_8230DCBC;
-    if (((f0) > (f30))) goto L_8230DCB4;
-    r8 = 0;
-    f2 = (double)(*(const float *)(((char *)(r7) + (8))));
-    r5 = 6;
-    f1 = (double)(*(const float *)(((char *)(r7) + (3676))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r3 = (unsigned int)fn_823695C0(r3, r4, r5, f1, f2, r6);
-    *(float *)(((char *)(r31) + (1228))) = (float)(f31);
-    goto L_8230DCBC;
-L_8230DCB4:
-    f0 = (double)(float)(f0 - f30);
-    *(float *)(((char *)(r31) + (1228))) = (float)(f0);
-L_8230DCBC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1164))));
-    r11 = r31 + (48);
-    if (((r11) == (0))) goto L_8230DCD0;
-    r11 = r31 + (104);
-L_8230DCD0:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1188))));
-    if (((r10) == (r11))) goto L_8230DCE4;
-    *(float *)(((char *)(r31) + (1152))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (1188))) = (unsigned int)(r11);
-L_8230DCE4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (328))));
-    if (((r11) != (1))) goto L_8230DE3C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (360))));
-    if (((r3) == (0))) goto L_8230DD0C;
-    r3 = (unsigned int)fn_8288B760(r3);
-    r11 = (r3 & 0xFFu);
-    goto L_8230DD10;
-L_8230DD0C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (364))));
-L_8230DD10:
-    if (((r11) == (0))) goto L_8230DE3C;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (3996))));
-    if (((r11) == (0))) goto L_8230DDD8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4004))));
-    f30 = (double)(*(const float *)(((char *)(r4) + (4016))));
-    if (((r11) != (0))) goto L_8230DD3C;
-    f30 = f31;
-L_8230DD3C:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (1089))));
-    if (((r11) != (0))) goto L_8230DDD8;
-    if (((f30) >= (f29))) goto L_8230DDD8;
-    f3 = (double)(*(const float *)(((char *)(r31) + (40))));
-    f5 = f31;
-    f2 = (double)(*(const float *)(((char *)(r31) + (36))));
-    f4 = f29;
-    f1 = f30;
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f29 = f1;
-    if (((f1) <= (f31))) goto L_8230DDD8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r10 = 1072;
-    r3 = ((unsigned int)stack) + (96);
-    v127 = v75;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (44))));
-    v126 = *(const __vector4 *)(((const char *)(r31) + (1072)));
-    r3 = (unsigned int)fn_82368750(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r30 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1200))));
-    if (((r3) == (0))) goto L_8230DDC0;
-    v2 = v127;
-    r5 = 1;
-    v1 = v126;
-    r4 = r30;
-    f2 = f29;
-    f1 = f30;
-    fn_823DB6B8(r3, r4, r5, v1, v2, f1, f2);
-L_8230DDC0:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    if (((r3) == (0))) goto L_8230DDD0;
-    fn_822315A0(r3);
-L_8230DDD0:
-    *(unsigned int *)(((char *)(r31) + (1168))) = (unsigned int)(r28);
-    goto L_8230DE3C;
-L_8230DDD8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (1168))));
-    if (((r11) == (0))) goto L_8230DE3C;
-    r3 = ((unsigned int)stack) + (96);
-    v127 = v75;
-    v126 = v77;
-    r3 = (unsigned int)fn_82356F98(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r30 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (1200))));
-    if (((r3) == (0))) goto L_8230DE24;
-    v2 = v127;
-    r5 = 0;
-    v1 = v126;
-    r4 = r30;
-    f2 = f31;
-    f1 = f31;
-    fn_823DB6B8(r3, r4, r5, v1, v2, f1, f2);
-L_8230DE24:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    if (((r3) == (0))) goto L_8230DE34;
-    fn_822315A0(r3);
-L_8230DE34:
-    r11 = 0;
-    *(unsigned int *)(((char *)(r31) + (1168))) = (unsigned int)(r11);
-L_8230DE3C:
-    if (((r27) != (0))) goto L_8230DEA0;
-    r3 = 11;
-    f1 = fn_822FC0E0(r3);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r7 = 128;
-    r6 = 2;
-    v13 = v77;
-    r5 = 11;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (44))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (40))));
-    r10 = (unsigned int)((int)r10 * (7));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (1220))));
-    r11 = r10 + r11;
-    r11 = (r11 << 6);
-    r11 = r11 + r9;
-    *(float *)(((char *)(r11) + (56))) = (float)(f1);
-    *(unsigned int *)(((char *)(r11) + (48))) = (unsigned int)(r6);
-    v12 = *(const __vector4 *)(r29);
-    v0 = *(const __vector4 *)(((const char *)(r8) + (128)));
-    v12 = __vsel(v0, v13, v12);
-    *(__vector4 *)(r11) = v12;
-    *(unsigned int *)(((char *)(r11) + (32))) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r11) + (52))) = (unsigned int)(r5);
-L_8230DEA0:
-    f29 = (double)(*(const double *)((stack + (-72))));
-    f30 = (double)(*(const double *)((stack + (-64))));
-    f31 = (double)(*(const double *)((stack + (-56))));
-    return v1;
+static __forceinline float Vec3Length(__vector4 v)
+{
+    __vector4 dot = __vmsum3fp(v, v);
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 zero = __vspltisw(0);
+    __vector4 rsqrt = __vrsqrtefp(dot);
+    __vector4 halfDot = __vmulfp(dot, half);
+    __vector4 eqZero = __vcmpeqfp(dot, zero);
+    __vector4 rsqrtSq = __vmulfp(rsqrt, rsqrt);
+    __vector4 err = __vnmsubfp(halfDot, rsqrtSq, half);
+    __vector4 refined = __vmaddfp(rsqrt, err, rsqrt);
+    __vector4 len = __vmulfp(dot, refined);
+    __vector4 res = __vsel(len, dot, eqZero);
+    return res.v[0];
+}
+
+static __forceinline float Vec3Dot(__vector4 a, __vector4 b)
+{
+    __vector4 d = __vmsum3fp(a, b);
+    return d.v[0];
+}
+
+static __forceinline int CheckQueueB(Rules_8230D900 *rules, Player_8230D900 *p)
+{
+    Key_8230D900 key;
+    key.slot = p->slot;
+    key.team = p->team;
+    return fn_8230C220(rules->queueB, &key) != 0;
+}
+
+static __forceinline int CheckQueueA(Rules_8230D900 *rules, Player_8230D900 *p)
+{
+    Key_8230D900 key;
+    key.slot = p->slot;
+    key.team = p->team;
+    return fn_8230C220(rules->queueA, &key) != 0;
+}
+
+void fn_8230D900(Self_8230D900 *self, float dt)
+{
+    Player_8230D900 *other = 0;
+    Game_8230D900 *game;
+    int skipRecord;
+    const float *fpool;
+    float one;
+    float zero;
+
+    if (self->f150 != 0) {
+        other = fn_8236C288(self->game, 5);
+    } else if (self->f154 != 0) {
+        other = fn_8236C288(self->game, 4);
+    } else if (self->f158 != 0) {
+        other = fn_8236C288(self->game, 16);
+    }
+
+    game = self->game;
+    if (game->stateB != 17 && game->stateA != 17) {
+        if (other != 0 && CheckQueueB(&self->game->rules, other)) {
+            return;
+        }
+        if (CheckQueueA(&self->game->rules, self->player)) {
+            return;
+        }
+    }
+
+    skipRecord = 0;
+    if (self->state == 0) {
+        if (fn_8230F100(self) != 0) {
+            fn_82310E28(self, 1);
+        } else if (self->f158 != 0) {
+            fn_8230DEC8(self, dt);
+            skipRecord = 1;
+        }
+    } else {
+        Player_8230D900 *me = self->player;
+        int ready = (me->f168 != 0) ? (int)fn_8288B760(me->f168) : me->f16c;
+        if (ready != 0) {
+            if (self->state == 1) {
+                fn_8230E960(self, dt);
+            } else {
+                fn_8230E570(self, dt);
+            }
+        } else {
+            fn_8230F388(self, dt, 1);
+        }
+    }
+
+    fpool = lbl_821917A8;
+    one = lbl_821CA45C[1];
+    if (self->state != 2 && self->f484 != 0 && self->quiet == 0) {
+        Game_8230D900 *g = self->game;
+        if (g->fa4 != 0 && g->fa0 == 0) {
+            float minLen = fpool[0x2348 / 4];
+            __vector4 target = MakeVecXZ(&self->targetX, &self->targetZ);
+            __vector4 base = __vsel(self->basePos, __VMXGetReg(77), lbl_8329EA20);
+            __vector4 diff = __vsubfp(base, target);
+            float len = Vec3Length(diff);
+            if (len >= minLen) {
+                float inv = one / len;
+                __vector4 invV = __vspltw(__lvlx(&inv, 0), 0);
+                __vector4 dir = __vmulfp(diff, invV);
+                float d1 = Vec3Dot(self->curBallPos, dir);
+                float d2 = Vec3Dot(dir, target);
+                if (d1 < d2 - fpool[0x2548 / 4]) {
+                    g->fa0 = 1;
+                }
+            }
+        }
+    }
+
+    if (self->marked == 0 && self->game->fa4 != 0) {
+        self->player->busy = 1;
+        if (self->f158 == 0) {
+            Stack_8230D900 *stack = self->game->teams->stacks[self->player->team == 0];
+            fn_822ABA88(stack->maps[stack->top], 0)->busy = 1;
+        }
+        self->marked = 1;
+    }
+
+    if (self->trackBall != 0) {
+        __vector4 prev = self->curBallPos;
+        __vector4 next = self->game->ball->pos;
+        self->prevBallPos = prev;
+        self->curBallPos = next;
+    }
+
+    zero = ltcg_pool_0_0f;
+    if (self->cueTimer > zero) {
+        if (self->cueTimer <= dt) {
+            fn_823695C0(self->game, self->player, 6, fpool[0xe5c / 4], fpool[2], 0);
+            self->cueTimer = zero;
+        } else {
+            self->cueTimer -= dt;
+        }
+    }
+
+    {
+        void *slot = (self->f48c == 0) ? (void *)self->slotA : (void *)self->slotB;
+        if (self->f4a4 != slot) {
+            self->f480 = zero;
+            self->f4a4 = slot;
+        }
+    }
+
+    if (self->state == 1) {
+        Player_8230D900 *me = self->player;
+        int ready = (me->f168 != 0) ? (int)fn_8288B760(me->f168) : me->f16c;
+        if (ready != 0) {
+            Game_8230D900 *g = self->game;
+            if (g->f9c != 0) {
+                float t = g->fb0;
+                if (g->fa4 == 0) {
+                    t = zero;
+                }
+                if (self->quiet == 0 && t < one) {
+                    float w = fn_82539560(t, self->minVal, self->maxVal, one, zero);
+                    if (w > zero) {
+                        Ref_8230D900 tmp;
+                        __vector4 ext = __VMXGetReg(75);
+                        __vector4 ppos = self->panelPos;
+                        Ref_8230D900 *ref = fn_82368750(&tmp, g, self->player->team);
+                        if (self->game->panel != 0) {
+                            fn_823DB6B8(self->game->panel, ref, 1, ppos, ext, t, w);
+                        }
+                        if (ref->rep != 0) {
+                            fn_822315A0(ref->rep);
+                        }
+                        self->resetPanel = 1;
+                        goto after_panel;
+                    }
+                }
+            }
+            if (self->resetPanel != 0) {
+                Ref_8230D900 empty;
+                __vector4 ext = __VMXGetReg(75);
+                __vector4 zvec = __VMXGetReg(77);
+                Ref_8230D900 *ref = fn_82356F98(&empty);
+                if (self->game->panel != 0) {
+                    fn_823DB6B8(self->game->panel, ref, 0, zvec, ext, zero, zero);
+                }
+                if (ref->rep != 0) {
+                    fn_822315A0(ref->rep);
+                }
+                self->resetPanel = 0;
+            }
+        }
+    }
+
+after_panel:
+    if (skipRecord == 0) {
+        float time = fn_822FC0E0(11);
+        Player_8230D900 *me = self->player;
+        Record_8230D900 *rec = &self->game->records[me->team * 7 + me->slot];
+        rec->time = time;
+        rec->mode = 2;
+        rec->pos = __vsel(me->pos, __VMXGetReg(77), lbl_8329EA20);
+        rec->active = 1;
+        rec->key = 11;
+    }
 }

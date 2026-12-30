@@ -1,192 +1,211 @@
-#define true 1
-extern unsigned int *auStack_70;
-extern unsigned int *auStack_78;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_88;
-extern int fn_82248B90();
-extern int fn_823AA970();
-extern int fn_8240D928();
-extern int fn_8265CA20();
-extern int fn_8288B408();
-extern int fn_8288B7E8();
-extern int fn_8288FAF8();
-extern int fn_82892F98();
-extern int fn_82893F40();
-extern int fn_82897780();
-extern int fn_828977F0();
-extern int fn_8289EEE0();
-extern int fn_8289EF40();
-extern int fn_828A12E8();
-extern int fn_828ACD00();
-extern int fn_828B5580();
-extern int fn_828B55B0();
-extern int fn_828B5650();
-extern int fn_82A4AAA8();
-extern int fn_82F622E0();
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
+typedef struct Key_828952F8 {
+    unsigned int a;
+    unsigned int b;
+} Key_828952F8;
 
+typedef struct KeyVec_828952F8 {
+    Key_828952F8 *begin;
+    Key_828952F8 *end;
+    Key_828952F8 *cap;
+} KeyVec_828952F8;
 
-void fn_828952F8(unsigned __int64 param_1,unsigned __int64 param_2,int param_3)
+typedef struct Sub_828952F8 {
+    unsigned char pad00[0x38];
+    void *owner; /* 0x38 */
+} Sub_828952F8;
 
+typedef struct Session_828952F8 Session_828952F8;
+
+typedef struct SessionVtbl_828952F8 {
+    void (*destroy)(Session_828952F8 *self, int flags); /* 0x00 */
+    unsigned char pad04[0x10];
+    unsigned char (*canTransfer)(Session_828952F8 *self); /* 0x14 */
+} SessionVtbl_828952F8;
+
+typedef struct Deleter_828952F8 {
+    unsigned char pad00[0x2c];
+    void (*destroy)(Session_828952F8 *session); /* 0x2c */
+} Deleter_828952F8;
+
+struct Session_828952F8 {
+    SessionVtbl_828952F8 *vt; /* 0x00 */
+    unsigned char pad04[0x10];
+    Key_828952F8 key; /* 0x14 */
+    unsigned char pad1c[0x18];
+    Sub_828952F8 *sub;     /* 0x34 */
+    Deleter_828952F8 *del; /* 0x38 */
+    unsigned int *bits;    /* 0x3c */
+    unsigned char pad40[0x0c];
+    unsigned int bitCount; /* 0x4c */
+};
+
+typedef struct Peer_828952F8 Peer_828952F8;
+
+typedef struct PeerVtbl_828952F8 {
+    unsigned char pad00[0x0c];
+    void *(*getAddr)(Peer_828952F8 *self); /* 0x0c */
+} PeerVtbl_828952F8;
+
+struct Peer_828952F8 {
+    PeerVtbl_828952F8 *vt; /* 0x00 */
+    unsigned char pad04[0x22];
+    unsigned char flag26; /* 0x26 */
+};
+
+typedef struct MapNode_828952F8 MapNode_828952F8;
+
+struct MapNode_828952F8 {
+    MapNode_828952F8 *left;   /* 0x00 */
+    MapNode_828952F8 *parent; /* 0x04 */
+    MapNode_828952F8 *right;  /* 0x08 */
+    Key_828952F8 key;         /* 0x0c */
+    Session_828952F8 *value;  /* 0x14 */
+    unsigned char color;      /* 0x18 */
+    unsigned char isNil;      /* 0x19 */
+};
+
+typedef struct MapTree_828952F8 {
+    unsigned int pad00;
+    MapNode_828952F8 *head; /* 0x04 */
+} MapTree_828952F8;
+
+typedef struct MapWrap_828952F8 {
+    unsigned int pad00;
+    MapTree_828952F8 tree; /* 0x04 */
+    unsigned char pad0c[0x84];
+    unsigned char iterating; /* 0x90 */
+} MapWrap_828952F8;
+
+extern MapWrap_828952F8 *fn_828A12E8(void *mgr);
+extern int fn_8240D928(Peer_828952F8 *peer);
+extern void fn_82F622E0(const char *msg);
+extern void fn_82897780(Sub_828952F8 *sub, Peer_828952F8 *peer);
+extern int fn_823AA970(void *obj);
+extern unsigned char fn_828ACD00(void *mgr);
+extern unsigned char fn_8289EF40(void *mgr);
+extern Peer_828952F8 *fn_8289EEE0(void *mgr);
+extern void fn_82893F40(Session_828952F8 *session, Peer_828952F8 *peer, int flag);
+extern int fn_82A4AAA8(void *addr);
+extern void fn_8288B408(Sub_828952F8 *sub, void *addr);
+extern void fn_828977F0(Sub_828952F8 *sub, void *owner, int flag);
+extern void fn_8288B7E8(Session_828952F8 *session);
+extern void fn_8288FAF8(MapWrap_828952F8 *wrap, Session_828952F8 *session);
+extern void fn_828B5580(Key_828952F8 *dst, const Key_828952F8 *src);
+extern void fn_82892F98(KeyVec_828952F8 *vec, const Key_828952F8 *key);
+extern void fn_828B55B0(Key_828952F8 *key);
+extern void fn_82248B90(MapNode_828952F8 **it);
+extern unsigned char fn_828B5650(const Key_828952F8 *a, const Key_828952F8 *b);
+extern void fn_8265CA20(void *ptr);
+
+static MapNode_828952F8 *FindNode_828952F8(MapTree_828952F8 *tree, const Key_828952F8 *key)
 {
-  int *piVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  int iVar7;
-  unsigned __int64 uVar5;
-  int iVar8;
-  char cVar10;
-  int *piVar9;
-  unsigned __int64 uVar6;
-  unsigned int **ppuVar11;
-  unsigned __int64 uVar12;
-  unsigned int *puVar13;
-  unsigned int *puStack_90;
-  unsigned int *puStack_8c;
-  unsigned char auStack_88 [8];
-  unsigned char auStack_80 [8];
-  unsigned char auStack_78 [8];
-  unsigned char auStack_70 [16];
-  struct { unsigned int first; unsigned int second; } stack_pair_60;
+    MapNode_828952F8 *where = tree->head;
+    MapNode_828952F8 *node = where->parent;
+    MapNode_828952F8 *found;
+    MapNode_828952F8 *endNode;
+    MapNode_828952F8 **pick;
 
-  unsigned int uStack_58;
-  
-  iVar7 = fn_828A12E8(param_2);
-  *(unsigned char *)(iVar7 + 0x90) = 1;
-  stack_pair_60.first = 0;
-  stack_pair_60.second = 0;
-  uStack_58 = 0;
-  iVar7 = fn_828A12E8(param_2);
-  puStack_90 = (unsigned int *)**(unsigned int **)(iVar7 + 8);
-  do {
-    while( true ) {
-      puVar13 = puStack_90;
-      iVar7 = fn_828A12E8(param_2);
-      if (puVar13 == *(unsigned int **)(iVar7 + 8)) {
-        iVar7 = fn_828A12E8(param_2);
-        uVar3 = stack_pair_60.second;
-        uVar12 = (unsigned __int64)stack_pair_60.first;
-        *(unsigned char *)(iVar7 + 0x90) = 0;
-        uVar5 = uVar12;
-        if (uVar12 != stack_pair_60.second) {
-          do {
-            iVar7 = fn_828A12E8(param_2);
-            puVar13 = (unsigned int *)(*(unsigned int **)(iVar7 + 8))[1];
-            cVar10 = *(char *)((int)puVar13 + 0x19);
-            puVar4 = *(unsigned int **)(iVar7 + 8);
-            while (cVar10 == '\0') {
-              cVar10 = fn_828B5650(puVar13 + 3,uVar5);
-              if (cVar10 == '\0') {
-                puVar2 = (unsigned int *)*puVar13;
-              }
-              else {
-                puVar2 = (unsigned int *)puVar13[2];
-                puVar13 = puVar4;
-              }
-              puVar4 = puVar13;
-              puVar13 = puVar2;
-              cVar10 = *(char *)((int)puVar2 + 0x19);
-            }
-            puStack_90 = puVar4;
-            if ((puVar4 == *(unsigned int **)(iVar7 + 8)) ||
-               (cVar10 = fn_828B5650(uVar5,puVar4 + 3), cVar10 != '\0')) {
-              puStack_8c = *(unsigned int **)(iVar7 + 8);
-              ppuVar11 = &puStack_8c;
-            }
-            else {
-              ppuVar11 = &puStack_90;
-            }
-            if ((*ppuVar11 != *(unsigned int **)(iVar7 + 8)) &&
-               (puVar13 = (unsigned int *)(*ppuVar11)[5], puVar13 != (unsigned int *)0x0)) {
-              if (*(int (***)())(puVar13[0xe] + 0x2c) == (int (**)())0x0) {
-                (**(int (***)())*puVar13)(puVar13,1);
-              }
-              else {
-                (**(int (***)())(puVar13[0xe] + 0x2c))();
-              }
-            }
-            uVar5 = uVar5 + 8;
-          } while ((uVar5 & 0xffffffff) != (unsigned __int64)uVar3);
+    while (node->isNil == 0) {
+        if (fn_828B5650(&node->key, key) != 0) {
+            node = node->right;
+        } else {
+            where = node;
+            node = node->left;
         }
-        if (uVar12 != 0) {
-          uVar5 = uVar12;
-          if (uVar12 != uVar3) {
-            do {
-              fn_828B55B0(uVar5);
-              uVar5 = uVar5 + 8;
-            } while ((uVar5 & 0xffffffff) != (unsigned __int64)uVar3);
-          }
-          fn_8265CA20(uVar12);
-        }
-        return;
-      }
-      piVar1 = (int *)puVar13[5];
-      uVar5 = fn_8240D928(param_3);
-      if (-1 < (int)(unsigned int)uVar5) {
-        if ((unsigned __int64)(unsigned int)piVar1[0x13] <= (uVar5 & 0xffffffff)) {
-                    /* WARNING: Subroutine does not return */
-          fn_82F622E0(0xffffffff82023604);
-        }
-        uVar3 = (unsigned int)((uVar5 & 0xffffffff) >> 3) & 0x1ffffffc;
-        *(unsigned int *)(uVar3 + piVar1[0xf]) =
-             *(unsigned int *)(uVar3 + piVar1[0xf]) & ~(1 << ((unsigned int)uVar5 & 0x1f));
-      }
-      fn_82897780(piVar1[0xd],param_3);
-      iVar7 = fn_823AA970(*(unsigned int *)(piVar1[0xd] + 0x38));
-      iVar8 = fn_823AA970(param_3);
-      if (iVar8 == iVar7) break;
-LAB_82895578:
-      fn_82248B90(&puStack_90);
     }
-    if ((*(char *)(param_3 + 0x26) != '\0') || (cVar10 = fn_828ACD00(param_2), cVar10 != '\0')) {
-      fn_828B5580(auStack_70,piVar1 + 5);
-      fn_82892F98(&stack_pair_60.first,auStack_70);
-      fn_828B55B0(auStack_70);
-      goto LAB_82895578;
+    found = where;
+    if (where == tree->head || fn_828B5650(key, &where->key) != 0) {
+        endNode = tree->head;
+        pick = &endNode;
+    } else {
+        pick = &found;
     }
-    cVar10 = (**(int (***)())(*piVar1 + 0x14))(piVar1);
-    if ((cVar10 == '\0') || (cVar10 = fn_8289EF40(param_2), cVar10 == '\0')) {
-      fn_828B5580(auStack_78,piVar1 + 5);
-      fn_82892F98(&stack_pair_60.first,auStack_78);
-      fn_828B55B0(auStack_78);
-      fn_82248B90(&puStack_90);
-    }
-    else {
-      piVar9 = (int *)fn_8289EEE0(param_2);
-      iVar7 = fn_823AA970();
-      iVar8 = fn_823AA970(param_3);
-      if (iVar7 == iVar8) {
-        fn_828B5580(auStack_88,piVar1 + 5);
-        fn_82892F98(&stack_pair_60.first,auStack_88);
-        fn_828B55B0(auStack_88);
-        fn_82248B90(&puStack_90);
-      }
-      else if (*(char *)((int)piVar9 + 0x26) == '\0') {
-        uVar6 = (**(int (***)())(*piVar9 + 0xc))(piVar9);
-        iVar7 = fn_82A4AAA8();
-        if (iVar7 == 1) {
-          fn_8288B408(piVar1[0xd],uVar6);
-          fn_828977F0(piVar1[0xd],*(unsigned int *)(piVar1[0xd] + 0x38),0);
-          fn_8288B7E8(piVar1);
-          uVar6 = fn_828A12E8(param_2);
-          fn_8288FAF8(uVar6,piVar1);
-          fn_82248B90(&puStack_90);
-        }
-        else {
-          fn_828B5580(auStack_80,piVar1 + 5);
-          fn_82892F98(&stack_pair_60.first,auStack_80);
-          fn_828B55B0(auStack_80);
-          fn_82248B90(&puStack_90);
-        }
-      }
-      else {
-        fn_82893F40(piVar1,piVar9,1);
-        fn_82248B90(&puStack_90);
-      }
-    }
-  } while( true );
+    return *pick;
 }
 
+void fn_828952F8(void *unused, void *mgr, Peer_828952F8 *peer)
+{
+    KeyVec_828952F8 toDelete;
+    MapNode_828952F8 *it;
+    Key_828952F8 *begin;
+    Key_828952F8 *end;
+    Key_828952F8 *cur;
+
+    fn_828A12E8(mgr)->iterating = 1;
+    toDelete.begin = 0;
+    toDelete.end = 0;
+    toDelete.cap = 0;
+
+    for (it = fn_828A12E8(mgr)->tree.head->left; it != fn_828A12E8(mgr)->tree.head; fn_82248B90(&it)) {
+        Session_828952F8 *session = it->value;
+        int bit = fn_8240D928(peer);
+
+        if (bit >= 0) {
+            if (session->bitCount <= (unsigned int)bit) {
+                fn_82F622E0("invalid vector<bool> subscript");
+            }
+            session->bits[(unsigned int)bit >> 5] &= ~(1u << ((unsigned int)bit & 31));
+        }
+        fn_82897780(session->sub, peer);
+        if (fn_823AA970(peer) == fn_823AA970(session->sub->owner)) {
+            if (peer->flag26 != 0 || fn_828ACD00(mgr) != 0) {
+                Key_828952F8 k;
+                fn_828B5580(&k, &session->key);
+                fn_82892F98(&toDelete, &k);
+                fn_828B55B0(&k);
+            } else if (session->vt->canTransfer(session) == 0 || fn_8289EF40(mgr) == 0) {
+                Key_828952F8 k;
+                fn_828B5580(&k, &session->key);
+                fn_82892F98(&toDelete, &k);
+                fn_828B55B0(&k);
+            } else {
+                Peer_828952F8 *next = fn_8289EEE0(mgr);
+                if (fn_823AA970(next) == fn_823AA970(peer)) {
+                    Key_828952F8 k;
+                    fn_828B5580(&k, &session->key);
+                    fn_82892F98(&toDelete, &k);
+                    fn_828B55B0(&k);
+                } else if (next->flag26 != 0) {
+                    fn_82893F40(session, next, 1);
+                } else {
+                    void *addr = next->vt->getAddr(next);
+                    if (fn_82A4AAA8(addr) == 1) {
+                        fn_8288B408(session->sub, addr);
+                        fn_828977F0(session->sub, session->sub->owner, 0);
+                        fn_8288B7E8(session);
+                        fn_8288FAF8(fn_828A12E8(mgr), session);
+                    } else {
+                        Key_828952F8 k;
+                        fn_828B5580(&k, &session->key);
+                        fn_82892F98(&toDelete, &k);
+                        fn_828B55B0(&k);
+                    }
+                }
+            }
+        }
+    }
+
+    fn_828A12E8(mgr)->iterating = 0;
+    begin = toDelete.begin;
+    end = toDelete.end;
+    for (cur = begin; cur != end; cur++) {
+        MapWrap_828952F8 *wrap = fn_828A12E8(mgr);
+        MapNode_828952F8 *node = FindNode_828952F8(&wrap->tree, cur);
+
+        if (node != wrap->tree.head && node->value != 0) {
+            Session_828952F8 *session = node->value;
+            if (session->del->destroy != 0) {
+                session->del->destroy(session);
+            } else {
+                session->vt->destroy(session, 1);
+            }
+        }
+    }
+
+    if (begin != 0) {
+        for (cur = begin; cur != end; cur++) {
+            fn_828B55B0(cur);
+        }
+        fn_8265CA20(begin);
+    }
+}

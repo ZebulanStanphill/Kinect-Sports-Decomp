@@ -1,129 +1,117 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restfpr_27();
-extern float fn_82606530(unsigned int, __vector4);
-extern float fn_82D93128();
-extern unsigned int lbl_82191EA0[];
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+double __fsel(double, double, double);
 
-void fn_82608788(unsigned int r3, unsigned int r4, double f1)
+typedef struct Contact_82608788 {
+    unsigned int pad00;
+    float f04;          /* 0x04 */
+    unsigned int flags; /* 0x08 */
+    unsigned char pad0c[0x14];
+    __vector4 force; /* 0x20 */
+} Contact_82608788;
+
+typedef struct ContactList_82608788 {
+    Contact_82608788 *begin; /* 0x00 */
+    Contact_82608788 *end;   /* 0x04 */
+} ContactList_82608788;
+
+typedef struct Ctrl_82608788 Ctrl_82608788;
+
+typedef struct CtrlVtbl_82608788 {
+    void *pad[7];
+    ContactList_82608788 *(*getList)(Ctrl_82608788 *self, int idx); /* 0x1c */
+} CtrlVtbl_82608788;
+
+struct Ctrl_82608788 {
+    const CtrlVtbl_82608788 *vtbl;
+};
+
+typedef struct SubObj_82608788 {
+    unsigned char pad00[0x10];
+    __vector4 vec; /* 0x10 */
+} SubObj_82608788;
+
+typedef struct Body_82608788 {
+    unsigned char pad00[0x08];
+    SubObj_82608788 *f08; /* 0x08 */
+    unsigned char pad0c[0xe0 - 0x0c];
+    unsigned char motion[0x1b0 - 0xe0]; /* 0xe0 */
+    __vector4 vel;                      /* 0x1b0 */
+} Body_82608788;
+
+extern float fn_82606530(Ctrl_82608788 *self, __vector4 *outSum);
+extern float fn_82D93128(void *motion);
+extern const float lbl_82191EA0[];
+extern const float lbl_821CA45C[2];
+
+static __forceinline float Length3F(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v8, v9, v10, v11, v12, v13, v126, v127;
-    unsigned int ctr = 0;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    r12 = ((unsigned int)stack) + (-24);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (8))));
-    r10 = 16;
-    v0 = __vspltisw(0x1);
-    r9 = ((unsigned int)stack) + (96);
-    v11 = __vspltisw(0x0);
-    r8 = (unsigned int)&ltcg_pool_0_0f;
-    r31 = r3;
-    f27 = f1;
-    r30 = r4;
-    v127 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v10 = __vcfsx(v0, 0x1);
-    v8 = __vmsum3fp(v127, v127);
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v11);
-    v12 = __vmulfp(v8, v10);
-    v11 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v12, v11, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v12 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r9) = v12;
-    f29 = (double)(*(const float *)((stack + (96))));
-    if (((f29) <= (f31))) goto L_82608964;
-    r4 = ((unsigned int)stack) + (96);
-    f1 = fn_82606530(r3, v1);
-    f28 = f1;
-    if (((f1) <= (f31))) goto L_82608964;
-    r11 = 432;
-    r3 = r30 + (224);
-    v126 = *(const __vector4 *)(((const char *)(r30) + (432)));
-    f1 = fn_82D93128(r3);
-    r11 = (unsigned int)&lbl_821CA45C;
-    f12 = (double)(float)(f29 * f1);
-    r10 = ((unsigned int)stack) + (80);
-    f30 = f31;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r9 = ((unsigned int)stack) + (96);
-    r8 = (unsigned int)&lbl_82191EA0;
-    r8 = (unsigned int)&lbl_82191EA0;
-    f13 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f0 = (double)(float)(f13 / f29);
-    *(float *)((stack + (80))) = (float)(f0);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    v0 = __vmulfp(v127, v0);
-    f0 = (double)(*(const float *)(((char *)(r8) + (292))));
-    v0 = __vmsum3fp(v126, v0);
-    *(__vector4 *)(r9) = v0;
-    f11 = (double)(*(const float *)((stack + (96))));
-    f11 = (-f11);
-    f0 = (double)(float)(f0 - f11);
-    f0 = (double)(float)(f0 / f27);
-    f0 = (double)(float)(f0 * f1 + f12);
-    if (((f0) <= (f31))) goto L_826088D4;
-    f12 = (double)(float)(f28 - f0);
-    r11 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)&lbl_821954B0;
-    r11 = r11 + (40);
-    r9 = ((((r10 << 27) | (r10 >> 5))) & 0x00000004u);
-    r10 = ((((r10 << 30) | (r10 >> 2))) & 0x00000004u);
-    r10 = (r9 | r10);
-    f12 = (double)(*(const float *)(((const char *)(r11) + (int)(r10))));
-    f0 = (f12 >= 0.0) ? f0 : f28;
-    f30 = (double)(float)(f0 / f28);
-    if (((f30) >= (f13))) goto L_82608964;
-L_826088D4:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = 0;
-    r3 = r31;
-    *(float *)((stack + (80))) = (float)(f30);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) == (0))) goto L_82608964;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r10))) goto L_82608964;
-    r10 = r10 - r11;
-    r9 = 48;
-    r10 = r10 + (-1);
-    r10 = (r10 / r9);
-    r10 = r10 + (1);
-    ctr = r10;
-    r10 = 32;
-L_82608924:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r9 = ((r9) & 0x00000002u);
-    if (((r9) != (0))) goto L_8260895C;
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    if (((f0) <= (f31))) goto L_8260895C;
-    r9 = ((unsigned int)stack) + (80);
-    f0 = (double)(float)(f0 * f30);
-    *(float *)(((char *)(r11) + (4))) = (float)(f0);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r10)));
-    v13 = __lvlx((const void *)(r9), (int)(0));
-    v13 = __vspltw(v13, 0x0);
-    v0 = __vmulfp(v0, v13);
-    *(__vector4 *)(((const char *)(r11) + (int)(r10))) = v0;
-L_8260895C:
-    r11 = r11 + (48);
-    if (--ctr != 0) goto L_82608924;
-L_82608964:
-    r12 = ((unsigned int)stack) + (-24);
-    r3 = (unsigned int)__restfpr_27(r3, r4);
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    result = __vsel(result, d, mask);
+    return result.x;
+}
+
+void fn_82608788(Ctrl_82608788 *self, Body_82608788 *body, float dt)
+{
+    __vector4 v;
+    __vector4 tmp;
+    float len;
+    float total;
+
+    v = body->f08->vec;
+    len = Length3F(v);
+    if (len > 0.0f) {
+        total = fn_82606530(self, &tmp);
+        if (total > 0.0f) {
+            __vector4 vel = body->vel;
+            float mass = fn_82D93128(body->motion);
+            float base = len * mass;
+            float scale = 0.0f;
+            float one = lbl_821CA45C[1];
+            float invLen = one / len;
+            __vector4 dir = __vmulfp(v, __vspltw(__lvlx(&invLen, 0), 0));
+            float limit;
+
+            tmp = __vmsum3fp(vel, dir);
+            limit = ((lbl_82191EA0[0x124 / 4] - (-tmp.x)) / dt) * mass + base;
+            if (limit > 0.0f) {
+                float diff = total - limit;
+                float clamped = (float)__fsel(diff, limit, total);
+                scale = clamped / total;
+                if (scale >= one) {
+                    return;
+                }
+            }
+            {
+                ContactList_82608788 *list;
+
+                invLen = scale;
+                list = self->vtbl->getList(self, 0);
+                if (list != 0) {
+                    Contact_82608788 *p = list->begin;
+                    Contact_82608788 *end = list->end;
+
+                    for (; p < end; p++) {
+                        if ((p->flags & 2) == 0 && p->f04 > 0.0f) {
+                            float *fp = &p->f04;
+                            *fp *= scale;
+                            p->force = __vmulfp(p->force, __vspltw(__lvlx(&invLen, 0), 0));
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

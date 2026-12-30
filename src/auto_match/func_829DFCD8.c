@@ -1,148 +1,67 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restvmx_120();
-extern int fn_829DBE60();
-extern int fn_829DDA48();
+typedef struct SkeletonData_829DFCD8 {
+  char pad00[0x50];
+  __vector4 positions[20]; /* 0x50 .. 0x190 */
+  char pad190[0x30];
+} SkeletonData_829DFCD8; /* size 0x1c0 */
 
-__vector4 fn_829DFCD8(unsigned int r3, unsigned int r4, unsigned int r5)
-{
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v25, v29, v30, v31, v56, v57, v58, v59, v60, v61, v62, v63, v120, v121, v122, v123, v124, v125, v126, v127;
+typedef struct SkeletonFrame_829DFCD8 {
+  char pad00[0x10];
+  __vector4 floorClipPlane; /* 0x10 */
+} SkeletonFrame_829DFCD8;
 
-    r12 = ((unsigned int)stack) + (-32);
-    r11 = (unsigned int)((int)r4 * (448));
-    v63 = __vspltisw(0x1);
-    v126 = __vspltisw(0x0);
-    v127 = __vcfsx(v63, 0x1);
-    r11 = r11 + r5;
-    r10 = 192;
-    r31 = r11 + (80);
-    r11 = 208;
-    r9 = 272;
-    r8 = 256;
-    r7 = 32;
-    v61 = *(const __vector4 *)(((const char *)(r31) + (192)));
-    r10 = 288;
-    v62 = *(const __vector4 *)(((const char *)(r31) + (208)));
-    r11 = 224;
-    v61 = __vsubfp(v62, v61);
-    v60 = *(const __vector4 *)(((const char *)(r31) + (272)));
-    v59 = *(const __vector4 *)(((const char *)(r31) + (256)));
-    v25 = v127;
-    v59 = __vsubfp(v60, v59);
-    v58 = *(const __vector4 *)(((const char *)(r31) + (32)));
-    v63 = *(const __vector4 *)(r31);
-    r9 = ((unsigned int)stack) + (80);
-    v63 = __vsubfp(v63, v58);
-    v58 = *(const __vector4 *)(((const char *)(r31) + (288)));
-    v57 = *(const __vector4 *)(((const char *)(r31) + (224)));
-    v125 = __vsubfp(v58, v60);
-    v62 = __vsubfp(v57, v62);
-    r29 = r3;
-    r30 = r5;
-    v60 = __vmsum3fp(v61, v61);
-    v58 = __vmsum3fp(v59, v59);
-    v57 = __vmsum3fp(v63, v63);
-    v124 = __vmsum3fp(v125, v125);
-    v56 = __vmsum3fp(v62, v62);
-    v0 = __vrsqrtefp(v60);
-    v7 = v60;
-    v6 = __vmulfp(v60, v127);
-    v13 = __vrsqrtefp(v58);
-    v8 = v58;
-    v4 = __vmulfp(v58, v127);
-    v12 = __vrsqrtefp(v57);
-    v9 = v57;
-    v2 = __vmulfp(v57, v127);
-    v11 = __vrsqrtefp(v56);
-    v10 = v56;
-    v31 = __vmulfp(v56, v127);
-    v120 = __vcmpeqfp(v57, v126);
-    v122 = __vcmpeqfp(v60, v126);
-    v29 = __vcmpeqfp(v56, v126);
-    v121 = __vcmpeqfp(v58, v126);
-    v5 = __vmulfp(v0, v0);
-    v123 = __vrsqrtefp(v124);
-    v3 = __vmulfp(v13, v13);
-    v1 = __vmulfp(v12, v12);
-    v30 = __vmulfp(v11, v11);
-    v6 = v127;
-    v3 = v127;
-    v4 = v127;
-    v5 = __vmaddfp(v0, v25, v0);
-    v6 = __vmaddfp(v13, v6, v13);
-    v13 = __vmaddfp(v12, v3, v12);
-    v0 = __vmaddfp(v11, v4, v11);
-    v11 = __vmulfp(v61, v5);
-    v12 = __vmulfp(v59, v6);
-    v13 = __vmulfp(v63, v13);
-    v0 = __vmulfp(v62, v0);
-    v13 = __vsel(v0, v10, v29);
-    v63 = __vmsum3fp(v122, v13);
-    *(__vector4 *)(r9) = v63;
-    r3 = (unsigned int)fn_829DBE60();
-    f0 = (double)(*(const float *)(((char *)(r3) + (24))));
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) < (f0))) goto L_829DFF1C;
-    v13 = __vmulfp(v123, v123);
-    v10 = v127;
-    v12 = __vmulfp(v124, v127);
-    v0 = v124;
-    v11 = __vcmpeqfp(v124, v126);
-    r11 = ((unsigned int)stack) + (80);
-    v13 = v10;
-    v13 = __vmaddfp(v13, v123, v123);
-    v13 = __vmulfp(v125, v13);
-    v12 = __vsel(v13, v0, v11);
-    v63 = __vmsum3fp(v121, v12);
-    *(__vector4 *)(r11) = v63;
-    r3 = (unsigned int)fn_829DBE60();
-    f0 = (double)(*(const float *)(((char *)(r3) + (24))));
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) < (f0))) goto L_829DFF1C;
-    v63 = __vmsum3fp(v122, v120);
-    r11 = ((unsigned int)stack) + (80);
-    *(__vector4 *)(r11) = v63;
-    r3 = (unsigned int)fn_829DBE60();
-    f0 = (double)(*(const float *)(((char *)(r3) + (24))));
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) < (f0))) goto L_829DFF1C;
-    v63 = __vmsum3fp(v121, v120);
-    r11 = ((unsigned int)stack) + (80);
-    *(__vector4 *)(r11) = v63;
-    r3 = (unsigned int)fn_829DBE60();
-    f0 = (double)(*(const float *)(((char *)(r3) + (24))));
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) < (f0))) goto L_829DFF1C;
-    r11 = 16;
-    r10 = ((unsigned int)stack) + (80);
-    v1 = *(const __vector4 *)(((const char *)(r30) + (16)));
-    *(__vector4 *)(r10) = v1;
-    f13 = (double)(*(const float *)((stack + (80))));
-    if (((f13) != (f0))) goto L_829DFEFC;
-    f13 = (double)(*(const float *)((stack + (84))));
-    if (((f13) != (f0))) goto L_829DFEFC;
-    f13 = (double)(*(const float *)((stack + (88))));
-    r11 = 1;
-    if (((f13) == (f0))) goto L_829DFF00;
-L_829DFEFC:
-    r11 = 0;
-L_829DFF00:
-    r11 = (r11 & 0xFFu);
-    if (((r11) != (0))) goto L_829DFF1C;
-    r4 = r31;
-    r3 = r29;
-    r3 = (unsigned int)fn_829DDA48(r3, r4);
-    r3 = 0;
-    goto L_829DFF24;
-L_829DFF1C:
-    r3 = 0x80000000u;
-    r3 = r3 | 0x4005u;
-L_829DFF24:
-    r12 = ((unsigned int)stack) + (-32);
-    r3 = (unsigned int)__restvmx_120(r3, r4);
-    return v1;
+typedef struct Config_829DFCD8 {
+  char pad00[0x18];
+  float minDot; /* 0x18 */
+} Config_829DFCD8;
+
+extern Config_829DFCD8 *fn_829DBE60(void);
+extern void fn_829DDA48(void *self, __vector4 *positions);
+
+static __forceinline __vector4 Vec3Normalize(__vector4 v) {
+  __vector4 zero = __vspltisw(0);
+  __vector4 half = __vcfsx(__vspltisw(1), 1);
+  __vector4 dot = __vmsum3fp(v, v);
+  __vector4 rsq = __vrsqrtefp(dot);
+  __vector4 isZero = __vcmpeqfp(dot, zero);
+  __vector4 halfDot = __vmulfp(dot, half);
+  __vector4 rsqSq = __vmulfp(rsq, rsq);
+  __vector4 err = __vnmsubfp(halfDot, rsqSq, half);
+  __vector4 ref = __vmaddfp(rsq, err, rsq);
+  __vector4 res = __vmulfp(v, ref);
+  return __vsel(res, dot, isZero);
+}
+
+static __forceinline float Vec3DotX(__vector4 a, __vector4 b) {
+  __vector4 d = __vmsum3fp(a, b);
+  return d.vector4_f32[0];
+}
+
+int fn_829DFCD8(void *self, int skeletonIndex, void *framePtr) {
+  SkeletonData_829DFCD8 *skel =
+      (SkeletonData_829DFCD8 *)((char *)framePtr + skeletonIndex * 0x1c0);
+  __vector4 *pos = skel->positions;
+  __vector4 leftThigh = Vec3Normalize(__vsubfp(pos[13], pos[12]));
+  __vector4 rightThigh = Vec3Normalize(__vsubfp(pos[17], pos[16]));
+  __vector4 spine = Vec3Normalize(__vsubfp(pos[0], pos[2]));
+  __vector4 rightShin = Vec3Normalize(__vsubfp(pos[18], pos[17]));
+  __vector4 leftShin = Vec3Normalize(__vsubfp(pos[14], pos[13]));
+  __vector4 floorPlane;
+  unsigned char isZeroFloor;
+
+  if (Vec3DotX(leftThigh, leftShin) >= fn_829DBE60()->minDot &&
+      Vec3DotX(rightThigh, rightShin) >= fn_829DBE60()->minDot &&
+      Vec3DotX(leftThigh, spine) >= fn_829DBE60()->minDot &&
+      Vec3DotX(rightThigh, spine) >= fn_829DBE60()->minDot) {
+    floorPlane = ((SkeletonFrame_829DFCD8 *)framePtr)->floorClipPlane;
+    isZeroFloor = (floorPlane.vector4_f32[0] == 0.0f &&
+                   floorPlane.vector4_f32[1] == 0.0f &&
+                   floorPlane.vector4_f32[2] == 0.0f);
+    if (!isZeroFloor) {
+      fn_829DDA48(self, pos);
+      return 0;
+    }
+  }
+  return 0x80004005;
 }

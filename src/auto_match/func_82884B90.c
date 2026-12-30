@@ -1,262 +1,311 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_90;
-extern int fn_8223C478();
-extern int fn_8287DA08();
-extern int fn_8287FD98();
-extern int fn_8287FE88();
-extern int fn_82881B18();
-extern int fn_82884568();
-extern int fn_828865A0();
-extern int fn_828865F0();
-extern int fn_82886608();
-extern int fn_82886628();
-extern int fn_828871B0();
-extern int fn_82887DB8();
-extern int fn_82888068();
-extern int fn_82888170();
-extern int fn_82888178();
-extern int fn_82888230();
-extern int fn_828886F0();
-extern int fn_82889888();
-extern int fn_82889A28();
-extern int fn_828E9D50();
-extern int fn_828E9D78();
-extern int fn_828E9D90();
-extern int fn_828E9DA8();
-extern int fn_828E9DB8();
-extern int fn_828E9F90();
-extern int fn_828E9FF8();
-extern int fn_82CE0B38();
-extern int WSAGetLastError();
-extern int iRam83159a0c;
-extern int iRam83159a34;
-extern unsigned int iStack_84;
-extern unsigned int lbl_831599F0;
-extern unsigned int lbl_831599F4;
-extern unsigned int lbl_83159A14;
-extern unsigned int lbl_83159A3C;
-extern int (*lbl_832129E0)();
-extern int (*lbl_832129E4)();
-extern unsigned int uStack_88;
-extern unsigned int uStack_8c;
+/* Sends a packet to a peer: writes the length, the two header streams and
+ * byte padding, releases the queued messages (keeping the reliable ones for
+ * resending), records the traffic statistics and sends the buffer over the
+ * socket (or into the loopback queue). Returns 1 when the packet was sent. */
 
+typedef struct Stream_82884B90 {
+    unsigned int bitPos;   /* 0x00 */
+    unsigned int pos;      /* 0x04 */
+    unsigned char *buffer; /* 0x08 */
+    unsigned int capacity; /* 0x0c */
+    unsigned char *heap;   /* 0x10 */
+    unsigned int maxSize;  /* 0x14 */
+    unsigned char *local;  /* 0x18 */
+} Stream_82884B90;
 
-unsigned __int64 fn_82884B90(int param_1,unsigned __int64 param_2,__int64 param_3,int *param_4)
+typedef struct Message_82884B90 Message_82884B90;
 
+typedef struct MessageVtbl_82884B90 {
+    void (*destroy)(Message_82884B90 *self, int flags);
+    void *(*owner)(Message_82884B90 *self);
+    char pad08[0x28 - 0x08];
+    int (*isAck)(Message_82884B90 *self);
+    int (*isControl)(Message_82884B90 *self);
+    int (*isInternal)(Message_82884B90 *self);
+} MessageVtbl_82884B90;
+
+struct Message_82884B90 {
+    MessageVtbl_82884B90 *vt;
+    char pad04[0x2c - 0x04];
+    void *list;             /* 0x2c */
+    Message_82884B90 *next; /* 0x30 */
+    Message_82884B90 *prev; /* 0x34 */
+    char pad38[0x48 - 0x38];
+    unsigned __int64 time; /* 0x48 */
+};
+
+typedef struct MessageList_82884B90 {
+    Message_82884B90 *head; /* 0x0 */
+    Message_82884B90 *tail; /* 0x4 */
+    int count;              /* 0x8 */
+} MessageList_82884B90;
+
+typedef struct Packet_82884B90 {
+    Stream_82884B90 *stream;    /* 0x00 */
+    MessageList_82884B90 queue; /* 0x04 */
+    int sequence;               /* 0x10 */
+    char pad14[0x18 - 0x14];
+    unsigned int headerBits; /* 0x18 */
+    unsigned int extraBits;  /* 0x1c */
+} Packet_82884B90;
+
+typedef struct Peer_82884B90 {
+    char pad00[0x24];
+    char address[0x10]; /* 0x24 */
+} Peer_82884B90;
+
+typedef struct Connection_82884B90 {
+    char pad00[0x5];
+    unsigned char secure;   /* 0x05 */
+    unsigned char loopback; /* 0x06 */
+    char pad07[0x8 - 0x7];
+    int peer; /* 0x08 */
+    char pad0C[0x20 - 0xc];
+    void *loopQueue;    /* 0x20 */
+    char address[0x10]; /* 0x24 */
+    char pad34[0x7c - 0x34];
+    char resend[4]; /* 0x7c */
+} Connection_82884B90;
+
+typedef struct Hook_82884B90 Hook_82884B90;
+
+typedef struct HookVtbl_82884B90 {
+    void (*destroy)(Hook_82884B90 *self, int flags);
+    char pad04[0x0c - 0x04];
+    void (*write)(Hook_82884B90 *self, Stream_82884B90 *stream);
+    char pad10[0x48 - 0x10];
+    void (*begin)(Hook_82884B90 *self, unsigned int key);
+} HookVtbl_82884B90;
+
+struct Hook_82884B90 {
+    HookVtbl_82884B90 *vt;
+};
+
+typedef struct Buffer_82884B90 {
+    unsigned int len;
+    unsigned char *buf;
+} Buffer_82884B90;
+
+extern Stream_82884B90 lbl_831599FC;
+extern Stream_82884B90 lbl_83159A24;
+extern unsigned int lbl_831599F0[2];
+extern Hook_82884B90 *(*lbl_832129E0)(void);
+extern void (*lbl_832129E4)(unsigned int key, Stream_82884B90 *stream, unsigned char sent);
+
+extern void fn_8223C478(Stream_82884B90 *stream, unsigned int bits, int flags);
+extern int fn_828E9F90(Stream_82884B90 *stream, const void *src, unsigned int size);
+extern void fn_828E9D50(Stream_82884B90 *stream, unsigned int pos);
+extern int fn_828E9DA8(Stream_82884B90 *stream);
+extern unsigned int fn_828E9D90(Stream_82884B90 *stream);
+extern unsigned int fn_828E9FF8(Stream_82884B90 *stream, int bits);
+extern void fn_828E9DB8(Stream_82884B90 *stream, unsigned int value, int bits);
+extern int fn_828E9D78(Stream_82884B90 *stream);
+extern void fn_828886F0(int bits);
+extern int fn_82886608(Message_82884B90 *message);
+extern void fn_82888068(unsigned int key, int channel, int stat, unsigned int amount, int count);
+extern void fn_82888178(void *owner, int stat, unsigned int amount, int count);
+extern void fn_82888170(unsigned int key, int channel, int stat, int amount);
+extern void fn_82888230(unsigned int key, int channel, int stat, int amount);
+extern unsigned char fn_828865A0(Message_82884B90 *message);
+extern void fn_82886628(Message_82884B90 *message, int sequence);
+extern void fn_828865F0(Message_82884B90 *message);
+extern void fn_828871B0(Message_82884B90 *message, unsigned __int64 now);
+extern void fn_8287FE88(void *list, Message_82884B90 *message);
+extern unsigned char fn_82887DB8(unsigned int key, int channel);
+extern void *fn_82889A28(void);
+extern void fn_82889888(void *log, Stream_82884B90 *stream, int peer, int key, int channel, int outgoing,
+                        int secure, unsigned __int64 now);
+extern void fn_82884568(void *queue, unsigned char *data, int size);
+extern Peer_82884B90 *fn_82881B18(int index);
+extern int fn_82CE0B38(unsigned int s, Buffer_82884B90 *buffers, unsigned int count, unsigned int *sent,
+                       unsigned int flags, const void *to, int tolen, void *overlapped, void *completion);
+extern int WSAGetLastError(void);
+extern void *fn_8287FD98(void);
+extern void fn_8287DA08(void *stats, unsigned int key, int size, unsigned char allocated);
+
+static __forceinline unsigned char *StreamData(Stream_82884B90 *stream)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  bool bVar3;
-  int iVar8;
-  int iVar9;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int *piVar10;
-  unsigned __int64 uVar6;
-  char cVar11;
-  __int64 lVar7;
-  __int64 lVar12;
-  unsigned int uVar13;
-  unsigned __int64 uVar14;
-  int *piVar15;
-  unsigned short auStack_90 [2];
-  unsigned int uStack_8c;
-  struct { unsigned int first; int second; } stack_pair_88;
-
-  
-  bVar3 = *(char *)(param_1 + 5) == '\0';
-  auStack_90[0] = (unsigned short)(((unsigned __int64)(unsigned int)param_4[6] + 7 & 0xffffffff) >> 3);
-  uVar13 = *(int *)(param_1 + 8) >> 0x1f & 2;
-  if (bVar3) {
-    iVar8 = *param_4;
-    fn_8223C478(iVar8,0x10,0);
-    fn_828E9F90(iVar8,auStack_90,2);
-  }
-  uVar1 = param_4[6];
-  uVar5 = (unsigned __int64)(uVar1 >> 3);
-  uVar14 = (unsigned __int64)uVar1 - ((unsigned __int64)uVar1 & 0xfffffff8);
-  iVar8 = iRam83159a0c;
-  if (iRam83159a0c == 0) {
-    iVar8 = lbl_83159A14;
-  }
-  iVar9 = *param_4;
-  fn_8223C478(iVar9,uVar5 << 3,0);
-  fn_828E9F90(iVar9,iVar8,uVar5);
-  if ((uVar14 & 0xffffffff) != 0) {
-    fn_828E9D50(0xffffffff831599fc,uVar5);
-    iVar8 = fn_828E9DA8(0xffffffff831599fc);
-    iVar9 = fn_828E9D90(0xffffffff831599fc);
-    if (iVar8 - iVar9 < (int)uVar14) {
-      uVar4 = 0;
-    }
-    else {
-      uVar4 = fn_828E9FF8(0xffffffff831599fc,uVar14);
-    }
-    iVar8 = *param_4;
-    fn_8223C478(iVar8,uVar14,0);
-    fn_828E9DB8(iVar8,uVar4,uVar14);
-  }
-  if ((lbl_832129E0 != (int (**)())0x0) && (uVar5 = fn_828E9D90(*param_4), (uVar5 & 7) != 0)) {
-    piVar10 = (int *)(*lbl_832129E0)();
-    (**(int (***)())(*piVar10 + 0x48))(piVar10,param_2);
-    (**(int (***)())(*piVar10 + 0xc))(piVar10,*param_4);
-    fn_828E9D90(*param_4);
-    fn_828886F0();
-    (**(int (***)())*piVar10)(piVar10,1);
-  }
-  uVar5 = fn_828E9D90(*param_4);
-  lVar12 = 0;
-  if ((uVar5 & 7) != 0) {
-    iVar8 = *param_4;
-    lVar12 = 8 - (uVar5 & 7);
-    fn_8223C478(iVar8,lVar12,0);
-    fn_828E9DB8(iVar8,0,lVar12);
-  }
-  if (bVar3) {
-    uVar1 = param_4[7];
-    uVar5 = (unsigned __int64)(uVar1 >> 3);
-    uVar14 = (unsigned __int64)uVar1 - ((unsigned __int64)uVar1 & 0xfffffff8);
-    iVar8 = iRam83159a34;
-    if (iRam83159a34 == 0) {
-      iVar8 = lbl_83159A3C;
-    }
-    iVar9 = *param_4;
-    fn_8223C478(iVar9,uVar5 << 3,0);
-    fn_828E9F90(iVar9,iVar8,uVar5);
-    if ((uVar14 & 0xffffffff) != 0) {
-      fn_828E9D50(0xffffffff83159a24,uVar5);
-      iVar8 = fn_828E9DA8(0xffffffff83159a24);
-      iVar9 = fn_828E9D90(0xffffffff83159a24);
-      if (iVar8 - iVar9 < (int)uVar14) {
-        uVar4 = 0;
-      }
-      else {
-        uVar4 = fn_828E9FF8(0xffffffff83159a24,uVar14);
-      }
-      iVar8 = *param_4;
-      fn_8223C478(iVar8,uVar14,0);
-      fn_828E9DB8(iVar8,uVar4,uVar14);
-    }
-  }
-  piVar15 = param_4 + 1;
-  uVar4 = 0;
-  piVar10 = (int *)param_4[1];
-  while (piVar10 != (int *)0x0) {
-    iVar8 = fn_82886608(piVar10);
-    if ((((iVar8 == 0) && (iVar8 = (**(int (***)())(*piVar10 + 0x2c))(piVar10), iVar8 == 0)) &&
-        (iVar8 = (**(int (***)())(*piVar10 + 0x28))(piVar10), iVar8 == 0)) &&
-       (iVar8 = (**(int (***)())(*piVar10 + 0x30))(piVar10), iVar8 == 0)) {
-      uVar5 = param_3 - *(__int64 *)(piVar10 + 0x12) & 0xffffffff;
-      fn_82888068(param_2,uVar13,0x2e,uVar5,1);
-      uVar6 = (**(int (***)())(*piVar10 + 4))(piVar10);
-      fn_82888178(uVar6,0x2e,uVar5,1);
-    }
-    if (piVar10[0xc] != 0) {
-      *(int *)(piVar10[0xc] + 0x34) = piVar10[0xd];
-    }
-    if (piVar10[0xd] != 0) {
-      *(int *)(piVar10[0xd] + 0x30) = piVar10[0xc];
-    }
-    if ((int *)*piVar15 == piVar10) {
-      *piVar15 = piVar10[0xc];
-    }
-    if ((int *)param_4[2] == piVar10) {
-      param_4[2] = piVar10[0xd];
-    }
-    piVar10[0xc] = 0;
-    piVar10[0xd] = 0;
-    param_4[3] = param_4[3] + -1;
-    piVar10[0xb] = 0;
-    cVar11 = fn_828865A0(piVar10);
-    if (cVar11 == '\0') {
-      (**(int (***)())*piVar10)(piVar10,1);
-    }
-    else {
-      fn_82886628(piVar10,param_4[4]);
-      fn_828865F0(piVar10);
-      fn_828871B0(piVar10,param_3);
-      fn_8287FE88(param_1 + 0x7c,piVar10);
-      uVar4 = 1;
-    }
-    piVar10 = (int *)*piVar15;
-  }
-  cVar11 = fn_82887DB8(param_2,uVar13);
-  if (cVar11 != '\0') {
-    uVar5 = param_2;
-    uVar14 = (unsigned __int64)*(unsigned int *)(param_1 + 8);
-    if ((int)*(unsigned int *)(param_1 + 8) < 0) {
-      uVar5 = 0xffffffffffffffff;
-      uVar14 = param_2;
-    }
-    iVar8 = *param_4;
-    uVar6 = fn_82889A28();
-    fn_82889888(uVar6,iVar8,uVar14,uVar5,uVar13,1,bVar3,param_3);
-  }
-  if (lbl_832129E4 != (int (**)())0x0) {
-    (*lbl_832129E4)(param_2,*param_4,uVar4);
-  }
-  lVar7 = fn_828E9D78(*param_4);
-  uStack_8c = 0;
-  uVar14 = lVar7 - (-(unsigned __int64)bVar3 & 2);
-  lVar7 = -(uVar14 + ((__int64)((int)uVar14 >> 3) +
-                      (unsigned __int64)((int)uVar14 < 0 && (uVar14 & 7) != 0) & 0x1fffffff) * -8);
-  uVar5 = -(unsigned __int64)(lVar7 != 0) & lVar7 + 8U;
-  if (*(char *)(param_1 + 6) == '\0') {
-    uVar2 = lbl_831599F0;
-    if (*(char *)(param_1 + 5) != '\0') {
-      uVar2 = lbl_831599F4;
-    }
-    stack_pair_88.second = *(int *)(*param_4 + 0x10);
-    if (stack_pair_88.second == 0) {
-      stack_pair_88.second = *(int *)(*param_4 + 0x18);
-    }
-    stack_pair_88.first = fn_828E9D78();
-    uStack_8c = fn_828E9D78(*param_4);
-    if (*(int *)(param_1 + 8) < 0) {
-      iVar8 = fn_82CE0B38(uVar2,&stack_pair_88.first,1,&uStack_8c,0,param_1 + 0x24,0x10,0);
-    }
-    else {
-      lVar7 = fn_82881B18(*(int *)(param_1 + 8));
-      iVar8 = fn_82CE0B38(uVar2,&stack_pair_88.first,1,&uStack_8c,0,lVar7 + 0x24,0x10,0);
-    }
-    if (iVar8 != 0) {
-      iVar8 = WSAGetLastError();
-      if (iVar8 == 0x2751) {
-        fn_82888170(param_2,uVar13,6,1);
-        fn_82888170(param_2,uVar13,7,uVar5 + uVar14);
-        fn_82888170(param_2,uVar13,8,param_4[6]);
-        fn_82888170(param_2,uVar13,9,param_4[7]);
-        uVar4 = 10;
-      }
-      else {
-        fn_82888170(param_2,uVar13,0xb,1);
-        fn_82888170(param_2,uVar13,0xc,uVar5 + uVar14);
-        fn_82888170(param_2,uVar13,0xd,param_4[6]);
-        fn_82888170(param_2,uVar13,0xe,param_4[7]);
-        uVar4 = 0xf;
-      }
-      fn_82888170(param_2,uVar13,uVar4,(uVar5 & 0x1fffffff) * 8 + lVar12);
-      return 0;
-    }
-  }
-  else {
-    uVar6 = fn_828E9D78(*param_4);
-    iVar8 = *(int *)(*param_4 + 0x10);
-    if (iVar8 == 0) {
-      iVar8 = *(int *)(*param_4 + 0x18);
-    }
-    fn_82884568(*(unsigned int *)(param_1 + 0x20),iVar8,uVar6);
-  }
-  uVar2 = uStack_8c;
-  uVar6 = fn_8287FD98();
-  fn_8287DA08(uVar6,param_2,uVar2,uVar4);
-  fn_82888170(param_2,uVar13,0,1);
-  fn_82888170(param_2,uVar13,1,uVar5 + uVar14);
-  fn_82888170(param_2,uVar13,3,param_4[6]);
-  fn_82888170(param_2,uVar13,4,param_4[7]);
-  fn_82888170(param_2,uVar13,5,(uVar5 & 0x1fffffff) * 8 + lVar12);
-  fn_82888230(param_2,uVar13,0x2c,uVar14);
-  fn_82888068(param_2,uVar13,0x2d,uVar14,1);
-  return 1;
+    return stream->heap == 0 ? stream->local : stream->heap;
 }
 
+static __forceinline int UnreadBits(Stream_82884B90 *stream)
+{
+    return fn_828E9DA8(stream) - fn_828E9D90(stream);
+}
+
+static __forceinline unsigned int ReadBits(Stream_82884B90 *stream, int bits)
+{
+    if (bits <= UnreadBits(stream)) {
+        return fn_828E9FF8(stream, bits);
+    }
+    return 0;
+}
+
+static __forceinline void CopyBits(Packet_82884B90 *packet, Stream_82884B90 *src, unsigned int bits)
+{
+    unsigned int bytes = bits >> 3;
+    unsigned int rest = bits - bytes * 8;
+    unsigned char *data = StreamData(src);
+    Stream_82884B90 *stream = packet->stream;
+    unsigned int value;
+
+    fn_8223C478(stream, bytes << 3, 0);
+    fn_828E9F90(stream, data, bytes);
+    if (rest != 0) {
+        fn_828E9D50(src, bytes);
+        value = ReadBits(src, rest);
+        stream = packet->stream;
+        fn_8223C478(stream, rest, 0);
+        fn_828E9DB8(stream, value, rest);
+    }
+}
+
+static __forceinline void Unlink(MessageList_82884B90 *list, Message_82884B90 *message)
+{
+    if (message->next != 0) {
+        message->next->prev = message->prev;
+    }
+    if (message->prev != 0) {
+        message->prev->next = message->next;
+    }
+    if (list->head == message) {
+        list->head = message->next;
+    }
+    if (list->tail == message) {
+        list->tail = message->prev;
+    }
+    message->next = 0;
+    message->prev = 0;
+    list->count--;
+}
+
+int fn_82884B90(Connection_82884B90 *self, unsigned int key, unsigned __int64 now, Packet_82884B90 *packet)
+{
+    int channel = self->peer < 0 ? 2 : 0;
+    unsigned short length = (unsigned short)((packet->headerBits + 7) >> 3);
+    unsigned char plain = self->secure == 0;
+    unsigned int padding;
+    unsigned char sent;
+    Message_82884B90 *message;
+    Hook_82884B90 *hook;
+    Stream_82884B90 *stream;
+    int size;
+    int loopSize;
+    int extra;
+    unsigned int socket;
+    unsigned int bytesSent;
+    Buffer_82884B90 buffer;
+    int result;
+    int peer;
+    int peerKey;
+
+    if (plain) {
+        stream = packet->stream;
+        fn_8223C478(stream, 16, 0);
+        fn_828E9F90(stream, &length, 2);
+    }
+    CopyBits(packet, &lbl_831599FC, packet->headerBits);
+    if (lbl_832129E0 != 0 && (fn_828E9D90(packet->stream) & 7) != 0) {
+        hook = lbl_832129E0();
+        hook->vt->begin(hook, key);
+        hook->vt->write(hook, packet->stream);
+        fn_828886F0(fn_828E9D90(packet->stream));
+        hook->vt->destroy(hook, 1);
+    }
+    padding = fn_828E9D90(packet->stream) & 7;
+    if (padding != 0) {
+        stream = packet->stream;
+        padding = 8 - padding;
+        fn_8223C478(stream, padding, 0);
+        fn_828E9DB8(stream, 0, padding);
+    }
+    if (plain) {
+        CopyBits(packet, &lbl_83159A24, packet->extraBits);
+    }
+
+    sent = 0;
+    for (message = packet->queue.head; message != 0; message = packet->queue.head) {
+        if (fn_82886608(message) == 0 && message->vt->isControl(message) == 0 &&
+            message->vt->isAck(message) == 0 && message->vt->isInternal(message) == 0) {
+            unsigned __int64 age = now - message->time;
+
+            fn_82888068(key, channel, 0x2e, (unsigned int)age, 1);
+            fn_82888178(message->vt->owner(message), 0x2e, (unsigned int)age, 1);
+        }
+        Unlink(&packet->queue, message);
+        message->list = 0;
+        if (fn_828865A0(message)) {
+            fn_82886628(message, packet->sequence);
+            fn_828865F0(message);
+            fn_828871B0(message, now);
+            fn_8287FE88(self->resend, message);
+            sent = 1;
+        } else {
+            message->vt->destroy(message, 1);
+        }
+    }
+
+    if (fn_82887DB8(key, channel)) {
+        peer = self->peer;
+        peerKey = key;
+        if (peer < 0) {
+            peerKey = -1;
+            peer = key;
+        }
+        fn_82889888(fn_82889A28(), packet->stream, peer, peerKey, channel, 1, plain != 0, now);
+    }
+    if (lbl_832129E4 != 0) {
+        lbl_832129E4(key, packet->stream, sent);
+    }
+
+    size = fn_828E9D78(packet->stream) - (plain ? 2 : 0);
+    extra = 8 - size % 8;
+    if (extra == 8) {
+        extra = 0;
+    }
+    bytesSent = 0;
+    result = 0;
+    if (self->loopback != 0) {
+        loopSize = fn_828E9D78(packet->stream);
+        fn_82884568(self->loopQueue, StreamData(packet->stream), loopSize);
+    } else {
+        socket = self->secure != 0 ? lbl_831599F0[1] : lbl_831599F0[0];
+        buffer.buf = StreamData(packet->stream);
+        buffer.len = fn_828E9D78(packet->stream);
+        bytesSent = fn_828E9D78(packet->stream);
+        if (self->peer >= 0) {
+            {
+                Peer_82884B90 *p = fn_82881B18(self->peer);
+                result = fn_82CE0B38(socket, &buffer, 1, &bytesSent, 0, p->address, 16, 0, 0);
+            }
+        } else {
+            result = fn_82CE0B38(socket, &buffer, 1, &bytesSent, 0, self->address, 16, 0, 0);
+        }
+    }
+    if (result == 0) {
+        fn_8287DA08(fn_8287FD98(), key, bytesSent, sent);
+        fn_82888170(key, channel, 0, 1);
+        fn_82888170(key, channel, 1, extra + size);
+        fn_82888170(key, channel, 3, packet->headerBits);
+        fn_82888170(key, channel, 4, packet->extraBits);
+        fn_82888170(key, channel, 5, extra * 8 + padding);
+        fn_82888230(key, channel, 0x2c, size);
+        fn_82888068(key, channel, 0x2d, size, 1);
+        return 1;
+    } else {
+        if (WSAGetLastError() == 10065) {
+            fn_82888170(key, channel, 6, 1);
+            fn_82888170(key, channel, 7, extra + size);
+            fn_82888170(key, channel, 8, packet->headerBits);
+            fn_82888170(key, channel, 9, packet->extraBits);
+            fn_82888170(key, channel, 10, extra * 8 + padding);
+        } else {
+            fn_82888170(key, channel, 11, 1);
+            fn_82888170(key, channel, 12, extra + size);
+            fn_82888170(key, channel, 13, packet->headerBits);
+            fn_82888170(key, channel, 14, packet->extraBits);
+            fn_82888170(key, channel, 15, extra * 8 + padding);
+        }
+        return 0;
+    }
+}

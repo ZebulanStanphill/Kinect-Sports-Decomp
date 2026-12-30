@@ -1,185 +1,187 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_8240DE10();
-extern void fn_8240DEC0();
-extern void fn_82563800();
-extern double fn_82D80A40();
-extern void fn_82D89BD8();
-extern void fn_82D93168();
-extern unsigned int lbl_83297060[];
-extern unsigned int lbl_83297070[];
-extern unsigned int lbl_83297080[];
+typedef __declspec(align(16)) struct Matrix3_82606BA0 {
+    __vector4 r[4];
+} Matrix3_82606BA0;
 
-__vector4 fn_82606BA0(unsigned int r3, unsigned int r4)
+typedef struct Entry_82606BA0 {
+    unsigned char pad00[0x08];
+    unsigned int flags; /* 0x08 */
+    unsigned char pad0c[0x04];
+    __vector4 point;   /* 0x10 */
+    __vector4 impulse; /* 0x20 */
+} Entry_82606BA0;
+
+typedef struct Result_82606BA0 {
+    unsigned char pad00[0x08];
+    int count0;         /* 0x08 */
+    Entry_82606BA0 *p0; /* 0x0c */
+    int count1;         /* 0x10 */
+    Entry_82606BA0 *p1; /* 0x14 */
+    int count2;         /* 0x18 */
+    Entry_82606BA0 *p2; /* 0x1c */
+    int count3;         /* 0x20 */
+    Entry_82606BA0 *p3; /* 0x24 */
+    int hasDamping;     /* 0x28 */
+    unsigned char pad2c[0x04];
+    float scaleX; /* 0x30 */
+    float scaleY; /* 0x34 */
+    float scaleZ; /* 0x38 */
+} Result_82606BA0;
+
+typedef struct Motion_82606BA0 Motion_82606BA0;
+
+typedef struct MotionVtbl_82606BA0 {
+    void *pad[20];
+    void (*applyPointImpulse)(Motion_82606BA0 *self, const __vector4 *imp, const __vector4 *pt);
+} MotionVtbl_82606BA0;
+
+struct Motion_82606BA0 {
+    const MotionVtbl_82606BA0 *vtbl;
+};
+
+typedef struct SubObj_82606BA0 {
+    unsigned char pad00[0x10];
+    unsigned char f10[4];
+} SubObj_82606BA0;
+
+typedef struct Body_82606BA0 {
+    unsigned char pad00[0x08];
+    SubObj_82606BA0 *f08; /* 0x08 */
+    unsigned char pad0c[0xe0 - 0x0c];
+    Motion_82606BA0 motion; /* 0xe0 */
+    unsigned char padE4[0x1c0 - 0xe4];
+    __vector4 velocity; /* 0x1c0 */
+} Body_82606BA0;
+
+typedef struct Ctrl_82606BA0 Ctrl_82606BA0;
+
+typedef struct CtrlVtbl_82606BA0 {
+    void *slot0;
+    void (*eval)(Ctrl_82606BA0 *self, Body_82606BA0 *body, const Matrix3_82606BA0 *rot, void *subPos,
+                 float dt, void *f28, Result_82606BA0 *out);
+    void (*postStep)(Ctrl_82606BA0 *self, Body_82606BA0 *body, float dt);
+} CtrlVtbl_82606BA0;
+
+struct Ctrl_82606BA0 {
+    const CtrlVtbl_82606BA0 *vtbl;
+    unsigned char pad04[0x44];
+    int enabled; /* 0x48 */
+};
+
+typedef struct Action_82606BA0 {
+    unsigned char pad00[0x18];
+    Body_82606BA0 *body; /* 0x18 */
+    Ctrl_82606BA0 *ctrl; /* 0x1c */
+    unsigned char pad20[0x04];
+    int active; /* 0x24 */
+    void *f28;  /* 0x28 */
+} Action_82606BA0;
+
+typedef struct StepInfo_82606BA0 {
+    unsigned char pad00[0x08];
+    float dt; /* 0x08 */
+} StepInfo_82606BA0;
+
+extern float fn_82D80A40(SubObj_82606BA0 *sub);
+extern void fn_82D93168(Motion_82606BA0 *motion, float t, Matrix3_82606BA0 *outRot);
+extern void fn_8240DE10(Body_82606BA0 *body, const __vector4 *imp);
+extern void fn_82563800(Body_82606BA0 *body, const __vector4 *imp);
+extern void fn_82D89BD8(Body_82606BA0 *body);
+extern void fn_8240DEC0(Body_82606BA0 *body, const __vector4 *vel);
+
+extern const __vector4 lbl_83297060;
+extern const __vector4 lbl_83297070;
+extern const __vector4 lbl_83297080;
+
+static __forceinline __vector4 Rotate3(const Matrix3_82606BA0 *m, __vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[448];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r26, r27, r28, r29, r30, r31;
-    double f1, f31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v30, v31;
-    unsigned int ctr;
+    __vector4 res = __vmulfp(m->r[0], __vspltw(v, 0));
 
-    *(double *)((stack + (-64))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    r28 = r3;
-    if (((r11) == (0))) goto L_82606E1C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (72))));
-    if (((r11) == (0))) goto L_82606E1C;
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    f31 = (double)(*(const float *)(((char *)(r4) + (8))));
-    *(float *)((stack + (80))) = (float)(f31);
-    r27 = r29 + (224);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    f1 = fn_82D80A40(r3);
-    r3 = r27;
-    r5 = ((unsigned int)stack) + (192);
-    fn_82D93168(r3);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (28))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r9 = ((unsigned int)stack) + (96);
-    r5 = ((unsigned int)stack) + (192);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (40))));
-    r6 = r11 + (16);
-    f1 = f31;
-    r4 = r29;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r26 = 0;
-L_82606C28:
-    if (((r26) < (1))) goto L_82606C60;
-    if (((r26) == (1))) goto L_82606C54;
-    if (((r26) < (3))) goto L_82606C48;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (128))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    goto L_82606C68;
-L_82606C48:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (120))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (124))));
-    goto L_82606C68;
-L_82606C54:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (116))));
-    goto L_82606C68;
-L_82606C60:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (108))));
-L_82606C68:
-    if (((int)(r11) <= (int)(0))) goto L_82606CF8;
-    r31 = r10 + (8);
-    r30 = r11;
-L_82606C78:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = r29;
-    r11 = ((r11) & 0x00000002u);
-    if (((r11) == (0))) goto L_82606C94;
-    r4 = r31 + (24);
-    fn_8240DE10(r3, r4);
-    goto L_82606CEC;
-L_82606C94:
-    r11 = ((unsigned int)stack) + (80);
-    r10 = 24;
-    r9 = ((unsigned int)stack) + (176);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v13 = *(const __vector4 *)(((const char *)(r31) + (24)));
-    v0 = __vspltw(v0, 0x0);
-    v0 = __vmulfp(v13, v0);
-    *(__vector4 *)(r9) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82606CCC;
-    r4 = ((unsigned int)stack) + (176);
-    fn_82563800(r3, r4);
-    goto L_82606CEC;
-L_82606CCC:
-    fn_82D89BD8(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((r27)));
-    r5 = r31 + (8);
-    r4 = ((unsigned int)stack) + (176);
-    r3 = r27;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (80))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_82606CEC:
-    r30 = r30 + (-1);
-    r31 = r31 + (48);
-    if (((r30) != (0))) goto L_82606C78;
-L_82606CF8:
-    r26 = r26 + (1);
-    if (((int)(r26) < (int)(4))) goto L_82606C28;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (136))));
-    if (((r11) == (0))) goto L_82606E00;
-    r11 = (unsigned int)&lbl_83297070;
-    r10 = ((unsigned int)stack) + (192);
-    r11 = (unsigned int)&lbl_83297070;
-    r9 = (unsigned int)&lbl_83297060;
-    r8 = (unsigned int)&lbl_83297080;
-    r9 = (unsigned int)&lbl_83297060;
-    v10 = *(const __vector4 *)(r10);
-    r10 = (unsigned int)&lbl_83297080;
-    v0 = *(const __vector4 *)(r11);
-    r11 = ((unsigned int)stack) + (208);
-    r8 = ((unsigned int)stack) + (224);
-    v11 = __vspltw(v0, 0x0);
-    r7 = 448;
-    v13 = *(const __vector4 *)(r9);
-    v3 = __vspltw(v0, 0x1);
-    v12 = *(const __vector4 *)(r10);
-    v6 = __vspltw(v0, 0x2);
-    v0 = __vspltw(v13, 0x0);
-    v9 = *(const __vector4 *)(r11);
-    v4 = __vmulfp(v10, v11);
-    v31 = __vspltw(v12, 0x0);
-    v1 = __vspltw(v13, 0x1);
-    v8 = *(const __vector4 *)(r8);
-    v5 = __vspltw(v12, 0x1);
-    v11 = *(const __vector4 *)(((const char *)(r29) + (448)));
-    v2 = __vmulfp(v10, v0);
-    v7 = __vspltw(v13, 0x2);
-    v31 = __vmulfp(v10, v31);
-    v13 = __vspltw(v12, 0x2);
-    r10 = ((unsigned int)stack) + (160);
-    r7 = ((unsigned int)stack) + (160);
-    r11 = ((unsigned int)stack) + (148);
-    r9 = ((unsigned int)stack) + (144);
-    r8 = ((unsigned int)stack) + (152);
-    *(__vector4 *)(r10) = v11;
-    r4 = ((unsigned int)stack) + (160);
-    r3 = r29;
-    v10 = __vmaddfp(v9, v3, v4);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v3 = __vspltw(v0, 0x0);
-    v0 = __lvlx((const void *)(r9), (int)(0));
-    v4 = __vmaddfp(v9, v1, v2);
-    v30 = __lvlx((const void *)(r8), (int)(0));
-    v5 = __vmaddfp(v9, v5, v31);
-    v12 = __vspltw(v0, 0x0);
-    v0 = __vspltw(v30, 0x0);
-    v9 = __vmaddfp(v8, v6, v10);
-    v10 = __vmaddfp(v8, v7, v4);
-    v13 = __vmaddfp(v8, v13, v5);
-    v8 = __vmsum3fp(v9, v11);
-    v7 = __vmsum3fp(v10, v11);
-    v11 = __vmsum3fp(v13, v11);
-    v9 = __vmulfp(v9, v8);
-    v10 = __vmulfp(v10, v7);
-    v13 = __vmulfp(v13, v11);
-    v11 = __vmulfp(v9, v3);
-    v12 = __vmaddfp(v10, v12, v11);
-    v0 = __vmaddfp(v13, v0, v12);
-    *(__vector4 *)(r7) = v0;
-    fn_8240DEC0(r3, r4);
-L_82606E00:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (28))));
-    r4 = r29;
-    f1 = f31;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_82606E1C:
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return v1;
+    res = __vmaddfp(m->r[1], __vspltw(v, 1), res);
+    return __vmaddfp(m->r[2], __vspltw(v, 2), res);
+}
+
+void fn_82606BA0(Action_82606BA0 *self, const StepInfo_82606BA0 *step)
+{
+    Body_82606BA0 *body;
+    Motion_82606BA0 *motion;
+    float dt;
+    Result_82606BA0 result;
+    __vector4 vel;
+    __vector4 scaled;
+    Matrix3_82606BA0 rotMat;
+    int i;
+
+    if (self->active == 0 || self->ctrl->enabled == 0) {
+        return;
+    }
+
+    body = self->body;
+    dt = step->dt;
+    motion = &body->motion;
+    fn_82D93168(motion, fn_82D80A40(body->f08), &rotMat);
+    self->ctrl->vtbl->eval(self->ctrl, body, &rotMat, body->f08->f10, dt, self->f28, &result);
+
+    for (i = 0; i < 4; i++) {
+        int count;
+        int j;
+        Entry_82606BA0 *entry;
+
+        switch (i) {
+        case 0:
+            count = result.count0;
+            entry = result.p0;
+            break;
+        case 1:
+            count = result.count1;
+            entry = result.p1;
+            break;
+        case 2:
+            count = result.count2;
+            entry = result.p2;
+            break;
+        default:
+            count = result.count3;
+            entry = result.p3;
+            break;
+        }
+        for (j = 0; j < count; j++) {
+            if ((entry[j].flags & 2) != 0) {
+                fn_8240DE10(body, &entry[j].impulse);
+            } else {
+                scaled = __vmulfp(entry[j].impulse, __vspltw(__lvlx(&dt, 0), 0));
+                if ((entry[j].flags & 1) != 0) {
+                    fn_82563800(body, &scaled);
+                } else {
+                    fn_82D89BD8(body);
+                    motion->vtbl->applyPointImpulse(motion, &scaled, &entry[j].point);
+                }
+            }
+        }
+    }
+
+    if (result.hasDamping != 0) {
+        __vector4 axisY = Rotate3(&rotMat, lbl_83297070);
+        __vector4 axisX = Rotate3(&rotMat, lbl_83297060);
+        __vector4 axisZ = Rotate3(&rotMat, lbl_83297080);
+        __vector4 projY;
+        __vector4 projX;
+        __vector4 projZ;
+        __vector4 sY;
+        __vector4 sX;
+        __vector4 sZ;
+
+        vel = body->velocity;
+        sY = __vspltw(__lvlx(&result.scaleY, 0), 0);
+        sX = __vspltw(__lvlx(&result.scaleX, 0), 0);
+        sZ = __vspltw(__lvlx(&result.scaleZ, 0), 0);
+        projY = __vmulfp(axisY, __vmsum3fp(axisY, vel));
+        projX = __vmulfp(axisX, __vmsum3fp(axisX, vel));
+        projZ = __vmulfp(axisZ, __vmsum3fp(axisZ, vel));
+        vel = __vmaddfp(projZ, sZ, __vmaddfp(projX, sX, __vmulfp(projY, sY)));
+        fn_8240DEC0(body, &vel);
+    }
+
+    self->ctrl->vtbl->postStep(self->ctrl, body, dt);
 }

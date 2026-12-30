@@ -1,200 +1,152 @@
-typedef unsigned char bool;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_100;
-extern unsigned int *auStack_110;
-extern unsigned int *auStack_f0;
-extern int fn_8305E0F8();
-extern int fn_8305E3E8();
-extern int fn_8305EB60();
-extern int fn_8305EC98();
-extern int fn_8305F258();
-extern int fn_8305F778();
-extern int fn_83060570();
-extern int fn_83066788();
-extern int fn_83066C10();
+typedef struct Vec4_8305F320 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec4_8305F320;
+
+typedef struct Poly_8305F320 {
+    void *vtable;
+    unsigned int field_04;
+    unsigned int field_08;
+    unsigned int field_0c;
+    unsigned int field_10;
+    unsigned int pad_14[5];
+    void *pool;
+    int *indices;
+    int count;
+    unsigned int pad_34[3];
+    unsigned int field_40;
+} Poly_8305F320;
+
 extern unsigned int lbl_8217E6BC;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_b4;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_d0;
-extern unsigned int uStack_d4;
-extern unsigned int uStack_d8;
-extern unsigned int uStack_dc;
+extern void fn_8305E0F8(Poly_8305F320 *poly, void *pool);
+extern void fn_8305EC98(Poly_8305F320 *dst, const Poly_8305F320 *src);
+extern void fn_8305EB60(Poly_8305F320 *poly, int capacity);
+extern void fn_8305F778(void *pool, int index, Vec4_8305F320 *out);
+extern int fn_83066788(const void *plane, const Vec4_8305F320 *v, float eps);
+extern unsigned char fn_83066C10(const void *plane, const Vec4_8305F320 *v0, const Vec4_8305F320 *v1,
+                                 Vec4_8305F320 *out, float eps);
+extern int fn_83060570(void *pool, const Vec4_8305F320 *v);
+extern void fn_8305E3E8(Poly_8305F320 *poly, int count);
+extern void fn_8305F258(Poly_8305F320 *poly);
 
-
-void fn_8305F320(unsigned __int64 param_1,unsigned char ***param_2,unsigned __int64 param_3,unsigned char ***param_4,
-                  unsigned char ***param_5)
-
+void fn_8305F320(Poly_8305F320 *poly, const void *plane, Poly_8305F320 *front, Poly_8305F320 *back, float eps)
 {
-  bool bVar1;
-  unsigned char **ppuVar2;
-  unsigned char **ppuVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  char cVar11;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  unsigned char *puVar12;
-  __int64 lVar13;
-  __int64 lVar14;
-  int iVar15;
-  int iVar16;
-  int iVar17;
-  unsigned char **ppuVar18;
-  unsigned char ***pppuVar19;
-  int iVar20;
-  unsigned char auStack_110 [16];
-  unsigned char auStack_100 [16];
-  unsigned char auStack_f0 [16];
-  unsigned char **ppuStack_e0;
-  unsigned int uStack_dc;
-  unsigned int uStack_d8;
-  unsigned int uStack_d4;
-  unsigned int uStack_d0;
-  unsigned int uStack_b8;
-  unsigned int uStack_b4;
-  unsigned int uStack_b0;
-  unsigned int uStack_a0;
-  
-  uStack_d4 = 0;
-  ppuStack_e0 = &lbl_8217E6BC;
-  uStack_dc = 0;
-  uStack_d8 = 0;
-  uStack_b8 = 0;
-  uStack_a0 = 0;
-  uStack_b4 = 0;
-  uStack_d0 = 0;
-  uStack_b0 = 0;
-  if (((param_4 != (unsigned char ***)0x0) && (param_4 == param_2)) ||
-     ((pppuVar19 = param_2, param_5 != (unsigned char ***)0x0 && (param_5 == param_2)))) {
-    fn_8305E0F8(&ppuStack_e0,param_2[10]);
-    fn_8305EC98(&ppuStack_e0,param_2);
-    pppuVar19 = &ppuStack_e0;
-  }
-  lVar14 = 0;
-  lVar13 = 0;
-  if (param_4 != (unsigned char ***)0x0) {
-    fn_8305EB60(param_4,ZEXT48(pppuVar19[0xc]) + 2);
-  }
-  if (param_5 != (unsigned char ***)0x0) {
-    fn_8305EB60(param_5,ZEXT48(pppuVar19[0xc]) + 2);
-  }
-  ppuVar2 = pppuVar19[0xc];
-  if (0 < (int)ppuVar2) {
-    iVar16 = 0;
-    iVar15 = 0;
-    iVar17 = 0;
-    ppuVar18 = (unsigned char **)0x1;
-    do {
-      iVar4 = *(int *)((int)pppuVar19[0xb] + iVar17);
-      iVar8 = -1;
-      iVar9 = -1;
-      iVar10 = -1;
-      fn_8305F778(pppuVar19[10],iVar4,auStack_110);
-      fn_8305F778(pppuVar19[10],pppuVar19[0xb][-(unsigned int)(ppuVar2 != ppuVar18) & (unsigned int)ppuVar18],
-                   auStack_f0);
-      iVar6 = fn_83066788(param_1,param_3,auStack_110);
-      cVar11 = fn_83066C10(param_1,param_3,auStack_110,auStack_f0,auStack_100);
-      iVar7 = iVar4;
-      if (cVar11 == '\0') {
-        iVar5 = -1;
-        iVar20 = iVar4;
-        if ((iVar6 == 2) || ((iVar6 != 1 && (iVar7 = -1, iVar20 = -1, iVar6 == 0))))
-        goto LAB_8305f4d8;
-      }
-      else if (iVar6 == 1) {
-        iVar8 = -2;
-        iVar9 = -2;
-      }
-      else {
-        iVar5 = -2;
-        iVar20 = -2;
-LAB_8305f4d8:
-        iVar10 = iVar5;
-        iVar7 = iVar20;
-        iVar9 = iVar4;
-      }
-      if (param_4 != (unsigned char ***)0x0) {
-        ppuVar2 = param_2[10];
-        ppuVar3 = param_4[10];
-        if (iVar7 != -1) {
-          if (iVar7 == -2) {
-            puVar12 = auStack_100;
-LAB_8305f51c:
-            iVar7 = fn_83060570(ppuVar3,puVar12);
-          }
-          else if (ppuVar2 != ppuVar3) {
-            puVar12 = auStack_110;
-            goto LAB_8305f51c;
-          }
-          lVar14 = lVar14 + 1;
-          *(int *)((int)param_4[0xb] + iVar15) = iVar7;
-          iVar15 = iVar15 + 4;
-        }
-        if (iVar8 != -1) {
-          if (iVar8 == -2) {
-            puVar12 = auStack_100;
-LAB_8305f558:
-            iVar8 = fn_83060570(param_4[10],puVar12);
-          }
-          else if (ppuVar2 != ppuVar3) {
-            puVar12 = auStack_110;
-            goto LAB_8305f558;
-          }
-          lVar14 = lVar14 + 1;
-          *(int *)((int)param_4[0xb] + iVar15) = iVar8;
-          iVar15 = iVar15 + 4;
-        }
-      }
-      if (param_5 != (unsigned char ***)0x0) {
-        ppuVar2 = param_2[10];
-        ppuVar3 = param_5[10];
-        if (iVar9 != -1) {
-          if (iVar9 == -2) {
-            puVar12 = auStack_100;
-LAB_8305f5b4:
-            iVar9 = fn_83060570(ppuVar3,puVar12);
-          }
-          else if (ppuVar2 != ppuVar3) {
-            puVar12 = auStack_110;
-            goto LAB_8305f5b4;
-          }
-          lVar13 = lVar13 + 1;
-          *(int *)((int)param_5[0xb] + iVar16) = iVar9;
-          iVar16 = iVar16 + 4;
-        }
-        if (iVar10 != -1) {
-          if (iVar10 == -2) {
-            puVar12 = auStack_100;
-LAB_8305f5f0:
-            iVar10 = fn_83060570(param_5[10],puVar12);
-          }
-          else if (ppuVar2 != ppuVar3) {
-            puVar12 = auStack_110;
-            goto LAB_8305f5f0;
-          }
-          lVar13 = lVar13 + 1;
-          *(int *)((int)param_5[0xb] + iVar16) = iVar10;
-          iVar16 = iVar16 + 4;
-        }
-      }
-      ppuVar2 = pppuVar19[0xc];
-      iVar17 = iVar17 + 4;
-      bVar1 = (int)ppuVar18 < (int)ppuVar2;
-      ppuVar18 = (unsigned char **)((int)ppuVar18 + 1);
-    } while (bVar1);
-  }
-  if (param_4 != (unsigned char ***)0x0) {
-    fn_8305E3E8(param_4,lVar14);
-  }
-  if (param_5 != (unsigned char ***)0x0) {
-    fn_8305E3E8(param_5,lVar13);
-  }
-  fn_8305F258(&ppuStack_e0);
-  return;
-}
+    Vec4_8305F320 v0;
+    Vec4_8305F320 vInter;
+    Vec4_8305F320 v1;
+    Poly_8305F320 temp;
+    Poly_8305F320 *src;
+    int frontCount;
+    int backCount;
+    int i;
 
+    temp.field_0c = 0;
+    temp.vtable = &lbl_8217E6BC;
+    temp.field_04 = 0;
+    temp.field_08 = 0;
+    temp.pool = 0;
+    temp.field_40 = 0;
+    temp.indices = 0;
+    temp.field_10 = 0;
+    temp.count = 0;
+
+    src = poly;
+    if ((front != 0 && front == poly) || (back != 0 && back == poly)) {
+        fn_8305E0F8(&temp, poly->pool);
+        fn_8305EC98(&temp, poly);
+        src = &temp;
+    }
+
+    frontCount = 0;
+    backCount = 0;
+    if (front != 0) {
+        fn_8305EB60(front, src->count + 2);
+    }
+    if (back != 0) {
+        fn_8305EB60(back, src->count + 2);
+    }
+
+    for (i = 0; i < src->count; i++) {
+        int nextIdx = (i + 1 == src->count) ? 0 : i + 1;
+        int front0 = -1;
+        int front1 = -1;
+        int back0 = -1;
+        int idx0 = src->indices[i];
+        int back1 = -1;
+        int side;
+        unsigned char split;
+
+        fn_8305F778(src->pool, idx0, &v0);
+        fn_8305F778(src->pool, src->indices[nextIdx], &v1);
+        side = fn_83066788(plane, &v0, eps);
+        split = fn_83066C10(plane, &v0, &v1, &vInter, eps);
+        if (split != 0) {
+            if (side == 1) {
+                front0 = idx0;
+                front1 = -2;
+                back0 = -2;
+            } else {
+                front0 = -2;
+                back0 = idx0;
+                back1 = -2;
+            }
+        } else if (side == 2) {
+            front0 = idx0;
+            back0 = idx0;
+        } else if (side == 1) {
+            front0 = idx0;
+        } else if (side == 0) {
+            back0 = idx0;
+        }
+
+        if (front != 0) {
+            unsigned char diffPool = (front->pool != poly->pool);
+            if (front0 != -1) {
+                if (front0 == -2) {
+                    front0 = fn_83060570(front->pool, &vInter);
+                } else if (diffPool) {
+                    front0 = fn_83060570(front->pool, &v0);
+                }
+                front->indices[frontCount++] = front0;
+            }
+            if (front1 != -1) {
+                if (front1 == -2) {
+                    front1 = fn_83060570(front->pool, &vInter);
+                } else if (diffPool) {
+                    front1 = fn_83060570(front->pool, &v0);
+                }
+                front->indices[frontCount++] = front1;
+            }
+        }
+
+        if (back != 0) {
+            unsigned char diffPool = (back->pool != poly->pool);
+            if (back0 != -1) {
+                if (back0 == -2) {
+                    back0 = fn_83060570(back->pool, &vInter);
+                } else if (diffPool) {
+                    back0 = fn_83060570(back->pool, &v0);
+                }
+                back->indices[backCount++] = back0;
+            }
+            if (back1 != -1) {
+                if (back1 == -2) {
+                    back1 = fn_83060570(back->pool, &vInter);
+                } else if (diffPool) {
+                    back1 = fn_83060570(back->pool, &v0);
+                }
+                back->indices[backCount++] = back1;
+            }
+        }
+    }
+
+    if (front != 0) {
+        fn_8305E3E8(front, frontCount);
+    }
+    if (back != 0) {
+        fn_8305E3E8(back, backCount);
+    }
+    fn_8305F258(&temp);
+}

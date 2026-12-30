@@ -1,64 +1,24 @@
-void fn_82F431F8(int param_1,unsigned char *param_2,unsigned int *param_3,int param_4)
+#define CLAMP_U8(v) ((unsigned int)(v) > 255 ? ((v) < 0 ? 0 : 255) : (v))
 
+void fn_82F431F8(unsigned char *dst, const unsigned char *src, int *tmp, int count)
 {
-  unsigned char *pbVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  __int64 lVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  unsigned int uVar8;
-  
-  iVar7 = 4;
-  *param_3 = (int)((5 - (unsigned int)param_2[2]) * 3 + (unsigned int)*param_2 * 0x22 + (unsigned int)param_2[4]) >> 5;
-  param_3[1] = (int)((unsigned int)*param_2 * 0x19 + ((unsigned int)param_2[2] * 8 - (unsigned int)param_2[2]) + 0xf) >> 5;
-  param_3[2] = (int)((((unsigned int)*param_2 * 2 - (unsigned int)param_2[4]) + 5) * 3 + (unsigned int)param_2[6] +
-                    (unsigned int)param_2[2] * 0x1c) >> 5;
-  param_3[3] = (int)((((unsigned int)param_2[4] * 3 + (unsigned int)param_2[2] * 0xe) - (unsigned int)*param_2) * 2 + 0xf)
-               >> 5;
-  if (4 < param_4 + -4) {
-    lVar5 = (unsigned __int64)(param_4 - 9U >> 1) + 1;
-    puVar6 = param_3 + 3;
-    do {
-      puVar6[1] = (int)((((unsigned int)param_2[iVar7 + -2] * 2 - (unsigned int)param_2[iVar7 + 2]) + 5) * 3 +
-                        (unsigned int)param_2[iVar7 + 4] + (unsigned int)param_2[iVar7] * 0x1c) >> 5;
-      iVar3 = iVar7 + -2;
-      pbVar1 = param_2 + iVar7;
-      iVar4 = iVar7 + -4;
-      iVar2 = iVar7 + 2;
-      iVar7 = iVar7 + 2;
-      puVar6 = puVar6 + 2;
-      *puVar6 = (int)((((unsigned int)param_2[iVar2] * 2 - (unsigned int)param_2[iVar3]) + 5) * 3 +
-                      (unsigned int)param_2[iVar4] + (unsigned int)*pbVar1 * 0x1c) >> 5;
-      lVar5 = lVar5 + -1;
-    } while (lVar5 != 0);
-  }
-  iVar7 = 0;
-  param_3[param_4 + -4] =
-       (int)((((unsigned int)param_2[param_4 + -6] * 3 + (unsigned int)param_2[param_4 + -4] * 0xe) -
-             (unsigned int)param_2[param_4 + -2]) * 2 + 0xf) >> 5;
-  param_3[param_4 + -3] =
-       (int)((((unsigned int)param_2[param_4 + -2] * 2 - (unsigned int)param_2[param_4 + -6]) + 5) * 3 +
-             (unsigned int)param_2[param_4 + -8] + (unsigned int)param_2[param_4 + -4] * 0x1c) >> 5;
-  param_3[param_4 + -2] =
-       (int)(((unsigned int)param_2[param_4 + -4] * 8 - (unsigned int)param_2[param_4 + -4]) +
-             (unsigned int)param_2[param_4 + -2] * 0x19 + 0xf) >> 5;
-  param_3[param_4 + -1] =
-       (int)((5 - (unsigned int)param_2[param_4 + -4]) * 3 + (unsigned int)param_2[param_4 + -2] * 0x22 +
-            (unsigned int)param_2[param_4 + -6]) >> 5;
-  if (0 < param_4) {
-    do {
-      uVar8 = *param_3;
-      if (0xff < uVar8) {
-        uVar8 = 0xffffffffU - ((int)uVar8 >> 0x1f) & 0xff;
-      }
-      *(char *)(iVar7 + param_1) = (char)uVar8;
-      param_3 = param_3 + 1;
-      iVar7 = iVar7 + 1;
-      param_4 = param_4 + -1;
-    } while (param_4 != 0);
-  }
-  return;
-}
+    int i;
 
+    tmp[0] = (34 * src[0] + src[4] - 3 * src[2] + 15) >> 5;
+    tmp[1] = (7 * src[2] + 25 * src[0] + 15) >> 5;
+    tmp[2] = (src[6] + 28 * src[2] + 6 * src[0] - 3 * src[4] + 15) >> 5;
+    tmp[3] = (6 * src[4] + 28 * src[2] - 2 * src[0] + 15) >> 5;
+    for (i = 4; i < (count - 4); i += 2) {
+        tmp[i] = (6 * src[i - 2] + 28 * src[i] - 3 * src[i + 2] + src[i + 4] + 15) >> 5;
+        tmp[i + 1] = (src[i - 4] - 3 * src[i - 2] + 28 * src[i] + 6 * src[i + 2] + 15) >> 5;
+    }
+    tmp[count - 4] = (-2 * src[count - 2] + 28 * src[count - 4] + 6 * src[count - 6] + 15) >> 5;
+    tmp[count - 3] =
+        (src[count - 8] - 3 * src[count - 6] + 28 * src[count - 4] + 6 * src[count - 2] + 15) >> 5;
+    tmp[count - 2] = (25 * src[count - 2] + 7 * src[count - 4] + 15) >> 5;
+    tmp[count - 1] = (34 * src[count - 2] - 3 * src[count - 4] + src[count - 6] + 15) >> 5;
+    for (i = 0; i < count; i++) {
+        int v = tmp[i];
+        dst[i] = (unsigned char)CLAMP_U8(v);
+    }
+}

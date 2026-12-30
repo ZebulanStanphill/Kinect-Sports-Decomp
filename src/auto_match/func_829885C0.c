@@ -1,138 +1,141 @@
-extern int fn_82930318();
-extern int fn_82933088();
-extern int fn_8297FC70();
-extern int fn_82980C18();
-extern int fn_829814B0();
-extern int fn_82981598();
-extern int fn_82981668();
-extern int fn_82981738();
-extern int fn_82983380();
-extern int fn_829846B0();
-extern int fn_82984B00();
-extern int fn_829873C0();
+typedef struct Node_829885C0 Node_829885C0;
 
+typedef struct NodeVt_829885C0 {
+  void *v0;
+  Node_829885C0 *(*Clone)(Node_829885C0 *self);
+} NodeVt_829885C0;
 
-int fn_829885C0(int param_1,int *param_2,int *param_3,int param_4,unsigned __int64 param_5)
+struct Node_829885C0 {
+  NodeVt_829885C0 *vt; /* 0x00 */
+  int kind;            /* 0x04 */
+  Node_829885C0 *head; /* 0x08 */
+  Node_829885C0 *next; /* 0x0c */
+  Node_829885C0 *type; /* 0x10 */
+  char pad14[0xc];
+  Node_829885C0 *args; /* 0x20 */
+  char pad24[0xc];
+  int loc; /* 0x30 */
+};
 
-{
-  int iVar3;
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  int *piVar9;
-  int *apiStack_60 [24];
-  
-  apiStack_60[0] = (int *)0x0;
-  if ((param_2 != (int *)0x0) && (param_2[1] == 3)) {
-    fn_829873C0(param_1,0,param_2 + 4,0,0,*(unsigned int *)(param_1 + 0x14),1,apiStack_60);
-    param_2 = apiStack_60[0];
+typedef struct Compiler_829885C0 {
+  char pad00[0x14];
+  unsigned int scope; /* 0x14 */
+  char pad18[0x10];
+  int loc; /* 0x28 */
+} Compiler_829885C0;
+
+extern int fn_829873C0(Compiler_829885C0 *self, int a, void *name, int b, int c,
+                       unsigned int scope, int d, Node_829885C0 **out, int e);
+extern int fn_82981668(Compiler_829885C0 *self, Node_829885C0 *type);
+extern int fn_82981598(Compiler_829885C0 *self, Node_829885C0 *type);
+extern int fn_829846B0(Compiler_829885C0 *self, Node_829885C0 *dstType,
+                       Node_829885C0 *srcType, int flags);
+extern void fn_82984B00(Compiler_829885C0 *self, void *loc, int a,
+                        Node_829885C0 *dstType, Node_829885C0 *srcType,
+                        int flags);
+extern int fn_8297FC70(Compiler_829885C0 *self, Node_829885C0 *expr);
+extern void *fn_82930318(unsigned int size);
+extern Node_829885C0 *fn_82933088(void *mem, int a, int b, int c, int d, int e,
+                                  void *loc);
+extern void fn_829814B0(Compiler_829885C0 *self, Node_829885C0 *type, int flag);
+extern unsigned int fn_82981738(Compiler_829885C0 *self, Node_829885C0 *type);
+extern void fn_82980C18(Compiler_829885C0 *self, void *loc, int code,
+                        const char *fmt, ...);
+extern void fn_82983380(Compiler_829885C0 *self, Node_829885C0 *node);
+
+Node_829885C0 *fn_829885C0(Compiler_829885C0 *self, Node_829885C0 *typeNode,
+                           Node_829885C0 *argNode, int isCtor, int flags) {
+  Node_829885C0 *resolved = 0;
+  void *loc;
+  int isConst;
+  Node_829885C0 *node;
+  void *mem;
+  Node_829885C0 *cur;
+
+  if (typeNode != 0 && typeNode->kind == 3) {
+    fn_829873C0(self, 0, &typeNode->type, 0, 0, self->scope, 1, &resolved, 0);
+    typeNode = resolved;
   }
-  piVar9 = (int *)(param_1 + 0x28);
-  if (param_4 == 0) {
-    iVar3 = 0;
-    if (param_3 != (int *)0x0) {
-      if (param_3[1] != 0xe) {
-        return 0;
+  loc = &self->loc;
+  if (isCtor) {
+    if (typeNode == 0 || typeNode->kind != 9 || !fn_82981668(self, typeNode)) {
+      fn_82980C18(self, loc, 0xbdd,
+                  "constructors only defined for numeric base types");
+      goto fail;
+    }
+    if (argNode != 0 && argNode->kind != 1) {
+      goto fail;
+    }
+    isConst = fn_82981598(self, typeNode);
+  } else {
+    Node_829885C0 *srcType = 0;
+    if (argNode != 0) {
+      if (argNode->kind != 0xe) {
+        goto fail;
       }
-      iVar3 = param_3[4];
-      piVar9 = param_3 + 0xc;
+      srcType = argNode->type;
+      loc = &argNode->loc;
     }
-    iVar4 = fn_829846B0(param_1,param_2,iVar3,param_5);
-    if (iVar4 == 0) {
-      fn_82984B00(param_1,piVar9,0,param_2,iVar3,param_5);
-      return 0;
+    if (!fn_829846B0(self, typeNode, srcType, flags)) {
+      fn_82984B00(self, loc, 0, typeNode, srcType, flags);
+      goto fail;
     }
-    iVar4 = fn_82981598(param_1,param_2);
-    if (iVar4 == 0) {
-      iVar3 = fn_82981598(param_1,iVar3);
-      uVar1 = 0;
-      if (iVar3 == 0) goto LAB_82988718;
-    }
-    uVar1 = 1;
+    isConst = fn_82981598(self, typeNode) || fn_82981598(self, srcType);
   }
-  else {
-    if (((param_2 == (int *)0x0) || (param_2[1] != 9)) ||
-       (iVar3 = fn_82981668(param_1,param_2), iVar3 == 0)) {
-      uVar7 = 0xbdd;
-      uVar8 = 0xffffffff8204e7d4;
-      goto LAB_829888ac;
-    }
-    if ((param_3 != (int *)0x0) && (param_3[1] != 1)) {
-      return 0;
-    }
-    uVar1 = fn_82981598(param_1,param_2);
+
+  isConst |= fn_8297FC70(self, argNode);
+  mem = fn_82930318(0x50);
+  node = mem ? fn_82933088(mem, 0, 0, 0, 0, 1, loc) : 0;
+  if (node == 0) {
+    goto fail;
   }
-LAB_82988718:
-  uVar2 = fn_8297FC70(param_1,param_3);
-  uVar2 = uVar2 | uVar1;
-  iVar3 = (int)uVar2;
-  uVar1 = fn_82930318(0x50);
-  if ((uVar1 & 0xffffffff) == 0) {
-    iVar4 = 0;
-  }
-  else {
-    iVar4 = fn_82933088(uVar1,0,0,0,0,1,piVar9);
-  }
-  if (iVar4 == 0) {
-    return 0;
-  }
-  if (param_2 != (int *)0x0) {
-    iVar5 = (**(int (***)())(*param_2 + 4))(param_2);
-    *(int *)(iVar4 + 0x10) = iVar5;
-    if (iVar5 == 0) {
-      return 0;
+  if (typeNode != 0) {
+    node->type = typeNode->vt->Clone(typeNode);
+    if (node->type == 0) {
+      goto fail;
     }
   }
-  if (param_3 != (int *)0x0) {
-    iVar5 = (**(int (***)())(*param_3 + 4))(param_3);
-    *(int *)(iVar4 + 0x20) = iVar5;
-    if (iVar5 == 0) {
-      return 0;
+  if (argNode != 0) {
+    node->args = argNode->vt->Clone(argNode);
+    if (node->args == 0) {
+      goto fail;
     }
   }
-  if (param_4 != 0) {
-    for (iVar5 = *(int *)(iVar4 + 0x20); iVar3 = (int)uVar2, iVar5 != 0;
-        iVar5 = *(int *)(iVar5 + 0xc)) {
-      iVar6 = *(int *)(iVar5 + 8);
-      if ((iVar6 != 0) && (*(int *)(iVar6 + 4) == 0xe)) {
-        iVar6 = fn_82981668(param_1,*(unsigned int *)(iVar6 + 0x10));
-        if (iVar6 == 0) {
-          uVar7 = 0xbc9;
-          uVar8 = 0xffffffff8204e7a0;
-          goto LAB_829888ac;
+  if (isCtor) {
+    for (cur = node->args; cur != 0; cur = cur->next) {
+      if (cur->head != 0 && cur->head->kind == 0xe) {
+        if (!fn_82981668(self, cur->head->type)) {
+          fn_82980C18(self, loc, 0xbc9,
+                      "cannot convert from 'object type' to 'numeric type'");
+          goto fail;
         }
-        if (iVar3 == 0) {
-          uVar2 = fn_82981598(param_1,*(unsigned int *)(*(int *)(iVar5 + 8) + 0x10));
+        if (!isConst) {
+          isConst = fn_82981598(self, cur->head->type);
         }
       }
     }
   }
-  if (iVar3 != 0) {
-    fn_829814B0(param_1,*(unsigned int *)(iVar4 + 0x10),1);
+  if (isConst) {
+    fn_829814B0(self, node->type, 1);
   }
-  if (param_4 != 0) {
-    iVar5 = 0;
-    for (iVar3 = *(int *)(iVar4 + 0x20); iVar3 != 0; iVar3 = *(int *)(iVar3 + 0xc)) {
-      iVar6 = *(int *)(iVar3 + 8);
-      if ((iVar6 != 0) && (*(int *)(iVar6 + 4) == 0xe)) {
-        iVar6 = fn_82981738(param_1,*(unsigned int *)(iVar6 + 0x10));
-        iVar5 = iVar6 + iVar5;
+  if (isCtor) {
+    unsigned int total = 0;
+    for (cur = node->args; cur != 0; cur = cur->next) {
+      if (cur->head != 0 && cur->head->kind == 0xe) {
+        total += fn_82981738(self, cur->head->type);
       }
     }
-    iVar3 = fn_82981738(param_1,*(unsigned int *)(iVar4 + 0x10));
-    if (iVar5 != iVar3) {
-      uVar7 = 0xbc6;
-      uVar8 = 0xffffffff8204e764;
-LAB_829888ac:
-      fn_82980C18(param_1,piVar9,uVar7,uVar8);
-      return 0;
+    if (total != fn_82981738(self, node->type)) {
+      fn_82980C18(self, loc, 0xbc6,
+                  "incorrect number of arguments to numeric-type constructor");
+      goto fail;
     }
   }
-  fn_82983380(param_1,iVar4);
-  return iVar4;
+  fn_82983380(self, node);
+  goto done;
+
+fail:
+  node = 0;
+done:
+  return node;
 }
-

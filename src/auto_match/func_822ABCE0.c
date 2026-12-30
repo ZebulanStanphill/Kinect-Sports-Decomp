@@ -1,101 +1,115 @@
-typedef unsigned char bool;
-#define true 1
-extern unsigned int *auStack_23e;
-extern unsigned int *auStack_43e;
-extern int fn_82297DB0();
-extern int fn_822ABA88();
-extern int fn_822AC2D0();
-extern int fn_82F64988();
-extern int fn_82F691F0();
-extern unsigned int lbl_820E975C;
-extern unsigned int uStack_240;
-extern unsigned int uStack_440;
-extern unsigned int uStack_44c;
+void *memset(void *, int, unsigned int);
 
+typedef struct WString_822ABCE0 {
+    union {
+        unsigned short buf[8];
+        unsigned short *ptr;
+    } bx;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+    unsigned int size;
+    unsigned int res;
+} WString_822ABCE0;
 
-void fn_822ABCE0(int param_1,unsigned __int64 param_2,unsigned __int64 param_3)
+typedef struct EntrySub_822ABCE0 {
+    char pad0[0xd8];
+    unsigned char flag; /* 0xd8 */
+} EntrySub_822ABCE0;
 
+typedef struct Entry_822ABCE0 {
+    char pad0[0x30];
+    unsigned short name[1]; /* 0x30 */
+    char pad32[0x42];
+    EntrySub_822ABCE0 *sub; /* 0x74 */
+} Entry_822ABCE0;
+
+typedef struct Self_822ABCE0 {
+    char pad0[0x8];
+    unsigned int count; /* 0x08 */
+    char padc[0x9c];
+    unsigned short outName[64]; /* 0xa8 */
+} Self_822ABCE0;
+
+extern unsigned short lbl_820E975C;
+
+extern void fn_82297DB0(WString_822ABCE0 *s, int built, unsigned int newsize);
+extern Entry_822ABCE0 *fn_822ABA88(Self_822ABCE0 *self, unsigned int index);
+extern void fn_822AC2D0(WString_822ABCE0 *s, const unsigned short *text);
+extern void fn_82528EE0(unsigned short *dst, unsigned int count, const unsigned short *fmt, ...);
+extern unsigned int fn_82F64CE0(const unsigned short *s);
+extern void fn_82297868(WString_822ABCE0 *s, const unsigned short *src, unsigned int len);
+extern void fn_82F64988(unsigned short *dst, unsigned int count, const unsigned short *src);
+
+static __forceinline const unsigned short *WStrPtr(WString_822ABCE0 *s)
 {
-  bool bVar1;
-  int iVar3;
-  int iVar4;
-  __int64 lVar2;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned int **appuStack_460 [5];
-  unsigned int uStack_44c;
-  unsigned short uStack_440;
-  unsigned char auStack_43e [510];
-  unsigned short uStack_240;
-  unsigned char auStack_23e [574];
-  
-  fn_82297DB0(appuStack_460,0,0);
-  uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 8);
-  uVar6 = 0;
-  bVar1 = true;
-  uVar5 = 0;
-  if (uVar7 != 0) {
-    do {
-      iVar3 = fn_822ABA88(param_1);
-      if (*(int *)(iVar3 + 0x74) != 0) {
-        uVar6 = 1;
-        bVar1 = (bool)(*(char *)(*(int *)(iVar3 + 0x74) + 0xd8) != '\0' & bVar1);
-      }
-      uVar5 = uVar5 + 1;
-    } while ((uVar5 & 0xffffffff) < (uVar7 & 0xffffffff));
-    if ((int)uVar6 != 0) {
-      iVar3 = 0;
-      uVar5 = 0;
-      do {
-        iVar4 = fn_822ABA88(param_1,uVar5);
-        if ((*(int *)(iVar4 + 0x74) != 0) &&
-           ((bVar1 || (*(char *)(*(int *)(iVar4 + 0x74) + 0xd8) == '\0')))) {
-          if ((uVar5 & 0xffffffff) != 0) {
-            fn_822AC2D0(appuStack_460,param_3);
-          }
-          fn_822AC2D0(appuStack_460,iVar4 + 0x30);
-          iVar3 = iVar3 + 1;
-        }
-        uVar5 = uVar5 + 1;
-      } while ((uVar5 & 0xffffffff) < (unsigned __int64)*(unsigned int *)(param_1 + 8));
-      if ((iVar3 == 1) && (1 < *(unsigned int *)(param_1 + 8))) {
-        uStack_440 = lbl_820E975C;
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(auStack_43e,0,0x1fe);
-      }
-      goto LAB_822abee4;
+    if (s->res >= 8) {
+        return s->bx.ptr;
     }
-  }
-  uVar5 = 0;
-  if (2 < (uVar7 & 0xffffffff)) {
-    uStack_240 = lbl_820E975C;
-                    /* WARNING: Subroutine does not return */
-    fn_82F691F0(auStack_23e,0,0x1fe);
-  }
-  if ((uVar7 & 0xffffffff) != 0) {
-    do {
-      lVar2 = fn_822ABA88(param_1);
-      if ((uVar5 & 0xffffffff) != 0) {
-        if ((uVar7 & 0xffffffff) == 2) {
-          fn_822AC2D0(appuStack_460,param_3);
-          fn_822AC2D0(appuStack_460,lVar2 + 0x30);
-        }
-        break;
-      }
-      fn_822AC2D0(appuStack_460,lVar2 + 0x30);
-      uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 8);
-      uVar5 = 1;
-    } while (1 < uVar7);
-  }
-LAB_822abee4:
-  if (uStack_44c < 8) {
-    appuStack_460[0] = appuStack_460;
-  }
-  fn_82F64988(param_1 + 0xa8,0x40,appuStack_460[0]);
-  fn_82297DB0(appuStack_460,1,0);
-  return;
+    return s->bx.buf;
 }
 
+void fn_822ABCE0(Self_822ABCE0 *self, const unsigned short *fmt, const unsigned short *sep)
+{
+    WString_822ABCE0 str;
+    unsigned short buf1[256];
+    unsigned short buf2[256];
+    unsigned int count;
+    int anySub;
+    int allFlag;
+    unsigned int i;
+
+    fn_82297DB0(&str, 0, 0);
+    count = self->count;
+    anySub = 0;
+    allFlag = 1;
+    for (i = 0; i < count; i++) {
+        Entry_822ABCE0 *entry = fn_822ABA88(self, i);
+        if (entry->sub != 0) {
+            anySub = 1;
+            if (entry->sub->flag == 0) {
+                allFlag = 0;
+            }
+        }
+    }
+    if (anySub != 0) {
+        unsigned int added = 0;
+        i = 0;
+        do {
+            Entry_822ABCE0 *entry = fn_822ABA88(self, i);
+            if (entry->sub != 0 && (allFlag != 0 || entry->sub->flag == 0)) {
+                if (i != 0) {
+                    fn_822AC2D0(&str, sep);
+                }
+                fn_822AC2D0(&str, entry->name);
+                added++;
+            }
+            i++;
+        } while (i < self->count);
+        if (added == 1 && self->count > 1) {
+            buf1[0] = lbl_820E975C;
+            memset(buf1 + 1, 0, sizeof(buf1) - sizeof(unsigned short));
+            fn_82528EE0(buf1, 256, fmt, WStrPtr(&str));
+            fn_82297868(&str, buf1, fn_82F64CE0(buf1));
+        }
+    } else if (count > 2) {
+        buf2[0] = lbl_820E975C;
+        memset(buf2 + 1, 0, sizeof(buf2) - sizeof(unsigned short));
+        fn_82528EE0(buf2, 256, fmt, fn_822ABA88(self, 0)->name);
+        fn_82297868(&str, buf2, fn_82F64CE0(buf2));
+    } else {
+        for (i = 0; i < count; i++) {
+            Entry_822ABCE0 *entry = fn_822ABA88(self, i);
+            if (i == 0) {
+                fn_822AC2D0(&str, entry->name);
+                count = self->count;
+            } else {
+                if (count == 2) {
+                    fn_822AC2D0(&str, sep);
+                    fn_822AC2D0(&str, entry->name);
+                }
+                break;
+            }
+        }
+    }
+    fn_82F64988(self->outName, 64, WStrPtr(&str));
+    fn_82297DB0(&str, 1, 0);
+}

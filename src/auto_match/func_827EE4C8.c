@@ -2,207 +2,166 @@
 
 void __dcbt(int offset, const void *base);
 
-extern unsigned int lbl_83156AB0[];
+extern const __vector4 lbl_83156AB0;
 
-__vector4 fn_827EE4C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1)
+static __forceinline __vector4 LoadFloatSplat_827EE4C8(const float *p)
 {
-    __declspec(align(16)) unsigned char stack[64];
-    unsigned int r11, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
-    unsigned int ctr;
+    __vector4 hi = __lvrx(p, 16);
+    __vector4 lo = __lvlx(p, 0);
+    return __vspltw(__vor(lo, hi), 0);
+}
 
-    *(float *)((stack + (84))) = (float)(f1);
-    r11 = 128;
-    __dcbt((int)(r7), (const void *)(r11));
-    __dcbt((int)(r9), (const void *)(r11));
-    __dcbt((int)(r8), (const void *)(r11));
-    r22 = 16;
-    r11 = ((unsigned int)stack) + (84);
-    v12 = __vspltisw(0x0);
-    r31 = ((unsigned int)stack) + (84);
-    r30 = (unsigned int)&lbl_83156AB0;
-    r25 = 0;
-    r30 = (unsigned int)&lbl_83156AB0;
-    v0 = __lvrx((const void *)(r22), (int)(r11));
-    v13 = __lvlx((const void *)(r31), (int)(0));
-    v13 = __vor(v13, v0);
-    v0 = *(const __vector4 *)(r30);
-    v26 = __vspltw(v0, 0x0);
-    v25 = __vspltw(v13, 0x0);
-    if (((int)(r6) <= (int)(0))) goto L_827EE7C4;
-    r24 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r28 = 0;
-    r23 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r27 = r4;
-    r29 = r3;
-    r20 = r9 - r3;
-    r21 = r5 - r3;
-    r26 = -32;
-L_827EE540:
-    r11 = (unsigned int)((int)r25 >> 3);
-    r11 = r11;
-    r11 = (r11 << 3);
-    r11 = r25 - r11;
-    if (((r11) != (0))) goto L_827EE568;
-    r11 = 256;
-    __dcbt((int)(r29), (const void *)(r11));
-    r11 = r20 + r29;
-    r5 = 256;
-    __dcbt((int)(r11), (const void *)(r5));
-L_827EE568:
-    r11 = (unsigned int)((int)r25 >> 5);
-    r11 = r11;
-    r11 = (r11 << 5);
-    r11 = r25 - r11;
-    if (((r11) != (0))) goto L_827EE584;
-    r11 = 256;
-    __dcbt((int)(r27), (const void *)(r11));
-L_827EE584:
-    v0 = __lvlx((const void *)(r27), (int)(0));
-    r31 = 0;
-    v5 = *(const __vector4 *)(r29);
-    v4 = *(const __vector4 *)(((const char *)(r21) + (int)(r29)));
-    v27 = __vspltw(v0, 0x0);
-    if (((int)(r10) <= (int)(0))) goto L_827EE7AC;
-    r11 = r10 + (-1);
-    v0 = __vspltisw(0x1);
-    v13 = __vupkd3d(v12, 0x4);
-    r11 = (r11 >> 2);
-    v11 = __vspltisw(-0x1);
-    r5 = r9;
-    r3 = r11 + (1);
-    v3 = __vcfsx(v0, 0x1);
-    r4 = r8;
-    v1 = __vspltw(v13, 0x3);
-    r11 = r7 + (32);
-    v28 = __vslw(v11, v11);
-    r30 = r9 - r7;
-    ctr = r3;
-L_827EE5DC:
-    r3 = (unsigned int)((int)r31 >> 3);
-    r3 = r3;
-    r3 = (r3 << 3);
-    r3 = r31 - r3;
-    if (((r3) != (0))) goto L_827EE604;
-    r3 = r11 + (-32);
-    r19 = 256;
-    __dcbt((int)(r3), (const void *)(r19));
-    r3 = 256;
-    __dcbt((int)(r5), (const void *)(r3));
-L_827EE604:
-    r3 = (unsigned int)((int)r31 >> 5);
-    r3 = r3;
-    r3 = (r3 << 5);
-    r3 = r31 - r3;
-    if (((r3) != (0))) goto L_827EE620;
-    r3 = 256;
-    __dcbt((int)(r4), (const void *)(r3));
-L_827EE620:
-    r3 = r5 + (48);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r26)));
-    r19 = -16;
-    v13 = *(const __vector4 *)(r5);
-    v0 = __vsubfp(v0, v5);
-    v11 = *(const __vector4 *)(r11);
-    v13 = __vsubfp(v13, v4);
-    v10 = *(const __vector4 *)(((const char *)(r30) + (int)(r11)));
-    v11 = __vsubfp(v11, v5);
-    v7 = *(const __vector4 *)(((const char *)(r11) + (int)(r22)));
-    v8 = *(const __vector4 *)(((const char *)(r3) + (int)(r26)));
-    v10 = __vsubfp(v10, v4);
-    v9 = *(const __vector4 *)(((const char *)(r11) + (-16)));
-    v8 = __vsubfp(v8, v4);
-    v9 = __vsubfp(v9, v5);
-    v6 = *(const __vector4 *)(r3);
-    v7 = __vsubfp(v7, v5);
-    v2 = *(const __vector4 *)(r4);
-    v6 = __vsubfp(v6, v4);
-    r3 = r28 + r31;
-    v2 = __vaddfp(v2, v27);
-    r31 = r31 + (4);
-    r3 = (r3 << 2);
-    r4 = r4 + (16);
-    v31 = __vmsum3fp(v0, v0);
-    v0 = __vmsum3fp(v0, v13);
-    v30 = __vmsum3fp(v13, v13);
-    v24 = __vmsum3fp(v11, v11);
-    v23 = __vmsum3fp(v8, v8);
-    v13 = __vmsum3fp(v9, v9);
-    v9 = __vmsum3fp(v9, v8);
-    v8 = __vmsum3fp(v10, v10);
-    v11 = __vmsum3fp(v11, v10);
-    v2 = __vmulfp(v2, v2);
-    v22 = __vmsum3fp(v7, v7);
-    v7 = __vmsum3fp(v7, v6);
-    v10 = __vmsum3fp(v6, v6);
-    v30 = __vrlimi(v30, v23, 0x4, 0);
-    v31 = __vrlimi(v31, v13, 0x4, 0);
-    v0 = __vrlimi(v0, v9, 0x4, 0);
-    v13 = v30;
-    v31 = __vrlimi(v31, v24, 0x2, 0);
-    v9 = v0;
-    v13 = __vrlimi(v13, v8, 0x2, 0);
-    v31 = __vrlimi(v31, v22, 0x1, 0);
-    v9 = __vrlimi(v9, v11, 0x2, 0);
-    v0 = v13;
-    v13 = v9;
-    v0 = __vrlimi(v0, v10, 0x1, 0);
-    v13 = __vrlimi(v13, v7, 0x1, 0);
-    v7 = __vsubfp(v31, v2);
-    v9 = __vrefp(v0);
-    v24 = __vcmpgtfp(v26, v0);
-    v11 = __vmaddfp(v25, v0, v13);
-    v6 = __vmulfp(v13, v13);
-    v23 = __vcmpgtfp(v13, v12);
-    v2 = __vmulfp(v0, v7);
-    v31 = __vcmpgefp(v12, v7);
-    v21 = __vcmpgtfp(v7, v12);
-    v30 = __vmulfp(v11, v11);
-    v22 = __vcmpgefp(v11, v12);
-    v11 = __vnmsubfp(v0, v9, v1);
-    v20 = __vsubfp(v6, v2);
-    v2 = __vand(v24, v31);
-    v24 = __vand(v24, v21);
-    v23 = __vand(v23, v21);
-    v10 = __vmaddfp(v9, v11, v9);
-    v11 = __vrsqrtefp(v20);
-    v6 = __vcmpgefp(v20, v30);
-    v8 = __vmulfp(v20, v3);
-    v19 = __vcmpgtfp(v12, v20);
-    v30 = __vcmpeqfp(v10, v10);
-    v7 = __vmulfp(v11, v11);
-    v22 = __vor(v22, v6);
-    v18 = __vcmpeqfp(v11, v11);
-    v6 = __vnmsubfp(v8, v7, v3);
-    v31 = __vmaddfp(v11, v6, v11);
-    v8 = __vcmpeqfp(v6, v6);
-    v11 = __vnmsubfp(v0, v10, v1);
-    v7 = __vmulfp(v20, v31);
-    v31 = __vxor(v8, v18);
-    v11 = __vmaddfp(v10, v11, v10);
-    v10 = __vsel(v7, v20, v31);
-    v24 = __vor(v24, v23);
-    r5 = r5 + (64);
-    r11 = r11 + (64);
-    v6 = __vaddfp(v10, v13);
-    v24 = __vor(v24, v19);
-    v7 = __vxor(v24, v29);
-    v10 = __vsel(v9, v11, v30);
-    v13 = __vand(v7, v22);
-    v11 = __vmulfp(v6, v10);
-    v7 = __vor(v13, v2);
-    *(__vector4 *)(((const char *)(r3) + (int)(r24))) = v7;
-    v11 = __vxor(v11, v28);
-    v13 = __vsel(v12, v11, v13);
-    v11 = __vsel(v13, v12, v2);
-    *(__vector4 *)(((const char *)(r3) + (int)(r23))) = v11;
-    if (--ctr != 0) goto L_827EE5DC;
-L_827EE7AC:
-    r25 = r25 + (1);
-    r29 = r29 + (16);
-    r27 = r27 + (4);
-    r28 = r28 + r10;
-    if (((int)(r25) < (int)(r6))) goto L_827EE540;
-L_827EE7C4:
-    return v1;
+static __forceinline __vector4 Reciprocal_827EE4C8(__vector4 v, __vector4 one)
+{
+    __vector4 rcp = __vrefp(v);
+    __vector4 err = __vnmsubfp(v, rcp, one);
+    __vector4 r1 = __vmaddfp(rcp, err, rcp);
+    __vector4 valid = __vcmpeqfp(r1, r1);
+    __vector4 err2 = __vnmsubfp(v, r1, one);
+    __vector4 r2 = __vmaddfp(r1, err2, r1);
+    return __vsel(rcp, r2, valid);
+}
+
+static __forceinline __vector4 Sqrt_827EE4C8(__vector4 v, __vector4 half)
+{
+    __vector4 rsq = __vrsqrtefp(v);
+    __vector4 vh = __vmulfp(v, half);
+    __vector4 rsq2 = __vmulfp(rsq, rsq);
+    __vector4 rsqValid = __vcmpeqfp(rsq, rsq);
+    __vector4 err = __vnmsubfp(vh, rsq2, half);
+    __vector4 r1 = __vmaddfp(rsq, err, rsq);
+    __vector4 errValid = __vcmpeqfp(err, err);
+    __vector4 res = __vmulfp(v, r1);
+    __vector4 sel = __vxor(errValid, rsqValid);
+    return __vsel(res, v, sel);
+}
+
+void fn_827EE4C8(const __vector4 *posA, const float *radA, const __vector4 *velA, int countA,
+                 const __vector4 *posB, const float *radB, const __vector4 *velB, int countB, float maxTime,
+                 float *outTime, unsigned int *outHit)
+{
+    __vector4 zero;
+    __vector4 eps;
+    __vector4 dtVec;
+    int i;
+
+    __dcbt(0x80, posB);
+    __dcbt(0x80, velB);
+    __dcbt(0x80, radB);
+
+    zero = __vspltisw(0);
+    eps = __vspltw(lbl_83156AB0, 0);
+    dtVec = LoadFloatSplat_827EE4C8(&maxTime);
+
+    for (i = 0; i < countA; i++) {
+        __vector4 pA;
+        __vector4 vA;
+        __vector4 rA;
+        int j;
+
+        if (i % 8 == 0) {
+            __dcbt(0x100, &posA[i]);
+            __dcbt(0x100, &velB[i]);
+        }
+        if (i % 32 == 0) {
+            __dcbt(0x100, &radA[i]);
+        }
+
+        rA = __vspltw(__lvlx(&radA[i], 0), 0);
+        pA = posA[i];
+        vA = velA[i];
+
+        for (j = 0; j < countB; j += 4) {
+            __vector4 half = __vcfsx(__vspltisw(1), 1);
+            __vector4 one = __vspltw(__vupkd3d(zero, 1), 3);
+            __vector4 allOnes = __vnor(zero, zero);
+            __vector4 negOne = __vspltisw(-1);
+            __vector4 signMask = __vslw(negOne, negOne);
+            __vector4 dp0, dp1, dp2, dp3;
+            __vector4 dv0, dv1, dv2, dv3;
+            __vector4 sumR;
+            __vector4 c0, c1, c2, c3;
+            __vector4 b0, b1, b2, b3;
+            __vector4 a0, a1, a2, a3;
+            __vector4 aVec, bVec, cVec, qVec;
+            __vector4 aSmall, bPos, cLe0, cGt0;
+            __vector4 endB, endBSq, endPos;
+            __vector4 disc, discNeg, sqrtDisc, invA;
+            __vector4 overlapNow, noHit, canHit, validHit, hitMask;
+            __vector4 tHit;
+
+            if (j % 8 == 0) {
+                __dcbt(0x100, &posB[j]);
+                __dcbt(0x100, &velB[j]);
+            }
+            if (j % 32 == 0) {
+                __dcbt(0x100, &radB[j]);
+            }
+
+            dp0 = __vsubfp(posB[j + 0], pA);
+            dp1 = __vsubfp(posB[j + 1], pA);
+            dp2 = __vsubfp(posB[j + 2], pA);
+            dp3 = __vsubfp(posB[j + 3], pA);
+            dv0 = __vsubfp(velB[j + 0], vA);
+            dv1 = __vsubfp(velB[j + 1], vA);
+            dv2 = __vsubfp(velB[j + 2], vA);
+            dv3 = __vsubfp(velB[j + 3], vA);
+
+            sumR = __vaddfp(*(const __vector4 *)&radB[j], rA);
+            sumR = __vmulfp(sumR, sumR);
+
+            c0 = __vmsum3fp(dp0, dp0);
+            b0 = __vmsum3fp(dp0, dv0);
+            a0 = __vmsum3fp(dv0, dv0);
+            c1 = __vmsum3fp(dp1, dp1);
+            b1 = __vmsum3fp(dp1, dv1);
+            a1 = __vmsum3fp(dv1, dv1);
+            c2 = __vmsum3fp(dp2, dp2);
+            b2 = __vmsum3fp(dp2, dv2);
+            a2 = __vmsum3fp(dv2, dv2);
+            c3 = __vmsum3fp(dp3, dp3);
+            b3 = __vmsum3fp(dp3, dv3);
+            a3 = __vmsum3fp(dv3, dv3);
+
+            aVec = __vrlimi(a0, a1, 4, 0);
+            cVec = __vrlimi(c0, c1, 4, 0);
+            bVec = __vrlimi(b0, b1, 4, 0);
+            cVec = __vrlimi(cVec, c2, 2, 0);
+            aVec = __vrlimi(aVec, a2, 2, 0);
+            cVec = __vrlimi(cVec, c3, 1, 0);
+            bVec = __vrlimi(bVec, b2, 2, 0);
+            aVec = __vrlimi(aVec, a3, 1, 0);
+            bVec = __vrlimi(bVec, b3, 1, 0);
+
+            qVec = __vsubfp(cVec, sumR);
+            invA = Reciprocal_827EE4C8(aVec, one);
+            aSmall = __vcmpgtfp(eps, aVec);
+            endB = __vmaddfp(dtVec, aVec, bVec);
+            bPos = __vcmpgtfp(bVec, zero);
+            cLe0 = __vcmpgefp(zero, qVec);
+            cGt0 = __vcmpgtfp(qVec, zero);
+            endBSq = __vmulfp(endB, endB);
+            endPos = __vcmpgefp(endB, zero);
+            disc = __vsubfp(__vmulfp(bVec, bVec), __vmulfp(aVec, qVec));
+
+            overlapNow = __vand(aSmall, cLe0);
+            noHit = __vor(__vand(aSmall, cGt0), __vand(bPos, cGt0));
+            endPos = __vor(endPos, __vcmpgefp(disc, endBSq));
+            discNeg = __vcmpgtfp(zero, disc);
+            sqrtDisc = Sqrt_827EE4C8(disc, half);
+
+            noHit = __vor(noHit, discNeg);
+            canHit = __vxor(noHit, allOnes);
+            validHit = __vand(canHit, endPos);
+            hitMask = __vor(validHit, overlapNow);
+
+            tHit = __vmulfp(__vaddfp(sqrtDisc, bVec), invA);
+            tHit = __vxor(tHit, signMask);
+            tHit = __vsel(zero, tHit, validHit);
+            tHit = __vsel(tHit, zero, overlapNow);
+
+            *(__vector4 *)&outHit[i * countB + j] = hitMask;
+            *(__vector4 *)&outTime[i * countB + j] = tHit;
+        }
+    }
 }

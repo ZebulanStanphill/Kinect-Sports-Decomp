@@ -1,120 +1,117 @@
-extern char cRam832633c8;
-extern char cRam832633ca;
-extern int fn_82A1BB18();
-extern int fn_82F63BA0();
-extern int fn_82F63C78();
-extern int fn_82F664B0();
-extern int fn_82F68240();
-extern int fn_82F686F8();
-extern int fn_82F69A80();
-extern int fn_82F6D050();
-extern int fn_82F6D3DC();
-extern int fn_82F6E2F0();
-extern int fn_82F71B90();
-extern int fn_82F71CD0();
-extern int fn_82F7B940();
-extern int fn_82F7C590();
-extern int fn_82F84100();
-extern unsigned int lbl_832636E4;
-extern unsigned int uRam832633cb;
+typedef struct File_82F6D120 {
+    char *_ptr;
+    int _cnt;
+    char *_base;
+    int _flag;
+    int _file;
+    int _charbuf;
+    int _bufsiz;
+    char *_tmpfname;
+} File_82F6D120;
 
+extern char lbl_832633C8[20];
+extern int lbl_832636E4;
 
-int _tmpfile_helper(unsigned int *param_1,unsigned __int64 param_2)
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern int fn_82F71B90(int locknum);
+extern void _lock(int locknum);
+extern void _unlock(int locknum);
+extern int fn_82F664B0(char *dst, unsigned int size, const char *src);
+__declspec(noreturn) void fn_82F63C78(const unsigned short *expr, const unsigned short *func,
+                                      const unsigned short *file, unsigned int line, unsigned int reserved);
+extern unsigned long fn_82A1BB18(void);
+extern int fn_82F686F8(unsigned long val, char *buf, unsigned int size, int radix);
+extern int fn_82F69A80(char *dst, unsigned int size, const char *src);
+extern int fn_82F6D050(char *name, unsigned int size, int max);
+extern File_82F6D120 *fn_82F7B940(void);
+extern int fn_82F84100(int *pfh, const char *filename, int oflag, int shflag, int pmode);
+extern char *fn_82F6E2F0(const char *s);
+extern int fn_82F7C590(int fh);
+extern void fn_82F6AD40(File_82F6D120 *stream);
 
+int _tmpfile_helper(File_82F6D120 **pFile, int shflag)
 {
-  unsigned int uVar1;
-  unsigned int *puVar3;
-  int iVar4;
-  int *piVar5;
-  unsigned __int64 uVar2;
-  unsigned int *puVar6;
-  unsigned char *puVar7;
-  int aiStack_60 [4];
-  int iVar8;
-  
-  iVar8 = 0;
-  if (param_1 == (unsigned int *)0x0) {
-    puVar3 = (unsigned int *)fn_82F68240();
-    *puVar3 = 0x16;
-    fn_82F63BA0();
-    return 0x16;
-  }
-  *param_1 = 0;
-  iVar4 = fn_82F71B90(2);
-  if (iVar4 == 0) {
-    piVar5 = (int *)fn_82F68240();
-    return *piVar5;
-  }
-  fn_82F71CD0(2);
-  if (cRam832633c8 == '\0') {
-    iVar4 = fn_82F664B0(0xffffffff832633c8,0x14,0xffffffff82168390);
-    if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F63C78(0,0,0,0,0);
-    }
-    puVar7 = (unsigned char *)0x832633cb;
-    if ((cRam832633ca != '\\') && (cRam832633ca != '/')) {
-      puVar7 = (unsigned char *)0x832633cc;
-      uRam832633cb = 0x5c;
-    }
-    *puVar7 = 0x74;
-    uVar2 = fn_82A1BB18();
-    iVar4 = fn_82F686F8(uVar2,puVar7 + 1,-0x7cd9cc24 - (int)(puVar7 + 1),0x20);
-    if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F63C78(0,0,0,0,0);
-    }
-    iVar4 = fn_82F69A80(0xffffffff832633c8,0x14,0xffffffff821c7f2c);
-    if (iVar4 != 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F63C78(0,0,0,0,0);
-    }
-  }
-  else {
-    iVar4 = fn_82F6D050(0xffffffff832633c8,0x14,0x7fffffff);
-    if (iVar4 != 0) goto LAB_82f6d390;
-  }
-  puVar3 = (unsigned int *)fn_82F7B940();
-  if (puVar3 == (unsigned int *)0x0) {
-    iVar8 = 0x18;
-  }
-  else {
-    puVar6 = (unsigned int *)fn_82F68240();
-    uVar1 = *puVar6;
-    puVar6 = (unsigned int *)fn_82F68240();
-    *puVar6 = 0;
-    do {
-      iVar4 = fn_82F84100(aiStack_60,0xffffffff832633c8,0x8542,param_2,0x180);
-      if (iVar4 != 0x11) break;
-      iVar4 = fn_82F6D050(0xffffffff832633c8,0x14,0x7fffffff);
-    } while (iVar4 == 0);
-    piVar5 = (int *)fn_82F68240();
-    if (*piVar5 == 0) {
-      puVar6 = (unsigned int *)fn_82F68240();
-      *puVar6 = uVar1;
-    }
-    if (aiStack_60[0] != -1) {
-      iVar4 = fn_82F6E2F0(0xffffffff832633c8);
-      puVar3[7] = iVar4;
-      if (iVar4 == 0) {
-        fn_82F7C590(aiStack_60[0]);
-      }
-      else {
-        puVar3[1] = 0;
-        *puVar3 = 0;
-        puVar3[2] = 0;
-        puVar3[3] = lbl_832636E4 | 0x80;
-        puVar3[4] = aiStack_60[0];
-        *param_1 = puVar3;
-      }
-    }
-  }
-LAB_82f6d390:
-  fn_82F6D3DC();
-  if (iVar8 != 0) {
-    piVar5 = (int *)fn_82F68240();
-    *piVar5 = iVar8;
-  }
-  return iVar8;
-}
+    File_82F6D120 *stream;
+    int fh;
+    int retval = 0;
+    int stream_lock = 0;
 
+    {
+        int _Expr_val = !!(pFile != 0);
+        if (!_Expr_val) {
+            *_errno() = 22;
+            _invalid_parameter_noinfo();
+            return 22;
+        }
+    }
+    *pFile = 0;
+
+    if (!fn_82F71B90(2)) {
+        return *_errno();
+    }
+
+    _lock(2);
+    __try {
+        if (lbl_832633C8[0] == '\0') {
+            char *p;
+            if (fn_82F664B0(lbl_832633C8, sizeof(lbl_832633C8), "D:\\") != 0) {
+                fn_82F63C78(0, 0, 0, 0, 0);
+            }
+            p = &lbl_832633C8[3];
+            if (lbl_832633C8[2] != '\\' && lbl_832633C8[2] != '/') {
+                lbl_832633C8[3] = '\\';
+                p = &lbl_832633C8[4];
+            }
+            *p++ = 't';
+            if (fn_82F686F8(fn_82A1BB18(), p, (unsigned int)(lbl_832633C8 + sizeof(lbl_832633C8) - p), 32) !=
+                0) {
+                fn_82F63C78(0, 0, 0, 0, 0);
+            }
+            if (fn_82F69A80(lbl_832633C8, sizeof(lbl_832633C8), ".") != 0) {
+                fn_82F63C78(0, 0, 0, 0, 0);
+            }
+        } else if (fn_82F6D050(lbl_832633C8, sizeof(lbl_832633C8), 0x7fffffff) != 0) {
+            __leave;
+        }
+
+        if ((stream = fn_82F7B940()) == 0) {
+            retval = 24;
+            __leave;
+        }
+        stream_lock = 1;
+        {
+            int save_errno = *_errno();
+            *_errno() = 0;
+            while (fn_82F84100(&fh, lbl_832633C8, 0x8542, shflag, 0x180) == 17 &&
+                   fn_82F6D050(lbl_832633C8, sizeof(lbl_832633C8), 0x7fffffff) == 0) {
+            }
+            if (*_errno() == 0) {
+                *_errno() = save_errno;
+            }
+        }
+
+        if (fh != -1) {
+            if ((stream->_tmpfname = fn_82F6E2F0(lbl_832633C8)) == 0) {
+                fn_82F7C590(fh);
+            } else {
+                stream->_cnt = 0;
+                stream->_ptr = 0;
+                stream->_base = 0;
+                stream->_flag = lbl_832636E4 | 0x80;
+                stream->_file = fh;
+                *pFile = stream;
+            }
+        }
+    } __finally {
+        if (stream_lock) {
+            fn_82F6AD40(stream);
+        }
+        _unlock(2);
+    }
+
+    if (retval != 0) {
+        *_errno() = retval;
+    }
+    return retval;
+}

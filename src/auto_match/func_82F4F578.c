@@ -1,414 +1,145 @@
 #include "xdk/vectorintrinsics.h"
 
-extern __vector4 fn_82F4F010(__vector4, __vector4, __vector4, __vector4);
-extern int fn_82F4F448();
-extern __vector4 fn_82F53528(__vector4, __vector4);
-extern __vector4 fn_82F53548(__vector4);
-extern void fn_82F538A0(__vector4, unsigned int, unsigned int);
-extern int fn_82F538C8();
-extern void fn_82F53940(unsigned int, unsigned int, __vector4);
-extern double fn_82F593C8();
-extern __vector4 fn_82F59BD8(__vector4, __vector4);
-extern __vector4 fn_82F59E08(__vector4);
-extern __vector4 fn_82F59F48(__vector4, __vector4);
-extern __vector4 fn_82F5A0A0(__vector4, double);
-extern __vector4 fn_82F5A148(__vector4, __vector4, double);
-extern int fn_82F5A258();
-extern __vector4 fn_8306ED30(__vector4, __vector4);
-extern float lbl_82023040;
-extern unsigned int lbl_821657C0[];
-extern float lbl_82165AA0;
-extern unsigned int lbl_831BAAD6[];
-extern unsigned int lbl_831BAAD7[];
-extern unsigned int lbl_831BAAD8[];
-extern unsigned int lbl_832623F0[];
+extern __vector4 lbl_821657C0[8];
+extern unsigned char lbl_831BAAD6;
+extern unsigned char lbl_831BAAD7;
+extern unsigned char lbl_831BAAD8;
+extern __vector4 lbl_832623F0;
 extern float lbl_83262440;
 
-__vector4 fn_82F4F578(unsigned int r3)
-{
-    __declspec(align(16)) unsigned char stack_buf[544];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f31 = 0.0;
-    __vector4 v1, v2, v3, v4, v125, v126, v127;
+extern __vector4 *fn_82F538A0(__vector4 *out, void *skel, int joint);
+extern __vector4 *fn_82F538C8(__vector4 *out, void *skel, int joint);
+extern void fn_82F53940(void *skel, int joint, __vector4 q);
+extern __vector4 fn_8306ED30(__vector4 a, __vector4 b);
+extern __vector4 fn_82F53528(__vector4 a, __vector4 b);
+extern __vector4 fn_82F53548(__vector4 v);
+extern __vector4 fn_82F4F448(void *skel, int child, int parent, __vector4 v1, __vector4 v2, __vector4 v3,
+                             __vector4 v4, unsigned char flag);
+extern __vector4 fn_82F4F010(__vector4 a, __vector4 b, __vector4 c, __vector4 d);
+extern __vector4 fn_82F59F48(__vector4 a, __vector4 b);
+extern float fn_82F593C8(float a, float b);
+extern __vector4 fn_82F5A0A0(__vector4 axis, float angle);
+extern __vector4 fn_82F59BD8(__vector4 a, __vector4 b);
+extern __vector4 fn_82F59E08(__vector4 q);
+extern __vector4 fn_82F5A148(__vector4 a, __vector4 b, float t);
+extern float fn_82F5A258(__vector4 *outAxis, __vector4 q, __vector4 refAxis);
 
-    *(double *)((stack + (-64))) = (double)(f31);
-    r31 = r3;
-    if (((r3) == (0))) goto L_82F4FBC4;
-    r4 = r3;
-    r5 = 3;
-    r3 = ((unsigned int)stack) + (128);
-    fn_82F538A0(v1, r3, r4);
-    r30 = r3;
-    r5 = 13;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (144);
-    fn_82F538A0(v1, r3, r4);
-    v2 = *(const __vector4 *)(r30);
-    v1 = *(const __vector4 *)(r3);
-    v1 = fn_8306ED30(v1, v2);
-    r5 = 3;
-    v127 = v1;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (144);
-    fn_82F538A0(v1, r3, r4);
-    r30 = r3;
-    r5 = 8;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (128);
-    fn_82F538A0(v1, r3, r4);
-    v2 = *(const __vector4 *)(r30);
-    v1 = *(const __vector4 *)(r3);
-    v1 = fn_8306ED30(v1, v2);
-    v2 = v127;
-    v1 = fn_82F53528(v1, v2);
-    v1 = fn_82F53548(v1);
-    r11 = (unsigned int)&lbl_821657C0;
-    r10 = 48;
-    r30 = (unsigned int)&lbl_821657C0;
-    v2 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    v1 = fn_82F53528(v1, v2);
-    r11 = 48;
-    v2 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    v1 = fn_82F53528(v1, v2);
-    r11 = 48;
-    v127 = v1;
-    r10 = 64;
-    r29 = (unsigned int)&lbl_831BAAD8;
-    r5 = 5;
-    v2 = v127;
-    r4 = 6;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    r3 = r31;
-    v1 = v3;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    r6 = (unsigned int)(*(const unsigned char *)((&lbl_831BAAD8)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 5;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 48;
-    r10 = 64;
-    v2 = v127;
-    r5 = 4;
-    r4 = 5;
-    r3 = r31;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    v1 = v3;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 4;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 80;
-    r10 = 112;
-    v2 = v127;
-    r5 = 8;
-    r4 = 9;
-    r3 = r31;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (80)));
-    v1 = v3;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (112)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 8;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 64;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    r10 = 80;
-    v3 = v4;
-    r6 = 0;
-    r5 = 9;
-    v2 = *(const __vector4 *)(r30);
-    r4 = 10;
-    r3 = r31;
-    v1 = *(const __vector4 *)(((const char *)(r30) + (80)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 9;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r5 = 9;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (144);
-    fn_82F538A0(v1, r3, r4);
-    r28 = r3;
-    r5 = 10;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (128);
-    fn_82F538A0(v1, r3, r4);
-    v2 = *(const __vector4 *)(r28);
-    v1 = *(const __vector4 *)(r3);
-    v1 = fn_8306ED30(v1, v2);
-    v1 = fn_82F53548(v1);
-    r28 = (unsigned int)&lbl_831BAAD7;
-    r10 = ((unsigned int)stack) + (128);
-    v126 = v1;
-    r11 = (unsigned int)(*(const unsigned char *)((&lbl_831BAAD7)));
-    *(__vector4 *)(r10) = v126;
-    r11 = 64;
-    if (((r11) != (0))) goto L_82F4F77C;
-    r11 = 80;
-L_82F4F77C:
-    v1 = v126;
-    v2 = *(const __vector4 *)(((const char *)(r30) + (int)(r11)));
-    v1 = fn_82F59F48(v1, v2);
-    r27 = (unsigned int)&lbl_83262440;
-    f2 = (double)(*(const float *)((stack + (132))));
-    v125 = v1;
-    f1 = (double)(*(const float *)((&lbl_83262440)));
-    f1 = fn_82F593C8(f1, f2);
-    r11 = (unsigned int)&lbl_82165AA0;
-    v1 = v126;
-    f0 = (double)(*(const float *)((&lbl_82165AA0)));
-    f0 = (double)(float)(f1 * f0);
-    f1 = (double)(float)(f0 * f31);
-    v1 = fn_82F5A0A0(v1, f1);
-    v2 = v125;
-    v1 = fn_82F59BD8(v1, v2);
-    v1 = fn_82F59E08(v1);
-    r4 = 10;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 32;
-    r10 = 112;
-    v2 = v127;
-    r5 = 13;
-    r4 = 14;
-    r3 = r31;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (32)));
-    v1 = v3;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (112)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 13;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 64;
-    r10 = 32;
-    v2 = *(const __vector4 *)(r30);
-    r6 = 0;
-    r5 = 14;
-    r4 = 15;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    r3 = r31;
-    v3 = v4;
-    v1 = *(const __vector4 *)(((const char *)(r30) + (32)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 14;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r5 = 14;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (144);
-    fn_82F538A0(v1, r3, r4);
-    r26 = r3;
-    r5 = 15;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (160);
-    fn_82F538A0(v1, r3, r4);
-    v2 = *(const __vector4 *)(r26);
-    v1 = *(const __vector4 *)(r3);
-    v1 = fn_8306ED30(v1, v2);
-    v1 = fn_82F53548(v1);
-    r10 = ((unsigned int)stack) + (128);
-    v126 = v1;
-    r11 = 64;
-    *(__vector4 *)(r10) = v126;
-    if (((r11) != (0))) goto L_82F4F898;
-    r11 = 32;
-L_82F4F898:
-    v1 = v126;
-    v2 = *(const __vector4 *)(((const char *)(r30) + (int)(r11)));
-    v1 = fn_82F59F48(v1, v2);
-    f2 = (double)(*(const float *)((stack + (132))));
-    v125 = v1;
-    f1 = fn_82F593C8(f1, f2);
-    r11 = (unsigned int)&lbl_82023040;
-    v1 = v126;
-    f0 = (double)(*(const float *)((&lbl_82023040)));
-    f0 = (double)(float)(f1 * f0);
-    f1 = (double)(float)(f0 * f31);
-    v1 = fn_82F5A0A0(v1, f1);
-    v2 = v125;
-    v1 = fn_82F59BD8(v1, v2);
-    v1 = fn_82F59E08(v1);
-    r4 = 15;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 48;
-    r10 = 64;
-    v2 = v127;
-    r5 = 3;
-    r4 = 4;
-    r3 = r31;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    v1 = v3;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 3;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r5 = 2;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (160);
-    fn_82F538A0(v1, r3, r4);
-    v2 = v127;
-    v1 = *(const __vector4 *)(r3);
-    v1 = fn_8306ED30(v1, v2);
-    v1 = fn_82F53548(v1);
-    r10 = 48;
-    v1 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    v125 = v1;
-    if (((r11) == (0))) goto L_82F4F960;
-    r11 = 64;
-    v2 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    goto L_82F4F964;
-L_82F4F960:
-    v2 = v1;
-L_82F4F964:
-    v1 = fn_82F59F48(v1, v2);
-    v126 = v1;
-    if (((r11) == (0))) goto L_82F4F9C8;
-    r11 = 64;
-    v3 = v127;
-    r10 = 48;
-    v1 = v125;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    v2 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    v1 = fn_82F4F010(v1, v2, v3, v4);
-    r11 = (unsigned int)&lbl_831BAAD6;
-    r11 = (unsigned int)(*(const unsigned char *)((&lbl_831BAAD6)));
-    if (((r11) == (0))) goto L_82F4F9BC;
-    r11 = 48;
-    r3 = ((unsigned int)stack) + (160);
-    v2 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    r3 = (unsigned int)fn_82F5A258(r3, r4, r5);
-    v1 = v125;
-    v1 = fn_82F5A0A0(v1, f1);
-L_82F4F9BC:
-    v2 = v126;
-    v1 = fn_82F59BD8(v1, v2);
-    v126 = v1;
-L_82F4F9C8:
-    v1 = v126;
-    v1 = fn_82F59E08(v1);
-    r4 = 1;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r5 = 1;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (160);
-    r3 = (unsigned int)fn_82F538C8(r3, r4);
-    r28 = r3;
-    r5 = 3;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (144);
-    r3 = (unsigned int)fn_82F538C8(r3, r4);
-    v2 = *(const __vector4 *)(r28);
-    v1 = *(const __vector4 *)(r3);
-    v1 = fn_82F5A148(v1, v2, f1);
-    r4 = 2;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 96;
-    r10 = 64;
-    v2 = v127;
-    r5 = 17;
-    r4 = 18;
-    r3 = r31;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (96)));
-    v1 = v3;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 17;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 96;
-    r10 = 64;
-    v2 = v127;
-    r5 = 18;
-    r4 = 19;
-    r3 = r31;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (96)));
-    v1 = v3;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 18;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 64;
-    r10 = 80;
-    v2 = v127;
-    r5 = 19;
-    r4 = 20;
-    r3 = r31;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    v1 = v3;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (80)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 19;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 64;
-    v2 = v127;
-    r5 = 21;
-    r4 = 22;
-    r3 = r31;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    r11 = 96;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (96)));
-    v1 = v3;
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 21;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 96;
-    r10 = 64;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (96)));
-    v2 = v127;
-    v1 = v3;
-    r5 = 22;
-    r4 = 23;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    r3 = r31;
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 22;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 64;
-    r10 = 80;
-    v2 = v127;
-    r5 = 23;
-    r4 = 24;
-    r3 = r31;
-    v3 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    v1 = v3;
-    v4 = *(const __vector4 *)(((const char *)(r30) + (80)));
-    r3 = (unsigned int)fn_82F4F448(r3, r4, r5);
-    r4 = 23;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    r11 = 64;
-    v1 = v127;
-    v2 = *(const __vector4 *)(((const char *)(r30) + (64)));
-    v1 = fn_82F59F48(v1, v2);
-    r4 = 0;
-    r3 = r31;
-    v127 = v1;
-    fn_82F53940(r3, r4, v1);
-    r11 = (unsigned int)&lbl_832623F0;
-    v1 = v127;
-    r11 = (unsigned int)&lbl_832623F0;
-    v2 = *(const __vector4 *)(r11);
-    v1 = fn_82F59BD8(v1, v2);
-    r4 = 1;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-    v1 = v127;
-    v1 = fn_82F59E08(v1);
-    r4 = 0;
-    r3 = r31;
-    fn_82F53940(r3, r4, v1);
-L_82F4FBC4:
-    f31 = (double)(*(const double *)((stack + (-64))));
-    return v1;
+void fn_82F4F578(void *skel)
+{
+    __vector4 fwd;
+    __vector4 rootQ;
+    __vector4 tmp[3];
+
+    if (skel == 0) {
+        return;
+    }
+
+    {
+        __vector4 *p3 = fn_82F538A0(&tmp[0], skel, 3);
+        __vector4 *p13 = fn_82F538A0(&tmp[1], skel, 13);
+        __vector4 d1 = fn_8306ED30(*p13, *p3);
+        __vector4 *p3b = fn_82F538A0(&tmp[1], skel, 3);
+        __vector4 *p8 = fn_82F538A0(&tmp[0], skel, 8);
+        __vector4 d2 = fn_8306ED30(*p8, *p3b);
+        fwd = fn_82F53548(fn_82F53528(d2, d1));
+        fwd = fn_82F53528(fwd, lbl_821657C0[3]);
+        fwd = fn_82F53528(fwd, lbl_821657C0[3]);
+    }
+
+    fn_82F53940(
+        skel, 5,
+        fn_82F4F448(skel, 6, 5, lbl_821657C0[3], fwd, lbl_821657C0[3], lbl_821657C0[4], lbl_831BAAD8));
+    fn_82F53940(
+        skel, 4,
+        fn_82F4F448(skel, 5, 4, lbl_821657C0[3], fwd, lbl_821657C0[3], lbl_821657C0[4], lbl_831BAAD8));
+    fn_82F53940(
+        skel, 8,
+        fn_82F4F448(skel, 9, 8, lbl_821657C0[5], fwd, lbl_821657C0[5], lbl_821657C0[7], lbl_831BAAD8));
+    fn_82F53940(
+        skel, 9,
+        fn_82F4F448(skel, 10, 9, lbl_821657C0[5], lbl_821657C0[0], lbl_821657C0[4], lbl_821657C0[4], 0));
+
+    {
+        __vector4 dir;
+        __vector4 q1;
+        __vector4 *p9 = fn_82F538A0(&tmp[1], skel, 9);
+        __vector4 *p10 = fn_82F538A0(&tmp[0], skel, 10);
+        dir = fn_82F53548(fn_8306ED30(*p10, *p9));
+        tmp[0] = dir;
+        q1 = fn_82F59F48(dir, lbl_831BAAD7 != 0 ? lbl_821657C0[4] : lbl_821657C0[5]);
+        fn_82F53940(skel, 10,
+                    fn_82F59E08(fn_82F59BD8(
+                        fn_82F5A0A0(dir, fn_82F593C8(lbl_83262440, tmp[0].y) * -75.0f * 0.017453292f), q1)));
+    }
+
+    fn_82F53940(
+        skel, 13,
+        fn_82F4F448(skel, 14, 13, lbl_821657C0[2], fwd, lbl_821657C0[2], lbl_821657C0[7], lbl_831BAAD8));
+    fn_82F53940(
+        skel, 14,
+        fn_82F4F448(skel, 15, 14, lbl_821657C0[2], lbl_821657C0[0], lbl_821657C0[4], lbl_821657C0[4], 0));
+
+    {
+        __vector4 dir;
+        __vector4 q1;
+        __vector4 *p14 = fn_82F538A0(&tmp[1], skel, 14);
+        __vector4 *p15 = fn_82F538A0(&tmp[2], skel, 15);
+        dir = fn_82F53548(fn_8306ED30(*p15, *p14));
+        tmp[0] = dir;
+        q1 = fn_82F59F48(dir, lbl_831BAAD7 != 0 ? lbl_821657C0[4] : lbl_821657C0[2]);
+        fn_82F53940(skel, 15,
+                    fn_82F59E08(fn_82F59BD8(
+                        fn_82F5A0A0(dir, fn_82F593C8(lbl_83262440, tmp[0].y) * 75.0f * 0.017453292f), q1)));
+    }
+
+    fn_82F53940(
+        skel, 3,
+        fn_82F4F448(skel, 4, 3, lbl_821657C0[3], fwd, lbl_821657C0[3], lbl_821657C0[4], lbl_831BAAD8));
+
+    {
+        __vector4 q;
+        __vector4 axis;
+        fn_82F53548(fn_8306ED30(*fn_82F538A0(&tmp[2], skel, 2), fwd));
+        axis = lbl_821657C0[3];
+        q = fn_82F59F48(lbl_821657C0[3], lbl_831BAAD7 != 0 ? lbl_821657C0[4] : lbl_821657C0[3]);
+        if (lbl_831BAAD8 != 0) {
+            __vector4 twist = fn_82F4F010(axis, lbl_821657C0[3], fwd, lbl_821657C0[4]);
+            if (lbl_831BAAD6 != 0) {
+                float angle = fn_82F5A258(&tmp[2], twist, lbl_821657C0[3]);
+                twist = fn_82F5A0A0(axis, angle);
+            }
+            q = fn_82F59BD8(twist, q);
+        }
+        fn_82F53940(skel, 1, fn_82F59E08(q));
+
+        {
+            __vector4 *q1p = fn_82F538C8(&tmp[2], skel, 1);
+            __vector4 *q3p = fn_82F538C8(&tmp[1], skel, 3);
+            fn_82F53940(skel, 2, fn_82F5A148(*q3p, *q1p, 0.5f));
+        }
+    }
+
+    fn_82F53940(
+        skel, 17,
+        fn_82F4F448(skel, 18, 17, lbl_821657C0[6], fwd, lbl_821657C0[6], lbl_821657C0[4], lbl_831BAAD8));
+    fn_82F53940(
+        skel, 18,
+        fn_82F4F448(skel, 19, 18, lbl_821657C0[6], fwd, lbl_821657C0[6], lbl_821657C0[4], lbl_831BAAD8));
+    fn_82F53940(
+        skel, 19,
+        fn_82F4F448(skel, 20, 19, lbl_821657C0[4], fwd, lbl_821657C0[4], lbl_821657C0[5], lbl_831BAAD8));
+    fn_82F53940(
+        skel, 21,
+        fn_82F4F448(skel, 22, 21, lbl_821657C0[6], fwd, lbl_821657C0[6], lbl_821657C0[4], lbl_831BAAD8));
+    fn_82F53940(
+        skel, 22,
+        fn_82F4F448(skel, 23, 22, lbl_821657C0[6], fwd, lbl_821657C0[6], lbl_821657C0[4], lbl_831BAAD8));
+    fn_82F53940(
+        skel, 23,
+        fn_82F4F448(skel, 24, 23, lbl_821657C0[4], fwd, lbl_821657C0[4], lbl_821657C0[5], lbl_831BAAD8));
+
+    rootQ = fn_82F59F48(fwd, lbl_821657C0[4]);
+    fn_82F53940(skel, 0, rootQ);
+    fn_82F53940(skel, 1, fn_82F59BD8(rootQ, lbl_832623F0));
+    fn_82F53940(skel, 0, fn_82F59E08(rootQ));
 }

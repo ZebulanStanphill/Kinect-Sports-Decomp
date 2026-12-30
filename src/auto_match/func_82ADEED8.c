@@ -1,241 +1,139 @@
-#include "xdk/vectorintrinsics.h"
+extern unsigned int _CountLeadingZeros(unsigned int);
+void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
 
-void fn_82ADEED8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+typedef unsigned __int64 Bits_82ADEED8;
+
+typedef struct Nibbles_82ADEED8 {
+    unsigned int words[1];
+} Nibbles_82ADEED8;
+
+typedef struct Value_82ADEED8 {
+    Bits_82ADEED8 *live[4];
+    Bits_82ADEED8 *defined[4];
+    char pad20[8];
+    Bits_82ADEED8 masks[19];
+    unsigned int flags;
+} Value_82ADEED8;
+
+static __forceinline unsigned int BitCount(unsigned int mask)
 {
-    __declspec(align(16)) unsigned char stack[64];
-    unsigned int r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+    return (unsigned int)(0x8DA691691448ULL >> mask >> mask >> mask) & 7;
+}
 
-    r11 = ((unsigned int)stack) + (-156);
-    *(unsigned int *)((stack + (44))) = (unsigned int)(r6);
-    r9 = ((unsigned int)stack) + (-160);
-    r18 = 0;
-    r17 = (r10 & 0xFu);
-    *(unsigned int *)((r3)) = (unsigned int)(r18);
-    r23 = 2;
-    *(unsigned int *)((r11)) = (unsigned int)(r18);
-    *(unsigned int *)((r9)) = (unsigned int)(r18);
-    r21 = -1;
-    r26 = r18;
-    r29 = r17;
-    if (((r7) == (0))) goto L_82ADF0FC;
-    r11 = 0x91690000u;
-    r22 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (192))));
-    r9 = 0x00000000u;
-    r11 = r11 | 0x1448u;
-    r9 = r9 | 0x8DA6u;
-    r6 = (r17 & 0xFFFFFFFFu);
-    r28 = r18;
-    r11 = (unsigned int)((unsigned __int64)r11 >> (r6 & 63));
-    r11 = (unsigned int)((unsigned __int64)r11 >> (r6 & 63));
-    r11 = (unsigned int)((unsigned __int64)r11 >> (r6 & 63));
-    r19 = ((r22 >> 30) & 0x00000001u);
-    r20 = (r11 & 0x7u);
-    r27 = r18;
-    r24 = -1;
-L_82ADEF54:
-    r25 = r20;
-    if (((r19) == (0))) goto L_82ADF0CC;
-    r11 = (r22 & 0x7u);
-    r9 = r18;
-    if (((r26) >= (r11))) goto L_82ADEFB4;
-    r9 = (r10 >> 8);
-    r11 = ((((r10 << 30) | (r10 >> 2))) & 0x3FFFFFFCu);
-    r9 = r9 + r27;
-    r6 = r11 + (3);
-    r9 = r9 + (5);
-    r6 = (r6 & 0x0000003Fu);
-    r31 = (r9 << 3);
-    r9 = (unsigned int)((unsigned __int64)r23 << (r6 & 63));
-    r11 = (r11 & 0x0000003Fu);
-    r9 = r9 + (-1);
-    r31 = (unsigned int)((unsigned __int64)r24 << (r11 & 63));
-    r9 = (r9 & r6);
-    r9 = (r9 & r31);
-    r11 = (unsigned int)((unsigned __int64)r9 >> (r11 & 63));
-    r11 = (r11 & 0xFFFFFFFFu);
-    r9 = (r11 & r29);
-L_82ADEFB4:
-    if (((r5) == (0))) goto L_82ADF07C;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (192))));
-    r11 = r18;
-    r30 = (r6 & 0x7u);
-    if (((r30) == (0))) goto L_82ADF028;
-    r6 = r18;
-L_82ADEFD0:
-    r31 = 1;
-    r31 = (r31 << (r11 & 31));
-    r31 = (r31 & r8);
-    if (((r31) != (0))) goto L_82ADF018;
-    r31 = r6 + (3);
-    r15 = ((unsigned int)stack) + (44);
-    r16 = ((((r6 << 29) | (r6 >> 3))) & 0x1FFFFFFCu);
-    r31 = (r31 & 0x1Fu);
-    r31 = (r23 << (r31 & 31));
-    r16 = (unsigned int)(*(const unsigned int *)(((const char *)(r16) + (int)(r15))));
-    r31 = r31 + (-1);
-    r15 = (r6 & 0x1Fu);
-    r31 = (r31 & r16);
-    r14 = (r21 << (r15 & 31));
-    r31 = (r31 & r14);
-    r31 = (r31 >> (r15 & 31));
-    if (((r26) == (r31))) goto L_82ADF028;
-L_82ADF018:
-    r11 = r11 + (1);
-    r6 = r6 + (4);
-    if (((r11) < (r30))) goto L_82ADEFD0;
-L_82ADF028:
-    if (((r11) >= (r30))) goto L_82ADF07C;
-    r6 = r11 + (1);
-    r11 = ((((r10 << 30) | (r10 >> 2))) & 0x3FFFFFFCu);
-    r6 = (unsigned int)((int)r6 * (5));
-    r31 = (r10 >> 8);
-    r30 = r11 + (3);
-    r6 = r31 + r6;
-    r31 = (r30 & 0x0000003Fu);
-    r6 = (r6 << 3);
-    r30 = (r11 & 0x0000003Fu);
-    r11 = (unsigned int)((unsigned __int64)r23 << (r31 & 63));
-    r11 = r11 + (-1);
-    r31 = (unsigned int)((unsigned __int64)r24 << (r30 & 63));
-    r11 = (r6 & r11);
-    r11 = (r11 & r31);
-    r11 = (unsigned int)((unsigned __int64)r11 >> (r30 & 63));
-    r11 = (r11 & 0xFFFFFFFFu);
-    r11 = (r11 & r29);
-    r9 = (r11 | r9);
-L_82ADF07C:
-    r11 = 0x91690000u;
-    r6 = 0x00000000u;
-    r11 = r11 | 0x1448u;
-    r6 = r6 | 0x8DA6u;
-    r31 = (r9 & 0xFFFFFFFFu);
-    r6 = ((((r28 << 29) | (r28 >> 3))) & 0x1FFFFFFCu);
-    r30 = r11;
-    r11 = ((unsigned int)stack) + (-156);
-    r30 = (unsigned int)((unsigned __int64)r30 >> (r31 & 63));
-    r30 = (unsigned int)((unsigned __int64)r30 >> (r31 & 63));
-    r16 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r11))));
-    r15 = (r28 & 0x1Fu);
-    r31 = (unsigned int)((unsigned __int64)r30 >> (r31 & 63));
-    r9 = (r9 << (r15 & 31));
-    r31 = (r31 & 0x7u);
-    r9 = (r9 | r16);
-    r25 = r25 - r31;
-    *(unsigned int *)(((const char *)(r6) + (int)(r11))) = (unsigned int)(r9);
-    if (((r25) == (0))) goto L_82ADF284;
-L_82ADF0CC:
-    r11 = ((((r28 << 29) | (r28 >> 3))) & 0x1FFFFFFCu);
-    r9 = ((unsigned int)stack) + (-160);
-    r6 = (r28 & 0x1Fu);
-    r26 = r26 + (1);
-    r6 = (r25 << (r6 & 31));
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r27 = r27 + (5);
-    r28 = r28 + (4);
-    r6 = (r6 | r31);
-    *(unsigned int *)(((const char *)(r11) + (int)(r9))) = (unsigned int)(r6);
-    if (((r26) < (r7))) goto L_82ADEF54;
-L_82ADF0FC:
-    r28 = r18;
-    if (((r7) == (0))) goto L_82ADF264;
-L_82ADF108:
-    r10 = r18;
-    r6 = 4;
-    r8 = r18;
-    r11 = r18;
-L_82ADF118:
-    r9 = r11 + (3);
-    r4 = ((unsigned int)stack) + (-160);
-    r5 = ((((r11 << 29) | (r11 >> 3))) & 0x1FFFFFFCu);
-    r9 = (r9 & 0x1Fu);
-    r9 = (r23 << (r9 & 31));
-    r5 = (unsigned int)(*(const unsigned int *)(((const char *)(r5) + (int)(r4))));
-    r9 = r9 + (-1);
-    r4 = (r11 & 0x1Fu);
-    r9 = (r9 & r5);
-    r31 = (r21 << (r4 & 31));
-    r9 = (r9 & r31);
-    r9 = (r9 >> (r4 & 31));
-    if (((r9) == (0))) goto L_82ADF284;
-    if (((r9) >= (r6))) goto L_82ADF15C;
-    r6 = r9;
-    r10 = r8;
-L_82ADF15C:
-    r8 = r8 + (1);
-    r11 = r11 + (4);
-    if (((r8) < (r7))) goto L_82ADF118;
-    r11 = (r10 << 2);
-    ctr = r7;
-    r4 = ((((r10 << 31) | (r10 >> 1))) & 0x1FFFFFFCu);
-    r11 = r11 + (3);
-    r9 = ((unsigned int)stack) + (-156);
-    r11 = (r11 & 0x1Fu);
-    r5 = ((r10 << 2) & 0x0000001Cu);
-    r11 = (r23 << (r11 & 31));
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r4) + (int)(r9))));
-    r11 = r11 + (-1);
-    r8 = (r21 << (r5 & 31));
-    r11 = (r11 & r9);
-    r6 = r18;
-    r11 = (r11 & r8);
-    r11 = (r11 >> (r5 & 31));
-    r11 = (r29 & ~r11);
-    r9 = r11 + (-1);
-    r11 = (r11 & ~r9);
-    r29 = r29 - r11;
-L_82ADF1B8:
-    r9 = r6 + (3);
-    r8 = (r6 & 0x1Fu);
-    r30 = (r9 & 0x1Fu);
-    r9 = ((((r6 << 29) | (r6 >> 3))) & 0x1FFFFFFCu);
-    r30 = (r23 << (r30 & 31));
-    r31 = ((unsigned int)stack) + (-156);
-    r30 = r30 + (-1);
-    r26 = (r21 << (r8 & 31));
-    r27 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r31))));
-    r30 = (r30 & r26);
-    r30 = (r30 & r27);
-    r30 = (r30 >> (r8 & 31));
-    r30 = (r30 & r11);
-    if (((r30) != (0))) goto L_82ADF218;
-    r30 = ((unsigned int)stack) + (-160);
-    r26 = 1;
-    r25 = (r11 << (r8 & 31));
-    r24 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r30))));
-    r27 = (r27 & 0xFFFFFFFFu);
-    r8 = (r26 << (r8 & 31));
-    r8 = r24 - r8;
-    r27 = (r25 | r27);
-    *(unsigned int *)(((const char *)(r9) + (int)(r30))) = (unsigned int)(r8);
-    *(unsigned int *)(((const char *)(r9) + (int)(r31))) = (unsigned int)(r27);
-L_82ADF218:
-    r6 = r6 + (4);
-    if (--ctr != 0) goto L_82ADF1B8;
-    r8 = ((((r10 << 30) | (r10 >> 2))) & 0x1FFFFFFCu);
-    r9 = ((unsigned int)stack) + (-160);
-    r10 = ((r10 << 1) & 0x0000001Eu);
-    r11 = (unsigned int)(31 - (int)r11);
-    r6 = 8;
-    r11 = (r11 << (r10 & 31));
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r3))));
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r4) + (int)(r9))));
-    r10 = (r6 << (r5 & 31));
-    r11 = (r11 | r31);
-    r10 = (r10 | r30);
-    r28 = r28 + (1);
-    *(unsigned int *)(((const char *)(r8) + (int)(r3))) = (unsigned int)(r11);
-    *(unsigned int *)(((const char *)(r4) + (int)(r9))) = (unsigned int)(r10);
-    if (((r28) < (r7))) goto L_82ADF108;
-L_82ADF264:
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = r17 - r29;
-    r11 = r11 | 0x100u;
-    r10 = (r10 << 10);
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r11 = (r11 & 0xFFFFFFFFu);
-    r11 = (r10 | r11);
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-L_82ADF284:
-    return;
+static __forceinline unsigned int GetBits64(const Bits_82ADEED8 *words, unsigned int lo, unsigned int hi)
+{
+    return (unsigned int)((((2ULL << (hi & 63)) - 1) & words[lo >> 6] & (~0ULL << (lo & 63))) >> (lo & 63));
+}
+
+static __forceinline unsigned int GetNibble64(const Bits_82ADEED8 *words, unsigned int index)
+{
+    return GetBits64(words, index * 4, index * 4 + 3);
+}
+
+static __forceinline unsigned int GetBits(const Nibbles_82ADEED8 *array, unsigned int lo, unsigned int hi)
+{
+    return (((2u << (hi & 31)) - 1) & array->words[lo >> 5] & (~0u << (lo & 31))) >> (lo & 31);
+}
+
+static __forceinline unsigned int GetNibble(const Nibbles_82ADEED8 *array, unsigned int index)
+{
+    return GetBits(array, index * 4, index * 4 + 3);
+}
+
+static __forceinline void OrNibbles(Nibbles_82ADEED8 *array, unsigned int bitPos, unsigned int value)
+{
+    Nibbles_82ADEED8 *self = array;
+    self->words[bitPos >> 5] |= value << (bitPos & 31);
+}
+
+static __forceinline void SubNibbles(Nibbles_82ADEED8 *array, unsigned int bitPos, unsigned int value)
+{
+    array->words[bitPos >> 5] -= value << (bitPos & 31);
+}
+
+Nibbles_82ADEED8 *fn_82ADEED8(Nibbles_82ADEED8 *result, const Value_82ADEED8 *dst, const Value_82ADEED8 *src,
+                              Nibbles_82ADEED8 srcMap, unsigned int count, unsigned int skipMask,
+                              unsigned int unused, unsigned int req)
+{
+    Nibbles_82ADEED8 freeCounts;
+    Nibbles_82ADEED8 conflicts;
+    unsigned int remaining;
+    unsigned int avail;
+    unsigned int i;
+    unsigned int step;
+
+    (void)unused;
+
+    memset(result, 0, sizeof(*result));
+    memset(&conflicts, 0, sizeof(conflicts));
+    memset(&freeCounts, 0, sizeof(freeCounts));
+
+    avail = req & 0xf;
+    remaining = req & 0xf;
+    for (i = 0; i < count; i++) {
+        unsigned int freeCount = BitCount(avail);
+        if ((dst->flags >> 30) & 1) {
+            unsigned int conflict = 0;
+            if (i < (dst->flags & 7)) {
+                conflict = GetNibble64(&dst->masks[i * 5], req >> 4) & remaining;
+            }
+            if (src != 0) {
+                unsigned int j;
+                for (j = 0; j < (src->flags & 7); j++) {
+                    if (!(skipMask & (1u << j)) && i == GetNibble(&srcMap, j)) {
+                        break;
+                    }
+                }
+                if (j < (src->flags & 7)) {
+                    conflict |= GetNibble64(&src->masks[j * 5], req >> 4) & remaining;
+                }
+            }
+            OrNibbles(&conflicts, i * 4, conflict);
+            freeCount -= BitCount(conflict);
+            if (freeCount == 0) {
+                return result;
+            }
+        }
+        OrNibbles(&freeCounts, i * 4, freeCount);
+    }
+
+    for (step = 0; step < count; step++) {
+        unsigned int best = 0;
+        unsigned int bestCount = 4;
+        unsigned int k;
+        unsigned int freeMask;
+        unsigned int bit;
+        unsigned int comp;
+
+        for (k = 0; k < count; k++) {
+            unsigned int c = GetNibble(&freeCounts, k);
+            if (c == 0) {
+                return result;
+            }
+            if (c < bestCount) {
+                bestCount = c;
+                best = k;
+            }
+        }
+
+        freeMask = remaining & ~GetNibble(&conflicts, best);
+        bit = freeMask & ~(freeMask - 1);
+        remaining -= bit;
+
+        for (k = 0; k < count; k++) {
+            if (!(GetNibble(&conflicts, k) & bit)) {
+                SubNibbles(&freeCounts, k * 4, 1);
+                OrNibbles(&conflicts, k * 4, bit);
+            }
+        }
+
+        comp = 31 - _CountLeadingZeros(bit);
+        OrNibbles(result, best * 2, comp);
+        OrNibbles(&freeCounts, best * 4, 8);
+    }
+
+    OrNibbles(result, 8, 1);
+    OrNibbles(result, 10, avail - remaining);
+    return result;
 }

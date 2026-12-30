@@ -1,577 +1,345 @@
-#include "xdk/vectorintrinsics.h"
+extern void *memset(void *dst, int val, unsigned int size);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern double cos(double x);
 
-extern int __restfpr_28();
-extern int cos();
-extern int fn_82C2C0F0();
-extern int fn_82C2C240();
-extern int fn_82E35228();
-extern int fn_82E67080();
-extern void fn_82E67150();
-extern void fn_82E6A5F8();
-extern void fn_82E6DE58();
-extern void fn_82F023B0();
-extern int memcpy();
-extern int memset();
-extern double lbl_82005710;
-extern float lbl_8208DDF0;
-extern float lbl_8208DE48;
-extern float lbl_8208DE4C;
-extern float lbl_8208DE50;
-extern double lbl_8208DE58;
+/* Decoder reset: clears per-channel history and output state and restores the
+   dynamic-range defaults after a seek or stream restart. */
 
-double fn_82E37E98(unsigned int r3)
+typedef struct Format_82E37E98 {
+    unsigned char pad0000[0x22];
+    unsigned short channels; /* 0x22 */
+    unsigned char pad0024[0x48 - 0x24];
+    int state; /* 0x48 */
+    unsigned char pad004c[0x50 - 0x4c];
+    int sampleRate; /* 0x50 */
+    unsigned char pad0054[0x58 - 0x54];
+    int bytesPerSample; /* 0x58 */
+    unsigned char pad005c[0x100 - 0x5c];
+    int frameSize; /* 0x100 */
+    unsigned char pad0104[0x174 - 0x104];
+    int needsReset; /* 0x174 */
+} Format_82E37E98;
+
+typedef struct Tile_82E37E98 {
+    unsigned char pad0000[0x30];
+    int coded; /* 0x30 */
+    unsigned char pad0034[0x40 - 0x34];
+} Tile_82E37E98;
+
+typedef struct Params_82E37E98 {
+    unsigned char pad0000[0x4];
+    void *history;    /* 0x4 */
+    void *historyAlt; /* 0x8 */
+    unsigned char pad000c[0x3c - 0xc];
+    int historySize; /* 0x3c */
+    unsigned char pad0040[0xb0 - 0x40];
+    __int64 position0; /* 0xb0 */
+    __int64 position1; /* 0xb8 */
+    __int64 position2; /* 0xc0 */
+    unsigned char pad00c8[0xd0 - 0xc8];
+} Params_82E37E98;
+
+typedef struct Channel_82E37E98 {
+    unsigned char pad0000[0x4];
+    int skipped; /* 0x4 */
+    unsigned char pad0008[0xc - 0x8];
+    int flags;            /* 0xc */
+    Tile_82E37E98 *tiles; /* 0x10 */
+    unsigned char pad0014[0x18 - 0x14];
+    Params_82E37E98 params; /* 0x18 */
+    unsigned char pad00e8[0x1c4 - 0xe8];
+    int subframe;        /* 0x1c4 */
+    short subframeIndex; /* 0x1c8 */
+    unsigned char pad01ca[0x1e8 - 0x1ca];
+    __int64 offset; /* 0x1e8 */
+    unsigned char pad01f0[0x1f4 - 0x1f0];
+    void *output;    /* 0x1f4 */
+    int outputSize;  /* 0x1f8 */
+    int outputPos;   /* 0x1fc */
+    void *outputAlt; /* 0x200 */
+    int counts[4];   /* 0x204 */
+    void *config;    /* 0x214 */
+    void *state;     /* 0x218 */
+    unsigned char pad021c[0x224 - 0x21c];
+    short active; /* 0x224 */
+    short ready;  /* 0x226 */
+    short *map;   /* 0x228 */
+    unsigned char pad022c[0x270 - 0x22c];
+} Channel_82E37E98;
+
+typedef struct Decoder_82E37E98 {
+    Format_82E37E98 *format; /* 0x0 */
+    unsigned char pad0004[0x1c - 0x4];
+    int streaming; /* 0x1c */
+    unsigned char pad0020[0x28 - 0x20];
+    int continuous; /* 0x28 */
+    unsigned char pad002c[0x7530 - 0x2c];
+    __int64 samplesOut; /* 0x7530 */
+    __int64 samplesIn;  /* 0x7538 */
+    unsigned char pad7540[0x759c - 0x7540];
+    int errors[3]; /* 0x759c */
+    float peak;    /* 0x75a8 */
+    unsigned char pad75ac[0x75b0 - 0x75ac];
+    int firstFrame; /* 0x75b0 */
+    unsigned char pad75b4[0x75f0 - 0x75b4];
+    float gain;       /* 0x75f0 */
+    float gainTarget; /* 0x75f4 */
+    float level;      /* 0x75f8 */
+    unsigned char pad75fc[0x7600 - 0x75fc];
+    float levelPeak; /* 0x7600 */
+    int levelCount;  /* 0x7604 */
+    unsigned char pad7608[0x7654 - 0x7608];
+    void **overlap; /* 0x7654 */
+    unsigned char pad7658[0x766c - 0x7658];
+    int lastPacket; /* 0x766c */
+    unsigned char pad7670[0x7694 - 0x7670];
+    int extra[4]; /* 0x7694 */
+    unsigned char pad76a4[0x76cc - 0x76a4];
+    void *mixBuffer; /* 0x76cc */
+    unsigned char pad76d0[0x7744 - 0x76d0];
+    int packetPos;   /* 0x7744 */
+    int packetStart; /* 0x7748 */
+    unsigned char pad774c[0x7798 - 0x774c];
+    void *channelState; /* 0x7798 */
+    unsigned char pad779c[0x77a0 - 0x779c];
+    int blockDivisor; /* 0x77a0 */
+    unsigned char pad77a4[0x77a8 - 0x77a4];
+    int blockExtra; /* 0x77a8 */
+    unsigned char pad77ac[0x77bc - 0x77ac];
+    int maxBlocks;  /* 0x77bc */
+    int maxBlocks2; /* 0x77c0 */
+    unsigned char pad77c4[0x77d4 - 0x77c4];
+    void *channelInfo; /* 0x77d4 */
+    unsigned char pad77d8[0x10744 - 0x77d8];
+    int drcMode; /* 0x10744 */
+    unsigned char pad10748[0x1074c - 0x10748];
+    float drcLevel;     /* 0x1074c */
+    float drcLevels[3]; /* 0x10750 */
+    float drcRates[4];  /* 0x1075c */
+    float drcGains[3];  /* 0x1076c */
+    float drcGain;      /* 0x10778 */
+    float drcScales[4]; /* 0x1077c */
+    unsigned char pad1078c[0x10790 - 0x1078c];
+    int drcHold;    /* 0x10790 */
+    int drcEnabled; /* 0x10794 */
+    unsigned char pad10798[0x107d0 - 0x10798];
+    int limiterHold;    /* 0x107d0 */
+    int limiterEnabled; /* 0x107d4 */
+    int limiterCount;   /* 0x107d8 */
+    unsigned char pad107dc[0x107f8 - 0x107dc];
+    Params_82E37E98 params; /* 0x107f8 */
+    unsigned char pad108c8[0x108d0 - 0x108c8];
+    unsigned short lastChannel; /* 0x108d0 */
+    unsigned char pad108d2[0x108d4 - 0x108d2];
+    Channel_82E37E98 *channelData; /* 0x108d4 */
+    int numTiles;                  /* 0x108d8 */
+    void *config;                  /* 0x108dc */
+    void *mixConfig;               /* 0x108e0 */
+    short mixState;                /* 0x108e4 */
+    unsigned char pad108e6[0x108ec - 0x108e6];
+    void *resampler; /* 0x108ec */
+    unsigned char pad108f0[0x10948 - 0x108f0];
+    double phase; /* 0x10948 */
+    unsigned char pad10950[0x109b4 - 0x10950];
+    float fadeIn;  /* 0x109b4 */
+    float fadeOut; /* 0x109b8 */
+    unsigned char pad109bc[0x109c0 - 0x109bc];
+    int hasDownmix; /* 0x109c0 */
+    unsigned char pad109c4[0x109e0 - 0x109c4];
+    int downmix; /* 0x109e0 */
+    unsigned char pad109e4[0x10acc - 0x109e4];
+    void *coefficients;  /* 0x10acc */
+    void *coefficients2; /* 0x10ad0 */
+    void *bandInfo;      /* 0x10ad4 */
+    void *bandInfo2;     /* 0x10ad8 */
+    void *spectrum;      /* 0x10adc */
+    float *window;       /* 0x10ae0 */
+    unsigned char pad10ae4[0x10ae8 - 0x10ae4];
+    void *spectrumAlt; /* 0x10ae8 */
+    unsigned char pad10aec[0x10af4 - 0x10aec];
+    int needsSync; /* 0x10af4 */
+    unsigned char pad10af8[0x10b30 - 0x10af8];
+    __int64 time0; /* 0x10b30 */
+    __int64 time1; /* 0x10b38 */
+} Decoder_82E37E98;
+
+extern int fn_82C2C240(Format_82E37E98 *format);
+extern int fn_82C2C0F0(Format_82E37E98 *format, void *config);
+extern void fn_82E35228(Decoder_82E37E98 *decoder, void *config, void *state, short channel);
+extern void fn_82E6A5F8(Decoder_82E37E98 *decoder);
+extern void fn_82E67150(Decoder_82E37E98 *decoder);
+extern void fn_82E67080(int *downmix);
+extern void fn_82E6DE58(Decoder_82E37E98 *decoder, void *mixConfig, void *state);
+extern void fn_82F023B0(void *resampler);
+extern const float lbl_8208DE4C;
+extern const float lbl_8208DE50;
+
+int fn_82E37E98(Decoder_82E37E98 *decoder)
 {
-    __declspec(align(16)) unsigned char stack[304];
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r12, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f1, f5, f6, f7, f8, f9, f10, f11, f12, f13, f28, f29, f30, f31;
+    Format_82E37E98 *format = decoder->format;
+    int bufferSize = format->bytesPerSample * format->channels * format->frameSize;
+    int result;
+    int i;
+    int j;
+    short k;
+    int historyBytes;
+    float rate;
+    float limit;
+    float ratio;
+    float minRate;
 
-    r12 = ((unsigned int)stack) + (-152);
-    r27 = (unsigned int)(*(const unsigned int *)((r3)));
-    r30 = r3;
-    r3 = r27;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (88))));
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (34))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (256))));
-    r8 = (unsigned int)((int)r11 * (int)r10);
-    r26 = (unsigned int)((int)r8 * (int)r9);
-    r3 = (unsigned int)fn_82C2C240(r3);
-    if (((int)(r3) < (int)(0))) goto L_82E38774;
-    r11 = 0x00010000u;
-    r3 = r27;
-    r10 = r11 | 0x8DCu;
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r10))));
-    r3 = (unsigned int)fn_82C2C0F0(r3, r4);
-    r22 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82E38770;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30536))));
-    r23 = r30 + (65536);
-    r10 = 0x00010000u;
-    r9 = 0x00010000u;
-    r8 = 0x00010000u;
-    r7 = 0x00010000u;
-    r6 = 0x00010000u;
-    *(unsigned int *)(((char *)(r30) + (30532))) = (unsigned int)(r11);
-    r23 = r23 + (2256);
-    r3 = r10 | 0x8A8u;
-    r11 = r9 | 0x8B0u;
-    r10 = r8 | 0x8B8u;
-    r9 = r7 | 0xB30u;
-    r5 = (unsigned int)(*(const unsigned short *)((r23)));
-    r8 = r6 | 0xB38u;
-    r29 = 0;
-    r7 = 0x00010000u;
-    r6 = r5 + (1);
-    *(float *)(((char *)(r30) + (30192))) = (float)(f28);
-    r21 = r7 | 0x8D4u;
-    r20 = -1;
-    r25 = r29;
-    if (((int)(r6) <= (int)(0))) goto L_82E380B0;
-    r11 = 0x00010000u;
-    r31 = r29;
-    r28 = r30 + r21;
-    r24 = r11 | 0x8D8u;
-L_82E37F80:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r3 = r27;
-    r11 = r11 + r31;
-    *(unsigned int *)(((char *)(r11) + (452))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r11 + r31;
-    *(unsigned short *)(((char *)(r10) + (456))) = (unsigned short)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (256))));
-    r7 = (unsigned int)(-(int)r9);
-    r8 = r11 + r31;
-    r6 = r7;
-    *(unsigned __int64 *)(((char *)(r8) + (488))) = (unsigned __int64)(r6);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r5 = r11 + r31;
-    *(unsigned int *)(((char *)(r5) + (516))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r4 = r11 + r31;
-    *(unsigned int *)(((char *)(r4) + (520))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r11 = r11 + r31;
-    *(unsigned int *)(((char *)(r11) + (524))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r11 + r31;
-    *(unsigned int *)(((char *)(r10) + (528))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r9 = r11 + r31;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (532))));
-    r3 = (unsigned int)fn_82C2C0F0(r3, r4);
-    r22 = r3;
-    if (((int)(r3) < (int)(0))) goto L_82E38770;
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r24))));
-    r11 = r29;
-    r8 = r30 + r24;
-    if (((int)(r10) <= (int)(0))) goto L_82E38040;
-    r10 = r29;
-L_82E38018:
-    r9 = (unsigned int)(*(const unsigned int *)((r28)));
-    r11 = r11 + (1);
-    r9 = r9 + r31;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (16))));
-    r7 = r9 + r10;
-    r10 = r10 + (64);
-    *(unsigned int *)(((char *)(r7) + (48))) = (unsigned int)(r29);
-    r6 = (unsigned int)(*(const unsigned int *)((r8)));
-    if (((int)(r11) < (int)(r6))) goto L_82E38018;
-L_82E38040:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r5 = r26;
-    r4 = 0;
-    r11 = r11 + r31;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (500))));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r11 + r31;
-    *(unsigned int *)(((char *)(r10) + (504))) = (unsigned int)(r26);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r9 = r11 + r31;
-    *(unsigned int *)(((char *)(r9) + (508))) = (unsigned int)(r20);
-    r8 = (unsigned int)(*(const unsigned int *)((r30)));
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r8) + (34))));
-    if (((r7) <= (1))) goto L_82E38098;
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r5 = (r26 << 1);
-    r4 = 0;
-    r11 = r11 + r31;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (512))));
-    r3 = (unsigned int)memset(r3, r4, r5);
-L_82E38098:
-    r11 = (unsigned int)(*(const unsigned short *)((r23)));
-    r25 = r25 + (1);
-    r31 = r31 + (624);
-    r11 = r11 + (1);
-    if (((int)(r25) < (int)(r11))) goto L_82E37F80;
-L_82E380B0:
-    r5 = r26;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30412))));
-    r4 = 0;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (34))));
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30676))));
-    r5 = (unsigned int)((int)r11 * (252));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r3 = r30;
-    fn_82E6A5F8(r3);
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30616))));
-    r9 = (unsigned int)(*(const unsigned short *)(((char *)(r10) + (34))));
-    r5 = (unsigned int)((int)r9 * (114));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r8 = 0x00010000u;
-    r5 = 328;
-    r7 = r8 | 0xAD8u;
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r7))));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r6 = 0x00010000u;
-    r5 = 320;
-    r3 = r6 | 0xAD4u;
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r3))));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = 0x00010000u;
-    r5 = 26896;
-    r10 = r11 | 0xACCu;
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r10))));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r9 = 0x00010000u;
-    r5 = 13448;
-    r8 = r9 | 0xAD0u;
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r8))));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r7 = 0x00010000u;
-    r5 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (34))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (256))));
-    r4 = 0;
-    r6 = r7 | 0xADCu;
-    r10 = (unsigned int)((int)r5 * (int)r11);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r6))));
-    r5 = (r10 << 2);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r9 = 0x00010000u;
-    r8 = r9 | 0xAE8u;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r8))));
-    if (((r3) == (0))) goto L_82E381A4;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (34))));
-    r4 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (256))));
-    r9 = (unsigned int)((int)r11 * (int)r10);
-    r5 = (r9 << 4);
-    r3 = (unsigned int)memset(r3, r4, r5);
-L_82E381A4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (256))));
-    r10 = r29;
-    if (((int)(r11) <= (int)(0))) goto L_82E38238;
-    r8 = (unsigned int)&lbl_8208DE58;
-    r26 = r30 + (65536);
-    r28 = r29;
-    r26 = r26 + (2784);
-    f31 = (double)(*(const double *)((&lbl_8208DE58)));
-L_82E381D8:
-    r31 = r10 + (1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (256))));
-    r10 = r31;
-    r11 = r11 + (1);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
-    r9 = r11;
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r9);
-    f13 = (double)(*(const double *)((stack + (88))));
-    f10 = (double)(__int64)(f13);
-    f0 = (double)(*(const double *)((stack + (80))));
-    f12 = (double)(__int64)(f0);
-    f11 = (f12 * f31);
-    f1 = (f11 / f10);
-    r3 = (unsigned int)cos(r3, r4, r5);
-    f9 = (f30 - f1);
-    r8 = (unsigned int)(*(const unsigned int *)((r26)));
-    r10 = r31;
-    f8 = (f9 * f29);
-    f7 = ((double)(float)(f8));
-    *(float *)(((const char *)(r28) + (int)(r8))) = (float)(f7);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (256))));
-    r28 = r28 + (4);
-    if (((int)(r31) < (int)(r7))) goto L_82E381D8;
-L_82E38238:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (80))));
-    if (((int)(r11) < (int)(16000))) goto L_82E382D4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (256))));
-    r31 = r29;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30624))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30632))));
-    r11 = (unsigned int)((int)r11 / (int)r6);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30368))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30364))));
-    r5 = r9 + (-1);
-    r11 = r11 + r10;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30360))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30356))));
-    r4 = (r6 & ~r5);
-    r3 = r11 + (1);
-    r6 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (34))));
-    r11 = (r3 << 1);
-    r11 = r11 + r7;
-    r11 = r11 + r8;
-    r11 = r11 + r9;
-    r5 = r11 + r10;
-    r26 = (r5 << 3);
-    if (((r6) == (0))) goto L_82E382D4;
-    r28 = r29;
-L_82E382AC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (30292))));
-    r5 = r26;
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r28))));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (34))));
-    r31 = r31 + (1);
-    r28 = r28 + (4);
-    if (((int)(r31) < (int)(r10))) goto L_82E382AC;
-L_82E382D4:
-    r31 = r30 + (65536);
-    r11 = 0x00010000u;
-    r31 = r31 + (2100);
-    r10 = r11 | 0x7FCu;
-    r4 = 0;
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r10))));
-    r5 = (r9 << 3);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r8 = 0x00010000u;
-    r6 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = 0;
-    r7 = r8 | 0x800u;
-    r5 = (r6 << 3);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r7))));
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r3 = r30;
-    fn_82E67150(r3);
-    r5 = 0x00010000u;
-    r4 = r5 | 0x9C0u;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r4))));
-    if (((r3) == (0))) goto L_82E3833C;
-    r3 = r30 + (65536);
-    r3 = r3 + (2528);
-    r3 = (unsigned int)fn_82E67080(r3, r4, r5);
-L_82E3833C:
-    r11 = (unsigned int)(*(const unsigned short *)((r23)));
-    r28 = r29;
-    r10 = r11 + (1);
-    if (((int)(r10) <= (int)(0))) goto L_82E3838C;
-    r26 = r30 + (65536);
-    r25 = r30 + r21;
-    r26 = r26 + (2040);
-    r31 = r29;
-L_82E3835C:
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r5 = 208;
-    r4 = r26;
-    r11 = r31 + r11;
-    r3 = r11 + (24);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned short *)((r23)));
-    r28 = r28 + (1);
-    r11 = r11 + (1);
-    r31 = r31 + (624);
-    if (((int)(r28) < (int)(r11))) goto L_82E3835C;
-L_82E3838C:
-    r11 = (unsigned int)(*(const unsigned short *)((r23)));
-    r26 = r29;
-    r25 = 1;
-    r10 = r11 + (1);
-    if (((int)(r10) <= (int)(0))) goto L_82E3849C;
-    r31 = r29;
-    r28 = r30 + r21;
-L_82E383A8:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r6 = (unsigned int)(short)r26;
-    r3 = r30;
-    r11 = r31 + r11;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (536))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (532))));
-    r3 = (unsigned int)fn_82E35228(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r29;
-    r11 = r31 + r11;
-    *(unsigned short *)(((char *)(r11) + (550))) = (unsigned short)(r29);
-    r9 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (34))));
-    if (((r9) == (0))) goto L_82E3842C;
-    r11 = r29;
-L_82E383E4:
-    r9 = (unsigned int)(*(const unsigned int *)((r28)));
-    r8 = r11 + (1);
-    r7 = r11 + (9);
-    r6 = r31 + r9;
-    r4 = r11 + (1);
-    r5 = (r8 << 1);
-    r3 = (r7 << 1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (552))));
-    *(unsigned short *)(((const char *)(r5) + (int)(r11))) = (unsigned short)(r10);
-    r10 = (unsigned int)(short)r4;
-    r9 = (unsigned int)(*(const unsigned int *)((r28)));
-    r9 = r31 + r9;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (552))));
-    r11 = r10;
-    *(unsigned short *)(((const char *)(r3) + (int)(r8))) = (unsigned short)(r29);
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (34))));
-    if (((int)(r10) < (int)(r7))) goto L_82E383E4;
-L_82E3842C:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r26 = r26 + (1);
-    r11 = r31 + r11;
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r31 + r11;
-    *(unsigned int *)(((char *)(r10) + (12))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r9 = r31 + r11;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (552))));
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (34))));
-    *(unsigned short *)((r8)) = (unsigned short)(r7);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (256))));
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r5 = r31 + r11;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (552))));
-    *(unsigned short *)(((char *)(r3) + (34))) = (unsigned short)(r6);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r11 = r31 + r11;
-    *(unsigned short *)(((char *)(r11) + (550))) = (unsigned short)(r25);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r10 = r31 + r11;
-    *(unsigned short *)(((char *)(r10) + (548))) = (unsigned short)(r25);
-    r31 = r31 + (624);
-    r11 = (unsigned int)(*(const unsigned short *)((r23)));
-    r9 = r11 + (1);
-    if (((int)(r26) < (int)(r9))) goto L_82E383A8;
-L_82E3849C:
-    r11 = 0x00010000u;
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r21))));
-    r3 = r30;
-    r9 = r11 | 0x8E0u;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (536))));
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r9))));
-    fn_82E6DE58(r3, r4, r5);
-    r8 = 0x00010000u;
-    r11 = 64;
-    r7 = r8 | 0xAF4u;
-    *(unsigned int *)(((char *)(r30) + (30656))) = (unsigned int)(r11);
-    r6 = 0x00010000u;
-    *(unsigned int *)(((char *)(r30) + (30652))) = (unsigned int)(r11);
-    r5 = r6 | 0x8ECu;
-    *(unsigned int *)(((const char *)(r30) + (int)(r7))) = (unsigned int)(r25);
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r5))));
-    fn_82F023B0(r3);
-    r4 = 3;
-    r3 = (unsigned int)&lbl_8208DDF0;
-    *(unsigned int *)(((char *)(r27) + (72))) = (unsigned int)(r4);
-    *(unsigned __int64 *)(((char *)(r30) + (30008))) = (unsigned __int64)(r29);
-    *(unsigned __int64 *)(((char *)(r30) + (30000))) = (unsigned __int64)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (80))));
-    r10 = r11;
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r10);
-    f0 = (double)(*(const double *)((stack + (88))));
-    f12 = (double)(__int64)(f0);
-    f13 = (double)(*(const float *)((&lbl_8208DDF0)));
-    f0 = ((double)(float)(f12));
-    if (((f0) >= (f13))) goto L_82E38520;
-    f12 = f0;
-    goto L_82E38524;
-L_82E38520:
-    f12 = f13;
-L_82E38524:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (256))));
-    r10 = (unsigned int)&lbl_8208DE50;
-    f11 = (double)(float)(f13 / f0);
-    r9 = (unsigned int)&lbl_8208DE4C;
-    r8 = r11;
-    r11 = r30 + (65536);
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r8);
-    f0 = (double)(*(const float *)((&lbl_8208DE50)));
-    r11 = r11 + (1868);
-    f13 = (double)(*(const float *)((&lbl_8208DE4C)));
-    f10 = (double)(*(const double *)((stack + (88))));
-    f9 = (double)(__int64)(f10);
-    f8 = ((double)(float)(f9));
-    f7 = (double)(float)(f8 * f0);
-    f6 = (double)(float)(f7 * f11);
-    f5 = (double)(float)(f6 * f12);
-    f0 = (double)(float)(f5 * f13);
-    *(float *)((r11)) = (float)(f0);
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r27) + (34))));
-    if (((r10) != (1))) goto L_82E3858C;
-    f0 = (double)(float)(f0 * f13);
-    *(float *)((r11)) = (float)(f0);
-    goto L_82E385BC;
-L_82E3858C:
-    if (((r10) <= (2))) goto L_82E385BC;
-    r10 = r10;
-    r9 = (unsigned int)&lbl_8208DE48;
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r10);
-    f12 = (double)(*(const double *)((stack + (88))));
-    f11 = (double)(__int64)(f12);
-    f10 = ((double)(float)(f11));
-    f13 = (double)(*(const float *)((&lbl_8208DE48)));
-    f9 = (double)(float)(f10 * f0);
-    f8 = (double)(float)(f9 * f13);
-    *(float *)((r11)) = (float)(f8);
-L_82E385BC:
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r25);
-    r10 = 0x00010000u;
-    f12 = (double)(*(const float *)((r11)));
-    r9 = 0x00010000u;
-    r10 = r10 | 0x750u;
-    *(unsigned __int64 *)((stack + (104))) = (unsigned __int64)(r20);
-    r8 = 0x00010000u;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r27);
-    r7 = 0x00010000u;
-    *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r22);
-    r6 = 0x00010000u;
-    *(float *)(((char *)(r30) + (30196))) = (float)(f28);
-    r5 = 0x00010000u;
-    f11 = f12;
-    r4 = 0x00010000u;
-    *(float *)(((const char *)(r30) + (int)(r10))) = (float)(f12);
-    r3 = 0x00010000u;
-    f10 = f12;
-    r11 = 0x00010000u;
-    *(unsigned int *)(((char *)(r30) + (30212))) = (unsigned int)(r29);
-    r31 = 0x00010000u;
-    r9 = r9 | 0x754u;
-    r8 = r8 | 0x758u;
-    r7 = r7 | 0x75Cu;
-    r6 = r6 | 0x760u;
-    r5 = r5 | 0x764u;
-    *(float *)(((const char *)(r30) + (int)(r9))) = (float)(f12);
-    r4 = r4 | 0x768u;
-    *(float *)(((const char *)(r30) + (int)(r8))) = (float)(f12);
-    r3 = r3 | 0x76Cu;
-    *(float *)(((const char *)(r30) + (int)(r7))) = (float)(f13);
-    r11 = r11 | 0x770u;
-    *(float *)(((const char *)(r30) + (int)(r6))) = (float)(f13);
-    r10 = r31 | 0x774u;
-    r28 = 0x00010000u;
-    *(float *)(((const char *)(r30) + (int)(r5))) = (float)(f13);
-    r26 = 0x00010000u;
-    *(float *)(((const char *)(r30) + (int)(r4))) = (float)(f13);
-    r24 = 0x00010000u;
-    *(float *)(((const char *)(r30) + (int)(r3))) = (float)(f0);
-    r23 = 0x00010000u;
-    *(float *)(((const char *)(r30) + (int)(r11))) = (float)(f0);
-    r21 = 0x00010000u;
-    *(float *)(((const char *)(r30) + (int)(r10))) = (float)(f0);
-    r19 = 0x00010000u;
-    r25 = (unsigned int)(*(const unsigned __int64 *)((stack + (88))));
-    r18 = 0x00010000u;
-    *(float *)(((char *)(r30) + (30208))) = (float)(f0);
-    r17 = 0x00010000u;
-    *(float *)(((char *)(r30) + (30200))) = (float)(f0);
-    r16 = 0x00010000u;
-    r9 = r28 | 0x778u;
-    r8 = r26 | 0x77Cu;
-    r7 = r24 | 0x780u;
-    r6 = r23 | 0x784u;
-    r5 = r21 | 0x788u;
-    r4 = r19 | 0x790u;
-    *(float *)(((const char *)(r30) + (int)(r9))) = (float)(f0);
-    r3 = r18 | 0x794u;
-    *(float *)(((const char *)(r30) + (int)(r8))) = (float)(f28);
-    r11 = r17 | 0x744u;
-    *(float *)(((const char *)(r30) + (int)(r7))) = (float)(f28);
-    r10 = r16 | 0x7D0u;
-    *(float *)(((const char *)(r30) + (int)(r6))) = (float)(f28);
-    r15 = 0x00010000u;
-    *(float *)(((const char *)(r30) + (int)(r5))) = (float)(f28);
-    r14 = 0x00010000u;
-    *(unsigned int *)(((const char *)(r30) + (int)(r4))) = (unsigned int)(r29);
-    r27 = 0x00010000u;
-    *(unsigned int *)(((const char *)(r30) + (int)(r3))) = (unsigned int)(r25);
-    r22 = 0x00010000u;
-    *(unsigned int *)(((const char *)(r30) + (int)(r11))) = (unsigned int)(r29);
-    r9 = r15 | 0x7D4u;
-    *(unsigned int *)(((const char *)(r30) + (int)(r10))) = (unsigned int)(r29);
-    r8 = r14 | 0x7D8u;
-    r7 = r27 | 0x9B4u;
-    r6 = r22 | 0x9B8u;
-    *(float *)(((const char *)(r30) + (int)(r7))) = (float)(f0);
-    *(unsigned int *)(((const char *)(r30) + (int)(r9))) = (unsigned int)(r25);
-    *(float *)(((const char *)(r30) + (int)(r6))) = (float)(f0);
-    *(unsigned int *)(((const char *)(r30) + (int)(r8))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r30) + (30108))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r30) + (30112))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r30) + (30116))) = (unsigned int)(r29);
-    r27 = (unsigned int)(*(const unsigned __int64 *)((stack + (80))));
-    r22 = (unsigned int)(*(const unsigned __int64 *)((stack + (96))));
-    r20 = (unsigned int)(*(const unsigned __int64 *)((stack + (104))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (28))));
-    if (((r5) == (0))) goto L_82E3873C;
-    *(unsigned int *)(((char *)(r30) + (40))) = (unsigned int)(r25);
-    goto L_82E38740;
-L_82E3873C:
-    *(unsigned int *)(((char *)(r30) + (40))) = (unsigned int)(r29);
-L_82E38740:
-    r11 = 0x00010000u;
-    *(float *)(((char *)(r30) + (30120))) = (float)(f0);
-    r10 = 0x00010000u;
-    *(unsigned int *)(((char *)(r30) + (30128))) = (unsigned int)(r25);
-    r9 = r11 | 0x8E4u;
-    r8 = (unsigned int)&lbl_82005710;
-    r7 = r10 | 0x948u;
-    *(unsigned short *)(((const char *)(r30) + (int)(r9))) = (unsigned short)(r29);
-    f0 = (double)(*(const double *)((&lbl_82005710)));
-    *(unsigned int *)(((char *)(r27) + (372))) = (unsigned int)(r25);
-    *(double *)(((const char *)(r30) + (int)(r7))) = (double)(f0);
-    *(unsigned int *)(((char *)(r30) + (30316))) = (unsigned int)(r20);
-L_82E38770:
-    r3 = r22;
-L_82E38774:
-    r12 = ((unsigned int)stack) + (-152);
-    r3 = (unsigned int)__restfpr_28(r3, r4, r5);
-    return f1;
+    result = fn_82C2C240(format);
+    if (result < 0) {
+        goto done;
+    }
+    result = fn_82C2C0F0(format, decoder->config);
+    if (result < 0) {
+        goto done;
+    }
+
+    decoder->packetPos = decoder->packetStart;
+    decoder->gain = 1.0f;
+    decoder->params.position0 = 0;
+    decoder->params.position1 = 0;
+    decoder->params.position2 = 0;
+    decoder->time0 = 0;
+    decoder->time1 = 0;
+    for (i = 0; i < decoder->lastChannel + 1; i++) {
+        decoder->channelData[i].subframe = 0;
+        decoder->channelData[i].subframeIndex = 0;
+        decoder->channelData[i].offset = -format->frameSize;
+        decoder->channelData[i].counts[0] = 0;
+        decoder->channelData[i].counts[1] = 0;
+        decoder->channelData[i].counts[2] = 0;
+        decoder->channelData[i].counts[3] = 0;
+        result = fn_82C2C0F0(format, decoder->channelData[i].config);
+        if (result < 0) {
+            goto done;
+        }
+        for (j = 0; j < decoder->numTiles; j++) {
+            decoder->channelData[i].tiles[j].coded = 0;
+        }
+        memset(decoder->channelData[i].output, 0, bufferSize);
+        decoder->channelData[i].outputSize = bufferSize;
+        decoder->channelData[i].outputPos = -1;
+        if (decoder->format->channels > 1) {
+            memset(decoder->channelData[i].outputAlt, 0, bufferSize * 2);
+        }
+    }
+
+    memset(decoder->mixBuffer, 0, bufferSize);
+    memset(decoder->channelInfo, 0, format->channels * 0xfc);
+    fn_82E6A5F8(decoder);
+    memset(decoder->channelState, 0, decoder->format->channels * 0x72);
+    memset(decoder->bandInfo2, 0, 0x148);
+    memset(decoder->bandInfo, 0, 0x140);
+    memset(decoder->coefficients, 0, 0x6910);
+    memset(decoder->coefficients2, 0, 0x3488);
+    memset(decoder->spectrum, 0, format->channels * format->frameSize * 4);
+    if (decoder->spectrumAlt != 0) {
+        memset(decoder->spectrumAlt, 0, format->channels * format->frameSize * 16);
+    }
+
+    for (i = 0; i < format->frameSize; i++) {
+        decoder->window[i] =
+            (float)((1.0 - cos((double)(i + 1) * 6.283185307179586 / (double)(format->frameSize + 1))) * 0.5);
+    }
+
+    if (format->sampleRate >= 16000) {
+        historyBytes = ((format->frameSize / decoder->blockDivisor + decoder->blockExtra + 1) * 2 +
+                        decoder->extra[3] + decoder->extra[2] + decoder->extra[1] + decoder->extra[0]) *
+                       8;
+        for (i = 0; i < format->channels; i++) {
+            memset(decoder->overlap[i], 0, historyBytes);
+        }
+    }
+
+    memset(decoder->params.history, 0, decoder->params.historySize * 8);
+    memset(decoder->params.historyAlt, 0, decoder->params.historySize * 8);
+    fn_82E67150(decoder);
+    if (decoder->hasDownmix != 0) {
+        fn_82E67080(&decoder->downmix);
+    }
+
+    for (i = 0; i < decoder->lastChannel + 1; i++) {
+        decoder->channelData[i].params = decoder->params;
+    }
+
+    for (i = 0; i < decoder->lastChannel + 1; i++) {
+        fn_82E35228(decoder, decoder->channelData[i].config, decoder->channelData[i].state, (short)i);
+        decoder->channelData[i].ready = 0;
+        for (k = 0; k < format->channels; k++) {
+            decoder->channelData[i].map[k + 1] = k;
+            decoder->channelData[i].map[k + 9] = 0;
+        }
+        decoder->channelData[i].skipped = 0;
+        decoder->channelData[i].flags = 0;
+        decoder->channelData[i].map[0] = format->channels;
+        decoder->channelData[i].map[17] = (short)format->frameSize;
+        decoder->channelData[i].ready = 1;
+        decoder->channelData[i].active = 1;
+    }
+
+    fn_82E6DE58(decoder, decoder->mixConfig, decoder->channelData[0].state);
+    decoder->maxBlocks2 = 64;
+    decoder->maxBlocks = 64;
+    decoder->needsSync = 1;
+    fn_82F023B0(decoder->resampler);
+
+    format->state = 3;
+    decoder->samplesOut = 0;
+    decoder->samplesIn = 0;
+    rate = (float)format->sampleRate;
+    limit = 44100.0f;
+    minRate = rate < limit ? rate : limit;
+    ratio = limit / rate;
+    decoder->drcLevel = (((float)format->frameSize * lbl_8208DE50) * ratio * minRate) * lbl_8208DE4C;
+    if (format->channels == 1) {
+        decoder->drcLevel = decoder->drcLevel * 0.8f;
+    } else if (format->channels > 2) {
+        decoder->drcLevel = (float)format->channels * decoder->drcLevel * 0.5405405163764954f;
+    }
+
+    decoder->gainTarget = 1.0f;
+    decoder->levelCount = 0;
+    decoder->drcLevels[0] = decoder->drcLevel;
+    decoder->drcLevels[1] = decoder->drcLevel;
+    decoder->drcLevels[2] = decoder->drcLevel;
+    decoder->drcRates[0] = 50.0f;
+    decoder->drcRates[1] = 50.0f;
+    decoder->drcRates[2] = 50.0f;
+    decoder->drcRates[3] = 50.0f;
+    decoder->drcGains[0] = 0.0f;
+    decoder->drcGains[1] = 0.0f;
+    decoder->drcGains[2] = 0.0f;
+    decoder->drcGain = 0.0f;
+    decoder->levelPeak = 0.0f;
+    decoder->level = 0.0f;
+    decoder->drcScales[0] = 1.0f;
+    decoder->drcScales[1] = 1.0f;
+    decoder->drcScales[2] = 1.0f;
+    decoder->drcScales[3] = 1.0f;
+    decoder->drcHold = 0;
+    decoder->drcEnabled = 1;
+    decoder->drcMode = 0;
+    decoder->limiterHold = 0;
+    decoder->limiterEnabled = 1;
+    decoder->limiterCount = 0;
+    decoder->fadeIn = 0.0f;
+    decoder->fadeOut = 0.0f;
+    memset(decoder->errors, 0, sizeof(decoder->errors));
+    if (decoder->streaming != 0) {
+        decoder->continuous = 1;
+    } else {
+        decoder->continuous = 0;
+    }
+    decoder->peak = 0.0f;
+    decoder->firstFrame = 1;
+    decoder->mixState = 0;
+    format->needsReset = 1;
+    decoder->phase = 0.0;
+    decoder->lastPacket = -1;
+
+done:
+    return result;
 }

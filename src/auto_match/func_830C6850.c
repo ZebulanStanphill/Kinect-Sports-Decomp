@@ -86,10 +86,11 @@ static __forceinline int DecodeVlc(Reader_830C6850 *reader, HuffTable_830C6850 *
 
     entries = table->entries;
     entry = entries[reader->cache >> (64U - table->bits)];
-    if (entry >= 0) {
+    if (0 <= entry) {
         unsigned int len = entry & 0xf;
         int avail = reader->available;
-        reader->cache <<= len;
+        unsigned __int64 *cache = &reader->cache;
+        *cache <<= len;
         reader->available = avail - len;
         if (avail < (int)len) {
             do {
@@ -104,7 +105,7 @@ static __forceinline int DecodeVlc(Reader_830C6850 *reader, HuffTable_830C6850 *
                     v = (v << 8) + p[4];
                     v = (v << 8) + p[5];
                     c = reader->available;
-                    reader->cache = (v << -c) + reader->cache;
+                    *cache = (v << -c) + *cache;
                     reader->available = c + 0x30;
                     reader->cur = p + 6;
                     break;
@@ -200,7 +201,10 @@ int fn_830C6850(Decoder_830C6850 *dec, Macroblock_830C6850 *mb, BlockCtx_830C685
                 packed |= 1;
                 mbFlag = 0;
                 bctx->coeffPtr = dst + (n & 0x7f);
-                *bctx->runPtr = (unsigned char)n;
+                {
+                    unsigned char *run = bctx->runPtr;
+                    *run = (unsigned char)n;
+                }
                 bctx->runPtr++;
             } else {
                 int pat;
