@@ -1,145 +1,82 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restfpr_22();
-extern void fn_82522D98();
-extern int fn_825CDA68();
-extern int fn_825CE590();
-extern void fn_82A1F2B8();
-extern float lbl_8218E8E8;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_83265A28[];
-extern float ltcg_pool_0_0f;
+typedef struct Cloud_825CD858 {
+    __vector4 transform[4];
+    float color[4];
+    float halfWidth, halfHeight, age;
+    float speed, minSpeed, maxSpeed, scale, targetScale;
+    float x, y, z;
+    int unused;
+    float radius;
+    void *texture;
+    struct Cloud_825CD858 *next;
+} Cloud_825CD858;
 
-void fn_825CD858(unsigned int r3, unsigned int r4, unsigned int r5, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10)
+typedef struct Clouds_825CD858 {
+    char pad[0x11c];
+    unsigned char locked, initialized;
+    char pad11e[10];
+    Cloud_825CD858 *head;
+} Clouds_825CD858;
+
+extern void fn_825CDA68(Clouds_825CD858 *);
+extern void fn_82A1F2B8(const char *);
+extern void *fn_82522D98(unsigned);
+extern void *fn_825CE590(Clouds_825CD858 *, const void *);
+extern unsigned lbl_83265A28;
+
+typedef union {
+    unsigned bits;
+    float value;
+} Random_825CD858;
+
+static __forceinline float randomUnit(void)
 {
-    __declspec(align(16)) unsigned char stack[208];
-    unsigned int r6, r7, r8, r9, r10, r11, r12, r28, r29, r30, r31;
-    double f0, f11, f12, f13, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31;
-    __vector4 v0;
+    Random_825CD858 u;
 
-    r12 = ((unsigned int)stack) + (-40);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (285))));
-    r30 = r3;
-    r28 = r4;
-    f31 = f1;
-    r29 = r5;
-    f28 = f2;
-    f27 = f3;
-    f26 = f4;
-    f25 = f5;
-    f24 = f6;
-    f30 = f7;
-    f29 = f8;
-    f23 = f9;
-    f22 = f10;
-    if (((r11) != (0))) goto L_825CD8B0;
-    r3 = (unsigned int)fn_825CDA68();
-L_825CD8B0:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (284))));
-    if (((r11) == (0))) goto L_825CD8D8;
-L_825CD8C4:
-    r3 = r31;
-    fn_82A1F2B8(r3);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (284))));
-    if (((r11) != (0))) goto L_825CD8C4;
-L_825CD8D8:
-    r11 = 1;
-    r3 = 144;
-    *(unsigned char *)(((char *)(r30) + (284))) = (unsigned char)(r11);
-    fn_82522D98(r3);
-    r9 = 16;
-    v0 = *(const __vector4 *)(r29);
-    r10 = 32;
-    *(__vector4 *)(r3) = v0;
-    r8 = (unsigned int)&lbl_8218E8E8;
-    r11 = 48;
-    r7 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = *(const __vector4 *)(((const char *)(r29) + (16)));
-    r31 = r3;
-    *(__vector4 *)(((const char *)(r3) + (16))) = v0;
-    v0 = *(const __vector4 *)(((const char *)(r29) + (32)));
-    *(__vector4 *)(((const char *)(r3) + (32))) = v0;
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    f13 = (double)(float)(f31 * f0);
-    v0 = *(const __vector4 *)(((const char *)(r29) + (48)));
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f0 = (double)(float)(f28 * f0);
-    *(float *)(((char *)(r3) + (64))) = (float)(f27);
-    *(float *)(((char *)(r3) + (68))) = (float)(f26);
-    *(float *)(((char *)(r3) + (72))) = (float)(f25);
-    *(float *)(((char *)(r3) + (76))) = (float)(f24);
-    *(float *)(((char *)(r3) + (80))) = (float)(f13);
-    *(float *)(((char *)(r3) + (84))) = (float)(f0);
-    *(float *)(((char *)(r3) + (88))) = (float)(f31);
-    *(__vector4 *)(((const char *)(r3) + (48))) = v0;
-    if (((r28) == (0))) goto L_825CD964;
-    r4 = r28;
-    r3 = r30;
-    r3 = (unsigned int)fn_825CE590(r3, r4);
-    goto L_825CD968;
-L_825CD964:
-    r3 = 0;
-L_825CD968:
-    r8 = (unsigned int)&lbl_83265A28;
-    *(unsigned int *)(((char *)(r31) + (132))) = (unsigned int)(r3);
-    r11 = 0x00190000u;
-    f13 = (-f30);
-    r9 = 0x3C6E0000u;
-    f12 = (double)(float)(f23 - f29);
-    r10 = r11 | 0x660Du;
-    r11 = r9 | 0xF35Fu;
-    r9 = (unsigned int)(*(const unsigned int *)((&lbl_83265A28)));
-    r9 = (unsigned int)((int)r9 * (int)r10);
-    r9 = r9 + r11;
-    f11 = (double)(float)(f30 - f13);
-    r7 = (unsigned int)&lbl_821CA45C;
-    *(unsigned int *)((&lbl_83265A28)) = (unsigned int)(r9);
-    r6 = (r9 & 0x7FFFFFu);
-    r9 = (unsigned int)&lbl_821CA45C;
-    *(float *)(((char *)(r31) + (116))) = (float)(f31);
-    r7 = r6 | 0x3F800000u;
-    r6 = r11;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r7);
-    f10 = (double)(*(const float *)((stack + (80))));
-    r7 = r11;
-    f0 = (double)(*(const float *)(((char *)(r9) + (4))));
-    r9 = 0;
-    f10 = (double)(float)(f10 - f0);
-    r3 = r31;
-    f10 = (double)(float)(f10 * f11 + f13);
-    *(float *)(((char *)(r31) + (112))) = (float)(f10);
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_83265A28)));
-    r11 = (unsigned int)((int)r11 * (int)r10);
-    r11 = r11 + r7;
-    r6 = (r11 & 0x7FFFFFu);
-    *(unsigned int *)((&lbl_83265A28)) = (unsigned int)(r11);
-    *(float *)(((char *)(r31) + (128))) = (float)(f30);
-    r11 = r6 | 0x3F800000u;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    f10 = (double)(*(const float *)((stack + (80))));
-    f10 = (double)(float)(f10 - f0);
-    f13 = (double)(float)(f10 * f11 + f13);
-    *(float *)(((char *)(r31) + (120))) = (float)(f13);
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_83265A28)));
-    r11 = (unsigned int)((int)r11 * (int)r10);
-    r11 = r11 + r7;
-    r10 = (r11 & 0x7FFFFFu);
-    *(unsigned int *)((&lbl_83265A28)) = (unsigned int)(r11);
-    *(float *)(((char *)(r31) + (96))) = (float)(f29);
-    r11 = r10 | 0x3F800000u;
-    *(float *)(((char *)(r31) + (100))) = (float)(f23);
-    *(float *)(((char *)(r31) + (108))) = (float)(f22);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r11);
-    f13 = (double)(*(const float *)((stack + (80))));
-    f0 = (double)(float)(f13 - f0);
-    *(float *)(((char *)(r31) + (104))) = (float)(f22);
-    f0 = (double)(float)(f12 * f0 + f29);
-    *(float *)(((char *)(r31) + (92))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (296))));
-    *(unsigned int *)(((char *)(r31) + (136))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r30) + (296))) = (unsigned int)(r31);
-    *(unsigned char *)(((char *)(r30) + (284))) = (unsigned char)(r9);
-    r12 = ((unsigned int)stack) + (-40);
-    r3 = (unsigned int)__restfpr_22(r3, r4);
-    return;
+    lbl_83265A28 = lbl_83265A28 * 1664525 + 1013904223;
+    u.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return u.value - 1.0f;
+}
+
+static __forceinline float randomRange(float lo, float hi)
+{
+    return randomUnit() * (hi - lo) + lo;
+}
+
+Cloud_825CD858 *fn_825CD858(Clouds_825CD858 *self, const void *texture, const __vector4 *matrix, float width,
+                            float height, float r, float g, float b, float a, float radius, float low,
+                            float high, float scale)
+{
+    Cloud_825CD858 *node;
+    if (!self->initialized)
+        fn_825CDA68(self);
+    while (self->locked)
+        fn_82A1F2B8("Warning: Blocking on critical section in volumetric clouds!\n");
+    self->locked = 1;
+    node = (Cloud_825CD858 *)fn_82522D98(sizeof(*node));
+    node->transform[0] = matrix[0];
+    node->transform[1] = matrix[1];
+    node->transform[2] = matrix[2];
+    node->transform[3] = matrix[3];
+    node->color[0] = r;
+    node->color[1] = g;
+    node->color[2] = b;
+    node->color[3] = a;
+    node->halfWidth = width * 0.5f;
+    node->halfHeight = height * 0.5f;
+    node->age = 0.0f;
+    node->texture = texture ? fn_825CE590(self, texture) : 0;
+    node->x = randomRange(-radius, radius);
+    node->y = 0.0f;
+    node->z = randomRange(-radius, radius);
+    node->radius = radius;
+    node->speed = (high - low) * randomUnit() + low;
+    node->minSpeed = low;
+    node->maxSpeed = high;
+    node->scale = node->targetScale = scale;
+    node->next = self->head;
+    self->head = node;
+    self->locked = 0;
+    return node;
 }

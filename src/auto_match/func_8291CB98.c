@@ -1,202 +1,139 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned char byte;
 
-extern unsigned int DAT_8202e47f;
-extern int LZCOUNT();
-extern unsigned int UNK_8202e47b;
-extern void fn_8265C940();
-extern int fn_8291C6F8();
-extern int fn_82F67F88();
-extern unsigned int lbl_8202E478;
-extern unsigned int lbl_8202E47C;
+typedef struct Pixel {
+    float r, g, b, a;
+} Pixel;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Image {
+    unsigned format;
+    Pixel *data;
+    void *palette;
+    unsigned width, height, depth;
+    unsigned box[6];
+    unsigned pitch, slicePitch;
+    int ownsData;
+} Image;
 
-undefined8 fn_8291CB98(undefined4 *param_1,byte *param_2,uint param_3)
+extern const byte lbl_8202E47C[], lbl_8202E478[];
+extern int memcmp(const void *, const void *, unsigned);
+extern int fn_8291C6F8(char *, unsigned, const byte *);
+extern int fn_82F67F88(const char *, const char *, ...);
+extern void *fn_8265C940(unsigned, unsigned);
 
+static __forceinline unsigned lineLength(const byte *p, unsigned size)
 {
-  byte bVar1;
-  byte bVar2;
-  int iVar4;
-  ulonglong uVar3;
-  longlong lVar5;
-  int *piVar6;
-  byte *pbVar7;
-  byte *pbVar8;
-  uint uVar9;
-  int *piVar10;
-  int iVar11;
-  uint uVar12;
-  uint uVar13;
-  uint uStack_260;
-  int aiStack_25c [6];
-  float fStack_244;
-  undefined1 auStack_240 [256];
-  undefined1 auStack_140 [256];
-  
-  if (3 < param_3) {
-    pbVar8 = &lbl_8202E47C;
-    pbVar7 = param_2;
-    do {
-      bVar1 = *pbVar8;
-      bVar2 = *pbVar7;
-      if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-      pbVar8 = pbVar8 + 1;
-      pbVar7 = pbVar7 + 1;
-    } while (pbVar8 != &DAT_8202e47f);
-    if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) == 0) {
-      iVar11 = 0;
-    }
-    else {
-      pbVar8 = &lbl_8202E478;
-      pbVar7 = param_2;
-      do {
-        bVar1 = *pbVar8;
-        bVar2 = *pbVar7;
-        if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-        pbVar8 = pbVar8 + 1;
-        pbVar7 = pbVar7 + 1;
-      } while (pbVar8 != &UNK_8202e47b);
-      if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) != 0) {
-        return 0xffffffff80004005;
-      }
-      iVar11 = 1;
-    }
-    param_3 = param_3 - 3;
-    param_2 = param_2 + 3;
-    uVar12 = 0x100;
-    if (param_3 < 0x101) {
-      uVar12 = param_3;
-    }
-    uVar13 = 0;
-    if (uVar12 != 0) {
-      do {
-        if (param_2[uVar13] == 10) goto LAB_8291cc70;
-        uVar13 = uVar13 + 1;
-      } while (uVar13 < uVar12);
-    }
-    uVar13 = 0;
-LAB_8291cc70:
-    if (uVar13 != 0) {
-      fn_8291C6F8(auStack_240,uVar13 + 1,param_2);
-      iVar4 = fn_82F67F88(auStack_240,0xffffffff8202e470,aiStack_25c,&uStack_260,auStack_140);
-      if (iVar4 == 2) {
-        uVar12 = (param_3 - uVar13) - 1;
-        param_2 = param_2 + uVar13 + 1;
-        if (uVar12 != 0) {
-          uVar13 = 0x100;
-          if (uVar12 < 0x101) {
-            uVar13 = uVar12;
-          }
-          uVar9 = 0;
-          if (uVar13 != 0) {
-            do {
-              if (param_2[uVar9] == 10) goto LAB_8291ccf8;
-              uVar9 = uVar9 + 1;
-            } while (uVar9 < uVar13);
-          }
-          uVar9 = 0;
-LAB_8291ccf8:
-          if (uVar9 != 0) {
-            fn_8291C6F8(auStack_240,uVar9 + 1,param_2);
-            iVar4 = fn_82F67F88(auStack_240,0xffffffff8202e468,&fStack_244,auStack_140);
-            if ((iVar4 == 1) &&
-               ((((uint)LZCOUNT(iVar11) >> 4 & 2) + 1) * aiStack_25c[0] * uStack_260 * 4 <=
-                (uVar12 - uVar9) - 1)) {
-              param_1[3] = aiStack_25c[0];
-              param_1[4] = uStack_260;
-              param_1[5] = 1;
-              param_1[0xc] = aiStack_25c[0] << 4;
-              *param_1 = 0x1a22aaa6;
-              uVar3 = (longlong)(aiStack_25c[0] << 4) * (longlong)(int)uStack_260;
-              param_1[0xd] = 0;
-              param_1[0xe] = 1;
-              fn_8265C940((int)uVar3,0x24810000);
-              param_1[1] = (int)uVar3;
-              if ((uVar3 & 0xffffffff) != 0) {
-                lVar5 = (ulonglong)uStack_260 - 1;
-                if (-1 < lVar5) {
-                  param_2 = param_2 + (uVar9 - 3);
-                  do {
-                    piVar10 = (int *)((int)lVar5 * aiStack_25c[0] * 0x10 + param_1[1]);
-                    piVar6 = piVar10 + aiStack_25c[0] * 4;
-                    if (iVar11 == 0) {
-                      if (fStack_244 < 0.0) {
-                        for (; piVar10 != piVar6; piVar10 = piVar10 + 4) {
-                          *piVar10 = *(int *)(param_2 + 4);
-                          piVar10[1] = *(int *)(param_2 + 8);
-                          param_2 = param_2 + 0xc;
-                          piVar10[2] = *(int *)param_2;
-                          piVar10[3] = 0x3f800000;
-                        }
-                      }
-                      else {
-                        for (; piVar10 != piVar6; piVar10 = piVar10 + 4) {
-                          uVar12 = *(uint *)(param_2 + 4);
-                          *piVar10 = (uVar12 * 0x10000 + (uVar12 & 0xff00)) * 0x100 +
-                                     (uVar12 >> 8 & 0xff00) + (uVar12 >> 0x18);
-                          uVar12 = *(uint *)(param_2 + 8);
-                          piVar10[1] = (uVar12 * 0x10000 + (uVar12 & 0xff00)) * 0x100 +
-                                       (uVar12 >> 8 & 0xff00) + (uVar12 >> 0x18);
-                          uVar12 = *(uint *)(param_2 + 0xc);
-                          piVar10[3] = 0x3f800000;
-                          param_2 = param_2 + 0xc;
-                          piVar10[2] = (uVar12 * 0x10000 + (uVar12 & 0xff00)) * 0x100 +
-                                       (uVar12 >> 8 & 0xff00) + (uVar12 >> 0x18);
-                        }
-                      }
-                    }
-                    else if (fStack_244 < 0.0) {
-                      for (; piVar10 != piVar6; piVar10 = piVar10 + 4) {
-                        iVar4 = *(int *)(param_2 + 4);
-                        param_2 = param_2 + 4;
-                        piVar10[2] = iVar4;
-                        piVar10[1] = iVar4;
-                        *piVar10 = iVar4;
-                        piVar10[3] = 0x3f800000;
-                      }
-                    }
-                    else {
-                      for (; piVar10 != piVar6; piVar10 = piVar10 + 4) {
-                        uVar12 = *(uint *)(param_2 + 4);
-                        param_2 = param_2 + 4;
-                        piVar10[3] = 0x3f800000;
-                        iVar4 = (uVar12 * 0x10000 + (uVar12 & 0xff00)) * 0x100 +
-                                (uVar12 >> 8 & 0xff00) + (uVar12 >> 0x18);
-                        piVar10[2] = iVar4;
-                        piVar10[1] = iVar4;
-                        *piVar10 = iVar4;
-                      }
-                    }
-                    lVar5 = lVar5 + -1;
-                  } while (-1 < lVar5);
+    unsigned i, limit = size > 256 ? 256 : size;
+    for (i = 0; i < limit; i++)
+        if (p[i] == '\n')
+            return i;
+    return 0;
+}
+
+typedef union FloatBits {
+    float f;
+    unsigned u;
+} FloatBits;
+
+static __forceinline float swapFloat(float value)
+{
+    FloatBits bits;
+
+    unsigned x;
+    bits.f = value;
+    x = bits.u;
+    bits.u = (((x << 16) + (x & 0xff00)) << 8) + ((x >> 8) & 0xff00) + (x >> 24);
+    return bits.f;
+}
+
+/* Read a portable float map. Rows in the file are ordered bottom to top. */
+int fn_8291CB98(Image *img, const byte *p, unsigned size)
+{
+    unsigned width, height, bytes;
+    int len;
+    int gray, swap, y;
+    float scale;
+    char line[256], extra[256];
+    const float *src;
+    if (size <= 3)
+        return 0x80004005;
+    if (!memcmp(lbl_8202E47C, p, 3))
+        gray = 0;
+    else if (!memcmp(lbl_8202E478, p, 3))
+        gray = 1;
+    else
+        return 0x80004005;
+    p += 3;
+    size -= 3;
+    len = lineLength(p, size);
+    if (!len)
+        return 0x80004005;
+    fn_8291C6F8(line, len + 1, p);
+    if (fn_82F67F88(line, "%u %u%s", &width, &height, extra) != 2)
+        return 0x80004005;
+    size -= len + 1;
+    p += len + 1;
+    if (!size)
+        return 0x80004005;
+    len = lineLength(p, size);
+    if (!len)
+        return 0x80004005;
+    fn_8291C6F8(line, len + 1, p);
+    if (fn_82F67F88(line, "%f%s", &scale, extra) != 1)
+        return 0x80004005;
+    swap = scale < 0.0f ? 0 : 1;
+    size -= len + 1;
+    p += len + 1;
+    if (size < (1 + 2 * !gray) * width * height * 4)
+        return 0x80004005;
+    img->width = width;
+    img->height = height;
+    img->depth = 1;
+    img->pitch = width * 16;
+    bytes = img->pitch * height;
+    img->format = 0x1a22aaa6;
+    img->slicePitch = 0;
+    img->ownsData = 1;
+    img->data = fn_8265C940(bytes, 0x24810000);
+    if (!img->data)
+        return 0x8007000e;
+    src = (const float *)p;
+    for (y = height - 1; y >= 0; --y) {
+        Pixel *dst = img->data + y * width, *end = dst + width;
+        if (gray) {
+            if (swap) {
+                while (dst != end) {
+                    dst->r = dst->g = dst->b = swapFloat(src[0]);
+                    src++;
+                    dst->a = 1.0f;
+                    ++dst;
                 }
-                return 0;
-              }
-              return 0xffffffff8007000e;
+            } else {
+                while (dst != end) {
+                    dst->r = dst->g = dst->b = src[0];
+                    src++;
+                    dst->a = 1.0f;
+                    ++dst;
+                }
             }
-          }
+        } else if (swap) {
+            while (dst != end) {
+                dst->r = swapFloat(src[0]);
+                dst->g = swapFloat(src[1]);
+                dst->b = swapFloat(src[2]);
+                src += 3;
+                dst->a = 1.0f;
+                ++dst;
+            }
+        } else {
+            while (dst != end) {
+                dst->r = src[0];
+                dst->g = src[1];
+                dst->b = src[2];
+                src += 3;
+                dst->a = 1.0f;
+                ++dst;
+            }
         }
-      }
     }
-  }
-  return 0xffffffff80004005;
+    return 0;
 }

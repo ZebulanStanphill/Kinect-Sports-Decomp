@@ -1,240 +1,222 @@
-typedef unsigned char bool;
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_94;
-extern unsigned int *auStack_b0;
-extern int fn_8267B890();
-extern int fn_8267BE38();
-extern int fn_8267C498();
-extern int fn_8267C4C8();
-extern int fn_8267C4F0();
-extern int fn_82683F88();
-extern int fn_826841C0();
-extern int fn_826861C8();
-extern int fn_82686CA8();
-extern int fn_82687270();
-extern int fn_826874B8();
-extern int fn_82687570();
-extern int fn_82687AB8();
-extern int fn_8268B330();
-extern int fn_8268B610();
-extern int fn_8268B8E8();
-extern int fn_8268BC50();
-extern int fn_8268C750();
-extern int fn_826D7220();
-extern int fn_826F3698();
-extern int fn_826F3700();
-extern int fn_8278AF50();
-extern unsigned int iStack_70;
-extern unsigned int iStack_78;
-extern unsigned int iStack_a8;
-extern unsigned int lbl_831E7E64;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_74;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
-extern unsigned int uStack_98;
-extern unsigned int uStack_9c;
-extern unsigned int uStack_a4;
-extern unsigned __int64 storeWordConditionalIndexed();
+typedef unsigned int String;
 
+typedef struct Handle {
+    int kind;
+    void *resource;
+} Handle;
 
-unsigned __int64 fn_826F38B0(unsigned __int64 param_1,int param_2,int *param_3,int param_4)
+typedef struct KeyOps {
+    void (*ops[2])(void);
+    void (*release)(void *, void *);
+} KeyOps;
 
+typedef struct Key {
+    KeyOps **ops;
+    void *data;
+} Key;
+
+typedef struct Location {
+    int kind;
+    String path, base;
+} Location;
+
+typedef struct Source {
+    char pad[16];
+    String path;
+    int format;
+    int type;
+    String exportName;
+} Source;
+
+typedef struct Image {
+    int pad[2];
+    int format;
+    int *formatInfo;
+    String path;
+} Image;
+
+typedef struct Request {
+    int kind, type;
+    const char *name;
+    int flags;
+    Image *image;
+    void *opener, *handlers, *log, *user, *registry, *heap;
+    unsigned char useConfig;
+} Request;
+
+typedef struct Loader {
+    void *reserved;
+    void *(*load)(void *, Request *);
+} Loader;
+
+typedef struct Builder {
+    void *reserved;
+    void (*build)(void *, String *, Location *);
+} Builder;
+
+typedef struct Config {
+    int pad[2];
+    void *opener;
+    Builder **builder;
+    Loader **loader;
+} Config;
+
+typedef struct Cache {
+    char pad[0x2c];
+    void *heap;
+} Cache;
+
+typedef struct Context {
+    int pad[2];
+    Config *config;
+    char *log;
+    int pad10[2];
+    int mode;
+    int pad1c;
+    void *handlers, *user;
+    int pad28;
+    void *registry;
+    int pad30[2];
+    Cache *cache;
+    int pad3c;
+    String base;
+    unsigned char useConfig;
+} Context;
+
+extern void *lbl_831E7E64;
+extern const char lbl_82196582[];
+extern void *fn_8267B890(void *, unsigned, int);
+extern Image *fn_826F3698(void *, Source *);
+extern void fn_8268C750(String *, String *);
+extern void fn_826841C0(String *, Location *);
+extern void fn_8278AF50(Key *, Image *, void *, Loader **, void *);
+extern void fn_8268B330(String *);
+extern int fn_82687AB8(Cache *, Handle *, Key *);
+extern void *fn_826F3700(void *, void *, Key *, int);
+extern void fn_826874B8(void *, void *);
+extern void fn_8268B8E8(String *, const char *);
+extern void fn_8268BC50(String *, String *);
+extern void fn_8268B610(String *, const char *, int);
+extern void fn_82687570(void *, const char *);
+extern void fn_8267C498(void *);
+extern void *fn_82686CA8(Handle *);
+extern const char *fn_826861C8(void *);
+extern void fn_82683F88(void *, const char *, ...);
+extern void fn_82687270(void *);
+extern void fn_8267C4F0(void *);
+extern void fn_8267C4C8(void *);
+extern void fn_8267BE38(void *);
+extern void fn_826D7220(Location *);
+extern long _InterlockedExchangeAdd(volatile long *, long);
+
+static __forceinline const char *text(String str)
 {
-  bool bVar1;
-  int *piVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  int iVar7;
-  int iVar8;
-  unsigned __int64 uVar6;
-  __int64 lVar9;
-  unsigned int *puVar10;
-  int iVar11;
-  unsigned __int64 uVar12;
-  unsigned __int64 uVar13;
-  char in_RESERVE;
-  unsigned char bVar14;
-  unsigned int auStack_b0;
-  struct { int first; unsigned int second; } stack_pair_a8;
-
-  int *piStack_a0;
-  unsigned int uStack_9c;
-  unsigned int uStack_98;
-  unsigned char auStack_94 [4];
-  unsigned char auStack_90 [16];
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  int iStack_78;
-  unsigned int uStack_74;
-  int iStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned char uStack_54;
-  
-  uVar5 = fn_8267B890(lbl_831E7E64,0x20,0);
-  uVar12 = 0;
-  if ((uVar5 & 0xffffffff) == 0) {
-    iVar7 = 0;
-  }
-  else {
-    iVar7 = fn_826F3698(uVar5,param_2);
-  }
-  if ((*(int *)(iVar7 + 8) == 1) && (*(unsigned int **)(iVar7 + 0xc) != (unsigned int *)0x0)) {
-    *(unsigned int *)(iVar7 + 8) = **(unsigned int **)(iVar7 + 0xc);
-  }
-  uStack_98 = 2;
-  fn_8268C750(auStack_94,param_2 + 0x10);
-  fn_8268C750(auStack_90,param_4 + 0x40);
-  iVar11 = iVar7 + 0x10;
-  piVar2 = *(int **)(*(int *)(param_4 + 8) + 0xc);
-  if (piVar2 == (int *)0x0) {
-    fn_826841C0(iVar11,&uStack_98);
-  }
-  else {
-    (**(int (***)())(*piVar2 + 4))(piVar2,iVar11,&uStack_98);
-  }
-  uVar3 = *(unsigned int *)(*(int *)(param_4 + 0x38) + 0x2c);
-  fn_8278AF50(&piStack_a0,iVar7,*(unsigned int *)(*(int *)(param_4 + 8) + 8),
-                  *(unsigned int *)(*(int *)(param_4 + 8) + 0x10),uVar3);
-  fn_8268B330(&auStack_b0);
-  stack_pair_a8.first = 0;
-  stack_pair_a8.second = 0;
-  uVar5 = 0;
-  iVar8 = fn_82687AB8(*(unsigned int *)(param_4 + 0x38),&stack_pair_a8.first,&piStack_a0);
-  if (iVar8 == 3) {
-    uStack_7c = *(unsigned int *)(param_2 + 0x18);
-    uStack_68 = *(unsigned int *)(param_4 + 0x20);
-    uStack_64 = *(unsigned int *)(param_4 + 0xc);
-    uStack_60 = *(unsigned int *)(param_4 + 0x24);
-    uStack_5c = *(unsigned int *)(param_4 + 0x2c);
-    bVar1 = *(char *)(param_4 + 0x44) == '\0';
-    bVar14 = bVar1 << 1;
-    uStack_74 = 1;
-    uStack_80 = 2;
-    uStack_6c = *(unsigned int *)(*(int *)(param_4 + 8) + 8);
-    if ((!bVar1) || (uStack_54 = 0, *(int *)(param_4 + 0x18) != 0)) {
-      uStack_54 = 1;
-    }
-    uVar13 = 0;
-    iStack_78 = (*(unsigned int *)(param_2 + 0x1c) & 0xfffffffc) + 8;
-    piVar2 = *(int **)(*(int *)(param_4 + 8) + 0x10);
-    iStack_70 = iVar7;
-    uStack_58 = uVar3;
-    if (piVar2 == (int *)0x0) {
-LAB_826f3adc:
-      fn_8268B8E8(&auStack_b0,0xffffffff8200db58);
-      fn_8268BC50(&auStack_b0,iVar11);
-      fn_8268B610(&auStack_b0,0xffffffff820060d0,0xffffffffffffffff);
-      fn_82687570(stack_pair_a8.second,((unsigned __int64)auStack_b0 & 0xfffffffc) + 8);
-    }
-    else {
-      uVar13 = (**(int (***)())(*piVar2 + 4))(piVar2,&uStack_80);
-      bVar14 = (uVar13 == 0) << 1;
-      if (uVar13 == 0) goto LAB_826f3adc;
-      uVar5 = fn_8267B890(uStack_58,0x1c,0);
-      bVar1 = (uVar5 & 0xffffffff) == 0;
-      bVar14 = bVar1 << 1;
-      if (bVar1) {
-        uVar5 = 0;
-      }
-      else {
-        uVar5 = fn_826F3700(uVar5,uVar13,&piStack_a0,uStack_7c);
-      }
-      if ((uVar5 & 0xffffffff) == 0) goto LAB_826f3adc;
-      fn_826874B8(stack_pair_a8.second);
-    }
-    if ((uVar13 & 0xffffffff) != 0) {
-      fn_8267C498(uVar13);
-    }
-LAB_826f3b70:
-    if ((uVar5 & 0xffffffff) == 0) {
-      fn_82683F88((unsigned __int64)*(unsigned int *)(param_4 + 0xc) + 0xc,0xffffffff8200db4c,
-                        ((unsigned __int64)auStack_b0 & 0xfffffffc) + 8);
-      if (stack_pair_a8.first == 1) {
-        fn_82687270(stack_pair_a8.second);
-      }
-      else if (1 < stack_pair_a8.first) {
-        fn_8267C4F0(stack_pair_a8.second);
-      }
-      lVar9 = ((unsigned __int64)auStack_b0 & 0xfffffffc) + 4;
-      do {
-        puVar10 = (unsigned int *)lVar9;
-        uVar5 = (unsigned __int64)*puVar10;
-        if (in_RESERVE != '\0') {
-          uVar4 = storeWordConditionalIndexed(uVar5 - 1,0,lVar9);
-          *puVar10 = uVar4;
-          bVar14 = 2;
-        }
-      } while (!(bool)(bVar14 >> 1 & 1));
-      if (uVar5 == 1) {
-        fn_8267BE38();
-      }
-      if (piStack_a0 != (int *)0x0) {
-        (**(int (***)())(*piStack_a0 + 8))(piStack_a0,uStack_9c);
-      }
-      goto LAB_826f3c1c;
-    }
-  }
-  else {
-    uVar5 = fn_82686CA8(&stack_pair_a8.first);
-    bVar14 = (uVar5 == 0) << 1;
-    if (uVar5 == 0) {
-      if (stack_pair_a8.first < 2) {
-        uVar6 = 0xffffffff82196582;
-      }
-      else {
-        uVar6 = fn_826861C8(stack_pair_a8.second);
-      }
-      fn_8268B8E8(&auStack_b0,uVar6);
-      goto LAB_826f3b70;
-    }
-  }
-  fn_8267C4C8(uVar5);
-  if (*param_3 != 0) {
-    fn_82687270();
-  }
-  *param_3 = (int)uVar5;
-  if ((uVar5 & 0xffffffff) != 0) {
-    fn_82687270(uVar5);
-  }
-  if (stack_pair_a8.first == 1) {
-    fn_82687270(stack_pair_a8.second);
-  }
-  else if (1 < stack_pair_a8.first) {
-    fn_8267C4F0(stack_pair_a8.second);
-  }
-  lVar9 = ((unsigned __int64)auStack_b0 & 0xfffffffc) + 4;
-  do {
-    puVar10 = (unsigned int *)lVar9;
-    uVar5 = (unsigned __int64)*puVar10;
-    if (in_RESERVE != '\0') {
-      uVar4 = storeWordConditionalIndexed(uVar5 - 1,0,lVar9);
-      *puVar10 = uVar4;
-      bVar14 = 2;
-    }
-  } while (!(bool)(bVar14 >> 1 & 1));
-  if (uVar5 == 1) {
-    fn_8267BE38();
-  }
-  if (piStack_a0 != (int *)0x0) {
-    (**(int (***)())(*piStack_a0 + 8))(piStack_a0,uStack_9c);
-  }
-  uVar12 = 1;
-LAB_826f3c1c:
-  fn_826D7220(&uStack_98);
-  fn_8267C498(iVar7);
-  return uVar12;
+    return (const char *)(str & ~3u) + 8;
 }
 
+static __forceinline void cleanup(Handle *handle, String *error, Key *key)
+{
+    long *block;
+    if (handle->kind == 1)
+        fn_82687270(handle->resource);
+    else if (handle->kind >= 2)
+        fn_8267C4F0(handle->resource);
+    block = (long *)(*error & ~3u);
+    if (_InterlockedExchangeAdd(block + 1, -1) - 1 == 0)
+        fn_8267BE38(block);
+    if (key->ops)
+        (*key->ops)->release(key->ops, key->data);
+}
+
+unsigned char fn_826F38B0(void *self, Source *source, void **out, Context *ctx)
+{
+    void *mem = fn_8267B890(lbl_831E7E64, 32, 0);
+    Image *image = mem ? fn_826F3698(mem, source) : 0;
+    Location location;
+    Key key;
+    String error;
+    Handle handle;
+    void *heap, *result;
+    Builder **builder;
+    if (image->format == 1 && image->formatInfo)
+        image->format = *image->formatInfo;
+    location.kind = 2;
+    fn_8268C750(&location.path, &source->path);
+    fn_8268C750(&location.base, &ctx->base);
+    builder = ctx->config->builder;
+    if (!builder)
+        fn_826841C0(&image->path, &location);
+    else
+        (*builder)->build(builder, &image->path, &location);
+    heap = ctx->cache->heap;
+    fn_8278AF50(&key, image, ctx->config->opener, ctx->config->loader, heap);
+    fn_8268B330(&error);
+    handle.kind = 0;
+    handle.resource = 0;
+    result = 0;
+    if (fn_82687AB8(ctx->cache, &handle, &key) == 3) {
+        Request req;
+        void *loaded;
+        Loader **loader;
+        req.handlers = 0;
+        req.log = 0;
+        req.user = 0;
+        req.registry = 0;
+        req.opener = 0;
+        req.type = source->type;
+        req.name = 0;
+        req.flags = 1;
+        req.useConfig = 0;
+        req.kind = 2;
+        req.heap = heap;
+        req.image = image;
+        req.opener = ctx->config->opener;
+        req.handlers = ctx->handlers;
+        req.log = ctx->log;
+        req.user = ctx->user;
+        req.registry = ctx->registry;
+        req.useConfig = ctx->useConfig || ctx->mode;
+        req.name = text(source->exportName);
+        loaded = 0;
+        loader = ctx->config->loader;
+        if (loader)
+            loaded = (*loader)->load(loader, &req);
+        if (loaded) {
+            void *resource;
+            mem = fn_8267B890(req.heap, 28, 0);
+            resource = mem ? fn_826F3700(mem, loaded, &key, req.type) : 0;
+            result = resource;
+        }
+        if (result)
+            fn_826874B8(handle.resource, result);
+        else {
+            fn_8268B8E8(&error, "Failed to load image '");
+            fn_8268BC50(&error, &image->path);
+            fn_8268B610(&error, "'", -1);
+            fn_82687570(handle.resource, text(error));
+        }
+        if (loaded)
+            fn_8267C498(loaded);
+    } else {
+        result = fn_82686CA8(&handle);
+        if (!result)
+            fn_8268B8E8(&error, handle.kind >= 2 ? fn_826861C8(handle.resource) : lbl_82196582);
+    }
+    if (!result) {
+        fn_82683F88(ctx->log + 12, "Error: %s\n", text(error));
+        cleanup(&handle, &error, &key);
+        fn_826D7220(&location);
+        fn_8267C498(image);
+        return 0;
+    }
+    fn_8267C4C8(result);
+    if (*out)
+        fn_82687270(*out);
+    *out = result;
+    if (result)
+        fn_82687270(result);
+    cleanup(&handle, &error, &key);
+    fn_826D7220(&location);
+    fn_8267C498(image);
+    return 1;
+}

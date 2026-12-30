@@ -1,234 +1,78 @@
-#include "xdk/vectorintrinsics.h"
-
+// Stable radix sort on the first two bytes, low byte first.
 void __dcbt(int offset, const void *base);
 
-void fn_83082E08(unsigned int r3, unsigned int r4, unsigned int r5)
-{
-    __declspec(align(16)) unsigned char stack_buf[4336];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r12, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    unsigned int ctr;
+typedef union {
+    unsigned int word;
 
-    r12 = (unsigned int)(*(const unsigned __int64 *)((stack + (-4096))));
-    r11 = 64;
-    r10 = ((unsigned int)stack) + (2060);
-    ctr = r11;
-    r11 = 0;
-L_83082E28:
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r10) + (8))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r10) + (12))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r10) + (16))) = (unsigned int)(r11);
-    r10 = (unsigned int)(((char *)(r10) + (16)));
-    if (--ctr != 0) goto L_83082E28;
-    r9 = 64;
-    r10 = ((unsigned int)stack) + (3084);
-    ctr = r9;
-L_83082E48:
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r10) + (8))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r10) + (12))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r10) + (16))) = (unsigned int)(r11);
-    r10 = (unsigned int)(((char *)(r10) + (16)));
-    if (--ctr != 0) goto L_83082E48;
-    if (((int)(r4) <= (int)(0))) goto L_83082F4C;
-    r9 = r4 + (-1);
-    r10 = r3 + (1024);
-    r9 = (r9 >> 2);
-    r25 = r5 - r3;
-    r9 = r9 + (1);
-    ctr = r9;
-L_83082E7C:
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-1023))));
-    r9 = ((unsigned int)stack) + (2064);
-    r6 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-1024))));
-    r7 = ((unsigned int)stack) + (3088);
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r9))));
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r7))));
-    r31 = r31 + (1);
-    r30 = r30 + (1);
-    *(unsigned int *)(((const char *)(r8) + (int)(r9))) = (unsigned int)(r31);
-    *(unsigned int *)(((const char *)(r6) + (int)(r7))) = (unsigned int)(r30);
-    __dcbt((int)(0), (const void *)(r10));
-    r9 = ((unsigned int)stack) + (2064);
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-1019))));
-    r7 = ((unsigned int)stack) + (3088);
-    r6 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-1020))));
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r9))));
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r7))));
-    r31 = r31 + (1);
-    r30 = r30 + (1);
-    *(unsigned int *)(((const char *)(r8) + (int)(r9))) = (unsigned int)(r31);
-    *(unsigned int *)(((const char *)(r6) + (int)(r7))) = (unsigned int)(r30);
-    __dcbt((int)(r25), (const void *)(r10));
-    r9 = ((unsigned int)stack) + (3088);
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-1016))));
-    r31 = ((unsigned int)stack) + (2064);
-    r6 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-1011))));
-    r29 = ((unsigned int)stack) + (2064);
-    r27 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-1012))));
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (-1015))));
-    r7 = ((unsigned int)stack) + (3088);
-    r27 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r9))));
-    r10 = r10 + (16);
-    r27 = r27 + (1);
-    r26 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r31))));
-    *(unsigned int *)(((const char *)(r8) + (int)(r9))) = (unsigned int)(r27);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r7))));
-    r26 = r26 + (1);
-    *(unsigned int *)(((const char *)(r30) + (int)(r31))) = (unsigned int)(r26);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r28) + (int)(r29))));
-    r9 = r9 + (1);
-    r8 = r8 + (1);
-    *(unsigned int *)(((const char *)(r28) + (int)(r29))) = (unsigned int)(r9);
-    *(unsigned int *)(((const char *)(r6) + (int)(r7))) = (unsigned int)(r8);
-    if (--ctr != 0) goto L_83082E7C;
-L_83082F4C:
-    r10 = 51;
-    *(unsigned int *)((stack + (1040))) = (unsigned int)(r5);
-    *(unsigned int *)((stack + (16))) = (unsigned int)(r3);
-    r29 = ((unsigned int)stack) + (2064);
-    r28 = ((unsigned int)stack) + (1040);
-    r27 = ((unsigned int)stack) + (1044);
-    ctr = r10;
-L_83082F68:
-    r8 = ((unsigned int)stack) + (3088);
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r29))));
-    r6 = ((unsigned int)stack) + (16);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r28))));
-    r31 = ((unsigned int)stack) + (2068);
-    r9 = (r7 << 2);
-    r30 = ((unsigned int)stack) + (3092);
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r8))));
-    r26 = ((unsigned int)stack) + (2072);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r6))));
-    r10 = r9 + r10;
-    r7 = (r7 << 2);
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r31))));
-    r25 = ((unsigned int)stack) + (2076);
-    *(unsigned int *)(((const char *)(r11) + (int)(r27))) = (unsigned int)(r10);
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r30))));
-    r9 = r7 + r8;
-    r8 = (r31 << 2);
-    r26 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r26))));
-    r7 = (r30 << 2);
-    r31 = ((unsigned int)stack) + (2080);
-    r6 = ((unsigned int)stack) + (3096);
-    r25 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r25))));
-    r22 = ((unsigned int)stack) + (1048);
-    r24 = ((unsigned int)stack) + (3100);
-    r10 = r8 + r10;
-    r8 = r7 + r9;
-    r21 = (unsigned int)(*(const unsigned int *)(((const char *)(r31) + (int)(r11))));
-    r30 = ((unsigned int)stack) + (3104);
-    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r6))));
-    r7 = (r26 << 2);
-    *(unsigned int *)(((const char *)(r11) + (int)(r22))) = (unsigned int)(r10);
-    r24 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r24))));
-    r31 = (r25 << 2);
-    r7 = r7 + r10;
-    r23 = ((unsigned int)stack) + (20);
-    r10 = ((unsigned int)stack) + (24);
-    r26 = (unsigned int)(*(const unsigned int *)(((const char *)(r30) + (int)(r11))));
-    r25 = ((unsigned int)stack) + (1052);
-    r6 = (r6 << 2);
-    r30 = (r24 << 2);
-    r24 = ((unsigned int)stack) + (28);
-    *(unsigned int *)(((const char *)(r11) + (int)(r23))) = (unsigned int)(r9);
-    r6 = r6 + r8;
-    *(unsigned int *)(((const char *)(r11) + (int)(r10))) = (unsigned int)(r8);
-    r31 = r31 + r7;
-    *(unsigned int *)(((const char *)(r11) + (int)(r25))) = (unsigned int)(r7);
-    r30 = r30 + r6;
-    r23 = ((unsigned int)stack) + (1056);
-    r22 = ((unsigned int)stack) + (32);
-    *(unsigned int *)(((const char *)(r11) + (int)(r24))) = (unsigned int)(r6);
-    r9 = (r21 << 2);
-    r8 = ((unsigned int)stack) + (1060);
-    r10 = (r26 << 2);
-    r7 = ((unsigned int)stack) + (36);
-    *(unsigned int *)(((const char *)(r11) + (int)(r23))) = (unsigned int)(r31);
-    r6 = r9 + r31;
-    *(unsigned int *)(((const char *)(r11) + (int)(r22))) = (unsigned int)(r30);
-    r10 = r10 + r30;
-    *(unsigned int *)(((const char *)(r8) + (int)(r11))) = (unsigned int)(r6);
-    *(unsigned int *)(((const char *)(r11) + (int)(r7))) = (unsigned int)(r10);
-    r11 = r11 + (20);
-    if (--ctr != 0) goto L_83082F68;
-    if (((int)(r4) <= (int)(0))) goto L_830831A4;
-    r10 = r4 + (-1);
-    r11 = r3 + (-4);
-    r10 = (r10 >> 2);
-    r10 = r10 + (1);
-    ctr = r10;
-L_83083080:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (5))));
-    r29 = ((unsigned int)stack) + (1040);
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (9))));
-    r30 = ((unsigned int)stack) + (1040);
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (17))));
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (13))));
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r3 = ((unsigned int)stack) + (1040);
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r29))));
-    r7 = ((unsigned int)stack) + (1040);
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(((char *)(r11) + (16)));
-    r24 = r10 + (4);
-    *(unsigned int *)(((const char *)(r9) + (int)(r29))) = (unsigned int)(r24);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r31) + (int)(r30))));
-    r29 = r9 + (4);
-    *(unsigned int *)((r10)) = (unsigned int)(r27);
-    *(unsigned int *)(((const char *)(r31) + (int)(r30))) = (unsigned int)(r29);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r3))));
-    r31 = r10 + (4);
-    *(unsigned int *)((r9)) = (unsigned int)(r26);
-    *(unsigned int *)((r10)) = (unsigned int)(r25);
-    *(unsigned int *)(((const char *)(r6) + (int)(r3))) = (unsigned int)(r31);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r7))));
-    r9 = r10 + (4);
-    *(unsigned int *)(((const char *)(r8) + (int)(r7))) = (unsigned int)(r9);
-    *(unsigned int *)((r10)) = (unsigned int)(r28);
-    if (--ctr != 0) goto L_83083080;
-    if (((int)(r4) <= (int)(0))) goto L_830831A4;
-    r10 = r4 + (-1);
-    r11 = r5 + (-4);
-    r10 = (r10 >> 2);
-    r10 = r10 + (1);
-    ctr = r10;
-L_83083120:
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (4))));
-    r31 = ((unsigned int)stack) + (16);
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (8))));
-    r3 = ((unsigned int)stack) + (16);
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (16))));
-    r7 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (12))));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r5 = ((unsigned int)stack) + (16);
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r31))));
-    r7 = ((unsigned int)stack) + (16);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r11 = (unsigned int)(((char *)(r11) + (16)));
-    r26 = r10 + (4);
-    *(unsigned int *)(((const char *)(r9) + (int)(r31))) = (unsigned int)(r26);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r4) + (int)(r3))));
-    r31 = r9 + (4);
-    *(unsigned int *)(((const char *)(r4) + (int)(r3))) = (unsigned int)(r31);
-    *(unsigned int *)((r10)) = (unsigned int)(r29);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r5))));
-    r4 = r10 + (4);
-    *(unsigned int *)((r9)) = (unsigned int)(r28);
-    *(unsigned int *)((r10)) = (unsigned int)(r27);
-    *(unsigned int *)(((const char *)(r6) + (int)(r5))) = (unsigned int)(r4);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r7))));
-    r3 = r10 + (4);
-    *(unsigned int *)(((const char *)(r8) + (int)(r7))) = (unsigned int)(r3);
-    *(unsigned int *)((r10)) = (unsigned int)(r30);
-    if (--ctr != 0) goto L_83083120;
-L_830831A4:
-    return;
+    struct {
+        unsigned char high, low;
+        unsigned short value;
+    };
+} Item_83082E08;
+
+// The caller rounds the count up to a multiple of four.
+void fn_83082E08(Item_83082E08 *items, int count, Item_83082E08 *scratch)
+{
+    int lowCount[256], highCount[256];
+    Item_83082E08 *low[256], *high[256];
+    int i;
+    for (i = 0; i < 256; i += 4) {
+        lowCount[i + 0] = 0;
+        lowCount[i + 1] = 0;
+        lowCount[i + 2] = 0;
+        lowCount[i + 3] = 0;
+    }
+    for (i = 0; i < 256; i += 4) {
+        highCount[i + 0] = 0;
+        highCount[i + 1] = 0;
+        highCount[i + 2] = 0;
+        highCount[i + 3] = 0;
+    }
+    for (i = 0; i < count; i += 4) {
+        ++lowCount[items[i].low];
+        ++highCount[items[i].high];
+        __dcbt(0, items + i + 256);
+        ++lowCount[items[i + 1].low];
+        ++highCount[items[i + 1].high];
+        // Prefetch the corresponding cache line of the scratch buffer.
+        __dcbt((int)(items + i + 256), (void *)((int)scratch - (int)items));
+        ++highCount[items[i + 2].high];
+        ++lowCount[items[i + 2].low];
+        ++lowCount[items[i + 3].low];
+        ++highCount[items[i + 3].high];
+    }
+    low[0] = scratch;
+    high[0] = items;
+    for (i = 0; i < 255; ++i) {
+        low[i + 1] = low[i] + lowCount[i];
+        high[i + 1] = high[i] + highCount[i];
+    }
+    for (i = 0; i < count; i += 4) {
+        unsigned int d0 = items[i + 0].word;
+        unsigned int d1 = items[i + 1].word;
+        unsigned int d2 = items[i + 2].word;
+        unsigned int d3 = items[i + 3].word;
+        unsigned int k0 = items[i + 0].low;
+        unsigned int k1 = items[i + 1].low;
+        unsigned int k2 = items[i + 2].low;
+        unsigned int k3 = items[i + 3].low;
+        low[k0]++->word = d0;
+        low[k1]++->word = d1;
+        low[k2]++->word = d2;
+        low[k3]++->word = d3;
+    }
+    for (i = 0; i < count; i += 4) {
+        unsigned int d0 = scratch[i + 0].word;
+        unsigned int d1 = scratch[i + 1].word;
+        unsigned int d2 = scratch[i + 2].word;
+        unsigned int d3 = scratch[i + 3].word;
+        unsigned int k0 = scratch[i + 0].high;
+        unsigned int k1 = scratch[i + 1].high;
+        unsigned int k2 = scratch[i + 2].high;
+        unsigned int k3 = scratch[i + 3].high;
+        high[k0]++->word = d0;
+        high[k1]++->word = d1;
+        high[k2]++->word = d2;
+        high[k3]++->word = d3;
+    }
 }

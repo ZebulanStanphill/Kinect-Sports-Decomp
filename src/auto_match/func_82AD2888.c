@@ -1,153 +1,103 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Node_82AD2888 Node_82AD2888;
 
-extern int fn_82AA66A8();
-extern int fn_82AC65F0();
-extern void fn_82AD18C0();
-extern unsigned int fn_82AD1978();
-extern int fn_82AD2770();
-extern unsigned int fn_82B841E8();
-extern int fn_82B84290();
-extern void fn_82B8A3A0();
-extern int fn_82B8AC10();
+typedef struct Use_82AD2888 {
+    unsigned pad[2];
+    struct Use_82AD2888 *next;
+    Node_82AD2888 *owner;
+    void *active;
+} Use_82AD2888;
 
-double fn_82AD2888(unsigned int r3, unsigned int r4, double f1, double f2, double f3, double f4)
+typedef struct Link_82AD2888 {
+    unsigned *prev;
+    unsigned next;
+} Link_82AD2888;
+
+struct Node_82AD2888 {
+    unsigned pad;
+    Use_82AD2888 *uses;
+    unsigned flags;
+    unsigned rest[6];
+    Link_82AD2888 link;
+    void *left, *right;
+};
+
+typedef struct {
+    unsigned pad[8], parent, tag, rest[9];
+    unsigned : 9;
+    unsigned special : 1;
+} Input_82AD2888;
+
+extern void *fn_82AD2770(void *, Input_82AD2888 *);
+extern Node_82AD2888 *fn_82B84290(void *, Input_82AD2888 *);
+extern void *fn_82AD18C0(void *, void *, int);
+extern void *fn_82AD1978(Node_82AD2888 *, void *);
+extern Node_82AD2888 *fn_82B8A3A0(void *, int, float, float, float, float);
+extern Node_82AD2888 **fn_82AC65F0(unsigned);
+extern __declspec(noreturn) void fn_82AA66A8(void *, int);
+extern Node_82AD2888 *fn_82B841E8(void *, Input_82AD2888 *, int, int, int, int);
+extern void fn_82B8AC10(void *, Node_82AD2888 *, int, int);
+
+Node_82AD2888 *fn_82AD2888(void *ctx, Input_82AD2888 *in)
 {
-    __declspec(align(16)) unsigned char stack_buf[384];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (76))));
-    r28 = r3;
-    r30 = r4;
-    if (0) goto L_82AD28E0;
-    r3 = (unsigned int)fn_82AD2770(r3, r4);
-    r31 = r3;
-    r4 = r30;
-    r3 = r28;
-    r3 = (unsigned int)fn_82B84290(r3, r4);
-    r27 = r3;
-    r5 = 0;
-    r4 = r31;
-    r3 = r28;
-    fn_82AD18C0(r3, r4, r5);
-    r4 = r3;
-    r3 = r27;
-    r3 = (unsigned int)fn_82AD1978(r3, r4);
-    goto L_82AD2900;
-L_82AD28E0:
-    r4 = 1;
-    f3 = f4;
-    f2 = f4;
-    f1 = f4;
-    fn_82B8A3A0(r3, r4, f1, f2, f3, f4);
-    r27 = r3;
-L_82AD2900:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82AD2914;
-    r3 = 0;
-    goto L_82AD2920;
-L_82AD2914:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (32))));
-    r11 = (r11 & 0xFFFFFFFEu);
-    r3 = r11 + (-40);
-L_82AD2920:
-    r3 = (unsigned int)fn_82AC65F0(r3, r4, r5);
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    if (((r11) == (59))) goto L_82AD2974;
-    if (((r11) == (60))) goto L_82AD296C;
-    if (((r11) == (61))) goto L_82AD2964;
-    if (((r11) == (62))) goto L_82AD295C;
-    r4 = 4800;
-    r3 = r28;
-    r3 = (unsigned int)fn_82AA66A8(r3, r4, r5);
-L_82AD295C:
-    r6 = 24;
-    goto L_82AD2978;
-L_82AD2964:
-    r6 = 23;
-    goto L_82AD2978;
-L_82AD296C:
-    r6 = 22;
-    goto L_82AD2978;
-L_82AD2974:
-    r6 = 21;
-L_82AD2978:
-    r8 = 1;
-    r7 = 2;
-    r5 = 0;
-    r4 = r30;
-    r3 = r28;
-    r3 = (unsigned int)fn_82B841E8(r3, r4, r5, r6, r7, r8);
-    r31 = r3;
-    r5 = 0;
-    r4 = r27;
-    r3 = r28;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = r11 | 0x40u;
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    fn_82AD18C0(r3, r4, r5);
-    r4 = r3;
-    r3 = r31;
-    r3 = (unsigned int)fn_82AD1978(r3, r4);
-    *(unsigned int *)(((char *)(r31) + (44))) = (unsigned int)(r3);
-    r3 = r31;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (44))));
-    r3 = (unsigned int)fn_82AD1978(r3, r4);
-    r11 = (r29 & 0xFFFFFFFEu);
-    r11 = r11 + (36);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r3);
-    r10 = (r31 & 0xFFFFFFFEu);
-    r9 = r11 + (4);
-    r10 = r10 + (36);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r8 = r10 + (4);
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r7);
-    r7 = r10 + (-36);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r6 = (r6 & 0xFFFFFFFEu);
-    *(unsigned int *)(((char *)(r6) + (36))) = (unsigned int)(r8);
-    *(unsigned int *)((r10)) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r7);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (76))));
-    if (((r11) != (0))) goto L_82AD2A20;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = r11 | 0x80000000u;
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-L_82AD2A20:
-    r8 = r29 + (4);
-L_82AD2A24:
-    r11 = (unsigned int)(*(const unsigned int *)((r8)));
-    if (((r11) == (0))) goto L_82AD2A88;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    if (((r10) == (0))) goto L_82AD2A74;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r10 = r10 + (4);
-    r9 = (unsigned int)(*(const unsigned int *)((r10)));
-    goto L_82AD2A54;
-L_82AD2A4C:
-    r10 = r9 + (8);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (8))));
-L_82AD2A54:
-    if (((r9) != (r11))) goto L_82AD2A4C;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    *(unsigned int *)((r10)) = (unsigned int)(r9);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r31);
-L_82AD2A74:
-    r10 = (unsigned int)(*(const unsigned int *)((r8)));
-    if (((r10) != (r11))) goto L_82AD2A24;
-    r8 = r11 + (8);
-    goto L_82AD2A24;
-L_82AD2A88:
-    r6 = 1;
-    r5 = 0;
-    r4 = r29;
-    r3 = r28;
-    r3 = (unsigned int)fn_82B8AC10(r3, r4, r5);
-    r3 = r31;
-    return f1;
+    Node_82AD2888 *value, *old, *node;
+    Link_82AD2888 *src, *dst;
+    Use_82AD2888 **p, *use;
+    int op;
+    if ((unsigned char)in->special) {
+        void *arg = fn_82AD2770(ctx, in);
+        value = fn_82B84290(ctx, in);
+        fn_82AD1978(value, fn_82AD18C0(ctx, arg, 0));
+    } else
+        value = fn_82B8A3A0(ctx, 1, 0, 0, 0, 0);
+    old = fn_82AC65F0(in->tag & 1 ? 0 : (in->parent & ~1u) - 40)[3];
+    switch ((int)((old->flags >> 7) & 127)) {
+    case 59:
+        op = 21;
+        break;
+    case 60:
+        op = 22;
+        break;
+    case 61:
+        op = 23;
+        break;
+    default:
+        fn_82AA66A8(ctx, 0x12c0);
+    case 62:
+        op = 24;
+        break;
+    }
+    node = fn_82B841E8(ctx, in, 0, op, 2, 1);
+    node->flags |= 64;
+    node->left = fn_82AD1978(node, fn_82AD18C0(ctx, value, 0));
+    node->right = fn_82AD1978(node, old->left);
+    src = &((Node_82AD2888 *)((unsigned)old & ~1u))->link;
+    dst = &((Node_82AD2888 *)((unsigned)node & ~1u))->link;
+    dst->next = src->next;
+    ((Node_82AD2888 *)(src->next & ~1u))->link.prev = &dst->next;
+    dst->prev = &src->next;
+    src->next = (unsigned)dst - 36;
+    if (!(unsigned char)in->special)
+        node->flags |= 0x80000000;
+    p = &old->uses;
+    while (1) {
+        do {
+            use = *p;
+            if (!use)
+                goto done;
+            if (use->active) {
+                Use_82AD2888 **link = &use->owner->uses;
+                Use_82AD2888 *cur;
+                while ((cur = *link) != use)
+                    link = &cur->next;
+                *link = use->next;
+                use->next = node->uses;
+                node->uses = use;
+                use->owner = node;
+            }
+        } while (*p != use);
+        p = &use->next;
+    }
+done:
+    fn_82B8AC10(ctx, old, 0, 1);
+    return node;
 }

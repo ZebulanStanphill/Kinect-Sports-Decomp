@@ -1,142 +1,32 @@
-#include "xdk/vectorintrinsics.h"
+typedef unsigned char Pixel_82EC4F40;
 
-extern int fn_82EA37F0();
+typedef struct Context_82EC4F40 {
+    char pad[0x564];
+    int stride, halfStride;
+    char pad56c[0xa2c - 0x56c];
+    int originX, originY, maskX, maskY;
+} Context_82EC4F40;
 
-void fn_82EC4F40(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+extern void fn_82EA37F0(Context_82EC4F40 *, int, void *, void *, Pixel_82EC4F40 *, Pixel_82EC4F40 *,
+                        Pixel_82EC4F40 *, int, int, int, int, int, int, int, int, int, int, int, int, int,
+                        int, int, int, int, int, int *, int *, int *, int);
+
+void fn_82EC4F40(Context_82EC4F40 *ctx, int initial, void *a, void *b, Pixel_82EC4F40 *luma,
+                 Pixel_82EC4F40 *u, Pixel_82EC4F40 *v, int x, int y, int dx, int dy, int mode, int p13,
+                 int p14, int p15, int minX, int minY, int maxX, int maxY, int cost, int p21, int p22,
+                 int centerX, int centerY, int p25, int p26, int p27, int *outX, int *outY, int *outCost,
+                 int p31)
 {
-    __declspec(align(16)) unsigned char stack[480];
-    unsigned int r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-
-    *(unsigned int *)((stack + (284))) = (unsigned int)(r9);
-    r28 = r3;
-    *(unsigned int *)((stack + (272))) = (unsigned int)(r7);
-    r30 = r10;
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (628))));
-    r27 = ((unsigned int)stack) + (652);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (644))));
-    r26 = ((unsigned int)stack) + (280);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (564))));
-    r25 = ((unsigned int)stack) + (292);
-    r9 = r9 - r7;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (580))));
-    *(unsigned int *)((stack + (288))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (260))) = (unsigned int)(r9);
-    r11 = r11 + r10;
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (620))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (636))));
-    r31 = (unsigned int)((int)r11 >> 1);
-    r23 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (2608))));
-    r22 = ((r11 << 1) & 0x00000002u);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (684))));
-    r8 = r8 - r29;
-    r29 = (r11 << 2);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (572))));
-    r9 = r23 - r9;
-    r21 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (2616))));
-    r10 = r30 + r3;
-    *(unsigned int *)((stack + (276))) = (unsigned int)(r5);
-    r9 = r9 + r29;
-    *(unsigned int *)((stack + (264))) = (unsigned int)(r8);
-    r24 = (unsigned int)((int)r10 >> 1);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (676))));
-    r21 = (r9 & r21);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (612))));
-    *(unsigned int *)((stack + (256))) = (unsigned int)(r24);
-    r7 = (r10 << 2);
-    r24 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (2604))));
-    r10 = ((r10 << 1) & 0x00000002u);
-    r19 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (1380))));
-    r8 = r24 - r8;
-    r20 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (2612))));
-    r11 = (unsigned int)((int)r19 * (int)r11);
-    r18 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (1384))));
-    *(unsigned int *)((stack + (280))) = (unsigned int)(r4);
-    r17 = (unsigned int)(*(const unsigned int *)((stack + (740))));
-    r16 = (unsigned int)(*(const unsigned int *)((stack + (708))));
-    r19 = (unsigned int)(*(const unsigned int *)((stack + (660))));
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (260))));
-    *(unsigned int *)((stack + (260))) = (unsigned int)(r9);
-    r15 = (unsigned int)(*(const unsigned int *)((stack + (692))));
-    r14 = (unsigned int)(*(const unsigned int *)((stack + (668))));
-    *(unsigned __int64 *)((stack + (320))) = (unsigned __int64)(r29);
-    r8 = r8 + r7;
-    *(unsigned int *)((stack + (292))) = (unsigned int)(r28);
-    r9 = (unsigned int)((int)r31 * (int)r18);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (628))));
-    *(unsigned __int64 *)((stack + (312))) = (unsigned __int64)(r30);
-    r18 = (unsigned int)(*(const unsigned int *)((stack + (264))));
-    *(unsigned __int64 *)((stack + (304))) = (unsigned __int64)(r3);
-    *(unsigned int *)((stack + (268))) = (unsigned int)(r6);
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (256))));
-    *(unsigned int *)((stack + (256))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (296))) = (unsigned int)(r7);
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (604))));
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (596))));
-    r8 = (r8 & r20);
-    r20 = (unsigned int)(*(const unsigned int *)((stack + (700))));
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (588))));
-    r7 = r21 - r23;
-    r11 = r8 - r24;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (652))));
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (580))));
-    *(unsigned int *)((stack + (244))) = (unsigned int)(r17);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (260))));
-    *(unsigned int *)((stack + (212))) = (unsigned int)(r16);
-    *(unsigned int *)((stack + (204))) = (unsigned int)(r20);
-    *(unsigned int *)((stack + (196))) = (unsigned int)(r19);
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r15);
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r14);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (264))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r7);
-    r31 = r9 + r4;
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r11);
-    r9 = r5 + (1);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r28);
-    r8 = r18 + (1);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r3);
-    *(unsigned int *)((stack + (180))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r30);
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (256))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (272))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (312))));
-    r11 = r7 + r11;
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (284))));
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (264))));
-    *(unsigned int *)((stack + (236))) = (unsigned int)(r27);
-    r11 = r11 + r30;
-    r3 = (unsigned int)(*(const unsigned __int64 *)((stack + (304))));
-    r28 = r6 - r28;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (620))));
-    r27 = (unsigned int)(*(const unsigned int *)((stack + (288))));
-    *(unsigned int *)((stack + (156))) = (unsigned int)(r9);
-    r9 = r31 + r7;
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r8);
-    r10 = r3 - r10;
-    r7 = r11 + r3;
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (268))));
-    r8 = r31 + r27;
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (276))));
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (280))));
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (292))));
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (228))) = (unsigned int)(r26);
-    *(unsigned int *)((stack + (220))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r22);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r28);
-    r3 = (unsigned int)fn_82EA37F0(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (292))));
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (296))));
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (716))));
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (724))));
-    r3 = r5 + r10;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (280))));
-    r29 = (unsigned int)(*(const unsigned __int64 *)((stack + (320))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (732))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (652))));
-    r9 = r29 + r11;
-    *(unsigned int *)((r6)) = (unsigned int)(r3);
-    *(unsigned int *)((r4)) = (unsigned int)(r9);
-    *(unsigned int *)((r10)) = (unsigned int)(r8);
-    return;
+    int xx = x + dx, yy = y + dy;
+    int half = (yy >> 1) * ctx->halfStride + (xx >> 1);
+    int offsetX = 4 * xx, offsetY = 4 * yy;
+    int wrappedX = ((ctx->originX - centerX + offsetX) & ctx->maskX) - ctx->originX;
+    int wrappedY = ((ctx->originY - centerY + offsetY) & ctx->maskY) - ctx->originY;
+    int resultX = (int)ctx, resultY = initial;
+    fn_82EA37F0(ctx, initial, a, b, luma + ctx->stride * yy + x + dx, u + half, v + half, minX - dx,
+                minY - dy, cost, mode, p13, p14, p15, p22, p25, maxX - minX + 1, maxY - minY + 1, wrappedX,
+                wrappedY, (xx & 1) * 2, (yy & 1) * 2, p21, p26, p27, &resultX, &resultY, &cost, p31);
+    *outX = resultX + offsetX;
+    *outY = resultY + offsetY;
+    *outCost = cost;
 }

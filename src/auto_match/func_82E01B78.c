@@ -1,139 +1,107 @@
+// Convert a wheel cast hit into a suspension contact and relative speed.
 #include "xdk/vectorintrinsics.h"
 
-__vector4 fn_82E01B78(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
-{
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8, r9, r10, r11, r29, r30, r31;
-    double f0, f7, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
+typedef __vector4 Vec;
 
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (52))));
-    r11 = (r5 & 0xFFu);
-    r9 = ((r5 << 1) & 0x000001FEu);
-    v0 = *(const __vector4 *)(r6);
-    r10 = r7 + (16);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (72))));
-    r5 = r11 + r9;
-    r9 = (unsigned int)((int)r11 * (224));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    v13 = *(const __vector4 *)(r10);
-    v0 = __vrlimi(v0, v13, 0x1, 0);
-    r5 = (r5 << 4);
-    r8 = r9 + r8;
-    r3 = r3 + r5;
-    f0 = (double)(*(const float *)(((char *)(r3) + (32))));
-    *(__vector4 *)(r10) = v0;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (32))));
-    *(unsigned int *)(((char *)(r7) + (40))) = (unsigned int)(r9);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (36))));
-    *(unsigned int *)(((char *)(r7) + (44))) = (unsigned int)(r5);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (40))));
-    *(unsigned int *)(((char *)(r7) + (48))) = (unsigned int)(r3);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (44))));
-    *(unsigned int *)(((char *)(r7) + (52))) = (unsigned int)(r9);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (48))));
-    *(unsigned int *)(((char *)(r7) + (56))) = (unsigned int)(r5);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (52))));
-    *(unsigned int *)(((char *)(r7) + (60))) = (unsigned int)(r3);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (56))));
-    *(unsigned int *)(((char *)(r7) + (64))) = (unsigned int)(r9);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (60))));
-    *(unsigned int *)(((char *)(r7) + (68))) = (unsigned int)(r5);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (80))));
-    r3 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (24))));
-    if (((r3) != (1))) goto L_82E01C20;
-    r5 = (unsigned int)(*(const unsigned char *)(((char *)(r9) + (16))));
-    r5 = (unsigned int)(signed char)r5;
-    r5 = r5 + r9;
-    goto L_82E01C24;
-L_82E01C20:
-    r5 = 0;
-L_82E01C24:
-    *(unsigned int *)(((char *)(r7) + (36))) = (unsigned int)(r5);
-    f13 = (double)(*(const float *)(((char *)(r6) + (16))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (28))));
-    r6 = (r11 << 2);
-    r31 = ((unsigned int)stack) + (-48);
-    r9 = r11 + r6;
-    r11 = r8 + (128);
-    r6 = (r9 << 3);
-    r30 = 80;
-    r29 = ((unsigned int)stack) + (-48);
-    r9 = r4 + (28);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (140))));
-    f12 = (double)(*(const float *)(((const char *)(r3) + (int)(r6))));
-    f11 = (double)(float)(f12 + f0);
-    f0 = (double)(float)(f11 * f13);
-    *(float *)((stack + (-48))) = (float)(f0);
-    v0 = __lvlx((const void *)(r31), (int)(0));
-    v12 = __vspltw(v0, 0x0);
-    f10 = (double)(float)(f0 - f12);
-    *(float *)(((char *)(r7) + (72))) = (float)(f10);
-    v0 = *(const __vector4 *)(r11);
-    v13 = *(const __vector4 *)(((const char *)(r8) + (80)));
-    v0 = __vmaddfp(v0, v12, v13);
-    *(__vector4 *)(r7) = v0;
-    *(float *)(((char *)(r7) + (28))) = (float)(f10);
-    v0 = *(const __vector4 *)(r10);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (36))));
-    f9 = (double)(*(const float *)(((char *)(r8) + (144))));
-    *(float *)(((char *)(r7) + (32))) = (float)(f9);
-    v13 = *(const __vector4 *)(r11);
-    v12 = __vmsum3fp(v0, v13);
-    __stvewx(v12, (void *)(r29), (int)(0));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (28))));
-    f0 = (double)(*(const float *)((stack + (-48))));
-    f8 = (double)(*(const float *)(((char *)(r6) + (132))));
-    f7 = (-f8);
-    if (((f0) >= (f7))) goto L_82E01D6C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (24))));
-    r11 = r5 + (224);
-    r4 = 96;
-    v13 = *(const __vector4 *)(r7);
-    r10 = r10 + (224);
-    r8 = r11 + (224);
-    r9 = r10 + (224);
-    r6 = 208;
-    v12 = *(const __vector4 *)(((const char *)(r11) + (96)));
-    r5 = ((unsigned int)stack) + (-48);
-    v11 = *(const __vector4 *)(((const char *)(r10) + (96)));
-    v10 = __vsubfp(v13, v12);
-    v9 = __vsubfp(v13, v11);
-    v8 = *(const __vector4 *)(r8);
-    v7 = *(const __vector4 *)(r9);
-    v6 = __vpermwi(v8, 135);
-    v5 = __vpermwi(v7, 135);
-    v4 = *(const __vector4 *)(((const char *)(r11) + (208)));
-    v3 = __vpermwi(v8, 99);
-    v2 = *(const __vector4 *)(((const char *)(r10) + (208)));
-    v1 = __vpermwi(v7, 99);
-    v31 = __vpermwi(v10, 99);
-    v30 = __vpermwi(v9, 99);
-    v29 = __vpermwi(v10, 135);
-    v28 = __vpermwi(v9, 135);
-    v27 = __vmulfp(v6, v31);
-    v26 = __vmulfp(v5, v30);
-    v25 = __vmulfp(v3, v29);
-    v24 = __vmulfp(v1, v28);
-    v23 = __vsubfp(v25, v27);
-    v22 = __vsubfp(v24, v26);
-    v21 = __vaddfp(v23, v4);
-    v20 = __vaddfp(v22, v2);
-    v19 = __vsubfp(v20, v21);
-    v18 = __vmsum3fp(v0, v19);
-    __stvewx(v18, (void *)(r5), (int)(0));
-    f0 = (double)(float)(f13 / f0);
-    f13 = (double)(*(const float *)((stack + (-48))));
-    *(float *)(((char *)(r7) + (80))) = (float)(f0);
-    f12 = (double)(float)(f13 * f0);
-    *(float *)(((char *)(r7) + (76))) = (float)(f12);
-    return v1;
-L_82E01D6C:
-    *(float *)(((char *)(r7) + (76))) = (float)(f0);
-    r9 = (unsigned int)(*(const unsigned int *)((r9)));
-    f13 = (double)(*(const float *)(((char *)(r9) + (132))));
-    f12 = (double)(float)(f0 / f13);
-    *(float *)(((char *)(r7) + (80))) = (float)(f12);
-    return v1;
+typedef struct {
+    Vec point, normal;
+    float friction;
+    char *body;
+    unsigned int keys[8];
+    float length, closingSpeed, inverseDot;
+} Contact_82E01B78;
+
+typedef struct {
+    Vec normal;
+    float fraction;
+    char pad[12];
+    unsigned int keys[8];
+    char pad40[16];
+    char *collidable;
+} Hit_82E01B78;
+
+typedef struct {
+    Vec pad[5], start, pad60[2], direction, pad90[5];
+} Wheel_82E01B78;
+
+typedef struct {
+    char pad[32];
+    float length;
+    char extra[12];
+} Suspension_82E01B78;
+
+typedef struct {
+    float radius;
+    char pad[36];
+} WheelParams_82E01B78;
+
+typedef struct {
+    char pad[132];
+    float clip;
+    int extra;
+    WheelParams_82E01B78 *params;
+} Data_82E01B78;
+
+typedef struct {
+    char pad[24];
+    char *chassis;
+    Data_82E01B78 *data;
+    char pad20[20];
+
+    struct {
+        char pad[8];
+        Suspension_82E01B78 *params;
+    } *suspension;
+
+    char pad38[16];
+    Wheel_82E01B78 *wheels;
+} Vehicle_82E01B78;
+
+static __forceinline Vec velocity(char *body, Vec position)
+{
+    Vec *motion = (Vec *)(body + 224);
+    Vec arm = __vsubfp(position, motion[6]);
+    Vec angular = motion[14];
+    Vec cross = __vsubfp(__vmulfp(__vpermwi(angular, 99), __vpermwi(arm, 135)),
+                         __vmulfp(__vpermwi(angular, 135), __vpermwi(arm, 99)));
+    return __vaddfp(cross, motion[13]);
+}
+
+static __forceinline float dot(Vec a, Vec b)
+{
+    float x;
+    __stvewx(__vmsum3fp(a, b), &x, 0);
+    return x;
+}
+
+void fn_82E01B78(void *self, Vehicle_82E01B78 *vehicle, unsigned char index, const Hit_82E01B78 *hit,
+                 Contact_82E01B78 *out)
+{
+    float length = vehicle->suspension->params[index].length;
+    Wheel_82E01B78 *wheel = &vehicle->wheels[index];
+    char *body;
+    float radius, distance, projection;
+    int i;
+    out->normal = __vrlimi(hit->normal, out->normal, 1, 0);
+    for (i = 0; i < 8; ++i)
+        out->keys[i] = hit->keys[i];
+    body = hit->collidable[24] == 1 ? hit->collidable + *(signed char *)(hit->collidable + 16) : 0;
+    out->body = body;
+    radius = vehicle->data->params[index].radius;
+    distance = (radius + length) * hit->fraction;
+    out->length = distance - radius;
+    out->point = __vmaddfp(wheel->direction, __vspltw(__lvlx(&distance, 0), 0), wheel->start);
+    out->normal.w = out->length;
+    out->friction = *(float *)(out->body + 144);
+    projection = dot(out->normal, wheel->direction);
+    if (projection < -vehicle->data->clip) {
+        Vec ground = velocity(body, out->point);
+        Vec chassis = velocity(vehicle->chassis, out->point);
+        float speed = dot(out->normal, __vsubfp(chassis, ground));
+        out->inverseDot = -1.0f / projection;
+        out->closingSpeed = speed * out->inverseDot;
+    } else {
+        out->closingSpeed = 0.0f;
+        out->inverseDot = 1.0f / vehicle->data->clip;
+    }
 }

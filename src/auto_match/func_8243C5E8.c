@@ -1,150 +1,162 @@
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_98;
-extern unsigned int *auStack_9c;
-extern unsigned int *auStack_a0;
-extern int fn_8223C478();
-extern int fn_82248CC8();
-extern int fn_822ABA88();
-extern int fn_8242C410();
-extern int fn_8242D5A8();
-extern int fn_8243C320();
-extern int fn_8243CD40();
-extern int fn_82511350();
-extern int fn_8265CA20();
-extern int fn_82825F40();
-extern int fn_8288B760();
-extern int fn_828E9D28();
-extern int fn_828E9DB8();
-extern unsigned int iStack_48;
-extern unsigned int uStack_40;
-extern unsigned int uStack_44;
-extern unsigned int uStack_4c;
-extern unsigned int uStack_84;
+typedef struct {
+    char pad[0x44];
+    unsigned char lane;
+} Player;
 
+typedef struct {
+    char pad[0x1a0];
+    Player *player;
+} Team;
 
-void fn_8243C5E8(int *param_1)
+typedef struct {
+    void **entries;
+    char pad[0xc];
+    int selected;
+} Group;
 
+typedef struct {
+    Group **groups;
+} Roster;
+
+typedef struct {
+    char pad[8];
+    Roster *roster;
+} Event;
+typedef struct State State;
+
+typedef struct {
+    void *pad[2];
+    char *(*data)(State *);
+} Methods;
+
+struct State {
+    Methods *vt;
+    char pad[0x7c];
+    Event *event;
+};
+typedef struct Field Field;
+
+typedef struct {
+    void *pad[16];
+    void (*read)(Field *, unsigned *);
+} FieldMethods;
+
+struct Field {
+    FieldMethods *vt;
+};
+
+typedef struct Node {
+    struct Node *first;
+} Node;
+
+typedef struct {
+    int pad;
+    Node *head;
+    int size;
+} Map;
+
+typedef struct {
+    char pad[0x10];
+    unsigned *buffer;
+    int size;
+    void *data;
+    int length, capacity;
+} Stream;
+
+extern void fn_8242D5A8(Event *, void **);
+extern unsigned char fn_8288B760(State *);
+extern void fn_82511350(Map *, void *, void *);
+extern int fn_8242C410(Event *);
+extern Team *fn_822ABA88(void *, int);
+extern unsigned *fn_8243CD40(Map *, const unsigned *);
+extern void fn_828E9D28(Stream *, unsigned *, int);
+extern void fn_8223C478(Stream *, int, int);
+extern void fn_828E9DB8(Stream *, unsigned, int);
+extern void fn_82248CC8(Field *, unsigned *);
+extern void fn_8265CA20(void *);
+extern void fn_82825F40(Node **, Map *, Node *, Node *);
+extern void fn_8243C320(Field *, unsigned *);
+
+static __forceinline Player *getPlayer(Event *event, int index)
 {
-  unsigned char bVar1;
-  char cVar7;
-  int iVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  int *piVar5;
-  int iVar6;
-  unsigned int uVar8;
-  unsigned int *puVar9;
-  __int64 lVar10;
-  unsigned char auStack_a0 [4];
-  unsigned char auStack_9c [4];
-  unsigned int auStack_98 [2];
-  unsigned char auStack_90 [4];
-  unsigned int *puStack_8c;
-  unsigned int uStack_84;
-  int aiStack_80 [8];
-  unsigned char auStack_60 [16];
-  unsigned char *puStack_50;
-  unsigned int uStack_4c;
-  int iStack_48;
-  unsigned int uStack_44;
-  unsigned int uStack_40;
-  
-  iVar6 = param_1[0x20];
-  if (iVar6 != 0) {
-    aiStack_80[0] = (**(int (***)())(*param_1 + 8))();
-    aiStack_80[0] = aiStack_80[0] + 0xf0;
-    aiStack_80[1] = (**(int (***)())(*param_1 + 8))(param_1);
-    aiStack_80[1] = aiStack_80[1] + 0x238;
-    aiStack_80[2] = (**(int (***)())(*param_1 + 8))(param_1);
-    aiStack_80[2] = aiStack_80[2] + 0x380;
-    aiStack_80[4] = (**(int (***)())(*param_1 + 8))(param_1);
-    aiStack_80[4] = aiStack_80[4] + 0x4c8;
-    aiStack_80[3] = (**(int (***)())(*param_1 + 8))(param_1);
-    aiStack_80[3] = aiStack_80[3] + 0x610;
-    aiStack_80[5] = (**(int (***)())(*param_1 + 8))(param_1);
-    aiStack_80[5] = aiStack_80[5] + 0x758;
-    fn_8242D5A8(iVar6,aiStack_80);
-    iVar2 = 0;
-    aiStack_80[0] = 0;
-    aiStack_80[1] = 0;
-    aiStack_80[2] = 0;
-    aiStack_80[3] = 0;
-    aiStack_80[4] = 0;
-    aiStack_80[5] = 0;
-    aiStack_80[6] = 0;
-    aiStack_80[7] = 0;
-    cVar7 = fn_8288B760(param_1);
-    if (cVar7 == '\0') {
-      lVar10 = (**(int (***)())(*param_1 + 8))(param_1);
-      fn_8243C320(lVar10 + 0x8a0,aiStack_80);
-      lVar10 = 0;
-      iVar3 = fn_8242C410(iVar6);
-      if (0 < iVar3) {
-        do {
-          piVar5 = *(int **)(**(int **)(iVar6 + 8) + iVar2);
-          iVar3 = fn_822ABA88(*(unsigned int *)(piVar5[4] * 4 + *piVar5),0);
-          lVar10 = lVar10 + 1;
-          puVar9 = (unsigned int *)((int)aiStack_80 + iVar2);
-          iVar2 = iVar2 + 4;
-          *(char *)(*(int *)(iVar3 + 0x1a0) + 0x44) = (char)*puVar9;
-          iVar3 = fn_8242C410(iVar6);
-        } while ((int)lVar10 < iVar3);
-      }
-    }
-    else {
-      fn_82511350(auStack_90,auStack_a0,auStack_a0);
-      uVar8 = 0;
-      iVar2 = fn_8242C410(iVar6);
-      if (0 < iVar2) {
-        iVar2 = 0;
-        do {
-          piVar5 = *(int **)(**(int **)(iVar6 + 8) + iVar2);
-          auStack_98[0] = uVar8;
-          iVar3 = fn_822ABA88(*(unsigned int *)(piVar5[4] * 4 + *piVar5),0);
-          bVar1 = *(unsigned char *)(*(int *)(iVar3 + 0x1a0) + 0x44);
-          puVar4 = (unsigned int *)fn_8243CD40(auStack_90,auStack_98);
-          uVar8 = uVar8 + 1;
-          iVar2 = iVar2 + 4;
-          *puVar4 = (unsigned int)bVar1;
-          iVar3 = fn_8242C410(iVar6);
-        } while ((int)uVar8 < iVar3);
-      }
-      auStack_98[0] = 0;
-      do {
-        uVar8 = auStack_98[0];
-        piVar5 = (int *)fn_8243CD40(auStack_90,auStack_98);
-        auStack_98[0] = uVar8 + 1;
-        aiStack_80[uVar8] = *piVar5;
-      } while (auStack_98[0] < 8);
-      iVar6 = (**(int (***)())(*param_1 + 8))(param_1);
-      piVar5 = (int *)(iVar6 + 0x8a0);
-      (**(int (***)())(*piVar5 + 0x40))(piVar5,auStack_9c);
-      puStack_50 = auStack_9c;
-      iStack_48 = 0;
-      uStack_44 = 0;
-      uStack_40 = 0;
-      uStack_4c = 4;
-      fn_828E9D28(auStack_60,auStack_9c,4);
-      lVar10 = 8;
-      puVar9 = &uStack_84;
-      do {
-        fn_8223C478(auStack_60,4,0);
-        puVar9 = puVar9 + 1;
-        fn_828E9DB8(auStack_60,*puVar9,4);
-        lVar10 = lVar10 + -1;
-      } while (lVar10 != 0);
-      fn_82248CC8(piVar5,auStack_9c);
-      if (iStack_48 != 0) {
-        fn_8265CA20();
-      }
-      iStack_48 = 0;
-      uStack_44 = 0;
-      uStack_40 = 0;
-      fn_82825F40(auStack_98,auStack_90,*puStack_8c);
-      fn_8265CA20(puStack_8c);
-    }
-  }
-  return;
+    Group *group = event->roster->groups[index];
+    return fn_822ABA88(group->entries[group->selected], 0)->player;
 }
 
+static __forceinline void readLanes(char *base, unsigned *values)
+{
+    fn_8243C320((Field *)(base + 0x8a0), values);
+}
+
+void fn_8243C5E8(State *self)
+{
+    Event *event = self->event;
+
+    int i;
+    if (!event)
+        return;
+    {
+        void *fields[8];
+        fields[0] = self->vt->data(self) + 0xf0;
+        fields[1] = self->vt->data(self) + 0x238;
+        fields[2] = self->vt->data(self) + 0x380;
+        fields[4] = self->vt->data(self) + 0x4c8;
+        fields[3] = self->vt->data(self) + 0x610;
+        fields[5] = self->vt->data(self) + 0x758;
+        fn_8242D5A8(event, fields);
+    }
+    {
+        unsigned lanes[8];
+        lanes[0] = 0;
+        lanes[1] = 0;
+        lanes[2] = 0;
+        lanes[3] = 0;
+        lanes[4] = 0;
+        lanes[5] = 0;
+        lanes[6] = 0;
+        lanes[7] = 0;
+        if (fn_8288B760(self)) {
+            Map map;
+            char allocator;
+            Field *field;
+            unsigned buffer;
+            Stream stream;
+            Node *removed;
+            fn_82511350(&map, &allocator, &allocator);
+            for (i = 0; i < fn_8242C410(event); i++) {
+                unsigned key = i;
+                unsigned char lane = getPlayer(event, i)->lane;
+                *fn_8243CD40(&map, &key) = lane;
+            }
+            {
+                unsigned key;
+                for (key = 0; key < 8; ++key)
+                    lanes[key] = *fn_8243CD40(&map, &key);
+            }
+            field = (Field *)(self->vt->data(self) + 0x8a0);
+            field->vt->read(field, &buffer);
+            stream.data = 0;
+            stream.length = 0;
+            stream.capacity = 0;
+            stream.buffer = &buffer;
+            stream.size = 4;
+            fn_828E9D28(&stream, &buffer, 4);
+            for (i = 0; i < 8; ++i) {
+                fn_8223C478(&stream, 4, 0);
+                fn_828E9DB8(&stream, lanes[i], 4);
+            }
+            fn_82248CC8(field, &buffer);
+            if (stream.data)
+                fn_8265CA20(stream.data);
+            stream.data = 0;
+            stream.length = 0;
+            stream.capacity = 0;
+            fn_82825F40(&removed, &map, map.head->first, map.head);
+            fn_8265CA20(map.head);
+        } else {
+            readLanes(self->vt->data(self), lanes);
+            for (i = 0; i < fn_8242C410(event); i++)
+                getPlayer(event, i)->lane = (unsigned char)lanes[i];
+        }
+    }
+}

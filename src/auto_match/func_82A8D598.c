@@ -1,32 +1,33 @@
 #include "xdk/vectorintrinsics.h"
 
-__vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
-{
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0;
-    double f0 = 0.0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+typedef union Position_82A8D598 {
+    __vector4 vec;
+    float lane[4];
+} Position_82A8D598;
 
-    r11 = 16;
-    v63 = *(const __vector4 *)(r5);
-    r10 = ((unsigned int)stack) + (-80);
+void fn_82A8D598(const __vector4 *a, const __vector4 *b, const __vector4 *c, __vector4 *out)
+{
+    Position_82A8D598 pa, pb, pc;
+    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20,
+        v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v36, v37, v38, v39, v40, v41, v42, v43, v44,
+        v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+
+    /* Expand three quaternions, setting the homogeneous position components to one. */
+    v63 = c[0];
     v62 = __vspltisw(0x0);
-    v60 = *(const __vector4 *)(((const char *)(r3) + (16)));
+    v60 = a[1];
     v61 = __vupkd3d(v62, 0x4);
-    v59 = *(const __vector4 *)(((const char *)(r4) + (16)));
+    v59 = b[1];
     v58 = __vaddfp(v60, v60);
     v57 = __vaddfp(v59, v59);
-    v54 = *(const __vector4 *)(((const char *)(r5) + (16)));
+    v54 = c[1];
     v52 = __vaddfp(v54, v54);
-    *(__vector4 *)(r10) = v63;
+    pc.vec = v63;
     v51 = __vspltw(v60, 0x3);
     v50 = __vspltw(v59, 0x3);
-    r10 = ((unsigned int)stack) + (-80);
     v56 = __vpermwi(v60, 7);
-    r9 = ((unsigned int)stack) + (-16);
     v63 = __vpermwi(v59, 7);
-    *(float *)((stack + (-68))) = (float)(f0);
+    pc.lane[3] = 1.0f;
     v48 = __vpermwi(v54, 7);
     v47 = __vspltw(v54, 0x3);
     v55 = __vpermwi(v61, 254);
@@ -87,21 +88,20 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v55 = __vaddfp(v51, v52);
     v58 = __vrlimi(v58, v61, 0x1, 3);
     v53 = __vsubfp(v51, v52);
-    v63 = *(const __vector4 *)(r4);
+    v63 = b[0];
     v52 = __vspltisw(-0x1);
-    *(__vector4 *)(r9) = v63;
-    r9 = ((unsigned int)stack) + (-80);
-    v63 = *(const __vector4 *)(r10);
+    pb.vec = v63;
+    v63 = pc.vec;
     v48 = v58;
-    v49 = *(const __vector4 *)(r3);
+    v49 = a[0];
     v47 = __vpermwi(v58, 7);
     v51 = v52;
-    r10 = ((unsigned int)stack) + (-16);
-    *(float *)((stack + (-4))) = (float)(f0);
-    *(__vector4 *)(r9) = v49;
+    pb.lane[3] = 1.0f;
+    pa.vec = v49;
     v49 = __vpermwi(v55, 66);
     v55 = __vsldoi(v53, v55, 8);
-    *(float *)((stack + (-68))) = (float)(f0);
+    pa.lane[3] = 1.0f;
+    v51 = __vslw(v51, v51);
     v49 = __vrlimi(v49, v53, 0x6, 3);
     v55 = __vpermwi(v55, 136);
     v46 = __vmrghw(v62, v51);
@@ -109,6 +109,7 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v48 = __vrlimi(v48, v49, 0x6, 3);
     v55 = __vrlimi(v55, v58, 0x3, 0);
     v58 = __vmrglw(v49, v47);
+    /* Form the cofactors for the inverse of the third transform. */
     v51 = __vmrglw(v48, v55);
     v53 = __vmrghw(v58, v63);
     v55 = __vmrghw(v48, v55);
@@ -128,7 +129,7 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v51 = __vpermwi(v44, 5);
     v0 = __vrlimi(v0, v53, 0x3, 2);
     v55 = __vpermwi(v47, 5);
-    v63 = *(const __vector4 *)(r10);
+    v63 = pb.vec;
     v8 = __vmulfp(v48, v49);
     v53 = __vpermwi(v58, 187);
     v10 = __vpermwi(v44, 187);
@@ -180,15 +181,12 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v28 = __vxor(v45, v46);
     v55 = __vmrglw(v43, v48);
     v26 = __vxor(v58, v46);
-    r9 = 0;
     v27 = __vxor(v37, v62);
-    r8 = 12;
     v10 = __vrlimi(v10, v48, 0x9, 1);
     v9 = __vpermwi(v43, 78);
     v29 = __vpermwi(v55, 52);
     v55 = __vcfsx(v52, 0x0);
     v53 = __vpermwi(v47, 114);
-    r10 = ((unsigned int)stack) + (-80);
     v51 = __vspltw(v57, 0x0);
     v3 = __vnmsubfp(v8, v0, v3);
     v21 = __vspltw(v57, 0x1);
@@ -199,7 +197,7 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v12 = __vnmsubfp(v5, v11, v31);
     v9 = __vrlimi(v9, v48, 0x9, 3);
     v57 = __vspltw(v54, 0x0);
-    v5 = __lvsl((const void *)(r9), (int)(0));
+    v5 = __lvsl((const void *)0, (int)(0));
     v25 = __vxor(v53, v62);
     v42 = __vspltisw(-0x9);
     v46 = v5;
@@ -207,13 +205,13 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v2 = __vspltw(v63, 0x1);
     v1 = __vspltw(v63, 0x2);
     v31 = __vspltw(v63, 0x3);
-    v63 = *(const __vector4 *)(r10);
+    v63 = pa.vec;
     v4 = __vspltw(v61, 0x3);
     v53 = __vspltw(v50, 0x0);
     v11 = __vmaddfp(v28, v30, v3);
     v3 = __vspltw(v54, 0x1);
     v8 = __vmaddfp(v27, v10, v0);
-    v0 = __lvsl((const void *)(r8), (int)(0));
+    v0 = __lvsl((const void *)12, (int)(0));
     v30 = __vspltw(v54, 0x2);
     v45 = v0;
     v7 = __vmaddfp(v26, v29, v12);
@@ -241,6 +239,7 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v52 = __vspltw(v59, 0x0);
     v10 = __vmsum4fp(v48, v44);
     v24 = __vspltw(v59, 0x1);
+    v54 = __vslw(v54, v42);
     v20 = __vspltw(v59, 0x2);
     v17 = __vspltw(v59, 0x3);
     v43 = __vspltw(v63, 0x0);
@@ -305,6 +304,9 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v3 = v45;
     v6 = __vmaddfp(v14, v10, v6);
     v13 = __vmaddfp(v29, v11, v13);
+    v9 = __vaddfp(v9, __vmulfp(v61, v11));
+    v12 = __vmaddfp(v59, v10, v12);
+    v6 = __vaddfp(v6, __vmulfp(v60, v11));
     v63 = v13;
     v13 = __vsldoi(v55, v47, 8);
     v61 = __vpermwi(v9, 32);
@@ -322,8 +324,9 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v27 = __vpermwi(v13, 207);
     v62 = __vrlimi(v62, v61, 0x6, 0);
     v60 = __vrlimi(v60, v63, 0x3, 0);
-    *(__vector4 *)(r6) = v21;
-    *(float *)(((char *)(r6) + (12))) = (float)(f0);
+    /* Write the position, then select and normalize the rotation quaternion. */
+    out[0] = v21;
+    ((float *)out)[3] = 1.0f;
     v12 = __vmaddfp(v29, v12, v20);
     v13 = __vmaddfp(v13, v11, v12);
     v61 = __vaddfp(v13, v47);
@@ -366,6 +369,7 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v11 = __vpermwi(v0, 30);
     v0 = v58;
     v7 = __vsel(v8, v24, v9);
+    v62 = __vaddfp(v62, __vmulfp(v13, v60));
     v13 = v61;
     v8 = v58;
     v63 = __vperm(v63, v63, v7);
@@ -376,6 +380,5 @@ __vector4 fn_82A8D598(unsigned int r3, unsigned int r4, unsigned int r5, unsigne
     v0 = __vsel(v8, v13, v12);
     v7 = __vsel(v0, v23, v9);
     v63 = __vperm(v61, v63, v7);
-    *(__vector4 *)(((const char *)(r6) + (16))) = v63;
-    return v1;
+    out[1] = v63;
 }
