@@ -1,128 +1,130 @@
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_b0;
-extern int fn_82A29A38();
-extern int fn_82AACF70();
-extern int fn_82AAD090();
-extern int fn_82AAD2E0();
-extern int fn_82AAD4C0();
+typedef struct TranslatorCtx_82AAE830 {
+    unsigned int pad00;
+    int shaderType; /* 0x04 */
+} TranslatorCtx_82AAE830;
 
+extern void fn_82A29A38(void);
+extern void fn_82AACF70(unsigned int dst, TranslatorCtx_82AAE830 *ctx, unsigned int **pOut);
+extern void fn_82AAD090(unsigned int src, unsigned int rel, unsigned int flags, TranslatorCtx_82AAE830 *ctx,
+                        unsigned int **pOut);
+extern void fn_82AAD2E0(unsigned int origDst, unsigned int pred, unsigned int swizzle,
+                        TranslatorCtx_82AAE830 *ctx, unsigned int **pOut);
+extern void fn_82AAD4C0(unsigned int origDst, unsigned int tempDst, unsigned int swizzle,
+                        TranslatorCtx_82AAE830 *ctx, unsigned int **pOut);
 
-void fn_82AAE830(int *param_1,unsigned int param_2,unsigned __int64 param_3,int param_4,int *param_5)
-
+void fn_82AAE830(unsigned int **pIn, unsigned int version, int unused, TranslatorCtx_82AAE830 *ctx,
+                 unsigned int **pOut)
 {
-  unsigned int *puVar1;
-  unsigned int uVar2;
-  unsigned int *puVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int *puVar11;
-  unsigned int *puVar12;
-  int iVar13;
-  unsigned int *apuStack_c0 [4];
-  unsigned int auStack_b0 [4];
-  unsigned int auStack_a0 [40];
-  
-  if (*(int *)(param_4 + 4) == 1) {
-    uVar10 = 0;
-  }
-  else {
-    uVar10 = (unsigned int)(*(int *)(param_4 + 4) == 2);
-  }
-  if (param_2 < 0xffff0200) {
-    fn_82A29A38();
-  }
-  puVar11 = (unsigned int *)*param_1;
-  puVar1 = (unsigned int *)*param_5;
-  uVar4 = *puVar11 & 0x10000000;
-  uVar5 = *puVar11 & 0xffff;
-  if ((puVar11[1] & 0x80000000) == 0) {
-    fn_82A29A38();
-  }
-  uVar2 = puVar11[1];
-  puVar12 = puVar11 + 2;
-  puVar3 = apuStack_c0[0];
-  uVar9 = uVar2;
-  if (uVar4 != 0) {
-    if ((*puVar12 & 0x80000000) == 0) {
-      fn_82A29A38();
-    }
-    if (param_2 < 0xffff0201) {
-      fn_82A29A38();
-    }
-    puVar3 = (unsigned int *)*puVar12;
-    puVar12 = puVar11 + 3;
-    uVar9 = uVar2 & 0x8fffe021 | 0xf0021;
-  }
-  uVar7 = *puVar12;
-  uVar8 = 0;
-  if ((uVar7 & 0x80000000) != 0) {
-    iVar13 = 0;
-    puVar11 = puVar12;
-    do {
-      puVar12 = puVar11 + 1;
-      *(unsigned int *)((int)auStack_b0 + iVar13) = uVar7;
-      *(unsigned int *)((int)auStack_a0 + iVar13) = 0;
-      if ((uVar7 & 0x2000) == 0x2000) {
-        if ((*puVar12 & 0x80000000) == 0) {
-          fn_82A29A38();
-        }
-        uVar7 = *puVar12;
-        puVar12 = puVar11 + 2;
-        *(unsigned int *)((int)auStack_a0 + iVar13) = uVar7;
-      }
-      uVar7 = *puVar12;
-      uVar8 = uVar8 + 1;
-      iVar13 = iVar13 + 4;
-      puVar11 = puVar12;
-    } while ((uVar7 & 0x80000000) != 0);
-    if (4 < uVar8) {
-      fn_82A29A38();
-    }
-  }
-  apuStack_c0[0] = puVar1 + 1;
-  if (uVar5 == 0x5f) {
-    uVar7 = 0xa00005e;
-  }
-  else {
-    uVar7 = 0x800005f;
-  }
-  uVar6 = auStack_b0[1] & 0xff0000;
-  *puVar1 = (uVar10 << 8 | auStack_b0[1] & 0xff) << 0x10 | uVar7;
-  uVar10 = uVar9;
-  if ((uVar6 != 0xe40000) && (uVar10 = uVar9 | 0xf0000, uVar4 == 0)) {
-    uVar10 = uVar9 & 0x8fffe021 | 0xf0021;
-  }
-  fn_82AACF70(uVar10,param_4,apuStack_c0);
-  fn_82AAD090(auStack_b0[0],auStack_a0[0],0,param_4,apuStack_c0);
-  if (uVar5 == 0x5f) {
-    auStack_a0[3] = auStack_a0[0];
-    auStack_b0[3] = auStack_b0[0];
-    if ((auStack_b0[0] & 0xb000000) != 0) {
-      fn_82A29A38();
-    }
-  }
-  else {
-    if (uVar8 != 4) {
-      fn_82A29A38();
-    }
-    fn_82AAD090(auStack_b0[2],auStack_a0[2],0,param_4,apuStack_c0);
-  }
-  fn_82AAD090(auStack_b0[3],auStack_a0[3],0,param_4,apuStack_c0);
-  if (uVar4 == 0) {
-    if (uVar6 != 0xe40000) {
-      fn_82AAD4C0(uVar2,uVar10,uVar6,param_4,apuStack_c0);
-    }
-  }
-  else {
-    fn_82AAD2E0(uVar2,puVar3,uVar6,param_4,apuStack_c0);
-  }
-  *param_5 = (int)apuStack_c0[0];
-  *param_1 = (int)puVar12;
-  return;
-}
+    unsigned int *in;
+    unsigned int *outStart;
+    unsigned int *curOut;
+    unsigned int mode;
+    unsigned int op;
+    int predicated;
+    unsigned int opcode;
+    unsigned int origDst;
+    unsigned int dst;
+    unsigned int predTok;
+    unsigned int srcCount;
+    unsigned int rel[4];
+    unsigned int src[4];
+    unsigned int swizzle;
+    unsigned int headerBase;
 
+    (void)unused;
+
+    if (ctx->shaderType == 1) {
+        mode = 0;
+    } else {
+        mode = (ctx->shaderType == 2);
+    }
+
+    if (version < 0xffff0200u) {
+        fn_82A29A38();
+    }
+
+    in = *pIn;
+    outStart = *pOut;
+    op = *in++;
+    predicated = (int)(op & 0x10000000u);
+    opcode = op & 0xffffu;
+
+    if ((*in & 0x80000000u) == 0) {
+        fn_82A29A38();
+    }
+    dst = *in++;
+    origDst = dst;
+
+    if (predicated != 0) {
+        if ((*in & 0x80000000u) == 0) {
+            fn_82A29A38();
+        }
+        if (version <= 0xffff0200u) {
+            fn_82A29A38();
+        }
+        predTok = *in++;
+        dst = (dst & 0x8fffe021u) | 0xf0021u;
+    }
+
+    srcCount = 0;
+    while ((*in & 0x80000000u) != 0) {
+        src[srcCount] = *in++;
+        rel[srcCount] = 0;
+        if ((src[srcCount] & 0x2000u) == 0x2000u) {
+            if ((*in & 0x80000000u) == 0) {
+                fn_82A29A38();
+            }
+            rel[srcCount] = *in++;
+        }
+        srcCount++;
+    }
+    if (srcCount > 4) {
+        fn_82A29A38();
+    }
+
+    {
+        unsigned int reg = src[1] & 0x7ffu;
+        if (opcode == 0x5f) {
+            curOut = outStart + 1;
+            reg = (reg & ~0x100u) | ((mode & 1u) << 8);
+            *outStart = (0x0a00005eu & ~0x01ff0000u) | ((reg & 0x1ffu) << 16);
+        } else {
+            curOut = outStart + 1;
+            reg = (reg & ~0x100u) | ((mode & 1u) << 8);
+            *outStart = (0x0800005fu & ~0x01ff0000u) | ((reg & 0x1ffu) << 16);
+        }
+    }
+    swizzle = src[1] & 0x00ff0000u;
+
+    if (swizzle != 0x00e40000u) {
+        dst |= 0x000f0000u;
+        if (predicated == 0) {
+            dst = (dst & 0x8fffe021u) | 0xf0021u;
+        }
+    }
+
+    fn_82AACF70(dst, ctx, &curOut);
+    fn_82AAD090(src[0], rel[0], 0, ctx, &curOut);
+
+    if (opcode == 0x5f) {
+        if ((src[0] & 0x0b000000u) != 0) {
+            fn_82A29A38();
+        }
+        fn_82AAD090(src[0], rel[0], 0, ctx, &curOut);
+    } else {
+        if (srcCount != 4) {
+            fn_82A29A38();
+        }
+        fn_82AAD090(src[2], rel[2], 0, ctx, &curOut);
+        fn_82AAD090(src[3], rel[3], 0, ctx, &curOut);
+    }
+
+    if (predicated != 0) {
+        fn_82AAD2E0(origDst, predTok, swizzle, ctx, &curOut);
+    } else if (swizzle != 0x00e40000u) {
+        fn_82AAD4C0(origDst, dst, swizzle, ctx, &curOut);
+    }
+
+    *pOut = curOut;
+    *pIn = in;
+}

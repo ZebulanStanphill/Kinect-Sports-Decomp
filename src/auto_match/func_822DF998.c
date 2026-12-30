@@ -1,142 +1,136 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_822315A0();
-extern int fn_822CEEC8();
-extern int fn_822DFB90();
-extern int fn_82365BD8();
-extern int fn_82370008();
-extern int fn_82370F38();
-extern int fn_824CD030();
-extern int fn_824D2AE8();
-extern int fn_82508078();
-extern int memcpy();
-extern float lbl_8218E8E8;
+typedef struct AnimEntry_822DF998 {
+    char pad0[0x64];
+    char name[0x40]; /* 0x64 .. 0xa4 */
+} AnimEntry_822DF998;
+
+typedef struct AnimPair_822DF998 {
+    AnimEntry_822DF998 low;  /* 0x00 .. 0xa4 */
+    AnimEntry_822DF998 high; /* 0xa4 .. 0x148 */
+} AnimPair_822DF998;
+
+typedef struct Target_822DF998 {
+    char pad0[0x20];
+    __vector4 position; /* 0x20 */
+    char pad30[0x70];
+    int inactive; /* 0xa0 */
+    char padA4[0x1dc - 0xa4];
+    AnimPair_822DF998 anims[1]; /* 0x1dc */
+} Target_822DF998;
+
+typedef struct SharedPtr_822DF998 {
+    Target_822DF998 *ptr;
+    void *rep;
+} SharedPtr_822DF998;
+
+typedef struct Context_822DF998 {
+    char pad0[0xa4];
+    void *mgr; /* 0xa4 */
+    char padA8[0x204 - 0xa8];
+    int muted; /* 0x204 */
+} Context_822DF998;
+
+typedef struct Owner_822DF998 {
+    char pad0[0x24];
+    void *tracker; /* 0x24 */
+    char pad28[0x24c - 0x28];
+    int active; /* 0x24c */
+} Owner_822DF998;
+
+typedef struct Self_822DF998 {
+    char pad0[0x10];
+    Context_822DF998 *ctx; /* 0x10 */
+    Owner_822DF998 *owner; /* 0x14 */
+    char pad18[0x18];
+    int state;  /* 0x30 */
+    float f34;  /* 0x34 */
+    float f38;  /* 0x38 */
+    int f3c;    /* 0x3c */
+    int f40;    /* 0x40 */
+    int weak44; /* 0x44 */
+    int pad48;
+    int f4c; /* 0x4c */
+    int f50; /* 0x50 */
+    int f54; /* 0x54 */
+    char pad58[0x74 - 0x58];
+    int f74; /* 0x74 */
+    char pad78[0x90 - 0x78];
+    int f90; /* 0x90 */
+    int f94; /* 0x94 */
+} Self_822DF998;
+
 extern float ltcg_pool_0_0f;
+extern float lbl_8218E8E8;
 
-double fn_822DF998(unsigned int r3, unsigned int r4)
+extern void fn_824D2AE8(SharedPtr_822DF998 *, int *);
+extern int fn_822CEEC8(Owner_822DF998 *);
+extern SharedPtr_822DF998 *fn_82365BD8(SharedPtr_822DF998 *, SharedPtr_822DF998 *);
+extern void fn_822DFB90(Self_822DF998 *, SharedPtr_822DF998 *, int, int);
+extern void fn_82370F38(Context_822DF998 *, SharedPtr_822DF998 *, Owner_822DF998 *, int, int, int, float,
+                        float, int, int);
+extern int fn_824CD030(void *);
+extern void fn_82370008(Context_822DF998 *, int);
+extern void fn_82508078(void *, char *, int);
+extern void fn_822315A0(void *);
+
+void fn_822DF998(Self_822DF998 *self, int mode)
 {
-    __declspec(align(16)) unsigned char stack_buf[672];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r10 = 0, r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0;
+    SharedPtr_822DF998 sp;
 
-    *(double *)((stack + (-112))) = (double)(f30);
-    *(double *)((stack + (-104))) = (double)(f31);
-    r30 = r4;
-    r31 = r3;
-    r4 = r3 + (68);
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_824D2AE8(r3, r4);
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    if (((r28) == (0))) goto L_822DFB70;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (160))));
-    if (((r11) != (0))) goto L_822DFB70;
-    r11 = 32;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r10 = ((unsigned int)stack) + (112);
-    v0 = *(const __vector4 *)(((const char *)(r28) + (32)));
-    *(__vector4 *)(r10) = v0;
-    r3 = (unsigned int)fn_822CEEC8(r3);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f13 = (double)(*(const float *)((stack + (120))));
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((r3) == (0))) goto L_822DFA10;
-    if (((f13) < (f0))) goto L_822DFA14;
-    goto L_822DFB70;
-L_822DFA10:
-    if (((f13) <= (f0))) goto L_822DFB70;
-L_822DFA14:
-    r27 = 0;
-    r29 = r27;
-    if (((r30) == (255))) goto L_822DFA28;
-    *(unsigned int *)(((char *)(r31) + (76))) = (unsigned int)(r30);
-L_822DFA28:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (144))));
-    if (((r11) != (0))) goto L_822DFA64;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (76))));
-    if (((r30) == (0))) goto L_822DFA68;
-    r4 = ((unsigned int)stack) + (96);
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_82365BD8(r3, r4);
-    r4 = r3;
-    r3 = r31;
-    r5 = r30;
-    r6 = r29;
-    r3 = (unsigned int)fn_822DFB90(r3, r4, r5);
-L_822DFA64:
-    r29 = 1;
-L_822DFA68:
-    r4 = ((unsigned int)stack) + (96);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r3 = ((unsigned int)stack) + (112);
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (116))));
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (76))));
-    f31 = (double)(*(const float *)(((char *)(r31) + (52))));
-    r24 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (64))));
-    f30 = (double)(*(const float *)(((char *)(r31) + (56))));
-    r23 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r22 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (60))));
-    r21 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r3 = (unsigned int)fn_82365BD8(r3, r4);
-    r4 = r3;
-    f1 = f30;
-    r3 = r23;
-    f2 = f31;
-    r5 = r30;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r25);
-    r6 = r22;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r26);
-    r7 = r21;
-    r8 = r24;
-    r3 = (unsigned int)fn_82370F38(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    if (((r29) != (0))) goto L_822DFAF8;
-    if (((r30) == (0))) goto L_822DFB58;
-    r3 = r30;
-    r3 = (unsigned int)fn_824CD030(r3);
-    if (((r3) == (0))) goto L_822DFAF8;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r3 = (unsigned int)fn_82370008(r3, r4, r5);
-L_822DFAF8:
-    if (((r30) == (0))) goto L_822DFB58;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r10 = (unsigned int)&lbl_8218E8E8;
-    f13 = (double)(*(const float *)(((char *)(r31) + (56))));
-    r11 = (unsigned int)((int)r11 * (328));
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    r11 = r11 + r28;
-    r11 = r11 + (476);
-    if (((f13) < (f0))) goto L_822DFB28;
-    r11 = r11 + (164);
-L_822DFB28:
-    r3 = ((unsigned int)stack) + (128);
-    r5 = 164;
-    r4 = r11;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (516))));
-    if (((r10) != (0))) goto L_822DFB58;
-    r5 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (164))));
-    r4 = ((unsigned int)stack) + (228);
-    r3 = (unsigned int)fn_82508078(r3, r4, r5);
-L_822DFB58:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r10 = 24;
-    *(unsigned int *)(((char *)(r31) + (84))) = (unsigned int)(r27);
-    *(unsigned int *)(((char *)(r31) + (48))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (148))) = (unsigned int)(r27);
-    *(unsigned int *)(((char *)(r11) + (588))) = (unsigned int)(r27);
-L_822DFB70:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    if (((r3) == (0))) goto L_822DFB80;
-    fn_822315A0(r3);
-L_822DFB80:
-    f30 = (double)(*(const double *)((stack + (-112))));
-    f31 = (double)(*(const double *)((stack + (-104))));
-    return f1;
+    fn_824D2AE8(&sp, &self->weak44);
+    {
+        Target_822DF998 *target = sp.ptr;
+        if (target != 0 && target->inactive == 0) {
+            __vector4 pos = target->position;
+            if ((fn_822CEEC8(self->owner) != 0) ? (pos.vector4_f32[2] < ltcg_pool_0_0f)
+                                                : (pos.vector4_f32[2] > ltcg_pool_0_0f)) {
+                int handled = 0;
+                SharedPtr_822DF998 copy;
+                void *tracker;
+
+                if (mode != 0xff) {
+                    self->f4c = mode;
+                }
+                if (self->f90 != 0) {
+                    handled = 1;
+                } else if (self->f4c != 0) {
+                    fn_822DFB90(self, fn_82365BD8(&copy, &sp), self->f4c, self->f50);
+                    handled = 1;
+                }
+                {
+                    Owner_822DF998 *own = self->owner;
+                    Context_822DF998 *ctx = self->ctx;
+                    int a9 = self->f74;
+                    int a8 = self->f4c;
+                    float a7 = self->f34;
+                    int a5 = self->f40;
+                    float a6 = self->f38;
+                    int a3 = self->f3c;
+                    int a4 = self->state;
+                    fn_82370F38(ctx, fn_82365BD8(&copy, &sp), own, a3, a4, a5, a6, a7, a8, a9);
+                }
+                tracker = self->owner->tracker;
+                if (!handled && tracker != 0 && fn_824CD030(tracker) != 0) {
+                    fn_82370008(self->ctx, self->state);
+                }
+                if (tracker != 0) {
+                    AnimEntry_822DF998 entry;
+                    AnimPair_822DF998 *pair = &target->anims[self->state];
+                    AnimEntry_822DF998 *src = (self->f38 < lbl_8218E8E8) ? &pair->low : &pair->high;
+                    entry = *src;
+                    if (self->ctx->muted == 0) {
+                        fn_82508078(self->ctx->mgr, entry.name, 0);
+                    }
+                }
+                self->f54 = 0;
+                self->state = 0x18;
+                self->f94 = 0;
+                self->owner->active = 0;
+            }
+        }
+    }
+    if (sp.rep != 0) {
+        fn_822315A0(sp.rep);
+    }
 }

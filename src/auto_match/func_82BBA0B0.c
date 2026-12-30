@@ -1,113 +1,113 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82BA02A8();
-extern int fn_82BC31C8();
-extern unsigned int lbl_8316FF50;
-extern unsigned int lbl_8316FF54;
+#include "xdk/ucode_ir.h"
 
+typedef struct ScalarOptVtbl {
+    void *slot0;
+    int (*operationInputs)(XdkIRInst *);
+    void *slots2[18];
+    int (*getChannel)(XdkIRInst *, int, int);
+} ScalarOptVtbl;
 
-void fn_82BBA0B0(int param_1)
+typedef struct OpcodeInfo_82BBA0B0 {
+    unsigned int reserved : 30;
+    unsigned int vector : 1;
+    unsigned int alu : 1;
+    int scalarOp;
+    char pad08[0x2c];
+} OpcodeInfo_82BBA0B0;
 
+typedef struct CtxExt_82BBA0B0 {
+    char pad00[0xaa4];
+    int scalarizeLimit;
+} CtxExt_82BBA0B0;
+
+extern OpcodeInfo_82BBA0B0 lbl_8316FF50[];
+extern const char lbl_820E0908[];
+extern void fn_82BC31C8(XdkIRInst *inst, int ch1, int ch2, int negateFlag);
+extern void fn_82BA02A8(XdkIRContext *ctx, const char *fmt, ...);
+
+static __forceinline unsigned char CanScalarize(XdkIRInst *inst, unsigned char *isSpecial)
 {
-  int iVar1;
-  bool bVar2;
-  bool bVar3;
-  int iVar4;
-  int iVar5;
-  __int64 lVar6;
-  int *piVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned int uVar11;
-  __int64 lVar12;
-  int *piVar13;
-  
-  iVar1 = *(int *)(param_1 + 0x88);
-  lVar6 = 0;
-  if (*(int *)(iVar1 + 8) != 0) {
-    do {
-      piVar13 = *(int **)(iVar1 + 0x1c);
-      for (iVar4 = piVar13[2]; iVar4 != 0; iVar4 = *(int *)(iVar4 + 8)) {
-      }
-      piVar7 = piVar13 + 2;
-      iVar4 = *piVar7;
-      while (iVar4 != 0) {
-        if (((piVar13[0x39] & 1U) != 0) && ((int)lVar6 < *(int *)(*(int *)(param_1 + 0xc) + 0xaa4)))
-        {
-          iVar4 = (**(int (***)())(*piVar13 + 4))(piVar13);
-          bVar2 = false;
-          iVar5 = piVar13[6] * 0x34;
-          uVar8 = 0;
-          if (((*(unsigned int *)(&lbl_8316FF50 + iVar5) >> 1 & 1) == 0) ||
-             (*(int *)(&lbl_8316FF54 + iVar5) == 0)) {
-            bVar3 = false;
-          }
-          else {
-            bVar3 = true;
-            bVar2 = piVar13[6] == 0x12;
-          }
-          if ((bVar3) && (((unsigned int)piVar13[0x39] >> 1 & 1) == 0)) {
-            uVar11 = 0;
-            uVar10 = 0xffffffffffffffff;
-            uVar9 = 0xffffffffffffffff;
-            lVar12 = 0;
-            do {
-              iVar5 = (**(int (***)())(*piVar13 + 0x50))(piVar13,0,lVar12);
-              if (iVar5 == 0) {
-                uVar11 = 1 << ((unsigned int)lVar12 & 0x3f) | uVar11;
-              }
-              lVar12 = lVar12 + 1;
-            } while ((int)lVar12 < 4);
-            bVar3 = true;
-            lVar12 = 0;
-            do {
-              if ((1 << ((unsigned int)lVar12 & 0x3f) & uVar11) != 0) {
-                if ((-1 < (int)uVar10) &&
-                   (iVar5 = (**(int (***)())(*piVar13 + 0x50))(piVar13,1,lVar12), (int)uVar10 != iVar5))
-                {
-LAB_82bba29c:
-                  bVar3 = false;
-                  break;
-                }
-                uVar10 = (**(int (***)())(*piVar13 + 0x50))(piVar13,1,lVar12);
-                if (iVar4 == 2) {
-                  if ((-1 < (int)uVar9) &&
-                     (iVar5 = (**(int (***)())(*piVar13 + 0x50))(piVar13,2,lVar12), (int)uVar9 != iVar5)
-                     ) goto LAB_82bba29c;
-                  uVar9 = (**(int (***)())(*piVar13 + 0x50))(piVar13,2,lVar12);
-                }
-              }
-              lVar12 = lVar12 + 1;
-            } while ((int)lVar12 < 4);
-            if (bVar3) {
-              if (iVar4 == 2) {
-                if (((piVar13[0x3b] != piVar13[0x3c]) ||
-                    (*(char *)((int)piVar13 + 0x99) != *(char *)((int)piVar13 + 0x9a))) ||
-                   (*(char *)((int)piVar13 + 0x9f) != *(char *)(piVar13 + 0x28))) {
-                  if (((!bVar2) || (piVar13[0x3b] != piVar13[0x3c])) ||
-                     (*(char *)((int)piVar13 + 0x9f) != *(char *)(piVar13 + 0x28)))
-                  goto LAB_82bba31c;
-                  uVar8 = 1;
-                }
-              }
-              lVar6 = lVar6 + 1;
-              fn_82BC31C8(piVar13,uVar10,uVar9,uVar8);
-            }
-          }
-        }
-LAB_82bba31c:
-        piVar13 = (int *)*piVar7;
-        piVar7 = piVar13 + 2;
-        iVar4 = piVar13[2];
-      }
-      iVar1 = *(int *)(iVar1 + 8);
-    } while (*(int *)(iVar1 + 8) != 0);
-    if (0 < (int)lVar6) {
-      fn_82BA02A8(*(unsigned int *)(param_1 + 0xc),0xffffffff820e0908,lVar6);
+    int op = inst->opcode;
+    if ((unsigned char)lbl_8316FF50[op].vector && lbl_8316FF50[op].scalarOp != 0) {
+        *isSpecial = (op == 0x12);
+        return 1;
     }
-  }
-  return;
+    return 0;
 }
 
+void fn_82BBA0B0(XdkCFG *cfg)
+{
+    XdkBasicBlock *block;
+    int count = 0;
+
+    for (block = (XdkBasicBlock *)cfg->blockList[2]; (int)block->next != 0; block = block->next) {
+        XdkIRInst *scan;
+        XdkIRInst *inst;
+        XdkIRInst **nextPtr;
+        for (scan = ((XdkIRInst *)block->instList[2])->next; (int)scan != 0; scan = scan->next) {
+        }
+        inst = (XdkIRInst *)block->instList[2];
+        nextPtr = &inst->next;
+        while ((int)*nextPtr != 0) {
+            if ((inst->flags & 1) && count < ((CtxExt_82BBA0B0 *)cfg->ctx)->scalarizeLimit) {
+                int srcCount = ((ScalarOptVtbl *)inst->vt)->operationInputs(inst);
+                unsigned char isSpecial = 0;
+                int negateFlag = 0;
+                if (CanScalarize(inst, &isSpecial) && !(unsigned char)((inst->flags >> 1) & 1)) {
+                    unsigned int mask = 0;
+                    int ch1 = -1;
+                    int ch2 = -1;
+                    unsigned char ok;
+                    int i;
+
+                    for (i = 0; i < 4; i++) {
+                        if (((ScalarOptVtbl *)inst->vt)->getChannel(inst, 0, i) == 0) {
+                            mask |= (1 << i);
+                        }
+                    }
+
+                    ok = 1;
+                    for (i = 0; i < 4; i++) {
+                        if (mask & (1 << i)) {
+                            if (ch1 >= 0 && ch1 != ((ScalarOptVtbl *)inst->vt)->getChannel(inst, 1, i)) {
+                                ok = 0;
+                                break;
+                            }
+                            ch1 = ((ScalarOptVtbl *)inst->vt)->getChannel(inst, 1, i);
+                            if (srcCount == 2) {
+                                if (ch2 >= 0 && ch2 != ((ScalarOptVtbl *)inst->vt)->getChannel(inst, 2, i)) {
+                                    ok = 0;
+                                    break;
+                                }
+                                ch2 = ((ScalarOptVtbl *)inst->vt)->getChannel(inst, 2, i);
+                            }
+                        }
+                    }
+
+                    if (ok) {
+                        if (srcCount == 2) {
+                            int in2 = (int)inst->inputs[2];
+                            int in1 = (int)inst->inputs[1];
+                            if (in1 != in2 || inst->negate[1] != inst->negate[2] ||
+                                inst->modifier[1] != inst->modifier[2]) {
+                                if (!isSpecial || in1 != in2 || inst->modifier[1] != inst->modifier[2]) {
+                                    goto next_inst;
+                                }
+                                negateFlag = 1;
+                            }
+                        }
+                        count++;
+                        fn_82BC31C8(inst, ch1, ch2, negateFlag);
+                    }
+                }
+            }
+        next_inst:
+            inst = *nextPtr;
+            nextPtr = &inst->next;
+        }
+    }
+
+    if (count > 0) {
+        fn_82BA02A8(cfg->ctx, lbl_820E0908, count);
+    }
+}

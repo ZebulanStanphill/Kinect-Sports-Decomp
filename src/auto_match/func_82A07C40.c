@@ -1,208 +1,92 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restvmx_120();
-extern void fn_82A022A0(unsigned int, __vector4, __vector4);
-extern int fn_82A02760();
-extern unsigned int lbl_83218C34[];
+typedef struct Average_82A07C40 {
+    float distance;
+    float weight;
+} Average_82A07C40;
 
-void fn_82A07C40(unsigned int r3, unsigned int r4, __vector4 v1, __vector4 v2)
+typedef struct Listener_82A07C40 Listener_82A07C40;
+
+typedef struct ListenerVtbl_82A07C40 {
+    void *slots[22];
+    void (*OnMeasured)(Listener_82A07C40 *self, int index, float *lengths); /* 0x58 */
+} ListenerVtbl_82A07C40;
+
+struct Listener_82A07C40 {
+    ListenerVtbl_82A07C40 *vtbl;
+};
+
+typedef struct Measurement_82A07C40 {
+    unsigned char padding0[0x40a0];
+    Average_82A07C40 averages[10]; /* 0x40a0 */
+    unsigned char padding1[0x4144 - 0x40f0];
+    int index; /* 0x4144 */
+} Measurement_82A07C40;
+
+extern void fn_82A022A0(Average_82A07C40 *avg, __vector4 a, __vector4 b);
+extern void fn_82A02760(Measurement_82A07C40 *self, Average_82A07C40 *averages);
+extern Listener_82A07C40 *lbl_83218C34;
+
+static __forceinline __vector4 Replicate(float s)
 {
-    __declspec(align(16)) unsigned char stack_buf[592];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f5 = 0.0, f6 = 0.0, f7 = 0.0, f8 = 0.0, f9 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v61, v62, v63, v120, v121, v122, v123, v124, v125, v126, v127;
-    unsigned int ctr = 0;
+    return __vspltw(__lvlx(&s, 0), 0);
+}
 
-    *(double *)((stack + (-32))) = (double)(f31);
-    r12 = ((unsigned int)stack) + (-32);
-    v126 = v1;
-    r10 = 80;
-    v125 = v2;
-    r9 = 64;
-    r31 = r3;
-    r3 = ((unsigned int)stack) + (96);
-    r30 = r4;
-    *(float *)((stack + (96))) = (float)(f31);
-    *(float *)((stack + (100))) = (float)(f31);
-    *(float *)((stack + (104))) = (float)(f31);
-    *(float *)((stack + (108))) = (float)(f31);
-    *(float *)((stack + (112))) = (float)(f31);
-    *(float *)((stack + (116))) = (float)(f31);
-    *(float *)((stack + (120))) = (float)(f31);
-    *(float *)((stack + (124))) = (float)(f31);
-    *(float *)((stack + (128))) = (float)(f31);
-    *(float *)((stack + (132))) = (float)(f31);
-    *(float *)((stack + (136))) = (float)(f31);
-    *(float *)((stack + (140))) = (float)(f31);
-    *(float *)((stack + (144))) = (float)(f31);
-    *(float *)((stack + (148))) = (float)(f31);
-    *(float *)((stack + (152))) = (float)(f31);
-    *(float *)((stack + (156))) = (float)(f31);
-    *(float *)((stack + (160))) = (float)(f31);
-    *(float *)((stack + (164))) = (float)(f31);
-    *(float *)((stack + (168))) = (float)(f31);
-    *(float *)((stack + (172))) = (float)(f31);
-    v127 = *(const __vector4 *)(((const char *)(r4) + (80)));
-    v124 = *(const __vector4 *)(((const char *)(r4) + (64)));
-    v2 = v127;
-    v1 = v124;
-    fn_82A022A0(r3, v1, v2);
-    r8 = 144;
-    r7 = 128;
-    r3 = ((unsigned int)stack) + (96);
-    v122 = *(const __vector4 *)(((const char *)(r30) + (144)));
-    v123 = *(const __vector4 *)(((const char *)(r30) + (128)));
-    v2 = v122;
-    v1 = v123;
-    fn_82A022A0(r3, v1, v2);
-    r6 = 96;
-    v1 = v127;
-    r3 = ((unsigned int)stack) + (104);
-    v127 = *(const __vector4 *)(((const char *)(r30) + (96)));
-    v2 = v127;
-    fn_82A022A0(r3, v1, v2);
-    r5 = 160;
-    v1 = v122;
-    r3 = ((unsigned int)stack) + (104);
-    v122 = *(const __vector4 *)(((const char *)(r30) + (160)));
-    v2 = v122;
-    fn_82A022A0(r3, v1, v2);
-    r4 = 112;
-    v1 = v127;
-    r3 = ((unsigned int)stack) + (160);
-    v2 = *(const __vector4 *)(((const char *)(r30) + (112)));
-    fn_82A022A0(r3, v1, v2);
-    r11 = 176;
-    v1 = v122;
-    r3 = ((unsigned int)stack) + (160);
-    v2 = *(const __vector4 *)(((const char *)(r30) + (176)));
-    fn_82A022A0(r3, v1, v2);
-    r10 = 208;
-    v1 = v126;
-    r3 = ((unsigned int)stack) + (112);
-    v127 = *(const __vector4 *)(((const char *)(r30) + (208)));
-    v2 = v127;
-    fn_82A022A0(r3, v1, v2);
-    r9 = 272;
-    v1 = v125;
-    r3 = ((unsigned int)stack) + (112);
-    v122 = *(const __vector4 *)(((const char *)(r30) + (272)));
-    v2 = v122;
-    fn_82A022A0(r3, v1, v2);
-    r8 = 224;
-    v1 = v127;
-    r3 = ((unsigned int)stack) + (120);
-    v121 = *(const __vector4 *)(((const char *)(r30) + (224)));
-    v2 = v121;
-    fn_82A022A0(r3, v1, v2);
-    r7 = 288;
-    v1 = v122;
-    r3 = ((unsigned int)stack) + (120);
-    v120 = *(const __vector4 *)(((const char *)(r30) + (288)));
-    v2 = v120;
-    fn_82A022A0(r3, v1, v2);
-    r6 = 32;
-    r5 = 48;
-    r3 = ((unsigned int)stack) + (128);
-    v127 = *(const __vector4 *)(((const char *)(r30) + (32)));
-    v1 = v127;
-    v2 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    fn_82A022A0(r3, v1, v2);
-    r4 = 240;
-    v1 = v121;
-    r3 = ((unsigned int)stack) + (168);
-    v2 = *(const __vector4 *)(((const char *)(r30) + (240)));
-    fn_82A022A0(r3, v1, v2);
-    r11 = 304;
-    v1 = v120;
-    r3 = ((unsigned int)stack) + (168);
-    v2 = *(const __vector4 *)(((const char *)(r30) + (304)));
-    fn_82A022A0(r3, v1, v2);
-    r10 = ((unsigned int)stack) + (80);
-    *(__vector4 *)(r10) = v126;
-    f0 = (double)(*(const float *)((stack + (80))));
-    if (((f0) != (f31))) goto L_82A07E30;
-    f0 = (double)(*(const float *)((stack + (84))));
-    if (((f0) != (f31))) goto L_82A07E30;
-    f0 = (double)(*(const float *)((stack + (88))));
-    if (((f0) == (f31))) goto L_82A07EAC;
-L_82A07E30:
-    r11 = ((unsigned int)stack) + (80);
-    *(__vector4 *)(r11) = v125;
-    f0 = (double)(*(const float *)((stack + (80))));
-    if (((f0) != (f31))) goto L_82A07E5C;
-    f0 = (double)(*(const float *)((stack + (84))));
-    if (((f0) != (f31))) goto L_82A07E5C;
-    f0 = (double)(*(const float *)((stack + (88))));
-    if (((f0) == (f31))) goto L_82A07EAC;
-L_82A07E5C:
-    r11 = ((unsigned int)stack) + (80);
-    *(__vector4 *)(r11) = v127;
-    f0 = (double)(*(const float *)((stack + (80))));
-    if (((f0) != (f31))) goto L_82A07E88;
-    f0 = (double)(*(const float *)((stack + (84))));
-    if (((f0) != (f31))) goto L_82A07E88;
-    f0 = (double)(*(const float *)((stack + (88))));
-    if (((f0) == (f31))) goto L_82A07EAC;
-L_82A07E88:
-    v63 = __vaddfp(v126, v125);
-    v2 = v127;
-    r3 = ((unsigned int)stack) + (136);
-    v62 = __lvlx((const void *)(r10), (int)(0));
-    v61 = __vspltw(v62, 0x0);
-    v1 = __vmulfp(v63, v61);
-    fn_82A022A0(r3, v1, v2);
-L_82A07EAC:
-    v2 = v123;
-    r3 = ((unsigned int)stack) + (144);
-    v1 = v124;
-    fn_82A022A0(r3, v1, v2);
-    v2 = v127;
-    v1 = v124;
-    r3 = ((unsigned int)stack) + (152);
-    fn_82A022A0(r3, v1, v2);
-    v2 = v127;
-    v1 = v123;
-    r3 = ((unsigned int)stack) + (152);
-    fn_82A022A0(r3, v1, v2);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r31;
-    r3 = (unsigned int)fn_82A02760(r3, r4, r5);
-    r11 = (unsigned int)&lbl_83218C34;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_83218C34)));
-    if (((r3) == (0))) goto L_82A07F60;
-    f0 = (double)(*(const float *)(((char *)(r31) + (16544))));
-    r5 = ((unsigned int)stack) + (96);
-    f13 = (double)(*(const float *)(((char *)(r31) + (16552))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16708))));
-    f12 = (double)(*(const float *)(((char *)(r31) + (16560))));
-    f11 = (double)(*(const float *)(((char *)(r31) + (16568))));
-    f10 = (double)(*(const float *)(((char *)(r31) + (16576))));
-    f9 = (double)(*(const float *)(((char *)(r31) + (16584))));
-    f8 = (double)(*(const float *)(((char *)(r31) + (16592))));
-    f7 = (double)(*(const float *)(((char *)(r31) + (16600))));
-    f6 = (double)(*(const float *)(((char *)(r31) + (16608))));
-    f5 = (double)(*(const float *)(((char *)(r31) + (16616))));
-    *(float *)((stack + (96))) = (float)(f0);
-    *(float *)((stack + (100))) = (float)(f13);
-    *(float *)((stack + (104))) = (float)(f12);
-    *(float *)((stack + (108))) = (float)(f11);
-    *(float *)((stack + (112))) = (float)(f10);
-    *(float *)((stack + (116))) = (float)(f9);
-    *(float *)((stack + (120))) = (float)(f8);
-    *(float *)((stack + (124))) = (float)(f7);
-    *(float *)((stack + (128))) = (float)(f6);
-    *(float *)((stack + (132))) = (float)(f5);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (88))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-L_82A07F60:
-    r12 = ((unsigned int)stack) + (-32);
-    r3 = (unsigned int)__restvmx_120(r3, r4, r5);
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+static __forceinline int IsZero3(__vector4 v)
+{
+    return v.vector4_f32[0] == 0.0f && v.vector4_f32[1] == 0.0f && v.vector4_f32[2] == 0.0f;
+}
+
+void fn_82A07C40(Measurement_82A07C40 *self, const __vector4 *joints, __vector4 left, __vector4 right)
+{
+    int i;
+
+    {
+        Average_82A07C40 averages[10];
+        __vector4 j2, j4, j5, j6, j8, j9, j10, j13, j14, j17, j18;
+
+        for (i = 0; i < 10; i++) {
+            averages[i].distance = 0.0f;
+            averages[i].weight = 0.0f;
+        }
+        j5 = joints[5];
+        j4 = joints[4];
+        fn_82A022A0(&averages[0], j4, j5);
+        j9 = joints[9];
+        j8 = joints[8];
+        fn_82A022A0(&averages[0], j8, j9);
+        j6 = joints[6];
+        fn_82A022A0(&averages[1], j5, j6);
+        j10 = joints[10];
+        fn_82A022A0(&averages[1], j9, j10);
+        fn_82A022A0(&averages[8], j6, joints[7]);
+        fn_82A022A0(&averages[8], j10, joints[11]);
+        j13 = joints[13];
+        fn_82A022A0(&averages[2], left, j13);
+        j17 = joints[17];
+        fn_82A022A0(&averages[2], right, j17);
+        j14 = joints[14];
+        fn_82A022A0(&averages[3], j13, j14);
+        j18 = joints[18];
+        fn_82A022A0(&averages[3], j17, j18);
+        j2 = joints[2];
+        fn_82A022A0(&averages[4], j2, joints[3]);
+        fn_82A022A0(&averages[9], j14, joints[15]);
+        fn_82A022A0(&averages[9], j18, joints[19]);
+        if (!IsZero3(left) && !IsZero3(right) && !IsZero3(j2)) {
+            fn_82A022A0(&averages[5], __vmulfp(__vaddfp(left, right), Replicate(0.5f)), j2);
+        }
+        fn_82A022A0(&averages[6], j4, j8);
+        fn_82A022A0(&averages[7], j4, j2);
+        fn_82A022A0(&averages[7], j8, j2);
+        fn_82A02760(self, averages);
+    }
+    if (lbl_83218C34 != 0) {
+        float lengths[10];
+
+        for (i = 0; i < 10; i++) {
+            lengths[i] = self->averages[i].distance;
+        }
+        lbl_83218C34->vtbl->OnMeasured(lbl_83218C34, self->index, lengths);
+    }
 }

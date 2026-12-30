@@ -1,254 +1,116 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Rect_82A987D8 {
+    unsigned int left;
+    unsigned int top;
+    unsigned int right;
+    unsigned int bottom;
+} Rect_82A987D8;
 
-extern void fn_8265C940();
-extern void fn_8265C990();
-extern int fn_82A981D8();
-extern int memcpy();
+typedef struct Point_82A987D8 {
+    unsigned int x;
+    unsigned int y;
+} Point_82A987D8;
 
-void fn_82A987D8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern void fn_8265C990(void *p, unsigned int flags);
+extern void fn_82A981D8(void *dst, const void *src, unsigned int size);
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+
+/* Byte offset of texel column x within a tiled row whose y-dependent terms are precomputed. */
+static __forceinline int TiledOffset_82A987D8(unsigned int x, unsigned int rowMacro, unsigned int rowMicro,
+                                              unsigned int rowBank, unsigned int rowMid, unsigned int rowLow,
+                                              unsigned int rowPipe, unsigned int shift)
 {
-    __declspec(align(16)) unsigned char stack[288];
-    unsigned int r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    unsigned int macro = (((x >> 5) + rowMacro) << shift) & 0x1FFFFFFF;
+    unsigned int micro = (((x & 7) + rowMicro) << shift) >> 6;
+    int offset = ((macro + (micro & ~15)) << 1) + (micro & 15) + rowMid + rowLow;
+    unsigned int bankPipe = ((((x >> 3) + rowBank) % 4) * 2) + rowPipe;
 
-    r18 = r3;
-    *(unsigned int *)((stack + (316))) = (unsigned int)(r4);
-    r20 = r5;
-    *(unsigned int *)((stack + (332))) = (unsigned int)(r6);
-    r27 = r6;
-    r28 = r9;
-    r31 = r10;
-    r14 = 0;
-    if (((r9) != (0))) goto L_82A98820;
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r7);
-    r28 = ((unsigned int)stack) + (112);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r14);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r14);
-L_82A98820:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)((r28)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (12))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r17 = r11 - r10;
-    r25 = r9 - r6;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r17);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r25);
-    if (((r20) != (0))) goto L_82A98854;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r14);
-    r20 = ((unsigned int)stack) + (104);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r14);
-L_82A98854:
-    r11 = r7 + (31);
-    r26 = (r11 & 0xFFFFFFE0u);
-    if (((r27) != (r18))) goto L_82A9889C;
-    r11 = r8 + (31);
-    r4 = 0x24870000u;
-    r11 = (r11 & 0xFFFFFFE0u);
-    r11 = (unsigned int)((int)r11 * (int)r26);
-    r11 = (unsigned int)((int)r11 * (int)r31);
-    r11 = r11 + (4095);
-    r30 = (r11 & 0xFFFFF000u);
-    r3 = r30;
-    fn_8265C940(r3, r4);
-    r5 = r30;
-    r4 = r27;
-    r19 = r3;
-    r3 = (unsigned int)fn_82A981D8(r3, r4, r5);
-    goto L_82A988A0;
-L_82A9889C:
-    r19 = r27;
-L_82A988A0:
-    r10 = (r31 >> 2);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r9 = (r31 >> 4);
-    r8 = 1;
-    r9 = r9 - r10;
-    r7 = (r31 >> 1);
-    r6 = r9 + (3);
-    r9 = (r7 >> (r10 & 31));
-    r8 = (r8 << (r6 & 31));
-    r7 = r11 + r8;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r8);
-    r6 = r8 + (-1);
-    r5 = r11 + r17;
-    r8 = r8 + (-1);
-    r7 = (r7 & ~r6);
-    r29 = r9 + r10;
-    r10 = (r5 & ~r8);
-    r15 = r7 - r11;
-    r16 = r10 - r11;
-    r30 = r29 + (6);
-    r11 = r17;
-    if (((r15) > (r17))) goto L_82A98900;
-    r11 = r15;
-L_82A98900:
-    r11 = (r11 << (r29 & 31));
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    if (((r25) == (0))) goto L_82A98B8C;
-    r11 = (r26 >> 5);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-L_82A98918:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r8 = (unsigned int)(*(const unsigned int *)((r28)));
-    r11 = r14 + r11;
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r10 = (r8 & 0x7u);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r20) + (4))));
-    r27 = ((((r11 << 2) | (r11 >> 30))) & 0x00000018u);
-    r4 = (unsigned int)(*(const unsigned int *)((r20)));
-    r6 = (r11 >> 5);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (316))));
-    r31 = r10 + r27;
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r26 = (unsigned int)((int)r6 * (int)r9);
-    r10 = (r8 >> 5);
-    r9 = (r31 << (r30 & 31));
-    r10 = r10 + r26;
-    r6 = (r9 >> 6);
-    r10 = (r10 << (r30 & 31));
-    r10 = (r10 & 0x1FFFFFFFu);
-    r9 = (r6 & 0xFFFFFFF0u);
-    r31 = ((r11 >> 3) & 0x00000001u);
-    r10 = r10 + r9;
-    r9 = (r6 & 0xFu);
-    r10 = (r10 << 1);
-    r25 = ((((r11 << 30) | (r11 >> 2))) & 0x00000002u);
-    r10 = r10 + r9;
-    r9 = (r8 >> 3);
-    r24 = (r31 << (r30 & 31));
-    r23 = ((r11 << 4) & 0x00000010u);
-    r9 = r9 + r25;
-    r10 = r10 + r24;
-    r22 = ((r11 >> 4) & 0x00000001u);
-    r10 = r10 + r23;
-    r11 = ((r9 << 1) & 0x00000006u);
-    r9 = (unsigned int)((int)r10 >> 6);
-    r11 = r11 + r22;
-    r6 = (r9 & 0x7u);
-    r8 = ((r11 << 3) & 0x00000008u);
-    r9 = (r11 & 0xFFFFFFFEu);
-    r11 = r8 + r6;
-    r8 = (r10 & 0xFFFFFE00u);
-    r11 = (r11 << 3);
-    r7 = r7 + r14;
-    r11 = r11 + r9;
-    r9 = (r10 & 0x3Fu);
-    r11 = (r11 << 2);
-    r21 = (unsigned int)((int)r7 * (int)r3);
-    r11 = r11 + r8;
-    r10 = (r4 << (r29 & 31));
-    r11 = (r11 << 3);
-    r10 = r10 + r21;
-    r11 = r11 + r9;
-    r3 = r10 + r18;
-    r4 = r11 + r19;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r31 = r15;
-    if (((int)(r15) >= (int)(r16))) goto L_82A98AC4;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r17 = (r11 << (r29 & 31));
-L_82A98A08:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r5 = r17;
-    r10 = (unsigned int)(*(const unsigned int *)((r20)));
-    r11 = r11 + r31;
-    r6 = r10 + r31;
-    r9 = (r11 & 0x7u);
-    r10 = (r11 >> 5);
-    r9 = r9 + r27;
-    r10 = r10 + r26;
-    r9 = (r9 << (r30 & 31));
-    r7 = (r9 >> 6);
-    r10 = (r10 << (r30 & 31));
-    r9 = (r10 & 0x1FFFFFFFu);
-    r8 = (r7 & 0xFFFFFFF0u);
-    r10 = (r7 & 0xFu);
-    r8 = r9 + r8;
-    r9 = (r11 >> 3);
-    r11 = (r8 << 1);
-    r9 = r9 + r25;
-    r11 = r11 + r10;
-    r10 = ((r9 << 1) & 0x00000006u);
-    r11 = r11 + r24;
-    r10 = r10 + r22;
-    r11 = r11 + r23;
-    r8 = ((r10 << 3) & 0x00000008u);
-    r9 = (unsigned int)((int)r11 >> 6);
-    r7 = (r10 & 0xFFFFFFFEu);
-    r10 = (r9 & 0x7u);
-    r9 = (r11 & 0xFFFFFE00u);
-    r8 = r8 + r10;
-    r10 = (r11 & 0x3Fu);
-    r8 = (r8 << 3);
-    r11 = (r6 << (r29 & 31));
-    r7 = r8 + r7;
-    r8 = r11 + r21;
-    r11 = (r7 << 2);
-    r3 = r8 + r18;
-    r11 = r11 + r9;
-    r11 = (r11 << 3);
-    r11 = r11 + r10;
-    r4 = r11 + r19;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r31 = r31 + r11;
-    if (((int)(r31) < (int)(r16))) goto L_82A98A08;
-    r17 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-L_82A98AC4:
-    if (((r31) >= (r17))) goto L_82A98B78;
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r6 = r17 - r31;
-    r10 = (unsigned int)(*(const unsigned int *)((r20)));
-    r11 = r11 + r31;
-    r5 = r10 + r31;
-    r9 = (r11 & 0x7u);
-    r10 = (r11 >> 5);
-    r9 = r9 + r27;
-    r10 = r10 + r26;
-    r9 = (r9 << (r30 & 31));
-    r7 = (r9 >> 6);
-    r10 = (r10 << (r30 & 31));
-    r9 = (r10 & 0x1FFFFFFFu);
-    r8 = (r7 & 0xFFFFFFF0u);
-    r10 = (r7 & 0xFu);
-    r8 = r9 + r8;
-    r9 = (r11 >> 3);
-    r11 = (r8 << 1);
-    r9 = r9 + r25;
-    r11 = r11 + r10;
-    r10 = ((r9 << 1) & 0x00000006u);
-    r11 = r11 + r24;
-    r10 = r10 + r22;
-    r11 = r11 + r23;
-    r9 = ((r10 << 3) & 0x00000008u);
-    r8 = (unsigned int)((int)r11 >> 6);
-    r7 = (r10 & 0xFFFFFFFEu);
-    r10 = (r8 & 0x7u);
-    r8 = (r11 & 0xFFFFFE00u);
-    r9 = r9 + r10;
-    r10 = (r11 & 0x3Fu);
-    r9 = (r9 << 3);
-    r11 = (r5 << (r29 & 31));
-    r9 = r9 + r7;
-    r11 = r11 + r21;
-    r9 = (r9 << 2);
-    r3 = r11 + r18;
-    r11 = r9 + r8;
-    r5 = (r6 << (r29 & 31));
-    r11 = (r11 << 3);
-    r11 = r11 + r10;
-    r4 = r11 + r19;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-L_82A98B78:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r14 = r14 + (1);
-    if (((r14) < (r11))) goto L_82A98918;
-    r27 = (unsigned int)(*(const unsigned int *)((stack + (332))));
-L_82A98B8C:
-    if (((r27) != (r18))) goto L_82A98BA0;
-    r4 = 0x24870000u;
-    r3 = r19;
-    fn_8265C990(r3, r4);
-L_82A98BA0:
-    return;
+    return ((((((((bankPipe & 1) << 3) + ((offset >> 6) & 7)) << 3) + (bankPipe & ~1)) << 2) +
+             (offset & ~0x1FF))
+            << 3) +
+           (offset & 63);
+}
+
+void fn_82A987D8(unsigned char *dst, unsigned int dstPitch, const Point_82A987D8 *dstPoint,
+                 const unsigned char *src, unsigned int width, unsigned int height,
+                 const Rect_82A987D8 *srcRect, unsigned int bytesPerTexel)
+{
+    Rect_82A987D8 fullRect;
+    Point_82A987D8 origin;
+    unsigned int rectWidth;
+    unsigned int rectHeight;
+    unsigned int alignedWidth;
+    const unsigned char *tiled;
+    unsigned int log2Bpp;
+    unsigned int chunk;
+    int headEnd;
+    int bodyEnd;
+    unsigned int headSize;
+    unsigned int shift;
+    unsigned int row;
+
+    if (srcRect == 0) {
+        fullRect.left = 0;
+        fullRect.top = 0;
+        fullRect.right = width;
+        fullRect.bottom = height;
+        srcRect = &fullRect;
+    }
+    rectHeight = srcRect->bottom - srcRect->top;
+    rectWidth = srcRect->right - srcRect->left;
+    if (dstPoint == 0) {
+        origin.x = 0;
+        origin.y = 0;
+        dstPoint = &origin;
+    }
+    alignedWidth = (width + 31) & ~31;
+    if (src == dst) {
+        unsigned int size = (((((height + 31) & ~31) * alignedWidth) * bytesPerTexel) + 0xFFF) & ~0xFFF;
+        unsigned char *copy = fn_8265C940(size, 0x24870000);
+        fn_82A981D8(copy, src, size);
+        tiled = copy;
+    } else {
+        tiled = src;
+    }
+    chunk = 1 << ((bytesPerTexel >> 4) - (bytesPerTexel >> 2) + 3);
+    row = 0;
+    log2Bpp = (bytesPerTexel >> 2) + ((bytesPerTexel >> 1) >> (bytesPerTexel >> 2));
+    shift = log2Bpp + 6;
+    headEnd = ((srcRect->left + chunk) & ~(chunk - 1)) - srcRect->left;
+    bodyEnd =
+        ((srcRect->left + rectWidth) & ~((1 << ((bytesPerTexel >> 4) - (bytesPerTexel >> 2) + 3)) - 1)) -
+        srcRect->left;
+    headSize = (headEnd > rectWidth ? rectWidth : headEnd) << log2Bpp;
+    for (; row < rectHeight; row++) {
+        unsigned int y = srcRect->top + row;
+        unsigned int rowMicro = (y & 6) << 2;
+        unsigned int rowMacro = (y >> 5) * (alignedWidth >> 5);
+        unsigned int rowBank = (y >> 2) & 2;
+        unsigned int rowMid;
+        unsigned int rowLow = (y & 1) << 4;
+        unsigned int rowPipe = (y >> 4) & 1;
+        unsigned int rowOffset = (dstPoint->y + row) * dstPitch;
+        int x;
+
+        rowMid = ((y >> 3) & 1) << shift;
+        memcpy(dst + rowOffset + (dstPoint->x << log2Bpp),
+               tiled + TiledOffset_82A987D8(srcRect->left, rowMacro, rowMicro, rowBank, rowMid, rowLow,
+                                            rowPipe, shift),
+               headSize);
+        for (x = headEnd; x < bodyEnd; x += chunk) {
+            memcpy(dst + rowOffset + ((dstPoint->x + x) << log2Bpp),
+                   tiled + TiledOffset_82A987D8(srcRect->left + x, rowMacro, rowMicro, rowBank, rowMid,
+                                                rowLow, rowPipe, shift),
+                   chunk << log2Bpp);
+        }
+        if (x < rectWidth) {
+            memcpy(dst + rowOffset + ((dstPoint->x + x) << log2Bpp),
+                   tiled + TiledOffset_82A987D8(srcRect->left + x, rowMacro, rowMicro, rowBank, rowMid,
+                                                rowLow, rowPipe, shift),
+                   (rectWidth - x) << log2Bpp);
+        }
+    }
+    if (src == dst) {
+        fn_8265C990((void *)tiled, 0x24870000);
+    }
 }

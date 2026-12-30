@@ -1,232 +1,186 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restvmx_123();
-extern __vector4 fn_829DBF20(__vector4);
-extern unsigned int lbl_832179FC[];
+/* Pose checks on a tracked skeleton: distance of the shoulder centre from the sensor, how far the
+   shoulders and hips are turned, and whether an arm crosses the spine in screen space. */
 
-__vector4 fn_829DBF98(unsigned int r3, unsigned int r4, unsigned int r5)
+enum {
+    JOINT_HIP_CENTER = 0,
+    JOINT_SHOULDER_CENTER = 2,
+    JOINT_SHOULDER_LEFT = 4,
+    JOINT_ELBOW_LEFT = 5,
+    JOINT_WRIST_LEFT = 6,
+    JOINT_HAND_LEFT = 7,
+    JOINT_SHOULDER_RIGHT = 8,
+    JOINT_ELBOW_RIGHT = 9,
+    JOINT_WRIST_RIGHT = 10,
+    JOINT_HAND_RIGHT = 11,
+    JOINT_HIP_LEFT = 12,
+    JOINT_HIP_RIGHT = 16,
+    JOINT_COUNT = 20
+};
+
+typedef struct Skeleton_829DBF98 {
+    char pad00[0x20];
+    __vector4 joints[JOINT_COUNT]; /* 0x20 */
+    int tracking[JOINT_COUNT];     /* 0x160 */
+} Skeleton_829DBF98;
+
+typedef struct Limits_829DBF98 {
+    float minDepth;    /* 0x00 */
+    float maxDepth;    /* 0x04 */
+    float nearDepth;   /* 0x08 */
+    float farDepth;    /* 0x0c */
+    float turnWarning; /* 0x10 */
+    float turnError;   /* 0x14 */
+    float pad18;       /* 0x18 */
+    float armCrossing; /* 0x1c */
+} Limits_829DBF98;
+
+typedef struct Tuning_829DBF98 {
+    char pad00[0x8f0e0];
+    Limits_829DBF98 pose; /* 0x8f0e0 */
+} Tuning_829DBF98;
+
+extern Tuning_829DBF98 *lbl_832179FC;
+
+extern __vector4 fn_829DBF20(__vector4 point);
+
+static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v58, v59, v60, v61, v62, v63, v123, v124, v125, v126, v127;
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 d = __vmsum3fp(v, v);
+    __vector4 rsq = __vrsqrtefp(d);
+    __vector4 rt = __vmulfp(d, half);
+    __vector4 rcp = __vmulfp(rsq, rsq);
+    __vector4 zero;
+    __vector4 isZero;
 
-    *(double *)((stack + (-80))) = (double)(f30);
-    *(double *)((stack + (-72))) = (double)(f31);
-    r12 = ((unsigned int)stack) + (-80);
-    r11 = (unsigned int)&lbl_832179FC;
-    r10 = 0;
-    r9 = 0x00080000u;
-    *(unsigned int *)((r4)) = (unsigned int)(r10);
-    r25 = r3;
-    *(unsigned int *)((r5)) = (unsigned int)(r10);
-    r10 = r9 | 0xF0ECu;
-    r31 = (unsigned int)(*(const unsigned int *)((&lbl_832179FC)));
-    f0 = (double)(*(const float *)(((char *)(r3) + (72))));
-    r29 = r4;
-    r26 = r5;
-    r30 = r3 + (32);
-    f13 = (double)(*(const float *)(((const char *)(r31) + (int)(r10))));
-    if (((f0) <= (f13))) goto L_829DC000;
-    r10 = (unsigned int)(*(const unsigned int *)((r4)));
-    r10 = r10 | 0x20u;
-    *(unsigned int *)((r4)) = (unsigned int)(r10);
-    r31 = (unsigned int)(*(const unsigned int *)((&lbl_832179FC)));
-L_829DC000:
-    r10 = 0x00080000u;
-    r10 = r10 | 0xF0E8u;
-    f13 = (double)(*(const float *)(((const char *)(r31) + (int)(r10))));
-    if (((f0) >= (f13))) goto L_829DC024;
-    r10 = (unsigned int)(*(const unsigned int *)((r29)));
-    r10 = r10 | 0x40u;
-    *(unsigned int *)((r29)) = (unsigned int)(r10);
-L_829DC024:
-    r10 = 0x00080000u;
-    r10 = r10 | 0xF0E4u;
-    f13 = (double)(*(const float *)(((const char *)(r31) + (int)(r10))));
-    if (((f0) > (f13))) goto L_829DC04C;
-    r10 = 0x00080000u;
-    r10 = r10 | 0xF0E0u;
-    f13 = (double)(*(const float *)(((const char *)(r31) + (int)(r10))));
-    if (((f0) >= (f13))) goto L_829DC05C;
-L_829DC04C:
-    r10 = (unsigned int)(*(const unsigned int *)((r26)));
-    r10 = r10 | 0x3u;
-    *(unsigned int *)((r26)) = (unsigned int)(r10);
-L_829DC05C:
-    v63 = __vspltisw(0x1);
-    r28 = r30 + (64);
-    r27 = r30 + (128);
-    v127 = __vspltisw(0x0);
-    r10 = 192;
-    v62 = __vspltisw(-0x1);
-    r9 = 256;
-    v126 = __vcfsx(v63, 0x1);
-    r8 = 0x00080000u;
-    v63 = *(const __vector4 *)(r28);
-    r7 = ((unsigned int)stack) + (80);
-    v61 = *(const __vector4 *)(r27);
-    v63 = __vsubfp(v61, v63);
-    v61 = *(const __vector4 *)(((const char *)(r30) + (192)));
-    v59 = *(const __vector4 *)(((const char *)(r30) + (256)));
-    v61 = __vsubfp(v59, v61);
-    r10 = r8 | 0xF0F0u;
-    f13 = (double)(*(const float *)(((const char *)(r31) + (int)(r10))));
-    v5 = v126;
-    v59 = __vmsum3fp(v63, v63);
-    v58 = __vmsum3fp(v61, v61);
-    v0 = __vrsqrtefp(v59);
-    v7 = v59;
-    v11 = __vmulfp(v59, v126);
-    v13 = __vrsqrtefp(v58);
-    v12 = v58;
-    v9 = __vmulfp(v58, v126);
-    v4 = __vcmpeqfp(v59, v127);
-    v6 = __vcmpeqfp(v58, v127);
-    v10 = __vmulfp(v0, v0);
-    v8 = __vmulfp(v13, v13);
-    v11 = v126;
-    v0 = __vmaddfp(v0, v5, v0);
-    v13 = __vmaddfp(v13, v11, v13);
-    v0 = __vmulfp(v63, v0);
-    v13 = __vmulfp(v61, v13);
-    v11 = __vsel(v0, v7, v4);
-    v0 = __vsel(v13, v12, v6);
-    v63 = __vandc(v11, v62);
-    v62 = __vandc(v0, v60);
-    v63 = __vmaxfp(v63, v62);
-    *(__vector4 *)(r7) = v63;
-    f0 = (double)(*(const float *)((stack + (88))));
-    if (((f0) <= (f13))) goto L_829DC154;
-    r10 = (unsigned int)(*(const unsigned int *)((r29)));
-    r9 = 0x00080000u;
-    r10 = r10 | 0x2u;
-    r9 = r9 | 0xF0F4u;
-    *(unsigned int *)((r29)) = (unsigned int)(r10);
-    f13 = (double)(*(const float *)(((const char *)(r31) + (int)(r9))));
-    if (((f0) <= (f13))) goto L_829DC154;
-    r10 = (unsigned int)(*(const unsigned int *)((r26)));
-    r10 = r10 | 0x2u;
-    *(unsigned int *)((r26)) = (unsigned int)(r10);
-L_829DC154:
-    r11 = 32;
-    r10 = 9;
-    r9 = 10;
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r10);
-    r8 = 11;
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r9);
-    r10 = 5;
-    v1 = *(const __vector4 *)(((const char *)(r30) + (32)));
-    r9 = 7;
-    r11 = 6;
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r9);
-    v1 = fn_829DBF20(v1);
-    v63 = *(const __vector4 *)(r30);
-    v124 = v1;
-    v1 = v63;
-    v1 = fn_829DBF20(v1);
-    v63 = v1;
-    v1 = *(const __vector4 *)(r27);
-    v125 = __vsubfp(v63, v124);
-    v1 = fn_829DBF20(v1);
-    v63 = *(const __vector4 *)(r28);
-    v123 = v1;
-    v1 = v63;
-    v1 = fn_829DBF20(v1);
-    v63 = __vsubfp(v1, v123);
-    v9 = v126;
-    r11 = 0x00080000u;
-    r10 = ((unsigned int)stack) + (80);
-    r11 = r11 | 0xF0FCu;
-    r28 = ((unsigned int)stack) + (112);
-    r27 = 6;
-    f0 = (double)(*(const float *)(((const char *)(r31) + (int)(r11))));
-    v63 = __vsldoi(v127, v63, 8);
-    v63 = __vmsum4fp(v63, v63);
-    v0 = __vrsqrtefp(v63);
-    v13 = v63;
-    v11 = __vmulfp(v63, v126);
-    v10 = __vcmpeqfp(v63, v127);
-    v12 = __vmulfp(v0, v0);
-    v0 = __vmaddfp(v0, v9, v0);
-    v0 = __vmulfp(v63, v0);
-    v12 = __vsel(v0, v13, v10);
-    *(__vector4 *)(r10) = v12;
-    f13 = (double)(*(const float *)((stack + (80))));
-    f30 = (double)(float)(f0 * f13);
-L_829DC220:
-    r31 = (unsigned int)(*(const unsigned int *)((r28)));
-    r11 = (r31 << 4);
-    v1 = *(const __vector4 *)(((const char *)(r11) + (int)(r30)));
-    v1 = fn_829DBF20(v1);
-    r11 = r31 + (88);
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r25))));
-    if (((r11) != (2))) goto L_829DC31C;
-    v62 = __vsldoi(v127, v125, 8);
-    v63 = __vsubfp(v1, v124);
-    v61 = __vupkd3d(v127, 0x4);
-    r11 = ((unsigned int)stack) + (80);
-    v11 = __vmsum4fp(v62, v62);
-    v9 = __vspltw(v61, 0x3);
-    v61 = __vsldoi(v127, v63, 8);
-    v62 = __vmsum4fp(v61, v62);
-    v0 = __vrefp(v11);
-    v8 = __vnmsubfp(v11, v0, v9);
-    v13 = v0;
-    v0 = __vmaddfp(v0, v8, v0);
-    v9 = __vnmsubfp(v11, v0, v9);
-    v10 = __vcmpeqfp(v0, v0);
-    v0 = __vmaddfp(v0, v9, v0);
-    v9 = v126;
-    v12 = __vsel(v13, v0, v10);
-    v62 = __vmulfp(v62, v12);
-    v62 = __vmulfp(v125, v62);
-    v62 = __vsubfp(v63, v62);
-    v62 = __vsldoi(v127, v62, 8);
-    v62 = __vmsum4fp(v62, v62);
-    v0 = __vrsqrtefp(v62);
-    v13 = v62;
-    v11 = __vmulfp(v62, v126);
-    v10 = __vcmpeqfp(v62, v127);
-    v12 = __vmulfp(v0, v0);
-    v0 = __vmaddfp(v0, v9, v0);
-    v0 = __vmulfp(v62, v0);
-    v12 = __vsel(v0, v13, v10);
-    *(__vector4 *)(r11) = v12;
-    f0 = (double)(*(const float *)((stack + (80))));
-    if (((f0) >= (f30))) goto L_829DC31C;
-    v63 = __vsldoi(v127, v63, 8);
-    r11 = ((unsigned int)stack) + (96);
-    v62 = __vsldoi(v127, v125, 8);
-    v63 = __vmsum4fp(v62, v63);
-    *(__vector4 *)(r11) = v63;
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    f0 = (double)(*(const float *)((stack + (96))));
-    if (((f0) >= (f31))) goto L_829DC308;
-    r11 = r11 | 0x8u;
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r26)));
-    r11 = r11 | 0x1u;
-    goto L_829DC318;
-L_829DC308:
-    r11 = r11 | 0x10u;
-    *(unsigned int *)((r29)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r26)));
-    r11 = r11 | 0x2u;
-L_829DC318:
-    *(unsigned int *)((r26)) = (unsigned int)(r11);
-L_829DC31C:
-    r27 = r27 + (-1);
-    r28 = r28 + (4);
-    if (((r27) != (0))) goto L_829DC220;
-    r12 = ((unsigned int)stack) + (-80);
-    r3 = (unsigned int)__restvmx_123();
-    f30 = (double)(*(const double *)((stack + (-80))));
-    f31 = (double)(*(const double *)((stack + (-72))));
-    return v1;
+    half = __vnmsubfp(rt, rcp, half);
+    rsq = __vmaddfp(rsq, half, rsq);
+    zero = __vspltisw(0);
+    isZero = __vcmpeqfp(d, zero);
+    return __vsel(__vmulfp(v, rsq), d, isZero);
+}
+
+static __forceinline __vector4 Abs(__vector4 v)
+{
+    __vector4 ones = __vspltisw(-1);
+
+    return __vandc(v, __vslw(ones, ones));
+}
+
+static __forceinline __vector4 Dot2(__vector4 a, __vector4 b)
+{
+    __vector4 zero = __vspltisw(0);
+
+    return __vmsum4fp(__vsldoi(zero, a, 8), __vsldoi(zero, b, 8));
+}
+
+static __forceinline __vector4 Length2(__vector4 v)
+{
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 d = Dot2(v, v);
+    __vector4 rsq = __vrsqrtefp(d);
+    __vector4 rt = __vmulfp(d, half);
+    __vector4 rcp = __vmulfp(rsq, rsq);
+    __vector4 zero;
+    __vector4 isZero;
+
+    half = __vnmsubfp(rt, rcp, half);
+    rsq = __vmaddfp(rsq, half, rsq);
+    zero = __vspltisw(0);
+    isZero = __vcmpeqfp(d, zero);
+    return __vsel(__vmulfp(d, rsq), d, isZero);
+}
+
+static __forceinline __vector4 Reciprocal(__vector4 v)
+{
+    __vector4 one = __vspltw(__vupkd3d(__vspltisw(0), 1), 3);
+    __vector4 rcp = __vrefp(v);
+    __vector4 e = __vnmsubfp(v, rcp, one);
+    __vector4 r = __vmaddfp(rcp, e, rcp);
+    __vector4 mask;
+
+    e = __vnmsubfp(v, r, one);
+    mask = __vcmpeqfp(r, r);
+    r = __vmaddfp(r, e, r);
+    return __vsel(rcp, r, mask);
+}
+
+/* Distance (x and y only) from `v` to the line through the origin along `axis`. */
+static __forceinline __vector4 LineDistance2(__vector4 v, __vector4 axis)
+{
+    __vector4 zero = __vspltisw(0);
+    __vector4 axisXY = __vsldoi(zero, axis, 8);
+    __vector4 lengthSq = __vmsum4fp(axisXY, axisXY);
+    __vector4 scale = __vmulfp(__vmsum4fp(__vsldoi(zero, v, 8), axisXY), Reciprocal(lengthSq));
+
+    return Length2(__vsubfp(v, __vmulfp(axis, scale)));
+}
+
+static __forceinline float GetX(__vector4 v)
+{
+    return v.vector4_f32[0];
+}
+
+void fn_829DBF98(Skeleton_829DBF98 *skeleton, unsigned int *warnings, unsigned int *errors)
+{
+    __vector4 *joints = skeleton->joints;
+    float depth;
+    __vector4 shoulderTurn;
+    __vector4 hipTurn;
+    __vector4 turn;
+
+    *warnings = 0;
+    *errors = 0;
+    depth = joints[JOINT_SHOULDER_CENTER].vector4_f32[2];
+    if (depth > lbl_832179FC->pose.farDepth) {
+        *warnings |= 0x20;
+    }
+    if (depth < lbl_832179FC->pose.nearDepth) {
+        *warnings |= 0x40;
+    }
+    if (depth > lbl_832179FC->pose.maxDepth || depth < lbl_832179FC->pose.minDepth) {
+        *errors |= 3;
+    }
+    shoulderTurn = Abs(Normalize3(__vsubfp(joints[JOINT_SHOULDER_RIGHT], joints[JOINT_SHOULDER_LEFT])));
+    hipTurn = Abs(Normalize3(__vsubfp(joints[JOINT_HIP_RIGHT], joints[JOINT_HIP_LEFT])));
+    turn = __vmaxfp(shoulderTurn, hipTurn);
+    if (turn.vector4_f32[2] > lbl_832179FC->pose.turnWarning) {
+        *warnings |= 2;
+        if (turn.vector4_f32[2] > lbl_832179FC->pose.turnError) {
+            *errors |= 2;
+        }
+    }
+    {
+        int armJoints[6] = {JOINT_ELBOW_RIGHT, JOINT_WRIST_RIGHT, JOINT_HAND_RIGHT,
+                            JOINT_ELBOW_LEFT,  JOINT_WRIST_LEFT,  JOINT_HAND_LEFT};
+        const Tuning_829DBF98 *tuning = lbl_832179FC;
+        __vector4 shoulder = fn_829DBF20(joints[JOINT_SHOULDER_CENTER]);
+        __vector4 spine = __vsubfp(fn_829DBF20(joints[JOINT_HIP_CENTER]), shoulder);
+        __vector4 shoulders =
+            __vsubfp(fn_829DBF20(joints[JOINT_SHOULDER_LEFT]), fn_829DBF20(joints[JOINT_SHOULDER_RIGHT]));
+        float reach;
+        int i;
+
+        reach = tuning->pose.armCrossing * GetX(Length2(shoulders));
+        for (i = 0; i < 6; i++) {
+            int joint = armJoints[i];
+            __vector4 point = fn_829DBF20(joints[joint]);
+
+            if (skeleton->tracking[joint] == 2) {
+                __vector4 offset = __vsubfp(point, shoulder);
+
+                if (GetX(LineDistance2(offset, spine)) < reach) {
+                    if (GetX(Dot2(spine, offset)) < 0.0f) {
+                        *warnings |= 8;
+                        *errors |= 1;
+                    } else {
+                        *warnings |= 0x10;
+                        *errors |= 2;
+                    }
+                }
+            }
+        }
+    }
 }

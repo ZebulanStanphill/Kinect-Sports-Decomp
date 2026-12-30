@@ -1,86 +1,80 @@
-extern int fn_82E99CD0();
-extern int fn_82E99D70();
-extern int fn_82F174E0();
-extern int memcpy();
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void fn_82F174E0(void *handle);
+extern void *fn_82E99D70(int *err, const void *srcHeader, const void *dstHeader, int unused, int flags);
+extern void fn_82E99CD0(void *handle, const void *src, void *dst, int flags, int flag2);
 
+typedef struct BitmapInfoHeader_82E4BEE0 {
+    unsigned int size;
+    int width;
+    int height;
+    unsigned short planes;
+    unsigned short bitCount;
+    unsigned int compression;
+    unsigned int sizeImage;
+    int xPelsPerMeter;
+    int yPelsPerMeter;
+    unsigned int clrUsed;
+    unsigned int clrImportant;
+} BitmapInfoHeader_82E4BEE0;
 
-unsigned __int64 fn_82E4BEE0(int param_1,unsigned int *param_2,unsigned __int64 param_3,int param_4,int param_5)
+typedef struct OutputFrame_82E4BEE0 {
+    void *data;
+    int pad4;
+    BitmapInfoHeader_82E4BEE0 header;
+} OutputFrame_82E4BEE0;
 
+typedef struct StreamInfo_82E4BEE0 {
+    int pad0;
+    int format;
+} StreamInfo_82E4BEE0;
+
+typedef struct Converter_82E4BEE0 {
+    char pad0[0xc];
+    StreamInfo_82E4BEE0 *streamInfo;
+    char pad10[0x4c];
+    int initialized;
+    char pad60[4];
+    BitmapInfoHeader_82E4BEE0 header;
+    void *handle;
+} Converter_82E4BEE0;
+
+int fn_82E4BEE0(Converter_82E4BEE0 *self, OutputFrame_82E4BEE0 *out, const void *src,
+                const BitmapInfoHeader_82E4BEE0 *inHeader, int noFlags)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  __int64 lVar6;
-  int aiStack_50;
-  
-  if ((*(int *)(param_4 + 0x10) == 0x56555949) || (*(int *)(param_4 + 0x10) == 0x30323449)) {
-    puVar5 = (unsigned int *)(param_4 + -4);
-    puVar4 = param_2 + 1;
-    lVar6 = 10;
-    do {
-      puVar5 = puVar5 + 1;
-      puVar4 = puVar4 + 1;
-      *puVar4 = *puVar5;
-      lVar6 = lVar6 + -1;
-    } while (lVar6 != 0);
-    memcpy(*param_2,param_3,*(unsigned int *)(param_4 + 0x14));
-  }
-  else {
-    if (*(int *)(param_1 + 0x5c) == 0) {
-      puVar5 = (unsigned int *)(param_4 + -4);
-      aiStack_50 = 1;
-      puVar4 = (unsigned int *)(param_1 + 0x60);
-      lVar6 = 10;
-      do {
-        puVar5 = puVar5 + 1;
-        puVar4 = puVar4 + 1;
-        *puVar4 = *puVar5;
-        lVar6 = lVar6 + -1;
-      } while (lVar6 != 0);
-      *(unsigned int *)(param_1 + 100) = 0x28;
-      *(unsigned int *)(param_1 + 0x68) = *(unsigned int *)(param_4 + 4);
-      uVar2 = *(unsigned int *)(param_4 + 8);
-      *(unsigned short *)(param_1 + 0x72) = 0xc;
-      *(unsigned int *)(param_1 + 0x6c) = uVar2;
-      *(unsigned short *)(param_1 + 0x70) = 1;
-      *(unsigned int *)(param_1 + 0x74) = 0x30323449;
-      uVar1 = *(int *)(param_4 + 8) * *(int *)(param_4 + 4) * 3;
-      *(unsigned int *)(param_1 + 0x78) = ((int)uVar1 >> 1) + (unsigned int)((int)uVar1 < 0 && (uVar1 & 1) != 0);
-      if (*(int *)(param_1 + 0x8c) != 0) {
-        fn_82F174E0();
-      }
-      if ((*(int *)(*(int *)(param_1 + 0xc) + 4) != 8) || (uVar3 = 2, param_5 != 0)) {
-        uVar3 = 0;
-      }
-      uVar2 = fn_82E99D70(&aiStack_50,param_4,(unsigned int *)(param_1 + 100),0,uVar3);
-      *(unsigned int *)(param_1 + 0x8c) = uVar2;
-      if (aiStack_50 != 0) {
-        if (((aiStack_50 != 3) && (aiStack_50 != 4)) && (aiStack_50 != 5)) {
-          if (aiStack_50 == 2) {
-            return 0xfffffffffffffffd;
-          }
-          return 0xffffffffffffff9c;
-        }
-        return 0xfffffffffffffffe;
-      }
-      *(unsigned int *)(param_1 + 0x5c) = 1;
-    }
-    puVar5 = (unsigned int *)(param_1 + 0x60);
-    puVar4 = param_2 + 1;
-    lVar6 = 10;
-    do {
-      puVar5 = puVar5 + 1;
-      puVar4 = puVar4 + 1;
-      *puVar4 = *puVar5;
-      lVar6 = lVar6 + -1;
-    } while (lVar6 != 0);
-    if ((*(int *)(*(int *)(param_1 + 0xc) + 4) != 8) || (uVar3 = 2, param_5 != 0)) {
-      uVar3 = 0;
-    }
-    fn_82E99CD0(*(unsigned int *)(param_1 + 0x8c),param_3,*param_2,uVar3,1);
-  }
-  return 0;
-}
+    int err;
 
+    if (inHeader->compression == 0x56555949 || inHeader->compression == 0x30323449) {
+        memcpy(&out->header, inHeader, sizeof(BitmapInfoHeader_82E4BEE0));
+        memcpy(out->data, src, inHeader->sizeImage);
+    } else {
+        if (!self->initialized) {
+            err = 1;
+            memcpy(&self->header, inHeader, sizeof(BitmapInfoHeader_82E4BEE0));
+            self->header.size = 0x28;
+            self->header.width = inHeader->width;
+            self->header.height = inHeader->height;
+            self->header.bitCount = 12;
+            self->header.planes = 1;
+            self->header.compression = 0x30323449;
+            self->header.sizeImage = (inHeader->height * inHeader->width * 3) / 2;
+            if (self->handle != 0) {
+                fn_82F174E0(self->handle);
+            }
+            self->handle = fn_82E99D70(&err, inHeader, &self->header, 0,
+                                       (self->streamInfo->format == 8 && !noFlags) ? 2 : 0);
+            if (err != 0) {
+                if (err == 3 || err == 4 || err == 5) {
+                    return -2;
+                }
+                if (err == 2) {
+                    return -3;
+                }
+                return -100;
+            }
+            self->initialized = 1;
+        }
+        memcpy(&out->header, &self->header, sizeof(BitmapInfoHeader_82E4BEE0));
+        fn_82E99CD0(self->handle, src, out->data, (self->streamInfo->format == 8 && !noFlags) ? 2 : 0, 1);
+    }
+    return 0;
+}

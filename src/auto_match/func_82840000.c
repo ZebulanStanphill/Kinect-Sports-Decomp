@@ -1,62 +1,85 @@
-extern int fn_82837D98();
-extern unsigned int iStack00000014;
-extern unsigned int iStack0000001c;
-extern unsigned int iStack00000024;
-extern unsigned int iStack_10;
-extern unsigned int iStack_20;
-extern unsigned int iStack_c;
-extern unsigned int uStack_18;
+typedef struct Slot_82840000 {
+    int unk00;
+    void *handle; /* 0x04 */
+    void *object; /* 0x08 */
+} Slot_82840000;
 
+typedef struct Field_82840000 {
+    int offset;         /* 0x00 */
+    unsigned int index; /* 0x04 */
+    char pad08[4];
+    int skip; /* 0x0c */
+    char pad10[0x24];
+} Field_82840000;
 
-void fn_82840000(int param_1,int param_2,int param_3)
+typedef struct Layout_82840000 {
+    char pad00[4];
+    Field_82840000 *fields;     /* 0x04 */
+    Field_82840000 *references; /* 0x08 */
+    char pad0c[6];
+    unsigned short fieldCount;     /* 0x12 */
+    unsigned short referenceCount; /* 0x14 */
+} Layout_82840000;
 
+typedef struct Type_82840000 {
+    int unused;
+    Layout_82840000 *layout; /* 0x04 */
+} Type_82840000;
+
+typedef struct Entry_82840000 {
+    Type_82840000 *type; /* 0x00 */
+    char pad04[8];
+} Entry_82840000;
+
+typedef struct Table_82840000 {
+    char pad00[0x20];
+    unsigned int count;      /* 0x20 */
+    Entry_82840000 *entries; /* 0x24 */
+    void **objects;          /* 0x28 */
+    void *owner;             /* 0x2c */
+} Table_82840000;
+
+extern void fn_82837D98(void *object, int flags, void **handle);
+
+void fn_82840000(Table_82840000 *self, char *base, void **objects)
 {
-  int iVar1;
-  int iVar2;
-  int iStack00000014;
-  int iStack0000001c;
-  int iStack00000024;
-  int iStack_20;
-  unsigned int uStack_18;
-  int iStack_10;
-  int iStack_c;
-  
-  iStack_20 = param_3;
-  if (param_3 == 0) {
-    if (*(int *)(param_1 + 0x28) == 0) {
-      return;
-    }
-    if (*(int *)(param_1 + 0x2c) == 0) {
-      return;
-    }
-    iStack_20 = *(int *)(param_1 + 0x28);
-  }
-  iStack00000014 = param_1;
-  iStack0000001c = param_2;
-  iStack00000024 = param_3;
-  for (uStack_18 = 0; uStack_18 < *(unsigned int *)(iStack00000014 + 0x20); uStack_18 = uStack_18 + 1) {
-    iVar1 = *(int *)(*(int *)(*(int *)(iStack00000014 + 0x24) + uStack_18 * 0xc) + 4);
-    for (iStack_10 = 0; iStack_10 < (int)(unsigned int)*(unsigned short *)(iVar1 + 0x12); iStack_10 = iStack_10 + 1)
-    {
-      if (*(int *)(*(int *)(iVar1 + 4) + iStack_10 * 0x34 + 0xc) == 0) {
-        iVar2 = iStack0000001c + *(int *)(*(int *)(iVar1 + 4) + iStack_10 * 0x34);
-        if (*(int *)(iStack_20 + *(int *)(*(int *)(iVar1 + 4) + iStack_10 * 0x34 + 4) * 4) != 0) {
-          fn_82837D98(*(unsigned int *)
-                         (iStack_20 + *(int *)(*(int *)(iVar1 + 4) + iStack_10 * 0x34 + 4) * 4),0,
-                        iVar2 + 4);
-        }
-        *(unsigned int *)(iVar2 + 8) =
-             *(unsigned int *)(iStack_20 + *(int *)(*(int *)(iVar1 + 4) + iStack_10 * 0x34 + 4) * 4);
-      }
-    }
-    for (iStack_c = 0; iStack_c < (int)(unsigned int)*(unsigned short *)(iVar1 + 0x14); iStack_c = iStack_c + 1) {
-      if (*(int *)(*(int *)(iVar1 + 8) + iStack_c * 0x34 + 0xc) == 0) {
-        fn_82837D98(*(unsigned int *)
-                       (iStack_20 + *(int *)(*(int *)(iVar1 + 8) + iStack_c * 0x34 + 4) * 4),0,
-                      iStack0000001c + *(int *)(*(int *)(iVar1 + 8) + iStack_c * 0x34) + 4);
-      }
-    }
-  }
-  return;
-}
+    void **list;
+    Slot_82840000 *slot;
 
+    list = 0;
+    if (objects != 0) {
+        list = objects;
+    } else if (self->objects != 0 && self->owner != 0) {
+        list = self->objects;
+    } else {
+        return;
+    }
+    {
+        unsigned int i;
+        for (i = 0; i < self->count; i++) {
+            Layout_82840000 *layout = self->entries[i].type->layout;
+
+            {
+                int j;
+                for (j = 0; j < layout->fieldCount; j++) {
+                    if (layout->fields[j].skip == 0) {
+                        slot = (Slot_82840000 *)(base + layout->fields[j].offset);
+                        if (list[layout->fields[j].index] != 0) {
+                            fn_82837D98(list[layout->fields[j].index], 0, &slot->handle);
+                        }
+                        slot->object = list[layout->fields[j].index];
+                    }
+                }
+            }
+            {
+                int k;
+                for (k = 0; k < layout->referenceCount; k++) {
+                    if (layout->references[k].skip == 0) {
+                        slot = (Slot_82840000 *)(base + layout->references[k].offset);
+                        fn_82837D98(list[layout->references[k].index], 0, &slot->handle);
+                    }
+                }
+            }
+        }
+    }
+}

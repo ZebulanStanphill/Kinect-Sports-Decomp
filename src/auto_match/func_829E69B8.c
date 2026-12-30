@@ -1,231 +1,128 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int XMemSet();
-extern int __restvmx_124();
-extern int fn_82A1DDC0();
-extern int memset();
-extern unsigned int lbl_82079800[];
-extern unsigned int lbl_83218820[];
+#define IMAGE_WIDTH 80
+#define IMAGE_HEIGHT 108
+#define FILTER_RADIUS 6
 
-void fn_829E69B8(unsigned int r3, unsigned int r4)
+extern const __vector4 lbl_82079800[4];
+extern __vector4 lbl_83218820;
+extern void *XMemSet(void *dst, int c, unsigned int n);
+extern void *memset(void *dst, int c, unsigned int n);
+extern void fn_82A1DDC0(void *dst, const void *src, int n);
+
+static __forceinline __vector4 Convolve(__vector4 c0, __vector4 c1, __vector4 c2, __vector4 c3, __vector4 x0,
+                                        __vector4 x1, __vector4 x2, __vector4 x3)
 {
-    __declspec(align(16)) unsigned char stack_buf[5664];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v124, v125, v126, v127;
-    unsigned int ctr = 0;
+    return __vaddfp(__vaddfp(__vmsum4fp(c0, x0), __vmsum4fp(c1, x1)),
+                    __vaddfp(__vmsum4fp(c2, x2), __vmsum4fp(c3, x3)));
+}
 
-    r12 = ((unsigned int)stack) + (-64);
-    r12 = (unsigned int)(*(const unsigned __int64 *)((stack + (-4096))));
-    r11 = (unsigned int)&lbl_82079800;
-    r10 = 16;
-    r11 = (unsigned int)&lbl_82079800;
-    r9 = 32;
-    r8 = 48;
-    r7 = ((unsigned int)stack) + (128);
-    r27 = r3;
-    v127 = *(const __vector4 *)(r11);
-    r26 = r4;
-    v126 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    r31 = r4;
-    v125 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    r30 = r7 - r4;
-    v124 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    r11 = (unsigned int)&lbl_83218820;
-    r28 = r3 - r4;
-    r29 = 108;
-    r25 = (unsigned int)&lbl_83218820;
-L_829E6A18:
-    r5 = 5200;
-    r4 = 0;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r5 = 320;
-    r4 = r28 + r31;
-    r3 = ((unsigned int)stack) + (104);
-    r3 = (unsigned int)fn_82A1DDC0(r3, r4, r5);
-    r9 = 6;
-    r10 = ((unsigned int)stack) + (420);
-    r11 = ((unsigned int)stack) + (424);
-    ctr = r9;
-L_829E6A48:
-    f0 = (double)(*(const float *)(((char *)(r10) + (-316))));
-    *(float *)(((char *)(r11) + (-324))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r11) + (-4))));
-    *(float *)(((char *)(r10) + (4))) = (float)(f0);
-    if (--ctr != 0) goto L_829E6A48;
-    r9 = ((unsigned int)stack) + (80);
-    r8 = ((unsigned int)stack) + (96);
-    r7 = ((unsigned int)stack) + (112);
-    r10 = 20;
-    r11 = r31;
-    v60 = *(const __vector4 *)(r9);
-    v63 = *(const __vector4 *)(r8);
-    v62 = *(const __vector4 *)(r7);
-    ctr = r10;
-L_829E6A80:
-    v59 = *(const __vector4 *)(((const char *)(r11) + (int)(r30)));
-    v58 = __vsldoi(v63, v62, 4);
-    v61 = *(const __vector4 *)(r25);
-    v57 = __vsldoi(v60, v63, 4);
-    v56 = __vsldoi(v62, v59, 4);
-    v55 = __vmsum4fp(v127, v60);
-    v60 = __vsldoi(v59, v61, 4);
-    v54 = __vmsum4fp(v126, v63);
-    v53 = __vmsum4fp(v125, v62);
-    v59 = __vmsum4fp(v124, v59);
-    v63 = __vsldoi(v57, v58, 4);
-    v62 = __vsldoi(v58, v56, 4);
-    v57 = __vmsum4fp(v127, v57);
-    v52 = __vsldoi(v56, v60, 4);
-    v58 = __vmsum4fp(v126, v58);
-    v51 = __vsldoi(v60, v61, 4);
-    v56 = __vmsum4fp(v125, v56);
-    v50 = __vmsum4fp(v124, v60);
-    v49 = __vmsum4fp(v127, v63);
-    v63 = __vsldoi(v63, v62, 4);
-    v48 = __vmsum4fp(v126, v62);
-    v62 = __vsldoi(v62, v52, 4);
-    v47 = __vmsum4fp(v125, v52);
-    v61 = __vsldoi(v51, v61, 4);
-    v52 = __vsldoi(v52, v51, 4);
-    v46 = __vmsum4fp(v124, v51);
-    v51 = __vmsum4fp(v127, v63);
-    v45 = __vmsum4fp(v126, v62);
-    v60 = __vsldoi(v63, v62, 4);
-    v43 = __vmsum4fp(v124, v61);
-    v44 = __vmsum4fp(v125, v52);
-    v63 = __vsldoi(v62, v52, 4);
-    v62 = __vsldoi(v52, v61, 4);
-    v61 = __vaddfp(v55, v54);
-    v59 = __vaddfp(v53, v59);
-    v58 = __vaddfp(v57, v58);
-    v57 = __vaddfp(v56, v50);
-    v56 = __vaddfp(v49, v48);
-    v55 = __vaddfp(v47, v46);
-    v54 = __vaddfp(v51, v45);
-    v61 = __vaddfp(v61, v59);
-    v59 = __vaddfp(v44, v43);
-    v58 = __vaddfp(v58, v57);
-    v57 = __vaddfp(v56, v55);
-    v59 = __vaddfp(v54, v59);
-    v61 = __vrlimi(v61, v58, 0x4, 0);
-    v61 = __vrlimi(v61, v57, 0x2, 0);
-    v61 = __vrlimi(v61, v59, 0x1, 0);
-    *(__vector4 *)(r11) = v61;
-    r11 = r11 + (16);
-    if (--ctr != 0) goto L_829E6A80;
-    r29 = r29 + (-1);
-    r31 = r11;
-    r30 = r30 + (-320);
-    if (((r29) != (0))) goto L_829E6A18;
-    r30 = 0;
-    r31 = 160;
-    r29 = 80;
-L_829E6B68:
-    r5 = 120;
-    r4 = 0;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = 108;
-    r10 = r30 + r26;
-    r9 = ((unsigned int)stack) + (100);
-    r10 = r10 + (-320);
-    ctr = r11;
-L_829E6B8C:
-    f0 = (double)(*(const float *)(((char *)(r10) + (320))));
-    *(float *)(((char *)(r9) + (4))) = (float)(f0);
-    if (--ctr != 0) goto L_829E6B8C;
-    r9 = 6;
-    r10 = ((unsigned int)stack) + (532);
-    r11 = ((unsigned int)stack) + (536);
-    ctr = r9;
-L_829E6BA8:
-    f0 = (double)(*(const float *)(((char *)(r10) + (-428))));
-    *(float *)(((char *)(r11) + (-436))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r11) + (-4))));
-    *(float *)(((char *)(r10) + (4))) = (float)(f0);
-    if (--ctr != 0) goto L_829E6BA8;
-    r10 = ((unsigned int)stack) + (80);
-    r9 = ((unsigned int)stack) + (96);
-    r5 = ((unsigned int)stack) + (112);
-    r8 = 27;
-    r11 = 0;
-    v60 = *(const __vector4 *)(r10);
-    r7 = r31 + (-80);
-    v63 = *(const __vector4 *)(r9);
-    r6 = r31 + (80);
-    v62 = *(const __vector4 *)(r5);
-    r9 = r30;
-    r10 = ((unsigned int)stack) + (128);
-    ctr = r8;
-L_829E6BF0:
-    v59 = *(const __vector4 *)(r10);
-    v58 = __vsldoi(v63, v62, 4);
-    v61 = *(const __vector4 *)(r25);
-    v57 = __vsldoi(v60, v63, 4);
-    v56 = __vsldoi(v62, v59, 4);
-    v55 = __vmsum4fp(v125, v62);
-    v62 = __vsldoi(v59, v61, 4);
-    v54 = __vmsum4fp(v126, v63);
-    v53 = __vmsum4fp(v127, v60);
-    r8 = r7 + r11;
-    v63 = __vsldoi(v57, v58, 4);
-    v59 = __vmsum4fp(v124, v59);
-    v60 = __vsldoi(v58, v56, 4);
-    v58 = __vmsum4fp(v126, v58);
-    v52 = __vsldoi(v56, v62, 4);
-    v50 = __vmsum4fp(v124, v62);
-    v51 = __vsldoi(v62, v61, 4);
-    v57 = __vmsum4fp(v127, v57);
-    v49 = __vmsum4fp(v127, v63);
-    r5 = r31 + r11;
-    v62 = __vsldoi(v63, v60, 4);
-    v56 = __vmsum4fp(v125, v56);
-    v63 = __vsldoi(v60, v52, 4);
-    v48 = __vmsum4fp(v126, v60);
-    v47 = __vsldoi(v52, v51, 4);
-    v52 = __vmsum4fp(v125, v52);
-    v61 = __vsldoi(v51, v61, 4);
-    v51 = __vmsum4fp(v124, v51);
-    v46 = __vmsum4fp(v127, v62);
-    r4 = r6 + r11;
-    v45 = __vmsum4fp(v126, v63);
-    v60 = __vsldoi(v62, v63, 4);
-    v44 = __vmsum4fp(v125, v47);
-    r8 = (r8 << 2);
-    v43 = __vmsum4fp(v124, v61);
-    v62 = __vsldoi(v47, v61, 4);
-    r5 = (r5 << 2);
-    v63 = __vsldoi(v63, v47, 4);
-    r4 = (r4 << 2);
-    v54 = __vaddfp(v53, v54);
-    r10 = r10 + (16);
-    v61 = __vaddfp(v55, v59);
-    r11 = r11 + (320);
-    v59 = __vaddfp(v57, v58);
-    v58 = __vaddfp(v56, v50);
-    v57 = __vaddfp(v49, v48);
-    v56 = __vaddfp(v52, v51);
-    v55 = __vaddfp(v46, v45);
-    v53 = __vaddfp(v44, v43);
-    v61 = __vaddfp(v54, v61);
-    v59 = __vaddfp(v59, v58);
-    v58 = __vaddfp(v57, v56);
-    v57 = __vaddfp(v55, v53);
-    __stvewx(v61, (void *)(r27), (int)(r9));
-    r9 = r9 + (1280);
-    __stvewx(v59, (void *)(r27), (int)(r8));
-    __stvewx(v58, (void *)(r27), (int)(r5));
-    __stvewx(v57, (void *)(r27), (int)(r4));
-    if (--ctr != 0) goto L_829E6BF0;
-    r29 = r29 + (-1);
-    r31 = r31 + (1);
-    r30 = r30 + (4);
-    if (((r29) != (0))) goto L_829E6B68;
-    r3 = 0;
-    r12 = ((unsigned int)stack) + (-64);
-    r3 = (unsigned int)__restvmx_124(r3, r4, r5);
-    return;
+int fn_829E69B8(float *image, float *temp)
+{
+    __declspec(align(16)) float line[1300];
+    __vector4 c0;
+    __vector4 c1;
+    __vector4 c2;
+    __vector4 c3;
+    __vector4 x0;
+    __vector4 x1;
+    __vector4 x2;
+    __vector4 x3;
+    __vector4 zero;
+    __vector4 s0;
+    __vector4 s1;
+    __vector4 s2;
+    __vector4 s3;
+    __vector4 *out;
+    int x;
+    int y;
+    int i;
+
+    c0 = lbl_82079800[0];
+    c1 = lbl_82079800[1];
+    c2 = lbl_82079800[2];
+    c3 = lbl_82079800[3];
+    for (y = 0; y < IMAGE_HEIGHT; y++) {
+        XMemSet(line, 0, sizeof(line));
+        fn_82A1DDC0(&line[FILTER_RADIUS], &image[y * IMAGE_WIDTH], IMAGE_WIDTH * sizeof(float));
+        for (i = 0; i < FILTER_RADIUS; i++) {
+            line[FILTER_RADIUS - 1 - i] = line[FILTER_RADIUS + i];
+            line[FILTER_RADIUS + IMAGE_WIDTH + i] = line[FILTER_RADIUS + IMAGE_WIDTH - 1 - i];
+        }
+        x0 = *(__vector4 *)&line[0];
+        x1 = *(__vector4 *)&line[4];
+        x2 = *(__vector4 *)&line[8];
+        out = (__vector4 *)&temp[y * IMAGE_WIDTH];
+        for (x = 0; x < IMAGE_WIDTH / 4; x++) {
+            x3 = *(__vector4 *)&line[12 + x * 4];
+            zero = lbl_83218820;
+            s0 = Convolve(c0, c1, c2, c3, x0, x1, x2, x3);
+            x0 = __vsldoi(x0, x1, 4);
+            x1 = __vsldoi(x1, x2, 4);
+            x2 = __vsldoi(x2, x3, 4);
+            x3 = __vsldoi(x3, zero, 4);
+            s1 = Convolve(c0, c1, c2, c3, x0, x1, x2, x3);
+            x0 = __vsldoi(x0, x1, 4);
+            x1 = __vsldoi(x1, x2, 4);
+            x2 = __vsldoi(x2, x3, 4);
+            x3 = __vsldoi(x3, zero, 4);
+            s2 = Convolve(c0, c1, c2, c3, x0, x1, x2, x3);
+            x0 = __vsldoi(x0, x1, 4);
+            x1 = __vsldoi(x1, x2, 4);
+            x2 = __vsldoi(x2, x3, 4);
+            x3 = __vsldoi(x3, zero, 4);
+            s3 = Convolve(c0, c1, c2, c3, x0, x1, x2, x3);
+            x0 = __vsldoi(x0, x1, 4);
+            x1 = __vsldoi(x1, x2, 4);
+            x2 = __vsldoi(x2, x3, 4);
+            s0 = __vrlimi(s0, s1, 4, 0);
+            s0 = __vrlimi(s0, s2, 2, 0);
+            s0 = __vrlimi(s0, s3, 1, 0);
+            out[x] = s0;
+        }
+    }
+    for (x = 0; x < IMAGE_WIDTH; x++) {
+        memset(line, 0, FILTER_RADIUS * 2 + IMAGE_HEIGHT);
+        for (y = 0; y < IMAGE_HEIGHT; y++) {
+            line[FILTER_RADIUS + y] = temp[y * IMAGE_WIDTH + x];
+        }
+        for (i = 0; i < FILTER_RADIUS; i++) {
+            line[FILTER_RADIUS - 1 - i] = line[FILTER_RADIUS + i];
+            line[FILTER_RADIUS + IMAGE_HEIGHT + i] = line[FILTER_RADIUS + IMAGE_HEIGHT - 1 - i];
+        }
+        {
+            int row = 0;
+            x0 = *(__vector4 *)&line[0];
+            x1 = *(__vector4 *)&line[4];
+            x2 = *(__vector4 *)&line[8];
+            for (y = 0; y < IMAGE_HEIGHT / 4; y++, row += 4 * IMAGE_WIDTH) {
+                x3 = *(__vector4 *)&line[12 + y * 4];
+                zero = lbl_83218820;
+                s0 = Convolve(c0, c1, c2, c3, x0, x1, x2, x3);
+                x0 = __vsldoi(x0, x1, 4);
+                x1 = __vsldoi(x1, x2, 4);
+                x2 = __vsldoi(x2, x3, 4);
+                x3 = __vsldoi(x3, zero, 4);
+                s1 = Convolve(c0, c1, c2, c3, x0, x1, x2, x3);
+                x0 = __vsldoi(x0, x1, 4);
+                x1 = __vsldoi(x1, x2, 4);
+                x2 = __vsldoi(x2, x3, 4);
+                x3 = __vsldoi(x3, zero, 4);
+                s2 = Convolve(c0, c1, c2, c3, x0, x1, x2, x3);
+                x0 = __vsldoi(x0, x1, 4);
+                x1 = __vsldoi(x1, x2, 4);
+                x2 = __vsldoi(x2, x3, 4);
+                x3 = __vsldoi(x3, zero, 4);
+                s3 = Convolve(c0, c1, c2, c3, x0, x1, x2, x3);
+                x0 = __vsldoi(x0, x1, 4);
+                x1 = __vsldoi(x1, x2, 4);
+                x2 = __vsldoi(x2, x3, 4);
+                __stvewx(s0, image, (row + 0 * IMAGE_WIDTH + x) * 4);
+                __stvewx(s1, image, (row + 1 * IMAGE_WIDTH + x) * 4);
+                __stvewx(s2, image, (row + 2 * IMAGE_WIDTH + x) * 4);
+                __stvewx(s3, image, (row + 3 * IMAGE_WIDTH + x) * 4);
+            }
+        }
+    }
+    return 0;
 }

@@ -1,150 +1,148 @@
-extern int fn_828A0BB0();
-extern int fn_829E9A20();
-extern int fn_829EAC30();
-extern int fn_829EACE8();
-extern int fn_829EAE90();
-extern int fn_82A28568();
-extern int fn_82A2AE60();
-extern int fn_82A2AE90();
-extern int memcpy();
-extern unsigned int iStack_94;
-extern unsigned int iStack_98;
-extern unsigned int iStack_9c;
-extern unsigned int iStack_a0;
-extern unsigned int lbl_832179FC;
-extern unsigned int uStack_84;
-extern unsigned int uStack_88;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
-extern unsigned int uStack_a4;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_ac;
-extern unsigned int uStack_b0;
+void *memcpy(void *dst, const void *src, unsigned int n);
 
+typedef struct Rect_829EB7E8 {
+    int x;
+    int y;
+    int w;
+    int h;
+} Rect_829EB7E8;
 
-__int64 fn_829EB7E8(int *param_1,int param_2,int param_3,unsigned int *param_4,int param_5,
-                      int param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct ImageDesc_829EB7E8 {
+    char pad00[0x10];
+    int width;  /* 0x10 */
+    int height; /* 0x14 */
+    int depth;  /* 0x18 */
+} ImageDesc_829EB7E8;
 
+typedef struct Channel_829EB7E8 {
+    int mode;      /* 0x00 */
+    void *weights; /* 0x04 */
+    char pad08[0x7c];
+} Channel_829EB7E8;
+
+typedef struct Scaler_829EB7E8 {
+    int dstWidth;           /* 0x00 */
+    int dstHeight;          /* 0x04 */
+    Rect_829EB7E8 rect;     /* 0x08 */
+    int srcWidth;           /* 0x18 */
+    int srcHeight;          /* 0x1c */
+    int depth;              /* 0x20 */
+    int dirty;              /* 0x24 */
+    Channel_829EB7E8 chanX; /* 0x28 */
+    Channel_829EB7E8 chanY; /* 0xac */
+} Scaler_829EB7E8;
+
+extern char *lbl_832179FC;
+
+extern int fn_82A2AE60(const Rect_829EB7E8 *rect);
+extern unsigned char fn_829E9A20(Scaler_829EB7E8 *self, const void *weights, int depth,
+                                 Channel_829EB7E8 *chan);
+extern void fn_82A2AE90(Rect_829EB7E8 *out, const Rect_829EB7E8 *in);
+extern int fn_828A0BB0(const Rect_829EB7E8 *a, const Rect_829EB7E8 *b);
+extern void fn_829EAC30(Scaler_829EB7E8 *self);
+extern void *fn_82A28568(void *heap, int flags, unsigned int size);
+extern int fn_829EACE8(Scaler_829EB7E8 *self);
+extern int fn_829EAE90(Scaler_829EB7E8 *self, Channel_829EB7E8 *chan, int a3, int dstDim, int rectCoord,
+                       int srcDim, int step, int a8);
+
+static __forceinline void *AllocWeights(unsigned int count)
 {
-  int iVar2;
-  char cVar3;
-  unsigned __int64 uVar1;
-  unsigned int *puVar4;
-  __int64 lVar5;
-  struct { unsigned int first; unsigned int second; } stack_pair_b0;
+    unsigned int size = count <= 0x3fffffff ? count * 4 : (unsigned int)-1;
+    return fn_82A28568(*(void **)(lbl_832179FC + 0x8f4cc), 0, size);
+}
 
-  unsigned int uStack_a8;
-  unsigned int uStack_a4;
-  int iStack_a0;
-  int iStack_9c;
-  int iStack_98;
-  int iStack_94;
-  struct { unsigned int first; unsigned int second; } stack_pair_90;
+int fn_829EB7E8(Scaler_829EB7E8 *self, const ImageDesc_829EB7E8 *src, const ImageDesc_829EB7E8 *dst,
+                const Rect_829EB7E8 *rect, int modeX, int modeY, const void *weightsX, const void *weightsY)
+{
+    Rect_829EB7E8 srcRect;
+    Rect_829EB7E8 normRect;
+    Rect_829EB7E8 tmpRect;
+    const Rect_829EB7E8 *pRect;
+    int hr;
 
-  unsigned int uStack_88;
-  unsigned int uStack_84;
+    if (src->depth != dst->depth || src->depth == 0 || src->width == 0 || src->height == 0 ||
+        dst->width == 0 || dst->height == 0 || (rect != 0 && fn_82A2AE60(rect) != 0)) {
+        return (int)0x80070057;
+    }
 
-  if (((((*(int *)(param_2 + 0x18) != *(int *)(param_3 + 0x18)) || (*(int *)(param_2 + 0x18) == 0))
-       || (*(int *)(param_2 + 0x10) == 0)) ||
-      ((*(int *)(param_2 + 0x14) == 0 || (*(int *)(param_3 + 0x10) == 0)))) ||
-     ((*(int *)(param_3 + 0x14) == 0 ||
-      ((param_4 != (unsigned int *)0x0 && (iVar2 = fn_82A2AE60(param_4), iVar2 != 0)))))) {
-    return -0x7ff8ffa9;
-  }
-  if (param_5 == 3) {
-    if ((param_7 & 0xffffffff) == 0) {
-      return -0x7ff8ffa9;
+    if (modeX == 3) {
+        if (weightsX == 0) {
+            return (int)0x80070057;
+        }
+        if (fn_829E9A20(self, weightsX, src->depth, &self->chanX) != 0) {
+            self->dirty = 1;
+        }
     }
-    cVar3 = fn_829E9A20(param_1,param_7,*(unsigned int *)(param_2 + 0x18),param_1 + 10);
-    if (cVar3 != '\0') {
-      param_1[9] = 1;
+
+    if (modeY == 3) {
+        if (weightsY == 0) {
+            return (int)0x80070057;
+        }
+        if (fn_829E9A20(self, weightsY, src->depth, &self->chanY) != 0) {
+            self->dirty = 1;
+        }
     }
-  }
-  if (param_6 == 3) {
-    if ((param_8 & 0xffffffff) == 0) {
-      return -0x7ff8ffa9;
+
+    if (rect != 0) {
+        srcRect = *rect;
+        pRect = &srcRect;
+    } else {
+        srcRect.x = 0;
+        srcRect.y = 0;
+        srcRect.w = dst->width;
+        srcRect.h = dst->height;
+        tmpRect = srcRect;
+        pRect = &tmpRect;
     }
-    cVar3 = fn_829E9A20(param_1,param_8,*(unsigned int *)(param_2 + 0x18),param_1 + 0x2b);
-    if (cVar3 != '\0') {
-      param_1[9] = 1;
+
+    fn_82A2AE90(&normRect, pRect);
+
+    if (self->dirty == 0 && src->depth == self->depth && src->width == self->srcWidth &&
+        src->height == self->srcHeight && dst->width == self->dstWidth && dst->height == self->dstHeight &&
+        fn_828A0BB0(&normRect, &self->rect) != 0 && modeX == self->chanX.mode && modeY == self->chanY.mode) {
+        return 0;
     }
-  }
-  if (param_4 == (unsigned int *)0x0) {
-    uStack_a8 = *(unsigned int *)(param_3 + 0x10);
-    uStack_a4 = *(unsigned int *)(param_3 + 0x14);
-    puVar4 = &stack_pair_90.first;
-    stack_pair_b0.first = 0;
-    stack_pair_b0.second = 0;
-    stack_pair_90.first = 0;
-    stack_pair_90.second = 0;
-    uStack_88 = uStack_a8;
-    uStack_84 = uStack_a4;
-  }
-  else {
-    stack_pair_b0.first = *param_4;
-    puVar4 = &stack_pair_b0.first;
-    stack_pair_b0.second = param_4[1];
-    uStack_a8 = param_4[2];
-    uStack_a4 = param_4[3];
-  }
-  fn_82A2AE90(&iStack_a0,puVar4);
-  if (((((param_1[9] == 0) && (*(int *)(param_2 + 0x18) == param_1[8])) &&
-       (*(int *)(param_2 + 0x10) == param_1[6])) &&
-      (((*(int *)(param_2 + 0x14) == param_1[7] && (*(int *)(param_3 + 0x10) == *param_1)) &&
-       ((*(int *)(param_3 + 0x14) == param_1[1] &&
-        ((iVar2 = fn_828A0BB0(&iStack_a0,param_1 + 2), iVar2 != 0 && (param_5 == param_1[10])))))))
-      ) && (param_6 == param_1[0x2b])) {
-    return 0;
-  }
-  fn_829EAC30(param_1);
-  param_1[6] = *(int *)(param_2 + 0x10);
-  *param_1 = *(int *)(param_3 + 0x10);
-  param_1[8] = *(int *)(param_2 + 0x18);
-  param_1[7] = *(int *)(param_2 + 0x14);
-  param_1[1] = *(int *)(param_3 + 0x14);
-  param_1[2] = iStack_a0;
-  param_1[3] = iStack_9c;
-  param_1[4] = iStack_98;
-  param_1[5] = iStack_94;
-  param_1[10] = param_5;
-  param_1[0x2b] = param_6;
-  if (param_5 == 3) {
-    lVar5 = ((unsigned __int64)(unsigned int)param_1[8] & 0x3fffffff) << 2;
-    if (0x3fffffff < (unsigned int)param_1[8]) {
-      lVar5 = -1;
+
+    fn_829EAC30(self);
+
+    self->srcWidth = src->width;
+    self->dstWidth = dst->width;
+    self->depth = src->depth;
+    self->srcHeight = src->height;
+    self->dstHeight = dst->height;
+    self->rect = normRect;
+    self->chanX.mode = modeX;
+    self->chanY.mode = modeY;
+
+    if (modeX == 3) {
+        self->chanX.weights = AllocWeights((unsigned int)self->depth);
+        if (self->chanX.weights == 0) {
+            hr = (int)0x8007000e;
+            goto cleanup;
+        }
+        memcpy(self->chanX.weights, weightsX, (unsigned int)self->depth * 4);
     }
-    uVar1 = fn_82A28568(*(unsigned int *)(lbl_832179FC + 0x8f4cc),0,lVar5);
-    param_1[0xb] = (int)uVar1;
-    if ((uVar1 & 0xffffffff) != 0) {
-      memcpy(uVar1,param_7,param_1[8] << 2);
-      goto LAB_829ebabc;
+
+    if (modeY == 3) {
+        self->chanY.weights = AllocWeights((unsigned int)self->depth);
+        if (self->chanY.weights == 0) {
+            hr = (int)0x8007000e;
+            goto cleanup;
+        }
+        memcpy(self->chanY.weights, weightsY, (unsigned int)self->depth * 4);
     }
-LAB_829ebaa0:
-    lVar5 = -0x7ff8fff2;
-  }
-  else {
-LAB_829ebabc:
-    if (param_6 == 3) {
-      lVar5 = ((unsigned __int64)(unsigned int)param_1[8] & 0x3fffffff) << 2;
-      if (0x3fffffff < (unsigned int)param_1[8]) {
-        lVar5 = -1;
-      }
-      uVar1 = fn_82A28568(*(unsigned int *)(lbl_832179FC + 0x8f4cc),0,lVar5);
-      param_1[0x2c] = (int)uVar1;
-      if ((uVar1 & 0xffffffff) == 0) goto LAB_829ebaa0;
-      memcpy(uVar1,param_8,param_1[8] << 2);
+
+    self->dirty = 0;
+    hr = fn_829EACE8(self);
+    if (hr >= 0) {
+        hr = fn_829EAE90(self, &self->chanX, 0, self->dstWidth, self->rect.x, self->srcWidth, self->depth, 0);
+        if (hr >= 0) {
+            hr = fn_829EAE90(self, &self->chanY, 0, self->dstHeight, self->rect.y, self->srcHeight, 1, 0);
+        }
     }
-    param_1[9] = 0;
-    lVar5 = fn_829EACE8(param_1);
-    if ((-1 < lVar5) &&
-       (lVar5 = fn_829EAE90(param_1,param_1 + 10,0,*param_1,param_1[2],param_1[6],param_1[8],0),
-       -1 < lVar5)) {
-      lVar5 = fn_829EAE90(param_1,param_1 + 0x2b,0,param_1[1],param_1[3],param_1[7],1,0);
+    if (hr != 0) {
+    cleanup:
+        fn_829EAC30(self);
     }
-    if ((int)lVar5 == 0) {
-      return lVar5;
-    }
-  }
-  fn_829EAC30(param_1);
-  return lVar5;
+    return hr;
 }

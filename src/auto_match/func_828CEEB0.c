@@ -1,122 +1,140 @@
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_a0;
-extern int fn_8223B6E0();
-extern int fn_822D7FE0();
-extern int fn_823AA970();
-extern int fn_8265C9E0();
-extern int fn_8265CA20();
-extern int fn_828865A0();
-extern int fn_82886C90();
-extern int fn_8288C2E0();
-extern int fn_8289F2E0();
-extern int fn_828B22F0();
-extern int fn_828B27A8();
-extern int fn_828CD558();
-extern int fn_828CD7B8();
-extern int fn_828CED70();
-extern int fn_828E9D60();
-extern int fn_828E9D90();
-extern unsigned int iStack_68;
-extern unsigned int iStack_94;
-extern unsigned int iStack_98;
-extern unsigned int lbl_82026584;
-extern unsigned int uStack_60;
-extern unsigned int uStack_64;
-extern unsigned int uStack_9c;
+// Splits a serialized message into 0x1900-byte packet chunks and returns the list of packets.
 
+typedef struct PacketNode_828CEEB0 PacketNode_828CEEB0;
 
-unsigned __int64 fn_828CEEB0(unsigned __int64 param_1,int param_2,int *param_3,unsigned __int64 param_4)
+struct PacketNode_828CEEB0 {
+    PacketNode_828CEEB0 *next; /* 0x00 */
+    PacketNode_828CEEB0 *prev; /* 0x04 */
+    void *packet;              /* 0x08 */
+};
 
+typedef struct PacketList_828CEEB0 {
+    PacketNode_828CEEB0 *head; /* 0x00 */
+    unsigned int size;         /* 0x04 */
+    int pad08;
+} PacketList_828CEEB0;
+
+typedef struct Message_828CEEB0 Message_828CEEB0;
+
+typedef struct MessageVtbl_828CEEB0 {
+    void *slot00;
+    void *(*GetHeader)(Message_828CEEB0 *self); /* 0x04 */
+    void *slot08;
+    void (*Serialize)(Message_828CEEB0 *self, void *stream); /* 0x0c */
+    void *slots10[14];
+    void (*SetTarget)(Message_828CEEB0 *self, int target); /* 0x48 */
+} MessageVtbl_828CEEB0;
+
+struct Message_828CEEB0 {
+    MessageVtbl_828CEEB0 *vtbl;
+};
+
+typedef struct Splitter_828CEEB0 {
+    char pad00[0x10];
+    void *resolver; /* 0x10 */
+} Splitter_828CEEB0;
+
+typedef struct BitStream_828CEEB0 {
+    char pad00[0x18];
+    void *buffer; /* 0x18 */
+    void *last;   /* 0x1c */
+    void *end;    /* 0x20 */
+} BitStream_828CEEB0;
+
+extern const unsigned int lbl_82026584;
+
+extern void fn_8288C2E0(PacketList_828CEEB0 *list, void *alloc);
+extern unsigned char fn_828865A0(Message_828CEEB0 *msg);
+extern int fn_82886C90(void *header);
+extern void fn_822D7FE0(BitStream_828CEEB0 *stream);
+extern unsigned int fn_828E9D90(BitStream_828CEEB0 *stream);
+extern void fn_828CD7B8(PacketList_828CEEB0 *dst, PacketList_828CEEB0 *src);
+extern void fn_8223B6E0(BitStream_828CEEB0 *stream);
+extern void *fn_8289F2E0(void *resolver, int target);
+extern unsigned int fn_823AA970(void *peer);
+extern unsigned int *fn_828CED70(Splitter_828CEEB0 *self, unsigned int *key);
+extern void fn_828E9D60(BitStream_828CEEB0 *stream, unsigned int offset);
+extern void *fn_8265C9E0(unsigned int size);
+extern void fn_8265CA20(void *block);
+extern void *fn_828CD558(void *mem, Message_828CEEB0 *msg, void *prevPacket, unsigned int seq,
+                         unsigned int index, unsigned int count, BitStream_828CEEB0 *stream,
+                         unsigned int chunkSize);
+extern void fn_828B27A8(PacketList_828CEEB0 *list, PacketNode_828CEEB0 *pos, void **packet);
+extern void fn_828B22F0(PacketList_828CEEB0 *list);
+
+PacketList_828CEEB0 *fn_828CEEB0(PacketList_828CEEB0 *result, Splitter_828CEEB0 *self, Message_828CEEB0 *msg,
+                                 int target)
 {
-  int iVar1;
-  int iVar2;
-  char cVar8;
-  int iVar5;
-  unsigned __int64 uVar3;
-  int *piVar6;
-  unsigned int *puVar7;
-  unsigned __int64 uVar4;
-  unsigned int uVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  unsigned __int64 uVar12;
-  unsigned char auStack_a0 [4];
-  unsigned int uStack_9c;
-  struct { int first; int second; } stack_pair_98;
+    unsigned char alloc[1];
+    unsigned int tmp;
+    PacketList_828CEEB0 packets;
+    BitStream_828CEEB0 stream;
 
-  unsigned char auStack_80 [24];
-  int iStack_68;
-  unsigned int uStack_64;
-  unsigned int uStack_60;
-  
-  fn_8288C2E0(&stack_pair_98.first,auStack_a0);
-  cVar8 = fn_828865A0(param_3);
-  if (cVar8 != '\0') {
-    (**(int (***)())(*param_3 + 4))(param_3);
-    iVar5 = fn_82886C90();
-    if (iVar5 == 0) {
-      (**(int (***)())(*param_3 + 0x48))(param_3,param_4);
-      fn_822D7FE0(auStack_80);
-      (**(int (***)())(*param_3 + 0xc))(param_3,auStack_80);
-      iVar5 = fn_828E9D90(auStack_80);
-      uVar10 = (unsigned __int64)(iVar5 + 0x18ff) / 0x1900;
-      if (uVar10 == 1) {
-        (**(int (***)())(*param_3 + 0x48))(param_3,0xffffffffffffffff);
-        fn_828CD7B8(param_1,&stack_pair_98.first);
-        fn_8223B6E0(auStack_80);
-      }
-      else {
-        uVar3 = fn_8289F2E0(*(unsigned int *)(param_2 + 0x10),param_4);
-        uStack_9c = fn_823AA970();
-        piVar6 = (int *)fn_828CED70(param_2,&uStack_9c);
-        iVar1 = *piVar6;
-        uStack_9c = fn_823AA970(uVar3);
-        puVar7 = (unsigned int *)fn_828CED70(param_2,&uStack_9c);
-        uVar12 = 0;
-        lVar11 = 0;
-        *puVar7 = iVar1 + 1U & 0xff;
-        if (uVar10 != 0) {
-          do {
-            fn_828E9D60(auStack_80,lVar11);
-            uVar4 = fn_8265C9E0(200);
-            iVar2 = stack_pair_98.first;
-            if ((uVar4 & 0xffffffff) == 0) {
-              uStack_9c = 0;
+    fn_8288C2E0(&packets, &alloc);
+    if (fn_828865A0(msg) != 0 && fn_82886C90(msg->vtbl->GetHeader(msg)) == 0) {
+        unsigned int totalSize;
+        unsigned int chunkCount;
+
+        msg->vtbl->SetTarget(msg, target);
+        fn_822D7FE0(&stream);
+        msg->vtbl->Serialize(msg, &stream);
+        totalSize = fn_828E9D90(&stream);
+        chunkCount = (totalSize + 0x18ff) / 0x1900;
+        if (chunkCount == 1) {
+            msg->vtbl->SetTarget(msg, -1);
+            fn_828CD7B8(result, &packets);
+            fn_8223B6E0(&stream);
+        } else {
+            void *peer = fn_8289F2E0(self->resolver, target);
+            unsigned int seq;
+            unsigned int offset;
+            unsigned int i;
+
+            tmp = fn_823AA970(peer);
+            seq = *fn_828CED70(self, &tmp);
+            tmp = fn_823AA970(peer);
+            *fn_828CED70(self, &tmp) = (seq + 1) & 0xff;
+
+            i = 0;
+            offset = 0;
+            for (; i < chunkCount; i++) {
+                void *mem;
+                PacketNode_828CEEB0 *head;
+
+                fn_828E9D60(&stream, offset);
+                mem = fn_8265C9E0(200);
+                head = packets.head;
+                if (mem != 0) {
+                    void *prevPacket;
+                    const unsigned int *sizePtr;
+
+                    tmp = totalSize - offset;
+                    if (packets.size == 0) {
+                        prevPacket = 0;
+                    } else {
+                        prevPacket = packets.head->prev->packet;
+                    }
+                    sizePtr = (tmp < 0x1900) ? &tmp : &lbl_82026584;
+                    tmp = (unsigned int)fn_828CD558(mem, msg, prevPacket, seq, i, chunkCount, &stream,
+                                                    *sizePtr);
+                } else {
+                    tmp = 0;
+                }
+                fn_828B27A8(&packets, head, (void **)&tmp);
+                offset += 0x1900;
             }
-            else {
-              uStack_9c = iVar5 - (int)lVar11;
-              if (stack_pair_98.second == 0) {
-                uVar9 = 0;
-              }
-              else {
-                uVar9 = *(unsigned int *)(*(int *)(stack_pair_98.first + 4) + 8);
-              }
-              puVar7 = &uStack_9c;
-              if (0x18ff < uStack_9c) {
-                puVar7 = (unsigned int *)&lbl_82026584;
-              }
-              uStack_9c = fn_828CD558(uVar4,param_3,uVar9,iVar1,uVar12,uVar10,auStack_80,*puVar7);
+            fn_828CD7B8(result, &packets);
+            if (stream.buffer != 0) {
+                fn_8265CA20(stream.buffer);
             }
-            fn_828B27A8(&stack_pair_98.first,iVar2,&uStack_9c);
-            uVar12 = uVar12 + 1;
-            lVar11 = lVar11 + 0x1900;
-          } while ((uVar12 & 0xffffffff) < uVar10);
+            stream.buffer = 0;
+            stream.last = 0;
+            stream.end = 0;
         }
-        fn_828CD7B8(param_1,&stack_pair_98.first);
-        if (iStack_68 != 0) {
-          fn_8265CA20();
-        }
-        iStack_68 = 0;
-        uStack_64 = 0;
-        uStack_60 = 0;
-      }
-      goto LAB_828cf0d4;
+    } else {
+        fn_828CD7B8(result, &packets);
     }
-  }
-  fn_828CD7B8(param_1,&stack_pair_98.first);
-LAB_828cf0d4:
-  fn_828B22F0(&stack_pair_98.first);
-  fn_8265CA20(stack_pair_98.first);
-  return param_1;
+    fn_828B22F0(&packets);
+    fn_8265CA20(packets.head);
+    return result;
 }
-

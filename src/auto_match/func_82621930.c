@@ -1,139 +1,81 @@
-#include "xdk/vectorintrinsics.h"
+typedef __declspec(passinreg) __declspec(align(16)) struct __vector4 {
+    float vector4_f32[4];
+} __vector4;
 
-extern int fn_82621E40();
-extern int fn_82621FB8(__vector4, unsigned int, __vector4);
-extern int fn_826220A0();
-extern int memcpy();
+__vector4 __vspltw(__vector4 v, unsigned int i);
+__vector4 __vmaddfp(__vector4 a, __vector4 c, __vector4 b);
+__vector4 __vsel(__vector4 a, __vector4 b, __vector4 c);
+__vector4 __VMXGetReg(int n);
+void *memcpy(void *dst, const void *src, unsigned int n);
 
-void fn_82621930(unsigned int r3, unsigned int r4)
+typedef struct Matrix_82621930 {
+    __vector4 r[4];
+} Matrix_82621930;
+
+typedef struct Float4x4_82621930 {
+    float m[4][4];
+} Float4x4_82621930;
+
+typedef union TransformUnion_82621930 {
+    Matrix_82621930 v;
+    Float4x4_82621930 f;
+} TransformUnion_82621930;
+
+typedef struct Renderer_82621930 {
+    char pad0[0x80];
+    Float4x4_82621930 transform;
+} Renderer_82621930;
+
+int fn_82621FB8(const __vector4 *in, int count, __vector4 *out);
+void fn_82621E40(__vector4 *in, int count, __vector4 *out);
+void fn_826220A0(Renderer_82621930 *self, __vector4 *a, __vector4 *b, __vector4 *c);
+
+static __forceinline __vector4 Transform3(__vector4 v, Matrix_82621930 m)
 {
-    __declspec(align(16)) unsigned char stack_buf[816];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2, v8, v9, v10, v11, v12, v13, v67, v77;
-    unsigned int ctr = 0;
+    __vector4 mask;
+    __vector4 z;
+    __vector4 y;
+    __vector4 x;
+    __vector4 zero;
+    __vector4 r;
 
-    r5 = 1;
-    r30 = r4;
-    r9 = 4;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r5);
-    r10 = 5;
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r5);
-    r11 = 6;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r5);
-    r31 = 0;
-    *(unsigned int *)((stack + (200))) = (unsigned int)(r5);
-    r6 = 2;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r9);
-    r7 = 7;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r31);
-    r8 = 3;
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r6);
-    r29 = r3;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r6);
-    r4 = r3 + (128);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r10);
-    r3 = ((unsigned int)stack) + (224);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r9);
-    r5 = 64;
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (136))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (152))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (156))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (160))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r6);
-    *(unsigned int *)((stack + (176))) = (unsigned int)(r6);
-    *(unsigned int *)((stack + (180))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (184))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (192))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (196))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (204))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (208))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (212))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (216))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (220))) = (unsigned int)(r8);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = 8;
-    r9 = ((unsigned int)stack) + (368);
-    r10 = ((unsigned int)stack) + (368);
-    r9 = r30 - r9;
-    ctr = r11;
-L_82621A18:
-    v13 = *(const __vector4 *)(((const char *)(r9) + (int)(r10)));
-    r11 = ((unsigned int)stack) + (272);
-    r8 = ((unsigned int)stack) + (256);
-    v12 = v67;
-    v0 = __vspltw(v13, 0x2);
-    r7 = ((unsigned int)stack) + (240);
-    v11 = __vspltw(v13, 0x1);
-    r6 = ((unsigned int)stack) + (224);
-    v10 = __vspltw(v13, 0x0);
-    v13 = v77;
-    v9 = *(const __vector4 *)(r11);
-    v8 = *(const __vector4 *)(r8);
-    v0 = __vmaddfp(v0, v8, v9);
-    v9 = *(const __vector4 *)(r7);
-    v8 = *(const __vector4 *)(r6);
-    v12 = __vsel(v0, v13, v12);
-    *(__vector4 *)(r10) = v12;
-    r10 = r10 + (16);
-    if (--ctr != 0) goto L_82621A18;
-    r27 = ((unsigned int)stack) + (84);
-    r25 = 12;
-L_82621A74:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (-4))));
-    r10 = ((unsigned int)stack) + (368);
-    r9 = (unsigned int)(*(const unsigned int *)((r27)));
-    r8 = ((unsigned int)stack) + (368);
-    r11 = (r11 << 4);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    r9 = (r9 << 4);
-    r7 = (r7 << 4);
-    r6 = ((unsigned int)stack) + (368);
-    r3 = ((unsigned int)stack) + (224);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r10)));
-    r11 = ((unsigned int)stack) + (256);
-    r30 = ((unsigned int)stack) + (240);
-    v13 = *(const __vector4 *)(((const char *)(r9) + (int)(r8)));
-    r5 = ((unsigned int)stack) + (288);
-    v12 = *(const __vector4 *)(((const char *)(r7) + (int)(r6)));
-    r4 = 3;
-    *(__vector4 *)(r3) = v0;
-    r3 = ((unsigned int)stack) + (224);
-    *(__vector4 *)(r11) = v12;
-    *(__vector4 *)(r30) = v13;
-    r3 = (unsigned int)fn_82621FB8(v1, r3, v2);
-    r4 = r3;
-    r30 = r3;
-    r5 = ((unsigned int)stack) + (288);
-    r3 = ((unsigned int)stack) + (288);
-    r3 = (unsigned int)fn_82621E40(r3, r4, r5);
-    r26 = r4 + (-2);
-    r28 = r31;
-    if (((int)(r26) <= (int)(0))) goto L_82621B14;
-    r30 = ((unsigned int)stack) + (320);
-L_82621AF0:
-    r6 = ((unsigned int)stack) + (288);
-    r5 = r30 + (-16);
-    r4 = r30;
-    r3 = r29;
-    r3 = (unsigned int)fn_826220A0(r3, r4, r5);
-    r28 = r28 + (1);
-    r30 = r30 + (16);
-    if (((int)(r28) < (int)(r26))) goto L_82621AF0;
-L_82621B14:
-    r25 = r25 + (-1);
-    r27 = r27 + (12);
-    if (((r25) != (0))) goto L_82621A74;
-    return;
+    mask = __VMXGetReg(67);
+    z = __vspltw(v, 2);
+    y = __vspltw(v, 1);
+    x = __vspltw(v, 0);
+    zero = __VMXGetReg(77);
+    r = __vmaddfp(z, m.r[2], m.r[3]);
+    r = __vmaddfp(y, m.r[1], r);
+    r = __vmaddfp(x, m.r[0], r);
+    return __vsel(r, zero, mask);
+}
+
+void fn_82621930(Renderer_82621930 *self, const __vector4 *corners)
+{
+    int indices[36] = {
+        0, 1, 2, 2, 1, 4, 1, 5, 4, 4, 5, 7, 5, 3, 7, 7, 3, 6,
+        3, 0, 6, 6, 0, 2, 2, 4, 6, 6, 4, 7, 1, 0, 5, 5, 0, 3,
+    };
+    __vector4 points[8];
+    __vector4 polygon[5];
+    int i;
+    int j;
+    int n;
+
+    {
+        TransformUnion_82621930 m;
+        m.f = self->transform;
+        for (i = 0; i < 8; i++)
+            points[i] = Transform3(corners[i], m.v);
+    }
+    for (i = 0; i < 12; i++) {
+        __vector4 triangle[3];
+        triangle[0] = points[indices[i * 3]];
+        triangle[1] = points[indices[i * 3 + 1]];
+        triangle[2] = points[indices[i * 3 + 2]];
+        n = fn_82621FB8(triangle, 3, polygon);
+        fn_82621E40(polygon, n, polygon);
+        for (j = 0; j < n - 2; j++)
+            fn_826220A0(self, &polygon[j + 2], &polygon[j + 1], &polygon[0]);
+    }
 }

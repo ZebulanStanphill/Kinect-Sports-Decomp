@@ -1,70 +1,130 @@
-extern unsigned int lbl_82191FB0;
-extern unsigned int lbl_83296890;
-extern unsigned int lbl_832968D0;
-extern unsigned int lbl_83296BE0;
-extern unsigned int lbl_83296C20;
-extern unsigned int lbl_83296C80;
+typedef struct Mat4_825FB830 {
+    float m[4][4];
+} Mat4_825FB830;
 
+typedef struct Slot_825FB830 {
+    Mat4_825FB830 proj;
+    Mat4_825FB830 view;
+    char pad80[0x20];
+    int active;
+    char padA4[0xc];
+} Slot_825FB830;
 
-void fn_825FB830(double param_1,float *param_2,unsigned __int64 param_3,int param_4)
+typedef struct Defaults_825FB830 {
+    Mat4_825FB830 view;
+    Mat4_825FB830 proj;
+} Defaults_825FB830;
 
+extern Defaults_825FB830 lbl_83296890;
+extern Slot_825FB830 lbl_83296BE0[];
+extern const float lbl_82191EA0[];
+
+void fn_825FB830(float *out, float param, int slotIndex)
 {
-  float fVar1;
-  float *pfVar2;
-  float *pfVar3;
-  
-  param_4 = param_4 * 0xb0;
-  pfVar2 = (float *)&lbl_83296890;
-  pfVar3 = (float *)(&lbl_83296BE0 + param_4);
-  if (*(int *)(&lbl_83296C80 + param_4) == 0) {
-    pfVar3 = (float *)&lbl_832968D0;
-  }
-  else {
-    pfVar2 = (float *)(&lbl_83296C20 + param_4);
-  }
-  *param_2 = pfVar2[1] * pfVar3[4] +
-             *pfVar3 * *pfVar2 + pfVar3[0xc] * pfVar2[3] + pfVar3[8] * pfVar2[2];
-  param_2[1] = pfVar3[4] * pfVar2[5] +
-               pfVar3[0xc] * pfVar2[7] + pfVar3[8] * pfVar2[6] + *pfVar3 * pfVar2[4];
-  param_2[2] = pfVar2[8] * *pfVar3 +
-               pfVar2[9] * pfVar3[4] + pfVar3[0xc] * pfVar2[0xb] + pfVar3[8] * pfVar2[10];
-  param_2[3] = pfVar3[0xc] * pfVar2[0xf] +
-               pfVar2[0xd] * pfVar3[4] + pfVar3[8] * pfVar2[0xe] + *pfVar3 * pfVar2[0xc];
-  param_2[4] = *pfVar2 * pfVar3[1] +
-               pfVar3[0xd] * pfVar2[3] + pfVar3[9] * pfVar2[2] + pfVar3[5] * pfVar2[1];
-  param_2[5] = pfVar2[4] * pfVar3[1] +
-               pfVar2[6] * pfVar3[9] + pfVar3[5] * pfVar2[5] + pfVar2[7] * pfVar3[0xd];
-  param_2[6] = pfVar2[8] * pfVar3[1] +
-               pfVar3[5] * pfVar2[9] + pfVar2[0xb] * pfVar3[0xd] + pfVar2[10] * pfVar3[9];
-  param_2[7] = pfVar3[1] * pfVar2[0xc] +
-               pfVar3[9] * pfVar2[0xe] + pfVar2[0xf] * pfVar3[0xd] + pfVar3[5] * pfVar2[0xd];
-  param_2[8] = pfVar2[2];
-  param_2[9] = pfVar2[6];
-  param_2[10] = pfVar2[10];
-  param_2[0xb] = pfVar2[0xe];
-  param_2[0xc] = *pfVar2 * pfVar3[3] +
-                 pfVar3[0xf] * pfVar2[3] + pfVar3[0xb] * pfVar2[2] + pfVar3[7] * pfVar2[1];
-  param_2[0xd] = pfVar2[4] * pfVar3[3] +
-                 pfVar2[6] * pfVar3[0xb] + pfVar3[7] * pfVar2[5] + pfVar2[7] * pfVar3[0xf];
-  param_2[0xe] = pfVar2[8] * pfVar3[3] +
-                 pfVar3[7] * pfVar2[9] + pfVar2[0xb] * pfVar3[0xf] + pfVar2[10] * pfVar3[0xb];
-  param_2[0xf] = pfVar3[3] * pfVar2[0xc] +
-                 pfVar3[0xb] * pfVar2[0xe] + pfVar2[0xf] * pfVar3[0xf] + pfVar3[7] * pfVar2[0xd];
-  param_2[0x10] = *pfVar3;
-  param_2[0x11] = pfVar3[4];
-  param_2[0x12] = pfVar3[8];
-  param_2[0x13] = pfVar3[0xc];
-  param_2[0x14] = pfVar3[1];
-  param_2[0x15] = pfVar3[5];
-  param_2[0x16] = pfVar3[9];
-  param_2[0x17] = pfVar3[0xd];
-  param_2[0x18] = pfVar3[10];
-  fVar1 = lbl_82191FB0;
-  param_2[0x19] = pfVar3[0xe];
-  param_2[0x1a] = (float)param_1;
-  param_2[0x1b] = fVar1;
-  param_2[0x1c] = pfVar3[0xb];
-  param_2[0x1d] = pfVar3[0xf];
-  return;
+    const Mat4_825FB830 *a =
+        lbl_83296BE0[slotIndex].active ? &lbl_83296BE0[slotIndex].view : &lbl_83296890.view;
+    const Mat4_825FB830 *b =
+        lbl_83296BE0[slotIndex].active ? &lbl_83296BE0[slotIndex].proj : &lbl_83296890.proj;
+    {
+        float s = b->m[3][0] * a->m[0][3];
+        s += a->m[0][2] * b->m[2][0];
+        s += b->m[0][0] * a->m[0][0];
+        s += a->m[0][1] * b->m[1][0];
+        out[0] = s;
+    }
+    {
+        float s = b->m[3][0] * a->m[1][3];
+        s += a->m[1][0] * b->m[0][0];
+        s += a->m[1][2] * b->m[2][0];
+        s += b->m[1][0] * a->m[1][1];
+        out[1] = s;
+    }
+    {
+        float s = a->m[2][1] * b->m[1][0];
+        s += a->m[2][2] * b->m[2][0];
+        s += a->m[2][3] * b->m[3][0];
+        s += a->m[2][0] * b->m[0][0];
+        out[2] = s;
+    }
+    {
+        float s = a->m[3][0] * b->m[0][0];
+        s += a->m[3][2] * b->m[2][0];
+        s += a->m[3][1] * b->m[1][0];
+        s += b->m[3][0] * a->m[3][3];
+        out[3] = s;
+    }
+    {
+        float s = a->m[0][1] * b->m[1][1];
+        s += a->m[0][2] * b->m[2][1];
+        s += b->m[3][1] * a->m[0][3];
+        s += a->m[0][0] * b->m[0][1];
+        out[4] = s;
+    }
+    {
+        float s = a->m[1][3] * b->m[3][1];
+        s += a->m[1][1] * b->m[1][1];
+        s += a->m[1][2] * b->m[2][1];
+        s += a->m[1][0] * b->m[0][1];
+        out[5] = s;
+    }
+    {
+        float s = b->m[2][1] * a->m[2][2];
+        s += a->m[2][3] * b->m[3][1];
+        s += b->m[1][1] * a->m[2][1];
+        s += a->m[2][0] * b->m[0][1];
+        out[6] = s;
+    }
+    {
+        float s = a->m[3][1] * b->m[1][1];
+        s += a->m[3][3] * b->m[3][1];
+        s += b->m[2][1] * a->m[3][2];
+        s += b->m[0][1] * a->m[3][0];
+        out[7] = s;
+    }
+    out[8] = a->m[0][2];
+    out[9] = a->m[1][2];
+    out[10] = a->m[2][2];
+    out[11] = a->m[3][2];
+    {
+        float s = a->m[0][1] * b->m[1][3];
+        s += a->m[0][2] * b->m[2][3];
+        s += b->m[3][3] * a->m[0][3];
+        s += a->m[0][0] * b->m[0][3];
+        out[12] = s;
+    }
+    {
+        float s = b->m[3][3] * a->m[1][3];
+        s += a->m[1][1] * b->m[1][3];
+        s += a->m[1][2] * b->m[2][3];
+        s += a->m[1][0] * b->m[0][3];
+        out[13] = s;
+    }
+    {
+        float s = b->m[2][3] * a->m[2][2];
+        s += b->m[3][3] * a->m[2][3];
+        s += b->m[1][3] * a->m[2][1];
+        s += a->m[2][0] * b->m[0][3];
+        out[14] = s;
+    }
+    {
+        float s = b->m[1][3] * a->m[3][1];
+        s += b->m[3][3] * a->m[3][3];
+        s += b->m[2][3] * a->m[3][2];
+        s += b->m[0][3] * a->m[3][0];
+        out[15] = s;
+    }
+    out[16] = b->m[0][0];
+    out[17] = b->m[1][0];
+    out[18] = b->m[2][0];
+    out[19] = b->m[3][0];
+    out[20] = b->m[0][1];
+    out[21] = b->m[1][1];
+    out[22] = b->m[2][1];
+    out[23] = b->m[3][1];
+    out[24] = b->m[2][2];
+    out[25] = b->m[3][2];
+    out[26] = param;
+    out[27] = lbl_82191EA0[68];
+    out[28] = b->m[2][3];
+    out[29] = b->m[3][3];
 }
-

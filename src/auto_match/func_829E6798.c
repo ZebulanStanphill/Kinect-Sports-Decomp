@@ -1,153 +1,94 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int memset();
-extern unsigned int lbl_820796A0[];
-extern unsigned int lbl_83218860[];
-extern unsigned int lbl_83218870[];
-extern unsigned int lbl_83218880[];
-extern unsigned int lbl_83218890[];
-extern unsigned int lbl_832188A0[];
-extern unsigned int lbl_832188B0[];
+void *memset(void *dst, int c, unsigned int n);
 
-void fn_829E6798(unsigned int r3, unsigned int r4, unsigned int r5)
+extern const unsigned char lbl_820796A0[256];
+extern const __vector4 lbl_83218860;
+extern const __vector4 lbl_83218870;
+extern const __vector4 lbl_83218880;
+extern const __vector4 lbl_83218890;
+extern const __vector4 lbl_832188A0;
+extern const __vector4 lbl_832188B0;
+
+static __forceinline __vector4 LoadUnaligned(const void *base, int offset)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+    return __vor(__lvlx(base, offset), __lvrx(base, offset + 16));
+}
 
-    r30 = r5;
-    r31 = r3;
-    r29 = r4;
-    r5 = 8640;
-    r4 = 0;
-    r3 = r30;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r5 = 3717;
-    r4 = 0;
-    r3 = r29;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (320);
-    r8 = r31;
-    r5 = r11 + (320);
-    r11 = (unsigned int)&lbl_832188B0;
-    r31 = (unsigned int)&lbl_83218860;
-    r11 = (unsigned int)&lbl_832188B0;
-    r10 = (unsigned int)&lbl_832188A0;
-    r9 = (unsigned int)&lbl_83218890;
-    r7 = (unsigned int)&lbl_83218880;
-    r3 = (unsigned int)&lbl_83218870;
-    r28 = (unsigned int)&lbl_83218860;
-    v58 = *(const __vector4 *)(r11);
-    r10 = (unsigned int)&lbl_832188A0;
-    r9 = (unsigned int)&lbl_83218890;
-    r7 = (unsigned int)&lbl_83218880;
-    r3 = (unsigned int)&lbl_83218870;
-    r4 = r30 + (80);
-    v63 = *(const __vector4 *)(r28);
-    r11 = (unsigned int)&lbl_820796A0;
-    v59 = *(const __vector4 *)(r10);
-    v60 = *(const __vector4 *)(r9);
-    r6 = r4 + (2);
-    v61 = *(const __vector4 *)(r7);
-    r30 = 106;
-    v62 = *(const __vector4 *)(r3);
-    r31 = (unsigned int)&lbl_820796A0;
-L_829E6838:
-    r9 = 40;
-    r10 = 0;
-    r3 = r6 + (-1);
-    r11 = 0;
-    ctr = r9;
-L_829E684C:
-    r9 = r11 + (16);
-    v57 = __lvlx((const void *)(r11), (int)(r8));
-    r7 = r8 + (320);
-    v56 = __lvlx((const void *)(r11), (int)(r5));
-    r28 = ((unsigned int)stack) + (80);
-    r27 = ((unsigned int)stack) + (80);
-    r26 = 4;
-    v55 = __lvrx((const void *)(r9), (int)(r8));
-    v57 = __vor(v57, v55);
-    v55 = __lvrx((const void *)(r9), (int)(r7));
-    v54 = __lvlx((const void *)(r11), (int)(r7));
-    r11 = r11 + (8);
-    v55 = __vor(v54, v55);
-    v54 = __lvrx((const void *)(r9), (int)(r5));
-    v56 = __vor(v56, v54);
-    v54 = __vspltw(v55, 0x1);
-    v53 = __vspltw(v55, 0x2);
-    v52 = __vcmpgtfp(v55, v54);
-    v51 = __vcmpgtfp(v57, v54);
-    v57 = __vcmpgtfp(v57, v53);
-    v55 = __vcmpgtfp(v55, v53);
-    v54 = __vcmpgtfp(v56, v54);
-    v56 = __vcmpgtfp(v56, v53);
-    v53 = __vcfsx(v52, 0x0);
-    v52 = __vcfsx(v51, 0x0);
-    v57 = __vcfsx(v57, 0x0);
-    v55 = __vcfsx(v55, 0x0);
-    v54 = __vcfsx(v54, 0x0);
-    v56 = __vcfsx(v56, 0x0);
-    v53 = __vmsum4fp(v53, v62);
-    v52 = __vmsum4fp(v52, v63);
-    v57 = __vmsum4fp(v57, v60);
-    v55 = __vmsum4fp(v55, v59);
-    v54 = __vmsum4fp(v54, v61);
-    v56 = __vmsum4fp(v56, v58);
-    v53 = __vaddfp(v52, v53);
-    v57 = __vaddfp(v57, v55);
-    v55 = __vaddfp(v53, v54);
-    v57 = __vaddfp(v57, v56);
-    v56 = __vctsxs(v55, 0x0);
-    v57 = __vctsxs(v57, 0x0);
-    __stvewx(v56, (void *)(r28), (int)(0));
-    __stvewx(v57, (void *)(r27), (int)(4));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r9 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r31))));
-    *(unsigned char *)(((const char *)(r3) + (int)(r10))) = (unsigned char)(r9);
-    r9 = (unsigned int)(*(const unsigned char *)(((const char *)(r28) + (int)(r31))));
-    *(unsigned char *)(((const char *)(r6) + (int)(r10))) = (unsigned char)(r9);
-    r10 = r10 + (2);
-    if (--ctr != 0) goto L_829E684C;
-    r30 = r30 + (-1);
-    r8 = r7;
-    r5 = r5 + (320);
-    r6 = r6 + (80);
-    if (((r30) != (0))) goto L_829E6838;
-    r6 = r4 + (1);
-    r5 = 1;
-    r4 = (unsigned int)(-1 - (int)r4);
-    r3 = 11;
-L_829E693C:
-    r11 = r5 + (-1);
-    r11 = (unsigned int)((int)r11 / (int)r3);
-    if (((r11) == (9))) goto L_829E69A8;
-    r7 = (unsigned int)((int)r11 * (7));
-    r10 = 1;
-    r11 = r6;
-L_829E6958:
-    r9 = r4 + r11;
-    r9 = (unsigned int)((int)r9 / (int)r3);
-    if (((r9) == (7))) goto L_829E6994;
-    r9 = r9 + r7;
-    r8 = (unsigned int)(*(const unsigned char *)((r11)));
-    r10 = r10 + (1);
-    r9 = (unsigned int)((int)r9 * (59));
-    r9 = r8 + r9;
-    r11 = r11 + (1);
-    r8 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r29))));
-    r8 = r8 + (1);
-    *(unsigned char *)(((const char *)(r9) + (int)(r29))) = (unsigned char)(r8);
-    if (((int)(r10) < (int)(79))) goto L_829E6958;
-L_829E6994:
-    r5 = r5 + (1);
-    r6 = r6 + (80);
-    r4 = r4 + (-80);
-    if (((int)(r5) < (int)(107))) goto L_829E693C;
-L_829E69A8:
-    r3 = 0;
-    return;
+int fn_829E6798(const float *image, unsigned char *hist, unsigned char *lbp)
+{
+    __vector4 w0;
+    __vector4 w1;
+    __vector4 w2;
+    __vector4 w3;
+    __vector4 w4;
+    __vector4 w5;
+    const float *row0;
+    const float *row2;
+    unsigned char *lbpRow1;
+    unsigned char *out;
+    int y;
+    int x;
+
+    memset(lbp, 0, 80 * 108);
+    memset(hist, 0, 9 * 7 * 59);
+
+    row0 = image;
+    row2 = image + 160;
+    w4 = lbl_832188A0;
+    w0 = lbl_83218860;
+    w3 = lbl_83218890;
+    w2 = lbl_83218880;
+    w5 = lbl_832188B0;
+    w1 = lbl_83218870;
+    lbpRow1 = lbp + 80;
+    out = lbpRow1 + 2;
+
+    for (y = 1; y < 107; y++) {
+        for (x = 0; x < 80; x += 2) {
+            __vector4 v0 = LoadUnaligned(row0, x * 4);
+            __vector4 v2 = LoadUnaligned(row2, x * 4);
+            __vector4 v1 = LoadUnaligned(row0 + 80, x * 4);
+            __vector4 c0 = __vspltw(v1, 1);
+            __vector4 c1 = __vspltw(v1, 2);
+            __vector4 s0 = __vaddfp(__vaddfp(__vmsum4fp(__vcfsx(__vcmpgtfp(v0, c0), 0), w0),
+                                             __vmsum4fp(__vcfsx(__vcmpgtfp(v1, c0), 0), w1)),
+                                    __vmsum4fp(__vcfsx(__vcmpgtfp(v2, c0), 0), w2));
+            __vector4 s1 = __vaddfp(__vaddfp(__vmsum4fp(__vcfsx(__vcmpgtfp(v0, c1), 0), w3),
+                                             __vmsum4fp(__vcfsx(__vcmpgtfp(v1, c1), 0), w4)),
+                                    __vmsum4fp(__vcfsx(__vcmpgtfp(v2, c1), 0), w5));
+            unsigned int code[2];
+
+            __stvewx(__vctsxs(s0, 0), &code[0], 0);
+            __stvewx(__vctsxs(s1, 0), &code[0], 4);
+            out[x - 1] = lbl_820796A0[code[0]];
+            out[x] = lbl_820796A0[code[1]];
+        }
+        row0 += 80;
+        row2 += 80;
+        out += 80;
+    }
+
+    {
+        unsigned char *rowStart = lbpRow1 + 1;
+        for (y = 1; y < 107; y++, rowStart += 80) {
+            int cellY = (y - 1) / 11;
+            int cellRow;
+            unsigned char *p;
+
+            if (cellY == 9) {
+                break;
+            }
+            cellRow = cellY * 7;
+            p = rowStart;
+            for (x = 1; x < 79; x++, p++) {
+                int cellX = (int)(p - rowStart) / 11;
+                if (cellX == 7) {
+                    break;
+                }
+                hist[(cellRow + cellX) * 59 + *p]++;
+            }
+        }
+    }
+    return 0;
 }

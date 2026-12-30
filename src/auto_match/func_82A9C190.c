@@ -1,113 +1,137 @@
-extern unsigned int lbl_82196582;
+typedef struct Entry3_82A9C190 {
+    unsigned char pad00[0x110];
+    const char *text; /* 0x110 */
+} Entry3_82A9C190;
 
+typedef struct Entry2_82A9C190 {
+    int nameOff; /* 0x00 */
+    int valOff;  /* 0x04 */
+} Entry2_82A9C190;
 
-void fn_82A9C190(int param_1,unsigned char *param_2,unsigned __int64 param_3)
+typedef struct Entry1_82A9C190 {
+    char a[0x20]; /* 0x00 */
+    char b[0x08]; /* 0x20 */
+} Entry1_82A9C190;
 
+typedef struct List_82A9C190 {
+    int data;
+    unsigned int count;
+} List_82A9C190;
+
+typedef struct ShaderCtx_82A9C190 {
+    unsigned int pad00;     /* 0x00 */
+    List_82A9C190 list04;   /* 0x04 */
+    unsigned int pad0c[5];  /* 0x0c..0x1f */
+    List_82A9C190 list20;   /* 0x20 */
+    unsigned int pad28;     /* 0x28 */
+    const char *strTable;   /* 0x2c */
+    unsigned int pad30[2];  /* 0x30..0x37 */
+    List_82A9C190 list38;   /* 0x38 */
+    unsigned int pad40[20]; /* 0x40..0x8f */
+    int hr;                 /* 0x90 */
+    unsigned int pad94[3];  /* 0x94..0x9f */
+    unsigned int magic;     /* 0xa0 */
+    unsigned int hashHi;    /* 0xa4 */
+    unsigned int hashLo;    /* 0xa8 */
+} ShaderCtx_82A9C190;
+
+extern const char lbl_82196582[];
+
+static __forceinline const char *GetName_82A9C190(ShaderCtx_82A9C190 *ctx, int offset)
 {
-  unsigned char bVar1;
-  unsigned __int64 uVar2;
-  unsigned __int64 uVar3;
-  unsigned char *pbVar4;
-  int *piVar5;
-  unsigned char *pbVar6;
-  int *piVar7;
-  unsigned int uVar8;
-  unsigned char *pbVar9;
-  unsigned int uVar10;
-  
-  *(unsigned int *)(param_1 + 0xa0) = 0x4e4a0000;
-  if (*(int *)(param_1 + 0x90) < 0) {
-    uVar3 = 0;
-    *(unsigned int *)(param_1 + 0xa4) = 0;
-  }
-  else {
-    pbVar6 = *(unsigned char **)(param_1 + 0x38);
-    uVar3 = 1;
-    pbVar4 = pbVar6 + *(int *)(param_1 + 0x3c) * 0x28;
-    for (; pbVar6 < pbVar4; pbVar6 = pbVar6 + 0x28) {
-      if (pbVar6 != (unsigned char *)0x0) {
-        bVar1 = *pbVar6;
-        pbVar9 = pbVar6;
-        while (bVar1 != 0) {
-          pbVar9 = pbVar9 + 1;
-          uVar3 = uVar3 * 0xb319f4f3 + (uVar3 >> 0x13) + (unsigned __int64)bVar1 ^ uVar3 >> 0x2f;
-          bVar1 = *pbVar9;
-        }
-      }
-      pbVar9 = pbVar6 + 0x20;
-      if (pbVar6 != (unsigned char *)0xffffffe0) {
-        bVar1 = *pbVar9;
-        while (bVar1 != 0) {
-          pbVar9 = pbVar9 + 1;
-          uVar3 = uVar3 * 0xb319f4f3 + (uVar3 >> 0x13) + (unsigned __int64)bVar1 ^ uVar3 >> 0x2f;
-          bVar1 = *pbVar9;
-        }
-      }
+    if (offset == -1) {
+        return lbl_82196582;
     }
-    piVar7 = *(int **)(param_1 + 0x20);
-    piVar5 = piVar7 + *(int *)(param_1 + 0x24) * 2;
-    if (piVar7 < piVar5) {
-      do {
-        pbVar6 = &lbl_82196582;
-        if (*piVar7 != -1) {
-          pbVar6 = (unsigned char *)(*(int *)(param_1 + 0x2c) + *piVar7);
-        }
-        if (pbVar6 != (unsigned char *)0x0) {
-          bVar1 = *pbVar6;
-          while (bVar1 != 0) {
-            pbVar6 = pbVar6 + 1;
-            uVar3 = uVar3 * 0xb319f4f3 + (uVar3 >> 0x13) + (unsigned __int64)bVar1 ^ uVar3 >> 0x2f;
-            bVar1 = *pbVar6;
-          }
-        }
-        pbVar6 = &lbl_82196582;
-        if (piVar7[1] != -1) {
-          pbVar6 = (unsigned char *)(*(int *)(param_1 + 0x2c) + piVar7[1]);
-        }
-        if (pbVar6 != (unsigned char *)0x0) {
-          bVar1 = *pbVar6;
-          while (bVar1 != 0) {
-            pbVar6 = pbVar6 + 1;
-            uVar3 = uVar3 * 0xb319f4f3 + (uVar3 >> 0x13) + (unsigned __int64)bVar1 ^ uVar3 >> 0x2f;
-            bVar1 = *pbVar6;
-          }
-        }
-        piVar7 = piVar7 + 2;
-      } while (piVar7 < piVar5);
-    }
-    uVar10 = *(unsigned int *)(param_1 + 4);
-    uVar8 = *(int *)(param_1 + 8) * 0x114 + uVar10;
-    for (; uVar10 < uVar8; uVar10 = uVar10 + 0x114) {
-      pbVar6 = *(unsigned char **)(uVar10 + 0x110);
-      if (pbVar6 != (unsigned char *)0x0) {
-        bVar1 = *pbVar6;
-        while (bVar1 != 0) {
-          if ((((bVar1 != 0x20) && (bVar1 != 10)) && (bVar1 != 0xd)) && (bVar1 != 9)) {
-            uVar3 = uVar3 * 0xb319f4f3 + (uVar3 >> 0x13) + (unsigned __int64)bVar1 ^ uVar3 >> 0x2f;
-          }
-          pbVar6 = pbVar6 + 1;
-          bVar1 = *pbVar6;
-        }
-      }
-    }
-    if (param_2 != (unsigned char *)0x0) {
-      bVar1 = *param_2;
-      while (bVar1 != 0) {
-        param_2 = param_2 + 1;
-        uVar3 = uVar3 * 0xb319f4f3 + (uVar3 >> 0x13) + (unsigned __int64)bVar1 ^ uVar3 >> 0x2f;
-        bVar1 = *param_2;
-      }
-      uVar2 = uVar3 * 0xb319f4f3 + (uVar3 >> 0x13) + (param_3 & 0xff);
-      uVar3 = ((param_3 & 0xffffffff) >> 8 & 0xff) + (uVar2 ^ uVar3 >> 0x2f) * 0xb319f4f3 +
-              (uVar2 >> 0x13);
-      uVar2 = ((param_3 & 0xffffffff) >> 0x10 & 0xff) + (uVar3 ^ uVar2 >> 0x2f) * 0xb319f4f3 +
-              (uVar3 >> 0x13);
-      uVar3 = ((param_3 & 0xffffffff) >> 0x18) + (uVar2 ^ uVar3 >> 0x2f) * 0xb319f4f3 +
-              (uVar2 >> 0x13) ^ uVar2 >> 0x2f;
-    }
-    *(int *)(param_1 + 0xa4) = (int)(uVar3 >> 0x20);
-  }
-  *(int *)(param_1 + 0xa8) = (int)uVar3;
-  return;
+    return ctx->strTable + offset;
 }
 
+static __forceinline Entry1_82A9C190 *Begin1(List_82A9C190 *l)
+{
+    return (Entry1_82A9C190 *)l->data;
+}
+
+static __forceinline Entry1_82A9C190 *End1(List_82A9C190 *l)
+{
+    return (Entry1_82A9C190 *)l->data + l->count;
+}
+
+static __forceinline Entry2_82A9C190 *Begin2(List_82A9C190 *l)
+{
+    return (Entry2_82A9C190 *)l->data;
+}
+
+static __forceinline Entry2_82A9C190 *End2(List_82A9C190 *l)
+{
+    return (Entry2_82A9C190 *)l->data + l->count;
+}
+
+static __forceinline Entry3_82A9C190 *Begin3(List_82A9C190 *l)
+{
+    return (Entry3_82A9C190 *)l->data;
+}
+
+static __forceinline Entry3_82A9C190 *End3(List_82A9C190 *l)
+{
+    return (Entry3_82A9C190 *)l->data + l->count;
+}
+
+static __forceinline unsigned __int64 HashByte_82A9C190(unsigned __int64 h, unsigned char c)
+{
+    return (h * 0xb319f4f3ULL + (h >> 19) + c) ^ (h >> 47);
+}
+
+static __forceinline void HashStr_82A9C190(unsigned __int64 *hp, const char *s)
+{
+    if (s != 0) {
+        while (*s != 0) {
+            *hp = HashByte_82A9C190(*hp, (unsigned char)*s);
+            s++;
+        }
+    }
+}
+
+void fn_82A9C190(ShaderCtx_82A9C190 *ctx, const char *extraStr, unsigned int extraVal)
+{
+    unsigned __int64 h;
+
+    ctx->magic = 0x4e4a0000;
+    if (ctx->hr < 0) {
+        h = 0;
+        ctx->hashHi = 0;
+    } else {
+        Entry1_82A9C190 *p1;
+        Entry2_82A9C190 *p2;
+        Entry3_82A9C190 *p3;
+
+        h = 1;
+        for (p1 = Begin1(&ctx->list38); p1 < End1(&ctx->list38); p1++) {
+            HashStr_82A9C190(&h, p1->a);
+            HashStr_82A9C190(&h, p1->b);
+        }
+        for (p2 = Begin2(&ctx->list20); p2 < End2(&ctx->list20); p2++) {
+            HashStr_82A9C190(&h, GetName_82A9C190(ctx, p2->nameOff));
+            HashStr_82A9C190(&h, GetName_82A9C190(ctx, p2->valOff));
+        }
+        for (p3 = Begin3(&ctx->list04); p3 < End3(&ctx->list04); p3++) {
+            const char *s = p3->text;
+            if (s != 0) {
+                char c;
+                while ((c = *s) != 0) {
+                    if (c != ' ' && c != '\n' && c != '\r' && c != '\t') {
+                        h = HashByte_82A9C190(h, (unsigned char)c);
+                    }
+                    s++;
+                }
+            }
+        }
+        if (extraStr != 0) {
+            HashStr_82A9C190(&h, extraStr);
+            h = HashByte_82A9C190(h, (unsigned char)(extraVal & 0xff));
+            h = HashByte_82A9C190(h, (unsigned char)((extraVal >> 8) & 0xff));
+            h = HashByte_82A9C190(h, (unsigned char)((extraVal >> 16) & 0xff));
+            h = HashByte_82A9C190(h, (unsigned char)(extraVal >> 24));
+        }
+        ctx->hashHi = (unsigned int)(h >> 32);
+    }
+    ctx->hashLo = (unsigned int)h;
+}

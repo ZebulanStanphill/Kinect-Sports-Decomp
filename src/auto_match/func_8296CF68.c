@@ -1,316 +1,193 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Slot_8296CF68 {
+    unsigned int word[4];
+} Slot_8296CF68;
 
-extern void fn_8265C940();
-extern void fn_8265C990();
-extern void fn_82968610();
-extern void fn_829686B0();
-extern int fn_82968730();
-extern int memset();
+typedef struct RegisterSet_8296CF68 {
+    int field0;
+    unsigned int flags; /* 0x04 */
+    char pad08[8];
+    unsigned int regCount; /* 0x10 */
+    char pad14[0xc];
+    Slot_8296CF68 *slots; /* 0x20 */
+    char pad24[4];
+    unsigned int minReg; /* 0x28 */
+    unsigned int maxReg; /* 0x2c */
+    unsigned int used;   /* 0x30 */
+} RegisterSet_8296CF68;
 
-void fn_8296CF68(unsigned int r3)
+typedef struct Node_8296CF68 {
+    int field0;
+    unsigned int set; /* 0x04 */
+    int field8;
+    unsigned int reg; /* 0x0c */
+    char pad10[0x24];
+    unsigned int order; /* 0x34 */
+    char pad38[4];
+    unsigned int locked; /* 0x3c */
+    char pad40[8];
+    unsigned int limit; /* 0x48 */
+    unsigned int first; /* 0x4c */
+    unsigned int last;  /* 0x50 */
+    unsigned int low;   /* 0x54 */
+    unsigned int high;  /* 0x58 */
+    unsigned int extra; /* 0x5c */
+} Node_8296CF68;
+
+typedef struct Group_8296CF68 {
+    unsigned int packed; /* 0x00 */
+    unsigned int total;  /* 0x04 */
+    int *list;           /* 0x08 */
+    unsigned int count;  /* 0x0c */
+    int *indices;        /* 0x10 */
+} Group_8296CF68;
+
+typedef struct Shader_8296CF68 {
+    int field0;
+    unsigned int setCount;       /* 0x04 */
+    unsigned int nodeCount;      /* 0x08 */
+    unsigned int groupCount;     /* 0x0c */
+    RegisterSet_8296CF68 **sets; /* 0x10 */
+    Node_8296CF68 **nodes;       /* 0x14 */
+    Group_8296CF68 **groups;     /* 0x18 */
+    char pad1c[0xb0];
+    unsigned int options; /* 0xcc */
+    char padd0[8];
+    int notify; /* 0xd8 */
+    int packed; /* 0xdc */
+} Shader_8296CF68;
+
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+extern void fn_8265C990(void *block, unsigned int tag);
+extern void fn_82968610(Shader_8296CF68 *shader, int node, unsigned int pos);
+extern void fn_829686B0(Shader_8296CF68 *shader, int node, unsigned int pos);
+extern int fn_82968730(Shader_8296CF68 *shader);
+void *memset(void *dst, int value, unsigned int size);
+
+int fn_8296CF68(Shader_8296CF68 *shader)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    Shader_8296CF68 *self = shader;
+    unsigned int i;
+    unsigned int k;
+    unsigned int total;
+    unsigned int offset;
+    unsigned int flags;
+    Slot_8296CF68 *slots;
+    RegisterSet_8296CF68 *set;
+    Node_8296CF68 *node;
+    Node_8296CF68 *a;
+    Node_8296CF68 *b;
+    Node_8296CF68 *other;
+    Group_8296CF68 *group;
 
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r27 = 0;
-    r31 = r3;
-    r25 = -1;
-    r11 = r27;
-    if (((r10) <= (0))) goto L_8296CFC0;
-    r10 = r27;
-L_8296CF94:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = r11 + (1);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
-    r10 = r10 + (4);
-    *(unsigned int *)(((char *)(r9) + (40))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r9) + (44))) = (unsigned int)(r27);
-    *(unsigned int *)(((char *)(r9) + (48))) = (unsigned int)(r27);
-    *(unsigned int *)(((char *)(r9) + (32))) = (unsigned int)(r27);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r11) < (r9))) goto L_8296CF94;
-L_8296CFC0:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = r27;
-    if (((r10) <= (0))) goto L_8296D00C;
-    r10 = r27;
-L_8296CFD4:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
-    r10 = r10 + (4);
-    *(unsigned int *)(((char *)(r9) + (52))) = (unsigned int)(r11);
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r9) + (84))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r9) + (88))) = (unsigned int)(r27);
-    *(unsigned int *)(((char *)(r9) + (92))) = (unsigned int)(r27);
-    *(unsigned int *)(((char *)(r9) + (72))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r9) + (76))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r9) + (80))) = (unsigned int)(r25);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r11) < (r9))) goto L_8296CFD4;
-L_8296D00C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (220))));
-    r26 = r27;
-    if (((r11) == (0))) goto L_8296D194;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = r27;
-    if (((r11) <= (0))) goto L_8296D050;
-    r11 = r27;
-L_8296D030:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = r10 + (1);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r11 = r11 + (4);
-    *(unsigned int *)(((char *)(r9) + (16))) = (unsigned int)(r27);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r10) < (r9))) goto L_8296D030;
-L_8296D050:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r7 = r27;
-    if (((r11) <= (0))) goto L_8296D0BC;
-    r8 = r27;
-L_8296D064:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r6 = (r9 & 0x00000040u);
-    if (((r6) != (0))) goto L_8296D0A8;
-    r9 = (r9 & 0x00000002u);
-    if (((r9) == (0))) goto L_8296D0A8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (12))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r10 = r10 + (1);
-    if (((r9) >= (r10))) goto L_8296D0A8;
-    *(unsigned int *)(((char *)(r11) + (16))) = (unsigned int)(r10);
-L_8296D0A8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r7 = r7 + (1);
-    r8 = r8 + (4);
-    if (((r7) < (r11))) goto L_8296D064;
-L_8296D0BC:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r9 = r27;
-    r10 = r27;
-    if (((r8) == (0))) goto L_8296D0F4;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = r27;
-L_8296D0D8:
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r6) + (int)(r11))));
-    r10 = r10 + (1);
-    r11 = r11 + (4);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (16))));
-    r9 = r7 + r9;
-    if (((r10) < (r8))) goto L_8296D0D8;
-L_8296D0F4:
-    r30 = (r9 << 4);
-    r4 = 0x24810000u;
-    r3 = r30;
-    fn_8265C940(r3, r4);
-    r26 = r3;
-    if (((r26) != (0))) goto L_8296D118;
-    r3 = 0x80070000u;
-    r3 = r3 | 0xEu;
-    goto L_8296D428;
-L_8296D118:
-    r5 = r30;
-    r4 = 255;
-    r3 = r26;
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r9 = r27;
-    r8 = r27;
-    if (((r11) <= (0))) goto L_8296D194;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = r27;
-L_8296D144:
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r11))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (16))));
-    if (((r7) == (0))) goto L_8296D164;
-    r7 = (r9 << 4);
-    r7 = r7 + r26;
-    goto L_8296D168;
-L_8296D164:
-    r7 = r27;
-L_8296D168:
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r8 = r8 + (1);
-    *(unsigned int *)(((char *)(r10) + (32))) = (unsigned int)(r7);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r11 = r11 + (4);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (16))));
-    r9 = r7 + r9;
-    if (((r8) < (r10))) goto L_8296D144;
-L_8296D194:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r5 = r27;
-    if (((r11) <= (0))) goto L_8296D2F4;
-    r28 = r27;
-L_8296D1A8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (24))));
-    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r28))));
-    if (((r6) == (0))) goto L_8296D2E0;
-    r11 = (unsigned int)(*(const unsigned int *)((r6)));
-    r11 = (r11 & 0xFFF00000u);
-    if (((r11) == (0))) goto L_8296D2E0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (4))));
-    r30 = r27;
-    if (((r11) <= (0))) goto L_8296D1FC;
-    r7 = r27;
-L_8296D1D8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (8))));
-    r3 = r31;
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r7))));
-    fn_82968610(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (4))));
-    r30 = r30 + (1);
-    r7 = r7 + (4);
-    if (((r30) < (r11))) goto L_8296D1D8;
-L_8296D1FC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (12))));
-    r30 = r27;
-    if (((r11) == (0))) goto L_8296D234;
-    r29 = r27;
-L_8296D210:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (16))));
-    r3 = r31;
-    r4 = (unsigned int)(*(const unsigned int *)(((const char *)(r29) + (int)(r11))));
-    fn_829686B0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (12))));
-    r30 = r30 + (1);
-    r29 = r29 + (4);
-    if (((r30) < (r11))) goto L_8296D210;
-L_8296D234:
-    r10 = (unsigned int)(*(const unsigned int *)((r6)));
-    r9 = 0x10000000u;
-    r10 = (r10 & 0xFFF00000u);
-    if (((r10) != (r9))) goto L_8296D2E0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (204))));
-    r10 = (r10 & 0x00000004u);
-    if (((r10) != (0))) goto L_8296D2E0;
-    r7 = r27;
-    if (((r11) == (0))) goto L_8296D2E0;
-    r11 = r27;
-L_8296D264:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (16))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (8))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r11))));
-    r10 = (r10 << 2);
-    r8 = (r8 << 2);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r9))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r9 = (r9 << 2);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r4))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    r4 = r9 & 0x1020u;
-    if (((r4) != (0))) goto L_8296D2CC;
-    r9 = (r9 & 0x1u);
-    if (((r9) == (0))) goto L_8296D2CC;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (60))));
-    if (((r9) != (0))) goto L_8296D2CC;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (52))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (52))));
-    *(unsigned int *)(((char *)(r10) + (52))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r8) + (52))) = (unsigned int)(r4);
-L_8296D2CC:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (12))));
-    r7 = r7 + (1);
-    r11 = r11 + (4);
-    if (((r7) < (r10))) goto L_8296D264;
-L_8296D2E0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r5 = r5 + (1);
-    r28 = r28 + (4);
-    if (((r5) < (r11))) goto L_8296D1A8;
-L_8296D2F4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r7 = r27;
-    if (((r11) == (0))) goto L_8296D35C;
-    r8 = r27;
-L_8296D308:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r8))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (84))));
-    r9 = (r9 << 2);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r10))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (40))));
-    if (((r6) <= (r10))) goto L_8296D334;
-    *(unsigned int *)(((char *)(r11) + (84))) = (unsigned int)(r10);
-L_8296D334:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (44))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (88))));
-    if (((r9) >= (r10))) goto L_8296D348;
-    *(unsigned int *)(((char *)(r11) + (88))) = (unsigned int)(r10);
-L_8296D348:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r7 = r7 + (1);
-    r8 = r8 + (4);
-    if (((r7) < (r11))) goto L_8296D308;
-L_8296D35C:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (220))));
-    if (((r10) == (0))) goto L_8296D404;
-    r7 = r27;
-    if (((r11) == (0))) goto L_8296D404;
-    r8 = r27;
-L_8296D378:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r8))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (76))));
-    if (((r9) == (-1))) goto L_8296D3B4;
-    r9 = (r9 << 2);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r10))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (88))));
-    *(unsigned int *)(((char *)(r11) + (76))) = (unsigned int)(r9);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (72))));
-    if (((r9) > (r10))) goto L_8296D3B8;
-    r10 = r10 + (1);
-    *(unsigned int *)(((char *)(r11) + (76))) = (unsigned int)(r10);
-    goto L_8296D3B8;
-L_8296D3B4:
-    *(unsigned int *)(((char *)(r11) + (76))) = (unsigned int)(r27);
-L_8296D3B8:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (80))));
-    if (((r10) == (-1))) goto L_8296D3EC;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r10 = (r10 << 2);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r9))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (84))));
-    *(unsigned int *)(((char *)(r11) + (80))) = (unsigned int)(r9);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (72))));
-    if (((r9) <= (r10))) goto L_8296D3F0;
-    *(unsigned int *)(((char *)(r11) + (80))) = (unsigned int)(r10);
-    goto L_8296D3F0;
-L_8296D3EC:
-    *(unsigned int *)(((char *)(r11) + (80))) = (unsigned int)(r25);
-L_8296D3F0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r7 = r7 + (1);
-    r8 = r8 + (4);
-    if (((r7) < (r11))) goto L_8296D378;
-L_8296D404:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (216))));
-    if (((r11) == (0))) goto L_8296D418;
-    r3 = r31;
-    r3 = (unsigned int)fn_82968730(r3, r4, r5);
-L_8296D418:
-    r4 = 0x24810000u;
-    r3 = r26;
-    fn_8265C990(r3, r4);
-    r3 = 0;
-L_8296D428:
-    return;
+    for (i = 0; i < self->setCount; i++) {
+        set = self->sets[i];
+        set->minReg = -1;
+        set->maxReg = 0;
+        set->used = 0;
+        set->slots = 0;
+    }
+    for (i = 0; i < self->nodeCount; i++) {
+        node = self->nodes[i];
+        node->order = i;
+        node->low = -1;
+        node->high = 0;
+        node->extra = 0;
+        node->limit = -1;
+        node->first = -1;
+        node->last = -1;
+    }
+
+    slots = 0;
+    if (self->packed != 0) {
+        for (i = 0; i < self->setCount; i++)
+            self->sets[i]->regCount = 0;
+        {
+            unsigned int n;
+            for (n = 0; n < self->nodeCount; n++) {
+                Node_8296CF68 *p = self->nodes[n];
+                set = self->sets[p->set];
+                if ((set->flags & 0x40) == 0 && (set->flags & 0x2) != 0) {
+                    if (set->regCount < p->reg + 1)
+                        set->regCount = p->reg + 1;
+                }
+            }
+        }
+        total = 0;
+        for (i = 0; i < self->setCount; i++)
+            total += self->sets[i]->regCount;
+        slots = fn_8265C940(total * sizeof(Slot_8296CF68), 0x24810000);
+        if (slots == 0)
+            return 0x8007000e;
+        memset(slots, 0xff, total * sizeof(Slot_8296CF68));
+        offset = 0;
+        for (i = 0; i < self->setCount; i++) {
+            self->sets[i]->slots = self->sets[i]->regCount != 0 ? &slots[offset] : 0;
+            offset += self->sets[i]->regCount;
+        }
+    }
+
+    for (i = 0; i < self->groupCount; i++) {
+        group = self->groups[i];
+        if (group != 0 && (group->packed & 0xfff00000) != 0) {
+            {
+                unsigned int m;
+                for (m = 0; m < group->total; m++)
+                    fn_82968610(self, group->list[m], i);
+            }
+            for (k = 0; k < group->count; k++)
+                fn_829686B0(self, group->indices[k], i);
+            if ((group->packed & 0xfff00000) == 0x10000000 && (self->options & 0x4) == 0) {
+                for (k = 0; k < group->count; k++) {
+                    a = self->nodes[group->indices[k]];
+                    b = self->nodes[group->list[k]];
+                    flags = self->sets[a->set]->flags;
+                    if ((flags & 0x1020) == 0 && (flags & 0x1) != 0 && b->locked == 0) {
+                        unsigned int order = a->order;
+
+                        a->order = b->order;
+                        b->order = order;
+                    }
+                }
+            }
+        }
+    }
+
+    {
+        unsigned int n;
+        for (n = 0; n < self->nodeCount; n++) {
+            node = self->nodes[n];
+            set = self->sets[node->set];
+            if (node->low > set->minReg)
+                node->low = set->minReg;
+            if (node->high < set->maxReg)
+                node->high = set->maxReg;
+        }
+    }
+
+    if (self->packed != 0) {
+        for (i = 0; i < self->nodeCount; i++) {
+            node = self->nodes[i];
+            if (node->first != -1) {
+                other = self->nodes[node->first];
+                node->first = other->high;
+                if (node->first <= other->limit)
+                    node->first = other->limit + 1;
+            } else {
+                node->first = 0;
+            }
+            if (node->last != -1) {
+                other = self->nodes[node->last];
+                node->last = other->low;
+                if (node->last > other->limit)
+                    node->last = other->limit;
+            } else {
+                node->last = -1;
+            }
+        }
+    }
+
+    if (self->notify != 0)
+        fn_82968730(self);
+    fn_8265C990(slots, 0x24810000);
+    return 0;
 }

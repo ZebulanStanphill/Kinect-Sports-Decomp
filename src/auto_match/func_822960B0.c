@@ -1,112 +1,97 @@
-#define true 1
-extern int fn_82230300();
-extern int fn_8223F508();
-extern int fn_8223F5A0();
-extern int fn_82296328();
-extern int fn_822964C0();
-extern int fn_82296560();
-extern int fn_822969C8();
-extern int fn_82F640F0();
-extern unsigned int uStack_7c;
+#define AT(p, off, T) (*(T *)((char *)(p) + (off)))
 
+typedef struct {
+    char buf[16];
+    unsigned size;
+    unsigned res;
+    char pad[4];
+} Str_822960B0;
 
-unsigned __int64
-fn_822960B0(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,int param_4,
-             unsigned __int64 param_5,__int64 param_6,unsigned __int64 param_7)
+typedef struct {
+    unsigned __int64 d;
+} It_822960B0;
 
+extern void fn_82230300(void *, int, int);
+extern void fn_8223F508(void *);
+extern void *fn_8223F5A0(void *);
+extern void *fn_822969C8(void *);
+extern void fn_82F640F0(void *, unsigned, const void *, unsigned);
+extern It_822960B0 *fn_822964C0(void *, void *, unsigned __int64, char *, unsigned);
+extern It_822960B0 *fn_82296328(void *, unsigned __int64, int, unsigned);
+extern It_822960B0 *fn_82296560(void *, void *, unsigned __int64, char *, unsigned, int);
+
+static __forceinline char *str_ptr(Str_822960B0 *s)
 {
-  char cVar1;
-  int iVar2;
-  unsigned int uVar3;
-  int *piVar5;
-  unsigned int *puVar6;
-  int *piVar7;
-  unsigned __int64 *puVar8;
-  unsigned __int64 uVar4;
-  char *pcVar9;
-  __int64 lVar10;
-  char ****ppppcVar11;
-  unsigned __int64 uVar12;
-  __int64 lVar13;
-  int aiStack_a0 [2];
-  int aiStack_98 [2];
-  char ***apppcStack_90 [5];
-  unsigned int uStack_7c;
-  
-  iVar2 = **(int **)(param_4 + 0x30);
-  aiStack_a0[0] = iVar2;
-  fn_8223F508(iVar2);
-  piVar5 = (int *)fn_822969C8(aiStack_a0);
-  if ((iVar2 != 0) && (puVar6 = (unsigned int *)fn_8223F5A0(iVar2), puVar6 != (unsigned int *)0x0)
-     ) {
-    (**(int (***)())*puVar6)(puVar6,1);
-  }
-  (**(int (***)())(*piVar5 + 0xc))(apppcStack_90,piVar5);
-  pcVar9 = (char *)param_6;
-  cVar1 = *pcVar9;
-  if ((cVar1 == '+') || (cVar1 == '-')) {
-    lVar10 = 1;
-  }
-  else if ((cVar1 == '0') && ((pcVar9[1] == 'x' || (pcVar9[1] == 'X')))) {
-    lVar10 = 2;
-  }
-  else {
-    lVar10 = 0;
-  }
-  ppppcVar11 = (char ****)apppcStack_90[0];
-  if (uStack_7c < 0x10) {
-    ppppcVar11 = apppcStack_90;
-  }
-  if (*(char *)ppppcVar11 != '\x7f') {
-    ppppcVar11 = (char ****)apppcStack_90[0];
-    if (uStack_7c < 0x10) {
-      ppppcVar11 = apppcStack_90;
-    }
-    if ('\0' < *(char *)ppppcVar11) {
-      uVar12 = param_7;
-      ppppcVar11 = (char ****)apppcStack_90[0];
-      if (uStack_7c < 0x10) {
-        ppppcVar11 = apppcStack_90;
-      }
-      while( true ) {
-        cVar1 = *(char *)ppppcVar11;
-        if (((cVar1 == '\x7f') || (cVar1 < '\x01')) ||
-           ((uVar12 - lVar10 & 0xffffffff) <= ((__int64)cVar1 & 0xffffffffU))) break;
-        uVar12 = uVar12 - (__int64)cVar1;
-        fn_82F640F0(uVar12 + param_6 + 1,(param_7 - uVar12) + 1,uVar12 + param_6);
-        pcVar9[(int)uVar12] = '\0';
-        param_7 = param_7 + 1;
-        if ('\0' < *(char *)((int)ppppcVar11 + 1)) {
-          ppppcVar11 = (char ****)((int)ppppcVar11 + 1);
-        }
-      }
-    }
-  }
-  if (((__int64)*(unsigned __int64 *)(param_4 + 0x20) < 1) ||
-     (uVar12 = *(unsigned __int64 *)(param_4 + 0x20) & 0xffffffff, lVar13 = uVar12 - param_7,
-     uVar12 <= (param_7 & 0xffffffff))) {
-    lVar13 = 0;
-  }
-  uVar3 = *(unsigned int *)(param_4 + 0x14) & 0x1c0;
-  if (uVar3 != 0x40) {
-    piVar7 = aiStack_a0;
-    if (uVar3 == 0x100) {
-      puVar8 = (unsigned __int64 *)fn_822964C0(piVar7,param_2,param_3,param_6,lVar10);
-      piVar7 = aiStack_98;
-      param_6 = lVar10 + param_6;
-      param_7 = param_7 - lVar10;
-      param_3 = *puVar8;
-    }
-    puVar8 = (unsigned __int64 *)fn_82296328(piVar7,param_3,param_5,lVar13);
-    param_3 = *puVar8;
-    lVar13 = 0;
-  }
-  uVar4 = (**(int (***)())(*piVar5 + 8))(piVar5);
-  puVar8 = (unsigned __int64 *)fn_82296560(aiStack_98,param_2,param_3,param_6,param_7,uVar4);
-  uVar4 = *puVar8;
-  *(unsigned __int64 *)(param_4 + 0x20) = 0;
-  fn_82296328(param_1,uVar4,param_5,lVar13);
-  fn_82230300(apppcStack_90,1,0);
-  return param_1;
+    return s->res >= 0x10 ? *(char **)s->buf : s->buf;
 }
 
+void *fn_822960B0(void *ret, void *self, unsigned __int64 it, char *ios, int fill, char *buf, unsigned count)
+{
+    unsigned __int64 itCopy = it;
+    void *loc, *loc0;
+    void *fac;
+    void *del;
+    Str_822960B0 gr;
+    It_822960B0 tmp;
+    unsigned prefix;
+    __int64 width;
+    unsigned pad;
+    int adj;
+
+    loc0 = *AT(ios, 0x30, void **);
+    loc = loc0;
+    fn_8223F508(loc0);
+    fac = fn_822969C8(&loc);
+    if (loc0 != 0) {
+        del = fn_8223F5A0(loc0);
+        if (del != 0)
+            (*(void (*)(void *, int))AT(AT(del, 0, char *), 0, void *))(del, 1);
+    }
+    (*(void (*)(void *, void *))AT(AT(fac, 0, char *), 0xc, void *))(&gr, fac);
+    if (buf[0] == '+' || buf[0] == '-')
+        prefix = 1;
+    else if (buf[0] == '0' && (buf[1] == 'x' || buf[1] == 'X'))
+        prefix = 2;
+    else
+        prefix = 0;
+
+    if (*str_ptr(&gr) != 0x7f && *str_ptr(&gr) > 0) {
+        char *gp = str_ptr(&gr);
+        unsigned pos = count;
+        while (*gp != 0x7f && *gp > 0 && (unsigned)*gp < pos - prefix) {
+            pos -= (unsigned)*gp;
+            fn_82F640F0(buf + pos + 1, count + 1 - pos, buf + pos, count + 1 - pos);
+            buf[pos] = '\0';
+            count++;
+            if (gp[1] > 0)
+                gp++;
+        }
+    }
+
+    width = AT(ios, 0x20, __int64);
+    if (width > 0 && (unsigned)width > count)
+        pad = (unsigned)width - count;
+    else
+        pad = 0;
+
+    adj = AT(ios, 0x14, int) & 0x1c0;
+    if (adj != 0x40) {
+        if (adj != 0x100) {
+            itCopy = fn_82296328(&loc, itCopy, fill, pad)->d;
+        } else {
+            itCopy = fn_822964C0(&loc, self, itCopy, buf, prefix)->d;
+            buf += prefix;
+            count -= prefix;
+            itCopy = fn_82296328(&tmp, itCopy, fill, pad)->d;
+        }
+        pad = 0;
+    }
+
+    itCopy = fn_82296560(&tmp, self, itCopy, buf, count,
+                         (*(int (*)(void *))AT(AT(fac, 0, char *), 8, void *))(fac))
+                 ->d;
+    AT(ios, 0x20, __int64) = 0;
+    fn_82296328(ret, itCopy, fill, pad);
+    fn_82230300(&gr, 1, 0);
+    return ret;
+}

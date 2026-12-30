@@ -1,102 +1,82 @@
-extern int fn_82F66368();
-extern unsigned int lbl_821C8E74;
-
-
-__int64 fn_825C2BB0(int *param_1,char *param_2)
-
+static __forceinline int StrCmp_825C2BB0(const char *a, const char *b)
 {
-  __int64 lVar1;
-  int *piVar2;
-  char cVar3;
-  char *pcVar4;
-  int iVar5;
-  int iVar6;
-  char cVar7;
-  int *piVar8;
-  int iVar9;
-  char acStack_120 [288];
-  
-  piVar2 = (int *)*param_1;
-  lVar1 = 0;
-  piVar8 = piVar2 + piVar2[1] * *piVar2 * 2 + 5;
-  piVar2 = piVar8 + *piVar2 * 0x10;
-  if (piVar8 < piVar2) {
-    iVar5 = (int)piVar8 - (int)param_2;
-    do {
-      cVar7 = *(char *)piVar8;
-      cVar3 = *param_2;
-      pcVar4 = param_2;
-      while (cVar3 == cVar7) {
-        pcVar4 = pcVar4 + 1;
-        if (cVar3 == '\0') goto LAB_825c2c4c;
-        cVar7 = pcVar4[iVar5];
-        cVar3 = *pcVar4;
-      }
-      if (cVar3 == cVar7) goto LAB_825c2c4c;
-      piVar8 = piVar8 + 0x10;
-      iVar5 = iVar5 + 0x40;
-      lVar1 = lVar1 + 1;
-    } while (piVar8 < piVar2);
-  }
-  lVar1 = -1;
-LAB_825c2c4c:
-  pcVar4 = param_2;
-  if ((int)lVar1 == -1) {
-    do {
-      cVar7 = *pcVar4;
-      pcVar4 = pcVar4 + 1;
-    } while (cVar7 != '\0');
-    fn_82F66368(acStack_120,0x100,param_2,pcVar4 + (-1 - (int)param_2));
-    iVar5 = 0;
-    acStack_120[(int)(pcVar4 + (-1 - (int)param_2))] = '\0';
-    do {
-      iVar9 = 0;
-      cVar7 = (&lbl_821C8E74)[iVar5];
-      iVar6 = 0;
-      cVar3 = acStack_120[0];
-      while (cVar3 != '\0') {
-        if (acStack_120[iVar6 + iVar9] == cVar7) {
-          iVar6 = iVar6 + 1;
+    const unsigned char *s1 = (const unsigned char *)a;
+    const unsigned char *s2 = (const unsigned char *)b;
+    unsigned char c1;
+    unsigned char c2;
+
+    while ((c1 = *s1++) == (c2 = *s2++)) {
+        if (c1 == 0) {
+            return 0;
         }
-        else {
-          acStack_120[iVar9] = acStack_120[iVar6 + iVar9];
-          iVar9 = iVar9 + 1;
-        }
-        cVar3 = acStack_120[iVar6 + iVar9];
-      }
-      iVar5 = iVar5 + 1;
-      acStack_120[iVar9] = '\0';
-    } while (iVar5 < 10);
-    param_1 = (int *)*param_1;
-    lVar1 = 0;
-    piVar8 = param_1 + param_1[1] * *param_1 * 2 + 5;
-    piVar2 = piVar8 + *param_1 * 0x10;
-    if (piVar8 < piVar2) {
-      iVar5 = (int)piVar8 - (int)acStack_120;
-      do {
-        cVar7 = *(char *)piVar8;
-        pcVar4 = acStack_120;
-        cVar3 = acStack_120[0];
-        if (acStack_120[0] == cVar7) {
-          do {
-            pcVar4 = pcVar4 + 1;
-            if (cVar3 == '\0') {
-              return lVar1;
-            }
-            cVar3 = *pcVar4;
-            cVar7 = pcVar4[iVar5];
-          } while (cVar3 == cVar7);
-        }
-        if (cVar3 == cVar7) {
-          return lVar1;
-        }
-        piVar8 = piVar8 + 0x10;
-        iVar5 = iVar5 + 0x40;
-        lVar1 = lVar1 + 1;
-      } while (piVar8 < piVar2);
     }
-    lVar1 = -1;
-  }
-  return lVar1;
+    return c1 - c2;
 }
 
+unsigned int strlen(const char *s);
+int fn_82F66368(char *dst, unsigned int dstSize, const char *src, unsigned int count);
+
+typedef struct Entry_825C2BB0 {
+    char name[0x40];
+} Entry_825C2BB0;
+
+typedef struct Table_825C2BB0 {
+    unsigned int count;
+    unsigned int stride;
+} Table_825C2BB0;
+
+typedef struct Owner_825C2BB0 {
+    Table_825C2BB0 *table;
+} Owner_825C2BB0;
+
+static __forceinline int FindName_825C2BB0(const Owner_825C2BB0 *self, const char *name)
+{
+    const Table_825C2BB0 *table = self->table;
+    unsigned int count = table->count;
+    unsigned int stride = table->stride;
+    const Entry_825C2BB0 *cur = (const Entry_825C2BB0 *)((const char *)table + (stride * count) * 8 + 0x14);
+    const Entry_825C2BB0 *end = cur + count;
+    int idx = 0;
+
+    for (; cur < end; cur++, idx++) {
+        if (StrCmp_825C2BB0(name, cur->name) == 0) {
+            return idx;
+        }
+    }
+    return -1;
+}
+
+int fn_825C2BB0(const Owner_825C2BB0 *self, const char *name)
+{
+    int idx;
+    char buf[256];
+    unsigned int len;
+    int ret;
+    int i;
+
+    idx = FindName_825C2BB0(self, name);
+    if (idx == -1) {
+        len = strlen(name);
+        ret = fn_82F66368(buf, 256, name, len);
+        buf[len] = '\0';
+        if (ret != 0) {
+            buf[255] = '\0';
+        }
+        for (i = 0; i < 10; i++) {
+            char ch = "0123456789"[i];
+            int dst = 0;
+            int skip = 0;
+            while (buf[dst + skip] != '\0') {
+                if (buf[dst + skip] == ch) {
+                    skip++;
+                } else {
+                    buf[dst] = buf[dst + skip];
+                    dst++;
+                }
+            }
+            buf[dst] = '\0';
+        }
+        idx = FindName_825C2BB0(self, buf);
+    }
+    return idx;
+}

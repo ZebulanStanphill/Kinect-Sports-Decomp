@@ -1,263 +1,113 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int lbl_820BCA20[];
-extern float lbl_820BCA30;
-extern unsigned int lbl_820BCA40[];
-extern unsigned int lbl_820BCA50[];
-extern unsigned int lbl_820BCA60[];
-extern unsigned int lbl_820BCA70[];
-extern unsigned int lbl_820BCA80[];
-extern unsigned int lbl_820BCA90[];
-extern unsigned int lbl_820BCAA0[];
-extern unsigned int lbl_820BCAB0[];
-extern unsigned int lbl_820BCAC0[];
-extern unsigned int lbl_820BCAD0[];
-extern unsigned int lbl_820BCAE0[];
-extern unsigned int lbl_820BCAF0[];
-extern unsigned int lbl_820BCB00[];
-extern unsigned int lbl_820BCB10[];
+typedef struct Shape_82A846A0 {
+    __vector4 scale; /* 0x0 */
+    __vector4 pad10;
+    __vector4 limit; /* 0x20 */
+} Shape_82A846A0;
 
-void fn_82A846A0(unsigned int r3)
+typedef struct Joint_82A846A0 {
+    char pad0[0x30];
+    Shape_82A846A0 shape; /* 0x30 */
+} Joint_82A846A0;
+
+typedef struct Rig_82A846A0 {
+    int pad0;
+    Joint_82A846A0 *joints; /* 0x4 */
+} Rig_82A846A0;
+
+static __forceinline __vector4 MakeVec_82A846A0(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4 = 0, r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v61, v62, v63;
-    unsigned int ctr = 0;
+    __vector4 v;
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    v.w = w;
+    return v;
+}
 
-    r10 = (unsigned int)&lbl_820BCA20;
-    r11 = 2;
-    r9 = (unsigned int)&lbl_820BCA20;
-    r10 = ((unsigned int)stack) + (-68);
-    r8 = 1;
-    r7 = 5;
-    *(unsigned int *)((stack + (-64))) = (unsigned int)(r8);
-    ctr = r11;
-    v63 = *(const __vector4 *)(r9);
-    *(unsigned int *)((stack + (-60))) = (unsigned int)(r7);
-L_82A846D0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r11 = (unsigned int)((int)r11 * (96));
-    r11 = r11 + r9;
-    r11 = r11 + (48);
-    v62 = *(const __vector4 *)(r11);
-    v62 = __vsubfp(v62, v63);
-    *(__vector4 *)(r11) = v62;
-    if (--ctr != 0) goto L_82A846D0;
-    r11 = (unsigned int)&lbl_820BCB10;
-    r10 = 2;
-    r9 = (unsigned int)&lbl_820BCB10;
-    r11 = ((unsigned int)stack) + (-68);
-    r8 = 20;
-    r7 = 22;
-    *(unsigned int *)((stack + (-64))) = (unsigned int)(r8);
-    v63 = *(const __vector4 *)(r9);
-    *(unsigned int *)((stack + (-60))) = (unsigned int)(r7);
-    ctr = r10;
-    r31 = 80;
-L_82A84720:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)((int)r10 * (96));
-    r10 = r10 + r9;
-    *(__vector4 *)(((const char *)(r10) + (int)(r31))) = v63;
-    if (--ctr != 0) goto L_82A84720;
-    r11 = (unsigned int)&lbl_820BCB00;
-    r10 = (unsigned int)&lbl_820BCAF0;
-    r9 = (unsigned int)&lbl_820BCB00;
-    r8 = (unsigned int)&lbl_820BCAF0;
-    r11 = 2;
-    r10 = ((unsigned int)stack) + (-68);
-    r7 = 25;
-    r6 = 28;
-    v63 = *(const __vector4 *)(r9);
-    v62 = *(const __vector4 *)(r8);
-    *(unsigned int *)((stack + (-64))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (-60))) = (unsigned int)(r6);
-    ctr = r11;
-    r8 = 32;
-L_82A84770:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r11 = (unsigned int)((int)r11 * (96));
-    r11 = r11 + r9;
-    r11 = r11 + (48);
-    v61 = *(const __vector4 *)(r11);
-    v61 = __vmulfp(v61, v62);
-    *(__vector4 *)(((const char *)(r11) + (int)(r8))) = v63;
-    *(__vector4 *)(r11) = v61;
-    if (--ctr != 0) goto L_82A84770;
-    r10 = (unsigned int)&lbl_820BCAE0;
-    r11 = 4;
-    r9 = (unsigned int)&lbl_820BCAE0;
-    r6 = 33;
-    r7 = 36;
-    r4 = 31;
-    *(unsigned int *)((stack + (-64))) = (unsigned int)(r6);
-    r5 = 34;
-    ctr = r11;
-    r10 = ((unsigned int)stack) + (-64);
-    v63 = *(const __vector4 *)(r9);
-    *(unsigned int *)((stack + (-60))) = (unsigned int)(r7);
-    *(unsigned int *)((stack + (-56))) = (unsigned int)(r4);
-    r11 = r10 + (-4);
-    *(unsigned int *)((stack + (-52))) = (unsigned int)(r5);
-L_82A847D4:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)((int)r10 * (96));
-    r10 = r10 + r9;
-    r10 = r10 + (48);
-    v62 = *(const __vector4 *)(r10);
-    v62 = __vmulfp(v62, v63);
-    *(__vector4 *)(r10) = v62;
-    if (--ctr != 0) goto L_82A847D4;
-    r11 = (unsigned int)&lbl_820BCAD0;
-    r10 = 2;
-    r9 = (unsigned int)&lbl_820BCAD0;
-    r11 = ((unsigned int)stack) + (-68);
-    r30 = 3;
-    r29 = 2;
-    *(unsigned int *)((stack + (-60))) = (unsigned int)(r30);
-    v63 = *(const __vector4 *)(r9);
-    *(unsigned int *)((stack + (-64))) = (unsigned int)(r29);
-    ctr = r10;
-L_82A84820:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)((int)r10 * (96));
-    r10 = r10 + r9;
-    *(__vector4 *)(((const char *)(r10) + (int)(r31))) = v63;
-    if (--ctr != 0) goto L_82A84820;
-    r11 = (unsigned int)&lbl_820BCAC0;
-    r10 = (unsigned int)&lbl_820BCAB0;
-    r9 = (unsigned int)&lbl_820BCAC0;
-    r30 = (unsigned int)&lbl_820BCAB0;
-    r11 = 2;
-    r10 = ((unsigned int)stack) + (-68);
-    r29 = 6;
-    r28 = 8;
-    v63 = *(const __vector4 *)(r9);
-    v62 = *(const __vector4 *)(r30);
-    *(unsigned int *)((stack + (-64))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (-60))) = (unsigned int)(r28);
-    ctr = r11;
-L_82A8486C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r11 = (unsigned int)((int)r11 * (96));
-    r11 = r11 + r9;
-    r11 = r11 + (48);
-    v61 = *(const __vector4 *)(r11);
-    v61 = __vmulfp(v61, v62);
-    *(__vector4 *)(((const char *)(r11) + (int)(r8))) = v63;
-    *(__vector4 *)(r11) = v61;
-    if (--ctr != 0) goto L_82A8486C;
-    r11 = (unsigned int)&lbl_820BCAA0;
-    r10 = (unsigned int)&lbl_820BCA90;
-    r9 = (unsigned int)&lbl_820BCAA0;
-    r30 = (unsigned int)&lbl_820BCA90;
-    r11 = 2;
-    r10 = ((unsigned int)stack) + (-68);
-    r29 = 11;
-    r28 = 15;
-    v63 = *(const __vector4 *)(r9);
-    v62 = *(const __vector4 *)(r30);
-    *(unsigned int *)((stack + (-64))) = (unsigned int)(r29);
-    *(unsigned int *)((stack + (-60))) = (unsigned int)(r28);
-    ctr = r11;
-L_82A848C8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r11 = (unsigned int)((int)r11 * (96));
-    r11 = r11 + r9;
-    r11 = r11 + (48);
-    v61 = *(const __vector4 *)(r11);
-    v61 = __vmulfp(v61, v62);
-    *(__vector4 *)(((const char *)(r11) + (int)(r8))) = v63;
-    *(__vector4 *)(r11) = v61;
-    if (--ctr != 0) goto L_82A848C8;
-    r11 = (unsigned int)&lbl_820BCA80;
-    *(unsigned int *)((stack + (-60))) = (unsigned int)(r7);
-    r10 = (unsigned int)&lbl_820BCA70;
-    *(unsigned int *)((stack + (-64))) = (unsigned int)(r6);
-    r8 = (unsigned int)&lbl_820BCA80;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r7 = (unsigned int)&lbl_820BCA70;
-    r6 = 1424;
-    r10 = 2;
-    r11 = ((unsigned int)stack) + (-68);
-    v62 = *(const __vector4 *)(r8);
-    v63 = *(const __vector4 *)(r7);
-    *(__vector4 *)(((const char *)(r9) + (1424))) = v62;
-    ctr = r10;
-L_82A84928:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)((int)r10 * (96));
-    r10 = r10 + r9;
-    *(__vector4 *)(((const char *)(r10) + (int)(r31))) = v63;
-    if (--ctr != 0) goto L_82A84928;
-    r11 = (unsigned int)&lbl_820BCA60;
-    *(unsigned int *)((stack + (-64))) = (unsigned int)(r4);
-    r10 = 2;
-    *(unsigned int *)((stack + (-60))) = (unsigned int)(r5);
-    r9 = (unsigned int)&lbl_820BCA60;
-    r11 = ((unsigned int)stack) + (-68);
-    ctr = r10;
-    v63 = *(const __vector4 *)(r9);
-L_82A84960:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)((int)r10 * (96));
-    r10 = r10 + r9;
-    *(__vector4 *)(((const char *)(r10) + (int)(r31))) = v63;
-    if (--ctr != 0) goto L_82A84960;
-    r11 = (unsigned int)&lbl_820BCA50;
-    r10 = 2;
-    r9 = (unsigned int)&lbl_820BCA50;
-    r11 = ((unsigned int)stack) + (-68);
-    r8 = 27;
-    r7 = 30;
-    *(unsigned int *)((stack + (-64))) = (unsigned int)(r8);
-    v63 = *(const __vector4 *)(r9);
-    *(unsigned int *)((stack + (-60))) = (unsigned int)(r7);
-    ctr = r10;
-L_82A849A0:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)((int)r10 * (96));
-    r10 = r10 + r9;
-    *(__vector4 *)(((const char *)(r10) + (int)(r31))) = v63;
-    if (--ctr != 0) goto L_82A849A0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r10 = (unsigned int)&lbl_820BCA40;
-    r9 = (unsigned int)&lbl_820BCA30;
-    r11 = r11 + (2640);
-    r10 = (unsigned int)&lbl_820BCA40;
-    f0 = (double)(*(const float *)((&lbl_820BCA30)));
-    v63 = *(const __vector4 *)(r11);
-    v62 = *(const __vector4 *)(r10);
-    v63 = __vsubfp(v63, v62);
-    *(__vector4 *)(r11) = v63;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r11 = r11 + (2928);
-    v63 = *(const __vector4 *)(r11);
-    v63 = __vaddfp(v63, v62);
-    *(__vector4 *)(r11) = v63;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(float *)(((char *)(r11) + (52))) = (float)(f0);
-    return;
+void fn_82A846A0(Rig_82A846A0 *rig)
+{
+    int ids[4];
+    int i;
+
+    ids[0] = 1;
+    ids[1] = 5;
+    for (i = 0; i < 2; i++) {
+        rig->joints[ids[i]].shape.scale =
+            __vsubfp(rig->joints[ids[i]].shape.scale, MakeVec_82A846A0(0.0f, 0.024031019f, 0.0f, 0.0f));
+    }
+
+    ids[0] = 20;
+    ids[1] = 22;
+    for (i = 0; i < 2; i++) {
+        rig->joints[ids[i]].shape.limit = MakeVec_82A846A0(0.77055156f, 1.0526316f, 1.0526316f, 1.0f);
+    }
+
+    ids[0] = 25;
+    ids[1] = 28;
+    for (i = 0; i < 2; i++) {
+        Shape_82A846A0 *shape = &rig->joints[ids[i]].shape;
+        shape->limit = MakeVec_82A846A0(1.1797924f, 1.0f, 1.0f, 1.0f);
+        shape->scale = __vmulfp(shape->scale, MakeVec_82A846A0(1.0f, 0.73202395f, 0.73202395f, 1.0f));
+    }
+
+    ids[0] = 33;
+    ids[1] = 36;
+    ids[2] = 31;
+    ids[3] = 34;
+    for (i = 0; i < 4; i++) {
+        rig->joints[ids[i]].shape.scale =
+            __vmulfp(rig->joints[ids[i]].shape.scale, MakeVec_82A846A0(1.0f, 0.8636363f, 0.8636363f, 1.0f));
+    }
+
+    ids[0] = 2;
+    ids[1] = 3;
+    for (i = 0; i < 2; i++) {
+        rig->joints[ids[i]].shape.limit = MakeVec_82A846A0(1.0f, 0.9301985f, 1.0f, 1.0f);
+    }
+
+    ids[0] = 6;
+    ids[1] = 8;
+    for (i = 0; i < 2; i++) {
+        Shape_82A846A0 *shape = &rig->joints[ids[i]].shape;
+        shape->limit = MakeVec_82A846A0(1.0526316f, 1.0187598f, 1.0526316f, 1.0f);
+        shape->scale = __vmulfp(shape->scale, MakeVec_82A846A0(0.9301985f, 1.0f, 0.9301985f, 1.0f));
+    }
+
+    ids[0] = 11;
+    ids[1] = 15;
+    for (i = 0; i < 2; i++) {
+        Shape_82A846A0 *shape = &rig->joints[ids[i]].shape;
+        shape->limit = MakeVec_82A846A0(1.1176469f, 1.2414625f, 1.1176469f, 1.0f);
+        shape->scale = __vmulfp(shape->scale, MakeVec_82A846A0(0.8836885f, 0.9815856f, 0.8836885f, 1.0f));
+    }
+
+    ids[0] = 33;
+    ids[1] = 36;
+    rig->joints[14].shape.limit = MakeVec_82A846A0(1.1764705f, 1.1764705f, 1.1764705f, 1.0f);
+    for (i = 0; i < 2; i++) {
+        rig->joints[ids[i]].shape.limit = MakeVec_82A846A0(1.2941176f, 1.1176469f, 1.1176469f, 1.0f);
+    }
+
+    ids[0] = 31;
+    ids[1] = 34;
+    for (i = 0; i < 2; i++) {
+        rig->joints[ids[i]].shape.limit = MakeVec_82A846A0(1.1f, 1.1176469f, 1.1176469f, 1.0f);
+    }
+
+    ids[0] = 27;
+    ids[1] = 30;
+    for (i = 0; i < 2; i++) {
+        rig->joints[ids[i]].shape.limit = MakeVec_82A846A0(1.2977717f, 1.0f, 1.0f, 1.0f);
+    }
+
+    {
+        __vector4 *scale = &rig->joints[27].shape.scale;
+        __vector4 shift = MakeVec_82A846A0(0.00440244f, 0.0f, 0.0f, 0.0f);
+        *scale = __vsubfp(*scale, shift);
+        scale = &rig->joints[30].shape.scale;
+        *scale = __vaddfp(*scale, shift);
+        rig->joints[0].shape.scale.y = 0.7551987f;
+    }
 }
