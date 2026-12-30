@@ -1,195 +1,155 @@
-extern unsigned int *auStack_b0;
-extern unsigned int *auStack_c0;
-extern int fn_82E9AB00();
-extern int fn_82EAA320();
-extern int fn_82F26F98();
-extern unsigned int lbl_831898B8;
-extern unsigned int uStack0000001c;
-extern unsigned int uStack00000024;
-extern unsigned int uStack0000002c;
-extern unsigned int uStack00000034;
-extern unsigned int uStack0000003c;
-extern unsigned int uStack00000044;
-extern unsigned int uStack_c8;
-extern unsigned int uStack_cc;
+typedef struct Ctx_82EC3ED8 {
+    char pad000[0x564];
+    int refStride;
+    int chromaStride;
+    char pad56c[0x618 - 0x56c];
+    int mcParam;
+    char pad61c[0x9b8 - 0x61c];
+    void (*mc1)(unsigned char *ref, int refStride, void *dst, int dstStride, int dx, int dy, int mode,
+                int param, int size);
+    int pad9bc;
+    void (*mc2)(unsigned char *ref, int refStride, void *dst, int dstStride, int dx, int dy, int mode,
+                int param, int size);
+    char pad9c4[0xa2c - 0x9c4];
+    int maxX;
+    int maxY;
+    char padA34[0x6dc4 - 0xa34];
+    int chromaFlags;
+} Ctx_82EC3ED8;
 
+typedef struct Metrics_82EC3ED8 {
+    int (*sad8)(void *src, int srcStride, void *dst, int dstStride);
+    int pad[2];
+    int (*sad16)(void *src, int srcStride, void *dst, int dstStride, int size);
+} Metrics_82EC3ED8;
 
-void fn_82EC3ED8(int param_1, unsigned int param_2, unsigned int param_3, unsigned int param_4, unsigned int param_5, unsigned int param_6, unsigned int param_7, int param_8, int in_stack_00000054, int in_stack_0000005c, int in_stack_00000064, unsigned __int64 unused_arg_12, int in_stack_00000074, int in_stack_0000007c, int in_stack_00000084, int in_stack_0000008c, int in_stack_00000094, unsigned int in_stack_0000009c, int in_stack_000000a4, unsigned int in_stack_000000ac, int in_stack_000000b4)
+extern int fn_82E9AB00(Ctx_82EC3ED8 *ctx, int dx, int dy, const int *costTab);
+extern void fn_82EAA320(Ctx_82EC3ED8 *ctx, int *mvX, int *mvY, int *outChromaX, int *outChromaY, int count);
+extern void fn_82F26F98(Ctx_82EC3ED8 *ctx, void *ref, int refStride, void *dst, int dstStride, int dx, int dy,
+                        int flags);
+extern int lbl_831898B8[];
 
+static __forceinline int AbsInt(int v)
 {
-  int (**pcVar1)();
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  __int64 lVar11;
-  int iVar12;
-  int iVar13;
-  int *piVar14;
-  unsigned int uVar15;
-  unsigned int uVar16;
-  unsigned int uStack0000001c;
-  unsigned int uStack00000024;
-  unsigned int uStack0000002c;
-  unsigned int uStack00000034;
-  unsigned int uStack0000003c;
-  unsigned int uStack00000044;
+    return v < 0 ? -v : v;
+}
 
+void fn_82EC3ED8(Ctx_82EC3ED8 *ctx, void *srcY, void *srcU, void *srcV, unsigned char *refY, void *refU,
+                 void *refV, int noNegY, int noPosY, int noNegX, int noPosX, const int *offsets, int baseX,
+                 int baseY, int bestCost, int predX, int predY, void *tmpBuf, int subpelMode, int shift,
+                 const int *costTab, Metrics_82EC3ED8 *metrics, int *outX, int *outY, int *outCost)
+{
+    int (*sad16)(void *, int, void *, int, int) = metrics->sad16;
+    int (*sad8)(void *, int, void *, int) = metrics->sad8;
+    int bestDx = 0;
+    int bestDy = 0;
+    const int *p = offsets;
+    int i;
+    int mvX[4];
+    int mvY[4];
+    int chromaY;
+    int chromaX;
 
+    for (i = 0; i < 4; i++) {
+        int dx = p[0];
+        int dy = p[1];
+        int x = dx + baseX;
+        int y = dy + baseY;
 
-  int *in_stack_0000006c;
+        if (x < ctx->maxX && x >= -ctx->maxX && y < ctx->maxY && y >= -ctx->maxY && (!noNegY || dy >= 0) &&
+            (!noPosY || dy <= 0) && (!noNegX || dx >= 0) && (!noPosX || dx <= 0)) {
+            unsigned char *refPtr = refY + (y >> 2) * ctx->refStride + (x >> 2);
+            int cost;
+            int mvCost;
 
+            int cx;
+            int cy;
 
-
-
-
-
-
-
-
-  unsigned int *in_stack_000000bc;
-  int *in_stack_000000c4;
-  int *in_stack_000000cc;
-  int *in_stack_000000d4;
-  unsigned int uStack_cc;
-  unsigned int uStack_c8;
-  int (**pcStack_c4)();
-  unsigned int auStack_c0 [4];
-  unsigned int auStack_b0 [4];
-
-  iVar13 = 0;
-  iVar12 = 0;
-  lVar11 = 4;
-  pcStack_c4 = (int (**)())in_stack_000000bc[3];
-  pcVar1 = (int (**)())*in_stack_000000bc;
-  piVar14 = in_stack_0000006c;
-  uStack0000001c = param_2;
-  uStack00000024 = param_3;
-  uStack0000002c = param_4;
-  uStack00000034 = param_5;
-  uStack0000003c = param_6;
-  uStack00000044 = param_7;
-  do {
-    iVar6 = *piVar14;
-    iVar7 = piVar14[1];
-    uVar16 = iVar6 + in_stack_00000074;
-    uVar15 = iVar7 + in_stack_0000007c;
-    if (((int)uVar16 < *(int *)(param_1 + 0xa2c)) && (-*(int *)(param_1 + 0xa2c) <= (int)uVar16)) {
-      if ((((((int)uVar15 < *(int *)(param_1 + 0xa30)) &&
-            (-*(int *)(param_1 + 0xa30) <= (int)uVar15)) && ((param_8 == 0 || (-1 < iVar7)))) &&
-          ((in_stack_00000054 == 0 || (iVar7 < 1)))) &&
-         (((in_stack_0000005c == 0 || (-1 < iVar6)) && ((in_stack_00000064 == 0 || (iVar6 < 1))))))
-      {
-        if (in_stack_000000a4 == 1) {
-          (**(int (***)())(param_1 + 0x9b8))();
+            if (subpelMode == 1) {
+                ctx->mc1(refPtr, ctx->refStride, tmpBuf, 16, x & 3, y & 3, 1, ctx->mcParam, 16);
+            } else {
+                ctx->mc2(refPtr, ctx->refStride, tmpBuf, 16, x & 3, y & 3, subpelMode, ctx->mcParam, 16);
+            }
+            cost = sad16(srcY, 16, tmpBuf, 16, 16);
+            mvX[0] = x;
+            mvY[0] = y;
+            fn_82EAA320(ctx, mvX, mvY, &chromaX, &chromaY, 1);
+            cy = chromaY;
+            cx = chromaX;
+            if (ctx->chromaFlags & 1) {
+                fn_82F26F98(ctx, refU, ctx->chromaStride, tmpBuf, 8, cx, cy, 0);
+                cost += sad8(srcU, 8, tmpBuf, 8);
+            }
+            if (ctx->chromaFlags & 2) {
+                fn_82F26F98(ctx, refV, ctx->chromaStride, tmpBuf, 8, cx, cy, 0);
+                cost += sad8(srcV, 8, tmpBuf, 8);
+            }
+            mvCost = fn_82E9AB00(ctx, (x - predX) >> shift, (y - predY) >> shift, costTab);
+            if (mvCost + cost < bestCost) {
+                bestDx = p[0];
+                bestDy = p[1];
+                bestCost = mvCost + cost;
+            }
         }
-        else {
-          (**(int (***)())(param_1 + 0x9c0))
-                    ((__int64)((int)uVar15 >> 2) * (__int64)*(int *)(param_1 + 0x564) +
-                     (__int64)((int)uVar16 >> 2) + (unsigned __int64)uStack00000034,
-                     *(int *)(param_1 + 0x564),in_stack_0000009c,0x10,uVar16 & 3,uVar15 & 3,
-                     in_stack_000000a4,*(unsigned int *)(param_1 + 0x618));
-        }
-        iVar6 = (*pcStack_c4)(uStack0000001c,0x10,in_stack_0000009c,0x10,0x10);
-        auStack_c0[0] = uVar15;
-        auStack_b0[0] = uVar16;
-        fn_82EAA320(param_1,auStack_b0,auStack_c0,&uStack_c8,&uStack_cc,1);
-        uVar5 = uStack_c8;
-        uVar4 = uStack_cc;
-        if ((*(unsigned int *)(param_1 + 0x6dc4) & 1) != 0) {
-          fn_82F26F98(param_1,uStack0000003c,*(unsigned int *)(param_1 + 0x568),
-                            in_stack_0000009c,8,uStack_c8,uStack_cc,0);
-          iVar7 = (*pcVar1)(uStack00000024,8,in_stack_0000009c,8);
-          iVar6 = iVar7 + iVar6;
-        }
-        if ((*(unsigned int *)(param_1 + 0x6dc4) & 2) != 0) {
-          fn_82F26F98(param_1,uStack00000044,*(unsigned int *)(param_1 + 0x568),
-                            in_stack_0000009c,8,uVar5,uVar4,0);
-          iVar7 = (*pcVar1)(uStack0000002c,8,in_stack_0000009c,8);
-          iVar6 = iVar7 + iVar6;
-        }
-        iVar7 = fn_82E9AB00(param_1,(int)(uVar16 - in_stack_0000008c) >>
-                                      (in_stack_000000ac & 0x3f),
-                              (int)(uVar15 - in_stack_00000094) >> (in_stack_000000ac & 0x3f),
-                              in_stack_000000b4);
-        if (iVar7 + iVar6 < in_stack_00000084) {
-          iVar13 = *piVar14;
-          iVar12 = piVar14[1];
-          in_stack_00000084 = iVar7 + iVar6;
-        }
-      }
+        p += 2;
     }
-    lVar11 = lVar11 + -1;
-    piVar14 = piVar14 + 2;
-  } while (lVar11 != 0);
-  in_stack_0000006c = in_stack_0000006c + 8;
-  iVar7 = 0;
-  iVar6 = 0;
-  lVar11 = 4;
-  do {
-    uVar16 = *in_stack_0000006c + iVar13 + in_stack_00000074;
-    uVar15 = in_stack_0000006c[1] + iVar12 + in_stack_0000007c;
-    if (((int)uVar16 < *(int *)(param_1 + 0xa2c)) && (-*(int *)(param_1 + 0xa2c) <= (int)uVar16)) {
-      if (((int)uVar15 < *(int *)(param_1 + 0xa30)) && (-*(int *)(param_1 + 0xa30) <= (int)uVar15))
-      {
-        if (in_stack_000000a4 == 1) {
-          (**(int (***)())(param_1 + 0x9b8))();
+
+    baseX += bestDx;
+    baseY += bestDy;
+    bestDy = 0;
+    bestDx = 0;
+    p = offsets + 8;
+
+    for (i = 0; i < 4; i++) {
+        int x = p[0] + baseX;
+        int y = p[1] + baseY;
+
+        if (x < ctx->maxX && x >= -ctx->maxX && y < ctx->maxY && y >= -ctx->maxY) {
+            unsigned char *refPtr = refY + (y >> 2) * ctx->refStride + (x >> 2);
+            int cost;
+            int mvCost;
+            int ax;
+            int ay;
+
+            int cx;
+            int cy;
+
+            if (subpelMode == 1) {
+                ctx->mc1(refPtr, ctx->refStride, tmpBuf, 16, x & 3, y & 3, 1, ctx->mcParam, 16);
+            } else {
+                ctx->mc2(refPtr, ctx->refStride, tmpBuf, 16, x & 3, y & 3, subpelMode, ctx->mcParam, 16);
+            }
+            cost = sad16(srcY, 16, tmpBuf, 16, 16);
+            mvX[0] = x;
+            mvY[0] = y;
+            fn_82EAA320(ctx, mvX, mvY, &chromaX, &chromaY, 1);
+            cy = chromaY;
+            cx = chromaX;
+            if (ctx->chromaFlags & 1) {
+                fn_82F26F98(ctx, refU, ctx->chromaStride, tmpBuf, 8, cx, cy, 0);
+                cost += sad8(srcU, 8, tmpBuf, 8);
+            }
+            if (ctx->chromaFlags & 2) {
+                fn_82F26F98(ctx, refV, ctx->chromaStride, tmpBuf, 8, cx, cy, 0);
+                cost += sad8(srcV, 8, tmpBuf, 8);
+            }
+            ax = AbsInt((x - predX) >> shift);
+            ay = AbsInt((y - predY) >> shift);
+            if (ax <= 0x9e && ay <= 0x9e) {
+                mvCost = costTab[lbl_831898B8[ax]] + costTab[lbl_831898B8[ay]];
+            } else {
+                mvCost = costTab[5] << 1;
+            }
+            if (mvCost + cost < bestCost) {
+                bestDx = p[0];
+                bestDy = p[1];
+                bestCost = mvCost + cost;
+            }
         }
-        else {
-          (**(int (***)())(param_1 + 0x9c0))
-                    ((__int64)((int)uVar15 >> 2) * (__int64)*(int *)(param_1 + 0x564) +
-                     (__int64)((int)uVar16 >> 2) + (unsigned __int64)uStack00000034,
-                     *(int *)(param_1 + 0x564),in_stack_0000009c,0x10,uVar16 & 3,uVar15 & 3,
-                     in_stack_000000a4,*(unsigned int *)(param_1 + 0x618));
-        }
-        iVar8 = (*pcStack_c4)(uStack0000001c,0x10,in_stack_0000009c,0x10,0x10);
-        auStack_c0[0] = uVar15;
-        auStack_b0[0] = uVar16;
-        fn_82EAA320(param_1,auStack_b0,auStack_c0,&uStack_c8,&uStack_cc,1);
-        uVar5 = uStack_c8;
-        uVar4 = uStack_cc;
-        if ((*(unsigned int *)(param_1 + 0x6dc4) & 1) != 0) {
-          fn_82F26F98(param_1,uStack0000003c,*(unsigned int *)(param_1 + 0x568),
-                            in_stack_0000009c,8,uStack_c8,uStack_cc,0);
-          iVar9 = (*pcVar1)(uStack00000024,8,in_stack_0000009c,8);
-          iVar8 = iVar9 + iVar8;
-        }
-        if ((*(unsigned int *)(param_1 + 0x6dc4) & 2) != 0) {
-          fn_82F26F98(param_1,uStack00000044,*(unsigned int *)(param_1 + 0x568),
-                            in_stack_0000009c,8,uVar5,uVar4,0);
-          iVar9 = (*pcVar1)(uStack0000002c,8,in_stack_0000009c,8);
-          iVar8 = iVar9 + iVar8;
-        }
-        uVar16 = (int)(uVar16 - in_stack_0000008c) >> (in_stack_000000ac & 0x3f);
-        uVar2 = (int)uVar16 >> 0x1f;
-        uVar15 = (int)(uVar15 - in_stack_00000094) >> (in_stack_000000ac & 0x3f);
-        uVar3 = (int)uVar15 >> 0x1f;
-        iVar10 = (uVar16 ^ uVar2) - uVar2;
-        iVar9 = (uVar15 ^ uVar3) - uVar3;
-        if ((iVar10 < 0x9f) && (iVar9 < 0x9f)) {
-          iVar9 = *(int *)(*(int *)(&lbl_831898B8 + iVar9 * 4) * 4 + in_stack_000000b4) +
-                  *(int *)(*(int *)(&lbl_831898B8 + iVar10 * 4) * 4 + in_stack_000000b4);
-        }
-        else {
-          iVar9 = *(int *)(in_stack_000000b4 + 0x14) << 1;
-        }
-        if (iVar9 + iVar8 < in_stack_00000084) {
-          iVar6 = *in_stack_0000006c;
-          iVar7 = in_stack_0000006c[1];
-          in_stack_00000084 = iVar9 + iVar8;
-        }
-      }
+        p += 2;
     }
-    lVar11 = lVar11 + -1;
-    in_stack_0000006c = in_stack_0000006c + 2;
-  } while (lVar11 != 0);
-  *in_stack_000000c4 = iVar6 + iVar13 + in_stack_00000074;
-  *in_stack_000000cc = iVar7 + iVar12 + in_stack_0000007c;
-  *in_stack_000000d4 = in_stack_00000084;
-  return;
+
+    *outX = bestDx + baseX;
+    *outY = bestDy + baseY;
+    *outCost = bestCost;
 }

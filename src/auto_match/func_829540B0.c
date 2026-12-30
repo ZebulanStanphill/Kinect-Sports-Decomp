@@ -1,176 +1,174 @@
-extern unsigned int *auStack_2c;
-extern int fn_82975B00();
-extern unsigned int uStack_30;
+typedef struct RegTypeInfo_829540B0 {
+    unsigned int f00;
+    unsigned int flags; /* 0x04 */
+} RegTypeInfo_829540B0;
 
+typedef struct Location_829540B0 {
+    char pad00[0x3c];
+    void *source; /* 0x3c */
+} Location_829540B0;
 
-unsigned __int64 fn_829540B0(int *param_1,int param_2,unsigned int *param_3,unsigned int *param_4)
+typedef struct Operand_829540B0 {
+    unsigned int f00;
+    unsigned int regSet;   /* 0x04 */
+    int relAddr;           /* 0x08 */
+    unsigned int regIndex; /* 0x0c */
+    char pad10[0x2c];
+    unsigned int modifiers; /* 0x3c */
+} Operand_829540B0;
 
+typedef struct Compiler_829540B0 Compiler_829540B0;
+
+typedef struct CompilerVtbl_829540B0 {
+    void *pad[0x15c / 4];
+    int (*GetCustomRegister)(Compiler_829540B0 *self, Operand_829540B0 *op, unsigned int *outIndex,
+                             unsigned int *outType);
+} CompilerVtbl_829540B0;
+
+struct Compiler_829540B0 {
+    CompilerVtbl_829540B0 *vtbl; /* 0x00 */
+    char pad04[0x0c];
+    RegTypeInfo_829540B0 **regTypes; /* 0x10 */
+    char pad14[0x18];
+    unsigned int maxTemp;      /* 0x2c */
+    unsigned int f30;          /* 0x30 */
+    unsigned int maxPredicate; /* 0x34 */
+    unsigned int maxConst;     /* 0x38 */
+    unsigned int f3c;          /* 0x3c */
+    unsigned int maxLoop;      /* 0x40 */
+    char pad44[0x08];
+    unsigned int maxSampler; /* 0x4c */
+    unsigned int splitTemp;  /* 0x50 */
+    char pad54[0x0c];
+    unsigned int maxBool; /* 0x60 */
+    char pad64[0x24];
+    unsigned int tempRegSet; /* 0x88 */
+    unsigned int f8c;        /* 0x8c */
+    unsigned int predRegSet; /* 0x90 */
+    char pad94[0x70];
+    Location_829540B0 *curLoc; /* 0x104 */
+    char pad108[0x50];
+    int allowRelAddr; /* 0x158 */
+};
+
+extern int fn_82975B00(Compiler_829540B0 *self, void *loc, int code, const char *fmt, ...);
+
+int fn_829540B0(Compiler_829540B0 *self, Operand_829540B0 *op, unsigned int *outToken, int *outRelAddr)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  unsigned int uStack_30;
-  unsigned int auStack_2c [11];
-  
-  if (param_1[0x22] == *(int *)(param_2 + 4)) {
-    auStack_2c[0] = *(unsigned int *)(param_2 + 0xc);
-    uVar6 = 0;
-    uStack_30 = 0;
-    if ((unsigned int)param_1[0xb] <= auStack_2c[0]) {
-      uVar4 = 0xffffffff82037a48;
-      goto LAB_8295410c;
-    }
-    uVar1 = param_1[0x14];
-    if ((uVar1 != 0) && (uVar1 <= auStack_2c[0])) {
-      auStack_2c[0] = auStack_2c[0] - uVar1;
-      uVar6 = 3;
-      uStack_30 = 3;
-    }
-  }
-  else {
-    uVar1 = *(unsigned int *)(*(int *)(*(int *)(param_2 + 4) * 4 + param_1[4]) + 4);
-    if (((uVar1 & 0x10) == 0) || ((uVar1 & 4) == 0)) {
-      if (((uVar1 & 0x10) == 0) || ((uVar1 & 0x200) != 0)) {
-        if (((uVar1 & 0x200) != 0) && ((uVar1 & 0x42080) == 0)) {
-          auStack_2c[0] = *(unsigned int *)(param_2 + 0xc);
-          if ((unsigned int)param_1[0xe] <= auStack_2c[0]) {
-            uVar3 = 0x119b;
-            uVar4 = 0xffffffff82037b70;
-            goto LAB_82954110;
-          }
-          if (auStack_2c[0] < 0x800) {
-            uVar6 = 2;
-          }
-          else if (auStack_2c[0] < 0x1000) {
-            uVar6 = 0xb;
-          }
-          else {
-            uVar6 = 0xd - (unsigned __int64)(auStack_2c[0] < 0x1800);
-          }
-          auStack_2c[0] = auStack_2c[0] & 0x7ff;
-          goto LAB_82954244;
-        }
-        if (((uVar1 & 0x200) == 0) || (((uVar1 & 0x80) != 0 || ((uVar1 & 0x2000) == 0)))) {
-          if ((uVar1 & 0x80) == 0) {
-            if ((uVar1 & 0x40000) == 0) {
-              if (param_1[0x24] != *(int *)(param_2 + 4)) {
-                uVar4 = 0;
-                uVar3 = 0xffffffff82037a98;
-                uVar2 = 0;
-                goto LAB_82954470;
-              }
-              auStack_2c[0] = *(unsigned int *)(param_2 + 0xc);
-              uVar6 = 0x13;
-              uStack_30 = 0x13;
-              if ((unsigned int)param_1[0xd] <= auStack_2c[0]) {
-                uVar3 = 0x11c5;
-                uVar4 = 0xffffffff820379f4;
-                goto LAB_82954110;
-              }
-            }
-            else {
-              auStack_2c[0] = *(unsigned int *)(param_2 + 0xc);
-              uVar6 = 7;
-              uStack_30 = 7;
-              if ((unsigned int)param_1[0x10] <= auStack_2c[0]) {
-                uVar4 = 0xffffffff82037af4;
-                goto LAB_8295410c;
-              }
-            }
-          }
-          else {
-            auStack_2c[0] = *(unsigned int *)(param_2 + 0xc);
-            uVar6 = 10;
-            uStack_30 = 10;
-            if ((unsigned int)param_1[0x13] <= auStack_2c[0]) {
-              uVar4 = 0xffffffff82037b1c;
-LAB_8295410c:
-              uVar3 = 0x1199;
-LAB_82954110:
-              fn_82975B00(param_1,*(unsigned int *)(param_1[0x41] + 0x3c),uVar3,uVar4);
-              return 0xffffffff88760b59;
-            }
-          }
-        }
-        else {
-          auStack_2c[0] = *(unsigned int *)(param_2 + 0xc);
-          uVar6 = 0xe;
-          uStack_30 = 0xe;
-          if ((unsigned int)param_1[0x18] <= auStack_2c[0]) {
-            uVar3 = 0x1194;
-            uVar4 = 0xffffffff82037b44;
-            goto LAB_82954110;
-          }
-        }
-      }
-      else {
-        uVar4 = (**(int (***)())(*param_1 + 0x15c))(param_1,param_2,auStack_2c,&uStack_30);
-        if ((int)uVar4 < 0) {
-          return uVar4;
-        }
-        uVar6 = (unsigned __int64)uStack_30;
-      }
-    }
-    else {
-      uVar6 = 0xf;
-      auStack_2c[0] = 0;
-LAB_82954244:
-      uStack_30 = (unsigned int)uVar6;
-    }
-  }
-  uVar5 = 0;
-  uVar1 = *(unsigned int *)(param_2 + 0x3c) & 0x1f0000;
-  if (uVar1 == 0x100000) {
-    uVar5 = 0xb000000;
-  }
-  else if (uVar1 == 0x180000) {
-    uVar5 = 0xc000000;
-  }
-  else if (uVar1 == 0x80000) {
-    uVar5 = 0x1000000;
-  }
-  else if (uVar1 == 0x20000) {
-    uVar5 = 0x2000000;
-  }
-  else if (uVar1 == 0xa0000) {
-    uVar5 = 0x3000000;
-  }
-  else if (uVar1 == 0x60000) {
-    uVar5 = 0x4000000;
-  }
-  else if (uVar1 == 0xe0000) {
-    uVar5 = 0x5000000;
-  }
-  else if (uVar1 == 0x10000) {
-    uVar5 = 0x6000000;
-  }
-  else if (uVar1 == 0x40000) {
-    uVar5 = 0x7000000;
-  }
-  else if (uVar1 == 0xc0000) {
-    uVar5 = 0x8000000;
-  }
-  if (param_3 != (unsigned int *)0x0) {
-    *param_3 = (unsigned int)(((uVar6 & 7) << 0x14 | 0xff800000 | uVar6 & 0x18) << 8) |
-               auStack_2c[0] & 0x7ff | uVar5;
-  }
-  if (param_4 != (unsigned int *)0x0) {
-    *param_4 = *(unsigned int *)(param_2 + 8);
-  }
-  if (*(int *)(param_2 + 8) != -1) {
-    if (param_1[0x56] == 0) {
-      uVar4 = 0x119f;
-      uVar3 = 0xffffffff82037ac8;
-      uVar2 = *(unsigned int *)(param_1[0x41] + 0x3c);
-LAB_82954470:
-      fn_82975B00(param_1,uVar2,uVar4,uVar3);
-      return 0xffffffff80004005;
-    }
-    *param_3 = *param_3 | 0x2000;
-  }
-  return 0;
-}
+    unsigned int regType;
+    unsigned int regIndex;
+    RegTypeInfo_829540B0 *info = self->regTypes[op->regSet];
+    unsigned int modBits;
 
+    if (self->tempRegSet == op->regSet) {
+        regType = 0;
+        regIndex = op->regIndex;
+        if (regIndex >= self->maxTemp) {
+            fn_82975B00(self, self->curLoc->source, 0x1199, "maximum temp register index exceeded");
+            return (int)0x88760b59;
+        }
+        if (self->splitTemp != 0 && regIndex >= self->splitTemp) {
+            regIndex -= self->splitTemp;
+            regType = 3;
+        }
+    } else if ((info->flags & 0x10) != 0 && (info->flags & 0x4) != 0) {
+        regType = 0xf;
+        regIndex = 0;
+    } else if ((info->flags & 0x10) != 0 && (info->flags & 0x200) == 0) {
+        int hr = self->vtbl->GetCustomRegister(self, op, &regIndex, &regType);
+        if (hr < 0) {
+            return hr;
+        }
+    } else if ((info->flags & 0x200) != 0 && (info->flags & 0x42080) == 0) {
+        regIndex = op->regIndex;
+        if (regIndex >= self->maxConst) {
+            fn_82975B00(self, self->curLoc->source, 0x119b,
+                        "maximum constant register index exceeded - Try reducing number of "
+                        "constants referenced");
+            return (int)0x88760b59;
+        }
+        if (regIndex < 0x800) {
+            regType = 2;
+        } else if (regIndex < 0x1000) {
+            regType = 0xb;
+        } else if (regIndex < 0x1800) {
+            regType = 0xc;
+        } else {
+            regType = 0xd;
+        }
+        regIndex &= 0x7ff;
+    } else if ((info->flags & 0x200) != 0 && (info->flags & 0x80) == 0 && (info->flags & 0x2000) != 0) {
+        regIndex = op->regIndex;
+        regType = 0xe;
+        if (regIndex >= self->maxBool) {
+            fn_82975B00(self, self->curLoc->source, 0x1194, "maximum bool register index exceeded");
+            return (int)0x88760b59;
+        }
+    } else if ((info->flags & 0x80) != 0) {
+        regIndex = op->regIndex;
+        regType = 10;
+        if (regIndex >= self->maxSampler) {
+            fn_82975B00(self, self->curLoc->source, 0x1199, "maximum sampler register index exceeded");
+            return (int)0x88760b59;
+        }
+    } else if ((info->flags & 0x40000) != 0) {
+        regIndex = op->regIndex;
+        regType = 7;
+        if (regIndex >= self->maxLoop) {
+            fn_82975B00(self, self->curLoc->source, 0x1199, "maximum loop register index exceeded");
+            return (int)0x88760b59;
+        }
+    } else if (self->predRegSet == op->regSet) {
+        regIndex = op->regIndex;
+        regType = 0x13;
+        if (regIndex >= self->maxPredicate) {
+            fn_82975B00(self, self->curLoc->source, 0x11c5, "maximum predicate register index exceeded");
+            return (int)0x88760b59;
+        }
+    } else {
+        fn_82975B00(self, 0, 0, "internal error: unexpected input register type");
+        return (int)0x80004005;
+    }
+
+    modBits = 0;
+    {
+        unsigned int mod = op->modifiers & 0x1f0000;
+        if (mod == 0x100000) {
+            modBits = 0x0b000000;
+        } else if (mod == 0x180000) {
+            modBits = 0x0c000000;
+        } else if (mod == 0x080000) {
+            modBits = 0x01000000;
+        } else if (mod == 0x020000) {
+            modBits = 0x02000000;
+        } else if (mod == 0x0a0000) {
+            modBits = 0x03000000;
+        } else if (mod == 0x060000) {
+            modBits = 0x04000000;
+        } else if (mod == 0x0e0000) {
+            modBits = 0x05000000;
+        } else if (mod == 0x010000) {
+            modBits = 0x06000000;
+        } else if (mod == 0x040000) {
+            modBits = 0x07000000;
+        } else if (mod == 0x0c0000) {
+            modBits = 0x08000000;
+        }
+    }
+
+    if (outToken != 0) {
+        *outToken =
+            (((regType & 7) << 20 | 0xff800000 | (regType & 0x18)) << 8) | (regIndex & 0x7ff) | modBits;
+    }
+    if (outRelAddr != 0) {
+        *outRelAddr = op->relAddr;
+    }
+    if (op->relAddr != -1) {
+        if (self->allowRelAddr == 0) {
+            fn_82975B00(self, self->curLoc->source, 0x119f, "target does not support relative addressing");
+            return (int)0x80004005;
+        }
+        *outToken |= 0x2000;
+    }
+    return 0;
+}

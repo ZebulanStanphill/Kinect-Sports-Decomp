@@ -1,193 +1,234 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82273C88();
-extern void fn_82273CD8();
-extern int fn_825279F8();
-extern int fn_82528948();
-extern void fn_8266F628();
-extern void fn_8266F640();
-extern int fn_82672C20();
-extern unsigned int lbl_821924E8[];
+typedef struct Matrix_823D49F8 {
+    __vector4 r[4];
+} Matrix_823D49F8;
 
-void fn_823D49F8(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Node_823D49F8 {
+    char pad0[0x50];
+    Matrix_823D49F8 world; /* 0x50 */
+} Node_823D49F8;
+
+typedef struct Model_823D49F8 {
+    char pad0[0x60];
+    __vector4 previous; /* 0x60 */
+    __vector4 position; /* 0x70 */
+    char pad80[0xf0];
+    int moved; /* 0x170 */
+    char pad174[0x44];
+    Node_823D49F8 *parent; /* 0x1b8 */
+} Model_823D49F8;
+
+typedef struct Icon_823D49F8 {
+    void *movie;           /* 0x00 */
+    int pad4;              /* 0x04 */
+    unsigned char visible; /* 0x08 */
+    unsigned char f9;      /* 0x09 */
+    char padA[6];
+    __vector4 position; /* 0x10 */
+    float width;        /* 0x20 */
+    float height;       /* 0x24 */
+} Icon_823D49F8;
+
+typedef struct Target_823D49F8 {
+    float x;               /* 0x00 */
+    float y;               /* 0x04 */
+    unsigned int type;     /* 0x08 */
+    Model_823D49F8 *model; /* 0x0c */
+    Icon_823D49F8 *icon;   /* 0x10 */
+} Target_823D49F8;
+
+typedef struct TargetList_823D49F8 {
+    Target_823D49F8 *begin; /* 0x00 */
+    Target_823D49F8 *end;   /* 0x04 */
+} TargetList_823D49F8;
+
+typedef struct Arena_823D49F8 {
+    char pad0[0x10];
+    __vector4 a; /* 0x10 */
+    __vector4 b; /* 0x20 */
+} Arena_823D49F8;
+
+typedef struct VecPtr_823D49F8 {
+    void **data; /* 0x00 */
+    int pad[3];
+} VecPtr_823D49F8;
+
+typedef struct Self_823D49F8 {
+    char pad0[0x8];
+    Arena_823D49F8 *arena; /* 0x08 */
+    char padC[0x44];
+    __vector4 origin; /* 0x50 */
+    char pad60[0x1c];
+    float scaleY; /* 0x7c */
+    float scaleX; /* 0x80 */
+    char pad84[0xc];
+    int f90; /* 0x90 */
+    char pad94[8];
+    unsigned char f9c; /* 0x9c */
+    char pad9D[0x5b];
+    TargetList_823D49F8 **grid; /* 0xf8 */
+    VecPtr_823D49F8 models[3];  /* 0xfc, 0x10c, 0x11c */
+    VecPtr_823D49F8 icons[3];   /* 0x12c, 0x13c, 0x14c */
+} Self_823D49F8;
+
+typedef struct Var_823D49F8 {
+    int a;
+    int b;
+    const char *str;
+    int pad;
+} Var_823D49F8;
+
+extern int fn_825279F8(Model_823D49F8 *model);
+extern void fn_82528948(Model_823D49F8 *model);
+extern void fn_8266F640(void *movie, int a);
+extern void fn_8266F628(void *movie, int a);
+extern void fn_82273CD8(Var_823D49F8 *var, int type);
+extern void fn_82273C88(Var_823D49F8 *var);
+extern void fn_82672C20(void *movie, const char *name, Var_823D49F8 *args, int count);
+
+static __forceinline int IterNotEq(const Target_823D49F8 *a, const Target_823D49F8 *b)
 {
-    __declspec(align(16)) unsigned char stack_buf[512];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v65, v67, v69, v72, v73, v77, v126, v127;
+    if (a != b) {
+        return 1;
+    }
+    return 0;
+}
 
-    *(double *)((stack + (-112))) = (double)(f31);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    v0 = __vspltisw(0x1);
-    r23 = 32;
-    v11 = __vspltisw(0x0);
-    r24 = 16;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (248))));
-    r11 = (unsigned int)((int)r4 * (10));
-    v10 = __vcfsx(v0, 0x1);
-    v13 = *(const __vector4 *)(((const char *)(r10) + (32)));
-    v0 = *(const __vector4 *)(((const char *)(r10) + (16)));
-    v8 = __vsubfp(v0, v13);
-    r11 = r11 + r5;
-    r10 = (unsigned int)&lbl_821924E8;
-    r11 = (r11 << 2);
-    r28 = 0;
-    r29 = r3;
-    r27 = r28;
-    r26 = r28;
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r9 = (unsigned int)&lbl_821924E8;
-    v9 = __vmsum3fp(v8, v8);
-    r25 = r28;
-    r31 = (unsigned int)(*(const unsigned int *)((r11)));
-    f31 = (double)(*(const float *)(((char *)(r9) + (216))));
-    r20 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    v0 = __vrsqrtefp(v9);
-    v13 = v9;
-    v12 = __vmulfp(v9, v10);
-    v9 = __vcmpeqfp(v9, v11);
-    v11 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v12, v11, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v12 = __vsel(v0, v13, v9);
-    v126 = __vxor(v12, v65);
-L_823D4AB4:
-    if (((r31) == (r20))) goto L_823D4CBC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    if (((r11) < (1))) goto L_823D4B0C;
-    if (((r11) == (1))) goto L_823D4AF0;
-    if (((r11) >= (3))) goto L_823D4B28;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (284))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r25))));
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (332))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r25))));
-    r25 = r25 + (4);
-    goto L_823D4B24;
-L_823D4AF0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (268))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r26))));
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (316))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r26))));
-    r26 = r26 + (4);
-    goto L_823D4B24;
-L_823D4B0C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (252))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r27))));
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (300))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r27))));
-    r27 = r27 + (4);
-L_823D4B24:
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r11);
-L_823D4B28:
-    f13 = (double)(*(const float *)(((char *)(r31) + (4))));
-    r11 = ((unsigned int)stack) + (80);
-    f0 = (double)(*(const float *)(((char *)(r29) + (124))));
-    r10 = ((unsigned int)stack) + (80);
-    f0 = (double)(float)(f0 * f13);
-    *(float *)((stack + (80))) = (float)(f0);
-    f0 = (double)(*(const float *)(((char *)(r29) + (128))));
-    r9 = 80;
-    f13 = (double)(*(const float *)((r31)));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    v13 = __lvlx((const void *)(r11), (int)(0));
-    f0 = (double)(float)(f0 * f13);
-    *(float *)((stack + (80))) = (float)(f0);
-    v0 = v69;
-    v12 = __lvlx((const void *)(r10), (int)(0));
-    v127 = __vspltw(v13, 0x0);
-    v11 = *(const __vector4 *)(((const char *)(r29) + (80)));
-    r3 = r30;
-    v12 = __vspltw(v12, 0x0);
-    v12 = __vmaddfp(v12, v126, v11);
-    v127 = __vmaddfp(v127, v0, v12);
-    r3 = (unsigned int)fn_825279F8(r3);
-    if (((r3) == (0))) goto L_823D4BDC;
-    if (((r3) == (3))) goto L_823D4BDC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (440))));
-    r10 = 48;
-    v6 = __vspltw(v127, 0x2);
-    v12 = v67;
-    r9 = r11 + (80);
-    v7 = __vspltw(v127, 0x1);
-    v8 = __vspltw(v127, 0x0);
-    v0 = v77;
-    r11 = r30 + (112);
-    v13 = *(const __vector4 *)(((const char *)(r9) + (48)));
-    v11 = *(const __vector4 *)(((const char *)(r9) + (int)(r23)));
-    v13 = __vmaddfp(v11, v6, v13);
-    v10 = *(const __vector4 *)(((const char *)(r9) + (int)(r24)));
-    v9 = *(const __vector4 *)(r9);
-    v13 = __vmaddfp(v7, v10, v13);
-    v13 = __vmaddfp(v8, v9, v13);
-    v12 = __vsel(v13, v0, v12);
-    *(__vector4 *)(r11) = v12;
-    goto L_823D4BE4;
-L_823D4BDC:
-    r11 = r30 + (112);
-    *(__vector4 *)(r11) = v127;
-L_823D4BE4:
-    r10 = 96;
-    v0 = *(const __vector4 *)(r11);
-    *(unsigned int *)(((char *)(r30) + (368))) = (unsigned int)(r28);
-    r3 = r30;
-    *(__vector4 *)(((const char *)(r30) + (96))) = v0;
-    r3 = (unsigned int)fn_82528948(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r9 = ((unsigned int)stack) + (80);
-    v0 = v73;
-    r8 = ((unsigned int)stack) + (80);
-    v13 = v72;
-    r10 = r11 + (16);
-    *(__vector4 *)(r10) = v127;
-    f0 = (double)(*(const float *)(((char *)(r11) + (36))));
-    f0 = (double)(float)(f0 * f31);
-    *(float *)((stack + (80))) = (float)(f0);
-    v11 = __lvlx((const void *)(r9), (int)(0));
-    f0 = (double)(*(const float *)(((char *)(r11) + (32))));
-    f0 = (double)(float)(f0 * f31);
-    *(float *)((stack + (80))) = (float)(f0);
-    v12 = __lvlx((const void *)(r8), (int)(0));
-    v12 = __vspltw(v12, 0x0);
-    v12 = __vmaddfp(v12, v0, v127);
-    v0 = __vspltw(v11, 0x0);
-    v0 = __vmaddfp(v13, v0, v12);
-    *(__vector4 *)(r10) = v0;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (8))));
-    if (((r11) != (0))) goto L_823D4CB4;
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    fn_8266F640(r3, r4);
-    r4 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    fn_8266F628(r3, r4);
-    r11 = 1;
-    *(unsigned char *)(((char *)(r30) + (9))) = (unsigned char)(r28);
-    r4 = 4;
-    *(unsigned char *)(((char *)(r30) + (8))) = (unsigned char)(r11);
-    r3 = ((unsigned int)stack) + (96);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r28);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r28);
-    fn_82273CD8(r3, r4);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r21);
-    r4 = r22;
-    r3 = (unsigned int)(*(const unsigned int *)((r30)));
-    r6 = 1;
-    r5 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82672C20(r3, r4, r5);
-    r3 = ((unsigned int)stack) + (96);
-    fn_82273C88(r3);
-L_823D4CB4:
-    r31 = r31 + (20);
-    goto L_823D4AB4;
-L_823D4CBC:
-    *(unsigned char *)(((char *)(r29) + (156))) = (unsigned char)(r28);
-    *(unsigned int *)(((char *)(r29) + (144))) = (unsigned int)(r28);
-    f31 = (double)(*(const double *)((stack + (-112))));
-    return;
+static __forceinline __vector4 Replicate(float value)
+{
+    __vector4 v = __lvlx(&value, 0);
+    return __vspltw(v, 0);
+}
+
+static __forceinline __vector4 Normalize3(__vector4 v)
+{
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result, t;
+
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    d = __vmsum3fp(v, v);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    t = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, t, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+static __forceinline __vector4 Transform(__vector4 v, Matrix_823D49F8 m)
+{
+    __vector4 x, y, z, r;
+
+    z = __vspltw(v, 2);
+    y = __vspltw(v, 1);
+    x = __vspltw(v, 0);
+    r = __vmaddfp(m.r[2], z, m.r[3]);
+    r = __vmaddfp(y, m.r[1], r);
+    r = __vmaddfp(x, m.r[0], r);
+    return r;
+}
+
+static __forceinline void Move(Model_823D49F8 *model, __vector4 position)
+{
+    int state;
+    __vector4 zero, mask, x, y, z, r;
+    Matrix_823D49F8 m;
+
+    state = fn_825279F8(model);
+    if (state == 0 || state == 3) {
+        model->position = position;
+    } else {
+        m = model->parent->world;
+        z = __vspltw(position, 2);
+        mask = __VMXGetReg(67);
+        y = __vspltw(position, 1);
+        x = __vspltw(position, 0);
+        zero = __VMXGetReg(77);
+        r = __vmaddfp(m.r[2], z, m.r[3]);
+        r = __vmaddfp(y, m.r[1], r);
+        r = __vmaddfp(x, m.r[0], r);
+        model->position = __vsel(r, zero, mask);
+    }
+    model->moved = 0;
+    model->previous = model->position;
+    fn_82528948(model);
+}
+
+void fn_823D49F8(Self_823D49F8 *self, int row, int col)
+{
+    TargetList_823D49F8 *list = self->grid[row * 10 + col];
+    __vector4 diff = __vsubfp(self->arena->a, self->arena->b);
+    __vector4 norm = Normalize3(diff);
+    __vector4 negDir = __vxor(norm, __VMXGetReg(65));
+    int i0 = 0;
+    int i1 = 0;
+    int i2 = 0;
+    Target_823D49F8 *p = list->begin;
+    Target_823D49F8 *end = list->end;
+
+    for (; IterNotEq(p, end); p++) {
+        __vector4 sx, sy, pos;
+        Icon_823D49F8 *icon;
+
+        switch (p->type) {
+        case 0:
+            p->model = (Model_823D49F8 *)self->models[0].data[i0];
+            p->icon = (Icon_823D49F8 *)self->icons[0].data[i0];
+            i0++;
+            break;
+        case 1:
+            p->model = (Model_823D49F8 *)self->models[1].data[i1];
+            p->icon = (Icon_823D49F8 *)self->icons[1].data[i1];
+            i1++;
+            break;
+        case 2:
+            p->model = (Model_823D49F8 *)self->models[2].data[i2];
+            p->icon = (Icon_823D49F8 *)self->icons[2].data[i2];
+            i2++;
+            break;
+        }
+
+        {
+            __vector4 up69 = __VMXGetReg(69);
+            __vector4 orig;
+            sy = Replicate(self->scaleY * p->y);
+            sx = Replicate(self->scaleX * p->x);
+            orig = self->origin;
+            pos = __vmaddfp(up69, sy, __vmaddfp(negDir, sx, orig));
+        }
+        Move(p->model, pos);
+
+        icon = p->icon;
+        {
+            __vector4 *ip = &icon->position;
+            __vector4 oh, ow, right, up;
+            oh = Replicate(icon->height * -0.5f);
+            ow = Replicate(icon->width * -0.5f);
+            right = __VMXGetReg(73);
+            up = __VMXGetReg(72);
+            icon->position = pos;
+            *ip = __vmaddfp(up, oh, __vmaddfp(ow, right, pos));
+        }
+
+        icon = p->icon;
+        if (icon->visible == 0) {
+            Var_823D49F8 arg;
+            fn_8266F640(icon->movie, 0);
+            fn_8266F628(icon->movie, 0);
+            icon->f9 = 0;
+            icon->visible = 1;
+            arg.a = 0;
+            arg.b = 0;
+            fn_82273CD8(&arg, 4);
+            arg.str = "appear";
+            fn_82672C20(icon->movie, "_root.mc_targetIcon.gotoAndPlay", &arg, 1);
+            fn_82273C88(&arg);
+        }
+    }
+    self->f9c = 0;
+    self->f90 = 0;
 }

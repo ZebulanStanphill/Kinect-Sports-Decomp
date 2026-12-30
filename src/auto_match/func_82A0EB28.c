@@ -1,181 +1,108 @@
-extern int fn_82A0E300();
-extern unsigned int *lbl_83218C34;
+extern void *memset(void *dst, int val, unsigned int size);
 
+typedef struct Scores_82A0EB28 {
+    float v[10];
+} Scores_82A0EB28;
 
-void fn_82A0EB28(int param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,int param_5,
-                  int param_6,int *param_7)
+typedef struct Accum_82A0EB28 {
+    Scores_82A0EB28 scores;
+    unsigned int count;
+} Accum_82A0EB28;
 
+typedef struct DebugBuf_82A0EB28 {
+    char pad0[0x12c00];
+    unsigned char flag0[3];
+    unsigned char flag1[3];
+    unsigned char pad12c06[2];
+    int active[3];
+    int pad12c14[3];
+    Scores_82A0EB28 cur[3];
+    Scores_82A0EB28 best[3];
+    unsigned int counts[3];
+    int forceEval;
+} DebugBuf_82A0EB28;
+
+typedef struct LoggerVt_82A0EB28 {
+    void *pad00[6];
+    void (*fn18)(void *self, int *states, int val);
+    void *pad1c[6];
+    void (*fn34)(void *self, void *arg3);
+    DebugBuf_82A0EB28 *(*getBuf)(void *self);
+} LoggerVt_82A0EB28;
+
+typedef struct Logger_82A0EB28 {
+    LoggerVt_82A0EB28 *vt;
+} Logger_82A0EB28;
+
+extern int fn_82A0E300(int a0, unsigned int idx, int *states, void *arg4, int a4, Scores_82A0EB28 *cur,
+                       void *arg3, DebugBuf_82A0EB28 *dbg);
+extern Logger_82A0EB28 *lbl_83218C34;
+
+void fn_82A0EB28(int *arr1, int *states, void *arg3, void *arg4, int *arr5, Scores_82A0EB28 *scores,
+                 Accum_82A0EB28 **accums)
 {
-  float fVar1;
-  float *pfVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int *puVar5;
-  unsigned int *puVar6;
-  int iVar7;
-  unsigned int *puVar8;
-  unsigned int uVar9;
-  int iVar10;
-  float *pfVar11;
-  __int64 lVar12;
-  
-  iVar3 = 0;
-  if (lbl_83218C34 != (int *)0x0) {
-    iVar3 = (**(int (***)())(*lbl_83218C34 + 0x38))();
-  }
-  uVar9 = 0;
-  iVar10 = iVar3 + 0x12c98;
-  pfVar11 = (float *)(param_6 + 8);
-  puVar8 = (unsigned int *)(iVar3 + 0x12c08);
-  iVar7 = param_2 - (int)param_7;
-  param_5 = param_5 - (int)param_7;
-  param_1 = param_1 - (int)param_7;
-  do {
-    if (iVar3 != 0) {
-      puVar6 = (unsigned int *)(iVar10 + -0x7c);
-      lVar12 = 10;
-      puVar8[0x42] = *(unsigned int *)(*param_7 + 0x28);
-      iVar4 = *(int *)((int)param_7 + iVar7);
-      puVar8[3] = 0;
-      *puVar8 = (unsigned int)LZCOUNT(iVar4 + -2) >> 5;
-      *(unsigned char *)(uVar9 + iVar3 + 0x12c00) = 0;
-      *(unsigned char *)(uVar9 + iVar3 + 0x12c03) = 0;
-      do {
-        puVar6 = puVar6 + 1;
-        *puVar6 = 0;
-        lVar12 = lVar12 + -1;
-      } while (lVar12 != 0);
-      puVar6 = (unsigned int *)(iVar10 + -4);
-      lVar12 = 10;
-      do {
-        puVar6 = puVar6 + 1;
-        *puVar6 = 0;
-        lVar12 = lVar12 + -1;
-      } while (lVar12 != 0);
-    }
-    if (*(int *)((int)param_7 + iVar7) == 2) {
-      *(int *)(*param_7 + 0x28) = *(int *)(*param_7 + 0x28) + 1;
-      iVar4 = fn_82A0E300(*(unsigned int *)((int)param_7 + param_1),uVar9,param_2,param_4,
-                                *(unsigned int *)((int)param_7 + param_5),pfVar11 + -2,param_3,iVar3);
-      if (iVar4 == 0) {
-        *(unsigned int *)((int)param_7 + iVar7) = 0;
-        puVar6 = (unsigned int *)(*param_7 + -4);
-        *(unsigned int *)(*param_7 + 0x28) = 0;
-        lVar12 = 10;
-        do {
-          puVar6 = puVar6 + 1;
-          *puVar6 = 0;
-          lVar12 = lVar12 + -1;
-        } while (lVar12 != 0);
-      }
-      else {
-        pfVar2 = (float *)*param_7;
-        fVar1 = pfVar11[-2];
-        if (fVar1 < *pfVar2) {
-          fVar1 = *pfVar2;
-        }
-        *pfVar2 = fVar1;
-        fVar1 = pfVar11[-1];
-        if (pfVar11[-1] < pfVar2[1]) {
-          fVar1 = pfVar2[1];
-        }
-        pfVar2[1] = fVar1;
-        fVar1 = pfVar2[2];
-        if (pfVar2[2] <= *pfVar11) {
-          fVar1 = *pfVar11;
-        }
-        pfVar2[2] = fVar1;
-        fVar1 = pfVar2[3];
-        if (pfVar2[3] <= pfVar11[1]) {
-          fVar1 = pfVar11[1];
-        }
-        pfVar2[3] = fVar1;
-        fVar1 = pfVar2[4];
-        if (pfVar2[4] <= pfVar11[2]) {
-          fVar1 = pfVar11[2];
-        }
-        pfVar2[4] = fVar1;
-        fVar1 = pfVar2[5];
-        if (pfVar2[5] <= pfVar11[3]) {
-          fVar1 = pfVar11[3];
-        }
-        pfVar2[5] = fVar1;
-        fVar1 = pfVar2[6];
-        if (pfVar2[6] <= pfVar11[4]) {
-          fVar1 = pfVar11[4];
-        }
-        pfVar2[6] = fVar1;
-        fVar1 = pfVar2[7];
-        if (pfVar2[7] <= pfVar11[5]) {
-          fVar1 = pfVar11[5];
-        }
-        pfVar2[7] = fVar1;
-        fVar1 = pfVar2[8];
-        if (pfVar2[8] <= pfVar11[6]) {
-          fVar1 = pfVar11[6];
-        }
-        pfVar2[8] = fVar1;
-        fVar1 = pfVar2[9];
-        if (pfVar2[9] <= pfVar11[7]) {
-          fVar1 = pfVar11[7];
-        }
-        pfVar2[9] = fVar1;
-        if ((unsigned int)pfVar2[10] < 5) {
-          *(unsigned int *)((int)param_7 + iVar7) = 2;
-        }
-        else {
-          *(unsigned int *)((int)param_7 + iVar7) = 1;
-          if (iVar3 != 0) {
-            puVar5 = (unsigned int *)(iVar10 + -4);
-            puVar6 = (unsigned int *)(*param_7 + -4);
-            lVar12 = 10;
-            do {
-              puVar6 = puVar6 + 1;
-              puVar5 = puVar5 + 1;
-              *puVar5 = *puVar6;
-              lVar12 = lVar12 + -1;
-            } while (lVar12 != 0);
-          }
-        }
-      }
-    }
-    else {
-      *(unsigned int *)(*param_7 + 0x28) = 5;
-      if (iVar3 != 0) {
-        puVar5 = (unsigned int *)(iVar10 + -4);
-        puVar6 = (unsigned int *)(*param_7 + -4);
-        lVar12 = 10;
-        do {
-          puVar6 = puVar6 + 1;
-          puVar5 = puVar5 + 1;
-          *puVar5 = *puVar6;
-          lVar12 = lVar12 + -1;
-        } while (lVar12 != 0);
-        puVar5 = (unsigned int *)(iVar10 + -0x7c);
-        puVar6 = (unsigned int *)((int)(pfVar11 + -2) + (int)pfVar11 + (-0xc - param_6));
-        lVar12 = 10;
-        do {
-          puVar6 = puVar6 + 1;
-          puVar5 = puVar5 + 1;
-          *puVar5 = *puVar6;
-          lVar12 = lVar12 + -1;
-        } while (lVar12 != 0);
-        if (*(int *)(iVar3 + 0x12d1c) != 0) {
-          fn_82A0E300(*(unsigned int *)((int)param_7 + param_1),uVar9,param_2,param_4,
-                            *(unsigned int *)((int)param_7 + param_5),pfVar11 + -2,param_3,iVar3);
-        }
-      }
-    }
-    uVar9 = uVar9 + 1;
-    pfVar11 = pfVar11 + 10;
-    iVar10 = iVar10 + 0x28;
-    puVar8 = puVar8 + 1;
-    param_7 = param_7 + 1;
-  } while (uVar9 < 3);
-  if (lbl_83218C34 != (int *)0x0) {
-    (**(int (***)())(*lbl_83218C34 + 0x18))(lbl_83218C34,param_2,2);
-    (**(int (***)())(*lbl_83218C34 + 0x34))(lbl_83218C34,param_3);
-  }
-  return;
-}
+    DebugBuf_82A0EB28 *dbg = 0;
+    unsigned int i;
 
+    if (lbl_83218C34 != 0) {
+        dbg = lbl_83218C34->vt->getBuf(lbl_83218C34);
+    }
+
+    for (i = 0; i < 3; i++) {
+        Scores_82A0EB28 *cur = &scores[i];
+
+        if (dbg != 0) {
+            dbg->counts[i] = accums[i]->count;
+            dbg->active[i] = (states[i] == 2);
+            dbg->pad12c14[i] = 0;
+            dbg->flag0[i] = 0;
+            dbg->flag1[i] = 0;
+            memset(&dbg->cur[i], 0, sizeof(Scores_82A0EB28));
+            memset(&dbg->best[i], 0, sizeof(Scores_82A0EB28));
+        }
+
+        if (states[i] == 2) {
+            accums[i]->count = accums[i]->count + 1;
+            if (fn_82A0E300(arr1[i], i, states, arg4, arr5[i], cur, arg3, dbg) != 0) {
+                Accum_82A0EB28 *acc = accums[i];
+                acc->scores.v[0] = (acc->scores.v[0] > cur->v[0]) ? acc->scores.v[0] : cur->v[0];
+                acc->scores.v[1] = (acc->scores.v[1] > cur->v[1]) ? acc->scores.v[1] : cur->v[1];
+                acc->scores.v[2] = (acc->scores.v[2] > cur->v[2]) ? acc->scores.v[2] : cur->v[2];
+                acc->scores.v[3] = (acc->scores.v[3] > cur->v[3]) ? acc->scores.v[3] : cur->v[3];
+                acc->scores.v[4] = (acc->scores.v[4] > cur->v[4]) ? acc->scores.v[4] : cur->v[4];
+                acc->scores.v[5] = (acc->scores.v[5] > cur->v[5]) ? acc->scores.v[5] : cur->v[5];
+                acc->scores.v[6] = (acc->scores.v[6] > cur->v[6]) ? acc->scores.v[6] : cur->v[6];
+                acc->scores.v[7] = (acc->scores.v[7] > cur->v[7]) ? acc->scores.v[7] : cur->v[7];
+                acc->scores.v[8] = (acc->scores.v[8] > cur->v[8]) ? acc->scores.v[8] : cur->v[8];
+                acc->scores.v[9] = (acc->scores.v[9] > cur->v[9]) ? acc->scores.v[9] : cur->v[9];
+                if (acc->count > 4) {
+                    states[i] = 1;
+                    if (dbg != 0) {
+                        dbg->best[i] = accums[i]->scores;
+                    }
+                } else {
+                    states[i] = 2;
+                }
+            } else {
+                Accum_82A0EB28 *acc = accums[i];
+                states[i] = 0;
+                acc->count = 0;
+                memset(&acc->scores, 0, sizeof(Scores_82A0EB28));
+            }
+        } else {
+            accums[i]->count = 5;
+            if (dbg != 0) {
+                dbg->best[i] = accums[i]->scores;
+                dbg->cur[i] = cur[i];
+                if (dbg->forceEval != 0) {
+                    fn_82A0E300(arr1[i], i, states, arg4, arr5[i], cur, arg3, dbg);
+                }
+            }
+        }
+    }
+
+    if (lbl_83218C34 != 0) {
+        lbl_83218C34->vt->fn18(lbl_83218C34, states, 2);
+        lbl_83218C34->vt->fn34(lbl_83218C34, arg3);
+    }
+}

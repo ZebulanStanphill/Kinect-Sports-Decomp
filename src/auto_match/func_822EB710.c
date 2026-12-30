@@ -1,130 +1,126 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int fn_822C1928();
-extern int fn_822C72E0();
-extern int fn_822E5640();
-extern void fn_822E57D8();
-extern double fn_822EC378();
-extern int fn_822EC5A0();
-extern unsigned int lbl_82192950[];
-extern float ltcg_pool_0_0f;
+typedef struct String_822EB710 {
+    union {
+        char buf[16];
+        char *ptr;
+    } data;
 
-void fn_822EB710(unsigned int r3, double f1)
+    unsigned int size;     /* 0x10 */
+    unsigned int capacity; /* 0x14 */
+} String_822EB710;
+
+typedef struct Sub110_822EB710 {
+    char pad0[0x18];
+    unsigned int stateA; /* 0x18 */
+    unsigned int stateB; /* 0x1c */
+} Sub110_822EB710;
+
+typedef struct Anim_822EB710 {
+    char pad0[0x4];
+    String_822EB710 name; /* 0x4 */
+} Anim_822EB710;
+
+typedef struct Sub114_822EB710 {
+    char pad0[0x20];
+    Anim_822EB710 *anim; /* 0x20 */
+} Sub114_822EB710;
+
+typedef struct Target_822EB710 {
+    char pad0[0x24];
+    int active; /* 0x24 */
+    char pad28[0xe8];
+    Sub110_822EB710 *sub110; /* 0x110 */
+    Sub114_822EB710 *sub114; /* 0x114 */
+    char pad118[0x164];
+    int flag27c; /* 0x27c */
+    char pad280[0x10];
+    __vector4 position; /* 0x290 */
+    int unused;
+    int stateA; /* 0x2a4 */
+    int stateB; /* 0x2a8 */
+} Target_822EB710;
+
+typedef struct Object_822EB710 {
+    char pad0[0xc];
+    Target_822EB710 *target; /* 0xc */
+    char pad10[0x14];
+    float timer;          /* 0x24 */
+    String_822EB710 name; /* 0x28 */
+    char pad40[0x4];
+    int ready; /* 0x44 */
+} Object_822EB710;
+
+extern const float lbl_82192950[38];
+extern int fn_822C1928(String_822EB710 *str, const char *sub, unsigned int pos, unsigned int len);
+extern int fn_822C72E0(Anim_822EB710 *anim, const char *name);
+extern void fn_822E5640(Target_822EB710 *target);
+extern void fn_822E57D8(Target_822EB710 *target);
+extern void fn_822EC378(String_822EB710 *str);
+extern __vector4 *fn_822EC5A0(__vector4 *out, Object_822EB710 *self);
+
+static __forceinline __vector4 Replicate_822EB710(float value)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r8, r9, r10, r11, r30, r31;
-    double f0, f31;
-    __vector4 v0, v12, v13;
-    unsigned int cr6;
+    return __vspltw(__lvlx(&value, 0), 0);
+}
 
-    *(double *)((stack + (-32))) = (double)(f31);
-    r31 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (36))));
-    if (((r11) != (0))) goto L_822EB8F4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (272))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    if (((r10) == (2))) goto L_822EB758;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (28))));
-    if (((r11) == (2))) goto L_822EB774;
-L_822EB758:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (636))));
-    if (((r11) != (0))) goto L_822EB774;
-    r3 = (unsigned int)fn_822E5640(r3);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    fn_822E57D8(r3);
-    goto L_822EB8F4;
-L_822EB774:
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)(((char *)(r31) + (36))));
-    f0 = (double)(float)(f0 - f1);
-    *(float *)(((char *)(r31) + (36))) = (float)(f0);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (676))));
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((r10) == (0))) goto L_822EB7A0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (680))));
-    if (((r11) != (0))) goto L_822EB7E4;
-L_822EB7A0:
-    if (((f0) <= (f31))) goto L_822EB7E4;
-    r30 = r31 + (40);
-    r6 = 7;
-    r5 = 0;
-    r3 = r30;
-    r3 = (unsigned int)fn_822C1928(r3, r4, r5, r6);
-    if (((r3) == (-1))) goto L_822EB7D4;
-    r3 = r30;
-    f1 = fn_822EC378(r3);
-L_822EB7D4:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = (unsigned int)fn_822E5640(r3, r5);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    fn_822E57D8(r3);
-L_822EB7E4:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (676))));
-    if (((r11) == (0))) goto L_822EB800;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (680))));
-    if (((r11) != (0))) goto L_822EB80C;
-L_822EB800:
-    f0 = (double)(*(const float *)(((char *)(r31) + (36))));
-    if (((f0) > (f31))) goto L_822EB8F4;
-L_822EB80C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (68))));
-    if (((r11) == (0))) goto L_822EB8C0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (276))));
-    r6 = 11;
-    r5 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    r30 = r11 + (4);
-    r3 = r30;
-    r3 = (unsigned int)fn_822C1928(r3, r4, r5, r6);
-    if (((r3) != (-1))) goto L_822EB864;
-    r6 = 5;
-    r5 = 0;
-    r3 = r30;
-    r3 = (unsigned int)fn_822C1928(r3, r4, r5, r6);
-    if (((r3) == (-1))) goto L_822EB8F4;
-L_822EB864:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r30 = 0;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (80);
-    *(unsigned int *)(((char *)(r11) + (636))) = (unsigned int)(r30);
-    r3 = (unsigned int)fn_822EC5A0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r9 = (unsigned int)&lbl_82192950;
-    v0 = *(const __vector4 *)(r3);
-    r10 = r11 + (656);
-    r9 = (unsigned int)&lbl_82192950;
-    r8 = 96;
-    v13 = *(const __vector4 *)(r10);
-    v13 = __vsubfp(v13, v0);
-    v12 = __lvlx((const void *)(r9), (int)(96));
-    v12 = __vspltw(v12, 0x0);
-    v13 = __vrlimi(v13, v12, 0x1, 0);
-    v13 = __vcmpbfpR(v13, v12, &cr6);
-    if ((cr6 & 0x20)) goto L_822EB8F4;
-    *(__vector4 *)(r10) = v0;
-    *(unsigned int *)(((char *)(r11) + (676))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r11) + (680))) = (unsigned int)(r30);
-    goto L_822EB8F4;
-L_822EB8C0:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (60))));
-    r11 = r31 + (40);
-    if (((r9) < (16))) goto L_822EB8D4;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-L_822EB8D4:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (276))));
-    r4 = r11;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (32))));
-    r3 = (unsigned int)fn_822C72E0(r3, r4);
-    if (((r3) == (0))) goto L_822EB8F4;
-    r11 = 1;
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r11);
-L_822EB8F4:
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return;
+static __forceinline const char *CStr_822EB710(const String_822EB710 *s)
+{
+    return s->capacity < 16u ? s->data.buf : s->data.ptr;
+}
+
+void fn_822EB710(Object_822EB710 *self, float dt)
+{
+    Target_822EB710 *target = self->target;
+    Sub110_822EB710 *sub;
+    if (target->active != 0)
+        return;
+
+    sub = target->sub110;
+    if ((sub->stateA == 2u || sub->stateB != 2u) && target->flag27c == 0) {
+        fn_822E5640(target);
+        fn_822E57D8(self->target);
+        return;
+    }
+
+    self->timer -= dt;
+    if ((target->stateA == 0 || target->stateB == 0) && self->timer > 0.0f) {
+        if (fn_822C1928(&self->name, "_table_", 0, 7) != -1)
+            fn_822EC378(&self->name);
+        fn_822E5640(self->target);
+        fn_822E57D8(self->target);
+    }
+
+    if ((self->target->stateA == 0 || self->target->stateB == 0) && self->timer > 0.0f)
+        return;
+
+    if (self->ready != 0) {
+        String_822EB710 *animName = &self->target->sub114->anim->name;
+        if (fn_822C1928(animName, "locomotion_", 0, 11) != -1 || fn_822C1928(animName, "idle_", 0, 5) != -1) {
+            __vector4 temporary;
+            __vector4 position;
+            Target_822EB710 *dstTarget;
+            __vector4 *destination;
+            __vector4 delta;
+            __vector4 tolerance;
+            unsigned int condition = 0;
+
+            self->target->flag27c = 0;
+            position = *fn_822EC5A0(&temporary, self);
+            dstTarget = self->target;
+            destination = &dstTarget->position;
+            delta = __vsubfp(*destination, position);
+            tolerance = Replicate_822EB710(lbl_82192950[24]);
+            delta = __vrlimi(delta, tolerance, 1, 0);
+            __vcmpbfpR(delta, tolerance, &condition);
+            if ((condition & 0x20) != 0x20) {
+                *destination = position;
+                dstTarget->stateA = 0;
+                dstTarget->stateB = 0;
+            }
+        }
+    } else {
+        if (fn_822C72E0(self->target->sub114->anim, CStr_822EB710(&self->name)))
+            self->ready = 1;
+    }
 }

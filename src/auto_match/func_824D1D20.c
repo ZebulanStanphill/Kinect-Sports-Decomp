@@ -1,209 +1,194 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restfpr_25();
-extern float fn_82539560();
-extern float fn_828095F8();
-extern float lbl_82193E2C;
-extern double lbl_821954B0;
-extern unsigned int lbl_82196310[];
-extern unsigned int lbl_83297748[];
-extern float ltcg_pool_0_0f;
+typedef struct Sample_824D1D20 {
+    float dt;    /* 0x00 */
+    float speed; /* 0x04 */
+    char pad08[0x8];
+    __vector4 dir; /* 0x10 */
+    char pad20[0x20];
+} Sample_824D1D20;
 
-void fn_824D1D20(unsigned int r3, unsigned int r4, double f1)
+typedef struct Player_824D1D20 {
+    char pad00[0x90];
+    __vector4 v270; /* 0x0090 (self+0x270) */
+    __vector4 v280; /* 0x00a0 (self+0x280) */
+    char padB0[0xe0];
+    __vector4 v370; /* 0x0190 (self+0x370) */
+    char pad1A0[0x4];
+    int startIdx; /* 0x01a4 (self+0x384) */
+    char pad1A8[0x40];
+    float f3c8; /* 0x01e8 (self+0x3c8) */
+    float f3cc; /* 0x01ec (self+0x3cc) */
+    char pad1F0[0x18];
+    float f3e8; /* 0x0208 (self+0x3e8) */
+    float f3ec; /* 0x020c (self+0x3ec) */
+    float f3f0; /* 0x0210 (self+0x3f0) */
+    float f3f4; /* 0x0214 (self+0x3f4) */
+    char pad218[0x98];
+    Sample_824D1D20 samples[100]; /* 0x02b0 (self+0x490) */
+    unsigned int head;            /* 0x1bb0 (self+0x1d90) */
+    char pad1BB4[0x5c];
+} Player_824D1D20;
+
+typedef struct Config_824D1D20 {
+    char pad00[0x2dc];
+    float scale;  /* 0x2dc */
+    float minVal; /* 0x2e0 */
+    float maxVal; /* 0x2e4 */
+    char pad2E8[0x10];
+    float radiusScale; /* 0x2f8 */
+    int useBonus;      /* 0x2fc */
+    float bonusInMin;  /* 0x300 */
+    float bonusInMax;  /* 0x304 */
+    float bonusOutMax; /* 0x308 */
+    char pad30C[0x8];
+    int useAltAxis;    /* 0x314 */
+    int useWindowRate; /* 0x318 */
+    int minSteps;      /* 0x31c */
+    char pad320[0x4];
+    float minSpeed;  /* 0x324 */
+    float maxWindow; /* 0x328 */
+    float minWindow; /* 0x32c */
+} Config_824D1D20;
+
+typedef struct Extra_824D1D20 {
+    char pad00[0xb0];
+    int useMinOverride; /* 0xb0 */
+    float minOverride;  /* 0xb4 */
+} Extra_824D1D20;
+
+typedef struct Self_824D1D20 {
+    char pad00[0x138];
+    float f138; /* 0x0138 */
+    char pad13C[0xa4];
+    Player_824D1D20 players[2]; /* 0x01e0 */
+    Config_824D1D20 *cfg;       /* 0x3a00 */
+    char pad3A04[0x4];
+    Extra_824D1D20 *extra; /* 0x3a08 */
+} Self_824D1D20;
+
+static const float kEps = 0.001f;
+extern int lbl_83297748;
+extern __vector4 lbl_82196310;
+extern double fabs(double);
+extern float fn_828095F8(float);
+extern float fn_82539560(float x, float inMin, float inMax, float outMin, float outMax);
+
+static __forceinline __vector4 Vec3Length(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack[272];
-    unsigned int r7, r8, r9, r10, r11, r12, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f2, f3, f4, f5, f10, f11, f12, f13, f25, f26, f27, f28, f29, f30, f31;
-    __vector4 v0, v8, v9, v10, v12, v13, v126, v127;
+    __vector4 dot = __vmsum3fp(v, v);
+    __vector4 zero = __vspltisw(0);
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 rsqrt = __vrsqrtefp(dot);
+    __vector4 isZero = __vcmpeqfp(dot, zero);
+    __vector4 halfDot = __vmulfp(dot, half);
+    __vector4 rsqrtSq = __vmulfp(rsqrt, rsqrt);
+    __vector4 step = __vnmsubfp(halfDot, rsqrtSq, half);
+    rsqrt = __vmaddfp(rsqrt, step, rsqrt);
+    return __vsel(__vmulfp(dot, rsqrt), dot, isZero);
+}
 
-    r12 = ((unsigned int)stack) + (-88);
-    r25 = (unsigned int)((int)r4 * (7184));
-    v0 = __vspltisw(0x1);
-    v12 = __vspltisw(0x0);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (14848))));
-    f26 = f1;
-    v10 = __vcfsx(v0, 0x1);
-    f0 = (double)(*(const float *)(((char *)(r11) + (760))));
-    r29 = r25 + r3;
-    r10 = (unsigned int)&lbl_83297748;
-    r23 = r29 + (640);
-    r8 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r24 = r29 + (624);
-    r10 = (unsigned int)(*(const unsigned int *)((&lbl_83297748)));
-    r31 = r3;
-    v0 = *(const __vector4 *)(r23);
-    r30 = 1;
-    v8 = __vmsum3fp(v0, v0);
-    v127 = v0;
-    f29 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r27 = 0;
-    v126 = *(const __vector4 *)(r24);
-    f30 = f29;
-    f27 = f29;
-    f31 = f29;
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v12);
-    v13 = __vmulfp(v8, v10);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v13, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v13 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r8) = v13;
-    f13 = (double)(*(const float *)((stack + (80))));
-    f28 = (double)(float)(f0 * f13);
-    if (((r10) == (0))) goto L_824D1DEC;
-    r10 = 880;
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (900))));
-    r30 = r27 + (1);
-    v127 = *(const __vector4 *)(((const char *)(r29) + (880)));
-L_824D1DEC:
-    r10 = (unsigned int)&lbl_82193E2C;
-    f0 = (double)(*(const float *)(((char *)(r11) + (808))));
-    r22 = (unsigned int)&lbl_82193E2C;
-    if (((f0) <= (f29))) goto L_824D1EC0;
-L_824D1E00:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (7568))));
-    r8 = 100;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (796))));
-    r9 = r9 - r30;
-    r10 = r10 + r27;
-    r8 = (r9 / r8);
-    r10 = (unsigned int)((int)r8 * (100));
-    r10 = r9 - r10;
-    r10 = (r10 << 6);
-    r10 = r10 + r25;
-    r10 = r10 + r31;
-    r28 = r10 + (1168);
-    if (((int)(r30) <= (int)(r10))) goto L_824D1E48;
-    f0 = (double)(*(const float *)(((char *)(r28) + (4))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (804))));
-    if (((f0) < (f13))) goto L_824D1EC0;
-L_824D1E48:
-    if (((int)(r30) >= (int)(100))) goto L_824D1EC0;
-    r26 = r28 + (16);
-    r11 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r26);
-    v0 = __vmsum3fp(v127, v0);
-    *(__vector4 *)(r11) = v0;
-    f1 = (double)(*(const float *)((stack + (80))));
-    f1 = fn_828095F8(f1);
-    r11 = r27 + (1);
-    if (((int)(r30) <= (int)(r11))) goto L_824D1E9C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14848))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (812))));
-    if (((f27) <= (f0))) goto L_824D1E9C;
-    f13 = (double)(float)(f1 - f31);
-    f0 = (double)(*(const float *)(((char *)(r22) + (-364))));
-    f13 = (f13 < 0.0 ? -f13 : f13);
-    if (((f13) < (f0))) goto L_824D1EC0;
-L_824D1E9C:
-    f27 = (double)(float)(f27 + f30);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14848))));
-    v126 = *(const __vector4 *)(r26);
-    f31 = f1;
-    f30 = (double)(*(const float *)((r28)));
-    r30 = r30 + (1);
-    f0 = (double)(*(const float *)(((char *)(r11) + (808))));
-    if (((f27) < (f0))) goto L_824D1E00;
-L_824D1EC0:
-    v0 = __vmsum3fp(v127, v126);
-    r11 = ((unsigned int)stack) + (80);
-    *(__vector4 *)(r11) = v0;
-    f1 = (double)(*(const float *)((stack + (80))));
-    f1 = fn_828095F8(f1);
-    r11 = (unsigned int)&lbl_821954B0;
-    v0 = *(const __vector4 *)(r24);
-    v13 = *(const __vector4 *)(r23);
-    r10 = ((unsigned int)stack) + (80);
-    r30 = (unsigned int)&lbl_821954B0;
-    v0 = __vmsum3fp(v13, v0);
-    f30 = (double)(*(const float *)((r22)));
-    f31 = (double)(*(const float *)(((char *)(r30) + (224))));
-    f0 = (double)(float)(f1 * f31);
-    *(__vector4 *)(r10) = v0;
-    f1 = (double)(*(const float *)((stack + (80))));
-    f0 = (double)(float)(f0 * f28);
-    f0 = (double)(float)(f0 * f30);
-    f25 = (double)(float)(f0 / f27);
-    f1 = fn_828095F8(f1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14848))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (788))));
-    if (((r11) == (0))) goto L_824D1F44;
-    r11 = (unsigned int)&lbl_82196310;
-    v13 = *(const __vector4 *)(r24);
-    r10 = ((unsigned int)stack) + (80);
-    r11 = (unsigned int)&lbl_82196310;
-    v0 = *(const __vector4 *)(r11);
-    v0 = __vmsum3fp(v0, v13);
-    *(__vector4 *)(r10) = v0;
-    f1 = (double)(*(const float *)((stack + (80))));
-    f1 = fn_828095F8(f1);
-L_824D1F44:
-    f0 = (double)(float)(f1 * f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14848))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (792))));
-    f0 = (double)(float)(f0 * f28);
-    f0 = (double)(float)(f0 * f30);
-    f10 = (double)(float)(f0 / f26);
-    if (((r11) == (0))) goto L_824D1F6C;
-    f13 = f25;
-    goto L_824D1F70;
-L_824D1F6C:
-    f13 = f10;
-L_824D1F70:
-    *(float *)(((char *)(r29) + (1000))) = (float)(f13);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14856))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14848))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (176))));
-    f0 = (double)(*(const float *)(((char *)(r10) + (736))));
-    if (((r9) == (0))) goto L_824D1FB4;
-    f12 = (double)(*(const float *)(((char *)(r11) + (180))));
-    r11 = r30 + (40);
-    f11 = (double)(float)(f0 - f12);
-    r8 = ((((r9 << 27) | (r9 >> 5))) & 0x00000004u);
-    r9 = ((((r9 << 30) | (r9 >> 2))) & 0x00000004u);
-    r9 = (r8 | r9);
-    f11 = (double)(*(const float *)(((const char *)(r11) + (int)(r9))));
-    f0 = (f11 >= 0.0) ? f0 : f12;
-L_824D1FB4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14848))));
-    r9 = r30 + (40);
-    r8 = r30 + (40);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (764))));
-    f12 = (double)(*(const float *)(((char *)(r11) + (732))));
-    f13 = (double)(float)(f12 * f13);
-    f12 = (double)(*(const float *)(((char *)(r11) + (740))));
-    f11 = (double)(float)(f13 - f0);
-    r7 = ((((r11 << 27) | (r11 >> 5))) & 0x00000004u);
-    r11 = ((((r11 << 30) | (r11 >> 2))) & 0x00000004u);
-    r11 = (r7 | r11);
-    f11 = (double)(*(const float *)(((const char *)(r9) + (int)(r11))));
-    f0 = (f11 >= 0.0) ? f13 : f0;
-    f13 = (double)(float)(f0 - f12);
-    r9 = ((((r11 << 27) | (r11 >> 5))) & 0x00000004u);
-    r11 = ((((r11 << 30) | (r11 >> 2))) & 0x00000004u);
-    r11 = (r9 | r11);
-    f13 = (double)(*(const float *)(((const char *)(r8) + (int)(r11))));
-    f11 = (f13 >= 0.0) ? f12 : f0;
-    if (((r10) == (0))) goto L_824D2040;
-    f1 = (double)(*(const float *)(((char *)(r31) + (312))));
-    f4 = f29;
-    *(float *)(((char *)(r29) + (968))) = (float)(f1);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (14848))));
-    f5 = (double)(*(const float *)(((char *)(r11) + (776))));
-    f3 = (double)(*(const float *)(((char *)(r11) + (772))));
-    f2 = (double)(*(const float *)(((char *)(r11) + (768))));
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    *(float *)(((char *)(r29) + (972))) = (float)(f1);
-    f11 = (double)(float)(f1 + f11);
-L_824D2040:
-    *(float *)(((char *)(r29) + (1004))) = (float)(f25);
-    f1 = f11;
-    *(float *)(((char *)(r29) + (1008))) = (float)(f27);
-    *(float *)(((char *)(r29) + (1012))) = (float)(f10);
-    r12 = ((unsigned int)stack) + (-88);
-    r3 = (unsigned int)__restfpr_25();
-    return;
+static __forceinline float Vec3Dot(__vector4 a, __vector4 b)
+{
+    __vector4 d = __vmsum3fp(a, b);
+    return d.x;
+}
+
+float fn_824D1D20(Self_824D1D20 *self, int playerIdx, float dt)
+{
+    __vector4 curDir;
+    __vector4 prevDir;
+    float radius;
+    int startIdx;
+    int idx;
+    float prevDt;
+    float totalTime;
+    float prevAngle;
+    float angle1;
+    float angle2;
+    float windowRate;
+    float instRate;
+    float rate;
+    float minVal;
+    float clamped;
+    float result;
+    Config_824D1D20 *cfg = self->cfg;
+
+    radius = cfg->radiusScale * Vec3Length(self->players[playerIdx].v280).x;
+    curDir = self->players[playerIdx].v280;
+    idx = 1;
+    startIdx = 0;
+    prevDir = self->players[playerIdx].v270;
+    prevDt = 0.0f;
+    totalTime = 0.0f;
+    prevAngle = 0.0f;
+
+    if (lbl_83297748 != 0) {
+        startIdx = self->players[playerIdx].startIdx;
+        idx = startIdx + 1;
+        curDir = self->players[playerIdx].v370;
+    }
+
+    while (totalTime < self->cfg->maxWindow) {
+        unsigned int slot = (self->players[playerIdx].head - idx) % 100u;
+        Sample_824D1D20 *s = &self->players[playerIdx].samples[slot];
+        float angle;
+
+        if (idx > self->cfg->minSteps + startIdx && s->speed < self->cfg->minSpeed) {
+            break;
+        }
+        if (idx >= 100) {
+            break;
+        }
+        angle = fn_828095F8(Vec3Dot(curDir, s->dir));
+        if (idx > startIdx + 1 && totalTime > self->cfg->minWindow && (float)fabs(angle - prevAngle) < kEps) {
+            break;
+        }
+        totalTime += prevDt;
+        prevDir = s->dir;
+        prevAngle = angle;
+        prevDt = s->dt;
+        idx++;
+    }
+
+    angle1 = fn_828095F8(Vec3Dot(curDir, prevDir));
+    windowRate = ((angle1 / 6.2831854820251465f) * radius * 6.2831854820251465f) / totalTime;
+    angle2 = fn_828095F8(Vec3Dot(self->players[playerIdx].v280, self->players[playerIdx].v270));
+    if (self->cfg->useAltAxis != 0) {
+        angle2 = fn_828095F8(Vec3Dot(lbl_82196310, self->players[playerIdx].v270));
+    }
+    instRate = ((angle2 / 6.2831854820251465f) * radius * 6.2831854820251465f) / dt;
+    rate = self->cfg->useWindowRate != 0 ? windowRate : instRate;
+    self->players[playerIdx].f3e8 = rate;
+
+    {
+        Extra_824D1D20 *extra;
+        Config_824D1D20 *c = self->cfg;
+        minVal = c->minVal;
+        extra = self->extra;
+        if (extra->useMinOverride != 0) {
+            float ov = extra->minOverride;
+            minVal = (minVal - ov >= 0.0f) ? minVal : ov;
+        }
+        {
+            float scaled = self->cfg->scale * rate;
+            float maxVal = self->cfg->maxVal;
+            clamped = (scaled - minVal >= 0.0f) ? scaled : minVal;
+            result = (clamped - maxVal >= 0.0f) ? maxVal : clamped;
+        }
+        if (c->useBonus != 0) {
+            float x = self->f138;
+            float bonus;
+            self->players[playerIdx].f3c8 = x;
+            bonus =
+                fn_82539560(x, self->cfg->bonusInMin, self->cfg->bonusInMax, 0.0f, self->cfg->bonusOutMax);
+            self->players[playerIdx].f3cc = bonus;
+            result = bonus + result;
+        }
+    }
+
+    self->players[playerIdx].f3ec = windowRate;
+    self->players[playerIdx].f3f0 = totalTime;
+    self->players[playerIdx].f3f4 = instRate;
+    return result;
 }

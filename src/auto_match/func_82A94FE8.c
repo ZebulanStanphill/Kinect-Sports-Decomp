@@ -1,589 +1,399 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct FormatInfo_82A94FE8 {
+    unsigned char flags;        /* 0x0 */
+    unsigned char bitsPerPixel; /* 0x1 */
+} FormatInfo_82A94FE8;
 
-extern void fn_8263AB38();
-extern unsigned int fn_8263AC58();
-extern int fn_8263AD78();
-extern void fn_8263B190();
-extern int fn_8263B958();
-extern int fn_82A94B08();
-extern int fn_82A94CC0();
-extern int fn_82A94DD0();
-extern unsigned int fn_82A98BA8();
-extern unsigned int fn_82AA5F58();
-extern int memcpy();
-extern unsigned int lbl_821CBFB0[];
+typedef struct D3DBaseTexture_82A94FE8 {
+    unsigned int common; /* 0x00 */
+    unsigned int pad04[6];
+    unsigned int word1c; /* 0x1c */
+    unsigned int word20; /* 0x20 */
+    unsigned int word24; /* 0x24 */
+    unsigned int word28; /* 0x28 */
+    unsigned int word2c; /* 0x2c */
+    unsigned int word30; /* 0x30 */
+} D3DBaseTexture_82A94FE8;
 
-void fn_82A94FE8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+typedef struct XGLAYOUT_REGION_82A94FE8 {
+    unsigned int StartOffset; /* 0x00 */
+    unsigned int EndOffset;   /* 0x04 */
+} XGLAYOUT_REGION_82A94FE8;
+
+typedef struct MipTailPos_82A94FE8 {
+    unsigned int x; /* 0x00 */
+    unsigned int y; /* 0x04 */
+    unsigned int z; /* 0x08 */
+} MipTailPos_82A94FE8;
+
+typedef struct Region_82A94FE8 {
+    unsigned int left;
+    unsigned int top;
+    unsigned int right;
+    unsigned int bottom;
+} Region_82A94FE8;
+
+typedef struct Box_82A94FE8 {
+    unsigned int left;
+    unsigned int top;
+    unsigned int right;
+    unsigned int bottom;
+    unsigned int front;
+    unsigned int back;
+} Box_82A94FE8;
+
+extern const FormatInfo_82A94FE8 lbl_821CBFB0[64];
+
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+unsigned int _CountLeadingZeros(unsigned int value);
+
+extern void fn_8263B190(const unsigned int *fmt, unsigned int *width, unsigned int *height,
+                        unsigned int *depth);
+extern void fn_8263AB38(unsigned int gpuFormat, unsigned int *blockWidth, unsigned int *blockHeight);
+extern unsigned int fn_8263AC58(unsigned int *width, unsigned int *height, unsigned int *depth,
+                                unsigned int bitsPerPixel, unsigned int gpuFormat, unsigned int dimension,
+                                unsigned int isTiled);
+extern void fn_8263AD78(unsigned int width, unsigned int height, unsigned int depth, unsigned int mipLevels,
+                        unsigned int gpuFormat, unsigned int dimension, unsigned int isTiled,
+                        unsigned int packedMips, unsigned int isBorder, int expBias, unsigned int rowPitch,
+                        unsigned int *pOut1, unsigned int *pBaseSize, unsigned int *pMipSize);
+extern void fn_8263B958(const D3DBaseTexture_82A94FE8 *texture, unsigned int slice, unsigned int level,
+                        unsigned int *rowPitch, unsigned int *o1, unsigned int *o2, unsigned int *mipOffset,
+                        unsigned int *levelW, unsigned int *levelH, unsigned int *levelD,
+                        unsigned int *sliceOffset);
+extern void fn_82A94B08(unsigned int width, unsigned int height, unsigned int depth, unsigned int level,
+                        unsigned int gpuFormat, unsigned int isTiled, unsigned int isBorder,
+                        MipTailPos_82A94FE8 *pos);
+extern void fn_82A94CC0(unsigned int width, const Region_82A94FE8 *rect, unsigned int bytesPerBlock,
+                        unsigned int *minimum, unsigned int *maximum);
+extern void fn_82A94DD0(unsigned int width, unsigned int height, const Box_82A94FE8 *box,
+                        unsigned int bytesPerBlock, unsigned int *minimum, unsigned int *maximum);
+extern unsigned int fn_82A98BA8(unsigned int width, unsigned int height, unsigned int bytesPerBlock);
+extern unsigned int fn_82AA5F58(unsigned int width, unsigned int height, unsigned int depth,
+                                unsigned int bytesPerBlock);
+
+static __inline int Log2Ceiling_82A94FE8(unsigned int value, unsigned int border)
 {
-    __declspec(align(16)) unsigned char stack[512];
-    unsigned int r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
+    return (int)border + 32 - (int)_CountLeadingZeros(value - border * 2 - 1);
+}
 
-    r24 = r3;
-    *(unsigned int *)((stack + (532))) = (unsigned int)(r3);
-    r28 = r5;
-    *(unsigned int *)((stack + (556))) = (unsigned int)(r6);
-    *(unsigned int *)((stack + (564))) = (unsigned int)(r7);
-    r27 = r10;
-    *(unsigned int *)((stack + (572))) = (unsigned int)(r8);
-    if (((r4) == (0))) goto L_82A95024;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (32))));
-    r11 = (r11 & 0xFFFFF000u);
-    *(unsigned int *)((r4)) = (unsigned int)(r11);
-L_82A95024:
-    if (((r9) == (0))) goto L_82A95038;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (48))));
-    r11 = (r11 & 0xFFFFF000u);
-    *(unsigned int *)((r9)) = (unsigned int)(r11);
-L_82A95038:
-    r25 = 0;
-    if (((r7) == (0))) goto L_82A95050;
-    r11 = (unsigned int)(*(const unsigned int *)((r7)));
-    *(unsigned int *)((stack + (212))) = (unsigned int)(r11);
-    goto L_82A95054;
-L_82A95050:
-    *(unsigned int *)((stack + (212))) = (unsigned int)(r25);
-L_82A95054:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (604))));
-    if (((r11) == (0))) goto L_82A9506C;
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    *(unsigned int *)((stack + (208))) = (unsigned int)(r11);
-    goto L_82A95070;
-L_82A9506C:
-    *(unsigned int *)((stack + (208))) = (unsigned int)(r25);
-L_82A95070:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (44))));
-    r19 = 1;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (48))));
-    r11 = ((r11 >> 6) & 0x0000000Fu);
-    r10 = ((r10) & 0x00000600u);
-    r17 = r11 + (1);
-    *(unsigned int *)((stack + (204))) = (unsigned int)(r17);
-    if (((r10) == (1536))) goto L_82A950A8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (32))));
-    r11 = ((r11) & 0x00000400u);
-    if (((r11) != (0))) goto L_82A950A8;
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r19);
-    goto L_82A950B8;
-L_82A950A8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (36))));
-    r11 = (r11 >> 26);
-    r11 = r11 + (1);
-    *(unsigned int *)((stack + (172))) = (unsigned int)(r11);
-L_82A950B8:
-    r3 = r24 + (28);
-    r6 = ((unsigned int)stack) + (228);
-    r5 = ((unsigned int)stack) + (152);
-    r4 = ((unsigned int)stack) + (148);
-    fn_8263B190(r3, r4, r5, r6);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (32))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (48))));
-    r5 = ((unsigned int)stack) + (132);
-    r18 = (r11 & 0x3Fu);
-    r16 = ((r10 >> 9) & 0x00000003u);
-    r4 = ((unsigned int)stack) + (156);
-    r3 = r18;
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r16);
-    r29 = ((r10 >> 11) & 0x00000001u);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (28))));
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (40))));
-    r14 = (r30 >> 31);
-    r21 = (r31 >> 31);
-    fn_8263AB38(r3, r4, r5);
-    r11 = (unsigned int)&lbl_821CBFB0;
-    r22 = (unsigned int)(*(const unsigned int *)((stack + (148))));
-    r23 = ((((r31 << 2) | (r31 >> 30))) & 0x00000002u);
-    r20 = (unsigned int)(*(const unsigned int *)((stack + (152))));
-    r11 = (unsigned int)&lbl_821CBFB0;
-    r10 = r22 - r23;
-    r11 = r11 + (1);
-    r9 = (r18 << 1);
-    r10 = r10 + (-1);
-    r26 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r11))));
-    r11 = r21 - r10;
-    r11 = r11 + (32);
-    r11 = (r19 << (r11 & 31));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (156))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    r10 = (unsigned int)((int)r26 * (int)r10);
-    *(unsigned int *)((stack + (248))) = (unsigned int)(r26);
-    r11 = (unsigned int)((int)r10 * (int)r11);
-    r11 = (r11 >> 3);
-    *(unsigned int *)((stack + (136))) = (unsigned int)(r11);
-    if (((r11) <= (16))) goto L_82A95180;
-    r11 = r20 - r23;
-    r11 = r11 + (-1);
-    r11 = r21 - r11;
-    r11 = r11 + (32);
-    r11 = (r19 << (r11 & 31));
-    if (((r11) > (16))) goto L_82A95188;
-L_82A95180:
-    if (((r29) != (0))) goto L_82A9518C;
-L_82A95188:
-    r19 = r25;
-L_82A9518C:
-    r3 = ((unsigned int)stack) + (304);
-    *(unsigned int *)((stack + (168))) = (unsigned int)(r19);
-    r5 = 52;
-    r4 = r24;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (336))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (352))));
-    r11 = (r11 & 0xFFFu);
-    r10 = (r10 & 0xFFFu);
-    *(unsigned int *)((stack + (336))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (352))) = (unsigned int)(r10);
-    if (((r28) != (0))) goto L_82A951C8;
-    if (((r27) == (0))) goto L_82A95268;
-L_82A951C8:
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r21);
-    r11 = ((r30 >> 22) & 0x000001FFu);
-    r10 = (r31 << 13);
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (228))));
-    r11 = (unsigned int)((int)r11 * (int)r26);
-    r10 = (unsigned int)((int)r10 >> 26);
-    r9 = ((unsigned int)stack) + (176);
-    r8 = ((unsigned int)stack) + (164);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r10);
-    r7 = ((unsigned int)stack) + (236);
-    *(unsigned int *)((stack + (124))) = (unsigned int)(r9);
-    r11 = ((r11 << 2) & 0x1FFFFFFCu);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r7);
-    r10 = r29;
-    r9 = r14;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    r8 = r16;
-    r7 = r18;
-    r6 = r17;
-    r4 = r20;
-    r3 = r22;
-    r3 = (unsigned int)fn_8263AD78(r3, r4, r5);
-    if (((r28) == (0))) goto L_82A95250;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (44))));
-    r11 = ((r11) & 0x0000003Cu);
-    if (((r11) == (0))) goto L_82A95248;
-    if (((r19) != (0))) goto L_82A95248;
-    *(unsigned int *)((r28)) = (unsigned int)(r25);
-    goto L_82A95250;
-L_82A95248:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (164))));
-    *(unsigned int *)((r28)) = (unsigned int)(r11);
-L_82A95250:
-    r20 = (unsigned int)(*(const unsigned int *)((stack + (152))));
-    r22 = (unsigned int)(*(const unsigned int *)((stack + (148))));
-    if (((r27) == (0))) goto L_82A95268;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (176))));
-    *(unsigned int *)((r27)) = (unsigned int)(r11);
-L_82A95268:
-    if (((r29) == (0))) goto L_82A95308;
-    r11 = r22 - r23;
-    r10 = r20 - r23;
-    r11 = r11 + (-1);
-    r10 = r10 + (-1);
-    r11 = r21 - r11;
-    r10 = r21 - r10;
-    r11 = r11 + (32);
-    r10 = r10 + (32);
-    if (((int)(r11) < (int)(r10))) goto L_82A952A4;
-    r11 = r10;
-L_82A952A4:
-    r11 = r11 + (-4);
-    r10 = (unsigned int)(0 - (int)r11);
-    r10 = (r11 >> 31);
-    r10 = r10;
-    r11 = (r10 & r11);
-    if (((r11) >= (r17))) goto L_82A95308;
-    r10 = r22 - r23;
-    r11 = r20 - r23;
-    r10 = r10 + (-1);
-    r11 = r11 + (-1);
-    r11 = r21 - r10;
-    r10 = r21 - r9;
-    r11 = r11 + (32);
-    r10 = r10 + (32);
-    if (((int)(r11) < (int)(r10))) goto L_82A952F4;
-    r11 = r10;
-L_82A952F4:
-    r11 = r11 + (-4);
-    r10 = (unsigned int)(0 - (int)r11);
-    r10 = (r11 >> 31);
-    r10 = r10;
-    r17 = (r10 & r11);
-L_82A95308:
-    r10 = ((unsigned int)stack) + (212);
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r25);
-    r11 = ((unsigned int)stack) + (556);
-    *(unsigned int *)((stack + (160))) = (unsigned int)(r10);
-    r10 = ((unsigned int)stack) + (564);
-    r19 = ((unsigned int)stack) + (572);
-L_82A95320:
-    r15 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r15) == (0))) goto L_82A958E0;
-    r11 = (unsigned int)(*(const unsigned int *)((r10)));
-    *(unsigned int *)((stack + (236))) = (unsigned int)(r11);
-    if (((r11) == (0))) goto L_82A958E0;
-    r20 = 0;
-    r16 = 0;
-    r22 = 0;
-    if (((r25) == (0))) goto L_82A95370;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (168))));
-    if (((r11) != (0))) goto L_82A958D0;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (204))));
-    if (((r11) <= (1))) goto L_82A958D0;
-    r24 = (unsigned int)(*(const unsigned int *)((stack + (532))));
-    r25 = (unsigned int)(*(const unsigned int *)((stack + (188))));
-L_82A95370:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (44))));
-    r11 = ((r11 >> 2) & 0x0000000Fu);
-    r24 = r11;
-    if (((r11) > (r25))) goto L_82A95388;
-    r24 = r25;
-L_82A95388:
-    if (((r25) == (1))) goto L_82A9539C;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (168))));
-    if (((r11) != (0))) goto L_82A95534;
-L_82A9539C:
-    r26 = 1;
-    if (((r25) == (0))) goto L_82A9552C;
-    r26 = r17;
-    goto L_82A9552C;
-L_82A953B0:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (172))));
-    r27 = 0;
-    if (((r11) == (0))) goto L_82A95528;
-    r30 = (unsigned int)(*(const unsigned int *)((r19)));
-    r29 = (r20 << 3);
-    r11 = r30 + (-1);
-    r28 = (~(r11 | r11));
-L_82A953D0:
-    r11 = ((unsigned int)stack) + (180);
-    r10 = ((unsigned int)stack) + (128);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    r11 = ((unsigned int)stack) + (140);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r10);
-    r10 = ((unsigned int)stack) + (200);
-    r9 = ((unsigned int)stack) + (232);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r8 = ((unsigned int)stack) + (244);
-    r7 = ((unsigned int)stack) + (240);
-    r6 = ((unsigned int)stack) + (192);
-    r5 = r24;
-    r4 = r27;
-    r3 = ((unsigned int)stack) + (304);
-    r3 = (unsigned int)fn_8263B958(r3, r4, r5);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (180))));
-    if (((r14) == (0))) goto L_82A9546C;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (144))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (156))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (200))));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (140))));
-    r3 = (r11 / r8);
-    r4 = (r9 / r10);
-    if (((r10) == (2))) goto L_82A95450;
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (136))));
-    r3 = (unsigned int)fn_82A98BA8(r3, r4, r5);
-    goto L_82A9545C;
-L_82A95450:
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (136))));
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (128))));
-    r3 = (unsigned int)fn_82AA5F58(r3, r4, r5, r6);
-L_82A9545C:
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (136))));
-    r11 = r3 + (1);
-    r11 = (unsigned int)((int)r11 * (int)r10);
-    goto L_82A954C4;
-L_82A9546C:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (144))));
-    if (((r11) == (2))) goto L_82A95498;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (140))));
-    r9 = r10 + (-1);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (192))));
-    r11 = r11 + r10;
-    r11 = r11 + (-1);
-    r11 = (r11 & ~r9);
-    goto L_82A954C0;
-L_82A95498:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (140))));
-    r11 = (r11 << 5);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (192))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (128))));
-    r10 = r11 + r10;
-    r11 = r11 + (-1);
-    r10 = r10 + (-1);
-    r11 = (r10 & ~r11);
-    r11 = (unsigned int)((int)r11 * (int)r9);
-L_82A954C0:
-    r11 = (unsigned int)((int)r11 * (int)r8);
-L_82A954C4:
-    r11 = r11 + r31;
-    r10 = r30 + (-1);
-    r11 = r30 + r11;
-    r10 = (r31 & ~r10);
-    r11 = r11 + (-1);
-    r9 = (r11 & r28);
-    if (((r22) >= (r10))) goto L_82A95514;
-    if (((r22) == (0))) goto L_82A95510;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (160))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r20) >= (r11))) goto L_82A95508;
-    r11 = r15 + r29;
-    *(unsigned int *)(((const char *)(r15) + (int)(r29))) = (unsigned int)(r16);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r22);
-L_82A95508:
-    r20 = r20 + (1);
-    r29 = r29 + (8);
-L_82A95510:
-    r16 = r10;
-L_82A95514:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (172))));
-    r27 = r27 + (1);
-    r22 = r9;
-    if (((r27) < (r11))) goto L_82A953D0;
-L_82A95528:
-    r24 = r24 + (1);
-L_82A9552C:
-    if (((r24) < (r26))) goto L_82A953B0;
-L_82A95534:
-    if (((r25) == (1))) goto L_82A95548;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (168))));
-    if (((r11) == (0))) goto L_82A958A4;
-L_82A95548:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (204))));
-    if (((r24) >= (r11))) goto L_82A958A4;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (148))));
-    r9 = r21 - r17;
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (152))));
-    r27 = 1;
-    r10 = r11 - r23;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (144))));
-    r11 = r7 - r23;
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r27);
-    r10 = r10 + (-1);
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (248))));
-    r11 = r11 + (-1);
-    r10 = r9 - r10;
-    r11 = r9 - r11;
-    r10 = r10 + (32);
-    r11 = r11 + (32);
-    r10 = (r27 << (r10 & 31));
-    r11 = (r27 << (r11 & 31));
-    *(unsigned int *)((stack + (176))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (164))) = (unsigned int)(r11);
-    r9 = r14;
-    r7 = r18;
-    r5 = ((unsigned int)stack) + (128);
-    r4 = ((unsigned int)stack) + (164);
-    r3 = ((unsigned int)stack) + (176);
-    r25 = -1;
-    r26 = 0;
-    r3 = (unsigned int)fn_8263AC58(r3, r4, r5, r6, r7, r8, r9);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (156))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (176))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (164))));
-    r29 = (r9 / r11);
-    r28 = (r8 / r10);
-L_82A955E8:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (148))));
-    r11 = r3 - r23;
-    r11 = (r11 >> (r24 & 31));
-    if (((r11) > (1))) goto L_82A95600;
-    r11 = r27;
-L_82A95600:
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (152))));
-    r10 = r11 + r23;
-    r11 = r4 - r23;
-    *(unsigned int *)((stack + (200))) = (unsigned int)(r10);
-    r11 = (r11 >> (r24 & 31));
-    if (((r11) > (1))) goto L_82A95620;
-    r11 = r27;
-L_82A95620:
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (144))));
-    r9 = r11 + r23;
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (228))));
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r9);
-    if (((r8) != (2))) goto L_82A95658;
-    r11 = r5 - r23;
-    r11 = (r11 >> (r24 & 31));
-    if (((r11) > (1))) goto L_82A9564C;
-    r11 = r27;
-L_82A9564C:
-    r11 = r11 + r23;
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r11);
-    goto L_82A9565C;
-L_82A95658:
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r27);
-L_82A9565C:
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (156))));
-    r8 = r14;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (132))));
-    r7 = r18;
-    r10 = r10 + r31;
-    *(unsigned __int64 *)((stack + (296))) = (unsigned __int64)(r29);
-    r30 = r11;
-    r11 = r9 + r11;
-    r10 = r10 + (-1);
-    r11 = r11 + (-1);
-    *(unsigned int *)((stack + (252))) = (unsigned int)(r10);
-    r10 = ((unsigned int)stack) + (216);
-    r9 = r21;
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (252))));
-    r6 = r24;
-    r31 = (r29 / r31);
-    r30 = (r11 / r30);
-    r3 = (unsigned int)fn_82A94B08(r3, r4, r5);
-    r29 = (unsigned int)(*(const unsigned __int64 *)((stack + (296))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (220))));
-    if (((r14) == (0))) goto L_82A9574C;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (144))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (216))));
-    if (((r11) == (2))) goto L_82A95700;
-    r9 = r11 + r31;
-    *(unsigned int *)((stack + (256))) = (unsigned int)(r11);
-    r8 = r10 + r30;
-    *(unsigned int *)((stack + (260))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (264))) = (unsigned int)(r9);
-    r7 = ((unsigned int)stack) + (196);
-    *(unsigned int *)((stack + (268))) = (unsigned int)(r8);
-    r6 = ((unsigned int)stack) + (184);
-    r4 = ((unsigned int)stack) + (256);
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (136))));
-    r3 = r29;
-    r3 = (unsigned int)fn_82A94CC0(r3, r4, r5);
-    goto L_82A95798;
-L_82A95700:
-    r6 = r11 + r31;
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (224))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (128))));
-    r3 = r10 + r30;
-    *(unsigned int *)((stack + (280))) = (unsigned int)(r6);
-    r7 = ((unsigned int)stack) + (184);
-    r6 = r9 + r8;
-    *(unsigned int *)((stack + (284))) = (unsigned int)(r3);
-    *(unsigned int *)((stack + (272))) = (unsigned int)(r11);
-    r5 = ((unsigned int)stack) + (272);
-    *(unsigned int *)((stack + (292))) = (unsigned int)(r6);
-    r4 = r28;
-    *(unsigned int *)((stack + (276))) = (unsigned int)(r10);
-    r8 = ((unsigned int)stack) + (196);
-    *(unsigned int *)((stack + (288))) = (unsigned int)(r9);
-    r3 = r29;
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (136))));
-    r3 = (unsigned int)fn_82A94DD0(r3, r4, r5);
-    goto L_82A95798;
-L_82A9574C:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (224))));
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (128))));
-    r8 = (unsigned int)((int)r11 * (int)r28);
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (216))));
-    r11 = r11 + r7;
-    r8 = r8 + r10;
-    r7 = r11 + (-1);
-    r11 = (unsigned int)((int)r8 * (int)r29);
-    r8 = (unsigned int)((int)r7 * (int)r28);
-    r10 = r8 + r10;
-    r8 = r11 + r9;
-    r11 = r10 + r30;
-    *(unsigned int *)((stack + (184))) = (unsigned int)(r8);
-    r11 = r11 + (-1);
-    r11 = (unsigned int)((int)r11 * (int)r29);
-    r11 = r11 + r9;
-    r11 = r11 + r31;
-    r11 = r11 + (-1);
-    *(unsigned int *)((stack + (196))) = (unsigned int)(r11);
-L_82A95798:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (184))));
-    if (((r11) >= (r25))) goto L_82A957A8;
-    r25 = r11;
-L_82A957A8:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (196))));
-    if (((r11) <= (r26))) goto L_82A957B8;
-    r26 = r11;
-L_82A957B8:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (204))));
-    r24 = r24 + (1);
-    if (((r24) < (r11))) goto L_82A955E8;
-    r24 = (unsigned int)(*(const unsigned int *)((stack + (172))));
-    r27 = 0;
-    if (((r24) == (0))) goto L_82A958A4;
-    r31 = (unsigned int)(*(const unsigned int *)((r19)));
-    r10 = r26 + (1);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (136))));
-    r26 = (r20 << 3);
-    r9 = r31 + (-1);
-    r29 = (unsigned int)((int)r25 * (int)r11);
-    r25 = (unsigned int)(*(const unsigned int *)((stack + (160))));
-    r30 = (unsigned int)((int)r10 * (int)r11);
-    r28 = (~(r9 | r9));
-L_82A957FC:
-    r11 = ((unsigned int)stack) + (180);
-    r8 = ((unsigned int)stack) + (128);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    r9 = ((unsigned int)stack) + (140);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r8);
-    r10 = ((unsigned int)stack) + (200);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r9);
-    r9 = ((unsigned int)stack) + (232);
-    r8 = ((unsigned int)stack) + (244);
-    r7 = ((unsigned int)stack) + (240);
-    r6 = ((unsigned int)stack) + (192);
-    r5 = r17;
-    r4 = r27;
-    r3 = ((unsigned int)stack) + (304);
-    r3 = (unsigned int)fn_8263B958(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (232))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (180))));
-    r9 = r31 + (-1);
-    r11 = r11 - r10;
-    r10 = r11 + r30;
-    r8 = r11 + r29;
-    r11 = r31 + r10;
-    r10 = (r8 & ~r9);
-    r11 = r11 + (-1);
-    r9 = (r11 & r28);
-    if (((r22) >= (r10))) goto L_82A95894;
-    if (((r22) == (0))) goto L_82A95890;
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    if (((r20) >= (r11))) goto L_82A95888;
-    r11 = r15 + r26;
-    *(unsigned int *)(((const char *)(r15) + (int)(r26))) = (unsigned int)(r16);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r22);
-L_82A95888:
-    r20 = r20 + (1);
-    r26 = r26 + (8);
-L_82A95890:
-    r16 = r10;
-L_82A95894:
-    r27 = r27 + (1);
-    r22 = r9;
-    if (((r27) < (r24))) goto L_82A957FC;
-L_82A958A4:
-    if (((r22) == (0))) goto L_82A958D0;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (160))));
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r20) >= (r11))) goto L_82A958CC;
-    r11 = (r20 << 3);
-    r11 = r11 + r15;
-    *(unsigned int *)((r11)) = (unsigned int)(r16);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r22);
-L_82A958CC:
-    r20 = r20 + (1);
-L_82A958D0:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (236))));
-    r24 = (unsigned int)(*(const unsigned int *)((stack + (532))));
-    r25 = (unsigned int)(*(const unsigned int *)((stack + (188))));
-    *(unsigned int *)((r11)) = (unsigned int)(r20);
-L_82A958E0:
-    r25 = r25 + (1);
-    r9 = ((unsigned int)stack) + (208);
-    *(unsigned int *)((stack + (188))) = (unsigned int)(r25);
-    r11 = ((unsigned int)stack) + (596);
-    r10 = ((unsigned int)stack) + (604);
-    *(unsigned int *)((stack + (160))) = (unsigned int)(r9);
-    r19 = ((unsigned int)stack) + (612);
-    if (((r25) < (2))) goto L_82A95320;
-    return;
+static __inline unsigned int MipTailLevel_82A94FE8(unsigned int width, unsigned int height,
+                                                   unsigned int border)
+{
+    int logW = Log2Ceiling_82A94FE8(width, border);
+    int logH = Log2Ceiling_82A94FE8(height, border);
+    int minLog = (logW < logH) ? logW : logH;
+    int level = minLog - 4;
+    return (unsigned int)((level > 0) ? level : 0);
+}
+
+void fn_82A94FE8(const D3DBaseTexture_82A94FE8 *pTexture, unsigned int *pBaseData, unsigned int *pBaseSize,
+                 XGLAYOUT_REGION_82A94FE8 *pBaseRegionList, unsigned int *pBaseRegionListCount,
+                 unsigned int BaseRegionAlignment, unsigned int *pMipData, unsigned int *pMipSize,
+                 XGLAYOUT_REGION_82A94FE8 *pMipRegionList, unsigned int *pMipRegionListCount,
+                 unsigned int MipRegionAlignment)
+{
+    unsigned int baseMaxCount;
+    unsigned int mipMaxCount;
+    unsigned int totalMipLevels;
+    unsigned int tailLevel;
+    unsigned int arraySize;
+    unsigned int width;
+    unsigned int height;
+    unsigned int depth;
+    unsigned int gpuFormat;
+    unsigned int dimension;
+    unsigned int packedMips;
+    unsigned int word1c;
+    unsigned int word28;
+    unsigned int isTiled;
+    unsigned int isBorder;
+    unsigned int blockWidth;
+    unsigned int blockHeight;
+    unsigned int bpp;
+    unsigned int bytesPerBlock;
+    int baseInMipTail;
+    D3DBaseTexture_82A94FE8 texCopy;
+    unsigned int baseSize;
+    unsigned int mipSize;
+    unsigned int dummy1;
+    unsigned int rowPitch;
+    unsigned int o1;
+    unsigned int o2;
+    unsigned int mipOffset;
+    unsigned int levelW;
+    unsigned int levelH;
+    unsigned int levelD;
+    unsigned int sliceOffset;
+    unsigned int i;
+    XGLAYOUT_REGION_82A94FE8 **ppRegionList;
+    unsigned int **ppRegionListCount;
+    unsigned int *pAlignment;
+    unsigned int *pMaxCount;
+
+    if (pBaseData != 0) {
+        *pBaseData = pTexture->word20 & 0xfffff000u;
+    }
+    if (pMipData != 0) {
+        *pMipData = pTexture->word30 & 0xfffff000u;
+    }
+
+    baseMaxCount = (pBaseRegionListCount != 0) ? *pBaseRegionListCount : 0;
+    mipMaxCount = (pMipRegionListCount != 0) ? *pMipRegionListCount : 0;
+
+    totalMipLevels = ((pTexture->word2c >> 6) & 0xfu) + 1;
+
+    if ((pTexture->word30 & 0x600u) == 0x600u || (pTexture->word20 & 0x400u) != 0) {
+        arraySize = (pTexture->word24 >> 26) + 1;
+    } else {
+        arraySize = 1;
+    }
+
+    fn_8263B190(&pTexture->word1c, &width, &height, &depth);
+
+    gpuFormat = pTexture->word20 & 0x3fu;
+    dimension = (pTexture->word30 >> 9) & 3u;
+    packedMips = (pTexture->word30 >> 11) & 1u;
+    word1c = pTexture->word1c;
+    word28 = pTexture->word28;
+    isTiled = word1c >> 31;
+    isBorder = word28 >> 31;
+
+    fn_8263AB38(gpuFormat, &blockWidth, &blockHeight);
+
+    bpp = lbl_821CBFB0[gpuFormat].bitsPerPixel;
+    bytesPerBlock = (bpp * blockWidth * blockHeight) >> 3;
+    if (((1u << Log2Ceiling_82A94FE8(width, isBorder)) <= 16 ||
+         (1u << Log2Ceiling_82A94FE8(height, isBorder)) <= 16) &&
+        packedMips != 0) {
+        baseInMipTail = 1;
+    } else {
+        baseInMipTail = 0;
+    }
+
+    texCopy = *pTexture;
+    texCopy.word20 &= 0xfffu;
+    texCopy.word30 &= 0xfffu;
+
+    if (pBaseSize != 0 || pMipSize != 0) {
+        fn_8263AD78(width, height, depth, totalMipLevels, gpuFormat, dimension, isTiled, packedMips, isBorder,
+                    (int)(word28 << 13) >> 26, ((((word1c >> 22) & 0x1ffu) * bpp) << 5) >> 3, &dummy1,
+                    &baseSize, &mipSize);
+        if (pBaseSize != 0) {
+            if ((pTexture->word2c & 0x3cu) != 0 && !baseInMipTail) {
+                *pBaseSize = 0;
+            } else {
+                *pBaseSize = baseSize;
+            }
+        }
+        if (pMipSize != 0) {
+            *pMipSize = mipSize;
+        }
+    }
+
+    tailLevel = totalMipLevels;
+    if (packedMips != 0) {
+        if (MipTailLevel_82A94FE8(width, height, isBorder) < tailLevel) {
+            tailLevel = MipTailLevel_82A94FE8(width, height, isBorder);
+        }
+    }
+
+    ppRegionList = &pBaseRegionList;
+    ppRegionListCount = &pBaseRegionListCount;
+    pAlignment = &BaseRegionAlignment;
+    pMaxCount = &baseMaxCount;
+
+    for (i = 0; i < 2; i++) {
+        XGLAYOUT_REGION_82A94FE8 *regionList = *ppRegionList;
+        if (regionList != 0) {
+            unsigned int *pRegionCount = *ppRegionListCount;
+            if (pRegionCount != 0) {
+                unsigned int regionCount = 0;
+                unsigned int curStart = 0;
+                unsigned int curEnd = 0;
+                unsigned int level;
+
+                if (i == 0 || (!baseInMipTail && totalMipLevels > 1)) {
+                    level = (pTexture->word2c >> 2) & 0xfu;
+                    if (level <= i) {
+                        level = i;
+                    }
+
+                    if (i == 1 || !baseInMipTail) {
+                        unsigned int endLevel = (i == 0) ? 1 : tailLevel;
+                        for (; level < endLevel; level++) {
+                            unsigned int slice;
+                            for (slice = 0; slice < arraySize; slice++) {
+                                unsigned int levelSize;
+                                unsigned int align;
+                                unsigned int alignedStart;
+                                unsigned int alignedEnd;
+
+                                fn_8263B958(&texCopy, slice, level, &rowPitch, &o1, &o2, &mipOffset, &levelW,
+                                            &levelH, &levelD, &sliceOffset);
+
+                                if (isTiled != 0) {
+                                    unsigned int wBlocks = levelW / blockWidth;
+                                    unsigned int hBlocks = levelH / blockHeight;
+                                    unsigned int maxIdx;
+                                    if (dimension != 2) {
+                                        maxIdx = fn_82A98BA8(wBlocks, hBlocks, bytesPerBlock);
+                                    } else {
+                                        maxIdx = fn_82AA5F58(wBlocks, hBlocks, levelD, bytesPerBlock);
+                                    }
+                                    levelSize = (maxIdx + 1) * bytesPerBlock;
+                                } else {
+                                    if (dimension != 2) {
+                                        levelSize =
+                                            ((levelH + blockHeight - 1) & ~(blockHeight - 1)) * rowPitch;
+                                    } else {
+                                        unsigned int alignH = blockHeight * 32;
+                                        levelSize =
+                                            ((levelH + alignH - 1) & ~(alignH - 1)) * rowPitch * levelD;
+                                    }
+                                }
+
+                                align = *pAlignment;
+                                alignedStart = sliceOffset - (sliceOffset & (align - 1));
+                                alignedEnd = (sliceOffset + levelSize + align - 1) & ~(align - 1);
+                                if (curEnd < alignedStart) {
+                                    if (curEnd != 0) {
+                                        if (regionCount < *pMaxCount) {
+                                            regionList[regionCount].StartOffset = curStart;
+                                            regionList[regionCount].EndOffset = curEnd;
+                                        }
+                                        regionCount++;
+                                    }
+                                    curStart = alignedStart;
+                                }
+                                curEnd = alignedEnd;
+                            }
+                        }
+                    }
+
+                    if ((i == 1 || baseInMipTail) && level < totalMipLevels) {
+                        unsigned int tailWBlocks;
+                        unsigned int tailHBlocks;
+                        unsigned int minOff = 0xffffffffu;
+                        unsigned int maxOff = 0;
+                        unsigned int slice;
+
+                        mipSize = 1u << (Log2Ceiling_82A94FE8(width, isBorder) - (int)tailLevel);
+                        baseSize = 1u << (Log2Ceiling_82A94FE8(height, isBorder) - (int)tailLevel);
+                        levelD = 1;
+                        fn_8263AC58(&mipSize, &baseSize, &levelD, bpp, gpuFormat, dimension, isTiled);
+                        tailWBlocks = mipSize / blockWidth;
+                        tailHBlocks = baseSize / blockHeight;
+
+                        for (; level < totalMipLevels; level++) {
+                            unsigned int border2 = isBorder * 2;
+                            unsigned int wBlk;
+                            unsigned int hBlk;
+                            MipTailPos_82A94FE8 pos;
+                            unsigned int lo;
+                            unsigned int hi;
+
+                            levelW = (width - border2) >> level;
+                            if (levelW <= 1) {
+                                levelW = 1;
+                            }
+                            levelW += border2;
+
+                            levelH = (height - border2) >> level;
+                            if (levelH <= 1) {
+                                levelH = 1;
+                            }
+                            levelH += border2;
+
+                            if (dimension == 2) {
+                                levelD = (depth - border2) >> level;
+                                if (levelD <= 1) {
+                                    levelD = 1;
+                                }
+                                levelD += border2;
+                            } else {
+                                levelD = 1;
+                            }
+
+                            wBlk = (levelW + blockWidth - 1) / blockWidth;
+                            hBlk = (levelH + blockHeight - 1) / blockHeight;
+                            fn_82A94B08(width, height, depth, level, gpuFormat, isTiled, isBorder, &pos);
+
+                            if (isTiled != 0) {
+                                if (dimension != 2) {
+                                    Region_82A94FE8 rect;
+                                    rect.left = pos.x;
+                                    rect.top = pos.y;
+                                    rect.right = pos.x + wBlk;
+                                    rect.bottom = pos.y + hBlk;
+                                    fn_82A94CC0(tailWBlocks, &rect, bytesPerBlock, &lo, &hi);
+                                } else {
+                                    Box_82A94FE8 box;
+                                    box.left = pos.x;
+                                    box.top = pos.y;
+                                    box.right = pos.x + wBlk;
+                                    box.bottom = pos.y + hBlk;
+                                    box.front = pos.z;
+                                    box.back = pos.z + levelD;
+                                    fn_82A94DD0(tailWBlocks, tailHBlocks, &box, bytesPerBlock, &lo, &hi);
+                                }
+                            } else {
+                                lo = (pos.z * tailHBlocks + pos.y) * tailWBlocks + pos.x;
+                                hi = ((pos.z + levelD - 1) * tailHBlocks + pos.y + hBlk - 1) * tailWBlocks +
+                                     pos.x + wBlk - 1;
+                            }
+
+                            if (lo < minOff) {
+                                minOff = lo;
+                            }
+                            if (hi > maxOff) {
+                                maxOff = hi;
+                            }
+                        }
+
+                        for (slice = 0; slice < arraySize; slice++) {
+                            unsigned int baseOff;
+                            unsigned int startOff;
+                            unsigned int endOff;
+                            unsigned int align;
+                            unsigned int alignedStart;
+                            unsigned int alignedEnd;
+
+                            fn_8263B958(&texCopy, slice, tailLevel, &rowPitch, &o1, &o2, &mipOffset, &levelW,
+                                        &levelH, &levelD, &sliceOffset);
+                            baseOff = sliceOffset - mipOffset;
+                            align = *pAlignment;
+                            startOff = baseOff + minOff * bytesPerBlock;
+                            endOff = baseOff + (maxOff + 1) * bytesPerBlock;
+                            alignedStart = startOff - (startOff & (align - 1));
+                            alignedEnd = (endOff + align - 1) & ~(align - 1);
+                            if (curEnd < alignedStart) {
+                                if (curEnd != 0) {
+                                    if (regionCount < *pMaxCount) {
+                                        regionList[regionCount].StartOffset = curStart;
+                                        regionList[regionCount].EndOffset = curEnd;
+                                    }
+                                    regionCount++;
+                                }
+                                curStart = alignedStart;
+                            }
+                            curEnd = alignedEnd;
+                        }
+                    }
+
+                    if (curEnd != 0) {
+                        if (regionCount < *pMaxCount) {
+                            regionList[regionCount].StartOffset = curStart;
+                            regionList[regionCount].EndOffset = curEnd;
+                        }
+                        regionCount++;
+                    }
+                }
+                *pRegionCount = regionCount;
+            }
+        }
+        ppRegionList = &pMipRegionList;
+        ppRegionListCount = &pMipRegionListCount;
+        pAlignment = &MipRegionAlignment;
+        pMaxCount = &mipMaxCount;
+    }
 }

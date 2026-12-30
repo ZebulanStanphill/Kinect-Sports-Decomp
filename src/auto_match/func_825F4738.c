@@ -1,169 +1,129 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82544918();
-extern int fn_82623930();
-extern void fn_82623E40();
-extern void fn_82637CE0();
-extern int fn_82F65FE0();
-extern unsigned int fn_825F4998[];
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_8320A898[];
-extern unsigned int lbl_83270290[];
-extern unsigned int lbl_83280B88[];
-extern float lbl_83296890;
-extern float ltcg_pool_0_0f;
+typedef struct Cam_825F4738 {
+    char pad0[0x10];
+    __vector4 pos; /* 0x10 */
+} Cam_825F4738;
 
-double fn_825F4738(unsigned int r3)
+typedef struct CamMgr_825F4738 {
+    char pad0[0x250];
+    Cam_825F4738 *cam; /* 0x250 */
+} CamMgr_825F4738;
+
+typedef struct Viewports_825F4738 {
+    char pad0[0x10];
+    Cam_825F4738 *cams[4]; /* 0x10 */
+} Viewports_825F4738;
+
+typedef struct Entry_825F4738 {
+    __vector4 pos;    /* 0x00 */
+    void *f10;        /* 0x10 */
+    float size[2];    /* 0x14 */
+    float f1c;        /* 0x1c */
+    unsigned int f20; /* 0x20 */
+    short f24;        /* 0x24 */
+    short viewport;   /* 0x26 */
+    float distSq;     /* 0x28 */
+    int f2c;          /* 0x2c */
+    float f30;        /* 0x30 */
+    int f34;          /* 0x34 */
+    char pad38[0x8];
+} Entry_825F4738;
+
+typedef struct Queue_825F4738 {
+    Entry_825F4738 entries[256]; /* 0x0000 */
+    Entry_825F4738 *sorted[256]; /* 0x4000 */
+    int count;                   /* 0x4400 */
+} Queue_825F4738;
+
+extern Queue_825F4738 lbl_83270290;
+extern CamMgr_825F4738 lbl_83296890;
+extern Viewports_825F4738 lbl_83280B88;
+extern void *lbl_8320A898;
+
+extern int fn_825F4998(const void *a, const void *b);
+extern void fn_82F65FE0(void *base, int num, int width, int (*cmp)(const void *, const void *));
+extern void fn_82623930(int viewport);
+extern void fn_82544918(int mode, void *dev);
+extern void fn_82637CE0(void *dev, int state);
+extern void fn_82623E40(void *f10, __vector4 *pos, float *size, float f1c, unsigned int f20, int f24,
+                        int viewport);
+
+static __forceinline __vector4 Length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[336];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f1, f11, f12, f13, f30, f31;
-    __vector4 v0, v8, v9, v10, v12, v13, v77;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-96))) = (double)(f30);
-    *(double *)((stack + (-88))) = (double)(f31);
-    r11 = (unsigned int)&lbl_83270290;
-    r28 = r3;
-    r30 = (unsigned int)&lbl_83270290;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (17408))));
-    if (((int)(r4) <= (int)(0))) goto L_825F4988;
-    r11 = (unsigned int)&lbl_83296890;
-    r23 = 16;
-    r11 = (unsigned int)&lbl_83296890;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (592))));
-    if (((r11) == (0))) goto L_825F4784;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    goto L_825F4788;
-L_825F4784:
-    v0 = v77;
-L_825F4788:
-    r10 = 0;
-    if (((int)(r4) <= (int)(0))) goto L_825F47D0;
-    r11 = r30;
-    r9 = r30 + (16380);
-L_825F479C:
-    v13 = *(const __vector4 *)(r11);
-    r8 = ((unsigned int)stack) + (80);
-    v13 = __vsubfp(v0, v13);
-    r10 = r10 + (1);
-    v13 = __vmsum3fp(v13, v13);
-    *(__vector4 *)(r8) = v13;
-    f0 = (double)(*(const float *)((stack + (80))));
-    *(float *)(((char *)(r11) + (40))) = (float)(f0);
-    *(unsigned int *)(((char *)(r9) + (4))) = (unsigned int)(r11);
-    r9 = (unsigned int)(((char *)(r9) + (4)));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (17408))));
-    r11 = r11 + (64);
-    if (((int)(r10) < (int)(r4))) goto L_825F479C;
-L_825F47D0:
-    r11 = (unsigned int)&fn_825F4998;
-    r5 = 4;
-    r6 = (unsigned int)&fn_825F4998;
-    r3 = r30 + (16384);
-    r3 = (unsigned int)fn_82F65FE0(r3, r4, r5);
-    r3 = r28;
-    r3 = (unsigned int)fn_82623930(r3, r4, r5);
-    r29 = (unsigned int)&lbl_8320A898;
-    r3 = 2;
-    r4 = (unsigned int)(*(const unsigned int *)((&lbl_8320A898)));
-    r3 = (unsigned int)fn_82544918(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (17408))));
-    r24 = 0;
-    if (((int)(r11) <= (int)(0))) goto L_825F4970;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r8 = (unsigned int)&lbl_821CA45C;
-    r11 = (unsigned int)&lbl_83280B88;
-    r10 = (unsigned int)&lbl_821954B0;
-    r27 = r30 + (16384);
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r26 = (unsigned int)&lbl_83280B88;
-    f30 = (double)(*(const float *)(((char *)(r8) + (4))));
-    r25 = (unsigned int)&lbl_821954B0;
-L_825F4834:
-    r31 = (unsigned int)(*(const unsigned int *)((r27)));
-    r11 = (unsigned int)(*(const short *)(((char *)(r31) + (38))));
-    if (((r11) == (r28))) goto L_825F484C;
-    if (((r11) != (-1))) goto L_825F495C;
-L_825F484C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    if (((r11) == (0))) goto L_825F4864;
-    r4 = 1;
-    fn_82637CE0(r3, r4);
-L_825F4864:
-    f0 = (double)(*(const float *)(((char *)(r31) + (48))));
-    if (((f0) == (f31))) goto L_825F4924;
-    r10 = r26 + (16);
-    v13 = __vspltisw(0x1);
-    r11 = (r28 << 2);
-    v0 = *(const __vector4 *)(r31);
-    v12 = __vspltisw(0x0);
-    r9 = ((unsigned int)stack) + (96);
-    r8 = r25 + (40);
-    f13 = (double)(*(const float *)(((char *)(r31) + (20))));
-    v10 = __vcfsx(v13, 0x1);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    f12 = (double)(*(const float *)(((char *)(r31) + (24))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r23)));
-    v0 = __vsubfp(v0, v13);
-    v8 = __vmsum3fp(v0, v0);
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v12);
-    v13 = __vmulfp(v8, v10);
-    v12 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v13, v12, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v13 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r9) = v13;
-    f11 = (double)(*(const float *)((stack + (96))));
-    f0 = (double)(float)(f11 / f0);
-    f11 = (double)(float)(f0 - f30);
-    r10 = ((((r11 << 27) | (r11 >> 5))) & 0x00000004u);
-    r11 = ((((r11 << 30) | (r11 >> 2))) & 0x00000004u);
-    r11 = (r10 | r11);
-    f11 = (double)(*(const float *)(((const char *)(r8) + (int)(r11))));
-    f0 = (f11 >= 0.0) ? f0 : f30;
-    f13 = (double)(float)(f13 * f0);
-    *(float *)((stack + (80))) = (float)(f13);
-    f0 = (double)(float)(f12 * f0);
-    *(float *)((stack + (84))) = (float)(f0);
-    if (((r7) == (0))) goto L_825F491C;
-    f13 = (double)(*(const float *)(((char *)(r31) + (4))));
-    f0 = (double)(float)(f0 + f13);
-    *(float *)(((char *)(r31) + (4))) = (float)(f0);
-L_825F491C:
-    r5 = ((unsigned int)stack) + (80);
-    goto L_825F4928;
-L_825F4924:
-    r5 = r31 + (20);
-L_825F4928:
-    r9 = r28;
-    r8 = (unsigned int)(*(const short *)(((char *)(r31) + (36))));
-    r4 = r31;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    f1 = (double)(*(const float *)(((char *)(r31) + (28))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    fn_82623E40(r3, r4, r5, r6, r7, r8, r9);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    if (((r11) == (0))) goto L_825F495C;
-    r4 = 7;
-    fn_82637CE0(r3, r4);
-L_825F495C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (17408))));
-    r24 = r24 + (1);
-    r27 = r27 + (4);
-    if (((int)(r24) < (int)(r11))) goto L_825F4834;
-L_825F4970:
-    r4 = 7;
-    fn_82637CE0(r3, r4);
-    r3 = 1;
-    r3 = (unsigned int)fn_82544918(r3, r4, r5);
-L_825F4988:
-    f30 = (double)(*(const double *)((stack + (-96))));
-    f31 = (double)(*(const double *)((stack + (-88))));
-    return f1;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(d, rsq);
+    return __vsel(result, d, mask);
+}
+
+void fn_825F4738(int viewport)
+{
+    if (lbl_83270290.count > 0) {
+        __vector4 camPos;
+        int i;
+
+        if (lbl_83296890.cam != 0) {
+            camPos = lbl_83296890.cam->pos;
+        } else {
+            camPos = __VMXGetReg(77);
+        }
+
+        for (i = 0; i < lbl_83270290.count; i++) {
+            __vector4 diff = __vsubfp(camPos, lbl_83270290.entries[i].pos);
+            __vector4 distSq = __vmsum3fp(diff, diff);
+
+            lbl_83270290.entries[i].distSq = distSq.vector4_f32[0];
+            lbl_83270290.sorted[i] = &lbl_83270290.entries[i];
+        }
+
+        fn_82F65FE0(lbl_83270290.sorted, lbl_83270290.count, 4, fn_825F4998);
+        fn_82623930(viewport);
+        fn_82544918(2, lbl_8320A898);
+
+        for (i = 0; i < lbl_83270290.count; i++) {
+            Entry_825F4738 *entry = lbl_83270290.sorted[i];
+
+            if (entry->viewport == viewport || entry->viewport == -1) {
+                float scaled[2];
+                float *sizePtr;
+
+                if (entry->f2c != 0) {
+                    fn_82637CE0(lbl_8320A898, 1);
+                }
+                if (entry->f30 != 0.0f) {
+                    __vector4 diff = __vsubfp(entry->pos, lbl_83280B88.cams[viewport]->pos);
+                    __vector4 dist = Length3(diff);
+                    float scale = dist.vector4_f32[0] / entry->f30;
+
+                    scale = (scale - 1.0f >= 0.0f) ? scale : 1.0f;
+                    scaled[0] = entry->size[0] * scale;
+                    scaled[1] = entry->size[1] * scale;
+                    if (entry->f34 != 0) {
+                        entry->pos.vector4_f32[1] = scaled[1] + entry->pos.vector4_f32[1];
+                    }
+                    sizePtr = scaled;
+                } else {
+                    sizePtr = entry->size;
+                }
+                fn_82623E40(entry->f10, &entry->pos, sizePtr, entry->f1c, entry->f20, entry->f24, viewport);
+                if (entry->f2c != 0) {
+                    fn_82637CE0(lbl_8320A898, 7);
+                }
+            }
+        }
+
+        fn_82637CE0(lbl_8320A898, 7);
+        fn_82544918(1, lbl_8320A898);
+    }
 }

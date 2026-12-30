@@ -1,253 +1,128 @@
 #include "xdk/vectorintrinsics.h"
 
-void fn_82FE4728(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
-{
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r14 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr = 0;
+typedef struct ERUnit_82FE4728 {
+    unsigned int delayLen;
+    float *delayBuf;
+    unsigned int writePos;
+    float gainsL[64];
+    float gainsR[64];
+    unsigned short tapsL[64];
+    unsigned short tapsR[64];
+    unsigned short nextWrapL;
+    unsigned short nextWrapR;
+    unsigned short numTapsL;
+    unsigned short numTapsR;
+} ERUnit_82FE4728;
 
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (786))));
-    r18 = r4;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (784))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r8 = r11;
-    *(unsigned int *)((stack + (36))) = (unsigned int)(r5);
-    r4 = r10;
-    *(unsigned int *)((stack + (44))) = (unsigned int)(r6);
-    if (((r10) >= (r11))) goto L_82FE475C;
-    r11 = r10;
-L_82FE475C:
-    r4 = r7;
-    *(unsigned int *)((stack + (-172))) = (unsigned int)(r7);
-    r19 = (r11 & 0x0000FFFCu);
-    r17 = 0;
-    r21 = -8;
-    r22 = 248;
-    r23 = -4;
-    r24 = 252;
-    r25 = 256;
-    r26 = 4;
-    r27 = 260;
-L_82FE4788:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (780))));
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (782))));
-    r11 = r11 + (262);
-    r7 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = r10 + (326);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r11 = (r11 << 1);
-    r10 = (r10 << 1);
-    r8 = r7 - r8;
-    r11 = (unsigned int)(*(const unsigned short *)(((const char *)(r11) + (int)(r3))));
-    r10 = (unsigned int)(*(const unsigned short *)(((const char *)(r10) + (int)(r3))));
-    r11 = r7 - r11;
-    r10 = r7 - r10;
-    if (((r11) < (r10))) goto L_82FE47C8;
-    r11 = r10;
-L_82FE47C8:
-    if (((r8) >= (r11))) goto L_82FE47D4;
-    r11 = r8;
-L_82FE47D4:
-    r16 = r4;
-    if (((r4) < (r11))) goto L_82FE47E4;
-    r16 = r11;
-L_82FE47E4:
-    if (((r16) < (4))) goto L_82FE4A54;
-    v63 = __vspltisw(0x0);
-    r20 = (r16 >> 2);
-L_82FE47F4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    v62 = *(const __vector4 *)(r18);
-    r18 = r18 + (16);
-    v13 = v63;
-    r10 = (r11 << 2);
-    v0 = v63;
-    r8 = r11 + (4);
-    r28 = r17;
-    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r8);
-    *(__vector4 *)(((const char *)(r10) + (int)(r9))) = v62;
-    if (((r19) == (0))) goto L_82FE4974;
-    r10 = r19 + (-1);
-    r11 = r3 + (650);
-    r8 = (r10 >> 2);
-    r10 = r3 + (20);
-    r8 = r8 + (1);
-    r28 = (r8 << 2);
-    ctr = r8;
-L_82FE4840:
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (-126))));
-    v61 = __lvlx((const void *)(r10), (int)(r21));
-    r6 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (2))));
-    v60 = __lvlx((const void *)(r10), (int)(r22));
-    v11 = __vspltw(v61, 0x0);
-    v9 = __vspltw(v60, 0x0);
-    r30 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (8))));
-    v59 = __lvlx((const void *)(r10), (int)(r23));
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (-124))));
-    v58 = __lvlx((const void *)(r10), (int)(r24));
-    r29 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (4))));
-    v5 = __vspltw(v59, 0x0);
-    v12 = *(const __vector4 *)(((const char *)(r5) + (int)(r9)));
-    v10 = *(const __vector4 *)(((const char *)(r4) + (int)(r9)));
-    v12 = __vmaddfp(v12, v11, v13);
-    v11 = __vmaddfp(v10, v9, v0);
-    *(unsigned short *)((stack + (-176))) = (unsigned short)(r30);
-    v0 = __vspltw(v58, 0x0);
-    r15 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (6))));
-    v57 = __lvlx((const void *)(r10), (int)(0));
-    v6 = *(const __vector4 *)(((const char *)(r31) + (int)(r9)));
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (-122))));
-    v56 = __lvlx((const void *)(r10), (int)(r25));
-    v8 = __vspltw(v57, 0x0);
-    r30 = r6;
-    v13 = *(const __vector4 *)(((const char *)(r5) + (int)(r9)));
-    v10 = __vspltw(v56, 0x0);
-    r14 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (-120))));
-    v55 = __lvlx((const void *)(r10), (int)(r26));
-    r4 = r4 + (4);
-    v9 = *(const __vector4 *)(((const char *)(r31) + (int)(r9)));
-    r31 = r14 + (4);
-    v54 = __lvlx((const void *)(r10), (int)(r27));
-    r30 = r30 + (4);
-    v5 = __vmaddfp(v6, v5, v12);
-    v7 = *(const __vector4 *)(((const char *)(r5) + (int)(r9)));
-    v6 = __vmaddfp(v13, v0, v11);
-    r5 = r8 + (4);
-    r8 = r7 + (4);
-    v13 = __vspltw(v55, 0x0);
-    v0 = __vspltw(v54, 0x0);
-    r29 = r29 + (4);
-    *(unsigned int *)((stack + (-168))) = (unsigned int)(r8);
-    r8 = r15;
-    *(unsigned short *)(((char *)(r11) + (-122))) = (unsigned short)(r4);
-    r8 = r8 + (4);
-    *(unsigned short *)(((char *)(r11) + (-120))) = (unsigned short)(r31);
-    *(unsigned short *)(((char *)(r11) + (2))) = (unsigned short)(r30);
-    r10 = r10 + (16);
-    *(unsigned short *)(((char *)(r11) + (4))) = (unsigned short)(r29);
-    r6 = (unsigned int)(*(const unsigned short *)((stack + (-176))));
-    v11 = *(const __vector4 *)(((const char *)(r15) + (int)(r9)));
-    *(unsigned short *)(((char *)(r11) + (6))) = (unsigned short)(r8);
-    r7 = r6;
-    v8 = __vmaddfp(v7, v8, v5);
-    v10 = __vmaddfp(v9, v10, v6);
-    r7 = r7 + (4);
-    v12 = *(const __vector4 *)(((const char *)(r6) + (int)(r9)));
-    r6 = r5;
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (-168))));
-    *(unsigned short *)(((char *)(r11) + (-126))) = (unsigned short)(r6);
-    *(unsigned short *)(((char *)(r11) + (-124))) = (unsigned short)(r5);
-    *(unsigned short *)(((char *)(r11) + (8))) = (unsigned short)(r7);
-    r11 = (unsigned int)(((char *)(r11) + (8)));
-    v13 = __vmaddfp(v11, v13, v8);
-    v0 = __vmaddfp(v12, v0, v10);
-    if (--ctr != 0) goto L_82FE4840;
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (-172))));
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (36))));
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (44))));
-L_82FE4974:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (784))));
-    r8 = r28;
-    if (((r28) >= (r11))) goto L_82FE49D4;
-    r11 = r28 + (261);
-    r10 = r28 + (3);
-    r11 = (r11 << 1);
-    r7 = (r10 << 2);
-    r10 = r11 + r3;
-    r11 = r7 + r3;
-L_82FE499C:
-    r31 = (unsigned int)(*(const unsigned short *)(((char *)(r10) + (2))));
-    v53 = __lvlx((const void *)(r11), (int)(0));
-    r8 = r8 + (1);
-    r7 = r31;
-    v12 = __vspltw(v53, 0x0);
-    r7 = r7 + (4);
-    r11 = r11 + (4);
-    *(unsigned short *)(((char *)(r10) + (2))) = (unsigned short)(r7);
-    r10 = (unsigned int)(((char *)(r10) + (2)));
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (784))));
-    v11 = *(const __vector4 *)(((const char *)(r31) + (int)(r9)));
-    v13 = __vmaddfp(v11, v12, v13);
-    if (((r8) < (r7))) goto L_82FE499C;
-L_82FE49D4:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (786))));
-    r8 = r28;
-    if (((r28) >= (r11))) goto L_82FE4A34;
-    r11 = r28 + (325);
-    r10 = r28 + (67);
-    r11 = (r11 << 1);
-    r7 = (r10 << 2);
-    r10 = r11 + r3;
-    r11 = r7 + r3;
-L_82FE49FC:
-    r31 = (unsigned int)(*(const unsigned short *)(((char *)(r10) + (2))));
-    v52 = __lvlx((const void *)(r11), (int)(0));
-    r8 = r8 + (1);
-    r7 = r31;
-    v12 = __vspltw(v52, 0x0);
-    r7 = r7 + (4);
-    r11 = r11 + (4);
-    *(unsigned short *)(((char *)(r10) + (2))) = (unsigned short)(r7);
-    r10 = (unsigned int)(((char *)(r10) + (2)));
-    r7 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (786))));
-    v11 = *(const __vector4 *)(((const char *)(r31) + (int)(r9)));
-    v0 = __vmaddfp(v11, v12, v0);
-    if (((r8) < (r7))) goto L_82FE49FC;
-L_82FE4A34:
-    *(__vector4 *)(r5) = v13;
-    r5 = r5 + (16);
-    *(__vector4 *)(r6) = v0;
-    r6 = r6 + (16);
-    r20 = r20 + (-1);
-    *(unsigned int *)((stack + (36))) = (unsigned int)(r5);
-    *(unsigned int *)((stack + (44))) = (unsigned int)(r6);
-    if (((r20) != (0))) goto L_82FE47F4;
-L_82FE4A54:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (780))));
-    r10 = (unsigned int)(*(const unsigned int *)((r3)));
-    r8 = r11 + (262);
-    r11 = (r8 << 1);
-    r7 = (unsigned int)(*(const unsigned short *)(((const char *)(r11) + (int)(r3))));
-    if (((r7) != (r10))) goto L_82FE4AA8;
-    *(unsigned short *)(((const char *)(r11) + (int)(r3))) = (unsigned short)(r17);
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (784))));
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (780))));
-    r8 = r11 + (1);
-    r7 = (r8 & 0xFFFFu);
-    r8 = (unsigned int)((int)r7 / (int)r10);
-    r8 = (unsigned int)((int)r8 * (int)r10);
-    r11 = r11 + (-1);
-    r8 = r7 - r8;
-    r7 = (r10 & ~r11);
-    *(unsigned short *)(((char *)(r3) + (780))) = (unsigned short)(r8);
-L_82FE4AA8:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (782))));
-    r10 = (unsigned int)(*(const unsigned int *)((r3)));
-    r8 = r11 + (326);
-    r11 = (r8 << 1);
-    r7 = (unsigned int)(*(const unsigned short *)(((const char *)(r11) + (int)(r3))));
-    if (((r7) != (r10))) goto L_82FE4AFC;
-    *(unsigned short *)(((const char *)(r11) + (int)(r3))) = (unsigned short)(r17);
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (782))));
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (786))));
-    r8 = r11 + (1);
-    r7 = (r8 & 0xFFFFu);
-    r8 = (unsigned int)((int)r7 / (int)r10);
-    r8 = (unsigned int)((int)r8 * (int)r10);
-    r11 = r11 + (-1);
-    r8 = r7 - r8;
-    r7 = (r10 & ~r11);
-    *(unsigned short *)(((char *)(r3) + (782))) = (unsigned short)(r8);
-L_82FE4AFC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)((r3)));
-    if (((r11) != (r10))) goto L_82FE4B10;
-    *(unsigned int *)(((char *)(r3) + (8))) = (unsigned int)(r17);
-L_82FE4B10:
-    r4 = r4 - r16;
-    *(unsigned int *)((stack + (-172))) = (unsigned int)(r4);
-    if (((r4) != (0))) goto L_82FE4788;
-    return;
+void fn_82FE4728(ERUnit_82FE4728 *self, const float *inBuf, float *outL, float *outR, unsigned int numFrames)
+{
+    unsigned short numR = self->numTapsR;
+    unsigned short numL = self->numTapsL;
+    unsigned short minTaps = (numL < numR) ? numL : numR;
+    unsigned int unrolled = minTaps & 0xfffcU;
+    float *delayBuf = self->delayBuf;
+
+    do {
+        unsigned int delayLen = self->delayLen;
+        unsigned int distL = delayLen - self->tapsL[self->nextWrapL];
+        unsigned int distR = delayLen - self->tapsR[self->nextWrapR];
+        unsigned int distW = delayLen - self->writePos;
+        unsigned int minDist = (distL < distR) ? distL : distR;
+        unsigned int chunk;
+        if (distW < minDist) {
+            minDist = distW;
+        }
+        chunk = (numFrames < minDist) ? numFrames : minDist;
+
+        if (chunk >= 4) {
+            __vector4 vZero = __vspltisw(0);
+            unsigned int vecCount = chunk >> 2;
+            do {
+                __vector4 vIn = *(const __vector4 *)inBuf;
+                __vector4 accL = vZero;
+                __vector4 accR = vZero;
+                unsigned int wPos = self->writePos;
+                unsigned int i = 0;
+
+                inBuf += 4;
+                self->writePos = wPos + 4;
+                *(__vector4 *)(delayBuf + wPos) = vIn;
+
+                for (i = 0; i < unrolled; i += 4) {
+                    __vector4 gL0, gR0, gL1, gR1, gL2, gR2, gL3, gR3;
+                    unsigned short tL0, tR0, tL1, tR1, tL2, tR2, tL3, tR3;
+
+                    tL0 = self->tapsL[i];
+                    gL0 = __vspltw(__lvlx(&self->gainsL[i], 0), 0);
+                    tR0 = self->tapsR[i];
+                    gR0 = __vspltw(__lvlx(&self->gainsR[i], 0), 0);
+                    tL1 = self->tapsL[i + 1];
+                    gL1 = __vspltw(__lvlx(&self->gainsL[i + 1], 0), 0);
+                    tR1 = self->tapsR[i + 1];
+                    gR1 = __vspltw(__lvlx(&self->gainsR[i + 1], 0), 0);
+                    accL = __vmaddfp(*(const __vector4 *)(delayBuf + tL0), gL0, accL);
+                    accR = __vmaddfp(*(const __vector4 *)(delayBuf + tR0), gR0, accR);
+                    accL = __vmaddfp(*(const __vector4 *)(delayBuf + tL1), gL1, accL);
+                    accR = __vmaddfp(*(const __vector4 *)(delayBuf + tR1), gR1, accR);
+
+                    tL2 = self->tapsL[i + 2];
+                    gL2 = __vspltw(__lvlx(&self->gainsL[i + 2], 0), 0);
+                    tR2 = self->tapsR[i + 2];
+                    gR2 = __vspltw(__lvlx(&self->gainsR[i + 2], 0), 0);
+                    tL3 = self->tapsL[i + 3];
+                    gL3 = __vspltw(__lvlx(&self->gainsL[i + 3], 0), 0);
+                    tR3 = self->tapsR[i + 3];
+                    gR3 = __vspltw(__lvlx(&self->gainsR[i + 3], 0), 0);
+                    accL = __vmaddfp(*(const __vector4 *)(delayBuf + tL2), gL2, accL);
+                    accR = __vmaddfp(*(const __vector4 *)(delayBuf + tR2), gR2, accR);
+                    accL = __vmaddfp(*(const __vector4 *)(delayBuf + tL3), gL3, accL);
+                    accR = __vmaddfp(*(const __vector4 *)(delayBuf + tR3), gR3, accR);
+
+                    self->tapsL[i + 2] = (unsigned short)(tL2 + 4);
+                    self->tapsL[i + 3] = (unsigned short)(tL3 + 4);
+                    self->tapsR[i] = (unsigned short)(tR0 + 4);
+                    self->tapsR[i + 1] = (unsigned short)(tR1 + 4);
+                    self->tapsR[i + 2] = (unsigned short)(tR2 + 4);
+                    self->tapsL[i] = (unsigned short)(tL0 + 4);
+                    self->tapsL[i + 1] = (unsigned short)(tL1 + 4);
+                    self->tapsR[i + 3] = (unsigned short)(tR3 + 4);
+                }
+
+                {
+                    unsigned int j;
+                    for (j = i; j < self->numTapsL; ++j) {
+                        unsigned short t = self->tapsL[j];
+                        __vector4 g = __vspltw(__lvlx(&self->gainsL[j], 0), 0);
+                        self->tapsL[j] = (unsigned short)(t + 4);
+                        accL = __vmaddfp(*(const __vector4 *)(delayBuf + t), g, accL);
+                    }
+                    for (j = i; j < self->numTapsR; ++j) {
+                        unsigned short t = self->tapsR[j];
+                        __vector4 g = __vspltw(__lvlx(&self->gainsR[j], 0), 0);
+                        self->tapsR[j] = (unsigned short)(t + 4);
+                        accR = __vmaddfp(*(const __vector4 *)(delayBuf + t), g, accR);
+                    }
+                }
+
+                *(__vector4 *)outL = accL;
+                outL += 4;
+                *(__vector4 *)outR = accR;
+                outR += 4;
+            } while (--vecCount != 0);
+        }
+
+        if (self->tapsL[self->nextWrapL] == self->delayLen) {
+            self->tapsL[self->nextWrapL] = 0;
+            self->nextWrapL = (unsigned short)((unsigned short)(self->nextWrapL + 1) % self->numTapsL);
+        }
+        if (self->tapsR[self->nextWrapR] == self->delayLen) {
+            self->tapsR[self->nextWrapR] = 0;
+            self->nextWrapR = (unsigned short)((unsigned short)(self->nextWrapR + 1) % self->numTapsR);
+        }
+        if (self->writePos == self->delayLen) {
+            self->writePos = 0;
+        }
+
+        numFrames -= chunk;
+    } while (numFrames != 0);
 }

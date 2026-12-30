@@ -1,339 +1,366 @@
-extern int fn_82E27130();
-extern int fn_82E27538();
-extern int fn_82E4FE40();
-extern int fn_82E50BE8();
-extern int fn_82E5C858();
-extern int fn_82E5C890();
-extern int fn_82E5C8C8();
-extern int fn_82E5C8D8();
-extern int fn_82E5CC08();
-extern int fn_82E5CCB0();
-extern int fn_82E5F358();
-extern int fn_82E5FD40();
-extern int fn_82F68CC0();
-extern int fn_82F691F0();
-extern unsigned int iStack_84;
-extern unsigned int iStack_90;
-extern unsigned int lbl_8202E618;
-extern unsigned int lbl_8202E61C;
-extern unsigned int lbl_8202E620;
-extern unsigned int lbl_8202E624;
-extern unsigned int lbl_820ED028;
-extern unsigned int lbl_820ED030;
-extern unsigned int lbl_820ED038;
-extern unsigned int lbl_820ED040;
-extern unsigned int lbl_820ED048;
-extern unsigned int lbl_820ED050;
-extern unsigned int lbl_820ED058;
-extern unsigned int lbl_820ED060;
-extern unsigned int lbl_820F8EB8;
-extern unsigned int lbl_820F8EC0;
-extern unsigned int lbl_820F8EE8;
-extern unsigned int lbl_820F8EF0;
-extern unsigned int lbl_821533D8;
-extern unsigned int lbl_821533E0;
-extern unsigned int lbl_821537A8;
-extern unsigned int lbl_821537B8;
-extern unsigned int lbl_821537C8;
-extern unsigned int lbl_821537D8;
-extern unsigned int lbl_821537E8;
-extern unsigned int lbl_821537F8;
-extern unsigned int lbl_82153808;
-extern unsigned int lbl_82153818;
-extern unsigned int lbl_82153828;
-extern unsigned int lbl_82153830;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
+int memcmp(const void *a, const void *b, unsigned int n);
+#pragma intrinsic(memcmp)
 
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *memset(void *dst, int val, unsigned int n);
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Guid_82E60688 {
+    unsigned int words[4];
+} Guid_82E60688;
 
-__int64 fn_82E60688(int *param_1,unsigned __int64 param_2)
+typedef struct WaveFormatEx_82E60688 {
+    unsigned short wFormatTag; /* 0x00 */
+    unsigned short pad02[7];
+    unsigned short cbSize; /* 0x10 */
+    unsigned short pad12[3];
+    unsigned short nBlockSize; /* 0x18 */
+} WaveFormatEx_82E60688;
 
+typedef struct BitmapInfoHeader_82E60688 {
+    unsigned int biSize;        /* 0x00 (0x30 in VIH) */
+    unsigned int biWidth;       /* 0x04 (0x34 in VIH) */
+    unsigned int biHeight;      /* 0x08 (0x38 in VIH) */
+    unsigned short biPlanes;    /* 0x0c (0x3c in VIH) */
+    unsigned short biBitCount;  /* 0x0e (0x3e in VIH) */
+    unsigned int biCompression; /* 0x10 (0x40 in VIH) */
+    unsigned int biSizeImage;   /* 0x14 (0x44 in VIH) */
+    int biXPelsPerMeter;        /* 0x18 (0x48 in VIH) */
+    int biYPelsPerMeter;        /* 0x1c (0x4c in VIH) */
+    unsigned int biClrUsed;     /* 0x20 (0x50 in VIH) */
+} BitmapInfoHeader_82E60688;
+
+typedef struct VideoInfoHeader_82E60688 {
+    unsigned char pad00[0x30];
+    BitmapInfoHeader_82E60688 bmiHeader; /* 0x30 */
+} VideoInfoHeader_82E60688;
+
+typedef struct AmMediaType_82E60688 {
+    unsigned char pad00[0x2c];
+    Guid_82E60688 formattype; /* 0x2c */
+    unsigned int pad3c;
+    unsigned int cbFormat;   /* 0x40 */
+    unsigned char *pbFormat; /* 0x44 */
+} AmMediaType_82E60688;
+
+typedef struct Output_82E60688 Output_82E60688;
+typedef struct Profile_82E60688 Profile_82E60688;
+typedef struct AudioType_82E60688 AudioType_82E60688;
+
+typedef struct OutputVtbl_82E60688 {
+    void *pad00[34];
+    unsigned int (*GetStreamNumber)(Output_82E60688 *self); /* 0x88 */
+    void *pad8c;
+    int (*GetProfile)(Output_82E60688 *self, Profile_82E60688 **out); /* 0x90 */
+} OutputVtbl_82E60688;
+
+struct Output_82E60688 {
+    const OutputVtbl_82E60688 *vt;
+};
+
+typedef struct ProfileVtbl_82E60688 {
+    int (*QueryInterface)(Profile_82E60688 *self, const void *iid, AudioType_82E60688 **out); /* 0x00 */
+    void *pad04;
+    unsigned int (*Release)(Profile_82E60688 *self); /* 0x08 */
+    void *pad0c[30];
+    int (*GetMajorType)(Profile_82E60688 *self, Guid_82E60688 *out); /* 0x84 */
+    int (*GetFlag88)(Profile_82E60688 *self, int *out);              /* 0x88 */
+    void *pad8c;
+    int (*GetRepresentation)(Profile_82E60688 *self, Guid_82E60688 guid,
+                             AmMediaType_82E60688 **out); /* 0x90 */
+    int (*FreeRepresentation)(Profile_82E60688 *self, Guid_82E60688 guid,
+                              AmMediaType_82E60688 *rep); /* 0x94 */
+} ProfileVtbl_82E60688;
+
+struct Profile_82E60688 {
+    const ProfileVtbl_82E60688 *vt;
+};
+
+typedef struct AudioTypeVtbl_82E60688 {
+    void *pad00[2];
+    unsigned int (*Release)(AudioType_82E60688 *self); /* 0x08 */
+    void *pad0c[35];
+    WaveFormatEx_82E60688 *(*GetAudioFormat)(AudioType_82E60688 *self); /* 0x98 */
+} AudioTypeVtbl_82E60688;
+
+struct AudioType_82E60688 {
+    const AudioTypeVtbl_82E60688 *vt;
+};
+
+extern int fn_82E27130(Guid_82E60688 formattype, VideoInfoHeader_82E60688 *vih);
+extern int fn_82E27538(BitmapInfoHeader_82E60688 *bmi, unsigned int size, void *out, int tmpVal);
+extern void fn_82E4FE40(void *p);
+extern unsigned char *fn_82E50BE8(unsigned int size, int a, int b, int c, int d);
+extern int fn_82E5C858(void *stream, Guid_82E60688 guid);
+extern int fn_82E5C890(void *stream, Guid_82E60688 guid);
+extern int fn_82E5C8C8(void *stream, int v);
+extern int fn_82E5C8D8(void *stream, unsigned int num);
+extern int fn_82E5CC08(void *stream, const void *data, unsigned int size);
+extern int fn_82E5CCB0(void *stream, const void *data, unsigned int size);
+extern int fn_82E5F358(void *bmi);
+extern int fn_82E5FD40(Profile_82E60688 *profile, unsigned int *out);
+
+extern const Guid_82E60688 lbl_8202E618;
+extern const Guid_82E60688 lbl_820ED028;
+extern const Guid_82E60688 lbl_820ED038;
+extern const Guid_82E60688 lbl_820ED048;
+extern const Guid_82E60688 lbl_820ED058;
+extern const Guid_82E60688 lbl_820F8EB8;
+extern const Guid_82E60688 lbl_820F8EE8;
+extern const unsigned char lbl_821531C8[];
+extern const Guid_82E60688 lbl_821533D8;
+extern const Guid_82E60688 lbl_821537A8;
+extern const Guid_82E60688 lbl_821537B8;
+extern const Guid_82E60688 lbl_821537D8;
+extern const Guid_82E60688 lbl_821537E8;
+extern const Guid_82E60688 lbl_821537F8;
+extern const Guid_82E60688 lbl_82153818;
+extern const Guid_82E60688 lbl_82153828;
+
+int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned short uVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  __int64 lVar6;
-  short *psVar7;
-  unsigned int *puVar8;
-  unsigned int *puVar9;
-  unsigned char *pbVar10;
-  char *pcVar11;
-  unsigned char *pbVar12;
-  unsigned int uVar13;
-  unsigned char *pbVar14;
-  char *pcVar15;
-  unsigned int *puVar16;
-  unsigned int uVar17;
-  int iVar18;
-  int *piVar19;
-  int iVar20;
-  int iStack_90;
-  int *piStack_8c;
-  int *piStack_88;
-  int iStack_84;
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  
-  if ((param_1 == (int *)0x0) || ((param_2 & 0xffffffff) == 0)) {
-    return -0x7ff8ffa9;
-  }
-  piStack_8c = (int *)0x0;
-  puVar8 = (unsigned int *)0x0;
-  piStack_88 = (int *)0x0;
-  puVar9 = (unsigned int *)0x0;
-  iStack_90 = 0;
-  uVar5 = (**(int (***)())(*param_1 + 0x88))();
-  lVar6 = fn_82E5C8D8(param_2,uVar5);
-  if ((((-1 < lVar6) && (lVar6 = fn_82E5C8C8(param_2,0), -1 < lVar6)) &&
-      (lVar6 = fn_82E5C890(param_2,lbl_820ED028,lbl_820ED030), -1 < lVar6)) &&
-     ((lVar6 = fn_82E5CCB0(param_2,0,0), -1 < lVar6 &&
-      (lVar6 = (**(int (***)())(*param_1 + 0x90))(param_1,&piStack_8c), -1 < lVar6)))) {
-    if (piStack_8c == (int *)0x0) {
-      lVar6 = -0x3ff2c945;
-    }
-    else {
-      lVar6 = (**(int (***)())(*piStack_8c + 0x90))(piStack_8c,lbl_82153828,lbl_82153830,&iStack_90);
-      if (-1 < lVar6) {
-        uStack_80 = lbl_8202E618;
-        uStack_7c = lbl_8202E61C;
-        uStack_78 = lbl_8202E620;
-        uStack_74 = lbl_8202E624;
-        lVar6 = (**(int (***)())(*piStack_8c + 0x84))(piStack_8c,&uStack_80);
-        if (-1 < lVar6) {
-          pbVar10 = (unsigned char *)&uStack_80;
-          pbVar14 = &lbl_821537A8;
-          do {
-            bVar1 = *pbVar14;
-            bVar2 = *pbVar10;
-            if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-            pbVar14 = pbVar14 + 1;
-            pbVar10 = pbVar10 + 1;
-          } while (pbVar14 != &lbl_821537B8);
-          if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-            lVar6 = fn_82E5C858(param_2,lbl_820ED058,lbl_820ED060);
-            if ((-1 < lVar6) &&
-               (lVar6 = (**(int (***)())*piStack_8c)(piStack_8c,0xffffffff821531c8,&piStack_88),
-               -1 < lVar6)) {
-              psVar7 = (short *)(**(int (***)())(*piStack_88 + 0x98))();
-              if (psVar7 == (short *)0x0) goto LAB_82e60884;
-              lVar6 = fn_82E5CC08(param_2,psVar7,(unsigned __int64)(unsigned short)psVar7[8] + 0x12);
-              if (-1 < lVar6) {
-                iStack_84 = 0;
-                fn_82E5FD40(piStack_8c,&iStack_84);
-                if (*psVar7 == 0x55) {
-                  lVar6 = fn_82E5C890(param_2,lbl_820ED048,lbl_820ED050);
-                  if (-1 < lVar6) {
-                    puVar8 = (unsigned int *)fn_82E50BE8(9,0,0,0,0);
-                    if (puVar8 == (unsigned int *)0x0) goto LAB_82e60908;
-                    uVar3 = psVar7[0xc];
-                    *(unsigned char *)(puVar8 + 2) = 0;
-                    *(unsigned short *)((int)puVar8 + 6) = 1;
-                    *puVar8 = (unsigned int)uVar3;
-                    *(unsigned short *)(puVar8 + 1) = uVar3;
-                    lVar6 = fn_82E5CCB0(param_2,puVar8,9);
-                  }
-                }
-                else {
-                  lVar6 = fn_82E5C890(param_2,lbl_820ED038,lbl_820ED040);
-                  if (-1 < lVar6) {
-                    lVar6 = fn_82E50BE8(8,0,0,0,0);
-                    puVar8 = (unsigned int *)0x0;
-                    if (lVar6 != 0) {
-                    /* WARNING: Subroutine does not return */
-                      fn_82F691F0(lVar6,0,8);
-                    }
-LAB_82e60908:
-                    lVar6 = -0x7ff8fff2;
-                  }
-                }
-              }
-            }
-          }
-          else {
-            pbVar10 = (unsigned char *)&uStack_80;
-            pbVar14 = &lbl_821537B8;
-            do {
-              bVar1 = *pbVar14;
-              bVar2 = *pbVar10;
-              if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-              pbVar14 = pbVar14 + 1;
-              pbVar10 = pbVar10 + 1;
-            } while (pbVar14 != &lbl_821537C8);
-            if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-              if (iStack_90 == 0) {
-                lVar6 = -0x3ff2c945;
-                goto LAB_82e60de8;
-              }
-              lVar6 = fn_82E5C858(param_2,lbl_820F8EB8,lbl_820F8EC0);
-              if (-1 < lVar6) {
-                pbVar12 = (unsigned char *)(iStack_90 + 0x2c);
-                pbVar14 = &lbl_821533D8;
-                pbVar10 = pbVar14;
-                do {
-                  bVar1 = *pbVar12;
-                  bVar2 = *pbVar10;
-                  if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-                  pbVar12 = pbVar12 + 1;
-                  pbVar10 = pbVar10 + 1;
-                } while (pbVar12 != (unsigned char *)(iStack_90 + 0x3c));
-                if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-                  (**(int (***)())(*piStack_8c + 0x94))(piStack_8c,lbl_82153828,lbl_82153830);
-                  iStack_90 = 0;
-                  lVar6 = (**(int (***)())(*piStack_8c + 0x90))
-                                    (piStack_8c,lbl_821533D8,lbl_821533E0,&iStack_90);
-                  if (lVar6 < 0) goto LAB_82e60dbc;
-                }
-                if (0x57 < *(unsigned int *)(iStack_90 + 0x40)) {
-                  pbVar10 = (unsigned char *)(iStack_90 + 0x2c);
-                  do {
-                    bVar1 = *pbVar10;
-                    bVar2 = *pbVar14;
-                    if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-                    pbVar10 = pbVar10 + 1;
-                    pbVar14 = pbVar14 + 1;
-                  } while (pbVar10 != (unsigned char *)(iStack_90 + 0x3c));
-                  if (((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) &&
-                     (iVar4 = *(int *)(iStack_90 + 0x44), iVar4 != 0)) {
-                    lVar6 = fn_82E27130(*(unsigned __int64 *)(iStack_90 + 0x2c),
-                                              *(unsigned __int64 *)(iStack_90 + 0x34),iVar4);
-                    if (-1 < lVar6) {
-                      puVar16 = (unsigned int *)(iVar4 + 0x30);
-                      if (((*(unsigned int *)(iVar4 + 0x30) < 0x1001) &&
-                          (uVar13 = *(unsigned int *)(iVar4 + 0x50), uVar13 < 0x101)) &&
-                         (uVar3 = *(unsigned short *)(iVar4 + 0x3e), uVar3 < 0x81)) {
-                        if (((uVar13 == 0) && (uVar3 < 9)) &&
-                           ((uVar3 != 0 && (*(int *)(iVar4 + 0x40) == 0)))) {
-                          uVar13 = 1 << (uVar3 & 0x3f);
-                        }
-                        uVar13 = uVar13 * 4 + *puVar16;
-                        if (uVar13 < *puVar16) {
-                          lVar6 = -0x7fffbffb;
-                        }
-                        else {
-                          uVar17 = uVar13 + 0x30;
-                          if (*(unsigned int *)(iStack_90 + 0x40) < uVar17) goto LAB_82e60cb0;
-                          iVar18 = *(unsigned int *)(iStack_90 + 0x40) - uVar17;
-                          iVar20 = iVar18 + uVar13;
-                          puVar9 = (unsigned int *)fn_82E50BE8(iVar20 + 0xb,0,0,0,0);
-                          if (puVar9 == (unsigned int *)0x0) goto LAB_82e60908;
-                          piVar19 = (int *)((int)puVar9 + 0xb);
-                          *puVar9 = *(unsigned int *)(iVar4 + 0x34);
-                          puVar9[1] = *(unsigned int *)(iVar4 + 0x38);
-                          *(unsigned char *)(puVar9 + 2) = 2;
-                          *(short *)((int)puVar9 + 9) = (short)iVar20;
-                          fn_82F68CC0(piVar19,puVar16,iVar20);
-                          iStack_84 = 0;
-                          lVar6 = (**(int (***)())(*piStack_8c + 0x88))(piStack_8c,&iStack_84);
-                          if ((-1 < lVar6) &&
-                             ((iStack_84 == 0 ||
-                              (lVar6 = fn_82E27538(puVar16,(unsigned __int64)
-                                                                 *(unsigned int *)(iStack_90 + 0x40) - 0x30,
-                                                         (int)puVar9 + 0x1f,0), -1 < lVar6)))) {
-                            *piVar19 = iVar20;
-                            if (iVar18 != 0) {
-                              fn_82F68CC0((int)puVar9 + (iVar20 - iVar18) + 0xb,
-                                           *(int *)(iStack_90 + 0x44) + uVar17,iVar18);
-                            }
-                            *(unsigned int *)((int)puVar9 + 0x27) = 0;
-                            *(unsigned int *)((int)puVar9 + 0x23) = 0;
-                            lVar6 = fn_82E5F358(piVar19);
-                            if (-1 < lVar6) {
-                              lVar6 = fn_82E5CC08(param_2,puVar9,iVar20 + 0xb);
-                            }
-                          }
-                        }
-                      }
-                      else {
-LAB_82e60cb0:
-                        lVar6 = -0x7ff8ffa9;
-                      }
-                    }
-                    goto LAB_82e60dbc;
-                  }
-                }
-LAB_82e60884:
-                lVar6 = -0x7fff0001;
-              }
-            }
-            else {
-              pbVar10 = (unsigned char *)&uStack_80;
-              pbVar14 = &lbl_821537D8;
-              do {
-                bVar1 = *pbVar14;
-                bVar2 = *pbVar10;
-                if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-                pbVar14 = pbVar14 + 1;
-                pbVar10 = pbVar10 + 1;
-              } while (pbVar14 != &lbl_821537E8);
-              if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-                lVar6 = fn_82E5C858(param_2,lbl_820F8EE8,lbl_820F8EF0);
-              }
-              else {
-                pbVar10 = (unsigned char *)&uStack_80;
-                pbVar14 = &lbl_82153818;
-                do {
-                  bVar1 = *pbVar14;
-                  bVar2 = *pbVar10;
-                  if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-                  pbVar14 = pbVar14 + 1;
-                  pbVar10 = pbVar10 + 1;
-                } while (pbVar14 != &lbl_82153828);
-                if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-                  pbVar10 = (unsigned char *)&uStack_80;
-                  pbVar14 = &lbl_821537F8;
-                  do {
-                    bVar1 = *pbVar14;
-                    bVar2 = *pbVar10;
-                    if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-                    pbVar14 = pbVar14 + 1;
-                    pbVar10 = pbVar10 + 1;
-                  } while (pbVar14 != &lbl_82153808);
-                  if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-                    pcVar11 = (char *)&uStack_80;
-                    pcVar15 = &lbl_821537E8;
-                    do {
-                      if (*pcVar15 != *pcVar11) break;
-                      pcVar15 = pcVar15 + 1;
-                      pcVar11 = pcVar11 + 1;
-                    } while (pcVar15 != &lbl_821537F8);
-                  }
-                }
-                lVar6 = -0x3ff2c560;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-LAB_82e60dbc:
-  if (iStack_90 != 0) {
-    (**(int (***)())(*piStack_8c + 0x94))(piStack_8c,lbl_82153828,lbl_82153830);
-    iStack_90 = 0;
-  }
-LAB_82e60de8:
-  if (piStack_8c != (int *)0x0) {
-    (**(int (***)())(*piStack_8c + 8))();
-    piStack_8c = (int *)0x0;
-  }
-  if (piStack_88 != (int *)0x0) {
-    (**(int (***)())(*piStack_88 + 8))();
-    piStack_88 = (int *)0x0;
-  }
-  if (puVar8 != (unsigned int *)0x0) {
-    fn_82E4FE40(puVar8);
-  }
-  if (puVar9 != (unsigned int *)0x0) {
-    fn_82E4FE40(puVar9);
-  }
-  return lVar6;
-}
+    AmMediaType_82E60688 *pMediaType;
+    Profile_82E60688 *pProfile;
+    AudioType_82E60688 *pAudio;
+    Guid_82E60688 majorType;
+    int tmpVal;
+    unsigned char *pErrorCorr;
+    unsigned char *pVideoData;
+    int hr;
 
+    if (pOutput == 0 || pStream == 0) {
+        return (int)0x80070057;
+    }
+
+    pProfile = 0;
+    pErrorCorr = 0;
+    pAudio = 0;
+    pVideoData = 0;
+    pMediaType = 0;
+
+    hr = fn_82E5C8D8(pStream, pOutput->vt->GetStreamNumber(pOutput));
+    if (hr < 0) {
+        goto done;
+    }
+    hr = fn_82E5C8C8(pStream, 0);
+    if (hr < 0) {
+        goto done;
+    }
+    hr = fn_82E5C890(pStream, lbl_820ED028);
+    if (hr < 0) {
+        goto done;
+    }
+    hr = fn_82E5CCB0(pStream, 0, 0);
+    if (hr < 0) {
+        goto done;
+    }
+    hr = pOutput->vt->GetProfile(pOutput, &pProfile);
+    if (hr < 0) {
+        goto done;
+    }
+    if (pProfile == 0) {
+        hr = (int)0xC00D36BB;
+        goto done;
+    }
+
+    hr = pProfile->vt->GetRepresentation(pProfile, lbl_82153828, &pMediaType);
+    if (hr < 0) {
+        goto done;
+    }
+
+    majorType = lbl_8202E618;
+    hr = pProfile->vt->GetMajorType(pProfile, &majorType);
+    if (hr < 0) {
+        goto done;
+    }
+
+    if (memcmp(&lbl_821537A8, &majorType, sizeof(Guid_82E60688)) == 0) {
+        WaveFormatEx_82E60688 *wfex;
+
+        hr = fn_82E5C858(pStream, lbl_820ED058);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = pProfile->vt->QueryInterface(pProfile, lbl_821531C8, &pAudio);
+        if (hr < 0) {
+            goto done;
+        }
+        wfex = pAudio->vt->GetAudioFormat(pAudio);
+        if (wfex == 0) {
+            hr = (int)0x8000FFFF;
+            goto done;
+        }
+        hr = fn_82E5CC08(pStream, wfex, (unsigned int)wfex->cbSize + 0x12);
+        if (hr < 0) {
+            goto done;
+        }
+        tmpVal = 0;
+        fn_82E5FD40(pProfile, (unsigned int *)&tmpVal);
+        if (wfex->wFormatTag == 0x55) {
+            unsigned short blk;
+
+            hr = fn_82E5C890(pStream, lbl_820ED048);
+            if (hr < 0) {
+                goto done;
+            }
+            pErrorCorr = fn_82E50BE8(9, 0, 0, 0, 0);
+            if (pErrorCorr == 0) {
+                hr = (int)0x8007000E;
+                goto done;
+            }
+            blk = wfex->nBlockSize;
+            pErrorCorr[8] = 0;
+            *(unsigned short *)(pErrorCorr + 6) = 1;
+            *(unsigned int *)(pErrorCorr + 0) = blk;
+            *(unsigned short *)(pErrorCorr + 4) = blk;
+            hr = fn_82E5CCB0(pStream, pErrorCorr, 9);
+        } else {
+            unsigned short blk;
+
+            hr = fn_82E5C890(pStream, lbl_820ED038);
+            if (hr < 0) {
+                goto done;
+            }
+            pErrorCorr = fn_82E50BE8(8, 0, 0, 0, 0);
+            if (pErrorCorr == 0) {
+                hr = (int)0x8007000E;
+                goto done;
+            }
+            memset(pErrorCorr, 0, 8);
+            blk = (unsigned short)tmpVal;
+            pErrorCorr[0] = 1;
+            *(unsigned short *)(pErrorCorr + 3) = blk;
+            *(unsigned short *)(pErrorCorr + 1) = blk;
+            *(unsigned short *)(pErrorCorr + 5) = 1;
+            hr = fn_82E5CCB0(pStream, pErrorCorr, 8);
+        }
+    } else if (memcmp(&lbl_821537B8, &majorType, sizeof(Guid_82E60688)) == 0) {
+        VideoInfoHeader_82E60688 *vih;
+        BitmapInfoHeader_82E60688 *bmi;
+        unsigned int clr;
+        unsigned int bmiSize;
+        unsigned int hdrTotal;
+        unsigned int extraSize;
+        unsigned int totalBmi;
+        unsigned int allocSize;
+        unsigned char *dstBmi;
+
+        if (pMediaType == 0) {
+            hr = (int)0xC00D36BB;
+            goto release_interfaces;
+        }
+        hr = fn_82E5C858(pStream, lbl_820F8EB8);
+        if (hr < 0) {
+            goto done;
+        }
+        if (memcmp(&pMediaType->formattype, &lbl_821533D8, sizeof(Guid_82E60688)) != 0) {
+            pProfile->vt->FreeRepresentation(pProfile, lbl_82153828, pMediaType);
+            pMediaType = 0;
+            hr = pProfile->vt->GetRepresentation(pProfile, lbl_821533D8, &pMediaType);
+            if (hr < 0) {
+                goto done;
+            }
+        }
+        if (pMediaType->cbFormat < 0x58 ||
+            memcmp(&pMediaType->formattype, &lbl_821533D8, sizeof(Guid_82E60688)) != 0) {
+            hr = (int)0x8000FFFF;
+            goto done;
+        }
+        vih = (VideoInfoHeader_82E60688 *)pMediaType->pbFormat;
+        if (vih == 0) {
+            hr = (int)0x8000FFFF;
+            goto done;
+        }
+        hr = fn_82E27130(pMediaType->formattype, vih);
+        if (hr < 0) {
+            goto done;
+        }
+        bmi = &vih->bmiHeader;
+        if (vih->bmiHeader.biSize > 0x1000 || vih->bmiHeader.biClrUsed > 0x100 ||
+            vih->bmiHeader.biBitCount > 0x80) {
+            hr = (int)0x80070057;
+            goto done;
+        }
+        clr = vih->bmiHeader.biClrUsed;
+        if (clr == 0 && vih->bmiHeader.biBitCount <= 8 && vih->bmiHeader.biBitCount != 0 &&
+            vih->bmiHeader.biCompression == 0) {
+            clr = 1u << vih->bmiHeader.biBitCount;
+        }
+        bmiSize = bmi->biSize + clr * 4;
+        if (bmiSize < bmi->biSize) {
+            hr = (int)0x80004005;
+            goto done;
+        }
+        hdrTotal = bmiSize + 0x30;
+        if (hdrTotal > pMediaType->cbFormat) {
+            hr = (int)0x80070057;
+            goto done;
+        }
+        extraSize = pMediaType->cbFormat - hdrTotal;
+        totalBmi = extraSize + bmiSize;
+        allocSize = totalBmi + 0xb;
+        pVideoData = fn_82E50BE8(allocSize, 0, 0, 0, 0);
+        if (pVideoData == 0) {
+            hr = (int)0x8007000E;
+            goto done;
+        }
+        dstBmi = pVideoData + 0xb;
+        *(unsigned int *)(pVideoData + 0) = vih->bmiHeader.biWidth;
+        *(unsigned int *)(pVideoData + 4) = vih->bmiHeader.biHeight;
+        pVideoData[8] = 2;
+        *(unsigned short *)(pVideoData + 9) = (unsigned short)totalBmi;
+        memcpy(dstBmi, bmi, totalBmi);
+
+        tmpVal = 0;
+        hr = pProfile->vt->GetFlag88(pProfile, &tmpVal);
+        if (hr < 0) {
+            goto done;
+        }
+        if (tmpVal != 0) {
+            hr = fn_82E27538(bmi, pMediaType->cbFormat - 0x30, dstBmi + 0x14, 0);
+            if (hr < 0) {
+                goto done;
+            }
+        }
+        *(unsigned int *)(dstBmi + 0) = totalBmi;
+        if (extraSize != 0) {
+            memcpy(pVideoData + (totalBmi - extraSize) + 0xb, pMediaType->pbFormat + hdrTotal, extraSize);
+        }
+        *(unsigned int *)(dstBmi + 0x1c) = 0;
+        *(unsigned int *)(dstBmi + 0x18) = 0;
+        hr = fn_82E5F358(dstBmi);
+        if (hr < 0) {
+            goto done;
+        }
+        hr = fn_82E5CC08(pStream, pVideoData, allocSize);
+    } else if (memcmp(&lbl_821537D8, &majorType, sizeof(Guid_82E60688)) == 0) {
+        hr = fn_82E5C858(pStream, lbl_820F8EE8);
+    } else if (memcmp(&lbl_82153818, &majorType, sizeof(Guid_82E60688)) == 0 ||
+               memcmp(&lbl_821537F8, &majorType, sizeof(Guid_82E60688)) == 0 ||
+               memcmp(&lbl_821537E8, &majorType, sizeof(Guid_82E60688)) == 0) {
+        hr = (int)0xC00D3AA0;
+    } else {
+        hr = (int)0xC00D3AA0;
+    }
+
+done:
+    if (pMediaType != 0) {
+        pProfile->vt->FreeRepresentation(pProfile, lbl_82153828, pMediaType);
+        pMediaType = 0;
+    }
+release_interfaces:
+    if (pProfile != 0) {
+        pProfile->vt->Release(pProfile);
+        pProfile = 0;
+    }
+    if (pAudio != 0) {
+        pAudio->vt->Release(pAudio);
+        pAudio = 0;
+    }
+    if (pErrorCorr != 0) {
+        fn_82E4FE40(pErrorCorr);
+    }
+    if (pVideoData != 0) {
+        fn_82E4FE40(pVideoData);
+    }
+    return hr;
+}

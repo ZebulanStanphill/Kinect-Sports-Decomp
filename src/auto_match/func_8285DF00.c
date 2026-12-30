@@ -1,175 +1,122 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Child_8285DF00 {
+    int f00;
+    float f04[3];
+    float f10;
+} Child_8285DF00;
 
-extern void fn_828114A8();
-extern void fn_82811500();
-extern int fn_828593D0();
-extern int fn_8285A7E8();
-extern int fn_8285A7F8();
-extern unsigned int fn_8285A818();
-extern void fn_8285C838();
-extern void fn_8285C8C0();
-extern void fn_8285C968();
-extern int fn_8285CAA8();
-extern int fn_8285DB68();
-extern int fn_8285DCF0();
-extern void fn_828600E0();
-extern int fn_82862A28();
-extern unsigned int lbl_83211340[];
-extern unsigned int lbl_832115B0[];
+typedef struct Node_8285DF00 {
+    char pad00[0x30];
+    Child_8285DF00 **children; /* 0x30 */
+    unsigned short count;      /* 0x34 */
+    char pad36[0x0a];
+    void *f40; /* 0x40 */
+    int f44;   /* 0x44 */
+    int f48;   /* 0x48 */
+    int f4c;   /* 0x4c */
+} Node_8285DF00;
 
-double fn_8285DF00(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Manager_8285DF00 {
+    char pad000[0x170];
+    unsigned char viewport[0xac]; /* 0x170 */
+    float topLeft[2];             /* 0x21c */
+    float bottomRight[2];         /* 0x224 */
+    char pad22c[0x10];
+    int filter; /* 0x23c */
+    char pad240[0x1c];
+    int table1;               /* 0x25c */
+    int table2;               /* 0x260 */
+    unsigned char f264;       /* 0x264 */
+    unsigned char activeFlag; /* 0x265 */
+    unsigned char enabled;    /* 0x266 */
+} Manager_8285DF00;
+
+extern unsigned char lbl_83211340[];
+extern char lbl_832115B0[];
+
+extern unsigned char fn_82862A28(void *camera);
+extern int fn_8285A7F8(Node_8285DF00 *node, int filter);
+extern void fn_828114A8(int table, int id);
+extern void fn_82811500(int table, int id);
+extern void fn_8285C838(void *obj, void *viewport);
+extern int fn_828593D0(void);
+extern void fn_8285C8C0(Node_8285DF00 *node, int id, const void *viewport, const void *topLeft,
+                        const void *bottomRight, unsigned char useDefaults);
+extern int fn_8285A7E8(Child_8285DF00 *child, int filter);
+extern int fn_8285A818(Child_8285DF00 *child, int filter);
+extern void fn_8285C968(Node_8285DF00 *node, Child_8285DF00 *child, int subId, void **outOther,
+                        void **outSide, int *outFirst, int *outTotal);
+extern int fn_8285CAA8(void *other, Child_8285DF00 *child, void *side, Node_8285DF00 *node, int total,
+                       float *outDist);
+extern int fn_8285DB68(void *camera, float nearLimit, float *bounds, float angle, void *viewport);
+extern void fn_828600E0(void *obj, int filter);
+extern void fn_8285DCF0(unsigned int index, Node_8285DF00 *node, void *viewport, void *topLeft,
+                        void *bottomRight);
+
+void fn_8285DF00(Node_8285DF00 *node, void *viewport, void *topLeft, void *bottomRight, unsigned char force)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f1 = 0.0, f2 = 0.0, f31 = 0.0;
+    void *curViewport = viewport;
+    void *curTopLeft = topLeft;
+    void *curBottomRight = bottomRight;
+    unsigned char active;
+    int id;
+    unsigned short i;
+    Manager_8285DF00 *mgr = (Manager_8285DF00 *)lbl_83211340;
 
-    *(double *)((stack + (-104))) = (double)(f31);
-    r11 = (unsigned int)&lbl_83211340;
-    r10 = (unsigned int)&lbl_832115B0;
-    r30 = r3;
-    r29 = r4;
-    r28 = r5;
-    r27 = r6;
-    r9 = (r7 & 0xFFu);
-    r22 = 0;
-    r24 = r4;
-    r23 = r5;
-    r31 = (unsigned int)&lbl_83211340;
-    r21 = (unsigned int)&lbl_832115B0;
-    if (((r9) != (0))) goto L_8285DF64;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (614))));
-    if (((r11) == (0))) goto L_8285DF64;
-    r3 = r21;
-    r3 = (unsigned int)fn_82862A28(r3);
-    r11 = (r3 & 0xFFu);
-    r11 = r22;
-    if (((r11) == (0))) goto L_8285DF68;
-L_8285DF64:
-    r11 = 1;
-L_8285DF68:
-    r3 = r30;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (572))));
-    r26 = (r11 & 0xFFu);
-    r3 = (unsigned int)fn_8285A7F8(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (608))));
-    r25 = r3;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (76))));
-    r3 = r11;
-    fn_828114A8(r3, r4);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (604))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (68))));
-    fn_828114A8(r3, r4);
-    if (((r26) == (0))) goto L_8285DFD4;
-    r4 = r29;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    fn_8285C838(r3, r4);
-    r3 = (unsigned int)fn_828593D0();
-    if (((r3) == (0))) goto L_8285DFD4;
-    r8 = 0;
-    r7 = r27;
-    r6 = r28;
-    r5 = r29;
-    r4 = r25;
-    r3 = r30;
-    fn_8285C8C0(r3, r4, r5, r6, r7, r8);
-L_8285DFD4:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r30) + (52))));
-    if (((r11) == (0))) goto L_8285E154;
-    r28 = r22;
-L_8285DFEC:
-    if (((r26) != (0))) goto L_8285E124;
-    *(float *)((stack + (92))) = (float)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (48))));
-    r10 = (r28 << 2);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (572))));
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r22);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r22);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r22);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r22);
-    r29 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r11))));
-    r3 = r29;
-    r3 = (unsigned int)fn_8285A7E8(r3, r4);
-    r3 = r29;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (572))));
-    r3 = (unsigned int)fn_8285A818(r3, r4);
-    r5 = r3;
-    r4 = r29;
-    r9 = ((unsigned int)stack) + (80);
-    r8 = ((unsigned int)stack) + (96);
-    r7 = ((unsigned int)stack) + (84);
-    r6 = ((unsigned int)stack) + (88);
-    r3 = r30;
-    fn_8285C968(r3, r4, r5, r6, r7, r8, r9);
-    r8 = ((unsigned int)stack) + (92);
-    r6 = r30;
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r3 = (unsigned int)fn_8285CAA8(r3, r4, r5, r6, r7, r8);
-    if (((r3) != (0))) goto L_8285E0B4;
-L_8285E070:
-    if (((r28) != (0))) goto L_8285E140;
-    r3 = (unsigned int)fn_828593D0();
-    if (((r3) == (0))) goto L_8285E140;
-    r8 = 1;
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-    r4 = r25;
-    r3 = r30;
-    fn_8285C8C0(r3, r4, r5, r6, r7, r8);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    if (((r3) == (0))) goto L_8285E140;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (572))));
-    fn_828600E0(r3);
-    goto L_8285E140;
-L_8285E0B4:
-    r3 = r21;
-    f2 = (double)(*(const float *)(((char *)(r29) + (16))));
-    r5 = r29 + (4);
-    f1 = (double)(*(const float *)((stack + (92))));
-    r7 = r31 + (368);
-    r3 = (unsigned int)fn_8285DB68(r3, f1, r4, f2, r5);
-    if (((r3) == (0))) goto L_8285E070;
-    r11 = 1;
-    r24 = r31 + (368);
-    *(unsigned char *)(((char *)(r31) + (613))) = (unsigned char)(r11);
-    r23 = r31 + (540);
-    r27 = r31 + (548);
-    if (((r28) != (0))) goto L_8285E124;
-    r4 = r31 + (368);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    fn_8285C838(r3, r4);
-    r3 = (unsigned int)fn_828593D0();
-    if (((r3) == (0))) goto L_8285E124;
-    r8 = 0;
-    r7 = r31 + (548);
-    r6 = r31 + (540);
-    r5 = r31 + (368);
-    r4 = r25;
-    r3 = r30;
-    fn_8285C8C0(r3, r4, r5, r6, r7, r8);
-L_8285E124:
-    r7 = r27;
-    r6 = r23;
-    r5 = r24;
-    r4 = r30;
-    r3 = r28;
-    r3 = (unsigned int)fn_8285DCF0(r3, r4, r5);
-    *(unsigned char *)(((char *)(r31) + (613))) = (unsigned char)(r26);
-L_8285E140:
-    r11 = r28 + (1);
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r30) + (52))));
-    r28 = (r11 & 0xFFFFu);
-    if (((r28) < (r10))) goto L_8285DFEC;
-L_8285E154:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (604))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (68))));
-    fn_82811500(r3, r4);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (604))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (72))));
-    fn_828114A8(r3, r4);
-    f31 = (double)(*(const double *)((stack + (-104))));
-    return f1;
+    active = (force != 0) || (mgr->enabled == 0) || (fn_82862A28(lbl_832115B0) != 0);
+    id = fn_8285A7F8(node, mgr->filter);
+    fn_828114A8(mgr->table2, node->f4c);
+    fn_828114A8(mgr->table1, node->f44);
+    if (active) {
+        fn_8285C838(node->f40, viewport);
+        if (fn_828593D0() != 0) {
+            fn_8285C8C0(node, id, viewport, topLeft, bottomRight, 0);
+        }
+    }
+    for (i = 0; i < node->count; i++) {
+        if (!active) {
+            float dist = -1.0f;
+            Child_8285DF00 *child = node->children[i];
+            void *other = 0;
+            void *side = 0;
+            int first = 0;
+            int total = 0;
+            int subId;
+
+            fn_8285A7E8(child, mgr->filter);
+            subId = fn_8285A818(child, mgr->filter);
+            fn_8285C968(node, child, subId, &other, &side, &first, &total);
+            if (fn_8285CAA8(other, child, side, node, total, &dist) == 0) {
+                if (i == 0 && fn_828593D0() != 0) {
+                    fn_8285C8C0(node, id, 0, 0, 0, 1);
+                    if (node->f40 != 0) {
+                        fn_828600E0(node->f40, mgr->filter);
+                    }
+                }
+                continue;
+            }
+            if (fn_8285DB68(lbl_832115B0, dist, child->f04, child->f10, mgr->viewport) == 0) {
+                if (i == 0 && fn_828593D0() != 0) {
+                    fn_8285C8C0(node, id, 0, 0, 0, 1);
+                    if (node->f40 != 0) {
+                        fn_828600E0(node->f40, mgr->filter);
+                    }
+                }
+                continue;
+            }
+            mgr->activeFlag = 1;
+            curViewport = mgr->viewport;
+            curTopLeft = mgr->topLeft;
+            curBottomRight = mgr->bottomRight;
+            if (i == 0) {
+                fn_8285C838(node->f40, mgr->viewport);
+                if (fn_828593D0() != 0) {
+                    fn_8285C8C0(node, id, mgr->viewport, mgr->topLeft, mgr->bottomRight, 0);
+                }
+            }
+        }
+        fn_8285DCF0(i, node, curViewport, curTopLeft, curBottomRight);
+        mgr->activeFlag = active;
+    }
+    fn_82811500(mgr->table1, node->f44);
+    fn_828114A8(mgr->table1, node->f48);
 }

@@ -1,132 +1,59 @@
 #include "xdk/vectorintrinsics.h"
 
-void fn_829F98E0(unsigned int r3, unsigned int r4, unsigned int r5)
-{
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f5, f6, f7, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v12, v13, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr;
+typedef struct Pixel_829F98E0 {
+    unsigned int pad[3];
+    unsigned short label;
+    unsigned short pad2;
+} Pixel_829F98E0;
 
-    r10 = 4800;
-    r11 = r3 + (131072);
-    r11 = r11 + (-15376);
-    r11 = r11 + (12);
-    ctr = r10;
-L_829F98FC:
-    r9 = (unsigned int)(*(const unsigned short *)((r11)));
-    if (((r9) != (r5))) goto L_829F990C;
-    *(unsigned short *)((r11)) = (unsigned short)(r4);
-L_829F990C:
-    r11 = r11 + (16);
-    if (--ctr != 0) goto L_829F98FC;
-    r11 = 0x00000000u;
-    r9 = ((unsigned int)stack) + (-96);
-    r11 = r11 | 0xDC4Cu;
-    r6 = ((unsigned int)stack) + (-96);
-    r10 = r5 + r11;
-    r8 = r4 + r11;
-    r7 = (r10 << 2);
-    r11 = (r8 << 2);
-    r10 = r5 + (13299);
-    r8 = r4 + (13299);
-    r31 = (r10 << 4);
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r3))));
-    r10 = (r8 << 4);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r3))));
-    r29 = 0x00000000u;
-    r10 = r10 + r3;
-    r23 = r4 + (13699);
-    v63 = *(const __vector4 *)(((const char *)(r31) + (int)(r3)));
-    r26 = ((unsigned int)stack) + (-96);
-    *(unsigned __int64 *)((stack + (-96))) = (unsigned __int64)(r30);
-    f0 = (double)(*(const double *)((stack + (-96))));
-    *(unsigned __int64 *)((stack + (-96))) = (unsigned __int64)(r8);
-    f13 = (double)(*(const double *)((stack + (-96))));
-    f12 = (double)(__int64)(f13);
-    v12 = *(const __vector4 *)(r10);
-    f10 = (double)(__int64)(f0);
-    r8 = r29 | 0xDD14u;
-    r24 = 0;
-    r31 = r4 + r8;
-    r30 = r5 + r8;
-    r8 = (r31 << 2);
-    r29 = (r30 << 2);
-    r31 = r4 + (131072);
-    r31 = r31 + (-17480);
-    f11 = ((double)(float)(f12));
-    *(float *)((stack + (-96))) = (float)(f11);
-    v62 = __lvlx((const void *)(r9), (int)(0));
-    f9 = ((double)(float)(f10));
-    *(float *)((stack + (-96))) = (float)(f9);
-    v0 = __vspltw(v62, 0x0);
-    v61 = __lvlx((const void *)(r6), (int)(0));
-    v60 = __vspltw(v61, 0x0);
-    v13 = __vmulfp(v63, v60);
-    r9 = 0x00000000u;
-    r27 = (r31 << 1);
-    r9 = r9 | 0xDE40u;
-    r31 = r4 + (131072);
-    r6 = r5 + r9;
-    r31 = r31 + (-16880);
-    r28 = (r6 << 2);
-    r25 = (r31 << 1);
-    r9 = r4 + r9;
-    r9 = (r9 << 2);
-    v0 = __vmaddfp(v12, v0, v13);
-    *(__vector4 *)(r10) = v0;
-    r30 = (unsigned int)(*(const unsigned int *)(((const char *)(r8) + (int)(r3))));
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r7) + (int)(r3))));
-    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r3))));
-    r6 = r6 + r31;
-    *(unsigned int *)(((const char *)(r11) + (int)(r3))) = (unsigned int)(r6);
-    r6 = (r6 & 0xFFFFFFFFu);
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r29) + (int)(r3))));
-    r31 = r31 + r30;
-    *(unsigned int *)(((const char *)(r8) + (int)(r3))) = (unsigned int)(r31);
-    r8 = (r31 & 0xFFFFFFFFu);
-    r8 = (r8 << 8);
-    r31 = (r8 / r6);
-    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r3))));
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r28) + (int)(r3))));
-    r6 = r8 + r6;
-    *(unsigned int *)(((const char *)(r9) + (int)(r3))) = (unsigned int)(r6);
-    *(unsigned short *)(((const char *)(r27) + (int)(r3))) = (unsigned short)(r31);
-    r6 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r3))));
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r9) + (int)(r3))));
-    r8 = (r9 << 8);
-    r6 = (r8 / r6);
-    r9 = (r23 << 4);
-    *(unsigned short *)(((const char *)(r25) + (int)(r3))) = (unsigned short)(r6);
-    v59 = *(const __vector4 *)(r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r3))));
-    r8 = r5 + (13499);
-    *(unsigned __int64 *)((stack + (-96))) = (unsigned __int64)(r11);
-    r11 = r9 + r3;
-    f8 = (double)(*(const double *)((stack + (-96))));
-    r9 = r4 + (13499);
-    f7 = (double)(__int64)(f8);
-    r6 = (r8 << 4);
-    r9 = (r9 << 4);
-    r5 = r5 + (13699);
-    r9 = r9 + r3;
-    r4 = (r5 << 4);
-    f6 = ((double)(float)(f7));
-    f5 = (double)(float)(f0 / f6);
-    *(float *)((stack + (-96))) = (float)(f5);
-    v58 = __lvlx((const void *)(r26), (int)(0));
-    v57 = __vspltw(v58, 0x0);
-    v56 = __vmulfp(v59, v57);
-    *(__vector4 *)(r10) = v56;
-    *(unsigned int *)(((const char *)(r7) + (int)(r3))) = (unsigned int)(r24);
-    v54 = *(const __vector4 *)(((const char *)(r6) + (int)(r3)));
-    v53 = *(const __vector4 *)(r9);
-    v52 = __vminfp(v53, v54);
-    *(__vector4 *)(r9) = v52;
-    v55 = *(const __vector4 *)(r11);
-    v51 = *(const __vector4 *)(((const char *)(r4) + (int)(r3)));
-    v50 = __vmaxfp(v55, v51);
-    *(__vector4 *)(r11) = v50;
-    return;
+typedef struct Clusters_829F98E0 {
+    unsigned char pad0[0x1c3f0];
+    Pixel_829F98E0 pixels[4800];
+    unsigned char pad1[0x33f30 - 0x2eff0];
+    __vector4 centroid[200];
+    __vector4 minPt[200];
+    __vector4 maxPt[200];
+    unsigned char pad2[0x37130 - 0x364b0];
+    unsigned int count[200];
+    unsigned int sumX[200];
+    unsigned short avgX[200];
+    unsigned int sumY[200];
+    unsigned short avgY[200];
+} Clusters_829F98E0;
+
+static __forceinline __vector4 splat_f32(float v)
+{
+    __vector4 t = __lvlx(&v, 0);
+    return __vspltw(t, 0);
+}
+
+void fn_829F98E0(Clusters_829F98E0 *s, unsigned int dst, unsigned int src)
+{
+    Clusters_829F98E0 *self = s;
+    int i;
+    Pixel_829F98E0 *p = self->pixels;
+    __vector4 cDst;
+    __vector4 cSrc;
+
+    for (i = 0; i < 4800; i++, p++) {
+        if (p->label == src) {
+            p->label = (unsigned short)dst;
+        }
+    }
+
+    cSrc = __vmulfp(self->centroid[src], splat_f32((float)self->count[src]));
+    cDst = __vmaddfp(self->centroid[dst], splat_f32((float)self->count[dst]), cSrc);
+    self->centroid[dst] = cDst;
+
+    self->count[dst] += self->count[src];
+    self->sumX[dst] += self->sumX[src];
+    self->sumY[dst] += self->sumY[src];
+    self->avgX[dst] = (unsigned short)((self->sumX[dst] << 8) / self->count[dst]);
+    self->avgY[dst] = (unsigned short)((self->sumY[dst] << 8) / self->count[dst]);
+
+    self->centroid[dst] = __vmulfp(self->centroid[dst], splat_f32(1.0f / (float)self->count[dst]));
+    self->count[src] = 0;
+
+    s->minPt[dst] = __vminfp(s->minPt[dst], self->minPt[src]);
+    self->maxPt[dst] = __vmaxfp(s->maxPt[dst], self->maxPt[src]);
 }
