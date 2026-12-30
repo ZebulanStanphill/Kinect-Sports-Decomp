@@ -1,213 +1,136 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82644040();
-extern int fn_82645110();
+typedef struct D3DDevice_8263CD40 {
+    unsigned char pad0[0x10];
+    unsigned __int64 dirty0;
+    unsigned __int64 dirty1;
+    unsigned __int64 dirty2;
+    unsigned char pad28[0x08];
+    unsigned int *pRing;
+    unsigned int pad34;
+    unsigned int *pRingLimit;
+    unsigned char pad3c[0x29c0 - 0x3c];
+    unsigned int halfPixelOffset;
+} D3DDevice_8263CD40;
 
-void fn_8263CD40(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10, double f1)
+typedef struct D3DRect_8263CD40 {
+    int x1;
+    int y1;
+    int x2;
+    int y2;
+} D3DRect_8263CD40;
+
+extern unsigned int *fn_82645110(D3DDevice_8263CD40 *device);
+extern void *fn_82644040(D3DDevice_8263CD40 *device, unsigned int dwords, unsigned int flags);
+
+void fn_8263CD40(D3DDevice_8263CD40 *device, unsigned int count, const D3DRect_8263CD40 *rects,
+                 const float *color, float z, unsigned int arg6, unsigned int arg7, unsigned int arg8,
+                 unsigned int arg9)
 {
-    __declspec(align(16)) unsigned char stack_buf[320];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11, r12, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f11, f12, f13, f31;
-    __vector4 v0, v10, v11, v12, v13;
-    unsigned int ctr;
+    unsigned int *pRing = device->pRing;
+    unsigned int dwords;
+    float *vb;
+    unsigned int gpuAddr;
+    __vector4 halfOffset;
+    float c0, c1, c2, c3;
+    unsigned int aaMode;
+    unsigned int aaMask;
 
-    *(double *)((stack + (-96))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (56))));
-    r31 = r3;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (48))));
-    r27 = r4;
-    r25 = r5;
-    f31 = f1;
-    r29 = r6;
-    r28 = r8;
-    r24 = r9;
-    r22 = r10;
-    r23 = r3 + (48);
-    if (((r30) <= (r11))) goto L_8263CD8C;
-    r3 = (unsigned int)fn_82645110();
-    r30 = r3;
-L_8263CD8C:
-    r26 = (unsigned int)((int)r27 * (21));
-    r5 = 4;
-    r4 = r26;
-    r3 = r31;
-    r3 = (unsigned int)fn_82644040(r3, r4, r5);
-    if (((r3) != (0))) goto L_8263CDB0;
-    *(unsigned int *)((r23)) = (unsigned int)(r30);
-    goto L_8263CFEC;
-L_8263CDB0:
-    r11 = (r3 >> 20);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (10688))));
-    r10 = (r3 & 0x1FFFFFFFu);
-    r11 = r11 + (512);
-    r9 = (r9 & 0x1u);
-    r11 = ((r11) & 0x00001000u);
-    r8 = r11 + r10;
-    if (((r9) != (0))) goto L_8263CDDC;
-    v0 = __vspltisw(0x1);
-    v0 = __vcfsx(v0, 0x1);
-    goto L_8263CDE0;
-L_8263CDDC:
-    v0 = __vspltisw(0x0);
-L_8263CDE0:
-    f0 = (double)(*(const float *)((r29)));
-    f13 = (double)(*(const float *)(((char *)(r29) + (4))));
-    f12 = (double)(*(const float *)(((char *)(r29) + (8))));
-    f11 = (double)(*(const float *)(((char *)(r29) + (12))));
-    if (((r27) == (0))) goto L_8263CEA4;
-    r11 = r3 + (12);
-    ctr = r27;
-    r9 = r25;
-L_8263CE04:
-    r7 = 16;
-    v13 = __lvlx((const void *)(r9), (int)(0));
-    r10 = r11 + (-12);
-    r6 = 4;
-    r5 = 28;
-    r4 = 32;
-    v12 = __lvrx((const void *)(r7), (int)(r9));
-    r7 = 56;
-    v13 = __vor(v13, v12);
-    r3 = 60;
-    r9 = r9 + (16);
-    v13 = __vcfsx(v13, 0x0);
-    v13 = __vsubfp(v13, v0);
-    v12 = __vspltw(v13, 0x0);
-    v11 = __vspltw(v13, 0x1);
-    v10 = __vspltw(v13, 0x2);
-    v13 = __vspltw(v13, 0x3);
-    __stvewx(v12, (void *)(r10), (int)(0));
-    __stvewx(v11, (void *)(r10), (int)(4));
-    *(float *)(((char *)(r11) + (-4))) = (float)(f31);
-    *(float *)((r11)) = (float)(f0);
-    *(float *)(((char *)(r11) + (4))) = (float)(f13);
-    *(float *)(((char *)(r11) + (8))) = (float)(f12);
-    *(float *)(((char *)(r11) + (12))) = (float)(f11);
-    __stvewx(v10, (void *)(r10), (int)(28));
-    __stvewx(v11, (void *)(r10), (int)(32));
-    *(float *)(((char *)(r11) + (24))) = (float)(f31);
-    *(float *)(((char *)(r11) + (28))) = (float)(f0);
-    *(float *)(((char *)(r11) + (32))) = (float)(f13);
-    *(float *)(((char *)(r11) + (36))) = (float)(f12);
-    *(float *)(((char *)(r11) + (40))) = (float)(f11);
-    __stvewx(v10, (void *)(r10), (int)(56));
-    __stvewx(v13, (void *)(r10), (int)(60));
-    *(float *)(((char *)(r11) + (52))) = (float)(f31);
-    *(float *)(((char *)(r11) + (56))) = (float)(f0);
-    *(float *)(((char *)(r11) + (60))) = (float)(f13);
-    *(float *)(((char *)(r11) + (64))) = (float)(f12);
-    *(float *)(((char *)(r11) + (68))) = (float)(f11);
-    r11 = r11 + (84);
-    if (--ctr != 0) goto L_8263CE04;
-L_8263CEA4:
-    r11 = 0x00050000u;
-    r10 = r8 | 0x3u;
-    r11 = r11 | 0x4800u;
-    r9 = 0x10000000u;
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r11);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    r11 = 0;
-    r9 = r9 | 0x2u;
-    r8 = 0;
-    r9 = (r9 & 0xFC000003u) | ((((r26 << 2) | (r26 >> 30))) & 0x03FFFFFCu);
-    r7 = 0;
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r10);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    r6 = 0;
-    r10 = 0x00020000u;
-    r5 = 0;
-    r4 = r10 | 0x5000u;
-    r3 = 0;
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r9);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    r29 = 0;
-    r10 = 0x00010000u;
-    r9 = 8961;
-    r26 = r10 | 0x2000u;
-    r10 = ((r28 >> 16) & 0x00000003u);
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r11);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r8);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r7);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r6);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r4);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r5);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r3);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r29);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r26);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r28);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r24);
-    r30 = (unsigned int)(((char *)(r30) + (4)));
-    r11 = r30;
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    if (((r10) != (0))) goto L_8263CF3C;
-    r10 = 0;
-    goto L_8263CF54;
-L_8263CF3C:
-    r10 = 0x00000000u;
-    if (((r10) != (1))) goto L_8263CF50;
-    r10 = r10 | 0x8001u;
-    goto L_8263CF54;
-L_8263CF50:
-    r10 = r10 | 0xC003u;
-L_8263CF54:
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r10 = 8704;
-    r9 = 8712;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (276))));
-    r7 = 0xC0000000u;
-    r6 = 0x00030000u;
-    r7 = r7 | 0x3601u;
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r5 = 17;
-    r10 = (unsigned int)((int)r27 * (int)r6);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r22);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    r10 = (r10 & 0xFFFF0000u) | ((((r5 << 3) | (r5 >> 29))) & 0x0000FFFFu);
-    r12 = 1;
-    r12 = (unsigned int)((unsigned __int64)r12 << 57);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r7);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    *(unsigned int *)((r23)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (16))));
-    r11 = (r11 | r12);
-    r12 = 1;
-    *(unsigned __int64 *)(((char *)(r31) + (16))) = (unsigned __int64)(r11);
-    r12 = (unsigned int)((unsigned __int64)r12 << 56);
-    r11 = (r11 | r12);
-    r12 = 1;
-    *(unsigned __int64 *)(((char *)(r31) + (16))) = (unsigned __int64)(r11);
-    r11 = r11 | 0x800u;
-    r12 = (unsigned int)((unsigned __int64)r12 << 36);
-    *(unsigned __int64 *)(((char *)(r31) + (16))) = (unsigned __int64)(r11);
-    r11 = r11 | 0x8u;
-    *(unsigned __int64 *)(((char *)(r31) + (16))) = (unsigned __int64)(r11);
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (24))));
-    r11 = r11 | 0x80000000u;
-    *(unsigned __int64 *)(((char *)(r31) + (24))) = (unsigned __int64)(r11);
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (32))));
-    r11 = (r11 | r12);
-    *(unsigned __int64 *)(((char *)(r31) + (32))) = (unsigned __int64)(r11);
-L_8263CFEC:
-    f31 = (double)(*(const double *)((stack + (-96))));
-    return;
+    if (pRing > device->pRingLimit) {
+        pRing = fn_82645110(device);
+    }
+
+    dwords = count * 21;
+    vb = (float *)fn_82644040(device, dwords, 4);
+    if (vb == 0) {
+        device->pRing = pRing;
+        return;
+    }
+
+    gpuAddr = ((((unsigned int)vb >> 20) + 0x200) & 0x1000) + ((unsigned int)vb & 0x1FFFFFFFu);
+    if (!(device->halfPixelOffset & 1)) {
+        halfOffset = __vcfsx(__vspltisw(1), 1);
+    } else {
+        halfOffset = __vspltisw(0);
+    }
+
+    c0 = color[0];
+    c1 = color[1];
+    c2 = color[2];
+    c3 = color[3];
+
+    if (count != 0) {
+        unsigned int i;
+        for (i = 0; i < count; ++i) {
+            __vector4 v = __vor(__lvlx(rects, 0), __lvrx(rects, 16));
+            __vector4 vx1, vy1, vx2, vy2;
+            rects++;
+            v = __vsubfp(__vcfsx(v, 0), halfOffset);
+            vx1 = __vspltw(v, 0);
+            vy1 = __vspltw(v, 1);
+            vx2 = __vspltw(v, 2);
+            vy2 = __vspltw(v, 3);
+            __stvewx(vx1, vb, 0);
+            __stvewx(vy1, vb, 4);
+            vb[2] = z;
+            vb[3] = c0;
+            vb[4] = c1;
+            vb[5] = c2;
+            vb[6] = c3;
+            __stvewx(vx2, vb, 28);
+            __stvewx(vy1, vb, 32);
+            vb[9] = z;
+            vb[10] = c0;
+            vb[11] = c1;
+            vb[12] = c2;
+            vb[13] = c3;
+            __stvewx(vx2, vb, 56);
+            __stvewx(vy2, vb, 60);
+            vb[16] = z;
+            vb[17] = c0;
+            vb[18] = c1;
+            vb[19] = c2;
+            vb[20] = c3;
+            vb += 21;
+        }
+    }
+
+    *++pRing = 0x00054800u;
+    *++pRing = gpuAddr | 3u;
+    *++pRing = 0x10000002u | ((dwords & 0x00FFFFFFu) << 2);
+    *++pRing = 0;
+    *++pRing = 0;
+    *++pRing = 0;
+    *++pRing = 0;
+    *++pRing = 0x00025000u;
+    *++pRing = 0;
+    *++pRing = 0;
+    *++pRing = 0;
+    *++pRing = 0x00012000u;
+    *++pRing = arg6;
+    *++pRing = arg7;
+    *++pRing = 0x2301u;
+    aaMode = (arg6 >> 16) & 3u;
+    if (aaMode == 0) {
+        aaMask = 0;
+    } else if (aaMode == 1) {
+        aaMask = 0x8001u;
+    } else {
+        aaMask = 0xC003u;
+    }
+    *++pRing = aaMask;
+    *++pRing = 0x2200u;
+    *++pRing = arg8;
+    *++pRing = 0x2208u;
+    *++pRing = arg9;
+    *++pRing = 0xC0003601u;
+    *++pRing = ((count * 3) << 16) | (17u << 3);
+    device->pRing = pRing;
+
+    device->dirty0 |= (1ULL << 57);
+    device->dirty0 |= (1ULL << 56);
+    device->dirty0 |= 0x800ULL;
+    device->dirty0 |= 0x8ULL;
+    device->dirty1 |= 0x80000000ULL;
+    device->dirty2 |= (1ULL << 36);
 }

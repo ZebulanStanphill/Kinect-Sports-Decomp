@@ -1,235 +1,239 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-#define NAN(x) ((x) != (x))
-extern double _seed_nan;
-extern unsigned int *auStack_f8;
-extern unsigned int fStack_c4;
-extern unsigned int fStack_c8;
-extern unsigned int fStack_cc;
-extern unsigned int fStack_d0;
-extern int fn_82AA66A8();
-extern int fn_82AD1270();
-extern int fn_82AD17B0();
-extern int fn_82AEFCD8();
-extern int fn_82AF4BA8();
-extern int fn_82B86888();
-extern unsigned int lbl_821AAD20;
+typedef struct InstrFlags_82AF9290 {
+    unsigned int pad14 : 18;
+    unsigned int opcode : 7;
+    unsigned int pad0 : 7;
+} InstrFlags_82AF9290;
 
+typedef union InstrWord_82AF9290 {
+    unsigned int rawFlags;
+    InstrFlags_82AF9290 flags;
+} InstrWord_82AF9290;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct Instr_82AF9290 {
+    char pad00[8];
+    InstrWord_82AF9290 info;
+} Instr_82AF9290;
 
-unsigned __int64 fn_82AF9290(unsigned __int64 param_1,int *param_2,int *param_3,int *param_4)
+typedef struct UseFlags_82AF9290 {
+    unsigned int pad28 : 4;
+    unsigned int kind : 3;
+    unsigned int pad13 : 12;
+    unsigned int swizzle : 8;
+    unsigned int modifiers : 5;
+} UseFlags_82AF9290;
 
+typedef union UseWord_82AF9290 {
+    unsigned int rawFlags;
+    UseFlags_82AF9290 flags;
+} UseWord_82AF9290;
+
+typedef struct Use_82AF9290 {
+    UseWord_82AF9290 info;
+    unsigned int pad04;
+    unsigned int pad08;
+    Instr_82AF9290 *value;
+} Use_82AF9290;
+
+typedef union FloatBits_82AF9290 {
+    unsigned int u;
+    float f;
+} FloatBits_82AF9290;
+
+typedef struct Bits_82AF9290 {
+    unsigned int words[1];
+} Bits_82AF9290;
+
+extern void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+extern __declspec(noreturn) void fn_82AA66A8(void *ctx, int code, ...);
+extern void fn_82AD1270(Use_82AF9290 *use, unsigned int mod);
+extern Use_82AF9290 *fn_82AD17B0(void *ctx, Instr_82AF9290 *inst);
+extern void fn_82AEFCD8(Instr_82AF9290 *inst);
+extern unsigned int fn_82AF4BA8(void *ctx, Instr_82AF9290 *inst, unsigned int kind, unsigned int swizzle,
+                                unsigned int modifiers, float *out);
+extern Instr_82AF9290 *fn_82B86888(void *ctx, unsigned int count, float *vals, Bits_82AF9290 bits);
+
+static __forceinline void ClearBits(Bits_82AF9290 *b)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  float fVar3;
-  int iVar4;
-  bool bVar5;
-  bool bVar6;
-  unsigned __int64 uVar7;
-  unsigned int *puVar8;
-  __int64 lVar9;
-  float *pfVar10;
-  float fVar11;
-  unsigned __int64 uVar12;
-  unsigned int uVar14;
-  unsigned __int64 uVar13;
-  unsigned int uVar16;
-  __int64 lVar15;
-  unsigned int uVar17;
-  unsigned int uVar18;
-  unsigned __int64 uVar19;
-  unsigned int uVar20;
-  unsigned int uVar21;
-  unsigned __int64 uVar22;
-  int iVar23;
-  __int64 lVar24;
-  unsigned __int64 uVar25;
-  double dVar26;
-  float afStack_110 [2];
-  unsigned int *apuStack_108 [4];
-  unsigned int auStack_f8 [4];
-  int *apiStack_e8 [6];
-  float fStack_d0;
-  float fStack_cc;
-  float fStack_c8;
-  float fStack_c4;
-  float afStack_c0 [48];
-  
-  puVar8 = (unsigned int *)*param_2;
-  puVar1 = (unsigned int *)*param_3;
-  puVar2 = (unsigned int *)*param_4;
-  uVar21 = puVar8[3];
-  uVar14 = puVar1[3];
-  uVar16 = puVar2[3];
-  uVar20 = *(unsigned int *)(uVar21 + 8) >> 7 & 0x7f;
-  if ((uVar20 == 0x7d) || (bVar5 = false, uVar20 == 0x7c)) {
-    bVar5 = true;
-  }
-  if (bVar5) {
-    uVar20 = *puVar8;
-    fn_82AF4BA8(param_1,uVar21,uVar20 >> 0x19 & 7,uVar20 >> 5 & 0xff,uVar20 & 0x1f,afStack_c0);
-    apuStack_108[0] = puVar8;
-    auStack_f8[0] = uVar21;
-    apiStack_e8[0] = param_2;
-  }
-  uVar20 = (unsigned int)bVar5;
-  uVar21 = *(unsigned int *)(uVar14 + 8) >> 7 & 0x7f;
-  if ((uVar21 == 0x7d) || (bVar6 = false, uVar21 == 0x7c)) {
-    bVar6 = true;
-  }
-  if (bVar6) {
-    uVar21 = *puVar1;
-    fn_82AF4BA8(param_1,uVar14,uVar21 >> 0x19 & 7,uVar21 >> 5 & 0xff,uVar21 & 0x1f,
-                  afStack_c0 + uVar20 * 4);
-    apuStack_108[bVar5] = puVar1;
-    auStack_f8[bVar5] = uVar14;
-    uVar20 = uVar20 + 1;
-    apiStack_e8[bVar5] = param_3;
-  }
-  uVar21 = *(unsigned int *)(uVar16 + 8) >> 7 & 0x7f;
-  if ((uVar21 == 0x7d) || (bVar5 = false, uVar21 == 0x7c)) {
-    bVar5 = true;
-  }
-  uVar21 = uVar20;
-  if (bVar5) {
-    uVar21 = *puVar2;
-    fn_82AF4BA8(param_1,uVar16,uVar21 >> 0x19 & 7,uVar21 >> 5 & 0xff,uVar21 & 0x1f,
-                  afStack_c0 + uVar20 * 4);
-    apuStack_108[uVar20] = puVar2;
-    auStack_f8[uVar20] = uVar16;
-    uVar21 = uVar20 + 1;
-    apiStack_e8[uVar20] = param_4;
-  }
-  if (uVar21 != 1) {
-    uVar14 = 0;
-    uVar16 = 0;
-    lVar24 = 3;
-    do {
-      uVar17 = uVar16 + 3;
-      uVar20 = uVar16 >> 3;
-      uVar18 = uVar16 & 0x1f;
-      uVar16 = uVar16 + 4;
-      uVar14 = ((2 << (uVar17 & 0x1f)) - 1U & *(unsigned int *)((int)afStack_110 + (uVar20 & 0x1ffffffc)) &
-               -1 << uVar18) >> uVar18 | uVar14;
-      lVar24 = lVar24 + -1;
-    } while (lVar24 != 0);
-    if ((uVar14 & 5) == 5) {
-      return 0;
-    }
-    uVar16 = 0;
-    if (uVar21 != 0) {
-      lVar24 = 0;
-      dVar26 = (double)lbl_821AAD20;
-      do {
-        iVar23 = (int)lVar24;
-        if ((*(unsigned int *)(*(int *)((int)auStack_f8 + iVar23) + 8) & 0x3f80) == 16000) {
-          lVar9 = 0;
-          uVar18 = 0;
-          bVar6 = true;
-          bVar5 = false;
-          fStack_d0 = (float)dVar26;
-          fStack_cc = (float)dVar26;
-          uVar20 = **(unsigned int **)((int)apuStack_108 + iVar23) >> 0x19;
-          uVar19 = (unsigned __int64)uVar20 & 7;
-          fStack_c8 = (float)dVar26;
-          fStack_c4 = (float)dVar26;
-          uVar13 = (unsigned __int64)(unsigned int)(1 << (int)uVar19) - 1;
-          if (uVar13 != 0) {
-            pfVar10 = &fStack_d0;
-            do {
-              fVar11 = -(_seed_nan);
-              afStack_110[0] = -(_seed_nan);
-              lVar15 = 0;
-              uVar25 = uVar19;
-              if ((uVar20 & 7) != 0) {
-                do {
-                  if ((((unsigned int)(1 << ((unsigned int)lVar15 & 0x3f)) & uVar13) != 0) &&
-                     (fVar3 = *(float *)((int)afStack_c0 +
-                                        (int)((lVar24 + lVar15 & 0xffffffffU) << 2)),
-                     (unsigned int)fVar3 <= (unsigned int)fVar11)) {
-                    fVar11 = fVar3;
-                  }
-                  lVar15 = lVar15 + 1;
-                  uVar25 = uVar25 - 1;
-                  afStack_110[0] = fVar11;
-                } while (uVar25 != 0);
-              }
-              lVar15 = 0;
-              if ((uVar20 & 7) != 0) {
-                uVar17 = 0;
-                uVar25 = uVar19;
-                do {
-                  uVar12 = (unsigned __int64)(unsigned int)(1 << ((unsigned int)lVar15 & 0x3f));
-                  if (((uVar12 & uVar13) != 0) &&
-                     (*(float *)((int)afStack_c0 + (int)((lVar24 + lVar15 & 0xffffffffU) << 2)) ==
-                      afStack_110[0])) {
-                    uVar13 = uVar13 - uVar12;
-                    uVar18 = uVar18 & ~(3 << (uVar17 & 0x3f)) | (int)lVar9 << (uVar17 & 0x3f);
-                  }
-                  lVar15 = lVar15 + 1;
-                  uVar17 = uVar17 + 2;
-                  uVar25 = uVar25 - 1;
-                } while (uVar25 != 0);
-              }
-              *pfVar10 = afStack_110[0];
-              if ((double)afStack_110[0] <= dVar26) {
-                if ((double)afStack_110[0] < dVar26) {
-                  bVar5 = true;
-                }
-              }
-              else {
-                bVar6 = false;
-              }
-              lVar9 = lVar9 + 1;
-              pfVar10 = pfVar10 + 1;
-            } while ((uVar13 & 0xffffffff) != 0);
-          }
-          uVar7 = fn_82B86888(param_1,lVar9,&fStack_d0,0);
-          *(int *)((int)auStack_f8 + iVar23) = (int)uVar7;
-          uVar22 = 0;
-          if (((uVar14 & 4) != 0) && (uVar22 = 2, bVar5)) {
-            if (!bVar6) {
-                    /* WARNING: Subroutine does not return */
-              fn_82AA66A8(param_1,0x12c0);
-            }
-            uVar22 = 6;
-          }
-          puVar8 = (unsigned int *)fn_82AD17B0(param_1,uVar7);
-          *puVar8 = (unsigned int)(uVar19 << 0x19) | *puVar8 & 0xf1ffffff;
-          fn_82AD1270(puVar8,uVar22);
-          uVar20 = *puVar8;
-          *(unsigned int **)((int)apuStack_108 + iVar23) = puVar8;
-          *puVar8 = (uVar18 & 0xff) << 5 | uVar20 & 0xffffe01f;
-        }
-        uVar16 = uVar16 + 1;
-        lVar24 = lVar24 + 4;
-      } while (uVar16 < uVar21);
-    }
-    puVar8 = apuStack_108[0];
-    if ((2 < uVar21) && ((*apuStack_108[2] & 0x18) != (*apuStack_108[1] & 0x18))) {
-      if ((*apuStack_108[2] & 0x18) != (*apuStack_108[0] & 0x18)) {
-        return 0;
-      }
-      apuStack_108[0] = apuStack_108[1];
-      apuStack_108[1] = puVar8;
-    }
-    if (uVar21 != 0) {
-      iVar23 = 0;
-      do {
-        iVar4 = *(int *)((int)auStack_f8 + iVar23);
-        **(unsigned int **)((int)apiStack_e8 + iVar23) = *(unsigned int *)((int)apuStack_108 + iVar23);
-        if ((*(unsigned int *)(iVar4 + 8) & 0x3f80) == 16000) {
-          fn_82AEFCD8(iVar4);
-          *(unsigned int *)(iVar4 + 8) = *(unsigned int *)(iVar4 + 8) | 0x1000000;
-        }
-        uVar21 = uVar21 - 1;
-        iVar23 = iVar23 + 4;
-      } while (uVar21 != 0);
-    }
-  }
-  return 1;
+    memset(b, 0, sizeof(*b));
 }
 
+static __forceinline unsigned char IsConst(Instr_82AF9290 *inst)
+{
+    unsigned int op = inst->info.flags.opcode;
+    return op == 0x7d || op == 0x7c;
+}
+
+static __forceinline unsigned int GetNibble(Bits_82AF9290 *b, unsigned int idx)
+{
+    unsigned int bit = idx * 4;
+    unsigned int lo = bit & 31;
+    unsigned int hi = (bit + 3) & 31;
+    return (b->words[bit >> 5] & ((2u << hi) - 1) & (~0u << lo)) >> lo;
+}
+
+static __forceinline void OrNibble(Bits_82AF9290 *b, unsigned int idx, unsigned int val)
+{
+    unsigned int bit = idx * 4;
+    b->words[bit >> 5] |= val << (bit & 31);
+}
+
+unsigned char fn_82AF9290(void *ctx, Use_82AF9290 **p0, Use_82AF9290 **p1, Use_82AF9290 **p2)
+{
+    Bits_82AF9290 modes;
+    Use_82AF9290 *uses[3];
+    Instr_82AF9290 *instrs[3];
+    Use_82AF9290 **ptrs[3];
+    float sorted[4];
+    float values[3][4];
+    Use_82AF9290 *u0 = *p0;
+    Use_82AF9290 *u1 = *p1;
+    Use_82AF9290 *u2 = *p2;
+    Instr_82AF9290 *i0 = u0->value;
+    Instr_82AF9290 *i1 = u1->value;
+    Instr_82AF9290 *i2 = u2->value;
+    unsigned int count = 0;
+    unsigned int combined;
+    unsigned int isNeg;
+    unsigned int idx;
+    unsigned int a, b, c;
+
+    ClearBits(&modes);
+
+    if (IsConst(i0)) {
+        unsigned int m = fn_82AF4BA8(ctx, i0, u0->info.flags.kind, u0->info.flags.swizzle,
+                                     u0->info.flags.modifiers, values[0]);
+        OrNibble(&modes, 0, m);
+        uses[0] = u0;
+        instrs[0] = i0;
+        ptrs[0] = p0;
+        count = 1;
+    }
+    if (IsConst(i1)) {
+        c = u1->info.flags.modifiers;
+        b = u1->info.flags.swizzle;
+        a = u1->info.flags.kind;
+        {
+            unsigned int m = fn_82AF4BA8(ctx, i1, a, b, c, values[count]);
+            OrNibble(&modes, count, m);
+            uses[count] = u1;
+            instrs[count] = i1;
+            ptrs[count] = p1;
+            count++;
+        }
+    }
+    if (IsConst(i2)) {
+        c = u2->info.flags.modifiers;
+        b = u2->info.flags.swizzle;
+        a = u2->info.flags.kind;
+        {
+            unsigned int m = fn_82AF4BA8(ctx, i2, a, b, c, values[count]);
+            OrNibble(&modes, count, m);
+            uses[count] = u2;
+            instrs[count] = i2;
+            ptrs[count] = p2;
+            count++;
+        }
+    }
+
+    if (count == 1) {
+        return 1;
+    }
+
+    combined = 0;
+    for (idx = 0; idx < 3; idx++) {
+        combined |= GetNibble(&modes, idx);
+    }
+    if ((combined & 5) == 5) {
+        return 0;
+    }
+
+    isNeg = combined & 4;
+    for (idx = 0; idx < count; idx++) {
+        if (instrs[idx]->info.flags.opcode == 0x7d) {
+            unsigned int ncomp = uses[idx]->info.flags.kind;
+            unsigned int rem = (1u << ncomp) - 1;
+            unsigned int outCount = 0;
+            unsigned int swizzle = 0;
+            unsigned char allNonPos = 1;
+            unsigned char hasNeg = 0;
+            unsigned int mod;
+            Use_82AF9290 *newUse;
+            Bits_82AF9290 zeroBits;
+
+            sorted[0] = 0.0f;
+            sorted[1] = 0.0f;
+            sorted[2] = 0.0f;
+            sorted[3] = 0.0f;
+
+            while (rem != 0) {
+                FloatBits_82AF9290 best;
+                unsigned int j;
+
+                best.u = 0xffffffffu;
+                for (j = 0; j < ncomp; j++) {
+                    if ((rem & (1u << j)) != 0) {
+                        unsigned int curBits = *(unsigned int *)&values[idx][j];
+                        if (curBits <= best.u) {
+                            best.u = curBits;
+                        }
+                    }
+                }
+                for (j = 0; j < ncomp; j++) {
+                    unsigned int bit = 1u << j;
+                    if ((rem & bit) != 0 && *(unsigned int *)&values[idx][j] == best.u) {
+                        rem -= bit;
+                        swizzle = (swizzle & ~(3u << (j * 2))) | (outCount << (j * 2));
+                    }
+                }
+                sorted[outCount] = best.f;
+                if (best.f > 0.0f) {
+                    allNonPos = 0;
+                } else if (best.f < 0.0f) {
+                    hasNeg = 1;
+                }
+                outCount++;
+            }
+
+            ClearBits(&zeroBits);
+            instrs[idx] = fn_82B86888(ctx, outCount, sorted, zeroBits);
+            mod = 0;
+            if (isNeg != 0) {
+                mod = 2;
+                if (hasNeg) {
+                    if (!allNonPos) {
+                        fn_82AA66A8(ctx, 0x12c0);
+                    }
+                    mod = 6;
+                }
+            }
+            newUse = fn_82AD17B0(ctx, instrs[idx]);
+            newUse->info.flags.kind = ncomp;
+            fn_82AD1270(newUse, mod);
+            newUse->info.flags.swizzle = swizzle;
+            uses[idx] = newUse;
+        }
+    }
+
+    if (count > 2 && (uses[2]->info.rawFlags & 0x18) != (uses[1]->info.rawFlags & 0x18)) {
+        if ((uses[2]->info.rawFlags & 0x18) != (uses[0]->info.rawFlags & 0x18)) {
+            return 0;
+        }
+        {
+            Use_82AF9290 *tmp = uses[0];
+            uses[0] = uses[1];
+            uses[1] = tmp;
+        }
+    }
+
+    for (idx = 0; idx < count; idx++) {
+        Instr_82AF9290 *inst = instrs[idx];
+        *ptrs[idx] = uses[idx];
+        if (inst->info.flags.opcode == 0x7d) {
+            fn_82AEFCD8(inst);
+            inst->info.rawFlags |= 0x1000000;
+        }
+    }
+    return 1;
+}

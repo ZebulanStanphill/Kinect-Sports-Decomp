@@ -1,199 +1,158 @@
-#define true 1
-extern int fn_82F63BA0();
-extern int fn_82F68240();
-extern int fn_82F6A4B0();
-extern int fn_82F7F760();
-extern unsigned int lbl_831BBCA8;
+extern int *_errno(void);
+extern void _invalid_parameter_noinfo(void);
+extern char *strrchr(const char *, int);
+extern int fn_82F7F760(const unsigned __int64 *value, char *buffer, unsigned int size, int precision,
+                       int uppercase, int extra);
 
+typedef struct LocaleInfo_82F7F850 {
+    char pad0[0xbc];
+    char **lconv;
+} LocaleInfo_82F7F850;
 
-unsigned __int64
-fn_82F7F850(unsigned __int64 *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             __int64 param_5)
+extern LocaleInfo_82F7F850 *lbl_831BBCA8;
 
+int fn_82F7F850(const unsigned __int64 *value, char *buffer, unsigned int size, int precision, int uppercase)
 {
-  unsigned int *puVar1;
-  char *pcVar2;
-  unsigned char *puVar3;
-  short sVar4;
-  unsigned __int64 uVar5;
-  char cVar7;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar8;
-  char *pcVar10;
-  __int64 lVar9;
-  __int64 lVar11;
-  unsigned __int64 uVar12;
-  unsigned __int64 uVar13;
-  
-  lVar11 = 0x3ff;
-  sVar4 = 0x30;
-  param_4 = ((param_4 & 0xffffffff) >> 0x1f) - 1 & param_4;
-  if ((param_2 & 0xffffffff) == 0) {
-    puVar1 = (unsigned int *)fn_82F68240();
-    *puVar1 = 0x16;
-    fn_82F63BA0();
-    return 0x16;
-  }
-  if ((param_3 & 0xffffffff) == 0) {
-    puVar1 = (unsigned int *)fn_82F68240();
-    uVar12 = 0x16;
-LAB_82f7f8ac:
-    *puVar1 = (int)uVar12;
-    fn_82F63BA0();
-    return uVar12;
-  }
-  puVar3 = (unsigned char *)param_2;
-  *puVar3 = 0;
-  if ((param_3 & 0xffffffff) <= (param_4 + 0xb & 0xffffffff)) {
-    puVar1 = (unsigned int *)fn_82F68240();
-    uVar12 = 0x22;
-    goto LAB_82f7f8ac;
-  }
-  if ((*param_1 >> 0x34 & 0x7ff) == 0x7ff) {
-    if ((int)param_3 == -1) {
-      lVar11 = -1;
-    }
-    else {
-      lVar11 = param_3 - 2;
-    }
-    uVar12 = fn_82F7F760(param_1,param_2 + 2,lVar11,param_4,0,0);
-    if ((int)uVar12 == 0) {
-      if (*(char *)(param_2 + 2) == '-') {
-        *puVar3 = 0x2d;
-        param_2 = param_2 + 1;
-      }
-      *(unsigned char *)param_2 = 0x30;
-      ((unsigned char *)param_2)[1] = (-(param_5 != 0) & 0xe0U) + 0x78;
-      pcVar2 = (char *)fn_82F6A4B0(param_2 + 2,0x65);
-      if (pcVar2 == (char *)0x0) {
-        return 0;
-      }
-      *pcVar2 = (-(param_5 != 0) & 0xe0U) + 0x70;
-      pcVar2[3] = '\0';
-      return 0;
-    }
-    *puVar3 = 0;
-    return uVar12;
-  }
-  if ((*param_1 & 0x8000000000000000) != 0) {
-    *puVar3 = 0x2d;
-    param_2 = param_2 + 1;
-  }
-  puVar3 = (unsigned char *)param_2;
-  *puVar3 = 0x30;
-  puVar3[1] = (-(param_5 != 0) & 0xe0U) + 0x78;
-  uVar13 = -(unsigned __int64)(param_5 != 0) & 0xffffffe0;
-  if ((*param_1 & 0x7ff0000000000000) == 0) {
-    puVar3[2] = 0x30;
-    if ((*param_1 & 0xfffffffffffff) == 0) {
-      lVar11 = 0;
-    }
-    else {
-      lVar11 = 0x3fe;
-    }
-  }
-  else {
-    puVar3[2] = 0x31;
-  }
-  uVar6 = param_2 + 3;
-  param_2 = param_2 + 4;
-  pcVar2 = (char *)uVar6;
-  if ((int)param_4 == 0) {
-    *pcVar2 = '\0';
-  }
-  else {
-    *pcVar2 = *(char *)**(unsigned int **)(lbl_831BBCA8 + 0xbc);
-  }
-  if ((*param_1 & 0xfffffffffffff) != 0) {
-    uVar5 = 0xf000000000000;
-    do {
-      if ((int)param_4 < 1) break;
-      uVar8 = ((*param_1 & uVar5) >> ((__int64)sVar4 & 0x7fU) & 0xffff) + 0x30;
-      if (0x39 < (uVar8 & 0xffff)) {
-        uVar8 = (uVar13 + 0x27 & 0xffff) + (uVar8 & 0xffff) & 0xffff;
-      }
-      sVar4 = sVar4 + -4;
-      *(unsigned char *)param_2 = (char)uVar8;
-      param_2 = param_2 + 1;
-      uVar5 = uVar5 >> 4;
-      param_4 = param_4 - 1;
-    } while (-1 < sVar4);
-    if ((-1 < sVar4) &&
-       (uVar8 = param_2, 8 < ((*param_1 & uVar5) >> ((__int64)sVar4 & 0x7fU) & 0xffff))) {
-      while( true ) {
-        uVar5 = uVar8 - 1;
-        pcVar10 = (char *)uVar5;
-        cVar7 = *pcVar10;
-        if ((cVar7 != 'f') && (cVar7 != 'F')) break;
-        *pcVar10 = '0';
-        uVar8 = uVar5;
-      }
-      if ((uVar5 & 0xffffffff) == (uVar6 & 0xffffffff)) {
-        pcVar10 = (char *)((int)uVar8 + -2);
-        cVar7 = *pcVar10;
-LAB_82f7fb1c:
-        cVar7 = cVar7 + '\x01';
-      }
-      else {
-        if (cVar7 != '9') goto LAB_82f7fb1c;
-        cVar7 = (char)uVar13 + 'a';
-      }
-      *pcVar10 = cVar7;
-    }
-  }
-  if (0 < (int)param_4) {
-    lVar9 = param_2 - 1;
-    uVar13 = param_4;
-    uVar5 = param_4 & 0xffffffff;
-    while (uVar5 != 0) {
-      lVar9 = lVar9 + 1;
-      *(unsigned char *)lVar9 = 0x30;
-      uVar13 = uVar13 - 1;
-      uVar5 = uVar13;
-    }
-    param_2 = param_2 + param_4;
-  }
-  if (*pcVar2 == '\0') {
-    param_2 = uVar6;
-  }
-  pcVar2 = (char *)param_2 + 1;
-  *(char *)param_2 = (-(param_5 != 0) & 0xe0U) + 0x70;
-  lVar11 = (*param_1 >> 0x34 & 0x7ff) - lVar11;
-  if (lVar11 < 0) {
-    *pcVar2 = '-';
-    lVar11 = -lVar11;
-  }
-  else {
-    *pcVar2 = '+';
-  }
-  uVar6 = param_2 + 2;
-  *(char *)uVar6 = '0';
-  uVar13 = uVar6;
-  if (lVar11 < 1000) {
-LAB_82f7fbdc:
-    if (lVar11 < 100) goto LAB_82f7fc08;
-  }
-  else {
-    lVar9 = lVar11 / 1000;
-    lVar11 = lVar11 % 1000;
-    *(char *)uVar6 = (char)lVar9 + '0';
-    uVar13 = param_2 + 3;
-    if ((uVar13 & 0xffffffff) == (uVar6 & 0xffffffff)) goto LAB_82f7fbdc;
-  }
-  lVar9 = lVar11 / 100;
-  lVar11 = lVar11 % 100;
-  *(char *)uVar13 = (char)lVar9 + '0';
-  uVar13 = uVar13 + 1;
-LAB_82f7fc08:
-  pcVar2 = (char *)uVar13;
-  if (((uVar13 & 0xffffffff) != (uVar6 & 0xffffffff)) || (9 < lVar11)) {
-    lVar9 = lVar11 / 10;
-    lVar11 = lVar11 % 10;
-    *pcVar2 = (char)lVar9 + '0';
-    pcVar2 = pcVar2 + 1;
-  }
-  *pcVar2 = (char)lVar11 + '0';
-  pcVar2[1] = '\0';
-  return 0;
-}
+    __int64 bias = 0x3ff;
+    short shift = 48;
+    char *dot;
+    char *p;
+    char *expStart;
+    unsigned short hexDiff;
+    __int64 exp;
 
+    if (precision < 0) {
+        precision = 0;
+    }
+    if (buffer == 0) {
+        *_errno() = 22;
+        _invalid_parameter_noinfo();
+        return 22;
+    }
+    if (size == 0) {
+        *_errno() = 22;
+        _invalid_parameter_noinfo();
+        return 22;
+    }
+    *buffer = '\0';
+    if (size <= (unsigned int)(precision + 11)) {
+        *_errno() = 34;
+        _invalid_parameter_noinfo();
+        return 34;
+    }
+    if (((*value >> 52) & 0x7ff) == 0x7ff) {
+        int err = fn_82F7F760(value, buffer + 2, size == (unsigned int)-1 ? (unsigned int)-1 : size - 2,
+                              precision, 0, 0);
+        if (err != 0) {
+            *buffer = '\0';
+            return err;
+        }
+        if (buffer[2] == '-') {
+            *buffer++ = '-';
+        }
+        *buffer++ = '0';
+        *buffer++ = uppercase ? 'X' : 'x';
+        p = strrchr(buffer, 'e');
+        if (p != 0) {
+            *p++ = uppercase ? 'P' : 'p';
+            p[2] = '\0';
+        }
+        return 0;
+    }
+
+    if ((*value & 0x8000000000000000ULL) != 0) {
+        *buffer++ = '-';
+    }
+    *buffer++ = '0';
+    *buffer++ = uppercase ? 'X' : 'x';
+    hexDiff = (unsigned short)((uppercase ? 'A' : 'a') - '9' - 1);
+
+    if ((*value & 0x7ff0000000000000ULL) == 0) {
+        *buffer++ = '0';
+        if ((*value & 0x000fffffffffffffULL) == 0) {
+            bias = 0;
+        } else {
+            bias = 0x3fe;
+        }
+    } else {
+        *buffer++ = '1';
+    }
+
+    dot = buffer++;
+    if (precision == 0) {
+        *dot = '\0';
+    } else {
+        *dot = **lbl_831BBCA8->lconv;
+    }
+    p = buffer;
+
+    if ((*value & 0x000fffffffffffffULL) > 0) {
+        unsigned __int64 mask = 0x000f000000000000ULL;
+        do {
+            unsigned short digit;
+            if (precision <= 0) {
+                break;
+            }
+            digit = (unsigned short)(((*value & 0x000fffffffffffffULL) & mask) >> shift) + '0';
+            if (digit > '9') {
+                digit += hexDiff;
+            }
+            *p++ = (char)digit;
+            shift -= 4;
+            mask >>= 4;
+            precision--;
+        } while (shift >= 0);
+        if (shift >= 0 && (unsigned short)(((*value & 0x000fffffffffffffULL) & mask) >> shift) > 8) {
+            char *q = p - 1;
+            while (*q == 'f' || *q == 'F') {
+                *q = '0';
+                q--;
+            }
+            if (q != dot) {
+                if (*q == '9') {
+                    *q = (char)(hexDiff + '9' + 1);
+                } else {
+                    (*q)++;
+                }
+            } else {
+                q--;
+                (*q)++;
+            }
+        }
+    }
+
+    while (precision > 0) {
+        *p++ = '0';
+        precision--;
+    }
+
+    if (*dot == '\0') {
+        p = dot;
+    }
+    *p++ = uppercase ? 'P' : 'p';
+    exp = (__int64)((*value >> 52) & 0x7ff) - bias;
+    if (exp >= 0) {
+        *p++ = '+';
+    } else {
+        *p++ = '-';
+        exp = -exp;
+    }
+
+    expStart = p;
+    *p = '0';
+    if (exp >= 1000) {
+        *p++ = (char)(exp / 1000 + '0');
+        exp %= 1000;
+    }
+    if (p != expStart || exp >= 100) {
+        *p++ = (char)(exp / 100 + '0');
+        exp %= 100;
+    }
+    if (p != expStart || exp >= 10) {
+        *p++ = (char)(exp / 10 + '0');
+        exp %= 10;
+    }
+    *p++ = (char)(exp + '0');
+    *p = '\0';
+    return 0;
+}

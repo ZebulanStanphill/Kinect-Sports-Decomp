@@ -1,199 +1,145 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82F4EBC0();
-extern double fn_82F4ED08();
-extern int memcpy();
-extern float lbl_8218E8E8;
-extern float ltcg_pool_0_0f;
+typedef struct Bone_824A7028 {
+    __vector4 pos;
+    char pad10[0x30];
+} Bone_824A7028;
 
-double fn_824A7028(unsigned int r3, unsigned int r4)
+typedef struct Data_824A7028 {
+    char pad00[0x40];
+    Bone_824A7028 *bones; /* 0x40 */
+    char pad44[0x4];
+    unsigned int frame; /* 0x48 */
+} Data_824A7028;
+
+typedef struct Src_824A7028 Src_824A7028;
+
+typedef struct SrcVt_824A7028 {
+    void (*f0)(Src_824A7028 *self, int *a, int *id);
+    void (*f4)(Src_824A7028 *self, int id, Data_824A7028 **out);
+} SrcVt_824A7028;
+
+struct Src_824A7028 {
+    SrcVt_824A7028 *vt;
+};
+
+typedef struct Sample_824A7028 {
+    float time;            /* 0x00 */
+    unsigned int frame;    /* 0x04 */
+    int pad08[2];          /* 0x08 */
+    __vector4 shoulder[2]; /* 0x10 */
+    __vector4 hand[2];     /* 0x30 */
+    __vector4 elbow[2];    /* 0x50 */
+    __vector4 hip[2];      /* 0x70 */
+    float armLen;          /* 0x90 */
+    int valid;             /* 0x94 */
+    int pad98[2];          /* 0x98 */
+} Sample_824A7028;
+
+typedef struct RingInner_824A7028 {
+    Sample_824A7028 *buff;  /* 0x00 */
+    Sample_824A7028 *end;   /* 0x04 */
+    Sample_824A7028 *first; /* 0x08 */
+    Sample_824A7028 *last;  /* 0x0c */
+    unsigned int size;      /* 0x10 */
+} RingInner_824A7028;
+
+typedef struct Ring_824A7028 {
+    int pad00;
+    RingInner_824A7028 inner; /* 0x04 */
+} Ring_824A7028;
+
+typedef struct Self_824A7028 {
+    char pad00[0x3c];
+    Ring_824A7028 *ring; /* 0x3c */
+} Self_824A7028;
+
+extern void *fn_82F4EBC0(unsigned char id);
+extern float fn_82F4ED08(void *obj);
+
+static __forceinline __vector4 Vec3Length_824A7028(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[640];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13, v77;
-    unsigned int ctr = 0;
-    unsigned int cr6 = 0;
+    __vector4 lenSq = __vmsum3fp(v, v);
+    __vector4 zero = __vspltisw(0);
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 rsqrt = __vrsqrtefp(lenSq);
+    __vector4 rsqrtSq = __vmulfp(rsqrt, rsqrt);
+    __vector4 halfLenSq = __vmulfp(lenSq, half);
+    __vector4 zeroMask = __vcmpeqfp(lenSq, zero);
+    __vector4 corr = __vnmsubfp(halfLenSq, rsqrtSq, half);
+    rsqrt = __vmaddfp(rsqrt, corr, rsqrt);
+    return __vsel(__vmulfp(lenSq, rsqrt), lenSq, zeroMask);
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r31 = r3;
-    r30 = r4;
-    r3 = r4;
-    r5 = ((unsigned int)stack) + (84);
-    r4 = ((unsigned int)stack) + (88);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r5 = ((unsigned int)stack) + (80);
-    r3 = r30;
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r22 = 0;
-    r10 = 256;
-    v0 = __vpermwi(v77, 24);
-    r9 = 512;
-    r8 = 320;
-    r7 = 576;
-    r6 = 448;
-    r5 = 704;
-    r4 = 768;
-    r3 = 1024;
-    r30 = ((unsigned int)stack) + (144);
-    r29 = ((unsigned int)stack) + (160);
-    r28 = ((unsigned int)stack) + (208);
-    r27 = ((unsigned int)stack) + (224);
-    r26 = ((unsigned int)stack) + (176);
-    r25 = ((unsigned int)stack) + (192);
-    r24 = ((unsigned int)stack) + (240);
-    r23 = ((unsigned int)stack) + (256);
-    r22 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
-    r11 = r22;
-    v13 = *(const __vector4 *)(r22);
-    v12 = *(const __vector4 *)(((const char *)(r22) + (256)));
-    v13 = __vpermwi(v13, 24);
-    v11 = *(const __vector4 *)(((const char *)(r22) + (512)));
-    v10 = *(const __vector4 *)(((const char *)(r22) + (320)));
-    v9 = *(const __vector4 *)(((const char *)(r22) + (576)));
-    v8 = *(const __vector4 *)(((const char *)(r22) + (448)));
-    v0 = __vcmpeqfpR(v13, v0, &cr6);
-    v7 = *(const __vector4 *)(((const char *)(r22) + (704)));
-    v0 = *(const __vector4 *)(((const char *)(r22) + (768)));
-    v13 = *(const __vector4 *)(((const char *)(r22) + (1024)));
-    *(__vector4 *)(r30) = v12;
-    *(__vector4 *)(r29) = v11;
-    *(__vector4 *)(r28) = v10;
-    *(__vector4 *)(r27) = v9;
-    *(__vector4 *)(r26) = v8;
-    *(__vector4 *)(r25) = v7;
-    *(__vector4 *)(r24) = v0;
-    *(__vector4 *)(r23) = v13;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    v0 = __vspltisw(0x1);
-    r8 = (~(r11 | r11));
-    v9 = __vspltisw(0x0);
-    r10 = 2;
-    r11 = ((unsigned int)stack) + (208);
-    v0 = __vcfsx(v0, 0x1);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    *(unsigned int *)((stack + (276))) = (unsigned int)(r8);
-    *(float *)((stack + (272))) = (float)(f0);
-    ctr = r10;
-L_824A7148:
-    r10 = -32;
-    v13 = *(const __vector4 *)(r11);
-    r9 = ((unsigned int)stack) + (112);
-    r8 = -64;
-    r7 = ((unsigned int)stack) + (96);
-    v12 = *(const __vector4 *)(((const char *)(r11) + (-32)));
-    v13 = __vsubfp(v12, v13);
-    v6 = __vmsum3fp(v13, v13);
-    v13 = __vrsqrtefp(v6);
-    v12 = __vmulfp(v6, v0);
-    v7 = __vcmpeqfp(v6, v9);
-    v11 = __vmulfp(v13, v13);
-    v8 = __vnmsubfp(v12, v11, v0);
-    v13 = __vmaddfp(v13, v8, v13);
-    v13 = __vmulfp(v6, v13);
-    v12 = __vsel(v13, v6, v7);
-    *(__vector4 *)(r9) = v12;
-    f13 = (double)(*(const float *)((stack + (112))));
-    f0 = (double)(float)(f13 + f0);
-    *(float *)((stack + (272))) = (float)(f0);
-    v13 = *(const __vector4 *)(r11);
-    v12 = *(const __vector4 *)(((const char *)(r11) + (-64)));
-    v13 = __vsubfp(v12, v13);
-    v6 = __vmsum3fp(v13, v13);
-    r11 = r11 + (16);
-    v13 = __vrsqrtefp(v6);
-    v10 = __vmulfp(v6, v0);
-    v8 = __vcmpeqfp(v6, v9);
-    v11 = __vmulfp(v13, v13);
-    v7 = __vnmsubfp(v10, v11, v0);
-    v13 = __vmaddfp(v13, v7, v13);
-    v13 = __vmulfp(v6, v13);
-    v11 = __vsel(v13, v6, v8);
-    *(__vector4 *)(r7) = v11;
-    f13 = (double)(*(const float *)((stack + (96))));
-    f0 = (double)(float)(f13 + f0);
-    *(float *)((stack + (272))) = (float)(f0);
-    if (--ctr != 0) goto L_824A7148;
-    r11 = (unsigned int)&lbl_8218E8E8;
-    r3 = 0;
-    f13 = (double)(*(const float *)((&lbl_8218E8E8)));
-    f0 = (double)(float)(f0 * f13);
-    *(float *)((stack + (272))) = (float)(f0);
-    r3 = (unsigned int)fn_82F4EBC0(r3, r4, r5);
-    f1 = fn_82F4ED08(r3);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (60))));
-    *(float *)((stack + (128))) = (float)(f1);
-    r7 = 160;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (72))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r6);
-    if (((r10) == (0))) goto L_824A7260;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r10 = r10 + (-1);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r5 = r9 - r8;
-    r5 = (unsigned int)((int)r5 / (int)r7);
-    if (((int)(r10) < (int)(r5))) goto L_824A724C;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r9 = r9 - r5;
-    r9 = (unsigned int)((int)r9 / (int)r7);
-    r10 = r10 - r9;
-L_824A724C:
-    r10 = (unsigned int)((int)r10 * (160));
-    r10 = r10 + r8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    if (((r10) == (r6))) goto L_824A7308;
-L_824A7260:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r31 = r11 + (4);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    r10 = r9 - r10;
-    r10 = (unsigned int)((int)r10 / (int)r7);
-    if (((r10) != (r11))) goto L_824A72C4;
-    if (((r11) == (0))) goto L_824A7308;
-    r4 = ((unsigned int)stack) + (128);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r5 = 160;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = r11 + (160);
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r11) != (r10))) goto L_824A72B8;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-L_824A72B8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r11);
-    goto L_824A7308;
-L_824A72C4:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    if (((r3) == (0))) goto L_824A72DC;
-    r4 = ((unsigned int)stack) + (128);
-    r5 = 160;
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-L_824A72DC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r11 = r11 + (160);
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    if (((r11) != (r10))) goto L_824A72FC;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    *(unsigned int *)(((char *)(r31) + (12))) = (unsigned int)(r11);
-L_824A72FC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r31) + (16))) = (unsigned int)(r11);
-L_824A7308:
-    return f1;
+static __forceinline int Vec3NotEqual_824A7028(__vector4 a, __vector4 b)
+{
+    unsigned int cr;
+    __vector4 pa = __vpermwi(a, 0x18);
+    __vector4 pb = __vpermwi(b, 0x18);
+    __vcmpeqfpR(pa, pb, &cr);
+    return (cr & 0x80) == 0;
+}
+
+static __forceinline void Increment_824A7028(RingInner_824A7028 *r, Sample_824A7028 **p)
+{
+    if (++(*p) == r->end)
+        *p = r->buff;
+}
+
+static __forceinline void PushBack_824A7028(RingInner_824A7028 *r, const Sample_824A7028 *item)
+{
+    if ((unsigned int)(r->end - r->buff) == r->size) {
+        if (r->size == 0)
+            return;
+        *r->last = *item;
+        Increment_824A7028(r, &r->last);
+        r->first = r->last;
+    } else {
+        if (r->last != 0)
+            *r->last = *item;
+        Increment_824A7028(r, &r->last);
+        r->size++;
+    }
+}
+
+void fn_824A7028(Self_824A7028 *self, Src_824A7028 *src)
+{
+    int a;
+    int id;
+    Data_824A7028 *data;
+    Sample_824A7028 sample;
+    int i;
+    Ring_824A7028 *ring;
+
+    src->vt->f0(src, &a, &id);
+    src->vt->f4(src, id, &data);
+    sample.shoulder[0] = data->bones[4].pos;
+    sample.shoulder[1] = data->bones[8].pos;
+    sample.elbow[0] = data->bones[5].pos;
+    sample.elbow[1] = data->bones[9].pos;
+    sample.hand[0] = data->bones[7].pos;
+    sample.hand[1] = data->bones[11].pos;
+    sample.hip[0] = data->bones[12].pos;
+    sample.hip[1] = data->bones[16].pos;
+    sample.valid = Vec3NotEqual_824A7028(data->bones[0].pos, __VMXGetReg(77));
+    sample.armLen = 0.0f;
+    for (i = 0; i < 2; i++) {
+        sample.armLen += Vec3Length_824A7028(__vsubfp(sample.hand[i], sample.elbow[i])).vector4_f32[0];
+        sample.armLen += Vec3Length_824A7028(__vsubfp(sample.shoulder[i], sample.elbow[i])).vector4_f32[0];
+    }
+    sample.armLen *= 0.5f;
+    sample.time = fn_82F4ED08(fn_82F4EBC0(0));
+    sample.frame = data->frame;
+
+    ring = self->ring;
+    if (ring->inner.size != 0) {
+        int idx = (int)ring->inner.size - 1;
+        int tail = (int)(ring->inner.end - ring->inner.first);
+        if (idx >= tail) {
+            idx -= (int)(ring->inner.end - ring->inner.buff);
+        }
+        if (ring->inner.first[idx].frame == sample.frame)
+            return;
+    }
+    PushBack_824A7028(&ring->inner, &sample);
 }

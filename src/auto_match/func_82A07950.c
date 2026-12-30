@@ -1,192 +1,149 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int memset();
+typedef struct Entry_82A07950 {
+    __vector4 points[6];
+    unsigned int flags[4];
+    __vector4 vectors[2];
+    unsigned int values[21];
+    unsigned int first, last, count;
+    unsigned char buffer[256];
+} Entry_82A07950;
 
-void fn_82A07950(unsigned int r3)
+typedef struct Range_82A07950 {
+    float low, high;
+} Range_82A07950;
+
+typedef struct History_82A07950 {
+    float sum, average;
+    unsigned int count, index;
+    float data[200];
+} History_82A07950;
+
+typedef struct ShortHistory_82A07950 {
+    float sum, average;
+    unsigned int count, index;
+    float data[30];
+} ShortHistory_82A07950;
+
+typedef struct State_82A07950 {
+    unsigned char buf0[0x140];     /* 0x0000 */
+    unsigned char buf1[0x140];     /* 0x0140 */
+    unsigned char buf2[0x140];     /* 0x0280 */
+    __vector4 vec3c0;              /* 0x03c0 */
+    __vector4 basis[4];            /* 0x03d0 */
+    unsigned int buf3[31];         /* 0x0410 */
+    unsigned int pad48c;           /* 0x048c */
+    Entry_82A07950 entries[31];    /* 0x0490 */
+    Range_82A07950 ranges[10];     /* 0x40a0 */
+    unsigned char buf40f0[80];     /* 0x40f0 */
+    float f4140;                   /* 0x4140 */
+    unsigned int pad4144;          /* 0x4144 */
+    unsigned int u4148;            /* 0x4148 */
+    unsigned int u414c;            /* 0x414c */
+    unsigned int u4150;            /* 0x4150 */
+    History_82A07950 histories[6]; /* 0x4154 */
+    unsigned int counters[10];     /* 0x5474 */
+    unsigned int count;            /* 0x549c */
+    unsigned int u54a0;            /* 0x54a0 */
+    unsigned int pad54a4;          /* 0x54a4 */
+    unsigned int u54a8;            /* 0x54a8 */
+    float f54ac;                   /* 0x54ac */
+    float f54b0;                   /* 0x54b0 */
+    unsigned int u54b4;            /* 0x54b4 */
+    ShortHistory_82A07950 recent;  /* 0x54b8 */
+    unsigned int u5540;            /* 0x5540 */
+} State_82A07950;
+
+extern void *memset(void *dst, int value, unsigned int size);
+
+static __forceinline void ResetHistory(History_82A07950 *h)
 {
-    __declspec(align(16)) unsigned char stack_buf[320];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r8, r9, r10, r11, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f30, f31;
-    __vector4 v127;
-    unsigned int ctr;
+    h->sum = 0.0f;
+    h->average = 0.0f;
+    h->count = 0;
+    h->index = 0;
+    memset(h->data, 0, sizeof(h->data));
+}
 
-    *(double *)((stack + (-88))) = (double)(f30);
-    *(double *)((stack + (-80))) = (double)(f31);
-    r29 = 0;
-    r5 = 320;
-    r4 = 0;
-    *(unsigned int *)(((char *)(r3) + (16712))) = (unsigned int)(r29);
-    r31 = r3;
-    *(unsigned int *)(((char *)(r3) + (16716))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r4, r5);
-    r5 = 320;
-    r4 = 0;
-    r3 = r31 + (320);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r5 = 320;
-    r4 = 0;
-    r3 = r31 + (640);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r5 = 124;
-    r4 = 0;
-    r3 = r31 + (1040);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r10 = 10;
-    r11 = r31 + (16616);
-    r9 = r29;
-    ctr = r10;
-L_82A079C8:
-    if (--ctr != 0) goto L_82A079C8;
-    v127 = __vspltisw(0x0);
-    r30 = r31 + (1200);
-    r27 = 31;
-    r11 = -32;
-    r10 = -16;
-    *(float *)(((char *)(r31) + (16544))) = (float)(f31);
-    r9 = 16;
-    r8 = 32;
-    *(float *)(((char *)(r31) + (16552))) = (float)(f31);
-    r24 = 48;
-    *(float *)(((char *)(r31) + (16548))) = (float)(f30);
-    r25 = 80;
-    *(float *)(((char *)(r31) + (16556))) = (float)(f30);
-    r26 = 96;
-    *(float *)(((char *)(r31) + (16560))) = (float)(f31);
-    r28 = -1;
-    *(float *)(((char *)(r31) + (16564))) = (float)(f30);
-    *(float *)(((char *)(r31) + (16568))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16572))) = (float)(f30);
-    *(float *)(((char *)(r31) + (16576))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16580))) = (float)(f30);
-    *(float *)(((char *)(r31) + (16584))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16588))) = (float)(f30);
-    *(float *)(((char *)(r31) + (16592))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16596))) = (float)(f30);
-    *(float *)(((char *)(r31) + (16600))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16604))) = (float)(f30);
-    *(float *)(((char *)(r31) + (16608))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16612))) = (float)(f30);
-    *(float *)(((char *)(r31) + (16616))) = (float)(f31);
-    *(float *)(((char *)(r31) + (16620))) = (float)(f30);
-L_82A07A5C:
-    *(__vector4 *)(((const char *)(r30) + (int)(r10))) = v127;
-    r10 = 10;
-    *(__vector4 *)(((const char *)(r30) + (int)(r11))) = v127;
-    *(unsigned int *)(((char *)(r30) + (64))) = (unsigned int)(r29);
-    *(__vector4 *)(r30) = v127;
-    *(unsigned int *)(((char *)(r30) + (68))) = (unsigned int)(r29);
-    *(__vector4 *)(((const char *)(r30) + (int)(r9))) = v127;
-    *(unsigned int *)(((char *)(r30) + (72))) = (unsigned int)(r29);
-    *(__vector4 *)(((const char *)(r30) + (int)(r8))) = v127;
-    *(unsigned int *)(((char *)(r30) + (76))) = (unsigned int)(r29);
-    ctr = r10;
-    *(__vector4 *)(((const char *)(r30) + (int)(r24))) = v127;
-    *(__vector4 *)(((const char *)(r30) + (int)(r25))) = v127;
-    r11 = r30 + (104);
-    *(__vector4 *)(((const char *)(r30) + (int)(r26))) = v127;
-    r10 = r29;
-L_82A07A9C:
-    if (--ctr != 0) goto L_82A07A9C;
-    r5 = 256;
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r10);
-    r4 = 0;
-    r3 = r30 + (208);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    *(unsigned int *)(((char *)(r30) + (204))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r30) + (196))) = (unsigned int)(r28);
-    r27 = r27 + (-1);
-    *(unsigned int *)(((char *)(r30) + (200))) = (unsigned int)(r28);
-    r11 = -32;
-    r30 = r30 + (496);
-    r10 = -16;
-    r9 = 16;
-    r8 = 32;
-    if (((r27) != (0))) goto L_82A07A5C;
-    r10 = 960;
-    *(float *)(((char *)(r31) + (16704))) = (float)(f31);
-    r11 = r31 + (20804);
-    *(unsigned int *)(((char *)(r31) + (16720))) = (unsigned int)(r29);
-    r5 = 800;
-    r4 = 0;
-    r3 = r11 + (16);
-    *(__vector4 *)(((const char *)(r31) + (960))) = v127;
-    *(unsigned int *)(((char *)(r31) + (20812))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (20804))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (20816))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (20808))) = (float)(f31);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (16724);
-    *(float *)(((char *)(r31) + (16724))) = (float)(f31);
-    r5 = 800;
-    *(float *)(((char *)(r31) + (16728))) = (float)(f31);
-    r4 = 0;
-    *(unsigned int *)(((char *)(r31) + (16732))) = (unsigned int)(r29);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (16736))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (17540);
-    r5 = 800;
-    *(float *)(((char *)(r31) + (17540))) = (float)(f31);
-    r4 = 0;
-    *(float *)(((char *)(r31) + (17544))) = (float)(f31);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (17548))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (17552))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (18356);
-    r5 = 800;
-    *(float *)(((char *)(r31) + (18356))) = (float)(f31);
-    r4 = 0;
-    *(float *)(((char *)(r31) + (18360))) = (float)(f31);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (18364))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (18368))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (19172);
-    r5 = 800;
-    *(float *)(((char *)(r31) + (19172))) = (float)(f31);
-    r4 = 0;
-    *(float *)(((char *)(r31) + (19176))) = (float)(f31);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (19180))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (19184))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = r31 + (19988);
-    r5 = 800;
-    *(float *)(((char *)(r31) + (19988))) = (float)(f31);
-    r4 = 0;
-    *(float *)(((char *)(r31) + (19992))) = (float)(f31);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (19996))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (20000))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r11 = 10;
-    r10 = r31 + (21620);
-    *(unsigned int *)(((char *)(r31) + (21660))) = (unsigned int)(r29);
-    r9 = r29;
-    r10 = r10 + (-4);
-    ctr = r11;
-L_82A07BE0:
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_82A07BE0;
-    r11 = r31 + (21688);
-    *(float *)(((char *)(r31) + (21676))) = (float)(f30);
-    r5 = 120;
-    *(float *)(((char *)(r31) + (21680))) = (float)(f31);
-    r4 = 0;
-    *(unsigned int *)(((char *)(r31) + (21664))) = (unsigned int)(r29);
-    r3 = r11 + (16);
-    *(unsigned int *)(((char *)(r31) + (21672))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (21824))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (21684))) = (unsigned int)(r29);
-    *(float *)(((char *)(r31) + (21688))) = (float)(f31);
-    *(float *)(((char *)(r31) + (21692))) = (float)(f31);
-    *(unsigned int *)(((char *)(r31) + (21696))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (21700))) = (unsigned int)(r29);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    f30 = (double)(*(const double *)((stack + (-88))));
-    f31 = (double)(*(const double *)((stack + (-80))));
-    return;
+static __forceinline void ResetRecent(ShortHistory_82A07950 *h)
+{
+    h->sum = 0.0f;
+    h->average = 0.0f;
+    h->count = 0;
+    h->index = 0;
+    memset(h->data, 0, sizeof(h->data));
+}
+
+static __forceinline void ClearWords(unsigned int *p, unsigned int n)
+{
+    memset(p, 0, n);
+}
+
+static __forceinline void ResetRange(Range_82A07950 *r)
+{
+    r->low = 0.0f;
+    r->high = 1.0f;
+}
+
+void fn_82A07950(State_82A07950 *self)
+{
+    Entry_82A07950 *entry;
+    int i;
+    __vector4 zero;
+
+    self->u4148 = 0;
+    self->u414c = 0;
+    memset(self->buf0, 0, sizeof(self->buf0));
+    memset(self->buf1, 0, sizeof(self->buf1));
+    memset(self->buf2, 0, sizeof(self->buf2));
+    ClearWords(self->buf3, sizeof(self->buf3));
+    memset(self->buf40f0, 0, sizeof(self->buf40f0));
+
+    for (i = 0; i < 10; ++i) {
+        ResetRange(&self->ranges[i]);
+    }
+
+    zero = __vspltisw(0);
+    for (i = 0; i < 31; ++i) {
+        entry = &self->entries[i];
+        entry->points[0] = zero;
+        entry->points[1] = zero;
+        entry->points[2] = zero;
+        entry->points[3] = zero;
+        entry->points[4] = zero;
+        entry->points[5] = zero;
+        entry->flags[0] = 0;
+        entry->flags[1] = 0;
+        entry->flags[2] = 0;
+        entry->flags[3] = 0;
+        entry->vectors[0] = zero;
+        entry->vectors[1] = zero;
+        memset(entry->values, 0, sizeof(entry->values));
+        memset(entry->buffer, 0, sizeof(entry->buffer));
+        entry->count = 0;
+        entry->first = -1;
+        entry->last = -1;
+    }
+
+    self->f4140 = 0.0f;
+    self->u4150 = 0;
+    self->vec3c0 = zero;
+    ResetHistory(&self->histories[5]);
+    ResetHistory(&self->histories[0]);
+    ResetHistory(&self->histories[1]);
+    ResetHistory(&self->histories[2]);
+    ResetHistory(&self->histories[3]);
+    ResetHistory(&self->histories[4]);
+
+    self->count = 0;
+    for (i = 0; i < 10; ++i)
+        self->counters[i] = 0;
+
+    self->f54ac = 1.0f;
+    self->f54b0 = 0.0f;
+    self->u54a0 = 0;
+    self->u54a8 = 0;
+    self->u5540 = 0;
+    self->u54b4 = 0;
+    ResetRecent(&self->recent);
 }

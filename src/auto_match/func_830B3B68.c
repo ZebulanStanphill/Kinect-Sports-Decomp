@@ -1,176 +1,210 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_a0;
-extern unsigned int *auStack_b0;
-extern int fn_82230110();
-extern int fn_82230300();
-extern int fn_822C1928();
-extern int fn_8265CA60();
-extern int fn_8265CAA0();
-extern int fn_82A1F2F8();
-extern int closesocket();
-extern int recv();
-extern int send();
-extern int WSAGetLastError();
-extern int fn_830B3780();
-extern int fn_830B3840();
-extern int fn_830B3990();
-extern int fn_830B3AE0();
-extern int fn_830B4CB0();
-extern int fn_830B4CB8();
-extern int fn_830B4CC0();
-extern unsigned int uStack_c8;
-extern unsigned int uStack_cc;
-extern unsigned int uStack_d0;
+extern int fn_830B3780(void *self, int *sock);
+extern int fn_830B3840(void *self, int *sock, void *addr);
+extern unsigned char fn_830B3990(void *self, int *sock, char *buf, int len, unsigned int *outRead);
+extern int fn_830B3AE0(void *self, int *sock, void *buf, int len);
+extern void fn_830B4CB0(void *cb, int hr);
+extern void fn_830B4CB8(void *cb, int err);
+extern void fn_830B4CC0(void *cb, const char *buf);
+extern char *fn_8265CA60(unsigned int size);
+extern void fn_8265CAA0(void *ptr);
+extern unsigned int fn_82A1F2F8(void);
+extern void fn_82230110(void *strObj, const char *s);
+extern int fn_822C1928(void *strObj, const char *needle, int start, int len);
+extern void fn_82230300(void *strObj, int a, int b);
+extern int closesocket(int s);
+extern int send(int s, const void *buf, int len, int flags);
+extern int recv(int s, void *buf, int len, int flags);
+extern int WSAGetLastError(void);
 
+typedef struct HttpClient_830B3B68 {
+    int f0;
+    unsigned int bufSize;
+    int f8;
+    unsigned char nonBlocking;
+} HttpClient_830B3B68;
 
-unsigned __int64 fn_830B3B68(int param_1,int *param_2,unsigned __int64 param_3)
+typedef struct AddrObjVtable_830B3B68 {
+    void *f0;
+    int (*getAddr)(void *self, void *outAddr);
+} AddrObjVtable_830B3B68;
 
+typedef struct AddrObj_830B3B68 {
+    AddrObjVtable_830B3B68 *vt;
+} AddrObj_830B3B68;
+
+typedef struct RequestVtable_830B3B68 {
+    void *f0;
+    int (*getChunk)(void *self, void **outBuf, int *outLen);
+    int (*getAddrObj)(void *self, AddrObj_830B3B68 **outObj);
+    unsigned char (*expectContinue)(void *self);
+} RequestVtable_830B3B68;
+
+typedef struct Request_830B3B68 {
+    RequestVtable_830B3B68 *vt;
+} Request_830B3B68;
+
+int fn_830B3B68(HttpClient_830B3B68 *self, Request_830B3B68 *req, void *cb)
 {
-  unsigned __int64 uVar1;
-  unsigned __int64 uVar2;
-  int iVar4;
-  char cVar7;
-  int iVar5;
-  __int64 lVar3;
-  int iVar6;
-  char cVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  bool bVar12;
-  unsigned int uStack_d0;
-  unsigned int uStack_cc;
-  unsigned int uStack_c8;
-  int *piStack_c4;
-  int aiStack_c0 [4];
-  unsigned char auStack_b0 [16];
-  unsigned char auStack_a0 [160];
-  
-  if (param_2 == (int *)0x0) {
-    uVar1 = 0xffffffff80004003;
-  }
-  else {
-    uVar1 = fn_830B3780(param_1,&uStack_d0);
-    if (-1 < (__int64)uVar1) {
-      piStack_c4 = (int *)0x0;
-      uVar1 = (**(int (***)())(*param_2 + 8))(param_2,&piStack_c4);
-      if (((__int64)uVar1 < 0) ||
-         (uVar1 = (**(int (***)())(*piStack_c4 + 4))(piStack_c4,auStack_b0), (__int64)uVar1 < 0)) {
-        closesocket(uStack_d0);
-        if ((param_3 & 0xffffffff) == 0) {
-          return uVar1;
-        }
-        fn_830B4CB0(param_3,uVar1);
-        return uVar1;
-      }
-      uVar1 = fn_830B3840(param_1,&uStack_d0,auStack_b0);
-      if (-1 < (__int64)uVar1) {
-        iVar4 = fn_8265CA60(*(unsigned int *)(param_1 + 4));
-        cVar7 = (**(int (***)())(*param_2 + 0xc))(param_2);
-        bVar12 = false;
-        if ((cVar7 == '\x01') || ((param_3 & 0xffffffff) != 0)) {
-          bVar12 = true;
-        }
-        uVar10 = 0;
-        uVar11 = 0xffffffff;
-        do {
-          uStack_c8 = 0;
-          uStack_cc = 0;
-          uVar1 = (**(int (***)())(*param_2 + 4))(param_2,&uStack_c8,&uStack_cc);
-          if ((__int64)uVar1 < 0) break;
-          iVar5 = fn_82A1F2F8();
-          if (*(char *)(param_1 + 0xc) == '\0') {
-            lVar3 = send(uStack_d0,uStack_c8,uStack_cc,0);
-          }
-          else {
-            lVar3 = fn_830B3AE0(param_1,&uStack_d0,uStack_c8,uStack_cc);
-          }
-          iVar6 = fn_82A1F2F8();
-          uVar9 = iVar6 - iVar5;
-          if (uVar9 <= uVar11) {
-            uVar11 = uVar9;
-          }
-          if (uVar10 <= uVar9) {
-            uVar10 = uVar9;
-          }
-          uVar1 = -(unsigned __int64)(lVar3 == -1) & 0xffffffff8004000e;
-          if (bVar12) {
-            if (cVar7 == '\x01') {
-              bVar12 = false;
-              if (*(char *)(param_1 + 0xc) == '\0') {
-                iVar5 = recv(uStack_d0,iVar4,(unsigned __int64)*(unsigned int *)(param_1 + 4) - 1,0);
-              }
-              else {
-                aiStack_c0[0] = 0;
-                cVar8 = fn_830B3990(param_1,&uStack_d0,iVar4,0x15,aiStack_c0);
-                iVar5 = aiStack_c0[0];
-                if (cVar8 == '\0') {
-                  iVar5 = -1;
-                }
-              }
-              if (iVar5 == -1) {
-LAB_830b3eb8:
-                uVar1 = 0xffffffff8004000f;
-                break;
-              }
-              *(unsigned char *)(iVar5 + iVar4) = 0;
-              fn_82230110(auStack_a0,iVar4);
-              iVar5 = fn_822C1928(auStack_a0,0xffffffff821880dc,0,0x15);
-              if (iVar5 == -1) {
-                uVar1 = 0xffffffff80040010;
-              }
-              if ((param_3 & 0xffffffff) != 0) {
-                fn_830B4CC0(param_3,iVar4);
-              }
-              fn_82230300(auStack_a0,1,0);
-            }
-            else if ((param_3 & 0xffffffff) != 0) {
-              bVar12 = false;
-              lVar3 = (unsigned __int64)*(unsigned int *)(param_1 + 4) - 1;
-              if (*(char *)(param_1 + 0xc) == '\0') {
-                iVar5 = recv(uStack_d0,iVar4,lVar3,0);
-              }
-              else {
-                aiStack_c0[0] = 0;
-                cVar8 = fn_830B3990(param_1,&uStack_d0,iVar4,lVar3,aiStack_c0);
-                iVar5 = aiStack_c0[0];
-                if (cVar8 == '\0') {
-                  iVar5 = -1;
-                }
-              }
-              if (iVar5 == -1) goto LAB_830b3eb8;
-              *(unsigned char *)(iVar5 + iVar4) = 0;
-              fn_830B4CC0(param_3,iVar4);
-            }
-          }
-        } while (-1 < (int)uVar1);
-        fn_8265CAA0(iVar4);
-        if (((int)uVar1 == -0x7ffbffff) || (-1 < (int)uVar1)) {
-          iVar4 = closesocket(uStack_d0);
-          if (iVar4 == -1) {
-            if ((param_3 & 0xffffffff) != 0) {
-              fn_830B4CB0(param_3,0xffffffff8004000d);
-              uVar2 = WSAGetLastError();
-              fn_830B4CB8(param_3,uVar2);
-            }
-            return 0xffffffff8004000d;
-          }
-          if ((param_3 & 0xffffffff) != 0) {
-            fn_830B4CB0(param_3,0);
-          }
-          return 0;
-        }
-      }
-      closesocket(uStack_d0);
-    }
-    if ((param_3 & 0xffffffff) != 0) {
-      fn_830B4CB0(param_3,uVar1);
-      uVar2 = WSAGetLastError();
-      fn_830B4CB8(param_3,uVar2);
-    }
-  }
-  return uVar1;
-}
+    int sock;
+    int hr;
+    AddrObj_830B3B68 *addrObj;
+    unsigned char sockaddr[16];
+    char *buf;
+    unsigned char expectCont;
+    unsigned char needRecv;
+    unsigned int minTime;
+    unsigned int maxTime;
+    int s;
 
+    if (req == 0) {
+        return (int)0x80004003;
+    }
+
+    hr = fn_830B3780(self, &sock);
+    if (hr < 0) {
+        if (cb != 0) {
+            fn_830B4CB0(cb, hr);
+            fn_830B4CB8(cb, WSAGetLastError());
+        }
+        return hr;
+    }
+
+    addrObj = 0;
+    hr = req->vt->getAddrObj(req, &addrObj);
+    if (hr < 0) {
+        closesocket(sock);
+        if (cb != 0) {
+            fn_830B4CB0(cb, hr);
+        }
+        return hr;
+    }
+
+    hr = addrObj->vt->getAddr(addrObj, sockaddr);
+    if (hr < 0) {
+        closesocket(sock);
+        if (cb != 0) {
+            fn_830B4CB0(cb, hr);
+        }
+        return hr;
+    }
+
+    hr = fn_830B3840(self, &sock, sockaddr);
+    if (hr < 0) {
+        closesocket(sock);
+        if (cb != 0) {
+            fn_830B4CB0(cb, hr);
+            fn_830B4CB8(cb, WSAGetLastError());
+        }
+        return hr;
+    }
+
+    buf = fn_8265CA60(self->bufSize);
+    expectCont = req->vt->expectContinue(req);
+    needRecv = 0;
+    if (expectCont == 1 || cb != 0) {
+        needRecv = 1;
+    }
+
+    minTime = 0xffffffff;
+    maxTime = 0;
+    s = sock;
+    do {
+        void *chunkBuf;
+        int chunkLen = 0;
+        unsigned int t0;
+        unsigned int t1;
+        unsigned int dt;
+        int sent;
+
+        chunkBuf = 0;
+
+        hr = req->vt->getChunk(req, &chunkBuf, &chunkLen);
+        if (hr < 0) {
+            break;
+        }
+        t0 = fn_82A1F2F8();
+        if (self->nonBlocking != 0) {
+            sent = fn_830B3AE0(self, &sock, chunkBuf, chunkLen);
+        } else {
+            sent = send(s, chunkBuf, chunkLen, 0);
+        }
+        t1 = fn_82A1F2F8();
+        dt = t1 - t0;
+        if (minTime >= dt) {
+            minTime = dt;
+        }
+        if (maxTime <= dt) {
+            maxTime = dt;
+        }
+        hr = (sent == -1) ? (int)0x8004000e : 0;
+        if (needRecv == 1) {
+            if (expectCont == 1) {
+                int n;
+                unsigned char strObj[0x28];
+                needRecv = 0;
+                if (self->nonBlocking != 0) {
+                    unsigned int readBytes = 0;
+                    if (fn_830B3990(self, &sock, buf, 21, &readBytes) == 0) {
+                        readBytes = -1;
+                    }
+                    n = readBytes;
+                } else {
+                    n = recv(s, buf, self->bufSize - 1, 0);
+                }
+                if (n == -1) {
+                    hr = (int)0x8004000f;
+                    break;
+                }
+                buf[n] = '\0';
+                fn_82230110(strObj, buf);
+                if (fn_822C1928(strObj, "HTTP/1.1 100 Continue", 0, 21) == -1) {
+                    hr = (int)0x80040010;
+                }
+                if (cb != 0) {
+                    fn_830B4CC0(cb, buf);
+                }
+                fn_82230300(strObj, 1, 0);
+            } else if (cb != 0) {
+                int n;
+                int maxRead = self->bufSize - 1;
+                needRecv = 0;
+                if (self->nonBlocking != 0) {
+                    unsigned int readBytes = 0;
+                    if (fn_830B3990(self, &sock, buf, maxRead, &readBytes) == 0) {
+                        readBytes = -1;
+                    }
+                    n = readBytes;
+                } else {
+                    n = recv(s, buf, maxRead, 0);
+                }
+                if (n == -1) {
+                    hr = (int)0x8004000f;
+                    break;
+                }
+                buf[n] = '\0';
+                fn_830B4CC0(cb, buf);
+            }
+        }
+    } while (hr >= 0);
+
+    fn_8265CAA0(buf);
+    if (hr == (int)0x80040001 || hr >= 0) {
+        if (closesocket(s) == -1) {
+            if (cb != 0) {
+                fn_830B4CB0(cb, (int)0x8004000d);
+                fn_830B4CB8(cb, WSAGetLastError());
+            }
+            return (int)0x8004000d;
+        }
+        if (cb != 0) {
+            fn_830B4CB0(cb, 0);
+        }
+        return 0;
+    }
+    closesocket(s);
+    if (cb != 0) {
+        fn_830B4CB0(cb, hr);
+        fn_830B4CB8(cb, WSAGetLastError());
+    }
+    return hr;
+}

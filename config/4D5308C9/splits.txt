@@ -4833,7 +4833,7 @@ auto_match/func_8224C4D0.c:
 	.pdata      start:0x821DEEF0 end:0x821DEEF8
 	.text       start:0x8224C4D0 end:0x8224C51C
 
-auto_match/func_8224C588.c:
+auto_match/func_8224C588.cpp:
 	.pdata      start:0x821DEF00 end:0x821DEF08
 	.text       start:0x8224C588 end:0x8224CA40
 
@@ -8185,7 +8185,7 @@ auto_match/func_82286F08.c:
 	.pdata      start:0x821E06E8 end:0x821E06F0
 	.text       start:0x82286F08 end:0x82286FEC
 
-auto_match/func_82286FF0.c:
+auto_match/func_82286FF0.cpp:
 	.pdata      start:0x821E06F0 end:0x821E06F8
 	.text       start:0x82286FF0 end:0x82287590
 
@@ -38774,7 +38774,7 @@ auto_match/func_8250A148.cpp:
 	.pdata      start:0x821ED920 end:0x821ED928
 	.text       start:0x8250A148 end:0x8250A294
 
-auto_match/func_8250A298.c:
+auto_match/func_8250A298.cpp:
 	.pdata      start:0x821ED928 end:0x821ED930
 	.text       start:0x8250A298 end:0x8250A5F4
 
@@ -65391,7 +65391,7 @@ auto_match/func_826F1BA8.cpp:
 	.pdata      start:0x821F8A60 end:0x821F8A68
 	.text       start:0x826F1BA8 end:0x826F1D28
 
-auto_match/func_826F1D28.c:
+auto_match/func_826F1D28.cpp:
 	.pdata      start:0x821F8A68 end:0x821F8A70
 	.text       start:0x826F1D28 end:0x826F211C
 
@@ -67010,7 +67010,7 @@ auto_match/func_8270DE48.c:
 	.pdata      start:0x821F9538 end:0x821F9540
 	.text       start:0x8270DE48 end:0x8270DF10
 
-auto_match/func_8270DF10.c:
+auto_match/func_8270DF10.cpp:
 	.pdata      start:0x821F9540 end:0x821F9548
 	.text       start:0x8270DF10 end:0x8270E15C
 
@@ -100934,7 +100934,7 @@ auto_match/func_828DE2E8.c:
 	.pdata      start:0x82206690 end:0x82206698
 	.text       start:0x828DE2E8 end:0x828DE52C
 
-auto_match/func_828DE530.c:
+auto_match/func_828DE530.cpp:
 	.pdata      start:0x82206698 end:0x822066A0
 	.text       start:0x828DE530 end:0x828DEA34
 
@@ -189464,7 +189464,7 @@ auto_match/func_830804D8.c:
 	.pdata      start:0x82228758 end:0x82228760
 	.text       start:0x830804D8 end:0x83080738
 
-auto_match/func_83080738.c:
+auto_match/func_83080738.cpp:
 	.pdata      start:0x82228760 end:0x82228768
 	.text       start:0x83080738 end:0x830809B0
 
@@ -190736,7 +190736,7 @@ auto_match/func_830A1460.c:
 auto_match/func_830A1798.c:
 	.text       start:0x830A1798 end:0x830A17D4
 
-auto_match/func_830A17D8.c:
+auto_match/func_830A17D8.cpp:
 	.pdata      start:0x82228E98 end:0x82228EA0
 	.text       start:0x830A17D8 end:0x830A1A10
 

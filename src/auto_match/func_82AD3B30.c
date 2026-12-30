@@ -1,158 +1,174 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_50;
-extern int fn_82AA66A8();
-extern int fn_82ABDD90();
-extern int fn_82AD2410();
+typedef struct Block_82AD3B30 Block_82AD3B30;
 
+typedef struct Edge_82AD3B30 {
+    Block_82AD3B30 *target;
+    Block_82AD3B30 *src;
+    struct Edge_82AD3B30 *nextOut;
+    struct Edge_82AD3B30 *nextIn;
+} Edge_82AD3B30;
 
-unsigned __int64
-fn_82AD3B30(unsigned __int64 param_1,int param_2,int param_3,unsigned char *param_4,int *param_5,
-             int *param_6)
+struct Block_82AD3B30 {
+    char pad00[0x8];
+    Edge_82AD3B30 *inEdges;
+    Edge_82AD3B30 *outEdges;
+    char pad10[0x18];
+    unsigned int *domBits;
+    int pad2c;
+    unsigned int flags;
+};
 
+typedef struct InstrFlags_82AD3B30 {
+    unsigned int pad22 : 10;
+    unsigned int operandCount : 3;
+    unsigned int inverted : 1;
+    unsigned int pad17 : 1;
+    unsigned int extraCount : 3;
+    unsigned int opcode : 7;
+    unsigned int pad0 : 7;
+} InstrFlags_82AD3B30;
+
+typedef union InstrWord_82AD3B30 {
+    unsigned int rawFlags;
+    InstrFlags_82AD3B30 flags;
+} InstrWord_82AD3B30;
+
+typedef struct Instr_82AD3B30 {
+    char pad00[8];
+    InstrWord_82AD3B30 info;
+} Instr_82AD3B30;
+
+extern void fn_82AA66A8(void *ctx, int code, ...);
+extern int fn_82ABDD90(void *ctx, unsigned int opcode, unsigned int operandCount, unsigned int extraCount);
+extern unsigned char fn_82AD2410(void *ctx, Block_82AD3B30 *block, int a, unsigned char *b, int c,
+                                 unsigned int *count);
+
+static __forceinline unsigned int hasBit(unsigned int *bits, unsigned int idx)
 {
-  unsigned int uVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  bool bVar8;
-  int iVar10;
-  unsigned __int64 uVar9;
-  char cVar11;
-  int iVar12;
-  unsigned int uVar13;
-  int iVar14;
-  unsigned char auStack_50 [4];
-  int aiStack_4c [19];
-  
-  uVar1 = *(unsigned int *)(param_3 + 8) >> 7 & 0x7f;
-  if (uVar1 == 0x54) {
-    return 1;
-  }
-  if (uVar1 == 0x55) {
-    return 2;
-  }
-  if (uVar1 != 0x5a) {
-    return 0;
-  }
-  uVar1 = *(unsigned int *)(param_3 + 8);
-  uVar13 = *(unsigned int *)(param_3 + 8) >> 0x12 & 1;
-  iVar10 = fn_82ABDD90(param_1,uVar1 >> 7 & 0x7f,uVar1 >> 0x13 & 7,uVar1 >> 0xe & 7);
-  piVar2 = *(int **)(param_2 + 0xc);
-  iVar10 = *(int *)(iVar10 + param_3 + -0x10);
-  do {
-    if (piVar2 == (int *)0x0) {
-LAB_82ad3bd8:
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_1,0x12c0);
-    }
-    iVar3 = *piVar2;
-    if (iVar3 != iVar10) {
-      if (iVar3 != 0) {
-        uVar5 = (unsigned __int64)*(unsigned int *)(iVar10 + 0x30) & 0x7ffff;
-        if ((1 << ((unsigned int)uVar5 & 0x1f) &
-            *(unsigned int *)(((int)(uVar5 >> 5) + 1) * 4 + *(int *)(param_2 + 0x28))) != 0) {
-          *param_4 = (char)uVar13;
-          *param_5 = iVar10;
-          *param_6 = iVar3;
-          return 5;
-        }
-        uVar6 = (unsigned __int64)*(unsigned int *)(iVar3 + 0x30) & 0x7ffff;
-        iVar14 = iVar3;
-        if ((1 << ((unsigned int)uVar6 & 0x1f) &
-            *(unsigned int *)(((int)(uVar6 >> 5) + 1) * 4 + *(int *)(param_2 + 0x28))) != 0) {
-          uVar9 = 5;
-          goto LAB_82ad3c54;
-        }
-        if ((param_2 == iVar10) ||
-           (uVar7 = (unsigned __int64)*(unsigned int *)(param_2 + 0x30) & 0x7ffff, bVar8 = true,
-           (*(unsigned int *)(((int)(uVar7 >> 5) + 1) * 4 + *(int *)(iVar10 + 0x28)) &
-           1 << ((unsigned int)uVar7 & 0x1f)) == 0)) {
-          bVar8 = false;
-        }
-        if (!bVar8) {
-          if ((param_2 == iVar3) ||
-             (uVar7 = (unsigned __int64)*(unsigned int *)(param_2 + 0x30) & 0x7ffff, bVar8 = true,
-             (*(unsigned int *)(((int)(uVar7 >> 5) + 1) * 4 + *(int *)(iVar3 + 0x28)) &
-             1 << ((unsigned int)uVar7 & 0x1f)) == 0)) {
-            bVar8 = false;
-          }
-          if (!bVar8) {
-            return 0;
-          }
-        }
-        iVar4 = *(int *)(iVar10 + 8);
-        break;
-      }
-      goto LAB_82ad3bd8;
-    }
-    piVar2 = (int *)piVar2[2];
-  } while( true );
-LAB_82ad3cfc:
-  if (iVar4 == 0) goto LAB_82ad3d34;
-  iVar12 = *(int *)(iVar4 + 4);
-  if ((*(unsigned int *)(((int)(uVar6 >> 5) + 1) * 4 + *(int *)(iVar12 + 0x28)) & 1 << ((unsigned int)uVar6 & 0x1f))
-      != 0) goto LAB_82ad3d90;
-  iVar4 = *(int *)(iVar4 + 0xc);
-  goto LAB_82ad3cfc;
-LAB_82ad3d34:
-  iVar4 = *(int *)(iVar3 + 8);
-  do {
-    if (iVar4 == 0) {
-      iVar12 = 0;
-LAB_82ad3d90:
-      *param_4 = (char)uVar13;
-      *param_5 = iVar10;
-      *param_6 = iVar14;
-      if (iVar12 == 0) {
-        if ((param_2 == iVar10) ||
-           (uVar5 = (unsigned __int64)*(unsigned int *)(param_2 + 0x30) & 0x7ffff, bVar8 = true,
-           (*(unsigned int *)(((int)(uVar5 >> 5) + 1) * 4 + *(int *)(iVar10 + 0x28)) &
-           1 << ((unsigned int)uVar5 & 0x1f)) == 0)) {
-          bVar8 = false;
-        }
-        if (bVar8) {
-          if ((param_2 == iVar14) ||
-             (uVar5 = (unsigned __int64)*(unsigned int *)(param_2 + 0x30) & 0x7ffff, bVar8 = true,
-             (*(unsigned int *)(((int)(uVar5 >> 5) + 1) * 4 + *(int *)(iVar14 + 0x28)) &
-             1 << ((unsigned int)uVar5 & 0x1f)) == 0)) {
-            bVar8 = false;
-          }
-          if (bVar8) {
-            cVar11 = fn_82AD2410(param_1,iVar14,0,auStack_50,0,aiStack_4c);
-            if (cVar11 != '\0') {
-              if (aiStack_4c[0] == 0) {
-                return 3;
-              }
-              cVar11 = fn_82AD2410(param_1,iVar10,0,auStack_50,0,aiStack_4c);
-              if ((cVar11 != '\0') && (aiStack_4c[0] == 0)) {
-                uVar9 = 3;
-LAB_82ad3c54:
-                *param_4 = uVar13 == 0;
-                *param_5 = iVar14;
-                *param_6 = iVar10;
-                return uVar9;
-              }
-            }
-            return 4;
-          }
-        }
-      }
-      return 3;
-    }
-    iVar12 = *(int *)(iVar4 + 4);
-    if ((*(unsigned int *)(((int)(uVar5 >> 5) + 1) * 4 + *(int *)(iVar12 + 0x28)) &
-        1 << ((unsigned int)uVar5 & 0x1f)) != 0) {
-      uVar13 = (unsigned int)(uVar13 == 0);
-      iVar14 = iVar10;
-      iVar10 = iVar3;
-      goto LAB_82ad3d90;
-    }
-    iVar4 = *(int *)(iVar4 + 0xc);
-  } while( true );
+    return ((1u << (idx & 31)) & bits[(idx >> 5) + 1]) != 0;
 }
 
+static __forceinline unsigned char strictlyDominates(Block_82AD3B30 *a, Block_82AD3B30 *b)
+{
+    if (a != b) {
+        if (hasBit(b->domBits, a->flags & 0x7ffff)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static __forceinline int HasEdge(Edge_82AD3B30 *edge)
+{
+    if (edge) {
+        return 1;
+    }
+    return 0;
+}
+
+static __forceinline Block_82AD3B30 *getTarget(void *ctx, Instr_82AD3B30 *instr)
+{
+    return *(Block_82AD3B30 **)((char *)instr - 0x10 +
+                                fn_82ABDD90(ctx, instr->info.flags.opcode, instr->info.flags.operandCount,
+                                            instr->info.flags.extraCount));
+}
+
+int fn_82AD3B30(void *ctx, Block_82AD3B30 *block, Instr_82AD3B30 *instr, unsigned char *outFlag,
+                Block_82AD3B30 **outA, Block_82AD3B30 **outB)
+{
+    unsigned int raw = instr->info.rawFlags;
+    unsigned int opcode = (raw >> 7) & 0x7f;
+    unsigned char inverted;
+    Block_82AD3B30 *targetA;
+    Block_82AD3B30 *targetB;
+    Edge_82AD3B30 *edge;
+    Block_82AD3B30 *found;
+
+    if (opcode == 0x54) {
+        return 1;
+    }
+    if (opcode == 0x55) {
+        return 2;
+    }
+    if (opcode != 0x5a) {
+        return 0;
+    }
+
+    inverted = (unsigned char)((raw >> 18) & 1);
+    targetA = getTarget(ctx, instr);
+
+    for (edge = block->outEdges; HasEdge(edge); edge = edge->nextOut) {
+        targetB = edge->target;
+        if (targetB != targetA) {
+            if (targetB != 0) {
+                goto found_b;
+            }
+            break;
+        }
+    }
+    fn_82AA66A8(ctx, 0x12c0);
+
+found_b:
+    if (hasBit(block->domBits, targetA->flags & 0x7ffff)) {
+        *outFlag = inverted;
+        *outA = targetA;
+        *outB = targetB;
+        return 5;
+    }
+
+    if (hasBit(block->domBits, targetB->flags & 0x7ffff)) {
+        *outFlag = !inverted;
+        *outA = targetB;
+        *outB = targetA;
+        return 5;
+    }
+
+    if (!strictlyDominates(block, targetA) && !strictlyDominates(block, targetB)) {
+        return 0;
+    }
+
+    for (edge = targetA->inEdges; HasEdge(edge); edge = edge->nextIn) {
+        found = edge->src;
+        if (hasBit(found->domBits, targetB->flags & 0x7ffff)) {
+            goto found_dom;
+        }
+    }
+
+    for (edge = targetB->inEdges; HasEdge(edge); edge = edge->nextIn) {
+        found = edge->src;
+        if (hasBit(found->domBits, targetA->flags & 0x7ffff)) {
+            break;
+        }
+    }
+    if (!HasEdge(edge)) {
+        found = 0;
+    } else {
+        Block_82AD3B30 *tmp = targetA;
+        targetA = targetB;
+        targetB = tmp;
+        inverted = !inverted;
+    }
+
+found_dom:
+    *outFlag = inverted;
+    *outA = targetA;
+    *outB = targetB;
+
+    if (found == 0 && strictlyDominates(block, targetA) && strictlyDominates(block, targetB)) {
+        unsigned char dummy;
+        unsigned int count;
+        if (!fn_82AD2410(ctx, targetB, 0, &dummy, 0, &count)) {
+            return 4;
+        }
+        if (count != 0) {
+            if (!fn_82AD2410(ctx, targetA, 0, &dummy, 0, &count) || count != 0) {
+                return 4;
+            }
+            *outFlag = !inverted;
+            *outA = targetB;
+            *outB = targetA;
+            return 3;
+        }
+    }
+
+    return 3;
+}

@@ -1,230 +1,259 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_d0;
-extern int fn_82C06C18();
-extern int fn_82C107F8();
-extern int fn_82C10F40();
-extern int fn_82C10F68();
-extern int fn_82C10FD0();
-extern int fn_82C11038();
-extern int fn_82C113F8();
-extern int fn_82C11AD0();
-extern int fn_82C11C98();
-extern unsigned int uStack00000024;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_c4;
+typedef struct Reader_82C06CB0 {
+    int pad0;
+    int pad4;
+    int (*Read)(struct Reader_82C06CB0 *self); /* 0x08 */
+} Reader_82C06CB0;
 
+typedef struct Header_82C06CB0 {
+    char pad0[0x14];
+    unsigned int duration; /* 0x14 */
+} Header_82C06CB0;
 
-unsigned __int64 fn_82C06CB0(int *param_1,int *param_2,unsigned int param_3,unsigned char *param_4)
+typedef struct StreamInfo_82C06CB0 {
+    unsigned char id; /* 0x00 */
+    char pad01[3];
+    int state;              /* 0x04 */
+    int hasTime;            /* 0x08 */
+    unsigned int time;      /* 0x0c */
+    int f10;                /* 0x10 */
+    unsigned char linkedId; /* 0x14 */
+    char pad15[3];
+    int f18;             /* 0x18 */
+    unsigned int f1c;    /* 0x1c */
+    int pad20;           /* 0x20 */
+    unsigned int offset; /* 0x24 */
+    char pad28[0x1c];
+    void *obj;             /* 0x44 */
+    int pad48;             /* 0x48 */
+    int eof;               /* 0x4c */
+    unsigned int lastTime; /* 0x50 */
+} StreamInfo_82C06CB0;
 
+typedef struct Ctx_82C06CB0 {
+    Reader_82C06CB0 *reader; /* 0x000 */
+    Header_82C06CB0 *header; /* 0x004 */
+    char pad08[0x20c];
+    int state;          /* 0x214 */
+    void *activeStream; /* 0x218 */
+    char pad21c[0x10];
+    int f22c; /* 0x22c */
+    char pad230[8];
+    void *streamMap;  /* 0x238 */
+    void *decoderMap; /* 0x23c */
+    char pad240[0xc];
+    int f24c; /* 0x24c */
+    char pad250[0x10];
+    void *f260; /* 0x260 */
+    char pad264[0x14];
+    int f278; /* 0x278 */
+} Ctx_82C06CB0;
+
+typedef struct DeliverReq_82C06CB0 {
+    int mode;
+    unsigned int *outSize;
+} DeliverReq_82C06CB0;
+
+extern int fn_82C06C18(Ctx_82C06CB0 *ctx, unsigned char id);
+extern int fn_82C107F8(void *h, void *obj, unsigned int flags, DeliverReq_82C06CB0 *req);
+extern int fn_82C10F40(void *map, unsigned char key, void *out);
+extern int fn_82C10F68(void *map, unsigned int *iter, StreamInfo_82C06CB0 **out, unsigned char *key);
+extern int fn_82C10FD0(void *map, unsigned int iter, StreamInfo_82C06CB0 **out, unsigned char *key);
+extern int fn_82C11038(void *map, unsigned int iter);
+extern int fn_82C113F8(void *stream, __int64 *startTime, __int64 *endTime);
+extern int fn_82C11AD0(void *stream, unsigned char *outId);
+extern void fn_82C11C98(void *stream, unsigned int *outSize);
+
+int fn_82C06CB0(Ctx_82C06CB0 *ctx, unsigned int *outSize, int mode, unsigned char *outStream)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned int uVar4;
-  bool bVar5;
-  __int64 lVar6;
-  unsigned __int64 uVar7;
-  __int64 lVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  unsigned int uVar12;
-  unsigned int *puVar13;
-  __int64 lVar14;
-  int *piStack0000001c;
-  unsigned int uStack00000024;
-  unsigned char auStack_d0 [4];
-  unsigned char *puStack_cc;
-  unsigned char *puStack_c8;
-  unsigned int uStack_c4;
-  unsigned int *apuStack_c0 [2];
-  unsigned int uStack_b8;
-  int *piStack_b4;
-  __int64 lStack_b0;
-  __int64 alStack_a8;
-  unsigned int uVar11;
-  
-  *param_4 = 0;
-  *param_2 = 0;
-  puStack_cc = (unsigned char *)0x0;
-  uVar12 = 0;
-  puStack_c8 = (unsigned char *)0x0;
-  lVar14 = 0x7ffffffffffffff;
-  lStack_b0 = 0;
-  lVar10 = 0;
-  uVar11 = 0;
-  alStack_a8 = 0;
-  bVar5 = true;
-  uStack_c4 = 0;
-  auStack_d0[0] = 0;
-  apuStack_c0[0] = (unsigned int *)0x0;
-  if ((param_1[0x85] == 2) || (param_1[0x85] == 4)) {
-    param_1[0x85] = 5;
-  }
-  param_1[0x86] = 0;
-  uVar1 = *(unsigned int *)(param_1[1] + 0x14);
-  piStack0000001c = param_2;
-  uStack00000024 = param_3;
-  uVar7 = (**(int (***)())(*param_1 + 8))(*param_1);
-  if ((uVar7 & 0xffffffff) == 0x80500000) {
-    if (param_1[0x9e] == 0) {
-      return 0xffffffff80500000;
-    }
-    uVar9 = 0;
-  }
-  else {
-    uVar9 = uVar7;
-    if ((int)uVar7 < 0) goto LAB_82c071dc;
-  }
-  uVar7 = fn_82C10F68(param_1[0x8e],&uStack_c4,&puStack_cc,auStack_d0);
-  if ((uVar7 & 0xffffffff) == 0x80500016) {
-    return 0xffffffff805000a7;
-  }
-  if ((int)uVar7 < 0) goto LAB_82c071dc;
-  param_1[0x93] = 0;
-  puVar13 = apuStack_c0[0];
-  do {
-    uVar11 = (unsigned int)lVar10;
-    if ((int)uVar7 < 0) goto LAB_82c071dc;
-    if (*(int *)(puStack_cc + 4) != 0) {
-      uVar7 = fn_82C10F40(param_1[0x8f],*puStack_cc,apuStack_c0);
-      if ((int)uVar7 < 0) goto LAB_82c071dc;
-      uVar2 = *apuStack_c0[0];
-      uVar7 = fn_82C113F8(uVar2,&lStack_b0,&alStack_a8);
-      lVar6 = lStack_b0;
-      if ((uVar7 & 0xffffffff) == 0x8050000b) {
-        if (((int)uVar9 == 0x50000b) && (*(int *)(puStack_cc + 0x4c) == 0)) {
-          fn_82C11C98(uVar2,param_2);
-          if (*param_2 != 0) {
-            param_1[0x86] = uVar2;
-            fn_82C11AD0(uVar2,param_4);
-            uVar7 = fn_82C11038(param_1[0x8e],uStack_c4);
-            goto LAB_82c071dc;
-          }
-          *(unsigned int *)(puStack_cc + 0x4c) = 1;
-        }
-        bVar5 = false;
-        param_1[0x93] = 0;
-      }
-      else {
-        if ((int)uVar7 < 0) goto LAB_82c071dc;
-        if ((param_1[0x85] == 5) &&
-           ((__int64)(unsigned __int64)*(unsigned int *)(param_1[1] + 0x14) < alStack_a8 - lStack_b0)) {
-          param_1[0x85] = 6;
-        }
-        uVar4 = (unsigned int)lStack_b0;
-        *(unsigned int *)(puStack_cc + 0xc) = uVar4;
-        *(unsigned int *)(puStack_cc + 8) = 1;
-        if ((*(int *)(puStack_cc + 4) == 3) || (*(int *)(puStack_cc + 4) == 2)) {
-          fn_82C10F40(param_1[0x8e],puStack_cc[0x14],&puStack_c8);
-        }
-        if (*(int *)(puStack_cc + 4) == 3) {
-          if (*(int *)(puStack_c8 + 0x18) == 0) {
-            *(unsigned int *)(puStack_c8 + 0x1c) = uVar4;
-            *(unsigned int *)(puStack_c8 + 0x18) = 1;
-          }
-          *(unsigned int *)(puStack_cc + 4) = 1;
-          if (*(unsigned int *)(puStack_cc + 0xc) <= *(unsigned int *)(puStack_c8 + 0xc)) {
-            *(unsigned int *)(puStack_c8 + 4) = 0;
-            *(unsigned int *)(puStack_c8 + 8) = 0;
-            *(unsigned int *)(puStack_c8 + 0x10) = 0;
-            puStack_c8[0x14] = 0;
-            *(unsigned int *)(puStack_c8 + 0x18) = 0;
-            *(unsigned int *)(puStack_c8 + 0x1c) = 0;
-            *(unsigned int *)(puStack_cc + 0x10) = 0;
-            puStack_cc[0x14] = 0;
-            uVar7 = fn_82C06C18(param_1,*puStack_c8);
-            param_2 = piStack0000001c;
-            if ((int)uVar7 < 0) goto LAB_82c071dc;
-          }
-          *(unsigned int *)(puStack_cc + 0x10) = 0;
-          puStack_cc[0x14] = 0;
-        }
-        else if (((*(int *)(puStack_cc + 4) == 2) && (*(int *)(puStack_cc + 0x18) != 0)) &&
-                (*(unsigned int *)(puStack_cc + 0x1c) <= *(unsigned int *)(puStack_cc + 0xc))) {
-          *(unsigned int *)(puStack_cc + 4) = 0;
-          if ((*(int *)(puStack_c8 + 0x10) != 0) && (puStack_cc[0x14] == puStack_c8[0x14])) {
-            *(unsigned int *)(puStack_c8 + 0x10) = 0;
-            puStack_c8[0x14] = 0;
-            *(unsigned int *)(puStack_c8 + 0x18) = 0;
-            *(unsigned int *)(puStack_c8 + 0x1c) = 0;
-          }
-          *(unsigned int *)(puStack_cc + 8) = 0;
-          *(unsigned int *)(puStack_cc + 0x10) = 0;
-          puStack_cc[0x14] = 0;
-          *(unsigned int *)(puStack_cc + 0x18) = 0;
-          *(unsigned int *)(puStack_cc + 0x1c) = 0;
-          uVar7 = fn_82C06C18(param_1,*puStack_cc);
-          param_2 = piStack0000001c;
-          if (-1 < (int)uVar7) {
-            puStack_cc = (unsigned char *)0x0;
-            goto LAB_82c070b4;
-          }
-          goto LAB_82c071dc;
-        }
-        param_2 = piStack0000001c;
-        if (puStack_cc != (unsigned char *)0x0) {
-          if (param_1[0x8b] == 0) {
-            lVar8 = ((unsigned __int64)uVar1 - (unsigned __int64)*(unsigned int *)(puStack_cc + 0x24)) + lVar6;
-            if (lVar8 <= lVar14) {
-              iVar3 = *(int *)(puStack_cc + 4);
-joined_r0x82c0709c:
-              if (iVar3 != 0) {
-                puVar13 = *(unsigned int **)(puStack_cc + 0x44);
-                lVar10 = lVar6;
-                lVar14 = lVar8;
-                uVar12 = uVar2;
-              }
-            }
-          }
-          else if (lVar6 <= lVar14) {
-            iVar3 = *(int *)(puStack_cc + 4);
-            lVar8 = lVar6;
-            goto joined_r0x82c0709c;
-          }
-        }
-      }
-    }
-LAB_82c070b4:
-    uVar11 = (unsigned int)lVar10;
-    uVar7 = fn_82C10FD0(param_1[0x8e],uStack_c4,&puStack_cc,auStack_d0);
-  } while ((uVar7 & 0xffffffff) != 0x80500016);
-  uVar7 = fn_82C11038(param_1[0x8e],uStack_c4);
-  if ((int)uVar9 == 0x50000b) {
-    if (uVar12 == 0) {
-      return 0x500004;
-    }
-LAB_82c07138:
-    uStack_b8 = uStack00000024;
-    piStack_b4 = param_2;
-    uVar7 = fn_82C11AD0(uVar12,param_4);
-    if (((int)uVar7 < 0) ||
-       (uVar7 = fn_82C107F8(param_1[0x98],puVar13,0xc0000), (int)uVar7 < 0))
-    goto LAB_82c071dc;
-    uVar7 = fn_82C10F40(param_1[0x8e],*param_4,&puStack_cc);
-    *(unsigned int *)(puStack_cc + 0x50) = uVar11;
-    param_1[0x86] = -(unsigned int)(*piStack_b4 != 0) & uVar12;
-  }
-  else {
-    if (((uVar9 & 0xffffffff) == 0x80500000) || (bVar5)) {
-      if (uVar12 == 0) {
-        return 0xffffffff8050000b;
-      }
-      goto LAB_82c07138;
-    }
-    if (uVar12 != 0) goto LAB_82c07138;
-  }
-  if (param_1[0x85] == 5) {
-    return 0x500003;
-  }
-LAB_82c071dc:
-  if (((uVar7 & 0xffffffff) == 0x80600005) || ((uVar7 & 0xffffffff) == 0x80600008)) {
-    if (puStack_cc != (unsigned char *)0x0) {
-      *(unsigned int *)(puStack_cc + 0x50) = uVar11;
-    }
-    param_1[0x86] = -(unsigned int)(*param_2 != 0) & uVar12;
-  }
-  return uVar7;
-}
+    StreamInfo_82C06CB0 *cur = 0;
+    void *bestStream = 0;
+    StreamInfo_82C06CB0 *other = 0;
+    __int64 bestScore = 0x07FFFFFFFFFFFFFFLL;
+    __int64 startTime = 0;
+    __int64 bestTime = 0;
+    __int64 endTime = 0;
+    int allValid = 1;
+    unsigned int iter = 0;
+    unsigned char key = 0;
+    void **streamPtr = 0;
+    void *bestObj;
+    DeliverReq_82C06CB0 req;
+    unsigned int duration;
+    int readHr;
+    int hr;
 
+    *outStream = 0;
+    *outSize = 0;
+
+    if (ctx->state == 2 || ctx->state == 4) {
+        ctx->state = 5;
+    }
+    ctx->activeStream = 0;
+
+    duration = ctx->header->duration;
+    readHr = ctx->reader->Read(ctx->reader);
+    if ((unsigned int)readHr == 0x80500000u) {
+        if (ctx->f278 != 0) {
+            readHr = 0;
+        } else {
+            return (int)0x80500000u;
+        }
+    } else if (readHr < 0) {
+        hr = readHr;
+        goto cleanup;
+    }
+
+    hr = fn_82C10F68(ctx->streamMap, &iter, &cur, &key);
+    if ((unsigned int)hr == 0x80500016u) {
+        return (int)0x805000a7u;
+    }
+    if (hr < 0) {
+        goto cleanup;
+    }
+
+    ctx->f24c = 0;
+    do {
+        if (hr < 0) {
+            goto cleanup;
+        }
+        if (cur->state != 0) {
+            void *stream;
+            hr = fn_82C10F40(ctx->decoderMap, cur->id, &streamPtr);
+            if (hr < 0) {
+                goto cleanup;
+            }
+            stream = *streamPtr;
+            hr = fn_82C113F8(stream, &startTime, &endTime);
+            if ((unsigned int)hr == 0x8050000bu) {
+                if (readHr == 0x50000b && cur->eof == 0) {
+                    fn_82C11C98(stream, outSize);
+                    if (*outSize != 0) {
+                        ctx->activeStream = stream;
+                        fn_82C11AD0(stream, outStream);
+                        hr = fn_82C11038(ctx->streamMap, iter);
+                        goto cleanup;
+                    }
+                    cur->eof = 1;
+                }
+                allValid = 0;
+                ctx->f24c = 0;
+            } else {
+                __int64 curTime;
+                unsigned int t;
+                if (hr < 0) {
+                    goto cleanup;
+                }
+                if (ctx->state == 5 && endTime - startTime > (__int64)ctx->header->duration) {
+                    ctx->state = 6;
+                }
+                curTime = startTime;
+                t = (unsigned int)curTime;
+                cur->time = t;
+                cur->hasTime = 1;
+                if (cur->state == 3 || cur->state == 2) {
+                    fn_82C10F40(ctx->streamMap, cur->linkedId, &other);
+                }
+                if (cur->state == 3) {
+                    if (other->f18 == 0) {
+                        other->f1c = t;
+                        other->f18 = 1;
+                    }
+                    cur->state = 1;
+                    if (other->time >= cur->time) {
+                        other->state = 0;
+                        other->hasTime = 0;
+                        other->f10 = 0;
+                        other->linkedId = 0;
+                        other->f18 = 0;
+                        other->f1c = 0;
+                        cur->f10 = 0;
+                        cur->linkedId = 0;
+                        hr = fn_82C06C18(ctx, other->id);
+                        if (hr < 0) {
+                            goto cleanup;
+                        }
+                    }
+                    cur->f10 = 0;
+                    cur->linkedId = 0;
+                } else if (cur->state == 2 && cur->f18 != 0 && cur->time >= cur->f1c) {
+                    cur->state = 0;
+                    if (other->f10 != 0 && cur->linkedId == other->linkedId) {
+                        other->f10 = 0;
+                        other->linkedId = 0;
+                        other->f18 = 0;
+                        other->f1c = 0;
+                    }
+                    cur->hasTime = 0;
+                    cur->f10 = 0;
+                    cur->linkedId = 0;
+                    cur->f18 = 0;
+                    cur->f1c = 0;
+                    hr = fn_82C06C18(ctx, cur->id);
+                    if (hr < 0) {
+                        goto cleanup;
+                    }
+                    cur = 0;
+                }
+                if (cur != 0) {
+                    if (ctx->f22c == 0) {
+                        __int64 score =
+                            ((__int64)(unsigned __int64)duration - (__int64)cur->offset) + curTime;
+                        if (score <= bestScore && cur->state != 0) {
+                            bestScore = score;
+                            bestObj = cur->obj;
+                            bestStream = stream;
+                            bestTime = curTime;
+                        }
+                    } else if (curTime <= bestScore && cur->state != 0) {
+                        bestScore = curTime;
+                        bestObj = cur->obj;
+                        bestStream = stream;
+                        bestTime = curTime;
+                    }
+                }
+            }
+        }
+        hr = fn_82C10FD0(ctx->streamMap, iter, &cur, &key);
+    } while ((unsigned int)hr != 0x80500016u);
+
+    hr = fn_82C11038(ctx->streamMap, iter);
+    if (readHr == 0x50000b) {
+        if (bestStream == 0) {
+            return 0x500004;
+        }
+    } else if ((unsigned int)readHr == 0x80500000u || allValid) {
+        if (bestStream == 0) {
+            return (int)0x8050000bu;
+        }
+    } else if (bestStream == 0) {
+        goto check_state;
+    }
+
+    req.mode = mode;
+    req.outSize = outSize;
+    hr = fn_82C11AD0(bestStream, outStream);
+    if (hr < 0) {
+        goto cleanup;
+    }
+    hr = fn_82C107F8(ctx->f260, bestObj, 0xc0000u, &req);
+    if (hr < 0) {
+        goto cleanup;
+    }
+    hr = fn_82C10F40(ctx->streamMap, *outStream, &cur);
+    cur->lastTime = (unsigned int)bestTime;
+    ctx->activeStream = (*req.outSize != 0) ? bestStream : 0;
+
+check_state:
+    if (ctx->state == 5) {
+        return 0x500003;
+    }
+
+cleanup:
+    if ((unsigned int)hr == 0x80600005u || (unsigned int)hr == 0x80600008u) {
+        if (cur != 0) {
+            cur->lastTime = (unsigned int)bestTime;
+        }
+        ctx->activeStream = (*outSize != 0) ? bestStream : 0;
+    }
+    return hr;
+}

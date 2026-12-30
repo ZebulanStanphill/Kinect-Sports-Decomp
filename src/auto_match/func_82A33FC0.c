@@ -1,161 +1,184 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_cc;
-extern int fn_82A33D80();
-extern int fn_82A37680();
-extern int MmLockAndMapSegmentArray();
-extern unsigned int iStack_88;
-extern unsigned int iStack_a8;
-extern unsigned int uStack_68;
-extern unsigned int uStack_6c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_80;
-extern unsigned int uStack_84;
-extern unsigned int uStack_8c;
-extern unsigned int uStack_90;
-extern unsigned int uStack_98;
-extern unsigned int uStack_ac;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_b4;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_bc;
-extern unsigned int uStack_c0;
-extern unsigned int uStack_d0;
+typedef union LargeInt_82A33FC0 {
+    struct {
+        int HighPart;
+        unsigned int LowPart;
+    };
 
+    long long QuadPart;
+} LargeInt_82A33FC0;
 
-unsigned __int64 fn_82A33FC0(int *param_1,unsigned int *param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                       unsigned int *param_5,__int64 *param_6,unsigned __int64 param_7,int param_8)
+typedef struct IoStatusBlock_82A33FC0 {
+    long status;
+    unsigned int information;
+} IoStatusBlock_82A33FC0;
 
+typedef struct Message_82A33FC0 {
+    int type;                         /* 0x00 */
+    void *handle;                     /* 0x04 */
+    void *event;                      /* 0x08 */
+    int size;                         /* 0x0c */
+    int offset;                       /* 0x10 */
+    int buffer;                       /* 0x14 */
+    void *data;                       /* 0x18 */
+    IoStatusBlock_82A33FC0 *ioStatus; /* 0x1c */
+    long long byteOffset;             /* 0x20 */
+    unsigned int length;              /* 0x28 */
+    unsigned int *bytesOut;           /* 0x2c */
+    void *userEvent;                  /* 0x30 */
+    void *clearEvent;                 /* 0x34 */
+    void *apc;                        /* 0x38 */
+    int mapped;                       /* 0x3c */
+    int cached;                       /* 0x40 */
+    long *statusPtr;                  /* 0x44 */
+    int f48;                          /* 0x48 */
+    int f4c;                          /* 0x4c */
+    int f50;                          /* 0x50 */
+    int f54;                          /* 0x54 */
+    int f58;                          /* 0x58 */
+} Message_82A33FC0;
+
+typedef struct Request_82A33FC0 {
+    void *handle; /* 0x00 */
+    int buffer;   /* 0x04 */
+    char pad08[0x8];
+    int size;             /* 0x10 */
+    void *event;          /* 0x14 */
+    unsigned int options; /* 0x18 */
+    char pad1c[0xc];
+    unsigned int flags; /* 0x28 */
+    char pad2c[0x4];
+    long long fileOffset; /* 0x30 */
+    char lock[0x1c];      /* 0x38 */
+} Request_82A33FC0;
+
+typedef struct Vtable_82A33FC0 {
+    void *f00;
+    void (*ReleaseHandle)(int handle);
+    long (*DupHandle)(int src, int *dst, int flags);
+} Vtable_82A33FC0;
+
+typedef struct Device_82A33FC0 {
+    Vtable_82A33FC0 *vt;
+    char pad04[0xc0];
+    char queue[4]; /* 0xc4 */
+} Device_82A33FC0;
+
+extern int fn_82A33D80(Device_82A33FC0 *self, Request_82A33FC0 *req, unsigned int offset,
+                       unsigned int length);
+extern void *MmLockAndMapSegmentArray(int a, void *buf, unsigned int len, int b);
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern void NtClearEvent(void *event);
+extern long NtWaitForSingleObjectEx(void *handle, int mode, int alertable, void *timeout);
+extern int fn_82A37680(void *queue, Message_82A33FC0 *message);
+
+long fn_82A33FC0(Device_82A33FC0 *self, Request_82A33FC0 *req, void *buf, unsigned int len,
+                 IoStatusBlock_82A33FC0 *ioStatus, LargeInt_82A33FC0 *byteOffset, void *event, void *apc,
+                 int isSegment)
 {
-  bool bVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  __int64 lVar4;
-  int in_stack_00000054;
-  unsigned int uStack_d0;
-  unsigned int auStack_cc [3];
-  struct { unsigned int first; unsigned int second; } stack_pair_c0;
+    long status;
+    unsigned int bytes = 0;
+    Message_82A33FC0 msg;
+    long long curOffset;
+    int isSync;
+    int queued;
+    long ret;
 
-  unsigned int uStack_b8;
-  unsigned int uStack_b4;
-  unsigned int uStack_b0;
-  unsigned int uStack_ac;
-  int iStack_a8;
-  unsigned int *puStack_a4;
-  __int64 lStack_a0;
-  unsigned int uStack_98;
-  unsigned int *puStack_94;
-  unsigned int uStack_90;
-  unsigned int uStack_8c;
-  int iStack_88;
-  struct { unsigned int first; unsigned int second; } stack_pair_84;
+    if (!fn_82A33D80(self, req, byteOffset != 0 ? byteOffset->LowPart : (unsigned int)req->fileOffset, len)) {
+        ret = 0xc000000d;
+        goto done;
+    }
 
-  unsigned int *puStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned int uStack_70;
-  unsigned int uStack_6c;
-  unsigned int uStack_68;
+    ioStatus->status = 0x103;
+    ioStatus->information = 0;
 
-  auStack_cc[0] = 0;
-  if (param_6 == (__int64 *)0x0) {
-    uVar3 = *(unsigned __int64 *)(param_2 + 0xc) & 0xffffffff;
-  }
-  else {
-    uVar3 = (unsigned __int64)(unsigned int)*param_6;
-  }
-  iVar2 = fn_82A33D80(param_1,param_2,uVar3,param_4);
-  if (iVar2 == 0) {
-    uVar3 = 0xffffffffc000000d;
-  }
-  else {
-    param_5[1] = 0;
-    uStack_98 = (unsigned int)param_4;
-    *param_5 = 0x103;
-    uStack_b4 = param_2[4];
-    uStack_ac = param_2[1];
-    stack_pair_c0.second = *param_2;
-    uStack_90 = (unsigned int)param_7;
-    stack_pair_c0.first = 2;
-    uStack_b0 = 0xffffffff;
-    stack_pair_84.first = 0;
-    uStack_78 = 0;
-    uStack_74 = 0;
-    uStack_70 = 0;
-    uStack_6c = 0;
-    uStack_68 = 0;
-    stack_pair_84.second = (unsigned int)((param_2[10] & 8) == 0);
-    puStack_a4 = param_5;
-    iStack_88 = param_8;
-    if (in_stack_00000054 == 0) {
-      iStack_a8 = (int)param_3;
+    msg.type = 2;
+    msg.handle = req->handle;
+    msg.size = req->size;
+    msg.offset = -1;
+    msg.length = len;
+    msg.buffer = req->buffer;
+    msg.ioStatus = ioStatus;
+    msg.userEvent = event;
+    msg.apc = apc;
+    msg.mapped = 0;
+    msg.cached = 0;
+    msg.f48 = 0;
+    msg.f4c = 0;
+    msg.f50 = 0;
+    msg.f54 = 0;
+    msg.f58 = 0;
+    if ((req->flags & 8) == 0) {
+        msg.cached = 1;
     }
-    else if ((param_4 & 0xffffffff) != 0) {
-      iStack_a8 = MmLockAndMapSegmentArray(0,param_3,param_4,0);
-      if (iStack_a8 == 0) {
-        return 0xffffffffc000009a;
-      }
-      stack_pair_84.first = 1;
+
+    if (!isSegment) {
+        msg.data = buf;
+    } else if (len != 0) {
+        msg.data = MmLockAndMapSegmentArray(0, buf, len, 0);
+        if (msg.data == 0) {
+            return 0xc000009a;
+        }
+        msg.mapped = 1;
     }
-    if ((param_8 == 0) && ((param_2[10] & 0x20) != 0)) {
-      uStack_b8 = param_2[5];
-      puStack_7c = &uStack_d0;
-      puStack_94 = auStack_cc;
-      RtlEnterCriticalSection(param_2 + 0xe);
-      lVar4 = *(__int64 *)(param_2 + 0xc);
-      lStack_a0 = lVar4;
-      if (param_6 != (__int64 *)0x0) {
-        lStack_a0 = *param_6;
-      }
-      bVar1 = true;
+
+    if (apc == 0 && (req->flags & 0x20) != 0) {
+        msg.event = req->event;
+        msg.statusPtr = &status;
+        msg.bytesOut = &bytes;
+        RtlEnterCriticalSection(req->lock);
+        curOffset = req->fileOffset;
+        if (byteOffset != 0) {
+            msg.byteOffset = byteOffset->QuadPart;
+        } else {
+            msg.byteOffset = curOffset;
+        }
+        isSync = 1;
+    } else {
+        msg.event = 0;
+        msg.statusPtr = 0;
+        msg.bytesOut = 0;
+        msg.byteOffset = byteOffset->QuadPart;
+        if (apc != 0) {
+            long hr = self->vt->DupHandle(-2, &msg.mapped, 0);
+            if (hr < 0) {
+                return hr;
+            }
+        }
+        curOffset = 0;
+        status = 0;
+        isSync = 0;
     }
-    else {
-      lStack_a0 = *param_6;
-      uStack_b8 = 0;
-      puStack_7c = (unsigned int *)0x0;
-      puStack_94 = (unsigned int *)0x0;
-      if ((param_8 != 0) &&
-         (uVar3 = (**(int (***)())(*param_1 + 8))(0xfffffffffffffffe,&stack_pair_84.first,0), (int)uVar3 < 0)) {
-        return uVar3;
-      }
-      lVar4 = 0;
-      uStack_d0 = 0;
-      bVar1 = false;
+
+    if ((req->options & 0x100000) == 0 && (event != 0 || apc != 0)) {
+        msg.clearEvent = 0;
+    } else {
+        msg.clearEvent = req->handle;
+        NtClearEvent(req->handle);
     }
-    if (((param_2[6] & 0x100000) == 0) && (((param_7 & 0xffffffff) != 0 || (param_8 != 0)))) {
-      uStack_8c = 0;
+
+    if (apc == 0 && event != 0) {
+        NtClearEvent(event);
     }
-    else {
-      uStack_8c = *param_2;
-      NtClearEvent();
+
+    queued = fn_82A37680(self->queue, &msg);
+    if (isSync) {
+        if (queued != 0) {
+            status = NtWaitForSingleObjectEx(req->event, 1, 0, 0);
+            req->fileOffset = curOffset + bytes;
+        } else {
+            status = 0xc0000017;
+        }
+        ioStatus->status = status;
+        ioStatus->information = bytes;
+        RtlLeaveCriticalSection(req->lock);
+        ret = status;
+    } else if (queued != 0) {
+        ret = 0x103;
+    } else {
+        self->vt->ReleaseHandle(msg.mapped);
+        ret = 0xc0000017;
     }
-    if ((param_8 == 0) && ((param_7 & 0xffffffff) != 0)) {
-      NtClearEvent(param_7);
-    }
-    iVar2 = fn_82A37680(param_1 + 0x31,&stack_pair_c0.first);
-    if (bVar1) {
-      if (iVar2 == 0) {
-        uStack_d0 = 0xc0000017;
-      }
-      else {
-        uStack_d0 = NtWaitForSingleObjectEx(param_2[5],1,0,0);
-        *(unsigned __int64 *)(param_2 + 0xc) = (unsigned __int64)auStack_cc[0] + lVar4;
-      }
-      *param_5 = uStack_d0;
-      param_5[1] = auStack_cc[0];
-      RtlLeaveCriticalSection(param_2 + 0xe);
-      uVar3 = (unsigned __int64)uStack_d0;
-    }
-    else if (iVar2 == 0) {
-      (**(int (***)())(*param_1 + 4))(stack_pair_84.first);
-      uVar3 = 0xffffffffc0000017;
-    }
-    else {
-      uVar3 = 0x103;
-    }
-  }
-  return uVar3;
+done:
+    return ret;
 }

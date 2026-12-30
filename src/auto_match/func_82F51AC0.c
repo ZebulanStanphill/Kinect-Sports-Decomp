@@ -1,135 +1,148 @@
-typedef unsigned char bool;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_ad0;
-extern unsigned int *auStack_b00;
-extern unsigned int *auStack_b10;
-extern int fn_822315A0();
-extern int fn_823D22D0();
-extern int fn_824B42C8();
-extern int fn_82517978();
-extern int XMemCpy();
-extern int fn_82E581C0();
-extern int fn_82F50CC0();
-extern int fn_82F50FC8();
-extern int fn_82F534F8();
-extern int fn_82F564D8();
-extern int fn_82F57338();
-extern int fn_82F5A6A0();
-extern int fn_8306ED30();
-extern unsigned int iStack_b1c;
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_821AAD20;
-extern unsigned int lbl_831BAB30;
-extern unsigned int uStack_b20;
-extern unsigned __int64 storeWordConditionalIndexed();
+#include "xdk/vectorintrinsics.h"
 
+extern long _InterlockedDecrement(long volatile *);
+#pragma intrinsic(_InterlockedDecrement)
 
-void fn_82F51AC0(unsigned __int64 param_1,int *param_2)
+extern void fn_82F50CC0(void *);
+extern __int64 fn_82E581C0(void *);
+extern void *fn_823D22D0(void *);
+extern void fn_82F50FC8(void *, void *, void *);
+extern float fn_824B42C8(__int64);
+extern __vector4 *fn_82F564D8(__vector4 *, void *, unsigned int);
+extern __vector4 fn_8306ED30(__vector4, __vector4);
+extern __vector4 fn_82F534F8(__vector4, float);
+extern void fn_824B4298(void *, void *, unsigned int);
+extern void *fn_82F57338(void *, void *);
+extern void fn_82517978(void *, void *, void *, int);
+extern float fn_82F5A6A0(void *, int);
+extern void fn_822315A0(void *);
 
+extern float lbl_831BAB30;
+
+typedef struct Obj8Vtable_82F51AC0 {
+    void *f0;
+    void *f4;
+    void (*f8)(void *, void *);
+} Obj8Vtable_82F51AC0;
+
+typedef struct Obj8_82F51AC0 {
+    Obj8Vtable_82F51AC0 *vt;
+} Obj8_82F51AC0;
+
+typedef struct RefCtrlVtable_82F51AC0 {
+    void *f0;
+    void (*release)(void *);
+} RefCtrlVtable_82F51AC0;
+
+typedef struct RefCtrl_82F51AC0 {
+    RefCtrlVtable_82F51AC0 *vt;
+    int f4;
+    long refs;
+} RefCtrl_82F51AC0;
+
+typedef struct RefPair_82F51AC0 {
+    void *ptr;
+    RefCtrl_82F51AC0 *ctrl;
+} RefPair_82F51AC0;
+
+typedef struct SharedPair_82F51AC0 {
+    void *ptr;
+    void *ctrl;
+} SharedPair_82F51AC0;
+
+typedef struct Impl_82F51AC0 {
+    void *f0;
+    int f4;
+    Obj8_82F51AC0 *f8;
+    int fc;
+    unsigned char buf10[0x20];
+    __vector4 vec30[20];
+    char pad170[0x1d0 - 0x170];
+    __vector4 vec1d0[20];
+    __vector4 vec310[20];
+    unsigned char buf450[0x20];
+    __vector4 vec470[20];
+    char pad5b0[0x610 - 0x5b0];
+    unsigned char buf610[0x20];
+    __vector4 vec630[20];
+    char pad770[0x7d0 - 0x770];
+    __int64 timestamp;
+    char pad7d8[0x7f0 - 0x7d8];
+    float accum;
+} Impl_82F51AC0;
+
+typedef struct SelfVtable_82F51AC0 {
+    void *f0;
+    int (*f4)(void *);
+    void (*f8)(void *, float);
+} SelfVtable_82F51AC0;
+
+typedef struct Self_82F51AC0 {
+    SelfVtable_82F51AC0 *vt;
+    Impl_82F51AC0 *impl;
+} Self_82F51AC0;
+
+static __forceinline void ReleaseRef_82F51AC0(RefCtrl_82F51AC0 *ctrl)
 {
-  unsigned __int64 in_r0;
-  __int64 lVar1;
-  unsigned __int64 uVar2;
-  int iVar3;
-  unsigned int *puVar4;
-  __int64 lVar5;
-  unsigned int *puVar6;
-  __int64 lVar7;
-  unsigned int uVar8;
-  char in_RESERVE;
-  unsigned char in_cr0;
-  double dVar9;
-  double dVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  unsigned int uVar14;
-  struct { unsigned int first; int second; } stack_pair_b20;
-
-  unsigned char auStack_b10 [4];
-  int *piStack_b0c;
-  unsigned char auStack_b00 [48];
-  unsigned char auStack_ad0 [2656];
-  
-  fn_82F50CC0(*(unsigned int *)(param_2[1] + 8));
-  lVar1 = fn_82E581C0(*(unsigned int *)(param_2[1] + 8));
-  if (lVar1 != *(__int64 *)(param_2[1] + 2000)) {
-    puVar4 = (unsigned int *)param_2[1];
-    uVar2 = fn_823D22D0(*puVar4);
-    fn_82F50FC8(param_2,uVar2,puVar4 + 4);
-    dVar9 = (double)fn_824B42C8(lVar1 - *(__int64 *)(param_2[1] + 2000));
-    uVar8 = 0x1d0;
-    lVar7 = 0;
-    dVar10 = (double)(float)((double)lbl_82002AE0 / dVar9);
-    do {
-      iVar3 = fn_82F564D8(&stack_pair_b20.first,*(unsigned int *)param_2[1],lVar7);
-      puVar4 = (unsigned int *)((int)in_r0 + iVar3 & 0xfffffff0);
-      uVar11 = *puVar4;
-      uVar12 = puVar4[1];
-      uVar13 = puVar4[2];
-      uVar14 = puVar4[3];
-      fn_8306ED30();
-      fn_82F534F8(dVar10);
-      puVar4 = (unsigned int *)(uVar8 + param_2[1] & 0xfffffff0);
-      *puVar4 = uVar11;
-      puVar4[1] = uVar12;
-      puVar4[2] = uVar13;
-      puVar4[3] = uVar14;
-      puVar4 = (unsigned int *)((uVar8 + param_2[1]) - 0x1a0 & 0xfffffff0);
-      uVar11 = *puVar4;
-      uVar12 = puVar4[1];
-      uVar13 = puVar4[2];
-      uVar14 = puVar4[3];
-      fn_8306ED30();
-      fn_82F534F8(dVar10);
-      lVar7 = lVar7 + 1;
-      iVar3 = uVar8 + param_2[1];
-      uVar8 = uVar8 + 0x10;
-      puVar4 = (unsigned int *)(iVar3 + 0x140U & 0xfffffff0);
-      *puVar4 = uVar11;
-      puVar4[1] = uVar12;
-      puVar4[2] = uVar13;
-      puVar4[3] = uVar14;
-    } while (uVar8 < 0x310);
-    (**(int (***)())(**(int **)(param_2[1] + 8) + 8))(*(int **)(param_2[1] + 8),auStack_b00);
-    uVar2 = fn_823D22D0(*(unsigned int *)param_2[1]);
-    XMemCpy(auStack_ad0,uVar2,0x1c0);
-    puVar4 = (unsigned int *)fn_82F57338(auStack_b10,*(unsigned int *)param_2[1]);
-    stack_pair_b20.first = 0;
-    stack_pair_b20.second = 0;
-    fn_82517978(&stack_pair_b20.first,*puVar4,puVar4[1],0);
-    dVar10 = (double)fn_82F5A6A0(stack_pair_b20.first,0);
-    if (stack_pair_b20.second != 0) {
-      fn_822315A0();
+    if (_InterlockedDecrement(&ctrl->refs) == 0) {
+        ctrl->vt->release(ctrl);
     }
-    if (ZEXT48(piStack_b0c) != 0) {
-      lVar7 = ZEXT48(piStack_b0c) + 8;
-      do {
-        puVar6 = (unsigned int *)lVar7;
-        lVar5 = (unsigned __int64)*puVar6 - 1;
-        if (in_RESERVE != '\0') {
-          uVar8 = storeWordConditionalIndexed(lVar5,0,lVar7);
-          *puVar6 = uVar8;
-          in_cr0 = 2;
-        }
-      } while (!(bool)(in_cr0 >> 1 & 1));
-      if ((int)lVar5 == 0) {
-        (**(int (***)())(*piStack_b0c + 4))();
-      }
-    }
-    if (((double)lbl_831BAB30 <= dVar10) ||
-       (iVar3 = (**(int (***)())(*param_2 + 4))(param_2), iVar3 == 0)) {
-      *(unsigned int *)(param_2[1] + 0x7f0) = lbl_821AAD20;
-    }
-    else {
-      *(float *)(param_2[1] + 0x7f0) = (float)((double)*(float *)(param_2[1] + 0x7f0) + dVar9);
-    }
-    uVar2 = fn_823D22D0(*(unsigned int *)param_2[1]);
-    XMemCpy((unsigned __int64)(unsigned int)param_2[1] + 0x450,uVar2,0x1c0);
-    XMemCpy((unsigned __int64)(unsigned int)param_2[1] + 0x610,(unsigned __int64)(unsigned int)param_2[1] + 0x10,0x1c0);
-    *(__int64 *)(param_2[1] + 2000) = lVar1;
-  }
-  (**(int (***)())(*param_2 + 8))(param_1,param_2);
-  return;
 }
 
+void fn_82F51AC0(Self_82F51AC0 *self, float dt)
+{
+    __int64 ts;
+
+    fn_82F50CC0(self->impl->f8);
+    ts = fn_82E581C0(self->impl->f8);
+    if (ts != self->impl->timestamp) {
+        float elapsed;
+        float invDt;
+        unsigned int i;
+        void *f0;
+        __declspec(align(16)) unsigned char buf70[48];
+        __declspec(align(16)) unsigned char bufA0[2688];
+        RefPair_82F51AC0 pair60;
+        RefPair_82F51AC0 *pairPtr;
+        float metric;
+
+        f0 = self->impl->f0;
+
+        fn_82F50FC8(self, fn_823D22D0(f0), self->impl->buf10);
+        elapsed = fn_824B42C8(ts - self->impl->timestamp);
+        invDt = 1.0f / elapsed;
+        for (i = 0; i < 20; i++) {
+            __vector4 tmp;
+            Impl_82F51AC0 *impl = self->impl;
+            __vector4 *cur = fn_82F564D8(&tmp, impl->f0, i);
+            self->impl->vec1d0[i] = fn_82F534F8(fn_8306ED30(*cur, impl->vec470[i]), invDt);
+            self->impl->vec310[i] =
+                fn_82F534F8(fn_8306ED30(self->impl->vec30[i], self->impl->vec630[i]), invDt);
+        }
+        self->impl->f8->vt->f8(self->impl->f8, buf70);
+        fn_824B4298(bufA0, fn_823D22D0(self->impl->f0), 0x1c0);
+        pairPtr = (RefPair_82F51AC0 *)fn_82F57338(&pair60, self->impl->f0);
+        {
+            SharedPair_82F51AC0 sp;
+            sp.ptr = 0;
+            sp.ctrl = 0;
+            fn_82517978(&sp, pairPtr->ptr, pairPtr->ctrl, 0);
+            metric = fn_82F5A6A0(sp.ptr, 0);
+            if (sp.ctrl != 0) {
+                fn_822315A0(sp.ctrl);
+            }
+        }
+        if (pair60.ctrl != 0) {
+            ReleaseRef_82F51AC0(pair60.ctrl);
+        }
+        if (metric < lbl_831BAB30 && self->vt->f4(self)) {
+            self->impl->accum = self->impl->accum + elapsed;
+        } else {
+            self->impl->accum = 0.0f;
+        }
+        fn_824B4298(self->impl->buf450, fn_823D22D0(self->impl->f0), 0x1c0);
+        fn_824B4298(self->impl->buf610, self->impl->buf10, 0x1c0);
+        self->impl->timestamp = ts;
+    }
+    self->vt->f8(self, dt);
+}

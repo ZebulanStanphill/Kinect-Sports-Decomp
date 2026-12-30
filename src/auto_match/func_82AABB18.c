@@ -1,201 +1,239 @@
-extern int fn_8265C940();
-extern int fn_82F65390();
+typedef struct Extra_82AABB18 {
+    int cropEnabled; /* 0x00 */
+    int cropX;       /* 0x04 */
+    int cropY;       /* 0x08 */
+    int cropW;       /* 0x0c */
+    int cropH;       /* 0x10 */
+    int tileRows;    /* 0x14 */
+    int firstCol;    /* 0x18 */
+    int firstRow;    /* 0x1c */
+    int offsetX;     /* 0x20 */
+    int offsetY;     /* 0x24 */
+    char pad28[0x8];
+    int mode30;     /* 0x30 */
+    int f34;        /* 0x34 */
+    int hasAlpha;   /* 0x38 */
+    int enabled[3]; /* 0x3c..0x44 */
+    char pad48[0x14];
+    void *planes[3]; /* 0x5c..0x64 */
+} Extra_82AABB18;
 
+typedef struct Header_82AABB18 {
+    int f00;            /* 0x00 (0x28) */
+    unsigned int bufSz; /* 0x04 (0x2c) */
+    int count30;        /* 0x08 (0x30) */
+    char pad0c[0xa];
+    unsigned short flags; /* 0x16 (0x3e) */
+    char pad18[0x8];
+    int width;  /* 0x20 (0x48) */
+    int height; /* 0x24 (0x4c) */
+    char pad28[0x8];
+    unsigned short fmt; /* 0x30 (0x58) */
+    unsigned short pad32;
+    unsigned short channels; /* 0x34 (0x5c) */
+    unsigned short tileH;    /* 0x36 (0x5e) */
+} Header_82AABB18;
 
-unsigned __int64 fn_82AABB18(int param_1)
+typedef struct Context_82AABB18 {
+    char magic[8];          /* 0x00 */
+    unsigned short version; /* 0x08 */
+    char pad0a[0x1e];
+    Header_82AABB18 hdr; /* 0x28..0x60 */
+    char pad60[0xc];
+    void *buf6c;        /* 0x6c */
+    void *buf70;        /* 0x70 */
+    void *buf74;        /* 0x74 */
+    unsigned int sz78;  /* 0x78 */
+    void *chanBufs[16]; /* 0x7c..0xbb */
+    void *plane0;       /* 0xbc */
+    void *bufC0;        /* 0xc0 */
+    void *bufC4;        /* 0xc4 */
+    void *bufC8;        /* 0xc8 */
+    void *bufCC;        /* 0xcc */
+    int alignedW;       /* 0xd0 */
+    int alignedH;       /* 0xd4 */
+    char padD8[0x8];
+    Extra_82AABB18 *extra; /* 0xe0 */
+} Context_82AABB18;
 
+extern int strncmp(const char *a, const char *b, unsigned int n);
+extern void *fn_8265C940(unsigned int size, unsigned int tag);
+
+int fn_82AABB18(Context_82AABB18 *ctx)
 {
-  unsigned short uVar1;
-  int iVar2;
-  int iVar3;
-  unsigned int uVar4;
-  unsigned __int64 uVar5;
-  int iVar6;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar11;
-  __int64 lVar10;
-  int *piVar12;
-  
-  piVar12 = *(int **)(param_1 + 0xe0);
-  iVar2 = fn_82F65390(param_1,0xffffffff820d5c7c,8);
-  if ((iVar2 != 0) || (0x19a < *(unsigned short *)(param_1 + 8))) {
-    return 0xfffffffffffffff0;
-  }
-  *(unsigned int *)(param_1 + 0xd4) = *(int *)(param_1 + 0x4c) + 0x1fU & 0xffffffe0;
-  *(unsigned int *)(param_1 + 0xd0) = *(int *)(param_1 + 0x48) + 0x1fU & 0xffffffe0;
-  piVar12[9] = 0;
-  piVar12[8] = 0;
-  uVar7 = *(unsigned int *)(param_1 + 0xd4);
-  uVar1 = *(unsigned short *)(param_1 + 0x5e);
-  uVar9 = (unsigned __int64)uVar1;
-  trapWord(6,uVar9,0);
-  piVar12[6] = 0;
-  piVar12[7] = 0;
-  uVar5 = (uVar9 + uVar7) - 1;
-  piVar12[5] = (int)uVar5 / (int)(unsigned int)uVar1;
-  trapWord(5,uVar9 & ~(((uVar5 & 0x7fffffff) << 1 | (uVar5 & 0xffffffff) >> 0x1f) - 1),0xffff);
-  if (*piVar12 != 0) {
-    iVar2 = piVar12[2];
-    if ((((iVar2 < 0) || (piVar12[4] < 0)) ||
-        (iVar3 = piVar12[4] + iVar2, *(int *)(param_1 + 0x4c) < iVar3)) ||
-       (((iVar8 = piVar12[1], iVar8 < 0 || (piVar12[3] < 0)) ||
-        (iVar6 = piVar12[3] + iVar8, *(int *)(param_1 + 0x48) < iVar6)))) {
-      return 0xffffffffffffffbd;
-    }
-    uVar11 = iVar8 - 10;
-    uVar7 = *(int *)(param_1 + 0xd0) + 0xf;
-    iVar8 = ((int)uVar7 >> 4) + (unsigned int)((int)uVar7 < 0 && (uVar7 & 0xf) != 0);
-    lVar10 = (__int64)((int)uVar11 >> 4) + (unsigned __int64)((int)uVar11 < 0 && (uVar11 & 0xf) != 0);
-    piVar12[6] = (int)lVar10;
-    if (lVar10 < 0) {
-      piVar12[6] = 0;
-    }
-    uVar7 = iVar6 + 9;
-    iVar6 = ((int)uVar7 >> 4) + (unsigned int)((int)uVar7 < 0 && (uVar7 & 0xf) != 0);
-    if (iVar8 <= iVar6) {
-      iVar6 = iVar8 + -1;
-    }
-    uVar7 = iVar2 - 10;
-    uVar1 = *(unsigned short *)(param_1 + 0x5e);
-    piVar12[7] = (int)uVar7 / (int)(unsigned int)uVar1;
-    trapWord(6,(unsigned __int64)uVar1,0);
-    trapWord(5,(unsigned __int64)uVar1 &
-               ~((((unsigned __int64)uVar7 & 0x7fffffff) << 1 | (unsigned __int64)(uVar7 >> 0x1f)) - 1),0xffff);
-    if ((int)uVar7 / (int)(unsigned int)uVar1 < 0) {
-      piVar12[7] = 0;
-    }
-    uVar7 = iVar3 + 10;
-    uVar1 = *(unsigned short *)(param_1 + 0x5e);
-    trapWord(6,(unsigned __int64)uVar1,0);
-    iVar2 = (int)uVar7 / (int)(unsigned int)uVar1;
-    trapWord(5,(unsigned __int64)uVar1 &
-               ~((((unsigned __int64)uVar7 & 0x7fffffff) << 1 | (unsigned __int64)(uVar7 >> 0x1f)) - 1),0xffff);
-    if (piVar12[5] <= iVar2) {
-      iVar2 = piVar12[5] + -1;
-    }
-    *(int *)(param_1 + 0xd0) = ((iVar6 - piVar12[6]) * 0x10 + 0x2f >> 5) << 5;
-    iVar3 = (unsigned int)*(unsigned short *)(param_1 + 0x5e) * piVar12[7];
-    iVar2 = ((iVar2 - piVar12[7]) + 1) * (unsigned int)*(unsigned short *)(param_1 + 0x5e);
-    if (*(int *)(param_1 + 0xd4) < iVar3 + iVar2) {
-      iVar2 = *(int *)(param_1 + 0xd4) - iVar3;
-    }
-    *(int *)(param_1 + 0xd4) = iVar2;
-    *(int *)(param_1 + 0x48) = piVar12[3];
-    *(int *)(param_1 + 0x4c) = piVar12[4];
-    piVar12[9] = piVar12[2] - (unsigned int)*(unsigned short *)(param_1 + 0x5e) * piVar12[7];
-    piVar12[8] = piVar12[1] + piVar12[6] * -0x10;
-  }
-  if (*(int *)(*(int *)(param_1 + 0xe0) + 0x30) != 0) {
-    if (*(short *)(param_1 + 0x58) == 1) {
-      return 0xffffffffffffffb9;
-    }
-    if ((*(unsigned short *)(param_1 + 0x3e) & 0x800) != 0) {
-      return 0xffffffffffffffb8;
-    }
-    if ((*(unsigned short *)(param_1 + 0x3e) & 0xf0) == 0x40) {
-      return 0xffffffffffffffba;
-    }
-  }
-  if ((*(unsigned short *)(param_1 + 0x3e) & 0xf0) == 0x40) {
-    if (*(short *)(param_1 + 0x5c) != 1) {
-      return 0xffffffffffffffbe;
-    }
-    uVar5 = ((unsigned __int64)*(unsigned int *)(param_1 + 0xd4) & 0x7fffffff) << 1;
-  }
-  else {
-    uVar5 = (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x5c) * (__int64)*(int *)(param_1 + 0xd4);
-  }
-  lVar10 = (uVar5 & 0x1ffffff) << 7;
-  iVar2 = fn_8265C940(lVar10,0x24870000);
-  *(int *)(param_1 + 0xc0) = iVar2;
-  if (iVar2 != 0) {
-    if (*(int *)(*(int *)(param_1 + 0xe0) + 0x38) != 0) {
-      iVar2 = fn_8265C940(lVar10,0x24870000);
-      *(int *)(param_1 + 0xc4) = iVar2;
-      if (iVar2 == 0) {
-        return 0xffffffffffffffbf;
-      }
-    }
-    iVar2 = fn_8265C940(*(int *)(param_1 + 0x30) << 2,0x24870000);
-    *(int *)(param_1 + 0x70) = iVar2;
-    if (iVar2 != 0) {
-      iVar2 = fn_8265C940(*(int *)(param_1 + 0x30) << 2,0x24870000);
-      *(int *)(param_1 + 0x74) = iVar2;
-      if (iVar2 != 0) {
-        iVar2 = 0;
-        if (*(short *)(param_1 + 0x5c) != 0) {
-          piVar12 = (int *)(param_1 + 0x7c);
-          do {
-            iVar3 = fn_8265C940(*(int *)(param_1 + 0xd4) << 1,0x24870000);
-            *piVar12 = iVar3;
-            if (iVar3 == 0) {
-              return 0xffffffffffffffbf;
-            }
-            iVar2 = iVar2 + 1;
-            piVar12 = piVar12 + 1;
-          } while (iVar2 < (int)(unsigned int)*(unsigned short *)(param_1 + 0x5c));
-        }
-        uVar1 = *(unsigned short *)(param_1 + 0x5e);
-        if ((*(unsigned short *)(param_1 + 0x3e) & 0xf0) == 0x40) {
-          uVar5 = (unsigned __int64)uVar1 << 2;
-        }
-        else {
-          uVar5 = (__int64)(int)(unsigned int)*(unsigned short *)(param_1 + 0x5c) * (__int64)(int)(unsigned int)uVar1;
-        }
-        iVar2 = fn_8265C940((unsigned __int64)uVar1 << 6,0x24870000);
-        *(int *)(param_1 + 200) = iVar2;
-        if (iVar2 != 0) {
-          iVar2 = fn_8265C940((uVar5 & 0x3ffffff) << 6,0x24870000);
-          *(int *)(param_1 + 0xcc) = iVar2;
-          if (iVar2 != 0) {
-            *(unsigned int *)(param_1 + 0x78) = *(unsigned int *)(param_1 + 0x2c);
-            iVar2 = fn_8265C940((unsigned __int64)*(unsigned int *)(param_1 + 0x2c) + 1,0x24870000);
-            *(int *)(param_1 + 0x6c) = iVar2;
-            if (iVar2 != 0) {
-              iVar2 = *(int *)(param_1 + 0xe0);
-              *(unsigned int *)(iVar2 + 0x5c) = 0;
-              *(unsigned int *)(iVar2 + 0x60) = 0;
-              *(unsigned int *)(iVar2 + 100) = 0;
-              iVar2 = *(int *)(param_1 + 0xe0);
-              if (*(int *)(iVar2 + 0x30) != 0) {
-                iVar3 = 2;
-                do {
-                  if (iVar3 == 2) {
-                    iVar8 = 0x3c;
-                    do {
-                      if (*(int *)(iVar2 + iVar8) != 0) goto LAB_82aabf6c;
-                      iVar8 = iVar8 + 4;
-                    } while (iVar8 < 0x45);
-                  }
-                  else if (*(int *)((iVar3 + 0xd) * 4 + iVar2) != 0) {
-LAB_82aabf6c:
-                    uVar4 = fn_8265C940(((__int64)
-                                               (int)((unsigned int)*(unsigned short *)(param_1 + 0x5c) *
-                                                    (*(int *)(param_1 + 0xd4) >> 2)) *
-                                               (__int64)(*(int *)(param_1 + 0xd0) >> 2) &
-                                              0x3fffffffU) << 2,0x24870000);
-                    iVar8 = (iVar3 + 0x15) * 4;
-                    *(unsigned int *)(iVar8 + *(int *)(param_1 + 0xe0)) = uVar4;
-                    iVar2 = *(int *)(param_1 + 0xe0);
-                    if (*(int *)(iVar8 + iVar2) == 0) {
-                      return 0xffffffffffffffbf;
-                    }
-                  }
-                  iVar3 = iVar3 + 1;
-                } while (iVar3 < 5);
-              }
-              if (*(int *)(iVar2 + 0x30) != 0) {
-                *(unsigned int *)(param_1 + 0xbc) = *(unsigned int *)(iVar2 + 0x5c);
-              }
-              return 0;
-            }
-          }
-        }
-      }
-    }
-  }
-  return 0xffffffffffffffbf;
-}
+    Extra_82AABB18 *extra = ctx->extra;
+    Header_82AABB18 *hdr = &ctx->hdr;
+    int bufSize;
+    int i;
+    int tileSize;
+    unsigned int sz;
+    Extra_82AABB18 *ex;
 
+    if (strncmp(ctx->magic, "PTC+MSHM", 8) != 0) {
+        return -16;
+    }
+    if (ctx->version > 0x19a) {
+        return -16;
+    }
+
+    ctx->alignedH = (hdr->height + 31) & ~31;
+    ctx->alignedW = (hdr->width + 31) & ~31;
+    extra->offsetY = 0;
+    extra->offsetX = 0;
+    extra->tileRows = ((ctx->alignedH - 1) + (int)hdr->tileH) / (int)hdr->tileH;
+    extra->firstCol = 0;
+    extra->firstRow = 0;
+
+    if (extra->cropEnabled != 0) {
+        int lastCol;
+        int lastRow;
+        int maxCol;
+        int endH;
+        int endW;
+        int newH;
+        int startY;
+        int blocks;
+        int th;
+
+        if (extra->cropY < 0) {
+            return -67;
+        }
+        if (extra->cropH < 0 || (endH = extra->cropY + extra->cropH) > hdr->height || extra->cropX < 0 ||
+            extra->cropW < 0 || (endW = extra->cropX + extra->cropW) > hdr->width) {
+            return -67;
+        }
+        maxCol = (ctx->alignedW + 15) / 16;
+        extra->firstCol = (extra->cropX - 10) / 16;
+        if (extra->firstCol < 0) {
+            extra->firstCol = 0;
+        }
+        lastCol = (endW + 9) / 16;
+        if (lastCol >= maxCol) {
+            lastCol = maxCol - 1;
+        }
+        extra->firstRow = (extra->cropY - 10) / (int)hdr->tileH;
+        if (extra->firstRow < 0) {
+            extra->firstRow = 0;
+        }
+        lastRow = (endH + 10) / (int)hdr->tileH;
+        if (lastRow >= extra->tileRows) {
+            lastRow = extra->tileRows - 1;
+        }
+        blocks = ((lastCol - extra->firstCol + 1) * 16 + 31) >> 5;
+        ctx->alignedW = blocks * 32;
+        th = hdr->tileH;
+        newH = (lastRow - extra->firstRow + 1) * th;
+        startY = th * extra->firstRow;
+        if (startY + newH > ctx->alignedH) {
+            newH = ctx->alignedH - startY;
+        }
+        ctx->alignedH = newH;
+        hdr->width = extra->cropW;
+        hdr->height = extra->cropH;
+        extra->offsetY = extra->cropY - hdr->tileH * extra->firstRow;
+        extra->offsetX = extra->cropX - extra->firstCol * 16;
+    }
+
+    if (ctx->extra->mode30 != 0) {
+        if (hdr->fmt == 1) {
+            return -71;
+        }
+        if ((hdr->flags & 0x800) != 0) {
+            return -72;
+        }
+        if ((hdr->flags & 0xf0) == 0x40) {
+            return -70;
+        }
+    }
+
+    if ((hdr->flags & 0xf0) == 0x40) {
+        if (hdr->channels != 1) {
+            return -66;
+        }
+        bufSize = ctx->alignedH * 2;
+    } else {
+        bufSize = hdr->channels * ctx->alignedH;
+    }
+    bufSize <<= 7;
+
+    ctx->bufC0 = fn_8265C940(bufSize, 0x24870000);
+    if (ctx->bufC0 == 0) {
+        return -65;
+    }
+    if (ctx->extra->hasAlpha != 0) {
+        ctx->bufC4 = fn_8265C940(bufSize, 0x24870000);
+        if (ctx->bufC4 == 0) {
+            return -65;
+        }
+    }
+    ctx->buf70 = fn_8265C940(hdr->count30 * 4, 0x24870000);
+    if (ctx->buf70 == 0) {
+        return -65;
+    }
+    ctx->buf74 = fn_8265C940(hdr->count30 * 4, 0x24870000);
+    if (ctx->buf74 == 0) {
+        return -65;
+    }
+    for (i = 0; i < (int)hdr->channels; i++) {
+        ctx->chanBufs[i] = fn_8265C940(ctx->alignedH * 2, 0x24870000);
+        if (ctx->chanBufs[i] == 0) {
+            return -65;
+        }
+    }
+
+    if ((hdr->flags & 0xf0) == 0x40) {
+        tileSize = (unsigned int)hdr->tileH * 4;
+    } else {
+        tileSize = hdr->channels * hdr->tileH;
+    }
+    ctx->bufC8 = fn_8265C940((unsigned int)hdr->tileH << 6, 0x24870000);
+    if (ctx->bufC8 == 0) {
+        return -65;
+    }
+    ctx->bufCC = fn_8265C940(tileSize * 64, 0x24870000);
+    if (ctx->bufCC == 0) {
+        return -65;
+    }
+    sz = hdr->bufSz;
+    ctx->sz78 = sz;
+    ctx->buf6c = fn_8265C940(sz + 1, 0x24870000);
+    if (ctx->buf6c == 0) {
+        return -65;
+    }
+
+    ex = ctx->extra;
+    ex->planes[0] = 0;
+    ex->planes[1] = 0;
+    ex->planes[2] = 0;
+    ex = ctx->extra;
+    if (ex->mode30 != 0) {
+        for (i = 2; i < 5; i++) {
+            int need = 0;
+            if (i == 2) {
+                int j;
+                for (j = 0; j <= 2; j++) {
+                    if (ctx->extra->enabled[j] != 0) {
+                        need = 1;
+                        break;
+                    }
+                }
+            } else if (ex->enabled[i - 2] != 0) {
+                need = 1;
+            }
+            if (need) {
+                int w = ctx->alignedW >> 2;
+                int h = ctx->alignedH >> 2;
+                void *p = fn_8265C940((ctx->hdr.channels * h) * w * 4, 0x24870000);
+                ctx->extra->planes[i - 2] = p;
+                ex = ctx->extra;
+                if (ex->planes[i - 2] == 0) {
+                    return -65;
+                }
+            }
+        }
+    }
+    if (ex->mode30 != 0) {
+        ctx->plane0 = ex->planes[0];
+    }
+    return 0;
+}

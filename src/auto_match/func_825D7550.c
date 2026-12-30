@@ -1,191 +1,103 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int XMemCpy();
-extern int __restfpr_27();
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+extern void *XMemCpy(void *dst, const void *src, unsigned int size);
 
-void fn_825D7550(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, double f4, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6)
+typedef struct Entry_825D7550 {
+    float v1[3]; /* 0x00 */
+    float v2[3]; /* 0x0c */
+    float v3[3]; /* 0x18 */
+    float v4[3]; /* 0x24 */
+    float v5[3]; /* 0x30 */
+    float v6[3]; /* 0x3c */
+    float idx;   /* 0x48 */
+    float f4c;   /* 0x4c */
+    float f50;   /* 0x50 */
+    float f54;   /* 0x54 */
+} Entry_825D7550;
+
+typedef struct Item_825D7550 {
+    char pad[0x13c];
+    float duration; /* 0x13c */
+} Item_825D7550;
+
+typedef struct State_825D7550 {
+    char pad0[0x4c];
+    float maxTime; /* 0x4c */
+    char pad50[0xbc];
+    float scale; /* 0x10c */
+    char pad110[0x2c];
+    Entry_825D7550 *entries;  /* 0x13c */
+    unsigned int count;       /* 0x140 */
+    unsigned int cap;         /* 0x144 */
+    Item_825D7550 *items[10]; /* 0x148 */
+    unsigned int itemCount;   /* 0x170 */
+    char pad174[0x4c];
+    unsigned char disabled; /* 0x1c0 */
+} State_825D7550;
+
+static __forceinline void StoreFloat3(float *dst, __vector4 v)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r8, r9, r10, r11, r12, r27, r28, r29, r30, r31;
-    double f0, f12, f13, f27, f28, f29, f30, f31;
-    __vector4 v0, v7, v8, v9, v10, v11, v12, v13, v30, v31;
+    __stvewx(__vspltw(v, 0), dst, 0);
+    __stvewx(__vspltw(v, 1), dst, 4);
+    __stvewx(__vspltw(v, 2), dst, 8);
+}
 
-    r12 = ((unsigned int)stack) + (-48);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (448))));
-    r29 = r3;
-    f27 = f3;
-    r28 = r7;
-    f28 = f4;
-    if (((r11) != (0))) goto L_825D7820;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (324))));
-    f0 = (double)(*(const float *)(((char *)(r3) + (268))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (320))));
-    r27 = r3 + (324);
-    r31 = r3 + (320);
-    f29 = (double)(float)(f0 * f2);
-    if (((r10) >= (r11))) goto L_825D7820;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (316))));
-    if (((r11) == (0))) goto L_825D7820;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (368))));
-    r8 = 0;
-    if (((r10) == (0))) goto L_825D75E0;
-    r11 = r3 + (328);
-L_825D75C0:
-    r9 = (unsigned int)(*(const unsigned int *)((r11)));
-    if (((r9) == (r28))) goto L_825D75E0;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (368))));
-    r8 = r8 + (1);
-    r11 = r11 + (4);
-    if (((r8) < (r9))) goto L_825D75C0;
-L_825D75E0:
-    if (((r8) != (r10))) goto L_825D7608;
-    if (((r10) >= (10))) goto L_825D7820;
-    r11 = r10 + (82);
-    r11 = (r11 << 2);
-    *(unsigned int *)(((const char *)(r11) + (int)(r29))) = (unsigned int)(r28);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (368))));
-    r11 = r11 + (1);
-    *(unsigned int *)(((char *)(r29) + (368))) = (unsigned int)(r11);
-L_825D7608:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    v0 = __vspltw(v1, 0x0);
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (316))));
-    v13 = __vspltw(v1, 0x1);
-    r9 = (unsigned int)((int)r11 * (88));
-    v12 = __vspltw(v1, 0x2);
-    v11 = __vspltw(v2, 0x0);
-    v10 = __vspltw(v2, 0x1);
-    v9 = __vspltw(v2, 0x2);
-    v8 = __vspltw(v3, 0x0);
-    v7 = __vspltw(v3, 0x1);
-    v3 = __vspltw(v3, 0x2);
-    v2 = __vspltw(v4, 0x0);
-    r9 = r9 + r30;
-    v1 = __vspltw(v4, 0x1);
-    r10 = 4;
-    v4 = __vspltw(v4, 0x2);
-    r11 = 8;
-    v31 = __vspltw(v5, 0x0);
-    r8 = (r8 & 0xFFFFFFFFu);
-    v30 = __vspltw(v5, 0x1);
-    r7 = r11;
-    v5 = __vspltw(v5, 0x2);
-    __stvewx(v0, (void *)(r9), (int)(0));
-    r6 = r11;
-    __stvewx(v13, (void *)(r9), (int)(4));
-    r5 = r11;
-    __stvewx(v12, (void *)(r9), (int)(8));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r8);
-    r8 = r11;
-    r9 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r11;
-    f0 = (double)(*(const double *)((stack + (80))));
-    r11 = (unsigned int)((int)r9 * (88));
-    v0 = __vspltw(v6, 0x0);
-    r11 = r11 + r30;
-    v13 = __vspltw(v6, 0x1);
-    v12 = __vspltw(v6, 0x2);
-    f0 = (double)(__int64)(f0);
-    r11 = r11 + (12);
-    r9 = (unsigned int)&lbl_821CA45C;
-    r3 = (unsigned int)&ltcg_pool_0_0f;
-    r9 = (unsigned int)&lbl_821CA45C;
-    __stvewx(v11, (void *)(r11), (int)(0));
-    __stvewx(v10, (void *)(r11), (int)(4));
-    __stvewx(v9, (void *)(r11), (int)(r8));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    f0 = ((double)(float)(f0));
-    r11 = r11 + (24);
-    __stvewx(v8, (void *)(r11), (int)(0));
-    __stvewx(v7, (void *)(r11), (int)(4));
-    __stvewx(v3, (void *)(r11), (int)(r8));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    r11 = r11 + (36);
-    __stvewx(v2, (void *)(r11), (int)(0));
-    __stvewx(v1, (void *)(r11), (int)(4));
-    __stvewx(v4, (void *)(r11), (int)(r8));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    r11 = r11 + (48);
-    __stvewx(v31, (void *)(r11), (int)(0));
-    __stvewx(v30, (void *)(r11), (int)(4));
-    __stvewx(v5, (void *)(r11), (int)(r8));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    r11 = r11 + (60);
-    __stvewx(v0, (void *)(r11), (int)(0));
-    __stvewx(v13, (void *)(r11), (int)(4));
-    __stvewx(v12, (void *)(r11), (int)(r8));
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    *(float *)(((char *)(r11) + (72))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f30 = (double)(*(const float *)(((char *)(r9) + (4))));
-    f31 = f30;
-    *(float *)(((char *)(r11) + (76))) = (float)(f1);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    *(float *)(((char *)(r11) + (80))) = (float)(f29);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    *(float *)(((char *)(r11) + (84))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = r11 + (1);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    if (((f28) <= (f30))) goto L_825D77F0;
-L_825D7794:
-    r10 = (unsigned int)(*(const unsigned int *)((r27)));
-    if (((r11) >= (r10))) goto L_825D77F0;
-    r11 = (unsigned int)((int)r11 * (88));
-    r3 = r11 + r30;
-    r5 = 80;
-    r4 = r3 + (-88);
-    r3 = (unsigned int)XMemCpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    f0 = (double)(float)(f31 * f27 + f29);
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    *(float *)(((char *)(r11) + (80))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    *(float *)(((char *)(r11) + (84))) = (float)(f31);
-    f31 = (double)(float)(f31 + f30);
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = r11 + (1);
-    *(unsigned int *)((r31)) = (unsigned int)(r11);
-    if (((f31) < (f28))) goto L_825D7794;
-L_825D77F0:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    f0 = (double)(*(const float *)(((char *)(r28) + (316))));
-    f13 = (double)(*(const float *)(((char *)(r29) + (76))));
-    r11 = (unsigned int)((int)r11 * (88));
-    r11 = r11 + r30;
-    f12 = (double)(*(const float *)(((char *)(r11) + (-8))));
-    f0 = (double)(float)(f12 + f0);
-    if (((f13) >= (f0))) goto L_825D7818;
-    *(float *)(((char *)(r29) + (76))) = (float)(f0);
-L_825D7818:
-    r3 = 1;
-    goto L_825D7824;
-L_825D7820:
-    r3 = 0;
-L_825D7824:
-    r12 = ((unsigned int)stack) + (-48);
-    r3 = (unsigned int)__restfpr_27(r3, r4, r5);
-    return;
+int fn_825D7550(State_825D7550 *self, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5,
+                __vector4 v6, float f1, float f2, float f3, Item_825D7550 *item, float f4)
+{
+    float baseTime;
+    unsigned int idx;
+    float t;
+    float endTime;
+    Entry_825D7550 *entries;
+
+    if (self->disabled) {
+        return 0;
+    }
+
+    baseTime = self->scale * f2;
+    if (self->count >= self->cap || !self->entries) {
+        return 0;
+    }
+
+    for (idx = 0; idx < self->itemCount; idx++) {
+        if (self->items[idx] == item) {
+            break;
+        }
+    }
+
+    if (idx == self->itemCount) {
+        if (self->itemCount >= 10) {
+            return 0;
+        }
+        self->items[self->itemCount] = item;
+        self->itemCount++;
+    }
+
+    entries = self->entries;
+    StoreFloat3(entries[self->count].v1, v1);
+    StoreFloat3(entries[self->count].v2, v2);
+    StoreFloat3(entries[self->count].v3, v3);
+    StoreFloat3(entries[self->count].v4, v4);
+    StoreFloat3(entries[self->count].v5, v5);
+    StoreFloat3(entries[self->count].v6, v6);
+    entries[self->count].idx = (float)idx;
+    entries[self->count].f4c = f1;
+    entries[self->count].f50 = baseTime;
+    entries[self->count].f54 = 0.0f;
+    self->count++;
+
+    for (t = 1.0f; t < f4 && self->count < self->cap; t += 1.0f) {
+        XMemCpy(&entries[self->count], &entries[self->count - 1], 0x50);
+        entries[self->count].f50 = t * f3 + baseTime;
+        entries[self->count].f54 = t;
+        self->count++;
+    }
+
+    endTime = entries[self->count - 1].f50 + item->duration;
+    if (self->maxTime < endTime) {
+        self->maxTime = endTime;
+    }
+
+    return 1;
 }

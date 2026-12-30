@@ -1,145 +1,81 @@
 #include "xdk/vectorintrinsics.h"
 
-extern unsigned int lbl_8329F080[];
+extern __vector4 *lbl_8329F080;
 
-void fn_830E8C88(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+static __forceinline __vector4 LoadUnaligned_830E8C88(const unsigned char *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[256];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v4, v5, v6, v7, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    __vector4 perm = __lvsl(p, 0);
+    __vector4 lo = *(const __vector4 *)p;
+    __vector4 hi = *(const __vector4 *)(p + 16);
+    return __vperm(lo, hi, perm);
+}
 
-    r8 = r3 + r4;
-    v61 = *(const __vector4 *)(r3);
-    r11 = 16;
-    v0 = __lvsl((const void *)(r3), (int)(0));
-    r7 = (r4 << 1);
-    v62 = *(const __vector4 *)(((const char *)(r3) + (int)(r4)));
-    r31 = (unsigned int)&lbl_8329F080;
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r9 = r7 + r3;
-    v7 = __lvsl((const void *)(r8), (int)(0));
-    r29 = ((unsigned int)stack) + (-144);
-    v59 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    r8 = r9 + r4;
-    v60 = *(const __vector4 *)(((const char *)(r3) + (16)));
-    r28 = ((unsigned int)stack) + (-128);
-    v58 = *(const __vector4 *)(((const char *)(r7) + (int)(r3)));
-    v62 = __vperm(v62, v59, v7);
-    v57 = *(const __vector4 *)(((const char *)(r9) + (16)));
-    v63 = __vperm(v61, v60, v0);
-    v6 = __lvsl((const void *)(r9), (int)(0));
-    r27 = ((unsigned int)stack) + (-144);
-    v55 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    r26 = ((unsigned int)stack) + (-128);
-    v5 = __lvsl((const void *)(r8), (int)(0));
-    r8 = (unsigned int)(*(const unsigned int *)((&lbl_8329F080)));
-    v61 = __vperm(v58, v57, v6);
-    v56 = *(const __vector4 *)(((const char *)(r9) + (int)(r4)));
-    r3 = ((unsigned int)stack) + (-112);
-    v60 = __vperm(v56, v55, v5);
-    r31 = ((unsigned int)stack) + (-112);
-    r25 = ((unsigned int)stack) + (-96);
-    *(__vector4 *)(r29) = v63;
-    v0 = *(const __vector4 *)(r8);
-    r24 = ((unsigned int)stack) + (-96);
-    *(__vector4 *)(r28) = v62;
-    v54 = __vperm(v63, v63, v0);
-    r28 = 1;
-    v53 = __vperm(v62, v62, v0);
-    *(__vector4 *)(r3) = v61;
-    v52 = __vperm(v61, v61, v0);
-    *(__vector4 *)(r25) = v60;
-    v51 = __vperm(v60, v60, v0);
-    *(__vector4 *)(r24) = v51;
-    r29 = (r30 & r10);
-    r10 = r10 + (2);
-    r29 = r29 + (2);
-    *(__vector4 *)(r27) = v54;
-    r27 = (r28 << (r10 & 31));
-    *(__vector4 *)(r26) = v53;
-    r3 = (r6 << 1);
-    *(__vector4 *)(r31) = v52;
-    r10 = (r28 << (r29 & 31));
-    r26 = (unsigned int)(*(const unsigned int *)((stack + (-144))));
-    r27 = (unsigned int)(*(const unsigned int *)((stack + (-96))));
-    r8 = r3 + r5;
-    r31 = r5 + r6;
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (-128))));
-    r30 = r8 + r6;
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (-112))));
-    *(unsigned int *)((r5)) = (unsigned int)(r26);
-    *(unsigned int *)(((const char *)(r5) + (int)(r6))) = (unsigned int)(r29);
-    *(unsigned int *)(((const char *)(r3) + (int)(r5))) = (unsigned int)(r28);
-    *(unsigned int *)(((const char *)(r8) + (int)(r6))) = (unsigned int)(r27);
-    if (((r27) != (8))) goto L_830E8DBC;
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (-140))));
-    r28 = (unsigned int)(*(const unsigned int *)((stack + (-124))));
-    r27 = (unsigned int)(*(const unsigned int *)((stack + (-108))));
-    r26 = (unsigned int)(*(const unsigned int *)((stack + (-92))));
-    *(unsigned int *)(((char *)(r5) + (4))) = (unsigned int)(r29);
-    *(unsigned int *)(((char *)(r31) + (4))) = (unsigned int)(r28);
-    *(unsigned int *)(((char *)(r8) + (4))) = (unsigned int)(r27);
-    *(unsigned int *)(((char *)(r30) + (4))) = (unsigned int)(r26);
-L_830E8DBC:
-    if (((r10) != (8))) goto L_830E8EB0;
-    r10 = r7 + r9;
-    r8 = ((unsigned int)stack) + (-144);
-    r9 = r10 + r4;
-    r31 = ((unsigned int)stack) + (-144);
-    r30 = ((unsigned int)stack) + (-128);
-    v50 = *(const __vector4 *)(((const char *)(r10) + (int)(r11)));
-    r29 = ((unsigned int)stack) + (-128);
-    v49 = *(const __vector4 *)(r10);
-    r27 = ((unsigned int)stack) + (-144);
-    v6 = __lvsl((const void *)(r10), (int)(0));
-    r25 = ((unsigned int)stack) + (-144);
-    v48 = *(const __vector4 *)(((const char *)(r9) + (int)(r11)));
-    r10 = r7 + r10;
-    v47 = *(const __vector4 *)(r9);
-    v63 = __vperm(v49, v50, v6);
-    v7 = __lvsl((const void *)(r9), (int)(0));
-    r7 = ((unsigned int)stack) + (-128);
-    r28 = ((unsigned int)stack) + (-128);
-    v62 = __vperm(v47, v48, v7);
-    r26 = (r3 << 1);
-    v46 = __vperm(v63, v63, v0);
-    r9 = r10 + r4;
-    v5 = __lvsl((const void *)(r10), (int)(0));
-    v45 = __vperm(v62, v62, v0);
-    *(__vector4 *)(r8) = v63;
-    v4 = __lvsl((const void *)(r9), (int)(0));
-    *(__vector4 *)(r30) = v62;
-    *(__vector4 *)(r31) = v46;
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (-140))));
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (-144))));
-    *(__vector4 *)(r29) = v45;
-    r30 = (unsigned int)(*(const unsigned int *)((stack + (-124))));
-    r8 = r5 + r6;
-    *(unsigned int *)(((char *)(r5) + (4))) = (unsigned int)(r31);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (-128))));
-    *(unsigned int *)(((const char *)(r5) + (int)(r6))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r8) + (4))) = (unsigned int)(r30);
-    v43 = *(const __vector4 *)(((const char *)(r10) + (int)(r4)));
-    v44 = *(const __vector4 *)(((const char *)(r9) + (int)(r11)));
-    v42 = *(const __vector4 *)(((const char *)(r10) + (int)(r11)));
-    v41 = *(const __vector4 *)(r10);
-    v63 = __vperm(v41, v42, v5);
-    v62 = __vperm(v43, v44, v4);
-    *(__vector4 *)(r25) = v63;
-    v40 = __vperm(v63, v63, v0);
-    v39 = __vperm(v62, v62, v0);
-    *(__vector4 *)(r7) = v62;
-    *(__vector4 *)(r27) = v40;
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (-140))));
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (-144))));
-    *(__vector4 *)(r28) = v39;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (-124))));
-    r11 = r5 + r6;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (-128))));
-    *(unsigned int *)(((char *)(r5) + (4))) = (unsigned int)(r7);
-    *(unsigned int *)(((const char *)(r5) + (int)(r6))) = (unsigned int)(r3);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r10);
-L_830E8EB0:
-    return;
+void fn_830E8C88(const unsigned char *src, int srcStride, unsigned char *dst, int dstStride, int unused4,
+                 int unused5, int unused6, int scale, int enabled)
+{
+    __vector4 control;
+    __vector4 row0;
+    __vector4 row1;
+    __vector4 row2;
+    __vector4 row3;
+    int width;
+    int height;
+    int dstStride2;
+    unsigned char *dst1;
+    unsigned char *dst2;
+    unsigned char *dst3;
+
+    width = 1 << (scale + 2);
+    height = 1 << (((!enabled) & scale) + 2);
+
+    row0 = LoadUnaligned_830E8C88(src);
+    row1 = LoadUnaligned_830E8C88(src + srcStride);
+    src += srcStride * 2;
+    row2 = LoadUnaligned_830E8C88(src);
+    row3 = LoadUnaligned_830E8C88(src + srcStride);
+
+    control = *lbl_8329F080;
+    row0 = __vperm(row0, row0, control);
+    row1 = __vperm(row1, row1, control);
+    row2 = __vperm(row2, row2, control);
+    row3 = __vperm(row3, row3, control);
+
+    dstStride2 = dstStride * 2;
+    dst1 = dst + dstStride;
+    dst2 = dst + dstStride2;
+    dst3 = dst2 + dstStride;
+
+    *(unsigned int *)dst = row0.u[0];
+    *(unsigned int *)dst1 = row1.u[0];
+    *(unsigned int *)dst2 = row2.u[0];
+    *(unsigned int *)dst3 = row3.u[0];
+    if (width == 8) {
+        *(unsigned int *)(dst + 4) = row0.u[1];
+        *(unsigned int *)(dst1 + 4) = row1.u[1];
+        *(unsigned int *)(dst2 + 4) = row2.u[1];
+        *(unsigned int *)(dst3 + 4) = row3.u[1];
+    }
+    if (height == 8) {
+        src += srcStride * 2;
+        dst += dstStride2 * 2;
+        row0 = LoadUnaligned_830E8C88(src);
+        row1 = LoadUnaligned_830E8C88(src + srcStride);
+        row0 = __vperm(row0, row0, control);
+        row1 = __vperm(row1, row1, control);
+        *(unsigned int *)dst = row0.u[0];
+        *(unsigned int *)(dst + 4) = row0.u[1];
+        *(unsigned int *)(dst + dstStride) = row1.u[0];
+        *(unsigned int *)(dst + dstStride + 4) = row1.u[1];
+
+        src += srcStride * 2;
+        dst += dstStride2;
+        row0 = LoadUnaligned_830E8C88(src);
+        row1 = LoadUnaligned_830E8C88(src + srcStride);
+        row0 = __vperm(row0, row0, control);
+        row1 = __vperm(row1, row1, control);
+        *(unsigned int *)dst = row0.u[0];
+        *(unsigned int *)(dst + 4) = row0.u[1];
+        *(unsigned int *)(dst + dstStride) = row1.u[0];
+        *(unsigned int *)(dst + dstStride + 4) = row1.u[1];
+    }
 }
