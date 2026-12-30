@@ -1,118 +1,134 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_822607F8(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, __vector4, unsigned int, unsigned int, unsigned int, double, __vector4);
-extern unsigned int fn_822ABA88();
-extern unsigned int lbl_831C996C[];
+double fabs(double);
+
+typedef struct RulesVtable_82399530 {
+    char pad00[0x3c];
+    int (*getShotCounter)(void *rules); /* 0x3c */
+    char pad40[0x7c - 0x40];
+    int (*getTeamIdx)(void *rules, void *ball); /* 0x7c */
+    int (*getPlayerIdx)(void *rules);           /* 0x80 */
+    char pad84[0x90 - 0x84];
+    int (*getFoulType)(void *rules); /* 0x90 */
+} RulesVtable_82399530;
+
+typedef struct Rules_82399530 {
+    RulesVtable_82399530 *vt;
+} Rules_82399530;
+
+typedef struct Player_82399530 {
+    char pad000[0x24];
+    int f24;      /* 0x24 */
+    int playerId; /* 0x28 */
+    char pad02c[0x214 - 0x2c];
+    int leftHanded; /* 0x214 */
+    char pad218[0x244 - 0x218];
+    int backHand; /* 0x244 */
+} Player_82399530;
+
+typedef struct Slot_82399530 {
+    char pad00[0x10];
+    int teamId; /* 0x10 */
+} Slot_82399530;
+
+typedef struct Team_82399530 {
+    Slot_82399530 **slots; /* 0x00 */
+    char pad04[0x0c];
+    int cur; /* 0x10 */
+} Team_82399530;
+
+typedef struct TeamList_82399530 {
+    Team_82399530 **teams;
+} TeamList_82399530;
+
+typedef struct Ball_82399530 {
+    char pad000[0x10];
+    __vector4 ballPos; /* 0x10 */
+    char pad020[0x268 - 0x20];
+    float spin;         /* 0x268 */
+    float shotStrength; /* 0x26c */
+    char pad270[0x290 - 0x270];
+    __vector4 ballStartPos; /* 0x290 */
+} Ball_82399530;
+
+typedef struct Self_82399530 {
+    char pad000[0x08];
+    TeamList_82399530 *teamList; /* 0x08 */
+    char pad00c[0x2e0 - 0x0c];
+    Rules_82399530 *rules; /* 0x2e0 */
+} Self_82399530;
+
+extern int lbl_831C996C;
 extern float ltcg_pool_0_0f;
+extern Player_82399530 *fn_822ABA88(Slot_82399530 *slot, int idx);
+extern void fn_822607F8(int matchCounter, int shotCounter, int teamId, int playerId, int c,
+                        const char *foulType, __vector4 ballPos, int leftHanded, int backHand,
+                        const char *shotType, float shotStrength, __vector4 ballStartPos);
 
-__vector4 fn_82399530(unsigned int r3, unsigned int r4)
+void fn_82399530(Self_82399530 *self, Ball_82399530 *ball)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v1, v2, v126, v127;
-    unsigned int ctr = 0;
+    const char *foulType;
+    const char *shotType;
+    int teamIdx;
+    Team_82399530 *team;
+    int playerIdx;
+    Slot_82399530 *slot;
+    Player_82399530 *player;
+    int matchCounter;
+    int teamId;
+    int playerId;
+    int leftHanded;
+    float shotStrength;
 
-    *(double *)((stack + (-80))) = (double)(f31);
-    r29 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (736))));
-    r30 = r4;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (144))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) > (8))) goto L_82399714;
-    ctr = r3;
-    if (((r3) == (0))) goto L_823995E8;
-    if (--ctr == 0) goto L_82399714;
-    if (--ctr == 0) goto L_823995D0;
-    if (--ctr == 0) goto L_823995DC;
-    if (--ctr == 0) goto L_823995A0;
-    if (--ctr == 0) goto L_823995C4;
-    if (--ctr == 0) goto L_823995AC;
-    if (--ctr == 0) goto L_823995B8;
-    goto L_823995F4;
-L_823995A0:
-    goto L_823995FC;
-L_823995AC:
-    goto L_823995FC;
-L_823995B8:
-    goto L_823995FC;
-L_823995C4:
-    goto L_823995FC;
-L_823995D0:
-    goto L_823995FC;
-L_823995DC:
-    goto L_823995FC;
-L_823995E8:
-    goto L_823995FC;
-L_823995F4:
-L_823995FC:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (736))));
-    r4 = r30;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (124))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (736))));
-    r10 = (r3 << 2);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r3 = r11;
-    r8 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = (unsigned int)(*(const unsigned int *)((r9)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (128))));
-    r31 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    ctr = r9;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r4 = r3;
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r11 = (r11 << 2);
-    r8 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = r8;
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    f0 = (double)(*(const float *)(((char *)(r30) + (616))));
-    r11 = r3;
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((f0) <= (f13))) goto L_82399684;
-    goto L_82399694;
-L_82399684:
-    if (((f0) >= (f13))) goto L_82399694;
-L_82399694:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (736))));
-    r10 = 656;
-    r7 = 16;
-    f31 = (double)(*(const float *)(((char *)(r30) + (620))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    r6 = (unsigned int)&lbl_831C996C;
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (532))));
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    r5 = r9 + (-1);
-    r4 = (unsigned int)(*(const unsigned int *)((r3)));
-    v127 = *(const __vector4 *)(((const char *)(r30) + (656)));
-    v126 = *(const __vector4 *)(((const char *)(r30) + (16)));
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (580))));
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (16))));
-    r29 = (unsigned int)(*(const unsigned int *)((&lbl_831C996C)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (60))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    v1 = v126;
-    r4 = r3;
-    v2 = v127;
-    r3 = r29;
-    r5 = r25;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r31);
-    r6 = r26;
-    f1 = (f31 < 0.0 ? -f31 : f31);
-    r7 = r24;
-    r8 = r28;
-    r9 = r27;
-    r10 = r30;
-    fn_822607F8(r3, r4, r5, r6, r7, r8, v1, r9, r10, r11, f1, v2);
-L_82399714:
-    f31 = (double)(*(const double *)((stack + (-80))));
-    return v1;
+    switch (self->rules->vt->getFoulType(self->rules)) {
+    case 4:
+        foulType = "BallMissedServerSideOfTable";
+        break;
+    case 6:
+        foulType = "MissedTable";
+        break;
+    case 7:
+        foulType = "DoubleHit";
+        break;
+    case 5:
+        foulType = "HitOwnSideOfTable";
+        break;
+    case 2:
+        foulType = "TwoBouncesServerSide";
+        break;
+    case 3:
+        foulType = "TwoBouncesOpponentsSide";
+        break;
+    case 0:
+        foulType = "Volley";
+        break;
+    case 8:
+        foulType = "ServeTimedOut";
+        break;
+    default:
+        return;
+    }
+
+    teamIdx = self->rules->vt->getTeamIdx(self->rules, ball);
+    team = self->teamList->teams[teamIdx];
+    playerIdx = self->rules->vt->getPlayerIdx(self->rules);
+    slot = team->slots[team->cur];
+    player = fn_822ABA88(slot, playerIdx);
+
+    shotType = "Normal";
+    if (ball->spin > ltcg_pool_0_0f) {
+        shotType = "TopSpin";
+    } else if (ball->spin < ltcg_pool_0_0f) {
+        shotType = "BackSpin";
+    }
+
+    shotStrength = ball->shotStrength;
+    leftHanded = player->leftHanded;
+    playerId = player->playerId;
+    teamId = slot->teamId;
+    matchCounter = lbl_831C996C;
+
+    fn_822607F8(matchCounter, self->rules->vt->getShotCounter(self->rules), teamId, playerId,
+                player->f24 != 0, foulType, ball->ballPos, leftHanded, player->backHand, shotType,
+                (float)fabs(shotStrength), ball->ballStartPos);
 }

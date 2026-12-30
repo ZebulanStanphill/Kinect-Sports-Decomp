@@ -1,237 +1,154 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82F51D60();
-extern int fn_82F52428();
-extern unsigned int lbl_82190260[];
+typedef struct Matrix_824A1158 {
+    __vector4 r[4];
+} Matrix_824A1158;
 
-__vector4 fn_824A1158(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct Pose_824A1158 {
+    __vector4 translation; /* 0x00 */
+    __vector4 rotation;    /* 0x10 */
+    __vector4 scale;       /* 0x20 */
+} Pose_824A1158;
+
+typedef struct BoneRecord_824A1158 {
+    char pad00[0x30];
+    Pose_824A1158 pose; /* 0x30 */
+} BoneRecord_824A1158;
+
+typedef struct SkelData_824A1158 {
+    int pad00;
+    BoneRecord_824A1158 *bones; /* 0x04 */
+} SkelData_824A1158;
+
+typedef struct Obj_824A1158 {
+    char pad00[0x2e];
+    unsigned short boneIndex; /* 0x2e */
+} Obj_824A1158;
+
+extern void fn_82F52428(void *skel, unsigned short bone, Pose_824A1158 *out, int a, int b);
+extern SkelData_824A1158 *fn_82F51D60(void *skel);
+extern const unsigned short lbl_82190260[];
+
+static __forceinline void MatrixScalingFromVector(Matrix_824A1158 *m, __vector4 scale)
 {
-    __declspec(align(16)) unsigned char stack[176];
-    unsigned int r10, r11, r28, r29, r30, r31;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
+    __vector4 zero = __vspltisw(0);
+    __vector4 id = __vupkd3d(zero, 1);
 
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (46))));
-    r10 = (unsigned int)&lbl_82190260;
-    r31 = r6;
-    r10 = (unsigned int)&lbl_82190260;
-    r30 = r7;
-    r3 = r6;
-    r7 = 0;
-    r6 = 0;
-    r28 = (unsigned int)(*(const unsigned short *)(((const char *)(r11) + (int)(r10))));
-    r5 = ((unsigned int)stack) + (80);
-    r29 = r9;
-    r4 = r28;
-    r3 = (unsigned int)fn_82F52428(r3, r4, r5, r6, r7);
-    r3 = r31;
-    r3 = (unsigned int)fn_82F51D60(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r8 = (unsigned int)((int)r28 * (96));
-    v3 = __vspltisw(0x0);
-    v11 = v3;
-    v27 = __vupkd3d(v3, 0x4);
-    v10 = v3;
-    v0 = v3;
-    r11 = r8 + r11;
-    v9 = __vpermwi(v27, 254);
-    r9 = 16;
-    v12 = __vpermwi(v27, 171);
-    r11 = r11 + (48);
-    v2 = __vpermwi(v27, 254);
-    r10 = 32;
-    r8 = ((unsigned int)stack) + (96);
-    v8 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v7 = __vaddfp(v8, v8);
-    v6 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v11 = __vrlimi(v11, v6, 0x4, 0);
-    v5 = __vpermwi(v8, 7);
-    v1 = __vspltw(v8, 0x3);
-    v10 = __vrlimi(v10, v6, 0x2, 0);
-    v0 = __vrlimi(v0, v6, 0x8, 0);
-    v13 = *(const __vector4 *)(r8);
-    v31 = __vaddfp(v13, v13);
-    v30 = v11;
-    v29 = v10;
-    v28 = __vspltw(v0, 0x0);
-    v10 = __vspltw(v0, 0x1);
-    v6 = __vspltw(v0, 0x2);
-    v4 = __vspltw(v0, 0x3);
-    v26 = __vspltw(v30, 0x0);
-    v11 = __vmulfp(v8, v7);
-    v8 = __vpermwi(v7, 155);
-    v7 = __vpermwi(v7, 99);
-    v0 = __vmulfp(v5, v8);
-    v8 = __vspltw(v30, 0x1);
-    v7 = __vmulfp(v1, v7);
-    v5 = __vspltw(v30, 0x2);
-    v1 = __vmulfp(v13, v31);
-    v25 = __vpermwi(v11, 64);
-    v11 = __vpermwi(v11, 164);
-    v9 = __vsubfp(v9, v25);
-    v25 = __vaddfp(v0, v7);
-    v0 = __vsubfp(v0, v7);
-    v11 = __vsubfp(v9, v11);
-    v9 = __vpermwi(v25, 66);
-    v7 = __vsldoi(v0, v25, 8);
-    v9 = __vrlimi(v9, v0, 0x6, 3);
-    v0 = __vpermwi(v7, 136);
-    v11 = __vrlimi(v11, v27, 0x1, 3);
-    v7 = v11;
-    v25 = __vpermwi(v11, 7);
-    v0 = __vrlimi(v0, v11, 0x3, 0);
-    v7 = __vrlimi(v7, v9, 0x6, 3);
-    v11 = __vmrglw(v9, v25);
-    v25 = v7;
-    v9 = __vmulfp(v28, v25);
-    v7 = __vmulfp(v26, v25);
-    v10 = __vmaddfp(v10, v11, v9);
-    v9 = __vmaddfp(v8, v11, v7);
-    v8 = __vpermwi(v13, 7);
-    v10 = __vmaddfp(v6, v0, v10);
-    v9 = __vmaddfp(v5, v0, v9);
-    v24 = __vmaddfp(v4, v12, v10);
-    v7 = __vpermwi(v31, 155);
-    r8 = ((unsigned int)stack) + (112);
-    v6 = __vpermwi(v31, 99);
-    v5 = v3;
-    v13 = __vspltw(v13, 0x3);
-    v4 = v3;
-    v31 = __vpermwi(v1, 64);
-    r7 = ((unsigned int)stack) + (80);
-    v26 = __vmulfp(v8, v7);
-    v28 = __vspltw(v29, 0x0);
-    v10 = *(const __vector4 *)(r8);
-    v1 = __vpermwi(v1, 164);
-    v23 = __vmulfp(v13, v6);
-    v5 = __vrlimi(v5, v10, 0x8, 0);
-    v2 = __vsubfp(v2, v31);
-    v4 = __vrlimi(v4, v10, 0x4, 0);
-    v3 = __vrlimi(v3, v10, 0x2, 0);
-    v10 = __vmulfp(v28, v25);
-    v7 = __vspltw(v29, 0x1);
-    v13 = *(const __vector4 *)(r11);
-    v6 = __vspltw(v29, 0x2);
-    v28 = v5;
-    v8 = __vpermwi(v27, 171);
-    v25 = v4;
-    v22 = v3;
-    v21 = __vspltw(v28, 0x0);
-    v20 = __vspltw(v25, 0x0);
-    v19 = __vspltw(v22, 0x0);
-    v5 = __vspltw(v28, 0x1);
-    v18 = __vaddfp(v26, v23);
-    v4 = __vspltw(v25, 0x1);
-    v17 = __vsubfp(v2, v1);
-    v3 = __vspltw(v22, 0x1);
-    v26 = __vsubfp(v26, v23);
-    v2 = __vspltw(v28, 0x2);
-    v11 = __vmaddfp(v7, v11, v10);
-    v10 = __vspltw(v30, 0x3);
-    v7 = __vspltw(v29, 0x3);
-    v1 = __vspltw(v25, 0x2);
-    v31 = __vspltw(v22, 0x2);
-    v10 = __vmaddfp(v10, v12, v9);
-    v30 = __vspltw(v28, 0x3);
-    v28 = __vspltw(v22, 0x3);
-    v22 = *(const __vector4 *)(r30);
-    v29 = __vspltw(v25, 0x3);
-    v9 = __vpermwi(v18, 66);
-    v17 = __vrlimi(v17, v27, 0x1, 3);
-    v27 = __vsldoi(v26, v18, 8);
-    v11 = __vmaddfp(v6, v0, v11);
-    v9 = __vrlimi(v9, v26, 0x6, 3);
-    v26 = __vpermwi(v17, 7);
-    v0 = __vpermwi(v27, 136);
-    v27 = v17;
-    v6 = v9;
-    v0 = __vrlimi(v0, v17, 0x3, 0);
-    v27 = __vrlimi(v27, v6, 0x6, 3);
-    v9 = __vmaddfp(v7, v12, v11);
-    v12 = __vmrglw(v6, v26);
-    v11 = __vmulfp(v21, v27);
-    v7 = __vmulfp(v20, v27);
-    v6 = __vmulfp(v19, v27);
-    v11 = __vmaddfp(v5, v12, v11);
-    v7 = __vmaddfp(v4, v12, v7);
-    v12 = __vmaddfp(v3, v12, v6);
-    v11 = __vmaddfp(v2, v0, v11);
-    v7 = __vmaddfp(v1, v0, v7);
-    v0 = __vmaddfp(v31, v0, v12);
-    v5 = __vmaddfp(v30, v8, v11);
-    v11 = *(const __vector4 *)(r7);
-    v6 = __vmaddfp(v29, v8, v7);
-    v23 = __vmaddfp(v28, v8, v0);
-    v0 = __vspltw(v5, 0x0);
-    v12 = __vspltw(v6, 0x0);
-    v8 = __vspltw(v5, 0x1);
-    v4 = __vspltw(v23, 0x0);
-    v7 = __vmulfp(v0, v24);
-    v29 = __vspltw(v6, 0x1);
-    v28 = __vmulfp(v12, v24);
-    v12 = __vspltw(v11, 0x0);
-    v27 = __vspltw(v23, 0x1);
-    v30 = __vmaddfp(v8, v10, v7);
-    v26 = __vmulfp(v4, v24);
-    v25 = __vspltw(v11, 0x1);
-    v31 = __vmulfp(v12, v24);
-    v1 = __vspltw(v5, 0x2);
-    v29 = __vmaddfp(v29, v10, v28);
-    v2 = __vspltw(v6, 0x2);
-    v3 = __vspltw(v23, 0x2);
-    v0 = *(const __vector4 *)(((const char *)(r30) + (16)));
-    v4 = __vspltw(v11, 0x2);
-    v12 = *(const __vector4 *)(((const char *)(r30) + (32)));
-    v1 = __vmaddfp(v1, v9, v30);
-    v5 = __vspltw(v5, 0x3);
-    v6 = __vspltw(v6, 0x3);
-    r11 = 48;
-    v7 = __vspltw(v23, 0x3);
-    v8 = __vspltw(v11, 0x3);
-    v11 = *(const __vector4 *)(((const char *)(r30) + (48)));
-    v28 = __vmaddfp(v27, v10, v26);
-    v31 = __vmaddfp(v25, v10, v31);
-    v2 = __vmaddfp(v2, v9, v29);
-    v5 = __vmaddfp(v5, v13, v1);
-    v10 = __vmaddfp(v3, v9, v28);
-    v4 = __vmaddfp(v4, v9, v31);
-    v9 = __vmaddfp(v6, v13, v2);
-    v27 = __vspltw(v5, 0x1);
-    v10 = __vmaddfp(v7, v13, v10);
-    v7 = __vspltw(v5, 0x0);
-    v13 = __vmaddfp(v8, v13, v4);
-    v4 = __vspltw(v5, 0x2);
-    v29 = __vspltw(v9, 0x1);
-    v8 = __vspltw(v5, 0x3);
-    v28 = __vmulfp(v7, v22);
-    v7 = __vspltw(v9, 0x0);
-    v5 = __vspltw(v9, 0x2);
-    v9 = __vspltw(v9, 0x3);
-    v30 = __vmulfp(v7, v22);
-    v6 = __vspltw(v10, 0x0);
-    v7 = __vspltw(v13, 0x0);
-    v31 = __vspltw(v10, 0x1);
-    v2 = __vspltw(v13, 0x1);
-    v1 = __vmulfp(v6, v22);
-    v6 = __vspltw(v10, 0x2);
-    v3 = __vmulfp(v7, v22);
-    v7 = __vspltw(v13, 0x2);
-    v28 = __vmaddfp(v27, v0, v28);
-    v10 = __vspltw(v10, 0x3);
-    v13 = __vspltw(v13, 0x3);
-    v30 = __vmaddfp(v29, v0, v30);
-    v1 = __vmaddfp(v31, v0, v1);
-    v0 = __vmaddfp(v2, v0, v3);
-    v4 = __vmaddfp(v4, v12, v28);
-    v5 = __vmaddfp(v5, v12, v30);
-    v6 = __vmaddfp(v6, v12, v1);
-    v0 = __vmaddfp(v7, v12, v0);
-    v8 = __vmaddfp(v8, v11, v4);
-    v9 = __vmaddfp(v9, v11, v5);
-    v12 = __vmaddfp(v10, v11, v6);
-    v0 = __vmaddfp(v13, v11, v0);
-    *(__vector4 *)(r29) = v8;
-    *(__vector4 *)(((const char *)(r29) + (16))) = v9;
-    *(__vector4 *)(((const char *)(r29) + (32))) = v12;
-    *(__vector4 *)(((const char *)(r29) + (48))) = v0;
-    return v1;
+    m->r[0] = __vrlimi(zero, scale, 0x8, 0);
+    m->r[1] = __vrlimi(zero, scale, 0x4, 0);
+    m->r[2] = __vrlimi(zero, scale, 0x2, 0);
+    m->r[3] = __vpermwi(id, 171);
+}
+
+static __forceinline void MatrixRotationQuaternion(Matrix_824A1158 *m, __vector4 q)
+{
+    __vector4 q0, q1, zero, c, c1110, v0, v1, v2, r0, r1, r2;
+
+    zero = __vspltisw(0);
+    q0 = __vaddfp(q, q);
+    q1 = __vmulfp(q, q0);
+    c = __vupkd3d(zero, 1);
+    c1110 = __vpermwi(c, 254);
+    v0 = __vpermwi(q1, 64);
+    v1 = __vpermwi(q1, 164);
+    r0 = __vsubfp(c1110, v0);
+    r0 = __vsubfp(r0, v1);
+    r0 = __vrlimi(r0, c, 1, 3);
+    v0 = __vpermwi(q, 7);
+    v1 = __vpermwi(q0, 155);
+    v0 = __vmulfp(v0, v1);
+    v1 = __vspltw(q, 3);
+    v2 = __vpermwi(q0, 99);
+    v1 = __vmulfp(v1, v2);
+    r1 = __vaddfp(v0, v1);
+    r2 = __vsubfp(v0, v1);
+    v0 = __vpermwi(r1, 66);
+    v0 = __vrlimi(v0, r2, 6, 3);
+    v1 = __vsldoi(r2, r1, 8);
+    v1 = __vpermwi(v1, 136);
+    v2 = __vpermwi(r0, 7);
+    m->r[0] = r0;
+    m->r[0] = __vrlimi(m->r[0], v0, 6, 3);
+    m->r[3] = __vpermwi(c, 171);
+    m->r[2] = __vrlimi(v1, r0, 3, 0);
+    m->r[1] = __vmrglw(v0, v2);
+}
+
+static __forceinline void MatrixMultiply(Matrix_824A1158 *out, const Matrix_824A1158 *m1,
+                                         const Matrix_824A1158 *m2)
+{
+    __vector4 x, y, z, w, r;
+    __vector4 r0, r1, r2, r3;
+
+    x = __vspltw(m1->r[0], 0);
+    y = __vspltw(m1->r[0], 1);
+    z = __vspltw(m1->r[0], 2);
+    w = __vspltw(m1->r[0], 3);
+    r = __vmulfp(x, m2->r[0]);
+    r = __vmaddfp(y, m2->r[1], r);
+    r = __vmaddfp(z, m2->r[2], r);
+    r0 = __vmaddfp(w, m2->r[3], r);
+
+    x = __vspltw(m1->r[1], 0);
+    y = __vspltw(m1->r[1], 1);
+    z = __vspltw(m1->r[1], 2);
+    w = __vspltw(m1->r[1], 3);
+    r = __vmulfp(x, m2->r[0]);
+    r = __vmaddfp(y, m2->r[1], r);
+    r = __vmaddfp(z, m2->r[2], r);
+    r1 = __vmaddfp(w, m2->r[3], r);
+
+    x = __vspltw(m1->r[2], 0);
+    y = __vspltw(m1->r[2], 1);
+    z = __vspltw(m1->r[2], 2);
+    w = __vspltw(m1->r[2], 3);
+    r = __vmulfp(x, m2->r[0]);
+    r = __vmaddfp(y, m2->r[1], r);
+    r = __vmaddfp(z, m2->r[2], r);
+    r2 = __vmaddfp(w, m2->r[3], r);
+
+    x = __vspltw(m1->r[3], 0);
+    y = __vspltw(m1->r[3], 1);
+    z = __vspltw(m1->r[3], 2);
+    w = __vspltw(m1->r[3], 3);
+    r = __vmulfp(x, m2->r[0]);
+    r = __vmaddfp(y, m2->r[1], r);
+    r = __vmaddfp(z, m2->r[2], r);
+    r3 = __vmaddfp(w, m2->r[3], r);
+
+    out->r[0] = r0;
+    out->r[1] = r1;
+    out->r[2] = r2;
+    out->r[3] = r3;
+}
+
+static __forceinline void PoseToMatrix(Matrix_824A1158 *out, const Pose_824A1158 *pose)
+{
+    Matrix_824A1158 s, r;
+
+    MatrixScalingFromVector(&s, pose->scale);
+    MatrixRotationQuaternion(&r, pose->rotation);
+    MatrixMultiply(out, &s, &r);
+    out->r[3] = pose->translation;
+}
+
+void fn_824A1158(void *a0, const Obj_824A1158 *obj, void *a2, void *skel, const Matrix_824A1158 *worldMat,
+                 void *a5, Matrix_824A1158 *outMat)
+{
+    Pose_824A1158 pose;
+    unsigned short bone = lbl_82190260[obj->boneIndex];
+    SkelData_824A1158 *data;
+    Matrix_824A1158 boneMat;
+    Matrix_824A1158 poseMat;
+    Matrix_824A1158 combined;
+
+    (void)a0;
+    (void)a2;
+    (void)a5;
+    fn_82F52428(skel, bone, &pose, 0, 0);
+    data = fn_82F51D60(skel);
+    PoseToMatrix(&boneMat, &data->bones[bone].pose);
+    PoseToMatrix(&poseMat, &pose);
+    MatrixMultiply(&combined, &poseMat, &boneMat);
+    MatrixMultiply(outMat, &combined, worldMat);
 }

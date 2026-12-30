@@ -1,181 +1,231 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82A29A38();
-extern int fn_82AAC770();
-extern int fn_82AAC8C0();
-extern int fn_82AACDF0();
-extern int fn_82AACF70();
-extern unsigned int lbl_83160500;
-extern unsigned int lbl_83160510;
-extern unsigned int lbl_83160520;
+typedef unsigned int Word;
 
+typedef struct TranslatorCtx_82AAEAC0 {
+    unsigned int pad00;
+    int shaderType; /* 0x04 */
+} TranslatorCtx_82AAEAC0;
 
-void fn_82AAEAC0(int *param_1,unsigned int param_2,unsigned __int64 param_3,int param_4,int *param_5)
+typedef union Output_82AAEAC0 {
+    Word *ptr;
+    int size;
+} Output_82AAEAC0;
 
+typedef union Instruction_82AAEAC0 {
+    Word value;
+
+    struct {
+        Word arg : 16;
+        Word opcode : 16;
+    } fields;
+} Instruction_82AAEAC0;
+
+extern void fn_82A29A38(void);
+extern Word fn_82AAC770(Word format);
+extern Word fn_82AAC8C0(Word type, Word index, TranslatorCtx_82AAEAC0 *state, int *flags);
+extern Word fn_82AACDF0(Word token, TranslatorCtx_82AAEAC0 *state, int *size);
+extern void fn_82AACF70(Word token, TranslatorCtx_82AAEAC0 *state, Word **pOut);
+extern Word lbl_83160500[4];
+extern Word lbl_83160510[4];
+extern Word lbl_83160520[6];
+
+static __forceinline Word Encode(Word index, int mode)
 {
-  int *piVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int *puVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned char *puVar8;
-  unsigned int *puVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  unsigned __int64 uVar14;
-  unsigned int *puVar15;
-  int *piStack00000034;
-  unsigned int *apuStack_a0 [40];
-  
-  if (*(int *)(param_4 + 4) == 1) {
-    uVar11 = 0;
-  }
-  else {
-    uVar11 = (unsigned int)(*(int *)(param_4 + 4) == 2);
-  }
-  piStack00000034 = param_5;
-  if (0xffff0103 < param_2) {
-    fn_82A29A38();
-  }
-  piVar1 = (int *)*param_1;
-  puVar9 = (unsigned int *)*param_5;
-  iVar2 = *piVar1;
-  if ((piVar1[1] & 0x80000000U) == 0) {
-    fn_82A29A38();
-  }
-  uVar3 = piVar1[1];
-  uVar7 = piVar1[2];
-  uVar10 = uVar3 & 0x7ff;
-  uVar14 = ((unsigned __int64)(uVar3 >> 0x14) & 0x700 | (unsigned __int64)uVar3 & 0x1800) >> 8;
-  if (uVar14 != 3) {
-    fn_82A29A38();
-  }
-  uVar5 = fn_82AAC8C0(uVar14,uVar10,param_4,apuStack_a0);
-  puVar4 = apuStack_a0[0];
-  uVar12 = ((unsigned int)apuStack_a0[0] & 0x3f) << 0x10 | uVar5 & 0xffff;
-  *puVar9 = (uVar3 & 0xff) << 0x10 | 0x50;
-  puVar9[1] = uVar12;
-  uVar5 = ((unsigned int)apuStack_a0[0] & 0x3f) << 0x10 | 0x400000 | uVar5 & 0xffff;
-  puVar9[2] = uVar5;
-  uVar14 = (unsigned __int64)uVar7 & 0xff0000;
-  puVar9[3] = 0x803210;
-  puVar9[4] = 0x21;
-  puVar9[5] = uVar5;
-  puVar9[6] = 1;
-  puVar15 = puVar9 + 7;
-  if (uVar14 == 0xe40000) {
-    uVar13 = 0x3210;
-  }
-  else {
-    uVar13 = *(int *)(&lbl_83160520 + ((unsigned int)(uVar14 >> 0x14) & 0xc)) << 0xc |
-             *(int *)(&lbl_83160520 + ((unsigned int)((uVar14 >> 0x14) << 2) & 0xc)) << 8 |
-             *(int *)(&lbl_83160520 + ((unsigned int)((uVar14 >> 0x12) << 2) & 0xc)) << 4 |
-             *(unsigned int *)(&lbl_83160520 + ((unsigned int)uVar14 >> 0xe & 0xc));
-  }
-  uVar6 = fn_82AAC770(uVar7 & 0xf000000);
-  uVar7 = fn_82AACDF0(uVar7,param_4,apuStack_a0);
-  if ((uVar6 == 0) && (uVar13 == 0x3210)) {
-    *puVar15 = ((unsigned int)apuStack_a0[0] & 0x3f) << 0x10 | uVar7 & 0xffff;
-  }
-  else {
-    *puVar15 = ((unsigned int)apuStack_a0[0] & 0x3f) << 0x10 | 0x400000 | uVar7 & 0xffff;
-    puVar15 = puVar9 + 8;
-    *puVar15 = uVar6 | uVar13;
-  }
-  uVar7 = uVar7 & 0xffff;
-  uVar14 = ZEXT48(apuStack_a0[0]) & 0x3f;
-  puVar15[1] = uVar10 + 8 | 0x10000;
-  puVar15[2] = uVar10 | 0x510000;
-  puVar15[3] = 0;
-  puVar15[4] = 0x21;
-  puVar15[5] = uVar5;
-  puVar15[6] = 4;
-  puVar9 = puVar15 + 7;
-  if ((uVar6 == 0) && (uVar13 == 0x3210)) {
-    *puVar9 = (unsigned int)(uVar14 << 0x10) | uVar7;
-  }
-  else {
-    *puVar9 = (unsigned int)(uVar14 << 0x10) | 0x400000 | uVar7;
-    puVar9 = puVar15 + 8;
-    *puVar9 = uVar6 | uVar13;
-  }
-  puVar9[1] = uVar10 + 8 | 0x410000;
-  puVar9[2] = 0x32;
-  puVar9[3] = uVar10 | 0x510000;
-  puVar9[4] = 0x1111;
-  puVar9[5] = (uVar11 << 8 | uVar3 & 0xff) << 0x10 | 0x5d;
-  puVar15 = puVar9 + 6;
-  apuStack_a0[0] = puVar15;
-  if (puVar4 != (unsigned int *)0x4) {
-    fn_82A29A38();
-  }
-  if (iVar2 == 0x43) {
-    fn_82AACF70((unsigned __int64)uVar3,param_4,apuStack_a0);
-    *apuStack_a0[0] = uVar12;
-  }
-  else {
-    if (iVar2 != 0x44) goto LAB_82aaeea4;
-    *puVar15 = uVar12;
-    puVar9[7] = uVar12;
-    puVar9[8] = 0x40;
-    puVar9[9] = 0x44000f;
-    uVar10 = uVar10 + 0x10 | 0x410000;
-    puVar9[10] = 0x110;
-    uVar11 = 0;
-    puVar9[0xb] = (unsigned int)(uVar14 << 0x10) | 0x400000 | uVar7;
-    puVar9[0xc] = uVar6 | uVar13;
-    puVar9[0xd] = uVar10;
-    puVar9[0xe] = 0;
-    puVar9[0xf] = uVar10;
-    puVar9[0x10] = 0x1111;
-    puVar9[0x11] = 0x49;
-    if ((uVar3 & 0xf00000) != 0) {
-      uVar11 = 0x100;
-    }
-    uVar7 = uVar3 >> 0x18;
-    uVar13 = uVar7 & 0xf;
-    uVar10 = 0;
-    if ((uVar7 & 0xf) != 0) {
-      if ((uVar7 & 8) == 0) {
-        puVar8 = &lbl_83160500;
-      }
-      else {
-        uVar13 = ~uVar13 + 1;
-        puVar8 = &lbl_83160510;
-      }
-      uVar10 = *(int *)(puVar8 + (uVar13 & 3) * 4) << 9;
-    }
-    if (((uVar10 | uVar11) == 0) && ((uVar3 & 0xf0000) == 0xf0000)) {
-      puVar9[0x12] = uVar12;
-      apuStack_a0[0] = puVar9 + 0x13;
-    }
-    else {
-      puVar9[0x12] = uVar5;
-      uVar7 = (unsigned int)((uVar3 & 0x10000) != 0);
-      if ((uVar3 & 0x20000) != 0) {
-        uVar7 = uVar7 | 4;
-      }
-      if ((uVar3 & 0x40000) != 0) {
-        uVar7 = uVar7 | 0x10;
-      }
-      if ((uVar3 & 0x80000) != 0) {
-        uVar7 = uVar7 | 0x40;
-      }
-      apuStack_a0[0] = puVar9 + 0x14;
-      puVar9[0x13] = uVar7 | uVar10 | uVar11;
-    }
-    *apuStack_a0[0] = uVar12;
-    apuStack_a0[0][1] = 0x44000f;
-    apuStack_a0[0] = apuStack_a0[0] + 2;
-    *apuStack_a0[0] = 0x2222;
-  }
-  puVar15 = apuStack_a0[0] + 1;
-LAB_82aaeea4:
-  *piStack00000034 = (int)puVar15;
-  *param_1 = (int)(piVar1 + 3);
-  return;
+    Instruction_82AAEAC0 inst;
+    inst.value = 0x5d;
+    index = (index & ~0x100) | ((mode & 1) << 8);
+    inst.fields.arg = index & 0x1ff;
+    return inst.value;
 }
 
+static __forceinline Word Swizzle(Word encoded)
+{
+    Word channel;
+    Word selectors = encoded >> 16;
+    Word bits = lbl_83160520[selectors & 3];
+    selectors >>= 2;
+    bits = (lbl_83160520[selectors & 3] << 4) | bits;
+    selectors >>= 2;
+    channel = lbl_83160520[selectors & 3] << 8;
+    bits |= channel;
+    selectors >>= 2;
+    channel = lbl_83160520[selectors & 3] << 12;
+    bits |= channel;
+    return bits;
+}
+
+static __forceinline Word DestModifiers(Word token)
+{
+    Word saturate = 0, scale;
+    Word shift;
+    if (token & 0xf00000)
+        saturate = 0x100;
+    scale = 0;
+    shift = (token >> 24) & 15;
+    if (shift) {
+        Word *table;
+        if (shift & 8) {
+            shift = ~shift + 1;
+            table = lbl_83160510;
+            scale = table[shift & 3] << 9;
+        } else {
+            table = lbl_83160500;
+            scale = table[shift & 3] << 9;
+        }
+    }
+    return scale | saturate;
+}
+
+static __forceinline void EmitDest(Word token, Word dest, Word destMod, Word **pOut)
+{
+    Word *out = *pOut;
+    Word mods = DestModifiers(token);
+    if (mods == 0 && (token & 0xf0000) == 0xf0000) {
+        *out++ = dest;
+        *pOut = out;
+    } else {
+        Word mask;
+        Word writeMask;
+        *out++ = destMod;
+        writeMask = token & 0xf0000;
+        mask = 0;
+        if (token & 0x10000)
+            mask = 1;
+        if (writeMask & 0x20000)
+            mask |= 4;
+        if (writeMask & 0x40000)
+            mask |= 0x10;
+        if ((token & 0xf0000) & 0x80000)
+            mask |= 0x40;
+        *out++ = mask | mods;
+        *pOut = out;
+    }
+}
+
+void fn_82AAEAC0(Word **source, unsigned int version, int unused, TranslatorCtx_82AAEAC0 *state,
+                 Word **destination)
+{
+    Word *input;
+    Word *out;
+    int mode;
+    Word op;
+    Word token;
+    Word src;
+    Word index;
+    Word type;
+    int destFlags;
+    Word value;
+    Word dest;
+    Word destMod;
+    Word selectors;
+    Word swizzle;
+    Word extra;
+    Word reg;
+    Word size;
+    Word secondIndex;
+    Output_82AAEAC0 temp;
+
+    (void)unused;
+
+    if (state->shaderType == 1) {
+        mode = 0;
+    } else {
+        mode = (state->shaderType == 2);
+    }
+
+    if (version >= 0xffff0104U)
+        fn_82A29A38();
+
+    input = *source;
+    out = *destination;
+    op = *input++;
+    if (!(*input & 0x80000000))
+        fn_82A29A38();
+    token = *input++;
+    src = *input++;
+
+    index = token & 0x7ff;
+    type = (((token & ~0x700U) | ((token >> 20) & 0x700)) >> 8) & 31;
+    if (type != 3)
+        fn_82A29A38();
+
+    value = fn_82AAC8C0(type, index, state, &temp.size);
+    destFlags = temp.size;
+    *out++ = (((Word)(unsigned char)index) << 16) | 0x50;
+    dest = ((destFlags & 63) << 16) | (value & 0xffff);
+    *out++ = dest;
+    destMod = ((destFlags & 63) << 16) | 0x400000 | (value & 0xffff);
+    *out++ = destMod;
+    *out++ = 0x803210;
+    *out++ = 0x21;
+    *out++ = destMod;
+    *out++ = 1;
+
+    selectors = src & 0xff0000;
+    if (selectors != 0xe40000) {
+        swizzle = Swizzle(selectors);
+    } else {
+        swizzle = 0x3210;
+    }
+    extra = fn_82AAC770(src & 0xf000000);
+    reg = fn_82AACDF0(src, state, &temp.size);
+    if (extra == 0 && swizzle == 0x3210) {
+        size = (unsigned char)temp.size;
+        *out++ = ((size & 63) << 16) | (reg & 0xffff);
+    } else {
+        size = temp.size;
+        *out++ = ((size & 63) << 16) | 0x400000 | (reg & 0xffff);
+        *out++ = swizzle | extra;
+    }
+
+    secondIndex = (index + 8) & 0xffff;
+    *out++ = 0x10000 | secondIndex;
+    *out++ = 0x510000 | (index & 0xffff);
+    *out++ = 0;
+    *out++ = 0x21;
+    *out++ = destMod;
+    *out++ = 4;
+
+    if (extra == 0 && swizzle == 0x3210) {
+        *out++ = ((size & 63) << 16) | (reg & 0xffff);
+    } else {
+        *out++ = ((size & 63) << 16) | 0x400000 | (reg & 0xffff);
+        *out++ = swizzle | extra;
+    }
+
+    *out++ = 0x410000 | secondIndex;
+    *out++ = 0x32;
+    *out++ = 0x510000 | (index & 0xffff);
+    *out++ = 0x1111;
+    *out++ = Encode(index, mode);
+    temp.ptr = out;
+
+    if (destFlags != 4)
+        fn_82A29A38();
+
+    if (op == 0x43) {
+        fn_82AACF70(token, state, &temp.ptr);
+        out = temp.ptr;
+        *out++ = dest;
+    } else if (op == 0x44) {
+        Word thirdIndex = (index + 16) & 0xffff;
+        *out++ = dest;
+        *out++ = dest;
+        *out++ = 0x40;
+        *out++ = 0x44000f;
+        *out++ = 0x110;
+        *out++ = ((size & 63) << 16) | 0x400000 | (reg & 0xffff);
+        *out++ = swizzle | extra;
+        *out++ = 0x410000 | thirdIndex;
+        *out++ = 0;
+        *out++ = 0x410000 | thirdIndex;
+        *out++ = 0x1111;
+        *out++ = 0x49;
+        EmitDest(token, dest, destMod, &out);
+        *out++ = dest;
+        *out++ = 0x44000f;
+        *out++ = 0x2222;
+    }
+
+    *destination = out;
+    *source = input;
+}

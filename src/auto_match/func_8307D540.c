@@ -1,138 +1,103 @@
 #include "xdk/vectorintrinsics.h"
 
-__vector4 fn_8307D540(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
-{
-    __declspec(align(16)) unsigned char stack[64];
-    unsigned int r11;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+typedef struct Matrix_8307D540 {
+    __vector4 r[4];
+} Matrix_8307D540;
 
-    *(unsigned __int64 *)((stack + (32))) = (unsigned __int64)(r4);
-    r11 = ((unsigned int)stack) + (32);
-    *(unsigned __int64 *)((stack + (48))) = (unsigned __int64)(r6);
-    v63 = __vspltisw(-0x1);
-    *(unsigned __int64 *)((stack + (64))) = (unsigned __int64)(r8);
-    r8 = ((unsigned int)stack) + (80);
-    *(unsigned __int64 *)((stack + (72))) = (unsigned __int64)(r9);
-    r9 = ((unsigned int)stack) + (48);
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
-    r10 = ((unsigned int)stack) + (64);
-    *(unsigned __int64 *)((stack + (40))) = (unsigned __int64)(r5);
-    v58 = __vslw(v63, v63);
-    *(unsigned __int64 *)((stack + (56))) = (unsigned __int64)(r7);
-    v63 = *(const __vector4 *)(r11);
-    v60 = *(const __vector4 *)(r8);
-    v59 = __vspltisw(0x0);
-    v61 = *(const __vector4 *)(r9);
-    v62 = *(const __vector4 *)(r10);
-    v56 = __vmrghw(v63, v62);
-    v63 = __vmrglw(v63, v62);
-    v13 = v56;
-    v62 = __vmrghw(v61, v60);
-    v61 = __vmrglw(v61, v60);
-    v60 = __vmrghw(v59, v58);
-    v57 = __vupkd3d(v59, 0x4);
-    v55 = v63;
-    v54 = v62;
-    v59 = __vmrghw(v58, v59);
-    v58 = __vmrglw(v56, v62);
-    v13 = __vrlimi(v13, v63, 0xc, 2);
-    v53 = __vmrghw(v56, v62);
-    v0 = v61;
-    v52 = __vmrghw(v63, v61);
-    v55 = __vrlimi(v55, v56, 0x3, 2);
-    v63 = __vmrglw(v63, v61);
-    v54 = __vrlimi(v54, v61, 0xc, 2);
-    v56 = __vpermwi(v58, 187);
-    v61 = __vpermwi(v53, 5);
-    v0 = __vrlimi(v0, v62, 0x3, 2);
-    v62 = __vpermwi(v52, 5);
-    v51 = __vpermwi(v63, 187);
-    v4 = __vmulfp(v55, v54);
-    v11 = __vpermwi(v58, 5);
-    v5 = __vmulfp(v61, v56);
-    v12 = __vpermwi(v53, 187);
-    v10 = __vpermwi(v52, 187);
-    v3 = __vmulfp(v62, v51);
-    v9 = __vpermwi(v63, 5);
-    v55 = __vpermwi(v58, 97);
-    v62 = __vpermwi(v63, 97);
-    v61 = __vpermwi(v52, 132);
-    v56 = __vpermwi(v53, 132);
-    v8 = __vpermwi(v58, 182);
-    v7 = __vpermwi(v53, 237);
-    v6 = __vpermwi(v63, 182);
-    v58 = __vpermwi(v58, 204);
-    v2 = __vnmsubfp(v12, v11, v5);
-    v5 = __vpermwi(v52, 237);
-    v12 = __vnmsubfp(v0, v13, v4);
-    v0 = __vnmsubfp(v10, v9, v3);
-    v54 = v2;
-    v51 = v12;
-    v50 = v0;
-    v12 = __vpermwi(v54, 198);
-    v11 = __vpermwi(v54, 156);
-    v13 = __vpermwi(v50, 156);
-    v0 = __vpermwi(v50, 198);
-    v49 = v12;
-    v48 = v11;
-    v47 = v13;
-    v46 = v0;
-    v49 = __vrlimi(v49, v51, 0x4, 2);
-    v48 = __vrlimi(v48, v51, 0x8, 3);
-    v47 = __vrlimi(v47, v51, 0x8, 1);
-    v46 = __vrlimi(v46, v51, 0x4, 0);
-    v3 = __vmulfp(v61, v49);
-    v0 = __vrlimi(v0, v51, 0x1, 1);
-    v4 = __vmulfp(v62, v48);
-    v13 = __vrlimi(v13, v51, 0x2, 2);
-    v2 = __vmulfp(v55, v47);
-    v1 = __vmulfp(v56, v46);
-    v31 = __vnmsubfp(v8, v0, v2);
-    v62 = __vsldoi(v50, v51, 8);
-    v2 = __vxor(v58, v60);
-    v63 = __vpermwi(v63, 204);
-    v12 = __vrlimi(v12, v51, 0x1, 3);
-    v61 = __vpermwi(v52, 114);
-    v11 = __vrlimi(v11, v51, 0x2, 0);
-    v0 = __vpermwi(v54, 78);
-    v8 = __vpermwi(v62, 56);
-    v1 = __vnmsubfp(v7, v13, v1);
-    v9 = __vspltw(v57, 0x3);
-    r11 = 16;
-    v4 = __vnmsubfp(v6, v12, v4);
-    v12 = __vxor(v63, v60);
-    v6 = __vnmsubfp(v5, v11, v3);
-    v0 = __vrlimi(v0, v51, 0x9, 3);
-    v11 = __vxor(v61, v59);
-    v62 = __vpermwi(v53, 114);
-    v10 = __vpermwi(v50, 78);
-    r10 = 32;
-    v58 = __vmrglw(v54, v51);
-    r9 = 48;
-    v8 = __vmaddfp(v2, v8, v31);
-    v13 = __vxor(v62, v59);
-    v10 = __vrlimi(v10, v51, 0x9, 1);
-    v7 = __vpermwi(v58, 52);
-    v5 = __vmaddfp(v13, v10, v1);
-    v7 = __vmaddfp(v12, v7, v4);
-    v6 = __vmaddfp(v11, v0, v6);
-    v63 = v8;
-    v11 = __vmsum4fp(v63, v53);
-    v0 = __vrefp(v11);
-    v8 = __vnmsubfp(v11, v0, v9);
-    v10 = v0;
-    v0 = __vmaddfp(v0, v8, v0);
-    v12 = __vnmsubfp(v11, v0, v9);
-    v8 = __vcmpeqfp(v0, v0);
-    v0 = __vmaddfp(v0, v12, v0);
-    v13 = __vsel(v10, v0, v8);
-    v63 = __vmulfp(v63, v13);
-    v62 = __vmulfp(v5, v13);
-    v61 = __vmulfp(v7, v13);
-    v60 = __vmulfp(v6, v13);
-    *(__vector4 *)(r3) = v63;
-    *(__vector4 *)(((const char *)(r3) + (16))) = v62;
-    *(__vector4 *)(((const char *)(r3) + (32))) = v61;
-    *(__vector4 *)(((const char *)(r3) + (48))) = v60;
-    return v1;
+Matrix_8307D540 fn_8307D540(Matrix_8307D540 M)
+{
+    Matrix_8307D540 MT, R, Result;
+    Matrix_8307D540 CA, CB;
+    __vector4 P0, P1, P2, P3;
+    __vector4 V00, V01, V02, V10, V11, V12;
+    __vector4 D0, D1, D2;
+    __vector4 Zero, NegZero, SignPN, SignNP, One;
+    __vector4 Det, R0, R1, R2, InvDet;
+
+    NegZero = __vspltisw(-1);
+    NegZero = __vslw(NegZero, NegZero);
+    Zero = __vspltisw(0);
+    SignPN = __vmrghw(Zero, NegZero);
+    One = __vupkd3d(Zero, 1);
+    SignNP = __vmrghw(NegZero, Zero);
+
+    P0 = __vmrghw(M.r[0], M.r[2]);
+    P1 = __vmrglw(M.r[0], M.r[2]);
+    P2 = __vmrghw(M.r[1], M.r[3]);
+    P3 = __vmrglw(M.r[1], M.r[3]);
+
+    MT.r[0] = __vmrghw(P0, P2);
+    MT.r[1] = __vmrglw(P0, P2);
+    MT.r[2] = __vmrghw(P1, P3);
+    MT.r[3] = __vmrglw(P1, P3);
+
+    V00 = __vpermwi(MT.r[0], 5);
+    V10 = __vpermwi(MT.r[1], 187);
+    V01 = __vpermwi(MT.r[2], 5);
+    V11 = __vpermwi(MT.r[3], 187);
+    V02 = __vrlimi(P1, P0, 0x3, 2);
+    V12 = __vrlimi(P2, P3, 0xc, 2);
+
+    D0 = __vmulfp(V00, V10);
+    D1 = __vmulfp(V01, V11);
+    D2 = __vmulfp(V02, V12);
+
+    V00 = __vpermwi(MT.r[0], 187);
+    V10 = __vpermwi(MT.r[1], 5);
+    V01 = __vpermwi(MT.r[2], 187);
+    V11 = __vpermwi(MT.r[3], 5);
+    V02 = __vrlimi(P3, P2, 0x3, 2);
+    V12 = __vrlimi(P0, P1, 0xc, 2);
+
+    D0 = __vnmsubfp(V00, V10, D0);
+    D2 = __vnmsubfp(V02, V12, D2);
+    D1 = __vnmsubfp(V01, V11, D1);
+
+    V00 = __vpermwi(D0, 198);
+    V01 = __vpermwi(D0, 156);
+    V10 = __vpermwi(D1, 156);
+    V11 = __vpermwi(D1, 198);
+
+    CB.r[2] = __vrlimi(V00, D2, 0x4, 2);
+    CB.r[0] = __vrlimi(V01, D2, 0x8, 3);
+    CA.r[0] = __vrlimi(V10, D2, 0x8, 1);
+    CA.r[2] = __vrlimi(V11, D2, 0x4, 0);
+
+    R.r[3] = __vmulfp(__vpermwi(MT.r[2], 132), CB.r[2]);
+    R.r[2] = __vmulfp(__vpermwi(MT.r[3], 97), CB.r[0]);
+    R.r[0] = __vmulfp(__vpermwi(MT.r[1], 97), CA.r[0]);
+    R.r[1] = __vmulfp(__vpermwi(MT.r[0], 132), CA.r[2]);
+
+    CA.r[1] = __vrlimi(V11, D2, 0x1, 1);
+    CA.r[3] = __vrlimi(V10, D2, 0x2, 2);
+    CB.r[1] = __vrlimi(V00, D2, 0x1, 3);
+    CB.r[3] = __vrlimi(V01, D2, 0x2, 0);
+
+    R.r[0] = __vnmsubfp(__vpermwi(MT.r[1], 182), CA.r[1], R.r[0]);
+    R.r[1] = __vnmsubfp(__vpermwi(MT.r[0], 237), CA.r[3], R.r[1]);
+    R.r[2] = __vnmsubfp(__vpermwi(MT.r[3], 182), CB.r[1], R.r[2]);
+    R.r[3] = __vnmsubfp(__vpermwi(MT.r[2], 237), CB.r[3], R.r[3]);
+
+    CA.r[0] = __vpermwi(__vsldoi(D1, D2, 8), 56);
+    CA.r[2] = __vrlimi(__vpermwi(D1, 78), D2, 0x9, 1);
+    CB.r[0] = __vpermwi(__vmrglw(D0, D2), 52);
+    CB.r[2] = __vrlimi(__vpermwi(D0, 78), D2, 0x9, 3);
+
+    R.r[0] = __vmaddfp(__vxor(__vpermwi(MT.r[1], 204), SignPN), CA.r[0], R.r[0]);
+    R.r[1] = __vmaddfp(__vxor(__vpermwi(MT.r[0], 114), SignNP), CA.r[2], R.r[1]);
+    R.r[2] = __vmaddfp(__vxor(__vpermwi(MT.r[3], 204), SignPN), CB.r[0], R.r[2]);
+    R.r[3] = __vmaddfp(__vxor(__vpermwi(MT.r[2], 114), SignNP), CB.r[2], R.r[3]);
+
+    Det = __vmsum4fp(R.r[0], MT.r[0]);
+    One = __vspltw(One, 3);
+    R0 = __vrefp(Det);
+    R1 = __vmaddfp(R0, __vnmsubfp(Det, R0, One), R0);
+    R2 = __vmaddfp(R1, __vnmsubfp(Det, R1, One), R1);
+    InvDet = __vsel(R0, R2, __vcmpeqfp(R1, R1));
+
+    Result.r[0] = __vmulfp(R.r[0], InvDet);
+    Result.r[1] = __vmulfp(R.r[1], InvDet);
+    Result.r[2] = __vmulfp(R.r[2], InvDet);
+    Result.r[3] = __vmulfp(R.r[3], InvDet);
+    return Result;
 }

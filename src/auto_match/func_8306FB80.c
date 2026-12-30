@@ -1,219 +1,106 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restvmx_124();
-extern __vector4 fn_82F534D8();
-extern float fn_8306E7D8();
-extern double fn_8306E7E8();
-extern __vector4 fn_8306ED30(__vector4, __vector4);
-extern __vector4 fn_8306ED38(__vector4, double);
-extern float fn_8306ED98(__vector4, __vector4);
-extern float fn_8306EE38(__vector4);
-extern void fn_83075D30(__vector4, unsigned int, unsigned int);
-extern void fn_83075DB8(unsigned int, unsigned int, __vector4);
-extern float lbl_82079FD0;
-extern float lbl_820AA968;
-extern float lbl_82186E24;
-extern float lbl_82196080;
+typedef struct Self_8306FB80 {
+    char pad00[0xd14];
+    float fD14; /* 0xd14 */
+    char padD18[0xc];
+    int enabled; /* 0xd24 */
+} Self_8306FB80;
 
-__vector4 fn_8306FB80(unsigned int r3, unsigned int r4)
+extern __vector4 fn_82F534D8(float x, float y, float z, float w);
+extern float fn_8306E7D8(float a, float b);
+extern float fn_8306E7E8(float a, float b);
+extern __vector4 fn_8306ED30(__vector4 a, __vector4 b);
+extern __vector4 fn_8306ED38(__vector4 v, float s);
+extern float fn_8306ED98(__vector4 a, __vector4 b);
+extern float fn_8306EE38(__vector4 v);
+extern __vector4 *fn_83075D30(__vector4 *out, void *points, int index);
+extern void fn_83075DB8(void *points, int index, __vector4 delta);
+
+extern const float lbl_82079FD0;
+extern const float lbl_820AA968;
+extern const float lbl_82186E24;
+extern const float lbl_82196080;
+
+static __forceinline __vector4 Scale_8306FB80(__vector4 v, float s)
 {
-    __declspec(align(16)) unsigned char stack_buf[416];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r9, r10, r11, r12, r30, r31;
-    double f0, f1, f2, f3, f4, f13, f30, f31;
-    __vector4 v1, v2, v62, v63, v124, v125, v126, v127;
+    __vector4 t;
+    t.x = t.y = t.z = t.w = s;
+    return __vmulfp(v, t);
+}
 
-    *(double *)((stack + (-40))) = (double)(f30);
-    *(double *)((stack + (-32))) = (double)(f31);
-    r12 = ((unsigned int)stack) + (-48);
-    r30 = r3;
-    r5 = 2;
-    r3 = ((unsigned int)stack) + (96);
-    r31 = r4;
-    fn_83075D30(v1, r3, r4);
-    r4 = r31;
-    r5 = 16;
-    r3 = ((unsigned int)stack) + (144);
-    fn_83075D30(v1, r3, r4);
-    r11 = r3;
-    r5 = 12;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (128);
-    v127 = *(const __vector4 *)(r11);
-    fn_83075D30(v1, r3, r4);
-    v63 = *(const __vector4 *)(r3);
-    v63 = __vaddfp(v63, v127);
-    r10 = ((unsigned int)stack) + (80);
-    r9 = ((unsigned int)stack) + (96);
-    *(float *)((stack + (92))) = (float)(f0);
-    *(float *)((stack + (88))) = (float)(f0);
-    *(float *)((stack + (84))) = (float)(f0);
-    *(float *)((stack + (80))) = (float)(f0);
-    v62 = *(const __vector4 *)(r10);
-    v1 = *(const __vector4 *)(r9);
-    v2 = __vmulfp(v63, v62);
-    v1 = fn_8306ED30(v1, v2);
-    v127 = v1;
-    f1 = fn_8306EE38(v1);
-    r11 = (unsigned int)&lbl_82196080;
-    f31 = f1;
-    f0 = (double)(*(const float *)((&lbl_82196080)));
-    if (((f1) <= (f0))) goto L_8306FE98;
-    r11 = (unsigned int)&lbl_82186E24;
-    v1 = v127;
-    f1 = (double)(*(const float *)((&lbl_82186E24)));
-    v1 = fn_8306ED38(v1, f1);
-    r4 = 12;
-    v126 = v1;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v126;
-    r4 = 16;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    r5 = 4;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (80);
-    fn_83075D30(v1, r3, r4);
-    r11 = ((unsigned int)stack) + (96);
-    r10 = r3;
-    r5 = 8;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (160);
-    v126 = *(const __vector4 *)(r11);
-    v125 = *(const __vector4 *)(r10);
-    fn_83075D30(v1, r3, r4);
-    r11 = ((unsigned int)stack) + (96);
-    v1 = v127;
-    v2 = __vsubfp(v126, v125);
-    v124 = *(const __vector4 *)(r3);
-    v126 = *(const __vector4 *)(r11);
-    f1 = fn_8306ED98(v1, v2);
-    v1 = v127;
-    v2 = __vsubfp(v126, v124);
-    f30 = f1;
-    f1 = fn_8306ED98(v1, v2);
-    f13 = (double)(float)(f31 * f31);
-    r11 = (unsigned int)&lbl_820AA968;
-    r10 = ((unsigned int)stack) + (80);
-    r4 = 4;
-    r3 = r31;
-    f0 = (double)(*(const float *)((&lbl_820AA968)));
-    f13 = (double)(float)(f30 / f13);
-    f31 = (double)(float)(f13 - f0);
-    *(float *)((stack + (92))) = (float)(f31);
-    *(float *)((stack + (88))) = (float)(f31);
-    *(float *)((stack + (84))) = (float)(f31);
-    *(float *)((stack + (80))) = (float)(f31);
-    v63 = *(const __vector4 *)(r10);
-    v1 = __vmulfp(v127, v63);
-    f0 = f31;
-    fn_83075DB8(r3, r4, v1);
-    r11 = ((unsigned int)stack) + (80);
-    *(float *)((stack + (92))) = (float)(f31);
-    *(float *)((stack + (88))) = (float)(f31);
-    r4 = 8;
-    *(float *)((stack + (84))) = (float)(f31);
-    r3 = r31;
-    *(float *)((stack + (80))) = (float)(f31);
-    f0 = f31;
-    v63 = *(const __vector4 *)(r11);
-    v1 = __vmulfp(v127, v63);
-    fn_83075DB8(r3, r4, v1);
-    r5 = 0;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (144);
-    fn_83075D30(v1, r3, r4);
-    r5 = 12;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (128);
-    fn_83075D30(v1, r3, r4);
-    r5 = 16;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (112);
-    fn_83075D30(v1, r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (3364))));
-    if (((r11) == (0))) goto L_8306FE98;
-    f2 = (double)(*(const float *)((stack + (116))));
-    f1 = (double)(*(const float *)((stack + (132))));
-    f1 = fn_8306E7D8(f1, f2);
-    f2 = f1;
-    f1 = (double)(*(const float *)((stack + (148))));
-    f1 = fn_8306E7D8(f1, f2);
-    r10 = (unsigned int)&lbl_82079FD0;
-    f13 = (double)(*(const float *)(((char *)(r30) + (3348))));
-    f0 = (double)(*(const float *)((&lbl_82079FD0)));
-    f2 = f31;
-    f1 = (double)(float)(f13 * f0 - f1);
-    f1 = fn_8306E7E8(f1, f2);
-    f2 = f1;
-    if (((f1) <= (f31))) goto L_8306FE98;
-    f4 = f31;
-    f3 = f31;
-    f1 = f31;
-    v1 = fn_82F534D8(f1, f2, f3, f4);
-    r4 = 12;
-    v127 = v1;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 16;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 0;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 1;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 2;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 4;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 8;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 3;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 5;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 9;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 6;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 10;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 7;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-    v1 = v127;
-    r4 = 11;
-    r3 = r31;
-    fn_83075DB8(r3, r4, v1);
-L_8306FE98:
-    r12 = ((unsigned int)stack) + (-48);
-    r3 = (unsigned int)__restvmx_124(r3, r4, r5);
-    f30 = (double)(*(const double *)((stack + (-40))));
-    f31 = (double)(*(const double *)((stack + (-32))));
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-24))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    return v1;
+void fn_8306FB80(Self_8306FB80 *self, void *points)
+{
+    __vector4 shoulderCenter;
+    __vector4 hipR;
+    __vector4 hipL;
+    __vector4 hipMid;
+    __vector4 spine;
+    float spineLen;
+
+    fn_83075D30(&shoulderCenter, points, 2);
+    {
+        __vector4 tR, tL;
+        hipR = *fn_83075D30(&tR, points, 16);
+        hipL = *fn_83075D30(&tL, points, 12);
+    }
+    hipMid = Scale_8306FB80(__vaddfp(hipL, hipR), 0.5f);
+    spine = fn_8306ED30(shoulderCenter, hipMid);
+    spineLen = fn_8306EE38(spine);
+
+    if (spineLen > lbl_82196080) {
+        __vector4 hipOffset;
+        __vector4 shoulderLeft;
+        __vector4 shoulderRight;
+        __vector4 hipCenter;
+        __vector4 hipLeft;
+        __vector4 hipRight;
+        float dL;
+        float dR;
+        double adjust;
+
+        hipOffset = fn_8306ED38(spine, lbl_82186E24);
+        fn_83075DB8(points, 12, hipOffset);
+        fn_83075DB8(points, 16, hipOffset);
+
+        {
+            __vector4 tSL, tSR;
+            __vector4 sc1, sc2;
+            shoulderLeft = *fn_83075D30(&tSL, points, 4);
+            sc1 = shoulderCenter;
+            shoulderRight = *fn_83075D30(&tSR, points, 8);
+            sc2 = shoulderCenter;
+            dL = fn_8306ED98(spine, __vsubfp(sc1, shoulderLeft));
+            dR = fn_8306ED98(spine, __vsubfp(sc2, shoulderRight));
+        }
+        adjust = dL / (spineLen * spineLen) - lbl_820AA968;
+        fn_83075DB8(points, 4, Scale_8306FB80(spine, adjust));
+        fn_83075DB8(points, 8, Scale_8306FB80(spine, adjust));
+
+        fn_83075D30(&hipCenter, points, 0);
+        fn_83075D30(&hipLeft, points, 12);
+        fn_83075D30(&hipRight, points, 16);
+
+        if (self->enabled != 0) {
+            float minY = fn_8306E7D8(hipCenter.y, fn_8306E7D8(hipLeft.y, hipRight.y));
+            float lift = fn_8306E7E8(self->fD14 * lbl_82079FD0 - minY, 0.0f);
+            if (lift > 0.0f) {
+                __vector4 vLift = fn_82F534D8(0.0f, lift, 0.0f, 0.0f);
+                fn_83075DB8(points, 12, vLift);
+                fn_83075DB8(points, 16, vLift);
+                fn_83075DB8(points, 0, vLift);
+                fn_83075DB8(points, 1, vLift);
+                fn_83075DB8(points, 2, vLift);
+                fn_83075DB8(points, 4, vLift);
+                fn_83075DB8(points, 8, vLift);
+                fn_83075DB8(points, 3, vLift);
+                fn_83075DB8(points, 5, vLift);
+                fn_83075DB8(points, 9, vLift);
+                fn_83075DB8(points, 6, vLift);
+                fn_83075DB8(points, 10, vLift);
+                fn_83075DB8(points, 7, vLift);
+                fn_83075DB8(points, 11, vLift);
+            }
+        }
+    }
 }

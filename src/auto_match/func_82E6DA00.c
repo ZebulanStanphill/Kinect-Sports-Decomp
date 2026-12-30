@@ -1,140 +1,150 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Info_82E6DA00 {
+    unsigned char pad00[0x22];
+    unsigned short field_22; /* 0x22 */
+    unsigned char pad24[0x0c];
+    float field_30; /* 0x30 */
+    unsigned char pad34[0x08];
+    int field_3c; /* 0x3c */
+    unsigned char pad40[0x10];
+    int field_50; /* 0x50 */
+} Info_82E6DA00;
 
-undefined8 fn_82E6DA00(int *param_1,int param_2,uint param_3)
+typedef struct State_82E6DA00 {
+    Info_82E6DA00 *info; /* 0x00000 */
+    unsigned char pad04[0x10];
+    int field_14; /* 0x00014 */
+    unsigned char pad18[0x75b8];
+    int field_75d0; /* 0x075d0 */
+    unsigned char pad75d4[0x916c];
+    int field_10740; /* 0x10740 */
+    unsigned char pad10744[0x58];
+    int field_1079c; /* 0x1079c */
+    unsigned char pad107a0[0x08];
+    int field_107a8; /* 0x107a8 */
+    int field_107ac; /* 0x107ac */
+    int field_107b0; /* 0x107b0 */
+    int field_107b4; /* 0x107b4 */
+    unsigned char pad107b8[0x04];
+    int field_107bc; /* 0x107bc */
+    int field_107c0; /* 0x107c0 */
+    unsigned char pad107c4[0x144];
+    int field_10908; /* 0x10908 */
+    unsigned char pad1090c[0x48];
+    int field_10954; /* 0x10954 */
+    unsigned char pad10958[0x54];
+    int field_109ac;          /* 0x109ac */
+    unsigned int field_109b0; /* 0x109b0 */
+    unsigned char pad109b4[0x0c];
+    int field_109c0; /* 0x109c0 */
+} State_82E6DA00;
 
+int fn_82E6DA00(State_82E6DA00 *self, int mode, unsigned int quality)
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar1 = *param_1;
-  if (param_2 == 0) {
-    param_3 = 100;
-  }
-  param_1[0x426b] = param_2;
-  param_1[0x426c] = param_3;
-  if (param_3 < 0x55) {
-    param_1[0x41e7] = 0;
-    param_1[0x41eb] = 0;
-  }
-  else {
-    if ((*(int *)(iVar1 + 0x50) < 0xac44) || (iVar2 = 0, *(float *)(iVar1 + 0x30) <= 2.33)) {
-      iVar2 = 1;
+    Info_82E6DA00 *info = self->info;
+
+    if (mode == 0) {
+        quality = 100;
     }
-    param_1[0x41e7] = iVar2;
-    if ((*(int *)(iVar1 + 0x3c) != 2) || (iVar2 = 1, 0x28 < param_1[0x1d74])) {
-      iVar2 = 0;
+    self->field_109ac = mode;
+    self->field_109b0 = quality;
+
+    if (quality >= 85) {
+        self->field_1079c = (info->field_50 < 44100 || info->field_30 <= 2.33f) ? 1 : 0;
+        self->field_107ac = (info->field_3c == 2 && self->field_75d0 <= 40) ? 1 : 0;
+    } else {
+        self->field_1079c = 0;
+        self->field_107ac = 0;
     }
-    param_1[0x41eb] = iVar2;
-  }
-  if (param_3 < 100) {
-    param_1[0x41ec] = 0;
-    param_1[0x41f0] = 1;
-  }
-  else {
-    param_1[0x41ec] = 1;
-    if (*(float *)(iVar1 + 0x30) <= 1.77) {
-      iVar2 = 0x10;
-      if (*(float *)(iVar1 + 0x30) <= 1.17) {
-        iVar2 = 0x20;
-      }
+
+    if (quality >= 100) {
+        self->field_107b0 = 1;
+        if (info->field_30 > 1.77f) {
+            self->field_107b4 = 8;
+        } else if (info->field_30 > 1.17f) {
+            self->field_107b4 = 16;
+        } else {
+            self->field_107b4 = 32;
+        }
+        self->field_107c0 = 0;
+    } else {
+        self->field_107b0 = 0;
+        self->field_107c0 = 1;
     }
-    else {
-      iVar2 = 8;
+
+    if (quality >= 100) {
+        self->field_10954 = 1;
+        if (info->field_3c <= 2 || self->field_107a8 != 0 || info->field_22 == 2) {
+            self->field_10908 = 1;
+        } else {
+            self->field_10908 = 0;
+        }
+        self->field_107bc = 0;
+        self->field_10740 = 0;
+    } else if (quality >= 85) {
+        self->field_10954 = 1;
+        if (info->field_3c <= 2 || self->field_107a8 != 0 || info->field_22 == 2) {
+            self->field_10908 = 1;
+        } else {
+            self->field_10908 = 0;
+        }
+        self->field_107bc = 0;
+        self->field_10740 = 0;
+    } else if (quality >= 70) {
+        self->field_10954 = 1;
+        if (info->field_3c <= 2 || self->field_107a8 != 0 || info->field_22 == 2) {
+            self->field_10908 = 1;
+        } else {
+            self->field_10908 = 0;
+        }
+        self->field_107bc = 0;
+        self->field_10740 = 0;
+    } else if (quality >= 65 && self->field_14 == 0 && self->field_109c0 == 0) {
+        self->field_10954 = 1;
+        if (info->field_3c <= 2 || self->field_107a8 != 0 || info->field_22 == 2) {
+            self->field_10908 = 1;
+        } else {
+            self->field_10908 = 0;
+        }
+        self->field_10740 = 1;
+        self->field_107bc = 0;
+    } else if (quality >= 55) {
+        int f14 = self->field_14;
+        self->field_10954 = (f14 != 0);
+        if (info->field_3c <= 2 || self->field_107a8 != 0 || info->field_22 == 2) {
+            self->field_10908 = 1;
+        } else {
+            self->field_10908 = 0;
+        }
+        if (f14 == 0 && self->field_109c0 == 0) {
+            self->field_10740 = 1;
+        } else {
+            self->field_10740 = 0;
+        }
+        self->field_107bc = (f14 != 0) ? 2 : 0;
+    } else if (quality >= 50) {
+        int f14 = self->field_14;
+        self->field_10954 = (f14 != 0);
+        if (info->field_3c <= 2 || self->field_107a8 != 0 || info->field_22 == 2) {
+            self->field_10908 = 1;
+        } else {
+            self->field_10908 = 0;
+        }
+        if (f14 == 0 && self->field_109c0 == 0) {
+            self->field_10740 = 1;
+        } else {
+            self->field_10740 = 0;
+        }
+        self->field_107bc = 1;
+    } else if (quality >= 35) {
+        self->field_10954 = (self->field_14 != 0);
+        self->field_10908 = 3;
+        self->field_107bc = 1;
+        self->field_10740 = 0;
+    } else {
+        self->field_10954 = 0;
+        self->field_10908 = 5;
+        self->field_107bc = 1;
+        self->field_10740 = 0;
     }
-    param_1[0x41ed] = iVar2;
-    param_1[0x41f0] = 0;
-  }
-  if (((99 < param_3) || (0x54 < param_3)) || (0x45 < param_3)) {
-    param_1[0x4255] = 1;
-    if (((*(int *)(iVar1 + 0x3c) < 3) || (param_1[0x41ea] != 0)) || (*(short *)(iVar1 + 0x22) == 2))
-    {
-      param_1[0x4242] = 1;
-    }
-    else {
-      param_1[0x4242] = 0;
-    }
-    param_1[0x41d0] = 0;
-    param_1[0x41ef] = 0;
     return 0;
-  }
-  if (((0x40 < param_3) && (param_1[5] == 0)) && (param_1[0x4270] == 0)) {
-    param_1[0x4255] = 1;
-    if (((*(int *)(iVar1 + 0x3c) < 3) || (param_1[0x41ea] != 0)) || (*(short *)(iVar1 + 0x22) == 2))
-    {
-      param_1[0x4242] = 1;
-    }
-    else {
-      param_1[0x4242] = 0;
-    }
-    param_1[0x41d0] = 1;
-    param_1[0x41ef] = 0;
-    return 0;
-  }
-  if (0x36 < param_3) {
-    iVar2 = param_1[5];
-    param_1[0x4255] = (uint)(iVar2 != 0);
-    if (((*(int *)(iVar1 + 0x3c) < 3) || (param_1[0x41ea] != 0)) || (*(short *)(iVar1 + 0x22) == 2))
-    {
-      param_1[0x4242] = 1;
-    }
-    else {
-      param_1[0x4242] = 0;
-    }
-    if ((iVar2 == 0) && (param_1[0x4270] == 0)) {
-      param_1[0x41d0] = 1;
-    }
-    else {
-      param_1[0x41d0] = 0;
-    }
-    param_1[0x41ef] = 0x10000 - ((iVar2 != 0) + 0x10000) & 2;
-    return 0;
-  }
-  if (param_3 < 0x32) {
-    if (param_3 < 0x23) {
-      param_1[0x4255] = 0;
-      param_1[0x4242] = 5;
-      param_1[0x41ef] = 1;
-      param_1[0x41d0] = 0;
-      return 0;
-    }
-    param_1[0x4255] = (uint)(param_1[5] != 0);
-    param_1[0x4242] = 3;
-    param_1[0x41ef] = 1;
-    param_1[0x41d0] = 0;
-    return 0;
-  }
-  param_1[0x4255] = (uint)(param_1[5] != 0);
-  if (((*(int *)(iVar1 + 0x3c) < 3) || (param_1[0x41ea] != 0)) || (*(short *)(iVar1 + 0x22) == 2)) {
-    param_1[0x4242] = 1;
-  }
-  else {
-    param_1[0x4242] = 0;
-  }
-  if ((param_1[5] == 0) && (param_1[0x4270] == 0)) {
-    param_1[0x41d0] = 1;
-    param_1[0x41ef] = 1;
-    return 0;
-  }
-  param_1[0x41d0] = 0;
-  param_1[0x41ef] = 1;
-  return 0;
 }

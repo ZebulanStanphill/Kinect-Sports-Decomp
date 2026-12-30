@@ -1,226 +1,232 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct HandleVtable_823A3B90 {
+    void *pad00[2];
+    char *(*getObj)(void *self); /* 0x08 */
+} HandleVtable_823A3B90;
 
-extern int fn_82250A18();
-extern void fn_8229E090();
-extern void fn_822A0D08();
-extern void fn_822A0EB8();
-extern unsigned int fn_822ABA88();
-extern int fn_822E8178();
-extern void fn_822E8240();
-extern void fn_82359698();
-extern void fn_823980B0();
-extern int fn_823A4048();
-extern int fn_823A4208();
-extern void fn_824D78A0();
-extern int fn_824E3740();
-extern unsigned char fn_8288B760();
-extern void fn_82A1E1A8();
-extern unsigned int lbl_832975B0;
+typedef struct Handle_823A3B90 {
+    HandleVtable_823A3B90 *vt;
+} Handle_823A3B90;
 
-/* WARNING: Inlined function: __savegprlr_19 */
+typedef struct Player_823A3B90 {
+    char pad000[0x24];
+    int f24; /* 0x24 */
+    char pad028[0x168 - 0x28];
+    Handle_823A3B90 *handle; /* 0x168 */
+    int active;              /* 0x16c */
+    char pad170[0x214 - 0x170];
+    int f214; /* 0x214 */
+    char pad218[0x278 - 0x218];
+    int f278; /* 0x278 */
+} Player_823A3B90;
 
-void fn_823A3B90(double param_1,int param_2)
+typedef struct Slot_823A3B90 {
+    char pad00[0x08];
+    unsigned int count; /* 0x08 */
+} Slot_823A3B90;
 
+typedef struct Team_823A3B90 {
+    Slot_823A3B90 **slots; /* 0x00 */
+    char pad04[0x0c];
+    int cur; /* 0x10 */
+} Team_823A3B90;
+
+typedef struct TeamVec_823A3B90 {
+    Team_823A3B90 **begin; /* 0x00 */
+    Team_823A3B90 **end;   /* 0x04 */
+} TeamVec_823A3B90;
+
+typedef struct HudSub_823A3B90 {
+    char pad00[0x0c];
+    int f0c; /* 0x0c */
+} HudSub_823A3B90;
+
+typedef struct Hud_823A3B90 {
+    char pad00[0x18];
+    HudSub_823A3B90 *sub; /* 0x18 */
+    char pad1c[0xd0 - 0x1c];
+    void *fd0; /* 0xd0 */
+} Hud_823A3B90;
+
+typedef struct Game_823A3B90 {
+    char pad000[0x08];
+    TeamVec_823A3B90 *teams; /* 0x08 */
+    char pad00c[0xd4 - 0x0c];
+    Hud_823A3B90 *hud; /* 0xd4 */
+    char pad0d8[0x178 - 0xd8];
+    int mode; /* 0x178 */
+    char pad17c[0x208 - 0x17c];
+    float f208; /* 0x208 */
+} Game_823A3B90;
+
+typedef struct Singleton_823A3B90 {
+    char pad00[4];
+    unsigned char f04; /* 0x04 */
+} Singleton_823A3B90;
+
+typedef struct Mgr_823A3B90 {
+    char pad00[0x18];
+    int f18; /* 0x18 */
+} Mgr_823A3B90;
+
+typedef struct Self_823A3B90 {
+    char pad00[0x08];
+    Game_823A3B90 *game;       /* 0x08 */
+    float f0c;                 /* 0x0c */
+    float timer;               /* 0x10 */
+    int state;                 /* 0x14 */
+    float f18;                 /* 0x18 */
+    unsigned int curPlayer[4]; /* 0x1c */
+} Self_823A3B90;
+
+extern Singleton_823A3B90 *lbl_832975B0;
+
+extern Singleton_823A3B90 *fn_82250A18(void);
+extern void fn_8229E090(void *obj, int a, int b);
+extern void fn_822A0D08(Hud_823A3B90 *hud);
+extern void fn_822A0EB8(Hud_823A3B90 *hud);
+extern Player_823A3B90 *fn_822ABA88(Slot_823A3B90 *slot, unsigned int idx);
+extern int fn_822E8178(void *p, int idx);
+extern void fn_822E8240(void *p, int a, int b);
+extern void fn_82359698(Game_823A3B90 *game, int val);
+extern void fn_823980B0(Game_823A3B90 *game, int a, int b);
+extern void fn_823A4048(Self_823A3B90 *self, int nextState);
+extern int fn_823A4208(Self_823A3B90 *self, int teamIdx, unsigned int playerIdx, int flag);
+extern void fn_824D78A0(void *obj, int val);
+extern Mgr_823A3B90 *fn_824E3740(void);
+extern unsigned char fn_8288B760(Handle_823A3B90 *handle);
+extern void fn_82A1E1A8(int ms);
+
+static __forceinline Singleton_823A3B90 *GetSingleton_823A3B90(void)
 {
-  float fVar1;
-  int *piVar2;
-  bool bVar3;
-  bool bVar4;
-  void *pvVar6;
-  uint uVar7;
-  byte bVar11;
-  int iVar8;
-  int iVar9;
-  longlong lVar5;
-  int iVar10;
-  undefined8 uVar12;
-  uint uVar13;
-  longlong lVar14;
-  uint *puVar15;
-  ulonglong uVar16;
-  double dVar17;
-  double dVar18;
-  
-  uVar7 = *(uint *)(param_2 + 0x14);
-  if (uVar7 == 0) {
-    fVar1 = (float)((double)*(float *)(param_2 + 0x10) - param_1);
-    *(float *)(param_2 + 0x10) = fVar1;
-    if (0.0 <= fVar1) {
-      return;
+    return lbl_832975B0 != 0 ? lbl_832975B0 : fn_82250A18();
+}
+
+static __forceinline Slot_823A3B90 *GetSlot_823A3B90(Self_823A3B90 *self, int i)
+{
+    Team_823A3B90 *team = self->game->teams->begin[i];
+    return team->slots[team->cur];
+}
+
+static __forceinline void ClearHudD0_823A3B90(Hud_823A3B90 *hud)
+{
+    if (hud->fd0 != 0) {
+        fn_8229E090(hud->fd0, 0, 1);
+        hud->fd0 = 0;
     }
-    fn_823A4048(param_2,(*(int *)(*(int *)(param_2 + 8) + 0x178) == 2) + '\x01');
-    return;
-  }
-  if (uVar7 != 1) {
-    if (2 < uVar7) {
-      return;
-    }
-    pvVar6 = *(void **)(param_2 + 8);
-    if (*(int *)(*(int *)(*(int *)((int)pvVar6 + 0xd4) + 0x18) + 0xc) != 0) {
-      return;
-    }
-    if (*(int *)((int)pvVar6 + 0x178) == 2) {
-      iVar10 = 0x11;
-    }
-    else {
-      iVar10 = 4;
-      *(undefined4 *)((int)pvVar6 + 0x208) = 0;
-      pvVar6 = *(void **)(param_2 + 8);
-    }
-    fn_82359698(pvVar6,iVar10);
-    return;
-  }
-  *(float *)(param_2 + 0x18) = (float)((double)*(float *)(param_2 + 0x18) - param_1);
-  bVar3 = true;
-  piVar2 = *(int **)(*(int *)(param_2 + 8) + 8);
-  dVar18 = 0.0;
-  bVar4 = true;
-  lVar14 = 0;
-  if ((piVar2[1] - *piVar2 & 0xfffffffcU) != 0) {
-    puVar15 = (uint *)(param_2 + 0x1c);
-    iVar10 = -0x1c - param_2;
-    dVar17 = 1.5;
-    do {
-      uVar16 = 0;
-      piVar2 = *(int **)((int)puVar15 + **(int **)(*(int *)(param_2 + 8) + 8) + iVar10);
-      if (*(int *)(*(int *)(piVar2[4] * 4 + *piVar2) + 8) != 0) {
-        do {
-          piVar2 = *(int **)((int)puVar15 + **(int **)(*(int *)(param_2 + 8) + 8) + iVar10);
-          uVar7 = fn_822ABA88(*(void **)(piVar2[4] * 4 + *piVar2),(uint)uVar16);
-          piVar2 = *(int **)(uVar7 + 0x168);
-          if ((*(int *)(uVar7 + 0x278) == 0) && (*(int *)(uVar7 + 0x24) != 0)) {
-            bVar3 = false;
-            if (piVar2 == (int *)0x0) {
-              uVar13 = *(uint *)(uVar7 + 0x16c);
-            }
-            else {
-              bVar11 = fn_8288B760((int)piVar2);
-              uVar13 = (uint)bVar11;
-            }
-            if (uVar13 == 0) {
-              if (piVar2 != (int *)0x0) {
-                lVar5 = (**(code **)(*piVar2 + 8))(piVar2);
-                iVar8 = fn_822E8178(lVar5 + 0x1ec,1);
-                iVar9 = fn_822E8178(lVar5 + 0x1ec,0);
-                if (iVar9 != 0) {
-                  *(int *)(uVar7 + 0x214) = iVar8;
-                  *(undefined4 *)(uVar7 + 0x278) = 1;
-                  if (*(void **)(uVar7 + 0x24) != (void *)0x0) {
-                    fn_824D78A0(*(void **)(uVar7 + 0x24),iVar8);
-                  }
-                }
-              }
-            }
-            else {
-              bVar4 = false;
-              if ((ulonglong)*puVar15 == (uVar16 & 0xffffffff)) {
-                iVar8 = lbl_832975B0;
-                if (lbl_832975B0 == 0) {
-                  iVar8 = fn_82250A18();
-                }
-                if ((dVar18 < (double)*(float *)(param_2 + 0x18)) ||
-                   (uVar12 = 1, *(char *)(iVar8 + 4) == '\0')) {
-                  uVar12 = 0;
-                }
-                iVar8 = fn_823A4208(param_2,lVar14,uVar16,uVar12);
-                if (iVar8 != 0) {
-                  if (piVar2 != (int *)0x0) {
-                    iVar8 = *(int *)(uVar7 + 0x214);
-                    iVar9 = (**(code **)(*piVar2 + 8))(piVar2);
-                    fn_822E8240((void *)(iVar9 + 0x1ec),1,0);
-                    fn_822E8240((void *)(iVar9 + 0x1ec),(uint)(iVar8 != 0),1);
-                  }
-                  if (((uVar16 & 0xffffffff) == 0) &&
-                     (piVar2 = *(int **)((int)puVar15 +
-                                        **(int **)(*(int *)(param_2 + 8) + 8) + iVar10),
-                     1 < *(uint *)(*(int *)(piVar2[4] * 4 + *piVar2) + 8))) {
-                    *puVar15 = *puVar15 + 1;
-                    if (*(int *)(param_2 + 0x14) == 1) {
-                      fn_823980B0(*(void **)(param_2 + 8),0,0);
-                      fn_823980B0(*(void **)(param_2 + 8),1,0);
-                      fn_822A0EB8(*(int *)(*(int *)(param_2 + 8) + 0xd4));
-                      *(float *)(param_2 + 0x10) = (float)dVar17;
+}
+
+void fn_823A3B90(Self_823A3B90 *self, float dt)
+{
+    switch (self->state) {
+    case 0:
+        self->timer -= dt;
+        if (self->timer < 0.0f) {
+            fn_823A4048(self, (self->game->mode == 2) ? 2 : 1);
+        }
+        break;
+    case 1: {
+        unsigned char allReady = 1;
+        unsigned char allDone = 1;
+        int i;
+
+        self->f18 -= dt;
+        for (i = 0; i < (int)(self->game->teams->end - self->game->teams->begin); i++) {
+            unsigned int j;
+            for (j = 0; j < GetSlot_823A3B90(self, i)->count; j++) {
+                Player_823A3B90 *player = fn_822ABA88(GetSlot_823A3B90(self, i), j);
+                Handle_823A3B90 *handle = player->handle;
+
+                if (player->f278 == 0 && player->f24 != 0) {
+                    int active;
+
+                    allDone = 0;
+                    if (handle != 0) {
+                        active = fn_8288B760(handle);
+                    } else {
+                        active = player->active;
                     }
-                    *(undefined4 *)(param_2 + 0x14) = 0;
-                    break;
-                  }
+                    if (active != 0) {
+                        allReady = 0;
+                        if (self->curPlayer[i] == j) {
+                            Singleton_823A3B90 *s = GetSingleton_823A3B90();
+                            int flag = (self->f18 <= 0.0f && s->f04 != 0) ? 1 : 0;
+
+                            if (fn_823A4208(self, i, j, flag) != 0) {
+                                if (handle != 0) {
+                                    int handed = player->f214;
+                                    char *obj = handle->vt->getObj(handle);
+
+                                    fn_822E8240(obj + 0x1ec, 1, 0);
+                                    fn_822E8240(obj + 0x1ec, handed != 0, 1);
+                                }
+                                if (j == 0 && GetSlot_823A3B90(self, i)->count > 1) {
+                                    self->curPlayer[i]++;
+                                    if (self->state == 1) {
+                                        fn_823980B0(self->game, 0, 0);
+                                        fn_823980B0(self->game, 1, 0);
+                                        fn_822A0EB8(self->game->hud);
+                                        self->timer = 1.5f;
+                                    }
+                                    self->state = 0;
+                                    break;
+                                }
+                            }
+                        }
+                    } else if (handle != 0) {
+                        char *obj = handle->vt->getObj(handle);
+                        int a = fn_822E8178(obj + 0x1ec, 1);
+
+                        if (fn_822E8178(obj + 0x1ec, 0) != 0) {
+                            player->f214 = a;
+                            player->f278 = 1;
+                            {
+                                void *p24 = (void *)player->f24;
+                                if (p24 != 0) {
+                                    fn_824D78A0(p24, a);
+                                }
+                            }
+                        }
+                    }
                 }
-              }
             }
-          }
-          uVar16 = uVar16 + 1;
-          piVar2 = *(int **)((int)puVar15 + **(int **)(*(int *)(param_2 + 8) + 8) + iVar10);
-        } while ((uVar16 & 0xffffffff) < (ulonglong)*(uint *)(*(int *)(piVar2[4] * 4 + *piVar2) + 8)
-                );
-      }
-      lVar14 = lVar14 + 1;
-      puVar15 = puVar15 + 1;
-      piVar2 = *(int **)(*(int *)(param_2 + 8) + 8);
-    } while ((int)lVar14 < piVar2[1] - *piVar2 >> 2);
-  }
-  if (bVar3) {
-    fn_823A4048(param_2,2);
-    iVar10 = *(int *)(*(int *)(param_2 + 8) + 0xd4);
-    pvVar6 = *(void **)(iVar10 + 0xd0);
-    if (pvVar6 == (void *)0x0) {
-      return;
+        }
+        if (allDone != 0) {
+            fn_823A4048(self, 2);
+            ClearHudD0_823A3B90(self->game->hud);
+        } else if (allReady != 0) {
+            fn_823980B0(self->game, 0, 0);
+            fn_823980B0(self->game, 1, 0);
+            if (fn_824E3740()->f18 == 0) {
+                Game_823A3B90 *g = self->game;
+                if (GetSingleton_823A3B90()->f04 != 0) {
+                    fn_822A0D08(g->hud);
+                } else {
+                    ClearHudD0_823A3B90(g->hud);
+                }
+            } else {
+                ClearHudD0_823A3B90(self->game->hud);
+            }
+            fn_822A0EB8(self->game->hud);
+        } else {
+            self->f0c -= dt;
+            if (self->f0c <= 0.0f) {
+                fn_82A1E1A8(2000);
+                self->f0c = 2.0f;
+            }
+        }
+        break;
     }
-    fn_8229E090(pvVar6,0,1);
-    *(undefined4 *)(iVar10 + 0xd0) = 0;
-    return;
-  }
-  if (!bVar4) {
-    fVar1 = (float)((double)*(float *)(param_2 + 0xc) - param_1);
-    *(float *)(param_2 + 0xc) = fVar1;
-    if (dVar18 < (double)fVar1) {
-      return;
+    case 2: {
+        Game_823A3B90 *game = self->game;
+        if (game->hud->sub->f0c == 0) {
+            if (game->mode == 2) {
+                fn_82359698(game, 0x11);
+            } else {
+                game->f208 = 0.0f;
+                fn_82359698(self->game, 4);
+            }
+        }
+        break;
     }
-    fn_82A1E1A8(2000);
-    *(undefined4 *)(param_2 + 0xc) = 0x40000000;
-    return;
-  }
-  fn_823980B0(*(void **)(param_2 + 8),0,0);
-  fn_823980B0(*(void **)(param_2 + 8),1,0);
-  iVar10 = fn_824E3740();
-  if (*(int *)(iVar10 + 0x18) == 0) {
-    iVar10 = *(int *)(param_2 + 8);
-    iVar8 = lbl_832975B0;
-    if (lbl_832975B0 == 0) {
-      iVar8 = fn_82250A18();
     }
-    if (*(char *)(iVar8 + 4) != '\0') {
-      fn_822A0D08(*(void **)(iVar10 + 0xd4));
-      goto LAB_823a3fbc;
-    }
-    iVar10 = *(int *)(iVar10 + 0xd4);
-  }
-  else {
-    iVar10 = *(int *)(*(int *)(param_2 + 8) + 0xd4);
-  }
-  if (*(void **)(iVar10 + 0xd0) != (void *)0x0) {
-    fn_8229E090(*(void **)(iVar10 + 0xd0),0,1);
-    *(undefined4 *)(iVar10 + 0xd0) = 0;
-  }
-LAB_823a3fbc:
-  fn_822A0EB8(*(int *)(*(int *)(param_2 + 8) + 0xd4));
-  return;
 }

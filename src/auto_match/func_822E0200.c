@@ -1,78 +1,121 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct SharedPtr_822E0200 {
+    void *pointer;
+    int *rep; /* 0x04 */
+} SharedPtr_822E0200;
 
-extern unsigned int DAT_831cd624;
-extern int LZCOUNT();
-extern int fn_82230110();
-extern void fn_822315A0();
-extern int fn_822DF348();
-extern unsigned int fn_822E0BE8();
-extern unsigned int * fn_82365BD8();
-extern void fn_823754D8();
+typedef struct Target_822E0200 {
+    unsigned char pad00[0x48];
+    int flags; /* 0x48 */
+} Target_822E0200;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct SubState_822E0200 {
+    unsigned char pad00[0xfc];
+    Target_822E0200 *target; /* 0xfc */
+} SubState_822E0200;
 
-uint fn_822E0200(void *param_1,void *param_2,int param_3)
+typedef struct State_822E0200 {
+    unsigned char pad00[0x24];
+    SubState_822E0200 *sub; /* 0x24 */
+    unsigned char pad28[0x204 - 0x28];
+    int side; /* 0x204 */
+} State_822E0200;
 
+typedef struct Owner_822E0200 {
+    unsigned char pad00[0x204];
+    int flag; /* 0x204 */
+} Owner_822E0200;
+
+typedef struct Self_822E0200 {
+    unsigned char pad00[0x10];
+    Owner_822E0200 *owner; /* 0x10 */
+    State_822E0200 *state; /* 0x14 */
+    unsigned char pad18[0xbc - 0x18];
+    unsigned int pending; /* 0xbc */
+} Self_822E0200;
+
+typedef struct Config_822E0200 {
+    unsigned char pad00[0x8c];
+    int enabled; /* 0x8c */
+} Config_822E0200;
+
+typedef struct String_822E0200 {
+    unsigned char data[28];
+} String_822E0200;
+
+extern Config_822E0200 lbl_831CD598;
+extern const char lbl_82196582[1];
+extern const float lbl_8218EC10;
+extern SharedPtr_822E0200 *fn_82365BD8(SharedPtr_822E0200 *, SharedPtr_822E0200 *);
+extern int fn_822E0BE8(Self_822E0200 *, SharedPtr_822E0200 *, int, float *, float *, int *, int,
+                       unsigned int *);
+extern void fn_823754D8(Owner_822E0200 *, SharedPtr_822E0200 *, int);
+extern void fn_822315A0(int *);
+extern String_822E0200 *fn_82230110(void *, const char *);
+extern void fn_822DF348(Self_822E0200 *, SharedPtr_822E0200 *, String_822E0200 *, int, float, float, int, int,
+                        int, int, int);
+
+unsigned int fn_822E0200(Self_822E0200 *self, SharedPtr_822E0200 *player, int forced)
 {
-  uint uVar1;
-  void *pvVar3;
-  uint uVar4;
-  void *pvVar5;
-  void *pvVar6;
-  undefined8 uVar2;
-  double dVar7;
-  uint uStack_90;
-  int iStack_8c;
-  float afStack_88 [2];
-  float afStack_80 [2];
-  undefined1 auStack_78 [8];
-  undefined1 auStack_70 [40];
-  
-  uStack_90 = 0;
-  pvVar3 = fn_82365BD8(auStack_78,param_2);
-  uVar4 = fn_822E0BE8(param_1,pvVar3,((uint)LZCOUNT(param_3) >> 5 ^ 1) + 3,(int)afStack_88,
-                      (int)afStack_80,(int)&iStack_8c,param_3,(int)&uStack_90);
-  uVar1 = uStack_90;
-  if (uVar4 != 0) {
-    dVar7 = (double)afStack_88[0];
-    *(int *)(*(int *)((int)param_1 + 0x14) + 0x204) = iStack_8c;
-    if (((DAT_831cd624 == 0) || (9.999999747378752e-06 <= dVar7)) || (iStack_8c != 0)) {
-      uVar2 = fn_82230110(auStack_70,0xffffffff82196582);
-      pvVar3 = fn_82365BD8(auStack_78,param_2);
-      fn_822DF348((double)afStack_80[0],dVar7,param_1,pvVar3,uVar2,(iStack_8c != 0) + '\x03');
+    unsigned int result;
+    int side;
+    float power[2];
+    float angle[2];
+    unsigned int outResult;
+    int ok;
+
+    result = 0;
+    {
+        SharedPtr_822E0200 copy;
+        ok = fn_822E0BE8(self, fn_82365BD8(&copy, player), forced != 0 ? 4 : 3, power, angle, &side, forced,
+                         &result);
     }
-    else {
-      pvVar5 = fn_82365BD8(auStack_78,param_2);
-      pvVar3 = *(void **)((int)param_1 + 0x10);
-      pvVar6 = fn_82365BD8(afStack_80,pvVar5);
-      fn_823754D8(pvVar3,pvVar6,1);
-      if (*(void **)((int)pvVar5 + 4) != (void *)0x0) {
-        fn_822315A0(*(void **)((int)pvVar5 + 4));
-      }
-      *(undefined4 *)((int)param_1 + 0xbc) = 1;
+    outResult = result;
+    if (ok != 0) {
+        float magnitude = power[0];
+        int mode = side != 0 ? 4 : 3;
+
+        self->state->side = side;
+        if (lbl_831CD598.enabled != 0 && magnitude < lbl_8218EC10 && side == 0) {
+            SharedPtr_822E0200 copy;
+            SharedPtr_822E0200 forwarded;
+            SharedPtr_822E0200 *selected = fn_82365BD8(&copy, player);
+            Owner_822E0200 *owner = self->owner;
+
+            fn_823754D8(owner, fn_82365BD8(&forwarded, selected), 1);
+            if (selected->rep != 0) {
+                fn_822315A0(selected->rep);
+            }
+            self->pending = 1;
+        } else {
+            Target_822E0200 *target = self->state->sub->target;
+            int flags = target != 0 ? target->flags : 0;
+            int a10 = 0;
+            int a9 = 0;
+            int a8;
+            String_822E0200 name;
+            SharedPtr_822E0200 copy;
+
+            if (self->owner->flag != 0) {
+                a8 = 0;
+            } else if (forced != 0) {
+                a8 = 1;
+                if (side != 0) {
+                    a9 = 1;
+                } else if ((outResult & 1) != 0) {
+                    a9 = 2;
+                } else if ((outResult & 2) != 0) {
+                    a9 = 3;
+                }
+                a10 = 1;
+            } else {
+                a8 = flags & ~1;
+            }
+            fn_822DF348(self, fn_82365BD8(&copy, player), fn_82230110(&name, lbl_82196582), mode, angle[0],
+                        magnitude, 1, a8, a9, a10, 2);
+        }
     }
-  }
-  if (*(void **)((int)param_2 + 4) != (void *)0x0) {
-    fn_822315A0(*(void **)((int)param_2 + 4));
-  }
-  return uVar1;
+    if (player->rep != 0) {
+        fn_822315A0(player->rep);
+    }
+    return outResult;
 }

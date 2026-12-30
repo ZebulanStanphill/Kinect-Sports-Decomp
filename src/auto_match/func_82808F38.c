@@ -2,170 +2,137 @@
 
 void __dcbt(int offset, const void *base);
 
-extern int XMemSet();
-extern int __restvmx_117();
-extern __vector4 fn_82803780(__vector4, __vector4, __vector4, __vector4, __vector4, __vector4, __vector4, __vector4);
+typedef struct Bone_82808F38 {
+    __vector4 rot;
+    __vector4 pos;
+    __vector4 scale;
+} Bone_82808F38;
+
+typedef struct Anim_82808F38 {
+    unsigned char *keyData;
+    unsigned int frameStride;
+    unsigned char *remap;
+    char pad0c[0x2c];
+    unsigned int outSize;
+} Anim_82808F38;
+
+typedef struct Player_82808F38 {
+    char pad00[0x40];
+    float t;
+    char pad44[4];
+    unsigned short boneCount;
+    char pad4a[6];
+    unsigned char *mask;
+    Bone_82808F38 *defaultBone;
+    char pad58[0xc];
+    Anim_82808F38 *anim;
+} Player_82808F38;
+
+typedef struct FrameIdx_82808F38 {
+    unsigned int f0;
+    unsigned int f1;
+    unsigned int f2;
+    unsigned int f3;
+} FrameIdx_82808F38;
+
+extern void *XMemSet(void *, int, unsigned int);
+extern void *fn_82A1DDC0(void *, const void *, unsigned int);
 extern __vector4 fn_828042C0(__vector4, __vector4, __vector4);
-extern int fn_82A1DDC0();
-extern unsigned int lbl_8201DF00[];
+extern __vector4 fn_82803780(__vector4, __vector4, __vector4, __vector4, __vector4, __vector4, __vector4,
+                             __vector4);
+extern const __vector4 lbl_8201DF00;
 
-__vector4 fn_82808F38(unsigned int r3, unsigned int r4, unsigned int r5)
+void fn_82808F38(Player_82808F38 *player, FrameIdx_82808F38 *frames, Bone_82808F38 *out)
 {
-    __declspec(align(16)) unsigned char stack[464];
-    unsigned int r6, r7, r8, r9, r10, r11, r12, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127;
+    Anim_82808F38 *anim = player->anim;
+    unsigned char *base = anim->keyData;
+    __vector4 zero, signMask, one, c, negC, vt, t2, t3, tVec;
+    __vector4 r0, r1, r2, r3, w0, w1, w2, w3;
+    unsigned int stride;
+    unsigned char *p0, *p1, *p2, *p3;
+    int prefetch;
+    unsigned int i, off;
+    __vector4 tmpT;
 
-    r12 = ((unsigned int)stack) + (-128);
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (100))));
-    r24 = r3;
-    r28 = r4;
-    r3 = r5;
-    r4 = 0;
-    r29 = r5;
-    r30 = (unsigned int)(*(const unsigned int *)((r27)));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (56))));
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r11 = (unsigned int)&lbl_8201DF00;
-    v126 = __vspltisw(0x0);
-    v0 = __vspltisw(-0x1);
-    r9 = ((unsigned int)stack) + (144);
-    r11 = (unsigned int)&lbl_8201DF00;
-    f0 = (double)(*(const float *)(((char *)(r24) + (64))));
-    *(float *)((stack + (144))) = (float)(f0);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (8))));
-    v12 = v126;
-    v13 = __vupkd3d(v126, 0x4);
-    v11 = __vslw(v0, v0);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (8))));
-    r31 = 0;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (12))));
-    r21 = 128;
-    v13 = __vspltw(v13, 0x3);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    r4 = (unsigned int)(*(const unsigned short *)(((char *)(r24) + (72))));
-    r17 = 0;
-    v0 = *(const __vector4 *)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    v11 = __vxor(v0, v11);
-    r8 = (unsigned int)(*(const unsigned char *)(((const char *)(r8) + (int)(r10))));
-    v12 = __vrlimi(v12, v0, 0x4, 2);
-    v10 = __vpermwi(v0, 64);
-    v0 = __vspltw(v0, 0x3);
-    r7 = (unsigned int)(*(const unsigned char *)(((const char *)(r7) + (int)(r10))));
-    r6 = (unsigned int)(*(const unsigned char *)(((const char *)(r6) + (int)(r10))));
-    v9 = __vsldoi(v11, v126, 4);
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r10) + (int)(r11))));
-    v12 = __vrlimi(v12, v11, 0x8, 3);
-    v11 = *(const __vector4 *)(r9);
-    v125 = __vspltw(v11, 0x0);
-    v10 = __vrlimi(v10, v126, 0x2, 0);
-    v11 = __vmulfp(v125, v125);
-    v0 = __vsldoi(v0, v126, 4);
-    v8 = v125;
-    r10 = (unsigned int)((int)r8 * (int)r5);
-    v10 = __vrlimi(v10, v13, 0x1, 0);
-    v0 = __vrlimi(v0, v13, 0x4, 0);
-    v8 = __vrlimi(v8, v13, 0x1, 0);
-    r11 = (unsigned int)((int)r11 * (int)r5);
-    v13 = __vmulfp(v125, v11);
-    v8 = __vrlimi(v8, v11, 0x4, 0);
-    r9 = (unsigned int)((int)r7 * (int)r5);
-    v8 = __vrlimi(v8, v13, 0x8, 0);
-    v123 = __vmsum4fp(v8, v0);
-    v122 = __vmsum4fp(v8, v10);
-    v121 = __vmsum4fp(v8, v9);
-    r8 = (unsigned int)((int)r6 * (int)r5);
-    v120 = __vmsum4fp(v8, v12);
-    r23 = r11 + r30;
-    r26 = r10 + r30;
-    r25 = r9 + r30;
-    r22 = r8 + r30;
-    if (((r4) == (0))) goto L_828091A0;
-    r20 = r25 + (-256);
-    r19 = r26 + (-256);
-    r18 = r29 + (-256);
-    r27 = 16;
-    r28 = 32;
-L_8280906C:
-    if (((int)(r21) < (int)(128))) goto L_8280908C;
-    r21 = r21 + (-128);
-    r11 = r31 + (256);
-    __dcbt((int)(r23), (const void *)(r11));
-    __dcbt((int)(r26), (const void *)(r11));
-    __dcbt((int)(r25), (const void *)(r11));
-    __dcbt((int)(r22), (const void *)(r11));
-L_8280908C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (80))));
-    if (((r11) == (0))) goto L_828090B8;
-    r11 = (unsigned int)(*(const unsigned char *)(((const char *)(r11) + (int)(r17))));
-    if (((r11) != (0))) goto L_828090B8;
-    r5 = 48;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r24) + (84))));
-    r3 = r29;
-    r3 = (unsigned int)fn_82A1DDC0(r3, r4, r5);
-    goto L_82809188;
-L_828090B8:
-    r30 = r31 + (256);
-    v3 = v125;
-    v2 = *(const __vector4 *)(((const char *)(r20) + (int)(r30)));
-    v1 = *(const __vector4 *)(((const char *)(r19) + (int)(r30)));
-    v1 = fn_828042C0(v1, v2, v3);
-    r11 = r31 + r22;
-    v8 = v120;
-    r10 = r31 + r25;
-    v7 = v121;
-    r9 = r31 + r26;
-    v6 = v122;
-    r8 = r31 + r23;
-    v5 = v123;
-    v119 = v1;
-    v4 = *(const __vector4 *)(((const char *)(r11) + (int)(r27)));
-    v3 = *(const __vector4 *)(((const char *)(r10) + (int)(r27)));
-    v2 = *(const __vector4 *)(((const char *)(r9) + (int)(r27)));
-    v1 = *(const __vector4 *)(((const char *)(r8) + (int)(r27)));
-    v1 = fn_82803780(v1, v2, v3, v4, v5, v6, v7, v8);
-    v118 = __vmsum4fp(v119, v119);
-    r11 = r31 + r22;
-    r10 = r31 + r25;
-    v0 = __vspltisw(0x1);
-    r9 = r31 + r26;
-    v8 = v120;
-    r8 = r31 + r23;
-    v7 = v121;
-    v6 = v122;
-    v5 = v123;
-    v4 = *(const __vector4 *)(((const char *)(r11) + (int)(r28)));
-    v117 = v1;
-    v3 = *(const __vector4 *)(((const char *)(r10) + (int)(r28)));
-    v2 = *(const __vector4 *)(((const char *)(r9) + (int)(r28)));
-    v124 = __vcfsx(v0, 0x1);
-    v1 = *(const __vector4 *)(((const char *)(r8) + (int)(r28)));
-    v127 = __vrsqrtefp(v118);
-    v1 = fn_82803780(v1, v2, v3, v4, v5, v6, v7, v8);
-    v0 = __vmulfp(v118, v124);
-    v11 = v124;
-    v13 = __vmulfp(v127, v127);
-    v12 = v118;
-    v10 = __vcmpeqfp(v118, v126);
-    r11 = r31 + r29;
-    r10 = r31 + r29;
-    *(__vector4 *)(((const char *)(r11) + (int)(r27))) = v117;
-    *(__vector4 *)(((const char *)(r10) + (int)(r28))) = v1;
-    v0 = v11;
-    v0 = __vmaddfp(v0, v127, v127);
-    v0 = __vmulfp(v119, v0);
-    v13 = __vsel(v0, v12, v10);
-    *(__vector4 *)(((const char *)(r18) + (int)(r30))) = v13;
-L_82809188:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r24) + (72))));
-    r17 = r17 + (1);
-    r31 = r31 + (48);
-    r21 = r21 + (48);
-    if (((r17) < (r11))) goto L_8280906C;
-L_828091A0:
-    r12 = ((unsigned int)stack) + (-128);
-    r3 = (unsigned int)__restvmx_117(r3, r4, r5);
-    return v1;
+    XMemSet(out, 0, anim->outSize);
+
+    zero = __vspltisw(0);
+    signMask = __vspltisw(-1);
+    signMask = __vslw(signMask, signMask);
+    one = __vspltw(__vupkd3d(zero, 1), 3);
+
+    tmpT.x = player->t;
+    c = lbl_8201DF00;
+    negC = __vxor(c, signMask);
+
+    r3 = zero;
+    r3 = __vrlimi(r3, c, 4, 2);
+    r3 = __vrlimi(r3, negC, 8, 3);
+
+    r1 = __vpermwi(c, 0x40);
+    r1 = __vrlimi(r1, zero, 2, 0);
+    r1 = __vrlimi(r1, one, 1, 0);
+
+    r0 = __vspltw(c, 3);
+    r0 = __vsldoi(r0, zero, 4);
+    r0 = __vrlimi(r0, one, 4, 0);
+
+    r2 = __vsldoi(negC, zero, 4);
+
+    vt = __vspltw(tmpT, 0);
+    t2 = __vmulfp(vt, vt);
+    t3 = __vmulfp(vt, t2);
+    tVec = vt;
+    tVec = __vrlimi(tVec, one, 1, 0);
+    tVec = __vrlimi(tVec, t2, 4, 0);
+    tVec = __vrlimi(tVec, t3, 8, 0);
+
+    w0 = __vmsum4fp(tVec, r0);
+    w1 = __vmsum4fp(tVec, r1);
+    w2 = __vmsum4fp(tVec, r2);
+    w3 = __vmsum4fp(tVec, r3);
+
+    stride = anim->frameStride;
+    p0 = base + anim->remap[frames->f0] * stride;
+    p1 = base + anim->remap[frames->f1] * stride;
+    p2 = base + anim->remap[frames->f2] * stride;
+    p3 = base + anim->remap[frames->f3] * stride;
+
+    off = 0;
+    prefetch = 128;
+    for (i = 0; i < player->boneCount; i++) {
+        if (prefetch >= 128) {
+            prefetch -= 128;
+            __dcbt(off + 256, p0);
+            __dcbt(off + 256, p1);
+            __dcbt(off + 256, p2);
+            __dcbt(off + 256, p3);
+        }
+        if (player->mask != 0 && player->mask[i] == 0) {
+            fn_82A1DDC0(out, player->defaultBone, 48);
+        } else {
+            __vector4 rot = fn_828042C0(*(const __vector4 *)(p1 + off), *(const __vector4 *)(p2 + off), vt);
+            __vector4 pos = fn_82803780(
+                *(const __vector4 *)(p0 + off + 16), *(const __vector4 *)(p1 + off + 16),
+                *(const __vector4 *)(p2 + off + 16), *(const __vector4 *)(p3 + off + 16), w0, w1, w2, w3);
+            __vector4 dot = __vmsum4fp(rot, rot);
+            __vector4 half = __vcfsx(__vspltisw(1), 1);
+            __vector4 rsq = __vrsqrtefp(dot);
+            __vector4 scale = fn_82803780(
+                *(const __vector4 *)(p0 + off + 32), *(const __vector4 *)(p1 + off + 32),
+                *(const __vector4 *)(p2 + off + 32), *(const __vector4 *)(p3 + off + 32), w0, w1, w2, w3);
+            __vector4 halfDot = __vmulfp(dot, half);
+            __vector4 rsq2 = __vmulfp(rsq, rsq);
+            __vector4 isZero = __vcmpeqfp(dot, zero);
+            __vector4 err, invLen, norm;
+            *(__vector4 *)((unsigned char *)out + off + 16) = pos;
+            *(__vector4 *)((unsigned char *)out + off + 32) = scale;
+            err = __vnmsubfp(halfDot, rsq2, half);
+            invLen = __vmaddfp(rsq, err, rsq);
+            norm = __vmulfp(rot, invLen);
+            *(__vector4 *)((unsigned char *)out + off) = __vsel(norm, dot, isZero);
+        }
+        off += 48;
+        prefetch += 48;
+    }
 }

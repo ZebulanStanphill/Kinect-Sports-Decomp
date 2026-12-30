@@ -1,220 +1,130 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_824B4298();
-extern void fn_82BA02A8();
-extern __vector4 fn_82F534D8();
-extern __vector4 fn_82F53548(__vector4);
-extern int fn_82F59488();
-extern int fn_82F5A3A0();
-extern void fn_82F5AA88();
-extern int fn_82F5E6A8();
-extern int fn_82F5E778();
-extern int fn_82F5E7C8();
-extern int fn_82F5E8C0();
-extern int fn_82F600B0(unsigned int, unsigned int, __vector4);
-extern float lbl_8200DFF4;
-extern unsigned int lbl_82165FC0[];
-extern unsigned int lbl_832628C3[];
-extern unsigned int lbl_83262930[];
-extern unsigned int lbl_83262A20[];
-extern unsigned int lbl_83262B10[];
+typedef struct Plane_82F5AC80 {
+    __vector4 normal;
+    float d;
+    int pad[3];
+} Plane_82F5AC80;
 
-double fn_82F5AC80(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, __vector4 v1)
+typedef __declspec(align(16)) struct Matrix_82F5AC80 {
+    __vector4 r[4];
+} Matrix_82F5AC80;
+
+typedef struct Rotation_82F5AC80 {
+    float axis[3];
+} Rotation_82F5AC80;
+
+typedef __declspec(align(16)) struct Solver_82F5AC80 {
+    char pad000[0x820];
+    Matrix_82F5AC80 mats[20];
+    char padD20[0x90];
+} Solver_82F5AC80;
+
+typedef struct Skeleton_82F5AC80 {
+    __vector4 joints[20];
+    char pad140[0x80];
+} Skeleton_82F5AC80;
+
+typedef struct Input_82F5AC80 {
+    char pad00[0x10];
+    __vector4 floorPlane;
+    char pad20[0x30];
+    Skeleton_82F5AC80 skeletons[1];
+} Input_82F5AC80;
+
+extern void fn_824B4298(void *dst, const void *src, unsigned int size);
+extern void fn_82BA02A8(Solver_82F5AC80 *solver);
+extern __vector4 fn_82F534D8(float x, float y, float z, float w);
+extern __vector4 fn_82F53548(__vector4 v);
+extern Matrix_82F5AC80 fn_82F59488(Matrix_82F5AC80 m);
+extern float fn_82F5A3A0(Matrix_82F5AC80 m, Rotation_82F5AC80 spans, Rotation_82F5AC80 fractions);
+extern void fn_82F5AA88(Matrix_82F5AC80 *world, Matrix_82F5AC80 *local);
+extern __vector4 fn_82F5E6A8(int index);
+extern Plane_82F5AC80 *fn_82F5E778(Plane_82F5AC80 *self, float x, float y, float z, float w);
+extern Plane_82F5AC80 *fn_82F5E7C8(Plane_82F5AC80 *self, __vector4 normal, __vector4 point);
+extern Solver_82F5AC80 *fn_82F5E8C0(Solver_82F5AC80 *self);
+extern unsigned char fn_82F600B0(Solver_82F5AC80 *self, Plane_82F5AC80 plane, const __vector4 *joints);
+
+extern const float lbl_8200DFF4;
+extern const __vector4 lbl_82165FC0;
+extern unsigned char lbl_832628C3;
+extern Rotation_82F5AC80 lbl_83262930[20];
+extern Rotation_82F5AC80 lbl_83262A20[20];
+extern Matrix_82F5AC80 lbl_83262B10[20];
+
+void fn_82F5AC80(void *self, const Input_82F5AC80 *input, int skeletonIndex, float *out)
 {
-    __declspec(align(16)) unsigned char stack_buf[10832];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v2, v11, v12, v13;
-    unsigned int ctr = 0;
+    int i;
+    unsigned int u;
+    Matrix_82F5AC80 world[20];
+    Matrix_82F5AC80 local[20];
+    __vector4 joints[20];
+    Plane_82F5AC80 plane;
+    Solver_82F5AC80 solver;
+    __vector4 floorVec;
+    __vector4 floorNorm;
 
-    *(double *)((stack + (-104))) = (double)(f30);
-    *(double *)((stack + (-96))) = (double)(f31);
-    r12 = (unsigned int)(*(const unsigned __int64 *)((stack + (-4096))));
-    r12 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8192))));
-    r11 = 20;
-    r24 = r4;
-    r23 = r5;
-    r22 = r6;
-    r10 = r6 + (-4);
-    r9 = 0x3F800000u;
-    ctr = r11;
-L_82F5ACB8:
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_82F5ACB8;
-    r28 = (unsigned int)&lbl_832628C3;
-    r30 = 16;
-    r25 = 32;
-    r26 = 48;
-    r11 = (unsigned int)(*(const unsigned char *)((&lbl_832628C3)));
-    r27 = -16;
-    if (((r11) != (0))) goto L_82F5AE08;
-    r11 = (unsigned int)&lbl_8200DFF4;
-    r31 = 0;
-    r29 = ((unsigned int)stack) + (260);
-    f31 = (double)(*(const float *)((&lbl_8200DFF4)));
-L_82F5ACF8:
-    r3 = r31;
-    r3 = (unsigned int)fn_82F5E6A8(r3);
-    r11 = -4;
-    *(__vector4 *)(((const char *)(r29) + (-4))) = v1;
-    f0 = (double)(*(const float *)((r29)));
-    if (((f0) >= (f31))) goto L_82F5AD18;
-    f31 = f0;
-L_82F5AD18:
-    r31 = r31 + (1);
-    r29 = r29 + (16);
-    if (((int)(r31) < (int)(20))) goto L_82F5ACF8;
-    f4 = f30;
-    f3 = f30;
-    f2 = f31;
-    f1 = f30;
-    v1 = fn_82F534D8(f1, f2, f3, f4);
-    r11 = (unsigned int)&lbl_82165FC0;
-    v2 = v1;
-    r3 = ((unsigned int)stack) + (128);
-    r11 = (unsigned int)&lbl_82165FC0;
-    v1 = *(const __vector4 *)(r11);
-    r3 = (unsigned int)fn_82F5E7C8(r3);
-    r3 = ((unsigned int)stack) + (3456);
-    r3 = (unsigned int)fn_82F5E8C0(r3);
-    r8 = ((unsigned int)stack) + (256);
-    r3 = ((unsigned int)stack) + (3456);
-    r4 = (unsigned int)(*(const unsigned __int64 *)((stack + (128))));
-    r5 = (unsigned int)(*(const unsigned __int64 *)((stack + (136))));
-    r6 = (unsigned int)(*(const unsigned __int64 *)((stack + (144))));
-    r7 = (unsigned int)(*(const unsigned __int64 *)((stack + (152))));
-    r3 = (unsigned int)fn_82F600B0(r3, r4, v1);
-    r31 = 0;
-L_82F5AD7C:
-    r11 = ((unsigned int)stack) + (5536);
-    r3 = ((unsigned int)stack) + (192);
-    r10 = r31 + r11;
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (56))));
-    r5 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (8))));
-    r6 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (16))));
-    r7 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (24))));
-    r8 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (32))));
-    r9 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (40))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (48))));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    r3 = (unsigned int)fn_82F59488(r3, r4, r5);
-    r10 = ((unsigned int)stack) + (896);
-    r11 = ((unsigned int)stack) + (928);
-    r11 = r31 + r11;
-    v0 = *(const __vector4 *)(r3);
-    *(__vector4 *)(((const char *)(r31) + (int)(r10))) = v0;
-    r31 = r31 + (64);
-    v13 = *(const __vector4 *)(((const char *)(r3) + (int)(r30)));
-    v12 = *(const __vector4 *)(((const char *)(r3) + (int)(r25)));
-    v11 = *(const __vector4 *)(((const char *)(r3) + (int)(r26)));
-    *(__vector4 *)(r11) = v12;
-    *(__vector4 *)(((const char *)(r11) + (int)(r27))) = v13;
-    *(__vector4 *)(((const char *)(r11) + (int)(r30))) = v11;
-    if (((r31) < (1280))) goto L_82F5AD7C;
-    r11 = (unsigned int)&lbl_83262B10;
-    r3 = ((unsigned int)stack) + (896);
-    r4 = (unsigned int)&lbl_83262B10;
-    fn_82F5AA88(r3, r4);
-    r11 = 1;
-    r3 = ((unsigned int)stack) + (3456);
-    fn_82BA02A8();
-L_82F5AE08:
-    r11 = ((unsigned int)stack) + (112);
-    v0 = *(const __vector4 *)(((const char *)(r24) + (int)(r30)));
-    r10 = ((unsigned int)stack) + (112);
-    r9 = ((unsigned int)stack) + (128);
-    *(__vector4 *)(r11) = v0;
-    *(float *)((stack + (124))) = (float)(f30);
-    v1 = *(const __vector4 *)(r10);
-    *(__vector4 *)(r9) = v0;
-    v1 = fn_82F53548(v1);
-    r11 = ((unsigned int)stack) + (112);
-    f4 = (double)(*(const float *)((stack + (140))));
-    r3 = ((unsigned int)stack) + (160);
-    *(__vector4 *)(r11) = v1;
-    f3 = (double)(*(const float *)((stack + (120))));
-    f2 = (double)(*(const float *)((stack + (116))));
-    f1 = (double)(*(const float *)((stack + (112))));
-    r3 = (unsigned int)fn_82F5E778(r3, r4, r5);
-    r11 = (unsigned int)((int)r23 * (448));
-    r11 = r11 + r24;
-    r5 = 320;
-    r4 = r11 + (80);
-    r3 = ((unsigned int)stack) + (576);
-    fn_824B4298();
-    r3 = ((unsigned int)stack) + (6960);
-    r3 = (unsigned int)fn_82F5E8C0(r3);
-    r8 = ((unsigned int)stack) + (576);
-    r3 = ((unsigned int)stack) + (6960);
-    r4 = (unsigned int)(*(const unsigned __int64 *)((stack + (160))));
-    r5 = (unsigned int)(*(const unsigned __int64 *)((stack + (168))));
-    r6 = (unsigned int)(*(const unsigned __int64 *)((stack + (176))));
-    r7 = (unsigned int)(*(const unsigned __int64 *)((stack + (184))));
-    r3 = (unsigned int)fn_82F600B0(r3, r4, v1);
-    r31 = 0;
-L_82F5AE8C:
-    r11 = ((unsigned int)stack) + (9040);
-    r3 = ((unsigned int)stack) + (192);
-    r10 = r31 + r11;
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (56))));
-    r5 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (8))));
-    r6 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (16))));
-    r7 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (24))));
-    r8 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (32))));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    r9 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (40))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r10) + (48))));
-    r3 = (unsigned int)fn_82F59488(r3, r4, r5);
-    r10 = ((unsigned int)stack) + (896);
-    r11 = ((unsigned int)stack) + (928);
-    v0 = *(const __vector4 *)(r3);
-    v13 = *(const __vector4 *)(((const char *)(r3) + (int)(r30)));
-    r11 = r31 + r11;
-    v12 = *(const __vector4 *)(((const char *)(r3) + (int)(r25)));
-    v11 = *(const __vector4 *)(((const char *)(r3) + (int)(r26)));
-    *(__vector4 *)(((const char *)(r31) + (int)(r10))) = v0;
-    r31 = r31 + (64);
-    *(__vector4 *)(r11) = v12;
-    *(__vector4 *)(((const char *)(r11) + (int)(r27))) = v13;
-    *(__vector4 *)(((const char *)(r11) + (int)(r30))) = v11;
-    if (((r31) < (1280))) goto L_82F5AE8C;
-    r4 = ((unsigned int)stack) + (2176);
-    r3 = ((unsigned int)stack) + (896);
-    fn_82F5AA88(r3, r4);
-    r10 = (unsigned int)&lbl_83262930;
-    r11 = (unsigned int)&lbl_83262A20;
-    r27 = r22 + (-4);
-    r31 = ((unsigned int)stack) + (2176);
-    r30 = 0;
-    r29 = (unsigned int)&lbl_83262930;
-    r28 = (unsigned int)&lbl_83262A20;
-L_82F5AF20:
-    r9 = r30 + r28;
-    r11 = r30 + r29;
-    r3 = (unsigned int)(*(const unsigned __int64 *)((r31)));
-    r4 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (8))));
-    r5 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (16))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r26);
-    r25 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (8))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    *(unsigned __int64 *)((stack + (96))) = (unsigned __int64)(r10);
-    r6 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (24))));
-    r7 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (32))));
-    r8 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (40))));
-    r9 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (48))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (56))));
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r25);
-    r3 = (unsigned int)fn_82F5A3A0(r3, r4, r5);
-    r30 = r30 + (12);
-    *(float *)(((char *)(r27) + (4))) = (float)(f1);
-    r31 = r31 + (64);
-    if (((r30) < (240))) goto L_82F5AF20;
-    r3 = ((unsigned int)stack) + (6960);
-    fn_82BA02A8();
-    f30 = (double)(*(const double *)((stack + (-104))));
-    f31 = (double)(*(const double *)((stack + (-96))));
-    return f1;
+    for (i = 0; i < 20; i++) {
+        out[i] = 1.0f;
+    }
+
+    if (lbl_832628C3 == 0) {
+        __vector4 refJoints[20];
+        Plane_82F5AC80 refPlane;
+        Solver_82F5AC80 refSolver;
+        float minY = lbl_8200DFF4;
+
+        for (i = 0; i < 20; i++) {
+            refJoints[i] = fn_82F5E6A8(i);
+            if (refJoints[i].y < minY) {
+                minY = refJoints[i].y;
+            }
+        }
+
+        fn_82F5E7C8(&refPlane, lbl_82165FC0, fn_82F534D8(0.0f, minY, 0.0f, 0.0f));
+        fn_82F5E8C0(&refSolver);
+        fn_82F600B0(&refSolver, refPlane, refJoints);
+        for (u = 0; u < 20; u++) {
+            Matrix_82F5AC80 m = fn_82F59488(refSolver.mats[u]);
+            Matrix_82F5AC80 *dst = &world[u];
+            __vector4 r0 = m.r[0];
+            __vector4 r1 = m.r[1];
+            __vector4 r2 = m.r[2];
+            __vector4 r3 = m.r[3];
+            dst->r[0] = r0;
+            dst->r[1] = r1;
+            dst->r[2] = r2;
+            dst->r[3] = r3;
+        }
+        fn_82F5AA88(world, lbl_83262B10);
+        lbl_832628C3 = 1;
+        fn_82BA02A8(&refSolver);
+    }
+
+    floorVec = input->floorPlane;
+    floorNorm = floorVec;
+    floorNorm.w = 0.0f;
+    floorNorm = fn_82F53548(floorNorm);
+    fn_82F5E778(&plane, floorNorm.x, floorNorm.y, floorNorm.z, floorVec.w);
+
+    fn_824B4298(joints, input->skeletons[skeletonIndex].joints, sizeof(joints));
+    fn_82F5E8C0(&solver);
+    fn_82F600B0(&solver, plane, joints);
+    for (u = 0; u < 20; u++) {
+        Matrix_82F5AC80 m = fn_82F59488(solver.mats[u]);
+        Matrix_82F5AC80 *dst = &world[u];
+        __vector4 r0 = m.r[0];
+        __vector4 r1 = m.r[1];
+        __vector4 r2 = m.r[2];
+        __vector4 r3 = m.r[3];
+        dst->r[0] = r0;
+        dst->r[1] = r1;
+        dst->r[2] = r2;
+        dst->r[3] = r3;
+    }
+    fn_82F5AA88(world, local);
+    for (u = 0; u < 20; u++) {
+        out[u] = fn_82F5A3A0(local[u], lbl_83262930[u], lbl_83262A20[u]);
+    }
+    fn_82BA02A8(&solver);
 }

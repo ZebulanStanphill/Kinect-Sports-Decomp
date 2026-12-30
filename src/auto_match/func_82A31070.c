@@ -1,386 +1,377 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct ListEntry_82A31070 {
+    struct ListEntry_82A31070 *flink;
+    struct ListEntry_82A31070 *blink;
+} ListEntry_82A31070;
 
-extern int IoCheckShareAccess();
-extern int IoCompleteRequest();
-extern int IoRemoveShareAccess();
-extern int IoSetShareAccess();
-extern int ObIsTitleObject();
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern int fn_82A2C278();
-extern void fn_82A2C4A8();
-extern int fn_82A2C520();
-extern int fn_82A2C660();
-extern int fn_82A2C7D8();
-extern void fn_82A2D2B8();
-extern int fn_82A2E390();
-extern int fn_82A2E9B0();
-extern int fn_82A30E88();
-extern void fn_82A30FF8();
+typedef struct Name_82A31070 {
+    unsigned short length;
+    unsigned short capacity;
+    const char *data;
+} Name_82A31070;
 
-void fn_82A31070(unsigned int r3, unsigned int r4)
+typedef struct ShareAccess_82A31070 {
+    unsigned char openCount;
+    unsigned char readers;
+    unsigned char writers;
+    unsigned char deleters;
+} ShareAccess_82A31070;
+
+typedef struct Item_82A31070 {
+    char pad00[8];
+    struct Item_82A31070 *parent;
+    struct Item_82A31070 *link;
+    char pad10[0x25];
+    unsigned char flags;
+    char pad36[2];
+    ShareAccess_82A31070 share;
+} Item_82A31070;
+
+typedef struct Entry_82A31070 {
+    char name[0x28];
+    unsigned char attributes;
+    char pad29[0x17];
+} Entry_82A31070;
+
+typedef struct FileObj_82A31070 {
+    char pad00[8];
+    Item_82A31070 *item;
+    void *ctx2;
+    char pad10[0xc];
+    struct FileObj_82A31070 *related;
+    char pad20[0x30];
+    ListEntry_82A31070 list;
+} FileObj_82A31070;
+
+typedef struct IoStack_82A31070 {
+    char pad00[2];
+    unsigned char flags;
+    char pad03;
+    unsigned int desiredAccess;
+    unsigned int options;
+    unsigned short fileAttrs;
+    unsigned short shareAccess;
+    Name_82A31070 *fileName;
+    char pad14[4];
+    FileObj_82A31070 *fileObj;
+} IoStack_82A31070;
+
+typedef struct Irp_82A31070 {
+    char pad00[0x10];
+    int status;
+    unsigned int info;
+    char pad18[0x10];
+    int overlay28;
+    unsigned int allocSize;
+    char pad30[0x20];
+    IoStack_82A31070 *stack;
+} Irp_82A31070;
+
+typedef struct Device_82A31070 {
+    char pad00[0x38];
+    Item_82A31070 root;
+    char pad74[0xc];
+    ListEntry_82A31070 fileList;
+    int status;
+    char pad8c[0x42];
+    unsigned char writable;
+} Device_82A31070;
+
+extern int ObIsTitleObject(void *);
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern void IoCompleteRequest(Irp_82A31070 *, int);
+extern void IoSetShareAccess(unsigned int, unsigned int, FileObj_82A31070 *, ShareAccess_82A31070 *);
+extern int IoCheckShareAccess(unsigned int, unsigned int, FileObj_82A31070 *, ShareAccess_82A31070 *, int);
+extern void IoRemoveShareAccess(FileObj_82A31070 *, ShareAccess_82A31070 *);
+extern Item_82A31070 *fn_82A2C520(Item_82A31070 *, int);
+extern void fn_82A2C4A8(Item_82A31070 *);
+extern void fn_82A2D2B8(Name_82A31070, Name_82A31070 *, Name_82A31070 *);
+extern Item_82A31070 *fn_82A2C660(Item_82A31070 *, Name_82A31070 *);
+extern unsigned int fn_82A2C7D8(Name_82A31070 *);
+extern int fn_82A2E9B0(Device_82A31070 *, Item_82A31070 *, Name_82A31070 *, int, Entry_82A31070 *);
+extern Item_82A31070 *fn_82A2C278(Device_82A31070 *, Item_82A31070 *, int, Entry_82A31070 *);
+extern int fn_82A30E88(Device_82A31070 *, Item_82A31070 *, Name_82A31070 *, unsigned int, unsigned int,
+                       Entry_82A31070 *, int, Item_82A31070 **);
+extern int fn_82A2E390(Device_82A31070 *, Irp_82A31070 *, Item_82A31070 *, int);
+extern int fn_82A30FF8(Device_82A31070 *, Item_82A31070 *, unsigned int);
+
+void fn_82A31070(Device_82A31070 *dev, Irp_82A31070 *irp)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r12 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
+    IoStack_82A31070 *sp = irp->stack;
+    FileObj_82A31070 *fileObj = sp->fileObj;
+    unsigned int options = sp->options;
+    unsigned int desiredAccess = sp->desiredAccess;
+    unsigned short shareAccess = sp->shareAccess;
+    unsigned int disposition = options >> 24;
+    int isTitle = ObIsTitleObject(fileObj);
+    FileObj_82A31070 *related = fileObj->related;
+    Name_82A31070 remaining = *sp->fileName;
+    Name_82A31070 component;
+    Entry_82A31070 entry;
+    Item_82A31070 *dir = 0;
+    Item_82A31070 *item;
+    Item_82A31070 *created;
+    unsigned int remLen;
+    unsigned int trailingSlash;
+    int status;
 
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (80))));
-    r23 = r3;
-    r18 = r4;
-    r26 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (24))));
-    r19 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r3 = r26;
-    r21 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r20 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (14))));
-    r22 = (r19 >> 24);
-    r3 = (unsigned int)ObIsTitleObject(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (16))));
-    r27 = r3;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (28))));
-    r3 = r23;
-    r11 = (unsigned int)(*(const unsigned __int64 *)((r11)));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    r3 = (unsigned int)RtlEnterCriticalSection(r3);
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (136))));
-    if (((r31) != (0))) goto L_82A3129C;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r23) + (206))));
-    if (((r11) != (0))) goto L_82A31104;
-    if (((r22) == (2))) goto L_82A310F8;
-    if (((r22) == (0))) goto L_82A310F8;
-    if (((r22) == (4))) goto L_82A310F8;
-    if (((r22) != (5))) goto L_82A31104;
-L_82A310F8:
-    r31 = 0xC0000000u;
-    r31 = r31 | 0x22u;
-    goto L_82A3129C;
-L_82A31104:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r18) + (40))));
-    if (((r11) == (0))) goto L_82A3111C;
-L_82A31110:
-    r31 = 0xC0000000u;
-    r31 = r31 | 0xDu;
-    goto L_82A3129C;
-L_82A3111C:
-    if (((r30) == (0))) goto L_82A3119C;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (53))));
-    r11 = (r11 & 0x00000002u);
-    if (((r11) == (0))) goto L_82A31110;
-    r4 = r27;
-    r3 = (unsigned int)fn_82A2C520(r3, r4);
-    if (((r3) != (0))) goto L_82A31150;
-    r31 = 0xC0000000u;
-    r31 = r31 | 0x9Au;
-    goto L_82A3129C;
-L_82A31150:
-    r31 = (unsigned int)(*(const unsigned short *)((stack + (88))));
-    r25 = r3;
-    if (((r31) != (0))) goto L_82A31180;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (2))));
-    r11 = (r11 & 0x00000004u);
-    if (((r11) == (0))) goto L_82A31178;
-L_82A3116C:
-    r31 = 0xC0000000u;
-    r31 = r31 | 0x22u;
-    goto L_82A3128C;
-L_82A31178:
-    r31 = 0;
-    goto L_82A314D8;
-L_82A31180:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r10 = (unsigned int)(*(const unsigned char *)((r11)));
-    if (((r10) != (92))) goto L_82A311E8;
-L_82A31190:
-    r31 = 0xC0000000u;
-    r31 = r31 | 0x33u;
-    goto L_82A3128C;
-L_82A3119C:
-    r31 = (unsigned int)(*(const unsigned short *)((stack + (88))));
-    if (((r31) == (0))) goto L_82A310F8;
-    r25 = r23 + (56);
-    r4 = r27;
-    r3 = r25;
-    r3 = (unsigned int)fn_82A2C520(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r10 = (unsigned int)(*(const unsigned char *)((r11)));
-    if (((r10) != (92))) goto L_82A31190;
-    if (((r31) != (1))) goto L_82A311E8;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (2))));
-    r11 = (r11 & 0x00000004u);
-    if (((r11) == (0))) goto L_82A31178;
-    r31 = 0xC0000000u;
-    r31 = r31 | 0xDu;
-    goto L_82A3128C;
-L_82A311E8:
-    r11 = r31 + r11;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (-1))));
-    if (((r11) != (92))) goto L_82A3120C;
-    r11 = r31 + (65536);
-    r24 = 1;
-    r11 = r11 + (-1);
-    *(unsigned short *)((stack + (88))) = (unsigned short)(r11);
-    goto L_82A31210;
-L_82A3120C:
-    r24 = 0;
-L_82A31210:
-    r5 = ((unsigned int)stack) + (88);
-    r3 = (unsigned int)(*(const unsigned __int64 *)((stack + (88))));
-    r4 = ((unsigned int)stack) + (96);
-    fn_82A2D2B8(r3, r4, r5);
-    r28 = (unsigned int)(*(const unsigned short *)((stack + (88))));
-    if (((r28) == (0))) goto L_82A3123C;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r11 = (unsigned int)(*(const unsigned char *)((r11)));
-    if (((r11) == (92))) goto L_82A31190;
-L_82A3123C:
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r25;
-    r3 = (unsigned int)fn_82A2C660(r3, r4, r5);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_82A31350;
-    r4 = r27;
-    r3 = (unsigned int)fn_82A2C520(r3, r4, r5);
-    r30 = r3;
-    if (((r30) == (0))) goto L_82A31434;
-    r3 = r25;
-    fn_82A2C4A8(r3);
-    r25 = r30;
-    if (((r28) == (0))) goto L_82A31440;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (53))));
-    r11 = (r11 & 0x00000002u);
-    if (((r11) != (0))) goto L_82A31210;
-L_82A31284:
-    r31 = 0xC0000000u;
-    r31 = r31 | 0x3Au;
-L_82A3128C:
-    if (((r25) == (0))) goto L_82A3129C;
-    r3 = r25;
-    fn_82A2C4A8(r3);
-L_82A3129C:
-    r3 = r23;
-    r3 = (unsigned int)RtlLeaveCriticalSection(r3, r4, r5);
-    *(unsigned int *)(((char *)(r18) + (16))) = (unsigned int)(r31);
-    r4 = 1;
-    r3 = r18;
-    r3 = (unsigned int)IoCompleteRequest(r3, r4, r5);
-    return;
-L_82A312BC:
-    r7 = ((unsigned int)stack) + (112);
-    r6 = 0;
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r25;
-    r3 = r23;
-    r3 = (unsigned int)fn_82A2E9B0(r3, r4, r5);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82A31364;
-    if (((r28) == (0))) goto L_82A312F0;
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (152))));
-    r11 = (r11 & 0xFFFFFF80u);
-    if (((r11) == (0))) goto L_82A31284;
-L_82A312F0:
-    r6 = ((unsigned int)stack) + (112);
-    r5 = r27;
-    r4 = r25;
-    r3 = r23;
-    r3 = (unsigned int)fn_82A2C278(r3, r4, r5);
-    r30 = r3;
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r30);
-    if (((r30) == (0))) goto L_82A31434;
-    r3 = r25;
-    fn_82A2C4A8(r3);
-    r25 = r30;
-    if (((r28) == (0))) goto L_82A31424;
-    r5 = ((unsigned int)stack) + (88);
-    r3 = (unsigned int)(*(const unsigned __int64 *)((stack + (88))));
-    r4 = ((unsigned int)stack) + (96);
-    fn_82A2D2B8(r3, r4, r5);
-    r28 = (unsigned int)(*(const unsigned short *)((stack + (88))));
-    if (((r28) == (0))) goto L_82A31350;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r11 = (unsigned int)(*(const unsigned char *)((r11)));
-    if (((r11) == (92))) goto L_82A31190;
-L_82A31350:
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82A2C7D8(r3);
-    if (((r3) != (0))) goto L_82A312BC;
-    goto L_82A31190;
-L_82A31364:
-    r11 = 0xC0000000u;
-    r11 = r11 | 0x34u;
-    if (((r31) != (r11))) goto L_82A3128C;
-    if (((r28) != (0))) goto L_82A31284;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r25) + (53))));
-    r11 = (r11 & 0x00000008u);
-    if (((r11) != (0))) goto L_82A314BC;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (2))));
-    r11 = (r11 & 0x00000004u);
-    if (((r11) == (0))) goto L_82A313A0;
-    r6 = 5;
-    r5 = r25;
-    goto L_82A314A8;
-L_82A313A0:
-    if (((r22) == (1))) goto L_82A3128C;
-    if (((r22) == (4))) goto L_82A3128C;
-    if (((r24) == (0))) goto L_82A313C0;
-    r11 = (r19 & 0x00000040u);
-    if (((r11) != (0))) goto L_82A31190;
-L_82A313C0:
-    r10 = ((unsigned int)stack) + (80);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r18) + (44))));
-    r9 = r27;
-    r8 = ((unsigned int)stack) + (112);
-    r6 = r19;
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r25;
-    r3 = r23;
-    r3 = (unsigned int)fn_82A30E88(r3, r4, r5, r6, r7, r8, r9, r10);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82A3128C;
-    r3 = r25;
-    fn_82A2C4A8(r3);
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r5 = r26;
-    r6 = r31 + (56);
-    r4 = (r20 & 0xFFFFu);
-    r3 = r21;
-    r3 = (unsigned int)IoSetShareAccess(r3, r4, r5);
-    r11 = 0;
-    r10 = 2;
-    *(unsigned int *)(((char *)(r26) + (8))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r26) + (12))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r18) + (20))) = (unsigned int)(r10);
-    goto L_82A315F8;
-L_82A31424:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (2))));
-    r11 = (r11 & 0x00000004u);
-    if (((r11) == (0))) goto L_82A314CC;
-    goto L_82A314A0;
-L_82A31434:
-    r31 = 0xC0000000u;
-    r31 = r31 | 0x9Au;
-    goto L_82A3128C;
-L_82A31440:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    if (((r11) == (0))) goto L_82A31494;
-    r10 = (r19 & 0x00001000u);
-    if (((r10) != (0))) goto L_82A314BC;
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (53))));
-    r10 = (r10 & 0x00000008u);
-    if (((r10) != (0))) goto L_82A314BC;
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (53))));
-    r10 = (r10 & 0x00000002u);
-    if (((r10) != (0))) goto L_82A31494;
-    r12 = 0x00010000u;
-    r12 = r12 | 0x106u;
-    r10 = (r21 & r12);
-    if (((r10) != (0))) goto L_82A3116C;
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (58))));
-    if (((r10) != (0))) goto L_82A3116C;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r11) + (59))));
-    if (((r11) != (0))) goto L_82A3116C;
-L_82A31494:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (2))));
-    r11 = (r11 & 0x00000004u);
-    if (((r11) == (0))) goto L_82A314C8;
-L_82A314A0:
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r6 = 4;
-L_82A314A8:
-    r4 = r18;
-    r3 = r23;
-    r3 = (unsigned int)fn_82A2E390(r3, r4, r5, r6);
-    r31 = r3;
-    goto L_82A3128C;
-L_82A314BC:
-    r31 = 0xC0000000u;
-    r31 = r31 | 0x56u;
-    goto L_82A3128C;
-L_82A314C8:
-    r31 = 0;
-L_82A314CC:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r30) + (53))));
-    r11 = (r11 & 0x00000002u);
-    if (((r11) == (0))) goto L_82A31508;
-L_82A314D8:
-    if (((r22) == (1))) goto L_82A314F4;
-    if (((r22) == (3))) goto L_82A314F4;
-L_82A314E8:
-    r31 = 0xC0000000u;
-    r31 = r31 | 0x35u;
-    goto L_82A3128C;
-L_82A314F4:
-    r11 = (r19 & 0x00000040u);
-    if (((r11) == (0))) goto L_82A31528;
-    r31 = 0xC0000000u;
-    r31 = r31 | 0xBAu;
-    goto L_82A31528;
-L_82A31508:
-    if (((r22) == (2))) goto L_82A314E8;
-    if (((r24) != (0))) goto L_82A31520;
-    r11 = (r19 & 0x1u);
-    if (((r11) == (0))) goto L_82A31528;
-L_82A31520:
-    r31 = 0xC0000000u;
-    r31 = r31 | 0x103u;
-L_82A31528:
-    if (((int)(r31) < (int)(0))) goto L_82A3128C;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r25) + (56))));
-    r30 = r25 + (56);
-    r5 = r26;
-    r6 = r30;
-    r4 = (r20 & 0xFFFFu);
-    r3 = r21;
-    if (((r11) != (0))) goto L_82A31558;
-    r3 = (unsigned int)IoSetShareAccess(r3, r4, r5);
-    goto L_82A31564;
-L_82A31558:
-    r7 = 1;
-    r3 = (unsigned int)IoCheckShareAccess(r3, r4, r5);
-    r31 = r3;
-L_82A31564:
-    if (((int)(r31) < (int)(0))) goto L_82A3128C;
-    if (((r22) == (0))) goto L_82A3158C;
-    if (((r22) == (4))) goto L_82A3158C;
-    if (((r22) == (5))) goto L_82A3158C;
-    r11 = 1;
-    goto L_82A315A8;
-L_82A3158C:
-    r4 = r25;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r18) + (44))));
-    r3 = r23;
-    fn_82A30FF8(r3, r4, r5);
-    r31 = r3;
-    if (((int)(r31) < (int)(0))) goto L_82A315B0;
-    r11 = 3;
-L_82A315A8:
-    *(unsigned int *)(((char *)(r18) + (20))) = (unsigned int)(r11);
-    goto L_82A315BC;
-L_82A315B0:
-    r4 = r30;
-    r3 = r26;
-    r3 = (unsigned int)IoRemoveShareAccess(r3, r4, r5);
-L_82A315BC:
-    if (((int)(r31) < (int)(0))) goto L_82A3128C;
-    r11 = 0;
-    *(unsigned int *)(((char *)(r26) + (8))) = (unsigned int)(r25);
-    *(unsigned int *)(((char *)(r26) + (12))) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r23) + (206))));
-    if (((r11) == (0))) goto L_82A315F8;
-    r11 = (r19 & 0x00001000u);
-    if (((r11) == (0))) goto L_82A315F8;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r25) + (53))));
-    r10 = (r11 & 0x00000002u);
-    if (((r10) != (0))) goto L_82A315F8;
-    r11 = r11 | 0x8u;
-    *(unsigned char *)(((char *)(r25) + (53))) = (unsigned char)(r11);
-L_82A315F8:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r23) + (128))));
-    r10 = r23 + (128);
-    r11 = r26 + (80);
-    *(unsigned int *)(((char *)(r26) + (84))) = (unsigned int)(r10);
-    r31 = 0;
-    *(unsigned int *)(((char *)(r26) + (80))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r9) + (4))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r23) + (128))) = (unsigned int)(r11);
-    goto L_82A3129C;
+    RtlEnterCriticalSection(dev);
+
+    status = dev->status;
+    if (status != 0) {
+        goto complete;
+    }
+
+    if (!dev->writable && (disposition == 2 || disposition == 0 || disposition == 4 || disposition == 5)) {
+        status = (int)0xC0000022;
+        goto complete;
+    }
+
+    if (irp->overlay28 != 0) {
+        status = (int)0xC000000D;
+        goto complete;
+    }
+
+    if (related != 0) {
+        Item_82A31070 *relItem = related->item;
+        Item_82A31070 *tmp;
+        if ((relItem->flags & 2) == 0) {
+            status = (int)0xC000000D;
+            goto complete;
+        }
+        tmp = fn_82A2C520(relItem, isTitle);
+        if (tmp == 0) {
+            status = (int)0xC000009A;
+            goto complete;
+        }
+        dir = tmp;
+        remLen = remaining.length;
+        if (remLen == 0) {
+            if (sp->flags & 4) {
+                status = (int)0xC0000022;
+                goto cleanup;
+            }
+            status = 0;
+            goto open_dir;
+        }
+        if (remaining.data[0] == '\\') {
+            status = (int)0xC0000033;
+            goto cleanup;
+        }
+    } else {
+        remLen = remaining.length;
+        if (remLen == 0) {
+            status = (int)0xC0000022;
+            goto complete;
+        }
+        dir = &dev->root;
+        fn_82A2C520(dir, isTitle);
+        if (remaining.data[0] != '\\') {
+            status = (int)0xC0000033;
+            goto cleanup;
+        }
+        if (remLen == 1) {
+            if (sp->flags & 4) {
+                status = (int)0xC000000D;
+                goto cleanup;
+            }
+            status = 0;
+            goto open_dir;
+        }
+    }
+
+    if (remaining.data[remaining.length - 1] == '\\') {
+        trailingSlash = 1;
+        remaining.length = remLen - 1;
+    } else {
+        trailingSlash = 0;
+    }
+
+    for (;;) {
+        fn_82A2D2B8(remaining, &component, &remaining);
+        remLen = remaining.length;
+        if (remLen != 0 && remaining.data[0] == '\\') {
+            status = (int)0xC0000033;
+            goto cleanup;
+        }
+        created = fn_82A2C660(dir, &component);
+        if (created == 0) {
+            break;
+        }
+        item = fn_82A2C520(created, isTitle);
+        if (item == 0) {
+            status = (int)0xC000009A;
+            goto cleanup;
+        }
+        fn_82A2C4A8(dir);
+        dir = item;
+        if (remLen == 0) {
+            if (item->link != 0) {
+                if ((options & 0x1000) || (item->link->flags & 8)) {
+                    status = (int)0xC0000056;
+                    goto cleanup;
+                }
+                if ((item->flags & 2) == 0) {
+                    if ((desiredAccess & 0x10106) || item->link->share.writers != 0 ||
+                        item->link->share.deleters != 0) {
+                        status = (int)0xC0000022;
+                        goto cleanup;
+                    }
+                }
+            }
+            if (sp->flags & 4) {
+                status = fn_82A2E390(dev, irp, item->parent, 4);
+                goto cleanup;
+            }
+            status = 0;
+            goto check_existing;
+        }
+        if ((item->flags & 2) == 0) {
+            status = (int)0xC000003A;
+            goto cleanup;
+        }
+    }
+
+    for (;;) {
+        if (!fn_82A2C7D8(&component)) {
+            status = (int)0xC0000033;
+            goto cleanup;
+        }
+        status = fn_82A2E9B0(dev, dir, &component, 0, &entry);
+        if (status < 0) {
+            if (status != (int)0xC0000034) {
+                goto cleanup;
+            }
+            if (remLen != 0) {
+                status = (int)0xC000003A;
+                goto cleanup;
+            }
+            if (dir->flags & 8) {
+                status = (int)0xC0000056;
+                goto cleanup;
+            }
+            if (sp->flags & 4) {
+                status = fn_82A2E390(dev, irp, dir, 5);
+                goto cleanup;
+            }
+            if (disposition == 1 || disposition == 4) {
+                goto cleanup;
+            }
+            if (trailingSlash && (options & 0x40)) {
+                status = (int)0xC0000033;
+                goto cleanup;
+            }
+            status = fn_82A30E88(dev, dir, &component, options, irp->allocSize, &entry, isTitle, &created);
+            if (status < 0) {
+                goto cleanup;
+            }
+            fn_82A2C4A8(dir);
+            item = created;
+            IoSetShareAccess(desiredAccess, shareAccess, fileObj, &item->share);
+            fileObj->item = item;
+            fileObj->ctx2 = 0;
+            irp->info = 2;
+            goto link_file;
+        }
+        if (remLen != 0 && (entry.attributes & 0x80) == 0) {
+            status = (int)0xC000003A;
+            goto cleanup;
+        }
+        item = fn_82A2C278(dev, dir, isTitle, &entry);
+        created = item;
+        if (item == 0) {
+            status = (int)0xC000009A;
+            goto cleanup;
+        }
+        fn_82A2C4A8(dir);
+        dir = item;
+        if (remLen == 0) {
+            if (sp->flags & 4) {
+                status = fn_82A2E390(dev, irp, item->parent, 4);
+                goto cleanup;
+            }
+            goto check_existing;
+        }
+        fn_82A2D2B8(remaining, &component, &remaining);
+        remLen = remaining.length;
+        if (remLen != 0 && remaining.data[0] == '\\') {
+            status = (int)0xC0000033;
+            goto cleanup;
+        }
+    }
+
+check_existing:
+    if (item->flags & 2) {
+    open_dir:
+        if (disposition != 1 && disposition != 3) {
+            status = (int)0xC0000035;
+            goto cleanup;
+        }
+        if (options & 0x40) {
+            status = (int)0xC00000BA;
+        }
+    } else {
+        if (disposition == 2) {
+            status = (int)0xC0000035;
+            goto cleanup;
+        }
+        if (trailingSlash || (options & 1)) {
+            status = (int)0xC0000103;
+        }
+    }
+
+    if (status < 0) {
+        goto cleanup;
+    }
+
+    if (dir->share.openCount == 0) {
+        IoSetShareAccess(desiredAccess, shareAccess, fileObj, &dir->share);
+    } else {
+        status = IoCheckShareAccess(desiredAccess, shareAccess, fileObj, &dir->share, 1);
+    }
+    if (status < 0) {
+        goto cleanup;
+    }
+
+    if (disposition == 0 || disposition == 4 || disposition == 5) {
+        status = fn_82A30FF8(dev, dir, irp->allocSize);
+        if (status >= 0) {
+            irp->info = 3;
+        } else {
+            IoRemoveShareAccess(fileObj, &dir->share);
+        }
+    } else {
+        irp->info = 1;
+    }
+
+    if (status < 0) {
+        goto cleanup;
+    }
+
+    fileObj->item = dir;
+    fileObj->ctx2 = 0;
+    if (dev->writable && (options & 0x1000) && (dir->flags & 2) == 0) {
+        dir->flags |= 8;
+    }
+
+link_file:
+    {
+        ListEntry_82A31070 *head = &dev->fileList;
+        ListEntry_82A31070 *flink = head->flink;
+        fileObj->list.flink = flink;
+        fileObj->list.blink = head;
+        flink->blink = &fileObj->list;
+        head->flink = &fileObj->list;
+    }
+    status = 0;
+    goto complete;
+
+cleanup:
+    if (dir != 0) {
+        fn_82A2C4A8(dir);
+    }
+complete:
+    RtlLeaveCriticalSection(dev);
+    irp->status = status;
+    IoCompleteRequest(irp, 1);
 }

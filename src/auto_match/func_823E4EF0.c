@@ -1,203 +1,153 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restvmx_121();
-extern void fn_822315A0();
-extern unsigned int fn_822ABA88();
-extern int fn_822ACAD8();
-extern void fn_822AF138();
-extern int fn_823693A0();
-extern int fn_823695C0();
-extern int fn_823D9D60();
-extern int fn_823E5848();
-extern int fn_82522588();
-extern float lbl_821917A8;
-extern double lbl_821954B0;
-extern unsigned int lbl_821AC494[];
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+typedef struct {
+    int team;
+    __vector4 position;
+    unsigned char left;
+    int kicker, pad28, receiver;
+    float angle;
+    __vector4 origin;
+} Corner;
 
-double fn_823E4EF0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct {
+    char pad[0x48];
+    void *formation;
+} Map;
+
+typedef struct {
+    Map **maps;
+    int pad[3];
+    int current;
+} Team;
+
+typedef struct {
+    Team **teams;
+} League;
+
+typedef struct {
+    char pad[0x11c];
+    void *controller;
+} Player;
+
+typedef struct {
+    char pad[0x50];
+    __vector4 position;
+} Ball;
+
+typedef struct {
+    float x, y, z;
+} Angles;
+
+typedef struct {
+    char pad[0x2d0];
+    __vector4 origin;
+    Angles start;
+    __vector4 position;
+    Angles end;
+    __vector4 corners[4];
+    float distance, range;
+} Controller;
+
+typedef struct {
+    Controller *object;
+    void *rep;
+} Handle;
+
+typedef struct Game {
+    void *vtable;
+    int pad4;
+    League *league;
+    void **animators;
+    char pad10[0x20];
+    Handle *begin, *end;
+    char pad38[0xdd8];
+    Ball *ball;
+    char padE14[0x180];
+    int active;
+    char padF98[0xf8];
+    char slots[14][0x30];
+} Game;
+
+extern char lbl_821AC494[];
+extern void fn_822ACAD8(void *, const char *, const char *);
+extern void fn_822AF138(void *, int);
+extern void fn_823D9D60(Game *, int);
+extern void fn_823E5848(Corner *, Game *, League *, void *);
+extern Player *fn_822ABA88(Map *, int);
+extern void fn_823693A0(Game *, Player *);
+extern Handle *fn_82522588(Handle *, Handle *);
+extern void fn_822315A0(void *);
+extern void fn_823695C0(Game *, Player *, int, float, float, int);
+
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[608];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r12 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v8, v9, v10, v11, v12, v13, v121, v122, v123, v124, v125, v126, v127;
+    __vector4 vx = __lvlx(&x, 0);
+    __vector4 vy = __lvlx(&y, 0);
+    __vector4 vz = __lvlx(&z, 0);
+    __vector4 vw = __lvlx(&w, 0);
 
-    *(double *)((stack + (-104))) = (double)(f30);
-    *(double *)((stack + (-96))) = (double)(f31);
-    r12 = ((unsigned int)stack) + (-112);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (8))));
-    r31 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r30 = r4;
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r4) + (32))));
-    r29 = (r11 << 2);
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r27 = (((r9 << 29) | (r9 >> 3)) & 0x00000004u);
-    r28 = (unsigned int)(*(const unsigned int *)(((const char *)(r29) + (int)(r10))));
-    r26 = (unsigned int)(*(const unsigned int *)(((const char *)(r27) + (int)(r10))));
-    r10 = (unsigned int)&lbl_821AC494;
-    r25 = (unsigned int)&lbl_821AC494;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-    r4 = r25;
-    r9 = (unsigned int)(*(const unsigned int *)((r28)));
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (72))));
-    if (((r8) == (0))) goto L_823E4F78;
-    r3 = (unsigned int)fn_822ACAD8(r3, r4);
-    goto L_823E4F8C;
-L_823E4F78:
-    r3 = (unsigned int)fn_822ACAD8(r3, r4);
-L_823E4F8C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (16))));
-    r4 = r25;
-    r10 = (unsigned int)(*(const unsigned int *)((r26)));
-    r11 = (r11 << 2);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (72))));
-    r3 = (unsigned int)fn_822ACAD8(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r4 = 3;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r29) + (int)(r11))));
-    fn_822AF138(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r4 = 4;
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r27) + (int)(r11))));
-    fn_822AF138(r3, r4);
-    r4 = 0;
-    r3 = r31;
-    r3 = (unsigned int)fn_823D9D60(r3, r4);
-    r4 = 1;
-    r3 = (unsigned int)fn_823D9D60(r3, r4);
-    r6 = r31 + (4240);
-    r4 = r31;
-    r3 = r30;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r3 = (unsigned int)fn_823E5848(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)((r28)));
-    r11 = (r11 << 2);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r4 = r3;
-    r3 = r31;
-    r3 = (unsigned int)fn_823693A0(r3, r4);
-    r11 = (unsigned int)&lbl_821917A8;
-    r10 = 80;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r27 = (unsigned int)&lbl_821917A8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (3600))));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    v121 = *(const __vector4 *)(((const char *)(r11) + (80)));
-    if (((r29) == (r9))) goto L_823E5190;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f31 = (double)(*(const float *)(((char *)(r27) + (9896))));
-    r10 = r27 + (1784);
-    r8 = 300;
-    r9 = (unsigned int)&ltcg_pool_0_0f;
-    r7 = (unsigned int)&lbl_821954B0;
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = r27 + (-13712);
-    r6 = (unsigned int)&lbl_821CA45C;
-    *(float *)((stack + (104))) = (float)(f0);
-    v125 = __lvlx((const void *)(r10), (int)(300));
-    r10 = 152;
-    v127 = __lvlx((const void *)(r9), (int)(0));
-    r9 = (unsigned int)&lbl_821CA45C;
-    v0 = v127;
-    r8 = (unsigned int)&lbl_821954B0;
-    r7 = 56;
-    *(float *)((stack + (112))) = (float)(f0);
-    r6 = 4;
-    *(float *)((stack + (88))) = (float)(f0);
-    v124 = __lvlx((const void *)(r11), (int)(152));
-    r11 = (unsigned int)&lbl_821954B0;
-    v0 = __vrlimi(v0, v125, 0x4, 3);
-    *(float *)((stack + (96))) = (float)(f0);
-    r11 = (unsigned int)&lbl_821954B0;
-    v123 = __lvlx((const void *)(r8), (int)(56));
-    r26 = r30 + (64);
-    v122 = __lvlx((const void *)(r9), (int)(4));
-    v126 = v0;
-    f30 = (double)(*(const float *)(((char *)(r11) + (348))));
-L_823E50B0:
-    f0 = (double)(*(const float *)(((char *)(r30) + (48))));
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (80);
-    f13 = (double)(float)(f0 + f31);
-    *(float *)((stack + (108))) = (float)(f13);
-    *(float *)((stack + (92))) = (float)(f0);
-    r3 = (unsigned int)fn_82522588(r3, r4, r5);
-    v0 = v124;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    v13 = v123;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    v12 = v122;
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (108))));
-    v11 = v126;
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    v0 = __vrlimi(v0, v125, 0x4, 3);
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    v13 = __vrlimi(v13, v127, 0x4, 3);
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    v12 = __vrlimi(v12, v127, 0x4, 3);
-    r5 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    v10 = v126;
-    r3 = 752;
-    v8 = v0;
-    r4 = 720;
-    r25 = 784;
-    v11 = __vrlimi(v11, v13, 0x3, 2);
-    r24 = 800;
-    v0 = __vrlimi(v0, v12, 0x3, 2);
-    r23 = 816;
-    v10 = __vrlimi(v10, v12, 0x3, 2);
-    r22 = 832;
-    v8 = __vrlimi(v8, v13, 0x3, 2);
-    v9 = *(const __vector4 *)(r26);
-    *(unsigned int *)(((char *)(r11) + (736))) = (unsigned int)(r8);
-    *(float *)(((char *)(r11) + (848))) = (float)(f30);
-    *(unsigned int *)(((char *)(r11) + (740))) = (unsigned int)(r10);
-    *(float *)(((char *)(r11) + (852))) = (float)(f31);
-    *(unsigned int *)(((char *)(r11) + (744))) = (unsigned int)(r7);
-    *(__vector4 *)(((const char *)(r11) + (720))) = v9;
-    *(unsigned int *)(((char *)(r11) + (768))) = (unsigned int)(r6);
-    *(__vector4 *)(((const char *)(r11) + (752))) = v121;
-    *(unsigned int *)(((char *)(r11) + (772))) = (unsigned int)(r9);
-    *(__vector4 *)(((const char *)(r11) + (816))) = v11;
-    *(unsigned int *)(((char *)(r11) + (776))) = (unsigned int)(r5);
-    *(__vector4 *)(((const char *)(r11) + (832))) = v10;
-    *(__vector4 *)(((const char *)(r11) + (784))) = v8;
-    *(__vector4 *)(((const char *)(r11) + (800))) = v0;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r3) == (0))) goto L_823E5180;
-    fn_822315A0(r3);
-L_823E5180:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r29 = r29 + (8);
-    if (((r29) != (r11))) goto L_823E50B0;
-L_823E5190:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-    f2 = (double)(*(const float *)(((char *)(r27) + (8))));
-    r10 = (unsigned int)(*(const unsigned int *)((r28)));
-    f1 = (double)(*(const float *)(((char *)(r27) + (3676))));
-    r11 = (r11 << 2);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (44))));
-    r3 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    r3 = (unsigned int)fn_822ABA88(r3, r4, r5);
-    r4 = r3;
-    r3 = r31;
-    r5 = 6;
-    r8 = 0;
-    r3 = (unsigned int)fn_823695C0(r3, r4, r5, f1, f2, r6);
-    r11 = 1;
-    *(unsigned int *)(((char *)(r31) + (3988))) = (unsigned int)(r11);
-    r12 = ((unsigned int)stack) + (-112);
-    r3 = (unsigned int)__restvmx_121(r3, r4, r5);
-    f30 = (double)(*(const double *)((stack + (-104))));
-    f31 = (double)(*(const double *)((stack + (-96))));
-    return f1;
+    vx = __vrlimi(vx, vy, 4, 3);
+    vz = __vrlimi(vz, vw, 4, 3);
+    return __vrlimi(vx, vz, 3, 2);
+}
+
+static __forceinline Map *Current(Team *team)
+{
+    return team->maps[team->current];
+}
+
+void fn_823E4EF0(Game *game, Corner *corner)
+{
+    int side;
+    int opposite;
+    Team **teams;
+    Team *team;
+    Team *other;
+    __vector4 ballPos;
+    Handle *it;
+
+    side = corner->team;
+    opposite = side == 0;
+    teams = game->league->teams;
+    team = teams[side];
+    other = teams[opposite];
+    if (corner->left) {
+        fn_822ACAD8(Current(team)->formation, lbl_821AC494, "leftcornerattack");
+        fn_822ACAD8(Current(other)->formation, lbl_821AC494, "leftcornerdefend");
+    } else {
+        fn_822ACAD8(Current(team)->formation, lbl_821AC494, "rightcornerattack");
+        fn_822ACAD8(Current(other)->formation, lbl_821AC494, "rightcornerdefend");
+    }
+    fn_822AF138(game->animators[side], 3);
+    fn_822AF138(game->animators[opposite], 4);
+    fn_823D9D60(game, 0);
+    fn_823D9D60(game, 1);
+    fn_823E5848(corner, game, game->league, game->slots);
+    fn_823693A0(game, fn_822ABA88(Current(team), corner->kicker));
+    ballPos = game->ball->position;
+    for (it = game->begin; it != game->end; ++it) {
+        Handle ref;
+        Controller *c;
+        Angles end = {0.0f, corner->angle + 3.1415927f, 0.0f};
+        Angles start = {0.0f, corner->angle, 0.0f};
+        __vector4 origin;
+
+        c = fn_82522588(&ref, it)->object;
+        origin = corner->origin;
+        c->origin = origin;
+        c->start = start;
+        c->position = ballPos;
+        c->end = end;
+        c->corners[0] = VectorSet(1.25f, 0.8f, -2.0f, 0.0f);
+        c->corners[1] = VectorSet(1.25f, 0.8f, 1.0f, 0.0f);
+        c->corners[2] = VectorSet(0.0f, 0.8f, -2.0f, 0.0f);
+        c->corners[3] = VectorSet(0.0f, 0.8f, 1.0f, 0.0f);
+        c->distance = 23.054f;
+        c->range = 3.1415927f;
+        if (ref.rep) {
+            fn_822315A0(ref.rep);
+        }
+    }
+    fn_823695C0(game, fn_822ABA88(Current(team), corner->receiver), 6, 3.0f, 1.5f, 0);
+    game->active = 1;
 }

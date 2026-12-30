@@ -1,226 +1,199 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct StrNode_826C1FF8 {
+    char pad00[4];
+    unsigned int lowerNode; /* 0x04 */
+} StrNode_826C1FF8;
 
-extern int fn_826824B0();
-extern void fn_82694D70();
-extern int fn_82695DA0();
-extern int fn_82695FA0();
-extern void fn_82696330();
-extern int fn_82696958();
-extern int fn_82696B20();
-extern void fn_826A8D88();
-extern int fn_826A8E58();
-extern int fn_826AF758();
-extern int fn_826BF0F8();
-extern void fn_826C07C0();
-extern void fn_826C3768();
+typedef struct Str_826C1FF8 {
+    StrNode_826C1FF8 *node;
+} Str_826C1FF8;
 
-void fn_826C1FF8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7)
+typedef struct Builtins_826C1FF8 {
+    char pad000[0x134];
+    StrNode_826C1FF8 *str134; /* 0x134 (__proto__) */
+    char pad138[0x140 - 0x138];
+    StrNode_826C1FF8 *str140; /* 0x140 (constructor?) */
+    StrNode_826C1FF8 *str144; /* 0x144 (prototype?) */
+    char pad148[0x194 - 0x148];
+    StrNode_826C1FF8 *str194; /* 0x194 (__resolve?) */
+} Builtins_826C1FF8;
+
+typedef struct Context_826C1FF8 {
+    Builtins_826C1FF8 *builtins; /* 0x00 */
+    unsigned char version;       /* 0x04 */
+} Context_826C1FF8;
+
+typedef struct ObjInterfaceVtbl_826C1FF8 {
+    char pad00[8];
+    int (*getObjectType)(void *iface);
+} ObjInterfaceVtbl_826C1FF8;
+
+typedef struct ObjInterface_826C1FF8 {
+    ObjInterfaceVtbl_826C1FF8 *vtbl;
+} ObjInterface_826C1FF8;
+
+typedef struct GASObj_826C1FF8 {
+    char pad00[0x10];
+    ObjInterface_826C1FF8 iface; /* 0x10 */
+} GASObj_826C1FF8;
+
+typedef struct Value_826C1FF8 {
+    unsigned char type;
+    unsigned char flags;
+    unsigned char pad02[0x0e];
+} Value_826C1FF8;
+
+typedef struct FnRef_826C1FF8 {
+    void *obj;           /* 0x00 */
+    void *localFrame;    /* 0x04 */
+    unsigned char flags; /* 0x08 */
+    unsigned char pad09[3];
+} FnRef_826C1FF8;
+
+typedef struct Iter_826C1FF8 {
+    void **table;
+    int index;
+} Iter_826C1FF8;
+
+typedef struct Entry_826C1FF8 {
+    char pad00[0x18];
+    unsigned char val[8];
+} Entry_826C1FF8;
+
+typedef struct Pair_826C1FF8 {
+    Str_826C1FF8 *name;
+    Value_826C1FF8 *member;
+} Pair_826C1FF8;
+
+typedef struct Members_826C1FF8 Members_826C1FF8;
+
+typedef struct MembersVtbl_826C1FF8 {
+    char pad00[0x34];
+    void (*setProto)(Members_826C1FF8 *self, Context_826C1FF8 *ctx, GASObj_826C1FF8 *obj);
+} MembersVtbl_826C1FF8;
+
+struct Members_826C1FF8 {
+    MembersVtbl_826C1FF8 *vtbl; /* 0x00 */
+    char pad04[4];
+    void *table;          /* 0x08 */
+    FnRef_826C1FF8 fnRef; /* 0x0c */
+    char pad18[4];
+    unsigned char hasResolve; /* 0x1c */
+    unsigned char hasFlags;   /* 0x1d */
+};
+
+extern GASObj_826C1FF8 *fn_82696958(const Value_826C1FF8 *val, void *env);
+extern void fn_826A8D88(Context_826C1FF8 *ctx);
+extern FnRef_826C1FF8 *fn_82696B20(FnRef_826C1FF8 *out, const Value_826C1FF8 *val, void *env);
+extern void fn_826C3768(FnRef_826C1FF8 *dst, const FnRef_826C1FF8 *src);
+extern void fn_826824B0(void *obj);
+extern Iter_826C1FF8 *fn_826BF0F8(Iter_826C1FF8 *out, void *table, Str_826C1FF8 *name);
+extern Iter_826C1FF8 *fn_826AF758(Iter_826C1FF8 *out, void *table, Str_826C1FF8 *name);
+extern void fn_82694D70(StrNode_826C1FF8 *node);
+extern unsigned char fn_826A8E58(Iter_826C1FF8 *it, Iter_826C1FF8 *end);
+extern void fn_82695FA0(Value_826C1FF8 *dst, const Value_826C1FF8 *src);
+extern void fn_82695DA0(Value_826C1FF8 *dst, const Value_826C1FF8 *src);
+extern void fn_826C07C0(void *table, void *table2, Pair_826C1FF8 *pair);
+extern void fn_82696330(Value_826C1FF8 *val);
+
+static __forceinline void ReleaseFnRef(FnRef_826C1FF8 *r)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8 = 0, r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    if (!(r->flags & 2) && r->obj != 0) {
+        fn_826824B0(r->obj);
+    }
+    r->obj = 0;
+    if (!(r->flags & 1) && r->localFrame != 0) {
+        fn_826824B0(r->localFrame);
+    }
+    r->localFrame = 0;
+}
 
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (29))));
-    r29 = r3;
-    r31 = r4;
-    r27 = r5;
-    r28 = r6;
-    r25 = r7;
-    r24 = 1;
-    r30 = r6;
-    if (((r11) != (0))) goto L_826C2080;
-    r11 = (unsigned int)(*(const unsigned char *)((r6)));
-    if (((r11) != (6))) goto L_826C2080;
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r10 = (unsigned int)(*(const unsigned int *)((r5)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (320))));
-    if (((r10) != (r11))) goto L_826C2080;
-    r4 = 0;
-    r3 = r6;
-    r3 = (unsigned int)fn_82696958(r3, r4);
-    if (((r3) == (0))) goto L_826C2080;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r3 = r3 + (16);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) != (7))) goto L_826C2080;
-    *(unsigned char *)(((char *)(r29) + (29))) = (unsigned char)(r24);
-L_826C2080:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (4))));
-    if (((r11) <= (6))) goto L_826C2194;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r26 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)((r27)));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (308))));
-    if (((r10) != (r9))) goto L_826C20E4;
-    r11 = (unsigned int)(*(const unsigned char *)((r28)));
-    if (((r11) == (10))) goto L_826C2158;
-    r4 = 0;
-    r30 = (unsigned int)(*(const unsigned int *)((r29)));
-    r3 = r28;
-    r3 = (unsigned int)fn_82696958(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    r5 = r3;
-    r4 = r31;
-    r3 = r29;
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = r31;
-    fn_826A8D88(r3);
-    goto L_826C2158;
-L_826C20E4:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (324))));
-    if (((r10) != (r9))) goto L_826C2164;
-    r11 = (unsigned int)(*(const unsigned char *)((r28)));
-    if (((r11) == (10))) goto L_826C2158;
-    r5 = 0;
-    r4 = r28;
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82696B20(r3, r4, r5);
-    r4 = r3;
-    r3 = r29 + (12);
-    fn_826C3768(r3, r4);
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (104))));
-    r11 = (r11 & 0x00000002u);
-    if (((r11) != (0))) goto L_826C2134;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    if (((r3) == (0))) goto L_826C2134;
-    r3 = (unsigned int)fn_826824B0(r3, r4, r5);
-L_826C2134:
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (104))));
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r26);
-    r11 = (r11 & 0x1u);
-    if (((r11) != (0))) goto L_826C2154;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    if (((r3) == (0))) goto L_826C2154;
-    r3 = (unsigned int)fn_826824B0(r3, r4, r5);
-L_826C2154:
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r26);
-L_826C2158:
-    goto L_826C2178;
-L_826C2164:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (404))));
-    if (((r10) != (r11))) goto L_826C2178;
-    r3 = r31;
-    fn_826A8D88(r3);
-L_826C2178:
-    r31 = r29 + (8);
-    r5 = r27;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (88);
-    r3 = (unsigned int)fn_826BF0F8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned __int64 *)((stack + (88))));
-    goto L_826C22B8;
-L_826C2194:
-    r3 = (unsigned int)(*(const unsigned int *)((r27)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) != (0))) goto L_826C21A8;
-    fn_82694D70(r3);
-L_826C21A8:
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r26 = 0;
-    r9 = (unsigned int)(*(const unsigned int *)((r27)));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (308))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (4))));
-    if (((r8) != (r10))) goto L_826C2208;
-    r11 = (unsigned int)(*(const unsigned char *)((r28)));
-    if (((r11) == (10))) goto L_826C2280;
-    r4 = 0;
-    r30 = (unsigned int)(*(const unsigned int *)((r29)));
-    r3 = r28;
-    r3 = (unsigned int)fn_82696958(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    r5 = r3;
-    r4 = r31;
-    r3 = r29;
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = r31;
-    fn_826A8D88(r3);
-    goto L_826C2280;
-L_826C2208:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (324))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (4))));
-    if (((r8) != (r10))) goto L_826C228C;
-    r11 = (unsigned int)(*(const unsigned char *)((r28)));
-    if (((r11) == (10))) goto L_826C2280;
-    r5 = 0;
-    r4 = r28;
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_82696B20(r3, r4, r5);
-    r4 = r3;
-    r3 = r29 + (12);
-    fn_826C3768(r3, r4);
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (120))));
-    r11 = (r11 & 0x00000002u);
-    if (((r11) != (0))) goto L_826C225C;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    if (((r3) == (0))) goto L_826C225C;
-    r3 = (unsigned int)fn_826824B0(r3, r4, r5);
-L_826C225C:
-    r11 = (unsigned int)(*(const unsigned char *)((stack + (120))));
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r26);
-    r11 = (r11 & 0x1u);
-    if (((r11) != (0))) goto L_826C227C;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (116))));
-    if (((r3) == (0))) goto L_826C227C;
-    r3 = (unsigned int)fn_826824B0(r3, r4, r5);
-L_826C227C:
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r26);
-L_826C2280:
-    goto L_826C22A0;
-L_826C228C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (404))));
-    if (((r9) != (r11))) goto L_826C22A0;
-    r3 = r31;
-    fn_826A8D88(r3);
-L_826C22A0:
-    r31 = r29 + (8);
-    r5 = r27;
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (88);
-    r3 = (unsigned int)fn_826AF758(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned __int64 *)((r3)));
-L_826C22B8:
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    r11 = (unsigned int)(*(const unsigned char *)((r28)));
-    if (((r11) != (9))) goto L_826C22CC;
-    *(unsigned char *)(((char *)(r29) + (28))) = (unsigned char)(r24);
-L_826C22CC:
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r26);
-    r4 = ((unsigned int)stack) + (88);
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r26);
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_826A8E58(r3, r4, r5);
-    r11 = (r3 & 0xFFu);
-    r4 = r30;
-    if (((r11) != (0))) goto L_826C230C;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r10 = (r10 << 5);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    r11 = r10 + r11;
-    r3 = r11 + (24);
-    r3 = (unsigned int)fn_82695FA0(r3, r4, r5);
-    goto L_826C2340;
-L_826C230C:
-    r3 = ((unsigned int)stack) + (128);
-    r30 = (unsigned int)(*(const unsigned char *)((r25)));
-    r3 = (unsigned int)fn_82695DA0(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (128);
-    *(unsigned char *)((stack + (129))) = (unsigned char)(r30);
-    r5 = ((unsigned int)stack) + (88);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r27);
-    r4 = r31;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r11);
-    r3 = r31;
-    fn_826C07C0(r3, r4, r5);
-    r3 = ((unsigned int)stack) + (128);
-    fn_82696330(r3);
-L_826C2340:
-    r3 = 1;
-    return;
+int fn_826C1FF8(Members_826C1FF8 *self, Context_826C1FF8 *ctx, Str_826C1FF8 *name, const Value_826C1FF8 *val,
+                const unsigned char *flags)
+{
+    const Value_826C1FF8 *insertVal = val;
+
+    struct {
+        Iter_826C1FF8 it;
+
+        union {
+            Iter_826C1FF8 iter;
+            Pair_826C1FF8 pair;
+        } scratch;
+
+        FnRef_826C1FF8 tmp1;
+        unsigned int pad1;
+        FnRef_826C1FF8 tmp2;
+        unsigned int pad2;
+        Value_826C1FF8 member;
+    } loc;
+
+    if (!self->hasFlags && val->type == 6 && name->node == ctx->builtins->str140) {
+        GASObj_826C1FF8 *obj = fn_82696958(val, 0);
+        if (obj != 0 && obj->iface.vtbl->getObjectType(&obj->iface) == 7) {
+            self->hasFlags = 1;
+        }
+    }
+
+    if (ctx->version > 6) {
+        if (name->node == ctx->builtins->str134) {
+            if (val->type != 10) {
+                self->vtbl->setProto(self, ctx, fn_82696958(val, 0));
+                fn_826A8D88(ctx);
+            }
+            insertVal = (const Value_826C1FF8 *)"\n";
+        } else if (name->node == ctx->builtins->str144) {
+            if (val->type != 10) {
+                fn_826C3768(&self->fnRef, fn_82696B20(&loc.tmp1, val, 0));
+                ReleaseFnRef(&loc.tmp1);
+            }
+            insertVal = (const Value_826C1FF8 *)"\n";
+        } else if (name->node == ctx->builtins->str194) {
+            fn_826A8D88(ctx);
+        }
+        fn_826BF0F8(&loc.scratch.iter, &self->table, name);
+        loc.it = loc.scratch.iter;
+    } else {
+        StrNode_826C1FF8 *n = name->node;
+
+        if (n->lowerNode == 0) {
+            fn_82694D70(n);
+        }
+        if (ctx->builtins->str134->lowerNode == name->node->lowerNode) {
+            if (val->type != 10) {
+                self->vtbl->setProto(self, ctx, fn_82696958(val, 0));
+                fn_826A8D88(ctx);
+            }
+            insertVal = (const Value_826C1FF8 *)"\n";
+        } else if (ctx->builtins->str144->lowerNode == name->node->lowerNode) {
+            if (val->type != 10) {
+                fn_826C3768(&self->fnRef, fn_82696B20(&loc.tmp2, val, 0));
+                ReleaseFnRef(&loc.tmp2);
+            }
+            insertVal = (const Value_826C1FF8 *)"\n";
+        } else if (name->node == ctx->builtins->str194) {
+            fn_826A8D88(ctx);
+        }
+        loc.it = *fn_826AF758(&loc.scratch.iter, &self->table, name);
+    }
+
+    if (val->type == 9) {
+        self->hasResolve = 1;
+    }
+
+    loc.scratch.iter.table = 0;
+    loc.scratch.iter.index = 0;
+    if (!fn_826A8E58(&loc.it, &loc.scratch.iter)) {
+        Entry_826C1FF8 *base = (Entry_826C1FF8 *)*loc.it.table;
+        fn_82695FA0((Value_826C1FF8 *)base[loc.it.index].val, insertVal);
+    } else {
+        unsigned char attr = *flags;
+
+        fn_82695DA0(&loc.member, insertVal);
+        loc.member.flags = attr;
+        loc.scratch.pair.name = name;
+        loc.scratch.pair.member = &loc.member;
+        fn_826C07C0(&self->table, &self->table, &loc.scratch.pair);
+        fn_82696330(&loc.member);
+    }
+    return 1;
 }

@@ -1,127 +1,115 @@
-extern int fn_82C9CDC8();
-extern int fn_82C9CF48();
-extern unsigned int iStack0000005c;
-extern unsigned int uStack0000004c;
+typedef struct DeblockCtx_82C9D0C8 {
+    char pad00[0x64];
+    int yRowStride; /* 0x64 */
+    char pad68[0x08];
+    int uvRowStride; /* 0x70 */
+    char pad74[0x0c];
+    int mbWidth;  /* 0x80 */
+    int mbHeight; /* 0x84 */
+    char pad88[0x44];
+    int yStride;  /* 0xcc */
+    int uvStride; /* 0xd0 */
+    char padD4[0x10];
+    int yHalfOffset; /* 0xe4 */
+    char padE8[0x10];
+    int quant; /* 0xf8 */
+} DeblockCtx_82C9D0C8;
 
+extern void fn_82C9CDC8(unsigned char *pixels, int stride, int quant, int count);
+extern void fn_82C9CF48(unsigned char *pixels, int stride, int quant, int count);
 
-void fn_82C9D0C8(int param_1,__int64 param_2,__int64 param_3,__int64 param_4)
-
+void fn_82C9D0C8(DeblockCtx_82C9D0C8 *ctx, unsigned char *yPlane, unsigned char *uPlane,
+                 unsigned char *vPlane)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  __int64 lVar5;
-  int iVar6;
-  __int64 lVar7;
-  int iVar9;
-  __int64 lVar8;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  __int64 lVar12;
-  __int64 lVar13;
-  int iVar15;
-  __int64 lVar14;
-  __int64 lVar16;
-  __int64 lVar17;
-  __int64 lVar18;
-  __int64 lVar19;
-  __int64 lVar20;
-  int iVar21;
-  unsigned int uStack0000004c;
-  int iStack0000005c;
-  
-  uVar1 = *(unsigned int *)(param_1 + 0x80);
-  uVar2 = *(unsigned int *)(param_1 + 0x70);
-  uVar4 = *(int *)(param_1 + 0xe4) >> 1;
-  uVar10 = (unsigned __int64)(int)uVar4;
-  iVar9 = *(int *)(param_1 + 0x84) + -1;
-  uVar3 = *(unsigned int *)(param_1 + 0xcc);
-  iVar21 = *(int *)(param_1 + 0xd0);
-  lVar19 = param_2 + 3;
-  lVar5 = ((unsigned __int64)uVar1 & 0x7fffffff) * 2 + -1;
-  uStack0000004c = uVar1;
-  iStack0000005c = iVar9;
-  if (0 < lVar5) {
-    do {
-      fn_82C9CF48(lVar19,uVar3);
-      lVar5 = lVar5 + -1;
-      lVar19 = lVar19 + 8;
-    } while (lVar5 != 0);
-  }
-  lVar5 = ((unsigned __int64)uVar3 & 0x3fffffff) * -4 + -1;
-  iVar6 = 0;
-  if (0 < iVar9) {
-    lVar19 = (unsigned __int64)uVar2 + param_4;
-    lVar7 = (unsigned __int64)uVar2 + param_3 + 4;
-    do {
-      lVar17 = (unsigned __int64)(uVar3 * 8 + uVar4) + param_2;
-      iVar15 = -4;
-      fn_82C9CDC8(param_2 + uVar10,uVar3);
-      lVar16 = param_2 + uVar10 + 4;
-      fn_82C9CDC8(lVar17);
-      lVar17 = lVar17 + 4;
-      if (iVar6 == 0) {
-        iVar15 = -8;
-      }
-      else if (iVar6 == iVar9 + -1) {
-        iVar15 = -4;
-      }
-      fn_82C9CDC8(lVar7 + -4,iVar21);
-      lVar12 = (__int64)iVar15 * (__int64)iVar21 + -1;
-      fn_82C9CDC8(lVar19);
-      lVar14 = (unsigned __int64)uStack0000004c - 1;
-      lVar18 = lVar7 + (unsigned __int64)(unsigned int)((int)param_4 - (int)param_3);
-      lVar20 = lVar7;
-      if (0 < (int)lVar14) {
-        do {
-          lVar13 = lVar16 + lVar5;
-          lVar11 = lVar12 + lVar20;
-          lVar8 = lVar18 + lVar12;
-          fn_82C9CDC8(lVar16,uVar3);
-          lVar16 = lVar16 + 0x10;
-          fn_82C9CDC8(lVar17);
-          lVar17 = lVar17 + 0x10;
-          fn_82C9CF48(lVar13);
-          fn_82C9CDC8(lVar20,iVar21);
-          lVar20 = lVar20 + 8;
-          fn_82C9CDC8(lVar18);
-          lVar18 = lVar18 + 8;
-          fn_82C9CF48(lVar11);
-          fn_82C9CF48(lVar8);
-          fn_82C9CF48(lVar13 + 8,uVar3);
-          lVar14 = lVar14 + -1;
-        } while (lVar14 != 0);
-        uVar10 = (unsigned __int64)uVar4;
-        iVar9 = iStack0000005c;
-      }
-      fn_82C9CDC8(lVar16,uVar3);
-      fn_82C9CDC8(lVar17);
-      fn_82C9CF48(lVar16 + lVar5);
-      fn_82C9CDC8(lVar20,iVar21);
-      fn_82C9CDC8(lVar18);
-      iVar6 = iVar6 + 1;
-      lVar7 = lVar7 + (unsigned __int64)uVar2;
-      lVar19 = lVar19 + (unsigned __int64)uVar2;
-      param_2 = param_2 + (unsigned __int64)*(unsigned int *)(param_1 + 100);
-      uVar1 = uStack0000004c;
-    } while (iVar6 < iVar9);
-  }
-  fn_82C9CDC8(param_2 + uVar10,uVar3);
-  lVar19 = param_2 + uVar10 + 4;
-  iVar21 = 0;
-  if (0 < (int)uVar1) {
-    do {
-      lVar7 = lVar19 + lVar5;
-      fn_82C9CDC8(lVar19,uVar3);
-      lVar19 = lVar19 + 0x10;
-      fn_82C9CF48(lVar7);
-      if (iVar21 < (int)(uVar1 - 1)) {
-        fn_82C9CF48(lVar7 + 8);
-      }
-      iVar21 = iVar21 + 1;
-    } while (iVar21 < (int)uVar1);
-  }
-  return;
-}
+    int mbWidth = ctx->mbWidth;
+    int mbHeightMinus1 = ctx->mbHeight - 1;
+    int uvRowStride = ctx->uvRowStride;
+    int yHalf = ctx->yHalfOffset >> 1;
+    int yStride = ctx->yStride;
+    int uvStride = ctx->uvStride;
+    int quant = ctx->quant;
+    unsigned char *pY;
+    int yOff;
+    int i;
+    int row;
 
+    pY = yPlane + 3;
+    for (i = 0; i < mbWidth * 2 - 1; i++) {
+        fn_82C9CF48(pY, yStride, quant, 4);
+        pY += 8;
+    }
+
+    yOff = -4 * yStride - 1;
+    for (row = 0; row < mbHeightMinus1; row++) {
+        unsigned char *pY1 = yPlane + yHalf;
+        unsigned char *pY2 = pY1 + yStride * 8;
+        unsigned char *pU = uPlane + uvRowStride;
+        unsigned char *pV = vPlane + uvRowStride;
+        int uvRows = 8;
+        int uvOffRows = -4;
+        int uvOff;
+        int col;
+
+        fn_82C9CDC8(pY1, yStride, quant, 4);
+        pY1 += 4;
+        fn_82C9CDC8(pY2, yStride, quant, 4);
+        pY2 += 4;
+
+        if (row == 0) {
+            uvOffRows = -8;
+            uvRows = 12;
+        } else if (row == mbHeightMinus1 - 1) {
+            uvOffRows = -4;
+            uvRows = 12;
+        }
+
+        fn_82C9CDC8(pU, uvStride, quant, 4);
+        pU += 4;
+        uvOff = uvOffRows * uvStride - 1;
+        fn_82C9CDC8(pV, uvStride, quant, 4);
+        pV += 4;
+
+        for (col = 0; col < mbWidth - 1; col++) {
+            unsigned char *pYV = pY1 + yOff;
+            unsigned char *pUV = pU + uvOff;
+            unsigned char *pVV = pV + uvOff;
+
+            fn_82C9CDC8(pY1, yStride, quant, 16);
+            pY1 += 16;
+            fn_82C9CDC8(pY2, yStride, quant, 16);
+            pY2 += 16;
+            fn_82C9CF48(pYV, yStride, quant, 16);
+            fn_82C9CDC8(pU, uvStride, quant, 8);
+            pU += 8;
+            fn_82C9CDC8(pV, uvStride, quant, 8);
+            pV += 8;
+            fn_82C9CF48(pUV, uvStride, quant, uvRows);
+            fn_82C9CF48(pVV, uvStride, quant, uvRows);
+            fn_82C9CF48(pYV + 8, yStride, quant, 16);
+        }
+
+        fn_82C9CDC8(pY1, yStride, quant, 12);
+        fn_82C9CDC8(pY2, yStride, quant, 12);
+        fn_82C9CF48(pY1 + yOff, yStride, quant, 16);
+        fn_82C9CDC8(pU, uvStride, quant, 4);
+        fn_82C9CDC8(pV, uvStride, quant, 4);
+
+        uPlane += uvRowStride;
+        vPlane += uvRowStride;
+        yPlane += ctx->yRowStride;
+    }
+
+    pY = yPlane + yHalf;
+    fn_82C9CDC8(pY, yStride, quant, 4);
+    pY += 4;
+    for (i = 0; i < mbWidth; i++) {
+        unsigned char *pYV = pY + yOff;
+
+        fn_82C9CDC8(pY, yStride, quant, i == mbWidth - 1 ? 12 : 16);
+        pY += 16;
+        fn_82C9CF48(pYV, yStride, quant, 12);
+        if (i < mbWidth - 1) {
+            fn_82C9CF48(pYV + 8, yStride, quant, 12);
+        }
+    }
+}
