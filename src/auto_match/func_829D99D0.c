@@ -1,132 +1,141 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct HeapParams_829D99D0 {
+    unsigned int length;
+    unsigned int pad04[6];
+    unsigned int segReserve;
+    unsigned int segCommit;
+    void *commitRoutine;
+    unsigned int pad28[2];
+} HeapParams_829D99D0;
 
-extern int ObReferenceObjectByHandle();
-extern int RtlCreateHeap();
-extern int XamGetCurrentTitleId();
-extern int XamNuiIdentityGetSessionId();
-extern void fn_8265C940();
-extern int fn_829D36B8();
-extern void fn_829D3E48();
-extern int fn_829D4690();
-extern int fn_829D4F90();
-extern void fn_829D9800();
-extern int fn_829DB9B0();
-extern void fn_829DFC08();
-extern void fn_829E0268();
-extern int fn_82A1E6A0();
-extern unsigned int lbl_832179FC;
-extern int memset();
+typedef struct SlotA_829D99D0 {
+    unsigned int pad00[3];
+    unsigned int state;
+    unsigned int pad10[2];
+} SlotA_829D99D0;
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Global_829D99D0 {
+    SlotA_829D99D0 a[8]; /* 0x00000..0x000c0 */
+    char pad000c0[0x140];
 
-longlong fn_829D99D0(undefined4 param_1)
+    struct {
+        int val;
+        char pad[0x14c];
+    } b[6]; /* 0x00200..0x009e0 */
 
+    char pad009e0[0x23fc0];
+    unsigned int titleId;       /* 0x249a0 */
+    unsigned int pad249a4;      /* 0x249a4 */
+    unsigned __int64 sessionId; /* 0x249a8 */
+    char pad249b0[0x6a680];
+    char sub8f030[0x488]; /* 0x8f030 */
+    void *event0;         /* 0x8f4b8 */
+    void *event1;         /* 0x8f4bc */
+    void *event2;         /* 0x8f4c0 */
+    void *eventObj0;      /* 0x8f4c4 */
+    void *eventObj1;      /* 0x8f4c8 */
+    void *heap;           /* 0x8f4cc */
+    void *heapBase;       /* 0x8f4d0 */
+    unsigned int param;   /* 0x8f4d4 */
+    char pad8f4d8[0x8];
+    char cs8f4e0[0x1c];           /* 0x8f4e0 */
+    unsigned int event0InitState; /* 0x8f4fc */
+    char pad8f500[0x808];
+    char sub8fd08[0x38]; /* 0x8fd08 */
+} Global_829D99D0;
+
+extern Global_829D99D0 *lbl_832179FC;
+extern void *__imp_ExEventObjectType;
+
+extern void *memset(void *dst, int val, unsigned int size);
+extern void *fn_8265C940(unsigned int size, unsigned int flags);
+extern void fn_829D36B8(void);
+extern void fn_829D4690(void);
+extern void *RtlCreateHeap(unsigned int flags, void *base, unsigned int reserve, unsigned int commit,
+                           void *lock, HeapParams_829D99D0 *params);
+extern long fn_829D3E48(void *p);
+extern long fn_829DFC08(void);
+extern void fn_829D9800(void *p);
+extern void fn_829E0268(void *p);
+extern void *fn_82A1E6A0(void *attr, int manualReset, int initialState, void *name);
+extern long ObReferenceObjectByHandle(void *handle, void *type, void **object);
+extern long fn_829DB9B0(void);
+extern void fn_829D4F90(void);
+extern unsigned __int64 XamNuiIdentityGetSessionId(void);
+extern unsigned int XamGetCurrentTitleId(void);
+
+long fn_829D99D0(unsigned int param)
 {
-  uint uVar1;
-  ulonglong uVar2;
-  undefined4 uVar5;
-  longlong lVar3;
-  int iVar6;
-  undefined8 uVar4;
-  undefined4 *puVar7;
-  longlong lVar8;
-  undefined4 uStack_60;
-  undefined1 auStack_5c [24];
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  code *pcStack_3c;
-  
-  memset(auStack_5c,0,0x2c);
-  uVar5 = 0x118000;
-  uStack_44 = 0x118000;
-  uStack_60 = 0x30;
-  uStack_40 = 0x118000;
-  pcStack_3c = fn_829D36B8;
-  uVar2 = 0x8fd40;
-  fn_8265C940(0x8fd40,0x209d0000);
-  lbl_832179FC = (uint)uVar2;
-  if ((uVar2 & 0xffffffff) != 0) {
-    fn_829D4690();
-    fn_8265C940(0x118000,0x209d0000);
-    *(undefined4 *)(lbl_832179FC + 0x8f4d0) = uVar5;
-    if (*(int *)(lbl_832179FC + 0x8f4d0) != 0) {
-      uVar5 = RtlCreateHeap(0x1000,*(int *)(lbl_832179FC + 0x8f4d0),0x118000,0x118000,0,&uStack_60);
-      *(undefined4 *)(lbl_832179FC + 0x8f4cc) = uVar5;
-      if (*(int *)(lbl_832179FC + 0x8f4cc) != 0) {
-        lVar3 = (ulonglong)lbl_832179FC + 0x8f030;
-        fn_829D3E48((int)lVar3);
-        uVar1 = lbl_832179FC;
-        if (lVar3 < 0) goto LAB_829d9c24;
-        puVar7 = (undefined4 *)(lbl_832179FC - 0xc);
-        lVar8 = 8;
-        do {
-          puVar7 = puVar7 + 6;
-          *puVar7 = 0xfe;
-          lVar8 = lVar8 + -1;
-        } while (lVar8 != 0);
-        puVar7 = (undefined4 *)(uVar1 + 0xb0);
-        lVar8 = 6;
-        do {
-          puVar7 = puVar7 + 0x54;
-          *puVar7 = 0xffffffff;
-          lVar8 = lVar8 + -1;
-        } while (lVar8 != 0);
-        fn_829DFC08();
-        if (lVar3 < 0) goto LAB_829d9c24;
-        fn_829D9800(lbl_832179FC + 0x8f4e0);
-        fn_829E0268((void *)(lbl_832179FC + 0x8fd08));
-        uVar5 = fn_82A1E6A0(0,0,*(undefined4 *)(lbl_832179FC + 0x8f4fc),0);
-        *(undefined4 *)(lbl_832179FC + 0x8f4b8) = uVar5;
-        if (*(int *)(lbl_832179FC + 0x8f4b8) != 0) {
-          uVar5 = fn_82A1E6A0(0,0,0,0);
-          *(undefined4 *)(lbl_832179FC + 0x8f4bc) = uVar5;
-          if (*(int *)(lbl_832179FC + 0x8f4bc) != 0) {
-            uVar5 = fn_82A1E6A0(0,0,0,0);
-            *(undefined4 *)(lbl_832179FC + 0x8f4c0) = uVar5;
-            if (((*(int *)(lbl_832179FC + 0x8f4c0) != 0) &&
-                (iVar6 = ObReferenceObjectByHandle
-                                   (*(undefined4 *)(lbl_832179FC + 0x8f4b8),0x1000e,
-                                    lbl_832179FC + 0x8f4c4), -1 < iVar6)) &&
-               (iVar6 = ObReferenceObjectByHandle
-                                  (*(undefined4 *)(lbl_832179FC + 0x8f4bc),0x1000e,
-                                   lbl_832179FC + 0x8f4c8), -1 < iVar6)) {
-              lVar3 = fn_829DB9B0();
-              if (-1 < lVar3) {
-                *(undefined4 *)(lbl_832179FC + 0x8f4d4) = param_1;
-                uVar4 = XamNuiIdentityGetSessionId();
-                *(undefined8 *)(lbl_832179FC + 0x249a8) = uVar4;
-                uVar5 = XamGetCurrentTitleId();
-                *(undefined4 *)(lbl_832179FC + 0x249a0) = uVar5;
-                return lVar3;
-              }
-              goto LAB_829d9c24;
-            }
-          }
-        }
-      }
+    HeapParams_829D99D0 params;
+    Global_829D99D0 *g;
+    long hr;
+    int i;
+
+    memset(&params.pad04, 0, sizeof(params) - 4);
+    params.length = sizeof(params);
+    params.segReserve = 0x118000;
+    params.segCommit = 0x118000;
+    params.commitRoutine = (void *)fn_829D36B8;
+
+    lbl_832179FC = (Global_829D99D0 *)fn_8265C940(sizeof(Global_829D99D0), 0x209d0000);
+    if (lbl_832179FC == 0) {
+        goto OutOfMemory;
     }
-  }
-  lVar3 = -0x7ff8fff2;
-LAB_829d9c24:
-  fn_829D4F90();
-  return lVar3;
+    fn_829D4690();
+    lbl_832179FC->heapBase = fn_8265C940(0x118000, 0x209d0000);
+    if (lbl_832179FC->heapBase == 0) {
+        goto OutOfMemory;
+    }
+    lbl_832179FC->heap = RtlCreateHeap(0x1000, lbl_832179FC->heapBase, 0x118000, 0x118000, 0, &params);
+    if (lbl_832179FC->heap == 0) {
+        goto OutOfMemory;
+    }
+    hr = fn_829D3E48(lbl_832179FC->sub8f030);
+    if (hr < 0) {
+        goto Cleanup;
+    }
+    g = lbl_832179FC;
+    for (i = 0; i < 8; i++) {
+        g->a[i].state = 0xfe;
+    }
+    for (i = 0; i < 6; i++) {
+        g->b[i].val = -1;
+    }
+    hr = fn_829DFC08();
+    if (hr < 0) {
+        goto Cleanup;
+    }
+    fn_829D9800(lbl_832179FC->cs8f4e0);
+    fn_829E0268(lbl_832179FC->sub8fd08);
+    lbl_832179FC->event0 = fn_82A1E6A0(0, 0, lbl_832179FC->event0InitState, 0);
+    if (lbl_832179FC->event0 == 0) {
+        goto OutOfMemory;
+    }
+    lbl_832179FC->event1 = fn_82A1E6A0(0, 0, 0, 0);
+    if (lbl_832179FC->event1 == 0) {
+        goto OutOfMemory;
+    }
+    lbl_832179FC->event2 = fn_82A1E6A0(0, 0, 0, 0);
+    if (lbl_832179FC->event2 == 0) {
+        goto OutOfMemory;
+    }
+    if (ObReferenceObjectByHandle(lbl_832179FC->event0, __imp_ExEventObjectType, &lbl_832179FC->eventObj0) <
+        0) {
+        goto OutOfMemory;
+    }
+    if (ObReferenceObjectByHandle(lbl_832179FC->event1, __imp_ExEventObjectType, &lbl_832179FC->eventObj1) <
+        0) {
+    OutOfMemory:
+        hr = 0x8007000e;
+        goto Cleanup;
+    }
+    hr = fn_829DB9B0();
+    if (hr < 0) {
+    Cleanup:
+        fn_829D4F90();
+    } else {
+        lbl_832179FC->param = param;
+        lbl_832179FC->sessionId = XamNuiIdentityGetSessionId();
+        lbl_832179FC->titleId = XamGetCurrentTitleId();
+    }
+    return hr;
 }

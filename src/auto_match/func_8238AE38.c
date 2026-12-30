@@ -1,114 +1,136 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Entry_8238AE38 {
+    unsigned char pad00[0x20];
+    float score; /* 0x20 */
+    unsigned char pad24[0x84];
+    unsigned char name[4]; /* 0xa8 */
+} Entry_8238AE38;
 
-extern int fn_82278B40();
-extern int fn_822A1630();
-extern int fn_822A1740();
-extern unsigned int fn_822ABA88();
-extern int fn_822CDC98();
-extern int fn_822CEE40();
-extern int fn_8236FB68();
-extern int fn_82372C00();
-extern int fn_82373530();
-extern void fn_823807F0();
-extern int fn_82508078();
-extern int fn_82520780();
+typedef struct List_8238AE38 {
+    Entry_8238AE38 **entries; /* 0x00 */
+    unsigned char pad04[0xc];
+    int current; /* 0x10 */
+} List_8238AE38;
+
+typedef struct ListVec_8238AE38 {
+    List_8238AE38 **begin; /* 0x00 */
+} ListVec_8238AE38;
+
+typedef struct Match_8238AE38 {
+    unsigned char pad000[0x8];
+    ListVec_8238AE38 *lists; /* 0x008 */
+    unsigned char pad00c[0x98];
+    void *audio; /* 0x0a4 */
+    unsigned char pad0a8[0x2c];
+    void *hud; /* 0x0d4 */
+    unsigned char pad0d8[0x10c];
+    int listIdx; /* 0x1e4 */
+    unsigned char pad1e8[0x160];
+    int flag348; /* 0x348 */
+    unsigned char pad34c[0x318];
+    void *effect; /* 0x664 */
+    unsigned char pad668[0x338];
+    unsigned char sub9a0[0x64]; /* 0x9a0 */
+    int flagA04;                /* 0xa04 */
+} Match_8238AE38;
+
+typedef struct Winner_8238AE38 {
+    unsigned char pad000[0x30];
+    unsigned char name[0x2c8]; /* 0x030 */
+    int flag2f8;               /* 0x2f8 */
+} Winner_8238AE38;
+
+typedef struct Event_8238AE38 {
+    unsigned char pad00[0x4];
+    unsigned int type;     /* 0x04 */
+    Match_8238AE38 *match; /* 0x08 */
+    int arg;               /* 0x0c */
+    unsigned char pad10[0x4];
+    int done;    /* 0x14 */
+    int active;  /* 0x18 */
+    unsigned char pad1c[0x4];
+    float timer; /* 0x20 */
+} Event_8238AE38;
+
+extern void fn_82278B40(void *sub);
+extern unsigned int fn_82373530(Match_8238AE38 *match);
+extern void *fn_822ABA88(Entry_8238AE38 *entry, unsigned int key);
+extern void *fn_822CEE40(void);
+extern int fn_8236FB68(int id);
+extern void fn_82508078(void *audio, int sound, int flag);
+extern void fn_822A1630(void *hud, int msg);
+extern void fn_822A1740(void *hud, int msg, void *name);
+extern int fn_822CDC98(void *obj, const char *name);
+extern void fn_823807F0(void *effect, int mode);
+extern int fn_82520780(unsigned int *seed, float chance);
+extern Winner_8238AE38 *fn_82372C00(Match_8238AE38 *match);
 extern unsigned int lbl_83265A28;
+extern const float lbl_821917A8[];
 
-/* WARNING: Inlined function: __savegprlr_27 */
-
-int fn_8238AE38(int param_1)
-
+void fn_8238AE38(Event_8238AE38 *self)
 {
-  uint uVar1;
-  int iVar2;
-  uint uVar4;
-  void *pvVar5;
-  void *pvVar6;
-  int iVar7;
-  int iVar8;
-  longlong lVar3;
-  int *piVar9;
-  
-  iVar2 = *(int *)(param_1 + 8);
-  fn_82278B40((void *)(iVar2 + 0x9a0));
-  piVar9 = *(int **)(*(int *)(iVar2 + 0x1e4) * 4 + **(int **)(iVar2 + 8));
-  uVar4 = fn_82373530(iVar2);
-  pvVar5 = (void *)fn_822ABA88(*(void **)(piVar9[4] * 4 + *piVar9),uVar4);
-  pvVar6 = (void *)fn_822CEE40();
-  iVar7 = *(int *)(param_1 + 4);
-  *(undefined4 *)(param_1 + 0x18) = 1;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  if (iVar7 == 7) {
-    lVar3 = fn_8236FB68(0x21);
-    if (lVar3 != 0) {
-      fn_82508078(*(void **)(iVar2 + 0xa4),(int)lVar3,0);
+    Match_8238AE38 *match = self->match;
+    List_8238AE38 *list;
+    void *primary;
+    void *secondary;
+
+    fn_82278B40(match->sub9a0);
+    list = match->lists->begin[match->listIdx];
+    primary = fn_822ABA88(list->entries[list->current], fn_82373530(match));
+    secondary = fn_822CEE40();
+
+    self->active = 1;
+    self->timer = 0.0f;
+
+    switch (self->type) {
+    case 7: {
+        int snd = fn_8236FB68(0x21);
+        if (snd != 0) {
+            fn_82508078(match->audio, snd, 0);
+        }
+        fn_822A1630(match->hud, 0);
+        match->flag348 = 0;
+        break;
     }
-    iVar7 = fn_822A1630(*(undefined4 *)(iVar2 + 0xd4),0);
-    *(undefined4 *)(iVar2 + 0x348) = 0;
-  }
-  else if (iVar7 == 8) {
-    lVar3 = fn_8236FB68(0x26);
-    if (lVar3 != 0) {
-      fn_82508078(*(void **)(iVar2 + 0xa4),(int)lVar3,0);
+    case 8: {
+        int snd = fn_8236FB68(0x26);
+        if (snd != 0) {
+            fn_82508078(match->audio, snd, 0);
+        }
+        fn_822A1630(match->hud, 1);
+        if (!fn_822CDC98(primary, "event_tied") && secondary != 0) {
+            fn_822CDC98(secondary, "event_tied");
+        }
+        break;
     }
-    fn_822A1630(*(undefined4 *)(iVar2 + 0xd4),1);
-    iVar7 = fn_822CDC98(pvVar5,"event_tied");
-    if ((iVar7 == 0) && (pvVar6 != (void *)0x0)) {
-      iVar7 = fn_822CDC98(pvVar6,"event_tied");
+    case 9: {
+        List_8238AE38 **lists = match->lists->begin;
+        int score0 = (int)lists[0]->entries[lists[0]->current]->score;
+        int score1 = (int)lists[1]->entries[lists[1]->current]->score;
+        if (score0 == score1) {
+            fn_822A1630(match->hud, 3);
+        } else {
+            List_8238AE38 *leader = lists[score0 <= score1];
+            fn_822A1740(match->hud, 2, leader->entries[leader->current]->name);
+        }
+        if (!fn_822CDC98(primary, "event_matchpoint") && secondary != 0) {
+            fn_822CDC98(secondary, "event_matchpoint");
+        }
+        fn_823807F0(match->effect, 0xf);
+        self->active = fn_82520780(&lbl_83265A28, lbl_821917A8[6]);
+        break;
     }
-  }
-  else if (iVar7 == 9) {
-    piVar9 = (int *)**(int **)(iVar2 + 8);
-    uVar4 = (uint)*(float *)(*(int *)(((int *)*piVar9)[4] * 4 + *(int *)*piVar9) + 0x20);
-    uVar1 = (uint)*(float *)(*(int *)(((int *)piVar9[1])[4] * 4 + *(int *)piVar9[1]) + 0x20);
-    if (uVar4 == uVar1) {
-      fn_822A1630(*(undefined4 *)(iVar2 + 0xd4),3);
+    case 10: {
+        Winner_8238AE38 *winner = fn_82372C00(match);
+        fn_822A1740(match->hud, 5, winner->name);
+        winner->flag2f8 = 0;
+        match->flagA04 = 0;
+        self->active = 0;
+        break;
     }
-    else {
-      fn_822A1740(*(undefined4 *)(iVar2 + 0xd4),2,
-                  (ulonglong)
-                  *(uint *)(((int *)piVar9[(((int)uVar1 >> 0x1f) - ((int)uVar4 >> 0x1f)) +
-                                           (uint)(uVar4 <= uVar1)])[4] * 4 +
-                           *(int *)piVar9[(((int)uVar1 >> 0x1f) - ((int)uVar4 >> 0x1f)) +
-                                          (uint)(uVar4 <= uVar1)]) + 0xa8);
+    default:
+        fn_822A1630(match->hud, self->arg);
+        break;
     }
-    iVar7 = fn_822CDC98(pvVar5,"event_matchpoint");
-    if ((iVar7 == 0) && (pvVar6 != (void *)0x0)) {
-      fn_822CDC98(pvVar6,"event_matchpoint");
-    }
-    fn_823807F0(*(void **)(iVar2 + 0x664),0xf);
-    iVar7 = fn_82520780(&lbl_83265A28,0.2);
-    *(int *)(param_1 + 0x18) = iVar7;
-  }
-  else if (iVar7 == 10) {
-    iVar8 = fn_82372C00(iVar2);
-    iVar7 = fn_822A1740(*(undefined4 *)(iVar2 + 0xd4),5,iVar8 + 0x30);
-    *(undefined4 *)(iVar8 + 0x2f8) = 0;
-    *(undefined4 *)(iVar2 + 0xa04) = 0;
-    *(undefined4 *)(param_1 + 0x18) = 0;
-  }
-  else {
-    iVar7 = fn_822A1630(*(undefined4 *)(iVar2 + 0xd4),*(undefined4 *)(param_1 + 0xc));
-  }
-  *(undefined4 *)(param_1 + 0x14) = 0;
-  return iVar7;
+
+    self->done = 0;
 }

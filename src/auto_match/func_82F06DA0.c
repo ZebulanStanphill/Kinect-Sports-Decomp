@@ -1,209 +1,166 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Ctx_82F06DA0 {
+    char pad000[0x2d0];
+    unsigned int w; /* 0x2d0 */
+    unsigned int h; /* 0x2d4 */
+    char pad2d8[0x6ac];
+    int flags; /* 0x984 */
+    char pad988[0x68];
+    short *mvX; /* 0x9f0 */
+    short *mvY; /* 0x9f4 */
+    char pad9f8[0x107c];
+    int enableRand; /* 0x1a74 */
+} Ctx_82F06DA0;
 
-extern int fn_82F1CF90();
-extern unsigned int fn_82F65350();
-extern int trapWord();
+extern int fn_82F1CF90(Ctx_82F06DA0 *ctx, int val);
+extern unsigned int fn_82F65350(void);
 
-/* WARNING: Inlined function: __savegprlr_18 */
-
-longlong fn_82F06DA0(void *param_1)
-
+int fn_82F06DA0(Ctx_82F06DA0 *ctx)
 {
-  short sVar1;
-  longlong lVar2;
-  float fVar3;
-  float fVar4;
-  int iVar5;
-  int iVar6;
-  uint uVar7;
-  ulonglong uVar8;
-  ulonglong uVar9;
-  longlong lVar10;
-  ulonglong uVar11;
-  longlong lVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  ulonglong uVar17;
-  int iVar19;
-  ulonglong uVar18;
-  uint uVar20;
-  uint uVar21;
-  
-  iVar16 = 0;
-  iVar15 = 0;
-  iVar14 = 0;
-  iVar13 = 0;
-  lVar12 = 0;
-  uVar11 = 0;
-  lVar10 = 0;
-  uVar9 = 0;
-  uVar20 = 0;
-  if (*(int *)((int)param_1 + 0x2d0) != 0) {
-    iVar19 = (*(int *)((int)param_1 + 0x2d4) + -1) * *(int *)((int)param_1 + 0x2d0) * 8;
-    iVar6 = 0;
-    iVar13 = 0;
-    iVar14 = 0;
-    do {
-      if (*(short *)(iVar6 + *(int *)((int)param_1 + 0x9f0)) != 0x4000) {
-        sVar1 = *(short *)(*(int *)((int)param_1 + 0x9f4) + iVar6);
-        iVar5 = fn_82F1CF90(param_1,(int)sVar1);
-        iVar13 = iVar5 + iVar13;
-        uVar9 = (longlong)sVar1 + uVar9;
-      }
-      if (*(short *)(iVar6 + 2 + *(int *)((int)param_1 + 0x9f0)) != 0x4000) {
-        sVar1 = *(short *)(*(int *)((int)param_1 + 0x9f4) + iVar6 + 2);
-        iVar5 = fn_82F1CF90(param_1,(int)sVar1);
-        iVar13 = iVar5 + iVar13;
-        uVar9 = (longlong)sVar1 + uVar9;
-      }
-      iVar6 = iVar6 + 4;
-      if (*(short *)(iVar19 + *(int *)((int)param_1 + 0x9f0)) != 0x4000) {
-        sVar1 = *(short *)(*(int *)((int)param_1 + 0x9f4) + iVar19);
-        iVar5 = fn_82F1CF90(param_1,-(int)sVar1);
-        iVar14 = iVar5 + iVar14;
-        lVar10 = sVar1 + lVar10;
-      }
-      if (*(short *)(iVar19 + 2 + *(int *)((int)param_1 + 0x9f0)) != 0x4000) {
-        sVar1 = *(short *)(*(int *)((int)param_1 + 0x9f4) + iVar19 + 2);
-        iVar5 = fn_82F1CF90(param_1,-(int)sVar1);
-        iVar14 = iVar5 + iVar14;
-        lVar10 = sVar1 + lVar10;
-      }
-      uVar20 = uVar20 + 1;
-      iVar19 = iVar19 + 4;
-    } while (uVar20 < *(uint *)((int)param_1 + 0x2d0));
-  }
-  uVar18 = 0;
-  uVar20 = 0;
-  uVar8 = ((ulonglong)*(uint *)((int)param_1 + 0x2d0) & 0x7fffffff) * 2;
-  uVar17 = uVar8 - 2;
-  if (*(int *)((int)param_1 + 0x2d4) != 0) {
-    lVar2 = 0;
-    iVar15 = 0;
-    iVar16 = 0;
-    do {
-      sVar1 = *(short *)((int)lVar2 + *(int *)((int)param_1 + 0x9f0));
-      if (sVar1 != 0x4000) {
-        iVar6 = fn_82F1CF90(param_1,(int)sVar1);
-        iVar15 = iVar6 + iVar15;
-        uVar11 = (longlong)sVar1 + uVar11;
-      }
-      uVar18 = ((ulonglong)*(uint *)((int)param_1 + 0x2d0) & 0x7fffffff) * 2 + uVar18;
-      sVar1 = *(short *)((int)((uVar18 & 0xffffffff) << 1) + *(int *)((int)param_1 + 0x9f0));
-      if (sVar1 != 0x4000) {
-        iVar6 = fn_82F1CF90(param_1,(int)sVar1);
-        iVar15 = iVar6 + iVar15;
-        uVar11 = (longlong)sVar1 + uVar11;
-      }
-      sVar1 = *(short *)((int)((uVar17 & 0xffffffff) << 1) + *(int *)((int)param_1 + 0x9f0));
-      uVar18 = ((ulonglong)*(uint *)((int)param_1 + 0x2d0) & 0x7fffffff) * 2 + uVar18;
-      if (sVar1 != 0x4000) {
-        iVar6 = fn_82F1CF90(param_1,-(int)sVar1);
-        iVar16 = iVar6 + iVar16;
-        lVar12 = sVar1 + lVar12;
-      }
-      uVar17 = ((ulonglong)*(uint *)((int)param_1 + 0x2d0) & 0x7fffffff) * 2 + uVar17;
-      sVar1 = *(short *)((int)((uVar17 & 0xffffffff) << 1) + *(int *)((int)param_1 + 0x9f0));
-      if (sVar1 != 0x4000) {
-        iVar6 = fn_82F1CF90(param_1,-(int)sVar1);
-        iVar16 = iVar6 + iVar16;
-        lVar12 = sVar1 + lVar12;
-      }
-      uVar20 = uVar20 + 1;
-      lVar2 = (uVar18 & 0xffffffff) << 1;
-      uVar8 = ((ulonglong)*(uint *)((int)param_1 + 0x2d0) & 0x7fffffff) * 2;
-      uVar17 = uVar8 + uVar17;
-    } while (uVar20 < *(uint *)((int)param_1 + 0x2d4));
-  }
-  uVar20 = 0;
-  uVar21 = 0;
-  fVar4 = 0.68;
-  if ((*(uint *)((int)param_1 + 0x984) & 5) != 0) {
-    fVar4 = 0.58;
-  }
-  fVar3 = 0.68;
-  if ((*(uint *)((int)param_1 + 0x984) & 10) != 0) {
-    fVar3 = 0.58;
-  }
-  *(undefined4 *)((int)param_1 + 0x984) = 0;
-  uVar17 = ((ulonglong)*(uint *)((int)param_1 + 0x2d4) & 0x7fffffff) << 1;
-  if (iVar16 < iVar15) {
-    if ((int)((float)uVar17 * fVar4) < iVar15) {
-      *(undefined4 *)((int)param_1 + 0x984) = 1;
-LAB_82f070c0:
-      uVar21 = (uint)((uVar11 & 0xffffffff) / uVar17);
-      trapWord(6,uVar17,0);
+    int cRight = 0;
+    int cLeft = 0;
+    int cBot = 0;
+    int cTop = 0;
+    int sumRight = 0;
+    int sumLeft = 0;
+    int sumBot = 0;
+    int sumTop = 0;
+    unsigned int bot = (ctx->h - 1) * ctx->w * 4;
+    unsigned int i;
+    unsigned int stride;
+    unsigned int left;
+    unsigned int right;
+    unsigned int avgY;
+    unsigned int avgX;
+    float thX;
+    float thY;
+    int res;
+    int flX;
+    int flY;
+
+    {
+        unsigned int top = 0;
+        for (i = 0; i < ctx->w; i++) {
+            if (ctx->mvX[top] != 0x4000) {
+                int v = ctx->mvY[top];
+                cTop += fn_82F1CF90(ctx, v);
+                sumTop += v;
+            }
+            top++;
+            if (ctx->mvX[top] != 0x4000) {
+                int v = ctx->mvY[top];
+                cTop += fn_82F1CF90(ctx, v);
+                sumTop += v;
+            }
+            top++;
+            if (ctx->mvX[bot] != 0x4000) {
+                int v = ctx->mvY[bot];
+                cBot += fn_82F1CF90(ctx, -v);
+                sumBot += v;
+            }
+            bot++;
+            if (ctx->mvX[bot] != 0x4000) {
+                int v = ctx->mvY[bot];
+                cBot += fn_82F1CF90(ctx, -v);
+                sumBot += v;
+            }
+            bot++;
+        }
     }
-  }
-  else if ((int)((float)uVar17 * fVar4) < iVar16) {
-    uVar11 = -lVar12;
-    *(undefined4 *)((int)param_1 + 0x984) = 4;
-    goto LAB_82f070c0;
-  }
-  if (iVar14 < iVar13) {
-    if (iVar13 <= (int)((float)uVar8 * fVar3)) goto LAB_82f0714c;
-    *(uint *)((int)param_1 + 0x984) = *(uint *)((int)param_1 + 0x984) | 2;
-  }
-  else {
-    if (iVar14 <= (int)((float)uVar8 * fVar3)) goto LAB_82f0714c;
-    uVar9 = -lVar10;
-    *(uint *)((int)param_1 + 0x984) = *(uint *)((int)param_1 + 0x984) | 8;
-  }
-  uVar20 = (uint)((uVar9 & 0xffffffff) / uVar8);
-  trapWord(6,uVar8,0);
-LAB_82f0714c:
-  if ((*(int *)((int)param_1 + 0x1a74) != 0) && (*(int *)((int)param_1 + 0x984) == 0)) {
-    uVar7 = fn_82F65350();
-    switch(uVar7 & 0xf) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 6:
-    case 8:
-    case 9:
-    case 0xc:
-      *(uint *)((int)param_1 + 0x984) = uVar7 & 0xf;
+
+    stride = ctx->w * 2;
+    left = 0;
+    right = stride - 2;
+    for (i = 0; i < ctx->h; i++) {
+        int v = ctx->mvX[left];
+        if (v != 0x4000) {
+            cLeft += fn_82F1CF90(ctx, v);
+            sumLeft += v;
+        }
+        left += ctx->w * 2;
+        v = ctx->mvX[left];
+        if (v != 0x4000) {
+            cLeft += fn_82F1CF90(ctx, v);
+            sumLeft += v;
+        }
+        left += ctx->w * 2;
+        v = ctx->mvX[right];
+        if (v != 0x4000) {
+            cRight += fn_82F1CF90(ctx, -v);
+            sumRight += v;
+        }
+        right += ctx->w * 2;
+        v = ctx->mvX[right];
+        if (v != 0x4000) {
+            cRight += fn_82F1CF90(ctx, -v);
+            sumRight += v;
+        }
+        right += ctx->w * 2;
+        stride = ctx->w * 2;
     }
-  }
-  lVar10 = 0;
-  uVar7 = *(uint *)((int)param_1 + 0x984) & 5;
-  if ((uVar7 != 0) &&
-     (lVar10 = (longlong)((int)uVar21 >> 2) + (ulonglong)((int)uVar21 < 0 && (uVar21 & 3) != 0) + 1,
-     5 < (int)lVar10)) {
-    lVar10 = 6;
-  }
-  uVar21 = *(uint *)((int)param_1 + 0x984) & 10;
-  if (uVar21 != 0) {
-    lVar12 = (longlong)((int)uVar20 >> 2) + (ulonglong)((int)uVar20 < 0 && (uVar20 & 3) != 0) + 1;
-    if (5 < (int)lVar12) {
-      lVar12 = 6;
+
+    avgY = 0;
+    avgX = 0;
+    thX = (ctx->flags & 5) ? 0.58f : 0.68f;
+    thY = (ctx->flags & 10) ? 0.58f : 0.68f;
+    ctx->flags = 0;
+
+    if (cLeft > cRight) {
+        if (cLeft > (int)((float)(ctx->h * 2) * thX)) {
+            avgX = (unsigned int)sumLeft / (ctx->h * 2);
+            ctx->flags = 1;
+        }
+    } else if (cRight > (int)((float)(ctx->h * 2) * thX)) {
+        avgX = (unsigned int)(-sumRight) / (ctx->h * 2);
+        ctx->flags = 4;
     }
-    lVar10 = lVar10 + lVar12;
-  }
-  if ((uVar7 != 0) && (uVar21 != 0)) {
-    lVar10 = (longlong)((int)lVar10 + 2 >> 1);
-  }
-  return lVar10;
+
+    if (cTop > cBot) {
+        if (cTop > (int)((float)stride * thY)) {
+            avgY = (unsigned int)sumTop / stride;
+            ctx->flags |= 2;
+        }
+    } else if (cBot > (int)((float)stride * thY)) {
+        avgY = (unsigned int)(-sumBot) / stride;
+        ctx->flags |= 8;
+    }
+
+    if (ctx->enableRand != 0 && ctx->flags == 0) {
+        unsigned int r = fn_82F65350() & 0xf;
+        switch (r) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 6:
+        case 8:
+        case 9:
+        case 12:
+            ctx->flags = (int)r;
+            break;
+        default:
+            break;
+        }
+    }
+
+    res = 0;
+    flX = ctx->flags & 5;
+    if (flX != 0) {
+        avgX = (unsigned int)((int)avgX / 4 + 1);
+        if ((int)avgX >= 6) {
+            avgX = 6;
+        }
+        res = (int)avgX;
+    }
+    flY = ctx->flags & 10;
+    if (flY != 0) {
+        avgY = (unsigned int)((int)avgY / 4 + 1);
+        if ((int)avgY >= 6) {
+            avgY = 6;
+        }
+        res += (int)avgY;
+    }
+    if (flX != 0 && flY != 0) {
+        res = (res + 2) >> 1;
+    }
+    return res;
 }

@@ -1,364 +1,355 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct ListEntry_829D1AD8 {
+    struct ListEntry_829D1AD8 *flink;
+    struct ListEntry_829D1AD8 *blink;
+} ListEntry_829D1AD8;
 
-extern unsigned int DAT_83215008;
-extern unsigned int DAT_83217128;
-extern int KeSetEvent();
-extern int ObCreateObject();
-extern int ObDereferenceObject();
-extern int ObOpenObjectByPointer();
-extern int ObReferenceObjectByHandle();
-extern int RtlEnterCriticalSection();
-extern int RtlLeaveCriticalSection();
-extern int RtlNtStatusToDosError();
-extern void fn_8265C940();
-extern void fn_829CB790();
-extern int fn_829D0440();
-extern int fn_829D10B0();
-extern int fn_829D1718();
-extern void fn_82A1F228();
-extern void fn_82A93C88();
-extern void fn_82A93E40();
-extern void fn_82A93F70();
-extern unsigned int lbl_8315C428;
+typedef struct KEvent_829D1AD8 {
+    unsigned char type;
+    char pad01[3];
+    int signalState;
+    ListEntry_829D1AD8 waitList;
+} KEvent_829D1AD8;
+
+typedef struct Frame_829D1AD8 {
+    ListEntry_829D1AD8 link; /* 0x00 */
+    char pad08[0xc];
+    int imageType;      /* 0x14 */
+    int resolution;     /* 0x18 */
+    void *texPtr;       /* 0x1c */
+    unsigned int flags; /* 0x20 */
+    char pad24[0xc];
+    char texHeader[0x34];   /* 0x30 */
+    unsigned int bufAddr;   /* 0x64 */
+    unsigned int bufOffset; /* 0x68 */
+    unsigned int f6c;       /* 0x6c */
+    char pad70[0x8];        /* total 0x78 */
+} Frame_829D1AD8;
+
+typedef struct StreamObj_829D1AD8 {
+    KEvent_829D1AD8 event;        /* 0x00 */
+    void *userEvent;              /* 0x10 */
+    unsigned int flags;           /* 0x14 */
+    unsigned int numFrames;       /* 0x18 */
+    Frame_829D1AD8 *frames;       /* 0x1c */
+    int f20;                      /* 0x20 */
+    ListEntry_829D1AD8 freeList;  /* 0x24 */
+    int f2c;                      /* 0x2c */
+    ListEntry_829D1AD8 readyList; /* 0x30 */
+    int f38;                      /* 0x38 */
+    unsigned int gpuBuf;          /* 0x3c */
+    char arrayTex[0x34];          /* 0x40 */
+    unsigned int f74;             /* 0x74 */
+    int f78;                      /* 0x78 */
+} StreamObj_829D1AD8;
+
+typedef struct NuiGlobals_829D1AD8 {
+    unsigned int initFlags; /* 0x0000 */
+    int f04;                /* 0x0004 */
+    int flag08;             /* 0x0008 */
+    char pad0c[0x211c];
+    StreamObj_829D1AD8 *streams[6]; /* 0x2128 */
+} NuiGlobals_829D1AD8;
+
+extern NuiGlobals_829D1AD8 lbl_83215000;
 extern unsigned int lbl_83214FEC;
 extern unsigned int lbl_83214FF0;
-extern unsigned int lbl_83215000;
-extern int memset();
-extern int trapWord();
+extern char lbl_8315C408[];
+extern char lbl_8315C428[];
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+void *memset(void *dst, int val, unsigned int n);
+void RtlEnterCriticalSection(void *cs);
+void RtlLeaveCriticalSection(void *cs);
+int ObCreateObject(void *type, int attr, unsigned int size, StreamObj_829D1AD8 **out);
+void ObDereferenceObject(void *obj);
+int ObOpenObjectByPointer(void *obj, void **outHandle);
+int ObReferenceObjectByHandle(void *handle, int type, void **outObj);
+int RtlNtStatusToDosError(int status);
+void KeSetEvent(void *ev, int inc, int wait);
+void *fn_8265C940(unsigned int size, unsigned int flags);
+void fn_829CB790(void *tex);
+void fn_829D0440(StreamObj_829D1AD8 *stream, int a);
+int fn_829D10B0(int res, unsigned int flags, unsigned int limit, void *ev, void **out);
+int fn_829D1718(int res, unsigned int flags, unsigned int limit, void *ev, void **out);
+void fn_82A1F228(void *addr, unsigned int size, int flags);
+void fn_82A93C88(unsigned int w, unsigned int h, unsigned int levels, unsigned int usage, unsigned int fmt,
+                 unsigned int pool, unsigned int baseOff, unsigned int mipOff, int pitch, unsigned int flags,
+                 void *tex, unsigned int a, unsigned int b);
+void fn_82A93E40(unsigned int w, unsigned int h, unsigned int arraySize, unsigned int levels,
+                 unsigned int usage, unsigned int fmt, unsigned int pool, unsigned int baseOff,
+                 unsigned int mipOff, int pitch, unsigned int flags, void *tex, unsigned int a,
+                 unsigned int b);
+void fn_82A93F70(void *tex, unsigned int addr);
 
-ulonglong fn_829D1AD8(int param_1,undefined8 param_2,ulonglong param_3,ulonglong param_4,
-                     ulonglong param_5,ulonglong param_6)
-
+static __forceinline void InitList_829D1AD8(ListEntry_829D1AD8 *h)
 {
-  uint uVar1;
-  int *piVar2;
-  bool bVar3;
-  undefined1 *puVar4;
-  int iVar6;
-  uint uVar7;
-  uint uVar8;
-  void *pvVar9;
-  int iVar10;
-  ulonglong uVar5;
-  ulonglong uVar11;
-  int iVar12;
-  int iVar13;
-  longlong lVar14;
-  int iStack00000014;
-  int iStack0000001c;
-  undefined4 uStack0000003c;
-  undefined1 *puStack_a0;
-  undefined *puStack_9c;
-  
-  iStack0000001c = (int)param_2;
-  uStack0000003c = (undefined4)param_6;
-  if ((param_6 & 0xffffffff) == 0) {
-    return 0xffffffff80070057;
-  }
-  if ((param_4 & 0xffffffff) == 0) {
-    return 0xffffffff80070057;
-  }
-  if (0x30 < (param_4 & 0xffffffff)) {
-    return 0xffffffff80070057;
-  }
-  bVar3 = false;
-  if (param_1 == 0) {
-    if ((lbl_83215000 & 1) == 0) {
-      return 0xffffffff83010005;
+    h->flink = h;
+    h->blink = h;
+}
+
+static __forceinline void InitEvent_829D1AD8(KEvent_829D1AD8 *ev, unsigned char type, int state)
+{
+    ev->type = type;
+    ev->signalState = state;
+    InitList_829D1AD8(&ev->waitList);
+}
+
+static __forceinline int hrFromNtStatus(int status)
+{
+    int err = RtlNtStatusToDosError(status);
+    return err <= 0 ? err : ((err & 0xffff) | (int)0x80070000);
+}
+
+int fn_829D1AD8(int imageType, int resolution, unsigned int flags, unsigned int frameLimit,
+                void *hNextFrameEvent, void **phStreamHandle)
+{
+    int streamIdx;
+    unsigned int frameSize;
+    unsigned int numFrames;
+    int hr;
+    int hasExtra;
+
+    if (phStreamHandle == 0 || frameLimit == 0 || frameLimit > 0x30) {
+        return (int)0x80070057;
     }
-LAB_829d1c04:
-    if (((param_3 & 0xfffeffff) != 0) || (iStack0000001c != 1)) {
-      return 0xffffffff80070057;
-    }
-    iVar12 = 0;
-    iVar10 = 0x30000;
-  }
-  else if (param_1 == 1) {
-    if ((lbl_83215000 & 0x42) == 0) {
-      return 0xffffffff83010005;
-    }
-    if ((param_3 & 0xfffeffff) != 0) {
-      return 0xffffffff80070057;
-    }
-    iVar12 = 2;
-    if (iStack0000001c != 2) {
-      return 0xffffffff80070057;
-    }
-    iVar10 = 0x12c000;
-  }
-  else if (param_1 == 2) {
-    if ((lbl_83215000 & 0x42) == 0) {
-      return 0xffffffff83010005;
-    }
-    if ((param_3 & 0xfffeffff) != 0) {
-      return 0xffffffff80070057;
-    }
-    iVar12 = 5;
-    if (iStack0000001c != 2) {
-      return 0xffffffff80070057;
-    }
-    iVar10 = 0x96000;
-  }
-  else {
-    if (param_1 == 3) {
-      if ((lbl_83215000 & 0x20) == 0) {
-        return 0xffffffff83010005;
-      }
-      goto LAB_829d1c04;
-    }
-    if (param_1 == 4) {
-      if ((lbl_83215000 & 1) == 0) {
-        return 0xffffffff83010005;
-      }
-    }
-    else {
-      if (param_1 != 5) {
-        if (param_1 == 6) {
-          if ((lbl_83215000 & 0x42) == 0) {
-            return 0xffffffff83010005;
-          }
-          if ((param_3 & 0xfffeffff) != 0) {
-            return 0xffffffff80070057;
-          }
-          if (iStack0000001c == 1) {
-            return 0xffffffff80004001;
-          }
-          if (iStack0000001c != 2) {
-            return 0xffffffff80070057;
-          }
-          iVar12 = 3;
-          iVar10 = 0x12c000;
-          bVar3 = true;
+
+    hasExtra = 0;
+
+    if (imageType == 0) {
+        if ((lbl_83215000.initFlags & 1) == 0) {
+            return (int)0x83010005;
         }
-        else {
-          if (param_1 == 7) {
-            if ((lbl_83215000 & 1) == 0) {
-              return 0xffffffff83010005;
-            }
-            if ((param_3 & 0xfffeffff) != 0) {
-              return 0xffffffff80070057;
-            }
-            if (iStack0000001c != 0) {
-              return 0xffffffff80070057;
-            }
-          }
-          else {
-            if (param_1 != 8) {
-              return 0xffffffff80070057;
-            }
-            if ((lbl_83215000 & 0x20) == 0) {
-              return 0xffffffff83010005;
-            }
-            if ((param_3 & 0xfffeffff) != 0) {
-              return 0xffffffff80070057;
-            }
-            if (iStack0000001c != 0) {
-              return 0xffffffff80070057;
-            }
-            if (DAT_83215008 == 0) {
-              return 0xffffffff80070057;
-            }
-          }
-          iVar10 = 0x4000;
-          iVar12 = 4;
+        if ((flags & ~0x10000U) != 0 || resolution != 1) {
+            return (int)0x80070057;
         }
-        goto LAB_829d1d88;
-      }
-      if ((lbl_83215000 & 0x20) == 0) {
-        return 0xffffffff83010005;
-      }
-    }
-    if ((param_3 & 0xfffeffff) != 0) {
-      return 0xffffffff80070057;
-    }
-    if (iStack0000001c != 1) {
-      return 0xffffffff80070057;
-    }
-    iVar12 = 1;
-    bVar3 = true;
-    iVar10 = 0x30000;
-  }
-LAB_829d1d88:
-  iVar13 = (int)param_4 + 2;
-  if (iVar12 == 4) {
-    iVar13 = (int)param_4 + 3;
-  }
-  uVar11 = 0;
-  puStack_9c = &lbl_8315C428;
-  iStack00000014 = param_1;
-  RtlEnterCriticalSection();
-  if (iVar12 == 0) {
-    if (DAT_83215008 != 0) {
-      uVar11 = fn_829D10B0(param_2,param_3,param_4,param_5,param_6);
-      RtlLeaveCriticalSection(puStack_9c);
-      return uVar11;
-    }
-  }
-  else if ((iVar12 == 4) && ((lbl_83215000 & 0x80000000) == 0)) {
-    uVar11 = fn_829D1718(param_2,param_3,param_4,param_5,param_6);
-    RtlLeaveCriticalSection(puStack_9c);
-    return uVar11;
-  }
-  if ((&DAT_83217128)[iVar12] != 0) {
-    uVar5 = 0xffffffff83010003;
-    goto LAB_829d2388;
-  }
-  puStack_a0 = (undefined1 *)0x0;
-  iVar6 = ObCreateObject(0xffffffff8315c408,0,0x7c,&puStack_a0);
-  uVar5 = 0xffffffff8007000e;
-  if (-1 < iVar6) {
-    memset(puStack_a0,0,0x7c);
-    *(int *)(puStack_a0 + 0x14) = (int)param_3;
-    *puStack_a0 = 1;
-    *(undefined4 *)(puStack_a0 + 4) = 0;
-    *(undefined1 **)(puStack_a0 + 8) = puStack_a0 + 8;
-    *(undefined1 **)(puStack_a0 + 0xc) = puStack_a0 + 8;
-    *(undefined1 **)(puStack_a0 + 0x24) = puStack_a0 + 0x24;
-    *(undefined1 **)(puStack_a0 + 0x28) = puStack_a0 + 0x24;
-    *(undefined1 **)(puStack_a0 + 0x30) = puStack_a0 + 0x30;
-    *(undefined1 **)(puStack_a0 + 0x34) = puStack_a0 + 0x30;
-    *(undefined4 *)(puStack_a0 + 0x2c) = 0;
-    if (((param_5 & 0xffffffff) != 0) &&
-       (iVar6 = ObReferenceObjectByHandle(param_5,0,puStack_a0 + 0x10), iVar6 < 0)) {
-      uVar11 = RtlNtStatusToDosError();
-      if (0 < (int)uVar11) {
-        uVar11 = uVar11 & 0xffff | 0xffffffff80070000;
-      }
-      uVar5 = uVar11;
-      if ((int)uVar11 < 0) goto LAB_829d1f68;
-    }
-    *(int *)(puStack_a0 + 0x18) = iVar13;
-    iVar13 = *(int *)(puStack_a0 + 0x18) * 0x78;
-    fn_8265C940(iVar13,0x209c0000);
-    *(int *)(puStack_a0 + 0x1c) = iVar13;
-    uVar5 = uVar11;
-    if (*(int *)(puStack_a0 + 0x1c) == 0) {
-      uVar5 = 0xffffffff8007000e;
-    }
-  }
-LAB_829d1f68:
-  lVar14 = (ulonglong)bVar3 + (ulonglong)*(uint *)(puStack_a0 + 0x18);
-  uVar11 = uVar5;
-  if (-1 < (int)uVar5) {
-    uVar7 = (int)lVar14 * iVar10;
-    uVar8 = uVar7;
-    fn_8265C940(uVar7,-0x73640000);
-    *(uint *)(puStack_a0 + 0x3c) = uVar8;
-    uVar11 = 0xffffffff8007000e;
-    if (*(void **)(puStack_a0 + 0x3c) != (void *)0x0) {
-      fn_82A1F228(*(void **)(puStack_a0 + 0x3c),uVar7,4);
-      if ((iVar12 == 2) || (iVar12 == 3)) {
-        fn_82A93E40(lbl_83214FF0,lbl_83214FEC,lVar14,1,4,0x28280086,0,1);
-      }
-      else if (iVar12 == 5) {
-        fn_82A93E40(lbl_83214FF0,lbl_83214FEC,lVar14,1,4,0x1a20000c,0,1);
-      }
-      else if (iVar12 == 4) {
-        fn_82A93E40(0x50,0x3c,lVar14,1,4,0x1a220058,0,1);
-      }
-      else {
-        fn_82A93E40(0x140,0xf0,lVar14,1,4,0x1a220058,0,1);
-      }
-      fn_82A93F70(puStack_a0 + 0x40,*(uint *)(puStack_a0 + 0x3c));
-      if (bVar3) {
-        uVar11 = 4;
-        if (iVar12 != 3) {
-          uVar11 = 2;
+        streamIdx = 0;
+        frameSize = 0x30000;
+    } else if (imageType == 1) {
+        if ((lbl_83215000.initFlags & 0x42) == 0) {
+            return (int)0x83010005;
         }
-        trapWord(6,uVar11,0);
-        *(int *)(puStack_a0 + 0x74) =
-             (int)(((longlong)*(int *)(puStack_a0 + 0x18) * (longlong)iVar10 & 0xffffffffU) / uVar11
-                  );
-      }
-      uVar8 = 0;
-      if (*(int *)(puStack_a0 + 0x18) != 0) {
-        uVar7 = 0;
-        lVar14 = 0;
-        do {
-          uVar1 = *(uint *)(puStack_a0 + 0x1c);
-          piVar2 = (int *)((ulonglong)uVar1 + lVar14);
-          piVar2[8] = (int)param_3;
-          piVar2[5] = iStack00000014;
-          piVar2[6] = iStack0000001c;
-          piVar2[0x19] = *(int *)(puStack_a0 + 0x3c) + uVar7;
-          if ((iVar12 == 2) || (iVar12 == 3)) {
-            piVar2[0x1a] = uVar7 >> 2;
-            fn_82A93C88(lbl_83214FF0,lbl_83214FEC,1,4,0x28287eb2,0,1,0);
-          }
-          else {
-            piVar2[0x1a] = uVar7 >> 1;
-            if (iVar12 == 5) {
-              fn_82A93C88(lbl_83214FF0,lbl_83214FEC,1,4,0x1a20000c,0,1,0);
-            }
-            else if (iVar12 == 4) {
-              fn_82A93C88(0x50,0x3c,1,4,0x1a220058,0,1,0);
-            }
-            else {
-              fn_82A93C88(0x140,0xf0,1,4,0x1a220058,0,1,0);
-            }
-          }
-          uVar11 = (ulonglong)uVar1 + lVar14 + 0x30;
-          pvVar9 = (void *)uVar11;
-          fn_82A93F70(pvVar9,piVar2[0x19]);
-          piVar2[7] = (int)pvVar9;
-          piVar2[0x1b] = 0;
-          fn_829CB790(uVar11);
-          uVar8 = uVar8 + 1;
-          lVar14 = lVar14 + 0x78;
-          uVar7 = uVar7 + iVar10;
-          iVar13 = *(int *)(puStack_a0 + 0x24);
-          piVar2[1] = (int)(puStack_a0 + 0x24);
-          *piVar2 = iVar13;
-          *(int **)(iVar13 + 4) = piVar2;
-          *(int **)(puStack_a0 + 0x24) = piVar2;
-        } while (uVar8 < *(uint *)(puStack_a0 + 0x18));
-      }
-      iVar10 = ObOpenObjectByPointer(puStack_a0,uStack0000003c);
-      if ((iVar10 < 0) && (uVar5 = RtlNtStatusToDosError(), 0 < (int)uVar5)) {
-        uVar5 = uVar5 & 0xffff | 0xffffffff80070000;
-      }
-      puVar4 = puStack_a0;
-      uVar11 = uVar5;
-      if (-1 < (int)uVar5) {
-        (&DAT_83217128)[iVar12] = puStack_a0;
-        if ((*(uint *)(puStack_a0 + 0x14) & 0x10000) == 0) {
-          KeSetEvent(puStack_a0,1,0);
-          if (*(int *)(puVar4 + 0x10) != 0) {
-            KeSetEvent(*(int *)(puVar4 + 0x10),1,0);
-            RtlLeaveCriticalSection(puStack_9c);
-            return uVar5;
-          }
+        if ((flags & ~0x10000U) != 0) {
+            return (int)0x80070057;
         }
-LAB_829d2388:
-        RtlLeaveCriticalSection(puStack_9c);
-        return uVar5;
-      }
+        streamIdx = 2;
+        if (resolution != 2) {
+            return (int)0x80070057;
+        }
+        frameSize = 0x12c000;
+    } else if (imageType == 2) {
+        if ((lbl_83215000.initFlags & 0x42) == 0) {
+            return (int)0x83010005;
+        }
+        if ((flags & ~0x10000U) != 0) {
+            return (int)0x80070057;
+        }
+        streamIdx = 5;
+        if (resolution != 2) {
+            return (int)0x80070057;
+        }
+        frameSize = 0x96000;
+    } else if (imageType == 3) {
+        if ((lbl_83215000.initFlags & 0x20) == 0) {
+            return (int)0x83010005;
+        }
+        if ((flags & ~0x10000U) != 0 || resolution != 1) {
+            return (int)0x80070057;
+        }
+        streamIdx = 0;
+        frameSize = 0x30000;
+    } else if (imageType == 4) {
+        if ((lbl_83215000.initFlags & 1) == 0) {
+            return (int)0x83010005;
+        }
+        if ((flags & ~0x10000U) != 0 || resolution != 1) {
+            return (int)0x80070057;
+        }
+        streamIdx = 1;
+        hasExtra = 1;
+        frameSize = 0x30000;
+    } else if (imageType == 5) {
+        if ((lbl_83215000.initFlags & 0x20) == 0) {
+            return (int)0x83010005;
+        }
+        if ((flags & ~0x10000U) != 0 || resolution != 1) {
+            return (int)0x80070057;
+        }
+        streamIdx = 1;
+        hasExtra = 1;
+        frameSize = 0x30000;
+    } else if (imageType == 6) {
+        if ((lbl_83215000.initFlags & 0x42) == 0) {
+            return (int)0x83010005;
+        }
+        if ((flags & ~0x10000U) != 0) {
+            return (int)0x80070057;
+        }
+        switch (resolution) {
+        case 1:
+            return (int)0x80004001;
+        case 2:
+            frameSize = 0x12c000;
+            streamIdx = 3;
+            hasExtra = 1;
+            break;
+        default:
+            return (int)0x80070057;
+        }
+    } else if (imageType == 7) {
+        if ((lbl_83215000.initFlags & 1) == 0) {
+            return (int)0x83010005;
+        }
+        if ((flags & ~0x10000U) != 0 || resolution != 0) {
+            return (int)0x80070057;
+        }
+        frameSize = 0x4000;
+        streamIdx = 4;
+    } else if (imageType == 8) {
+        if ((lbl_83215000.initFlags & 0x20) == 0) {
+            return (int)0x83010005;
+        }
+        if ((flags & ~0x10000U) != 0 || resolution != 0 || lbl_83215000.flag08 == 0) {
+            return (int)0x80070057;
+        }
+        streamIdx = 4;
+        frameSize = 0x4000;
+    } else {
+        return (int)0x80070057;
     }
-  }
-  fn_829D0440(puStack_a0,0);
-  ObDereferenceObject(puStack_a0);
-  RtlLeaveCriticalSection(puStack_9c);
-  return uVar11;
+
+    numFrames = frameLimit + 2;
+    if (streamIdx == 4) {
+        numFrames = frameLimit + 3;
+    }
+
+    hr = 0;
+    RtlEnterCriticalSection(lbl_8315C428);
+
+    if (streamIdx == 0 && lbl_83215000.flag08 != 0) {
+        hr = fn_829D10B0(resolution, flags, frameLimit, hNextFrameEvent, phStreamHandle);
+    } else if (streamIdx == 4 && (lbl_83215000.initFlags & 0x80000000U) == 0) {
+        hr = fn_829D1718(resolution, flags, frameLimit, hNextFrameEvent, phStreamHandle);
+    } else if (lbl_83215000.streams[streamIdx] == 0) {
+        StreamObj_829D1AD8 *stream = 0;
+        int status = ObCreateObject(lbl_8315C408, 0, 0x7c, &stream);
+        unsigned int totalBufs;
+        if (status < 0) {
+            hr = (int)0x8007000e;
+        } else {
+            memset(stream, 0, 0x7c);
+            stream->flags = flags;
+            InitEvent_829D1AD8(&stream->event, 1, 0);
+            InitList_829D1AD8(&stream->freeList);
+            InitList_829D1AD8(&stream->readyList);
+            stream->f2c = 0;
+
+            if (hNextFrameEvent != 0) {
+                status = ObReferenceObjectByHandle(hNextFrameEvent, 0, &stream->userEvent);
+                if (status < 0) {
+                    hr = hrFromNtStatus(status);
+                }
+            }
+            if (hr >= 0) {
+                stream->numFrames = numFrames;
+                stream->frames = (Frame_829D1AD8 *)fn_8265C940(stream->numFrames * 0x78, 0x209c0000);
+                if (stream->frames == 0) {
+                    hr = (int)0x8007000e;
+                }
+            }
+        }
+
+        totalBufs = (hasExtra != 0) + stream->numFrames;
+        if (hr >= 0) {
+            unsigned int totalBytes = totalBufs * frameSize;
+            stream->gpuBuf = (unsigned int)fn_8265C940(totalBytes, 0x8c9c0000U);
+            if (stream->gpuBuf != 0) {
+                unsigned int i;
+                fn_82A1F228((void *)stream->gpuBuf, totalBytes, 4);
+                if (streamIdx == 2 || streamIdx == 3) {
+                    fn_82A93E40(lbl_83214FF0, lbl_83214FEC, totalBufs, 1, 4, 0x28280086, 0, 1, 0, -1, 0,
+                                stream->arrayTex, 0, 0);
+                } else if (streamIdx == 5) {
+                    fn_82A93E40(lbl_83214FF0, lbl_83214FEC, totalBufs, 1, 4, 0x1a20000c, 0, 1, 0, -1, 0,
+                                stream->arrayTex, 0, 0);
+                } else if (streamIdx == 4) {
+                    fn_82A93E40(0x50, 0x3c, totalBufs, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, stream->arrayTex, 0,
+                                0);
+                } else {
+                    fn_82A93E40(0x140, 0xf0, totalBufs, 1, 4, 0x1a220058, 0, 1, 0, -1, 0x300,
+                                stream->arrayTex, 0, 0);
+                }
+                fn_82A93F70(stream->arrayTex, stream->gpuBuf);
+
+                if (hasExtra) {
+                    unsigned int div = (streamIdx == 3) ? 4 : 2;
+                    stream->f74 = (stream->numFrames * frameSize) / div;
+                }
+
+                for (i = 0; i < stream->numFrames; i++) {
+                    Frame_829D1AD8 *f = &stream->frames[i];
+                    unsigned int offset = i * frameSize;
+                    ListEntry_829D1AD8 *head;
+                    ListEntry_829D1AD8 *first;
+                    f->resolution = resolution;
+                    f->flags = flags;
+                    f->imageType = imageType;
+                    f->bufAddr = stream->gpuBuf + offset;
+
+                    if (streamIdx == 2 || streamIdx == 3) {
+                        f->bufOffset = offset >> 2;
+                        fn_82A93C88(lbl_83214FF0, lbl_83214FEC, 1, 4, 0x28287eb2, 0, 1, 0, -1, 0,
+                                    f->texHeader, 0, 0);
+                    } else {
+                        if (streamIdx == 5) {
+                            f->bufOffset = offset >> 1;
+                            fn_82A93C88(lbl_83214FF0, lbl_83214FEC, 1, 4, 0x1a20000c, 0, 1, 0, -1, 0,
+                                        f->texHeader, 0, 0);
+                        } else if (streamIdx == 4) {
+                            f->bufOffset = offset >> 1;
+                            fn_82A93C88(0x50, 0x3c, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, f->texHeader, 0, 0);
+                        } else {
+                            f->bufOffset = offset >> 1;
+                            fn_82A93C88(0x140, 0xf0, 1, 4, 0x1a220058, 0, 1, 0, -1, 0, f->texHeader, 0, 0);
+                        }
+                    }
+
+                    fn_82A93F70(f->texHeader, f->bufAddr);
+                    f->texPtr = f->texHeader;
+                    f->f6c = 0;
+                    fn_829CB790(f->texHeader);
+
+                    head = &stream->freeList;
+                    first = head->flink;
+                    f->link.blink = head;
+                    f->link.flink = first;
+                    first->blink = &f->link;
+                    head->flink = &f->link;
+                }
+
+                status = ObOpenObjectByPointer(stream, phStreamHandle);
+                if (status < 0) {
+                    hr = hrFromNtStatus(status);
+                }
+                if (hr >= 0) {
+                    StreamObj_829D1AD8 *s = stream;
+                    lbl_83215000.streams[streamIdx] = s;
+                    if ((s->flags & 0x10000) == 0) {
+                        KeSetEvent(s, 1, 0);
+                        if (s->userEvent != 0) {
+                            KeSetEvent(s->userEvent, 1, 0);
+                        }
+                    }
+                }
+            } else {
+                hr = (int)0x8007000e;
+            }
+        }
+        if (hr < 0) {
+            fn_829D0440(stream, 0);
+            ObDereferenceObject(stream);
+        }
+    } else {
+        hr = (int)0x83010003;
+    }
+    RtlLeaveCriticalSection(lbl_8315C428);
+    return hr;
 }

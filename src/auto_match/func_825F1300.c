@@ -1,109 +1,117 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Res_825F1300 {
+    unsigned int pad00[5];
+    void *f14;
+} Res_825F1300;
 
-extern int fn_8251F720();
-extern int fn_8251FA58();
-extern int fn_82520158();
-extern void fn_82522D98();
-extern int fn_8262F8D8();
-extern void fn_8262FBD8();
-extern int fn_8262FEC8();
-extern int fn_82630040();
-extern int fn_82631488();
-extern int fn_82631830();
-extern int fn_82631BF8();
-extern int fn_826438C0();
-extern int fn_82837D98();
-extern int memset();
+typedef struct VBuf_825F1300 {
+    unsigned int pad00[6];
+    unsigned int f18;
+    unsigned int f1c;
+} VBuf_825F1300;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Obj_825F1300 {
+    Res_825F1300 *f00;
+    Res_825F1300 *f04;
+    unsigned int f08;
+    unsigned int f0c;
+    int f10;
+    int f14;
+    int f18;
+    int f1c;
+    void *f20;
+    VBuf_825F1300 *f24;
+    void *f28;
+    void *f2c;
+    float f30;
+} Obj_825F1300;
 
-longlong fn_825F1300(ulonglong param_1,ulonglong param_2)
+extern void *memset(void *dst, int val, unsigned int size);
+extern Obj_825F1300 *fn_82522D98(unsigned int size);
+extern Res_825F1300 *fn_8251F720(const void *key, int flags);
+extern void fn_8251FA58(Res_825F1300 *res);
+extern void fn_82520158(const char *name, void *out, int flags);
+extern void fn_82837D98(void *handle, int arg1, unsigned int *out);
+extern VBuf_825F1300 *fn_82630040(unsigned int size, int a1, int a2);
+extern void *fn_8262F8D8(VBuf_825F1300 *vb, int a1, int a2, unsigned int a3, int a4, unsigned int a5,
+                         unsigned int a6, int a7, unsigned int a8);
+extern void fn_8262FBD8(VBuf_825F1300 *vb, unsigned int a1, int a2);
+extern void *fn_82631830(Res_825F1300 *res);
+extern void *fn_82631BF8(void *decl);
+extern void fn_826438C0(void *vs, int a1, void *vd, unsigned int *stride, int a4);
+extern void fn_8262FEC8(void *obj);
+extern void *fn_82631488(Res_825F1300 *res);
+extern unsigned int lbl_831BFAA8[];
 
+Obj_825F1300 *fn_825F1300(const void *a, const void *b)
 {
-  uint uVar1;
-  longlong lVar2;
-  int *piVar4;
-  int iVar5;
-  int iVar6;
-  undefined8 uVar3;
-  uint auStack_30 [2];
-  
-  lVar2 = 0x34;
-  fn_82522D98(0x34);
-  if (lVar2 == 0) {
-    return 0;
-  }
-  piVar4 = (int *)lVar2;
-  if ((param_1 & 0xffffffff) == 0) {
-    *piVar4 = 0;
-LAB_825f1370:
-    piVar4[2] = 0;
-  }
-  else {
-    iVar5 = fn_8251F720(param_1,0);
-    *piVar4 = iVar5;
-    if (iVar5 == 0) goto LAB_825f1370;
-    fn_82837D98(*(undefined4 *)(iVar5 + 0x14),0,auStack_30);
-    piVar4[2] = auStack_30[0];
-  }
-  if ((param_2 & 0xffffffff) == 0) {
-    piVar4[1] = 0;
-  }
-  else {
-    iVar5 = fn_8251F720(param_2,0);
-    piVar4[1] = iVar5;
-    if (iVar5 != 0) {
-      fn_82837D98(*(undefined4 *)(iVar5 + 0x14),0,auStack_30);
-      piVar4[3] = auStack_30[0];
-      goto LAB_825f13b8;
+    Obj_825F1300 *obj;
+    Res_825F1300 *res;
+    void *vd;
+
+    obj = fn_82522D98(0x34);
+    if (obj == 0) {
+        return 0;
     }
-  }
-  piVar4[3] = 0;
-LAB_825f13b8:
-  piVar4[6] = 0;
-  piVar4[7] = 100;
-  iVar5 = fn_82630040(0x5780,0,0);
-  piVar4[9] = iVar5;
-  uVar1 = *(uint *)(iVar5 + 0x18) & 0xfffffffc;
-  iVar5 = fn_8262F8D8(iVar5,10,0,uVar1,0,uVar1,*(uint *)(iVar5 + 0x1c) & 0x3fffffc,0);
-  piVar4[8] = iVar5;
-  fn_8262FBD8((void *)piVar4[9],*(uint *)(piVar4[9] + 0x18) & 0xfffffffc,0);
-  memset(piVar4[8],0,0x5780);
-  fn_82520158(0xffffffff821ca2f0,auStack_30,0);
-  iVar5 = fn_8251F720(auStack_30,0);
-  iVar6 = fn_82631830();
-  piVar4[10] = iVar6;
-  fn_8251FA58(iVar5);
-  uVar3 = fn_82631BF8(0xffffffff831bfaa8);
-  auStack_30[0] = 0x38;
-  fn_826438C0(piVar4[10],0,uVar3,auStack_30,0);
-  fn_8262FEC8((void *)uVar3);
-  fn_82520158(0xffffffff821ca318,auStack_30,0);
-  iVar5 = fn_8251F720(auStack_30,0);
-  iVar6 = fn_82631488();
-  piVar4[0xb] = iVar6;
-  fn_8251FA58(iVar5);
-  piVar4[4] = 0x7f;
-  piVar4[5] = 1;
-  piVar4[0xc] = 0;
-  return lVar2;
+
+    {
+        unsigned int tmp[2];
+        if (a != 0) {
+            res = fn_8251F720(a, 0);
+            obj->f00 = res;
+            if (res != 0) {
+                fn_82837D98(res->f14, 0, tmp);
+                obj->f08 = tmp[0];
+            } else {
+                obj->f08 = 0;
+            }
+        } else {
+            obj->f00 = 0;
+            obj->f08 = 0;
+        }
+
+        if (b != 0) {
+            res = fn_8251F720(b, 0);
+            obj->f04 = res;
+            if (res != 0) {
+                fn_82837D98(res->f14, 0, tmp);
+                obj->f0c = tmp[0];
+            } else {
+                obj->f0c = 0;
+            }
+        } else {
+            obj->f04 = 0;
+            obj->f0c = 0;
+        }
+
+        obj->f18 = 0;
+        obj->f1c = 100;
+        {
+            VBuf_825F1300 **pF24 = &obj->f24;
+            *pF24 = fn_82630040(0x5780, 0, 0);
+        }
+        obj->f20 = fn_8262F8D8(obj->f24, 10, 0, obj->f24->f18 & ~3u, 0, obj->f24->f18 & ~3u,
+                               obj->f24->f1c & 0x03FFFFFCu, 0, 0x03000000u);
+        fn_8262FBD8(obj->f24, obj->f24->f18 & ~3u, 0);
+        memset(obj->f20, 0, 0x5780);
+
+        fn_82520158("gpu3DParticleIndependentVertexShader", tmp, 0);
+        res = fn_8251F720(tmp, 0);
+        obj->f28 = fn_82631830(res);
+        fn_8251FA58(res);
+
+        vd = fn_82631BF8(lbl_831BFAA8);
+        tmp[0] = 0x38;
+        fn_826438C0(obj->f28, 0, vd, tmp, 0);
+        fn_8262FEC8(vd);
+
+        fn_82520158("gpu3DParticleIndependentPixelShader", tmp, 0);
+        res = fn_8251F720(tmp, 0);
+    }
+    obj->f2c = fn_82631488(res);
+    fn_8251FA58(res);
+
+    obj->f10 = 0x7f;
+    obj->f14 = 1;
+    obj->f30 = 0.0f;
+    return obj;
 }

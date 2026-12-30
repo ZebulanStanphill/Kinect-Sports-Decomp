@@ -1,116 +1,107 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Msg_82800288 {
+    char pad0[0x18];
+    void *data; /* 0x18 */
+} Msg_82800288;
 
-extern void fn_827F6950();
-extern void fn_827F6960();
-extern void fn_827F6990();
-extern void fn_827F69C8();
-extern void fn_827F6AC8();
-extern void fn_827F71F8();
-extern void fn_827F9AB8();
-extern unsigned int fn_827F9FD0();
-extern void fn_82800178();
-extern void fn_82800E88();
-extern int fn_828010F0();
-extern int fn_828116B8();
+typedef struct Header_82800288 {
+    char pad0[0x24];
+    Msg_82800288 *msg0; /* 0x24 */
+    Msg_82800288 *msg1; /* 0x28 */
+    Msg_82800288 *msg2; /* 0x2c */
+    int pad30;
+    void *mask; /* 0x34 */
+} Header_82800288;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+typedef struct Bone_82800288 {
+    char pad0[0x2c];
+    float weight; /* 0x2c */
+} Bone_82800288;
 
-void fn_82800288(int *param_1)
+typedef struct Player_82800288 {
+    Header_82800288 *hdr; /* 0x00 */
+    char pad04[0x9c];
+    int f_a0; /* 0xa0 */
+    char pad_a4[0x18];
+    int f_bc; /* 0xbc */
+    int f_c0; /* 0xc0 */
+    char pad_c4[0x20];
+    unsigned short f_e4; /* 0xe4 */
+    unsigned short f_e6; /* 0xe6 */
+    unsigned short f_e8; /* 0xe8 */
+    unsigned short f_ea; /* 0xea */
+    int pad_ec;
+    int f_f0; /* 0xf0 */
+    int f_f4; /* 0xf4 */
+    int f_f8; /* 0xf8 */
+} Player_82800288;
 
+extern void fn_827F6950(void *anim, Bone_82800288 **bones);
+extern void fn_827F6960(void *anim, int *out);
+extern void fn_827F6990(void *anim, int *out);
+extern void fn_827F69C8(void *anim, int *out);
+extern void fn_827F6AC8(void *anim);
+extern void fn_827F71F8(void *anim, unsigned short *count, int *out);
+extern void fn_827F9AB8(void *anim);
+extern int fn_827F9FD0(Player_82800288 *self);
+extern void fn_82800178(Player_82800288 *self, float value, Msg_82800288 *msg, void *a4, int a5, void *a6,
+                        int a7, unsigned short a8, unsigned short a9, int a10);
+extern void fn_82800E88(Player_82800288 *self, void **anim);
+extern void fn_828010F0(Player_82800288 *self, float *t, void *buf, int flag);
+extern int fn_828116B8(void *mask, int index);
+
+void fn_82800288(Player_82800288 *self)
 {
-  int iVar1;
-  int iVar2;
-  longlong lVar3;
-  uint uVar4;
-  ulonglong uVar5;
-  longlong lVar6;
-  longlong lVar7;
-  int in_stack_ffffff38;
-  ushort auStack_70 [2];
-  void *pvStack_6c;
-  int iStack_68;
-  float fStack_64;
-  int iStack_60;
-  int iStack_5c;
-  int iStack_58;
-  int aiStack_54 [5];
-  undefined1 auStack_40 [24];
-  
-  iStack_60 = 0;
-  fn_82800E88((int)param_1,&pvStack_6c);
-  fn_827F6950((int)pvStack_6c,&iStack_68);
-  fn_827F69C8((int)pvStack_6c,aiStack_54);
-  fn_827F6960((int)pvStack_6c,&iStack_5c);
-  fn_827F6990((int)pvStack_6c,&iStack_58);
-  fn_827F9AB8(pvStack_6c);
-  fn_827F71F8((int)pvStack_6c,auStack_70,&iStack_60);
-  fn_828010F0(param_1,&fStack_64,auStack_40,0);
-  if (*(int *)(*(int *)(*param_1 + 0x24) + 0x18) != 0) {
-    fn_82800178(param_1,fStack_64,(void *)(uint)*(ushort *)((int)param_1 + 0xea),
-                *(int *)(*param_1 + 0x24),iStack_68,iStack_5c,(int)auStack_40,iStack_60,
-                auStack_70[0],in_stack_ffffff38);
-    uVar5 = (ulonglong)auStack_70[0];
-    if (*(int *)(*param_1 + 0x34) == 0) {
-      if (-1 < (longlong)(uVar5 - 1)) {
-        lVar7 = (uVar5 - 1) * 0x30;
-        do {
-          iVar2 = (int)lVar7;
-          lVar7 = lVar7 + -0x30;
-          *(undefined4 *)(iVar2 + iStack_68 + 0x2c) = 0;
-          uVar5 = uVar5 - 1;
-        } while (uVar5 != 0);
-      }
+    unsigned short count;
+    void *anim;
+    Bone_82800288 *bones;
+    float t;
+    int a7;
+    int a5_0;
+    int a5_1;
+    int a4_1;
+    char buf[0x18];
+
+    a7 = 0;
+    fn_82800E88(self, &anim);
+    fn_827F6950(anim, &bones);
+    fn_827F69C8(anim, &a4_1);
+    fn_827F6960(anim, &a5_0);
+    fn_827F6990(anim, &a5_1);
+    fn_827F9AB8(anim);
+    fn_827F71F8(anim, &count, &a7);
+    fn_828010F0(self, &t, buf, 0);
+    if (self->hdr->msg0->data != 0) {
+        fn_82800178(self, t, self->hdr->msg0, bones, a5_0, buf, a7, count, self->f_ea, self->f_f0);
+        if (self->hdr->mask != 0) {
+            float weights[2];
+            int i;
+            weights[0] = 0.0f;
+            weights[1] = 1.0f;
+            for (i = count - 1; i >= 0; i--) {
+                Bone_82800288 *b = &bones[i];
+                b->weight = weights[fn_828116B8(self->hdr->mask, i) != 0];
+            }
+        } else {
+            int i;
+            for (i = count - 1; i >= 0; i--) {
+                bones[i].weight = 0.0f;
+            }
+        }
     }
-    else {
-      lVar7 = uVar5 - 1;
-      aiStack_54[1] = 0;
-      aiStack_54[2] = 0x3f800000;
-      if (-1 < lVar7) {
-        lVar6 = lVar7 * 0x30;
-        do {
-          iVar2 = (int)lVar6 + iStack_68;
-          lVar3 = fn_828116B8(*(undefined4 *)(*param_1 + 0x34),lVar7);
-          lVar6 = lVar6 + -0x30;
-          lVar7 = lVar7 + -1;
-          *(int *)(iVar2 + 0x2c) = aiStack_54[(lVar3 != 0) + 1];
-        } while (-1 < lVar7);
-      }
+    {
+        Msg_82800288 *msg1 = self->hdr->msg1;
+        if (msg1->data != 0) {
+            int saved = self->f_bc;
+            self->f_bc = self->f_c0;
+            fn_82800178(self, t, msg1, (void *)a4_1, a5_1, buf, 0, 1,
+                        (unsigned short)(self->f_e4 + self->f_e6), self->f_f4);
+            self->f_bc = saved;
+        }
     }
-  }
-  iVar2 = *(int *)(*param_1 + 0x28);
-  if (*(int *)(iVar2 + 0x18) != 0) {
-    iVar1 = param_1[0x2f];
-    param_1[0x2f] = param_1[0x30];
-    fn_82800178(param_1,fStack_64,(void *)param_1[0x30],iVar2,aiStack_54[0],iStack_58,
-                (int)auStack_40,0,1,in_stack_ffffff38);
-    param_1[0x2f] = iVar1;
-  }
-  if (*(int *)(*(int *)(*param_1 + 0x2c) + 0x18) != 0) {
-    fn_82800178(param_1,fStack_64,(void *)(uint)*(ushort *)(param_1 + 0x3a),
-                *(int *)(*param_1 + 0x2c),param_1[0x28],0,(int)auStack_40,0,1,in_stack_ffffff38);
-  }
-  uVar4 = fn_827F9FD0((int)param_1);
-  if (uVar4 == 1) {
-    fn_827F6AC8(pvStack_6c);
-  }
-  return;
+    if (self->hdr->msg2->data != 0) {
+        fn_82800178(self, t, self->hdr->msg2, (void *)self->f_a0, 0, buf, 0, 1, self->f_e8, self->f_f8);
+    }
+    if (fn_827F9FD0(self) == 1) {
+        fn_827F6AC8(anim);
+    }
 }

@@ -1,118 +1,117 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct SkelVt_824DCBE8 {
+    void *fn00;
+    int (*fn04)(void *self);
+} SkelVt_824DCBE8;
 
-extern unsigned int DAT_831c3b00;
-extern unsigned int DAT_831c3b04;
-extern unsigned int DAT_831c3b44;
-extern unsigned int DAT_831c3b48;
-extern unsigned int DAT_831c3b4c;
-extern unsigned int DAT_831c3b84;
-extern void fn_824DC918();
-extern void fn_824DC998();
-extern int fn_824DCE20();
-extern int fn_824DD638();
-extern int fn_824DDEC8();
-extern int fn_824DE0C0();
-extern int fn_824DEAC8();
-extern int fn_824E00B8();
-extern int fn_82F50DA8();
+typedef struct Skel_824DCBE8 {
+    SkelVt_824DCBE8 *vt;
+} Skel_824DCBE8;
 
-/* WARNING: Inlined function: __savegprlr_26 */
-/* WARNING: Inlined function: __savefpr_28 */
-/* WARNING: Inlined function: __restfpr_28 */
+typedef struct Vec_824DCBE8 {
+    float x;
+    float y;
+    float z;
+    float w;
+} Vec_824DCBE8;
 
-void fn_824DCBE8(double param_1,double param_2,undefined4 *param_3,int *param_4)
+typedef struct Filter_824DCBE8 {
+    unsigned int data[8];
+} Filter_824DCBE8;
 
+typedef struct Obj_824DCBE8 {
+    int f00;
+    int f04;
+    unsigned int f08;
+    unsigned int f0c;
+    unsigned int f10;
+    Filter_824DCBE8 f14;
+    Filter_824DCBE8 f34;
+    int f54;
+} Obj_824DCBE8;
+
+typedef struct Cfg_824DCBE8 {
+    unsigned int pad00[4];
+    int f10;
+    int f14;
+    unsigned int pad18[15];
+    int f54;
+    unsigned int f58;
+    unsigned int f5c;
+    unsigned int pad60[13];
+    int f94;
+} Cfg_824DCBE8;
+
+extern Cfg_824DCBE8 lbl_831C3AF0;
+extern int fn_824E00B8(Skel_824DCBE8 *skel);
+extern Vec_824DCBE8 *fn_82F50DA8(Vec_824DCBE8 *out, Skel_824DCBE8 *skel, int joint, int space);
+extern void fn_824DC998(Filter_824DCBE8 *f, float dt);
+extern void fn_824DC918(Filter_824DCBE8 *f, float val);
+extern int fn_824DDEC8(Obj_824DCBE8 *self, Skel_824DCBE8 *skel, float a);
+extern int fn_824DD638(Obj_824DCBE8 *self, Skel_824DCBE8 *skel, float a, int hand);
+extern int fn_824DCE20(Obj_824DCBE8 *self, Skel_824DCBE8 *skel, float a);
+extern int fn_824DE0C0(Skel_824DCBE8 *skel, float a);
+extern int fn_824DEAC8(Obj_824DCBE8 *self, Skel_824DCBE8 *skel);
+
+void fn_824DCBE8(Obj_824DCBE8 *self, Skel_824DCBE8 *skel, float a, float b)
 {
-  int iVar1;
-  undefined4 uVar2;
-  int iVar3;
-  double dVar4;
-  double dVar5;
-  undefined1 auStack_70 [56];
-  
-  iVar1 = (**(code **)(*param_4 + 4))(param_4);
-  if (iVar1 == 0) {
-    *param_3 = 0;
-    param_3[1] = 0;
-  }
-  else {
-    iVar1 = (**(code **)(*param_4 + 4))(param_4);
-    if (iVar1 == 0) {
-      uVar2 = 0;
-    }
-    else {
-      uVar2 = fn_824E00B8(param_4);
-    }
-    param_3[0x15] = uVar2;
-    iVar1 = fn_82F50DA8(auStack_70,param_4,10,1);
-    dVar5 = (double)*(float *)(iVar1 + 4);
-    iVar1 = fn_82F50DA8(auStack_70,param_4,0xf,1);
-    dVar4 = (double)*(float *)(iVar1 + 4);
-    fn_824DC998(param_3 + 5,(float)param_2);
-    fn_824DC918(param_3 + 5,(float)dVar4);
-    fn_824DC998(param_3 + 0xd,(float)param_2);
-    fn_824DC918(param_3 + 0xd,(float)dVar5);
-    iVar3 = 0;
-    iVar1 = 0;
-    if (DAT_831c3b00 != 0) {
-      iVar1 = fn_824DDEC8(param_3,param_4,(float)param_1);
-    }
-    if (DAT_831c3b44 != 0) {
-      if (DAT_831c3b04 == 0) {
-        iVar3 = (**(code **)(*param_4 + 4))(param_4);
-        if (iVar3 == 0) {
-          iVar3 = 0;
+    Vec_824DCBE8 tmp;
+    float y1;
+    float y2;
+    int r1;
+    int r2;
+
+    if (skel->vt->fn04(skel) != 0) {
+        self->f54 = skel->vt->fn04(skel) ? fn_824E00B8(skel) : 0;
+        y1 = fn_82F50DA8(&tmp, skel, 10, 1)->y;
+        y2 = fn_82F50DA8(&tmp, skel, 15, 1)->y;
+        fn_824DC998(&self->f14, b);
+        fn_824DC918(&self->f14, y2);
+        fn_824DC998(&self->f34, b);
+        fn_824DC918(&self->f34, y1);
+
+        r2 = 0;
+        r1 = 0;
+        if (lbl_831C3AF0.f10 != 0) {
+            r1 = fn_824DDEC8(self, skel, a);
         }
-        else {
-          iVar3 = fn_824DCE20(param_1,param_3,param_4);
+        if (lbl_831C3AF0.f54 != 0) {
+            if (lbl_831C3AF0.f14 != 0) {
+                r2 = fn_824DD638(self, skel, a, self->f54);
+            } else if (skel->vt->fn04(skel) != 0) {
+                r2 = fn_824DCE20(self, skel, a);
+            } else {
+                r2 = 0;
+            }
         }
-      }
-      else {
-        iVar3 = fn_824DD638(param_1,param_3,param_4);
-      }
+
+        if (r1 != 0) {
+            self->f0c = 0;
+            self->f08++;
+        } else if (r2 != 0) {
+            self->f0c = 0;
+            self->f08++;
+        } else {
+            self->f08 = 0;
+            self->f0c++;
+        }
+
+        if (self->f04 != 0) {
+            if (self->f0c >= lbl_831C3AF0.f5c) {
+                self->f04 = 0;
+            }
+        } else {
+            if (self->f08 >= lbl_831C3AF0.f58) {
+                self->f04 = 1;
+            }
+        }
+
+        if (lbl_831C3AF0.f94 != 0) {
+            self->f00 = fn_824DE0C0(skel, a);
+        } else {
+            self->f00 = fn_824DEAC8(self, skel);
+        }
+    } else {
+        self->f00 = 0;
+        self->f04 = 0;
     }
-    if ((iVar1 == 0) && (iVar3 == 0)) {
-      param_3[2] = 0;
-      param_3[3] = param_3[3] + 1;
-    }
-    else {
-      param_3[3] = 0;
-      param_3[2] = param_3[2] + 1;
-    }
-    if (param_3[1] == 0) {
-      if (DAT_831c3b48 <= (uint)param_3[2]) {
-        param_3[1] = 1;
-      }
-    }
-    else if (DAT_831c3b4c <= (uint)param_3[3]) {
-      param_3[1] = 0;
-    }
-    if (DAT_831c3b84 == 0) {
-      uVar2 = fn_824DEAC8(param_3,param_4);
-    }
-    else {
-      uVar2 = fn_824DE0C0(param_1,param_4);
-    }
-    *param_3 = uVar2;
-  }
-  return;
 }

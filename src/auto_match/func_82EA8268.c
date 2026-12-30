@@ -1,253 +1,134 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Encoder_82EA8268 {
+    char pad0[0x564];
+    int stride; /* 0x564 */
+    char pad568[0xb0];
+    int rounding; /* 0x618 */
+    char pad61c[0x440];
+    void (*interpFn)(unsigned char *ref, int stride, unsigned char *dst, int dstStride, int fracX, int fracY,
+                     int rounding); /* 0xa5c */
+} Encoder_82EA8268;
 
-extern unsigned int lbl_831898B8;
+typedef int (*SadFn_82EA8268)(unsigned char *src, int srcStride, unsigned char *pred, int predStride);
 
-/* WARNING: Inlined function: __savegprlr_14 */
-/* WARNING: Inlined function: __restgprlr_14 */
+extern int lbl_831898B8[];
 
-void fn_82EA8268(int param_1,undefined8 param_2,longlong param_3,undefined8 param_4,
-                undefined8 param_5,int param_6,longlong param_7,longlong param_8)
-
+static __forceinline int absVal(int x)
 {
-  code *pcVar1;
-  uint uVar2;
-  int iVar3;
-  int iVar4;
-  uint uVar5;
-  ulonglong uVar6;
-  ulonglong uVar7;
-  ulonglong uVar8;
-  int iVar9;
-  ulonglong uVar10;
-  int iVar11;
-  uint uVar12;
-  ulonglong uVar13;
-  undefined4 uVar14;
-  ulonglong uVar15;
-  undefined4 uVar16;
-  ulonglong uVar17;
-  ulonglong uVar18;
-  int in_stack_00000054;
-  int in_stack_0000005c;
-  undefined4 in_stack_0000006c;
-  uint in_stack_00000084;
-  uint in_stack_0000008c;
-  int in_stack_00000094;
-  undefined4 *in_stack_0000009c;
-  undefined4 *in_stack_000000a4;
-  undefined4 *in_stack_000000ac;
-  int *in_stack_000000b4;
-  
-  uVar17 = (ulonglong)in_stack_00000084;
-  uVar8 = -(ulonglong)(param_7 != 0) & 0xfffffffffffffffd;
-  pcVar1 = (code *)*in_stack_0000009c;
-  uVar5 = -(uint)(param_8 != 0) & 3;
-  uVar15 = 0;
-  uVar13 = 0;
-  uVar10 = -(ulonglong)(in_stack_00000054 != 0) & 0xfffffffffffffffd;
-  uVar12 = -(uint)(in_stack_0000005c != 0) & 3;
-  iVar11 = (int)uVar10;
-  if ((int)uVar8 < 0) {
-    do {
-      uVar2 = *(uint *)(param_1 + 0x564);
-      if (iVar11 < 0) {
-        uVar6 = (ulonglong)((int)(uVar8 + in_stack_0000008c) >> 0x1f);
-        uVar6 = (uVar8 + in_stack_0000008c ^ uVar6) - uVar6;
-        uVar18 = uVar10;
-        do {
-          (**(code **)(param_1 + 0xa5c))
-                    ((param_3 - (ulonglong)uVar2) + -1,*(undefined4 *)(param_1 + 0x564),
-                     in_stack_0000006c,0x10,uVar18 & 3,uVar8 & 3,*(undefined4 *)(param_1 + 0x618));
-          iVar3 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10);
-          uVar7 = (ulonglong)((int)(uVar18 + uVar17) >> 0x1f);
-          uVar7 = (uVar18 + uVar17 ^ uVar7) - uVar7;
-          if (((int)uVar7 < 0x9f) && ((int)uVar6 < 0x9f)) {
-            iVar4 = *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar6 & 0xffffffff) << 2)) * 4 +
-                            in_stack_00000094) +
-                    *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar7 & 0xffffffff) << 2)) * 4 +
-                            in_stack_00000094);
-          }
-          else {
-            iVar4 = *(int *)(in_stack_00000094 + 0x14) << 1;
-          }
-          if (iVar4 + iVar3 < param_6) {
-            uVar13 = uVar8;
-            uVar15 = uVar18;
-            param_6 = iVar4 + iVar3;
-          }
-          uVar18 = uVar18 + 1;
-        } while ((longlong)uVar18 < 0);
-      }
-      uVar2 = *(uint *)(param_1 + 0x564);
-      uVar6 = 0;
-      uVar18 = (ulonglong)((int)(uVar8 + in_stack_0000008c) >> 0x1f);
-      uVar18 = (uVar8 + in_stack_0000008c ^ uVar18) - uVar18;
-      do {
-        (**(code **)(param_1 + 0xa5c))
-                  (param_3 - (ulonglong)uVar2,*(undefined4 *)(param_1 + 0x564),in_stack_0000006c,
-                   0x10,uVar6 & 3,uVar8 & 3,*(undefined4 *)(param_1 + 0x618));
-        iVar3 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10);
-        uVar7 = (ulonglong)((int)(uVar6 + uVar17) >> 0x1f);
-        uVar7 = (uVar6 + uVar17 ^ uVar7) - uVar7;
-        if (((int)uVar7 < 0x9f) && ((int)uVar18 < 0x9f)) {
-          iVar4 = *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar18 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094) +
-                  *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar7 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094);
+    return x < 0 ? -x : x;
+}
+
+static __forceinline int mvCost(int x, int y, int mvBaseX, int mvBaseY, const int *costTable)
+{
+    int ax = absVal(x + mvBaseX);
+    int ay = absVal(y + mvBaseY);
+    if (ax <= 158 && ay <= 158) {
+        return costTable[lbl_831898B8[ay]] + costTable[lbl_831898B8[ax]];
+    }
+    return costTable[5] * 2;
+}
+
+void fn_82EA8268(Encoder_82EA8268 *enc, unsigned char *src, unsigned char *ref, int unused4, int unused5,
+                 int bestCost, int canGoUp, int canGoDown, int canGoLeft, int canGoRight, int unused11,
+                 unsigned char *tmpBuf, int unused13, int unused14, int mvBaseX, int mvBaseY,
+                 const int *costTable, SadFn_82EA8268 *sadFnPtr, int *outX, int *outY, int *outBestCost)
+{
+    SadFn_82EA8268 sadFn = *sadFnPtr;
+    int bestX = 0;
+    int bestY = 0;
+    int minY = canGoUp ? -3 : 0;
+    int minX = canGoLeft ? -3 : 0;
+    int maxY = canGoDown ? 3 : 0;
+    int maxX = canGoRight ? 3 : 0;
+    int x;
+    int y;
+
+    y = minY;
+    if (minY < 0)
+        for (; y < 0; y++) {
+            unsigned char *refPtr = ref - enc->stride - 1;
+            for (x = minX; x < 0; x++) {
+                int sad;
+                int cost;
+                enc->interpFn(refPtr, enc->stride, tmpBuf, 16, x & 3, y & 3, enc->rounding);
+                sad = sadFn(src, 16, tmpBuf, 16);
+                cost = mvCost(x, y, mvBaseX, mvBaseY, costTable) + sad;
+                if (cost < bestCost) {
+                    bestCost = cost;
+                    bestX = x;
+                    bestY = y;
+                }
+            }
+            refPtr = ref - enc->stride;
+            for (x = 0; x <= maxX; x++) {
+                int sad;
+                int cost;
+                enc->interpFn(refPtr, enc->stride, tmpBuf, 16, x & 3, y & 3, enc->rounding);
+                sad = sadFn(src, 16, tmpBuf, 16);
+                cost = mvCost(x, y, mvBaseX, mvBaseY, costTable) + sad;
+                if (cost < bestCost) {
+                    bestCost = cost;
+                    bestX = x;
+                    bestY = y;
+                }
+            }
         }
-        else {
-          iVar4 = *(int *)(in_stack_00000094 + 0x14) << 1;
+
+    {
+        unsigned char *refLeft = ref - 1;
+        for (x = minX; x < 0; x++) {
+            int sad;
+            int cost;
+            enc->interpFn(refLeft, enc->stride, tmpBuf, 16, x & 3, 0, enc->rounding);
+            sad = sadFn(src, 16, tmpBuf, 16);
+            cost = mvCost(x, 0, mvBaseX, mvBaseY, costTable) + sad;
+            if (cost < bestCost) {
+                bestCost = cost;
+                bestX = x;
+                bestY = 0;
+            }
         }
-        if (iVar4 + iVar3 < param_6) {
-          uVar13 = uVar8;
-          uVar15 = uVar6;
-          param_6 = iVar4 + iVar3;
+        for (x = 1; x <= maxX; x++) {
+            int sad;
+            int cost;
+            enc->interpFn(ref, enc->stride, tmpBuf, 16, x & 3, 0, enc->rounding);
+            sad = sadFn(src, 16, tmpBuf, 16);
+            cost = mvCost(x, 0, mvBaseX, mvBaseY, costTable) + sad;
+            if (cost < bestCost) {
+                bestCost = cost;
+                bestX = x;
+                bestY = 0;
+            }
         }
-        uVar6 = uVar6 + 1;
-      } while ((int)uVar6 <= (int)uVar12);
-      uVar8 = uVar8 + 1;
-    } while ((longlong)uVar8 < 0);
-  }
-  iVar3 = (int)in_stack_0000008c >> 0x1f;
-  if (iVar11 < 0) {
-    uVar18 = ((ulonglong)in_stack_0000008c ^ (longlong)iVar3) - (longlong)iVar3;
-    uVar8 = uVar10;
-    do {
-      (**(code **)(param_1 + 0xa5c))
-                (param_3 + -1,*(undefined4 *)(param_1 + 0x564),in_stack_0000006c,0x10,uVar8 & 3,0,
-                 *(undefined4 *)(param_1 + 0x618));
-      iVar4 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10);
-      uVar6 = (ulonglong)((int)(uVar8 + uVar17) >> 0x1f);
-      uVar6 = (uVar8 + uVar17 ^ uVar6) - uVar6;
-      if (((int)uVar6 < 0x9f) && ((int)uVar18 < 0x9f)) {
-        iVar9 = *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar18 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094) +
-                *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar6 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094);
-      }
-      else {
-        iVar9 = *(int *)(in_stack_00000094 + 0x14) << 1;
-      }
-      if (iVar9 + iVar4 < param_6) {
-        uVar13 = 0;
-        uVar15 = uVar8;
-        param_6 = iVar9 + iVar4;
-      }
-      uVar8 = uVar8 + 1;
-    } while ((longlong)uVar8 < 0);
-  }
-  uVar8 = 1;
-  if (uVar12 != 0) {
-    uVar18 = ((ulonglong)in_stack_0000008c ^ (longlong)iVar3) - (longlong)iVar3;
-    do {
-      (**(code **)(param_1 + 0xa5c))
-                (param_3,*(undefined4 *)(param_1 + 0x564),in_stack_0000006c,0x10,uVar8 & 3,0,
-                 *(undefined4 *)(param_1 + 0x618));
-      iVar3 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10);
-      uVar6 = (ulonglong)((int)(uVar8 + uVar17) >> 0x1f);
-      uVar6 = (uVar8 + uVar17 ^ uVar6) - uVar6;
-      if (((int)uVar6 < 0x9f) && ((int)uVar18 < 0x9f)) {
-        iVar4 = *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar18 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094) +
-                *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar6 & 0xffffffff) << 2)) * 4 +
-                        in_stack_00000094);
-      }
-      else {
-        iVar4 = *(int *)(in_stack_00000094 + 0x14) << 1;
-      }
-      if (iVar4 + iVar3 < param_6) {
-        uVar13 = 0;
-        uVar15 = uVar8;
-        param_6 = iVar4 + iVar3;
-      }
-      uVar8 = uVar8 + 1;
-    } while ((int)uVar8 <= (int)uVar12);
-  }
-  uVar14 = (undefined4)uVar13;
-  uVar16 = (undefined4)uVar15;
-  uVar8 = 1;
-  if (uVar5 != 0) {
-    do {
-      if (iVar11 < 0) {
-        uVar6 = (ulonglong)((int)(uVar8 + in_stack_0000008c) >> 0x1f);
-        uVar6 = (uVar8 + in_stack_0000008c ^ uVar6) - uVar6;
-        uVar18 = uVar10;
-        do {
-          (**(code **)(param_1 + 0xa5c))
-                    (param_3 + -1,*(undefined4 *)(param_1 + 0x564),in_stack_0000006c,0x10,uVar18 & 3
-                     ,uVar8 & 3,*(undefined4 *)(param_1 + 0x618));
-          iVar3 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10);
-          uVar7 = (ulonglong)((int)(uVar18 + uVar17) >> 0x1f);
-          uVar7 = (uVar18 + uVar17 ^ uVar7) - uVar7;
-          if (((int)uVar7 < 0x9f) && ((int)uVar6 < 0x9f)) {
-            iVar4 = *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar6 & 0xffffffff) << 2)) * 4 +
-                            in_stack_00000094) +
-                    *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar7 & 0xffffffff) << 2)) * 4 +
-                            in_stack_00000094);
-          }
-          else {
-            iVar4 = *(int *)(in_stack_00000094 + 0x14) << 1;
-          }
-          if (iVar4 + iVar3 < param_6) {
-            uVar13 = uVar8;
-            uVar15 = uVar18;
-            param_6 = iVar4 + iVar3;
-          }
-          uVar18 = uVar18 + 1;
-        } while ((longlong)uVar18 < 0);
-      }
-      uVar6 = 0;
-      uVar18 = (ulonglong)((int)(uVar8 + in_stack_0000008c) >> 0x1f);
-      uVar18 = (uVar8 + in_stack_0000008c ^ uVar18) - uVar18;
-      do {
-        (**(code **)(param_1 + 0xa5c))
-                  (param_3,*(undefined4 *)(param_1 + 0x564),in_stack_0000006c,0x10,uVar6 & 3,
-                   uVar8 & 3,*(undefined4 *)(param_1 + 0x618));
-        iVar3 = (*pcVar1)(param_2,0x10,in_stack_0000006c,0x10);
-        uVar7 = (ulonglong)((int)(uVar6 + uVar17) >> 0x1f);
-        uVar7 = (uVar6 + uVar17 ^ uVar7) - uVar7;
-        if (((int)uVar7 < 0x9f) && ((int)uVar18 < 0x9f)) {
-          iVar4 = *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar18 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094) +
-                  *(int *)(*(int *)((int)&lbl_831898B8 + (int)((uVar7 & 0xffffffff) << 2)) * 4 +
-                          in_stack_00000094);
+
+        for (y = 1; y <= maxY; y++) {
+            for (x = minX; x < 0; x++) {
+                int sad;
+                int cost;
+                enc->interpFn(refLeft, enc->stride, tmpBuf, 16, x & 3, y & 3, enc->rounding);
+                sad = sadFn(src, 16, tmpBuf, 16);
+                cost = mvCost(x, y, mvBaseX, mvBaseY, costTable) + sad;
+                if (cost < bestCost) {
+                    bestCost = cost;
+                    bestX = x;
+                    bestY = y;
+                }
+            }
+            for (x = 0; x <= maxX; x++) {
+                int sad;
+                int cost;
+                enc->interpFn(ref, enc->stride, tmpBuf, 16, x & 3, y & 3, enc->rounding);
+                sad = sadFn(src, 16, tmpBuf, 16);
+                cost = mvCost(x, y, mvBaseX, mvBaseY, costTable) + sad;
+                if (cost < bestCost) {
+                    bestCost = cost;
+                    bestX = x;
+                    bestY = y;
+                }
+            }
         }
-        else {
-          iVar4 = *(int *)(in_stack_00000094 + 0x14) << 1;
-        }
-        if (iVar4 + iVar3 < param_6) {
-          uVar13 = uVar8;
-          uVar15 = uVar6;
-          param_6 = iVar4 + iVar3;
-        }
-        uVar6 = uVar6 + 1;
-      } while ((int)uVar6 <= (int)uVar12);
-      uVar14 = (undefined4)uVar13;
-      uVar16 = (undefined4)uVar15;
-      uVar8 = uVar8 + 1;
-    } while ((int)uVar8 <= (int)uVar5);
-  }
-  *in_stack_000000a4 = uVar16;
-  *in_stack_000000ac = uVar14;
-  *in_stack_000000b4 = param_6;
-  return;
+    }
+
+    *outX = bestX;
+    *outY = bestY;
+    *outBestCost = bestCost;
 }

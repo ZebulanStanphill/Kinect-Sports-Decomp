@@ -23,6 +23,7 @@ int fn_824D6F28(Object_824D6F28 *self, float *out)
     Trigger_824D6F28 *second = self->second;
     int firstPending = 0;
     int secondPending = 0;
+    int anyPending;
     float firstValue;
     float secondValue;
 
@@ -34,19 +35,20 @@ int fn_824D6F28(Object_824D6F28 *self, float *out)
         secondPending = 1;
         second->pending = 0;
     }
-    if (!firstPending && !secondPending) {
-        return 0;
-    }
-    firstValue = GetValue(self->first);
-    secondValue = GetValue(self->second);
-    if (firstPending) {
-        if (secondPending) {
-            *out = fabs(firstValue) > fabs(secondValue) ? firstValue : secondValue;
-        } else {
-            *out = firstValue;
+    anyPending = firstPending || secondPending;
+    if (anyPending) {
+        firstValue = GetValue(self->first);
+        secondValue = GetValue(self->second);
+        if (firstPending) {
+            if (secondPending) {
+                *out = fabs(firstValue) > fabs(secondValue) ? firstValue : secondValue;
+            } else {
+                *out = firstValue;
+            }
+        } else if (secondPending) {
+            *out = secondValue;
         }
-    } else if (secondPending) {
-        *out = secondValue;
+        return 1;
     }
-    return 1;
+    return 0;
 }

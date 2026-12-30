@@ -1,161 +1,195 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct StringNode_826CEFC8 {
+    char *data;
+    unsigned int pad04;
+    int refCount;
+} StringNode_826CEFC8;
 
-extern int fn_8267B890();
-extern int fn_82681728();
-extern void fn_82681838();
-extern int fn_826824B0();
-extern unsigned int fn_82693A98();
-extern void fn_826944C8();
-extern void fn_82696480();
-extern void fn_82696BC8();
-extern int fn_82698D50();
-extern int fn_8269AEB8();
-extern int fn_8269FD90();
-extern int fn_826A87D8();
-extern int fn_826CD928();
-extern unsigned int * fn_827403B0();
+typedef struct String_826CEFC8 {
+    StringNode_826CEFC8 *node;
+} String_826CEFC8;
 
-/* WARNING: Inlined function: __savegprlr_24 */
+typedef struct Vtable10_826CEFC8 {
+    void *pad00[4];
+    unsigned char (*getMember)(void *self, void *env, String_826CEFC8 *name, void *out);
+    void *pad14[6];
+    unsigned char (*getMemberRaw)(void *self, void *ctx, String_826CEFC8 *name, void *out);
+} Vtable10_826CEFC8;
 
-bool fn_826CEFC8(ulonglong param_1,int param_2,int *param_3,int *param_4,undefined8 param_5)
+typedef struct AsObj_826CEFC8 {
+    void *pad00[4];
+    Vtable10_826CEFC8 *vt10;
+} AsObj_826CEFC8;
 
+typedef struct MovieRoot_826CEFC8 {
+    unsigned int pad00[0x134 / 4];
+    StringNode_826CEFC8 *protoName;
+    unsigned int pad138[(0x254 - 0x138) / 4];
+    unsigned int stringMgr;
+    unsigned int pad258[(0x288 - 0x258) / 4];
+    void *heap;
+} MovieRoot_826CEFC8;
+
+typedef struct Env_826CEFC8 {
+    unsigned int pad00[0x78 / 4];
+    MovieRoot_826CEFC8 *root;
+} Env_826CEFC8;
+
+typedef struct Ctx_826CEFC8 {
+    MovieRoot_826CEFC8 *root;
+} Ctx_826CEFC8;
+
+typedef struct CharVt_826CEFC8 {
+    void *pad00[0x5c / 4];
+    Env_826CEFC8 *(*getEnv)(void *self);
+    void *pad60[(0x100 - 0x60) / 4];
+    unsigned char (*getStdMember)(void *self, int id, void *out, int flag);
+} CharVt_826CEFC8;
+
+typedef struct Char_826CEFC8 {
+    CharVt_826CEFC8 *vt;
+    unsigned int pad04[(0x6c - 0x04) / 4];
+    AsObj_826CEFC8 *proto;
+    unsigned int pad70[(0xa8 - 0x70) / 4];
+    unsigned char membersA8[0xd0 - 0xa8];
+    unsigned char membersD0[0x148 - 0xd0];
+    unsigned char members148[0x1a8 - 0x148];
+    int f1a8;
+    unsigned int pad1ac;
+    int f1b0;
+} Char_826CEFC8;
+
+typedef struct Visitor_826CEFC8 {
+    String_826CEFC8 *name;
+    void *out;
+    unsigned int f08;
+    unsigned int f0c;
+    unsigned int f10;
+    unsigned int f14;
+} Visitor_826CEFC8;
+
+extern unsigned char fn_8269AEB8(String_826CEFC8 *name, void *unused);
+extern int fn_8269FD90(Char_826CEFC8 *self, String_826CEFC8 *name);
+extern void fn_82681728(String_826CEFC8 *out, void *mgr, const char *str);
+extern void fn_82681838(void *val, String_826CEFC8 *str);
+extern void fn_826944C8(StringNode_826CEFC8 *node);
+extern void *fn_8267B890(void *heap, unsigned int size, int flag);
+
+static __forceinline void *AllocObj(void *h, unsigned int sz)
 {
-  bool bVar1;
-  bool bVar2;
-  uint uVar4;
-  int *piVar5;
-  undefined8 uVar3;
-  char cVar8;
-  int iVar6;
-  void *pvVar7;
-  longlong lVar9;
-  void *pvVar10;
-  char acStack_70 [4];
-  void *apvStack_6c [3];
-  int *piStack_60;
-  void *pvStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  
-  uVar4 = fn_8269AEB8(param_4,(void *)0x0);
-  pvVar10 = (void *)param_5;
-  piVar5 = (int *)param_1;
-  if ((uVar4 & 0xff) == 0) {
-LAB_826cf130:
-    if (((param_2 != 0) && (*param_4 == *(int *)(*(int *)(param_2 + 0x78) + 0x134))) ||
-       ((param_3 != (int *)0x0 && (*param_4 == *(int *)(*param_3 + 0x134))))) {
-      fn_82696BC8(pvVar10,(void *)piVar5[0x1b]);
-      return true;
-    }
-    if (piVar5[0x6c] != 0) {
-      fn_826CD928(apvStack_6c,piVar5[0x6c],0);
-      bVar2 = false;
-      if (((param_2 != 0) &&
-          (cVar8 = (**(code **)(*(int *)(piVar5[0x6c] + 0x10) + 0x10))
-                             (piVar5[0x6c] + 0x10,param_2,param_4,param_5), cVar8 != '\0')) ||
-         ((param_3 != (int *)0x0 &&
-          (cVar8 = (**(code **)(*(int *)(piVar5[0x6c] + 0x10) + 0x2c))
-                             (piVar5[0x6c] + 0x10,param_3,param_4,param_5), cVar8 != '\0')))) {
-        bVar2 = true;
-      }
-      pvVar7 = apvStack_6c[0];
-      fn_826CD928(apvStack_6c,piVar5[0x6c],apvStack_6c[0]);
-      if (apvStack_6c[0] != (void *)0x0) {
-        fn_826824B0();
-      }
-      bVar1 = pvVar7 != (void *)0x0;
-      if (bVar2) goto joined_r0x826cf120;
-      if (bVar1) {
-        fn_826824B0(pvVar7);
-      }
-    }
-    lVar9 = fn_82698D50(param_1 + 0xa8,param_1 + 0x148,param_4);
-    if (lVar9 == 0) {
-      iVar6 = piVar5[0x1b];
-      if ((iVar6 == 0) ||
-         (((param_2 == 0 ||
-           (cVar8 = (**(code **)(*(int *)(iVar6 + 0x10) + 0x10))
-                              (iVar6 + 0x10,param_2,param_4,param_5), cVar8 == '\0')) &&
-          ((param_3 == (int *)0x0 ||
-           (cVar8 = (**(code **)(*(int *)(iVar6 + 0x10) + 0x2c))
-                              (iVar6 + 0x10,param_3,param_4,param_5), cVar8 == '\0')))))) {
-        uVar4 = fn_82693A98(param_4);
-        if ((uVar4 != 0) && (**(char **)*param_4 == '_')) {
-          uStack_58 = 0;
-          uStack_54 = 0;
-          uStack_50 = 0;
-          uStack_4c = 0;
-          piStack_60 = param_4;
-          pvStack_5c = pvVar10;
-          fn_826A87D8(acStack_70,param_1 + 0xd0,&piStack_60);
-          if (acStack_70[0] != '\0') {
-            return acStack_70[0] == '\x01';
-          }
+    return fn_8267B890(h, sz, 0);
+}
+
+extern void *fn_827403B0(void *mem, Env_826CEFC8 *env, Char_826CEFC8 *self);
+extern void fn_82696BC8(void *val, void *obj);
+extern void fn_826824B0(void *obj);
+extern void fn_826CD928(void **out, AsObj_826CEFC8 *obj, void *val);
+extern void *fn_82698D50(void *a, void *b, String_826CEFC8 *name);
+extern void fn_82696480(void *val, void *prop);
+extern unsigned int fn_82693A98(String_826CEFC8 *name);
+extern void fn_826A87D8(unsigned char *out, void *table, Visitor_826CEFC8 *vis);
+
+unsigned char fn_826CEFC8(Char_826CEFC8 *self, Env_826CEFC8 *env, Ctx_826CEFC8 *ctx, String_826CEFC8 *name,
+                          void *out)
+{
+    if (fn_8269AEB8(name, 0) != 0) {
+        int id = fn_8269FD90(self, name);
+        if (self->vt->getStdMember(self, id, out, 0) != 0) {
+            return 1;
         }
-        return false;
-      }
-    }
-    else {
-      fn_82696480(pvVar10,(void *)lVar9);
-    }
-  }
-  else {
-    uVar3 = fn_8269FD90(param_1,param_4);
-    cVar8 = (**(code **)(*piVar5 + 0x100))(param_1,uVar3,param_5,0);
-    if (cVar8 != '\0') {
-      return true;
-    }
-    if ((int)uVar3 != 0x23) {
-      if (((int)uVar3 == 0x6a) && (-1 < piVar5[0x6a])) {
-        iVar6 = (**(code **)(*piVar5 + 0x5c))(param_1);
-        fn_82681728(apvStack_6c,(ulonglong)*(uint *)(iVar6 + 0x78) + 0x254,0xffffffff8200c060);
-        fn_82681838(pvVar10,apvStack_6c);
-        lVar9 = (ulonglong)*(uint *)((int)apvStack_6c[0] + 8) - 1;
-        *(int *)((int)apvStack_6c[0] + 8) = (int)lVar9;
-        if (lVar9 != 0) {
-          return true;
+        if (id != 0x23) {
+            if (id == 0x6a && self->f1a8 >= 0) {
+                String_826CEFC8 ver;
+                StringNode_826CEFC8 *node;
+                Env_826CEFC8 *e = self->vt->getEnv(self);
+                fn_82681728(&ver, &e->root->stringMgr, "XBOX360 8,0,0,0");
+                fn_82681838(out, &ver);
+                node = ver.node;
+                if (--node->refCount == 0) {
+                    fn_826944C8(node);
+                }
+                return 1;
+            }
+        } else {
+            void *mem = AllocObj(self->vt->getEnv(self)->root->heap, 0x44);
+            void *obj = mem ? fn_827403B0(mem, self->vt->getEnv(self), self) : 0;
+            fn_82696BC8(out, obj);
+            if (obj != 0) {
+                fn_826824B0(obj);
+            }
+            return 1;
         }
-        fn_826944C8((int)apvStack_6c[0]);
-        return true;
-      }
-      goto LAB_826cf130;
     }
-    iVar6 = (**(code **)(*piVar5 + 0x5c))(param_1);
-    pvVar7 = (void *)fn_8267B890(*(void **)(*(int *)(iVar6 + 0x78) + 0x288),0x44);
-    if (pvVar7 == (void *)0x0) {
-      pvVar7 = (void *)0x0;
+
+    if ((env != 0 && name->node == env->root->protoName) ||
+        (ctx != 0 && name->node == ctx->root->protoName)) {
+        fn_82696BC8(out, self->proto);
+        return 1;
     }
-    else {
-      iVar6 = (**(code **)(*piVar5 + 0x5c))(param_1);
-      pvVar7 = fn_827403B0(pvVar7,iVar6,param_1);
+
+    if (self->f1b0 != 0) {
+        void *saved;
+        void *prev;
+        unsigned char found;
+
+        fn_826CD928(&saved, (AsObj_826CEFC8 *)self->f1b0, 0);
+        found = 0;
+        if ((env != 0 &&
+             ((AsObj_826CEFC8 *)self->f1b0)
+                     ->vt10->getMember(&((AsObj_826CEFC8 *)self->f1b0)->vt10, env, name, out) != 0) ||
+            (ctx != 0 &&
+             ((AsObj_826CEFC8 *)self->f1b0)
+                     ->vt10->getMemberRaw(&((AsObj_826CEFC8 *)self->f1b0)->vt10, ctx, name, out) != 0)) {
+            found = 1;
+        }
+        prev = saved;
+        fn_826CD928(&saved, (AsObj_826CEFC8 *)self->f1b0, prev);
+        if (saved != 0) {
+            fn_826824B0(saved);
+        }
+        if (found != 0) {
+            if (prev != 0) {
+                fn_826824B0(prev);
+            }
+            return 1;
+        }
+        if (prev != 0) {
+            fn_826824B0(prev);
+        }
     }
-    fn_82696BC8(pvVar10,pvVar7);
-    bVar1 = pvVar7 != (void *)0x0;
-joined_r0x826cf120:
-    if (bVar1) {
-      fn_826824B0(pvVar7);
+
+    {
+        void *prop = fn_82698D50(self->membersA8, self->members148, name);
+        if (prop != 0) {
+            fn_82696480(out, prop);
+            return 1;
+        }
     }
-  }
-  return true;
+
+    {
+        AsObj_826CEFC8 *proto = self->proto;
+        if (proto != 0) {
+            if ((env != 0 && proto->vt10->getMember(&proto->vt10, env, name, out) != 0) ||
+                (ctx != 0 && proto->vt10->getMemberRaw(&proto->vt10, ctx, name, out) != 0)) {
+                return 1;
+            }
+        }
+    }
+
+    if (fn_82693A98(name) != 0 && name->node->data[0] == '_') {
+        unsigned char res;
+        Visitor_826CEFC8 vis;
+
+        vis.name = name;
+        vis.out = out;
+        vis.f08 = 0;
+        vis.f0c = 0;
+        vis.f10 = 0;
+        vis.f14 = 0;
+        fn_826A87D8(&res, self->membersD0, &vis);
+        if (res != 0) {
+            return res == 1;
+        }
+    }
+
+    return 0;
 }

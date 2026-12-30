@@ -1,220 +1,163 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Guid_82C15150 {
+    unsigned int data1;
+    unsigned short data2;
+    unsigned short data3;
+    unsigned char data4[8];
+} Guid_82C15150;
 
-extern int LZCOUNT();
-extern int fn_82C038C8();
-extern int fn_82C130C0();
-extern int fn_82C13690();
-extern unsigned int lbl_820ED098;
-extern unsigned int lbl_820ED0A8;
-extern unsigned int lbl_820ED0C8;
-extern double lbl_820ED0D8;
-extern unsigned int lbl_82154B18;
-extern unsigned int lbl_82154B28;
+typedef struct ObjectSize_82C15150 {
+    unsigned int low;
+    unsigned int high;
+} ObjectSize_82C15150;
 
-/* WARNING: Inlined function: __savegprlr_17 */
+typedef struct SubEntry_82C15150 {
+    unsigned short value;
+    unsigned short pad;
+    int isMatch;
+} SubEntry_82C15150;
 
-int fn_82C15150(longlong *param_1,int param_2,undefined8 param_3,int param_4)
+typedef struct Entry_82C15150 {
+    unsigned short streamNum;
+    unsigned short pad;
+    SubEntry_82C15150 items[4];
+} Entry_82C15150;
 
+typedef struct Reader_82C15150 {
+    unsigned __int64 pos;
+    char pad8[0x20];
+    unsigned __int64 limit;
+    char pad30[0xc0];
+    unsigned short numEntries;
+    unsigned short padF2;
+    Entry_82C15150 entries[4];
+} Reader_82C15150;
+
+#define LOAD_DWORD(value, p)                                                                                 \
+    {                                                                                                        \
+        (value) = (((unsigned int)(p)[3] * 256 + (p)[2]) * 256 + (p)[1]) * 256 + (p)[0];                     \
+        (p) += 4;                                                                                            \
+    }
+
+#define LOAD_WORD(value, p)                                                                                  \
+    {                                                                                                        \
+        (value) = (unsigned short)((p)[1] * 256 + (p)[0]);                                                   \
+        (p) += 2;                                                                                            \
+    }
+
+#define LOAD_BYTE(value, p)                                                                                  \
+    {                                                                                                        \
+        (value) = *(p);                                                                                      \
+        (p) += 1;                                                                                            \
+    }
+
+extern const Guid_82C15150 lbl_820ED0C8;
+extern const Guid_82C15150 lbl_82154B18;
+extern const Guid_82C15150 lbl_820ED098;
+extern unsigned int fn_82C038C8(Reader_82C15150 *stream, unsigned __int64 offset, unsigned int size,
+                                unsigned char **data);
+extern int fn_82C130C0(Reader_82C15150 *r, Guid_82C15150 *id, ObjectSize_82C15150 *objSize,
+                       unsigned int offset);
+extern int fn_82C13690(Reader_82C15150 *r, unsigned int size, void *context);
+extern int memcmp(const void *a, const void *b, unsigned int n);
+
+int fn_82C15150(Reader_82C15150 *r, unsigned int size, void *context, unsigned int offset)
 {
-  byte bVar1;
-  byte bVar2;
-  ulonglong uVar3;
-  int iVar4;
-  uint uVar5;
-  int iVar6;
-  byte *pbVar7;
-  longlong lVar8;
-  double *pdVar9;
-  byte *pbVar11;
-  longlong lVar10;
-  uint uVar12;
-  uint uVar13;
-  uint uVar14;
-  int iVar15;
-  byte *apbStack_b0 [4];
-  int iStack_a0;
-  short sStack_9c;
-  short sStack_9a;
-  byte bStack_98;
-  byte bStack_97;
-  byte bStack_96;
-  byte bStack_95;
-  byte bStack_94;
-  byte bStack_93;
-  byte bStack_92;
-  byte bStack_91;
-  byte abStack_90 [16];
-  
-  apbStack_b0[0] = (byte *)0x0;
-  if (param_1 == (longlong *)0x0) {
-    return 2;
-  }
-  uVar13 = param_2 - 0x18;
-  uVar12 = param_4 + 0x18;
-  if (uVar13 < 0x32) {
-    return 3;
-  }
-  uVar3 = (ulonglong)uVar12;
-  iVar4 = fn_82C038C8(param_1,uVar3 + *param_1 + 0x30,2,apbStack_b0);
-  if (iVar4 != 2) {
-    return 3;
-  }
-  if (apbStack_b0[0] == (byte *)0x0) {
-    return 3;
-  }
-  bVar1 = apbStack_b0[0][1];
-  bVar2 = *apbStack_b0[0];
-  if (uVar13 < 0x40) {
-    return 3;
-  }
-  apbStack_b0[0] = apbStack_b0[0] + 2;
-  iVar4 = fn_82C038C8(param_1,uVar3 + *param_1 + 0x3c,4,apbStack_b0);
-  if (iVar4 != 4) {
-    return 3;
-  }
-  if (apbStack_b0[0] == (byte *)0x0) {
-    return 3;
-  }
-  uVar14 = 0x40;
-  pbVar7 = apbStack_b0[0] + 4;
-  iVar4 = (uint)apbStack_b0[0][1] * 0x100 + (uint)*apbStack_b0[0];
-  uVar5 = (uint)apbStack_b0[0][3] * 0x100 + (uint)apbStack_b0[0][2];
-  apbStack_b0[0] = pbVar7;
-  if ((iVar4 != 0) && (iVar15 = 0, iVar4 != 0)) {
-    do {
-      if (uVar13 < uVar14 + 4) {
+    unsigned char *data = 0;
+    unsigned int avail;
+    unsigned int base;
+    unsigned int pos;
+    unsigned short streamNum;
+    unsigned short count1;
+    unsigned short count2;
+    int i;
+
+    if (!r) {
+        return 2;
+    }
+
+    avail = size - 24;
+    base = offset + 24;
+    if (avail < 50 || fn_82C038C8(r, r->pos + base + 48, 2, &data) != 2 || !data) {
         return 3;
-      }
-      iVar6 = fn_82C038C8(param_1,(uVar14 + 2) + uVar3 + *param_1,2,apbStack_b0);
-      if (iVar6 != 2) {
+    }
+    LOAD_WORD(streamNum, data);
+
+    if (avail < 64 || fn_82C038C8(r, r->pos + base + 60, 4, &data) != 4 || !data) {
         return 3;
-      }
-      if (apbStack_b0[0] == (byte *)0x0) {
-        return 3;
-      }
-      pbVar7 = apbStack_b0[0] + 2;
-      iVar15 = iVar15 + 1;
-      uVar14 = (uint)apbStack_b0[0][1] * 0x100 + (uint)*apbStack_b0[0] + uVar14 + 2 + 2;
-      apbStack_b0[0] = pbVar7;
-    } while (iVar15 < iVar4);
-  }
-  if (uVar5 != 0) {
-    if (*(ushort *)(param_1 + 0x1e) == 4) {
-      return 1;
     }
-    if (4 < uVar5) {
-      return 1;
-    }
-    iVar4 = 0;
-    *(ushort *)((int)param_1 + (uint)*(ushort *)(param_1 + 0x1e) * 0x24 + 0xf4) =
-         (ushort)bVar1 * 0x100 + (ushort)bVar2;
-    if (uVar5 != 0) {
-      iVar15 = 0;
-      do {
-        if (uVar13 < uVar14 + 0x16) {
-          return 3;
+    LOAD_WORD(count1, data);
+    LOAD_WORD(count2, data);
+    pos = 64;
+
+    if (count1 != 0) {
+        for (i = 0; i < (int)count1; i++) {
+            unsigned short len;
+            pos += 2;
+            if (pos + 2 > avail || fn_82C038C8(r, r->pos + base + pos, 2, &data) != 2 || !data) {
+                return 3;
+            }
+            LOAD_WORD(len, data);
+            pos += 2 + len;
         }
-        iVar6 = fn_82C038C8(param_1,uVar14 + uVar3 + *param_1,0x16,apbStack_b0);
-        if (iVar6 != 0x16) {
-          return 3;
+    }
+
+    if (count2 != 0) {
+        int n = count2;
+        if (r->numEntries == 4) {
+            return 1;
         }
-        if (apbStack_b0[0] == (byte *)0x0) {
-          return 3;
+        if (n > 4) {
+            return 1;
         }
-        pbVar7 = (byte *)&iStack_a0;
-        iStack_a0 = (((uint)apbStack_b0[0][3] * 0x100 + (uint)apbStack_b0[0][2]) * 0x100 +
-                    (uint)apbStack_b0[0][1]) * 0x100 + (uint)*apbStack_b0[0];
-        sStack_9c = (ushort)apbStack_b0[0][5] * 0x100 + (ushort)apbStack_b0[0][4];
-        bStack_98 = apbStack_b0[0][8];
-        sStack_9a = (ushort)apbStack_b0[0][7] * 0x100 + (ushort)apbStack_b0[0][6];
-        bStack_97 = apbStack_b0[0][9];
-        bStack_96 = apbStack_b0[0][10];
-        bStack_95 = apbStack_b0[0][0xb];
-        bStack_94 = apbStack_b0[0][0xc];
-        bStack_93 = apbStack_b0[0][0xd];
-        bStack_92 = apbStack_b0[0][0xe];
-        bStack_91 = apbStack_b0[0][0xf];
-        pdVar9 = (double *)&lbl_820ED0C8;
-        do {
-          bVar1 = *(byte *)pdVar9;
-          bVar2 = *pbVar7;
-          if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-          pdVar9 = (double *)((int)pdVar9 + 1);
-          pbVar7 = pbVar7 + 1;
-        } while (pdVar9 != &lbl_820ED0D8);
-        iVar4 = iVar4 + 1;
-        *(uint *)((*(ushort *)(param_1 + 0x1e) + 7) * 0x24 + iVar15 + (int)param_1) =
-             (uint)LZCOUNT((int)((ulonglong)bVar1 - (ulonglong)bVar2)) >> 5;
-        iVar6 = (uint)*(ushort *)(param_1 + 0x1e) * 0x24 + iVar15;
-        iVar15 = iVar15 + 8;
-        *(ushort *)((int)param_1 + iVar6 + 0xf8) =
-             (ushort)apbStack_b0[0][0x11] * 0x100 + (ushort)apbStack_b0[0][0x10];
-        *(short *)(param_1 + 0x1e) = *(short *)(param_1 + 0x1e) + 1;
-        pbVar7 = apbStack_b0[0] + 0x16;
-        uVar14 = (((uint)apbStack_b0[0][0x15] * 0x100 + (uint)apbStack_b0[0][0x14]) * 0x100 +
-                 (uint)apbStack_b0[0][0x13]) * 0x100 + (uint)apbStack_b0[0][0x12] + uVar14 + 0x16;
-        apbStack_b0[0] = pbVar7;
-      } while (iVar4 < (int)uVar5);
+        r->entries[r->numEntries].streamNum = streamNum;
+        for (i = 0; i < n; i++) {
+            Guid_82C15150 guid;
+            unsigned int extraLen;
+
+            if (pos + 22 > avail || fn_82C038C8(r, r->pos + base + pos, 22, &data) != 22 || !data) {
+                return 3;
+            }
+            LOAD_DWORD(guid.data1, data);
+            LOAD_WORD(guid.data2, data);
+            LOAD_WORD(guid.data3, data);
+            LOAD_BYTE(guid.data4[0], data);
+            LOAD_BYTE(guid.data4[1], data);
+            LOAD_BYTE(guid.data4[2], data);
+            LOAD_BYTE(guid.data4[3], data);
+            LOAD_BYTE(guid.data4[4], data);
+            LOAD_BYTE(guid.data4[5], data);
+            LOAD_BYTE(guid.data4[6], data);
+            LOAD_BYTE(guid.data4[7], data);
+
+            r->entries[r->numEntries].items[i].isMatch = (memcmp(&lbl_820ED0C8, &guid, 16) == 0);
+            LOAD_WORD(r->entries[r->numEntries].items[i].value, data);
+            r->numEntries++;
+            LOAD_DWORD(extraLen, data);
+            pos += 22 + extraLen;
+        }
     }
-  }
-  if (uVar14 + 0x18 < uVar13) {
-    iVar4 = fn_82C130C0(param_1,abStack_90,&iStack_a0,uVar14 + uVar12);
-    if (iVar4 != 0) {
-      return iVar4;
+
+    if (pos + 24 < avail) {
+        ObjectSize_82C15150 objSize;
+        Guid_82C15150 id;
+        unsigned int nextPos = pos + 24;
+        int hr = fn_82C130C0(r, &id, &objSize, pos + base);
+        if (hr != 0) {
+            return hr;
+        }
+        if (memcmp(&lbl_82154B18, &id, 16) == 0 || memcmp(&lbl_820ED098, &id, 16) == 0) {
+            unsigned __int64 savedPos = r->pos;
+            r->pos += nextPos + base;
+            if (r->pos + (objSize.low - 24) > r->limit) {
+                return 1;
+            }
+            hr = fn_82C13690(r, objSize.low, context);
+            if (hr != 0) {
+                return hr;
+            }
+            r->pos = savedPos;
+        }
     }
-    pbVar7 = abStack_90;
-    pbVar11 = &lbl_82154B18;
-    do {
-      bVar1 = *pbVar11;
-      bVar2 = *pbVar7;
-      if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-      pbVar11 = (byte *)((int)pbVar11 + 1);
-      pbVar7 = pbVar7 + 1;
-    } while ((dword *)pbVar11 != &lbl_82154B28);
-    if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) != 0) {
-      pbVar7 = abStack_90;
-      pbVar11 = &lbl_820ED098;
-      do {
-        bVar1 = *pbVar11;
-        bVar2 = *pbVar7;
-        if ((ulonglong)bVar1 - (ulonglong)bVar2 != 0) break;
-        pbVar11 = (byte *)((int)pbVar11 + 1);
-        pbVar7 = pbVar7 + 1;
-      } while ((dword *)pbVar11 != &lbl_820ED0A8);
-      if ((int)((ulonglong)bVar1 - (ulonglong)bVar2) != 0) {
-        return 0;
-      }
-    }
-    lVar8 = *param_1;
-    lVar10 = (ulonglong)(uVar14 + 0x18 + uVar12) + lVar8;
-    *param_1 = lVar10;
-    if ((ulonglong)param_1[5] < (ulonglong)(iStack_a0 - 0x18) + lVar10) {
-      return 1;
-    }
-    iVar4 = fn_82C13690(param_1,iStack_a0,param_3);
-    if (iVar4 != 0) {
-      return iVar4;
-    }
-    *param_1 = lVar8;
-  }
-  return 0;
+
+    return 0;
 }

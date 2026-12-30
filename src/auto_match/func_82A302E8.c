@@ -1,178 +1,226 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct CacheEntry_82A302E8 {
+    unsigned int unk00;
+    unsigned char pinCount; /* 0x04 */
+    unsigned char pad05[3];
+} CacheEntry_82A302E8;
 
-extern void fn_82A2CA20();
-extern void fn_82A2D260();
-extern int fn_82A2DB28();
-extern int fn_82A2DDC0();
-extern int fn_82A2E158();
-extern int fn_82A2E1D0();
-extern int fn_82A2E6A8();
-extern int fn_82A2F1D0();
-extern int fn_82A2F770();
+typedef struct HashEntry_82A302E8 {
+    unsigned char pad00[0x14];
+    unsigned int flags; /* 0x14 */
+} HashEntry_82A302E8;
 
-/* WARNING: Inlined function: __savegprlr_19 */
+typedef struct HashBlock_82A302E8 {
+    HashEntry_82A302E8 entries[0xaa];
+    unsigned char pad[0x1000 - 0xaa * 0x18];
+} HashBlock_82A302E8;
 
-int fn_82A302E8(void *param_1,int param_2,ulonglong param_3,int param_4,uint *param_5,int *param_6,
-               int *param_7)
+typedef struct Page_82A302E8 {
+    unsigned char bytes[0x1000];
+} Page_82A302E8;
 
+typedef struct Volume_82A302E8 {
+    unsigned char pad00[0x30];
+    CacheEntry_82A302E8 *cacheEntries; /* 0x30 */
+    unsigned char *pageBase;           /* 0x34 */
+    unsigned char pad38[0x70];
+    int freeBlocks; /* 0xa8 */
+} Volume_82A302E8;
+
+typedef struct File_82A302E8 {
+    unsigned char pad00[0x1c];
+    unsigned int endOffset;  /* 0x1c */
+    unsigned int firstBlock; /* 0x20 */
+    unsigned int curBlock;   /* 0x24 */
+    unsigned int runOffset;  /* 0x28 */
+    unsigned int runLength;  /* 0x2c */
+    unsigned int runBlock;   /* 0x30 */
+    unsigned char pad34;     /* 0x34 */
+    unsigned char flags;     /* 0x35 */
+} File_82A302E8;
+
+extern int fn_82A2E6A8(Volume_82A302E8 *vol, File_82A302E8 *file, unsigned int offset,
+                       unsigned int *outBlock, unsigned int *outUnused, int flag);
+extern int fn_82A2DDC0(Volume_82A302E8 *vol, unsigned int block, int a, int b,
+                       HashBlock_82A302E8 **outHashBlock);
+extern void fn_82A2D260(Volume_82A302E8 *vol, int status);
+extern int fn_82A2DB28(Volume_82A302E8 *vol, unsigned int block, int a, Page_82A302E8 **outPage,
+                       unsigned int *outUnused);
+extern int fn_82A2E158(Volume_82A302E8 *vol, unsigned int block, HashEntry_82A302E8 *entry,
+                       Page_82A302E8 **outPage);
+extern int fn_82A2F1D0(Volume_82A302E8 *vol, int count, unsigned int allocFlags,
+                       unsigned int prevBlock, unsigned int nextBlock, unsigned int *outBlock,
+                       int flag);
+extern int fn_82A2F770(Volume_82A302E8 *vol, unsigned int block, int flag, void *hashBuf);
+extern int fn_82A2E1D0(Volume_82A302E8 *vol, unsigned int newBlock, unsigned int oldBlock,
+                       void *hashBuf, Page_82A302E8 **outPage);
+extern void fn_82A2CA20(Volume_82A302E8 *vol, unsigned int offset, Page_82A302E8 *page);
+
+static __forceinline void UnpinPage(Volume_82A302E8 *vol, void *page)
 {
-  uint uVar1;
-  uint uVar2;
-  int iVar3;
-  uint uVar4;
-  uint uVar5;
-  uint uVar6;
-  int iVar7;
-  ulonglong uVar8;
-  uint uVar9;
-  uint uVar10;
-  ulonglong uVar11;
-  int iVar12;
-  uint uStack_a0;
-  uint auStack_9c [3];
-  undefined1 auStack_90 [32];
-  
-  param_3 = param_3 & 0xfffff000;
-  uVar9 = *(uint *)(param_2 + 0x28);
-  uVar11 = (ulonglong)uVar9;
-  uVar1 = *(uint *)(param_2 + 0x2c);
-  uVar2 = *(uint *)(param_2 + 0x30);
-  iVar7 = fn_82A2E6A8(param_1,param_2,param_3,&uStack_a0,auStack_9c,0);
-  uVar6 = uStack_a0;
-  if ((-1 < iVar7) && (iVar7 = fn_82A2DDC0(param_1,uStack_a0,0,0,param_7), -1 < iVar7)) {
-    iVar3 = *param_7;
-    iVar12 = (uStack_a0 % 0xaa) * 0x18 + iVar3;
-    uVar4 = *(uint *)(iVar12 + 0x14);
-    uVar5 = uVar4 >> 0x1e;
-    if (param_3 == *(uint *)(param_2 + 0x1c)) {
-      if ((uVar5 == 2) || (uVar5 == 3)) {
-        iVar7 = fn_82A2DB28(param_1,uStack_a0,0,param_6,auStack_9c);
-        if (-1 < iVar7) {
-          *(uint *)(iVar12 + 0x14) = *(uint *)(iVar12 + 0x14) | 0xc0000000;
-          *param_5 = uStack_a0;
-          return 0;
-        }
-      }
-      else {
-        fn_82A2D260((int)param_1,-0x3fffffce);
-        iVar7 = -0x3fffffce;
-      }
+    CacheEntry_82A302E8 *e = &vol->cacheEntries[((unsigned char *)page - vol->pageBase) / 0x1000];
+    e->pinCount--;
+}
+
+int fn_82A302E8(Volume_82A302E8 *vol, File_82A302E8 *file, unsigned int offset,
+                unsigned int overwrite, unsigned int *outBlock, Page_82A302E8 **outPage,
+                HashBlock_82A302E8 **outHashBlock)
+{
+    unsigned int tmpBlock;
+    unsigned int oldBlock;
+    unsigned int nb;
+    unsigned int runOffset;
+    unsigned int runLength;
+    unsigned int runBlock;
+    int status;
+    HashBlock_82A302E8 *hashBlock;
+    HashEntry_82A302E8 *entry;
+    unsigned int flags;
+    unsigned int state;
+
+    offset &= ~0xfffU;
+    runOffset = file->runOffset;
+    runLength = file->runLength;
+    runBlock = file->runBlock;
+
+    {
+        unsigned int unused;
+        status = fn_82A2E6A8(vol, file, offset, &tmpBlock, &unused, 0);
     }
-    else {
-      if (uVar5 != 3) {
-        uVar10 = iVar3 - *(int *)((int)param_1 + 0x34);
-        iVar7 = (((int)uVar10 >> 0xc) + (uint)((int)uVar10 < 0 && (uVar10 & 0xfff) != 0)) * 8 +
-                *(int *)((int)param_1 + 0x30);
-        *(char *)(iVar7 + 4) = *(char *)(iVar7 + 4) + -1;
-        if (uVar5 != 2) {
-          fn_82A2D260((int)param_1,-0x3fffffce);
-          return -0x3fffffce;
-        }
-        uVar8 = 0xffffffffffffffff;
-        uStack_a0 = 0xffffffff;
-        if (param_3 != 0) {
-          uVar8 = param_3 - 0x1000;
-          if (((uVar8 & 0xffffffff) < uVar11) ||
-             ((uVar1 + uVar11 & 0xffffffff) <= (uVar8 & 0xffffffff))) {
-            iVar7 = fn_82A2E6A8(param_1,param_2,uVar8,&uStack_a0,auStack_9c,0);
-            if (iVar7 < 0) {
-              return iVar7;
+    if (status < 0) {
+        return status;
+    }
+
+    oldBlock = tmpBlock;
+    status = fn_82A2DDC0(vol, oldBlock, 0, 0, outHashBlock);
+    if (status < 0) {
+        return status;
+    }
+
+    hashBlock = *outHashBlock;
+    entry = &hashBlock->entries[oldBlock % 0xaa];
+    flags = entry->flags;
+    state = flags >> 30;
+
+    if (offset == file->endOffset) {
+        if (state == 2 || state == 3) {
+            unsigned int unused;
+            status = fn_82A2DB28(vol, oldBlock, 0, outPage, &unused);
+            if (status >= 0) {
+                entry->flags |= 0xc0000000U;
+                *outBlock = oldBlock;
+                return 0;
             }
-            uVar8 = (ulonglong)uStack_a0;
-          }
-          else {
-            uVar8 = ((uVar8 - uVar11 & 0xffffffff) >> 0xc) + (ulonglong)uVar2;
-          }
+            UnpinPage(vol, hashBlock);
+            return status;
+        } else {
+            fn_82A2D260(vol, -0x3fffffce);
+            status = -0x3fffffce;
+            UnpinPage(vol, hashBlock);
+            return status;
         }
-        iVar7 = fn_82A2F1D0(param_1,1,*(byte *)(param_2 + 0x35) >> 1 & 2,uVar8,uVar4 & 0xffffff,
-                            auStack_9c,0);
-        if (iVar7 < 0) {
-          return iVar7;
-        }
-        uVar8 = (ulonglong)auStack_9c[0];
-        if (*(uint *)(param_2 + 0x20) == uVar6) {
-          *(uint *)(param_2 + 0x20) = auStack_9c[0];
-        }
-        if (*(uint *)(param_2 + 0x24) == uVar6) {
-          *(uint *)(param_2 + 0x24) = auStack_9c[0];
-        }
-        if (((uVar1 + uVar11 & 0xffffffff) == param_3) &&
-           (((ulonglong)(uVar1 >> 0xc) + (ulonglong)uVar2 & 0xffffffff) == uVar8)) {
-          iVar7 = uVar1 + 0x1000;
-          *(uint *)(param_2 + 0x28) = uVar9;
-          *(uint *)(param_2 + 0x30) = uVar2;
-        }
-        else {
-          iVar7 = 0x1000;
-          *(uint *)(param_2 + 0x28) = (uint)param_3;
-          *(uint *)(param_2 + 0x30) = auStack_9c[0];
-        }
-        *(int *)(param_2 + 0x2c) = iVar7;
-        if ((*(byte *)(param_2 + 0x35) & 4) == 0) {
-          *(byte *)(param_2 + 0x35) = *(byte *)(param_2 + 0x35) | 0x10;
-        }
-        else {
-          *(int *)((int)param_1 + 0xa8) = *(int *)((int)param_1 + 0xa8) + -1;
-        }
-        iVar7 = fn_82A2F770(param_1,uVar6,0,auStack_90);
-        if (iVar7 < 0) {
-          return iVar7;
-        }
-        if (param_4 == 0) {
-          iVar7 = fn_82A2E1D0(param_1,uVar8,uVar6,auStack_90,param_6);
-        }
-        else {
-          iVar7 = fn_82A2DB28(param_1,auStack_9c[0],0,param_6,auStack_9c);
-        }
-        if (-1 < iVar7) {
-          if ((param_4 == 0) && ((*(byte *)(param_2 + 0x35) & 4) != 0)) {
-            fn_82A2CA20(param_1,(uint)param_3,(void *)*param_6);
-          }
-          iVar7 = fn_82A2DDC0(param_1,uVar8,0,0,param_7);
-          if (iVar7 < 0) {
-            uVar9 = *param_6 - *(int *)((int)param_1 + 0x34);
-            iVar3 = (((int)uVar9 >> 0xc) + (uint)((int)uVar9 < 0 && (uVar9 & 0xfff) != 0)) * 8 +
-                    *(int *)((int)param_1 + 0x30);
-            *(char *)(iVar3 + 4) = *(char *)(iVar3 + 4) + -1;
-          }
-        }
-        *param_5 = auStack_9c[0];
-        return iVar7;
-      }
-      if (param_4 == 0) {
-        iVar7 = fn_82A2E158((int)param_1,uStack_a0,iVar12,(int)param_6);
-      }
-      else {
-        iVar7 = fn_82A2DB28(param_1,uStack_a0,0,param_6,auStack_9c);
-      }
-      if (-1 < iVar7) {
-        *param_5 = uStack_a0;
-        return 0;
-      }
     }
-    uVar9 = iVar3 - *(int *)((int)param_1 + 0x34);
-    iVar3 = (((int)uVar9 >> 0xc) + (uint)((int)uVar9 < 0 && (uVar9 & 0xfff) != 0)) * 8 +
-            *(int *)((int)param_1 + 0x30);
-    *(char *)(iVar3 + 4) = *(char *)(iVar3 + 4) + -1;
-  }
-  return iVar7;
+
+    if (state == 3) {
+        if (overwrite != 0) {
+            unsigned int unused;
+            status = fn_82A2DB28(vol, oldBlock, 0, outPage, &unused);
+        } else {
+            status = fn_82A2E158(vol, oldBlock, entry, outPage);
+        }
+        if (status >= 0) {
+            *outBlock = oldBlock;
+            return 0;
+        }
+        UnpinPage(vol, hashBlock);
+        return status;
+    }
+
+    {
+        unsigned int prevBlock;
+        unsigned int newBlock;
+        unsigned int newLen;
+        unsigned int nextBlock = flags & 0xffffff;
+        unsigned char hashBuf[32];
+
+        UnpinPage(vol, hashBlock);
+        if (state != 2) {
+            fn_82A2D260(vol, -0x3fffffce);
+            return -0x3fffffce;
+        }
+
+        tmpBlock = ~0U;
+        if (offset != 0) {
+            unsigned int prevOff = offset - 0x1000;
+            if (prevOff >= runOffset && prevOff < runOffset + runLength) {
+                prevBlock = ((prevOff - runOffset) >> 12) + runBlock;
+            } else {
+                status = fn_82A2E6A8(vol, file, prevOff, &tmpBlock, &newBlock, 0);
+                if (status < 0) {
+                    return status;
+                }
+                prevBlock = tmpBlock;
+            }
+        } else {
+            prevBlock = ~0U;
+        }
+
+        status = fn_82A2F1D0(vol, 1, (file->flags >> 1) & 2, prevBlock, nextBlock, &newBlock, 0);
+        if (status < 0) {
+            return status;
+        }
+
+        {
+            unsigned char *pFlags2;
+            nb = nb;
+            if (file->firstBlock == oldBlock) {
+                file->firstBlock = nb;
+            }
+            if (file->curBlock == oldBlock) {
+                file->curBlock = nb;
+            }
+
+            if (runOffset + runLength == offset && (runLength >> 12) + runBlock == nb) {
+                newLen = runLength + 0x1000;
+                file->runOffset = runOffset;
+                file->runBlock = runBlock;
+            } else {
+                newLen = 0x1000;
+                file->runOffset = offset;
+                file->runBlock = nb;
+            }
+            file->runLength = newLen;
+
+            pFlags2 = &file->flags;
+
+            if (((*pFlags2) & 4) != 0) {
+                vol->freeBlocks--;
+            } else {
+                (*pFlags2) |= 0x10;
+            }
+
+            status = fn_82A2F770(vol, oldBlock, 0, hashBuf);
+            if (status < 0) {
+                return status;
+            }
+
+            if (overwrite != 0) {
+                status = fn_82A2DB28(vol, nb, 0, outPage, &newBlock);
+            } else {
+                status = fn_82A2E1D0(vol, nb, oldBlock, hashBuf, outPage);
+            }
+
+            if (status >= 0) {
+                if (overwrite == 0 && ((*pFlags2) & 4) != 0) {
+                    fn_82A2CA20(vol, offset, *outPage);
+                }
+                status = fn_82A2DDC0(vol, nb, 0, 0, outHashBlock);
+                if (status < 0) {
+                    UnpinPage(vol, *outPage);
+                }
+            }
+
+            *outBlock = nb;
+            return status;
+        }
+    }
 }

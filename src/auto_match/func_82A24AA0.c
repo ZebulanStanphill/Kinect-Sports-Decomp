@@ -1,256 +1,296 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct AnsiString_82A24AA0 {
+    unsigned short length;
+    unsigned short maxLength;
+    char *buffer;
+} AnsiString_82A24AA0;
 
-extern unsigned int DAT_83219b94;
-extern unsigned int DAT_83219b98;
-extern unsigned int DAT_83219bd4;
-extern unsigned int DAT_83219bd8;
-extern unsigned int DAT_83219c54;
-extern unsigned int DAT_83219c5c;
-extern unsigned int DAT_83219ca4;
-extern unsigned int DAT_83219ccc;
-extern unsigned int DAT_83219cd0;
-extern int (*DAT_8329eb24)();
-extern int RtlEnterCriticalSection();
-extern int RtlInitAnsiString();
-extern int RtlLeaveCriticalSection();
-extern int fn_82A1E6A0();
-extern unsigned int fn_82A1F2F8();
-extern int fn_82A1FC48();
-extern void fn_82A1FDC8();
-extern void fn_82A1FF98();
-extern void fn_82A20618();
-extern void fn_82A20700();
-extern int fn_82A212D8();
-extern void fn_82A214B0();
-extern void fn_82A222E8();
-extern int fn_82A22D48();
-extern int fn_82A234F0();
-extern unsigned int fn_82A23980();
-extern void fn_82A23B20();
-extern int fn_82A23C40();
-extern unsigned int lbl_83219B8C;
-extern unsigned int lbl_83219B90;
-extern int (*lbl_8329EB20)();
+typedef struct ObjAttr_82A24AA0 {
+    int rootDir;
+    AnsiString_82A24AA0 *objectName;
+    unsigned int attributes;
+} ObjAttr_82A24AA0;
 
-/* WARNING: Inlined function: __savegprlr_15 */
+typedef struct FileNetInfo_82A24AA0 {
+    char pad00[0x2c];
+    unsigned int endOfFileLow; /* 0x2c -> 0x90 + 0x2c = 0xbc */
+    char pad30[0x8];
+} FileNetInfo_82A24AA0;
 
-longlong fn_82A24AA0(uint *param_1,ulonglong param_2,int param_3,undefined8 param_4,
-                    undefined8 param_5,undefined8 param_6,ulonglong param_7,undefined8 param_8)
+typedef struct CacheEntry_82A24AA0 {
+    char pad00[0x8];
+    unsigned int fileSize; /* 0x08 */
+    char pad0c[0xc];
+    unsigned char priority; /* 0x18 */
+    char pad19[0x3];
+    unsigned int flags;  /* 0x1c */
+    unsigned int flags2; /* 0x20 */
+} CacheEntry_82A24AA0;
 
+typedef struct HandleEntry_82A24AA0 {
+    CacheEntry_82A24AA0 *entry; /* 0x00 */
+    unsigned int virtualHandle; /* 0x04 */
+    unsigned int realHandle;    /* 0x08 */
+    unsigned int cacheHandle;   /* 0x0c */
+} HandleEntry_82A24AA0;
+
+typedef struct IoVtbl_82A24AA0 {
+    void *f00;
+    void (*Close)(unsigned int handle); /* 0x04 */
+    void *f08;
+    int (*CreateFile)(unsigned int *handleOut, unsigned int access, ObjAttr_82A24AA0 *oa, void *ioStatus,
+                      void *allocSize, unsigned int fileAttr, unsigned int shareAccess,
+                      unsigned int createDisp, unsigned int createOpts); /* 0x0c */
+    void *f10;
+    void *f14;
+    void *f18;
+    void *f1c;
+    int (*QueryInfo)(unsigned int handle, void *ioStatus, void *info, unsigned int len,
+                     int infoClass); /* 0x20 */
+} IoVtbl_82A24AA0;
+
+typedef struct CacheStatus_82A24AA0 {
+    int f00;
+    int active; /* 0x04 */
+} CacheStatus_82A24AA0;
+
+typedef struct SubGlobals_82A24AA0 {
+    void *handleTable;            /* 0x00 (+0x04) */
+    void *cache;                  /* 0x04 (+0x08) */
+    CacheStatus_82A24AA0 *status; /* 0x08 (+0x0c) */
+    int pad0c;
+    char cs[0x34];          /* 0x10 (+0x14) */
+    unsigned int hitCount;  /* 0x44 (+0x48) */
+    unsigned int missCount; /* 0x48 (+0x4c) */
+    char pad4c[0x78];
+    int noInsert; /* 0xc4 (+0xc8) */
+    int padc8;
+    int enabledFlag; /* 0xcc (+0xd0) */
+    char padd0[0x44];
+    void *timer; /* 0x114 (+0x118) */
+    char pad118[0x24];
+    unsigned int mode;      /* 0x13c (+0x140) */
+    unsigned int modeStart; /* 0x140 (+0x144) */
+} SubGlobals_82A24AA0;
+
+typedef struct Globals_82A24AA0 {
+    IoVtbl_82A24AA0 *vtbl;   /* 0x00 */
+    SubGlobals_82A24AA0 sub; /* 0x04 */
+} Globals_82A24AA0;
+
+typedef struct Hooks_82A24AA0 {
+    int (*preOpen)(const char *tag, AnsiString_82A24AA0 *name, unsigned int flags, unsigned int *cookie);
+    void (*postOpen)(unsigned int handle, int status, unsigned int cookie);
+} Hooks_82A24AA0;
+
+extern Globals_82A24AA0 lbl_83219B8C;
+extern Hooks_82A24AA0 lbl_8329EB20;
+
+extern void RtlEnterCriticalSection(void *cs);
+extern void RtlLeaveCriticalSection(void *cs);
+extern void RtlInitAnsiString(AnsiString_82A24AA0 *dst, const char *src);
+extern unsigned int fn_82A1E6A0(int a, int b, int c, int d);
+extern unsigned int fn_82A1F2F8(void);
+extern HandleEntry_82A24AA0 *fn_82A1FC48(void *table, unsigned int handle);
+extern void fn_82A1FDC8(void *table, unsigned int handle);
+extern void fn_82A1FF98(void *table, HandleEntry_82A24AA0 *entry);
+extern void fn_82A20618(int event);
+extern void fn_82A20700(void *timer);
+extern void fn_82A212D8(void *cache, CacheEntry_82A24AA0 *entry);
+extern void fn_82A214B0(void *cache, CacheEntry_82A24AA0 *entry);
+extern void fn_82A222E8(unsigned int mode, char *name, unsigned short len);
+extern int fn_82A22D48(AnsiString_82A24AA0 *name);
+extern CacheEntry_82A24AA0 *fn_82A234F0(void *cache, unsigned int drive, char *name, unsigned short len);
+extern unsigned int fn_82A23980(void);
+extern void fn_82A23B20(CacheEntry_82A24AA0 *entry, int flag, char *buf, int len);
+extern CacheEntry_82A24AA0 *fn_82A23C40(void *cache, unsigned int drive, AnsiString_82A24AA0 *name);
+
+static __forceinline void UpdateScore_82A24AA0(CacheEntry_82A24AA0 *e)
 {
-  int iVar3;
-  uint uVar4;
-  uint uVar5;
-  undefined8 uVar1;
-  uint *puVar6;
-  longlong lVar2;
-  int iVar7;
-  uint uVar8;
-  ulonglong uVar9;
-  uint *puVar10;
-  uint in_stack_00000054;
-  uint uStack_100;
-  int iStack_fc;
-  undefined1 auStack_f8 [8];
-  undefined1 auStack_f0 [8];
-  undefined4 uStack_e8;
-  undefined1 *puStack_e4;
-  undefined4 uStack_e0;
-  undefined1 auStack_d0 [44];
-  undefined4 uStack_a4;
-  
-  iVar7 = 0;
-  if ((((param_2 & 0x40010000) != 0) || ((in_stack_00000054 & 0x4000) != 0)) ||
-     ((in_stack_00000054 & 2) != 0)) goto LAB_82a24e18;
-  RtlEnterCriticalSection(0xffffffff83219ba0);
-  if (*(int *)(DAT_83219b98 + 4) == 0) {
-    iVar3 = fn_82A22D48(*(undefined4 *)(param_3 + 4));
-    if (iVar3 != 0) {
-      param_7 = param_7 | 1;
-      iVar7 = DAT_83219c5c;
+    unsigned int score = (e->fileSize >> 10) + (e->flags >> 8);
+    if (score >= 0xffffff) {
+        score = 0xffffff;
     }
-  }
-  else {
-    uVar4 = fn_82A23980();
-    uVar4 = uVar4 & 0xff;
-    iVar3 = fn_82A22D48(*(undefined4 *)(param_3 + 4));
-    if (iVar3 != 0) {
-      param_7 = param_7 | 1;
-      uVar5 = fn_82A23C40(DAT_83219b94,uVar4,*(undefined4 *)(param_3 + 4));
-      if (uVar5 == 0) {
-LAB_82a24de0:
-        if (DAT_83219c5c != 0) {
-          RtlLeaveCriticalSection(0xffffffff83219ba0);
-          fn_82A20700(DAT_83219ca4);
-          lVar2 = (**(code **)(lbl_83219B8C + 0xc))
-                            (&uStack_100,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
-          if (lVar2 < 0) {
-            fn_82A214B0((ulonglong)DAT_83219b94,uVar5);
-            return lVar2;
-          }
-          if (uVar5 == 0) {
-            RtlEnterCriticalSection(0xffffffff83219ba0);
-            uVar5 = fn_82A23C40(DAT_83219b94,uVar4,*(undefined4 *)(param_3 + 4));
-            if ((uVar5 == 0) && (DAT_83219c54 == 0)) {
-              uVar5 = fn_82A234F0(DAT_83219b94,uVar4,
-                                  *(undefined4 *)(*(undefined2 **)(param_3 + 4) + 2),
-                                  **(undefined2 **)(param_3 + 4));
+    e->flags = (score << 8) | (e->flags & 0xff);
+}
+
+int fn_82A24AA0(unsigned int *fileHandleOut, unsigned int desiredAccess, ObjAttr_82A24AA0 *objAttr,
+                void *ioStatusBlock, void *allocSize, unsigned int fileAttributes, unsigned int shareAccess,
+                unsigned int createDisposition, unsigned int createOptions)
+{
+    int trackMiss = 0;
+    int status;
+    unsigned int realHandle;
+    unsigned int ioStatus[2];
+
+    if ((desiredAccess & 0x40010000) == 0 && (createOptions & 0x4000) == 0 && (createOptions & 2) == 0) {
+        RtlEnterCriticalSection(lbl_83219B8C.sub.cs);
+        if (lbl_83219B8C.sub.status->active == 0) {
+            if (fn_82A22D48(objAttr->objectName) != 0) {
+                trackMiss = lbl_83219B8C.sub.enabledFlag;
+                shareAccess |= 1;
             }
-            RtlLeaveCriticalSection(0xffffffff83219ba0);
-            if (uVar5 == 0) {
-              (**(code **)(lbl_83219B8C + 4))(uStack_100);
-              goto LAB_82a24e18;
+        } else {
+            unsigned int drive = fn_82A23980() & 0xff;
+            if (fn_82A22D48(objAttr->objectName) != 0) {
+                CacheEntry_82A24AA0 *entry;
+
+                shareAccess |= 1;
+                entry = fn_82A23C40(lbl_83219B8C.sub.cache, drive, objAttr->objectName);
+                if (entry != 0) {
+                    entry->flags &= ~8U;
+                    entry->flags2 &= ~0x80000000U;
+                    if ((entry->flags & 0x40) != 0 && (entry->flags & 1) == 0) {
+                        unsigned int vh = fn_82A1E6A0(0, 1, 0, 0);
+                        if (vh != 0xffffffff) {
+                            HandleEntry_82A24AA0 *he = fn_82A1FC48(lbl_83219B8C.sub.handleTable, vh);
+                            if (he != 0) {
+                                int hookActive;
+                                unsigned int hookCookie;
+                                int openStatus;
+                                AnsiString_82A24AA0 cacheName;
+                                ObjAttr_82A24AA0 cacheOa;
+                                char path[0x40];
+
+                                he->entry = entry;
+                                he->virtualHandle = vh;
+                                he->cacheHandle = 0xffffffff;
+                                RtlLeaveCriticalSection(lbl_83219B8C.sub.cs);
+
+                                hookActive = 0;
+                                hookCookie = 0;
+                                if (lbl_8329EB20.preOpen != 0) {
+                                    unsigned int hflags = 0;
+                                    if ((createOptions & 8) == 0) {
+                                        hflags = 2;
+                                    }
+                                    if ((createOptions & 0x20) == 0) {
+                                        hflags |= 1;
+                                    }
+                                    hookActive = lbl_8329EB20.preOpen("DvdCache", objAttr->objectName, hflags,
+                                                                      &hookCookie) >= 0;
+                                }
+                                he->cacheHandle = 0xffffffff;
+                                fn_82A23B20(he->entry, 1, path, 0x40);
+                                RtlInitAnsiString(&cacheName, path);
+                                cacheOa.rootDir = -3;
+                                cacheOa.attributes = 0x40;
+                                cacheOa.objectName = &cacheName;
+                                openStatus = lbl_83219B8C.vtbl->CreateFile(
+                                    &he->cacheHandle, 0x80100080, &cacheOa, ioStatus, 0, fileAttributes, 3, 3,
+                                    createOptions);
+                                if (hookActive != 0 && hookCookie != 0) {
+                                    lbl_8329EB20.postOpen(he->virtualHandle, openStatus, hookCookie);
+                                }
+                                RtlEnterCriticalSection(lbl_83219B8C.sub.cs);
+                                if (openStatus >= 0) {
+                                    UpdateScore_82A24AA0(he->entry);
+                                    fn_82A212D8(lbl_83219B8C.sub.cache, he->entry);
+                                    *fileHandleOut = he->virtualHandle;
+                                    fn_82A1FF98(lbl_83219B8C.sub.handleTable, he);
+                                    lbl_83219B8C.sub.hitCount++;
+                                    RtlLeaveCriticalSection(lbl_83219B8C.sub.cs);
+                                    return 0;
+                                }
+                                if (he->cacheHandle != 0xffffffff) {
+                                    RtlLeaveCriticalSection(lbl_83219B8C.sub.cs);
+                                    lbl_83219B8C.vtbl->Close(he->cacheHandle);
+                                    RtlEnterCriticalSection(lbl_83219B8C.sub.cs);
+                                }
+                                lbl_83219B8C.vtbl->Close(he->virtualHandle);
+                                fn_82A1FDC8(lbl_83219B8C.sub.handleTable, he->virtualHandle);
+                            } else {
+                                lbl_83219B8C.vtbl->Close(vh);
+                            }
+                        }
+                        goto release_entry;
+                    }
+                    fn_82A20618(2);
+                }
+                if (lbl_83219B8C.sub.enabledFlag != 0) {
+                    RtlLeaveCriticalSection(lbl_83219B8C.sub.cs);
+                    fn_82A20700(lbl_83219B8C.sub.timer);
+                    status = lbl_83219B8C.vtbl->CreateFile(&realHandle, desiredAccess, objAttr, ioStatusBlock,
+                                                           allocSize, fileAttributes, shareAccess,
+                                                           createDisposition, createOptions);
+                    if (status < 0) {
+                        fn_82A214B0(lbl_83219B8C.sub.cache, entry);
+                        return status;
+                    }
+                    if (entry == 0) {
+                        RtlEnterCriticalSection(lbl_83219B8C.sub.cs);
+                        entry = fn_82A23C40(lbl_83219B8C.sub.cache, drive, objAttr->objectName);
+                        if (entry == 0 && lbl_83219B8C.sub.noInsert == 0) {
+                            entry = fn_82A234F0(lbl_83219B8C.sub.cache, drive, objAttr->objectName->buffer,
+                                                objAttr->objectName->length);
+                        }
+                        RtlLeaveCriticalSection(lbl_83219B8C.sub.cs);
+                        if (entry == 0) {
+                            lbl_83219B8C.vtbl->Close(realHandle);
+                            goto fallback;
+                        }
+                    }
+                    if (entry->fileSize == 0) {
+                        FileNetInfo_82A24AA0 info;
+                        if (lbl_83219B8C.vtbl->QueryInfo(realHandle, ioStatus, &info, 0x38, 0x22) >= 0) {
+                            entry->fileSize = info.endOfFileLow;
+                        }
+                    }
+                    RtlEnterCriticalSection(lbl_83219B8C.sub.cs);
+                    UpdateScore_82A24AA0(entry);
+                    fn_82A212D8(lbl_83219B8C.sub.cache, entry);
+                    {
+                        unsigned int mode;
+                        unsigned int vh;
+                        if (lbl_83219B8C.sub.modeStart != 0 &&
+                            fn_82A1F2F8() - lbl_83219B8C.sub.modeStart >= 60000) {
+                            lbl_83219B8C.sub.modeStart = 0;
+                            lbl_83219B8C.sub.mode = 8;
+                            mode = 0;
+                        } else {
+                            mode = lbl_83219B8C.sub.mode;
+                        }
+                        entry->priority = (unsigned char)((mode & 4) != 0 ? 10 : 20);
+                        vh = fn_82A1E6A0(0, 1, 0, 0);
+                        if (vh != 0xffffffff) {
+                            HandleEntry_82A24AA0 *he = fn_82A1FC48(lbl_83219B8C.sub.handleTable, vh);
+                            if (he == 0) {
+                                lbl_83219B8C.vtbl->Close(vh);
+                                *fileHandleOut = realHandle;
+                            } else {
+                                he->virtualHandle = vh;
+                                he->entry = entry;
+                                he->cacheHandle = 0xffffffff;
+                                he->realHandle = realHandle;
+                                *fileHandleOut = he->virtualHandle;
+                                fn_82A1FF98(lbl_83219B8C.sub.handleTable, he);
+                            }
+                        } else {
+                            *fileHandleOut = realHandle;
+                        }
+                        fn_82A20618(2);
+                        lbl_83219B8C.sub.missCount++;
+                        RtlLeaveCriticalSection(lbl_83219B8C.sub.cs);
+                        return 0;
+                    }
+                }
+            release_entry:
+                if (entry != 0) {
+                    fn_82A214B0(lbl_83219B8C.sub.cache, entry);
+                }
             }
-          }
-          if ((*(int *)(uVar5 + 8) == 0) &&
-             (iVar7 = (**(code **)(lbl_83219B8C + 0x20))(uStack_100,auStack_f0,auStack_d0,0x38,0x22)
-             , -1 < iVar7)) {
-            *(undefined4 *)(uVar5 + 8) = uStack_a4;
-          }
-          RtlEnterCriticalSection(0xffffffff83219ba0);
-          uVar4 = (*(uint *)(uVar5 + 0x1c) >> 8) + (*(uint *)(uVar5 + 8) >> 10);
-          if (0xfffffe < uVar4) {
-            uVar4 = 0xffffff;
-          }
-          *(uint *)(uVar5 + 0x1c) = uVar4 << 8 | *(uint *)(uVar5 + 0x1c) & 0xff;
-          fn_82A212D8(DAT_83219b94,uVar5);
-          uVar4 = DAT_83219ccc;
-          if ((DAT_83219cd0 != 0) &&
-             (uVar8 = fn_82A1F2F8(), uVar4 = DAT_83219ccc, 59999 < uVar8 - DAT_83219cd0)) {
-            DAT_83219cd0 = 0;
-            DAT_83219ccc = 8;
-            uVar4 = 0;
-          }
-          *(byte *)(uVar5 + 0x18) = (-((uVar4 & 4) != 0) & 0xf6U) + 0x14;
-          uVar1 = fn_82A1E6A0(0,1,0,0);
-          if ((uint)uVar1 == 0xffffffff) {
-LAB_82a250a0:
-            *param_1 = uStack_100;
-          }
-          else {
-            puVar6 = (uint *)fn_82A1FC48(lbl_83219B90,uVar1);
-            if (puVar6 == (uint *)0x0) {
-              (**(code **)(lbl_83219B8C + 4))(uVar1);
-              goto LAB_82a250a0;
-            }
-            puVar6[1] = (uint)uVar1;
-            *puVar6 = uVar5;
-            puVar6[3] = 0xffffffff;
-            puVar6[2] = uStack_100;
-            *param_1 = puVar6[1];
-            fn_82A1FF98(lbl_83219B90,puVar6);
-          }
-          fn_82A20618(2);
-          DAT_83219bd8 = DAT_83219bd8 + 1;
-LAB_82a24dcc:
-          RtlLeaveCriticalSection(0xffffffff83219ba0);
-          return 0;
         }
-      }
-      else {
-        uVar8 = *(uint *)(uVar5 + 0x1c);
-        *(uint *)(uVar5 + 0x1c) = uVar8 & 0xfffffff7;
-        *(uint *)(uVar5 + 0x20) = *(uint *)(uVar5 + 0x20) & 0x7fffffff;
-        if (((uVar8 & 0x40) == 0) || ((uVar8 & 1) != 0)) {
-          fn_82A20618(2);
-          goto LAB_82a24de0;
-        }
-        uVar1 = fn_82A1E6A0(0,1,0,0);
-        if ((uint)uVar1 != 0xffffffff) {
-          puVar6 = (uint *)fn_82A1FC48(lbl_83219B90,uVar1);
-          if (puVar6 == (uint *)0x0) {
-            (**(code **)(lbl_83219B8C + 4))(uVar1);
-          }
-          else {
-            *puVar6 = uVar5;
-            puVar6[1] = (uint)uVar1;
-            puVar6[3] = 0xffffffff;
-            puVar10 = puVar6 + 3;
-            RtlLeaveCriticalSection(0xffffffff83219ba0);
-            uVar4 = 0;
-            iStack_fc = 0;
-            if (lbl_8329EB20 != (code *)0x0) {
-              uVar9 = 0;
-              if ((in_stack_00000054 & 8) == 0) {
-                uVar9 = 2;
-              }
-              if ((in_stack_00000054 & 0x20) == 0) {
-                uVar9 = uVar9 | 1;
-              }
-              uVar4 = (*lbl_8329EB20)(0xffffffff820892b8,*(undefined4 *)(param_3 + 4),uVar9,
-                                      &iStack_fc);
-              uVar4 = uVar4 >> 0x1f ^ 1;
-            }
-            *puVar10 = 0xffffffff;
-            fn_82A23B20(*puVar6,1,auStack_d0,0x40);
-            RtlInitAnsiString(auStack_f8,auStack_d0);
-            puStack_e4 = auStack_f8;
-            uStack_e8 = 0xfffffffd;
-            uStack_e0 = 0x40;
-            uVar1 = (**(code **)(lbl_83219B8C + 0xc))
-                              (puVar10,0xffffffff80100080,&uStack_e8,auStack_f0,0,param_6,3,3);
-            if ((uVar4 != 0) && (iStack_fc != 0)) {
-              (*DAT_8329eb24)(puVar6[1],uVar1);
-            }
-            RtlEnterCriticalSection(0xffffffff83219ba0);
-            if (-1 < (int)uVar1) {
-              uVar4 = *puVar6;
-              uVar5 = (*(uint *)(uVar4 + 8) >> 10) + (*(uint *)(uVar4 + 0x1c) >> 8);
-              if (0xfffffe < uVar5) {
-                uVar5 = 0xffffff;
-              }
-              *(uint *)(uVar4 + 0x1c) = uVar5 << 8 | *(uint *)(uVar4 + 0x1c) & 0xff;
-              fn_82A212D8(DAT_83219b94,*puVar6);
-              *param_1 = puVar6[1];
-              fn_82A1FF98(lbl_83219B90,puVar6);
-              DAT_83219bd4 = DAT_83219bd4 + 1;
-              goto LAB_82a24dcc;
-            }
-            if (*puVar10 != 0xffffffff) {
-              RtlLeaveCriticalSection(0xffffffff83219ba0);
-              (**(code **)(lbl_83219B8C + 4))(*puVar10);
-              RtlEnterCriticalSection(0xffffffff83219ba0);
-            }
-            (**(code **)(lbl_83219B8C + 4))(puVar6[1]);
-            fn_82A1FDC8(lbl_83219B90,puVar6[1]);
-          }
-        }
-      }
-      if (uVar5 != 0) {
-        fn_82A214B0((ulonglong)DAT_83219b94,uVar5);
-      }
+        lbl_83219B8C.sub.missCount++;
+        RtlLeaveCriticalSection(lbl_83219B8C.sub.cs);
     }
-  }
-  DAT_83219bd8 = DAT_83219bd8 + 1;
-  RtlLeaveCriticalSection(0xffffffff83219ba0);
-LAB_82a24e18:
-  fn_82A20700(DAT_83219ca4);
-  lVar2 = (**(code **)(lbl_83219B8C + 0xc))
-                    (param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
-  if ((-1 < lVar2) && (iVar7 != 0)) {
-    RtlEnterCriticalSection(0xffffffff83219ba0);
-    fn_82A222E8(DAT_83219ccc,*(int *)(*(ushort **)(param_3 + 4) + 2),
-                (uint)**(ushort **)(param_3 + 4));
-    RtlLeaveCriticalSection(0xffffffff83219ba0);
-  }
-  return lVar2;
+
+fallback:
+    fn_82A20700(lbl_83219B8C.sub.timer);
+    status = lbl_83219B8C.vtbl->CreateFile(fileHandleOut, desiredAccess, objAttr, ioStatusBlock, allocSize,
+                                           fileAttributes, shareAccess, createDisposition, createOptions);
+    if (status >= 0 && trackMiss != 0) {
+        RtlEnterCriticalSection(lbl_83219B8C.sub.cs);
+        fn_82A222E8(lbl_83219B8C.sub.mode, objAttr->objectName->buffer, objAttr->objectName->length);
+        RtlLeaveCriticalSection(lbl_83219B8C.sub.cs);
+    }
+    return status;
 }
