@@ -1,299 +1,247 @@
-extern int fn_82535298();
-extern int fn_82536288();
-extern int fn_8254EDB0();
-extern int fn_8254F190();
-extern unsigned int ltcg_pool_0_0f;
+typedef struct Player {
+    char pad[0x1c8];
+    int active;
+} Player;
 
+typedef struct Audio {
+    Player *player;
+    unsigned *bank;
+    unsigned cues[24];
+    float volume;
+    unsigned char playing;
+    float remaining;
+    unsigned char pending;
+    int hold;
+    unsigned tracks[21];
+    float duration;
+    float pad;
+    float start, end;
+    char padE0[16];
+    int enabled;
+} Audio;
 
-void fn_823CC298(int *param_1,unsigned int param_2)
+extern void fn_8254F190(Player *, float);
+extern void fn_8254EDB0(Player *, unsigned, float, float);
+extern unsigned fn_82535298(unsigned *, unsigned, void *, void *);
+extern void fn_82536288(unsigned *);
+extern char lbl_83296BD0[], lbl_83296BC0[];
+extern const float ltcg_pool_0_0f;
 
+static __forceinline void Reset(Audio *self)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  int aiStack_30 [12];
-  
-  switch(param_2) {
-  case 0:
-  case 0x1d:
-    piVar3 = param_1 + 2;
-    break;
-  case 1:
-    piVar3 = param_1 + 3;
-    break;
-  case 2:
-  case 0x16:
-    piVar3 = param_1 + 4;
-    break;
-  case 3:
-  case 0x1c:
-    piVar3 = param_1 + 5;
-    break;
-  case 4:
-    piVar3 = param_1 + 6;
-    break;
-  case 5:
-    piVar3 = param_1 + 7;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-      goto code_r0x823cc310;
+    self->playing = 0;
+    if (self->player) {
+        self->player->active = 0;
+        fn_8254F190(self->player, self->volume);
     }
-    break;
-  case 6:
-    piVar3 = param_1 + 8;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-      goto code_r0x823cc34c;
-    }
-    break;
-  case 7:
-    piVar3 = param_1 + 9;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-      iVar2 = *param_1;
-      if (iVar2 != 0) {
-        iVar1 = param_1[0x20];
-        goto code_r0x823cc60c;
-      }
-    }
-    goto code_r0x823cc618;
-  case 8:
-    param_1[0x1c] = param_1[0x34];
-    *(unsigned char *)(param_1 + 0x1d) = 1;
-    return;
-  case 9:
-    piVar3 = param_1 + 10;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-      iVar2 = *param_1;
-      if (iVar2 != 0) {
-        iVar1 = param_1[0x2c];
-        goto code_r0x823cc744;
-      }
-    }
-    break;
-  case 10:
-    piVar3 = param_1 + 0xb;
-    break;
-  case 0xb:
-    iVar2 = *param_1;
-    piVar3 = param_1 + 0xc;
-    if (iVar2 != 0) {
-      iVar1 = param_1[0x30];
-      goto code_r0x823cc744;
-    }
-    break;
-  case 0xc:
-    iVar2 = *param_1;
-    piVar3 = param_1 + 0xd;
-    if (iVar2 != 0) {
-      iVar1 = param_1[0x31];
-      goto code_r0x823cc744;
-    }
-    break;
-  case 0xd:
-    iVar2 = *param_1;
-    piVar3 = param_1 + 0xe;
-    if (iVar2 != 0) {
-      iVar1 = param_1[0x32];
-      goto code_r0x823cc744;
-    }
-    break;
-  case 0xe:
-    iVar2 = *param_1;
-    piVar3 = param_1 + 0xf;
-    if (iVar2 != 0) {
-      iVar1 = param_1[0x33];
-      goto code_r0x823cc744;
-    }
-    break;
-  case 0xf:
-    piVar3 = param_1 + 0x11;
-    goto code_r0x823cc310;
-  case 0x10:
-    piVar3 = param_1 + 0x19;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-      iVar2 = *param_1;
-      if (iVar2 != 0) {
-        iVar1 = param_1[0x22];
-        goto code_r0x823cc60c;
-      }
-    }
-    goto code_r0x823cc618;
-  case 0x11:
-    piVar3 = param_1 + 6;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-      iVar2 = *param_1;
-      if (iVar2 != 0) {
-        iVar1 = param_1[0x28];
-        goto code_r0x823cc60c;
-      }
-    }
-    goto code_r0x823cc618;
-  case 0x12:
-    piVar3 = param_1 + 0x12;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-      iVar2 = *param_1;
-      if (iVar2 != 0) {
-        iVar1 = param_1[0x26];
-        goto code_r0x823cc60c;
-      }
-    }
-    goto code_r0x823cc618;
-  case 0x13:
-    piVar3 = param_1 + 0x12;
-    if (*param_1 != 0) {
-      *(unsigned char *)(param_1 + 0x1b) = 0;
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-      iVar2 = *param_1;
-      if (iVar2 != 0) {
-        iVar1 = param_1[0x23];
-        goto code_r0x823cc60c;
-      }
-      goto code_r0x823cc618;
-    }
-    break;
-  case 0x14:
-    if (*param_1 == 0) {
-      return;
-    }
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    *(unsigned int *)(*param_1 + 0x1c8) = 0;
-    fn_8254F190((double)(float)param_1[0x1a],*param_1);
-    fn_8254EDB0((double)ltcg_pool_0_0f,*param_1,param_1[0x1f]);
-    return;
-  case 0x15:
-    piVar3 = param_1 + 4;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-      iVar2 = *param_1;
-      if (iVar2 != 0) {
-        iVar1 = param_1[0x29];
-        goto code_r0x823cc60c;
-      }
-    }
-    goto code_r0x823cc618;
-  case 0x17:
-    piVar3 = param_1 + 7;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-    }
-    iVar2 = *param_1;
-    param_1[0x1e] = 0;
-    if (iVar2 != 0) {
-      iVar1 = param_1[0x2d];
-code_r0x823cc60c:
-      fn_8254EDB0((double)(float)param_1[0x36],(double)(float)param_1[0x37],iVar2,iVar1);
-    }
-code_r0x823cc618:
-    param_1[0x1c] = param_1[0x34];
-    *(unsigned char *)(param_1 + 0x1d) = 1;
-    break;
-  case 0x18:
-    piVar3 = param_1 + 0x13;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-    }
-    param_1[0x1e] = 0;
-code_r0x823cc310:
-    iVar2 = *param_1;
-    if (iVar2 != 0) {
-      iVar1 = param_1[0x2a];
-code_r0x823cc744:
-      fn_8254EDB0((double)(float)param_1[0x36],(double)(float)param_1[0x37],iVar2,iVar1);
-    }
-    break;
-  case 0x19:
-    piVar3 = param_1 + 0x14;
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-    }
-    param_1[0x1e] = 0;
-code_r0x823cc34c:
-    iVar2 = *param_1;
-    if (iVar2 == 0) break;
-    iVar1 = param_1[0x2b];
-    goto code_r0x823cc744;
-  case 0x1a:
-    if (param_1[0x3c] != 0) {
-      return;
-    }
-    iVar2 = 1;
-    piVar3 = param_1 + 0x15;
-    goto code_r0x823cc6b8;
-  case 0x1b:
-    if (param_1[0x3c] == 0) {
-      return;
-    }
-    iVar2 = 0;
-    piVar3 = param_1 + 0x16;
-code_r0x823cc6b8:
-    param_1[0x3c] = iVar2;
-    break;
-  case 0x1e:
-    piVar3 = param_1 + 0x17;
-    break;
-  case 0x1f:
-    *(unsigned char *)(param_1 + 0x1d) = 1;
-    param_1[0x1e] = 1;
-    param_1[0x1c] = (int)ltcg_pool_0_0f;
-    return;
-  case 0x20:
-    *(unsigned char *)(param_1 + 0x1b) = 0;
-    if (*param_1 != 0) {
-      *(unsigned int *)(*param_1 + 0x1c8) = 0;
-      fn_8254F190((double)(float)param_1[0x1a],*param_1);
-    }
-    param_1[0x1e] = 0;
-    return;
-  case 0x21:
-    piVar3 = param_1 + 0x18;
-    break;
-  case 0x22:
-    iVar2 = *param_1;
-    piVar3 = param_1 + 4;
-    param_1[0x1e] = 0;
-    if (iVar2 != 0) {
-      iVar1 = param_1[0x2f];
-      goto code_r0x823cc744;
-    }
-    break;
-  default:
-    goto LAB_823cc798;
-  }
-  if ((piVar3 != (int *)0x0) && (aiStack_30[0] = *piVar3, aiStack_30[0] != 0)) {
-    aiStack_30[0] =
-         fn_82535298(aiStack_30,*(unsigned int *)param_1[1],0xffffffff83296bc0,
-                           0xffffffff83296bd0);
-    fn_82536288(aiStack_30);
-  }
-LAB_823cc798:
-  return;
 }
 
+static __forceinline void Play(Audio *self, int index)
+{
+    if (self->player)
+        fn_8254EDB0(self->player, self->tracks[index], self->start, self->end);
+}
+
+static __forceinline void Schedule(Audio *self)
+{
+    self->remaining = self->duration;
+    self->pending = 1;
+}
+
+static __forceinline int HasCue(unsigned *cue)
+{
+    if (!cue)
+        return 0;
+    return *cue != 0;
+}
+
+void fn_823CC298(Audio *self, unsigned event)
+{
+    unsigned track;
+    int enabled;
+    unsigned *cue = 0;
+    switch (event) {
+
+    case 1:
+        cue = &self->cues[1];
+        break;
+
+    case 4:
+        cue = &self->cues[4];
+        break;
+    case 5:
+        cue = &self->cues[5];
+        Reset(self);
+        Play(self, 11);
+        break;
+    case 6:
+        cue = &self->cues[6];
+        Reset(self);
+        Play(self, 12);
+        break;
+    case 7:
+        cue = &self->cues[7];
+        Reset(self);
+        if (self->player) {
+            track = self->tracks[1];
+            goto playTimed;
+        }
+        goto scheduleTimed;
+    case 8:
+        Schedule(self);
+        break;
+    case 9:
+        cue = &self->cues[8];
+        Reset(self);
+        Play(self, 13);
+        break;
+    case 10:
+        cue = &self->cues[9];
+        break;
+    case 11:
+        cue = &self->cues[10];
+        Play(self, 17);
+        break;
+    case 12:
+        cue = &self->cues[11];
+        Play(self, 18);
+        break;
+    case 13:
+        cue = &self->cues[12];
+        Play(self, 19);
+        break;
+    case 14:
+        cue = &self->cues[13];
+        Play(self, 20);
+        break;
+    case 15:
+        cue = &self->cues[15];
+        Play(self, 11);
+        break;
+    case 16:
+        cue = &self->cues[23];
+        Reset(self);
+        if (self->player) {
+            track = self->tracks[3];
+            goto playTimed;
+        }
+        goto scheduleTimed;
+    case 17:
+        cue = &self->cues[4];
+        Reset(self);
+        if (self->player) {
+            track = self->tracks[9];
+            goto playTimed;
+        }
+        goto scheduleTimed;
+    case 18:
+        cue = &self->cues[16];
+        Reset(self);
+        if (self->player) {
+            track = self->tracks[7];
+            goto playTimed;
+        }
+        goto scheduleTimed;
+    case 19:
+        cue = &self->cues[16];
+        if (self->player) {
+            Reset(self);
+            if (self->player) {
+                track = self->tracks[4];
+                goto playTimed;
+            }
+            goto scheduleTimed;
+        }
+        break;
+    case 20:
+        if (self->player) {
+            Reset(self);
+            fn_8254EDB0(self->player, self->tracks[0], ltcg_pool_0_0f, ltcg_pool_0_0f);
+        }
+        break;
+    case 21:
+        cue = &self->cues[2];
+        Reset(self);
+        if (self->player) {
+            track = self->tracks[10];
+            goto playTimed;
+        }
+        goto scheduleTimed;
+    case 2:
+    case 22:
+        cue = &self->cues[2];
+        break;
+    case 23:
+        cue = &self->cues[5];
+        Reset(self);
+        self->hold = 0;
+        if (self->player) {
+            track = self->tracks[14];
+        playTimed:
+            fn_8254EDB0(self->player, track, self->start, self->end);
+        }
+    scheduleTimed:
+        Schedule(self);
+        break;
+    case 24:
+        cue = &self->cues[17];
+        Reset(self);
+        self->hold = 0;
+        Play(self, 11);
+        break;
+    case 25:
+        cue = &self->cues[18];
+        Reset(self);
+        self->hold = 0;
+        Play(self, 12);
+        break;
+    case 26:
+        if (!self->enabled) {
+            enabled = 1;
+            cue = &self->cues[19];
+            goto changeMode;
+        }
+        break;
+    case 27:
+        if (self->enabled) {
+            enabled = 0;
+            cue = &self->cues[20];
+        changeMode:
+            self->enabled = enabled;
+        }
+        break;
+    case 3:
+    case 28:
+        cue = &self->cues[3];
+        break;
+    case 0:
+    case 29:
+        cue = &self->cues[0];
+        break;
+    case 30:
+        cue = &self->cues[21];
+        break;
+    case 31:
+        self->pending = 1;
+        self->hold = 1;
+        self->remaining = ltcg_pool_0_0f;
+        break;
+    case 32:
+        Reset(self);
+        self->hold = 0;
+        break;
+    case 33:
+        cue = &self->cues[22];
+        break;
+    case 34:
+        cue = &self->cues[2];
+        self->hold = 0;
+        Play(self, 16);
+        break;
+    }
+    if (HasCue(cue)) {
+        unsigned handle = *cue;
+        handle = fn_82535298(&handle, *self->bank, lbl_83296BC0, lbl_83296BD0);
+        fn_82536288(&handle);
+    }
+}

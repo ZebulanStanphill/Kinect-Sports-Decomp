@@ -1,130 +1,100 @@
-#define true 1
+typedef struct Track_82802620 {
+    const unsigned int *data;
+    float bias, scale;
+    unsigned int bits;
+} Track_82802620;
 
+typedef struct Clip_82802620 {
+    const Track_82802620 *tracks;
+    unsigned int reserved;
+    unsigned short timeBits, components;
+    const float *defaults;
+    unsigned int codes[1];
+} Clip_82802620;
 
-void fn_82802620(int param_1,int *param_2,int param_3,int param_4)
+typedef struct Sampler_82802620 {
+    unsigned int reserved;
+    int interpolate;
+    unsigned int count, pad;
+    float fraction;
+    const unsigned char *enabled;
+    unsigned int extra[2];
+    unsigned int *offsets;
+} Sampler_82802620;
 
+typedef struct Frame_82802620 {
+    unsigned int reserved, current, next;
+} Frame_82802620;
+
+static __forceinline unsigned int ReadBits(const unsigned int *data, unsigned int offset, unsigned int bits)
 {
-  float fVar1;
-  float fVar2;
-  unsigned int uVar3;
-  float fVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  unsigned int uVar7;
-  int iVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int *puVar11;
-  float *pfVar12;
-  unsigned int uVar13;
-  unsigned int uVar14;
-  unsigned int uVar15;
-  float *pfVar16;
-  unsigned int *puVar17;
-  unsigned int uVar18;
-  
-  uVar3 = *(unsigned int *)(param_4 + 4);
-  fVar1 = *(float *)(param_1 + 0x10);
-  puVar17 = *(unsigned int **)(param_1 + 0x20);
-  uVar14 = 0;
-  if (*(int *)(param_1 + 8) != 0) {
-    uVar13 = 0;
-    pfVar16 = (float *)(param_3 + -4);
-    pfVar12 = (float *)(*param_2 + -0xc);
-    do {
-      if ((*(int *)(param_1 + 0x14) == 0) || (*(char *)(*(int *)(param_1 + 0x14) + uVar13) != '\0'))
-      {
-        uVar15 = 0;
-        if (*(short *)((int)param_2 + 10) != 0) {
-          do {
-            uVar7 = (*(unsigned int *)((int)param_2 + (uVar14 >> 3 & 0x1ffffffc) + 0x10) &
-                    3 << (uVar14 & 0x1f)) >> (uVar14 & 0x1f);
-            if (uVar7 == 0) {
-              fVar2 = *(float *)(uVar15 * 4 + param_2[3]);
-            }
-            else if (uVar7 == 1) {
-              pfVar12 = pfVar12 + 4;
-              fVar2 = *pfVar12;
-            }
-            else {
-              if (uVar7 == 3) {
-                fVar4 = pfVar12[6];
-                uVar6 = (__int64)(int)fVar4 * (__int64)*(int *)(param_4 + 4);
-                puVar11 = (unsigned int *)(((unsigned int)((uVar6 & 0xffffffff) >> 3) & 0x1ffffffc) +
-                                  (int)pfVar12[3]);
-                uVar7 = (unsigned int)uVar6 & 0x1f;
-                uVar9 = (1 << ((unsigned int)fVar4 & 0x3f)) - 1;
-                fVar2 = (float)(((puVar11[1] << 1) << (0x1f - uVar7 & 0x3f) | *puVar11 >> uVar7) &
-                               uVar9) * pfVar12[5] + pfVar12[4];
-                if (*(int *)(param_1 + 4) != 0) {
-                  uVar6 = (__int64)*(int *)(param_4 + 8) * (__int64)(int)fVar4;
-                  uVar15 = (unsigned int)uVar6 & 0x1f;
-                  puVar11 = (unsigned int *)(((unsigned int)((uVar6 & 0xffffffff) >> 3) & 0x1ffffffc) +
-                                    (int)pfVar12[3]);
-                  pfVar16 = pfVar16 + 1;
-                  *pfVar16 = (((float)(((puVar11[1] << 1) << (0x1f - uVar15 & 0x3f) |
-                                       *puVar11 >> uVar15) & uVar9) * pfVar12[5] + pfVar12[4]) -
-                             fVar2) * *(float *)(param_1 + 0x10) + fVar2;
-                  break;
-                }
-              }
-              else {
-                uVar7 = *puVar17 & 0x1f;
-                puVar11 = (unsigned int *)((*puVar17 >> 3 & 0x1ffffffc) + (int)pfVar12[3]);
-                iVar8 = (int)pfVar12[6] + (unsigned int)*(unsigned short *)(param_2 + 2);
-                uVar7 = ((puVar11[1] << 1) << (0x1f - uVar7 & 0x3f) | *puVar11 >> uVar7) &
-                        (1 << (*(unsigned short *)(param_2 + 2) & 0x3f)) - 1U;
-                if (uVar3 < uVar7) {
-                  uVar7 = 0;
-                  *puVar17 = 0;
-                }
-                fVar4 = pfVar12[3];
-                uVar9 = *puVar17 + iVar8 & 0x1f;
-                puVar11 = (unsigned int *)((*puVar17 + iVar8 >> 3 & 0x1ffffffc) + (int)fVar4);
-                uVar18 = *puVar11 >> uVar9;
-                uVar9 = (puVar11[1] << 1) << (0x1f - uVar9 & 0x3f);
-                while( true ) {
-                  uVar10 = (uVar9 | uVar18) & (1 << (*(unsigned short *)(param_2 + 2) & 0x3f)) - 1U;
-                  if (uVar3 < uVar10) break;
-                  uVar9 = *puVar17 + iVar8 + iVar8;
-                  *puVar17 = *puVar17 + iVar8;
-                  fVar4 = pfVar12[3];
-                  uVar7 = uVar9 & 0x1f;
-                  puVar11 = (unsigned int *)((uVar9 >> 3 & 0x1ffffffc) + (int)fVar4);
-                  uVar18 = *puVar11 >> uVar7;
-                  uVar9 = (puVar11[1] << 1) << (0x1f - uVar7 & 0x3f);
-                  uVar7 = uVar10;
-                }
-                uVar9 = *puVar17 + (unsigned int)*(unsigned short *)(param_2 + 2);
-                puVar11 = (unsigned int *)((uVar9 >> 3 & 0x1ffffffc) + (int)fVar4);
-                uVar18 = (1 << ((unsigned int)pfVar12[6] & 0x3f)) - 1;
-                fVar2 = (float)(((puVar11[1] << 1) << (0x1f - (uVar9 & 0x1f) & 0x3f) |
-                                *puVar11 >> (uVar9 & 0x1f)) & uVar18) * pfVar12[5] + pfVar12[4];
-                if (*(int *)(param_1 + 4) != 0) {
-                  uVar5 = uVar9 + iVar8 & 0x1f;
-                  puVar11 = (unsigned int *)((uVar9 + iVar8 >> 3 & 0x1ffffffc) + (int)fVar4);
-                  fVar2 = (((float)(((puVar11[1] << 1) << (0x1f - uVar5 & 0x3f) | *puVar11 >> uVar5)
-                                   & uVar18) * pfVar12[5] + pfVar12[4]) - fVar2) *
-                          ((((float)uVar3 + fVar1) - (float)uVar7) / (float)(uVar10 - uVar7)) +
-                          fVar2;
-                }
-                puVar17 = puVar17 + 1;
-              }
-              pfVar12 = pfVar12 + 4;
-            }
-            pfVar16[1] = fVar2;
-            pfVar16 = pfVar16 + 1;
-            uVar14 = uVar14 + 2;
-            uVar15 = uVar15 + 1 & 0xffff;
-          } while (uVar15 < *(unsigned short *)((int)param_2 + 10));
-        }
-      }
-      else {
-        uVar14 = (unsigned int)*(unsigned short *)((int)param_2 + 10) * 2 + uVar14;
-      }
-      uVar13 = uVar13 + 1 & 0xffff;
-    } while (uVar13 < *(unsigned int *)(param_1 + 8));
-  }
-  return;
+    const unsigned int *word = data + (offset >> 5);
+    unsigned int shift = offset & 31;
+    return ((word[0] >> shift) | ((word[1] << 1) << (31 - shift))) & ((1u << bits) - 1);
 }
 
+static __forceinline float Sample(const Track_82802620 *track, unsigned int bit)
+{
+    return (float)ReadBits(track->data, bit, track->bits) * track->scale + track->bias;
+}
+
+void fn_82802620(Sampler_82802620 *self, const Clip_82802620 *clip, float *out, const Frame_82802620 *frame)
+{
+    unsigned int current = frame->current;
+    float time = (float)current + self->fraction;
+    unsigned int *offset = self->offsets;
+    const Track_82802620 *track = clip->tracks;
+    const unsigned int *codes = clip->codes;
+    unsigned int bit = 0;
+    unsigned short i, j;
+    for (i = 0; i < self->count; ++i) {
+        if (self->enabled && !self->enabled[i]) {
+            bit += 2 * clip->components;
+            continue;
+        }
+        for (j = 0; j < clip->components; ++j, bit += 2) {
+            unsigned int shift = bit & 31;
+            unsigned int code = (codes[bit >> 5] & (3u << shift)) >> shift;
+            float value;
+            if (code == 0) {
+                *out++ = clip->defaults[j];
+                continue;
+            } else if (code == 1) {
+                *out++ = track++->bias;
+                continue;
+            } else {
+                if (code == 3) {
+                    unsigned int bits = track->bits;
+                    value = Sample(track, bits * frame->current);
+                    if (self->interpolate) {
+                        float next = Sample(track, frame->next * bits);
+                        *out++ = (next - value) * self->fraction + value;
+                        break;
+                    }
+                } else {
+                    unsigned int stride = track->bits + clip->timeBits;
+                    unsigned int start = ReadBits(track->data, *offset, clip->timeBits);
+                    unsigned int end, at;
+                    if (current < start) {
+                        start = 0;
+                        *offset = 0;
+                    }
+                    while ((end = ReadBits(track->data, *offset + stride, clip->timeBits)) <= current) {
+                        *offset += stride;
+                        start = end;
+                    }
+                    at = *offset + clip->timeBits;
+                    value = Sample(track, at);
+                    if (self->interpolate) {
+                        float fraction = (time - (float)start) / (float)(end - start);
+                        float next = Sample(track, at + stride);
+                        value = (next - value) * fraction + value;
+                    }
+                    ++offset;
+                }
+                ++track;
+            }
+            *out++ = value;
+        }
+    }
+}

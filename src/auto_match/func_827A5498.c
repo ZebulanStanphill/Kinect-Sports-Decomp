@@ -1,166 +1,126 @@
-#define true 1
-extern int fn_826BCD88();
+typedef struct Token_827A5498 {
+    int type;
+    const unsigned short *text;
+    unsigned int length;
+} Token_827A5498;
 
+typedef struct Lexer_827A5498 {
+    const unsigned short *pos, *end;
+    Token_827A5498 token;
+    unsigned int line, column, lines, columns;
+} Lexer_827A5498;
 
-int * fn_827A5498(int *param_1,int *param_2)
+extern const unsigned short lbl_820094C8[], lbl_82008A68[], lbl_82009108[], lbl_82009748[], lbl_820083C8[];
+extern int fn_826BCD88(const unsigned short *, unsigned short);
 
+Token_827A5498 *fn_827A5498(Token_827A5498 *out, Lexer_827A5498 *lexer)
 {
-  short sVar1;
-  short *psVar2;
-  int iVar3;
-  int iVar4;
-  short *psVar5;
-  
-  if (param_2[2] == 10) {
-    iVar4 = 10;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    goto LAB_827a5898;
-  }
-  psVar5 = (short *)(param_2[4] * 2 + *param_2);
-  psVar2 = (short *)param_2[1];
-  *param_2 = (int)psVar5;
-  param_2[4] = 1;
-  param_2[5] = param_2[5] + param_2[7];
-  param_2[3] = (int)psVar5;
-  param_2[6] = param_2[6] + param_2[8];
-  param_2[7] = 0;
-  param_2[8] = 0;
-  if (psVar5 == psVar2) {
-    param_2[3] = 0;
-    param_2[4] = 0;
-    param_2[2] = 10;
-  }
-  else {
-    sVar1 = *psVar5;
-    iVar4 = fn_826BCD88(0xffffffff820094c8,sVar1);
-    if (iVar4 == 0) {
-      iVar4 = fn_826BCD88(0xffffffff82008a68,sVar1);
-      if (((iVar4 == 0) && (sVar1 != 0x5f)) && (sVar1 != 0x2e)) {
-        if (sVar1 == 0x22) {
-          psVar5 = psVar5 + 1;
-          param_2[8] = 1;
-          if (psVar5 != psVar2) {
-            do {
-              if (*psVar5 == 0x22) break;
-              psVar5 = psVar5 + 1;
-              param_2[4] = param_2[4] + 1;
-              param_2[8] = param_2[8] + 1;
-            } while (psVar5 != (short *)param_2[1]);
-          }
-          param_2[2] = 1;
-          param_2[8] = param_2[8] + 1;
-          param_2[4] = param_2[4] + 1;
-        }
-        else {
-          iVar4 = fn_826BCD88(0xffffffff82009108,sVar1);
-          if (iVar4 == 0) {
-            if (sVar1 == 0x23) {
-              psVar5 = psVar5 + 1;
-              param_2[8] = 1;
-              if (psVar5 != psVar2) {
-                do {
-                  iVar4 = fn_826BCD88(0xffffffff82009748,*psVar5);
-                  if (iVar4 == 0) break;
-                  psVar5 = psVar5 + 1;
-                  param_2[4] = param_2[4] + 1;
-                  param_2[8] = param_2[8] + 1;
-                } while (psVar5 != (short *)param_2[1]);
-              }
-              iVar4 = 4;
-              goto LAB_827a57ac;
-            }
-            if (sVar1 == 0x2c) {
-              iVar4 = 5;
-            }
-            else if (sVar1 == 0x3a) {
-              iVar4 = 9;
-            }
-            else if (sVar1 == 0x3b) {
-              iVar4 = 8;
-            }
-            else if (sVar1 == 0x7b) {
-              iVar4 = 6;
-            }
-            else if (sVar1 == 0x7d) {
-              iVar4 = 7;
-            }
-            else {
-              iVar4 = 0xb;
-            }
-            param_2[2] = iVar4;
-            param_2[8] = 1;
-          }
-          else {
-            psVar5 = psVar5 + 1;
-            param_2[8] = 1;
-            if (psVar5 != psVar2) {
-              do {
-                sVar1 = *psVar5;
-                iVar4 = fn_826BCD88(0xffffffff82009108,sVar1);
-                if ((iVar4 == 0) && (sVar1 != 0x2e)) break;
-                psVar5 = psVar5 + 1;
-                param_2[4] = param_2[4] + 1;
-                param_2[8] = param_2[8] + 1;
-              } while (psVar5 != (short *)param_2[1]);
-            }
-            param_2[2] = 3;
-            if (*psVar5 == 0x2e) {
-              psVar5 = psVar5 + 2;
-              param_2[4] = param_2[4] + 1;
-              param_2[8] = param_2[8] + 2;
-              if (psVar5 != (short *)param_2[1]) {
-                do {
-                  iVar4 = fn_826BCD88(0xffffffff82009108,*psVar5);
-                  if (iVar4 == 0) break;
-                  psVar5 = psVar5 + 1;
-                  param_2[4] = param_2[4] + 1;
-                  param_2[8] = param_2[8] + 1;
-                } while (psVar5 != (short *)param_2[1]);
-              }
-            }
-          }
-        }
-      }
-      else {
-        psVar5 = psVar5 + 1;
-        param_2[8] = 1;
-        if (psVar5 != psVar2) {
-          do {
-            sVar1 = *psVar5;
-            iVar4 = fn_826BCD88(0xffffffff820083c8,sVar1);
-            if (((iVar4 == 0) && (sVar1 != 0x2d)) && (sVar1 != 0x5f)) break;
-            psVar5 = psVar5 + 1;
-            param_2[4] = param_2[4] + 1;
-            param_2[8] = param_2[8] + 1;
-          } while (psVar5 != (short *)param_2[1]);
-        }
-        param_2[2] = 0;
-      }
+    const unsigned short *p, *end;
+    unsigned short ch;
+    if (lexer->token.type == 10) {
+        out->text = 0;
+        out->length = 0;
+        out->type = 10;
+        return out;
     }
-    else {
-      while( true ) {
-        if (*psVar5 == 10) {
-          param_2[8] = 0;
-          param_2[7] = param_2[7] + 1;
+    lexer->pos += lexer->token.length;
+    lexer->token.text = lexer->pos;
+    lexer->token.length = 1;
+    lexer->line += lexer->lines;
+    lexer->column += lexer->columns;
+    lexer->lines = 0;
+    lexer->columns = 0;
+    p = lexer->pos;
+    end = lexer->end;
+    if (p == end) {
+        lexer->token.text = 0;
+        lexer->token.length = 0;
+        lexer->token.type = 10;
+    } else {
+        ch = *p;
+        if (fn_826BCD88(lbl_820094C8, ch)) {
+            for (;;) {
+                if (*p == '\n') {
+                    ++lexer->lines;
+                    lexer->columns = 0;
+                }
+                ++lexer->columns;
+                ++p;
+                if (p == end || !fn_826BCD88(lbl_820094C8, *p))
+                    break;
+                ++lexer->token.length;
+            }
+            lexer->token.type = 2;
+        } else if (fn_826BCD88(lbl_82008A68, ch) || ch == '_' || ch == '.') {
+            lexer->columns = 1;
+            while (++p != lexer->end && (fn_826BCD88(lbl_820083C8, ch = *p) || ch == '-' || ch == '_')) {
+                ++lexer->token.length;
+                ++lexer->columns;
+            }
+            lexer->token.type = 0;
+        } else if (ch == '"') {
+            lexer->columns = 1;
+            while (++p != lexer->end && *p != '"') {
+                ++lexer->token.length;
+                ++lexer->columns;
+            }
+            ++lexer->columns;
+            ++lexer->token.length;
+            lexer->token.type = 1;
+        } else if (fn_826BCD88(lbl_82009108, ch)) {
+            lexer->columns = 1;
+            while (++p != lexer->end && (fn_826BCD88(lbl_82009108, ch = *p) || ch == '.')) {
+                ++lexer->token.length;
+                ++lexer->columns;
+            }
+            lexer->token.type = 3;
+            if (*p == '.') {
+                ++lexer->token.length;
+                lexer->columns += 2;
+                ++p;
+                while (++p != lexer->end && fn_826BCD88(lbl_82009108, *p)) {
+                    ++lexer->token.length;
+                    ++lexer->columns;
+                }
+            }
+        } else if (ch == '#') {
+            lexer->columns = 1;
+            while (++p != lexer->end && fn_826BCD88(lbl_82009748, *p)) {
+                ++lexer->token.length;
+                ++lexer->columns;
+            }
+            lexer->token.type = 4;
+        } else {
+            switch ((unsigned int)ch) {
+            case ',':
+                lexer->token.type = 5;
+                break;
+            case '{':
+                lexer->token.type = 6;
+                break;
+            case '}':
+                lexer->token.type = 7;
+                break;
+            case ';':
+                lexer->token.type = 8;
+                break;
+            case ':':
+                lexer->token.type = 9;
+                break;
+            default:
+                lexer->token.type = 11;
+                break;
+            }
+            lexer->columns = 1;
         }
-        psVar5 = psVar5 + 1;
-        param_2[8] = param_2[8] + 1;
-        if ((psVar5 == psVar2) || (iVar4 = fn_826BCD88(0xffffffff820094c8,*psVar5), iVar4 == 0))
-        break;
-        param_2[4] = param_2[4] + 1;
-      }
-      iVar4 = 2;
-LAB_827a57ac:
-      param_2[2] = iVar4;
     }
-  }
-  iVar3 = param_2[4];
-  iVar4 = param_2[2];
-  param_1[1] = param_2[3];
-  param_1[2] = iVar3;
-LAB_827a5898:
-  *param_1 = iVar4;
-  return param_1;
+    {
+        const unsigned short *text = lexer->token.text;
+        unsigned int length = lexer->token.length;
+        int type = lexer->token.type;
+        out->text = text;
+        out->length = length;
+        out->type = type;
+    }
+    return out;
 }
-

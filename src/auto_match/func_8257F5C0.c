@@ -1,400 +1,188 @@
 #include "xdk/vectorintrinsics.h"
+typedef __vector4 Vec;
 
+typedef struct {
+    float x, y, z;
+} Angles;
+
+extern unsigned lbl_832975E4;
+extern unsigned char lbl_821AC420[];
 extern float lbl_8218E8E8;
-extern unsigned int lbl_82195FE0[];
-extern unsigned int lbl_82195FF0[];
-extern unsigned int lbl_82196000[];
-extern unsigned int lbl_82196010[];
-extern unsigned int lbl_82196020[];
-extern unsigned int lbl_82196030[];
-extern unsigned int lbl_82196070[];
-extern unsigned int lbl_821AC410[];
-extern unsigned int lbl_821AC420[];
-extern unsigned int lbl_832975E4[];
-extern unsigned int lbl_832975F0[];
-extern unsigned int lbl_83297600[];
-extern unsigned int lbl_83297610[];
-extern unsigned int lbl_83297620[];
-extern unsigned int lbl_83297630[];
-extern unsigned int lbl_83297640[];
+extern Vec lbl_82196070, lbl_82196010, lbl_82196020, lbl_82196030;
+extern Vec lbl_82195FE0, lbl_82195FF0, lbl_82196000, lbl_821AC410;
+extern Vec lbl_832975F0;
+extern Vec lbl_83297600;
+extern Vec lbl_83297610;
+extern Vec lbl_83297620;
+extern Vec lbl_83297630;
+extern Vec lbl_83297640;
 
-void fn_8257F5C0(unsigned int r3, unsigned int r4, unsigned int r5, __vector4 v1, __vector4 v2)
+/* Each selector takes its first word from one of the two source vectors. */
+static __forceinline Vec mask(int a, int b, int c, int d)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r30, r31;
-    __vector4 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v56, v57, v58, v59, v60, v61, v62, v63, v67, v77;
+    Vec v = __lvlx(lbl_821AC420, a);
+    v = __vrlimi(v, __lvlx(lbl_821AC420, b), 4, 3);
+    v = __vrlimi(v, __lvlx(lbl_821AC420, c), 2, 2);
+    return __vrlimi(v, __lvlx(lbl_821AC420, d), 1, 1);
+}
 
-    *(unsigned __int64 *)((stack + (-16))) = (unsigned __int64)(r30);
-    *(unsigned __int64 *)((stack + (-8))) = (unsigned __int64)(r31);
-    r9 = (unsigned int)&lbl_832975E4;
-    *(unsigned __int64 *)((stack + (48))) = (unsigned __int64)(r4);
-    r11 = (unsigned int)&lbl_821AC420;
-    v60 = v1;
-    r8 = (unsigned int)&lbl_832975F0;
-    *(unsigned __int64 *)((stack + (56))) = (unsigned __int64)(r5);
-    r10 = (unsigned int)&lbl_821AC420;
-    r31 = 16;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_832975E4)));
-    r8 = (unsigned int)&lbl_832975F0;
-    r7 = (r11 & 0x1u);
-    r7 = ((unsigned int)stack) + (-32);
-    if (((r7) != (0))) goto L_8257F620;
-    v13 = __lvlx((const void *)(r10), (int)(16));
-    r11 = r11 | 0x1u;
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    v0 = __vrlimi(v0, v13, 0x4, 3);
-    *(unsigned int *)((&lbl_832975E4)) = (unsigned int)(r11);
-    v0 = __vrlimi(v0, v13, 0x2, 2);
-    v0 = __vrlimi(v0, v13, 0x1, 1);
-    *(__vector4 *)(r8) = v0;
-    goto L_8257F624;
-L_8257F620:
-    v0 = *(const __vector4 *)(r8);
-L_8257F624:
-    r8 = (unsigned int)&lbl_83297600;
-    *(__vector4 *)(r7) = v0;
-    r7 = ((r11) & 0x00000002u);
-    r7 = ((unsigned int)stack) + (-48);
-    r4 = 20;
-    r5 = 4;
-    r8 = (unsigned int)&lbl_83297600;
-    if (((r7) != (0))) goto L_8257F66C;
-    v13 = __lvlx((const void *)(r10), (int)(20));
-    r11 = r11 | 0x2u;
-    v0 = v13;
-    v12 = __lvlx((const void *)(r10), (int)(4));
-    v0 = __vrlimi(v0, v12, 0x4, 3);
-    v0 = __vrlimi(v0, v13, 0x2, 2);
-    v0 = __vrlimi(v0, v13, 0x1, 1);
-    *(__vector4 *)(r8) = v0;
-    goto L_8257F670;
-L_8257F66C:
-    v0 = *(const __vector4 *)(r8);
-L_8257F670:
-    r8 = (unsigned int)&lbl_83297610;
-    *(__vector4 *)(r7) = v0;
-    r30 = ((r11) & 0x00000004u);
-    r30 = ((unsigned int)stack) + (-64);
-    r6 = 24;
-    r7 = 8;
-    r8 = (unsigned int)&lbl_83297610;
-    if (((r30) != (0))) goto L_8257F6B8;
-    v13 = __lvlx((const void *)(r10), (int)(24));
-    r11 = r11 | 0x4u;
-    v0 = v13;
-    v12 = __lvlx((const void *)(r10), (int)(8));
-    v0 = __vrlimi(v0, v13, 0x4, 3);
-    v0 = __vrlimi(v0, v12, 0x2, 2);
-    v0 = __vrlimi(v0, v13, 0x1, 1);
-    *(__vector4 *)(r8) = v0;
-    goto L_8257F6BC;
-L_8257F6B8:
-    v0 = *(const __vector4 *)(r8);
-L_8257F6BC:
-    r8 = (unsigned int)&lbl_83297620;
-    *(__vector4 *)(r30) = v0;
-    r30 = ((r11) & 0x00000008u);
-    r30 = ((unsigned int)stack) + (-80);
-    r8 = (unsigned int)&lbl_83297620;
-    if (((r30) != (0))) goto L_8257F6F8;
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    r11 = r11 | 0x8u;
-    v0 = __lvlx((const void *)(r10), (int)(r31));
-    v0 = __vrlimi(v0, v13, 0x4, 3);
-    v0 = __vrlimi(v0, v13, 0x2, 2);
-    v0 = __vrlimi(v0, v13, 0x1, 1);
-    *(__vector4 *)(r8) = v0;
-    goto L_8257F6FC;
-L_8257F6F8:
-    v0 = *(const __vector4 *)(r8);
-L_8257F6FC:
-    r8 = (unsigned int)&lbl_83297630;
-    *(__vector4 *)(r30) = v0;
-    r30 = ((r11) & 0x00000010u);
-    r8 = (unsigned int)&lbl_83297630;
-    if (((r30) != (0))) goto L_8257F738;
-    v13 = __lvlx((const void *)(r10), (int)(r5));
-    r11 = r11 | 0x10u;
-    v0 = v13;
-    v12 = __lvlx((const void *)(r10), (int)(r4));
-    v0 = __vrlimi(v0, v12, 0x4, 3);
-    v0 = __vrlimi(v0, v13, 0x2, 2);
-    v0 = __vrlimi(v0, v13, 0x1, 1);
-    *(__vector4 *)(r8) = v0;
-    goto L_8257F73C;
-L_8257F738:
-    v0 = *(const __vector4 *)(r8);
-L_8257F73C:
-    r5 = ((unsigned int)stack) + (-96);
-    r8 = (unsigned int)&lbl_83297640;
-    *(__vector4 *)(r5) = v0;
-    r5 = ((r11) & 0x00000020u);
-    if (((r5) != (0))) goto L_8257F780;
-    v0 = __lvlx((const void *)(r10), (int)(r7));
-    r11 = r11 | 0x20u;
-    v13 = v0;
-    v12 = __lvlx((const void *)(r10), (int)(r6));
-    v13 = __vrlimi(v13, v0, 0x4, 3);
-    v1 = v13;
-    v1 = __vrlimi(v1, v12, 0x2, 2);
-    v1 = __vrlimi(v1, v0, 0x1, 1);
-    *(__vector4 *)(r8) = v1;
-    goto L_8257F784;
-L_8257F780:
-    v1 = *(const __vector4 *)(r8);
-L_8257F784:
-    r11 = ((unsigned int)stack) + (48);
-    v11 = v77;
-    r10 = 12;
-    v9 = v67;
-    r9 = ((unsigned int)stack) + (48);
-    v59 = __vspltisw(0x0);
-    r8 = (unsigned int)&lbl_8218E8E8;
-    r7 = (unsigned int)&lbl_82196070;
-    r8 = (unsigned int)&lbl_8218E8E8;
-    v0 = __lvrx((const void *)(r10), (int)(r11));
-    r11 = (unsigned int)&lbl_82196070;
-    v13 = __lvlx((const void *)(r9), (int)(0));
-    r10 = (unsigned int)&lbl_82196010;
-    v12 = __vsldoi(v0, v0, 4);
-    r9 = (unsigned int)&lbl_82196020;
-    r10 = (unsigned int)&lbl_82196010;
-    v58 = __vupkd3d(v59, 0x4);
-    v10 = __lvlx((const void *)(r8), (int)(0));
-    r9 = (unsigned int)&lbl_82196020;
-    v0 = *(const __vector4 *)(r11);
-    r11 = (unsigned int)&lbl_82195FE0;
-    v12 = __vor(v13, v12);
-    v8 = __vspltw(v10, 0x0);
-    v10 = __vspltw(v0, 0x1);
-    r11 = (unsigned int)&lbl_82195FE0;
-    v7 = __vspltw(v0, 0x3);
-    v0 = *(const __vector4 *)(r10);
-    r10 = (unsigned int)&lbl_82196030;
-    v4 = __vspltw(v58, 0x3);
-    v9 = __vsel(v12, v11, v9);
-    v6 = __vspltw(v0, 0x1);
-    v29 = __vspltw(v0, 0x3);
-    r10 = (unsigned int)&lbl_82196030;
-    v3 = __vspltw(v0, 0x2);
-    v0 = *(const __vector4 *)(r9);
-    v13 = *(const __vector4 *)(r11);
-    r11 = (unsigned int)&lbl_82195FF0;
-    v12 = __vmulfp(v9, v8);
-    v26 = __vspltw(v0, 0x0);
-    v24 = __vspltw(v0, 0x1);
-    r11 = (unsigned int)&lbl_82195FF0;
-    v22 = __vspltw(v0, 0x2);
-    v20 = __vspltw(v0, 0x3);
-    v30 = __vspltw(v13, 0x1);
-    v27 = __vspltw(v13, 0x3);
-    v28 = __vspltw(v13, 0x2);
-    v13 = *(const __vector4 *)(r10);
-    v8 = *(const __vector4 *)(r11);
-    r11 = (unsigned int)&lbl_82196000;
-    v18 = __vspltw(v13, 0x0);
-    v14 = __vspltw(v13, 0x1);
-    v31 = __vspltw(v13, 0x2);
-    v5 = __vspltw(v13, 0x3);
-    v0 = __vmulfp(v12, v7);
-    v25 = __vspltw(v8, 0x0);
-    v23 = __vspltw(v8, 0x1);
-    v21 = __vspltw(v8, 0x2);
-    v0 = __vrfin(v0);
-    v7 = __vnmsubfp(v10, v0, v12);
-    v0 = __vmulfp(v7, v7);
-    v13 = __vmulfp(v0, v7);
-    v10 = __vmaddfp(v6, v0, v4);
-    v12 = __vmulfp(v0, v0);
-    v11 = __vmulfp(v13, v0);
-    v4 = __vmaddfp(v30, v13, v7);
-    v0 = __vmulfp(v13, v13);
-    v9 = __vmulfp(v12, v13);
-    v6 = __vmaddfp(v3, v12, v10);
-    v10 = __vmulfp(v12, v12);
-    v12 = __vmulfp(v11, v12);
-    v4 = __vmaddfp(v28, v11, v4);
-    v13 = __vmulfp(v11, v11);
-    v7 = __vmulfp(v0, v0);
-    v6 = __vmaddfp(v29, v0, v6);
-    v19 = __vmulfp(v9, v9);
-    v17 = __vmulfp(v10, v10);
-    v11 = __vmulfp(v0, v11);
-    v30 = __vmaddfp(v27, v9, v4);
-    v27 = __vspltw(v8, 0x3);
-    v29 = __vmaddfp(v26, v10, v6);
-    v30 = __vmaddfp(v25, v12, v30);
-    v4 = __vmulfp(v11, v13);
-    r10 = ((unsigned int)stack) + (-96);
-    v8 = __vmulfp(v7, v11);
-    r6 = ((unsigned int)stack) + (-96);
-    v6 = __vmulfp(v11, v11);
-    r11 = (unsigned int)&lbl_82196000;
-    v11 = __vmaddfp(v23, v11, v30);
-    r9 = ((unsigned int)stack) + (-80);
-    v28 = __vmulfp(v9, v0);
-    r8 = (unsigned int)&lbl_821AC410;
-    v61 = __vmulfp(v13, v12);
-    v0 = *(const __vector4 *)(r10);
-    v3 = __vmulfp(v13, v13);
-    *(__vector4 *)(r6) = v0;
-    v13 = __vmaddfp(v24, v13, v29);
-    v0 = *(const __vector4 *)(r11);
-    v26 = __vmulfp(v10, v9);
-    r7 = ((unsigned int)stack) + (-64);
-    v15 = __vmulfp(v12, v10);
-    v16 = __vspltw(v0, 0x0);
-    v63 = __vmulfp(v12, v12);
-    v62 = __vspltw(v0, 0x1);
-    v12 = __vspltw(v0, 0x2);
-    r11 = (unsigned int)&lbl_821AC410;
-    v9 = v1;
-    v1 = *(const __vector4 *)(r9);
-    v56 = *(const __vector4 *)(r7);
-    v10 = v1;
-    r8 = ((unsigned int)stack) + (-64);
-    *(__vector4 *)(r8) = v10;
-    r10 = ((unsigned int)stack) + (-48);
-    v0 = __vspltw(v0, 0x3);
-    v11 = __vmaddfp(v21, v28, v11);
-    v10 = *(const __vector4 *)(r11);
-    r11 = ((unsigned int)stack) + (-48);
-    v30 = __vspltisw(0x1);
-    r9 = ((unsigned int)stack) + (-32);
-    v29 = v59;
-    v13 = __vmaddfp(v22, v7, v13);
-    v24 = v59;
-    v1 = *(const __vector4 *)(r10);
-    v23 = v59;
-    v25 = __vpermwi(v58, 254);
-    *(__vector4 *)(r11) = v9;
-    v9 = __vcfsx(v30, 0x1);
-    v7 = *(const __vector4 *)(r9);
-    v57 = __vpermwi(v58, 171);
-    v29 = __vrlimi(v29, v2, 0x8, 0);
-    v30 = __vpermwi(v58, 171);
-    v24 = __vrlimi(v24, v2, 0x4, 0);
-    v23 = __vrlimi(v23, v2, 0x2, 0);
-    v11 = __vmaddfp(v27, v26, v11);
-    v13 = __vmaddfp(v20, v19, v13);
-    v11 = __vmaddfp(v16, v15, v11);
-    v13 = __vmaddfp(v18, v17, v13);
-    v12 = __vmaddfp(v12, v4, v11);
-    v13 = __vmaddfp(v31, v3, v13);
-    v0 = __vmaddfp(v0, v8, v12);
-    v12 = *(const __vector4 *)(r11);
-    r11 = ((unsigned int)stack) + (-32);
-    v13 = __vmaddfp(v5, v6, v13);
-    v6 = *(const __vector4 *)(r6);
-    *(__vector4 *)(r11) = v1;
-    v5 = *(const __vector4 *)(r11);
-    v1 = *(const __vector4 *)(r8);
-    v11 = __vperm(v0, v13, v6);
-    v6 = v56;
-    v12 = __vperm(v0, v13, v12);
-    v8 = __vperm(v0, v13, v1);
-    v11 = __vmulfp(v11, v12);
-    v6 = __vperm(v0, v13, v6);
-    v5 = __vperm(v0, v13, v5);
-    v12 = __vperm(v0, v13, v7);
-    v13 = __vmulfp(v10, v8);
-    v0 = __vmulfp(v5, v6);
-    v13 = __vmulfp(v13, v11);
-    v13 = __vmaddfp(v12, v0, v13);
-    v11 = __vmsum4fp(v13, v13);
-    v0 = __vrsqrtefp(v11);
-    v10 = __vmulfp(v11, v9);
-    v12 = v11;
-    v8 = __vcmpeqfp(v11, v59);
-    r11 = r3 + (48);
-    v11 = __vmulfp(v0, v0);
-    r7 = 48;
-    r10 = r3 + (16);
-    *(__vector4 *)(r3) = v29;
-    r9 = r3 + (32);
-    r8 = 32;
-    *(__vector4 *)(r11) = v57;
-    v4 = *(const __vector4 *)(((const char *)(r3) + (48)));
-    *(__vector4 *)(r10) = v24;
-    v7 = *(const __vector4 *)(((const char *)(r3) + (int)(r31)));
-    *(__vector4 *)(r9) = v23;
-    v6 = *(const __vector4 *)(((const char *)(r3) + (32)));
-    v9 = __vnmsubfp(v10, v11, v9);
-    v0 = __vmaddfp(v0, v9, v0);
-    v0 = __vmulfp(v13, v0);
-    v13 = __vsel(v0, v12, v8);
-    v12 = v67;
-    v8 = v29;
-    v0 = __vaddfp(v13, v13);
-    v10 = __vpermwi(v13, 7);
-    v11 = __vmulfp(v13, v0);
-    v9 = __vpermwi(v0, 155);
-    v13 = __vspltw(v13, 0x3);
-    v0 = __vpermwi(v0, 99);
-    v10 = __vmulfp(v10, v9);
-    v9 = __vmulfp(v13, v0);
-    v0 = v77;
-    v13 = v60;
-    v12 = __vsel(v13, v0, v12);
-    v5 = __vpermwi(v11, 64);
-    v11 = __vpermwi(v11, 164);
-    v0 = __vsubfp(v25, v5);
-    v13 = __vaddfp(v10, v9);
-    v10 = __vsubfp(v10, v9);
-    v0 = __vsubfp(v0, v11);
-    v11 = __vpermwi(v13, 66);
-    v13 = __vsldoi(v10, v13, 8);
-    v11 = __vrlimi(v11, v10, 0x6, 3);
-    v13 = __vpermwi(v13, 136);
-    v0 = __vrlimi(v0, v58, 0x1, 3);
-    v10 = v0;
-    v9 = __vpermwi(v0, 7);
-    v13 = __vrlimi(v13, v0, 0x3, 0);
-    v0 = __vmrglw(v11, v9);
-    v10 = __vrlimi(v10, v11, 0x6, 3);
-    v9 = __vmrghw(v10, v13);
-    v11 = __vmrghw(v0, v30);
-    v13 = __vmrglw(v10, v13);
-    v0 = __vmrglw(v0, v30);
-    v10 = __vmrghw(v9, v11);
-    v11 = __vmrglw(v9, v11);
-    v5 = __vmrghw(v13, v0);
-    v0 = __vmrglw(v13, v0);
-    v13 = __vmsum4fp(v4, v10);
-    v3 = __vmsum4fp(v4, v11);
-    v9 = __vmsum4fp(v4, v5);
-    v2 = __vmsum4fp(v8, v0);
-    v1 = __vmsum4fp(v8, v11);
-    v31 = __vmsum4fp(v8, v5);
-    v4 = __vmsum4fp(v4, v0);
-    v8 = __vmsum4fp(v8, v10);
-    v30 = __vmsum4fp(v7, v0);
-    v29 = __vmsum4fp(v7, v11);
-    v28 = __vmsum4fp(v7, v5);
-    v7 = __vmsum4fp(v7, v10);
-    v0 = __vmsum4fp(v6, v0);
-    v11 = __vmsum4fp(v6, v11);
-    v5 = __vmsum4fp(v6, v5);
-    v10 = __vmsum4fp(v6, v10);
-    v13 = __vmrghw(v13, v9);
-    v6 = __vmrghw(v1, v2);
-    v9 = __vmrghw(v3, v4);
-    v8 = __vmrghw(v8, v31);
-    v13 = __vmrghw(v13, v9);
-    v9 = __vmrghw(v29, v30);
-    v7 = __vmrghw(v7, v28);
-    v8 = __vmrghw(v8, v6);
-    v0 = __vmrghw(v11, v0);
-    v13 = __vaddfp(v13, v12);
-    v11 = __vmrghw(v10, v5);
-    *(__vector4 *)(r3) = v8;
-    v12 = __vmrghw(v7, v9);
-    v0 = __vmrghw(v11, v0);
-    *(__vector4 *)(r10) = v12;
-    *(__vector4 *)(r9) = v0;
-    *(__vector4 *)(r11) = v13;
-    r30 = (unsigned int)(*(const unsigned __int64 *)((stack + (-16))));
-    r31 = (unsigned int)(*(const unsigned __int64 *)((stack + (-8))));
-    return;
+static __forceinline Vec orientation(const Angles *angle)
+{
+    Vec m0, m1, m2, m3, m4, m5;
+    if (!(lbl_832975E4 & 1)) {
+        lbl_832975E4 |= 1;
+        lbl_832975F0 = mask(0, 16, 16, 16);
+    }
+    m0 = lbl_832975F0;
+    if (!(lbl_832975E4 & 2)) {
+        lbl_832975E4 |= 2;
+        lbl_83297600 = mask(20, 4, 20, 20);
+    }
+    m1 = lbl_83297600;
+    if (!(lbl_832975E4 & 4)) {
+        lbl_832975E4 |= 4;
+        lbl_83297610 = mask(24, 24, 8, 24);
+    }
+    m2 = lbl_83297610;
+    if (!(lbl_832975E4 & 8)) {
+        lbl_832975E4 |= 8;
+        lbl_83297620 = mask(16, 0, 0, 0);
+    }
+    m3 = lbl_83297620;
+    if (!(lbl_832975E4 & 16)) {
+        lbl_832975E4 |= 16;
+        lbl_83297630 = mask(4, 20, 4, 4);
+    }
+    m4 = lbl_83297630;
+    if (!(lbl_832975E4 & 32)) {
+        lbl_832975E4 |= 32;
+        lbl_83297640 = mask(8, 8, 24, 8);
+    }
+    m5 = lbl_83297640;
+
+    {
+        Vec right = __lvrx(angle, 12);
+        Vec packed = __vor(__lvlx(angle, 0), __vsldoi(right, right, 4));
+        Vec radians = __vsel(packed, __VMXGetReg(77), __VMXGetReg(67));
+        Vec half = __vmulfp(radians, __vspltw(__lvlx(&lbl_8218E8E8, 0), 0));
+        /* Reduce the half angles before evaluating the sine and cosine polynomials. */
+        Vec turns = __vrfin(__vmulfp(half, __vspltw(lbl_82196070, 3)));
+        Vec x = __vnmsubfp(__vspltw(lbl_82196070, 1), turns, half);
+        Vec zero = __vspltisw(0);
+        Vec cosine = __vspltw(__vupkd3d(zero, 1), 3), sine = x;
+        Vec x2 = __vmulfp(x, x);
+        Vec x3 = __vmulfp(x2, x);
+        Vec x4 = __vmulfp(x2, x2);
+        Vec x5 = __vmulfp(x3, x2);
+        Vec x6 = __vmulfp(x3, x3);
+        Vec x7 = __vmulfp(x4, x3);
+        Vec x8 = __vmulfp(x4, x4);
+        Vec x9 = __vmulfp(x5, x4);
+        Vec x10 = __vmulfp(x5, x5);
+        Vec x11 = __vmulfp(x6, x5);
+        Vec x12 = __vmulfp(x6, x6);
+        Vec x13 = __vmulfp(x7, x6);
+        Vec x14 = __vmulfp(x7, x7);
+        Vec x15 = __vmulfp(x8, x7);
+        Vec x16 = __vmulfp(x8, x8);
+        Vec x17 = __vmulfp(x9, x8);
+        Vec x18 = __vmulfp(x9, x9);
+        Vec x19 = __vmulfp(x10, x9);
+        Vec x20 = __vmulfp(x10, x10);
+        Vec x21 = __vmulfp(x11, x10);
+        Vec x22 = __vmulfp(x11, x11);
+        Vec x23 = __vmulfp(x12, x11);
+        cosine = __vmaddfp(__vspltw(lbl_82196010, 1), x2, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82195FE0, 1), x3, sine);
+        cosine = __vmaddfp(__vspltw(lbl_82196010, 2), x4, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82195FE0, 2), x5, sine);
+        cosine = __vmaddfp(__vspltw(lbl_82196010, 3), x6, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82195FE0, 3), x7, sine);
+        cosine = __vmaddfp(__vspltw(lbl_82196020, 0), x8, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82195FF0, 0), x9, sine);
+        cosine = __vmaddfp(__vspltw(lbl_82196020, 1), x10, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82195FF0, 1), x11, sine);
+        cosine = __vmaddfp(__vspltw(lbl_82196020, 2), x12, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82195FF0, 2), x13, sine);
+        cosine = __vmaddfp(__vspltw(lbl_82196020, 3), x14, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82195FF0, 3), x15, sine);
+        cosine = __vmaddfp(__vspltw(lbl_82196030, 0), x16, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82196000, 0), x17, sine);
+        cosine = __vmaddfp(__vspltw(lbl_82196030, 1), x18, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82196000, 1), x19, sine);
+        cosine = __vmaddfp(__vspltw(lbl_82196030, 2), x20, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82196000, 2), x21, sine);
+        cosine = __vmaddfp(__vspltw(lbl_82196030, 3), x22, cosine);
+        sine = __vmaddfp(__vspltw(lbl_82196000, 3), x23, sine);
+
+        {
+            Vec a = __vmulfp(__vperm(sine, cosine, m4), __vperm(sine, cosine, m5));
+            Vec b = __vmulfp(lbl_821AC410, __vperm(sine, cosine, m3));
+            Vec c = __vmulfp(__vperm(sine, cosine, m1), __vperm(sine, cosine, m2));
+            Vec q = __vmaddfp(__vperm(sine, cosine, m0), c, __vmulfp(b, a));
+            /* Normalize the quaternion with a reciprocal square root refinement. */
+            Vec dot = __vmsum4fp(q, q);
+            Vec h = __vcfsx(__vspltisw(1), 1);
+            Vec inv = __vrsqrtefp(dot);
+            Vec error = __vnmsubfp(__vmulfp(dot, h), __vmulfp(inv, inv), h);
+            inv = __vmaddfp(inv, error, inv);
+            return __vsel(__vmulfp(q, inv), dot, __vcmpeqfp(dot, zero));
+        }
+    }
+}
+
+typedef struct {
+    Vec x, y, z, w;
+} Matrix;
+
+static __forceinline Matrix transpose(Matrix m)
+{
+    Vec xz = __vmrghw(m.x, m.z), yw = __vmrghw(m.y, m.w);
+    Vec xz2 = __vmrglw(m.x, m.z), yw2 = __vmrglw(m.y, m.w);
+    Matrix out;
+    out.x = __vmrghw(xz, yw);
+    out.y = __vmrglw(xz, yw);
+    out.z = __vmrghw(xz2, yw2);
+    out.w = __vmrglw(xz2, yw2);
+    return out;
+}
+
+static __forceinline Vec transform(Vec v, Matrix m)
+{
+    Vec x = __vmsum4fp(v, m.x), y = __vmsum4fp(v, m.y);
+    Vec z = __vmsum4fp(v, m.z), w = __vmsum4fp(v, m.w);
+    return __vmrghw(__vmrghw(x, z), __vmrghw(y, w));
+}
+
+Matrix *fn_8257F5C0(Matrix *out, Vec position, Angles angle, Vec scale)
+{
+    Vec q = orientation(&angle);
+    Vec zero = __vspltisw(0), unit = __vupkd3d(zero, 1);
+    Vec twice = __vaddfp(q, q), square = __vmulfp(q, twice);
+    Vec cross = __vmulfp(__vpermwi(q, 7), __vpermwi(twice, 155));
+    Vec off = __vmulfp(__vspltw(q, 3), __vpermwi(twice, 99));
+    Vec diag = __vsubfp(__vsubfp(__vpermwi(unit, 254), __vpermwi(square, 64)), __vpermwi(square, 164));
+    Vec plus = __vaddfp(cross, off), minus = __vsubfp(cross, off);
+    Vec axes = __vrlimi(__vpermwi(plus, 66), minus, 6, 3);
+    Vec other = __vpermwi(__vsldoi(minus, plus, 8), 136);
+    Matrix rotation;
+    out->x = __vrlimi(zero, scale, 8, 0);
+    out->y = __vrlimi(zero, scale, 4, 0);
+    out->z = __vrlimi(zero, scale, 2, 0);
+    out->w = __vpermwi(unit, 171);
+    diag = __vrlimi(diag, unit, 1, 3);
+    rotation.x = __vrlimi(diag, axes, 6, 3);
+    rotation.y = __vrlimi(other, diag, 3, 0);
+    rotation.z = __vmrglw(axes, __vpermwi(diag, 7));
+    rotation.w = __vpermwi(unit, 171);
+    rotation = transpose(rotation);
+    out->x = transform(out->x, rotation);
+    out->y = transform(out->y, rotation);
+    out->z = transform(out->z, rotation);
+    {
+        Vec offset = __vsel(position, __VMXGetReg(77), __VMXGetReg(67));
+        Vec w = transform(out->w, rotation);
+        out->w = __vaddfp(w, offset);
+    }
+    return out;
 }

@@ -1,222 +1,180 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82DAC508();
-extern void fn_82DAD288();
-extern void fn_82DAEFD0();
-extern int fn_82DC7DD0();
-extern float lbl_820288B0;
-extern float lbl_8208E080;
-extern float lbl_8209AA08;
+typedef struct {
+    __vector4 position, normal;
+} Point;
 
-__vector4 fn_82DABA88(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+typedef struct {
+    float impulse, solver;
+    unsigned int flags;
+    unsigned char friction, restitution;
+    unsigned short reserved;
+    float distance;
+} Properties;
+
+typedef struct {
+    char pad[0xe0];
+
+    struct Motion {
+        char pad[0x60];
+        __vector4 center;
+        char pad70[0x50];
+        __vector4 inertia;
+        __vector4 linear, angular;
+    } motion;
+
+    char pad1d0[0x34];
+    unsigned short listeners;
+} Body;
+typedef struct Owner Owner;
+
+struct Owner {
+    struct {
+        char pad[12];
+        void (*attach)(Owner *, void *);
+        int pad10;
+        void (*request)(Owner *, void *, int);
+    } *vt;
+};
+
+typedef struct {
+    int pad;
+    Owner *owner;
+} Output;
+
+typedef struct {
+    char pad[0x6d];
+    unsigned char fast;
+} Input;
+typedef struct Manager Manager;
+
+struct Manager {
+    struct {
+        char pad[0x14];
+        void (*remove)(Manager *, int, Owner *);
+    } *vt;
+
+    int pad4, type;
+    void *world;
+    unsigned short reserved, delay;
+    char data[0x24];
+    void *constraint;
+
+    struct {
+        char pad[4];
+        unsigned short count;
+        char pad6[6];
+        unsigned short capacity;
+    } *atom;
+
+    int pad40;
+    char instance[0x14];
+    Body *a, *b;
+};
+
+typedef struct {
+    void *first, *second;
+    int type, pad;
+    Point *point;
+    void *cache;
+    Properties *props;
+    float speed;
+    int result;
+    Manager *manager;
+    Input *input;
+    Output *output;
+    unsigned short id, delay;
+} Event;
+
+extern int fn_82DC7DD0(void *, Owner *, Point **, Properties **);
+extern Body *fn_82DAC508(Manager *, void *, void *, int, Properties *);
+extern void fn_82DAEFD0(void *, Event *);
+extern void fn_82DAD288(Body *, Event *);
+extern const float lbl_8208E080, lbl_8209AA08, lbl_820288B0;
+
+static __forceinline __vector4 velocity(struct Motion *body, __vector4 point)
 {
-    __declspec(align(16)) unsigned char stack_buf[528];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31;
-    unsigned int ctr = 0;
+    __vector4 arm = __vsubfp(point, body->center);
+    const __vector4 *w = &body->angular;
+    __vector4 p = __vmulfp(__vpermwi(*w, 99), __vpermwi(arm, 135));
+    __vector4 q = __vmulfp(__vpermwi(*w, 135), __vpermwi(arm, 99));
+    return __vaddfp(__vsubfp(p, q), body->linear);
+}
 
-    *(double *)((stack + (-112))) = (double)(f30);
-    *(double *)((stack + (-104))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (60))));
-    r30 = r9;
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (16))));
-    r23 = r8;
-    r31 = r3;
-    r26 = r4;
-    r25 = r5;
-    r9 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (12))));
-    r21 = r6;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (4))));
-    r27 = r7;
-    r9 = r9 + (-2);
-    r8 = r10 + r11;
-    if (((int)(r8) > (int)(r9))) goto L_82DABCC4;
-    if (((r11) != (0))) goto L_82DABAF8;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (4))));
-    r4 = r31 + (68);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-L_82DABAF8:
-    r6 = ((unsigned int)stack) + (80);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (4))));
-    r5 = ((unsigned int)stack) + (88);
-    r3 = r31 + (20);
-    r24 = r27 + (4);
-    r3 = (unsigned int)fn_82DC7DD0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r28 = r30 + (16);
-    v0 = *(const __vector4 *)(r30);
-    r10 = 16;
-    r22 = r3;
-    r6 = 10000;
-    *(__vector4 *)(r11) = v0;
-    r5 = r25;
-    v13 = *(const __vector4 *)(r28);
-    r4 = r26;
-    *(__vector4 *)(((const char *)(r11) + (16))) = v13;
-    r3 = r31;
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r3 = (unsigned int)fn_82DAC508(r3, r4, r5);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (92))));
-    v12 = *(const __vector4 *)(r28);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (88))));
-    r11 = r3 + (224);
-    r5 = 96;
-    v11 = *(const __vector4 *)(r30);
-    r7 = (r9 ^ r8);
-    r8 = r11 + (224);
-    r28 = (r7 ^ r3);
-    r6 = 208;
-    r10 = r28 + (224);
-    v10 = *(const __vector4 *)(((const char *)(r11) + (96)));
-    v9 = __vsubfp(v11, v10);
-    r4 = ((unsigned int)stack) + (84);
-    r7 = r10 + (224);
-    v8 = *(const __vector4 *)(r8);
-    v6 = __vpermwi(v8, 135);
-    r29 = r3;
-    v4 = __vpermwi(v8, 99);
-    v30 = *(const __vector4 *)(((const char *)(r11) + (208)));
-    v7 = *(const __vector4 *)(((const char *)(r10) + (96)));
-    v5 = __vsubfp(v11, v7);
-    v1 = *(const __vector4 *)(((const char *)(r10) + (208)));
-    v3 = *(const __vector4 *)(r7);
-    r9 = 0;
-    v2 = __vpermwi(v3, 135);
-    r11 = 1;
-    v31 = __vpermwi(v3, 99);
-    v29 = __vpermwi(v9, 99);
-    v28 = __vpermwi(v9, 135);
-    v25 = __vmulfp(v6, v29);
-    v27 = __vpermwi(v5, 99);
-    v24 = __vmulfp(v4, v28);
-    v26 = __vpermwi(v5, 135);
-    v23 = __vmulfp(v2, v27);
-    v22 = __vmulfp(v31, v26);
-    v21 = __vsubfp(v24, v25);
-    v20 = __vsubfp(v22, v23);
-    v19 = __vaddfp(v21, v30);
-    v18 = __vaddfp(v20, v1);
-    v17 = __vsubfp(v19, v18);
-    v16 = __vmsum3fp(v17, v12);
-    __stvewx(v16, (void *)(r4), (int)(0));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    f30 = (double)(*(const float *)((stack + (84))));
-    *(float *)((r10)) = (float)(f31);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(unsigned int *)(((char *)(r8) + (8))) = (unsigned int)(r9);
-    *(float *)((stack + (124))) = (float)(f30);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r26);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r30);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r23);
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (136))) = (unsigned int)(r21);
-    *(unsigned int *)((stack + (140))) = (unsigned int)(r27);
-    *(unsigned int *)((stack + (128))) = (unsigned int)(r9);
-    *(unsigned short *)((stack + (144))) = (unsigned short)(r22);
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r6);
-    if (((r7) != (0))) goto L_82DABC5C;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (18))));
-    *(unsigned short *)((stack + (146))) = (unsigned short)(r11);
-    goto L_82DABC60;
-L_82DABC5C:
-    *(unsigned short *)((stack + (146))) = (unsigned short)(r9);
-L_82DABC60:
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    fn_82DAEFD0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (516))));
-    if (((r11) == (0))) goto L_82DABC84;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r29;
-    fn_82DAD288(r3, r4);
-L_82DABC84:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r28) + (516))));
-    if (((r11) == (0))) goto L_82DABC9C;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r28;
-    fn_82DAD288(r3, r4);
-L_82DABC9C:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (128))));
-    if (((r11) != (1))) goto L_82DABCD8;
-    r11 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r22;
-    r3 = r31;
-    r5 = (unsigned int)(*(const unsigned int *)((r24)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-L_82DABCC4:
-    r3 = -1;
-    f30 = (double)(*(const double *)((stack + (-112))));
-    f31 = (double)(*(const double *)((stack + (-104))));
-    return v1;
-L_82DABCD8:
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (146))));
-    *(unsigned short *)(((char *)(r31) + (18))) = (unsigned short)(r11);
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r21) + (109))));
-    if (((r10) == (0))) goto L_82DABDB4;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r11 = (unsigned int)&lbl_8208E080;
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (13))));
-    f0 = (double)(*(const float *)((&lbl_8208E080)));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r8);
-    f13 = (double)(*(const double *)((stack + (88))));
-    f11 = ((double)(float)(f12));
-    f10 = (double)(float)(f11 * f0);
-    if (((f10) != (f31))) goto L_82DABDB4;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (516))));
-    if (((r11) != (0))) goto L_82DABDB4;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r28) + (516))));
-    if (((r11) != (0))) goto L_82DABDB4;
-    r11 = 416;
-    r9 = ((unsigned int)stack) + (84);
-    r8 = ((unsigned int)stack) + (88);
-    r7 = (unsigned int)&lbl_8209AA08;
-    r6 = (unsigned int)&lbl_820288B0;
-    v0 = *(const __vector4 *)(((const char *)(r29) + (416)));
-    v13 = __vspltw(v0, 0x3);
-    __stvewx(v13, (void *)(r9), (int)(0));
-    v12 = *(const __vector4 *)(((const char *)(r28) + (416)));
-    v11 = __vspltw(v12, 0x3);
-    __stvewx(v11, (void *)(r8), (int)(0));
-    f0 = (double)(*(const float *)((&lbl_8209AA08)));
-    f12 = (double)(*(const float *)((stack + (88))));
-    f13 = (double)(*(const float *)((stack + (84))));
-    f11 = (double)(float)(f12 + f13);
-    f13 = (double)(*(const float *)((&lbl_820288B0)));
-    f10 = (double)(float)(f11 + f0);
-    f9 = (double)(float)(f0 / f10);
-    f8 = (double)(float)(f9 * f30);
-    f7 = (double)(float)(f8 * f13);
-    *(float *)((r10)) = (float)(f7);
-    r4 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(float *)(((char *)(r4) + (4))) = (float)(f31);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    f6 = (double)(*(const float *)(((char *)(r30) + (28))));
-    *(float *)(((char *)(r3) + (16))) = (float)(f6);
-    r3 = r22;
-    f30 = (double)(*(const double *)((stack + (-112))));
-    f31 = (double)(*(const double *)((stack + (-104))));
-    return v1;
-L_82DABDB4:
-    r3 = (unsigned int)(*(const unsigned int *)((r24)));
-    r5 = 1;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (56))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = r22;
-    f30 = (double)(*(const double *)((stack + (-112))));
-    f31 = (double)(*(const double *)((stack + (-104))));
-    return v1;
+static __forceinline float invMass(Body *b)
+{
+    float value;
+    __stvewx(__vspltw(b->motion.inertia, 3), &value, 0);
+    return value;
+}
+
+int fn_82DABA88(Manager *self, void *first, void *second, Input *input, Output *output, void *cache,
+                Point *point)
+{
+
+    Properties *props;
+    Body *a, *b;
+    int id;
+    Event e;
+    float speed;
+    __vector4 va, vb;
+    int count = self->atom->count;
+    if (self->reserved + count > self->atom->capacity - 2)
+        return -1;
+    if (!count)
+        output->owner->vt->attach(output->owner, self->instance);
+    {
+        Point *dst;
+        id = fn_82DC7DD0(self->data, output->owner, &dst, &props);
+        {
+            Point *stored = dst;
+            stored->position = point->position;
+            stored->normal = point->normal;
+        }
+    }
+    a = fn_82DAC508(self, first, second, 10000, props);
+    /* Find the other body regardless of the order returned by the contact lookup. */
+    b = (Body *)((unsigned int)self->b ^ (unsigned int)self->a ^ (unsigned int)a);
+    va = velocity(&a->motion, point->position);
+    vb = velocity(&b->motion, point->position);
+    __stvewx(__vmsum3fp(__vsubfp(va, vb), point->normal), &speed, 0);
+    props->impulse = 0.0f;
+    props->flags = 0;
+    e.first = first;
+    e.second = second;
+    e.type = 1;
+    e.point = point;
+    e.cache = cache;
+    e.props = props;
+    e.speed = speed;
+    e.manager = self;
+    e.input = input;
+    e.output = output;
+    e.result = 0;
+    e.id = (unsigned short)id;
+    if (!self->type)
+        e.delay = self->delay;
+    else
+        e.delay = 0;
+    fn_82DAEFD0(self->world, &e);
+    if (a->listeners)
+        fn_82DAD288(a, &e);
+    if (b->listeners)
+        fn_82DAD288(b, &e);
+    if (e.result == 1) {
+        self->vt->remove(self, id, output->owner);
+        return -1;
+    }
+    self->delay = e.delay;
+    if (input->fast && (float)props->restitution * lbl_8208E080 == 0.0f && !a->listeners && !b->listeners) {
+        float ia = invMass(a);
+        float ib = invMass(b);
+        float mass = 1.0f / (ib + ia + lbl_8209AA08);
+        float impulse = mass * speed;
+        props->impulse = impulse * lbl_820288B0;
+        props->solver = 0.0f;
+        props->distance = point->normal.w;
+    } else
+        output->owner->vt->request(output->owner, self->constraint, 1);
+    return id;
 }

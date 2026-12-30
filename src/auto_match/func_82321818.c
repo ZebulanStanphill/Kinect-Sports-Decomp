@@ -1,132 +1,93 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82533428(unsigned int, unsigned int, unsigned int, __vector4);
-extern int fn_82573530();
+typedef struct {
+    __vector4 r[4];
+} Matrix;
 
-__vector4 fn_82321818(unsigned int r3, unsigned int r4)
+typedef struct {
+    char pad[0x4c];
+    int value;
+    __vector4 translation;
+    char pad60[0x40];
+    __vector4 scale;
+    char padb0[0x10];
+    __vector4 rotation;
+    char padd0[0x7f0];
+    char *model;
+} Player;
+
+typedef struct {
+    void *vt;
+    Player *player;
+} Self;
+
+extern void *fn_82573530(void *, const char *);
+extern int fn_82533428(void *, Matrix, int, __vector4 *);
+
+static __forceinline Matrix RotationQuaternion(__vector4 q)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v26, v27, v28, v29, v30, v31, v67, v77;
+    __vector4 zero = __vspltisw(0);
+    __vector4 q0 = __vaddfp(q, q);
+    __vector4 q1 = __vmulfp(q, q0);
+    __vector4 c = __vupkd3d(zero, 1);
+    __vector4 c1110 = __vpermwi(c, 254);
+    __vector4 v0 = __vpermwi(q1, 64);
+    __vector4 v1 = __vpermwi(q1, 164);
+    __vector4 r0 = __vsubfp(c1110, v0);
+    __vector4 r1, r2, v2;
+    Matrix m;
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-    r10 = ((unsigned int)stack) + (112);
-    r30 = r3;
-    r31 = r4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (2240))));
-    *(__vector4 *)(r10) = v77;
-    r3 = r11 + (296);
-    r3 = (unsigned int)fn_82573530(r3);
-    if (((r3) == (0))) goto L_823219F4;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r10 = 192;
-    v0 = __vspltisw(0x0);
-    r9 = 160;
-    r8 = 80;
-    v13 = v77;
-    v12 = v67;
-    v11 = *(const __vector4 *)(((const char *)(r11) + (192)));
-    v8 = v0;
-    v9 = __vaddfp(v11, v11);
-    v6 = v0;
-    v5 = __vspltw(v11, 0x3);
-    v4 = *(const __vector4 *)(((const char *)(r11) + (160)));
-    v7 = __vpermwi(v11, 7);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    v10 = __vupkd3d(v0, 0x4);
-    v0 = __vrlimi(v0, v4, 0x2, 0);
-    v8 = __vrlimi(v8, v4, 0x8, 0);
-    r9 = ((unsigned int)stack) + (144);
-    v6 = __vrlimi(v6, v4, 0x4, 0);
-    v3 = __vpermwi(v10, 254);
-    v1 = __vpermwi(v10, 171);
-    v2 = __vpermwi(v10, 171);
-    v11 = __vmulfp(v11, v9);
-    v4 = __vpermwi(v9, 155);
-    v9 = __vpermwi(v9, 99);
-    v7 = __vmulfp(v7, v4);
-    v9 = __vmulfp(v5, v9);
-    v5 = __vpermwi(v11, 64);
-    v11 = __vpermwi(v11, 164);
-    v5 = __vsubfp(v3, v5);
-    v4 = __vaddfp(v7, v9);
-    v9 = __vsubfp(v7, v9);
-    v11 = __vsubfp(v5, v11);
-    v7 = __vpermwi(v4, 66);
-    v5 = __vsldoi(v9, v4, 8);
-    v7 = __vrlimi(v7, v9, 0x6, 3);
-    v9 = __vpermwi(v5, 136);
-    v11 = __vrlimi(v11, v10, 0x1, 3);
-    v10 = v11;
-    v5 = __vpermwi(v11, 7);
-    v9 = __vrlimi(v9, v11, 0x3, 0);
-    v11 = __vmrglw(v7, v5);
-    v10 = __vrlimi(v10, v7, 0x6, 3);
-    v7 = __vmrghw(v11, v2);
-    v5 = __vmrghw(v10, v9);
-    v10 = __vmrglw(v10, v9);
-    v11 = __vmrglw(v11, v2);
-    v9 = __vmrglw(v5, v7);
-    v4 = __vmrglw(v10, v11);
-    v11 = __vmrghw(v10, v11);
-    v10 = __vmrghw(v5, v7);
-    v7 = __vmsum4fp(v8, v9);
-    v31 = __vmsum4fp(v6, v9);
-    v5 = __vmsum4fp(v8, v4);
-    v3 = __vmsum4fp(v8, v11);
-    v8 = __vmsum4fp(v8, v10);
-    v2 = __vmsum4fp(v6, v4);
-    v30 = __vmsum4fp(v6, v11);
-    v29 = __vmsum4fp(v0, v4);
-    v28 = __vmsum4fp(v0, v9);
-    v27 = __vmsum4fp(v0, v11);
-    v26 = __vmsum4fp(v0, v10);
-    v6 = __vmsum4fp(v6, v10);
-    v4 = __vmsum4fp(v1, v4);
-    v9 = __vmsum4fp(v1, v9);
-    v11 = __vmsum4fp(v1, v11);
-    v0 = __vmrghw(v7, v5);
-    v8 = __vmrghw(v8, v3);
-    v7 = __vmrghw(v31, v2);
-    v8 = __vmrghw(v8, v0);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (80)));
-    v12 = __vsel(v0, v13, v12);
-    v5 = __vmrghw(v28, v29);
-    v13 = __vmrghw(v26, v27);
-    r11 = ((unsigned int)stack) + (128);
-    v6 = __vmrghw(v6, v30);
-    r8 = ((unsigned int)stack) + (160);
-    v0 = __vmsum4fp(v1, v10);
-    v13 = __vmrghw(v13, v5);
-    v7 = __vmrghw(v6, v7);
-    r31 = ((unsigned int)stack) + (176);
-    *(__vector4 *)(r11) = v8;
-    *(__vector4 *)(r9) = v7;
-    r4 = (unsigned int)(*(const unsigned __int64 *)((stack + (128))));
-    r5 = (unsigned int)(*(const unsigned __int64 *)((stack + (136))));
-    v0 = __vmrghw(v0, v11);
-    r6 = (unsigned int)(*(const unsigned __int64 *)((stack + (144))));
-    r29 = ((unsigned int)stack) + (112);
-    r7 = (unsigned int)(*(const unsigned __int64 *)((stack + (152))));
-    *(__vector4 *)(r8) = v13;
-    v13 = __vmrghw(v9, v4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (76))));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r29);
-    v0 = __vmrghw(v0, v13);
-    v0 = __vaddfp(v0, v12);
-    *(__vector4 *)(r31) = v0;
-    r8 = (unsigned int)(*(const unsigned __int64 *)((stack + (160))));
-    r9 = (unsigned int)(*(const unsigned __int64 *)((stack + (168))));
-    r10 = (unsigned int)(*(const unsigned __int64 *)((stack + (176))));
-    r11 = (unsigned int)(*(const unsigned __int64 *)((stack + (184))));
-    *(unsigned __int64 *)((stack + (88))) = (unsigned __int64)(r11);
-    r3 = (unsigned int)fn_82533428(r3, r4, r5, v1);
-L_823219F4:
-    r11 = ((unsigned int)stack) + (112);
-    r3 = r30;
-    v0 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r30) = v0;
-    return v1;
+    r0 = __vsubfp(r0, v1);
+    r0 = __vrlimi(r0, c, 1, 3);
+    v0 = __vpermwi(q, 7);
+    v1 = __vpermwi(q0, 155);
+    v0 = __vmulfp(v0, v1);
+    v1 = __vspltw(q, 3);
+    v2 = __vpermwi(q0, 99);
+    v1 = __vmulfp(v1, v2);
+    r1 = __vaddfp(v0, v1);
+    r2 = __vsubfp(v0, v1);
+    v0 = __vpermwi(r1, 66);
+    v0 = __vrlimi(v0, r2, 6, 3);
+    v1 = __vsldoi(r2, r1, 8);
+    v1 = __vpermwi(v1, 136);
+    v2 = __vpermwi(r0, 7);
+    m.r[3] = __vpermwi(c, 171);
+    m.r[2] = __vrlimi(v1, r0, 3, 0);
+    m.r[1] = __vmrglw(v0, v2);
+    m.r[0] = __vrlimi(r0, v0, 6, 3);
+    return m;
+}
+
+static __forceinline __vector4 Row(__vector4 v, __vector4 x, __vector4 y, __vector4 z, __vector4 w)
+{
+    __vector4 a = __vmsum4fp(v, x), b = __vmsum4fp(v, y);
+    __vector4 c = __vmsum4fp(v, z), d = __vmsum4fp(v, w);
+    return __vmrghw(__vmrghw(a, c), __vmrghw(b, d));
+}
+
+static __forceinline Matrix Transform(Player *p)
+{
+    Matrix m = RotationQuaternion(p->rotation);
+    __vector4 zero = __vspltisw(0), scale = p->scale;
+    __vector4 a = __vmrghw(m.r[0], m.r[2]), b = __vmrghw(m.r[1], m.r[3]);
+    __vector4 c = __vmrglw(m.r[0], m.r[2]), d = __vmrglw(m.r[1], m.r[3]);
+    __vector4 x = __vmrghw(a, b), y = __vmrglw(a, b), z = __vmrghw(c, d), w = __vmrglw(c, d);
+    Matrix t;
+    t.r[0] = Row(__vrlimi(zero, scale, 8, 0), x, y, z, w);
+    t.r[1] = Row(__vrlimi(zero, scale, 4, 0), x, y, z, w);
+    t.r[2] = Row(__vrlimi(zero, scale, 2, 0), x, y, z, w);
+    t.r[3] = Row(m.r[3], x, y, z, w);
+    t.r[3] = __vaddfp(t.r[3], __vsel(p->translation, __VMXGetReg(77), __VMXGetReg(67)));
+    return t;
+}
+
+__vector4 *fn_82321818(__vector4 *out, Self *self)
+{
+    __vector4 point = __VMXGetReg(77);
+    void *locator = fn_82573530(self->player->model + 0x128, "gloveLocator");
+    if (locator)
+        fn_82533428(locator, Transform(self->player), self->player->value, &point);
+    *out = point;
+    return out;
 }

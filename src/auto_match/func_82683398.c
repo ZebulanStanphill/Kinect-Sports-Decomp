@@ -1,171 +1,183 @@
-extern unsigned int *auStack_161;
-extern unsigned int *auStack_170;
-extern unsigned int *auStack_180;
-extern unsigned int *auStack_190;
-extern int fn_82273CD8();
-extern int fn_82681D00();
-extern int fn_826824B0();
-extern int fn_826826A8();
-extern int fn_82682D30();
-extern int fn_82683270();
-extern int fn_826944C8();
-extern int fn_82694700();
-extern int fn_82695DA0();
-extern int fn_826961B0();
-extern int fn_82696330();
-extern int fn_82696958();
-extern int fn_826B32D0();
-extern int fn_82F66570();
-extern int fn_82F68CC0();
-extern unsigned int iStack_19c;
-extern unsigned int iStack_1a0;
+typedef struct Value_82683398 {
+    unsigned char type;
+    char pad[7];
+    double number;
+} Value_82683398;
 
+typedef struct Stack_82683398 {
+    Value_82683398 *top, *base, *limit;
+} Stack_82683398;
 
-void fn_82683398(int param_1,unsigned __int64 param_2,int param_3,__int64 param_4,unsigned __int64 param_5)
+typedef struct Node_82683398 {
+    int pad[2];
+    int refs;
+} Node_82683398;
 
+typedef struct Ops_82683398 {
+    void *pad[11];
+    unsigned char (*get)(void *, void *, Node_82683398 **, Value_82683398 *);
+} Ops_82683398;
+
+typedef struct Object_82683398 {
+    int pad[2];
+    unsigned refs;
+    int reserved;
+    Ops_82683398 *ops;
+} Object_82683398;
+
+typedef struct Globals_82683398 {
+    char pad[8];
+    char strings[4];
+    Node_82683398 *empty;
+    char pad2[0x290];
+    int root;
+} Globals_82683398;
+
+typedef struct Env_82683398 {
+    char pad[8];
+    Stack_82683398 stack;
+    char pad2[0x64];
+    Globals_82683398 *globals;
+} Env_82683398;
+
+typedef struct MovieOps_82683398 {
+    void *pad[23];
+    Env_82683398 *(*env)(void *);
+} MovieOps_82683398;
+
+typedef struct Movie_82683398 {
+    char pad[0x68];
+    MovieOps_82683398 **view;
+} Movie_82683398;
+
+extern void fn_82681D00(Movie_82683398 *, const Value_82683398 *, Value_82683398 *);
+extern void fn_826826A8(Stack_82683398 *);
+extern void fn_82695DA0(Value_82683398 *, const Value_82683398 *);
+extern void fn_82696330(Value_82683398 *);
+extern char *strchr(const char *, int);
+extern void *memcpy(void *, const void *, unsigned);
+extern Node_82683398 *fn_82694700(void *, const char *);
+extern void fn_826944C8(Node_82683398 *);
+extern int fn_82696958(Value_82683398 *, int);
+extern void fn_826824B0(Object_82683398 *);
+extern Object_82683398 *fn_826B32D0(Env_82683398 *, Object_82683398 *, Node_82683398 **, unsigned, int);
+extern void fn_82273CD8(void *, int);
+extern Value_82683398 *fn_826961B0(Value_82683398 *, Object_82683398 *);
+extern void fn_82682D30(Movie_82683398 *, Env_82683398 *, Value_82683398 *, void *);
+extern void fn_82683270(Stack_82683398 *, unsigned);
+
+static __forceinline void retain(Object_82683398 *o)
 {
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  char cVar6;
-  int iVar5;
-  unsigned __int64 uVar1;
-  __int64 lVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  int iVar10;
-  unsigned int *puVar11;
-  int iStack_1a0;
-  int iStack_19c;
-  int aiStack_198 [2];
-  unsigned char auStack_190 [16];
-  unsigned char auStack_180 [16];
-  unsigned char auStack_170 [15];
-  unsigned char auStack_161 [353];
-  
-  iVar2 = (**(int (***)())(**(int **)(param_1 + 0x68) + 0x5c))();
-  if (param_3 == 0) {
-    iVar3 = fn_826B32D0(iVar2,*(unsigned int *)(*(int *)(iVar2 + 0x78) + 0x2a0),
-                              *(int *)(iVar2 + 0x78) + 0xc,0,0xffffffffffffffff);
-    uVar1 = fn_826961B0(auStack_180);
-    fn_82682D30(param_1,iVar2,uVar1,param_2);
-    fn_82696330(auStack_180);
-  }
-  else {
-    if (((param_5 & 0xffffffff) != 0) && (-1 < (int)(param_5 - 1))) {
-      puVar11 = (unsigned int *)(iVar2 + 8);
-      param_4 = (param_5 - 1 & 0xfffffff) * 0x10 + param_4;
-      uVar9 = param_5;
-      do {
-        auStack_170[0] = 0;
-        fn_82681D00(param_1,param_4,auStack_170);
-        uVar8 = *puVar11;
-        *puVar11 = uVar8 + 0x10;
-        if (*(unsigned int *)(iVar2 + 0x10) <= uVar8 + 0x10) {
-          fn_826826A8(puVar11);
-        }
-        if (*puVar11 != 0) {
-          fn_82695DA0(*puVar11,auStack_170);
-        }
-        fn_82696330(auStack_170);
-        uVar9 = uVar9 - 1;
-        param_4 = param_4 + -0x10;
-      } while (uVar9 != 0);
-    }
-    iVar3 = fn_82F66570(param_3,0x2e);
-    if (iVar3 == 0) {
-      aiStack_198[0] = fn_82694700((unsigned __int64)*(unsigned int *)(iVar2 + 0x78) + 0x254,param_3);
-      *(int *)(aiStack_198[0] + 8) = *(int *)(aiStack_198[0] + 8) + 1;
-      iVar3 = fn_826B32D0(iVar2,*(unsigned int *)(*(int *)(iVar2 + 0x78) + 0x2a0),aiStack_198,
-                                param_5,0xffffffffffffffff);
-      lVar7 = (unsigned __int64)*(unsigned int *)(aiStack_198[0] + 8) - 1;
-      *(int *)(aiStack_198[0] + 8) = (int)lVar7;
-      if (lVar7 == 0) {
-        fn_826944C8(aiStack_198[0]);
-      }
-    }
-    else {
-      iVar3 = *(int *)(iVar2 + 0x78);
-      puVar11 = (unsigned int *)(iVar2 + 0x78);
-      iVar10 = *(int *)(iVar3 + 0x2a0);
-      if (iVar10 != 0) {
-        *(unsigned int *)(iVar10 + 8) = *(int *)(iVar10 + 8) + 1U & 0x8fffffff;
-      }
-      iVar3 = *(int *)(iVar3 + 0x2a0);
-      do {
-        iVar4 = fn_82F66570(param_3,0x2e);
-        iVar10 = param_3;
-        iVar5 = iVar3;
-        if (iVar4 == 0) break;
-        iVar10 = iVar4 + 1;
-        uVar8 = (iVar4 - param_3) + 1;
-        if (0x100 < uVar8) {
-          uVar8 = 0x100;
-        }
-        fn_82F68CC0(auStack_161 + 1,param_3,uVar8 - 1);
-        auStack_190[0] = 0;
-        auStack_161[uVar8] = 0;
-        iStack_1a0 = fn_82694700((unsigned __int64)*puVar11 + 0x254,auStack_161 + 1);
-        *(int *)(iStack_1a0 + 8) = *(int *)(iStack_1a0 + 8) + 1;
-        cVar6 = (**(int (***)())(*(int *)(iVar3 + 0x10) + 0x2c))
-                          (iVar3 + 0x10,puVar11,&iStack_1a0,auStack_190);
-        if (cVar6 == '\0') {
-          fn_82273CD8(param_2,0);
-          lVar7 = (unsigned __int64)*(unsigned int *)(iStack_1a0 + 8) - 1;
-          *(int *)(iStack_1a0 + 8) = (int)lVar7;
-          if (lVar7 == 0) {
-            fn_826944C8(iStack_1a0);
-          }
-          fn_82696330(auStack_190);
-          goto LAB_82683764;
-        }
-        iVar5 = fn_82696958(auStack_190);
-        if (iVar5 != 0) {
-          uVar8 = *(int *)(iVar5 + 8) + 1;
-          *(unsigned int *)(iVar5 + 8) = uVar8 & 0x8fffffff;
-          *(unsigned int *)(iVar5 + 8) = (uVar8 & 0x8fffffff) + 1 & 0x8fffffff;
-        }
-        fn_826824B0(iVar3);
-        lVar7 = (unsigned __int64)*(unsigned int *)(iStack_1a0 + 8) - 1;
-        *(int *)(iStack_1a0 + 8) = (int)lVar7;
-        if (lVar7 == 0) {
-          fn_826944C8(iStack_1a0);
-        }
-        if (iVar5 != 0) {
-          fn_826824B0(iVar5);
-        }
-        fn_82696330(auStack_190);
-        param_3 = iVar10;
-        iVar3 = iVar5;
-      } while (iVar10 != 0);
-      iStack_19c = fn_82694700((unsigned __int64)*puVar11 + 0x254,iVar10);
-      *(int *)(iStack_19c + 8) = *(int *)(iStack_19c + 8) + 1;
-      iVar3 = fn_826B32D0(iVar2,iVar5,&iStack_19c,param_5,0xffffffffffffffff);
-      lVar7 = (unsigned __int64)*(unsigned int *)(iStack_19c + 8) - 1;
-      *(int *)(iStack_19c + 8) = (int)lVar7;
-      if (lVar7 == 0) {
-        fn_826944C8(iStack_19c);
-      }
-      if (iVar5 != 0) {
-        fn_826824B0(iVar5);
-      }
-    }
-    if (iVar3 == 0) {
-      fn_82273CD8(param_2,0);
-    }
-    else {
-      uVar1 = fn_826961B0(auStack_180,iVar3);
-      fn_82682D30(param_1,iVar2,uVar1,param_2);
-      fn_82696330(auStack_180);
-    }
-    if ((param_5 & 0xffffffff) != 0) {
-      fn_82683270(iVar2 + 8,param_5);
-    }
-  }
-  if (iVar3 != 0) {
-LAB_82683764:
-    fn_826824B0(iVar3);
-  }
-  return;
+    unsigned *pRefs = &o->refs;
+    (*pRefs) = ((*pRefs) + 1) & 0x8fffffff;
 }
 
+static __forceinline void drop(Node_82683398 *node)
+{
+    if (!--node->refs)
+        fn_826944C8(node);
+}
+
+static __forceinline Node_82683398 *intern(char *strings, const char *s)
+{
+    return fn_82694700(strings + 0x24c, s);
+}
+
+void fn_82683398(Movie_82683398 *self, void *out, const char *name, const Value_82683398 *args,
+                 unsigned count)
+{
+    Env_82683398 *env = (*self->view)->env(self->view);
+    Object_82683398 *result;
+    Value_82683398 arg, value, member;
+    Node_82683398 *simple, *last, *key;
+    if (name) {
+        if (count) {
+            int i;
+
+            for (i = count - 1; i > -1; --i) {
+
+                Stack_82683398 *stack = &env->stack;
+                arg.type = 0;
+                fn_82681D00(self, &args[i], &arg);
+                if (++stack->top >= stack->limit)
+                    fn_826826A8(stack);
+                if (stack->top)
+                    fn_82695DA0(stack->top, &arg);
+                fn_82696330(&arg);
+            }
+        }
+        if (strchr(name, '.')) {
+            Globals_82683398 **ctx = &env->globals;
+            Object_82683398 *obj;
+
+            Globals_82683398 *globals = *ctx;
+            if (globals->root)
+                retain((Object_82683398 *)globals->root);
+            obj = (Object_82683398 *)globals->root;
+            while (name) {
+                const char *dot = strchr(name, '.');
+                unsigned len;
+                char part[256];
+
+                Object_82683398 *next;
+                if (!dot)
+                    break;
+                len = dot - name + 1;
+                ++dot;
+                if (len > sizeof(part))
+                    len = sizeof(part);
+                memcpy(part, name, len - 1);
+                part[len - 1] = 0;
+                name = dot;
+                member.type = 0;
+                key = intern((*ctx)->strings, part);
+                ++key->refs;
+                if (!obj->ops->get(&obj->ops, ctx, &key, &member)) {
+                    fn_82273CD8(out, 0);
+                    drop(key);
+                    fn_82696330(&member);
+                    fn_826824B0(obj);
+                    return;
+                }
+                next = (Object_82683398 *)fn_82696958(&member, 0);
+                /* Keep one reference for the next iteration and one until the key is released. */
+                if ((int)next) {
+                    retain(next);
+                    retain(next);
+                }
+                fn_826824B0(obj);
+                obj = next;
+                drop(key);
+                if (next)
+                    fn_826824B0(next);
+                fn_82696330(&member);
+            }
+            last = fn_82694700((char *)*ctx + 0x254, name);
+            ++last->refs;
+            result = fn_826B32D0(env, obj, &last, count, -1);
+            drop(last);
+            if (obj)
+                fn_826824B0(obj);
+        } else {
+            char *strings;
+            strings = (char *)env->globals + 0x254;
+            simple = fn_82694700(strings, name);
+            ++simple->refs;
+            result = fn_826B32D0(env, (Object_82683398 *)env->globals->root, &simple, count, -1);
+            drop(simple);
+        }
+        if (result) {
+            fn_82682D30(self, env, fn_826961B0(&value, result), out);
+            fn_82696330(&value);
+        } else
+            fn_82273CD8(out, 0);
+        if (count)
+            fn_82683270(&env->stack, count);
+    } else {
+        result = fn_826B32D0(env, (Object_82683398 *)env->globals->root, &env->globals->empty, 0, -1);
+        fn_82682D30(self, env, fn_826961B0(&value, result), out);
+        fn_82696330(&value);
+    }
+    if (result)
+        fn_826824B0(result);
+}

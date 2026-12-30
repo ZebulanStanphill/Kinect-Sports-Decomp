@@ -1,240 +1,135 @@
-extern int fn_82C038C8();
+typedef unsigned char Byte;
+typedef unsigned int Word;
 
+typedef struct {
+    int error;
+    Word size;
+    int hasCorrection;
+    Byte correctionSize, lengthType;
+    Word flagsOffset;
+    Byte paddingType, sequenceType;
+    int multiple;
+    Byte payloadWidth, lengthWidth;
+    Word lengthOffset, length;
+    Word sequenceOffset, sequence;
+    Word paddingOffset, padding;
+    Word sendTime;
+    unsigned short duration;
+    Byte payloadType, payloadLengthWidth;
+    Word payloadOffset, count;
+} PacketHeader;
 
-unsigned __int64 fn_82C15DF0(__int64 *param_1)
+typedef struct {
+    unsigned __int64 position;
+    Byte reserved[0x1a0];
+    PacketHeader header;
+} Reader;
 
+extern Word fn_82C038C8(Reader *, unsigned __int64, Word, Byte **);
+
+#define READ_AT(offset, n)                                                                                   \
+    if (fn_82C038C8(reader, (offset) + reader->position, n, &p) != n)                                        \
+    return 3
+#define READ32(b) ((((((Word)(b)[3] << 8) + (b)[2]) << 8) + (b)[1]) << 8) + (b)[0]
+#define READ16(b) (unsigned short)(((b)[1] << 8) + (b)[0])
+#define READ_FIELD(type, field)                                                                              \
+    h->field##Offset = h->size;                                                                              \
+    switch (h->type) {                                                                                       \
+    case 1:                                                                                                  \
+        READ_AT(h->size, 1);                                                                                 \
+        h->field = *p;                                                                                       \
+        h->size++;                                                                                           \
+        break;                                                                                               \
+    case 2:                                                                                                  \
+        READ_AT(h->size, 2);                                                                                 \
+        h->field = READ16(p);                                                                                \
+        h->size += 2;                                                                                        \
+        break;                                                                                               \
+    case 3:                                                                                                  \
+        READ_AT(h->size, 4);                                                                                 \
+        h->field = READ32(p);                                                                                \
+        h->size += 4;                                                                                        \
+        break;                                                                                               \
+    default:                                                                                                 \
+        h->field = 0;                                                                                        \
+        break;                                                                                               \
+    }
+
+Word fn_82C15DF0(Reader *reader)
 {
-  unsigned char bVar1;
-  char cVar2;
-  unsigned char bVar3;
-  unsigned char bVar4;
-  unsigned char bVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned __int64 uVar8;
-  unsigned char * apbStack_30;
-  
-  apbStack_30 = (unsigned char *)0x0;
-  if (param_1 == (__int64 *)0x0) {
-    return 2;
-  }
-  iVar6 = fn_82C038C8(param_1,*param_1,1,&apbStack_30);
-  if (iVar6 == 1) {
-    *(unsigned int *)(param_1 + 0x35) = 0;
-    *(unsigned int *)((int)param_1 + 0x1ac) = 0;
-    bVar1 = *apbStack_30;
-    uVar8 = (unsigned __int64)bVar1;
-    *(unsigned char *)((int)param_1 + 0x1b4) = 0;
-    *(unsigned int *)(param_1 + 0x36) = (unsigned int)(bVar1 >> 7);
-    if (bVar1 >> 7 != 0) {
-      if ((bVar1 & 0x10) != 0) {
-        *(unsigned int *)(param_1 + 0x35) = 1;
-        return 0;
-      }
-      if ((bVar1 & 0x60) != 0) {
-        return 1;
-      }
-      *(char *)((int)param_1 + 0x1b4) = (char)(uVar8 & 0xf);
-      if ((uVar8 & 0xf) != 2) {
-        return 1;
-      }
-      *(unsigned int *)((int)param_1 + 0x1ac) = 3;
-      iVar6 = fn_82C038C8(param_1,*param_1 + 3,1,&apbStack_30);
-      if (iVar6 != 1) {
+    Byte *p = 0;
+    Byte flags;
+    PacketHeader *h;
+    if (!reader)
+        return 2;
+    h = &reader->header;
+    if (fn_82C038C8(reader, reader->position, 1, &p) != 1)
         return 3;
-      }
-      uVar8 = (unsigned __int64)*apbStack_30;
-    }
-    iVar6 = *(int *)((int)param_1 + 0x1ac);
-    *(unsigned char *)((int)param_1 + 0x1bd) = (unsigned char)(uVar8 >> 1) & 3;
-    *(unsigned int *)(param_1 + 0x38) = (unsigned int)uVar8 & 1;
-    uVar7 = iVar6 + 1;
-    *(unsigned char *)((int)param_1 + 0x1b5) = (unsigned char)(uVar8 >> 5) & 3;
-    *(unsigned char *)((int)param_1 + 0x1bc) = (unsigned char)(uVar8 >> 3) & 3;
-    *(unsigned int *)((int)param_1 + 0x1ac) = uVar7;
-    *(int *)(param_1 + 0x37) = iVar6;
-    iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,1,&apbStack_30);
-    if (iVar6 != 1) {
-      return 3;
-    }
-    bVar1 = *apbStack_30;
-    *(unsigned char *)((int)param_1 + 0x1c4) = 4;
-    *(unsigned char *)((int)param_1 + 0x1c5) = 3;
-    if (bVar1 != 0x5d) {
-      if ((bVar1 & 0xc0) != 0x40) {
-        return 1;
-      }
-      if ((bVar1 & 0x30) != 0x10) {
-        return 1;
-      }
-      bVar3 = bVar1 >> 2 & 3;
-      *(unsigned char *)((int)param_1 + 0x1c5) = bVar3;
-      if (bVar3 == 0) {
-        return 1;
-      }
-      if (bVar3 < 3) {
-        *(unsigned char *)((int)param_1 + 0x1c4) = bVar3;
-      }
-      if ((bVar1 & 3) != 1) {
-        return 1;
-      }
-    }
-    cVar2 = *(char *)((int)param_1 + 0x1b5);
-    uVar7 = *(int *)((int)param_1 + 0x1ac) + 1;
-    *(unsigned int *)((int)param_1 + 0x1ac) = uVar7;
-    *(unsigned int *)(param_1 + 0x39) = uVar7;
-    if (cVar2 == '\x01') {
-      iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,1,&apbStack_30);
-      if (iVar6 != 1) {
-        return 3;
-      }
-      bVar1 = *apbStack_30;
-      *(int *)((int)param_1 + 0x1ac) = *(int *)((int)param_1 + 0x1ac) + 1;
-      *(unsigned int *)((int)param_1 + 0x1cc) = (unsigned int)bVar1;
-    }
-    else if (cVar2 == '\x02') {
-      iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,2,&apbStack_30);
-      if (iVar6 != 2) {
-        return 3;
-      }
-      bVar1 = apbStack_30[1];
-      bVar3 = *apbStack_30;
-      *(int *)((int)param_1 + 0x1ac) = *(int *)((int)param_1 + 0x1ac) + 2;
-      *(unsigned int *)((int)param_1 + 0x1cc) = (unsigned int)bVar1 * 0x100 + (unsigned int)bVar3;
-    }
-    else if (cVar2 == '\x03') {
-      iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,4,&apbStack_30);
-      if (iVar6 != 4) {
-        return 3;
-      }
-      bVar1 = apbStack_30[3];
-      bVar3 = apbStack_30[2];
-      bVar4 = apbStack_30[1];
-      bVar5 = *apbStack_30;
-      *(int *)((int)param_1 + 0x1ac) = *(int *)((int)param_1 + 0x1ac) + 4;
-      *(unsigned int *)((int)param_1 + 0x1cc) =
-           (((unsigned int)bVar1 * 0x100 + (unsigned int)bVar3) * 0x100 + (unsigned int)bVar4) * 0x100 + (unsigned int)bVar5;
-    }
-    else {
-      *(unsigned int *)((int)param_1 + 0x1cc) = 0;
-    }
-    uVar7 = *(unsigned int *)((int)param_1 + 0x1ac);
-    cVar2 = *(char *)((int)param_1 + 0x1bd);
-    *(unsigned int *)(param_1 + 0x3a) = uVar7;
-    if (cVar2 == '\x01') {
-      iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,1,&apbStack_30);
-      if (iVar6 != 1) {
-        return 3;
-      }
-      bVar1 = *apbStack_30;
-      *(int *)((int)param_1 + 0x1ac) = *(int *)((int)param_1 + 0x1ac) + 1;
-      *(unsigned int *)((int)param_1 + 0x1d4) = (unsigned int)bVar1;
-    }
-    else if (cVar2 == '\x02') {
-      iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,2,&apbStack_30);
-      if (iVar6 != 2) {
-        return 3;
-      }
-      bVar1 = apbStack_30[1];
-      bVar3 = *apbStack_30;
-      *(int *)((int)param_1 + 0x1ac) = *(int *)((int)param_1 + 0x1ac) + 2;
-      *(unsigned int *)((int)param_1 + 0x1d4) = (unsigned int)bVar1 * 0x100 + (unsigned int)bVar3;
-    }
-    else if (cVar2 == '\x03') {
-      iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,4,&apbStack_30);
-      if (iVar6 != 4) {
-        return 3;
-      }
-      bVar1 = apbStack_30[3];
-      bVar3 = apbStack_30[2];
-      bVar4 = apbStack_30[1];
-      bVar5 = *apbStack_30;
-      *(int *)((int)param_1 + 0x1ac) = *(int *)((int)param_1 + 0x1ac) + 4;
-      *(unsigned int *)((int)param_1 + 0x1d4) =
-           (((unsigned int)bVar1 * 0x100 + (unsigned int)bVar3) * 0x100 + (unsigned int)bVar4) * 0x100 + (unsigned int)bVar5;
-    }
-    else {
-      *(unsigned int *)((int)param_1 + 0x1d4) = 0;
-    }
-    uVar7 = *(unsigned int *)((int)param_1 + 0x1ac);
-    cVar2 = *(char *)((int)param_1 + 0x1bc);
-    *(unsigned int *)(param_1 + 0x3b) = uVar7;
-    if (cVar2 == '\x01') {
-      iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,1,&apbStack_30);
-      if (iVar6 != 1) {
-        return 3;
-      }
-      bVar1 = *apbStack_30;
-      *(int *)((int)param_1 + 0x1ac) = *(int *)((int)param_1 + 0x1ac) + 1;
-      *(unsigned int *)((int)param_1 + 0x1dc) = (unsigned int)bVar1;
-    }
-    else if (cVar2 == '\x02') {
-      iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,2,&apbStack_30);
-      if (iVar6 != 2) {
-        return 3;
-      }
-      bVar1 = apbStack_30[1];
-      bVar3 = *apbStack_30;
-      *(int *)((int)param_1 + 0x1ac) = *(int *)((int)param_1 + 0x1ac) + 2;
-      *(unsigned int *)((int)param_1 + 0x1dc) = (unsigned int)bVar1 * 0x100 + (unsigned int)bVar3;
-    }
-    else if (cVar2 == '\x03') {
-      iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,4,&apbStack_30);
-      if (iVar6 != 4) {
-        return 3;
-      }
-      bVar1 = apbStack_30[3];
-      bVar3 = apbStack_30[2];
-      bVar4 = apbStack_30[1];
-      bVar5 = *apbStack_30;
-      *(int *)((int)param_1 + 0x1ac) = *(int *)((int)param_1 + 0x1ac) + 4;
-      *(unsigned int *)((int)param_1 + 0x1dc) =
-           (((unsigned int)bVar1 * 0x100 + (unsigned int)bVar3) * 0x100 + (unsigned int)bVar4) * 0x100 + (unsigned int)bVar5;
-    }
-    else {
-      *(unsigned int *)((int)param_1 + 0x1dc) = 0;
-    }
-    iVar6 = fn_82C038C8(param_1,(unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + *param_1,6,&apbStack_30
-                        );
-    if (iVar6 == 6) {
-      bVar1 = apbStack_30[3];
-      bVar3 = apbStack_30[2];
-      bVar4 = apbStack_30[1];
-      bVar5 = *apbStack_30;
-      iVar6 = *(int *)((int)param_1 + 0x1ac);
-      *(int *)((int)param_1 + 0x1ac) = iVar6 + 4;
-      uVar7 = iVar6 + 6;
-      *(unsigned int *)(param_1 + 0x3c) =
-           (((unsigned int)bVar1 * 0x100 + (unsigned int)bVar3) * 0x100 + (unsigned int)bVar4) * 0x100 + (unsigned int)bVar5;
-      bVar1 = apbStack_30[5];
-      bVar3 = apbStack_30[4];
-      *(unsigned int *)((int)param_1 + 0x1ac) = uVar7;
-      *(unsigned int *)(param_1 + 0x3d) = 0;
-      *(unsigned char *)((int)param_1 + 0x1e6) = 0;
-      *(unsigned char *)((int)param_1 + 0x1e7) = 0;
-      *(unsigned int *)((int)param_1 + 0x1ec) = 1;
-      *(unsigned short *)((int)param_1 + 0x1e4) = (unsigned short)bVar1 * 0x100 + (unsigned short)bVar3;
-      if (*(int *)(param_1 + 0x38) == 0) {
-        return 0;
-      }
-      iVar6 = fn_82C038C8(param_1,(unsigned __int64)uVar7 + *param_1,1,&apbStack_30);
-      if (iVar6 == 1) {
-        bVar1 = *apbStack_30;
-        *(unsigned int *)(param_1 + 0x3d) = *(unsigned int *)((int)param_1 + 0x1ac);
-        bVar3 = bVar1 >> 6;
-        *(unsigned char *)((int)param_1 + 0x1e6) = bVar3;
-        if ((bVar3 == 2) || (bVar3 == 1)) {
-          *(unsigned char *)((int)param_1 + 0x1e7) = bVar3;
-          *(unsigned int *)((int)param_1 + 0x1ec) = bVar1 & 0x3f;
-          if ((bVar1 & 0x3f) != 0) {
-            *(int *)((int)param_1 + 0x1ac) = *(int *)((int)param_1 + 0x1ac) + 1;
+    h->error = 0;
+    h->size = 0;
+    flags = *p;
+    h->hasCorrection = flags >> 7;
+    h->correctionSize = 0;
+    if (h->hasCorrection) {
+        if (flags & 16) {
+            h->error = 1;
             return 0;
-          }
         }
-        return 1;
-      }
+        if (flags & 0x60)
+            return 1;
+        h->correctionSize = flags & 15;
+        if (h->correctionSize != 2)
+            return 1;
+        h->size = h->correctionSize + 1;
+        READ_AT(h->size, 1);
+        flags = *p;
     }
-  }
-  return 3;
+    h->flagsOffset = h->size;
+    h->lengthType = (flags >> 5) & 3;
+    h->paddingType = (flags >> 3) & 3;
+    h->sequenceType = (flags >> 1) & 3;
+    h->multiple = flags & 1;
+    h->size++;
+    READ_AT(h->size, 1);
+    flags = *p;
+    h->payloadWidth = 4;
+    h->lengthWidth = 3;
+    if (flags != 0x5d) {
+        if ((flags & 0xc0) != 0x40 || (flags & 0x30) != 0x10)
+            return 1;
+        h->lengthWidth = (flags >> 2) & 3;
+        if (!h->lengthWidth)
+            return 1;
+        if (h->lengthWidth < 3)
+            h->payloadWidth = h->lengthWidth;
+        if ((flags & 3) != 1)
+            return 1;
+    }
+    h->size++;
+    READ_FIELD(lengthType, length)
+    READ_FIELD(sequenceType, sequence)
+    READ_FIELD(paddingType, padding)
+    READ_AT(h->size, 6);
+    h->sendTime = READ32(p);
+    h->size += 4;
+    h->duration = READ16(p + 4);
+    h->size += 2;
+    h->payloadOffset = 0;
+    h->payloadType = 0;
+    h->payloadLengthWidth = 0;
+    h->count = 1;
+    if (h->multiple) {
+        READ_AT(h->size, 1);
+        flags = *p;
+        h->payloadOffset = h->size;
+        h->payloadType = flags >> 6;
+        if (h->payloadType != 2 && h->payloadType != 1)
+            return 1;
+        h->payloadLengthWidth = h->payloadType;
+        h->count = flags & 63;
+        if (!h->count)
+            return 1;
+        h->size++;
+    }
+    return 0;
 }
-

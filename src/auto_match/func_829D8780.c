@@ -1,148 +1,136 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_180;
-extern unsigned int *auStack_190;
-extern int fn_829D76B8();
-extern int fn_829DFC60();
-extern int fn_829DFFC0();
-extern int fn_829E0040();
-extern int fn_829E0140();
-extern int fn_82A1F2F8();
-extern int fn_82A2B180();
-extern unsigned int lbl_8200133C;
-extern unsigned int *lbl_832179FC;
-extern unsigned int *lbl_83217A00;
-extern unsigned int uStack_7c;
-extern unsigned int uStack_80;
+extern void *memset(void *, int, unsigned int);
+typedef unsigned int Word;
+typedef unsigned char Flag;
 
+typedef struct {
+    Word player, flags;
+    int mode;
+    Word source, profile, pad, result, key, start;
+    char pad24[0x38];
+    Word samples;
+} Request;
 
-void fn_829D8780(unsigned int *param_1)
+typedef struct {
+    int status, pad, active;
+    int reserved[3];
+} Entry;
 
+typedef struct {
+    char pad[8];
+    Word timeout, rate;
+    char pad10[0x5c];
+    Word interval;
+} Settings;
+
+typedef struct {
+    Word types[8][4];
+    float scores[8][4];
+    Word key, flags;
+} Selection;
+typedef struct Listener Listener;
+
+struct Listener {
+    struct {
+        void *pad;
+        void (*prepare)(Listener *, Word, Word);
+        char pad8[0x18];
+        Flag (*select)(Listener *, Word, Word, Word *);
+    } *vt;
+};
+
+extern char *lbl_832179FC;
+extern Listener *lbl_83217A00;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern void fn_829D76B8(int, Request *, Word);
+extern void fn_829DFC60(void *, void *, Word *, float *, Flag *);
+extern int fn_829DFFC0(void *);
+extern int fn_829E0040(void *);
+extern void fn_829E0140(void *, void *);
+extern Word fn_82A1F2F8(void);
+extern int fn_82A2B180(Selection *, Word, Word, Word *);
+
+static __forceinline Flag contains(char *base, Word key)
 {
-  int iVar3;
-  __int64 lVar1;
-  __int64 lVar2;
-  char cVar4;
-  int *piVar5;
-  float *pfVar6;
-  int *piVar7;
-  int *piVar8;
-  unsigned int uVar9;
-  float *pfVar10;
-  int *piVar11;
-  bool bVar12;
-  bool bVar13;
-  double dVar14;
-  unsigned int auStack_190 [2];
-  char acStack_188 [8];
-  unsigned char auStack_180 [128];
-  float afStack_100 [32];
-  unsigned int uStack_80;
-  unsigned int uStack_7c;
-  
-  piVar7 = lbl_832179FC + 0x9260;
-  RtlEnterCriticalSection(piVar7);
-  piVar11 = lbl_832179FC;
-  piVar5 = lbl_832179FC + 0x25b;
-  uVar9 = 0;
-  do {
-    if (*piVar5 == param_1[7]) {
-      bVar12 = true;
-      goto LAB_829d87e0;
-    }
-    uVar9 = uVar9 + 1;
-    piVar5 = piVar5 + 0x18;
-  } while (uVar9 < 2);
-  bVar12 = false;
-LAB_829d87e0:
-  if (!bVar12) {
-    piVar5 = lbl_832179FC + param_1[4] * 0x47ec + 0x284;
-    piVar8 = lbl_832179FC + 0x926c;
-    if ((lbl_832179FC[param_1[3] * 0x54 + 0x82] != 2) ||
-       (bVar12 = true, param_1[7] != lbl_832179FC[param_1[3] * 0x54 + 0x81])) {
-      bVar12 = false;
-    }
-    if (bVar12) {
-      iVar3 = fn_829E0040(piVar5);
-      if (iVar3 != 0) {
-        uVar9 = 0;
-        pfVar10 = afStack_100;
-        dVar14 = (double)lbl_8200133C;
-        do {
-          if ((*piVar11 == 1) && (piVar11[2] != 0)) {
-            if (lbl_83217A00 != (int *)0x0) {
-              (**(int (***)())(*lbl_83217A00 + 4))(lbl_83217A00,uVar9,param_1[3]);
-            }
-            fn_829DFC60(piVar8,piVar5,pfVar10 + -0x20,pfVar10,acStack_188 + uVar9);
-          }
-          else {
-            lVar1 = 4;
-            pfVar6 = pfVar10;
-            do {
-              pfVar6[-0x20] = 5.60519e-45;
-              *pfVar6 = (float)dVar14;
-              pfVar6 = pfVar6 + 1;
-              lVar1 = lVar1 + -1;
-            } while (lVar1 != 0);
-          }
-          uVar9 = uVar9 + 1;
-          pfVar10 = pfVar10 + 4;
-          piVar11 = piVar11 + 6;
-          piVar8 = piVar8 + 0x3534;
-        } while (uVar9 < 8);
-        auStack_190[0] = 0x80000000;
-        if ((int)param_1[2] < 0) {
-          piVar11 = lbl_832179FC + 0x23c42;
-        }
-        else {
-          piVar11 = lbl_832179FC + 0x23c9d;
-        }
-        uStack_80 = param_1[7];
-        uStack_7c = 0;
-        lVar1 = fn_829DFFC0(piVar5);
-        lVar2 = fn_82A1F2F8();
-        bVar12 = (unsigned __int64)(unsigned int)piVar11[2] < lVar2 - (unsigned __int64)(unsigned int)param_1[8];
-        bVar13 = (unsigned __int64)(unsigned int)param_1[0x17] <
-                 (unsigned __int64)((__int64)piVar11[0x1b] * (__int64)piVar11[3]);
-        uStack_7c = (unsigned int)(lVar1 != 0) | -(unsigned int)bVar12 & 4 | -(unsigned int)!bVar13 & 2 | uStack_7c;
-        iVar3 = fn_82A2B180(auStack_180,0x108,0x111148,auStack_190);
-        if (-1 < iVar3) {
-          piVar11 = param_1 + 6;
-          param_1[6] = auStack_190[0];
-          if ((auStack_190[0] == 0xfffffffe) || (auStack_190[0] == 0xfffffffd)) {
-            if ((!bVar12) || ((lVar1 == 0 || (bVar13)))) goto LAB_829d8af8;
-            if (lbl_83217A00 == (int *)0x0) {
-              cVar4 = '\0';
-            }
-            else {
-              cVar4 = (**(int (***)())(*lbl_83217A00 + 0x20))(lbl_83217A00,*param_1,param_1[7],piVar11);
-            }
-            if (cVar4 != '\0') goto LAB_829d8af8;
-          }
-          else {
-            if (7 < auStack_190[0]) goto LAB_829d8af8;
-            if (lbl_83217A00 == (int *)0x0) {
-              cVar4 = '\0';
-            }
-            else {
-              cVar4 = (**(int (***)())(*lbl_83217A00 + 0x20))(lbl_83217A00,*param_1,param_1[7],piVar11);
-            }
-            if (cVar4 != '\0') goto LAB_829d8af8;
-            if (acStack_188[*piVar11] != '\0') {
-              fn_829E0140(lbl_832179FC + *piVar11 * 0x3534 + 0x926c,piVar5);
-            }
-          }
-          param_1[1] = param_1[1] & 0xfffffffe;
-        }
-      }
-    }
-    else {
-      fn_829D76B8(0,param_1,0xffffffff83010008);
-    }
-  }
-LAB_829d8af8:
-  RtlLeaveCriticalSection(piVar7);
-  return;
+    Word i;
+    for (i = 0; i < 2; i++)
+        if (*(Word *)(base + 0x96c + i * 0x60) == key)
+            return 1;
+    return 0;
 }
 
+static __forceinline Flag notify(Word player, Word key, Word *out)
+{
+    return lbl_83217A00 ? lbl_83217A00->vt->select(lbl_83217A00, player, key, out) : 0;
+}
+
+void fn_829D8780(Request *r)
+{
+    void *lock = lbl_832179FC + 0x24980;
+    char *base, *profile, *data;
+    Word *source;
+    Word i, j, result;
+    Entry *entries;
+    Selection selection;
+    Settings *cfg;
+    Flag valid, ready, elapsed, enough;
+    RtlEnterCriticalSection(lock);
+    base = lbl_832179FC;
+    if (contains(base, r->key))
+        goto done;
+    profile = base + 0xa10 + r->profile * 0x11fb0;
+    data = base + 0x249b0;
+    entries = (Entry *)base;
+    source = (Word *)(base + r->source * 0x150 + 0x204);
+    valid = (int)source[1] == 2 && r->key == source[0];
+    if (!valid) {
+        fn_829D76B8(0, r, 0x83010008);
+    } else {
+        Flag update[8];
+        memset(update, 0, 8);
+        if (!fn_829E0040(profile))
+            goto done;
+        for (i = 0; i < 8; i++, entries++, data += 0xd4d0) {
+            if (entries[0].status == 1 && entries[0].active) {
+                if (lbl_83217A00)
+                    lbl_83217A00->vt->prepare(lbl_83217A00, i, r->source);
+                fn_829DFC60(data, profile, selection.types[i], selection.scores[i], &update[i]);
+            } else {
+                Word *types = selection.types[i];
+                float *scores = selection.scores[i];
+                for (j = 0; j < 4; j++) {
+                    types[j] = 4;
+                    scores[j] = -1.0f;
+                }
+            }
+        }
+        result = 0x80000000;
+        cfg = (r->mode & 0x80000000) ? (Settings *)(lbl_832179FC + 0x8f108)
+                                     : (Settings *)(lbl_832179FC + 0x8f274);
+        selection.key = r->key;
+        selection.flags = 0;
+        ready = fn_829DFFC0(profile) != 0;
+        elapsed = fn_82A1F2F8() - r->start > cfg->timeout;
+        enough = r->samples >= cfg->interval * cfg->rate;
+        selection.flags |= (ready ? 1 : 0) | (elapsed ? 4 : 0) | (enough ? 2 : 0);
+        if (fn_82A2B180(&selection, sizeof(selection), 0x111148, &result) < 0)
+            goto done;
+        r->result = result;
+        if (result == -2 || result == -3) {
+            if (!elapsed || !ready || !enough)
+                goto done;
+            if (notify(r->player, r->key, &r->result))
+                goto done;
+        } else {
+            if (result >= 8)
+                goto done;
+            if (notify(r->player, r->key, &r->result))
+                goto done;
+            if (update[r->result])
+                fn_829E0140(lbl_832179FC + r->result * 0xd4d0 + 0x249b0, profile);
+        }
+        r->flags &= ~1u;
+    }
+done:
+    RtlLeaveCriticalSection(lock);
+}
