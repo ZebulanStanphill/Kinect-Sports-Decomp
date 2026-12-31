@@ -1,149 +1,178 @@
-extern unsigned int *auStack_60;
-extern unsigned int *auStack_80;
-extern unsigned int *auStack_90;
-extern unsigned int *auStack_a8;
-extern unsigned int *auStack_b0;
-extern unsigned int *auStack_bc;
-extern int fn_822D5340();
-extern int fn_82381BC0();
-extern int fn_825089A0();
-extern int fn_828865A0();
-extern int fn_8288CBD8();
-extern int fn_828A0BE8();
-extern int fn_828A0C50();
-extern int fn_828AC428();
-extern int fn_828AC488();
-extern int fn_828ACCE8();
-extern int fn_828AEBB8();
-extern int fn_828D45F8();
-extern int fn_828D47D0();
-extern int fn_828E08A0();
-extern int fn_828E09C8();
-extern int fn_828E0DE0();
-extern int fn_828E0FD0();
-extern unsigned int iStack_9c;
-extern unsigned int iStack_a0;
-extern unsigned int iStack_b4;
-extern unsigned int iStack_b8;
-extern unsigned int lbl_8200571C;
-extern unsigned int uStack_98;
-extern unsigned int uStack_bd;
+typedef struct Node_828E19D0 {
+    struct Node_828E19D0 *next;
+    int pad4[3];
+    void *value;
+} Node_828E19D0;
 
+typedef struct Holder_828E19D0 {
+    char pad0[0x8c];
+    char *info;
+    char pad90[0x210 - 0x90];
+    Node_828E19D0 *list;
+} Holder_828E19D0;
 
-void fn_828E19D0(int *param_1)
+typedef struct Vector_828E19D0 {
+    void **first;
+    void **last;
+    void **end;
+} Vector_828E19D0;
 
+typedef struct Clock_828E19D0 Clock_828E19D0;
+
+typedef struct ClockVtbl_828E19D0 {
+    void *slot0;
+    void *slot4;
+    float (*now)(Clock_828E19D0 *self);
+} ClockVtbl_828E19D0;
+
+struct Clock_828E19D0 {
+    ClockVtbl_828E19D0 *vt;
+};
+
+typedef struct State_828E19D0 State_828E19D0;
+
+typedef struct StateVtbl_828E19D0 {
+    void *slot0;
+    void *slot4;
+    unsigned char (*select)(State_828E19D0 *self, Vector_828E19D0 *list, unsigned char late);
+} StateVtbl_828E19D0;
+
+struct State_828E19D0 {
+    StateVtbl_828E19D0 *vt;
+    int pad4[2];
+    int state;
+    float time;
+    Holder_828E19D0 *local;
+    Holder_828E19D0 *session;
+};
+
+typedef struct Info_828E19D0 {
+    unsigned int words[8];
+} Info_828E19D0;
+
+typedef struct Locals_828E19D0 {
+    unsigned char b70;
+    unsigned char b71;
+    unsigned char b72;
+    unsigned char b73;
+    int w74;
+    Node_828E19D0 *other;
+    Node_828E19D0 *it;
+    void *key;
+    unsigned int pad84;
+    unsigned int pair[2];
+    Vector_828E19D0 list;
+    unsigned int pad9c;
+    unsigned int quad[4];
+    Info_828E19D0 info;
+    unsigned char buffer[0x30];
+} Locals_828E19D0;
+
+extern Clock_828E19D0 *fn_825089A0(void);
+extern unsigned char fn_828ACCE8(Holder_828E19D0 *session);
+extern unsigned char fn_828865A0(State_828E19D0 *self);
+extern void *fn_828D45F8(State_828E19D0 *self);
+extern void *fn_828D47D0(void *context, int kind, int arg);
+extern void fn_828E09C8(void *context);
+extern void fn_828E0DE0(State_828E19D0 *self, int state);
+extern void fn_828AC428(Info_828E19D0 *info);
+extern void fn_828AC488(Info_828E19D0 *info);
+extern void fn_828E0FD0(void *context, void *a, void *b, void *c, void *d, void *e, void *f, void *g, void *h,
+                        void *i, void *j, void *k);
+extern unsigned char fn_828A0C50(void *a, void *b);
+extern void *fn_828AEBB8(void *value);
+extern unsigned char fn_828A0BE8(void *a, void *b);
+extern void fn_82381BC0(Node_828E19D0 **it);
+extern void fn_8288CBD8(Vector_828E19D0 *v, void **value);
+extern void fn_828E08A0(void *context, int a, int b, int c);
+extern void fn_822D5340(Vector_828E19D0 *v);
+
+void fn_828E19D0(State_828E19D0 *self)
 {
-  char cVar5;
-  int *piVar3;
-  unsigned __int64 uVar1;
-  int iVar4;
-  unsigned __int64 uVar2;
-  double dVar6;
-  double dVar7;
-  unsigned char uStack_bd;
-  unsigned char auStack_bc [4];
-  int iStack_b8;
-  int iStack_b4;
-  unsigned int auStack_b0 [2];
-  unsigned char auStack_a8 [8];
-  struct { int first; int second; } stack_pair_a0;
+    Clock_828E19D0 *clock;
+    void *context;
 
-  unsigned int uStack_98;
-  unsigned char auStack_90 [16];
-  unsigned char auStack_80 [1];
-  unsigned char auStack_60 [96];
+    if (!fn_828ACCE8(self->session)) {
+        if (fn_828865A0(self)) {
+            fn_828E09C8(fn_828D45F8(self));
+        }
+        if (self->state == 0) {
+            return;
+        }
+        clock = fn_825089A0();
+        self->time = clock->vt->now(clock);
+        self->state = 0;
+    } else if (fn_828ACCE8(self->session)) {
+        if (fn_828865A0(self) && (context = fn_828D45F8(self), fn_828D47D0(context, 3, 0))) {
+            Locals_828E19D0 l;
+            Node_828E19D0 *head;
 
-  cVar5 = fn_828ACCE8(param_1[6]);
-  if (cVar5 == '\0') {
-    cVar5 = fn_828865A0(param_1);
-    if (cVar5 != '\0') {
-      fn_828D45F8(param_1);
-      fn_828E09C8();
+            fn_828AC428(&l.info);
+            fn_828E0FD0(fn_828D45F8(self), l.buffer, l.pair, l.quad, &l.it, &l.b73, &l.info, &l.w74, &l.b70,
+                        &l.key, &l.b71, &l.b72);
+            if (fn_828A0C50(self->session->info + 0x14, l.pair)) {
+                fn_828E09C8(fn_828D45F8(self));
+                fn_828E0DE0(self, 7);
+                fn_828AC488(&l.info);
+                return;
+            }
+            l.list.first = 0;
+            l.list.last = 0;
+            l.list.end = 0;
+            head = self->local->list;
+            l.it = head->next;
+            if (l.it != head) {
+                do {
+                    void *id;
+                    void *found;
+                    Node_828E19D0 *head2;
+
+                    l.key = l.it->value;
+                    id = fn_828AEBB8(l.key);
+                    found = 0;
+                    head2 = self->session->list;
+                    l.other = head2->next;
+                    if (l.other != head2) {
+                        do {
+                            void *value = l.other->value;
+                            if (fn_828A0BE8(id, fn_828AEBB8(value))) {
+                                found = value;
+                                break;
+                            }
+                            fn_82381BC0(&l.other);
+                        } while (l.other != self->session->list);
+                    }
+                    if (found == 0) {
+                        fn_8288CBD8(&l.list, &l.key);
+                    }
+                    fn_82381BC0(&l.it);
+                } while (l.it != self->local->list);
+            }
+            if (l.list.last - l.list.first == 0) {
+                context = fn_828D45F8(self);
+                fn_828E08A0(context, 1, 4, 0);
+                fn_828E0DE0(self, 3);
+            } else {
+                float deadline = self->time + 20.0f;
+                unsigned char late;
+                clock = fn_825089A0();
+                late = clock->vt->now(clock) > deadline;
+                if (self->vt->select(self, &l.list, late)) {
+                    context = fn_828D45F8(self);
+                    fn_828E08A0(context, 1, 4, 0);
+                    fn_828E0DE0(self, 3);
+                } else if (late) {
+                    fn_828E09C8(fn_828D45F8(self));
+                    fn_828E0DE0(self, 7);
+                }
+            }
+            fn_822D5340(&l.list);
+            fn_828AC488(&l.info);
+            return;
+        }
+        if (fn_828865A0(self)) {
+            fn_828E09C8(fn_828D45F8(self));
+        }
+        fn_828E0DE0(self, 7);
     }
-    if (param_1[3] == 0) {
-      return;
-    }
-    piVar3 = (int *)fn_825089A0();
-    dVar6 = (double)(**(int (***)())(*piVar3 + 8))();
-    param_1[4] = (int)(float)dVar6;
-    param_1[3] = 0;
-    return;
-  }
-  cVar5 = fn_828ACCE8(param_1[6]);
-  if (cVar5 == '\0') {
-    return;
-  }
-  cVar5 = fn_828865A0(param_1);
-  if (cVar5 == '\0') {
-LAB_828e1ccc:
-    cVar5 = fn_828865A0(param_1);
-    if (cVar5 != '\0') {
-      fn_828D45F8(param_1);
-      fn_828E09C8();
-    }
-    fn_828E0DE0(param_1,7);
-    return;
-  }
-  uVar1 = fn_828D45F8(param_1);
-  iVar4 = fn_828D47D0(uVar1,3,0);
-  if (iVar4 == 0) goto LAB_828e1ccc;
-  fn_828AC428(auStack_80);
-  uVar1 = fn_828D45F8(param_1);
-  fn_828E0FD0(uVar1,auStack_60,auStack_a8,auStack_90,&iStack_b4,&uStack_bd,auStack_80,auStack_bc);
-  cVar5 = fn_828A0C50((unsigned __int64)*(unsigned int *)(param_1[6] + 0x8c) + 0x14,auStack_a8);
-  if (cVar5 != '\0') {
-    fn_828D45F8(param_1);
-    fn_828E09C8();
-    fn_828E0DE0(param_1,7);
-    fn_828AC488(auStack_80);
-    return;
-  }
-  stack_pair_a0.first = 0;
-  stack_pair_a0.second = 0;
-  uStack_98 = 0;
-  iStack_b4 = **(int **)(param_1[5] + 0x210);
-  if ((int *)iStack_b4 != *(int **)(param_1[5] + 0x210)) {
-    do {
-      auStack_b0[0] = *(unsigned int *)(iStack_b4 + 0x10);
-      uVar1 = fn_828AEBB8();
-      iStack_b8 = **(int **)(param_1[6] + 0x210);
-      if ((int *)iStack_b8 != *(int **)(param_1[6] + 0x210)) {
-        do {
-          iVar4 = *(int *)(iStack_b8 + 0x10);
-          uVar2 = fn_828AEBB8(iVar4);
-          cVar5 = fn_828A0BE8(uVar1,uVar2);
-          if (cVar5 != '\0') {
-            if (iVar4 != 0) goto LAB_828e1bd8;
-            break;
-          }
-          fn_82381BC0(&iStack_b8);
-        } while (iStack_b8 != *(int *)(param_1[6] + 0x210));
-      }
-      fn_8288CBD8(&stack_pair_a0.first,auStack_b0);
-LAB_828e1bd8:
-      fn_82381BC0(&iStack_b4);
-    } while (iStack_b4 != *(int *)(param_1[5] + 0x210));
-  }
-  if ((stack_pair_a0.second - stack_pair_a0.first & 0xfffffffcU) == 0) {
-LAB_828e1c0c:
-    uVar1 = fn_828D45F8(param_1);
-    fn_828E08A0(uVar1,1,4,0);
-    uVar1 = 3;
-  }
-  else {
-    dVar7 = (double)((float)param_1[4] + lbl_8200571C);
-    piVar3 = (int *)fn_825089A0();
-    dVar6 = (double)(**(int (***)())(*piVar3 + 8))();
-    cVar5 = (**(int (***)())(*param_1 + 8))(param_1,&stack_pair_a0.first,dVar7 < dVar6);
-    if (cVar5 != '\0') goto LAB_828e1c0c;
-    if (dVar7 >= dVar6) goto LAB_828e1cb0;
-    fn_828D45F8(param_1);
-    fn_828E09C8();
-    uVar1 = 7;
-  }
-  fn_828E0DE0(param_1,uVar1);
-LAB_828e1cb0:
-  fn_822D5340(&stack_pair_a0.first);
-  fn_828AC488(auStack_80);
-  return;
 }

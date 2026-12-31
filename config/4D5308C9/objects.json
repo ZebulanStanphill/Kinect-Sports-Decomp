@@ -179047,7 +179047,7 @@
         ]
       },
       "auto_match/func_828E19D0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -233203,9 +233203,12 @@
         ]
       },
       "auto_match/func_82CAA210.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
+        ],
+        "ltcg_units": [
+          "auto_match/func_82F431F8.c"
         ]
       },
       "auto_match/func_82CAA590.c": {
