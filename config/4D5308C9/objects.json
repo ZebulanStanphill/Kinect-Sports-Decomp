@@ -120560,11 +120560,14 @@
           "??0Object_82718C80@@QAA@PAUContext_82718C80@@@Z": "fn_82746C20"
         }
       },
-      "auto_match/func_82718E08.c": {
-        "status": "NonMatching",
+      "auto_match/func_82718E08.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "__real@0000000000000000": "lbl_82005710"
+        }
       },
       "auto_match/func_827190A8.c": {
         "status": "Matching",
@@ -185762,10 +185765,13 @@
         ]
       },
       "auto_match/func_8294C180.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
-        ]
+        ],
+        "pool_aliases": {
+          "__real@0000000000000000": "lbl_82005710"
+        }
       },
       "auto_match/func_8294C648.c": {
         "status": "NonMatching",

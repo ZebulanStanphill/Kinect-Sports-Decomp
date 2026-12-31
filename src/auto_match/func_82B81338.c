@@ -1,106 +1,140 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+unsigned _CountLeadingZeros(unsigned);
+#pragma intrinsic(_CountLeadingZeros)
 
-extern int LZCOUNT();
-extern int fn_82B80200();
+typedef struct Instr_82B81338 Instr_82B81338;
 
-/* WARNING: Inlined function: __savegprlr_28 */
+/* Bitfields are allocated from the most significant bit. */
+typedef struct UseFlags_82B81338 {
+    unsigned int pad31 : 1;
+    unsigned int temp : 1;
+    unsigned int pad28 : 2;
+    unsigned int kind : 3;
+    unsigned int component : 12;
+    unsigned int swizzle : 8;
+    unsigned int modifiers : 5;
+} UseFlags_82B81338;
 
-void fn_82B81338(void *param_1,ulonglong param_2,uint param_3)
+typedef struct Use_82B81338 {
+    UseFlags_82B81338 flags;
+    struct Use_82B81338 *next;
+    struct Use_82B81338 *nextUser;
+    Instr_82B81338 *value;
+    Instr_82B81338 *user;
+} Use_82B81338;
 
+typedef struct InstrFlags_82B81338 {
+    unsigned int pad27 : 5;
+    unsigned int queued : 1;
+    unsigned int pending : 1;
+    unsigned int pad22 : 3;
+    unsigned int operandCount : 3;
+    unsigned int pad17 : 2;
+    unsigned int extraCount : 3;
+    unsigned int opcode : 7;
+    unsigned int pad5 : 2;
+    unsigned int writeMask : 4;
+    unsigned int pad0 : 1;
+} InstrFlags_82B81338;
+
+struct Instr_82B81338 {
+    Use_82B81338 *uses;
+    Use_82B81338 *users;
+    InstrFlags_82B81338 flags;
+    char pad0c[0x1c];
+    Use_82B81338 *dest;
+    Use_82B81338 *srcs[1];
+};
+
+extern unsigned char fn_82B80200(Instr_82B81338 *self);
+
+static __forceinline int nonZero(unsigned int m)
 {
-  uint *puVar1;
-  uint uVar2;
-  uint uVar3;
-  ulonglong uVar4;
-  longlong lVar5;
-  undefined4 *puVar6;
-  ulonglong uVar7;
-  uint uVar8;
-  uint uVar9;
-  ulonglong uVar10;
-  
-  uVar2 = fn_82B80200(param_1);
-  if ((uVar2 & 0xff) == 0) {
-    uVar7 = 0;
-    if ((param_2 & 0xffffffff) != 0) {
-      uVar2 = 0;
-      uVar10 = param_2;
-      do {
-        uVar3 = uVar2 & 0x3f;
-        uVar2 = uVar2 + 2;
-        uVar7 = (uint)(1 << (param_3 >> uVar3 & 3)) | uVar7;
-        uVar10 = uVar10 - 1;
-      } while (uVar10 != 0);
+    if (m)
+        return 1;
+    return 0;
+}
+
+static __forceinline int inRange(unsigned int i, unsigned int n)
+{
+    if (i < n)
+        return 1;
+    return 0;
+}
+
+static __forceinline int notNull(Use_82B81338 *use)
+{
+    if (use)
+        return 1;
+    return 0;
+}
+
+void fn_82B81338(Instr_82B81338 *self, unsigned int count, unsigned int swizzle)
+{
+    unsigned int mask;
+    unsigned int shift;
+    unsigned int remaining;
+    unsigned int used;
+    unsigned int extra;
+    unsigned int writeMask;
+    unsigned int m;
+    int bit;
+    unsigned int remap;
+    unsigned int i;
+    unsigned int sw;
+    unsigned int swz;
+    Use_82B81338 *use;
+    if (fn_82B80200(self)) {
+        self->flags.extraCount = count;
+    } else {
+        mask = 0;
+        if (count) {
+            shift = 0;
+            remaining = count;
+            do {
+                mask |= 1u << ((swizzle >> shift) & 3);
+                shift += 2;
+            } while (--remaining);
+        }
+        used = (unsigned int)(((0x8da691691448ULL >> mask) >> mask) >> mask) & 7;
+        extra = self->flags.extraCount - used + count;
+        writeMask = self->flags.writeMask;
+        swz = swizzle;
+        shift = count * 2;
+        for (m = writeMask - mask; nonZero(m); m -= m & ~(m - 1)) {
+            swz = (swz & ~(3 << shift)) | ((31 - _CountLeadingZeros(m & ~(m - 1))) << shift);
+            shift += 2;
+        }
+        remap = 0;
+        for (m = writeMask; nonZero(m); m -= m & ~(m - 1)) {
+            bit = 31 - _CountLeadingZeros(m & ~(m - 1));
+            for (i = 0; i < extra; i++) {
+                if (bit == (int)((swz >> (i * 2)) & 3)) {
+                    shift = bit * 2;
+                    remap = (remap & ~(3 << shift)) | (i << shift);
+                    break;
+                }
+            }
+        }
+        self->flags.extraCount = extra;
+        for (i = 0; inRange(i, self->flags.operandCount); i++) {
+            use = self->srcs[i];
+            use->flags.kind = extra;
+            sw = use->flags.swizzle;
+            use->flags.swizzle =
+                ((((((sw >> ((swz >> 5) & 6)) & 3) << 2) | ((sw >> ((swz >> 3) & 6)) & 3)) << 2 |
+                  ((sw >> ((swz >> 1) & 6)) & 3))
+                 << 2) |
+                ((sw >> ((swz & 3) << 1)) & 3);
+        }
+        for (use = self->users; notNull(use); use = use->nextUser) {
+            if (use->user != 0 && use->flags.kind != 0) {
+                sw = use->flags.swizzle;
+                use->flags.swizzle =
+                    ((((((remap >> ((sw >> 5) & 6)) & 3) << 2) | ((remap >> ((sw >> 3) & 6)) & 3)) << 2 |
+                      ((remap >> ((sw >> 1) & 6)) & 3))
+                     << 2) |
+                    ((remap >> ((sw & 3) << 1)) & 3);
+            }
+        }
     }
-    uVar2 = *(uint *)((int)param_1 + 8);
-    uVar4 = (ulonglong)(uVar2 >> 1) & 0xf;
-    uVar10 = (((ulonglong)(uVar2 >> 0xe) & 7) -
-             (((0x8da691691448U >> (uVar7 & 0x7f)) >> (uVar7 & 0x7f)) >> (uVar7 & 0x7f) & 7)) +
-             param_2;
-    lVar5 = (param_2 & 0x7fffffff) << 1;
-    for (uVar7 = uVar4 - uVar7; (uVar7 & 0xffffffff) != 0; uVar7 = uVar7 - (uVar7 & ~(uVar7 - 1))) {
-      param_3 = param_3 & ~(3 << ((uint)lVar5 & 0x3f)) |
-                0x1f - (int)LZCOUNT((uint)uVar7 & ~((uint)uVar7 - 1)) << ((uint)lVar5 & 0x3f);
-      lVar5 = lVar5 + 2;
-    }
-    uVar3 = 0;
-    for (; uVar8 = 0, (uVar4 & 0xffffffff) != 0; uVar4 = uVar4 - (uVar4 & ~(uVar4 - 1))) {
-      uVar7 = 0x1f - LZCOUNT((uint)uVar4 & ~((uint)uVar4 - 1));
-      if ((uVar10 & 0xffffffff) != 0) {
-        uVar9 = 0;
-        do {
-          if ((uint)uVar7 == (param_3 >> (uVar9 & 0x3f) & 3)) {
-            uVar9 = (uint)((uVar7 & 0xffffffff) << 1);
-            uVar3 = uVar3 & ~(3 << (uVar9 & 0x3e)) | uVar8 << (uVar9 & 0x3e);
-            break;
-          }
-          uVar8 = uVar8 + 1;
-          uVar9 = uVar9 + 2;
-        } while ((ulonglong)uVar8 < (uVar10 & 0xffffffff));
-      }
-    }
-    *(uint *)((int)param_1 + 8) =
-         (uint)((uVar10 & 0xffffffff) << 0xe) & 0x1c000 | uVar2 & 0xfffe3fff;
-    puVar6 = (undefined4 *)((int)param_1 + 0x28);
-    for (; uVar8 < (*(uint *)((int)param_1 + 8) >> 0x13 & 7); uVar8 = uVar8 + 1) {
-      puVar6 = puVar6 + 1;
-      uVar2 = *(uint *)*puVar6;
-      uVar9 = (uVar2 & 0xf1ffffff) >> 5 & 0xff;
-      *(uint *)*puVar6 =
-           ((((uVar9 >> (param_3 >> 5 & 6) & 3) << 2 | uVar9 >> (param_3 >> 3 & 6) & 3) << 2 |
-            uVar9 >> (param_3 >> 1 & 6) & 3) << 2 | uVar9 >> ((param_3 & 3) << 1) & 3) << 5 |
-           uVar2 & 0xf1ffe01f | (uint)((uVar10 & 7) << 0x19);
-    }
-    for (puVar1 = *(uint **)((int)param_1 + 4); puVar1 != (uint *)0x0; puVar1 = (uint *)puVar1[2]) {
-      if ((puVar1[4] != 0) && (uVar2 = *puVar1, (uVar2 & 0xe000000) != 0)) {
-        *puVar1 = ((((uVar3 >> (uVar2 >> 10 & 6) & 3) << 2 | uVar3 >> (uVar2 >> 8 & 6) & 3) << 2 |
-                   uVar3 >> (uVar2 >> 6 & 6) & 3) << 2 | uVar3 >> (uVar2 >> 4 & 6) & 3) << 5 |
-                  uVar2 & 0xffffe01f;
-      }
-    }
-  }
-  else {
-    *(uint *)((int)param_1 + 8) =
-         (uint)((param_2 & 0xffffffff) << 0xe) & 0x1c000 | *(uint *)((int)param_1 + 8) & 0xfffe3fff;
-  }
-  return;
 }

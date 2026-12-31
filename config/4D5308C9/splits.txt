@@ -67954,7 +67954,7 @@ auto_match/func_82718C80.cpp:
 	.pdata      start:0x821F9B78 end:0x821F9B80
 	.text       start:0x82718C80 end:0x82718E04
 
-auto_match/func_82718E08.c:
+auto_match/func_82718E08.cpp:
 	.pdata      start:0x821F9B80 end:0x821F9B88
 	.text       start:0x82718E08 end:0x827190A4
 
