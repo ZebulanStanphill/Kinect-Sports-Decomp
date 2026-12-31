@@ -1,116 +1,115 @@
-extern int fn_82A94B08();
-extern int fn_82A94F88();
-extern int fn_82A987D8();
-extern unsigned int iStack_8c;
-extern unsigned int iStack_90;
-extern unsigned int iStack_9c;
-extern unsigned int iStack_a0;
-extern unsigned int iStack_a4;
-extern unsigned int iStack_a8;
-extern unsigned int iStack_ac;
-extern unsigned int iStack_b0;
-extern unsigned int lbl_821A7F10;
-extern unsigned int uStack_84;
-extern unsigned int uStack_88;
+typedef struct Rect_82A98F20 {
+    int left;
+    int top;
+    unsigned int right;
+    unsigned int bottom;
+} Rect_82A98F20;
 
+typedef struct Point_82A98F20 {
+    int x;
+    int y;
+} Point_82A98F20;
 
-void fn_82A98F20(unsigned __int64 param_1, int param_2, unsigned __int64 param_3, int param_4, unsigned __int64 param_5, unsigned __int64 param_6, unsigned __int64 param_7, int *param_8, unsigned int in_stack_00000054)
+extern unsigned char lbl_821A7F10[];
 
+extern void fn_82A94F88(unsigned int format, unsigned int *blockWidth, unsigned int *blockHeight);
+extern unsigned int fn_82A94B08(unsigned int width, unsigned int height, unsigned int depth,
+                                unsigned int level, unsigned int format, int tiled, unsigned int border,
+                                Point_82A98F20 *offset);
+extern void fn_82A987D8(void *dest, unsigned int pitch, const Point_82A98F20 *point, unsigned char *source,
+                        unsigned int blocksWide, unsigned int blocksHigh, Rect_82A98F20 *rect,
+                        unsigned int blockSize);
+
+static __forceinline unsigned int Log2Floor(unsigned int value)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int iVar7;
-  __int64 lVar8;
-  int iVar9;
-  unsigned __int64 uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  int *piVar13;
-
-  int *in_stack_0000005c;
-  int iStack_b0;
-  int iStack_ac;
-  int iStack_a8;
-  int iStack_a4;
-  int iStack_a0;
-  int iStack_9c;
-  struct { int first; int second; } stack_pair_90;
-
-  unsigned int uStack_88;
-  unsigned int uStack_84;
-  
-  fn_82A94F88(param_4,&iStack_b0,&iStack_ac);
-  uVar5 = 0x1f - (int)LZCOUNT(iStack_b0);
-  uVar4 = 0x1f - (int)LZCOUNT(iStack_ac);
-  uVar3 = (unsigned int)param_5 & 2;
-  uVar11 = (unsigned int)((param_5 & 0xffffffff) >> 1) & 1;
-  bVar1 = (&lbl_821A7F10)[param_4];
-  uVar12 = (unsigned int)param_3;
-  iVar6 = (int)param_1;
-  if ((param_3 & 0xffffffff) == 0) {
-    uVar2 = (iStack_b0 + iVar6) - 1U >> (uVar5 & 0x3f);
-    iVar9 = param_2;
-  }
-  else {
-    iVar9 = (1 << ((uVar11 - (int)LZCOUNT((iVar6 - uVar3) + -1)) + 0x20 & 0x3f)) >> (uVar12 & 0x3f);
-    if (iVar9 < 2) {
-      iVar9 = 1;
-    }
-    uVar2 = (iVar9 + iStack_b0) - 1U >> (uVar5 & 0x3f);
-    iVar9 = (1 << ((uVar11 - (int)LZCOUNT((param_2 - uVar3) + -1)) + 0x20 & 0x3f)) >>
-            (uVar12 & 0x3f);
-    if (iVar9 < 2) {
-      iVar9 = 1;
-    }
-  }
-  piVar13 = (int *)0x0;
-  if (param_8 != (int *)0x0) {
-    piVar13 = &iStack_a8;
-    iStack_a8 = *param_8 >> (uVar5 & 0x3f);
-    iStack_a4 = param_8[1] >> (uVar4 & 0x3f);
-  }
-  if (in_stack_0000005c == (int *)0x0) {
-    uVar11 = iVar6 - uVar3 >> (uVar12 & 0x3f);
-    stack_pair_90.first = 0;
-    stack_pair_90.second = 0;
-    if (uVar11 < 2) {
-      uVar11 = 1;
-    }
-    uVar12 = param_2 - uVar3 >> (uVar12 & 0x3f);
-    uVar11 = (uVar11 + uVar3 + iStack_b0) - 1 >> (uVar5 & 0x3f);
-    if (uVar12 < 2) {
-      uVar12 = 1;
-    }
-    uVar3 = (uVar12 + uVar3 + iStack_ac) - 1 >> (uVar4 & 0x3f);
-  }
-  else {
-    stack_pair_90.first = *in_stack_0000005c >> (uVar5 & 0x3f);
-    stack_pair_90.second = in_stack_0000005c[1] >> (uVar4 & 0x3f);
-    uVar11 = (in_stack_0000005c[2] + iStack_b0) - 1U >> (uVar5 & 0x3f);
-    uVar3 = (in_stack_0000005c[3] + iStack_ac) - 1U >> (uVar4 & 0x3f);
-  }
-  iVar7 = stack_pair_90.second;
-  iVar6 = stack_pair_90.first;
-  uStack_88 = uVar11;
-  uStack_84 = uVar3;
-  if ((param_5 & 1) == 0) {
-    lVar8 = fn_82A94B08(param_1,param_2,1,param_3,param_4,1,(param_5 & 0xffffffff) >> 1 & 1,
-                          &iStack_a0);
-    stack_pair_90.first = iStack_a0 + iVar6;
-    stack_pair_90.second = iStack_9c + iVar7;
-    uVar10 = (unsigned __int64)in_stack_00000054 - lVar8;
-    uStack_88 = iStack_a0 + uVar11;
-    uStack_84 = iStack_9c + uVar3;
-  }
-  else {
-    uVar10 = (unsigned __int64)in_stack_00000054;
-  }
-  fn_82A987D8(param_6,param_7,piVar13,uVar10,uVar2,(iVar9 + iStack_ac) - 1U >> (uVar4 & 0x3f),
-                &stack_pair_90.first,((unsigned int)bVar1 << (uVar4 + uVar5 & 0x3f)) >> 3);
-  return;
+    return 31 - _CountLeadingZeros(value);
 }
 
+static __forceinline unsigned int Log2Ceil(unsigned int value)
+{
+    return 32 - _CountLeadingZeros(value - 1);
+}
+
+void fn_82A98F20(unsigned int width, unsigned int height, unsigned int level, unsigned int format,
+                 unsigned int flags, void *dest, unsigned int pitch, const Point_82A98F20 *point,
+                 unsigned char *source, const Rect_82A98F20 *rect)
+{
+    unsigned int blockWidth;
+    unsigned int blockHeight;
+    unsigned int logWidth;
+    unsigned int logHeight;
+    unsigned int blockSize;
+    unsigned int borderSize;
+    unsigned int border;
+    unsigned int blocksWide;
+    unsigned int blocksHigh;
+    int size;
+    unsigned int extent;
+    unsigned int tail;
+    int left;
+    int top;
+    unsigned int right;
+    unsigned int bottom;
+    Point_82A98F20 offset;
+    Point_82A98F20 start;
+    Rect_82A98F20 area;
+
+    fn_82A94F88(format, &blockWidth, &blockHeight);
+    logWidth = Log2Floor(blockWidth);
+    logHeight = Log2Floor(blockHeight);
+    blockSize = ((unsigned int)lbl_821A7F10[format] << (logWidth + logHeight)) >> 3;
+    borderSize = flags & 2;
+    border = borderSize >> 1;
+    if (level != 0) {
+        size = (1 << (Log2Ceil(width - borderSize) + border)) >> level;
+        blocksWide = ((size > 1 ? size : 1) + blockWidth - 1) >> logWidth;
+        size = (1 << (Log2Ceil(height - borderSize) + border)) >> level;
+        blocksHigh = ((size > 1 ? size : 1) + blockHeight - 1) >> logHeight;
+    } else {
+        blocksWide = (blockWidth + width - 1) >> logWidth;
+        blocksHigh = (blockHeight + height - 1) >> logHeight;
+    }
+    if (point != 0) {
+        int x = point->x >> logWidth;
+        int y = point->y >> logHeight;
+        point = &start;
+        start.x = x;
+        start.y = y;
+    }
+    if (rect != 0) {
+        left = rect->left >> logWidth;
+        top = rect->top >> logHeight;
+        right = (rect->right + blockWidth - 1) >> logWidth;
+        bottom = (rect->bottom + blockHeight - 1) >> logHeight;
+        area.left = left;
+        area.top = top;
+        area.right = right;
+        area.bottom = bottom;
+    } else {
+        left = 0;
+        area.left = left;
+        top = 0;
+        area.top = top;
+        extent = (width - borderSize) >> level;
+        if (extent <= 1) {
+            extent = 1;
+        }
+        right = (extent + borderSize + blockWidth - 1) >> logWidth;
+        area.right = right;
+        extent = (height - borderSize) >> level;
+        if (extent <= 1) {
+            extent = 1;
+        }
+        bottom = (extent + borderSize + blockHeight - 1) >> logHeight;
+        area.bottom = bottom;
+    }
+    if (!(flags & 1)) {
+        tail = fn_82A94B08(width, height, 1, level, format, 1, (flags >> 1) & 1, &offset);
+        area.left = offset.x + left;
+        area.top = offset.y + top;
+        area.right = offset.x + right;
+        source -= tail;
+        area.bottom = offset.y + bottom;
+    }
+    fn_82A987D8(dest, pitch, point, source, blocksWide, blocksHigh, &area, blockSize);
+}
