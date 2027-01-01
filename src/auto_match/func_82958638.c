@@ -1,140 +1,207 @@
-#define CONCAT24(h,l) ((unsigned __int64)((((unsigned short)(h)) << 32) | ((unsigned int)(l))))
-#define CONCAT26(h,l) ((unsigned __int64)((((unsigned short)(h)) << 48) | ((unsigned __int64)(l))))
-extern unsigned int *auStack_60;
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_829352D0();
-extern int fn_82953BF0();
-extern unsigned int uStack_58;
+typedef unsigned int uint;
+typedef unsigned short ushort;
 
+struct Type;
 
-/* WARNING: Type propagation algorithm not settling */
+typedef union ShapeOrElement {
+    struct Type *element;
+    uint shape;
+} ShapeOrElement;
 
-unsigned int fn_82958638(unsigned __int64 param_1,int param_2,int param_3,unsigned __int64 param_4,unsigned __int64 param_5)
+typedef union CountOrName {
+    uint count;
+    struct Type *name;
+} CountOrName;
 
+typedef struct Type {
+    int field0, kind;
+    struct Type *member, *next;
+
+    ShapeOrElement data;
+
+    CountOrName value;
+    struct Type *base;
+    uint rows, columns, flags;
+    char pad28[8];
+    struct Type *target;
+} Type;
+
+typedef struct Descriptor {
+    ushort shape, format, rows, columns, elements, members;
+    uint fields;
+} Descriptor;
+
+typedef struct Member {
+    uint name, type;
+} Member;
+
+extern void *fn_8265C940(uint, uint);
+extern void fn_8265C990(void *, uint);
+extern int fn_829352D0(void *, const void *, uint, uint, uint *, uint);
+extern int fn_82953BF0(Type *);
+extern void *memset(void *, int, uint);
+
+int fn_82958638(void *writer, Type *type, uint elements, uint flags, uint *out)
 {
-  int *piVar1;
-  __int64 lVar2;
-  unsigned int uVar3;
-  unsigned short uVar4;
-  unsigned short uVar5;
-  int iVar6;
-  __int64 lVar7;
-  unsigned char auStack_60 [8];
-  unsigned __int64 uStack_58;
-  
-  if ((param_5 & 0xffffffff) == 0) {
-    return 0;
-  }
-LAB_8295865c:
-  uVar4 = (unsigned short)param_3;
-  if (param_2 == 0) {
-    return 0;
-  }
-  iVar6 = *(int *)(param_2 + 4);
-  if (iVar6 == 1) {
-    uStack_58 = 0;
-    fn_82953BF0(param_2);
-    uVar5 = (((unsigned __int64)(uStack_58) >> 16) & 0xFFFF);
-    uStack_58 = CONCAT26(uVar4,(((unsigned __int64)(uStack_58) >> 16) & 0xFFFFFFFFFFFF));
-    iVar6 = param_2;
-    do {
-      uVar5 = uVar5 + 1;
-      uStack_58 = ((((unsigned __int64)(uStack_58)) & (~(((unsigned __int64)0xFFFFFFFFFFFF) << 16))) | ((((unsigned __int64)(CONCAT24(uVar5,(((unsigned __int64)(uStack_58) >> 32) & 0xFFFFFFFF)))) & ((unsigned __int64)0xFFFFFFFFFFFF)) << 16));
-      iVar6 = *(int *)(iVar6 + 0xc);
-    } while (iVar6 != 0);
-    lVar2 = fn_8265C940((unsigned __int64)uVar5 << 3,0x24810000);
-    lVar7 = lVar2;
-    if (lVar2 == 0) {
-      return 0x8007000e;
-    }
-    do {
-      iVar6 = *(int *)(*(int *)(param_2 + 8) + 0x18);
-      uVar3 = fn_829352D0(param_1,*(unsigned int *)
-                                         (*(int *)(*(int *)(param_2 + 8) + 0x14) + 0x18),
-                                0xffffffffffffffff,7,lVar7,1);
-      if (((int)uVar3 < 0) ||
-         (uVar3 = fn_82958638(param_1,*(unsigned int *)(iVar6 + 0x30),1,param_4,lVar7 + 4),
-         (int)uVar3 < 0)) {
-        fn_8265C990(lVar2,0x24810000);
-        return uVar3;
-      }
-      param_2 = *(int *)(param_2 + 0xc);
-      lVar7 = lVar7 + 8;
-    } while (param_2 != 0);
-    uVar3 = fn_829352D0(param_1,lVar2,(uStack_58 >> 0x20 & 0xffff) << 3,2,(int)&uStack_58 + 4,
-                              6);
-    if ((int)uVar3 < 0) {
-      fn_8265C990(lVar2,0x24810000);
-      return uVar3;
-    }
-    fn_8265C990(lVar2,0x24810000);
-  }
-  else {
-    if (iVar6 == 8) goto code_r0x82958678;
-    if (iVar6 != 9) {
-      return 0x80004005;
-    }
-    switch(*(unsigned int *)(param_2 + 0x14)) {
-    case 0:
-      goto code_r0x829587dc;
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
+    Descriptor d;
+    int result;
+    if (!out)
+        return 0;
+again:
+    if (!type)
+        return 0;
+    switch (type->kind) {
     case 8:
-    case 9:
-    case 0x16:
-      break;
-    case 10:
-    case 0xb:
-    case 0xc:
-    case 0xd:
-      break;
-    case 0x17:
-      goto code_r0x829587dc;
-    case 0x18:
-      break;
-    case 0x19:
-      break;
-    case 0x1b:
-      break;
-    case 0x1d:
-      break;
-    case 0x1e:
-      break;
-    case 0x21:
-      if ((param_4 & 0x200000) != 0) goto code_r0x82958788;
-      if ((param_4 & 0x400000) != 0) goto code_r0x82958798;
-      break;
-    case 0x22:
-      break;
-    case 0x23:
-code_r0x82958788:
-      break;
-    case 0x24:
-code_r0x82958798:
-      break;
-    case 0x25:
-      break;
-    case 0x2a:
-      break;
-    case 0x2b:
-      break;
-    case 0x2d:
-      break;
-    case 0x2e:;}
-code_r0x829587dc:
-    uStack_58 = (unsigned __int64)uVar4 << 0x30;
-  }
-  uVar3 = fn_829352D0(param_1,auStack_60,0x10,2,param_5,4);
-  return (int)uVar3 >> 0x1f & uVar3;
-code_r0x82958678:
-  piVar1 = (int *)(param_2 + 0x14);
-  param_2 = *(int *)(param_2 + 0x10);
-  param_3 = *piVar1 * param_3;
-  goto LAB_8295865c;
+        elements = type->value.count * elements;
+        type = type->data.element;
+        goto again;
+    case 9: {
+        uint shape = type->data.shape;
+        memset(&d, 0, sizeof(d));
+        switch (shape) {
+        case 0:
+            d.shape = 0;
+            break;
+        case 1:
+            d.shape = 1;
+            break;
+        case 2:
+            d.shape = (type->flags & 0x400) ? 2 : 3;
+            break;
+        case 3:
+            d.shape = 4;
+            break;
+        }
+        switch (type->value.count) {
+        case 0:
+            d.format = 1;
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 22:
+            d.format = 2;
+            break;
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            d.format = 3;
+            break;
+        case 23:
+            d.format = 4;
+            break;
+        case 24:
+            d.format = 5;
+            break;
+        case 25:
+            d.format = 6;
+            break;
+        case 27:
+            d.format = 7;
+            break;
+        case 29:
+            d.format = 8;
+            break;
+        case 30:
+            d.format = 9;
+            break;
+        case 33:
+            if (flags & 0x200000) {
+                d.format = 12;
+                break;
+            }
+            if (flags & 0x400000) {
+                d.format = 13;
+                break;
+            }
+            d.format = (flags & 0x800000) ? 14 : 12;
+            break;
+        case 34:
+            d.format = 11;
+            break;
+        case 35:
+            d.format = 12;
+            break;
+        case 36:
+            d.format = 13;
+            break;
+        case 37:
+            d.format = 14;
+            break;
+        case 42:
+            d.format = 15;
+            break;
+        case 43:
+            d.format = 16;
+            break;
+        case 45:
+            d.format = 17;
+            break;
+        case 46:
+            d.format = 18;
+            break;
+        default:
+            d.format = 0;
+            break;
+        }
+        {
+            uint rows = type->rows, cols = type->columns;
+            d.elements = elements;
+            d.rows = rows;
+            d.columns = cols;
+        }
+        break;
+    }
+    case 1: {
+        Type *p;
+        Member *members, *dest;
+        memset(&d, 0, sizeof(d));
+        d.shape = 5;
+        d.format = 0;
+        d.rows = 1;
+        d.columns = fn_82953BF0(type);
+        d.elements = elements;
+        for (p = type; p; p = p->next)
+            ++d.members;
+        {
+            uint bytes = d.members * sizeof(Member);
+            members = fn_8265C940(bytes, 0x24810000);
+        }
+        if (!members)
+            return 0x8007000e;
+        dest = members;
+        do {
+            Type *base = type->member->base;
+            result = fn_829352D0(writer, type->member->value.name->base, -1, 7, &dest->name, 1);
+            if (result < 0) {
+                fn_8265C990(members, 0x24810000);
+                return result;
+            }
+            result = fn_82958638(writer, base->target, 1, flags, &dest->type);
+            if (result < 0) {
+                fn_8265C990(members, 0x24810000);
+                return result;
+            }
+            type = type->next;
+            dest++;
+        } while (type);
+        result = fn_829352D0(writer, members, d.members * sizeof(Member), 2, &d.fields, 6);
+        if (result < 0) {
+            fn_8265C990(members, 0x24810000);
+            return result;
+        }
+        fn_8265C990(members, 0x24810000);
+        break;
+    }
+    default:
+        return 0x80004005;
+    }
+    result = fn_829352D0(writer, &d, sizeof(d), 2, out, 4);
+    return result < 0 ? result : 0;
 }
-

@@ -1,149 +1,92 @@
-extern unsigned int *auStack_68;
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82C038C8();
-extern int fn_82C12DD0();
+typedef unsigned __int64 u64;
+typedef unsigned char byte;
 
+typedef struct Text_82C14238 {
+    unsigned short lengths[5];
+    byte *strings[5];
+} Text_82C14238;
 
-unsigned __int64 fn_82C14238(unsigned __int64 *param_1,unsigned __int64 param_2)
+typedef struct Parser_82C14238 {
+    u64 position;
+    char pad[0xcc - 8];
+    Text_82C14238 *text;
+} Parser_82C14238;
 
+extern void *fn_8265C940(unsigned int, unsigned int);
+extern void fn_8265C990(void *, unsigned int);
+extern unsigned int fn_82C038C8(Parser_82C14238 *, u64, unsigned int, byte **);
+extern int fn_82C12DD0(Parser_82C14238 *, u64 *, u64, unsigned short *, byte **);
+extern void *memset(void *, int, unsigned int);
+#define TAG 0x248c8000
+#define READ_LENGTH(i)                                                                                       \
+    text->lengths[i] = data[1] * 256 + data[0];                                                              \
+    data += 2
+
+static __inline void swapWords(byte *data, unsigned int count)
 {
-  unsigned char uVar1;
-  unsigned short *puVar2;
-  int iVar3;
-  unsigned short *puVar4;
-  unsigned char *puVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  __int64 lVar9;
-  unsigned char *apbStack_70 [2];
-  unsigned __int64 auStack_68;
-  
-  uVar7 = *param_1;
-  apbStack_70[0] = (unsigned char *)0x0;
-  uVar8 = 0;
-  uVar6 = ((param_2 & 0xffffffff) + uVar7) - 0x18;
-  if (*(int *)((int)param_1 + 0xcc) == 0) {
-    puVar2 = (unsigned short *)fn_8265C940(0x20,0x248c8000);
-    *(unsigned short **)((int)param_1 + 0xcc) = puVar2;
-    if (puVar2 == (unsigned short *)0x0) {
-      uVar8 = 5;
+    while (count--) {
+        byte temp = data[0];
+        data[0] = data[1];
+        data[1] = temp;
+        data += 2;
     }
-    else {
-      puVar4 = puVar2 + -2;
-      lVar9 = 8;
-      do {
-        puVar4 = puVar4 + 2;
-        puVar4[0] = 0;
-        puVar4[1] = 0;
-        lVar9 = lVar9 + -1;
-      } while (lVar9 != 0);
-      if (uVar6 < uVar7 + 10) {
-        uVar8 = 6;
-      }
-      else {
-        iVar3 = fn_82C038C8(param_1,uVar7,10,apbStack_70);
-        if (iVar3 == 10) {
-          *puVar2 = (unsigned short)apbStack_70[0][1] * 0x100 + (unsigned short)*apbStack_70[0];
-          puVar2[1] = (unsigned short)apbStack_70[0][3] * 0x100 + (unsigned short)apbStack_70[0][2];
-          puVar2[2] = (unsigned short)apbStack_70[0][5] * 0x100 + (unsigned short)apbStack_70[0][4];
-          puVar2[3] = (unsigned short)apbStack_70[0][7] * 0x100 + (unsigned short)apbStack_70[0][6];
-          puVar2[4] = (unsigned short)apbStack_70[0][9] * 0x100 + (unsigned short)apbStack_70[0][8];
-          apbStack_70[0] = apbStack_70[0] + 10;
-          auStack_68 = uVar7 + 10;
-          uVar8 = fn_82C12DD0(param_1,&auStack_68,uVar6,puVar2,puVar2 + 6);
-          if ((int)uVar8 == 0) {
-            uVar7 = (unsigned __int64)(*puVar2 >> 1);
-            if (uVar7 != 0) {
-              puVar5 = (unsigned char *)(*(int *)(puVar2 + 6) + -1);
-              do {
-                uVar1 = puVar5[1];
-                puVar5[1] = puVar5[2];
-                puVar5 = puVar5 + 2;
-                *puVar5 = uVar1;
-                uVar7 = uVar7 - 1;
-              } while (uVar7 != 0);
-            }
-            uVar8 = fn_82C12DD0(param_1,&auStack_68,uVar6,puVar2 + 1,puVar2 + 8);
-            if ((int)uVar8 == 0) {
-              uVar7 = (unsigned __int64)(puVar2[1] >> 1);
-              if (uVar7 != 0) {
-                puVar5 = (unsigned char *)(*(int *)(puVar2 + 8) + -1);
-                do {
-                  uVar1 = puVar5[1];
-                  puVar5[1] = puVar5[2];
-                  puVar5 = puVar5 + 2;
-                  *puVar5 = uVar1;
-                  uVar7 = uVar7 - 1;
-                } while (uVar7 != 0);
-              }
-              uVar8 = fn_82C12DD0(param_1,&auStack_68,uVar6,puVar2 + 2,puVar2 + 10);
-              if ((int)uVar8 == 0) {
-                uVar7 = (unsigned __int64)(puVar2[2] >> 1);
-                if (uVar7 != 0) {
-                  puVar5 = (unsigned char *)(*(int *)(puVar2 + 10) + -1);
-                  do {
-                    uVar1 = puVar5[1];
-                    puVar5[1] = puVar5[2];
-                    puVar5 = puVar5 + 2;
-                    *puVar5 = uVar1;
-                    uVar7 = uVar7 - 1;
-                  } while (uVar7 != 0);
-                }
-                uVar8 = fn_82C12DD0(param_1,&auStack_68,uVar6,puVar2 + 3,puVar2 + 0xc);
-                if ((int)uVar8 == 0) {
-                  uVar7 = (unsigned __int64)(puVar2[3] >> 1);
-                  if (uVar7 != 0) {
-                    puVar5 = (unsigned char *)(*(int *)(puVar2 + 0xc) + -1);
-                    do {
-                      uVar1 = puVar5[1];
-                      puVar5[1] = puVar5[2];
-                      puVar5 = puVar5 + 2;
-                      *puVar5 = uVar1;
-                      uVar7 = uVar7 - 1;
-                    } while (uVar7 != 0);
-                  }
-                  uVar8 = fn_82C12DD0(param_1,&auStack_68,uVar6,puVar2 + 4,puVar2 + 0xe);
-                  if ((int)uVar8 == 0) {
-                    uVar7 = (unsigned __int64)(puVar2[4] >> 1);
-                    if (uVar7 != 0) {
-                      puVar5 = (unsigned char *)(*(int *)(puVar2 + 0xe) + -1);
-                      do {
-                        uVar1 = puVar5[1];
-                        puVar5[1] = puVar5[2];
-                        puVar5 = puVar5 + 2;
-                        *puVar5 = uVar1;
-                        uVar7 = uVar7 - 1;
-                      } while (uVar7 != 0);
-                      *param_1 = uVar6;
-                      return uVar8;
-                    }
-                    goto LAB_82c142f0;
-                  }
-                }
-              }
-            }
-          }
-        }
-        else {
-          uVar8 = 3;
-        }
-      }
-    }
-    iVar3 = *(int *)((int)param_1 + 0xcc);
-    if (iVar3 != 0) {
-      fn_8265C990(*(unsigned int *)(iVar3 + 0xc),0x248c8000);
-      fn_8265C990(*(unsigned int *)(iVar3 + 0x10),0x248c8000);
-      fn_8265C990(*(unsigned int *)(iVar3 + 0x14),0x248c8000);
-      fn_8265C990(*(unsigned int *)(iVar3 + 0x18),0x248c8000);
-      fn_8265C990(*(unsigned int *)(iVar3 + 0x1c),0x248c8000);
-      fn_8265C990(*(unsigned int *)((int)param_1 + 0xcc),0x248c8000);
-      *(unsigned int *)((int)param_1 + 0xcc) = 0;
-    }
-  }
-LAB_82c142f0:
-  *param_1 = uVar6;
-  return uVar8;
 }
 
+#define READ_STRING(i)                                                                                       \
+    result = fn_82C12DD0(parser, &pos, end, &text->lengths[i], &text->strings[i]);                           \
+    if (result)                                                                                              \
+        goto fail;                                                                                           \
+    swapWords(text->strings[i], text->lengths[i] / 2)
+
+int fn_82C14238(Parser_82C14238 *parser, unsigned int size)
+{
+    u64 pos = parser->position;
+    u64 end = pos + size - 24;
+    int result = 0;
+    byte *data = 0;
+    Text_82C14238 *text;
+
+    if (!parser->text) {
+        text = parser->text = fn_8265C940(sizeof(*text), TAG);
+        if (!text) {
+            result = 5;
+            goto fail;
+        }
+        memset(text, 0, sizeof(*text));
+        if (pos + 10 > end) {
+            result = 6;
+            goto fail;
+        }
+        if (fn_82C038C8(parser, pos, 10, &data) != 10) {
+            result = 3;
+            goto fail;
+        }
+
+        pos += 10;
+        READ_LENGTH(0);
+        READ_LENGTH(1);
+        READ_LENGTH(2);
+        READ_LENGTH(3);
+        READ_LENGTH(4);
+        READ_STRING(0);
+        READ_STRING(1);
+        READ_STRING(2);
+        READ_STRING(3);
+        READ_STRING(4);
+    fail:
+        if (result) {
+            text = parser->text;
+            if (text) {
+                fn_8265C990(text->strings[0], TAG);
+                fn_8265C990(text->strings[1], TAG);
+                fn_8265C990(text->strings[2], TAG);
+                fn_8265C990(text->strings[3], TAG);
+                fn_8265C990(text->strings[4], TAG);
+                fn_8265C990(parser->text, TAG);
+                parser->text = 0;
+            }
+        }
+    }
+    parser->position = end;
+    return result;
+}

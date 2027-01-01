@@ -1,230 +1,185 @@
-extern int fn_82C038C8();
+typedef unsigned char byte;
+typedef unsigned short ushort;
+typedef unsigned int uint;
+typedef unsigned __int64 u64;
 
+typedef struct Extension_82C16418 {
+    ushort size;
+    int selected;
+} Extension_82C16418;
 
-unsigned __int64 fn_82C16418(__int64 *param_1)
+typedef struct Stream_82C16418 {
+    ushort number;
+    Extension_82C16418 extensions[4];
+} Stream_82C16418;
 
+typedef struct Packet_82C16418 {
+    uint start, offset;
+    char pad8[0x18 - 8];
+    int multiple;
+    byte offsetBytes, offsetType;
+    char pad1e[6];
+    uint length;
+    char pad28[12];
+    uint padding;
+    char pad38[6];
+    byte lengthType, lengthBytes;
+    uint flags, payloadCount;
+} Packet_82C16418;
+
+typedef struct Payload_82C16418 {
+    ushort start, size;
+    byte stream, object;
+    uint offset, objectSize, time;
+    byte replicated;
+    ushort length, unknown, compressedLength;
+    byte pad1c, compressed;
+    char pad1e[6];
+    uint timeDelta;
+} Payload_82C16418;
+
+typedef struct Parser_82C16418 {
+    u64 position;
+    char pad8[12];
+    uint packetSize;
+    char pad18[0xf4 - 0x18];
+    Stream_82C16418 streams[4];
+    char pad184[0x1a8 - 0x184];
+    Packet_82C16418 packet;
+    Payload_82C16418 payload;
+    char pad218[4];
+    uint payloadIndex;
+    char pad220[8];
+    int hasExtensions;
+    char pad22c[0x258 - 0x22c];
+    u64 extensionValue;
+} Parser_82C16418;
+
+extern uint fn_82C038C8(Parser_82C16418 *, u64, uint, byte **);
+#define WORD_LE(p) ((ushort)((p)[1] * 256 + (p)[0]))
+#define DWORD_LE(p) (((((uint)(p)[3] * 256 + (p)[2]) * 256 + (p)[1]) * 256 + (p)[0]))
+#define READ_AT(pos, n)                                                                                      \
+    if (fn_82C038C8(parser, pos, n, &data) != (n))                                                           \
+    return 3
+#define BASE (parser->position + packet->offset)
+
+int fn_82C16418(Parser_82C16418 *parser)
 {
-  char cVar1;
-  unsigned char bVar2;
-  unsigned char bVar3;
-  unsigned char bVar4;
-  unsigned char bVar5;
-  unsigned int uVar6;
-  unsigned char *pbVar7;
-  int iVar8;
-  unsigned int uVar9;
-  __int64 lVar10;
-  unsigned short *puVar12;
-  unsigned int uVar13;
-  unsigned __int64 uVar11;
-  unsigned int uVar14;
-  short sVar15;
-  unsigned int uVar16;
-  unsigned char *apbStack_50 [8];
-  
-  apbStack_50[0] = (unsigned char *)0x0;
-  sVar15 = 0;
-  if (param_1 == (__int64 *)0x0) {
-    return 2;
-  }
-  iVar8 = fn_82C038C8(param_1,(unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + *param_1,2,apbStack_50);
-  if (iVar8 != 2) {
-    return 3;
-  }
-  *(short *)(param_1 + 0x3e) = (short)*(unsigned int *)((int)param_1 + 0x1ac);
-  *(unsigned char *)((int)param_1 + 500) = *apbStack_50[0] & 0x7f;
-  *(unsigned char *)((int)param_1 + 0x1f5) = apbStack_50[0][1];
-  cVar1 = *(char *)((int)param_1 + 0x1c5);
-  if (cVar1 == '\x01') {
-    iVar8 = fn_82C038C8(param_1,(unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + *param_1 + 2,1,
-                         apbStack_50);
-    if (iVar8 != 1) {
-      return 3;
+    byte *data = 0;
+    ushort compressedLength = 0;
+    Packet_82C16418 *packet;
+    Payload_82C16418 *payload;
+    uint offset, length;
+    if (!parser)
+        return 2;
+    packet = &parser->packet;
+    payload = &parser->payload;
+    READ_AT(BASE, 2);
+    payload->start = packet->offset;
+    payload->stream = data[0] & 127;
+    payload->object = data[1];
+    switch (packet->offsetType) {
+    case 1:
+        READ_AT(BASE + 2, 1);
+        payload->offset = data[0];
+        break;
+    case 2:
+        READ_AT(BASE + 2, 2);
+        payload->offset = WORD_LE(data);
+        break;
+    case 3:
+        READ_AT(BASE + 2, 4);
+        payload->offset = DWORD_LE(data);
+        break;
     }
-    *(unsigned int *)(param_1 + 0x3f) = (unsigned int)*apbStack_50[0];
-  }
-  else if (cVar1 == '\x02') {
-    iVar8 = fn_82C038C8(param_1,(unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + *param_1 + 2,2,
-                         apbStack_50);
-    if (iVar8 != 2) {
-      return 3;
+    offset = packet->offsetBytes + 2;
+    READ_AT(BASE + offset, 1);
+    payload->replicated = data[0];
+    payload->time = -1;
+    if (payload->replicated == 1) {
+        payload->time = payload->offset;
+        payload->offset = 0;
+        payload->objectSize = 0;
+        payload->compressed = 1;
+        READ_AT(BASE + offset + 1, 1);
+        payload->timeDelta = data[0];
+        if (packet->multiple) {
+            READ_AT(BASE + offset + 2, 2);
+            compressedLength = WORD_LE(data);
+        } else
+            compressedLength = 0;
+    } else if (payload->replicated >= 8) {
+        READ_AT(BASE + offset + 1, 8);
+        payload->objectSize = DWORD_LE(data);
+        payload->time = DWORD_LE(data + 4);
+        payload->compressed = 0;
+        if (parser->hasExtensions) {
+            uint i, j, remaining;
+            for (i = 0; i < 4; i++)
+                if (parser->streams[i].number == payload->stream)
+                    break;
+            if (i == 4)
+                return 6;
+            remaining = payload->replicated - 8;
+            READ_AT(BASE + offset + 9, remaining);
+            for (j = 0; j < 4; j++) {
+                Extension_82C16418 *extension = &parser->streams[i].extensions[j];
+                ushort size = extension->size;
+                if (size == 0xffff) {
+                    if (remaining < 2)
+                        return 3;
+                    size = WORD_LE(data);
+                    data += 2;
+                    remaining -= 2;
+                }
+                if (remaining < size)
+                    return 3;
+                if (extension->selected) {
+                    u64 value = 0;
+                    ushort k;
+                    if (size > 8)
+                        return 1;
+                    for (k = 0; k < size; k++)
+                        value = value * 256 + data[k];
+                    parser->extensionValue = value;
+                    break;
+                }
+                data += size;
+            }
+        }
     }
-    *(unsigned int *)(param_1 + 0x3f) = (unsigned int)apbStack_50[0][1] * 0x100 + (unsigned int)*apbStack_50[0];
-  }
-  else if (cVar1 == '\x03') {
-    iVar8 = fn_82C038C8(param_1,(unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + *param_1 + 2,4,
-                         apbStack_50);
-    if (iVar8 != 4) {
-      return 3;
+    payload->size = payload->replicated + packet->offsetBytes + 3;
+    if (packet->multiple) {
+        switch (packet->lengthType) {
+        case 1:
+            READ_AT(BASE + payload->size, 1);
+            length = data[0];
+            break;
+        case 2:
+            READ_AT(BASE + payload->size, 2);
+            length = WORD_LE(data);
+            break;
+        case 3:
+            READ_AT(BASE + payload->size, 4);
+            length = DWORD_LE(data);
+            break;
+        default:
+            length = 0;
+            break;
+        }
+    } else if (packet->length) {
+        length = packet->length - packet->padding - payload->size - packet->offset;
+    } else {
+        length = parser->packetSize - packet->padding - payload->size - packet->offset;
     }
-    *(unsigned int *)(param_1 + 0x3f) =
-         (((unsigned int)apbStack_50[0][3] * 0x100 + (unsigned int)apbStack_50[0][2]) * 0x100 +
-         (unsigned int)apbStack_50[0][1]) * 0x100 + (unsigned int)*apbStack_50[0];
-  }
-  lVar10 = (unsigned __int64)*(unsigned char *)((int)param_1 + 0x1c4) + 2;
-  iVar8 = fn_82C038C8(param_1,(unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + lVar10 + *param_1,1,
-                       apbStack_50);
-  if (iVar8 != 1) {
-    return 3;
-  }
-  bVar2 = *apbStack_50[0];
-  *(unsigned int *)(param_1 + 0x40) = 0xffffffff;
-  *(unsigned char *)((int)param_1 + 0x204) = bVar2;
-  if (bVar2 == 1) {
-    *(unsigned int *)((int)param_1 + 0x1fc) = 0;
-    uVar6 = *(unsigned int *)(param_1 + 0x3f);
-    *(unsigned char *)((int)param_1 + 0x20d) = 1;
-    *(unsigned int *)(param_1 + 0x3f) = 0;
-    *(unsigned int *)(param_1 + 0x40) = uVar6;
-    iVar8 = fn_82C038C8(param_1,(unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + lVar10 + *param_1 + 1,
-                         1,apbStack_50);
-    if (iVar8 != 1) {
-      return 3;
-    }
-    *(unsigned int *)((int)param_1 + 0x214) = (unsigned int)*apbStack_50[0];
-    if (*(int *)(param_1 + 0x38) == 0) {
-      sVar15 = 0;
-    }
-    else {
-      iVar8 = fn_82C038C8(param_1,(unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + lVar10 + *param_1 +
-                                   2,2,apbStack_50);
-      if (iVar8 != 2) {
-        return 3;
-      }
-      sVar15 = (unsigned short)apbStack_50[0][1] * 0x100 + (unsigned short)*apbStack_50[0];
-    }
-  }
-  else if (7 < bVar2) {
-    iVar8 = fn_82C038C8(param_1,(unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + lVar10 + *param_1 + 1,
-                         8,apbStack_50);
-    if (iVar8 != 8) {
-      return 3;
-    }
-    *(unsigned int *)((int)param_1 + 0x1fc) =
-         (((unsigned int)apbStack_50[0][3] * 0x100 + (unsigned int)apbStack_50[0][2]) * 0x100 +
-         (unsigned int)apbStack_50[0][1]) * 0x100 + (unsigned int)*apbStack_50[0];
-    bVar2 = apbStack_50[0][7];
-    bVar3 = apbStack_50[0][6];
-    bVar4 = apbStack_50[0][5];
-    bVar5 = apbStack_50[0][4];
-    *(unsigned char *)((int)param_1 + 0x20d) = 0;
-    *(unsigned int *)(param_1 + 0x40) =
-         (((unsigned int)bVar2 * 0x100 + (unsigned int)bVar3) * 0x100 + (unsigned int)bVar4) * 0x100 + (unsigned int)bVar5;
-    if (*(int *)(param_1 + 0x45) != 0) {
-      uVar14 = 0;
-      puVar12 = (unsigned short *)((int)param_1 + 0xf4);
-      do {
-        if (*puVar12 == (unsigned short)*(unsigned char *)((int)param_1 + 500)) break;
-        uVar14 = uVar14 + 1;
-        puVar12 = puVar12 + 0x12;
-      } while (uVar14 < 4);
-      if (uVar14 == 4) {
+    if (!compressedLength)
+        compressedLength = length;
+    payload->length = length;
+    payload->size += packet->lengthBytes + payload->length;
+    payload->compressedLength = compressedLength;
+    packet->offset += payload->size;
+    if (packet->offset > parser->packetSize ||
+        (packet->offset == parser->packetSize && parser->payloadIndex < packet->payloadCount - 1))
         return 6;
-      }
-      uVar16 = *(unsigned char *)((int)param_1 + 0x204) - 8;
-      uVar9 = fn_82C038C8(param_1,(unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + lVar10 + *param_1 +
-                                   9,uVar16,apbStack_50);
-      if (uVar9 != uVar16) {
-        return 3;
-      }
-      uVar9 = 0xf8;
-      do {
-        iVar8 = uVar14 * 0x24 + uVar9;
-        uVar13 = (unsigned int)*(unsigned short *)(iVar8 + (int)param_1);
-        if (uVar13 == 0xffff) {
-          if (uVar16 < 2) {
-            return 3;
-          }
-          pbVar7 = apbStack_50[0] + 1;
-          uVar16 = uVar16 - 2;
-          bVar2 = *apbStack_50[0];
-          apbStack_50[0] = apbStack_50[0] + 2;
-          uVar13 = (unsigned int)*pbVar7 * 0x100 + (unsigned int)bVar2;
-        }
-        if (uVar16 < uVar13) {
-          return 3;
-        }
-        if (*(int *)((int)param_1 + iVar8 + 4) != 0) {
-          lVar10 = 0;
-          if (8 < uVar13) {
-            return 1;
-          }
-          if (uVar13 != 0) {
-            uVar14 = 0;
-            do {
-              pbVar7 = apbStack_50[0] + uVar14;
-              uVar14 = uVar14 + 1 & 0xffff;
-              lVar10 = (unsigned __int64)*pbVar7 + lVar10 * 0x100;
-            } while (uVar14 < uVar13);
-          }
-          param_1[0x4b] = lVar10;
-          break;
-        }
-        uVar9 = uVar9 + 8;
-        apbStack_50[0] = apbStack_50[0] + uVar13;
-      } while (uVar9 < 0x118);
-    }
-  }
-  lVar10 = (unsigned __int64)*(unsigned char *)((int)param_1 + 0x204) + (unsigned __int64)*(unsigned char *)((int)param_1 + 0x1c4) +
-           3;
-  *(short *)((int)param_1 + 0x1f2) = (short)lVar10;
-  if (*(int *)(param_1 + 0x38) == 0) {
-    if ((unsigned __int64)*(unsigned int *)((int)param_1 + 0x1cc) == 0) {
-      lVar10 = ((unsigned __int64)*(unsigned int *)((int)param_1 + 0x14) -
-               (unsigned __int64)*(unsigned int *)((int)param_1 + 0x1dc)) - lVar10;
-    }
-    else {
-      lVar10 = ((unsigned __int64)*(unsigned int *)((int)param_1 + 0x1cc) -
-               (unsigned __int64)*(unsigned int *)((int)param_1 + 0x1dc)) - lVar10;
-    }
-    uVar11 = lVar10 - (unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac);
-  }
-  else {
-    cVar1 = *(char *)((int)param_1 + 0x1e6);
-    if (cVar1 == '\x01') {
-      iVar8 = fn_82C038C8(param_1,lVar10 + (unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + *param_1,1,
-                           apbStack_50);
-      if (iVar8 != 1) {
-        return 3;
-      }
-      uVar11 = (unsigned __int64)*apbStack_50[0];
-    }
-    else if (cVar1 == '\x02') {
-      iVar8 = fn_82C038C8(param_1,lVar10 + (unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + *param_1,2,
-                           apbStack_50);
-      if (iVar8 != 2) {
-        return 3;
-      }
-      uVar11 = (unsigned __int64)apbStack_50[0][1] * 0x100 + (unsigned __int64)*apbStack_50[0];
-    }
-    else if (cVar1 == '\x03') {
-      iVar8 = fn_82C038C8(param_1,lVar10 + (unsigned __int64)*(unsigned int *)((int)param_1 + 0x1ac) + *param_1,4,
-                           apbStack_50);
-      if (iVar8 != 4) {
-        return 3;
-      }
-      uVar11 = (((unsigned __int64)apbStack_50[0][3] * 0x100 + (unsigned __int64)apbStack_50[0][2]) * 0x100 +
-               (unsigned __int64)apbStack_50[0][1]) * 0x100 + (unsigned __int64)*apbStack_50[0];
-    }
-    else {
-      uVar11 = 0;
-    }
-  }
-  if (sVar15 == 0) {
-    sVar15 = (short)uVar11;
-  }
-  *(short *)((int)param_1 + 0x206) = (short)uVar11;
-  *(short *)((int)param_1 + 0x20a) = sVar15;
-  lVar10 = (unsigned __int64)*(unsigned char *)((int)param_1 + 0x1e7) + (uVar11 & 0xffff) +
-           (unsigned __int64)*(unsigned short *)((int)param_1 + 0x1f2);
-  *(short *)((int)param_1 + 0x1f2) = (short)lVar10;
-  uVar14 = ((unsigned int)lVar10 & 0xffff) + *(int *)((int)param_1 + 0x1ac);
-  *(unsigned int *)((int)param_1 + 0x1ac) = uVar14;
-  if ((uVar14 <= *(unsigned int *)((int)param_1 + 0x14)) &&
-     ((uVar14 != *(unsigned int *)((int)param_1 + 0x14) ||
-      (*(int *)((int)param_1 + 0x1ec) - 1U <= *(unsigned int *)((int)param_1 + 0x21c))))) {
     return 0;
-  }
-  return 6;
 }
-

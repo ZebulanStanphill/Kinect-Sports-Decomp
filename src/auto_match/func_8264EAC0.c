@@ -1,180 +1,144 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+void __emit(unsigned int opcode);
+#define __lwsync() __emit(0x7C2004AC)
+#define HMT_VERY_LOW() __emit(0x7FFFFB78)
 
-extern int fn_8264E490();
-extern int fn_8264E8F0();
-extern int storeWordConditionalIndexed();
-extern int sync();
+typedef unsigned int uint;
+typedef struct Worker_8264EAC0 Worker_8264EAC0;
+typedef void (*Dispatch)(Worker_8264EAC0 *, void *, uint *, uint);
 
-/* WARNING: Inlined function: __savegprlr_27 */
+typedef struct Queue_8264EAC0 {
+    long lock;
+    char pad4[12];
+    Dispatch dispatch;
+    void *context;
+    uint next, count;
+    uint *data, *cursor;
+    char pad28[16];
+    /* Other workers update both fields during the spin, so the polling loads are volatile. */
+    volatile uint mask;
+    volatile int active;
+    char pad40[8];
+    uint *resume, *buffer;
+    char pad50[16];
+    /* This volatile flag is cleared by the last worker at the barrier. */
+    volatile int waiting;
+    uint arrived, pending;
+    char pad6c[0x164 - 0x6c];
+    uint enabled, filter;
+} Queue_8264EAC0;
 
-void fn_8264EAC0(undefined4 *param_1)
+struct Worker_8264EAC0 {
+    Queue_8264EAC0 *queue;
+    uint index;
+    char pad8[0x54 - 8];
+    uint write, read;
+    uint *buffers[4];
+};
 
+long _InterlockedCompareExchange(long volatile *, long, long);
+extern uint *fn_8264E8F0(Queue_8264EAC0 *, Worker_8264EAC0 *, uint *);
+extern uint *fn_8264E490(uint *, Queue_8264EAC0 *);
+
+static __forceinline void acquire(Queue_8264EAC0 *q)
 {
-  bool bVar1;
-  uint *puVar2;
-  uint uVar3;
-  uint *puVar4;
-  uint *puVar5;
-  uint uVar6;
-  uint uVar7;
-  ulonglong uVar8;
-  char in_RESERVE;
-  byte in_cr0;
-  
-  puVar2 = (uint *)*param_1;
-  uVar8 = ZEXT48(puVar2);
-  do {
-    if (puVar2[0xf] == 0) break;
-    bVar1 = (0x1000000 << (param_1[1] & 0x3f) & puVar2[0xe]) == 0;
-    in_cr0 = bVar1 << 1;
-  } while (bVar1);
-LAB_8264eb08:
-  do {
-    uVar6 = *puVar2;
-    if (uVar6 == 0) {
-      if (in_RESERVE != '\0') {
-        uVar7 = storeWordConditionalIndexed(1,0,uVar8);
-        *puVar2 = uVar7;
-        in_cr0 = 2;
-      }
-      if (!(bool)(in_cr0 >> 1 & 1)) goto LAB_8264eb08;
+    while (_InterlockedCompareExchange(&q->lock, 1, 0)) {
     }
-    else if (in_RESERVE != '\0') {
-      uVar7 = storeWordConditionalIndexed((ulonglong)uVar6,0,uVar8);
-      *puVar2 = uVar7;
-      in_cr0 = 2;
+    __lwsync();
+}
+
+static __forceinline void release(Queue_8264EAC0 *q)
+{
+    __lwsync();
+    q->lock = 0;
+}
+
+void fn_8264EAC0(Worker_8264EAC0 *worker)
+{
+    Queue_8264EAC0 *q = worker->queue;
+    uint *buf, *cursor;
+    while (q->active && !((0x1000000u << worker->index) & q->mask))
+        HMT_VERY_LOW();
+    acquire(q);
+    if (worker->read == worker->write) {
+        release(q);
+        return;
     }
-  } while (uVar6 != 0);
-  sync(1);
-  if (param_1[0x16] == param_1[0x15]) {
-    sync(1);
-    *puVar2 = 0;
-  }
-  else {
-    puVar2[0xf] = puVar2[0xf] + 1;
-    uVar6 = param_1[(param_1[0x16] & 3) + 0x17];
-    param_1[0x16] = param_1[0x16] + 1;
-    if ((int)puVar2[0xf] < 2) {
-      uVar7 = param_1[1];
-      puVar5 = (uint *)puVar2[0x12];
-      puVar2[0x1a] = 0;
-      puVar2[0xe] = 0x1000000 << (uVar7 & 0x3f);
-      if (puVar5 == (uint *)0x0) {
-        puVar5 = (uint *)(uVar6 + 4);
-        puVar2[0x13] = uVar6;
-      }
-      else {
-        puVar2[0x12] = 0;
-      }
-    }
+    ++q->active;
+    buf = worker->buffers[worker->read++ & 3];
+    if (q->active > 1)
+        cursor = q->cursor;
     else {
-      puVar5 = (uint *)puVar2[9];
-    }
-LAB_8264ebd4:
-    do {
-      while (uVar6 = puVar2[6], uVar6 < puVar2[7]) {
-        uVar3 = puVar2[5];
-        puVar5 = (uint *)puVar2[8];
-        puVar2[6] = uVar6 + 1;
-        sync(1);
-LAB_8264ec4c:
-        *puVar2 = 0;
-        (*(code *)puVar2[4])(param_1,uVar3,puVar5,uVar6);
-        puVar5 = (uint *)puVar2[9];
-      }
-      uVar6 = *puVar5;
-      if ((uVar6 & 0x80000000) == 0) {
-        puVar5 = puVar5 + 1;
-        uVar7 = uVar6 >> 0x10 & 0x7fff;
-        if ((puVar2[0x5a] & puVar2[0x59]) != 0) {
-          uVar3 = puVar2[5];
-          puVar2[8] = (uint)puVar5;
-          puVar2[6] = 1;
-          puVar2[7] = uVar6 & 0xffff;
-          puVar2[9] = uVar7 + (int)puVar5;
-          sync(1);
-          uVar6 = 0;
-          goto LAB_8264ec4c;
-        }
-        puVar5 = (uint *)(uVar7 + (int)puVar5);
-        goto LAB_8264ebd4;
-      }
-      if (uVar6 == 0x8d000000) {
-        puVar4 = puVar5 + 1;
-        puVar5 = puVar5 + 2;
-        puVar2[0x5a] = *puVar4;
-        goto LAB_8264ebd4;
-      }
-      if (uVar6 == 0x8c000000) {
-        puVar2[4] = puVar5[1];
-        puVar4 = puVar5 + 2;
-        puVar5 = puVar5 + 3;
-        puVar2[5] = *puVar4;
-        goto LAB_8264ebd4;
-      }
-      if ((uVar6 & 0xc0000000) != 0xc0000000) {
-        uVar6 = puVar2[0x19];
-        puVar2[0x18] = 1;
-        puVar2[0x19] = uVar6 + 1;
-        if (uVar6 + 1 == puVar2[0xf]) {
-          puVar5 = (uint *)fn_8264E490(puVar5,uVar8);
-          puVar2[0x18] = 0;
-        }
+        uint mask = 0x1000000u << worker->index;
+        cursor = q->resume;
+        q->pending = 0;
+        q->mask = mask;
+        if (cursor)
+            q->resume = 0;
         else {
-          puVar2[9] = (uint)puVar5;
-          sync(1);
-          *puVar2 = 0;
-          do {
-            bVar1 = false;
-          } while (puVar2[0x18] != 0);
-LAB_8264ed1c:
-          do {
-            uVar6 = *puVar2;
-            if (uVar6 == 0) {
-              if (in_RESERVE != '\0') {
-                uVar7 = storeWordConditionalIndexed(1,0,uVar8);
-                *puVar2 = uVar7;
-                bVar1 = true;
-              }
-              if (!bVar1) goto LAB_8264ed1c;
-            }
-            else if (in_RESERVE != '\0') {
-              uVar7 = storeWordConditionalIndexed((ulonglong)uVar6,0,uVar8);
-              *puVar2 = uVar7;
-              bVar1 = true;
-            }
-          } while (uVar6 != 0);
-          sync(1);
-          puVar5 = (uint *)puVar2[9];
+            cursor = buf + 1;
+            q->buffer = buf;
         }
-        puVar2[0x19] = puVar2[0x19] - 1;
-        goto LAB_8264ebd4;
-      }
-      if (uVar6 != 0xc0000000) {
-        puVar5 = (uint *)(uVar6 + 4);
-        goto LAB_8264ebd4;
-      }
-      puVar5 = (uint *)fn_8264E8F0(uVar8,param_1,puVar5);
-    } while (puVar5 != (uint *)0x0);
-  }
-  return;
+    }
+    for (;;) {
+        uint cmd, index;
+        void *context;
+        uint *data;
+        if (q->next < q->count) {
+            index = q->next++;
+            context = q->context;
+            data = q->data;
+            __lwsync();
+            goto dispatch;
+        }
+        cmd = *cursor;
+        if (!(cmd & 0x80000000)) {
+            ++cursor;
+            if (!(q->filter & q->enabled)) {
+                cursor = (uint *)((char *)cursor + ((cmd >> 16) & 0x7fff));
+                continue;
+            }
+            {
+                context = q->context;
+                q->data = cursor;
+                q->next = 1;
+                q->count = cmd & 0xffff;
+                q->cursor = (uint *)((char *)cursor + ((cmd >> 16) & 0x7fff));
+                data = cursor;
+                __lwsync();
+                index = 0;
+            dispatch:
+                q->lock = 0;
+                q->dispatch(worker, context, data, index);
+                cursor = q->cursor;
+            }
+        } else if (cmd == 0x8d000000) {
+            q->filter = cursor[1];
+            cursor += 2;
+        } else if (cmd == 0x8c000000) {
+            q->dispatch = (Dispatch)cursor[1];
+            q->context = (void *)cursor[2];
+            cursor += 3;
+        } else if ((cmd & 0xc0000000) == 0xc0000000) {
+            if (cmd == 0xc0000000) {
+                cursor = fn_8264E8F0(q, worker, cursor);
+                if (!cursor)
+                    return;
+            } else
+                cursor = (uint *)(cmd + 4);
+        } else {
+            q->waiting = 1;
+            if (++q->arrived != (uint)q->active) {
+                q->cursor = cursor;
+                release(q);
+                while (q->waiting)
+                    HMT_VERY_LOW();
+                acquire(q);
+                cursor = q->cursor;
+            } else {
+                cursor = fn_8264E490(cursor, q);
+                q->waiting = 0;
+            }
+            --q->arrived;
+        }
+    }
 }

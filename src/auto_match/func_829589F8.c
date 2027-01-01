@@ -1,96 +1,111 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82964628();
-extern int fn_82F691F0();
-extern unsigned int lbl_82005710;
+typedef unsigned int uint;
 
+typedef struct Node {
+    uint id, set, parent, reg, field10, source, component;
+    char pad1c[0x14];
+    uint flags, order, field38, locked;
+    char pad40[8];
+    uint limit, first, last, low, high, extra;
+} Node;
 
-unsigned __int64
-fn_829589F8(int param_1,unsigned int param_2,int *param_3,unsigned __int64 param_4,int *param_5,unsigned __int64 param_6
-             )
+typedef struct Group {
+    uint pad[3], count;
+    uint *indices;
+} Group;
 
+typedef struct Shader {
+    uint pad[2], nodeCount, groupCount;
+    void *sets;
+    Node **nodes;
+    Group **groups;
+    char pad1c[0x10];
+    uint regCount;
+    char pad30[0x58];
+    uint set;
+    char pad8c[0xb4];
+    uint components[4], limit, reg;
+} Shader;
+
+extern void *fn_8265C940(uint, uint);
+extern void fn_8265C990(void *, uint);
+extern uint fn_82964628(Shader *, uint, uint, uint, double);
+extern void *memset(void *, int, uint);
+
+int fn_829589F8(Shader *shader, uint pos, uint *out, uint count, const uint *exclude, uint excludedCount)
 {
-  int iVar1;
-  __int64 lVar2;
-  int iVar3;
-  bool bVar4;
-  unsigned __int64 uVar5;
-  int *piVar6;
-  unsigned int uVar7;
-  int *piVar8;
-  unsigned __int64 uVar9;
-  
-  bVar4 = false;
-  if ((param_6 & 0xffffffff) != 0) {
-    do {
-      if (*(int *)(param_1 + 0x154) == *param_5) {
-        bVar4 = true;
-      }
-      param_5 = param_5 + 1;
-      param_6 = param_6 - 1;
-    } while (param_6 != 0);
-  }
-  if ((*(unsigned int *)(param_1 + 0x150) <= param_2) || (bVar4)) {
-    *(unsigned int *)(param_1 + 0x140) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0x144) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0x148) = 0xffffffff;
-    *(unsigned int *)(param_1 + 0x14c) = 0xffffffff;
-    lVar2 = fn_8265C940(*(int *)(param_1 + 0x2c) << 2,0x24810000);
-    if (lVar2 != 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F691F0(lVar2,0xff,*(int *)(param_1 + 0x2c) << 2);
+    Shader *s = shader;
+    uint i, j, component;
+    uint *limits = 0;
+    int excluded = 0;
+    int result;
+    for (i = 0; i < excludedCount; ++i)
+        if (s->reg == exclude[i])
+            excluded = 1;
+    if (s->limit <= pos || excluded) {
+        for (i = 0; i < 4; i++)
+            s->components[i] = -1;
+        limits = fn_8265C940(s->regCount * sizeof(uint), 0x24810000);
+        if (!limits)
+            goto failed;
+        memset(limits, 255, s->regCount * sizeof(uint));
+        for (i = 0; i < s->nodeCount; i++) {
+            Node *n = shader->nodes[i];
+            if (s->set == n->set && n->parent == -1 && n->reg < s->regCount) {
+                if (n->limit < pos && n->high >= pos)
+                    limits[n->reg] = 0;
+                if (n->limit >= pos && n->limit < limits[n->reg])
+                    limits[n->reg] = n->limit;
+            }
+        }
+        s->limit = 0;
+        s->reg = 0;
+        for (i = 0; i < s->regCount; ++i) {
+            for (j = 0; j < excludedCount; ++j)
+                if (i == exclude[j])
+                    break;
+            if (j < excludedCount)
+                continue;
+            if (s->limit < limits[i]) {
+                s->reg = i;
+                s->limit = limits[i];
+            }
+        }
+        if (s->limit <= pos) {
+            s->reg = s->regCount;
+            s->limit = -1;
+        }
     }
-LAB_82958d30:
-    uVar9 = 0xffffffff8007000e;
-  }
-  else {
-    uVar5 = 0;
-    uVar7 = -(unsigned int)(param_4 == 1) & 3;
-    if ((param_4 & 0xffffffff) != 0) {
-      piVar8 = (int *)((uVar7 + 0x50) * 4 + param_1);
-      uVar9 = lbl_82005710;
-      piVar6 = param_3;
-      do {
-        if (*piVar8 != -1) {
-          *(unsigned int *)(*(int *)(*piVar8 * 4 + *(int *)(param_1 + 0x14)) + 0x50) = param_2;
+    component = count == 1 ? 3 : 0;
+    for (i = 0; i < count; ++component, ++i) {
+        Node *n;
+        Group **groups;
+        if (s->components[component] != -1)
+            s->nodes[s->components[component]]->last = pos;
+        s->components[component] = fn_82964628(s, s->set, s->reg, component, 0.0);
+        if (s->components[component] == -1)
+            goto failed;
+        n = s->nodes[s->components[component]];
+        n->locked = 0;
+        n->flags = 0;
+        n->limit = pos;
+        n->last = s->limit;
+        n->low = pos;
+        n->high = pos;
+        n->extra = 1;
+        groups = s->groups;
+        if (groups[pos]->count) {
+            n->component = s->nodes[groups[pos]->indices[0]]->component;
+            groups = s->groups;
+            n->source = s->nodes[groups[pos]->indices[0]]->source;
         }
-        iVar3 = fn_82964628(uVar9,param_1,*(unsigned int *)(param_1 + 0x88),
-                                  *(unsigned int *)(param_1 + 0x154),uVar7);
-        *piVar8 = iVar3;
-        if (iVar3 == -1) goto LAB_82958d30;
-        iVar3 = *(int *)(iVar3 * 4 + *(int *)(param_1 + 0x14));
-        *(unsigned int *)(iVar3 + 0x3c) = 0;
-        *(unsigned int *)(iVar3 + 0x30) = 0;
-        *(unsigned int *)(iVar3 + 0x48) = param_2;
-        *(unsigned int *)(iVar3 + 0x50) = *(unsigned int *)(param_1 + 0x150);
-        *(unsigned int *)(iVar3 + 0x54) = param_2;
-        *(unsigned int *)(iVar3 + 0x58) = param_2;
-        *(unsigned int *)(iVar3 + 0x5c) = 1;
-        iVar1 = *(int *)(param_2 * 4 + *(int *)(param_1 + 0x18));
-        if (*(int *)(iVar1 + 0xc) != 0) {
-          *(unsigned int *)(iVar3 + 0x18) =
-               *(unsigned int *)
-                (*(int *)(**(int **)(iVar1 + 0x10) * 4 + *(int *)(param_1 + 0x14)) + 0x18);
-          *(unsigned int *)(iVar3 + 0x14) =
-               *(unsigned int *)
-                (*(int *)(**(int **)(*(int *)(param_2 * 4 + *(int *)(param_1 + 0x18)) + 0x10) * 4 +
-                         *(int *)(param_1 + 0x14)) + 0x14);
-        }
-        if (param_3 != (int *)0x0) {
-          *piVar6 = *piVar8;
-        }
-        uVar5 = uVar5 + 1;
-        uVar7 = uVar7 + 1;
-        piVar8 = piVar8 + 1;
-        piVar6 = piVar6 + 1;
-      } while ((uVar5 & 0xffffffff) < (param_4 & 0xffffffff));
+        if (out)
+            out[i] = s->components[component];
     }
-    uVar9 = 0;
-  }
-  fn_8265C990(0,0x24810000);
-  return uVar9;
+    result = 0;
+done:
+    fn_8265C990(limits, 0x24810000);
+    return result;
+failed:
+    result = 0x8007000e;
+    goto done;
 }
-

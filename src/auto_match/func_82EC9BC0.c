@@ -1,171 +1,131 @@
-extern unsigned int *auStack_340;
-extern unsigned int *auStack_350;
-extern unsigned int *auStack_360;
-extern int fn_82E9AC18();
-extern int fn_82E9B140();
-extern int fn_82EAA320();
-extern int fn_82EB9498();
-extern int fn_82EC1628();
-extern int fn_82F261D8();
-extern int fn_82F26F98();
-extern unsigned int iStack_368;
-extern unsigned int iStack_370;
-extern unsigned int iStack_378;
-extern unsigned int uStack0000001c;
-extern unsigned int uStack00000024;
-extern unsigned int uStack0000002c;
-extern unsigned int uStack00000034;
-extern unsigned int uStack0000003c;
-extern unsigned int uStack00000044;
-extern unsigned int uStack_364;
-extern unsigned int uStack_36c;
-extern unsigned int uStack_374;
-extern unsigned int uStack_37c;
-extern unsigned int uStack_380;
+typedef unsigned char Pixel_82EC9BC0;
+typedef void (*Predict_82EC9BC0)(const unsigned char *, int, unsigned char *, int, int, int, int, int, int);
 
+typedef struct Encoder_82EC9BC0 {
+    char pad[0x564];
+    int stride, chromaStride;
+    char pad56c[0x618 - 0x56c];
+    int rounding;
+    char pad61c[0x9b8 - 0x61c];
+    Predict_82EC9BC0 predictOne;
+    int reserved;
+    Predict_82EC9BC0 predict;
+    char pad9c4[0xa2c - 0x9c4];
+    int rangeX, rangeY, maskX, maskY;
+    char pada3c[0x6d74 - 0xa3c];
+    int refine;
+    char pad6d78[12];
+    int skip;
+    char pad6d88[0x6dc4 - 0x6d88];
+    int planes;
+    char pad6dc8[12];
+    int search;
+} Encoder_82EC9BC0;
 
-void fn_82EC9BC0(int param_1,unsigned int param_2,unsigned int param_3,unsigned int param_4,unsigned int param_5
-                  ,unsigned int param_6,unsigned int param_7)
+typedef struct Predictors_82EC9BC0 {
+    int multiple, reserved, x0, y0, x1, y1;
+} Predictors_82EC9BC0;
 
+typedef struct Rate_82EC9BC0 {
+    char pad[0x6c];
+    int weight;
+} Rate_82EC9BC0;
+
+extern void fn_82EC1628(Encoder_82EC9BC0 *, const unsigned char *, const unsigned char *,
+                        const unsigned char *, const unsigned char *, const unsigned char *,
+                        const unsigned char *, void *, int, int, int, int, int, int, int, int, int, int, int,
+                        int, int, int, void *, void *, int, int *, int *, int *, void *);
+extern void fn_82EB9498(Encoder_82EC9BC0 *, const unsigned char *, const unsigned char *,
+                        const unsigned char *, const unsigned char *, const unsigned char *,
+                        const unsigned char *, void *, int, int, int, int, int, int, int, int, int, int, int,
+                        int, int, void *, void *, int, int *, int *, int *, void *);
+extern int fn_82F261D8(Encoder_82EC9BC0 *, int *, int *, int, int);
+extern void fn_82E9AC18(Encoder_82EC9BC0 *, const unsigned char *, int, const unsigned char *, int, int, int,
+                        Rate_82EC9BC0 *, int *, int *, int *, int, int);
+extern void fn_82EAA320(Encoder_82EC9BC0 *, int *, int *, int *, int *, int);
+extern void fn_82F26F98(Encoder_82EC9BC0 *, const unsigned char *, int, unsigned char *, int, int, int, int);
+extern int fn_82E9B140(Encoder_82EC9BC0 *, int, int, int, int);
+
+static __forceinline int delta(int motion, int predicted, int range, int mask)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int uVar8;
-  int iVar9;
-  int iVar10;
-  __int64 lVar11;
-  unsigned __int64 uVar12;
-  unsigned __int64 uVar13;
-  unsigned __int64 uVar14;
-  int iVar15;
-  unsigned __int64 uVar16;
-  int iVar17;
-  unsigned __int64 uVar18;
-  unsigned __int64 uVar19;
-  unsigned int uStack0000001c;
-  unsigned int uStack00000024;
-  unsigned int uStack0000002c;
-  unsigned int uStack00000034;
-  unsigned int uStack0000003c;
-  unsigned int uStack00000044;
-  int *in_stack_00000054;
-  int in_stack_0000005c;
-  unsigned int in_stack_00000064;
-  unsigned int in_stack_0000006c;
-  int in_stack_00000074;
-  int in_stack_0000007c;
-  int in_stack_0000009c;
-  int in_stack_000000a4;
-  unsigned int *in_stack_000000c4;
-  unsigned int *in_stack_000000cc;
-  int *in_stack_000000d4;
-  unsigned int uStack_380;
-  struct { unsigned int first; int second; } stack_pair_37c;
+    return ((motion - predicted + range) & mask) - range;
+}
 
-  unsigned int uStack_374;
-  int iStack_370;
-  struct { unsigned int first; int second; } stack_pair_36c;
+void fn_82EC9BC0(Encoder_82EC9BC0 *self, const Pixel_82EC9BC0 *y, const Pixel_82EC9BC0 *u,
+                 const Pixel_82EC9BC0 *v, const Pixel_82EC9BC0 *refY, const Pixel_82EC9BC0 *refU,
+                 const Pixel_82EC9BC0 *refV, void *work, const Predictors_82EC9BC0 *pred, Rate_82EC9BC0 *rate,
+                 int bx, int by, int minX, int minY, int maxX, int maxY, int flags, int halfPel, int mode,
+                 void *cache, void *history, int limit, int *outX, int *outY, int *outCost, void *extra)
+{
+    int x, yy, cost;
+    int mvX, mvY;
+    if (halfPel) {
+        fn_82EC1628(self, y, u, v, refY, refU, refV, work, bx, by, pred->x0, pred->y0, pred->x1, pred->y1,
+                    minX, minY, maxX, maxY, pred->multiple, self->search, flags, mode, cache, history, limit,
+                    &x, &yy, &cost, extra);
+    } else {
+        fn_82EB9498(self, y, u, v, refY, refU, refV, work, bx, by, pred->x0, pred->y0, pred->x1, pred->y1,
+                    minX, minY, maxX, maxY, pred->multiple, self->search, flags, cache, history, limit, &x,
+                    &yy, &cost, extra);
+    }
+    mvX = x;
+    mvY = yy;
+    if (self->refine && !self->skip) {
+        unsigned char scratch[32 * 20 + 32];
+        unsigned char *buf = (unsigned char *)(((unsigned int)scratch + 31) & ~31u);
+        int px = mvX, py = mvY;
+        int bits, error, nonzero, cbits, cerror, cnonzero;
+        int cx, cy, ux, uy;
+        int predX, predY, multiple;
 
-  unsigned int uStack_364;
-  unsigned int auStack_360 [4];
-  unsigned int auStack_350 [4];
-  unsigned char auStack_340 [832];
+        fn_82F261D8(self, &px, &py, bx, by);
 
-  uStack0000001c = param_2;
-  uStack00000024 = param_3;
-  uStack0000002c = param_4;
-  uStack00000034 = param_5;
-  uStack0000003c = param_6;
-  uStack00000044 = param_7;
-  if (in_stack_0000009c == 0) {
-    fn_82EB9498(param_1);
-  }
-  else {
-    stack_pair_37c.second = in_stack_0000007c;
-    iStack_370 = in_stack_00000074;
-    fn_82EC1628(param_1);
-  }
-  uVar8 = stack_pair_37c.first;
-  uVar7 = uStack_380;
-  uVar14 = (unsigned __int64)stack_pair_37c.first;
-  uVar13 = (unsigned __int64)uStack_380;
-  if ((*(int *)(param_1 + 0x6d74) != 0) && (*(int *)(param_1 + 0x6d84) == 0)) {
-    stack_pair_36c.first = uStack_380;
-    uStack_374 = stack_pair_37c.first;
-    fn_82F261D8(param_1,&stack_pair_36c.first,&uStack_374,in_stack_00000064,in_stack_0000006c);
-    lVar11 = (__int64)((int)uStack_374 >> 2) * (__int64)*(int *)(param_1 + 0x564);
-    if (in_stack_000000a4 == 1) {
-      (**(int (***)())(param_1 + 0x9b8))(lVar11 + ((int)stack_pair_36c.first >> 2) + (unsigned __int64)uStack00000034);
+        if (mode == 1)
+            self->predictOne(refY + ((py >> 2) * self->stride + (px >> 2)), self->stride, buf, 16, px, py, 1,
+                             self->rounding, 16);
+        else
+            self->predict(refY + ((py >> 2) * self->stride + (px >> 2)), self->stride, buf, 16, px, py, mode,
+                          self->rounding, 16);
+        fn_82E9AC18(self, y, 16, buf, 16, 16, 16, rate, &bits, &error, &nonzero, bx, by);
+        ux = px;
+        uy = py;
+        fn_82EAA320(self, &ux, &uy, &cx, &cy, 1);
+        if (self->planes & 1) {
+            fn_82F26F98(self, refU, self->chromaStride, buf, 8, cx, cy, 0);
+            fn_82E9AC18(self, u, 8, buf, 8, 8, 8, rate, &cbits, &cerror, &cnonzero, bx, by);
+            bits += cbits;
+            error += cerror;
+            nonzero |= cnonzero;
+        }
+        if (self->planes & 2) {
+            fn_82F26F98(self, refV, self->chromaStride, buf, 8, cx, cy, 0);
+            fn_82E9AC18(self, v, 8, buf, 8, 8, 8, rate, &cbits, &cerror, &cnonzero, bx, by);
+            bits += cbits;
+            error += cerror;
+            nonzero |= cnonzero;
+        }
+        multiple = pred->multiple;
+        predX = pred->x0;
+        predY = pred->y0;
+        if (multiple) {
+            int rangeX = self->rangeX, rangeY = self->rangeY, maskX = self->maskX, maskY = self->maskY;
+            int x1 = pred->x1, y1 = pred->y1;
+            int a = fn_82E9B140(self, delta(mvX, predX, rangeX, maskX), delta(mvY, predY, rangeY, maskY),
+                                nonzero, 0);
+            int b =
+                fn_82E9B140(self, delta(mvX, x1, rangeX, maskX), delta(mvY, y1, rangeY, maskY), nonzero, 0);
+            if (a >= b) {
+                predX = x1;
+                predY = y1;
+            }
+        }
+        bits += fn_82E9B140(self, delta(mvX, predX, self->rangeX, self->maskX),
+                            delta(mvY, predY, self->rangeY, self->maskY), nonzero, halfPel);
+        if (multiple)
+            bits++;
+        cost = bits * rate->weight + error;
     }
-    else {
-      (**(int (***)())(param_1 + 0x9c0))
-                (lVar11 + ((int)stack_pair_36c.first >> 2) + (unsigned __int64)uStack00000034,
-                 *(int *)(param_1 + 0x564),auStack_340,0x10,stack_pair_36c.first,uStack_374,in_stack_000000a4,
-                 *(unsigned int *)(param_1 + 0x618));
-    }
-    fn_82E9AC18(param_1,uStack0000001c,0x10,auStack_340,0x10,0x10,0x10,in_stack_0000005c);
-    auStack_350[0] = stack_pair_36c.first;
-    auStack_360[0] = uStack_374;
-    fn_82EAA320(param_1,auStack_350,auStack_360,&uStack_380,&stack_pair_37c.first,1);
-    uVar3 = stack_pair_37c.first;
-    uVar2 = uStack_380;
-    iVar15 = iStack_370;
-    uVar6 = uStack_364;
-    iVar17 = stack_pair_37c.second;
-    if ((*(unsigned int *)(param_1 + 0x6dc4) & 1) != 0) {
-      fn_82F26F98(param_1,uStack0000003c,*(unsigned int *)(param_1 + 0x568),auStack_340,8,
-                        uStack_380,stack_pair_37c.first,0);
-      fn_82E9AC18(param_1,uStack00000024,8,auStack_340,8,8,8,in_stack_0000005c);
-      iVar15 = uStack_380 + iStack_370;
-      uVar6 = stack_pair_37c.first | uStack_364;
-      iVar17 = stack_pair_36c.second + stack_pair_37c.second;
-    }
-    if ((*(unsigned int *)(param_1 + 0x6dc4) & 2) != 0) {
-      fn_82F26F98(param_1,uStack00000044,*(unsigned int *)(param_1 + 0x568),auStack_340,8,uVar2,
-                        uVar3,0);
-      fn_82E9AC18(param_1,uStack0000002c,8,auStack_340,8,8,8,in_stack_0000005c);
-      iVar17 = stack_pair_36c.second + iVar17;
-      iVar15 = uStack_380 + iVar15;
-      uVar6 = stack_pair_37c.first | uVar6;
-    }
-    iVar1 = *in_stack_00000054;
-    uVar19 = (unsigned __int64)(unsigned int)in_stack_00000054[3];
-    uVar18 = (unsigned __int64)(unsigned int)in_stack_00000054[2];
-    if (iVar1 != 0) {
-      uVar16 = (unsigned __int64)*(unsigned int *)(param_1 + 0xa30);
-      uVar12 = (unsigned __int64)*(unsigned int *)(param_1 + 0xa2c);
-      uVar2 = *(unsigned int *)(param_1 + 0xa38);
-      uVar3 = *(unsigned int *)(param_1 + 0xa34);
-      uVar4 = in_stack_00000054[5];
-      uVar5 = in_stack_00000054[4];
-      iVar9 = fn_82E9B140(param_1,((uVar12 - uVar18) + uVar13 & (unsigned __int64)uVar3) - uVar12,
-                            ((uVar16 - uVar19) + uVar14 & (unsigned __int64)uVar2) - uVar16,uVar6,0);
-      iVar10 = fn_82E9B140(param_1,((uVar12 - uVar5) + uVar13 & (unsigned __int64)uVar3) - uVar12,
-                             ((uVar16 - uVar4) + uVar14 & (unsigned __int64)uVar2) - uVar16,uVar6,0);
-      if (iVar10 <= iVar9) {
-        uVar18 = (unsigned __int64)uVar5;
-        uVar19 = (unsigned __int64)uVar4;
-      }
-    }
-    iVar9 = fn_82E9B140(param_1,((*(unsigned int *)(param_1 + 0xa2c) - uVar18) + uVar13 &
-                                  (unsigned __int64)*(unsigned int *)(param_1 + 0xa34)) -
-                                  (unsigned __int64)*(unsigned int *)(param_1 + 0xa2c),
-                          ((*(unsigned int *)(param_1 + 0xa30) - uVar19) + uVar14 &
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0xa38)) -
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0xa30),uVar6,in_stack_0000009c);
-    iVar9 = iVar9 + iVar17;
-    if (iVar1 != 0) {
-      iVar9 = iVar9 + 1;
-    }
-    stack_pair_37c.second = *(int *)(in_stack_0000005c + 0x6c) * iVar9 + iVar15;
-  }
-  *in_stack_000000c4 = uVar7;
-  *in_stack_000000cc = uVar8;
-  *in_stack_000000d4 = stack_pair_37c.second;
-  return;
+    *outX = mvX;
+    *outY = mvY;
+    *outCost = cost;
 }

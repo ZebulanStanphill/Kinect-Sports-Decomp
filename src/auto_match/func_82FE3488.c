@@ -1,171 +1,172 @@
-extern int fn_82F655D8();
-extern float lbl_82005718;
-extern unsigned int lbl_8200BF40;
-extern unsigned int lbl_82015618;
+extern double fn_82F655D8(double base, double exponent);
 
+typedef union Value_82FE3488 {
+    float scalar;
+    int integer;
+    unsigned char flag;
+} Value_82FE3488;
 
-unsigned __int64 fn_82FE3488(int param_1,unsigned short param_2,float *param_3)
+typedef struct Parameters_82FE3488 {
+    int header;
+    float bands[20];
+    int mode;
+    float levels[5];
+    int type;
+    float gains[2];
+    int options[6];
+    unsigned char active, enabled;
+    float tail[11];
+} Parameters_82FE3488;
 
+int fn_82FE3488(Parameters_82FE3488 *self, short id, const Value_82FE3488 *value)
 {
-  double dVar1;
-  
-  if (param_3 == (float *)0x0) {
-    return 0x1f;
-  }
-  switch(param_2) {
-  case 0:
-    *(float *)(param_1 + 0x54) = *param_3;
-    break;
-  case 1:
-    *(float *)(param_1 + 0x58) = *param_3;
-    break;
-  case 2:
-    *(float *)(param_1 + 0x5c) = *param_3;
-    break;
-  case 3:
-    *(float *)(param_1 + 0x60) = *param_3;
-    break;
-  case 4:
-    *(char *)(param_1 + 0x91) = '\x01' - (*(char *)param_3 == '\0');
-    break;
-  case 10:
-    *(float *)(param_1 + 4) = *param_3;
-    break;
-  case 0xb:
-    *(float *)(param_1 + 8) = *param_3;
-    break;
-  case 0xc:
-    *(float *)(param_1 + 100) = *param_3;
-    break;
-  case 0xd:
-    *(float *)(param_1 + 0x68) = *param_3;
-    break;
-  case 0xe:
-    *(float *)(param_1 + 0x6c) = *param_3;
-    break;
-  case 0xf:
-    *(float *)(param_1 + 0xc) = *param_3;
-    break;
-  case 0x10:
-    *(float *)(param_1 + 0x10) = *param_3;
-    break;
-  case 0x14:
-    *(char *)(param_1 + 0x90) = '\x01' - (*(char *)param_3 == '\0');
-    break;
-  case 0x15:
-    *(float *)(param_1 + 0x78) = *param_3;
-    break;
-  case 0x16:
-    *(float *)(param_1 + 0x7c) = *param_3;
-    break;
-  case 0x17:
-    *(float *)(param_1 + 0x14) = *param_3;
-    break;
-  case 0x18:
-    *(float *)(param_1 + 0x18) = *param_3;
-    break;
-  case 0x19:
-    *(float *)(param_1 + 0x1c) = *param_3;
-    break;
-  case 0x1a:
-    *(float *)(param_1 + 0x80) = *param_3;
-    break;
-  case 0x1b:
-    *(float *)(param_1 + 0x84) = *param_3;
-    break;
-  case 0x1c:
-    *(float *)(param_1 + 0x20) = *param_3;
-    break;
-  case 0x1d:
-    *(float *)(param_1 + 0x24) = *param_3;
-    break;
-  case 0x1e:
-    *(float *)(param_1 + 0x28) = *param_3;
-    break;
-  case 0x1f:
-    *(float *)(param_1 + 0x88) = *param_3;
-    break;
-  case 0x20:
-    *(float *)(param_1 + 0x8c) = *param_3;
-    break;
-  case 0x21:
-    *(float *)(param_1 + 0x2c) = *param_3;
-    break;
-  case 0x22:
-    *(float *)(param_1 + 0x30) = *param_3;
-    break;
-  case 0x23:
-    *(float *)(param_1 + 0x34) = *param_3;
-    break;
-  case 0x28:
-    dVar1 = (double)fn_82F655D8(lbl_82015618,(double)(*param_3 * lbl_82005718));
-    *(float *)(param_1 + 0x70) = (float)dVar1;
-    break;
-  case 0x29:
-    dVar1 = (double)fn_82F655D8(lbl_82015618,(double)(*param_3 * lbl_82005718));
-    *(float *)(param_1 + 0x74) = (float)dVar1;
-    break;
-  case 0x32:
-    dVar1 = (double)fn_82F655D8(lbl_82015618,(double)(*param_3 * lbl_82005718));
-    *(float *)(param_1 + 0x38) = (float)dVar1;
-    break;
-  case 0x33:
-    dVar1 = (double)fn_82F655D8(lbl_82015618,(double)(*param_3 * lbl_82005718));
-    *(float *)(param_1 + 0x3c) = (float)dVar1;
-    break;
-  case 0x34:
-    dVar1 = (double)fn_82F655D8(lbl_82015618,(double)(*param_3 * lbl_82005718));
-    *(float *)(param_1 + 0x40) = (float)dVar1;
-    break;
-  case 0x35:
-    dVar1 = (double)fn_82F655D8(lbl_82015618,(double)(*param_3 * lbl_82005718));
-    *(float *)(param_1 + 0x44) = (float)dVar1;
-    break;
-  case 0x3c:
-    dVar1 = (double)fn_82F655D8(lbl_82015618,(double)(*param_3 * lbl_82005718));
-    *(float *)(param_1 + 0x48) = (float)dVar1;
-    break;
-  case 0x3d:
-    dVar1 = (double)fn_82F655D8(lbl_82015618,(double)(*param_3 * lbl_82005718));
-    *(float *)(param_1 + 0x4c) = (float)dVar1;
-    break;
-  case 0x3e:
-    dVar1 = (double)fn_82F655D8(lbl_82015618,(double)((*param_3 - lbl_8200BF40) * lbl_82005718));
-    *(float *)(param_1 + 0x50) = (float)dVar1;
-    break;
-  case 100:
-    *(float *)(param_1 + 0x94) = *param_3;
-    break;
-  case 0x65:
-    *(float *)(param_1 + 0x98) = *param_3;
-    break;
-  case 0x66:
-    *(float *)(param_1 + 0x9c) = *param_3;
-    break;
-  case 0x67:
-    *(float *)(param_1 + 0xa0) = *param_3;
-    break;
-  case 0x68:
-    *(float *)(param_1 + 0xa4) = *param_3;
-    break;
-  case 0x69:
-    *(float *)(param_1 + 0xa8) = *param_3;
-    break;
-  case 0x6a:
-    *(float *)(param_1 + 0xac) = *param_3;
-    break;
-  case 0x6b:
-    *(float *)(param_1 + 0xb0) = *param_3;
-    break;
-  case 0x6c:
-    *(float *)(param_1 + 0xb4) = *param_3;
-    break;
-  case 0x6d:
-    *(float *)(param_1 + 0xb8) = *param_3;
-    break;
-  case 0x6e:
-    *(float *)(param_1 + 0xbc) = *param_3;
-  }
-  return 1;
+    if (!value)
+        return 31;
+    switch (id) {
+    case 10:
+        self->bands[0] = value->scalar;
+        break;
+    case 11:
+        self->bands[1] = value->scalar;
+        break;
+    case 15:
+        self->bands[2] = value->scalar;
+        break;
+    case 16:
+        self->bands[3] = value->scalar;
+        break;
+    case 23:
+        self->bands[4] = value->scalar;
+        break;
+    case 24:
+        self->bands[5] = value->scalar;
+        break;
+    case 25:
+        self->bands[6] = value->scalar;
+        break;
+    case 28:
+        self->bands[7] = value->scalar;
+        break;
+    case 29:
+        self->bands[8] = value->scalar;
+        break;
+    case 30:
+        self->bands[9] = value->scalar;
+        break;
+    case 33:
+        self->bands[10] = value->scalar;
+        break;
+    case 34:
+        self->bands[11] = value->scalar;
+        break;
+    case 35:
+        self->bands[12] = value->scalar;
+        break;
+    case 50:
+        self->bands[13] = (float)fn_82F655D8(10.0, value->scalar * 0.05f);
+        break;
+    case 51:
+        self->bands[14] = (float)fn_82F655D8(10.0, value->scalar * 0.05f);
+        break;
+    case 52:
+        self->bands[15] = (float)fn_82F655D8(10.0, value->scalar * 0.05f);
+        break;
+    case 53:
+        self->bands[16] = (float)fn_82F655D8(10.0, value->scalar * 0.05f);
+        break;
+    case 60:
+        self->bands[17] = (float)fn_82F655D8(10.0, value->scalar * 0.05f);
+        break;
+    case 61:
+        self->bands[18] = (float)fn_82F655D8(10.0, value->scalar * 0.05f);
+        break;
+    case 62:
+        self->bands[19] = (float)fn_82F655D8(10.0, (value->scalar - 3.0f) * 0.05f);
+        break;
+    case 4:
+        self->enabled = value->flag != 0;
+        break;
+    case 0:
+        self->mode = value->integer;
+        break;
+    case 1:
+        self->levels[0] = value->scalar;
+        break;
+    case 2:
+        self->levels[1] = value->scalar;
+        break;
+    case 3:
+        self->levels[2] = value->scalar;
+        break;
+    case 12:
+        self->levels[3] = value->scalar;
+        break;
+    case 13:
+        self->levels[4] = value->scalar;
+        break;
+    case 14:
+        self->type = value->integer;
+        break;
+    case 40:
+        self->gains[0] = (float)fn_82F655D8(10.0, value->scalar * 0.05f);
+        break;
+    case 41:
+        self->gains[1] = (float)fn_82F655D8(10.0, value->scalar * 0.05f);
+        break;
+    case 21:
+        self->options[0] = value->integer;
+        break;
+    case 22:
+        self->options[1] = value->integer;
+        break;
+    case 26:
+        self->options[2] = value->integer;
+        break;
+    case 27:
+        self->options[3] = value->integer;
+        break;
+    case 31:
+        self->options[4] = value->integer;
+        break;
+    case 32:
+        self->options[5] = value->integer;
+        break;
+    case 20:
+        self->active = value->flag != 0;
+        break;
+    case 100:
+        self->tail[0] = value->scalar;
+        break;
+    case 101:
+        self->tail[1] = value->scalar;
+        break;
+    case 102:
+        self->tail[2] = value->scalar;
+        break;
+    case 103:
+        self->tail[3] = value->scalar;
+        break;
+    case 104:
+        self->tail[4] = value->scalar;
+        break;
+    case 105:
+        self->tail[5] = value->scalar;
+        break;
+    case 106:
+        self->tail[6] = value->scalar;
+        break;
+    case 107:
+        self->tail[7] = value->scalar;
+        break;
+    case 108:
+        self->tail[8] = value->scalar;
+        break;
+    case 109:
+        self->tail[9] = value->scalar;
+        break;
+    case 110:
+        self->tail[10] = value->scalar;
+        break;
+    }
+    return 1;
 }
-

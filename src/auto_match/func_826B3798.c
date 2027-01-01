@@ -1,291 +1,317 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+/* Resolve a variable through the scope stack, activation frame, target and global object. */
+typedef unsigned char Byte;
 
-extern int fn_8267B890();
-extern int fn_826824B0();
-extern unsigned int fn_82693A98();
-extern int fn_82695520();
-extern int fn_82695FA0();
-extern int fn_826961B0();
-extern void fn_82696330();
-extern void fn_82696480();
-extern int fn_82696AD0();
-extern void fn_82696BC8();
-extern int fn_826A18A8();
-extern void fn_826A1F38();
-extern unsigned int * fn_826A2AB8();
-extern int fn_826A2CB0();
-extern int fn_826A87D8();
-extern void fn_826A9138();
-extern int fn_826AB790();
-extern int fn_826AE0C0();
-extern int fn_826B0F90();
-extern void fn_826B2BE8();
-extern void fn_826B35F0();
+typedef struct {
+    const char *text;
+} Node;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct {
+    Node *node;
+} Name;
 
-bool fn_826B3798(void *param_1,undefined4 *param_2)
+typedef struct {
+    Byte type;
+    char pad[7];
 
+    union {
+        double number;
+        void *ptr;
+    } data;
+} Value;
+typedef struct Movie Movie;
+typedef struct Env Env;
+typedef struct Member Member;
+typedef struct Object Object;
+
+typedef struct {
+    Object *first, *second;
+    Byte flags;
+} Pair;
+
+typedef struct {
+    void *pad[2];
+    int (*type)(Member *);
+    void *padC;
+    Byte (*lookup)(Member *, Movie *, Name *, Value *);
+    void *pad14[5];
+    void (*set)(Member *, Env *, Name *, Value *, Byte *);
+    Byte (*get)(Member *, Env *, Name *, Value *);
+    void *pad30[2];
+    void (*pair)(Pair *, Member *, Env *);
+} VTable;
+
+struct Member {
+    VTable *vt;
+    void *proto;
+};
+
+struct Object {
+    char pad[8];
+    unsigned refs;
+    int padC;
+    Member member;
+};
+
+typedef struct {
+    char pad[0x68];
+    Member member;
+} Character;
+
+typedef struct {
+    void *ptr;
+    unsigned flags;
+} Scope;
+
+typedef struct {
+    Scope *items;
+    int count;
+} Scopes;
+
+typedef struct {
+    Name *name;
+    Value *out;
+    Scopes *scopes;
+    unsigned count;
+    Value *owner;
+    unsigned flags;
+} Query;
+
+typedef struct {
+    char pad[0xf4];
+    Name self, super;
+    char padFC[20];
+    Name args, callee, caller;
+    char pad11C[0x288 - 0x11c];
+    void *heap;
+    char pad28C[20];
+    Object *global;
+} Root;
+
+struct Env {
+    Root *root;
+    Byte version;
+};
+
+typedef struct {
+    char pad[8];
+    Value *top, *base;
+    char pad10[8];
+    Value **pages;
+    unsigned count;
+} Stack;
+
+typedef struct {
+    void *pad;
+    Object *obj;
+} Link;
+
+typedef struct {
+    char pad[24];
+    Link *link;
+    Stack *stack;
+    int count;
+    unsigned index;
+    Value callee, caller;
+} Frame;
+
+struct Movie {
+    char pad[0x74];
+    Character *target;
+    Env env;
+    char pad80[0x48];
+    Frame **frames;
+    unsigned depth;
+};
+
+extern void *fn_8267B890(void *, unsigned, unsigned);
+extern void fn_826824B0(Object *);
+extern unsigned fn_82693A98(Name *);
+extern Value *fn_82695520(Value *, Character *);
+extern void fn_82695FA0(Value *, Value *);
+extern Value *fn_826961B0(Value *, Object *);
+extern void fn_82696330(Value *);
+extern void fn_82696480(Value *, Character *);
+extern Member *fn_82696AD0(Value *, Movie *);
+extern void fn_82696BC8(Value *, Object *);
+extern Byte fn_826A18A8(Name *, Name *, Byte);
+extern void fn_826A1F38(Object *, int, Value *);
+extern Object *fn_826A2AB8(void *, Movie *);
+extern void fn_826A2CB0(Object *, int);
+extern void fn_826A87D8(Byte *, Movie *, Query *);
+extern void fn_826A9138(Movie *, const char *, ...);
+extern Object *fn_826AB790(void *, void *, Member *, Pair *);
+extern Byte fn_826AE0C0(Movie *, Query *);
+extern Value *fn_826B0F90(Movie *, Name *);
+extern void fn_826B2BE8(Movie *, Name *, Value *);
+extern void fn_826B35F0(Movie *, Name *, Value *);
+
+static __forceinline Frame *current(Movie *m)
 {
-  int iVar1;
-  undefined4 uVar2;
-  char cVar8;
-  int iVar4;
-  void *pvVar5;
-  int iVar6;
-  undefined8 uVar3;
-  uint uVar7;
-  int *piVar9;
-  int iVar10;
-  ulonglong uVar11;
-  uint *puVar12;
-  longlong lVar13;
-  bool bVar14;
-  undefined1 uStack_b0;
-  undefined1 uStack_af;
-  char acStack_ae [6];
-  int iStack_a8;
-  int iStack_a4;
-  byte bStack_a0;
-  undefined1 auStack_90 [8];
-  undefined4 uStack_88;
-  undefined1 auStack_80 [16];
-  undefined1 auStack_70 [16];
-  int iStack_60;
-  undefined1 *puStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  
-  if (param_2[1] == 0) {
-LAB_826b3df8:
-    bVar14 = false;
-  }
-  else {
-    if (param_2[4] != 0) {
-      uStack_88 = 0;
-      auStack_90[0] = 4;
-      fn_82695FA0(param_2[4],auStack_90);
-      fn_82696330(auStack_90);
+    return m->depth ? m->frames[m->depth - 1] : 0;
+}
+
+static __forceinline Value *argument(Stack *s, unsigned i)
+{
+    unsigned end = (s->count - 1) * 32 + (s->top - s->base);
+    Value *value = 0;
+    if (i <= end)
+        value = &s->pages[i >> 5][i & 31];
+    return value;
+}
+
+static __forceinline Member *member(Scope *scope)
+{
+    if ((Byte)(scope->flags >> 31))
+        return scope->ptr ? &((Object *)scope->ptr)->member : 0;
+    return scope->ptr ? &((Character *)scope->ptr)->member : 0;
+}
+
+Byte fn_826B3798(Movie *m, Query *q)
+{
+
+    Value tmp, argumentValue;
+    Object *global;
+    Pair pair;
+    Byte status;
+    if (!q->out)
+        return 0;
+    if (q->owner) {
+        Value empty;
+        empty.type = 4;
+        empty.data.ptr = 0;
+        fn_82695FA0(q->owner, &empty);
+        fn_82696330(&empty);
     }
-    if ((param_2[2] != 0) &&
-       (uVar11 = (ulonglong)*(uint *)(param_2[2] + 4) - 1, -1 < (longlong)uVar11)) {
-      lVar13 = (uVar11 & 0x1fffffff) << 3;
-      do {
-        piVar9 = (int *)(*(int *)param_2[2] + (int)lVar13);
-        iVar4 = *piVar9;
-        if (piVar9[1] < 0) {
-          if (iVar4 == 0) {
-LAB_826b3834:
-            piVar9 = (int *)0x0;
-          }
-          else {
-            piVar9 = (int *)(iVar4 + 0x10);
-          }
+    if (q->scopes) {
+        int i;
+        for (i = q->scopes->count - 1; i >= 0; --i) {
+            Member *obj = member(&q->scopes->items[i]);
+            if (!obj)
+                return 0;
+            if (obj->vt->lookup(obj, m, q->name, q->out)) {
+                if (q->owner) {
+                    int kind = obj->vt->type(obj);
+                    Byte character = kind >= 2 && kind <= 5;
+                    if (character)
+                        fn_82696480(q->owner, (Character *)((char *)obj - 0x68));
+                    else
+                        fn_82696BC8(q->owner, (Object *)((char *)obj - 0x10));
+                }
+                return 1;
+            }
         }
-        else {
-          piVar9 = (int *)(iVar4 + 0x68);
-          if (iVar4 == 0) goto LAB_826b3834;
-        }
-        if (piVar9 == (int *)0x0) goto LAB_826b3df8;
-        cVar8 = (**(code **)(*piVar9 + 0x10))(piVar9,param_1,*param_2,param_2[1]);
-        if (cVar8 != '\0') {
-          if (param_2[4] == 0) goto LAB_826b3908;
-          iVar4 = (**(code **)(*piVar9 + 8))(piVar9);
-          if ((iVar4 < 2) || (bVar14 = true, 5 < iVar4)) {
-            bVar14 = false;
-          }
-          pvVar5 = (void *)param_2[4];
-          if (bVar14) {
-            piVar9 = piVar9 + -0x1a;
-            goto LAB_826b38f8;
-          }
-          fn_82696BC8(pvVar5,piVar9 + -4);
-          goto LAB_826b3908;
-        }
-        uVar11 = uVar11 - 1;
-        lVar13 = lVar13 + -8;
-      } while (-1 < (longlong)uVar11);
     }
-    if ((param_2[5] & 1) == 0) {
-      iVar4 = param_2[1];
-      lVar13 = fn_826B0F90(param_1,*param_2);
-      if ((lVar13 == 0) || (iVar4 == 0)) {
-        bVar14 = lVar13 != 0;
-      }
-      else {
-        fn_82695FA0(iVar4);
-        bVar14 = true;
-      }
-      if (!bVar14) {
-        if (4 < *(byte *)((int)param_1 + 0x7c)) {
-          puVar12 = (uint *)((int)param_1 + 0x78);
-          cVar8 = fn_826A18A8((ulonglong)*(uint *)((int)param_1 + 0x78) + 0x110,*param_2,
-                              -(6 < *(byte *)((int)param_1 + 0x7c)) & 1);
-          if (cVar8 == '\0') {
-            if ((5 < *(byte *)((int)param_1 + 0x7c)) &&
-               (cVar8 = fn_826A18A8((ulonglong)*puVar12 + 0xf8,*param_2,
-                                    -(6 < *(byte *)((int)param_1 + 0x7c)) & 1), cVar8 != '\0')) {
-              if (*(int *)((int)param_1 + 0xcc) == 0) {
-                iVar4 = 0;
-              }
-              else {
-                iVar4 = *(int *)(*(int *)((int)param_1 + 0xcc) * 4 + *(int *)((int)param_1 + 200) +
-                                -4);
-              }
-              if (((iVar4 != 0) && (*(int *)(iVar4 + 0x18) != 0)) &&
-                 (iVar4 = *(int *)(*(int *)(iVar4 + 0x18) + 4), iVar4 != 0)) {
-                puStack_5c = auStack_80;
-                *(uint *)(iVar4 + 8) = *(int *)(iVar4 + 8) + 1U & 0x8fffffff;
-                uStack_58 = param_2[2];
-                iStack_60 = *puVar12 + 0xf4;
-                auStack_80[0] = 0;
-                uStack_54 = 0;
-                uStack_50 = 0;
-                uStack_4c = 0;
-                fn_826AE0C0(param_1,&iStack_60);
-                (**(code **)(*(int *)(iVar4 + 0x10) + 0x38))(&iStack_a8,iVar4 + 0x10,puVar12);
-                iVar6 = fn_8267B890(*(void **)(*puVar12 + 0x288),0x48);
-                if (iVar6 == 0) {
-                  pvVar5 = (void *)0x0;
+    if (!(q->flags & 1)) {
+        Value *out = q->out;
+        Name *name = q->name;
+        Value *local = fn_826B0F90(m, name);
+        Byte found;
+        if (local && out) {
+            fn_82695FA0(out, local);
+            found = 1;
+        } else
+            found = local != 0;
+        if (found)
+            return 1;
+        if (m->env.version >= 5) {
+            Env *env = &m->env;
+            if (fn_826A18A8(&env->root->args, q->name, m->env.version > 6)) {
+                Frame *f = current(m);
+                if (f) {
+                    void *memory = fn_8267B890(env->root->heap, 72, 0);
+                    Object *array = memory ? fn_826A2AB8(memory, m) : 0;
+                    int i;
+                    Byte calleeFlags;
+                    fn_826A2CB0(array, f->count);
+                    for (i = 0; i < f->count; ++i)
+                        fn_826A1F38(array, i, argument(f->stack, f->index - i));
+                    {
+                        Name *args = &env->root->args;
+                        fn_826B2BE8(m, args, fn_826961B0(&argumentValue, array));
+                    }
+                    fn_82696330(&argumentValue);
+                    calleeFlags = 7;
+                    array->member.vt->set(&array->member, &m->env, &env->root->callee, &f->callee,
+                                          &calleeFlags);
+                    {
+                        Byte callerFlags = 7;
+                        array->member.vt->set(&array->member, &m->env, &env->root->caller, &f->caller,
+                                              &callerFlags);
+                    }
+                    fn_82696BC8(q->out, array);
+                    fn_826824B0(array);
+                    return 1;
                 }
-                else {
-                  uVar2 = *(undefined4 *)(iVar4 + 0x14);
-                  uVar3 = fn_82696AD0(auStack_80,param_1);
-                  pvVar5 = (void *)fn_826AB790(iVar6,uVar2,uVar3,&iStack_a8);
+            } else if (m->env.version >= 6 && fn_826A18A8(&env->root->super, q->name, m->env.version > 6)) {
+                Frame *f = current(m);
+                if (f && f->link && f->link->obj) {
+                    Object *obj = f->link->obj;
+                    Object *super;
+                    Value self;
+                    Query request;
+                    void *memory;
+                    obj->refs = (obj->refs + 1) & 0x8fffffff;
+                    self.type = 0;
+                    request.name = &env->root->self;
+                    request.out = &self;
+                    request.scopes = q->scopes;
+                    request.count = 0;
+                    request.owner = 0;
+                    request.flags = 0;
+                    fn_826AE0C0(m, &request);
+                    obj->member.vt->pair(&pair, &obj->member, env);
+                    memory = fn_8267B890(env->root->heap, 72, 0);
+                    if (memory) {
+                        void *proto = obj->member.proto;
+                        super = fn_826AB790(memory, proto, fn_82696AD0(&self, m), &pair);
+                    } else
+                        super = 0;
+                    fn_82696BC8(q->out, super);
+                    fn_826B35F0(m, &env->root->super, q->out);
+                    if (!(pair.flags & 2) && pair.first)
+                        fn_826824B0(pair.first);
+                    pair.first = 0;
+                    if (!(pair.flags & 1) && pair.second)
+                        fn_826824B0(pair.second);
+                    pair.second = 0;
+                    fn_82696330(&self);
+                    fn_826824B0(obj);
+                    if (super)
+                        fn_826824B0(super);
+                    return 1;
                 }
-                fn_82696BC8((void *)param_2[1],pvVar5);
-                fn_826B35F0(param_1,*puVar12 + 0xf8,param_2[1]);
-                if (((bStack_a0 & 2) == 0) && (iStack_a8 != 0)) {
-                  fn_826824B0();
-                }
-                iStack_a8 = 0;
-                if (((bStack_a0 & 1) == 0) && (iStack_a4 != 0)) {
-                  fn_826824B0();
-                }
-                iStack_a4 = 0;
-                fn_82696330(auStack_80);
-                fn_826824B0(iVar4);
-                if (pvVar5 == (void *)0x0) goto LAB_826b3908;
-                goto LAB_826b3ad0;
-              }
             }
-          }
-          else {
-            if (*(int *)((int)param_1 + 0xcc) == 0) {
-              iVar4 = 0;
-            }
-            else {
-              iVar4 = *(int *)(*(int *)((int)param_1 + 0xcc) * 4 + *(int *)((int)param_1 + 200) + -4
-                              );
-            }
-            if (iVar4 != 0) {
-              pvVar5 = (void *)fn_8267B890(*(void **)(*puVar12 + 0x288),0x48);
-              if (pvVar5 == (void *)0x0) {
-                pvVar5 = (void *)0x0;
-              }
-              else {
-                pvVar5 = fn_826A2AB8(pvVar5,(int)param_1);
-              }
-              fn_826A2CB0(pvVar5,*(undefined4 *)(iVar4 + 0x20));
-              iVar6 = 0;
-              if (0 < *(int *)(iVar4 + 0x20)) {
-                do {
-                  iVar1 = *(int *)(iVar4 + 0x1c);
-                  iVar10 = 0;
-                  uVar7 = *(int *)(iVar4 + 0x24) - iVar6;
-                  if (uVar7 <= (uint)((*(int *)(iVar1 + 8) - *(int *)(iVar1 + 0xc) >> 4) +
-                                     (*(int *)(iVar1 + 0x1c) + -1) * 0x20)) {
-                    iVar10 = *(int *)((uVar7 >> 3 & 0x1ffffffc) + *(int *)(iVar1 + 0x18)) +
-                             (uVar7 & 0x1f) * 0x10;
-                  }
-                  fn_826A1F38((int)pvVar5,iVar6,iVar10);
-                  iVar6 = iVar6 + 1;
-                } while (iVar6 < *(int *)(iVar4 + 0x20));
-              }
-              uVar7 = *puVar12;
-              iVar6 = fn_826961B0(auStack_70,pvVar5);
-              fn_826B2BE8(param_1,uVar7 + 0x110,iVar6);
-              fn_82696330(auStack_70);
-              uStack_b0 = 7;
-              (**(code **)(*(int *)((int)pvVar5 + 0x10) + 0x28))
-                        ((int)pvVar5 + 0x10,puVar12,(ulonglong)*puVar12 + 0x114,iVar4 + 0x28,
-                         &uStack_b0);
-              uStack_af = 7;
-              (**(code **)(*(int *)((int)pvVar5 + 0x10) + 0x28))
-                        ((int)pvVar5 + 0x10,puVar12,(ulonglong)*puVar12 + 0x118,iVar4 + 0x38,
-                         &uStack_af);
-              fn_82696BC8((void *)param_2[1],pvVar5);
-LAB_826b3ad0:
-              fn_826824B0(pvVar5);
-              goto LAB_826b3908;
-            }
-          }
         }
-        cVar8 = fn_826A18A8((ulonglong)*(uint *)((int)param_1 + 0x78) + 0xf4,*param_2,
-                            -(6 < *(byte *)((int)param_1 + 0x7c)) & 1);
-        if (cVar8 == '\0') goto LAB_826b3cb0;
-        piVar9 = *(int **)((int)param_1 + 0x74);
-        pvVar5 = (void *)param_2[1];
-LAB_826b38f8:
-        fn_82696480(pvVar5,piVar9);
-      }
+        if (fn_826A18A8(&m->env.root->self, q->name, m->env.version > 6)) {
+            fn_82696480(q->out, m->target);
+            return 1;
+        }
     }
-    else {
-LAB_826b3cb0:
-      iVar4 = *(int *)((int)param_1 + 0x74);
-      if (iVar4 == 0) goto LAB_826b3df8;
-      cVar8 = (**(code **)(*(int *)(iVar4 + 0x68) + 0x2c))
-                        (iVar4 + 0x68,(int *)((int)param_1 + 0x78),*param_2,param_2[1]);
-      if (cVar8 == '\0') {
-        iVar4 = *(int *)(*(int *)((int)param_1 + 0x78) + 0x2a0);
-        if (((((param_2[5] & 2) == 0) && (uVar7 = fn_82693A98((void *)*param_2), uVar7 != 0)) &&
-            (*(char *)**(undefined4 **)*param_2 == '_')) &&
-           (fn_826A87D8(acStack_ae,param_1,param_2), acStack_ae[0] != '\0')) {
-          return acStack_ae[0] == '\x01';
+    if (!m->target)
+        return 0;
+    if (m->target->member.vt->get(&m->target->member, &m->env, q->name, q->out)) {
+        if (q->owner) {
+            fn_82695520(&tmp, m->target);
+            fn_82695FA0(q->owner, &tmp);
+            fn_82696330(&tmp);
         }
-        if ((iVar4 == 0) ||
-           (cVar8 = (**(code **)(*(int *)(iVar4 + 0x10) + 0x10))
-                              (iVar4 + 0x10,param_1,*param_2,param_2[1]), cVar8 == '\0')) {
-          if ((param_2[5] & 4) == 0) {
-            fn_826A9138(param_1,0xffffffff82007a70,**(undefined4 **)*param_2);
-          }
-          goto LAB_826b3df8;
-        }
-        if (param_2[4] != 0) {
-          fn_826961B0(auStack_70,iVar4);
-          goto LAB_826b3d04;
-        }
-      }
-      else if (param_2[4] != 0) {
-        fn_82695520(auStack_70,*(undefined4 *)((int)param_1 + 0x74));
-LAB_826b3d04:
-        fn_82695FA0(param_2[4],auStack_70);
-        fn_82696330(auStack_70);
-      }
+        return 1;
     }
-LAB_826b3908:
-    bVar14 = true;
-  }
-  return bVar14;
+    global = m->env.root->global;
+    if (!(q->flags & 2) && fn_82693A98(q->name) && q->name->node->text[0] == '_') {
+        fn_826A87D8(&status, m, q);
+        if (status)
+            return status == 1;
+    }
+    if (global && global->member.vt->lookup(&global->member, m, q->name, q->out)) {
+        if (q->owner) {
+            fn_826961B0(&tmp, global);
+            fn_82695FA0(q->owner, &tmp);
+            fn_82696330(&tmp);
+        }
+        return 1;
+    }
+    if (!(q->flags & 4))
+        fn_826A9138(m, "GetVariableRaw(\"%s\") failed, returning UNDEFINED.\n", q->name->node->text);
+    return 0;
 }

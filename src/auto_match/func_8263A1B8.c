@@ -1,139 +1,144 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_826374C0();
+typedef unsigned int uint;
+typedef unsigned char byte;
 
+typedef struct Surface_8263A1B8 {
+    char pad0[0x1c];
+    uint format;
+} Surface_8263A1B8;
 
-void fn_8263A1B8(int param_1,unsigned __int64 param_2,int param_3)
+typedef struct Masks_8263A1B8 {
+    uint reserved : 16;
+    uint m3 : 4;
+    uint m2 : 4;
+    uint m1 : 4;
+    uint m0 : 4;
+} Masks_8263A1B8;
 
+typedef struct Device_8263A1B8 {
+    unsigned __int64 dirty[5];
+    char pad28[0x2884 - 0x28];
+    uint formats[5];
+    char pad2898[0x28dc - 0x2898];
+    Masks_8263A1B8 writeMask;
+    char pad28e0[0x2abc - 0x28e0];
+    byte flags;
+    char pad2abd[2];
+    byte state;
+    char pad2ac0[0x2f04 - 0x2ac0];
+    uint masks[4];
+    char pad2f14[0x2fac - 0x2f14];
+    uint gamma[4];
+    char pad2fbc[0x304b - 0x2fbc];
+    byte restricted;
+    char pad304c[0x3148 - 0x304c];
+    Surface_8263A1B8 *targets[5];
+    char pad315c[0x325c - 0x315c];
+    uint predicate;
+    char pad3260[8];
+    Surface_8263A1B8 *saved[5];
+} Device_8263A1B8;
+
+extern void fn_826374C0(Device_8263A1B8 *, Surface_8263A1B8 *);
+
+static __forceinline void markDirty(Device_8263A1B8 *d, int index)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  unsigned short uVar4;
-  int iVar5;
-  bool bVar6;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  unsigned char bVar10;
-  __int64 lVar11;
-  unsigned __int64 uVar12;
-  
-  iVar1 = (int)((param_2 + 0xc52 & 0xffffffff) << 2);
-  *(int *)(iVar1 + param_1) = param_3;
-  if (param_3 != 0) {
-    lVar11 = 0;
-    if ((param_2 & 0xffffffff) != 0) {
-      lVar11 = param_2 + 1;
-    }
-    *(unsigned int *)((int)((lVar11 + 0xa21U & 0xffffffff) << 2) + param_1) =
-         *(unsigned int *)(param_3 + 0x1c);
-    iVar3 = ((int)(lVar11 + 0x20107U) >> 0x10) * 8;
-    iVar5 = (int)((param_2 + 0xbeb & 0xffffffff) << 2);
-    *(unsigned __int64 *)(iVar3 + param_1) =
-         0x8000000000000000U >> (lVar11 + 0x20107U & 0x7f) | *(unsigned __int64 *)(iVar3 + param_1);
-    iVar1 = *(int *)(iVar1 + param_1);
-    uVar8 = *(unsigned int *)(iVar5 + param_1);
-    *(unsigned int *)(iVar5 + param_1) = uVar8;
-    if (iVar1 != 0) {
-      uVar7 = -(unsigned __int64)(param_2 != 0) & param_2 + 1;
-      iVar1 = (int)((uVar7 + 0xa21 & 0xffffffff) << 2);
-      uVar2 = *(unsigned int *)(iVar1 + param_1);
-      uVar12 = (unsigned __int64)(uVar2 >> 0x10) & 0xf;
-      if (((((uVar12 == 2) || (uVar12 == 3)) || (uVar12 == 10)) || (uVar12 == 0xc)) &&
-         (((unsigned __int64)(uVar2 >> 0x13) & 1) != (unsigned __int64)uVar8)) {
-        uVar9 = (unsigned __int64)uVar8 - 1;
-        uVar7 = uVar7 + 0x20107;
-        iVar3 = ((int)uVar7 >> 0x10) * 8;
-        *(unsigned int *)(iVar1 + param_1) =
-             uVar2 & 0xfff0ffff |
-             ((unsigned int)((~uVar9 & 0xffffffff) << 0x10) & ((int)uVar12 + 3) * 0x20000 |
-             (unsigned int)(((uVar12 >> 1) - 3 & uVar9 & 0xffffffff) << 0x10)) & 0xf0000;
-        *(unsigned __int64 *)(iVar3 + param_1) =
-             0x8000000000000000U >> (uVar7 & 0x7f) | *(unsigned __int64 *)(iVar3 + param_1);
-      }
-    }
-  }
-  if ((param_2 & 0xffffffff) != 0) {
-    if ((param_2 & 0xffffffff) == 1) {
-      uVar8 = *(unsigned int *)(param_1 + 0x2f08);
-      *(unsigned int *)(param_1 + 0x2f08) = uVar8;
-      uVar8 = (-(unsigned int)(*(int *)(param_1 + 0x314c) != 0) & uVar8 & 0xf) << 4 |
-              *(unsigned int *)(param_1 + 0x28dc) & 0xffffff0f;
-    }
-    else if ((param_2 & 0xffffffff) == 2) {
-      uVar8 = *(unsigned int *)(param_1 + 0x2f0c);
-      *(unsigned int *)(param_1 + 0x2f0c) = uVar8;
-      uVar8 = (-(unsigned int)(*(int *)(param_1 + 0x3150) != 0) & uVar8 & 0xf) << 8 |
-              *(unsigned int *)(param_1 + 0x28dc) & 0xfffff0ff;
-    }
-    else {
-      if ((param_2 & 0xffffffff) != 3) {
-        return;
-      }
-      uVar8 = *(unsigned int *)(param_1 + 0x2f10);
-      *(unsigned int *)(param_1 + 0x2f10) = uVar8;
-      uVar8 = (-(unsigned int)(*(int *)(param_1 + 0x3154) != 0) & uVar8 & 0xf) << 0xc |
-              *(unsigned int *)(param_1 + 0x28dc) & 0xffff0fff;
-    }
-    *(unsigned int *)(param_1 + 0x28dc) = uVar8;
-    goto LAB_8263a4e8;
-  }
-  bVar10 = *(unsigned char *)(param_1 + 0x2abf) & 0xf7;
-  *(unsigned char *)(param_1 + 0x2abf) = bVar10;
-  if (param_3 == 0) {
-    param_3 = *(int *)(param_1 + 0x3158);
-    if (param_3 != 0) goto LAB_8263a34c;
-  }
-  else {
-    uVar4 = *(unsigned short *)(param_3 + 0x1c) & 0xf;
-    if (((uVar4 == 5) || (uVar4 == 7)) || (uVar4 == 0xf)) {
-      *(unsigned char *)(param_1 + 0x2abf) = bVar10 | 8;
-      *(unsigned __int64 *)(param_1 + 0x10) = *(unsigned __int64 *)(param_1 + 0x10) | 0x100000;
-    }
-LAB_8263a34c:
-    fn_826374C0(param_1,param_3);
-  }
-  if (((*(int *)(param_1 + 0x325c) == 0) &&
-      (bVar10 = *(unsigned char *)(param_1 + 0x2abc), (bVar10 & 8) == 0)) &&
-     (((bVar10 & 4) == 0 && (*(char *)(param_1 + 0x304b) == '\0')))) {
-    if ((bVar10 & 0x10) == 0) {
-      if ((((((bVar10 & 0x20) == 0) ||
-            ((*(int *)(param_1 + 0x3268) != *(int *)(param_1 + 0x3148) &&
-             (*(int *)(param_1 + 0x3148) != 0)))) ||
-           ((*(int *)(param_1 + 0x326c) != *(int *)(param_1 + 0x314c) &&
-            (*(int *)(param_1 + 0x314c) != 0)))) ||
-          ((*(int *)(param_1 + 0x3270) != *(int *)(param_1 + 0x3150) &&
-           (*(int *)(param_1 + 0x3150) != 0)))) ||
-         (((*(int *)(param_1 + 0x3274) != *(int *)(param_1 + 0x3154) &&
-           (*(int *)(param_1 + 0x3154) != 0)) ||
-          ((*(int *)(param_1 + 0x3278) != *(int *)(param_1 + 0x3158) &&
-           (*(int *)(param_1 + 0x3158) != 0)))))) {
-        bVar6 = false;
-      }
-      else {
-        bVar6 = true;
-      }
-    }
-    else {
-      bVar6 = true;
-    }
-    bVar10 = 1;
-    if (!bVar6) goto LAB_8263a42c;
-  }
-  else {
-LAB_8263a42c:
-    bVar10 = 0;
-  }
-  uVar8 = *(unsigned int *)(param_1 + 0x2f04);
-  *(unsigned char *)(param_1 + 0x2abc) = bVar10 | *(unsigned char *)(param_1 + 0x2abc) & 0xfe;
-  *(unsigned int *)(param_1 + 0x2f04) = uVar8;
-  *(unsigned int *)(param_1 + 0x28dc) =
-       -(unsigned int)(*(int *)(param_1 + 0x3148) != 0) & uVar8 & 0xf |
-       *(unsigned int *)(param_1 + 0x28dc) & 0xfffffff0;
-LAB_8263a4e8:
-  *(unsigned __int64 *)(param_1 + 0x10) = *(unsigned __int64 *)(param_1 + 0x10) | 0x2000000000;
-  return;
+    d->dirty[index >> 16] = (0x8000000000000000ULL >> (index & 255)) | d->dirty[index >> 16];
 }
 
+static __forceinline void setGamma(Device_8263A1B8 *d, uint slot, uint gamma)
+{
+    d->gamma[slot] = gamma;
+    if (d->targets[slot]) {
+        uint index = slot ? slot + 1 : 0;
+        uint word = d->formats[index];
+        uint format = (word >> 16) & 15;
+        if ((format == 2 || format == 3 || format == 10 || format == 12) && (((word >> 19) & 1) ^ gamma)) {
+            uint mask = gamma - 1;
+            uint updated = (~mask & ((format + 3) << 1)) | (mask & ((format >> 1) - 3));
+            d->formats[index] = (word & ~0xf0000) | ((updated & 15) << 16);
+            markDirty(d, index + 0x20107);
+        }
+    }
+}
+
+static __forceinline byte compatible(Device_8263A1B8 *d)
+{
+    return (d->flags & 32) && (d->saved[0] == d->targets[0] || !d->targets[0]) &&
+           (d->saved[1] == d->targets[1] || !d->targets[1]) &&
+           (d->saved[2] == d->targets[2] || !d->targets[2]) &&
+           (d->saved[3] == d->targets[3] || !d->targets[3]) &&
+           (d->saved[4] == d->targets[4] || !d->targets[4]);
+}
+
+static __forceinline byte canEnable(Device_8263A1B8 *d)
+{
+    if (d->flags & 16)
+        return 1;
+    return compatible(d);
+}
+
+static __forceinline void setMask0(Device_8263A1B8 *d, uint value)
+{
+    d->masks[0] = value;
+    d->writeMask.m0 = d->targets[0] ? value : 0;
+}
+
+static __forceinline void setMask1(Device_8263A1B8 *d, uint value)
+{
+    d->masks[1] = value;
+    d->writeMask.m1 = d->targets[1] ? value : 0;
+}
+
+static __forceinline void setMask2(Device_8263A1B8 *d, uint value)
+{
+    d->masks[2] = value;
+    d->writeMask.m2 = d->targets[2] ? value : 0;
+}
+
+static __forceinline void setMask3(Device_8263A1B8 *d, uint value)
+{
+    d->masks[3] = value;
+    d->writeMask.m3 = d->targets[3] ? value : 0;
+}
+
+void fn_8263A1B8(Device_8263A1B8 *d, uint slot, Surface_8263A1B8 *surface)
+{
+    d->targets[slot] = surface;
+    if (surface) {
+        uint index;
+        if (!slot)
+            index = 0;
+        else
+            index = slot + 1;
+        d->formats[index] = surface->format;
+        markDirty(d, index + 0x20107);
+        {
+            uint *g = &d->gamma[slot];
+            setGamma(d, slot, *g);
+        }
+    }
+    if (slot == 0) {
+        d->state &= ~8;
+        if (surface) {
+            uint kind = (surface->format >> 16) & 15;
+            if (kind == 5 || kind == 7 || kind == 15) {
+                d->state |= 8;
+                d->dirty[2] |= 0x100000;
+            }
+            fn_826374C0(d, surface);
+        } else if (d->targets[4])
+            fn_826374C0(d, d->targets[4]);
+        d->flags =
+            (d->flags & ~1) |
+            (1 & (!d->predicate && !(d->flags & 8) && !(d->flags & 4) && !d->restricted && canEnable(d)));
+        setMask0(d, d->masks[0]);
+    } else if (slot == 1)
+        setMask1(d, d->masks[1]);
+    else if (slot == 2)
+        setMask2(d, d->masks[2]);
+    else if (slot == 3)
+        setMask3(d, d->masks[3]);
+    else
+        return;
+    d->dirty[2] |= 0x2000000000ULL;
+}

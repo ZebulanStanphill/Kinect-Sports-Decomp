@@ -1,107 +1,89 @@
-extern int XMemSet();
-extern int fn_82BD62B8();
-extern int fn_82BD66F0();
-extern unsigned int lbl_8208E090;
+typedef struct {
+    char pad[0xc4];
+    float gain;
+    int reserved[2];
+    unsigned flags;
+} Channel_82BD9170;
 
+typedef struct {
+    char pad[0x44];
+    int enabled, busy, reserved;
+    Channel_82BD9170 *channels[4];
+} Mixer_82BD9170;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct {
+    char pad[0x20];
+    Mixer_82BD9170 *mixer;
+    short samples[4][258];
+    unsigned blocks[4];
+} Capture_82BD9170;
 
-void fn_82BD9170(int param_1,unsigned __int64 param_2,unsigned int *param_3,unsigned __int64 param_4,int param_5
-                  )
+typedef struct {
+    float *samples;
+    unsigned state, count;
+} Buffer_82BD9170;
 
+extern unsigned fn_82BD62B8(Channel_82BD9170 *);
+extern void fn_82BD66F0(Channel_82BD9170 *, short *, unsigned);
+extern void *XMemSet(void *, int, unsigned);
+
+void fn_82BD9170(Capture_82BD9170 *self, unsigned inputs, Buffer_82BD9170 *in, unsigned outputs,
+                 Buffer_82BD9170 *out)
 {
-  float fVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  float *pfVar5;
-  unsigned short *puVar6;
-  unsigned int uVar7;
-  unsigned short *puVar8;
-  float *pfVar9;
-  unsigned int uVar10;
-  unsigned int *puVar11;
-  int *piVar12;
-  __int64 lVar13;
-  double dVar14;
-  
-  if (*(int *)(*(int *)(param_1 + 0x20) + 0x44) != 0) {
-    *(unsigned int *)(*(int *)(param_1 + 0x20) + 0x48) = 1;
-    if (param_3[1] == 0) {
-      uVar10 = 0;
-      piVar12 = (int *)(param_1 + 0x834);
-      do {
-        iVar4 = *(int *)((int)piVar12 + *(int *)(param_1 + 0x20) + (-0x7e4 - param_1));
-        if (((iVar4 != 0) && ((*(unsigned int *)(iVar4 + 0xd0) & 4) != 0)) &&
-           (iVar4 = fn_82BD62B8(iVar4), iVar4 != 0x70000000)) {
-                    /* WARNING: Subroutine does not return */
-          XMemSet((uVar10 + *piVar12) * 0xac + param_1 + 0x24,0,0xac);
+    if (self->mixer->enabled) {
+        unsigned i;
+        self->mixer->busy = 1;
+        switch (in->state) {
+        case 1: {
+            float *samples = in->samples;
+            for (i = 0; i < 4; i++) {
+                Channel_82BD9170 *channel = self->mixer->channels[i];
+                if (channel && (channel->flags & 4) && fn_82BD62B8(channel) != 0x70000000) {
+                    short *dest = self->samples[i] + 86 * self->blocks[i];
+                    float gain = channel->gain;
+                    unsigned j;
+                    for (j = 0; j < in->count; j++) {
+                        int sample = (int)(samples[4 * j + i] * gain * 32768.0f);
+                        if (sample >= 32767) {
+                            *dest = 32767;
+                        } else if (sample <= -32768) {
+                            /* The original uses -0x7fe2 for negative saturation. */
+                            *dest = -32738;
+                        } else {
+                            *dest = (short)sample;
+                        }
+                        ++dest;
+                    }
+                    if (++self->blocks[i] >= 3) {
+                        short *data = self->samples[i];
+                        self->blocks[i] = 0;
+                        for (j = 1; j <= 128; j++)
+                            data[j] = data[j * 2];
+                        fn_82BD66F0(channel, data, 258);
+                    }
+                } else
+                    self->blocks[i] = 0;
+            }
+            break;
         }
-        *piVar12 = 0;
-        uVar10 = uVar10 + 3;
-        piVar12 = piVar12 + 1;
-      } while (uVar10 < 0xc);
+        case 0:
+            for (i = 0; i < 4; i++) {
+                Channel_82BD9170 *channel = self->mixer->channels[i];
+                if (channel && (channel->flags & 4) && fn_82BD62B8(channel) != 0x70000000) {
+                    XMemSet(self->samples[i] + 86 * self->blocks[i], 0, 172);
+                    if (++self->blocks[i] >= 3) {
+                        short *data = self->samples[i];
+                        self->blocks[i] = 0;
+                        XMemSet(data + 1, 0, 256);
+                        fn_82BD66F0(channel, data, 258);
+                    }
+                } else
+                    self->blocks[i] = 0;
+            }
+            break;
+        }
+        self->mixer->busy = 0;
     }
-    else if (param_3[1] == 1) {
-      pfVar9 = (float *)*param_3;
-      uVar10 = 0;
-      puVar11 = (unsigned int *)(param_1 + 0x834);
-      iVar4 = param_1 + 0x28;
-      dVar14 = (double)lbl_8208E090;
-      do {
-        iVar2 = *(int *)((int)puVar11 + *(int *)(param_1 + 0x20) + (-0x7e4 - param_1));
-        if (((iVar2 == 0) || ((*(unsigned int *)(iVar2 + 0xd0) & 4) == 0)) ||
-           (iVar3 = fn_82BD62B8(iVar2), iVar3 == 0x70000000)) {
-          *puVar11 = 0;
-        }
-        else {
-          fVar1 = *(float *)(iVar2 + 0xc4);
-          uVar7 = 0;
-          puVar8 = (unsigned short *)((uVar10 + *puVar11) * 0xac + param_1 + 0x24);
-          pfVar5 = pfVar9;
-          if (param_3[2] != 0) {
-            do {
-              iVar3 = (int)((double)(*pfVar5 * fVar1) * dVar14);
-              if (iVar3 < 0x7fff) {
-                if (iVar3 < -0x7fff) {
-                  iVar3 = -0x7fe2;
-                }
-              }
-              else {
-                iVar3 = 0x7fff;
-              }
-              uVar7 = uVar7 + 1;
-              *puVar8 = (short)iVar3;
-              puVar8 = puVar8 + 1;
-              pfVar5 = pfVar5 + 4;
-            } while (uVar7 < (unsigned int)param_3[2]);
-          }
-          uVar7 = *puVar11;
-          *puVar11 = uVar7 + 1;
-          if (2 < uVar7 + 1) {
-            *puVar11 = 0;
-            puVar6 = (unsigned short *)(iVar4 + -4);
-            puVar8 = (unsigned short *)(iVar4 + -4);
-            lVar13 = 0x80;
-            do {
-              puVar8 = puVar8 + 2;
-              puVar6 = puVar6 + 1;
-              *puVar6 = *puVar8;
-              lVar13 = lVar13 + -1;
-            } while (lVar13 != 0);
-            fn_82BD66F0(iVar2,iVar4 + -4,0x102);
-          }
-        }
-        uVar10 = uVar10 + 3;
-        pfVar9 = pfVar9 + 1;
-        puVar11 = puVar11 + 1;
-        iVar4 = iVar4 + 0x204;
-      } while (uVar10 < 0xc);
-    }
-    *(unsigned int *)(*(int *)(param_1 + 0x20) + 0x48) = 0;
-  }
-  *(unsigned int *)(param_5 + 8) = param_3[2];
-  *(unsigned int *)(param_5 + 4) = param_3[1];
-  return;
+    out->count = in->count;
+    out->state = in->state;
 }
-

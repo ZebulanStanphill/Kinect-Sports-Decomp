@@ -1,286 +1,223 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned int uint;
+typedef unsigned short ushort;
+typedef unsigned char byte;
 
-extern int KeGetCurrentProcessType();
-extern unsigned int MmHeapDeCommitFreeBlockThreshold;
-extern unsigned int MmHeapDeCommitTotalFreeThreshold;
-extern unsigned int MmHeapSegmentCommit;
-extern unsigned int MmHeapSegmentReserve;
-extern int NtAllocateVirtualMemory();
-extern int NtFreeVirtualMemory();
-extern unsigned int NtGlobalFlag;
-extern int NtQueryVirtualMemory();
-extern int RtlInitializeCriticalSection();
-extern int RtlpInitializeHeapSegment();
-extern int memmove();
-extern int memset();
+typedef struct Parameters_82A27F98 {
+    uint length, segmentReserve, segmentCommit, freeBlockThreshold, totalFreeThreshold;
+    uint maxAllocation, virtualThreshold, initialCommit, initialReserve;
+    void *commitRoutine;
+    uint reserved[2];
+} Parameters_82A27F98;
 
-/* WARNING: Inlined function: __savegprlr_20 */
-/* WARNING: Removing unreachable block (ram,0x82a28298) */
+typedef struct Memory_82A27F98 {
+    byte *base, *allocationBase;
+    uint protection, size, state, access, type;
+} Memory_82A27F98;
 
-undefined2 *
-RtlCreateHeap(uint param_1,undefined2 *param_2,int param_3,int param_4,undefined4 *param_5,
-             int *param_6)
+typedef struct Range_82A27F98 {
+    struct Range_82A27F98 *next;
+    uint fields[3];
+} Range_82A27F98;
 
+typedef struct List_82A27F98 {
+    struct List_82A27F98 *next, *prev;
+} List_82A27F98;
+
+typedef struct Heap_82A27F98 {
+    ushort size;
+    byte pad2[3], busy, pad6[10];
+    uint signature, flags, forceFlags, virtualThreshold, segmentReserve, segmentCommit, freeBlockThreshold,
+        totalFreeThreshold;
+    uint unused, maxAllocation;
+    ushort index, headerSize;
+    uint freeSize;
+    byte pad40[12];
+    Range_82A27F98 *ranges;
+    uint alignRound, alignMask;
+    List_82A27F98 virtualAllocations;
+    byte pad60[0x110];
+    ushort tag;
+    byte pad172[9], process;
+    byte *trace;
+    List_82A27F98 freeLists[128];
+    void *lock, *commitRoutine;
+    byte pad588[8];
+    uint pool, reserved;
+} Heap_82A27F98;
+
+extern uint NtGlobalFlag, MmHeapSegmentReserve, MmHeapSegmentCommit, MmHeapDeCommitFreeBlockThreshold,
+    MmHeapDeCommitTotalFreeThreshold;
+extern int KeGetCurrentProcessType(void);
+extern int NtQueryVirtualMemory(void *, Memory_82A27F98 *, uint);
+extern int NtAllocateVirtualMemory(void **, uint *, uint, uint, uint);
+extern int NtFreeVirtualMemory(void **, uint *, uint, uint);
+extern void RtlInitializeCriticalSection(void *);
+extern uint RtlpInitializeHeapSegment(Heap_82A27F98 *, byte *, uint, uint, byte *, byte *, byte *);
+extern void *memmove(void *, const void *, uint);
+extern void *memset(void *, int, uint);
+unsigned long __cdecl _exception_code(void);
+#define ALIGN_UP(x, n) (((x) + ((n) - 1)) & ~((n) - 1))
+
+void *RtlCreateHeap(uint flags, byte *base, uint reserve, uint commit, void *lock,
+                    Parameters_82A27F98 *params)
 {
-  unsigned int stack0x00000024 = 0;
-  unsigned int stack0x0000002c = 0;
-
-  int iVar1;
-  undefined1 uVar2;
-  longlong lVar3;
-  undefined4 *puVar4;
-  undefined8 *puVar5;
-  undefined4 *puVar6;
-  undefined2 *puVar7;
-  undefined8 uVar8;
-  undefined4 uVar9;
-  undefined4 *puVar10;
-  longlong lVar11;
-  longlong lVar12;
-  uint uStack00000014;
-  undefined2 *puStack0000001c;
-  uint uStack00000024;
-  uint uStack0000002c;
-  undefined4 *puStack00000034;
-  undefined2 *puStack_d0;
-  undefined2 *apuStack_cc [3];
-  undefined2 *apuStack_c0 [3];
-  uint uStack_b4;
-  int iStack_b0;
-  undefined8 uStack_a8;
-  undefined1 auStack_a0 [4];
-  dword dStack_9c;
-  dword dStack_98;
-  uint uStack_94;
-  uint uStack_90;
-  int iStack_8c;
-  uint uStack_88;
-  uint uStack_84;
-  uint uStack_80;
-  int iStack_7c;
-  
-  puStack_d0 = (undefined2 *)0x0;
-  lVar11 = 6;
-  puVar5 = &uStack_a8;
-  do {
-    puVar5 = puVar5 + 1;
-    *puVar5 = 0;
-    lVar11 = lVar11 + -1;
-  } while (lVar11 != 0);
-  uStack00000014 = param_1;
-  puStack0000001c = param_2;
-  puStack00000034 = param_5;
-  if ((param_6 != (int *)0x0) && (*param_6 == 0x30)) {
-    uStack00000024 = param_3;
-    uStack0000002c = param_4;
-    memmove(auStack_a0,param_6,0x30);
-    param_3 = uStack00000024;
-    param_4 = uStack0000002c;
-  }
-  if ((NtGlobalFlag & 0x200000) != 0) {
-    param_1 = param_1 | 0x80;
-  }
-  if (dStack_9c == 0) {
-    dStack_9c = MmHeapSegmentReserve;
-  }
-  if (dStack_98 == 0) {
-    dStack_98 = MmHeapSegmentCommit;
-  }
-  if (uStack_94 == 0) {
-    uStack_94 = MmHeapDeCommitFreeBlockThreshold;
-  }
-  if (uStack_90 == 0) {
-    uStack_90 = MmHeapDeCommitTotalFreeThreshold;
-  }
-  if (iStack_8c == 0) {
-    iStack_8c = 0x7ffcffff;
-  }
-  if ((uStack_88 == 0) || (0xf0000 < uStack_88)) {
-    uStack_88 = 0xf0000;
-  }
-  if (param_4 == 0) {
-    uStack0000002c = 0x10000;
-    if (param_3 == 0) {
-      uStack00000024 = 0x400000;
+    Heap_82A27F98 *heap = 0;
+    byte *first, *end, *cursor;
+    Memory_82A27F98 info;
+    Parameters_82A27F98 p;
+    uint headerSize, pool, userAllocated, i;
+    int status = 0;
+    Range_82A27F98 **tail, *range;
+    List_82A27F98 *list;
+    memset(&p, 0, sizeof(p));
+    if (params) {
+        __try {
+            if (params->length == sizeof(p))
+                memmove(&p, params, sizeof(p));
+        } __except (1) {
+            status = _exception_code();
+        }
+        if (status < 0)
+            return 0;
     }
-    else {
-LAB_82a28138:
-      uStack00000024 = param_3 + 0xffffU & 0xffff0000;
+    if (NtGlobalFlag & 0x200000)
+        flags |= 0x80;
+    if (!p.segmentReserve)
+        p.segmentReserve = MmHeapSegmentReserve;
+    if (!p.segmentCommit)
+        p.segmentCommit = MmHeapSegmentCommit;
+    if (!p.freeBlockThreshold)
+        p.freeBlockThreshold = MmHeapDeCommitFreeBlockThreshold;
+    if (!p.totalFreeThreshold)
+        p.totalFreeThreshold = MmHeapDeCommitTotalFreeThreshold;
+    if (!p.maxAllocation)
+        p.maxAllocation = 0x7ffcffff;
+    if (!p.virtualThreshold || p.virtualThreshold > 0xf0000)
+        p.virtualThreshold = 0xf0000;
+    if (!commit) {
+        commit = 0x10000;
+        if (!reserve)
+            reserve = 0x400000;
+        else
+            reserve = ALIGN_UP(reserve, 0x10000);
+    } else {
+        commit = ALIGN_UP(commit, 0x10000);
+        if (!reserve)
+            reserve = ALIGN_UP(commit, 0x100000);
+        else
+            reserve = ALIGN_UP(reserve, 0x10000);
     }
-  }
-  else {
-    uStack0000002c = param_4 + 0xffffU & 0xffff0000;
-    if (param_3 != 0) goto LAB_82a28138;
-    uStack00000024 = uStack0000002c + 0xfffff & 0xfff00000;
-  }
-  lVar11 = 0x598;
-  if ((param_1 & 1) == 0) {
-    if (param_5 == (undefined4 *)0x0) {
-      lVar11 = 0x5b4;
-      param_5 = (undefined4 *)0xffffffff;
+    headerSize = sizeof(*heap);
+    if (!(flags & 1)) {
+        if (lock)
+            flags |= 0x80000000;
+        else {
+            headerSize += 28;
+            lock = (void *)-1;
+        }
+    } else if (lock)
+        return 0;
+    pool = (flags & 0x80000) && KeGetCurrentProcessType() == 1 ? 3 : 0;
+    if (base) {
+        if (p.commitRoutine) {
+            if (!p.initialCommit || !p.initialReserve || p.initialCommit > p.initialReserve || (flags & 2))
+                return 0;
+            first = base;
+            reserve = p.initialReserve;
+            end = first + p.initialCommit;
+            memset(first, 0, 0x10000);
+        } else {
+            if (NtQueryVirtualMemory(base, &info, pool) < 0 || info.base != base || info.state == 0x10000)
+                return 0;
+            first = info.base;
+            if (info.state == 0x1000) {
+                memset(first, 0, 0x10000);
+                commit = info.size;
+                end = first + commit;
+                status = NtQueryVirtualMemory(end, &info, pool);
+                reserve = commit;
+                if (status >= 0 && info.state == 0x2000)
+                    reserve += info.size;
+            } else {
+                end = first;
+                commit = 0x10000;
+            }
+        }
+        heap = (Heap_82A27F98 *)base;
+        userAllocated = 1;
+    } else {
+        if (p.commitRoutine)
+            return 0;
+        if (NtAllocateVirtualMemory((void **)&heap, &reserve, 0x60002000, 4, pool) < 0)
+            return 0;
+        userAllocated = 0;
+        if (!commit)
+            commit = 0x10000;
+        first = end = (byte *)heap;
     }
-    else {
-      param_1 = param_1 | 0x80000000;
+    if (first == end) {
+        if (NtAllocateVirtualMemory((void **)&first, &commit, 0x60001000, 4, pool) < 0) {
+            if (!base)
+                NtFreeVirtualMemory((void **)&heap, &reserve, 0x8000, pool);
+            return 0;
+        }
+        end += commit;
     }
-  }
-  else if (param_5 != (undefined4 *)0x0) {
-    return (undefined2 *)0x0;
-  }
-  if ((param_1 & 0x80000) != 0) {
-    iVar1 = KeGetCurrentProcessType();
-    uVar9 = 3;
-    if (iVar1 == 1) goto LAB_82a281b8;
-  }
-  uVar9 = 0;
-LAB_82a281b8:
-  if (param_2 == (undefined2 *)0x0) {
-    if (iStack_7c != 0) {
-      return (undefined2 *)0x0;
+    range = (Range_82A27F98 *)ALIGN_UP((uint)(heap + 1), 8);
+    headerSize += 8 * sizeof(*range);
+    tail = &heap->ranges;
+    for (i = 0; i < 8; i++) {
+        *tail = range;
+        tail = &range->next;
+        range++;
     }
-    iVar1 = NtAllocateVirtualMemory(&puStack_d0,&stack0x00000024,0x60002000,4,uVar9);
-    if (iVar1 < 0) {
-      return (undefined2 *)0x0;
+    *tail = 0;
+    cursor = (byte *)range;
+    if (NtGlobalFlag & 0x800) {
+        heap->trace = (byte *)ALIGN_UP((uint)cursor, 8);
+        headerSize += 0x60c;
+        cursor = heap->trace + 0x60c;
     }
-    uVar8 = 0;
-    if (uStack0000002c == 0) {
-      uStack0000002c = 0x10000;
+    headerSize = ALIGN_UP(headerSize, 16);
+    heap->size = headerSize >> 4;
+    heap->busy = 1;
+    heap->signature = 0xeeffeeff;
+    heap->flags = flags;
+    heap->forceFlags = flags & 0x6001007d;
+    heap->tag = 0xffff;
+    heap->headerSize = cursor - (byte *)heap;
+    heap->freeSize = 0;
+    heap->process = KeGetCurrentProcessType();
+    heap->pool = pool;
+    list = heap->freeLists;
+    for (i = 0; i < 128; i++, list++)
+        list->prev = list->next = list;
+    {
+        List_82A27F98 *head = &heap->virtualAllocations;
+        head->prev = head->next = head;
     }
-    apuStack_c0[0] = (undefined2 *)0x0;
-    apuStack_cc[0] = (undefined2 *)0x0;
-  }
-  else {
-    if (iStack_7c == 0) {
-      iVar1 = NtQueryVirtualMemory(param_2,apuStack_c0,uVar9);
-      if (iVar1 < 0) {
-        return (undefined2 *)0x0;
-      }
-      if (apuStack_c0[0] != param_2) {
-        return (undefined2 *)0x0;
-      }
-      if (iStack_b0 == 0x10000) {
-        return (undefined2 *)0x0;
-      }
-      apuStack_cc[0] = apuStack_c0[0];
-      if (iStack_b0 == 0x1000) {
-        memset(apuStack_c0[0],0,0x10000);
-        apuStack_c0[0] = (undefined2 *)(uStack_b4 + (int)apuStack_c0[0]);
-        uStack0000002c = uStack_b4;
-        NtQueryVirtualMemory(apuStack_c0[0],apuStack_c0,uVar9);
-        uStack00000024 = uStack0000002c;
-      }
-      else {
-        uStack0000002c = 0x10000;
-      }
+    if (lock == (void *)-1) {
+        lock = cursor;
+        RtlInitializeCriticalSection(lock);
     }
-    else {
-      if (uStack_84 == 0) {
-        return (undefined2 *)0x0;
-      }
-      if (uStack_80 == 0) {
-        return (undefined2 *)0x0;
-      }
-      if (uStack_80 < uStack_84) {
-        return (undefined2 *)0x0;
-      }
-      if ((param_1 & 2) != 0) {
-        return (undefined2 *)0x0;
-      }
-      uStack00000024 = uStack_80;
-      apuStack_c0[0] = (undefined2 *)(uStack_84 + (int)param_2);
-      memset(param_2,0,0x10000);
-      apuStack_cc[0] = param_2;
+    heap->lock = lock;
+    if (!RtlpInitializeHeapSegment(heap, (byte *)heap + headerSize, 0, userAllocated, first, end,
+                                   first + reserve))
+        return 0;
+    heap->index = 0;
+    heap->segmentReserve = p.segmentReserve;
+    heap->segmentCommit = p.segmentCommit;
+    heap->freeBlockThreshold = p.freeBlockThreshold >> 4;
+    heap->totalFreeThreshold = p.totalFreeThreshold >> 4;
+    heap->maxAllocation = p.maxAllocation;
+    heap->virtualThreshold = (p.virtualThreshold + 15) >> 4;
+    heap->commitRoutine = p.commitRoutine;
+    if (flags & 0x10000) {
+        heap->alignRound = 31;
+        heap->alignMask = ~15u;
+    } else {
+        heap->alignRound = sizeof(Range_82A27F98) * 2 - 1;
+        heap->alignMask = ~(sizeof(Range_82A27F98) - 1);
     }
-    uVar8 = 1;
-    puStack_d0 = param_2;
-  }
-  if (apuStack_cc[0] == apuStack_c0[0]) {
-    iVar1 = NtAllocateVirtualMemory(apuStack_cc,&stack0x0000002c,0x60001000,4,uVar9);
-    if (iVar1 < 0) {
-      if (param_2 != (undefined2 *)0x0) {
-        return (undefined2 *)0x0;
-      }
-      NtFreeVirtualMemory(&puStack_d0,&stack0x00000024,0x8000,uVar9);
-      return (undefined2 *)0x0;
-    }
-    apuStack_c0[0] = (undefined2 *)((int)apuStack_c0[0] + uStack0000002c);
-  }
-  lVar3 = lVar11 + 0x80;
-  lVar12 = 8;
-  puVar10 = (undefined4 *)((int)puStack_d0 + 0x59fU & 0xfffffff8);
-  puVar4 = (undefined4 *)(puStack_d0 + 0x26);
-  do {
-    puVar6 = puVar10;
-    *puVar4 = puVar6;
-    puVar10 = puVar6 + 4;
-    lVar12 = lVar12 + -1;
-    puVar4 = puVar6;
-  } while (lVar12 != 0);
-  *puVar6 = 0;
-  if ((NtGlobalFlag & 0x800) != 0) {
-    lVar3 = lVar11 + 0x68c;
-    *(undefined4 **)(puStack_d0 + 0xbe) = puVar6 + 4;
-    puVar10 = (undefined4 *)(*(int *)(puStack_d0 + 0xbe) + 0x60c);
-  }
-  *puStack_d0 = (short)(lVar3 + 0xfU >> 4);
-  *(undefined1 *)((int)puStack_d0 + 5) = 1;
-  *(undefined4 *)(puStack_d0 + 8) = 0xeeffeeff;
-  *(uint *)(puStack_d0 + 10) = param_1;
-  *(uint *)(puStack_d0 + 0xc) = param_1 & 0x6001007d;
-  puStack_d0[0xb8] = 0xffff;
-  puStack_d0[0x1d] = (short)puVar10 - (short)puStack_d0;
-  *(undefined4 *)(puStack_d0 + 0x1e) = 0;
-  uVar2 = KeGetCurrentProcessType();
-  *(undefined1 *)((int)puStack_d0 + 0x17b) = uVar2;
-  lVar11 = 0x80;
-  *(undefined4 *)(puStack_d0 + 0x2c8) = uVar9;
-  puVar7 = puStack_d0 + 0xc0;
-  do {
-    *(undefined2 **)puVar7 = puVar7;
-    *(undefined2 **)(puVar7 + 2) = puVar7;
-    puVar7 = puVar7 + 4;
-    lVar11 = lVar11 + -1;
-  } while (lVar11 != 0);
-  *(undefined2 **)(puStack_d0 + 0x2c) = puStack_d0 + 0x2c;
-  *(undefined2 **)(puStack_d0 + 0x2e) = puStack_d0 + 0x2c;
-  if (param_5 == (undefined4 *)0xffffffff) {
-    RtlInitializeCriticalSection(puVar10);
-    param_5 = puVar10;
-  }
-  *(undefined4 **)(puStack_d0 + 0x2c0) = param_5;
-  iVar1 = RtlpInitializeHeapSegment
-                    (ZEXT48(puStack_d0),(lVar3 + 0xfU & 0xfffffff0) + ZEXT48(puStack_d0),0,uVar8,
-                     apuStack_cc[0],apuStack_c0[0],(int)apuStack_cc[0] + uStack00000024);
-  if (iVar1 == 0) {
-    return (undefined2 *)0x0;
-  }
-  puStack_d0[0x1c] = 0;
-  *(dword *)(puStack_d0 + 0x10) = dStack_9c;
-  *(dword *)(puStack_d0 + 0x12) = dStack_98;
-  *(uint *)(puStack_d0 + 0x14) = uStack_94 >> 4;
-  *(uint *)(puStack_d0 + 0x16) = uStack_90 >> 4;
-  *(int *)(puStack_d0 + 0x1a) = iStack_8c;
-  *(uint *)(puStack_d0 + 0xe) = uStack_88 + 0xf >> 4;
-  *(int *)(puStack_d0 + 0x2c2) = iStack_7c;
-  *(undefined4 *)(puStack_d0 + 0x28) = 0x1f;
-  *(undefined4 *)(puStack_d0 + 0x2a) = 0xfffffff0;
-  return puStack_d0;
+    return heap;
 }

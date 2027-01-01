@@ -1,109 +1,66 @@
-extern int fn_82F2B558();
-extern unsigned int iStack_bc;
-extern unsigned int iStack_c0;
-extern unsigned int iStack_c4;
-extern unsigned int iStack_c8;
-extern unsigned int iStack_cc;
-extern unsigned int iStack_d0;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_b0;
-extern unsigned int uStack_b4;
-extern unsigned int uStack_b8;
+typedef struct Block_82ED7E90 {
+    unsigned int flags : 8, mode : 2, data : 22;
+    int cbp[6];
+    char pad[0x114 - 0x1c];
+} Block_82ED7E90;
 
+typedef struct Encoder_82ED7E90 {
+    char pad[0x2d0];
+    unsigned int width;
+    char pad2d4[0x1e54 - 0x2d4];
+    Block_82ED7E90 *blocks;
+} Encoder_82ED7E90;
 
-void fn_82ED7E90(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,__int64 param_4,__int64 param_5
-                  ,__int64 param_6,int *param_7,int *param_8)
+extern void fn_82F2B558(Encoder_82ED7E90 *, const int *, const short *, const short *, int *, int *, int *,
+                        int *, int *, int *, int *, int *, int, int, Block_82ED7E90 *);
 
+void fn_82ED7E90(Encoder_82ED7E90 *self, unsigned int first, unsigned int end, unsigned int offset,
+                 const short *coeffs, const short *counts, int *chroma0, int *chroma1, int *chroma2,
+                 int *luma0, int *luma1, int *luma2, int *dc0, int *dc1, unsigned int *cost, int table0,
+                 int table1)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int *puVar7;
-  int *in_stack_00000054;
-  int *in_stack_0000005c;
-  int *in_stack_00000064;
-  int *in_stack_0000006c;
-  int *in_stack_00000084;
-  int iStack_d0;
-  int iStack_cc;
-  int iStack_c8;
-  int iStack_c4;
-  int iStack_c0;
-  int iStack_bc;
-  unsigned int uStack_b8;
-  unsigned int uStack_b4;
-  unsigned __int64 uStack_b0;
-  unsigned int uStack_a8;
-  __int64 lStack_a0;
-  
-  lStack_a0 = (unsigned __int64)*(unsigned int *)(param_1 + 0x1e54) + param_4 * 0x114;
-  if ((param_2 & 0xffffffff) < (param_3 & 0xffffffff)) {
-    param_3 = param_3 - param_2;
-    uStack_b0 = 0;
-    uStack_b4 = (unsigned int)param_3;
-    do {
-      uStack_b8 = (unsigned int)uStack_b0;
-      if (*(int *)(param_1 + 0x2d0) != 0) {
-        do {
-          iVar2 = (int)lStack_a0;
-          iVar1 = *(int *)(iVar2 + 0x14);
-          iStack_d0 = (int)uStack_b0;
-          uVar4 = *(unsigned int *)(iVar2 + 8) | *(unsigned int *)(iVar2 + 0xc) | *(unsigned int *)(iVar2 + 0x10) |
-                  *(unsigned int *)(iVar2 + 0x18) | *(unsigned int *)(iVar2 + 4);
-          iStack_cc = iStack_d0;
-          iStack_c8 = iStack_d0;
-          iStack_c4 = iStack_d0;
-          iStack_c0 = iStack_d0;
-          iStack_bc = iStack_d0;
-          uStack_a8 = uVar4;
-          fn_82F2B558(param_1,lStack_a0 + 4,param_5,param_6,&iStack_d0,&iStack_c8,&iStack_c4,
-                          &iStack_cc);
-          *param_7 = *param_7 + iStack_d0;
-          uVar6 = iStack_cc + iStack_d0;
-          *param_8 = *param_8 + iStack_c8;
-          *in_stack_00000054 = *in_stack_00000054 + iStack_c4;
-          *in_stack_0000005c = *in_stack_0000005c + iStack_cc;
-          uVar3 = iStack_c0 + iStack_c8;
-          *in_stack_00000064 = iStack_c0 + *in_stack_00000064;
-          uVar5 = iStack_bc + iStack_c4;
-          *in_stack_0000006c = *in_stack_0000006c + iStack_bc;
-          puVar7 = (unsigned int *)lStack_a0;
-          if (uVar4 == 0 && iVar1 == 0) {
-            uVar6 = *puVar7 & 0xff3fffff;
-LAB_82ed809c:
-            *puVar7 = uVar6;
-          }
-          else {
-            iVar1 = *in_stack_00000084;
-            if (uVar3 < uVar6) {
-              if (uVar5 < uVar3) goto LAB_82ed805c;
-              *in_stack_00000084 = iVar1 + uVar3 + 2;
-              uVar6 = *puVar7 & 0xff3fffff | 0x400000;
-              goto LAB_82ed809c;
-            }
-            if (uVar5 < uVar6) {
-LAB_82ed805c:
-              *in_stack_00000084 = iVar1 + uVar5 + 2;
-              uVar6 = *puVar7 & 0xff3fffff | 0x800000;
-              goto LAB_82ed809c;
-            }
-            *in_stack_00000084 = iVar1 + uVar6 + 1;
-            *puVar7 = *puVar7 & 0xff3fffff;
-          }
-          lStack_a0 = lStack_a0 + 0x114;
-          param_5 = param_5 + 0x600;
-          uStack_b8 = uStack_b8 + 1;
-          param_6 = param_6 + 0xc;
-        } while (uStack_b8 < *(unsigned int *)(param_1 + 0x2d0));
-        param_3 = (unsigned __int64)uStack_b4;
-      }
-      param_3 = param_3 - 1;
-      uStack_b4 = (unsigned int)param_3;
-    } while (param_3 != 0);
-  }
-  return;
+    Block_82ED7E90 *block = self->blocks + offset;
+    unsigned int y, x;
+    for (y = first; y < end; y++) {
+        for (x = 0; x < self->width; x++) {
+            int c0 = 0, c1 = 0, c2 = 0, l0 = 0, l1 = 0, l2 = 0;
+            unsigned int a, b, c;
+            int coded;
+            const int *flags = block->cbp;
+            coded = flags[0] | flags[1] | flags[2] | flags[3];
+            coded |= flags[4] | flags[5];
+            fn_82F2B558(self, flags, coeffs, counts, &c0, &c1, &c2, &l0, &l1, &l2, dc0, dc1, table0, table1,
+                        block);
+            *chroma0 += c0;
+            *chroma1 += c1;
+            *chroma2 += c2;
+            *luma0 += l0;
+            *luma2 += l2;
+            *luma1 += l1;
+            a = c0 + l0;
+            c = l2 + c2;
+            b = l1 + c1;
+            if (coded) {
+                if (a <= b) {
+                    if (a <= c) {
+                        *cost += a + 1;
+                        block->mode = 0;
+                    } else {
+                        *cost += c + 2;
+                        block->mode = 2;
+                    }
+                } else if (b <= c) {
+                    *cost += b + 2;
+                    block->mode = 1;
+                } else {
+                    *cost += c + 2;
+                    block->mode = 2;
+                }
+            } else
+                block->mode = 0;
+            block++;
+            coeffs += 768;
+            counts += 6;
+        }
+    }
 }
-

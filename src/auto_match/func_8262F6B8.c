@@ -1,111 +1,93 @@
-extern unsigned int __imp__VdGlobalDevice;
-extern unsigned int __imp__VdGlobalXamDevice;
-extern int fn_826452A8();
-extern int fn_8264B630();
-extern int fn_8264D380();
-extern int fn_8265C990();
-extern int iRam83275b50;
-extern unsigned int uRam83275b4c;
+typedef unsigned int uint;
 
+typedef struct Resource_8262F6B8 {
+    uint flags;
+    uint unknown;
+    void *handle;
+    uint pad[3];
+    uint address, offset, base;
+    uint reserved[2];
+    uint bytes, mip;
+} Resource_8262F6B8;
 
-void fn_8262F6B8(unsigned int *param_1)
+typedef struct TileMap_8262F6B8 {
+    char lock[0x1c];
+    uint available;
+} TileMap_8262F6B8;
 
+extern int KeGetCurrentProcessType(void);
+extern void **__imp_VdGlobalDevice;
+extern void **__imp_VdGlobalXamDevice;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern TileMap_8262F6B8 *lbl_83275B50;
+extern uint lbl_83275B4C;
+extern void fn_8264D380(TileMap_8262F6B8 *, uint, uint, int);
+extern void fn_826452A8(void *, void *, int, int);
+extern void fn_8264B630(Resource_8262F6B8 *);
+extern void fn_8265C990(uint, uint);
+
+static __forceinline void waitForResource(void *device, Resource_8262F6B8 *resource, int kind)
 {
-  int *piVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  
-  iVar4 = KeGetCurrentProcessType();
-  iVar3 = iRam83275b50;
-  piVar1 = __imp__VdGlobalDevice;
-  if (iVar4 == 2) {
-    piVar1 = __imp__VdGlobalXamDevice;
-  }
-  iVar4 = *piVar1;
-  uVar5 = *param_1;
-  uVar2 = uVar5 & 0xf;
-  if (8 < uVar2 - 1) goto LAB_8262f8c4;
-  if (uVar2 == 1) {
-    if ((param_1[2] != 0) && (iVar4 != 0)) {
-      fn_826452A8(iVar4,param_1[2],9,0);
-    }
-    uVar5 = param_1[6] & 0xfffffffc;
-  }
-  else {
-    if (uVar2 == 2) {
-      uVar5 = param_1[2];
-      if ((uVar5 != 0) && (iVar4 != 0)) {
-        uVar6 = 0xb;
-        goto LAB_8262f82c;
-      }
-      goto LAB_8262f834;
-    }
-    if (uVar2 == 3) {
-      if ((param_1[2] != 0) && (iVar4 != 0)) {
-        fn_826452A8(iVar4,param_1[2],0xd,0);
-      }
-      uVar5 = param_1[0xc] & 0xfffff000;
-      fn_8265C990(param_1[8] & 0xfffff000,0xffffffffb1800000);
-    }
-    else {
-      if (uVar2 == 4) {
-        if ((uVar5 & 0x40000000) == 0) {
-          if ((uVar5 & 0x80000000) != 0) {
-            uVar5 = param_1[0xb];
-            uVar2 = param_1[7];
-            RtlEnterCriticalSection();
-            *(int *)(iVar3 + 0x1c) = (int)((unsigned __int64)uVar5 / 0x1400) + *(int *)(iVar3 + 0x1c);
-            fn_8264D380(iVar3,(unsigned __int64)uVar2 & 0xfff,
-                            ((unsigned __int64)uVar2 & 0xfff) + (unsigned __int64)uVar5 / 0x1400,0);
-            RtlLeaveCriticalSection();
-          }
-          if ((param_1[8] & 1) != 0) {
-            uRam83275b4c = 0;
-          }
-        }
-        goto LAB_8262f8c4;
-      }
-      if (uVar2 == 5) goto LAB_8262f8c4;
-      if (uVar2 == 6) {
-        if ((param_1[2] != 0) && (iVar4 != 0)) {
-          fn_826452A8(iVar4,param_1[2],7,0);
-        }
-        uVar5 = param_1[8];
-      }
-      else {
-        if (uVar2 == 7) {
-          uVar5 = param_1[2];
-          if ((uVar5 != 0) && (iVar4 != 0)) {
-            uVar6 = 8;
-LAB_8262f82c:
-            fn_826452A8(iVar4,uVar5,uVar6,0);
-          }
-        }
-        else {
-          if (uVar2 != 8) {
-            if ((param_1[2] != 0) && (iVar4 != 0)) {
-              fn_826452A8(iVar4,param_1[2],0xf,0);
-            }
-            fn_8264B630(param_1);
-            goto LAB_8262f8c4;
-          }
-          uVar5 = param_1[2];
-          if ((uVar5 != 0) && (iVar4 != 0)) {
-            uVar6 = 0x11;
-            goto LAB_8262f82c;
-          }
-        }
-LAB_8262f834:
-        uVar5 = param_1[6];
-      }
-    }
-  }
-  fn_8265C990(uVar5,0xffffffffb1800000);
-LAB_8262f8c4:
-  fn_8265C990(param_1,0x24800000);
-  return;
+    if (resource->handle && device)
+        fn_826452A8(device, resource->handle, kind, 0);
 }
 
+void fn_8262F6B8(Resource_8262F6B8 *resource)
+{
+    void *device;
+    if (KeGetCurrentProcessType() == 2)
+        device = *__imp_VdGlobalXamDevice;
+    else
+        device = *__imp_VdGlobalDevice;
+    switch (resource->flags & 15) {
+    case 4:
+        if (!(resource->flags & 0x40000000)) {
+            if (resource->flags & 0x80000000) {
+                uint count = resource->bytes / 0x1400, start = resource->offset & 0xfff;
+                TileMap_8262F6B8 *map = lbl_83275B50;
+                RtlEnterCriticalSection(map);
+                map->available = count + map->available;
+                fn_8264D380(map, start, start + count, 0);
+                RtlLeaveCriticalSection(map);
+            }
+            if (resource->base & 1)
+                lbl_83275B4C = 0;
+        }
+        break;
+    case 3: {
+        uint base, mip;
+        waitForResource(device, resource, 13);
+        base = resource->base & ~0xfff;
+        mip = resource->mip & ~0xfff;
+        fn_8265C990(base, 0xb1800000);
+        fn_8265C990(mip, 0xb1800000);
+        break;
+    }
+    case 1:
+        waitForResource(device, resource, 9);
+        fn_8265C990(resource->address & ~3, 0xb1800000);
+        break;
+    case 2:
+        waitForResource(device, resource, 11);
+        fn_8265C990(resource->address, 0xb1800000);
+        break;
+    case 6:
+        waitForResource(device, resource, 7);
+        fn_8265C990(resource->base, 0xb1800000);
+        break;
+    case 7:
+        waitForResource(device, resource, 8);
+        fn_8265C990(resource->address, 0xb1800000);
+        break;
+    case 8:
+        waitForResource(device, resource, 17);
+        fn_8265C990(resource->address, 0xb1800000);
+        break;
+    case 9:
+        waitForResource(device, resource, 15);
+        fn_8264B630(resource);
+        break;
+    }
+    fn_8265C990((uint)resource, 0x24800000);
+}

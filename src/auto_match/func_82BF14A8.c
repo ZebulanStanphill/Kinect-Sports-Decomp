@@ -1,119 +1,71 @@
-extern int fn_82BE1A10();
-extern int fn_82BE1FF0();
-extern int fn_82BE5240();
-extern int fn_82BF4F80();
-extern int fn_82BF5120();
-extern int fn_82BF52A0();
+typedef unsigned int uint;
+typedef unsigned short ushort;
+typedef unsigned __int64 u64;
 
+typedef struct Profile_82BF14A8 {
+    char pad[0x18];
+    uint id;
+    char pad1[8];
+    uint rank;
+} Profile_82BF14A8;
 
-void fn_82BF14A8(int param_1,unsigned __int64 param_2,int param_3,int param_4)
+typedef struct Context_82BF14A8 {
+    char pad[0x34];
+    Profile_82BF14A8 *profile;
+} Context_82BF14A8;
 
+typedef struct Session_82BF14A8 {
+    char pad[0x4c];
+    int writer;
+} Session_82BF14A8;
+
+typedef struct Stats_82BF14A8 {
+    char pad[0x18];
+    uint total;
+    ushort samples;
+    ushort pad1;
+    float sum;
+    ushort count;
+    ushort pad2;
+    float otherSum;
+    ushort otherCount;
+    char pad3[6];
+    uint events;
+    char pad4[8];
+    u64 first, last;
+    char pad5[8];
+    ushort active;
+} Stats_82BF14A8;
+
+extern void *fn_82BE1A10(void);
+extern Session_82BF14A8 *fn_82BE1FF0(void *);
+extern void fn_82BE5240(Context_82BF14A8 *, int, const char *);
+extern int fn_82BF4F80(int, int, uint, uint, uint, u64, u64, ushort, float, ushort);
+extern int fn_82BF5120(int, int, uint, uint, uint, u64, u64, float, ushort);
+extern int fn_82BF52A0(int, int, uint, uint, uint, u64, u64, ushort, ushort);
+extern const char lbl_82196582[];
+#define RANK (ctx->profile ? ctx->profile->rank : 0)
+#define COMMON                                                                                               \
+    session->writer, alternate ? 2 : 1, id, ctx->profile ? ctx->profile->id : 0, stats->events,              \
+        stats->first, stats->last
+
+void fn_82BF14A8(Context_82BF14A8 *ctx, uint id, int alternate, Stats_82BF14A8 *stats)
 {
-  int iVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  
-  fn_82BE1A10();
-  iVar2 = fn_82BE1FF0();
-  if (((param_4 == 0) || (iVar2 == 0)) || (iVar2 = *(int *)(iVar2 + 0x4c), iVar2 == 0)) {
-    fn_82BE5240(param_1,0x261,0xffffffff82196582);
-  }
-  else {
-    iVar1 = *(int *)(param_1 + 0x34);
-    if (iVar1 == 0) {
-      uVar4 = 0;
-    }
-    else {
-      uVar4 = *(unsigned int *)(iVar1 + 0x24);
-    }
-    if (uVar4 < 0x400) {
-      if (*(unsigned int *)(param_4 + 0x18) != 0) {
-        if (iVar1 == 0) {
-          uVar3 = 0;
+    Session_82BF14A8 *session = fn_82BE1FF0(fn_82BE1A10());
+    if (stats && session && session->writer) {
+        if (RANK < 1024) {
+            if (stats->total)
+                fn_82BF4F80(COMMON, stats->total / stats->samples, stats->sum / stats->count, stats->active);
+        } else if (RANK < 2048) {
+            if (stats->total)
+                fn_82BF4F80(COMMON, stats->total / stats->samples, stats->sum / stats->count, stats->active);
+        } else if (RANK < 4096) {
+            if (stats->otherCount)
+                fn_82BF5120(COMMON, stats->otherSum / stats->otherCount, stats->active);
+        } else if (RANK < 8192) {
+            if (stats->total)
+                fn_82BF52A0(COMMON, stats->total / stats->samples, stats->active);
         }
-        else {
-          uVar3 = *(unsigned int *)(iVar1 + 0x18);
-        }
-        trapWord(6,(unsigned __int64)*(unsigned short *)(param_4 + 0x1c),0);
-        fn_82BF4F80((double)(*(float *)(param_4 + 0x20) / (float)*(unsigned short *)(param_4 + 0x24)),
-                          iVar2,(param_3 != 0) + '\x01',param_2,uVar3,
-                          *(unsigned int *)(param_4 + 0x34),*(unsigned __int64 *)(param_4 + 0x40),
-                          *(unsigned __int64 *)(param_4 + 0x48),
-                          (unsigned __int64)*(unsigned int *)(param_4 + 0x18) /
-                          (unsigned __int64)*(unsigned short *)(param_4 + 0x1c) & 0xffff);
-      }
-    }
-    else {
-      if (iVar1 == 0) {
-        uVar4 = 0;
-      }
-      else {
-        uVar4 = *(unsigned int *)(iVar1 + 0x24);
-      }
-      if (uVar4 < 0x800) {
-        if (*(unsigned int *)(param_4 + 0x18) != 0) {
-          if (iVar1 == 0) {
-            uVar3 = 0;
-          }
-          else {
-            uVar3 = *(unsigned int *)(iVar1 + 0x18);
-          }
-          trapWord(6,(unsigned __int64)*(unsigned short *)(param_4 + 0x1c),0);
-          fn_82BF4F80((double)(*(float *)(param_4 + 0x20) / (float)*(unsigned short *)(param_4 + 0x24)
-                                    ),iVar2,(param_3 != 0) + '\x01',param_2,uVar3,
-                            *(unsigned int *)(param_4 + 0x34),*(unsigned __int64 *)(param_4 + 0x40),
-                            *(unsigned __int64 *)(param_4 + 0x48),
-                            (unsigned __int64)*(unsigned int *)(param_4 + 0x18) /
-                            (unsigned __int64)*(unsigned short *)(param_4 + 0x1c) & 0xffff);
-        }
-      }
-      else {
-        if (iVar1 == 0) {
-          uVar4 = 0;
-        }
-        else {
-          uVar4 = *(unsigned int *)(iVar1 + 0x24);
-        }
-        if (uVar4 < 0x1000) {
-          if (*(unsigned short *)(param_4 + 0x2c) != 0) {
-            if (iVar1 == 0) {
-              uVar3 = 0;
-            }
-            else {
-              uVar3 = *(unsigned int *)(iVar1 + 0x18);
-            }
-            fn_82BF5120((double)(*(float *)(param_4 + 0x28) /
-                                      (float)*(unsigned short *)(param_4 + 0x2c)),iVar2,
-                              (param_3 != 0) + '\x01',param_2,uVar3,*(unsigned int *)(param_4 + 0x34),
-                              *(unsigned __int64 *)(param_4 + 0x40),*(unsigned __int64 *)(param_4 + 0x48));
-          }
-        }
-        else {
-          if (iVar1 == 0) {
-            uVar4 = 0;
-          }
-          else {
-            uVar4 = *(unsigned int *)(iVar1 + 0x24);
-          }
-          if ((uVar4 < 0x2000) && (*(unsigned int *)(param_4 + 0x18) != 0)) {
-            if (iVar1 == 0) {
-              uVar3 = 0;
-            }
-            else {
-              uVar3 = *(unsigned int *)(iVar1 + 0x18);
-            }
-            trapWord(6,(unsigned __int64)*(unsigned short *)(param_4 + 0x1c),0);
-            fn_82BF52A0(iVar2,(param_3 != 0) + '\x01',param_2,uVar3,
-                              *(unsigned int *)(param_4 + 0x34),*(unsigned __int64 *)(param_4 + 0x40),
-                              *(unsigned __int64 *)(param_4 + 0x48),
-                              (unsigned __int64)*(unsigned int *)(param_4 + 0x18) /
-                              (unsigned __int64)*(unsigned short *)(param_4 + 0x1c) & 0xffff);
-          }
-        }
-      }
-    }
-  }
-  return;
+    } else
+        fn_82BE5240(ctx, 0x261, lbl_82196582);
 }
-

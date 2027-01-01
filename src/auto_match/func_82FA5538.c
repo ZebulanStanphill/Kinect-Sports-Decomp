@@ -1,151 +1,147 @@
-extern int fn_82FA54B8();
-extern int fn_82FA6428();
-extern int fn_82FA6430();
-extern int fn_8306C068();
-extern int fn_8306C118();
-extern int fn_8306C1C8();
-extern int iRam8326420c;
-extern unsigned int lbl_83264208;
-extern unsigned int lbl_83264210;
+typedef struct Node_82FA5538 {
+    struct Node_82FA5538 *next;
+} Node_82FA5538;
 
+typedef struct List_82FA5538 {
+    Node_82FA5538 *head, *tail;
+    unsigned int count;
+} List_82FA5538;
 
-__int64 fn_82FA5538(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int param_4,
-                      unsigned __int64 param_5)
+typedef struct Pool_82FA5538 {
+    unsigned int count, stride;
+    char *allocation, *data;
+    List_82FA5538 freeList;
+    unsigned int flags, state;
+    int lock[7];
+    void *heap;
+    unsigned int alignment, reserved, available;
+} Pool_82FA5538;
 
+extern int lbl_83264208, lbl_8326420C;
+extern Pool_82FA5538 *lbl_83264210;
+extern void RtlEnterCriticalSection(void *);
+extern void RtlLeaveCriticalSection(void *);
+extern char *fn_8306C1C8(unsigned int, int, unsigned int, int);
+extern char *fn_8306C118(void *, unsigned int, unsigned int, int);
+extern char *fn_8306C068(unsigned int);
+extern void *fn_82FA6430(void *, unsigned int);
+extern unsigned int fn_82FA6428(void *);
+extern void fn_82FA54B8(Pool_82FA5538 *);
+
+static __forceinline void append(List_82FA5538 *list, Node_82FA5538 *node)
 {
-  int iVar1;
-  __int64 lVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  unsigned int *puVar5;
-  __int64 lVar6;
-  int iVar7;
-  int iVar8;
-  int *piVar10;
-  unsigned __int64 uVar9;
-  int *piVar11;
-  
-  uVar3 = param_4 & 3;
-  if ((param_4 & 3) == 0) {
-    if (param_1 == 0) {
-      return -1;
-    }
-  }
-  else if (((uVar3 != 1) && (uVar3 != 2)) && (uVar3 != 3)) {
-    return -1;
-  }
-  if (lbl_83264208 <= iRam8326420c) {
-    return -1;
-  }
-  lVar6 = 0;
-  if (lbl_83264208 < 1) {
-    return -1;
-  }
-  piVar10 = lbl_83264210 + 9;
-  piVar11 = lbl_83264210;
-  while (RtlEnterCriticalSection(piVar10), *piVar11 != 0) {
-    RtlLeaveCriticalSection(piVar10);
-    lVar6 = lVar6 + 1;
-    piVar11 = piVar11 + 0x14;
-    piVar10 = piVar10 + 0x14;
-    if (lbl_83264208 <= (int)lVar6) {
-      return -1;
-    }
-  }
-  if (lbl_83264208 <= (int)lVar6) {
-    return -1;
-  }
-  trapWord(6,param_3,0);
-  iVar8 = (int)((param_2 & 0xffffffff) / (param_3 & 0xffffffff));
-  uVar9 = (__int64)iVar8 * (__int64)(int)param_3;
-  iVar7 = (int)param_5;
-  if (param_1 != 0) {
-    piVar11[3] = param_1;
-    uVar3 = piVar11[8] & 0x7fffffff;
-    goto LAB_82fa570c;
-  }
-  if (uVar3 == 1) {
-    if (uVar9 + param_5 != 0) {
-      iVar1 = fn_8306C068();
-LAB_82fa5694:
-      piVar11[2] = iVar1;
-    }
-LAB_82fa5698:
-    uVar3 = piVar11[2];
-    piVar11[3] = uVar3;
-    if ((unsigned __int64)uVar3 == 0) {
-      RtlLeaveCriticalSection(piVar11 + 9);
-      return -1;
-    }
-    if ((param_5 & 0xffffffff) != 0) {
-      trapWord(6,param_5,0);
-      lVar2 = (unsigned __int64)uVar3 -
-              (__int64)(int)((unsigned __int64)uVar3 / (param_5 & 0xffffffff)) * (__int64)iVar7;
-      if (lVar2 != 0) {
-        piVar11[3] = (uVar3 - (int)lVar2) + iVar7;
-      }
-    }
-  }
-  else {
-    if (uVar3 == 2) {
-      if (uVar9 + param_5 != 0) {
-        iVar1 = fn_8306C118(0,uVar9 + param_5,0x20001000,0x40);
-        goto LAB_82fa5694;
-      }
-      goto LAB_82fa5698;
-    }
-    if ((uVar3 == 3) && ((uVar9 & 0xffffffff) != 0)) {
-      iVar1 = fn_8306C1C8(uVar9 + 0x10,0xffffffffffffffff,param_5,4);
-      piVar11[3] = iVar1;
-      if (iVar1 == 0) {
-        RtlLeaveCriticalSection(piVar11 + 9);
-        return -1;
-      }
-    }
-  }
-  uVar3 = piVar11[8] | 0x80000000;
-LAB_82fa570c:
-  piVar11[8] = uVar3;
-  piVar11[7] = param_4;
-  piVar11[0x13] = (int)uVar9;
-  if ((param_4 & 8) == 8) {
-    piVar11[4] = 0;
-    piVar11[5] = 0;
-    piVar11[6] = 0;
-    uVar4 = (unsigned __int64)(unsigned int)piVar11[3];
-    uVar9 = uVar4 + uVar9;
-    if (uVar4 != (uVar9 & 0xffffffff)) {
-      do {
-        puVar5 = (unsigned int *)uVar4;
-        *puVar5 = 0;
-        if ((unsigned int *)piVar11[5] == (unsigned int *)0x0) {
-          piVar11[4] = (int)puVar5;
-        }
-        else {
-          *(unsigned int *)piVar11[5] = puVar5;
-        }
-        piVar11[5] = (int)puVar5;
-        uVar4 = uVar4 + param_3;
-        piVar11[6] = piVar11[6] + 1;
-      } while ((uVar4 & 0xffffffff) != (uVar9 & 0xffffffff));
-    }
-  }
-  else {
-    iVar1 = fn_82FA6430(piVar11[3],uVar9);
-    piVar11[0x10] = iVar1;
-    if (iVar1 == 0) {
-      fn_82FA54B8(piVar11);
-      RtlLeaveCriticalSection(piVar11 + 9);
-      return -1;
-    }
-    iVar1 = fn_82FA6428();
-    piVar11[0x13] = piVar11[0x13] - iVar1;
-  }
-  piVar11[1] = (int)param_3;
-  *piVar11 = iVar8;
-  piVar11[0x11] = iVar7;
-  iRam8326420c = iRam8326420c + 1;
-  RtlLeaveCriticalSection(piVar11 + 9);
-  return lVar6;
+    node->next = 0;
+    if (!list->tail)
+        list->head = node;
+    else
+        list->tail->next = node;
+    list->tail = node;
+    list->count++;
 }
 
+static __forceinline void initList(List_82FA5538 *list)
+{
+    list->head = 0;
+    list->tail = 0;
+    list->count = 0;
+}
+
+int fn_82FA5538(char *memory, unsigned int size, unsigned int stride, unsigned int flags,
+                unsigned int alignment)
+{
+    unsigned int mode = flags & 3;
+    unsigned int count;
+    Pool_82FA5538 *pool;
+    int index;
+    if (!mode) {
+        if (!memory)
+            return -1;
+    } else if (mode != 1 && mode != 2 && mode != 3)
+        return -1;
+    if (lbl_8326420C < lbl_83264208) {
+        pool = lbl_83264210;
+        for (index = 0; index < lbl_83264208; index++, pool++) {
+            RtlEnterCriticalSection(pool->lock);
+            if (!pool->count)
+                break;
+            RtlLeaveCriticalSection(pool->lock);
+        }
+
+    } else
+        return -1;
+    if (index >= lbl_83264208)
+        return -1;
+    count = size / stride;
+    size = count * stride;
+    if (!memory) {
+        switch (mode) {
+        case 1:
+            if (size + alignment)
+                pool->allocation = fn_8306C068(size + alignment);
+
+            pool->data = pool->allocation;
+            if (!pool->data) {
+                RtlLeaveCriticalSection(pool->lock);
+                return -1;
+            }
+            if (alignment) {
+                unsigned int rem = (unsigned int)pool->data % alignment;
+                if (rem)
+                    pool->data = pool->data - rem + alignment;
+            }
+            break;
+        case 2:
+            if (size + alignment)
+                pool->allocation = fn_8306C118(0, size + alignment, 0x20001000, 0x40);
+
+            pool->data = pool->allocation;
+            if (!pool->data) {
+                RtlLeaveCriticalSection(pool->lock);
+                return -1;
+            }
+            if (alignment) {
+                unsigned int rem = (unsigned int)pool->data % alignment;
+                if (rem)
+                    pool->data = pool->data - rem + alignment;
+            }
+            break;
+        case 3:
+            if (size) {
+                pool->data = fn_8306C1C8(size + 16, -1, alignment, 4);
+                if (!pool->data) {
+                    RtlLeaveCriticalSection(pool->lock);
+                    return -1;
+                }
+            }
+            break;
+        }
+        pool->state |= 0x80000000;
+    } else {
+        pool->data = memory;
+        pool->state &= 0x7fffffff;
+    }
+    pool->flags = flags;
+    pool->available = size;
+    if ((flags & 8) == 8) {
+        char *p, *end;
+        initList(&pool->freeList);
+        p = pool->data;
+        end = p + size;
+        for (; p != end; p += stride)
+            append(&pool->freeList, (Node_82FA5538 *)p);
+    } else {
+        pool->heap = fn_82FA6430(pool->data, size);
+        if (!pool->heap) {
+            fn_82FA54B8(pool);
+            RtlLeaveCriticalSection(pool->lock);
+            return -1;
+        }
+        pool->available -= fn_82FA6428(pool->heap);
+    }
+    pool->stride = stride;
+    pool->alignment = alignment;
+    pool->count = count;
+    ++lbl_8326420C;
+    RtlLeaveCriticalSection(pool->lock);
+    return index;
+}
