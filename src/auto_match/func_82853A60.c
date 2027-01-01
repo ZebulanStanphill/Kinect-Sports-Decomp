@@ -1,45 +1,90 @@
-extern int fn_82630750();
-extern int fn_826308A0();
-extern unsigned int uStack_38;
+typedef struct {
+    void *resource;
+    unsigned address;
+} Binding;
 
+typedef struct {
+    char pad[48];
+    Binding *bindings;
+    unsigned active;
+    int reserved;
+} Table;
 
-void fn_82853A60(int param_1,int param_2,int param_3)
+typedef struct {
+    char pad[64];
+    Table *tables;
+} Resources;
 
+typedef struct {
+    char pad[72];
+    Resources *resources;
+} Context;
+
+typedef struct {
+    unsigned header[2], index, offset, size, mode, format, stride, type;
+} Command;
+
+typedef struct {
+    unsigned __int64 dirty;
+    char gap[0x778];
+    float constants[512][4];
+} Device;
+
+typedef struct {
+    int pad;
+    Device *device;
+    char gap[0x94];
+    unsigned slot;
+    char gap2[0x6940 - 0xa0];
+    void *bound;
+} State;
+
+typedef union {
+    unsigned words[4];
+    float values[4];
+
+    struct {
+        unsigned address, zero;
+        unsigned tag : 12;
+        unsigned mode : 1;
+        unsigned format : 3;
+        unsigned unused : 2;
+        unsigned stride : 6;
+        unsigned reserved : 5;
+        unsigned type : 3;
+    } bits;
+} Fetch;
+
+extern void fn_826308A0(Device *, int, void *, int);
+extern void fn_82630750(Device *, int, void *, int);
+
+void fn_82853A60(State *state, Command *cmd, Context *ctx)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned __int64 *puVar8;
-  int iVar9;
-  unsigned int uStack_38;
-  
-  iVar9 = *(int *)(param_2 + 8) * 0x3c + *(int *)(*(int *)(param_3 + 0x48) + 0x40);
-  iVar1 = *(int *)(iVar9 + 0x34);
-  if (*(int *)(param_1 + 0x6940) != 0) {
-    fn_826308A0(*(unsigned int *)(param_1 + 4),0,*(int *)(param_1 + 0x6940),0);
-  }
-  iVar1 = iVar1 * 8;
-  uVar2 = *(unsigned int *)(param_2 + 0x14);
-  uVar3 = *(unsigned int *)(param_2 + 0x18);
-  uVar4 = *(unsigned int *)(param_2 + 0x1c);
-  uVar5 = *(unsigned int *)(param_2 + 0x10);
-  uVar6 = *(unsigned int *)(param_1 + 0x9c);
-  uVar7 = *(unsigned int *)(param_2 + 0x20);
-  puVar8 = *(unsigned __int64 **)(param_1 + 4);
-  *(unsigned int *)((int)puVar8 + uVar6 * 0x10 + 0x784) = 0x4b000000;
-  *(unsigned int *)(puVar8 + (uVar6 + 0x78) * 2) = 0x40000000;
-  *(unsigned int *)(puVar8 + uVar6 * 2 + 0xf1) =
-       (((uVar2 & 1) << 3 | 0x4b00 | uVar3 & 7) << 8 | uVar4 & 0x3f) << 8 | uVar7 & 7 |
-       uStack_38 & 0xc0f8;
-  *(unsigned int *)((int)puVar8 + uVar6 * 0x10 + 0x78c) = uVar5 & 0x7fffff | 0x4b000000;
-  *puVar8 = 0x8000000000000000U >> ((unsigned __int64)(uVar6 >> 2) & 0x7f) | *puVar8;
-  fn_82630750(*(unsigned int *)(param_1 + 4),0,*(unsigned int *)(*(int *)(iVar9 + 0x30) + iVar1),0
-                   );
-  *(unsigned int *)(param_1 + 0x6940) = *(unsigned int *)(*(int *)(iVar9 + 0x30) + iVar1);
-  return;
+    Table *table = &ctx->resources->tables[cmd->index];
+    unsigned index = table->active;
+    Device *device;
+    unsigned slot, address;
+    /* The hardware descriptor leaves the two reserved fields untouched. */
+    Fetch fetch;
+    if (state->bound)
+        fn_826308A0(state->device, 0, state->bound, 0);
+    address = table->bindings[index].address + cmd->offset;
+    address = (address & 0x1ffffffc) + (((address >> 20) + 0x200) & 0x1000);
+    fetch.words[0] = 0x40000000 | (address >> 2);
+    fetch.words[1] = 0x4b000000;
+    fetch.bits.tag = 0x4b0;
+    fetch.bits.mode = cmd->mode;
+    fetch.bits.format = cmd->format;
+    fetch.bits.stride = cmd->stride;
+    fetch.bits.type = cmd->type;
+    fetch.words[3] = 0x4b000000 | (cmd->size & 0x7fffff);
+    slot = state->slot;
+    device = state->device;
+    device->constants[slot][0] = fetch.values[0];
+    device->constants[slot][1] = fetch.values[1];
+    device->constants[slot][2] = fetch.values[2];
+    device->constants[slot][3] = fetch.values[3];
+    device->dirty |= 0x8000000000000000ui64 >> ((int)(slot >> 2));
+    fn_82630750(state->device, 0, table->bindings[index].resource, 0);
+    state->bound = table->bindings[index].resource;
 }
-

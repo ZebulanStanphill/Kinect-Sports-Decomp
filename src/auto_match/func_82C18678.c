@@ -1,155 +1,86 @@
-extern int fn_82F691F0();
-extern int fn_82F6A544();
-extern int fn_82F6A590();
 
+typedef struct Format_82C18678 {
+    char pad[0x22];
+    unsigned short channels;
+} Format_82C18678;
 
-void fn_82C18678(unsigned __int64 param_1,__int64 param_2,__int64 param_3,__int64 param_4)
+typedef struct Mixer_82C18678 {
+    Format_82C18678 *format;
+    char pad[0x15c];
+    int enabled;
+    int pad164;
+    int channels;
+    char pad16c[8];
+    float **matrix;
+    char pad178[8];
+    float *scratch;
+    char pad184[0x24];
+    int surround;
+} Mixer_82C18678;
 
+extern void *memset(void *, int, unsigned int);
+
+int fn_82C18678(Mixer_82C18678 *self, const float *inData, int frames, float *outData)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  float fVar15;
-  float fVar16;
-  float fVar17;
-  float fVar18;
-  float *pfVar19;
-  int *piVar20;
-  int iVar21;
-  __int64 lVar22;
-  int iVar23;
-  float *pfVar24;
-  
-  piVar20 = (int *)fn_82F6A544();
-  iVar23 = piVar20[0x5a];
-  if (piVar20[0x58] != 0) {
-    if (piVar20[0x6a] != 0) {
-      iVar23 = 6;
+    const float *src = inData;
+    float *dst = outData;
+    int inputs = self->format->channels;
+    int outputs = self->channels;
+    float *buffer = self->scratch;
+    int i, j, k;
+    if (!self->enabled)
+        return 0;
+    if (self->surround)
+        outputs = 6;
+    if (inputs == 6 && outputs == 2) {
+        float l0 = self->matrix[0][0];
+        float l1 = self->matrix[0][1];
+        float l2 = self->matrix[0][2];
+        float l3 = self->matrix[0][3];
+        float l4 = self->matrix[0][4];
+        float l5 = self->matrix[0][5];
+        float r0 = self->matrix[1][0];
+        float r1 = self->matrix[1][1];
+        float r2 = self->matrix[1][2];
+        float r3 = self->matrix[1][3];
+        float r4 = self->matrix[1][4];
+        float r5 = self->matrix[1][5];
+        for (i = 0; i < frames; i++) {
+            float s0 = src[0];
+            float s1 = src[1];
+            float s2 = src[2];
+            float s3 = src[3];
+            float s4 = src[4];
+            float s5 = src[5];
+            dst[0] = s0 * l0 + (s1 * l1 + (s2 * l2 + (s3 * l3 + (s4 * l4 + (s5 * l5)))));
+            dst[1] = s0 * r0 + (s1 * r1 + (s2 * r2 + (s3 * r3 + (s4 * r4 + (s5 * r5)))));
+            src += 6;
+            dst += 2;
+        }
+    } else if (inputs >= outputs) {
+        for (i = 0; i < frames; i++) {
+            memset(buffer, 0, outputs * sizeof(float));
+            for (j = 0; j < outputs; j++)
+                for (k = 0; k < inputs; k++)
+                    buffer[j] += self->matrix[j][k] * src[k];
+            for (j = 0; j < outputs; j++)
+                dst[j] = buffer[j];
+            src += inputs;
+            dst += outputs;
+        }
+    } else {
+        src += (frames - 1) * inputs;
+        dst += (frames - 1) * outputs;
+        for (i = frames - 1; i >= 0; i--) {
+            memset(buffer, 0, outputs * sizeof(float));
+            for (j = 0; j < outputs; j++)
+                for (k = 0; k < inputs; k++)
+                    buffer[j] += self->matrix[j][k] * src[k];
+            for (j = 0; j < outputs; j++)
+                dst[j] = buffer[j];
+            src -= inputs;
+            dst -= outputs;
+        }
     }
-    iVar21 = (int)param_3;
-    if ((*(unsigned short *)(*piVar20 + 0x22) == 6) && (iVar23 == 2)) {
-      lVar22 = 0;
-      pfVar19 = *(float **)piVar20[0x5d];
-      pfVar24 = (float *)((unsigned int *)piVar20[0x5d])[1];
-      fVar1 = *pfVar19;
-      fVar2 = pfVar19[1];
-      fVar3 = pfVar19[2];
-      fVar4 = pfVar19[3];
-      fVar5 = pfVar19[4];
-      fVar6 = pfVar19[5];
-      fVar7 = *pfVar24;
-      fVar8 = pfVar24[1];
-      fVar9 = pfVar24[2];
-      fVar10 = pfVar24[3];
-      fVar11 = pfVar24[4];
-      fVar12 = pfVar24[5];
-      if (3 < iVar21) {
-        do {
-          pfVar19 = (float *)param_2;
-          fVar13 = pfVar19[4];
-          fVar14 = pfVar19[5];
-          fVar15 = pfVar19[3];
-          fVar16 = pfVar19[2];
-          fVar17 = pfVar19[1];
-          fVar18 = *pfVar19;
-          pfVar24 = (float *)param_4;
-          *pfVar24 = fVar18 * fVar1 +
-                     fVar17 * fVar2 +
-                     fVar16 * fVar3 + fVar15 * fVar4 + fVar14 * fVar6 + fVar13 * fVar5;
-          pfVar24[1] = fVar18 * fVar7 +
-                       fVar17 * fVar8 +
-                       fVar16 * fVar9 + fVar15 * fVar10 + fVar14 * fVar12 + fVar13 * fVar11;
-          fVar13 = pfVar19[0xb];
-          fVar14 = pfVar19[9];
-          fVar15 = pfVar19[8];
-          fVar16 = pfVar19[10];
-          fVar17 = pfVar19[6];
-          fVar18 = pfVar19[7];
-          pfVar24[2] = fVar17 * fVar1 +
-                       fVar18 * fVar2 +
-                       fVar15 * fVar3 + fVar14 * fVar4 + fVar13 * fVar6 + fVar16 * fVar5;
-          pfVar24[3] = fVar17 * fVar7 +
-                       fVar18 * fVar8 +
-                       fVar15 * fVar9 + fVar14 * fVar10 + fVar13 * fVar12 + fVar16 * fVar11;
-          fVar13 = pfVar19[0x11];
-          fVar14 = pfVar19[0xf];
-          fVar15 = pfVar19[0xe];
-          fVar16 = pfVar19[0x10];
-          fVar17 = pfVar19[0xc];
-          fVar18 = pfVar19[0xd];
-          pfVar24[4] = fVar17 * fVar1 +
-                       fVar18 * fVar2 +
-                       fVar15 * fVar3 + fVar14 * fVar4 + fVar13 * fVar6 + fVar16 * fVar5;
-          pfVar24[5] = fVar17 * fVar7 +
-                       fVar18 * fVar8 +
-                       fVar15 * fVar9 + fVar14 * fVar10 + fVar13 * fVar12 + fVar16 * fVar11;
-          fVar13 = pfVar19[0x17];
-          fVar14 = pfVar19[0x15];
-          fVar15 = pfVar19[0x14];
-          fVar16 = pfVar19[0x16];
-          fVar17 = pfVar19[0x12];
-          fVar18 = pfVar19[0x13];
-          param_2 = param_2 + 0x60;
-          pfVar24[6] = fVar17 * fVar1 +
-                       fVar18 * fVar2 +
-                       fVar15 * fVar3 + fVar14 * fVar4 + fVar13 * fVar6 + fVar16 * fVar5;
-          pfVar24[7] = fVar17 * fVar7 +
-                       fVar18 * fVar8 +
-                       fVar15 * fVar9 + fVar14 * fVar10 + fVar13 * fVar12 + fVar16 * fVar11;
-          lVar22 = lVar22 + 4;
-          param_4 = param_4 + 0x20;
-        } while ((int)lVar22 < iVar21 + -3);
-      }
-      if ((int)lVar22 < iVar21) {
-        param_3 = param_3 - lVar22;
-        param_2 = param_2 + -4;
-        param_4 = param_4 + -4;
-        do {
-          iVar23 = (int)param_2;
-          fVar13 = *(float *)(iVar23 + 0x14);
-          fVar14 = *(float *)(iVar23 + 4);
-          fVar15 = *(float *)(iVar23 + 8);
-          fVar16 = *(float *)(iVar23 + 0xc);
-          fVar17 = *(float *)(iVar23 + 0x10);
-          param_2 = param_2 + 0x18;
-          fVar18 = *(float *)param_2;
-          *(float *)((int)param_4 + 4) =
-               fVar14 * fVar1 +
-               fVar15 * fVar2 + fVar16 * fVar3 + fVar17 * fVar4 + fVar18 * fVar6 + fVar13 * fVar5;
-          param_4 = param_4 + 8;
-          *(float *)param_4 =
-               fVar14 * fVar7 +
-               fVar15 * fVar8 + fVar16 * fVar9 + fVar17 * fVar10 + fVar18 * fVar12 + fVar13 * fVar11
-          ;
-          param_3 = param_3 + -1;
-        } while (param_3 != 0);
-        fn_82F6A590(0);
-        return;
-      }
-    }
-    else if ((int)(unsigned int)*(unsigned short *)(*piVar20 + 0x22) < iVar23) {
-      if (-1 < iVar21 + -1) {
-                    /* WARNING: Subroutine does not return */
-        fn_82F691F0(piVar20[0x60],0,iVar23 << 2);
-      }
-    }
-    else if (0 < iVar21) {
-                    /* WARNING: Subroutine does not return */
-      fn_82F691F0(piVar20[0x60],0,iVar23 << 2);
-    }
-  }
-  fn_82F6A590(0);
-  return;
+    return 0;
 }
-

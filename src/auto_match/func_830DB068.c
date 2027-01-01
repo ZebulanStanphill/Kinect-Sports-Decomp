@@ -1,292 +1,265 @@
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_c8;
-extern int fn_82C75948();
-extern int fn_830DBB28();
-extern unsigned int iStack00000014;
-extern unsigned int lbl_83232474;
-extern unsigned int uStack_9c;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_d8;
-extern unsigned int uStack_e0;
-extern unsigned int uStack_e4;
-extern unsigned int uStack_e8;
-extern unsigned int uStack_ec;
-extern V16 vectorSplatHalfWord();
-extern void *memcpy(void *, const void *, unsigned int);
+#include "xdk/vectorintrinsics.h"
 
+extern void __dcbt(int offset, const void *base);
+extern void __dcbz128(int offset, void *base);
+extern int lbl_83232474;
 
-unsigned __int64 fn_830DB068(int param_1,int param_2,int param_3)
+typedef unsigned __int64 BlockInfo_830DB068;
 
+typedef struct {
+    int mult, add;
+    int reserved[3];
+} Quant_830DB068;
+
+typedef struct {
+    unsigned short *codes;
+    unsigned char *counts;
+    unsigned short *secondaryCodes;
+    unsigned char *secondaryCounts;
+} Stream_830DB068;
+
+typedef struct {
+    unsigned int mvIndex, index;
+    unsigned int offset[2];
+    unsigned short y, x;
+    Stream_830DB068 stream;
+    short *subBlock, *block;
+    unsigned char *scratch;
+} BlockState_830DB068;
+
+typedef struct Picture_830DB068 Picture_830DB068;
+typedef void (*Transform_830DB068)(Picture_830DB068 *, Quant_830DB068 *, unsigned int, BlockState_830DB068 *,
+                                   short *);
+
+struct Picture_830DB068 {
+    unsigned char pad0[0x32];
+    unsigned short width, height;
+    unsigned char pad36[0x4a - 0x36];
+    unsigned short lumaStride, chromaStride;
+    unsigned char pad4e[0x5a - 0x4e];
+    unsigned short stride[2];
+    unsigned char pad5e[0xa8 - 0x5e];
+    unsigned char mask[64];
+    unsigned char pade8[0x140 - 0xe8];
+    unsigned char pattern[16];
+    unsigned char pad150[0x184 - 0x150];
+    Quant_830DB068 *quant;
+    unsigned char pad188[0x1ac - 0x188];
+    short *block;
+    unsigned char pad1b0[0x1bc - 0x1b0];
+    unsigned char *scan;
+    unsigned char pad1c0[0x230 - 0x1c0];
+    unsigned char *planes[6];
+    unsigned char pad248[0x268 - 0x248];
+    short *subBlock;
+    unsigned char pad26c[0x27c - 0x26c];
+    Transform_830DB068 transform[17];
+    unsigned char pad2c0[0x3c0 - 0x2c0];
+    void (*write)(short *, unsigned char *, int);
+    unsigned char pad3c4[0x48c - 0x3c4];
+    unsigned char *scratch;
+    unsigned char pad490[0x520 - 0x490];
+    BlockInfo_830DB068 *info;
+    unsigned char pad524[0x558 - 0x524];
+    unsigned int field;
+    unsigned char pad55c[0x5c0 - 0x55c];
+    Stream_830DB068 slices[16];
+};
+
+typedef struct {
+    unsigned int flags;
+    unsigned char pad[20];
+} Macroblock_830DB068;
+
+typedef struct {
+    unsigned char pad0[0xdc];
+    unsigned int yOffset, uvOffset, yStep, uvStep;
+    unsigned char padec[0x110 - 0xec];
+    Macroblock_830DB068 *blocks;
+    unsigned char pad114[0xec0 - 0x114];
+    unsigned char *y, *u, *v, *referenceY, *referenceU, *referenceV;
+    unsigned char paded8[0xee4 - 0xed8];
+    unsigned char *alternateY;
+    unsigned char padee8[0x56f8 - 0xee8];
+    unsigned short *codes, *secondaryCodes;
+    unsigned int reserved;
+    unsigned char *counts, *secondaryCounts;
+} Decoder_830DB068;
+
+extern int fn_82C75948(Picture_830DB068 *, const unsigned char *, const unsigned char *,
+                       const Quant_830DB068 *, BlockState_830DB068 *);
+extern void fn_830DBB28(short *, short *);
+
+static __forceinline void prefetch(unsigned char *base, int stride)
 {
-  unsigned char bVar1;
-  unsigned short uVar2;
-  int iVar3;
-  short *psVar4;
-  unsigned __int64 uVar5;
-  unsigned int *puVar6;
-  unsigned short uVar7;
-  unsigned short uVar8;
-  unsigned short uVar9;
-  unsigned __int64 in_r0;
-  unsigned int uVar10;
-  unsigned __int64 *puVar11;
-  unsigned __int64 *puVar12;
-  unsigned __int64 uVar13;
-  unsigned __int64 uVar14;
-  int iVar15;
-  unsigned __int64 uVar16;
-  unsigned __int64 uVar17;
-  __int64 lVar18;
-  unsigned int uVar19;
-  unsigned short *puVar20;
-  unsigned __int64 uVar21;
-  unsigned __int64 uVar22;
-  unsigned __int64 uVar23;
-  unsigned __int64 uVar24;
-  int iVar25;
-  __int64 lVar26;
-  unsigned char in_vs32 [16];
-  unsigned int uVar27;
-  unsigned int uVar28;
-  unsigned int uVar29;
-  unsigned int uVar30;
-  int iStack00000014;
-  unsigned int *puStack_f0;
-  unsigned int uStack_ec;
-  unsigned int uStack_e8;
-  unsigned int uStack_e4;
-  unsigned int uStack_e0;
-  unsigned int uStack_d8;
-  unsigned int auStack_c8 [2];
-  unsigned int auStack_c0 [4];
-  int aiStack_b0 [4];
-  unsigned int uStack_a0;
-  unsigned int uStack_9c;
-  
-  uStack_ec = *(int *)(param_1 + 0xec4) + *(int *)(param_1 + 0xe0);
-  uStack_e8 = *(int *)(param_1 + 0xec8) + *(int *)(param_1 + 0xe0);
-  puStack_f0 = *(unsigned int **)(param_1 + 0x110);
-  puVar12 = *(unsigned __int64 **)(param_2 + 0x520);
-  uStack_e4 = *(int *)(param_1 + 0xec0) + *(int *)(param_1 + 0xdc);
-  *(unsigned int *)(param_3 + 0x14) = *(unsigned int *)(param_1 + 0x56f8);
-  *(unsigned int *)(param_3 + 0x18) = *(unsigned int *)(param_1 + 0x5704);
-  *(unsigned int *)(param_3 + 0x24) = *(unsigned int *)(param_2 + 0x268);
-  *(unsigned int *)(param_3 + 0x28) = *(unsigned int *)(param_2 + 0x1ac);
-  *(unsigned int *)(param_3 + 0x2c) = *(unsigned int *)(param_2 + 0x48c);
-  *(unsigned int *)(param_3 + 0x24) = *(unsigned int *)(param_2 + 0x268);
-  *(unsigned int *)(param_3 + 0x28) = *(unsigned int *)(param_2 + 0x1ac);
-  *(unsigned int *)(param_3 + 0x2c) = *(unsigned int *)(param_2 + 0x48c);
-  uVar7 = *(unsigned short *)(param_2 + 0x34) >> 1;
-  uVar8 = *(unsigned short *)(param_2 + 0x32) >> 1;
-  uStack_d8 = 0;
-  iStack00000014 = param_1;
-  if (uVar7 != 0) {
-    do {
-      uVar24 = (unsigned __int64)uStack_e4;
-      uVar23 = (unsigned __int64)uStack_ec;
-      uVar22 = (unsigned __int64)uStack_e8;
-      uStack_e0 = 0;
-      puVar11 = puVar12;
-      if (uVar8 != 0) {
-        do {
-          puVar12 = puVar11 + 1;
-          uVar16 = *puVar11;
-          if ((*puStack_f0 & 0x700) == 0x400) goto LAB_830db540;
-          aiStack_b0[0] = (int)uVar24;
-          uStack_a0 = (unsigned int)uVar23;
-          uVar17 = (unsigned __int64)*(unsigned short *)(param_2 + 0x4c);
-          uStack_9c = (unsigned int)uVar22;
-          aiStack_b0[1] = aiStack_b0[0] + 8;
-          auStack_c8[1] = (unsigned int)*(unsigned short *)(param_2 + 0x4c);
-          uVar21 = uVar16 >> 0x30 & 0x3f;
-          lVar26 = ((uVar16 >> 0x38 & 0x3f) + (uVar16 >> 0x38 & 0x3f) * 4) * 4 +
-                   (unsigned __int64)*(unsigned int *)(param_2 + 0x184);
-          uVar13 = (unsigned __int64)*(unsigned short *)(param_2 + 0x4a);
-          if ((*puStack_f0 & 0x10000) == 0) {
-            uVar5 = uVar13 << 3;
-            uVar14 = uVar13;
-          }
-          else {
-            uVar14 = uVar13 << 1;
-            uVar5 = uVar13;
-          }
-          aiStack_b0[2] = (int)(uVar5 + uVar24);
-          aiStack_b0[3] = aiStack_b0[2] + 8;
-          auStack_c8[0] = (unsigned int)uVar14;
-          if (9 < lbl_83232474) goto switchD_830db218_caseD_4;
-          in_r0 = (unsigned __int64)*(unsigned int *)(lbl_83232474 * 4 + -0x7cf24de4);
-          switch(lbl_83232474) {
-          case 0:
-          case 8:
-            lVar18 = uVar24 + 0x80;
-            dataCacheBlockTouch(lVar18);
-            dataCacheBlockTouch(uVar14 + lVar18);
-            dataCacheBlockTouch(uVar14 * 2 + lVar18);
-            dataCacheBlockTouch(uVar14 * 3 + lVar18);
-            dataCacheBlockTouch(uVar14 * 4 + lVar18);
-            dataCacheBlockTouch(uVar14 * 5 + lVar18);
-            dataCacheBlockTouch(uVar14 * 6 + lVar18);
-            dataCacheBlockTouch(uVar14 * 7 + lVar18);
-            break;
-          case 1:
-          case 9:
-            lVar18 = uVar5 + uVar24 + 0x80;
-            dataCacheBlockTouch(lVar18);
-            dataCacheBlockTouch(uVar14 + lVar18);
-            dataCacheBlockTouch(uVar14 * 2 + lVar18);
-            dataCacheBlockTouch(uVar14 * 3 + lVar18);
-            dataCacheBlockTouch(uVar14 * 4 + lVar18);
-            dataCacheBlockTouch(uVar14 * 5 + lVar18);
-            dataCacheBlockTouch(uVar14 * 6 + lVar18);
-            dataCacheBlockTouch(uVar14 * 7 + lVar18);
-            break;
-          case 2:
-            uVar13 = uVar23;
-            goto LAB_830db2f8;
-          case 3:
-            uVar13 = uVar22;
-LAB_830db2f8:
-            lVar18 = uVar13 + 0x80;
-            dataCacheBlockTouch(lVar18);
-            dataCacheBlockTouch(uVar17 + lVar18);
-            dataCacheBlockTouch(uVar17 * 2 + lVar18);
-            dataCacheBlockTouch(uVar17 * 3 + lVar18);
-            dataCacheBlockTouch(uVar17 * 4 + lVar18);
-            dataCacheBlockTouch(uVar17 * 5 + lVar18);
-            dataCacheBlockTouch(uVar17 * 6 + lVar18);
-            dataCacheBlockTouch(uVar17 * 7 + lVar18);
-          }
-switchD_830db218_caseD_4:
-          uVar19 = lbl_83232474 + 1;
-          iVar25 = 0;
-          lbl_83232474 = uVar19 + (((int)uVar19 >> 4) +
-                                  (unsigned int)((int)uVar19 < 0 && (uVar19 & 0xf) != 0)) * -0x10;
-          do {
-            if ((uVar21 & 1) != 0) {
-              if ((uVar16 >> 0x2c & 7) == 0) {
-                iVar3 = *(int *)(param_2 + 0x1bc);
-                iVar15 = 0;
-                uVar27 = *(unsigned int *)lVar26;
-                uVar28 = ((unsigned int *)lVar26)[1];
-                uVar19 = 0;
-                uVar10 = 0;
-                psVar4 = *(short **)(param_3 + 0x28);
-                uVar17 = ZEXT48(psVar4);
-                bVar1 = **(unsigned char **)(param_3 + 0x18);
-                uVar13 = (unsigned __int64)bVar1;
-                puVar20 = *(unsigned short **)(param_3 + 0x14);
-                *(unsigned char **)(param_3 + 0x18) = *(unsigned char **)(param_3 + 0x18) + 1;
-                dataCacheBlockClearToZero(uVar17);
-                if (uVar13 < 0x80) {
-                  if (bVar1 != 0) {
-                    do {
-                      uVar2 = *puVar20;
-                      puVar20 = puVar20 + 1;
-                      uVar10 = (uVar2 & 0x3f) + iVar15 & 0x3f;
-                      uVar9 = uVar2 >> 7 & 1;
-                      bVar1 = *(unsigned char *)(uVar10 + iVar3);
-                      iVar15 = uVar10 + 1;
-                      uVar10 = *(unsigned char *)((unsigned int)bVar1 + param_2 + 0xa8) | uVar19;
-                      psVar4[bVar1] =
-                           ((uVar2 >> 8) * (short)uVar27 + (short)uVar28 ^ -uVar9) + uVar9;
-                      uVar13 = uVar13 - 1;
-                      uVar19 = uVar10;
-                    } while (uVar13 != 0);
-                  }
-                  *(unsigned short **)(param_3 + 0x14) = puVar20;
-                }
-                else {
-                  uVar10 = fn_82C75948(param_2,iVar3,param_2 + 0xa8,lVar26,param_3);
-                }
-                if (uVar10 == 0) {
-                  auStack_c0[0] = ((*psVar4 + 1 >> 1) + (int)*psVar4) * 3 + 0x10 >> 5 & 0xffff;
-                  iVar3 = (int)in_r0;
-                  puVar6 = (unsigned int *)((int)auStack_c0 + iVar3 & 0xfffffff0);
-                  uVar27 = *puVar6;
-                  uVar28 = puVar6[1];
-                  uVar29 = puVar6[2];
-                  uVar30 = puVar6[3];{ V16 _vt0 = vectorSplatHalfWord(in_vs32,1); memcpy(in_vs32, &_vt0, 16); }
-                  puVar6 = (unsigned int *)((int)auStack_c0 + iVar3 & 0xfffffff0);
-                  *puVar6 = uVar27;
-                  puVar6[1] = uVar28;
-                  puVar6[2] = uVar29;
-                  puVar6[3] = uVar30;
-                  puVar6 = (unsigned int *)(iVar3 + (int)psVar4 & 0xfffffff0);
-                  *puVar6 = uVar27;
-                  puVar6[1] = uVar28;
-                  puVar6[2] = uVar29;
-                  puVar6[3] = uVar30;
-                  puVar6 = (unsigned int *)((unsigned int)(psVar4 + 8) & 0xfffffff0);
-                  *puVar6 = uVar27;
-                  puVar6[1] = uVar28;
-                  puVar6[2] = uVar29;
-                  puVar6[3] = uVar30;
-                  puVar6 = (unsigned int *)((unsigned int)(psVar4 + 0x10) & 0xfffffff0);
-                  *puVar6 = uVar27;
-                  puVar6[1] = uVar28;
-                  puVar6[2] = uVar29;
-                  puVar6[3] = uVar30;
-                  puVar6 = (unsigned int *)((unsigned int)(psVar4 + 0x18) & 0xfffffff0);
-                  *puVar6 = uVar27;
-                  puVar6[1] = uVar28;
-                  puVar6[2] = uVar29;
-                  puVar6[3] = uVar30;
-                  puVar6 = (unsigned int *)((unsigned int)(psVar4 + 0x20) & 0xfffffff0);
-                  *puVar6 = uVar27;
-                  puVar6[1] = uVar28;
-                  puVar6[2] = uVar29;
-                  puVar6[3] = uVar30;
-                  puVar6 = (unsigned int *)((unsigned int)(psVar4 + 0x28) & 0xfffffff0);
-                  *puVar6 = uVar27;
-                  puVar6[1] = uVar28;
-                  puVar6[2] = uVar29;
-                  puVar6[3] = uVar30;
-                  puVar6 = (unsigned int *)((unsigned int)(psVar4 + 0x30) & 0xfffffff0);
-                  *puVar6 = uVar27;
-                  puVar6[1] = uVar28;
-                  puVar6[2] = uVar29;
-                  puVar6[3] = uVar30;
-                  puVar6 = (unsigned int *)((unsigned int)(psVar4 + 0x38) & 0xfffffff0);
-                  *puVar6 = uVar27;
-                  puVar6[1] = uVar28;
-                  puVar6[2] = uVar29;
-                  puVar6[3] = uVar30;
-                }
-                else {
-                  fn_830DBB28(uVar17,uVar17);
-                }
-              }
-              else {
-                uVar17 = (unsigned __int64)*(unsigned int *)(param_3 + 0x24);
-                uVar13 = uVar16 >> 0x28 & 0xf;
-                (**(int (***)())((((unsigned int)(uVar16 >> 0x2c) & 6) +
-                              (unsigned int)*(unsigned char *)((int)uVar13 + param_2 + 0x140) + 0x9e) * 4 + param_2))
-                          (param_2,lVar26,uVar13,param_3);
-              }
-              (**(int (***)())(param_2 + 0x3c0))(uVar17,aiStack_b0[iVar25],auStack_c8[iVar25 >> 2]);
-              param_1 = iStack00000014;
-            }
-            iVar25 = iVar25 + 1;
-            uVar21 = uVar21 >> 1;
-            uVar16 = uVar16 << 8;
-          } while (iVar25 < 6);
-LAB_830db540:
-          puStack_f0 = puStack_f0 + 6;
-          uVar24 = uVar24 + 0x10;
-          uStack_e0 = uStack_e0 + 1;
-          uVar23 = uVar23 + 8;
-          uVar22 = uVar22 + 8;
-          puVar11 = puVar12;
-        } while (uStack_e0 < uVar8);
-      }
-      uStack_d8 = uStack_d8 + 1;
-      uStack_ec = *(int *)(param_1 + 0xe8) + uStack_ec;
-      uStack_e8 = *(int *)(param_1 + 0xe8) + uStack_e8;
-      uStack_e4 = *(int *)(param_1 + 0xe4) + uStack_e4;
-    } while (uStack_d8 < uVar7);
-  }
-  return 0;
+    base += 128;
+    __dcbt(0, base);
+    __dcbt(stride, base);
+    __dcbt(2 * stride, base);
+    __dcbt(3 * stride, base);
+    __dcbt(4 * stride, base);
+    __dcbt(5 * stride, base);
+    __dcbt(6 * stride, base);
+    __dcbt(7 * stride, base);
 }
 
+// The extended run-level path reads the previous count byte.
+static __forceinline int readBlock(Picture_830DB068 *pic, Quant_830DB068 *q, BlockState_830DB068 *state,
+                                   short **out)
+{
+    short *block;
+    const unsigned char *scan = pic->scan;
+    const unsigned char *mask = pic->mask;
+    int index = 0;
+    int nonzero = 0;
+    int mult = q->mult;
+    int add = q->add;
+    int count = *state->stream.counts;
+    unsigned short *codes = state->stream.codes;
+    block = state->block;
+    state->stream.counts++;
+    *out = block;
+    __dcbz128(0, block);
+    if ((unsigned int)count >= 128) {
+        return fn_82C75948(pic, scan, mask, q, state);
+    } else {
+        int i;
+        for (i = 0; i < count; i++) {
+            unsigned short code = *codes++;
+            int run = code & 63;
+            int level = code >> 8;
+            int sign = -((code >> 7) & 1);
+            int pos, value;
+            index = (index + run) & 63;
+            pos = scan[index++];
+            value = ((level * mult + add) ^ sign) - sign;
+            nonzero |= mask[pos];
+            block[pos] = (short)value;
+        }
+        state->stream.codes = codes;
+    }
+    return nonzero;
+}
+
+static __forceinline short *decodeBlock(Picture_830DB068 *pic, Quant_830DB068 *q, BlockState_830DB068 *state,
+                                        BlockInfo_830DB068 info, unsigned int type)
+{
+    short *block;
+    if (type == 0) {
+        int nonzero = readBlock(pic, q, state, &block);
+        if (!nonzero) {
+            // With only a DC coefficient, every row has the same value.
+            __vector4 dc;
+            __vector4 *rows = (__vector4 *)block;
+            int value = block[0];
+            value += (value + 1) >> 1;
+            dc.u[0] = (unsigned short)((value * 3 + 16) >> 5);
+            dc = __vsplth(dc, 1);
+            rows[0] = dc;
+            rows[1] = dc;
+            rows[2] = dc;
+            rows[3] = dc;
+            rows[4] = dc;
+            rows[5] = dc;
+            rows[6] = dc;
+            rows[7] = dc;
+        } else {
+            fn_830DBB28(block, block);
+        }
+    } else {
+        unsigned int pattern = (unsigned int)(info >> 40) & 15;
+        unsigned int entry = (type & 6) + pic->pattern[pattern] - 1;
+        block = state->subBlock;
+        pic->transform[entry](pic, q, pattern, state, block);
+    }
+    return block;
+}
+
+int fn_830DB068(Decoder_830DB068 *dec, Picture_830DB068 *pic, BlockState_830DB068 *state)
+{
+    unsigned char *yRow = dec->y + dec->yOffset;
+    unsigned char *uRow = dec->u + dec->uvOffset;
+    unsigned char *vRow = dec->v + dec->uvOffset;
+    Macroblock_830DB068 *mb = dec->blocks;
+    int result = 0;
+    BlockInfo_830DB068 *metadata = pic->info;
+    unsigned int width, height, x, row;
+    state->stream.codes = dec->codes;
+    state->stream.counts = dec->counts;
+    state->subBlock = pic->subBlock;
+    state->block = pic->block;
+    state->scratch = pic->scratch;
+    // The original reloads all three buffer pointers here.
+    state->subBlock = pic->subBlock;
+    state->block = pic->block;
+    state->scratch = pic->scratch;
+    width = pic->width >> 1;
+    height = pic->height >> 1;
+    for (row = 0; row < height; row++) {
+        unsigned char *y = yRow, *u = uRow, *v = vRow;
+        for (x = 0; x < width; x++) {
+            BlockInfo_830DB068 meta = *metadata++;
+            unsigned int flags = mb->flags;
+            if ((flags & 0x700) != 0x400) {
+                Quant_830DB068 *q = &pic->quant[(unsigned int)(meta >> 56) & 63];
+                unsigned int cbp = (unsigned int)(meta >> 48) & 63;
+                unsigned char *dest[6];
+                int stride[2];
+                int line;
+                BlockInfo_830DB068 info = meta;
+                unsigned int coded = cbp;
+                int i;
+                dest[0] = y;
+                dest[1] = y + 8;
+                dest[4] = u;
+                dest[5] = v;
+                stride[1] = pic->chromaStride;
+                if (flags & 0x10000) {
+                    dest[2] = y + pic->lumaStride;
+                    line = pic->lumaStride * 2;
+                } else {
+                    dest[2] = y + pic->lumaStride * 8;
+                    line = pic->lumaStride;
+                }
+                dest[3] = dest[2] + 8;
+                stride[0] = line;
+                switch (lbl_83232474) {
+                case 0:
+                case 8:
+                    prefetch(dest[0], stride[0]);
+                    break;
+                case 1:
+                case 9:
+                    prefetch(dest[2], stride[0]);
+                    break;
+                case 2:
+                    prefetch(dest[4], stride[1]);
+                    break;
+                case 3:
+                    prefetch(dest[5], stride[1]);
+                    break;
+                }
+                lbl_83232474 = (lbl_83232474 + 1) % 16;
+                for (i = 0; i < 6; i++) {
+                    int plane = i >> 2;
+                    int present = (int)coded & 1;
+                    unsigned int type = (unsigned int)(info >> 44) & 7;
+                    if (present) {
+                        short *block = decodeBlock(pic, q, state, info, type);
+                        pic->write(block, dest[i], stride[plane]);
+                    }
+                    coded >>= 1;
+                    info <<= 8;
+                }
+            }
+            mb++;
+            y += 16;
+            u += 8;
+            v += 8;
+        }
+        yRow += dec->yStep;
+        uRow += dec->uvStep;
+        vRow += dec->uvStep;
+    }
+    return result;
+}

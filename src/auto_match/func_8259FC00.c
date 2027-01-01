@@ -1,94 +1,117 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef unsigned int uint;
+typedef unsigned __int64 uint64;
+typedef struct Device Device;
 
-extern unsigned int DAT_831c1d9c;
-extern unsigned int DAT_8327f8b8;
-extern unsigned int DAT_8327f9ac;
-extern void fn_82631578();
-extern void fn_82631920();
-extern void fn_82637B30();
-extern void fn_82639380();
-extern void fn_82639528();
-extern void fn_82639EA8();
-extern void fn_8263B758();
-extern int fn_8263CBB0();
+struct Device {
+    char pad00[16];
+    uint64 dirty[3];
+    char pad28[0x480 - 0x28];
+    uint sampler[6];
+    char pad498[0x2934 - 0x498];
+    uint depth;
+    uint pad2938;
+    uint blend;
+    uint pad2940[2];
+    uint mask;
+    char pad294c[0x29c0 - 0x294c];
+    uint flags;
+    char pad29c4[0x2ed8 - 0x29c4];
+    uint state;
+    char pad2edc[0x2f14 - 0x2edc];
+    uint enabled;
+};
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Desc {
+    uint format, type, usage, pool, samples, quality, width, height;
+} Desc;
 
-void fn_8259FC00(undefined8 param_1,void *param_2)
+typedef struct Viewport {
+    uint x, y, width, height;
+    float minZ, maxZ;
+} Viewport;
 
+extern void fn_8263B758(void *, int, Desc *);
+extern void fn_82639EA8(Device *, Viewport *);
+extern void fn_82637B30(Device *, int);
+extern void fn_8263CBB0(Device *, uint, void *, uint64);
+extern void fn_82639380(Device *, uint, uint);
+extern void fn_82639528(Device *, uint, uint);
+extern void fn_82631920(Device *, uint);
+extern void fn_82631578(Device *, uint);
+extern void fn_825A0300(const float *, const float *, Device *);
+extern void *fn_8263FB38(Device *, uint, void *, int, int, int, int, int, float, int, int);
+extern uint lbl_8327F940[];
+extern uint lbl_831C1CE8[];
+
+static __forceinline uint *word(Device *d, uint offset)
 {
-  void *pvVar2;
-  undefined8 uVar1;
-  void *pvVar3;
-  uint uVar4;
-  double dVar5;
-  undefined4 uStack_8c;
-  undefined4 uStack_80;
-  undefined4 uStack_7c;
-  undefined4 uStack_78;
-  undefined4 uStack_74;
-  float fStack_70;
-  undefined4 uStack_6c;
-  undefined1 auStack_60 [24];
-  uint uStack_48;
-  uint uStack_44;
-  
-  dVar5 = 0.0;
-  fn_8263B758(param_2,0,auStack_60);
-  fStack_70 = (float)dVar5;
-  uStack_80 = 0;
-  uStack_7c = 0;
-  uStack_6c = 0x3f800000;
-  uStack_8c = (undefined4)(longlong)((float)uStack_48 * 0.5);
-  uStack_78 = uStack_8c;
-  uStack_8c = (undefined4)(longlong)((float)uStack_44 * 0.5);
-  uStack_74 = uStack_8c;
-  pvVar2 = (void *)param_1;
-  fn_82639EA8(pvVar2,&uStack_80);
-  *(undefined4 *)((int)pvVar2 + 0x2f14) = 0;
-  *(uint *)((int)pvVar2 + 0x2934) = *(uint *)((int)pvVar2 + 0x2934) & 0xfffffffd;
-  *(ulonglong *)((int)pvVar2 + 0x10) = *(ulonglong *)((int)pvVar2 + 0x10) | 0x20800;
-  fn_82637B30(pvVar2,0);
-  *(uint *)((int)pvVar2 + 0x293c) = *(uint *)((int)pvVar2 + 0x293c) & 0xfffffff7;
-  *(ulonglong *)((int)pvVar2 + 0x10) = *(ulonglong *)((int)pvVar2 + 0x10) | 0x40200;
-  *(uint *)((int)pvVar2 + 0x2948) = *(uint *)((int)pvVar2 + 0x2948) & 0xfffffff8;
-  *(ulonglong *)((int)pvVar2 + 0x10) = *(ulonglong *)((int)pvVar2 + 0x10) | 0x40;
-  *(uint *)((int)pvVar2 + 0x29c0) = *(uint *)((int)pvVar2 + 0x29c0) & 0xfffffffe;
-  *(ulonglong *)((int)pvVar2 + 0x20) = *(ulonglong *)((int)pvVar2 + 0x20) | 0x800000000;
-  fn_8263CBB0();
-  uVar4 = 1;
-  *(uint *)((int)pvVar2 + 0x48c) = *(uint *)((int)pvVar2 + 0x48c) & 0xfe7fffff;
-  *(ulonglong *)((int)pvVar2 + 0x18) = *(ulonglong *)((int)pvVar2 + 0x18) | 0x80000000;
-  uVar1 = param_1;
-  fn_82639380(pvVar2,0,1);
-  pvVar3 = (void *)uVar1;
-  fn_82639528(pvVar3,0,uVar4);
-  *(uint *)((int)pvVar2 + 0x480) = *(uint *)((int)pvVar2 + 0x480) & 0xffffe3ff | 0x800;
-  *(ulonglong *)((int)pvVar2 + 0x18) = *(ulonglong *)((int)pvVar2 + 0x18) | 0x80000000;
-  *(uint *)((int)pvVar2 + 0x480) = *(uint *)((int)pvVar2 + 0x480) & 0xffff1fff | 0x4000;
-  *(ulonglong *)((int)pvVar2 + 0x18) = *(ulonglong *)((int)pvVar2 + 0x18) | 0x80000000;
-  *(undefined4 *)((int)pvVar2 + 0x2ed8) = DAT_831c1d9c;
-  *(ulonglong *)((int)pvVar2 + 0x10) = *(ulonglong *)((int)pvVar2 + 0x10) | 0x80000;
-  fn_82631920(pvVar3,DAT_8327f8b8);
-                    /* WARNING: Subroutine does not return */
-  fn_82631578(param_1,DAT_8327f9ac);
+    return (uint *)((char *)d + offset);
+}
+
+static __forceinline void mark(uint64 *p, uint64 mask)
+{
+    *p |= mask;
+}
+
+static __forceinline void setFlag(Device *d, uint enable)
+{
+    *word(d, 0x29c0) = (*word(d, 0x29c0) & ~1) | enable;
+    mark(&d->dirty[2], 1ui64 << 35);
+}
+
+static __forceinline void draw(Device *d, uint shader, float *uvMin, float *uvMax, int target)
+{
+    fn_82631578(d, shader);
+    fn_825A0300(uvMin, uvMax, d);
+    fn_8263FB38(d, 0, 0, target, 0, 0, 0, 0, 1.0f, 0, 0);
+}
+
+void fn_8259FC00(Device *d, void *texture, int target)
+{
+    float uvMin[2], uvMax[2];
+    Desc desc;
+    Viewport vp;
+    uvMin[0] = 0.0f;
+    uvMin[1] = 0.0f;
+    uvMax[0] = 2.0f;
+    uvMax[1] = 2.0f;
+    fn_8263B758(texture, 0, &desc);
+    vp.x = 0;
+    vp.y = 0;
+    vp.width = (uint)(desc.width * 0.5f);
+    vp.height = (uint)(desc.height * 0.5f);
+    vp.minZ = 0.0f;
+    vp.maxZ = 1.0f;
+    fn_82639EA8(d, &vp);
+    *word(d, 0x2f14) = 0;
+    *word(d, 0x2934) &= ~2;
+    mark(&d->dirty[0], 0x20800);
+    fn_82637B30(d, 0);
+    *word(d, 0x293c) &= ~8;
+    mark(&d->dirty[0], 0x40200);
+    *word(d, 0x2948) &= ~7;
+    mark(&d->dirty[0], 0x40);
+    setFlag(d, 0);
+    fn_8263CBB0(d, 0, texture, 0x80000000);
+    *word(d, 0x48c) &= 0xfe7fffff;
+    mark(&d->dirty[1], 0x80000000);
+    fn_82639380(d, 0, 1);
+    fn_82639528(d, 0, 1);
+    *word(d, 0x480) = (*word(d, 0x480) & 0xffffe3ff) | 0x800;
+    mark(&d->dirty[1], 0x80000000);
+    *word(d, 0x480) = (*word(d, 0x480) & 0xffff1fff) | 0x4000;
+    mark(&d->dirty[1], 0x80000000);
+    *word(d, 0x2ed8) = lbl_831C1CE8[0xb4 / 4];
+    mark(&d->dirty[0], 0x80000);
+    /* The shader table is addressed relative to an interior symbol. */
+    fn_82631920(d, lbl_8327F940[-0x88 / 4]);
+    draw(d, lbl_8327F940[0x6c / 4], uvMin, uvMax, target);
+    fn_8263CBB0(d, 0, (void *)target, 0x80000000);
+    setFlag(d, 1);
+    draw(d, lbl_8327F940[0x15c / 4], uvMin, uvMax, target);
+    fn_8263CBB0(d, 0, (void *)target, 0x80000000);
+    setFlag(d, 1);
+    draw(d, lbl_8327F940[0x160 / 4], uvMin, uvMax, target);
+    setFlag(d, 0);
+    fn_8263CBB0(d, 0, 0, 0x80000000);
 }

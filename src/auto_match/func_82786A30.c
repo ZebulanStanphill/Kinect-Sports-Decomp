@@ -1,414 +1,273 @@
-typedef unsigned char bool;
-#define NAN(x) ((x) != (x))
-extern double _seed_nan;
-extern unsigned int fStack_a8;
-extern unsigned int fStack_ac;
-extern unsigned int fStack_b0;
-extern int fn_827856F0();
-extern int fn_82F6A540();
-extern int fn_82F6A58C();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_821AAD20;
+typedef struct Point {
+    float x, y;
+} Point;
 
+typedef struct Vertex {
+    float x, y;
+    int style;
+} Vertex;
 
-void fn_82786A30(unsigned __int64 param_1,float *param_2,float *param_3,float *param_4,int param_5)
+typedef struct Triangle {
+    unsigned a, b, c;
+} Triangle;
 
+typedef struct Array {
+    unsigned count, capacity, numPages;
+    void **pages;
+} Array;
+
+typedef struct Stroke {
+    char pad00[0x10];
+    unsigned leftStyle, rightStyle;
+    char pad18[0x10];
+    float tolerance;
+    char pad2c[0x14];
+    Array vertices, triangles;
+    unsigned left, right, outerLeft, outerRight;
+} Stroke;
+
+typedef struct Widths {
+    float widthL, widthR, pad08, outerL, outerR;
+    char pad14[8];
+    float leftScale, rightScale;
+    float limitL, limitR;
+    float leftMiterLimit, rightMiterLimit;
+    unsigned char fillLeft, fillRight, aaLeft, aaRight, split;
+} Widths;
+
+typedef struct Join {
+    float dxL, dyL;
+    float dx1L, dy1L;
+    float dx2L, dy2L;
+    float dx2OL, dy2OL;
+    char pad20[0x10];
+    float dxR, dyR;
+    float dx1R, dy1R;
+    float dx2R, dy2R;
+    float dx2OR, dy2OR;
+    char pad50[0x10];
+    float distL, distOL, distR, distOR;
+    char pad70[0x18];
+    float miterLeftX, miterLeftY;
+    float miterRightX, miterRightY;
+    float dbevelLeft, dbevelRight;
+    char padA0[0x18];
+    float innerLX, innerLY, innerRX, innerRY, bevelL, bevelR;
+    char padD0[7];
+    unsigned char rightTurn;
+    unsigned char padD8;
+    unsigned char overlap1;
+    unsigned char overlap2;
+} Join;
+
+extern void fn_827856F0(Array *array, const void *item);
+
+static __forceinline unsigned vertex(Stroke *s, float x, float y, unsigned style)
 {
-  char cVar1;
-  char cVar2;
-  int iVar3;
-  int iVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  int *piVar8;
-  float fVar9;
-  bool bVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  double dVar17;
-  double dVar18;
-  float fStack_b0;
-  float fStack_ac;
-  float fStack_a8;
-  
-  iVar4 = fn_82F6A540();
-  cVar1 = *(char *)((int)param_4 + 0xda);
-  cVar2 = *(char *)((int)param_4 + 0xd9);
-  dVar18 = (double)lbl_821AAD20;
-  if (*(char *)((int)param_4 + 0xd7) == '\0') {
-    if (cVar1 == '\0' && cVar2 == '\0') {
-      fVar9 = param_4[0x22];
-    }
-    else {
-      fVar9 = *param_2 - param_4[2];
-    }
-    dVar14 = (double)fVar9;
-    if (cVar1 == '\0' && cVar2 == '\0') {
-      fVar9 = param_4[0x23];
-    }
-    else {
-      fVar9 = param_2[1] - param_4[3];
-    }
-    dVar15 = (double)fVar9;
-    dVar12 = (double)*param_2;
-    dVar17 = (double)(float)((double)(float)(dVar14 - dVar12) * (double)param_3[7] + dVar12);
-    dVar16 = (double)(float)((double)(float)(dVar15 - (double)param_2[1]) * (double)param_3[7] +
-                            (double)param_2[1]);
-    if (param_5 == 0) {
-      fVar9 = param_4[0x1a];
-      dVar11 = (double)(param_4[0x33] - fVar9);
-      if ((double)(param_4[0x33] - fVar9) == dVar18) {
-        dVar11 = (double)lbl_82002AE0;
-      }
-      dVar13 = (double)(((param_3[0xc] - fVar9) - param_3[4]) + param_3[1]);
-      if (dVar11 < dVar13) {
-        dVar13 = dVar11;
-      }
-      bVar10 = (double)(param_4[0x27] - param_4[0x1b]) == dVar18;
-      dVar18 = (double)((float)((double)(param_3[10] - fVar9) + dVar13) /
-                       (float)(dVar11 * (double)lbl_82005344));
-      dVar11 = (double)(param_4[0x27] - param_4[0x1b]);
-      if (bVar10) {
-        dVar11 = (double)lbl_82002AE0;
-      }
-      fStack_a8 = *(float *)(iVar4 + 0x14);
-      fStack_b0 = (float)((double)(float)((double)param_4[0x30] -
-                                         (double)(float)((double)param_4[0xc] + dVar12)) * dVar18 +
-                         (double)(float)((double)param_4[0xc] + dVar12));
-      fStack_ac = (float)((double)(float)((double)param_4[0x31] -
-                                         (double)(param_4[0xd] + param_2[1])) * dVar18 +
-                         (double)(param_4[0xd] + param_2[1]));
-      dVar12 = (double)(((((param_3[10] - param_4[0x1b]) + param_3[4]) - param_3[1]) +
-                        (param_3[0xc] - param_4[0x1b])) / (float)(dVar11 * (double)lbl_82005344));
-      fn_827856F0(iVar4 + 0x40,&fStack_b0);
-      iVar3 = *(int *)(iVar4 + 0x40);
-    }
-    else {
-      fStack_a8 = *(float *)(iVar4 + 0x14);
-      fStack_b0 = (float)((double)param_4[0xc] + dVar12);
-      fStack_ac = param_4[0xd] + param_2[1];
-      fn_827856F0(iVar4 + 0x40,&fStack_b0);
-      iVar3 = *(int *)(iVar4 + 0x40);
-      dVar12 = (double)(param_4[0x27] - param_4[0x1b]);
-      if (dVar12 == dVar18) {
-        dVar12 = (double)lbl_82002AE0;
-      }
-      dVar12 = (double)(float)((double)(((param_4[0x1a] + param_3[4]) - param_3[1]) - param_4[0x1b])
-                              / dVar12);
-    }
-    fVar5 = (float)(iVar3 + -1);
-    piVar8 = (int *)(iVar4 + 0x40);
-    fVar9 = fVar5;
-    if (*(char *)((int)param_3 + 0x37) != '\0') {
-      fStack_a8 = -(_seed_nan);
-      fStack_b0 = (float)((double)(float)((double)param_4[0x24] - (double)(param_4[0xe] + *param_2))
-                          * dVar12 + (double)(param_4[0xe] + *param_2));
-      fStack_ac = (float)((double)(float)((double)param_4[0x25] -
-                                         (double)(param_4[0xf] + param_2[1])) * dVar12 +
-                         (double)(param_4[0xf] + param_2[1]));
-      fn_827856F0(piVar8,&fStack_b0);
-      fVar9 = (float)(*piVar8 + -1);
-    }
-    fVar7 = fVar5;
-    if (*(char *)(param_3 + 0xe) != '\0') {
-      fStack_a8 = *(float *)(iVar4 + 0x10);
-      fStack_b0 = (float)dVar17;
-      fStack_ac = (float)dVar16;
-      fn_827856F0(piVar8,&fStack_b0);
-      fVar7 = (float)(*piVar8 + -1);
-    }
-    fVar6 = fVar7;
-    if (*(char *)((int)param_3 + 0x36) != '\0') {
-      fStack_b0 = (float)dVar14;
-      fStack_a8 = -(_seed_nan);
-      fStack_ac = (float)dVar15;
-      fn_827856F0(piVar8,&fStack_b0);
-      fVar6 = (float)(*piVar8 + -1);
-    }
-    if ((*(char *)(param_3 + 0xd) != '\0') || (*(char *)((int)param_3 + 0x35) != '\0')) {
-      fStack_b0 = *(float *)(iVar4 + 100);
-      fStack_ac = fVar5;
-      fStack_a8 = fVar7;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-      fStack_b0 = *(float *)(iVar4 + 100);
-      fStack_a8 = *(float *)(iVar4 + 0x60);
-      fStack_ac = fVar7;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-    }
-    if (*(char *)((int)param_3 + 0x37) != '\0') {
-      fStack_a8 = *(float *)(iVar4 + 100);
-      fStack_b0 = *(float *)(iVar4 + 0x6c);
-      fStack_ac = fVar5;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-      fStack_b0 = *(float *)(iVar4 + 0x6c);
-      fStack_ac = fVar9;
-      fStack_a8 = fVar5;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-    }
-    if (*(char *)((int)param_3 + 0x36) != '\0') {
-      fStack_b0 = *(float *)(iVar4 + 0x60);
-      fStack_ac = fVar7;
-      fStack_a8 = fVar6;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-      fStack_b0 = *(float *)(iVar4 + 0x60);
-      fStack_a8 = *(float *)(iVar4 + 0x68);
-      fStack_ac = fVar6;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-    }
-    *(float *)(iVar4 + 0x60) = fVar7;
-    *(float *)(iVar4 + 0x68) = fVar6;
-    *(float *)(iVar4 + 100) = fVar5;
-    *(float *)(iVar4 + 0x6c) = fVar9;
-    if (cVar1 != '\0' || cVar2 != '\0') {
-      fStack_a8 = *(float *)(iVar4 + 0x10);
-      fStack_b0 = *param_2 - param_4[4];
-      fStack_ac = param_2[1] - param_4[5];
-      fn_827856F0(piVar8,&fStack_b0);
-      *(int *)(iVar4 + 0x60) = *piVar8 + -1;
-      if (*(char *)((int)param_3 + 0x36) != '\0') {
-        fStack_a8 = -(_seed_nan);
-        fStack_b0 = *param_2 - param_4[6];
-        fStack_ac = param_2[1] - param_4[7];
-        fn_827856F0(piVar8,&fStack_b0);
-        fVar7 = (float)(*piVar8 + -1);
-      }
-      *(float *)(iVar4 + 0x68) = fVar7;
-    }
-    if (*(float *)(iVar4 + 0x28) * 0.0625f < param_3[4] - param_4[0x1b]) {
-      if (*(char *)(param_3 + 0xe) != '\0') {
-        fStack_a8 = *(float *)(iVar4 + 0x14);
-        fStack_b0 = param_4[0x10] + *param_2;
-        fStack_ac = param_4[0x11] + param_2[1];
-        if (param_5 == 0) {
-          fStack_b0 = (float)((double)(float)((double)param_4[0x30] - (double)fStack_b0) * dVar18 +
-                             (double)fStack_b0);
-          fStack_ac = (float)((double)(float)((double)param_4[0x31] - (double)fStack_ac) * dVar18 +
-                             (double)fStack_ac);
-        }
-        fn_827856F0(piVar8,&fStack_b0);
-        fVar5 = (float)(*piVar8 + -1);
-      }
-      fVar9 = fVar5;
-      if (*(char *)((int)param_3 + 0x37) != '\0') {
-        fStack_a8 = -(_seed_nan);
-        fStack_b0 = (float)((double)(float)((double)param_4[0x24] -
-                                           (double)(param_4[0x12] + *param_2)) * dVar12 +
-                           (double)(param_4[0x12] + *param_2));
-        fStack_ac = (float)((double)(float)((double)param_4[0x25] -
-                                           (double)(param_4[0x13] + param_2[1])) * dVar12 +
-                           (double)(param_4[0x13] + param_2[1]));
-        fn_827856F0(piVar8,&fStack_b0);
-        fVar9 = (float)(*piVar8 + -1);
-      }
-      if (*(char *)((int)param_3 + 0x35) != '\0') {
-        fStack_b0 = *(float *)(iVar4 + 0x60);
-        fStack_ac = *(float *)(iVar4 + 100);
-        fStack_a8 = fVar5;
-        fn_827856F0(iVar4 + 0x50,&fStack_b0);
-      }
-      if (*(char *)((int)param_3 + 0x37) != '\0') {
-        fStack_b0 = *(float *)(iVar4 + 100);
-        fStack_ac = *(float *)(iVar4 + 0x6c);
-        fStack_a8 = fVar5;
-        fn_827856F0(iVar4 + 0x50,&fStack_b0);
-        fStack_b0 = *(float *)(iVar4 + 0x6c);
-        fStack_ac = fVar9;
-        fStack_a8 = fVar5;
-        fn_827856F0(iVar4 + 0x50,&fStack_b0);
-      }
-      *(float *)(iVar4 + 100) = fVar5;
-      *(float *)(iVar4 + 0x6c) = fVar9;
-    }
-  }
-  else {
-    if (cVar1 == '\0' && cVar2 == '\0') {
-      fVar9 = param_4[0x24];
-    }
-    else {
-      fVar9 = param_4[0xe] + *param_2;
-    }
-    dVar14 = (double)fVar9;
-    if (cVar1 == '\0' && cVar2 == '\0') {
-      fVar9 = param_4[0x25];
-    }
-    else {
-      fVar9 = param_4[0xf] + param_2[1];
-    }
-    dVar15 = (double)fVar9;
-    dVar12 = (double)*param_2;
-    dVar17 = (double)(float)((double)(float)(dVar14 - dVar12) * (double)param_3[8] + dVar12);
-    dVar16 = (double)(float)((double)(float)(dVar15 - (double)param_2[1]) * (double)param_3[8] +
-                            (double)param_2[1]);
-    if (param_5 == 0) {
-      fVar9 = param_4[0x18];
-      dVar11 = (double)(param_4[0x32] - fVar9);
-      if ((double)(param_4[0x32] - fVar9) == dVar18) {
-        dVar11 = (double)lbl_82002AE0;
-      }
-      dVar13 = (double)(((param_3[0xb] - fVar9) - param_3[3]) + *param_3);
-      if (dVar11 < dVar13) {
-        dVar13 = dVar11;
-      }
-      bVar10 = (double)(param_4[0x26] - param_4[0x19]) == dVar18;
-      dVar18 = (double)((float)((double)(param_3[9] - fVar9) + dVar13) /
-                       (float)(dVar11 * (double)lbl_82005344));
-      dVar11 = (double)(param_4[0x26] - param_4[0x19]);
-      if (bVar10) {
-        dVar11 = (double)lbl_82002AE0;
-      }
-      fStack_a8 = *(float *)(iVar4 + 0x10);
-      fStack_b0 = (float)((double)(float)((double)param_4[0x2e] -
-                                         (double)(float)(dVar12 - (double)*param_4)) * dVar18 +
-                         (double)(float)(dVar12 - (double)*param_4));
-      fStack_ac = (float)((double)(float)((double)param_4[0x2f] - (double)(param_2[1] - param_4[1]))
-                          * dVar18 + (double)(param_2[1] - param_4[1]));
-      dVar12 = (double)(((((param_3[9] - param_4[0x19]) + param_3[3]) - *param_3) +
-                        (param_3[0xb] - param_4[0x19])) / (float)(dVar11 * (double)lbl_82005344));
-      fn_827856F0(iVar4 + 0x40,&fStack_b0);
-      iVar3 = *(int *)(iVar4 + 0x40);
-    }
-    else {
-      fStack_a8 = *(float *)(iVar4 + 0x10);
-      fStack_b0 = (float)(dVar12 - (double)*param_4);
-      fStack_ac = param_2[1] - param_4[1];
-      fn_827856F0(iVar4 + 0x40,&fStack_b0);
-      iVar3 = *(int *)(iVar4 + 0x40);
-      dVar12 = (double)(param_4[0x26] - param_4[0x19]);
-      if (dVar12 == dVar18) {
-        dVar12 = (double)lbl_82002AE0;
-      }
-      dVar12 = (double)(float)((double)(((param_4[0x18] + param_3[3]) - *param_3) - param_4[0x19]) /
-                              dVar12);
-    }
-    fVar5 = (float)(iVar3 + -1);
-    piVar8 = (int *)(iVar4 + 0x40);
-    fVar9 = fVar5;
-    if (*(char *)((int)param_3 + 0x36) != '\0') {
-      fStack_a8 = -(_seed_nan);
-      fStack_b0 = (float)((double)(float)((double)param_4[0x22] - (double)(*param_2 - param_4[2])) *
-                          dVar12 + (double)(*param_2 - param_4[2]));
-      fStack_ac = (float)((double)(float)((double)param_4[0x23] - (double)(param_2[1] - param_4[3]))
-                          * dVar12 + (double)(param_2[1] - param_4[3]));
-      fn_827856F0(piVar8,&fStack_b0);
-      fVar9 = (float)(*piVar8 + -1);
-    }
-    fVar7 = fVar5;
-    if (*(char *)(param_3 + 0xe) != '\0') {
-      fStack_a8 = *(float *)(iVar4 + 0x14);
-      fStack_b0 = (float)dVar17;
-      fStack_ac = (float)dVar16;
-      fn_827856F0(piVar8,&fStack_b0);
-      fVar7 = (float)(*piVar8 + -1);
-    }
-    fVar6 = fVar7;
-    if (*(char *)((int)param_3 + 0x37) != '\0') {
-      fStack_b0 = (float)dVar14;
-      fStack_a8 = -(_seed_nan);
-      fStack_ac = (float)dVar15;
-      fn_827856F0(piVar8,&fStack_b0);
-      fVar6 = (float)(*piVar8 + -1);
-    }
-    if ((*(char *)(param_3 + 0xd) != '\0') || (*(char *)((int)param_3 + 0x35) != '\0')) {
-      fStack_b0 = *(float *)(iVar4 + 0x60);
-      fStack_ac = fVar7;
-      fStack_a8 = fVar5;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-      fStack_b0 = *(float *)(iVar4 + 0x60);
-      fStack_ac = *(float *)(iVar4 + 100);
-      fStack_a8 = fVar7;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-    }
-    if (*(char *)((int)param_3 + 0x36) != '\0') {
-      fStack_ac = *(float *)(iVar4 + 0x60);
-      fStack_b0 = *(float *)(iVar4 + 0x68);
-      fStack_a8 = fVar5;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-      fStack_b0 = *(float *)(iVar4 + 0x68);
-      fStack_ac = fVar5;
-      fStack_a8 = fVar9;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-    }
-    if (*(char *)((int)param_3 + 0x37) != '\0') {
-      fStack_b0 = *(float *)(iVar4 + 100);
-      fStack_ac = fVar6;
-      fStack_a8 = fVar7;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-      fStack_b0 = *(float *)(iVar4 + 100);
-      fStack_ac = *(float *)(iVar4 + 0x6c);
-      fStack_a8 = fVar6;
-      fn_827856F0(iVar4 + 0x50,&fStack_b0);
-    }
-    *(float *)(iVar4 + 0x60) = fVar5;
-    *(float *)(iVar4 + 0x68) = fVar9;
-    *(float *)(iVar4 + 100) = fVar7;
-    *(float *)(iVar4 + 0x6c) = fVar6;
-    if (cVar1 != '\0' || cVar2 != '\0') {
-      fStack_a8 = *(float *)(iVar4 + 0x14);
-      fStack_b0 = param_4[0x10] + *param_2;
-      fStack_ac = param_4[0x11] + param_2[1];
-      fn_827856F0(piVar8,&fStack_b0);
-      *(int *)(iVar4 + 100) = *piVar8 + -1;
-      if (*(char *)((int)param_3 + 0x37) != '\0') {
-        fStack_a8 = -(_seed_nan);
-        fStack_b0 = param_4[0x12] + *param_2;
-        fStack_ac = param_4[0x13] + param_2[1];
-        fn_827856F0(piVar8,&fStack_b0);
-        fVar7 = (float)(*piVar8 + -1);
-      }
-      *(float *)(iVar4 + 0x6c) = fVar7;
-    }
-    if (*(float *)(iVar4 + 0x28) * 0.0625f < param_3[3] - param_4[0x19]) {
-      if (*(char *)(param_3 + 0xe) != '\0') {
-        fStack_a8 = *(float *)(iVar4 + 0x10);
-        fStack_b0 = *param_2 - param_4[4];
-        fStack_ac = param_2[1] - param_4[5];
-        if (param_5 == 0) {
-          fStack_b0 = (float)((double)(float)((double)param_4[0x2e] - (double)fStack_b0) * dVar18 +
-                             (double)fStack_b0);
-          fStack_ac = (float)((double)(float)((double)param_4[0x2f] - (double)fStack_ac) * dVar18 +
-                             (double)fStack_ac);
-        }
-        fn_827856F0(piVar8,&fStack_b0);
-        fVar5 = (float)(*piVar8 + -1);
-      }
-      fVar9 = fVar5;
-      if (*(char *)((int)param_3 + 0x36) != '\0') {
-        fStack_a8 = -(_seed_nan);
-        fStack_b0 = (float)((double)(float)((double)param_4[0x22] - (double)(*param_2 - param_4[6]))
-                            * dVar12 + (double)(*param_2 - param_4[6]));
-        fStack_ac = (float)((double)(float)((double)param_4[0x23] -
-                                           (double)(param_2[1] - param_4[7])) * dVar12 +
-                           (double)(param_2[1] - param_4[7]));
-        fn_827856F0(piVar8,&fStack_b0);
-        fVar9 = (float)(*piVar8 + -1);
-      }
-      if (*(char *)(param_3 + 0xd) != '\0') {
-        fStack_b0 = *(float *)(iVar4 + 100);
-        fStack_a8 = *(float *)(iVar4 + 0x60);
-        fStack_ac = fVar5;
-        fn_827856F0(iVar4 + 0x50,&fStack_b0);
-      }
-      if (*(char *)((int)param_3 + 0x36) != '\0') {
-        fStack_b0 = *(float *)(iVar4 + 0x60);
-        fStack_a8 = *(float *)(iVar4 + 0x68);
-        fStack_ac = fVar5;
-        fn_827856F0(iVar4 + 0x50,&fStack_b0);
-        fStack_b0 = *(float *)(iVar4 + 0x68);
-        fStack_ac = fVar5;
-        fStack_a8 = fVar9;
-        fn_827856F0(iVar4 + 0x50,&fStack_b0);
-      }
-      *(float *)(iVar4 + 0x60) = fVar5;
-      *(float *)(iVar4 + 0x68) = fVar9;
-    }
-  }
-  fn_82F6A58C();
-  return;
+    Vertex v;
+    v.x = x;
+    v.y = y;
+    v.style = style;
+    fn_827856F0(&s->vertices, &v);
+    return s->vertices.count - 1;
 }
 
+static __forceinline void triangle(Stroke *s, unsigned a, unsigned b, unsigned c)
+{
+    Triangle t;
+    t.a = a;
+    t.b = b;
+    t.c = c;
+    fn_827856F0(&s->triangles, &t);
+}
+
+void fn_82786A30(Stroke *s, Point *v, Widths *w, Join *jd, int mode)
+{
+    unsigned char overlap = jd->overlap2 | jd->overlap1;
+    float x, y, ox, oy, ix, iy, inner = 0.0f, outer, delta;
+    unsigned left, right, outerLeft, outerRight;
+    if (jd->rightTurn) {
+
+        ox = overlap ? jd->dx1R + v->x : jd->miterRightX;
+        oy = overlap ? jd->dy1R + v->y : jd->miterRightY;
+        ix = v->x + (ox - v->x) * w->rightScale;
+        iy = v->y + (oy - v->y) * w->rightScale;
+        if (!mode) {
+            delta = jd->bevelL - jd->distL;
+            if (delta == 0.0f)
+                delta = 1.0f;
+            inner = w->leftMiterLimit - jd->distL - w->outerL + w->widthL;
+            if (inner > delta)
+                inner = delta;
+            inner = (w->limitL - jd->distL + inner) / (delta * 2.0f);
+            delta = jd->dbevelLeft - jd->distOL;
+            if (delta == 0.0f)
+                delta = 1.0f;
+            outer = (w->limitL - jd->distOL + w->outerL - w->widthL + (w->leftMiterLimit - jd->distOL)) /
+                    (delta * 2.0f);
+            x = v->x - jd->dxL;
+            y = v->y - jd->dyL;
+            x = x + (jd->innerLX - x) * inner;
+            y = y + (jd->innerLY - y) * inner;
+            left = vertex(s, x, y, s->leftStyle);
+        } else {
+            left = vertex(s, v->x - jd->dxL, v->y - jd->dyL, s->leftStyle);
+            delta = jd->dbevelLeft - jd->distOL;
+            if (delta == 0.0f)
+                delta = 1.0f;
+            outer = (jd->distL + w->outerL - w->widthL - jd->distOL) / delta;
+        }
+        if (w->aaLeft) {
+            x = v->x - jd->dx1L;
+            y = v->y - jd->dy1L;
+            x = x + (jd->miterLeftX - x) * outer;
+            y = y + (jd->miterLeftY - y) * outer;
+            outerLeft = vertex(s, x, y, -1);
+        } else
+            outerLeft = left;
+        right = w->split ? vertex(s, ix, iy, s->rightStyle) : left;
+        outerRight = w->aaRight ? vertex(s, ox, oy, -1) : right;
+        if (w->fillLeft || w->fillRight) {
+            triangle(s, s->left, right, left);
+            triangle(s, s->left, s->right, right);
+        }
+        if (w->aaLeft) {
+            triangle(s, s->outerLeft, s->left, left);
+            triangle(s, s->outerLeft, left, outerLeft);
+        }
+        if (w->aaRight) {
+            triangle(s, s->right, outerRight, right);
+            triangle(s, s->right, s->outerRight, outerRight);
+        }
+        s->left = left;
+        s->outerLeft = outerLeft;
+        s->right = right;
+        s->outerRight = outerRight;
+        if (overlap) {
+            s->right = vertex(s, jd->dx2R + v->x, jd->dy2R + v->y, s->rightStyle);
+            s->outerRight = w->aaRight ? vertex(s, jd->dx2OR + v->x, jd->dy2OR + v->y, -1) : right;
+        }
+        if (w->outerL - jd->distOL > s->tolerance * 0.0625f) {
+            if (w->split) {
+                if (!mode) {
+                    x = v->x - jd->dx2L;
+                    y = v->y - jd->dy2L;
+                    x = x + (jd->innerLX - x) * inner;
+                    y = y + (jd->innerLY - y) * inner;
+                    left = vertex(s, x, y, s->leftStyle);
+                } else {
+                    x = v->x - jd->dx2L;
+                    y = v->y - jd->dy2L;
+                    left = vertex(s, x, y, s->leftStyle);
+                }
+            }
+            if (w->aaLeft) {
+                x = v->x - jd->dx2OL;
+                y = v->y - jd->dy2OL;
+                x = x + (jd->miterLeftX - x) * outer;
+                y = y + (jd->miterLeftY - y) * outer;
+                outerLeft = vertex(s, x, y, -1);
+            } else
+                outerLeft = left;
+            if (w->fillLeft)
+                triangle(s, s->right, left, s->left);
+            if (w->aaLeft) {
+                triangle(s, s->left, left, s->outerLeft);
+                triangle(s, s->outerLeft, left, outerLeft);
+            }
+            s->left = left;
+            s->outerLeft = outerLeft;
+        }
+    } else {
+        ox = overlap ? v->x - jd->dx1L : jd->miterLeftX;
+        oy = overlap ? v->y - jd->dy1L : jd->miterLeftY;
+        ix = v->x + (ox - v->x) * w->leftScale;
+        iy = v->y + (oy - v->y) * w->leftScale;
+        if (!mode) {
+            delta = jd->bevelR - jd->distR;
+            if (delta == 0.0f)
+                delta = 1.0f;
+            inner = w->rightMiterLimit - jd->distR - w->outerR + w->widthR;
+            if (inner > delta)
+                inner = delta;
+            inner = (w->limitR - jd->distR + inner) / (delta * 2.0f);
+            delta = jd->dbevelRight - jd->distOR;
+            if (delta == 0.0f)
+                delta = 1.0f;
+            outer = (w->limitR - jd->distOR + w->outerR - w->widthR + (w->rightMiterLimit - jd->distOR)) /
+                    (delta * 2.0f);
+            x = jd->dxR + v->x;
+            y = jd->dyR + v->y;
+            x = x + (jd->innerRX - x) * inner;
+            y = y + (jd->innerRY - y) * inner;
+            right = vertex(s, x, y, s->rightStyle);
+        } else {
+            right = vertex(s, jd->dxR + v->x, jd->dyR + v->y, s->rightStyle);
+            delta = jd->dbevelRight - jd->distOR;
+            if (delta == 0.0f)
+                delta = 1.0f;
+            outer = (jd->distR + w->outerR - w->widthR - jd->distOR) / delta;
+        }
+        if (w->aaRight) {
+            x = jd->dx1R + v->x;
+            y = jd->dy1R + v->y;
+            x = x + (jd->miterRightX - x) * outer;
+            y = y + (jd->miterRightY - y) * outer;
+            outerRight = vertex(s, x, y, -1);
+        } else
+            outerRight = right;
+        left = w->split ? vertex(s, ix, iy, s->leftStyle) : right;
+        outerLeft = w->aaLeft ? vertex(s, ox, oy, -1) : left;
+        if (w->fillLeft || w->fillRight) {
+            triangle(s, s->right, right, left);
+            triangle(s, s->right, left, s->left);
+        }
+        if (w->aaRight) {
+            triangle(s, s->outerRight, right, s->right);
+            triangle(s, s->outerRight, outerRight, right);
+        }
+        if (w->aaLeft) {
+            triangle(s, s->left, left, outerLeft);
+            triangle(s, s->left, outerLeft, s->outerLeft);
+        }
+        s->left = left;
+        s->outerLeft = outerLeft;
+        s->right = right;
+        s->outerRight = outerRight;
+        if (overlap) {
+            s->left = vertex(s, v->x - jd->dx2L, v->y - jd->dy2L, s->leftStyle);
+            s->outerLeft = w->aaLeft ? vertex(s, v->x - jd->dx2OL, v->y - jd->dy2OL, -1) : left;
+        }
+        if (w->outerR - jd->distOR > s->tolerance * 0.0625f) {
+            if (w->split) {
+                if (!mode) {
+                    x = jd->dx2R + v->x;
+                    y = jd->dy2R + v->y;
+                    x = x + (jd->innerRX - x) * inner;
+                    y = y + (jd->innerRY - y) * inner;
+                    right = vertex(s, x, y, s->rightStyle);
+                } else {
+                    x = jd->dx2R + v->x;
+                    y = jd->dy2R + v->y;
+                    right = vertex(s, x, y, s->rightStyle);
+                }
+            }
+            if (w->aaRight) {
+                x = jd->dx2OR + v->x;
+                y = jd->dy2OR + v->y;
+                x = x + (jd->miterRightX - x) * outer;
+                y = y + (jd->miterRightY - y) * outer;
+                outerRight = vertex(s, x, y, -1);
+            } else
+                outerRight = right;
+            if (w->fillRight)
+                triangle(s, s->left, s->right, right);
+            if (w->aaRight) {
+                triangle(s, s->right, s->outerRight, right);
+                triangle(s, s->outerRight, outerRight, right);
+            }
+            s->right = right;
+            s->outerRight = outerRight;
+        }
+    }
+}

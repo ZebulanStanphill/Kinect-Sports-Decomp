@@ -1,120 +1,115 @@
-#define true 1
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern float fRam831d4a30;
-extern float fRam831d4a34;
-extern float fRam831d4a38;
-extern float fRam831d4a3c;
-extern int fn_82274A10();
-extern int fn_8227E820();
-extern int fn_8227F1A8();
-extern int fn_8227F578();
-extern int fn_8227F7B8();
-extern int fn_824BF8A8();
-extern int fn_8265C9E0();
-extern unsigned int iStack_9c;
-extern unsigned int iStack_a0;
-extern unsigned int iStack_a4;
-extern unsigned int uRam831d4a28;
-extern unsigned int uStack_90;
-extern unsigned int uStack_98;
-extern unsigned int uStack_a8;
-extern unsigned int uStack_b0;
+typedef struct {
+    float x, y;
+} Vec2;
 
+typedef struct {
+    int id, slot;
+    Vec2 position, size;
+    char name[64];
+} Description;
 
-int * fn_824FB500(int *param_1,int param_2,int *param_3)
+typedef struct {
+    char pad[0x6c];
+    unsigned flags;
+} Area;
 
+typedef struct {
+    int index;
+    Area *area;
+} Link;
+
+typedef struct {
+    char prefix[4];
+    int mode;
+    char pad[20];
+    char items[20];
+    int enabled;
+    char gap[20];
+    int visible;
+} Group;
+
+typedef struct {
+    void (*callback)(void);
+    char name[40];
+} Item;
+
+typedef struct {
+    char name[40];
+    void (*callbacks[30])(void);
+    Group *group;
+} Menu;
+
+typedef struct {
+    char pad[16];
+    Vec2 origin, size, spacing;
+} Layout;
+
+extern Layout lbl_831D4A18;
+extern Group *fn_82274A10(int, int, int, int);
+extern void fn_8227E820(Group *, int, int);
+extern void *fn_8265C9E0(unsigned);
+extern Area *fn_8227F1A8(void *, Description *, Menu *);
+/* Both widget calls preserve the area pointer in r3. */
+extern Area *fn_8227F7B8(Area *, int);
+extern Area *fn_8227F578(Area *);
+extern void fn_824BF8A8(void *, Link *);
+
+static __forceinline void CopyName(char *dst, const char *src, int size)
 {
-  char cVar1;
-  int iVar2;
-  unsigned __int64 uVar3;
-  unsigned __int64 uVar4;
-  int iVar5;
-  int *piVar6;
-  char *pcVar7;
-  unsigned int uVar8;
-  int iVar9;
-  int iVar10;
-  int *piVar11;
-  unsigned __int64 uStack_b0;
-  struct { unsigned int first; int second; } stack_pair_a8;
-
-  int iStack_a0;
-  int iStack_9c;
-  unsigned __int64 uStack_98;
-  unsigned __int64 uStack_90;
-  char acStack_88 [64];
-  char acStack_48 [24];
-  
-  param_1[0x28] = 0;
-  piVar11 = param_1 + 10;
-  piVar6 = param_1;
-  do {
-    if (piVar11 <= piVar6) break;
-    cVar1 = *(char *)((param_2 - (int)param_1) + (int)piVar6);
-    *(char *)piVar6 = cVar1;
-    piVar6 = (int *)((int)piVar6 + 1);
-  } while (cVar1 != '\0');
-  if (piVar6 == piVar11) {
-    *(char *)((int)piVar6 + -1) = '\0';
-  }
-  uVar3 = fn_82274A10(1,1,0,0);
-  param_1[0x28] = (int)uVar3;
-  fn_8227E820(uVar3,1,0);
-  iVar10 = 0;
-  iVar9 = (int)param_3 + (4 - (int)acStack_88);
-  uStack_b0 = uRam831d4a28;
-  do {
-    iVar2 = *param_3;
-    *piVar11 = iVar2;
-    if ((piVar11 != (int *)0x0) && (iVar2 != 0)) {
-      uStack_90 = CONCAT44(fRam831d4a30,fRam831d4a34);
-      pcVar7 = acStack_88;
-      uStack_98 = uStack_b0;
-      do {
-        if (acStack_48 <= pcVar7) break;
-        cVar1 = pcVar7[iVar9];
-        *pcVar7 = cVar1;
-        pcVar7 = pcVar7 + 1;
-      } while (cVar1 != '\0');
-      if (pcVar7 == acStack_48) {
-        pcVar7[-1] = '\0';
-      }
-      iVar2 = param_1[0x28];
-      iStack_a0 = iVar10;
-      iStack_9c = iVar10;
-      uVar4 = fn_8265C9E0(0xf8);
-      if ((uVar4 & 0xffffffff) == 0) {
-        uVar3 = 0;
-      }
-      else {
-        uVar3 = fn_8227F1A8(uVar4,&iStack_a0,param_1);
-      }
-      iVar5 = fn_8227F7B8(uVar3,*(unsigned int *)(iVar2 + 0x30));
-      if ((*(int *)(iVar2 + 4) == 0) && (*(int *)(iVar2 + 0x48) != 0)) {
-        if ((*(unsigned int *)(iVar5 + 0x6c) & 8) == 0) {
-          uVar8 = *(unsigned int *)(iVar5 + 0x6c) | 8;
-LAB_824fb66c:
-          *(unsigned int *)(iVar5 + 0x6c) = uVar8;
-          iVar5 = fn_8227F578();
-        }
-      }
-      else if ((*(unsigned int *)(iVar5 + 0x6c) & 8) != 0) {
-        uVar8 = *(unsigned int *)(iVar5 + 0x6c) & 0xfffffff7;
-        goto LAB_824fb66c;
-      }
-      stack_pair_a8.first = 0;
-      stack_pair_a8.second = iVar5;
-      fn_824BF8A8(iVar2 + 0x1c,&stack_pair_a8.first);
-      uStack_b0 = CONCAT44(fRam831d4a38 * fRam831d4a30 + (((unsigned __int64)(uStack_b0) >> 0) & 0xFFFFFFFF),
-                           fRam831d4a3c * fRam831d4a34 + (((unsigned __int64)(uStack_b0) >> 32) & 0xFFFFFFFF));
+    char *end = dst + size;
+    while (dst < end && (*dst++ = *src++) != 0) {
     }
-    iVar10 = iVar10 + 1;
-    piVar11 = piVar11 + 1;
-    param_3 = param_3 + 0xb;
-    iVar9 = iVar9 + 0x2c;
-    if (0x1d < iVar10) {
-      return param_1;
-    }
-  } while( true );
+    if (dst == end)
+        dst[-1] = 0;
 }
 
+Menu *fn_824FB500(Menu *self, const char *name, const Item *items)
+{
+    int i;
+    Vec2 pos;
+    self->group = 0;
+    CopyName(self->name, name, 40);
+    self->group = fn_82274A10(1, 1, 0, 0);
+    fn_8227E820(self->group, 1, 0);
+    pos = lbl_831D4A18.origin;
+    for (i = 0; i < 30; ++i) {
+        void (**slot)(void) = &self->callbacks[i];
+        self->callbacks[i] = items[i].callback;
+        {
+            int ok = 0;
+            if (slot)
+                ok = *slot != 0;
+            if (ok) {
+                Description desc;
+                Group *group;
+                Link link;
+                Area *area;
+                void *mem;
+                desc.id = i;
+                desc.slot = i;
+                desc.position = pos;
+                desc.size = lbl_831D4A18.size;
+                CopyName(desc.name, items[i].name, 64);
+                group = self->group;
+                mem = fn_8265C9E0(0xf8);
+                area = mem ? fn_8227F1A8(mem, &desc, self) : 0;
+                area = fn_8227F7B8(area, group->enabled);
+                if (!group->mode && group->visible) {
+                    if (!(area->flags & 8)) {
+                        area->flags |= 8;
+                        area = fn_8227F578(area);
+                    }
+                } else if (area->flags & 8) {
+                    area->flags &= ~8;
+                    area = fn_8227F578(area);
+                }
+                link.index = 0;
+                link.area = area;
+                fn_824BF8A8(group->items, &link);
+                pos.x += lbl_831D4A18.size.x * lbl_831D4A18.spacing.x;
+                pos.y += lbl_831D4A18.size.y * lbl_831D4A18.spacing.y;
+            }
+        }
+    }
+    return self;
+}

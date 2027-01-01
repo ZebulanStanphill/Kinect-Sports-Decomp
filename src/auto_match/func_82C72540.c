@@ -1,349 +1,77 @@
-extern int fn_82F6A538();
-extern int fn_82F6A584();
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_82005730;
-extern unsigned int lbl_820FC3F8;
-extern unsigned int lbl_820FC400;
-extern unsigned int lbl_820FC408;
-extern unsigned int lbl_820FC410;
-extern unsigned int lbl_820FC418;
-extern unsigned int lbl_820FC420;
-extern unsigned int lbl_820FC428;
-extern unsigned int lbl_820FC430;
-extern unsigned int lbl_821AAD20;
+typedef struct Filter {
+    int width, height, x, y, direction;
+    int *outerLeft, *innerLeft, *outerRight, *innerRight;
+} Filter;
 
+extern const double lbl_820FC430, lbl_820FC428, lbl_820FC420, lbl_820FC418;
+extern const double lbl_820FC410, lbl_820FC408, lbl_820FC400, lbl_820FC3F8;
 
-void fn_82C72540(unsigned __int64 param_1,double param_2,double param_3)
-
+int fn_82C72540(Filter *f, float x, float y, float extent)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  unsigned int uVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  int iVar13;
-  int iVar14;
-  __int64 lVar15;
-  __int64 lVar16;
-  int iVar18;
-  unsigned __int64 uVar17;
-  int iVar19;
-  int iVar20;
-  double extraout_f1;
-  double dVar21;
-  double dVar22;
-  double dVar23;
-  double dVar24;
-  double dVar25;
-  double dVar26;
-  double dVar27;
-  
-  iVar13 = fn_82F6A538();
-  dVar22 = lbl_82005730;
-  if ((double)lbl_821AAD20 < param_3) {
-    dVar24 = -param_3;
-    dVar25 = extraout_f1 + lbl_82005730;
-    dVar27 = dVar24 * lbl_820FC420;
-    dVar26 = (double)((float)((double)(float)(dVar24 * lbl_820FC418) + param_3) * 0.5f);
-    fVar11 = (float)(__int64)(int)(extraout_f1 + lbl_82005730);
-    dVar21 = (double)(float)(dVar26 - (double)(float)(param_3 * lbl_820FC430));
-    fVar1 = (float)((double)(float)(dVar26 - param_3) + param_2);
-    dVar23 = extraout_f1 + lbl_82005730;
-    fVar2 = (float)((double)(float)(dVar26 - (double)(float)(dVar24 * lbl_820FC428)) + param_2);
-    fVar3 = (float)(dVar21 + param_2);
-    fVar4 = (float)(dVar21 + param_2);
-    fVar8 = (float)(__int64)(int)(extraout_f1 + lbl_82005730) + (float)(dVar24 * lbl_820FC410);
-    fVar5 = (float)((double)(float)(dVar26 - (double)(float)(dVar24 * lbl_820FC418)) + param_2);
-    fVar6 = (float)((double)(float)(dVar26 - (double)(float)(dVar24 * lbl_820FC400)) + param_2);
-    fVar9 = (float)(__int64)(int)(extraout_f1 + lbl_82005730) + (float)(dVar24 * lbl_820FC3F8);
-    fVar10 = (float)(__int64)(int)(extraout_f1 + lbl_82005730) + (float)(dVar24 * lbl_820FC408);
-    fVar12 = (float)(__int64)*(int *)(iVar13 + 4);
-    if (fVar1 <= (float)(__int64)*(int *)(iVar13 + 4)) {
-      fVar12 = fVar1;
+    int i, end;
+    if (extent <= 0.0f) {
+        for (i = 0; i < f->height; i++) {
+            f->outerLeft[i] = (int)((x + 1.0f) + 0.5);
+            f->innerLeft[i] = (int)(x + 0.5);
+            f->outerRight[i] = (int)((x - 1.0f) + 0.5);
+            f->innerRight[i] = (int)(x + 0.5);
+        }
+        return 0;
     }
-    uVar7 = (unsigned int)fVar12;
-    uVar17 = 0;
-    dVar21 = (double)lbl_82002AE0;
-    if (3 < (int)uVar7) {
-      iVar18 = 0;
-      iVar20 = (int)((double)(float)(extraout_f1 + dVar21) + lbl_82005730);
-      do {
-        iVar14 = iVar18 + 0xc;
-        uVar17 = uVar17 + 4;
-        *(int *)(iVar18 + *(int *)(iVar13 + 0x14)) = iVar20;
-        iVar19 = iVar18 + *(int *)(iVar13 + 0x14);
-        iVar18 = iVar18 + 0x10;
-        *(int *)(iVar19 + 4) = iVar20;
-        *(int *)(iVar14 + *(int *)(iVar13 + 0x14) + -4) = iVar20;
-        *(int *)(iVar14 + *(int *)(iVar13 + 0x14)) = iVar20;
-      } while ((int)uVar17 < (int)(uVar7 - 3));
+    {
+        /* A five-point star. Coordinates on the left are mirrored about x below. */
+        float inner = (float)(-extent * lbl_820FC428);
+        float foot = (float)(-extent * lbl_820FC408);
+        float upper = (float)(extent * lbl_820FC430);
+        float x0 = (float)(int)(x + 0.5);
+        float arm = (float)(-extent * lbl_820FC410);
+        float notch = (float)(-extent * lbl_820FC400);
+        float x5 = (float)(int)(x + 0.5);
+        float x2 = (float)(int)(x + 0.5) + arm;
+        float x4 = (float)(int)(x + 0.5) + foot;
+        float lower = (float)(-extent * lbl_820FC418);
+        float mid = (lower + extent) * 0.5f;
+        float y5 = (mid - notch) + y;
+        float y4 = (mid - lower) + y;
+        float y3 = (mid - inner) + y;
+        float y2 = (mid - upper) + y;
+        float y1 = (mid - upper) + y;
+        float y0 = (mid - extent) + y;
+        float waist = (float)(-extent * lbl_820FC3F8);
+        float x3 = (float)(int)(x + 0.5) + waist;
+        float neck = (float)(-extent * lbl_820FC420);
+        float x1 = (float)(int)(x + 0.5) + neck;
+        float slope;
+        end = (int)(y0 > f->height ? f->height : y0);
+        for (i = 0; i < end; i++)
+            f->outerLeft[i] = (int)((x + 1.0f) + 0.5);
+        end = (int)(y1 > f->height ? f->height : y1);
+        slope = (x1 - x0) / (y1 - y0);
+        for (; i < end; i++)
+            f->outerLeft[i] = (int)(((i - y0) * slope + x0) + 0.5);
+        end = (int)(y3 > f->height ? f->height : y3);
+        slope = (x3 - x2) / (y3 - y2);
+        for (; i < end; i++)
+            f->outerLeft[i] = (int)(((i - y2) * slope + x2) + 0.5);
+        slope = (x4 - x3) / (y4 - y3);
+        end = (int)(y4 > f->height ? f->height : y4);
+        for (; i < end; i++)
+            f->outerLeft[i] = (int)(((i - y3) * slope + x3) + 0.5);
+        for (; i < f->height; i++)
+            f->outerLeft[i] = (int)((x + 1.0f) + 0.5);
+        end = (int)(y5 > f->height ? f->height : y5);
+        for (i = 0; i < end; i++)
+            f->innerLeft[i] = (int)(x + 0.5);
+        slope = (x5 - x4) / (y5 - y4);
+        end = (int)(y4 > f->height ? f->height : y4);
+        for (; i < end; i++)
+            f->innerLeft[i] = (int)(((i - y4) * slope + x4) + 0.5);
+        for (; i < f->height; i++)
+            f->innerLeft[i] = (int)(x + 0.5);
+        for (i = 0; i < f->height; i++) {
+            f->outerRight[i] = (int)((x * 2.0f - f->outerLeft[i]) + 0.5);
+            f->innerRight[i] = (int)((x * 2.0f - f->innerLeft[i]) + 0.5);
+        }
     }
-    if ((int)uVar17 < (int)uVar7) {
-      lVar15 = uVar7 - uVar17;
-      lVar16 = (uVar17 & 0x3fffffff) << 2;
-      uVar17 = lVar15 + uVar17;
-      do {
-        *(int *)((int)lVar16 + *(int *)(iVar13 + 0x14)) =
-             (int)((double)(float)(extraout_f1 + dVar21) + dVar22);
-        lVar16 = lVar16 + 4;
-        lVar15 = lVar15 + -1;
-      } while (lVar15 != 0);
-    }
-    fVar12 = (float)(__int64)*(int *)(iVar13 + 4);
-    if (fVar3 <= (float)(__int64)*(int *)(iVar13 + 4)) {
-      fVar12 = fVar3;
-    }
-    uVar7 = (unsigned int)fVar12;
-    fVar3 = (((float)(__int64)(int)dVar25 + (float)dVar27) - fVar11) / (fVar3 - fVar1);
-    if ((int)uVar17 < (int)uVar7) {
-      if (3 < (int)(uVar7 - (int)uVar17)) {
-        lVar16 = uVar17 + 2;
-        lVar15 = (uVar17 & 0x3fffffff) << 2;
-        do {
-          iVar20 = (int)lVar16;
-          iVar19 = (int)uVar17;
-          iVar18 = (int)lVar15;
-          uVar17 = uVar17 + 4;
-          lVar16 = lVar16 + 4;
-          *(int *)(iVar18 + *(int *)(iVar13 + 0x14)) =
-               (int)((double)(((float)(__int64)iVar19 - fVar1) * fVar3 + fVar11) + dVar22);
-          lVar15 = lVar15 + 0x10;
-          *(int *)(iVar18 + *(int *)(iVar13 + 0x14) + 4) =
-               (int)((double)(((float)(__int64)(iVar20 + -1) - fVar1) * fVar3 + fVar11) + dVar22);
-          *(int *)(iVar18 + 0xc + *(int *)(iVar13 + 0x14) + -4) =
-               (int)((double)(((float)(__int64)iVar20 - fVar1) * fVar3 + fVar11) + dVar22);
-          *(int *)(iVar18 + 0xc + *(int *)(iVar13 + 0x14)) =
-               (int)((double)(((float)(__int64)(iVar20 + 1) - fVar1) * fVar3 + fVar11) + dVar22);
-        } while ((int)uVar17 < (int)(uVar7 - 3));
-      }
-      if ((int)uVar17 < (int)uVar7) {
-        lVar15 = uVar7 - uVar17;
-        lVar16 = (uVar17 & 0x3fffffff) << 2;
-        do {
-          iVar20 = (int)uVar17;
-          uVar17 = uVar17 + 1;
-          *(int *)((int)lVar16 + *(int *)(iVar13 + 0x14)) =
-               (int)((double)(((float)(__int64)iVar20 - fVar1) * fVar3 + fVar11) + dVar22);
-          lVar16 = lVar16 + 4;
-          lVar15 = lVar15 + -1;
-        } while (lVar15 != 0);
-      }
-    }
-    fVar1 = (float)(__int64)*(int *)(iVar13 + 4);
-    if (fVar2 <= (float)(__int64)*(int *)(iVar13 + 4)) {
-      fVar1 = fVar2;
-    }
-    uVar7 = (unsigned int)fVar1;
-    fVar1 = (fVar9 - fVar8) / (fVar2 - fVar4);
-    if ((int)uVar17 < (int)uVar7) {
-      if (3 < (int)(uVar7 - (int)uVar17)) {
-        lVar16 = uVar17 + 2;
-        lVar15 = (uVar17 & 0x3fffffff) << 2;
-        do {
-          iVar19 = (int)uVar17;
-          iVar20 = (int)lVar16;
-          uVar17 = uVar17 + 4;
-          iVar18 = (int)lVar15;
-          lVar16 = lVar16 + 4;
-          *(int *)(*(int *)(iVar13 + 0x14) + iVar18) =
-               (int)((double)(((float)(__int64)iVar19 - fVar4) * fVar1 + fVar8) + dVar22);
-          *(int *)(*(int *)(iVar13 + 0x14) + iVar18 + 4) =
-               (int)((double)(((float)(__int64)(iVar20 + -1) - fVar4) * fVar1 + fVar8) + dVar22);
-          lVar15 = lVar15 + 0x10;
-          *(int *)(*(int *)(iVar13 + 0x14) + iVar18 + 0xc + -4) =
-               (int)((double)(((float)(__int64)iVar20 - fVar4) * fVar1 + fVar8) + dVar22);
-          *(int *)(*(int *)(iVar13 + 0x14) + iVar18 + 0xc) =
-               (int)((double)(((float)(__int64)(iVar20 + 1) - fVar4) * fVar1 + fVar8) + dVar22);
-        } while ((int)uVar17 < (int)(uVar7 - 3));
-      }
-      if ((int)uVar17 < (int)uVar7) {
-        lVar15 = uVar7 - uVar17;
-        lVar16 = (uVar17 & 0x3fffffff) << 2;
-        do {
-          iVar20 = (int)uVar17;
-          uVar17 = uVar17 + 1;
-          *(int *)(*(int *)(iVar13 + 0x14) + (int)lVar16) =
-               (int)((double)(((float)(__int64)iVar20 - fVar4) * fVar1 + fVar8) + dVar22);
-          lVar16 = lVar16 + 4;
-          lVar15 = lVar15 + -1;
-        } while (lVar15 != 0);
-      }
-    }
-    fVar3 = (fVar10 - fVar9) / (fVar5 - fVar2);
-    fVar1 = (float)(__int64)*(int *)(iVar13 + 4);
-    if (fVar5 <= (float)(__int64)*(int *)(iVar13 + 4)) {
-      fVar1 = fVar5;
-    }
-    uVar7 = (unsigned int)fVar1;
-    if ((int)uVar17 < (int)uVar7) {
-      if (3 < (int)(uVar7 - (int)uVar17)) {
-        lVar16 = uVar17 + 2;
-        lVar15 = (uVar17 & 0x3fffffff) << 2;
-        do {
-          iVar19 = (int)uVar17;
-          iVar20 = (int)lVar16;
-          iVar18 = (int)lVar15;
-          uVar17 = uVar17 + 4;
-          lVar16 = lVar16 + 4;
-          *(int *)(*(int *)(iVar13 + 0x14) + iVar18) =
-               (int)((double)(((float)(__int64)iVar19 - fVar2) * fVar3 + fVar9) + dVar22);
-          *(int *)(*(int *)(iVar13 + 0x14) + iVar18 + 4) =
-               (int)((double)(((float)(__int64)(iVar20 + -1) - fVar2) * fVar3 + fVar9) + dVar22);
-          *(int *)(iVar18 + 0xc + *(int *)(iVar13 + 0x14) + -4) =
-               (int)((double)(((float)(__int64)iVar20 - fVar2) * fVar3 + fVar9) + dVar22);
-          lVar15 = lVar15 + 0x10;
-          *(int *)(iVar18 + 0xc + *(int *)(iVar13 + 0x14)) =
-               (int)((double)(((float)(__int64)(iVar20 + 1) - fVar2) * fVar3 + fVar9) + dVar22);
-        } while ((int)uVar17 < (int)(uVar7 - 3));
-      }
-      if ((int)uVar17 < (int)uVar7) {
-        lVar15 = uVar7 - uVar17;
-        lVar16 = (uVar17 & 0x3fffffff) << 2;
-        do {
-          iVar20 = (int)uVar17;
-          uVar17 = uVar17 + 1;
-          *(int *)((int)lVar16 + *(int *)(iVar13 + 0x14)) =
-               (int)((double)(((float)(__int64)iVar20 - fVar2) * fVar3 + fVar9) + dVar22);
-          lVar16 = lVar16 + 4;
-          lVar15 = lVar15 + -1;
-        } while (lVar15 != 0);
-      }
-    }
-    iVar20 = *(int *)(iVar13 + 4);
-    if ((int)uVar17 < iVar20) {
-      lVar15 = (uVar17 & 0x3fffffff) << 2;
-      do {
-        uVar17 = uVar17 + 1;
-        *(int *)((int)lVar15 + *(int *)(iVar13 + 0x14)) =
-             (int)((double)(float)(extraout_f1 + dVar21) + dVar22);
-        lVar15 = lVar15 + 4;
-        iVar20 = *(int *)(iVar13 + 4);
-      } while ((int)uVar17 < iVar20);
-    }
-    fVar1 = (float)(__int64)iVar20;
-    if (fVar6 <= (float)(__int64)iVar20) {
-      fVar1 = fVar6;
-    }
-    uVar7 = (unsigned int)fVar1;
-    uVar17 = 0;
-    if (3 < (int)uVar7) {
-      iVar18 = 0;
-      iVar20 = (int)(extraout_f1 + dVar22);
-      do {
-        iVar14 = iVar18 + 0xc;
-        uVar17 = uVar17 + 4;
-        *(int *)(*(int *)(iVar13 + 0x18) + iVar18) = iVar20;
-        iVar19 = *(int *)(iVar13 + 0x18) + iVar18;
-        iVar18 = iVar18 + 0x10;
-        *(int *)(iVar19 + 4) = iVar20;
-        *(int *)(*(int *)(iVar13 + 0x18) + iVar14 + -4) = iVar20;
-        *(int *)(*(int *)(iVar13 + 0x18) + iVar14) = iVar20;
-      } while ((int)uVar17 < (int)(uVar7 - 3));
-    }
-    if ((int)uVar17 < (int)uVar7) {
-      lVar15 = uVar7 - uVar17;
-      lVar16 = (uVar17 & 0x3fffffff) << 2;
-      uVar17 = lVar15 + uVar17;
-      do {
-        *(int *)(*(int *)(iVar13 + 0x18) + (int)lVar16) = (int)(extraout_f1 + dVar22);
-        lVar16 = lVar16 + 4;
-        lVar15 = lVar15 + -1;
-      } while (lVar15 != 0);
-    }
-    fVar2 = ((float)(__int64)(int)dVar23 - fVar10) / (fVar6 - fVar5);
-    fVar1 = (float)(__int64)*(int *)(iVar13 + 4);
-    if (fVar5 <= (float)(__int64)*(int *)(iVar13 + 4)) {
-      fVar1 = fVar5;
-    }
-    uVar7 = (unsigned int)fVar1;
-    if ((int)uVar17 < (int)uVar7) {
-      if (3 < (int)(uVar7 - (int)uVar17)) {
-        lVar16 = uVar17 + 2;
-        lVar15 = (uVar17 & 0x3fffffff) << 2;
-        do {
-          iVar20 = (int)lVar16;
-          iVar19 = (int)uVar17;
-          iVar18 = (int)lVar15;
-          uVar17 = uVar17 + 4;
-          lVar16 = lVar16 + 4;
-          *(int *)(*(int *)(iVar13 + 0x18) + iVar18) =
-               (int)((double)(((float)(__int64)iVar19 - fVar5) * fVar2 + fVar10) + dVar22);
-          lVar15 = lVar15 + 0x10;
-          *(int *)(*(int *)(iVar13 + 0x18) + iVar18 + 4) =
-               (int)((double)(((float)(__int64)(iVar20 + -1) - fVar5) * fVar2 + fVar10) + dVar22);
-          *(int *)(iVar18 + 0xc + *(int *)(iVar13 + 0x18) + -4) =
-               (int)((double)(((float)(__int64)iVar20 - fVar5) * fVar2 + fVar10) + dVar22);
-          *(int *)(iVar18 + 0xc + *(int *)(iVar13 + 0x18)) =
-               (int)((double)(((float)(__int64)(iVar20 + 1) - fVar5) * fVar2 + fVar10) + dVar22);
-        } while ((int)uVar17 < (int)(uVar7 - 3));
-      }
-      if ((int)uVar17 < (int)uVar7) {
-        lVar15 = uVar7 - uVar17;
-        lVar16 = (uVar17 & 0x3fffffff) << 2;
-        do {
-          iVar20 = (int)uVar17;
-          uVar17 = uVar17 + 1;
-          *(int *)((int)lVar16 + *(int *)(iVar13 + 0x18)) =
-               (int)((double)(((float)(__int64)iVar20 - fVar5) * fVar2 + fVar10) + dVar22);
-          lVar16 = lVar16 + 4;
-          lVar15 = lVar15 + -1;
-        } while (lVar15 != 0);
-      }
-    }
-    iVar20 = *(int *)(iVar13 + 4);
-    if ((int)uVar17 < iVar20) {
-      lVar15 = (uVar17 & 0x3fffffff) << 2;
-      do {
-        uVar17 = uVar17 + 1;
-        *(int *)((int)lVar15 + *(int *)(iVar13 + 0x18)) = (int)(extraout_f1 + dVar22);
-        lVar15 = lVar15 + 4;
-        iVar20 = *(int *)(iVar13 + 4);
-      } while ((int)uVar17 < iVar20);
-    }
-    iVar18 = 0;
-    if (0 < iVar20) {
-      iVar20 = 0;
-      dVar23 = (double)lbl_82005344;
-      do {
-        iVar18 = iVar18 + 1;
-        *(int *)(*(int *)(iVar13 + 0x1c) + iVar20) =
-             (int)((double)((float)(extraout_f1 * dVar23) -
-                           (float)(__int64)*(int *)(iVar20 + *(int *)(iVar13 + 0x14))) + dVar22);
-        *(int *)(iVar20 + *(int *)(iVar13 + 0x20)) =
-             (int)((double)((float)(extraout_f1 * dVar23) -
-                           (float)(__int64)*(int *)(iVar20 + *(int *)(iVar13 + 0x18))) + dVar22);
-        iVar20 = iVar20 + 4;
-      } while (iVar18 < *(int *)(iVar13 + 4));
-    }
-  }
-  else {
-    iVar20 = 0;
-    if (0 < *(int *)(iVar13 + 4)) {
-      iVar18 = 0;
-      dVar25 = extraout_f1 + lbl_82005730;
-      dVar23 = (double)(float)(extraout_f1 + (double)lbl_82002AE0) + lbl_82005730;
-      dVar22 = (double)(float)(extraout_f1 - (double)lbl_82002AE0) + lbl_82005730;
-      do {
-        iVar20 = iVar20 + 1;
-        *(int *)(iVar18 + *(int *)(iVar13 + 0x14)) = (int)dVar23;
-        *(int *)(iVar18 + *(int *)(iVar13 + 0x18)) = (int)dVar25;
-        *(int *)(*(int *)(iVar13 + 0x1c) + iVar18) = (int)dVar22;
-        *(int *)(iVar18 + *(int *)(iVar13 + 0x20)) = (int)dVar25;
-        iVar18 = iVar18 + 4;
-      } while (iVar20 < *(int *)(iVar13 + 4));
-      fn_82F6A584(0);
-      return;
-    }
-  }
-  fn_82F6A584(0);
-  return;
+    return 0;
 }
-

@@ -1,494 +1,295 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_a4;
-extern int fn_82E95BB0();
-extern int fn_82F19330();
-extern int fn_82F65350();
-extern unsigned int iStack_ac;
-extern unsigned int lbl_8215F808;
-extern unsigned int lbl_82162860;
-extern unsigned int uStack0000001c;
-extern unsigned int uStack_a8;
+/* Choose an encoding for one of the six macroblock bitplanes. */
+typedef struct Block_82E99258 {
+    int flags;
+    char pad04[0x18];
+    int f1c;
+    char pad20[0x38];
+    signed char type, subtype;
+    char pad5a[2];
+    int mode;
+    char pad60[0x1c];
+    int f7c;
+    char pad80[0x114 - 0x80];
+} Block_82E99258;
 
+typedef struct Encoder_82E99258 {
+    char pad[0x2d0];
+    int width, height, count;
+    char pad2dc[0x8c4 - 0x2dc];
+    int mode0, mode1, mode2, mode3, disable;
+    char pad8d8[8];
+    int disable2;
+    char pad8e4[0xaf0 - 0x8e4];
+    int frameType;
+    char padaf4[0x14];
+    int disable3;
+    char padb0c[0x1a74 - 0xb0c];
+    int randomize;
+    char pad1a78[0x1b84 - 0x1a78];
+    signed char *plane;
+    char pad1b88[0x1e54 - 0x1b88];
+    Block_82E99258 *blocks;
+    char pad1e58[0x44];
+    signed char *plane3;
+    char pad1ea0[0x5290 - 0x1ea0];
+    signed char *plane2;
+    char pad5294[0x6d54 - 0x5294];
+    int interlace;
+    char pad6d58[0x6ef8 - 0x6d58];
+    int mode4, alt2, reserved, mode5;
+    char pad6f08[0x76dc - 0x6f08];
+    int enabled;
+    char pad76e0[0x7b38 - 0x76e0];
+    int field;
+} Encoder_82E99258;
 
-void fn_82E99258(int param_1,unsigned __int64 param_2)
+extern int lbl_82162860[], lbl_8215F808[];
+extern void fn_82F19330(Encoder_82E99258 *, int);
+extern int fn_82F65350(void);
+extern void fn_82E95BB0(Encoder_82E99258 *, int *, int *);
 
+#define FILL(test)                                                                                           \
+    for (ones = 0, i = 0; i < enc->count; ++i) {                                                             \
+        plane[i] = (test);                                                                                   \
+        ones += plane[i];                                                                                    \
+    }
+#define TWO(p, i) ((p)[(i) + 1] + (p)[i])
+#define THREE(p, i) ((p)[(i) + 2] + (p)[(i) + 1] + (p)[i])
+
+void fn_82E99258(Encoder_82E99258 *enc, int stage)
 {
-  bool bVar1;
-  char cVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned char bVar5;
-  int iVar6;
-  unsigned int uVar7;
-  int iVar8;
-  char *pcVar10;
-  __int64 lVar9;
-  int *piVar12;
-  unsigned int *puVar13;
-  __int64 lVar11;
-  unsigned int uVar14;
-  int iVar17;
-  unsigned __int64 uVar15;
-  __int64 lVar16;
-  unsigned __int64 uVar18;
-  int iVar19;
-  int iVar20;
-  int iVar21;
-  int iVar22;
-  unsigned int uVar23;
-  int iVar24;
-  int iVar25;
-  int iVar26;
-  int iVar27;
-  unsigned __int64 uVar28;
-  unsigned int uVar29;
-  unsigned int uStack0000001c;
-  int iStack_ac;
-  unsigned int uStack_a8;
-  unsigned int auStack_a4 [41];
-  
-  uStack0000001c = (unsigned int)param_2;
-  if (*(int *)(param_1 + 0x76dc) == 0) {
-    fn_82F19330();
-  }
-  else {
-    iVar6 = *(int *)(param_1 + 0x1e54);
-    if ((*(int *)(param_1 + 0x6d54) == 0) || (iVar8 = 4, *(int *)(param_1 + 0x7b38) == 0)) {
-      iVar8 = 1;
-    }
-    iVar19 = *(int *)(param_1 + 0x2d8);
-    uVar29 = 0;
-    iVar27 = 4;
-    iVar25 = iVar19 + 3;
-    iVar24 = 4;
-    iVar26 = 4;
-    iVar22 = 4;
-    if ((param_2 & 0xffffffff) < 6) {
-      bVar1 = uStack0000001c != 0;
-      if (param_2 == 1 && bVar1) {
-        uVar3 = *(unsigned int *)(param_1 + 0x1b84);
-        uVar28 = (unsigned __int64)uVar3;
-        uVar18 = 0;
-        iVar8 = 0;
-        if (0 < iVar19) {
-          pcVar10 = (char *)(iVar6 + 0x58);
-          do {
-            cVar2 = *pcVar10;
-            if (((cVar2 == '\x01') || (cVar2 == '\x05')) || (bVar1 = false, cVar2 == '\x06')) {
-              bVar1 = true;
-            }
-            pcVar10 = pcVar10 + 0x114;
-            *(char *)(iVar8 + uVar3) = -1 - !bVar1;
-            iVar8 = iVar8 + 1;
-            uVar18 = (__int64)(char)(-1 - !bVar1) + uVar18;
-          } while (iVar8 < *(int *)(param_1 + 0x2d8));
-        }
-      }
-      else if (param_2 == 2 && bVar1) {
-        uVar3 = *(unsigned int *)(param_1 + 0x5290);
-        uVar28 = (unsigned __int64)uVar3;
-        if (*(int *)(param_1 + 0x6d54) == 0) {
-          uVar18 = 0;
-          iVar8 = 0;
-          if (0 < iVar19) {
-            pcVar10 = (char *)(iVar6 + -0xbc);
-            do {
-              pcVar10 = pcVar10 + 0x114;
-              cVar2 = *pcVar10;
-              *(bool *)(iVar8 + uVar3) = cVar2 == '\x02';
-              iVar8 = iVar8 + 1;
-              uVar18 = (__int64)(cVar2 == '\x02') + uVar18;
-            } while (iVar8 < *(int *)(param_1 + 0x2d8));
-          }
-        }
-        else if ((*(int *)(param_1 + 0xaf0) == 0) || (*(int *)(param_1 + 0xaf0) == 4)) {
-          uVar18 = 0;
-          iVar8 = 0;
-          if (0 < iVar19) {
-            pcVar10 = (char *)(iVar6 + -0xbb);
-            do {
-              pcVar10 = pcVar10 + 0x114;
-              cVar2 = *pcVar10;
-              *(bool *)(iVar8 + uVar3) = cVar2 == '\x01';
-              iVar8 = iVar8 + 1;
-              uVar18 = (__int64)(cVar2 == '\x01') + uVar18;
-            } while (iVar8 < *(int *)(param_1 + 0x2d8));
-          }
-        }
-        else {
-          uVar18 = 0;
-          iVar8 = 0;
-          if (0 < iVar19) {
-            pcVar10 = (char *)(iVar6 + -0xbc);
-            do {
-              pcVar10 = pcVar10 + 0x114;
-              cVar2 = *pcVar10;
-              *(bool *)(iVar8 + uVar3) = cVar2 == '\x02';
-              iVar8 = iVar8 + 1;
-              uVar18 = (__int64)(cVar2 == '\x02') + uVar18;
-            } while (iVar8 < *(int *)(param_1 + 0x2d8));
-          }
-        }
-      }
-      else if (param_2 == 3 && bVar1) {
-        uVar3 = *(unsigned int *)(param_1 + 0x1e9c);
-        uVar28 = (unsigned __int64)uVar3;
-        uVar18 = 0;
-        iVar17 = 0;
-        if (0 < iVar19) {
-          piVar12 = (int *)(iVar6 + -0xb8);
-          do {
-            piVar12 = piVar12 + 0x45;
-            bVar1 = iVar8 == *piVar12 >> 0x1c;
-            *(bool *)(iVar17 + uVar3) = bVar1;
-            iVar17 = iVar17 + 1;
-            uVar18 = (__int64)bVar1 + uVar18;
-          } while (iVar17 < *(int *)(param_1 + 0x2d8));
-        }
-      }
-      else if (param_2 == 4 && bVar1) {
-        uVar3 = *(unsigned int *)(param_1 + 0x1b84);
-        uVar28 = (unsigned __int64)uVar3;
-        uVar18 = 0;
-        iVar8 = 0;
-        if (0 < iVar19) {
-          puVar13 = (unsigned int *)(iVar6 + -0xf8);
-          do {
-            puVar13 = puVar13 + 0x45;
-            uVar4 = *puVar13;
-            *(char *)(iVar8 + uVar3) = (char)uVar4;
-            iVar8 = iVar8 + 1;
-            uVar18 = (__int64)(char)uVar4 + uVar18;
-          } while (iVar8 < *(int *)(param_1 + 0x2d8));
-        }
-      }
-      else if (bVar1) {
-        uVar3 = *(unsigned int *)(param_1 + 0x1b84);
-        uVar28 = (unsigned __int64)uVar3;
-        uVar18 = 0;
-        iVar8 = 0;
-        if (0 < iVar19) {
-          puVar13 = (unsigned int *)(iVar6 + -0x98);
-          do {
-            puVar13 = puVar13 + 0x45;
-            uVar4 = *puVar13;
-            *(char *)(iVar8 + uVar3) = (char)uVar4;
-            iVar8 = iVar8 + 1;
-            uVar18 = (__int64)(char)uVar4 + uVar18;
-          } while (iVar8 < *(int *)(param_1 + 0x2d8));
-        }
-      }
-      else {
-        uVar3 = *(unsigned int *)(param_1 + 0x1b84);
-        uVar28 = (unsigned __int64)uVar3;
-        uVar18 = 0;
-        iVar8 = 0;
-        if (0 < iVar19) {
-          puVar13 = (unsigned int *)(iVar6 + -0x114);
-          do {
-            puVar13 = puVar13 + 0x45;
-            bVar5 = (unsigned char)((unsigned int)*puVar13 >> 0x1f);
-            *(unsigned char *)(iVar8 + uVar3) = bVar5;
-            iVar8 = iVar8 + 1;
-            uVar18 = (__int64)(char)bVar5 + uVar18;
-          } while (iVar8 < *(int *)(param_1 + 0x2d8));
-        }
-      }
-    }
-    else {
-      uVar28 = (unsigned __int64)auStack_a4[0];
-      uVar18 = (unsigned __int64)auStack_a4[0];
-    }
-    uVar15 = (unsigned __int64)*(unsigned int *)(param_1 + 0x2d8);
-    uVar18 = (uVar18 & 0x7fffffff) << 1;
-    uVar18 = ((~(uVar18 ^ uVar15) & 0xffffffff) >> 0x1f) + (unsigned __int64)(uVar18 <= uVar15) & 1;
-    auStack_a4[0] = (unsigned int)uVar18;
-    if (*(int *)(param_1 + 0x1a74) != 0) {
-      fn_82F65350();
-      uVar18 = 0;
-      auStack_a4[0] = 0;
-    }
-    lVar9 = 0;
-    if (0 < *(int *)(param_1 + 0x2d4)) {
-      lVar11 = uVar15 + uVar28 + -1;
-      do {
-        lVar16 = 0;
-        if (0 < *(int *)(param_1 + 0x2d0)) {
-          do {
-            pcVar10 = (char *)uVar28;
-            if (lVar16 + lVar9 == 0) {
-LAB_82e99608:
-              uVar15 = uVar18;
-            }
-            else if ((int)lVar9 == 0) {
-              uVar15 = (__int64)pcVar10[-1];
-            }
-            else if ((int)lVar16 == 0) {
-              uVar15 = (__int64)pcVar10[-*(int *)(param_1 + 0x2d0)];
-            }
-            else {
-              uVar15 = (__int64)pcVar10[-1];
-              if (pcVar10[-1] != pcVar10[-*(int *)(param_1 + 0x2d0)]) goto LAB_82e99608;
-            }
-            lVar16 = lVar16 + 1;
-            uVar28 = uVar28 + 1;
-            lVar11 = lVar11 + 1;
-            *(char *)lVar11 = '\x01' - ((__int64)*pcVar10 == uVar15);
-          } while ((int)lVar16 < *(int *)(param_1 + 0x2d0));
-        }
-        lVar9 = lVar9 + 1;
-      } while ((int)lVar9 < *(int *)(param_1 + 0x2d4));
-    }
-    iVar19 = 0;
-    iVar8 = (int)uVar28;
-    iVar6 = iVar8 - *(int *)(param_1 + 0x2d8);
-    if (0 < *(int *)(param_1 + 0x2d8)) {
-      do {
-        *(unsigned char *)(iVar19 + iVar6) = *(unsigned char *)(iVar19 + iVar6) ^ (unsigned char)uVar18;
-        iVar19 = iVar19 + 1;
-      } while (iVar19 < *(int *)(param_1 + 0x2d8));
-    }
-    uVar3 = *(unsigned int *)(param_1 + 0x2d8);
-    uVar15 = (unsigned __int64)uVar3 & 1;
-    if ((uVar3 & 1) != 0) {
-      iVar26 = 2;
-      iVar27 = 2;
-    }
-    if ((int)uVar15 < (int)uVar3) {
-      lVar9 = uVar28 + uVar15;
-      do {
-        iVar19 = (int)uVar15;
-        pcVar10 = (char *)lVar9;
-        uVar15 = uVar15 + 2;
-        lVar9 = lVar9 + 2;
-        iVar27 = *(int *)(&lbl_82162860 +
-                         ((int)*(char *)(iVar6 + 1 + iVar19) + (int)pcVar10[iVar6 - iVar8]) * 4) +
-                 iVar27;
-        iVar26 = *(int *)(&lbl_82162860 + ((int)*(char *)(iVar8 + 1 + iVar19) + (int)*pcVar10) * 4)
-                 + iVar26;
-      } while ((int)uVar15 < *(int *)(param_1 + 0x2d8));
-    }
-    iStack_ac = iVar25;
-    if (iVar27 < iVar25) {
-      iStack_ac = iVar27;
-    }
-    uStack_a8 = (unsigned int)(iVar27 < iVar25);
-    if (iVar26 < iStack_ac) {
-      uStack_a8 = 2;
-      iStack_ac = iVar26;
-    }
-    uVar3 = *(unsigned int *)(param_1 + 0x2d4);
-    if ((uVar3 % 3 == 0) && (uVar7 = *(unsigned int *)(param_1 + 0x2d0), uVar7 % 3 != 0)) {
-      uVar23 = uVar7 & 1;
-      if (0 < (int)uVar3) {
-        iVar19 = (uVar3 - 1) / 3 + 1;
-        iVar25 = 0;
-        do {
-          if ((int)uVar23 < (int)uVar7) {
-            iVar26 = iVar6 + 1;
-            iVar27 = iVar8 + 1;
-            uVar14 = uVar23;
-            do {
-              iVar20 = iVar25 + uVar14;
-              uVar14 = uVar14 + 2;
-              iVar21 = uVar7 + iVar20;
-              iVar17 = uVar7 + iVar21;
-              iVar24 = *(int *)(&lbl_8215F808 +
-                               ((int)*(char *)(iVar26 + iVar17) + (int)*(char *)(iVar17 + iVar6) +
-                               (int)*(char *)(iVar26 + iVar21) + (int)*(char *)(iVar21 + iVar6) +
-                               (int)*(char *)(iVar26 + iVar20) + (int)*(char *)(iVar20 + iVar6)) * 4
-                               ) + iVar24;
-              iVar22 = *(int *)(&lbl_8215F808 +
-                               ((int)*(char *)(iVar27 + iVar17) + (int)*(char *)(iVar17 + iVar8) +
-                               (int)*(char *)(iVar27 + iVar21) + (int)*(char *)(iVar21 + iVar8) +
-                               (int)*(char *)(iVar27 + iVar20) + (int)*(char *)(iVar20 + iVar8)) * 4
-                               ) + iVar22;
-            } while ((int)uVar14 < *(int *)(param_1 + 0x2d0));
-          }
-          iVar25 = uVar7 * 3 + iVar25;
-          iVar19 = iVar19 + -1;
-        } while (iVar19 != 0);
-      }
-    }
-    else {
-      uVar7 = *(unsigned int *)(param_1 + 0x2d0);
-      uVar29 = uVar3 & 1;
-      uVar23 = uVar7 % 3;
-      if ((int)uVar29 < (int)uVar3) {
-        iVar19 = uVar7 * uVar29;
-        lVar9 = (unsigned __int64)((*(int *)(param_1 + 0x2d4) - uVar29) - 1 >> 1) + 1;
-        do {
-          if ((int)uVar23 < (int)uVar7) {
-            uVar14 = uVar23;
-            do {
-              iVar25 = iVar19 + uVar14;
-              uVar14 = uVar14 + 3;
-              iVar26 = uVar7 + iVar25;
-              iVar24 = *(int *)(&lbl_8215F808 +
-                               ((int)*(char *)(iVar6 + 2 + iVar26) +
-                                (int)*(char *)(iVar6 + 1 + iVar26) + (int)*(char *)(iVar26 + iVar6)
-                               + (int)*(char *)(iVar6 + 2 + iVar25) +
-                                 (int)*(char *)(iVar6 + 1 + iVar25) + (int)*(char *)(iVar25 + iVar6)
-                               ) * 4) + iVar24;
-              iVar22 = *(int *)(&lbl_8215F808 +
-                               ((int)*(char *)(iVar8 + 2 + iVar26) +
-                                (int)*(char *)(iVar8 + 1 + iVar26) + (int)*(char *)(iVar26 + iVar8)
-                               + (int)*(char *)(iVar8 + 2 + iVar25) +
-                                 (int)*(char *)(iVar8 + 1 + iVar25) + (int)*(char *)(iVar25 + iVar8)
-                               ) * 4) + iVar22;
-            } while ((int)uVar14 < *(int *)(param_1 + 0x2d0));
-            uVar18 = (unsigned __int64)auStack_a4[0];
-          }
-          iVar19 = uVar7 * 2 + iVar19;
-          lVar9 = lVar9 + -1;
-        } while (lVar9 != 0);
-      }
-    }
-    iVar19 = 0;
-    if (uVar23 != 0) {
-      do {
-        iVar25 = 0;
-        if (0 < (int)uVar3) {
-          do {
-            if (*(char *)(uVar7 * iVar25 + iVar19 + iVar6) != '\0') {
-              iVar24 = uVar3 + iVar24;
-              break;
-            }
-            iVar25 = iVar25 + 1;
-          } while (iVar25 < *(int *)(param_1 + 0x2d4));
-        }
-        iVar25 = 0;
-        if (0 < (int)uVar3) {
-          do {
-            if (*(char *)(uVar7 * iVar25 + iVar8 + iVar19) != '\0') {
-              iVar22 = uVar3 + iVar22;
-              break;
-            }
-            iVar25 = iVar25 + 1;
-          } while (iVar25 < *(int *)(param_1 + 0x2d4));
-        }
-        iVar19 = iVar19 + 1;
-        iVar24 = iVar24 + 1;
-        iVar22 = iVar22 + 1;
-      } while (iVar19 < (int)uVar23);
-    }
-    if (uVar29 != 0) {
-      uVar29 = uVar23;
-      if ((int)uVar23 < (int)uVar7) {
-        do {
-          if (*(char *)(uVar29 + iVar6) != '\0') {
-            iVar24 = (uVar7 - uVar23) + iVar24;
-            break;
-          }
-          uVar29 = uVar29 + 1;
-        } while ((int)uVar29 < *(int *)(param_1 + 0x2d0));
-      }
-      uVar29 = uVar23;
-      if ((int)uVar23 < (int)uVar7) {
-        do {
-          if (*(char *)(iVar8 + uVar29) != '\0') {
-            iVar22 = (uVar7 - uVar23) + iVar22;
-            break;
-          }
-          uVar29 = uVar29 + 1;
-        } while ((int)uVar29 < *(int *)(param_1 + 0x2d0));
-      }
-    }
-    if (iVar24 < iStack_ac) {
-      uStack_a8 = 3;
-      iStack_ac = iVar24;
-    }
-    if (iVar22 < iStack_ac) {
-      uStack_a8 = 4;
-      iStack_ac = iVar22;
-    }
-    iVar8 = uVar3 + 4;
-    if (0 < (int)uVar3) {
-      uVar28 = (unsigned __int64)*(unsigned int *)(param_1 + 0x2d4);
-      iVar19 = 0;
-      do {
-        iVar24 = 0;
-        iVar22 = iVar19;
-        if (0 < (int)uVar7) {
-          do {
-            if (*(char *)(iVar22 + iVar6) != '\0') {
-              iVar8 = uVar7 + iVar8;
-              break;
-            }
-            iVar24 = iVar24 + 1;
-            iVar22 = iVar19 + iVar24;
-          } while (iVar24 < *(int *)(param_1 + 0x2d0));
-        }
-        iVar19 = iVar19 + uVar7;
-        uVar28 = uVar28 - 1;
-      } while (uVar28 != 0);
-    }
-    if (iVar8 < iStack_ac) {
-      uStack_a8 = 5;
-      iStack_ac = iVar8;
-    }
-    iVar8 = uVar7 + 4;
-    iVar19 = 0;
-    if (0 < (int)uVar7) {
-      do {
-        iVar22 = 0;
-        if (0 < (int)uVar3) {
-          do {
-            if (*(char *)(uVar7 * iVar22 + iVar19 + iVar6) != '\0') {
-              iVar8 = uVar3 + iVar8;
-              break;
-            }
-            iVar22 = iVar22 + 1;
-          } while (iVar22 < *(int *)(param_1 + 0x2d4));
-        }
-        iVar19 = iVar19 + 1;
-      } while (iVar19 < *(int *)(param_1 + 0x2d0));
-    }
-    if (iVar8 < iStack_ac) {
-      uStack_a8 = 6;
-      iStack_ac = iVar8;
-    }
-    fn_82E95BB0(param_1,param_1 + 0x8cc,auStack_a4);
-    if ((int)(auStack_a4[0] + 4) < iStack_ac) {
-      uStack_a8 = 7;
-    }
-    if (*(int *)(param_1 + 0x1a74) != 0) {
-      iVar6 = fn_82F65350();
-      uStack_a8 = iVar6 % 7;
-    }
-    if (((*(int *)(param_1 + 0x8d4) == 0) && (*(int *)(param_1 + 0x8e0) == 0)) &&
-       (*(int *)(param_1 + 0xb08) == 0)) {
-      uVar29 = 0;
-      if (uStack_a8 != 0) {
-        uVar29 = uStack_a8 << 1 | (unsigned int)uVar18;
-      }
-    }
-    else {
-      uVar29 = 0;
-    }
-    if (uStack0000001c < 6) {
-      if (uStack0000001c == 1) {
-        *(unsigned int *)(param_1 + 0x8c8) = uVar29;
-      }
-      else if (uStack0000001c == 2) {
-        *(unsigned int *)(param_1 + 0x6efc) = uVar29;
-      }
-      else if (uStack0000001c == 3) {
-        *(unsigned int *)(param_1 + 0x8d0) = uVar29;
-      }
-      else if (uStack0000001c == 4) {
-        *(unsigned int *)(param_1 + 0x6ef8) = uVar29;
-      }
-      else if (uStack0000001c == 0) {
-        *(unsigned int *)(param_1 + 0x8c4) = uVar29;
-      }
-      else {
-        *(unsigned int *)(param_1 + 0x6f04) = uVar29;
-      }
-    }
-  }
-  return;
-}
+    Block_82E99258 *blocks;
+    signed char *plane, *diff, *out;
+    int i, x, y, idx, ones, inv, cost, pred, target;
 
+    int pair, dpair, six, dsix, mode, best, extraX, extraY;
+    if (!enc->enabled) {
+        fn_82F19330(enc, stage);
+        return;
+    }
+    blocks = enc->blocks;
+    target = enc->interlace && enc->field ? 4 : 1;
+    mode = 0;
+    best = enc->count + 3;
+    pair = 4;
+    six = 4;
+    dpair = 4;
+    dsix = 4;
+
+    switch (stage) {
+    case 0:
+        plane = enc->plane;
+        FILL(blocks[i].flags < 0)
+        break;
+    case 1:
+        plane = enc->plane;
+        FILL((unsigned)(blocks[i].type == 1 || blocks[i].type == 5 || blocks[i].type == 6) > 0)
+        break;
+    case 2:
+        plane = enc->plane2;
+        if (enc->interlace) {
+            if (enc->frameType != 0 && enc->frameType != 4) {
+                FILL(blocks[i].type == 2)
+            } else {
+                FILL(blocks[i].subtype == 1)
+            }
+        } else {
+            FILL(blocks[i].type == 2)
+        }
+        break;
+    case 3:
+        plane = enc->plane3;
+        FILL((blocks[i].mode >> 28) == target)
+        break;
+    case 4:
+        plane = enc->plane;
+        FILL(blocks[i].f1c)
+        break;
+    case 5:
+        plane = enc->plane;
+        FILL(blocks[i].f7c)
+        break;
+    }
+    inv = ones * 2 > enc->count;
+    out = plane + enc->count;
+    if (enc->randomize) {
+        fn_82F65350();
+        inv = 0;
+    }
+    for (y = 0; y < enc->height; ++y) {
+        for (x = 0; x < enc->width; ++x) {
+            if (x + y == 0)
+                pred = inv;
+            else if (!y)
+                pred = plane[-1];
+            else if (!x)
+                pred = plane[-enc->width];
+            else if (plane[-1] == plane[-enc->width])
+                pred = plane[-1];
+            else
+                pred = inv;
+            *out++ = (unsigned)(*plane ^ pred) > 0;
+            ++plane;
+        }
+    }
+    diff = plane;
+    plane -= enc->count;
+    for (i = 0; i < enc->count; i++)
+        plane[i] ^= (signed char)inv;
+    i = enc->count & 1u;
+    if (enc->count & 1u)
+        pair = dpair = 2;
+    if (i < enc->count) {
+        /* The differential plane immediately follows the original plane. */
+        signed char *next = plane + 1;
+        signed char *p = diff + i;
+        int gap = plane - diff;
+        for (; i < enc->count; i += 2, p += 2) {
+            int s1 = p[gap] + next[i];
+            int s2 = diff[i + 1] + *p;
+            pair += lbl_82162860[s1];
+            dpair += lbl_82162860[s2];
+        }
+    }
+    if (pair < best) {
+        best = pair;
+        mode = 1;
+    }
+    if (dpair < best) {
+        best = dpair;
+        mode = 2;
+    }
+
+    /* Compare the two six-bit tile orientations and the uncovered borders. */
+    if (enc->height % 3u == 0 && enc->width % 3u != 0) {
+        extraY = 0;
+        extraX = enc->width & 1;
+        for (y = 0; y < enc->height; y += 3) {
+            for (x = extraX; x < enc->width; x += 2) {
+                idx = y * enc->width + x;
+                i = TWO(plane, idx);
+                cost = TWO(diff, idx);
+                idx += enc->width;
+                i += TWO(plane, idx);
+                cost += TWO(diff, idx);
+                idx += enc->width;
+                i += TWO(plane, idx);
+                cost += TWO(diff, idx);
+                six += lbl_8215F808[i];
+                dsix += lbl_8215F808[cost];
+            }
+        }
+    } else {
+        extraY = enc->height & 1;
+        extraX = enc->width % 3u;
+        for (y = extraY; y < enc->height; y += 2) {
+            for (x = extraX; x < enc->width; x += 3) {
+                idx = y * enc->width + x;
+                i = THREE(plane, idx);
+                cost = THREE(diff, idx);
+                idx += enc->width;
+                i += THREE(plane, idx);
+                cost += THREE(diff, idx);
+                six += lbl_8215F808[i];
+                dsix += lbl_8215F808[cost];
+            }
+        }
+    }
+    for (x = 0; x < extraX; x++) {
+        for (y = 0; y < enc->height; y++) {
+            if (plane[y * enc->width + x]) {
+                six += enc->height;
+                break;
+            }
+        }
+        for (y = 0; y < enc->height; y++) {
+            if (diff[y * enc->width + x]) {
+                dsix += enc->height;
+                break;
+            }
+        }
+        ++six;
+        ++dsix;
+    }
+    cost = enc->height + 4;
+    if (extraY) {
+        for (x = extraX; x < enc->width; x++) {
+            if (plane[x]) {
+                six += enc->width - extraX;
+                break;
+            }
+        }
+        for (x = extraX; x < enc->width; x++) {
+            if (diff[x]) {
+                dsix += enc->width - extraX;
+                break;
+            }
+        }
+    }
+    if (six < best) {
+        best = six;
+        mode = 3;
+    }
+    if (dsix < best) {
+        best = dsix;
+        mode = 4;
+    }
+    for (y = 0; y < enc->height; y++) {
+        for (x = 0; x < enc->width; x++) {
+            if (plane[y * enc->width + x]) {
+                cost += enc->width;
+                break;
+            }
+        }
+    }
+    if (cost < best) {
+        best = cost;
+        mode = 5;
+    }
+    cost = enc->width + 4;
+    for (x = 0; x < enc->width; x++) {
+        for (y = 0; y < enc->height; y++) {
+            if (plane[y * enc->width + x]) {
+                cost += enc->height;
+                break;
+            }
+        }
+    }
+    if (cost < best) {
+        best = cost;
+        mode = 6;
+    }
+    {
+        int lastCost;
+        fn_82E95BB0(enc, &enc->mode2, &lastCost);
+        lastCost += 4;
+        if (lastCost < best)
+            mode = 7;
+    }
+    if (enc->randomize)
+        mode = fn_82F65350() % 7;
+    if (enc->disable || enc->disable2 || enc->disable3)
+        mode = 0;
+    if (mode)
+        mode = (mode << 1) | inv;
+    switch (stage) {
+    case 0:
+        enc->mode0 = mode;
+        break;
+    case 1:
+        enc->mode1 = mode;
+        break;
+    case 2:
+        enc->alt2 = mode;
+        break;
+    case 3:
+        enc->mode3 = mode;
+        break;
+    case 4:
+        enc->mode4 = mode;
+        break;
+    case 5:
+        enc->mode5 = mode;
+        break;
+    }
+}

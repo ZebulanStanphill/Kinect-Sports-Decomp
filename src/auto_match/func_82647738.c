@@ -1,89 +1,102 @@
-extern int fn_82645110();
-extern unsigned __int64 storeDoubleWordConditionalIndexed();
+typedef unsigned int uint;
+typedef unsigned __int64 uint64;
 
+/* Xenon hardware thread priority hints for the fence spin loop. */
+void __emit(unsigned int opcode);
+#define HMT_LOW() __emit(0x7C210B78)
+#define HMT_VERY_LOW() __emit(0x7FFFFB78)
+#define HMT_MEDIUM() __emit(0x7C421378)
+__int64 _InterlockedCompareExchange64(__int64 volatile *, __int64, __int64);
 
-void fn_82647738(__int64 param_1)
+typedef struct Fence {
+    uint state, value;
+    uint64 stamp;
+} Fence;
 
+typedef struct Device {
+    char pad0[0x30];
+    uint *current;
+    uint reserved;
+    uint *limit;
+    char pad3c[0x2a9c - 0x3c];
+    uint token;
+    char pad2aa0[0x5e90 - 0x2aa0];
+    uint base;
+    uint pad5e94;
+    Fence *fences;
+    uint pad5e9c;
+    /* The counter is volatile because other threads advance it during the spin loop. */
+    volatile uint64 counter;
+} Device;
+
+extern uint *fn_82645110(Device *);
+
+static __forceinline __int64 reserveFence(Device *d)
 {
-  int iVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  unsigned __int64 uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  __int64 lVar7;
-  unsigned __int64 *puVar8;
-  unsigned __int64 uVar9;
-  unsigned int uVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  __int64 lVar13;
-  
-  iVar1 = (int)param_1;
-  if (*(int *)(iVar1 + 0x2a9c) == 0) {
-    fn_82645110();
-  }
-  lVar7 = param_1 + 0x5ea0;
-  uVar11 = *(unsigned __int64 *)(iVar1 + 0x5ea0);
-  while (puVar8 = (unsigned __int64 *)lVar7, (uVar11 & 0x8000000000000000) != 0) {
-    lVar13 = 4;
-    do {
-      lVar13 = lVar13 + -1;
-    } while (lVar13 != 0);
-    uVar11 = *puVar8;
-  }
-  do {
-    uVar12 = *puVar8;
-    uVar9 = (uVar12 >> 0x1f) << 0x20 | (uVar12 & 0xffffffff) + 1 & 0xffffffff | 0x100000000;
-    uVar11 = uVar12;
-    if (uVar9 == uVar12) break;
-    uVar4 = *puVar8;
-    if (uVar4 == uVar12) {
-      uVar11 = storeDoubleWordConditionalIndexed(uVar9,0,lVar7);
-      *puVar8 = uVar11;
+    __int64 old, next;
+    while (d->counter & 0x8000000000000000ui64) {
+        int i;
+        HMT_LOW();
+        for (i = 0; i < 4; i++) {
+            HMT_VERY_LOW();
+            HMT_VERY_LOW();
+            HMT_VERY_LOW();
+            HMT_VERY_LOW();
+            HMT_VERY_LOW();
+            HMT_VERY_LOW();
+            HMT_VERY_LOW();
+            HMT_VERY_LOW();
+        }
+        HMT_MEDIUM();
     }
-    else {
-      uVar11 = storeDoubleWordConditionalIndexed(uVar4,0,lVar7);
-      *puVar8 = uVar11;
+    for (;;) {
+        old = d->counter;
+        next = ((uint64)(uint)((uint64)old >> 31) << 32) | ((uint)old + 1) | 0x100000000ui64;
+        if (next == old)
+            return old;
+        if (old == _InterlockedCompareExchange64((volatile __int64 *)&d->counter, next, old))
+            return next;
     }
-    uVar11 = uVar9;
-  } while (uVar12 != uVar4);
-  uVar6 = (unsigned int)uVar11;
-  uVar10 = *(int *)(iVar1 + 0x5e90) + 0x220;
-  uVar3 = *(unsigned int *)(iVar1 + 0x30);
-  puVar2 = (unsigned int *)(*(int *)(iVar1 + 0x5e98) + (uVar6 & 0x1f) * 0x10);
-  uVar10 = ((uVar10 >> 0x14) + 0x200 & 0x1000) + (uVar10 & 0x1fffffff);
-  if (*(unsigned int *)(iVar1 + 0x38) < uVar3) {
-    uVar3 = fn_82645110(param_1);
-  }
-  *(unsigned int *)(uVar3 + 4) = 0x57a;
-  *(unsigned int *)(uVar3 + 8) = uVar6 & 0x1f | 0x8000000;
-  if ((uVar11 & 0x80000000) == 0) {
-    uVar5 = uVar6 & 0x7fffffff;
-    uVar6 = (unsigned int)((~(uVar11 & 0xffffffff) & 0xffffffff) << 1) & 0x80000000;
-  }
-  else {
-    uVar5 = (unsigned int)((~(uVar11 & 0xffffffff) & 0xffffffff) << 1) & 0x80000000;
-    uVar6 = uVar6 & 0x7fffffff;
-  }
-  *(unsigned int *)(uVar3 + 0xc) = 0xc0043c00;
-  *(unsigned int *)(uVar3 + 0x10) = 0x15;
-  *(unsigned int *)(uVar3 + 0x14) = uVar10 | 2;
-  *(unsigned int *)(uVar3 + 0x18) = uVar5;
-  *(unsigned int *)(uVar3 + 0x1c) = 0xffffffff;
-  *(unsigned int *)(uVar3 + 0x20) = 0x100;
-  *(unsigned int *)(uVar3 + 0x24) = 0xc0043c00;
-  *(unsigned int *)(uVar3 + 0x28) = 0x15;
-  *(unsigned int *)(uVar3 + 0x2c) = uVar10 + 4 | 2;
-  *(unsigned int *)(uVar3 + 0x30) = uVar6;
-  *(unsigned int *)(uVar3 + 0x34) = 0xffffffff;
-  *(unsigned int *)(uVar3 + 0x38) = 0x100;
-  *(unsigned int *)(uVar3 + 0x3c) = 0x57a;
-  *(unsigned int *)(uVar3 + 0x40) = 0;
-  *(unsigned int **)(iVar1 + 0x30) = (unsigned int *)(uVar3 + 0x40);
-  *(unsigned __int64 *)(puVar2 + 2) = (uVar11 << 0x20) + (unsigned __int64)*(unsigned int *)(iVar1 + 0x2a9c);
-  *puVar2 = 0;
-  puVar2[1] = 0;
-  return;
 }
 
+void fn_82647738(Device *d)
+{
+    uint sequence, index, addr, low, high, addr2, *p;
+    Fence *f;
+    if (!d->token)
+        fn_82645110(d);
+    sequence = (uint)reserveFence(d);
+    index = sequence & 31;
+    f = d->fences + index;
+    addr = d->base + 0x220;
+    addr = (((addr >> 20) + 0x200) & 0x1000) + (addr & 0x1fffffff);
+    addr2 = addr + 4;
+    p = d->current;
+    if (p > d->limit)
+        p = fn_82645110(d);
+    *++p = 0x57a;
+    *++p = index | 0x8000000;
+    low = (sequence & 0x80000000) ? (~sequence << 1) & 0x80000000 : sequence & 0x7fffffff;
+    high = (sequence & 0x80000000) ? sequence & 0x7fffffff : (~sequence << 1) & 0x80000000;
+
+    *++p = 0xc0043c00;
+    *++p = 0x15;
+    *++p = addr | 2;
+    *++p = low;
+    *++p = 0xffffffff;
+    *++p = 0x100;
+
+    *++p = 0xc0043c00;
+    *++p = 0x15;
+    *++p = addr2 | 2;
+    *++p = high;
+    *++p = 0xffffffff;
+    *++p = 0x100;
+
+    *++p = 0x57a;
+    *++p = 0;
+    d->current = p;
+    f->stamp = ((uint64)sequence << 32) + d->token;
+    f->state = 0;
+    f->value = 0;
+}

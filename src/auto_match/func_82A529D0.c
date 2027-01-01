@@ -1,189 +1,190 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Channel_82A529D0 {
+    char pad[0x70];
+    short gain;
+    char pad72[0x6f0 - 0x72];
+} Channel_82A529D0;
 
-extern void fn_82A6C8E8();
-extern void fn_82A6CB88();
-extern int fn_82A6CF00();
-extern int fn_82A6D200();
-extern unsigned char fn_82C16A38();
+typedef struct Context_82A529D0 {
+    int pad;
+    int previous, sizeBits, limit;
+    char pad10[0x12];
+    unsigned short count;
+    char pad24[0x18];
+    int version;
+    char pad40[8];
+    int type;
+    char pad4c[0xd4 - 0x4c];
+    int history;
+    char padd8[0x68];
+    Channel_82A529D0 *channels;
+} Context_82A529D0;
 
-/* WARNING: Inlined function: __savegprlr_25 */
+typedef struct Reader_82A529D0 {
+    char pad[12];
+    unsigned int header, next;
+    char pad14[0x20];
+    int status;
+    int pad38;
+    int reset;
+} Reader_82A529D0;
 
-int fn_82A529D0(int *param_1)
+typedef struct Decoder_82A529D0 {
+    Context_82A529D0 *ctx;
+    char pad4[8];
+    int skip;
+    short remaining, flag;
+    char pad14[12];
+    int state;
+    char pad24[0x1c];
+    int bits, initial;
+    char pad48[0x9a - 0x48];
+    short queued;
+    int pending, ready;
+    int pada4;
+    __int64 time, nextTime, sample;
+    char padc0[0x20];
+    Reader_82A529D0 reader;
+    char pad120[0x30];
+    int rate;
+    char pad154[0x2c0 - 0x154];
+    int stopped;
+} Decoder_82A529D0;
 
+extern void fn_82A6CB88(Reader_82A529D0 *);
+extern void fn_82A6C8E8(Reader_82A529D0 *);
+extern unsigned char fn_82C16A38(Decoder_82A529D0 *);
+extern int fn_82A6CF00(Reader_82A529D0 *, int, unsigned int);
+extern int fn_82A6D200(Reader_82A529D0 *, int);
+
+static __forceinline void advance(Reader_82A529D0 *r)
 {
-  int iVar1;
-  uchar uVar4;
-  int iVar2;
-  int iVar3;
-  longlong lVar5;
-  ushort uVar7;
-  ulonglong uVar6;
-  uint uVar8;
-  short sVar9;
-  
-  iVar3 = 0;
-  if ((param_1 == (int *)0x0) || (iVar1 = *param_1, iVar1 == 0)) {
-    return -0x7ff8ffa9;
-  }
-  if (*(int *)(iVar1 + 0x3c) < 3) {
-    iVar3 = 4;
-  }
-  if (param_1[8] == 1) goto LAB_82a52c9c;
-  param_1[8] = 0;
-  *(undefined2 *)(param_1 + 4) = 1;
-  if (param_1[0xb0] != 0) {
-    return 0;
-  }
-  if ((*(int *)(iVar1 + 0xd4) == 0) && (*(int *)(iVar1 + 0x3c) < 3)) {
-    param_1[3] = 0;
-    if (*(int *)(iVar1 + 4) < 0) {
-      *(undefined4 *)(iVar1 + 4) = 0;
-      param_1[3] = 1;
-    }
-    if (param_1[0x3b] != *(int *)(iVar1 + 4)) {
-      fn_82A6CB88(param_1 + 0x38);
-    }
-    if (param_1[0x3b] == *(int *)(iVar1 + 4)) {
-      fn_82A6C8E8((int)(param_1 + 0x38));
-      return -0x7ffbfffc;
-    }
-    *(int *)(iVar1 + 4) = param_1[0x3b];
-  }
-  else {
-    while( true ) {
-      if (param_1[0x3b] == 0) {
-        do {
-          if (param_1[0x3c] == 0) {
-            fn_82A6C8E8((int)(param_1 + 0x38));
-            uVar4 = fn_82C16A38(param_1);
-            iVar2 = fn_82A6CF00(param_1 + 0x38,3,uVar4);
-            if (iVar2 < 0) {
-              return iVar2;
+    unsigned int next = r->next;
+    r->next = 0;
+    r->header = next;
+}
+
+int fn_82A529D0(Decoder_82A529D0 *dec)
+{
+    Context_82A529D0 *ctx;
+    int width = 0, result = 0;
+    short i;
+    if (!dec)
+        return 0x80070057;
+    ctx = dec->ctx;
+    if (!ctx)
+        return 0x80070057;
+    if (ctx->version <= 2)
+        width = 4;
+    if (dec->state != 1) {
+        dec->state = 0;
+        dec->remaining = 1;
+        if (dec->stopped)
+            goto success;
+        if (!ctx->history && ctx->version <= 2) {
+            dec->skip = 0;
+            if (ctx->previous < 0) {
+                ctx->previous = 0;
+                dec->skip = 1;
             }
-          }
-          else {
-            iVar2 = param_1[0x3c];
-            param_1[0x3c] = 0;
-            param_1[0x3b] = iVar2;
-          }
-        } while (param_1[0x3b] == 0);
-      }
-      iVar2 = param_1[0x3b];
-      if (*(int *)(iVar1 + 0x3c) < 3) break;
-      uVar7 = (ushort)((uint)iVar2 >> 0x1b) & 1;
-      *(ushort *)((int)param_1 + 0x12) = uVar7;
-      uVar8 = (uint)(iVar2 << 6) >> (0x20U - *(int *)(iVar1 + 8) & 0x3f);
-      param_1[0x10] = uVar8;
-      param_1[0x11] = uVar8;
-      uVar6 = (ulonglong)*(uint *)(iVar1 + 8) + 6 + (ulonglong)uVar8;
-      if (uVar7 == 1) {
-        *(undefined2 *)(param_1 + 4) = 1;
-        if (*(int *)(iVar1 + 0xc) <= (int)uVar6) {
-          return -0x7ffbfffe;
+            if (dec->reader.header - ctx->previous)
+                fn_82A6CB88(&dec->reader);
+            if (dec->reader.header == ctx->previous) {
+                fn_82A6C8E8(&dec->reader);
+                return 0x80040004;
+            }
+            ctx->previous = dec->reader.header;
+        } else {
+            int bits;
+            for (;;) {
+                unsigned int header;
+                while (!dec->reader.header) {
+                    Reader_82A529D0 *reader = &dec->reader;
+                    if (!dec->reader.next) {
+                        fn_82A6C8E8(&dec->reader);
+                        result = fn_82A6CF00(&dec->reader, 3, fn_82C16A38(dec));
+                        if (result < 0)
+                            goto error;
+                    } else {
+                        advance(reader);
+                    }
+                }
+
+                if (ctx->version > 2) {
+                    int end;
+                    header = dec->reader.header;
+                    dec->flag = (short)((header >> 27) & 1);
+                    dec->initial = dec->bits = bits = (header << 6) >> (32 - ctx->sizeBits);
+
+                    end = ctx->sizeBits + 6 + bits;
+                    if (dec->flag == 1) {
+                        dec->remaining = 1;
+                        if (end >= ctx->limit)
+                            return 0x80040002;
+                    } else
+                        dec->remaining = (short)(end < ctx->limit);
+                    if (!dec->skip) {
+                        if (!dec->remaining) {
+                            dec->reader.header = 0;
+                            continue;
+                        }
+                    } else if (dec->skip == 1 && !dec->flag) {
+                        dec->reader.status = -2;
+                        dec->reader.header = 0;
+                        fn_82A6C8E8(&dec->reader);
+                        dec->reader.reset = 1;
+                        continue;
+                    }
+                    if (end >= ctx->limit) {
+                        if (dec->skip == 1)
+                            dec->reader.status = -2;
+                        dec->reader.header = 0;
+                        continue;
+                    }
+                } else {
+                    header = dec->reader.header;
+                    dec->remaining = (short)((header << 4) >> (32 - width));
+                    dec->initial = dec->bits = bits = (header << (width + 4)) >> (29 - ctx->sizeBits);
+                }
+                break;
+            }
+            if (!bits)
+                fn_82A6CB88(&dec->reader);
+            dec->reader.header = 0;
         }
-      }
-      else {
-        *(ushort *)(param_1 + 4) =
-             (short)((~(*(uint *)(iVar1 + 0xc) ^ uVar6) & 0xffffffff) >> 0x1f) +
-             (ushort)(*(uint *)(iVar1 + 0xc) <= uVar6) & 1;
-      }
-      iVar2 = param_1[3];
-      if (iVar2 == 0) {
-        if (*(short *)(param_1 + 4) == 0) {
-          param_1[0x3b] = 0;
+        if (dec->pending == 1) {
+            if (dec->queued == 1) {
+                dec->sample = dec->rate * dec->time / 10000000;
+                dec->pending = 0;
+                dec->queued = 0;
+            } else if (dec->queued == 2) {
+                dec->sample = dec->rate * dec->time / 10000000;
+                dec->time = dec->nextTime;
+                dec->queued = 1;
+            } else {
+                dec->pending = 0;
+                dec->queued = 0;
+            }
+            dec->ready = 1;
         }
-        else {
-LAB_82a52be8:
-          if ((int)uVar6 < *(int *)(iVar1 + 0xc)) goto LAB_82a52c34;
-          if (iVar2 == 1) {
-            param_1[0x45] = -2;
-          }
-          param_1[0x3b] = 0;
-        }
-      }
-      else {
-        if ((iVar2 != 1) || (uVar7 != 0)) goto LAB_82a52be8;
-        param_1[0x45] = -2;
-        param_1[0x3b] = 0;
-        fn_82A6C8E8((int)(param_1 + 0x38));
-        param_1[0x47] = 1;
-      }
+        if (!dec->skip)
+            goto success;
     }
-    *(short *)(param_1 + 4) = (short)((uint)(iVar2 << 4) >> (0x20U - iVar3 & 0x3f));
-    uVar8 = (uint)(iVar2 << iVar3 + 4) >> (0x1dU - *(int *)(iVar1 + 8) & 0x3f);
-    param_1[0x10] = uVar8;
-    param_1[0x11] = uVar8;
-LAB_82a52c34:
-    if (uVar8 == 0) {
-      fn_82A6CB88(param_1 + 0x38);
+    dec->state = 1;
+    while (dec->bits > 24) {
+        result = fn_82A6D200(&dec->reader, 24);
+        if (result < 0)
+            goto error;
+        dec->bits -= 24;
     }
-    param_1[0x3b] = 0;
-  }
-  if (param_1[0x27] == 1) {
-    if (*(short *)((int)param_1 + 0x9a) == 1) {
-      *(longlong *)(param_1 + 0x2e) =
-           ((longlong)param_1[0x54] * *(longlong *)(param_1 + 0x2a)) / 10000000;
-LAB_82a52c84:
-      *(undefined2 *)((int)param_1 + 0x9a) = 0;
-      param_1[0x27] = 0;
-    }
-    else {
-      if (*(short *)((int)param_1 + 0x9a) != 2) goto LAB_82a52c84;
-      lVar5 = *(longlong *)(param_1 + 0x2a);
-      *(undefined2 *)((int)param_1 + 0x9a) = 1;
-      *(undefined8 *)(param_1 + 0x2a) = *(undefined8 *)(param_1 + 0x2c);
-      *(longlong *)(param_1 + 0x2e) = (param_1[0x54] * lVar5) / 10000000;
-    }
-    param_1[0x28] = 1;
-  }
-  if (param_1[3] == 0) {
-    return 0;
-  }
-LAB_82a52c9c:
-  param_1[8] = 1;
-  if (0x18 < param_1[0x10]) {
-    do {
-      iVar3 = fn_82A6D200(param_1 + 0x38,0x18);
-      if (iVar3 < 0) {
-        return iVar3;
-      }
-      iVar3 = param_1[0x10];
-      param_1[0x10] = iVar3 + -0x18;
-    } while (0x18 < iVar3 + -0x18);
-  }
-  iVar3 = fn_82A6D200(param_1 + 0x38,param_1[0x10]);
-  if (-1 < iVar3) {
-    if (*(short *)(iVar1 + 0x22) != 0) {
-      iVar3 = 0;
-      do {
-        iVar2 = iVar3 * 0x6f0;
-        sVar9 = (short)iVar3 + 1;
-        iVar3 = (int)sVar9;
-        *(undefined2 *)(iVar2 + *(int *)(iVar1 + 0x140) + 0x70) = 0x7fff;
-      } while ((int)sVar9 < (int)(uint)*(ushort *)(iVar1 + 0x22));
-    }
-    *(undefined4 *)(iVar1 + 0x48) = 3;
-    param_1[8] = 0;
-    return 0;
-  }
-  return iVar3;
+    result = fn_82A6D200(&dec->reader, dec->bits);
+    if (result < 0)
+        goto error;
+    for (i = 0; i < ctx->count; i++)
+        ctx->channels[i].gain = 0x7fff;
+    ctx->type = 3;
+    dec->state = 0;
+success:
+    result = 0;
+error:
+    return result;
 }

@@ -1,162 +1,119 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82F04030();
-extern int fn_82F0D688();
-extern int fn_82F0F9A0();
+typedef struct Planes_82F04E20 {
+    unsigned char *y, *u, *v;
+} Planes_82F04E20;
 
+typedef struct Decoder_82F04E20 {
+    char pad0[0x14];
+    Planes_82F04E20 out;
+    char pad1[0x550 - 0x20];
+    int height;
+    char pad2[0x564 - 0x554];
+    int pitch, chromaPitch;
+    char pad3[0x574 - 0x56c];
+    int yOffset, cOffset;
+    char pad4[0x4a94 - 0x57c];
+    Planes_82F04E20 ref;
+    char pad5[0x4ed8 - 0x4aa0];
+    Planes_82F04E20 current;
+    char pad6[0x4f30 - 0x4ee4];
+    int skip;
+    char pad7[0x526c - 0x4f34];
+    int flags;
+    char pad8[8];
+    Planes_82F04E20 first, second;
+    char pad9[0x6d54 - 0x5290];
+    int state;
+    char pad10[0x6de8 - 0x6d58];
+    int alternate;
+    char pad11[0x6f50 - 0x6dec];
+    int parity;
+} Decoder_82F04E20;
 
-void fn_82F04E20(int param_1,int param_2)
+extern void fn_82F04030(unsigned char *, unsigned char *, unsigned char *, unsigned char *, unsigned char *,
+                        unsigned char *, int, int);
+extern void fn_82F0D688(Decoder_82F04E20 *, int);
+extern void fn_82F0F9A0(Decoder_82F04E20 *, int);
 
+void fn_82F04E20(Decoder_82F04E20 *p, int consume)
 {
-  bool bVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  unsigned int uVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  __int64 lVar11;
-  __int64 lVar12;
-  __int64 lVar13;
-  
-  bVar1 = false;
-  if (param_2 == 0) {
-    if ((*(unsigned int *)(param_1 + 0x526c) & 1) == 0) {
-      if (((*(unsigned int *)(param_1 + 0x526c) & 4) != 0) && (*(int *)(param_1 + 0x6f50) == 0)) {
-        uVar3 = *(unsigned int *)(param_1 + 0x550);
-        iVar2 = *(int *)(param_1 + 0x564);
-        uVar4 = *(unsigned int *)(param_1 + 0x528c);
-        uVar5 = *(unsigned int *)(param_1 + 0x5288);
-        uVar6 = *(unsigned int *)(param_1 + 0x5284);
-        goto LAB_82f05114;
-      }
+    int update = 0;
+    if (consume) {
+        if (!p->alternate) {
+            if (p->flags & 1) {
+                fn_82F04030(p->out.y, p->out.u, p->out.v, p->first.y, p->first.u, p->first.v, p->pitch >> 1,
+                            (p->height + 40) * 2);
+                p->flags ^= 1;
+            }
+            if (p->flags & 2) {
+                fn_82F04030(p->out.y + (p->pitch >> 1), p->out.u + (p->chromaPitch >> 1),
+                            p->out.v + (p->chromaPitch >> 1), p->first.y + (p->pitch >> 1),
+                            p->first.u + (p->chromaPitch >> 1), p->first.v + (p->chromaPitch >> 1),
+                            p->pitch >> 1, (p->height + 40) * 2);
+                p->flags ^= 2;
+            }
+            update = 1;
+        } else {
+            if (p->flags & 4) {
+                if (p->parity) {
+                    fn_82F04030(p->ref.y - p->yOffset, p->ref.u - p->cOffset, p->ref.v - p->cOffset,
+                                p->second.y, p->second.u, p->second.v, p->pitch >> 1, (p->height + 40) * 2);
+                } else {
+                    update = 1;
+                    fn_82F04030(p->out.y, p->out.u, p->out.v, p->second.y, p->second.u, p->second.v,
+                                p->pitch >> 1, (p->height + 40) * 2);
+                }
+                p->flags ^= 4;
+            }
+            if (p->flags & 8) {
+                if (p->parity) {
+                    update = 1;
+                    fn_82F04030(p->out.y + (p->pitch >> 1), p->out.u + (p->chromaPitch >> 1),
+                                p->out.v + (p->chromaPitch >> 1), p->second.y + (p->pitch >> 1),
+                                p->second.u + (p->chromaPitch >> 1), p->second.v + (p->chromaPitch >> 1),
+                                p->pitch >> 1, (p->height + 40) * 2);
+                } else {
+                    fn_82F04030(p->ref.y - p->yOffset + (p->pitch >> 1),
+                                p->ref.u - p->cOffset + (p->chromaPitch >> 1),
+                                p->ref.v - p->cOffset + (p->chromaPitch >> 1), p->second.y + (p->pitch >> 1),
+                                p->second.u + (p->chromaPitch >> 1), p->second.v + (p->chromaPitch >> 1),
+                                p->pitch >> 1, (p->height + 40) * 2);
+                }
+                p->flags ^= 8;
+            }
+        }
+    } else {
+        if (p->flags & 1) {
+            update = 1;
+            fn_82F04030(p->out.y, p->out.u, p->out.v, p->first.y, p->first.u, p->first.v, p->pitch >> 1,
+                        (p->height + 40) * 2);
+        } else if ((p->flags & 4) && !p->parity) {
+            update = 1;
+            fn_82F04030(p->out.y, p->out.u, p->out.v, p->second.y, p->second.u, p->second.v, p->pitch >> 1,
+                        (p->height + 40) * 2);
+        }
+        if (p->flags & 2) {
+            update = 1;
+            fn_82F04030(p->out.y + (p->pitch >> 1), p->out.u + (p->chromaPitch >> 1),
+                        p->out.v + (p->chromaPitch >> 1), p->first.y + (p->pitch >> 1),
+                        p->first.u + (p->chromaPitch >> 1), p->first.v + (p->chromaPitch >> 1), p->pitch >> 1,
+                        (p->height + 40) * 2);
+        } else if ((p->flags & 8) && p->parity) {
+            update = 1;
+            fn_82F04030(p->out.y + (p->pitch >> 1), p->out.u + (p->chromaPitch >> 1),
+                        p->out.v + (p->chromaPitch >> 1), p->second.y + (p->pitch >> 1),
+                        p->second.u + (p->chromaPitch >> 1), p->second.v + (p->chromaPitch >> 1),
+                        p->pitch >> 1, (p->height + 40) * 2);
+        }
     }
-    else {
-      uVar3 = *(unsigned int *)(param_1 + 0x550);
-      iVar2 = *(int *)(param_1 + 0x564);
-      uVar4 = *(unsigned int *)(param_1 + 0x5280);
-      uVar5 = *(unsigned int *)(param_1 + 0x527c);
-      uVar6 = *(unsigned int *)(param_1 + 0x5278);
-LAB_82f05114:
-      bVar1 = true;
-      fn_82F04030(*(unsigned int *)(param_1 + 0x14),*(unsigned int *)(param_1 + 0x18),
-                        *(unsigned int *)(param_1 + 0x1c),uVar6,uVar5,uVar4,iVar2 >> 1,
-                        ((unsigned __int64)uVar3 + 0x28 & 0x7fffffff) << 1);
+    if (update && !p->skip) {
+        int saved = p->state;
+        fn_82F0D688(p, 0);
+        p->state = 0;
+        p->current.y = p->out.y;
+        p->current.u = p->out.u;
+        p->current.v = p->out.v;
+        fn_82F0F9A0(p, 23);
+        p->state = saved;
+        fn_82F0D688(p, 1);
     }
-    if ((*(unsigned int *)(param_1 + 0x526c) & 2) != 0) {
-      lVar11 = (__int64)(*(int *)(param_1 + 0x564) >> 1);
-      lVar12 = (__int64)(*(int *)(param_1 + 0x568) >> 1);
-      fn_82F04030((unsigned __int64)*(unsigned int *)(param_1 + 0x14) + lVar11,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x18) + lVar12,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x1c) + lVar12,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x5278) + lVar11,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x527c) + lVar12,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x5280) + lVar12,lVar11,
-                        ((unsigned __int64)*(unsigned int *)(param_1 + 0x550) + 0x28 & 0x7fffffff) << 1);
-      goto LAB_82f05048;
-    }
-    if (((*(unsigned int *)(param_1 + 0x526c) & 8) != 0) && (*(int *)(param_1 + 0x6f50) != 0)) {
-      lVar11 = (__int64)(*(int *)(param_1 + 0x564) >> 1);
-      lVar12 = (__int64)(*(int *)(param_1 + 0x568) >> 1);
-      fn_82F04030((unsigned __int64)*(unsigned int *)(param_1 + 0x14) + lVar11,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x18) + lVar12,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x1c) + lVar12,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x5284) + lVar11,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x5288) + lVar12,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x528c) + lVar12,lVar11,
-                        ((unsigned __int64)*(unsigned int *)(param_1 + 0x550) + 0x28 & 0x7fffffff) << 1);
-      goto LAB_82f05048;
-    }
-  }
-  else {
-    if (*(int *)(param_1 + 0x6de8) == 0) {
-      if ((*(unsigned int *)(param_1 + 0x526c) & 1) != 0) {
-        fn_82F04030(*(unsigned int *)(param_1 + 0x14),*(unsigned int *)(param_1 + 0x18),
-                          *(unsigned int *)(param_1 + 0x1c),*(unsigned int *)(param_1 + 0x5278),
-                          *(unsigned int *)(param_1 + 0x527c),*(unsigned int *)(param_1 + 0x5280),
-                          *(int *)(param_1 + 0x564) >> 1,
-                          ((unsigned __int64)*(unsigned int *)(param_1 + 0x550) + 0x28 & 0x7fffffff) << 1);
-        *(unsigned int *)(param_1 + 0x526c) = *(unsigned int *)(param_1 + 0x526c) ^ 1;
-      }
-      if ((*(unsigned int *)(param_1 + 0x526c) & 2) != 0) {
-        lVar11 = (__int64)(*(int *)(param_1 + 0x564) >> 1);
-        lVar12 = (__int64)(*(int *)(param_1 + 0x568) >> 1);
-        fn_82F04030((unsigned __int64)*(unsigned int *)(param_1 + 0x14) + lVar11,
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0x18) + lVar12,
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0x1c) + lVar12,
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0x5278) + lVar11,
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0x527c) + lVar12,
-                          (unsigned __int64)*(unsigned int *)(param_1 + 0x5280) + lVar12,lVar11,
-                          ((unsigned __int64)*(unsigned int *)(param_1 + 0x550) + 0x28 & 0x7fffffff) << 1);
-        *(unsigned int *)(param_1 + 0x526c) = *(unsigned int *)(param_1 + 0x526c) ^ 2;
-      }
-      goto LAB_82f05048;
-    }
-    bVar1 = false;
-    if ((*(unsigned int *)(param_1 + 0x526c) & 4) != 0) {
-      bVar1 = *(int *)(param_1 + 0x6f50) == 0;
-      if (bVar1) {
-        iVar2 = *(int *)(param_1 + 0x564);
-        uVar9 = (unsigned __int64)*(unsigned int *)(param_1 + 0x1c);
-        uVar8 = (unsigned __int64)*(unsigned int *)(param_1 + 0x18);
-        uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0x14);
-      }
-      else {
-        iVar2 = *(int *)(param_1 + 0x564);
-        uVar9 = (unsigned __int64)*(unsigned int *)(param_1 + 0x4a9c) - (unsigned __int64)*(unsigned int *)(param_1 + 0x578);
-        uVar8 = (unsigned __int64)*(unsigned int *)(param_1 + 0x4a98) - (unsigned __int64)*(unsigned int *)(param_1 + 0x578);
-        uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0x4a94) - (unsigned __int64)*(unsigned int *)(param_1 + 0x574);
-      }
-      fn_82F04030(uVar7,uVar8,uVar9,*(unsigned int *)(param_1 + 0x5284),
-                        *(unsigned int *)(param_1 + 0x5288),*(unsigned int *)(param_1 + 0x528c),
-                        iVar2 >> 1,((unsigned __int64)*(unsigned int *)(param_1 + 0x550) + 0x28 & 0x7fffffff) << 1)
-      ;
-      *(unsigned int *)(param_1 + 0x526c) = *(unsigned int *)(param_1 + 0x526c) ^ 4;
-    }
-    if ((*(unsigned int *)(param_1 + 0x526c) & 8) != 0) {
-      lVar11 = (__int64)(*(int *)(param_1 + 0x564) >> 1);
-      if (*(int *)(param_1 + 0x6f50) == 0) {
-        lVar13 = (__int64)(*(int *)(param_1 + 0x568) >> 1);
-        uVar3 = *(unsigned int *)(param_1 + 0x550);
-        lVar12 = lVar13 - (unsigned __int64)*(unsigned int *)(param_1 + 0x578);
-        lVar10 = (unsigned __int64)*(unsigned int *)(param_1 + 0x4a9c) + lVar12;
-        uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0x4a94) - (unsigned __int64)*(unsigned int *)(param_1 + 0x574);
-        lVar12 = (unsigned __int64)*(unsigned int *)(param_1 + 0x4a98) + lVar12;
-      }
-      else {
-        uVar3 = *(unsigned int *)(param_1 + 0x550);
-        bVar1 = true;
-        lVar13 = (__int64)(*(int *)(param_1 + 0x568) >> 1);
-        uVar7 = (unsigned __int64)*(unsigned int *)(param_1 + 0x14);
-        lVar10 = (unsigned __int64)*(unsigned int *)(param_1 + 0x1c) + lVar13;
-        lVar12 = (unsigned __int64)*(unsigned int *)(param_1 + 0x18) + lVar13;
-      }
-      fn_82F04030(uVar7 + lVar11,lVar12,lVar10,(unsigned __int64)*(unsigned int *)(param_1 + 0x5284) + lVar11
-                        ,(unsigned __int64)*(unsigned int *)(param_1 + 0x5288) + lVar13,
-                        (unsigned __int64)*(unsigned int *)(param_1 + 0x528c) + lVar13,lVar11,
-                        ((unsigned __int64)uVar3 + 0x28 & 0x7fffffff) << 1);
-      *(unsigned int *)(param_1 + 0x526c) = *(unsigned int *)(param_1 + 0x526c) ^ 8;
-    }
-  }
-  if (!bVar1) {
-    return;
-  }
-LAB_82f05048:
-  if (*(int *)(param_1 + 0x4f30) == 0) {
-    uVar4 = *(unsigned int *)(param_1 + 0x6d54);
-    fn_82F0D688(param_1,0);
-    *(unsigned int *)(param_1 + 0x6d54) = 0;
-    *(unsigned int *)(param_1 + 0x4ed8) = *(unsigned int *)(param_1 + 0x14);
-    *(unsigned int *)(param_1 + 0x4edc) = *(unsigned int *)(param_1 + 0x18);
-    *(unsigned int *)(param_1 + 0x4ee0) = *(unsigned int *)(param_1 + 0x1c);
-    fn_82F0F9A0(param_1,0x17);
-    *(unsigned int *)(param_1 + 0x6d54) = uVar4;
-    fn_82F0D688(param_1,1);
-  }
-  return;
 }
-
