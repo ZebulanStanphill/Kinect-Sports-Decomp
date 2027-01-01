@@ -1,254 +1,318 @@
-extern unsigned int *puRam83264404;
-extern unsigned int *auStack_410;
-extern unsigned int *auStack_420;
-extern unsigned int *auStack_440;
-extern unsigned int *auStack_bc;
-extern int fn_82FA5190();
-extern int fn_82FB36E8();
-extern int fn_82FEE0F8();
-extern int fn_82FEE0F8();
-extern int fn_82FEC1E0();
-extern int fn_83013D28();
-extern int fn_8301BB18();
-extern int fn_8301BB58();
-extern int fn_8301BB18();
-extern int fn_8301BB58();
-extern int fn_8301D0D8();
-extern int fn_8301D698();
-extern int fn_83021E70();
-extern int fn_830224E8();
-extern int fn_83024258();
-extern int fn_830242F0();
-extern int fn_83024470();
-extern int fn_83024AD8();
-extern int fn_830250C0();
-extern int fn_83025288();
-extern int iRam83264408;
-extern unsigned int iStack_d0;
-extern unsigned int lbl_8217D040;
-extern unsigned int lbl_831BC770;
-extern unsigned int lbl_831BC774;
-extern unsigned int lbl_831BC794;
-extern unsigned int lbl_831BC798;
-extern unsigned int lbl_831BC79C;
-extern unsigned int lbl_831BC7A8;
-extern unsigned int lbl_83264308;
-extern unsigned int lbl_832643D4;
-extern unsigned int lbl_832643F4;
-extern unsigned int lbl_832643F8;
-extern unsigned int lbl_83264400;
-extern unsigned int uStack_3f8;
-extern unsigned int uStack_3fc;
-extern unsigned int uStack_400;
-extern unsigned int uStack_402;
-extern unsigned int uStack_404;
-extern unsigned int uStack_80;
+typedef unsigned char Byte;
 
+typedef struct Source_82FEE7F8 {
+    char pad[0xda];
+    Byte mode;
+    char pad2[0x134 - 0xdb];
+    int frames;
+} Source;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef struct Chain_82FEE7F8 {
+    char pad[0xfc];
+
+    struct {
+        char pad[8];
+        Source *source;
+    } *channel;
+} Chain;
+
+typedef struct Pitch_82FEE7F8 {
+    char pad[8];
+    int state;
+    Chain *chain;
+    int pad10;
+    void *next;
+    char pad18[0x170 - 0x18];
+} Pitch;
+
+typedef struct Effect_82FEE7F8 {
+    void *ops;
+    char pad[8];
+    char effects[1];
+} Effect;
+
+typedef struct Voice_82FEE7F8 {
+    struct Voice_82FEE7F8 *next;
+    int pad4;
+    Pitch pitch;
+    char sends[0x28];
+    Effect effect;
+} Voice;
+
+typedef struct Bus_82FEE7F8 {
+    char pad[0x70];
+    void *output;
+    int state;
+    char pad78[8];
+    char mix[0x100];
+    Byte flags;
+} Bus;
+
+typedef struct Group_82FEE7F8 {
+    Voice *head, *tail;
+    unsigned size, pad;
+    Bus bus;
+} Group;
+
+typedef struct Link_82FEE7F8 {
+    struct Link_82FEE7F8 *next;
+    Source *source;
+} Link;
+
+typedef struct Node_82FEE7F8 {
+    struct Node_82FEE7F8 *next;
+    int pad;
+    Bus *bus;
+} Node;
+
+typedef struct Buffer_82FEE7F8 {
+    void *data;
+    char pad[8];
+    unsigned short frames, valid, offset;
+    int count;
+    unsigned index;
+    char pad1c[0x340 - 0x1c];
+    int status;
+    char pad344[12];
+    Byte sends, active, release, stop;
+    char gains[0x3c];
+    int reserved;
+    Byte small;
+} Buffer;
+
+typedef struct Mix_82FEE7F8 {
+    int pad;
+    Voice *voice;
+    Group *group;
+    int padC;
+    Buffer buffer;
+} Mix;
+
+extern void *lbl_83264308, *lbl_831BC770, *lbl_832643D4;
+extern char lbl_8217D040[], lbl_83264428[];
+
+extern struct {
+    Voice *head, *tail;
+    int size;
+} lbl_83264400;
+
+extern struct {
+    Link *head, *tail, *free;
+    int pad[2], size;
+} lbl_831BC794;
+
+extern struct {
+    Group **begin, **end;
+} lbl_832643F4;
+
+extern struct {
+    Node *head;
+} lbl_831BC774;
+
+extern void fn_83013D28(void *);
+extern void fn_8301D0D8(Pitch *);
+extern void fn_83021E70(void *);
+extern void fn_82FA5190(void *, void *);
+extern Byte fn_83025288(void *);
+extern Byte fn_8301D698(Pitch *, Buffer *);
+extern void fn_82FEF8B8(Source *, void *);
+extern void fn_82FEC1E0(void *, void *, void *);
+extern void fn_8301BE20(Pitch *, void *);
+extern void fn_82FEE0F8(Mix *);
+extern void fn_8301BC70(Pitch *);
+extern void fn_8301BB18(Pitch *);
+extern void fn_8301BB58(Pitch *);
+extern void fn_830250C0(Bus *, void *);
+extern void fn_83024258(void *, void *);
+extern void fn_83024AD8(Bus *);
+extern void fn_83024470(Bus *);
+extern void fn_830224E8(void *);
+extern void fn_82FB36E8(void *, Node *, Node *);
+extern void fn_830242F0(void *, void *);
+
+static __forceinline Source *getSource(Pitch *p)
+{
+    return p->chain ? p->chain->channel->source : 0;
+}
+
+static __forceinline void mixBus(Bus *bus)
+{
+    void *packet;
+    fn_830250C0(bus, &packet);
+    fn_83024258(lbl_832643D4, &packet);
+    fn_83024AD8(bus);
+}
+
+typedef struct LinkIter_82FEE7F8 {
+    Link *cur, *prev;
+} LinkIter;
+
+typedef struct VoiceIter_82FEE7F8 {
+    Voice *cur, *prev;
+} VoiceIter;
+
+typedef struct NodeIter_82FEE7F8 {
+    Node *cur, *prev;
+} NodeIter;
+
+static __forceinline LinkIter eraseLink(Link *l, Link *last)
+{
+    LinkIter result;
+    result.cur = l->next;
+    result.prev = last;
+    if (l == lbl_831BC794.head)
+        lbl_831BC794.head = result.cur;
+    else
+        last->next = result.cur;
+    if (l == lbl_831BC794.tail)
+        lbl_831BC794.tail = last;
+    l->next = lbl_831BC794.free;
+    lbl_831BC794.free = l;
+    --lbl_831BC794.size;
+    return result;
+}
+
+static __forceinline VoiceIter eraseVoice(Voice *v, Voice *prev)
+{
+    VoiceIter result;
+    Voice *next = v->next;
+    result.cur = next;
+    result.prev = prev;
+    if (v == lbl_83264400.head)
+        lbl_83264400.head = next;
+    else
+        prev->next = next;
+    if (v == lbl_83264400.tail)
+        lbl_83264400.tail = prev;
+    --lbl_83264400.size;
+
+    return result;
+}
+
+static __forceinline NodeIter eraseNode(Node *node, Node *before)
+{
+    NodeIter result;
+    result.cur = node->next;
+    result.prev = before;
+    fn_82FB36E8(&lbl_831BC774, node, before);
+    return result;
+}
+
+static __forceinline void destroyEffect(Effect *e)
+{
+    fn_83021E70(e->effects);
+    e->ops = lbl_8217D040;
+}
+
+static __forceinline void destroyVoice(Voice *v)
+{
+    fn_8301D0D8(&v->pitch);
+    destroyEffect(&v->effect);
+    fn_82FA5190(lbl_831BC770, v);
+}
 
 void fn_82FEE7F8(void)
-
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int *puVar3;
-  unsigned int *puVar4;
-  unsigned int *puVar5;
-  char cVar7;
-  char cVar8;
-  unsigned int uVar6;
-  int iVar9;
-  int iVar10;
-  int *piVar11;
-  unsigned int *puVar12;
-  unsigned int *puStack_458;
-  unsigned int *puStack_454;
-  unsigned int *puStack_450;
-  unsigned int *puStack_44c;
-  unsigned char auStack_440 [32];
-  unsigned char auStack_420 [4];
-  unsigned int *puStack_41c;
-  unsigned int *puStack_418;
-  unsigned int auStack_410 [3];
-  unsigned short uStack_404;
-  unsigned short uStack_402;
-  unsigned short uStack_400;
-  unsigned int uStack_3fc;
-  unsigned int uStack_3f8;
-  int iStack_d0;
-  char cStack_c0;
-  char cStack_be;
-  char cStack_bd;
-  unsigned char auStack_bc [60];
-  unsigned int uStack_80;
-  char cStack_7c;
+    Voice *v;
+    VoiceIter voices;
+    Group **it;
+    Mix m;
+    NodeIter nodes;
+    fn_83013D28(lbl_83264308);
+    voices.prev = 0;
+    voices.cur = lbl_83264400.head;
+    while (voices.cur) {
+        if (voices.cur->pitch.state == 2) {
+            Voice *victim = voices.cur;
+            LinkIter links;
+            links.cur = lbl_831BC794.head;
+            links.prev = 0;
 
-  fn_83013D28(lbl_83264308);
-  piVar11 = lbl_832643F4;
-  puVar1 = lbl_83264400;
-  puVar2 = (unsigned int *)0x0;
-  while (puVar3 = puVar1, lbl_832643F4 = piVar11, puVar3 != (unsigned int *)0x0) {
-    if (puVar3[4] == 2) {
-      puVar1 = lbl_831BC794;
-      puVar12 = (unsigned int *)0x0;
-      puVar4 = lbl_831BC794;
-      while (puVar4 != (unsigned int *)0x0) {
-        if (puVar3[5] == 0) {
-          iVar10 = 0;
-        }
-        else {
-          iVar10 = *(int *)(*(int *)(puVar3[5] + 0xfc) + 8);
-        }
-        if (puVar4[1] == iVar10) {
-          puStack_458 = (unsigned int *)*puVar4;
-          puVar5 = puStack_458;
-          if (puVar4 != puVar1) {
-            *puVar12 = puStack_458;
-            puVar5 = lbl_831BC794;
-          }
-          lbl_831BC794 = puVar5;
-          if (puVar4 == lbl_831BC798) {
-            lbl_831BC798 = puVar12;
-          }
-          *puVar4 = lbl_831BC79C;
-          lbl_831BC7A8 = lbl_831BC7A8 + -1;
-          puVar1 = lbl_831BC794;
-          lbl_831BC79C = puVar4;
-          puStack_454 = puVar12;
-          puVar4 = puStack_458;
-        }
-        else {
-          puVar12 = puVar4;
-          puVar4 = (unsigned int *)*puVar4;
-        }
-      }
-      puVar1 = (unsigned int *)*puVar3;
-      puVar12 = puVar1;
-      if (puVar3 != lbl_83264400) {
-        *puVar2 = puVar1;
-        puVar12 = lbl_83264400;
-      }
-      lbl_83264400 = puVar12;
-      if (puVar3 == puRam83264404) {
-        puRam83264404 = puVar2;
-      }
-      iRam83264408 = iRam83264408 + -1;
-      puStack_450 = puVar1;
-      puStack_44c = puVar2;
-      fn_8301D0D8(puVar3 + 2);
-      fn_83021E70(puVar3 + 0x6b);
-      puVar3[0x68] = &lbl_8217D040;
-      fn_82FA5190(lbl_831BC770,puVar3);
-      piVar11 = lbl_832643F4;
-    }
-    else {
-      if (puVar3[5] == 0) {
-        iVar10 = 0;
-      }
-      else {
-        iVar10 = *(int *)(*(int *)(puVar3[5] + 0xfc) + 8);
-      }
-      iVar9 = 0x400;
-      if ((*(unsigned char *)(iVar10 + 0xda) & 2) != 0) {
-        iVar9 = 8;
-      }
-      *(int *)(iVar10 + 0x134) = *(int *)(iVar10 + 0x134) - iVar9;
-      piVar11 = lbl_832643F4;
-      puVar1 = (unsigned int *)*puVar3;
-      puVar2 = puVar3;
-    }
-  }
-  puVar2 = lbl_831BC774;
-  puVar1 = (unsigned int *)0x0;
-  if (piVar11 != lbl_832643F8) {
-    do {
-      puVar2 = (unsigned int *)*piVar11;
-      if (puVar2[2] != 0) {
-        cVar7 = fn_83025288(puVar2 + 0x20);
-        for (puVar3 = (unsigned int *)*puVar2; puVar3 != (unsigned int *)0x0;
-            puVar3 = (unsigned int *)*puVar3) {
-          uStack_3fc = 0;
-          uStack_404 = 0x400;
-          cStack_be = '\0';
-          auStack_410[0] = 0;
-          uStack_400 = 0;
-          cStack_bd = '\0';
-          iStack_d0 = 0x2b;
-          cStack_7c = -(*(char *)(puVar2 + 100) >> 7);
-          uStack_80 = 0;
-          if (cStack_7c != '\0') {
-            uStack_404 = 8;
-          }
-          puVar12 = puVar3 + 2;
-          cStack_c0 = cVar7;
-          cVar8 = fn_8301D698(puVar12,auStack_410);
-          if (cVar8 == '\0') {
-LAB_82feeb14:
-            if ((iStack_d0 != 0x11) && (iStack_d0 != 2)) goto LAB_82feeb28;
-LAB_82feeb4c:
-            fn_8301BB18(puVar12);
-          }
-          else {
-            uStack_402 = 0;
-            uStack_400 = 0;
-            uStack_3fc = 0;
-            uStack_3f8 = 0xffffffff;
-            puStack_41c = puVar3;
-            puStack_418 = puVar2;
-            if (cVar7 != '\0') {
-              if (puVar3[5] == 0) {
-                uVar6 = 0;
-              }
-              else {
-                uVar6 = *(unsigned int *)(*(int *)(puVar3[5] + 0xfc) + 8);
-              }
-              fn_82FEC1E0(uVar6,auStack_440);
-              fn_82FEE0F8(puStack_41c + 0x5e,auStack_440,auStack_bc);
-              fn_8301BB58(puStack_41c + 2,auStack_440);
+            while (links.cur) {
+                if (links.cur->source == getSource(&voices.cur->pitch)) {
+                    links = eraseLink(links.cur, links.prev);
+                } else {
+                    links.prev = links.cur;
+                    links.cur = links.cur->next;
+                }
             }
-            fn_82FEE0F8(auStack_420);
-            if ((iStack_d0 != 0x2e) || (puStack_41c[7] != 0)) {
-              fn_8301BB18(puStack_41c + 2);
-              goto LAB_82feeb14;
-            }
-LAB_82feeb28:
-            if (cStack_bd != '\0') goto LAB_82feeb4c;
-            if (cStack_be != '\0') {
-              fn_8301BB58(puVar12);
-            }
-          }
+
+            voices = eraseVoice(voices.cur, voices.prev);
+            destroyVoice(victim);
+        } else {
+            Source *src = getSource(&voices.cur->pitch);
+            int frames = 1024;
+            if (src->mode & 2)
+                frames = 8;
+            src->frames -= frames;
+            voices.prev = voices.cur;
+            voices.cur = voices.cur->next;
         }
-      }
-      if ((*(unsigned char *)(puVar2 + 100) & 0x80) == 0) {
-        fn_830250C0(puVar2 + 4,&puStack_458);
-        fn_83024258(lbl_832643D4,&puStack_458);
-        fn_83024AD8(puVar2 + 4);
-      }
-      piVar11 = piVar11 + 1;
-      puVar2 = lbl_831BC774;
-    } while (piVar11 != lbl_832643F8);
-  }
-  while (puVar3 = puVar2, puVar3 != (unsigned int *)0x0) {
-    iVar10 = puVar3[2];
-    fn_830250C0(iVar10,&puStack_458);
-    fn_83024258(lbl_832643D4,&puStack_458);
-    fn_83024AD8(iVar10);
-    if (*(int *)(iVar10 + 0x74) == 1) {
-      puVar2 = (unsigned int *)*puVar3;
-      puVar1 = puVar3;
     }
-    else {
-      fn_83024470(iVar10);
-      fn_830224E8(iVar10 + 0x80);
-      fn_82FA5190(lbl_831BC770,iVar10);
-      puStack_450 = (unsigned int *)*puVar3;
-      puStack_44c = puVar1;
-      fn_82FB36E8(0xffffffff831bc774,puVar3,puVar1);
-      puVar2 = puStack_450;
-      puVar1 = puStack_44c;
+    for (it = lbl_832643F4.begin; it != lbl_832643F4.end; ++it) {
+        Group *g = *it;
+        if (g->size) {
+            Byte sends = fn_83025288(&g->bus.output);
+            for (v = g->head; v; v = v->next) {
+                Buffer *b = &m.buffer;
+                Pitch *p;
+                b->sends = sends;
+                b->data = 0;
+                b->offset = 0;
+                b->frames = 1024;
+                b->count = 0;
+                b->release = 0;
+                b->stop = 0;
+                b->status = 43;
+                b->small = g->bus.flags >> 7;
+                b->reserved = 0;
+                if (b->small)
+                    b->frames = 8;
+                p = &v->pitch;
+                if (fn_8301D698(p, b)) {
+                    m.voice = v;
+                    m.group = g;
+                    b->valid = 0;
+                    b->offset = 0;
+                    b->count = 0;
+                    b->index = -1;
+                    if (sends) {
+                        char routing[32];
+                        fn_82FEF8B8(getSource(p), routing);
+                        fn_82FEC1E0(m.voice->sends, routing, b->gains);
+                        fn_8301BE20(&m.voice->pitch, routing);
+                    }
+                    /* The small-buffer test survives even though both paths call the same mixer. */
+                    if (b->small)
+                        fn_82FEE0F8(&m);
+                    else
+                        fn_82FEE0F8(&m);
+                    if (b->status != 46 || m.voice->pitch.next)
+                        fn_8301BC70(&m.voice->pitch);
+                }
+                if (b->status == 17 || b->status == 2 || b->stop)
+                    fn_8301BB18(p);
+                else if (b->release)
+                    fn_8301BB58(p);
+            }
+        }
+        if (!(g->bus.flags & 128))
+            mixBus(&g->bus);
     }
-  }
-  fn_830242F0(lbl_832643D4,0xffffffff83264428);
-  return;
+    nodes.prev = 0;
+    nodes.cur = lbl_831BC774.head;
+    while (nodes.cur) {
+        Bus *bus = nodes.cur->bus;
+        mixBus(bus);
+        if (bus->state != 1) {
+            fn_83024470(bus);
+            fn_830224E8(bus->mix);
+            fn_82FA5190(lbl_831BC770, bus);
+            nodes = eraseNode(nodes.cur, nodes.prev);
+        } else {
+            nodes.prev = nodes.cur;
+            nodes.cur = nodes.cur->next;
+        }
+    }
+    fn_830242F0(lbl_832643D4, lbl_83264428);
 }

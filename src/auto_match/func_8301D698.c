@@ -1,125 +1,184 @@
-extern int fn_8301BCA0();
-extern int fn_8301C090();
-extern int fn_8301D4F0();
-extern int fn_83026B30();
-extern int fn_83037500();
-extern int fn_8303A630();
+typedef unsigned char Byte;
+typedef struct Source_8301D698 Source;
+typedef struct Voice_8301D698 Voice;
+typedef struct Stream_8301D698 Stream;
+typedef struct Output_8301D698 Output;
+typedef struct Buffer_8301D698 Buffer;
+typedef struct Channel_8301D698 Channel;
 
+struct Source_8301D698 {
+    struct {
+        void *pad[9];
+        void (*format)(Source *, void *);
+        void *pad2;
+        unsigned (*remaining)(Source *);
+        void *pad3;
+        int (*prepare)(Source *, int);
+    } *ops;
 
-unsigned char fn_8301D698(int param_1,int param_2)
+    char pad[0x68];
 
+    struct {
+        char pad[0x24];
+        unsigned flags;
+    } *config;
+
+    char pad2[0xd9 - 0x70];
+    Byte flags, mode;
+    char pad3[0x134 - 0xdb];
+    int frames;
+};
+
+struct Output_8301D698 {
+    struct {
+        void *pad[2];
+        void (*stop)(Output *);
+        void *pad2;
+        void (*release)(Output *, int);
+        int (*start)(Output *, int, Byte);
+    } *ops;
+};
+
+struct Channel_8301D698 {
+    char pad[8];
+    Source *source;
+    Byte flags;
+};
+
+struct Stream_8301D698 {
+    char pad[0xba];
+    Byte muted;
+    char pad2[5];
+    Output output;
+    char pad3[0xfc - 0xc4];
+    Channel *channel;
+};
+
+struct Voice_8301D698 {
+    char pad[8];
+    int state;
+    Stream *stream;
+    char pad2[0x3c - 0x10];
+    Byte updated, active, previous;
+    char pad3[0x160 - 0x3f];
+    char format[0x30];
+    int index, mode;
+};
+
+struct Buffer_8301D698 {
+    char pad[12];
+    unsigned short frames;
+    char pad2[0x350 - 14];
+    Byte type, active, release, stop;
+};
+
+extern void fn_83037500(Buffer *, unsigned);
+extern void fn_8301C090(Voice *, Byte, Source *, Buffer *, Byte *);
+extern void fn_8303A630(Channel *);
+extern void fn_83026B30(Stream *);
+extern int fn_8301BCA0(Voice *, Channel *);
+extern int fn_8301D4F0(Voice *, int);
+
+static __forceinline void finish(Voice *v)
 {
-  unsigned short uVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  char cVar5;
-  unsigned char bVar6;
-  unsigned __int64 uVar7;
-  char acStack_60 [16];
-  
-  if (*(int *)(param_1 + 8) != 1) {
-    return 0;
-  }
-  piVar2 = *(int **)(*(int *)(*(int *)(param_1 + 0xc) + 0xfc) + 8);
-  iVar3 = (**(int (***)())(*piVar2 + 0x2c))(piVar2);
-  if ((iVar3 != -1) && (*(unsigned char *)(param_2 + 0x353) = 1, iVar3 == 0)) {
-LAB_8301d86c:
-    fn_8303A630(*(unsigned int *)(*(int *)(param_1 + 0xc) + 0xfc));
-    *(unsigned int *)(param_1 + 8) = 2;
-    return 0;
-  }
-  (**(int (***)())(*piVar2 + 0x24))(piVar2,param_1 + 0x160);
-  fn_83037500(param_2,*(unsigned int *)(piVar2[0x1b] + 0x24) >> 0xe);
-  fn_8301C090(param_1,*(unsigned char *)(param_2 + 0x350),piVar2,param_2,acStack_60);
-  if ((*(char *)(param_1 + 0x3e) == '\0') || (cVar5 = '\0', acStack_60[0] == '\0')) {
-    cVar5 = '\x01';
-  }
-  if ((acStack_60[0] != '\0') || ((*(unsigned char *)((int)piVar2 + 0xda) & 2) != 0)) {
-    if ((*(unsigned char *)((int)piVar2 + 0xd9) & 2) == 0) {
-      if ((*(unsigned char *)((int)piVar2 + 0xda) & 0x80) != 0) {
-        *(unsigned char *)(param_2 + 0x352) = 1;
-      }
-    }
-    else {
-      *(unsigned char *)(param_2 + 0x353) = 1;
-    }
-  }
-  *(char *)(param_2 + 0x351) = cVar5;
-  iVar3 = *(int *)(param_1 + 0xc);
-  bVar6 = 1;
-  if (cVar5 == '\0') {
-    if (*(int *)(param_1 + 0x194) == 2) {
-      bVar6 = 0;
-      if (*(char *)(param_1 + 0x3d) != '\0') {
-        (**(int (***)())(*(int *)(iVar3 + 0xc0) + 0x10))(iVar3 + 0xc0,*(unsigned int *)(param_1 + 400));
-      }
-      if (*(int *)(param_1 + 400) == 0) {
-        (**(int (***)())(*(int *)(*(int *)(param_1 + 0xc) + 0xc0) + 8))(*(int *)(param_1 + 0xc) + 0xc0);
-      }
-      else if (*(int *)(param_1 + 400) == 1) {
-        (**(int (***)())(*(int *)(*(int *)(param_1 + 0xc) + 0xc0) + 8))(*(int *)(param_1 + 0xc) + 0xc0);
-        uVar1 = *(unsigned short *)(param_2 + 0xc);
-        if (piVar2[0x4d] < (int)(unsigned int)uVar1) {
-          iVar4 = fn_8301D4F0(param_1,uVar1);
-          if (iVar4 == 0x11) {
-            fn_8303A630(*(unsigned int *)(*(int *)(param_1 + 0xc) + 0xfc));
-            *(unsigned int *)(param_1 + 8) = 2;
-          }
-        }
-        else {
-          piVar2[0x4d] = piVar2[0x4d] - (unsigned int)uVar1;
-        }
-      }
-      goto LAB_8301d9c4;
-    }
-    if (*(int *)(param_1 + 0x194) != 1) goto LAB_8301d9c4;
-    fn_8303A630(*(unsigned int *)(iVar3 + 0xfc));
-    *(unsigned int *)(param_1 + 8) = 2;
-  }
-  else {
-    if (((*(char *)(param_1 + 0x3d) != '\0') &&
-        ((*(unsigned char *)(*(int *)(iVar3 + 0xfc) + 0xc) & 0x80) != 0)) || (*(int *)(param_1 + 0x194) != 2)
-       ) goto LAB_8301d9c4;
-    if ((*(unsigned char *)(*(int *)(iVar3 + 0xfc) + 0xc) & 0x80) != 0) {
-      uVar7 = 0;
-      iVar4 = (**(int (***)())(*piVar2 + 0x34))(piVar2,*(unsigned int *)(param_1 + 400));
-      if (iVar4 == 1) {
-        fn_83026B30(*(unsigned int *)(param_1 + 0xc));
-        uVar7 = 1;
-      }
-      else if (iVar4 == 2) goto LAB_8301d86c;
-      iVar4 = (**(int (***)())(*(int *)(*(int *)(param_1 + 0xc) + 0xc0) + 0x14))
-                        (*(int *)(param_1 + 0xc) + 0xc0,*(unsigned int *)(param_1 + 400),uVar7);
-      if (iVar4 != 1) {
-        fn_8303A630(*(unsigned int *)(*(int *)(param_1 + 0xc) + 0xfc));
-        *(unsigned int *)(param_1 + 8) = 2;
-        return 0;
-      }
-      goto LAB_8301d9c4;
-    }
-    iVar4 = fn_8301BCA0(param_1);
-    if (iVar4 == 0x3f) {
-      cVar5 = '\0';
-    }
-    else {
-      if (iVar4 == 1) goto LAB_8301d9c4;
-      fn_8303A630(*(unsigned int *)(*(int *)(param_1 + 0xc) + 0xfc));
-      cVar5 = '\0';
-      *(unsigned int *)(param_1 + 8) = 2;
-    }
-  }
-  bVar6 = 0;
-LAB_8301d9c4:
-  *(char *)(param_1 + 0x3d) = cVar5;
-  *(char *)(param_1 + 0x3e) = acStack_60[0];
-  if ((cVar5 != '\0') || (bVar6 != 0)) {
-    if ((int)(unsigned int)*(unsigned short *)(param_2 + 0xc) <= piVar2[0x4d]) {
-      piVar2[0x4d] = piVar2[0x4d] - (unsigned int)*(unsigned short *)(param_2 + 0xc);
-      bVar6 = -(*(char *)(iVar3 + 0xba) == '\0') & bVar6;
-    }
-  }
-  *(unsigned char *)(param_1 + 0x3c) = 1;
-  return bVar6;
+    fn_8303A630(v->stream->channel);
+    v->state = 2;
 }
 
+static __forceinline Byte readFlag(Voice *v, Source *src, Buffer *b)
+{
+    Byte result;
+    fn_8301C090(v, b->type, src, b, &result);
+    return result;
+}
+
+Byte fn_8301D698(Voice *v, Buffer *b)
+{
+    Source *src;
+    Stream *stream;
+    Byte flag, active, process;
+    unsigned short frames;
+    unsigned remaining;
+    if (v->state != 1)
+        return 0;
+    src = v->stream->channel->source;
+    remaining = src->ops->remaining(src);
+    if (remaining != -1) {
+        b->stop = 1;
+        if (!remaining) {
+            finish(v);
+            return 0;
+        }
+    }
+    src->ops->format(src, v->format);
+    fn_83037500(b, src->config->flags >> 14);
+    flag = readFlag(v, src, b);
+    active = !v->previous || !flag;
+    if (flag || (src->mode & 2)) {
+        if (src->flags & 2)
+            b->stop = 1;
+        else if (src->mode & 128)
+            b->release = 1;
+    }
+    b->active = active;
+    stream = v->stream;
+    process = 1;
+    if (active) {
+        Channel *ch = stream->channel;
+        if ((!v->active || !(ch->flags & 128)) && v->mode == 2) {
+            if (!(ch->flags & 128)) {
+                int result = fn_8301BCA0(v, ch);
+                if (result == 63) {
+                    active = 0;
+                    process = 0;
+                } else if (result != 1) {
+                    finish(v);
+                    active = 0;
+                    process = 0;
+                }
+            } else {
+                Byte ready = 0;
+                int status = src->ops->prepare(src, v->index);
+                switch (status) {
+                case 1:
+                    fn_83026B30(v->stream);
+                    ready = 1;
+                    break;
+                case 2:
+                    finish(v);
+                    return 0;
+                }
+                if (v->stream->output.ops->start(&v->stream->output, v->index, ready) != 1) {
+                    finish(v);
+                    return 0;
+                }
+            }
+        }
+    } else if (v->mode == 2) {
+        process = 0;
+        if (v->active)
+            stream->output.ops->release(&stream->output, v->index);
+        if (v->index == 0)
+            v->stream->output.ops->stop(&v->stream->output);
+        else if (v->index == 1) {
+            v->stream->output.ops->stop(&v->stream->output);
+            frames = b->frames;
+            if (src->frames >= frames)
+                src->frames -= frames;
+            else if (fn_8301D4F0(v, b->frames) == 17)
+                finish(v);
+        }
+    } else if (v->mode == 1) {
+        finish(v);
+        process = 0;
+    }
+    v->active = active;
+    v->previous = flag;
+    if ((active || process) && src->frames >= b->frames) {
+        src->frames -= b->frames;
+        if (stream->muted)
+            process = 0;
+    }
+    v->updated = 1;
+    return process;
+}

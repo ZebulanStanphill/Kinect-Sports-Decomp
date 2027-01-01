@@ -1,170 +1,122 @@
-extern int fn_82681728();
-extern int fn_82693A98();
-extern int fn_82693B08();
-extern int fn_826944C8();
-extern int fn_82694A78();
-extern int fn_82696D38();
-extern int fn_826C1BA0();
-extern int fn_8271D378();
-extern int fn_8271DCB8();
-extern unsigned int iStack_48;
-extern unsigned int iStack_4c;
-extern unsigned int iStack_50;
+typedef struct Node_8271DF00 {
+    int reserved[2];
+    unsigned refs;
+} Node_8271DF00;
 
+typedef Node_8271DF00 *String_8271DF00;
 
-unsigned __int64
-fn_8271DF00(int param_1,int param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned __int64 param_5)
+typedef struct Strings_8271DF00 {
+    char *root;
+    unsigned char version;
+} Strings_8271DF00;
 
+typedef struct Env_8271DF00 {
+    char reserved[0x78];
+    Strings_8271DF00 strings;
+} Env_8271DF00;
+typedef struct View_8271DF00 View_8271DF00;
+
+typedef struct Methods_8271DF00 {
+    void *reserved[27];
+    void (*setScale)(View_8271DF00 *, int);
+    int (*getScale)(View_8271DF00 *);
+    void (*setAlign)(View_8271DF00 *, int);
+} Methods_8271DF00;
+
+struct View_8271DF00 {
+    Methods_8271DF00 *methods;
+};
+
+typedef struct Stage_8271DF00 {
+    char reserved[0x24];
+    View_8271DF00 *view;
+} Stage_8271DF00;
+
+extern const char lbl_8200FEB0[];
+extern void fn_82681728(String_8271DF00 *, void *, const char *);
+extern unsigned fn_82693A98(String_8271DF00 *);
+extern unsigned fn_82693B08(String_8271DF00 *, unsigned);
+extern void fn_826944C8(Node_8271DF00 *);
+extern void fn_82694A78(String_8271DF00 *, String_8271DF00 *);
+extern void fn_82696D38(String_8271DF00 *, void *, Env_8271DF00 *, int, int);
+extern unsigned char fn_826C1BA0(Stage_8271DF00 *, Env_8271DF00 *, String_8271DF00 *, void *, void *);
+extern unsigned char fn_8271D378(String_8271DF00 *, String_8271DF00 *, int);
+extern void fn_8271DCB8(void *, Env_8271DF00 *);
+
+static __forceinline void releaseString(String_8271DF00 str)
 {
-  unsigned char bVar1;
-  char cVar5;
-  int iVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned __int64 uVar6;
-  __int64 lVar7;
-  unsigned int *puVar8;
-  int iStack_50;
-  int iStack_4c;
-  struct { int first; int second; } stack_pair_48;
-
-  
-  bVar1 = *(unsigned char *)(param_2 + 0x7c);
-  puVar8 = (unsigned int *)(param_2 + 0x78);
-  fn_82681728(&stack_pair_48.first,(unsigned __int64)*(unsigned int *)(param_2 + 0x78) + 0x254,0xffffffff8200feb8);
-  cVar5 = fn_8271D378(&stack_pair_48.first,param_3,-(6 < bVar1) & 1);
-  lVar7 = (unsigned __int64)*(unsigned int *)(stack_pair_48.first + 8) - 1;
-  *(int *)(stack_pair_48.first + 8) = (int)lVar7;
-  if (lVar7 == 0) {
-    fn_826944C8(stack_pair_48.first);
-  }
-  if (cVar5 != '\0') {
-    fn_82696D38(&iStack_50,param_4,param_2,0xffffffffffffffff,0);
-    iVar2 = (**(int (***)())(**(int **)(param_1 + 0x24) + 0x70))();
-    fn_82681728(&stack_pair_48.first,(unsigned __int64)*puVar8 + 0x254,0xffffffff8200ff84);
-    cVar5 = fn_8271D378(&stack_pair_48.first,&iStack_50,0);
-    lVar7 = (unsigned __int64)*(unsigned int *)(stack_pair_48.first + 8) - 1;
-    *(int *)(stack_pair_48.first + 8) = (int)lVar7;
-    if (lVar7 == 0) {
-      fn_826944C8(stack_pair_48.first);
-    }
-    if (cVar5 == '\0') {
-      fn_82681728(&stack_pair_48.first,(unsigned __int64)*puVar8 + 0x254,0xffffffff8200ff8c);
-      cVar5 = fn_8271D378(&stack_pair_48.first,&iStack_50,0);
-      lVar7 = (unsigned __int64)*(unsigned int *)(stack_pair_48.first + 8) - 1;
-      *(int *)(stack_pair_48.first + 8) = (int)lVar7;
-      if (lVar7 == 0) {
-        fn_826944C8(stack_pair_48.first);
-      }
-      if (cVar5 == '\0') {
-        fn_82681728(&stack_pair_48.first,(unsigned __int64)*puVar8 + 0x254,0xffffffff8200ff98);
-        cVar5 = fn_8271D378(&stack_pair_48.first,&iStack_50,0);
-        lVar7 = (unsigned __int64)*(unsigned int *)(stack_pair_48.first + 8) - 1;
-        *(int *)(stack_pair_48.first + 8) = (int)lVar7;
-        if (lVar7 == 0) {
-          fn_826944C8(stack_pair_48.first);
-        }
-        iVar4 = (-(unsigned int)(cVar5 != '\0') & 2) + 1;
-      }
-      else {
-        iVar4 = 2;
-      }
-    }
-    else {
-      iVar4 = 0;
-    }
-    (**(int (***)())(**(int **)(param_1 + 0x24) + 0x6c))(*(int **)(param_1 + 0x24),iVar4);
-    iStack_4c = iStack_50;
-    if ((iVar2 != iVar4) && (iVar4 == 0)) {
-      fn_8271DCB8(param_1 + -0x10,param_2);
-      iStack_4c = iStack_50;
-    }
-    goto LAB_8271e0f8;
-  }
-  bVar1 = *(unsigned char *)(param_2 + 0x7c);
-  fn_82681728(&stack_pair_48.first,(unsigned __int64)*puVar8 + 0x254,0xffffffff8200feb0);
-  cVar5 = fn_8271D378(&stack_pair_48.first,param_3,-(6 < bVar1) & 1);
-  lVar7 = (unsigned __int64)*(unsigned int *)(stack_pair_48.first + 8) - 1;
-  *(int *)(stack_pair_48.first + 8) = (int)lVar7;
-  if (lVar7 == 0) {
-    fn_826944C8(stack_pair_48.first);
-  }
-  if (cVar5 == '\0') {
-    uVar6 = fn_826C1BA0(param_1,param_2,param_3,param_4,param_5);
-    return uVar6;
-  }
-  fn_82696D38(&stack_pair_48.second,param_4,param_2,0xffffffffffffffff,0);
-  fn_82694A78(&iStack_4c,&stack_pair_48.second);
-  lVar7 = (unsigned __int64)*(unsigned int *)(stack_pair_48.second + 8) - 1;
-  *(int *)(stack_pair_48.second + 8) = (int)lVar7;
-  if (lVar7 == 0) {
-    fn_826944C8(stack_pair_48.second);
-  }
-  iVar2 = 0;
-  uVar3 = fn_82693A98(&iStack_4c);
-  if (uVar3 == 0) {
-LAB_8271e2b8:
-    uVar6 = 0;
-    goto LAB_8271e2bc;
-  }
-  iVar4 = fn_82693B08(&iStack_4c,0);
-  if (1 < uVar3) {
-    iVar2 = fn_82693B08(&iStack_4c,1);
-  }
-  if ((iVar4 == 0x54) && (iVar2 == 0x4c)) {
-LAB_8271e218:
-    uVar6 = 5;
-  }
-  else {
-    if (iVar4 == 0x4c) {
-      if (iVar2 != 0x54) {
-        if (iVar2 == 0x42) {
-LAB_8271e280:
-          uVar6 = 7;
-        }
-        else {
-          uVar6 = 3;
-        }
-        goto LAB_8271e2bc;
-      }
-      goto LAB_8271e218;
-    }
-    if ((iVar4 == 0x54) && (iVar2 == 0x52)) {
-LAB_8271e240:
-      uVar6 = 6;
-    }
-    else if (iVar4 == 0x52) {
-      if (iVar2 == 0x54) goto LAB_8271e240;
-      if (iVar2 == 0x42) {
-LAB_8271e290:
-        uVar6 = 8;
-      }
-      else {
-        uVar6 = 4;
-      }
-    }
-    else {
-      if (iVar4 == 0x42) {
-        if (iVar2 == 0x4c) goto LAB_8271e280;
-        if (iVar2 == 0x52) goto LAB_8271e290;
-      }
-      if (iVar4 == 0x54) {
-        uVar6 = 1;
-      }
-      else {
-        if (iVar4 != 0x42) goto LAB_8271e2b8;
-        uVar6 = 2;
-      }
-    }
-  }
-LAB_8271e2bc:
-  (**(int (***)())(**(int **)(param_1 + 0x24) + 0x74))(*(int **)(param_1 + 0x24),uVar6);
-LAB_8271e0f8:
-  lVar7 = (unsigned __int64)*(unsigned int *)(iStack_4c + 8) - 1;
-  *(int *)(iStack_4c + 8) = (int)lVar7;
-  if (lVar7 == 0) {
-    fn_826944C8(iStack_4c);
-  }
-  return 1;
+    if (--str->refs == 0)
+        fn_826944C8(str);
 }
 
+static __forceinline unsigned char equals(Strings_8271DF00 *strings, String_8271DF00 *value, const char *name,
+                                          int sensitive)
+{
+    String_8271DF00 key;
+    unsigned char result;
+    fn_82681728(&key, strings->root + 0x254, name);
+    result = fn_8271D378(&key, value, sensitive);
+    releaseString(key);
+    return result;
+}
+
+static __forceinline int alignment(String_8271DF00 *str)
+{
+    unsigned b = 0, n = fn_82693A98(str), a;
+    if (n >= 1) {
+        a = fn_82693B08(str, 0);
+        if (n >= 2)
+            b = fn_82693B08(str, 1);
+        if ((a == 'T' && b == 'L') || (a == 'L' && b == 'T'))
+            return 5;
+        if ((a == 'T' && b == 'R') || (a == 'R' && b == 'T'))
+            return 6;
+        if ((a == 'B' && b == 'L') || (a == 'L' && b == 'B'))
+            return 7;
+        if ((a == 'B' && b == 'R') || (a == 'R' && b == 'B'))
+            return 8;
+        if (a == 'T')
+            return 1;
+        if (a == 'B')
+            return 2;
+        if (a == 'L')
+            return 3;
+        if (a == 'R')
+            return 4;
+    }
+    return 0;
+}
+
+unsigned char fn_8271DF00(Stage_8271DF00 *self, Env_8271DF00 *env, String_8271DF00 *name, void *value,
+                          void *flags)
+{
+    String_8271DF00 tmp;
+    Strings_8271DF00 *strings = &env->strings;
+    if (equals(strings, name, "scaleMode", strings->version > 6)) {
+        String_8271DF00 scale;
+        int oldMode, mode;
+        fn_82696D38(&scale, value, env, -1, 0);
+        oldMode = self->view->methods->getScale(self->view);
+        if (equals(strings, &scale, "noScale", 0))
+            mode = 0;
+        else if (equals(strings, &scale, "exactFit", 0))
+            mode = 2;
+        else
+            mode = equals(strings, &scale, "noBorder", 0) ? 3 : 1;
+        self->view->methods->setScale(self->view, mode);
+        if (oldMode != mode && mode == 0)
+            fn_8271DCB8((char *)self - 16, env);
+        releaseString(scale);
+        return 1;
+    }
+    if (equals(strings, name, lbl_8200FEB0, strings->version > 6)) {
+        String_8271DF00 align;
+        fn_82696D38(&tmp, value, env, -1, 0);
+        fn_82694A78(&align, &tmp);
+        releaseString(tmp);
+        self->view->methods->setAlign(self->view, alignment(&align));
+        releaseString(align);
+        return 1;
+    }
+    return fn_826C1BA0(self, env, name, value, flags);
+}

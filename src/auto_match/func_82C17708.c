@@ -1,367 +1,357 @@
-extern int fn_82A69BD8();
-extern int fn_82A69D38();
-extern int fn_82A6D378();
-extern int fn_82A6E1C0();
-extern int fn_82C2C380();
-extern int fn_82C30098();
-extern int fn_82C30370();
-extern int fn_82C30660();
-extern int fn_82C31808();
-extern int fn_82C32738();
-extern int fn_82C34630();
-extern int fn_82C36898();
-extern unsigned int iStack_9c;
+typedef struct Window_82C17708 {
+    short count;
+    char pad02[6];
+    short *lengths, *starts; /* lengths[-1] holds the previous window size. */
+} Window_82C17708;
 
+typedef struct Channel_82C17708 {
+    char pad00[0x70];
+    short scale, index, offset;
+    char pad76[0x1a8 - 0x76];
+    Window_82C17708 *window;
+    char pad1ac[0x1ea - 0x1ac];
+    short ready;
+    char pad1ec[0x6f0 - 0x1ec];
+} Channel_82C17708;
 
-unsigned __int64 fn_82C17708(int *param_1,unsigned short *param_2,short *param_3)
+typedef struct Codec_82C17708 {
+    char pad00[0x22];
+    unsigned short channels;
+    char pad24[0x3c - 0x24];
+    int version;
+    char pad40[8];
+    int mode, adjust;
+    char pad50[0xb0 - 0x50];
+    int lossless;
+    char padb4[0xc9 - 0xb4];
+    unsigned char scale;
+    char padca[8];
+    short sample;
+    int history, variable;
+    char paddc[8];
+    int divisions;
+    int unused;
+    int minimum;
+    char padf0[12];
+    int blockSize, frameSize;
+    char pad104[0x140 - 0x104];
+    Channel_82C17708 *channel;
+    char pad144[0x164 - 0x144];
+    int *offsets, *pending;
+    char pad16c[8];
+    unsigned hasStart, start, end;
+    int available, readPos, writePos;
+    char pad18c[0x1b8 - 0x18c];
+    int frame, down, up, reserved, shift;
+    char pad1cc[8];
+    int capacity;
+    char pad1d8[0x244 - 0x1d8];
+    short active;
+    short pad246;
+    short *indices;
+    char pad24c[12];
+    int hasLength;
+    int pad25c;
+    unsigned length;
+    int pad264;
+    unsigned lengthBits;
+    int pad26c;
+    int hasScale;
+    char pad274[0x2da - 0x274];
+    short ready;
+} Codec_82C17708;
 
+typedef struct Decoder_82C17708 {
+    Codec_82C17708 *codec;
+    char pad04[12];
+    short remaining;
+    char pad12[0x20 - 0x12];
+    int state, phase, part;
+    char pad2c[8];
+    int header;
+    char pad38[0x90 - 0x38];
+    unsigned char skip;
+    char pad91[5];
+    short first, second;
+    char pad9a[6];
+    int trim, delay;
+    char pada8[16];
+    __int64 position;
+    char padc0[0xd8 - 0xc0];
+    int done;
+    short blocks;
+    short padde;
+    unsigned stream[(0x1b4 - 0xe0) / 4];
+    int subframe;
+    char pad1b8[0x1f8 - 0x1b8];
+    int (*decode)(struct Decoder_82C17708 *);
+    char pad1fc[0x2b4 - 0x1fc];
+    int status, pad2b8, samples, last, flush;
+} Decoder_82C17708;
+
+extern void fn_82A69BD8(Codec_82C17708 *, int *);
+extern void fn_82A6D378(Decoder_82C17708 *, int);
+extern int fn_82C30370(void *, unsigned, unsigned *);
+extern void fn_82A69D38(Codec_82C17708 *, unsigned short *, int, int, int);
+extern void fn_82A6E1C0(Codec_82C17708 *, int, short, short, short *, short *);
+extern void fn_82C2C380(Codec_82C17708 *);
+extern int fn_82C30098(void *);
+extern int fn_82C30660(Decoder_82C17708 *);
+extern void fn_82C31808(Codec_82C17708 *, int);
+extern int fn_82C32738(Decoder_82C17708 *);
+extern void fn_82C34630(Codec_82C17708 *);
+extern int fn_82C36898(Decoder_82C17708 *);
+
+static __forceinline unsigned adjustEnd(Codec_82C17708 *c, unsigned end)
 {
-  unsigned short uVar1;
-  unsigned short uVar2;
-  int iVar3;
-  int *piVar4;
-  unsigned short *puVar5;
-  short *psVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned int uVar9;
-  int iVar10;
-  int iVar11;
-  short sVar12;
-  unsigned __int64 uVar13;
-  short sStack_a0;
-  short sStack_9e;
-  int iStack_9c;
-  int aiStack_98;
-  
-  uVar13 = 0;
-  if (((param_1 == (int *)0x0) || (param_2 == (unsigned short *)0x0)) || (iVar3 = *param_1, iVar3 == 0)) {
-    uVar13 = 0xffffffff80070057;
-  }
-  else {
-    *param_2 = 0;
-    if (param_3 != (short *)0x0) {
-      *param_3 = 0;
-    }
-switchD_82c177a0_caseD_1:
-    switch(param_1[8]) {
-    case 0:
-      param_1[8] = 2;
-      param_1[0xd] = 2;
-      if (0 < param_1[0x29]) {
-        param_1[0x29] = param_1[0x29] + -1;
-      }
-    default:
-      goto switchD_82c177a0_caseD_1;
-    case 2:
-      *(int *)(*param_1 + 0x1b8) = *(int *)(*param_1 + 0x1b8) + 1;
-      param_1[0x36] = 0;
-      *(unsigned short *)(param_1 + 0x37) = 0;
-      *(unsigned int *)(iVar3 + 0x17c) = 0;
-      param_1[0x48] = 0;
-      if (*(int *)(*param_1 + 0xb0) == 1) {
-        *(unsigned short *)(iVar3 + 0xd2) = 0;
-      }
-      else {
-        iVar10 = *(int *)(iVar3 + 0x184);
-        if (iVar10 < *(int *)(iVar3 + 0x188)) {
-          *param_2 = (short)*(int *)(iVar3 + 0x188) - (short)iVar10;
-          goto switchD_82c177a0_caseD_1;
-        }
-        uVar9 = *(unsigned int *)(iVar3 + 0x1d4);
-        if ((int)(((int)uVar9 >> 1) + (unsigned int)((int)uVar9 < 0 && (uVar9 & 1) != 0)) <= iVar10) {
-          *(unsigned int *)(iVar3 + 0x188) = 0;
-          *(unsigned int *)(iVar3 + 0x184) = 0;
-        }
-      }
-      if (*(short *)(iVar3 + 0x22) != 0) {
-        iVar10 = 0;
-        do {
-          *(unsigned short *)(iVar10 * 0x6f0 + *(int *)(iVar3 + 0x140) + 0x72) = 0;
-          if (*(int *)(iVar3 + 0xb0) == 1) {
-            *(unsigned int *)(iVar10 * 4 + *(int *)(iVar3 + 0x164)) = 0;
-          }
-          sVar12 = (short)iVar10 + 1;
-          iVar10 = (int)sVar12;
-        } while ((int)sVar12 < (int)(unsigned int)*(unsigned short *)(iVar3 + 0x22));
-      }
-      param_1[8] = 3;
-      goto switchD_82c177a0_caseD_1;
-    case 3:
-      if (*(short *)(param_1 + 4) == 0) goto LAB_82c17f78;
-      uVar13 = fn_82C32738(param_1);
-      if ((int)uVar13 < 0) goto LAB_82c17f90;
-      if (*(short *)(iVar3 + 0x22) != 0) {
-        iVar10 = 0;
-        do {
-          iVar11 = iVar10 * 0x6f0;
-          sVar12 = (short)iVar10 + 1;
-          iVar10 = (int)sVar12;
-          *(unsigned short *)(iVar11 + *(int *)(iVar3 + 0x140) + 0x74) = 0;
-        } while ((int)sVar12 < (int)(unsigned int)*(unsigned short *)(iVar3 + 0x22));
-      }
-      param_1[8] = 4;
-      goto switchD_82c177a0_caseD_1;
-    case 4:
-      if (param_1[0x36] == 0) {
-        if (0 < *(short *)(iVar3 + 0x244)) {
-          iVar11 = 0;
-          iVar10 = 0;
-          do {
-            sVar12 = (short)iVar11 + 1;
-            iVar11 = (int)sVar12;
-            psVar6 = (short *)(iVar10 + *(int *)(iVar3 + 0x248));
-            iVar10 = iVar11 << 1;
-            *(unsigned short *)(*psVar6 * 0x6f0 + *(int *)(iVar3 + 0x140) + 0x70) = 0x7fff;
-          } while (sVar12 < *(short *)(iVar3 + 0x244));
-        }
-        param_1[8] = 5;
-        param_1[9] = 0;
-        param_1[10] = 0;
-        *(unsigned short *)((int)param_1 + 0x96) = 0;
-        *(unsigned short *)(param_1 + 0x26) = 0;
-      }
-      if (0 < *(short *)(iVar3 + 0x244)) {
-        iVar11 = 0;
-        iVar10 = 0;
-        do {
-          sVar12 = (short)iVar11 + 1;
-          iVar11 = (int)sVar12;
-          psVar6 = (short *)(iVar10 + *(int *)(iVar3 + 0x248));
-          iVar10 = iVar11 << 1;
-          *(unsigned short *)(*psVar6 * 0x6f0 + *(int *)(iVar3 + 0x140) + 0x1ea) = 1;
-        } while (sVar12 < *(short *)(iVar3 + 0x244));
-      }
-      *(unsigned short *)(iVar3 + 0x2da) = 1;
-      break;
-    case 6:
-      goto switchD_82c177a0_caseD_6;
-    case 7:
-      goto switchD_82c177a0_caseD_7;
-    case 8:
-      goto switchD_82c177a0_caseD_8;
-    case 9:
-      goto switchD_82c177a0_caseD_9;
-    }
-    if (*(int *)(*param_1 + 0xb0) != 1) {
-      uVar13 = (*(int (**)())param_1[0x7e])(param_1);
-      if ((uVar13 & 0xffffffff) != 0x80040004) goto LAB_82c178ac;
-      iVar10 = fn_82C30098(param_1 + 0x38);
-      if ((iVar10 == 0) || (param_1[0xb0] == 0)) goto LAB_82c17f90;
-      param_1[8] = 8;
-      uVar13 = 4;
-      param_1[0x36] = 1;
-      *(unsigned short *)(param_1 + 4) = 0;
-      goto switchD_82c177a0_caseD_1;
-    }
-    uVar13 = fn_82C36898();
-LAB_82c178ac:
-    if ((int)uVar13 < 0) goto LAB_82c17f90;
-    if (param_1[9] == 8) {
-      if (param_1[0x36] != 0) {
-        if (*(int *)(*param_1 + 0xb0) == 1) {
-          param_1[8] = 7;
-          goto switchD_82c177a0_caseD_1;
-        }
-        if (*(char *)(param_1 + 0x24) == '\0') {
-          param_1[8] = 6;
-          goto switchD_82c177a0_caseD_6;
-        }
-      }
-      param_1[8] = 8;
-      goto switchD_82c177a0_caseD_1;
-    }
-switchD_82c177a0_caseD_6:
-    if (2 < *(int *)(iVar3 + 0x3c)) {
-      iStack_9c = 0;
-      do {
-        uVar13 = fn_82C30370(param_1 + 0x38,1,&iStack_9c);
-        if ((int)uVar13 < 0) goto LAB_82c17f90;
-      } while (iStack_9c != 1);
-    }
-    param_1[8] = 7;
-switchD_82c177a0_caseD_7:
-    if (*(int *)(iVar3 + 0x3c) < 3) {
-      *(short *)(param_1 + 4) = *(short *)(param_1 + 4) + -1;
-    }
-    else {
-      uVar13 = fn_82C30660(param_1);
-    }
-    if ((int)uVar13 < 0) goto LAB_82c17f90;
-    if (param_1[0xb0] != 0) {
-      *(unsigned short *)(param_1 + 4) = 0;
-    }
-    param_1[8] = 8;
-switchD_82c177a0_caseD_8:
-    if (param_3 == (short *)0x0) {
-      param_3 = &sStack_a0;
-    }
-    if (*(int *)(*param_1 + 0xb0) == 1) {
-      fn_82A69D38(iVar3,param_2,0,0,param_1[0xb1]);
-      if (param_3 != (short *)0x0) {
-        *param_3 = 0;
-      }
-    }
-    else {
-      fn_82C34630(iVar3);
-    }
-    *(short *)(param_1 + 0x37) = *(short *)(param_1 + 0x37) + 1;
-    if (0 < *(short *)(iVar3 + 0x244)) {
-      iVar11 = 0;
-      iVar10 = 0;
-      do {
-        iVar10 = *(short *)(iVar10 + *(int *)(iVar3 + 0x248)) * 0x6f0 + *(int *)(iVar3 + 0x140);
-        if (**(short **)(iVar10 + 0x1a8) <= *(short *)(iVar10 + 0x72)) goto LAB_82c17db4;
-        sVar12 = (short)iVar11 + 1;
-        *(short *)(iVar10 + 0x72) = *(short *)(iVar10 + 0x72) + 1;
-        iVar11 = (int)sVar12;
-        iVar10 = iVar11 << 1;
-      } while (sVar12 < *(short *)(iVar3 + 0x244));
-    }
-switchD_82c177a0_caseD_9:
-    if ((*(int *)(*param_1 + 0xb0) == 0) && (*(int *)(iVar3 + 0x48) == 3)) {
-      if (*(char *)(param_1 + 0x24) != '\0') {
-        *(unsigned int *)(*param_1 + 0x174) = 1;
-      }
-      fn_82C31808(iVar3,param_1[0xb1]);
-    }
-    if (param_1[0x36] == 0) {
-      param_1[8] = 4;
-      goto LAB_82c17f90;
-    }
-    if (*(int *)(*param_1 + 0xb0) == 0) {
-      iVar10 = *(int *)(iVar3 + 0x184);
-      if (iVar10 < *(int *)(iVar3 + 0x188)) {
-        *param_2 = (short)*(int *)(iVar3 + 0x188) - (short)iVar10;
-        goto switchD_82c177a0_caseD_1;
-      }
-      if ((iVar10 < 0) ||
-         (uVar9 = *(unsigned int *)(iVar3 + 0x1d4),
-         (int)(((int)uVar9 >> 1) + (unsigned int)((int)uVar9 < 0 && (uVar9 & 1) != 0)) <= iVar10)) {
-        uVar13 = 0xffffffff80004005;
-        goto LAB_82c17f90;
-      }
-      if (param_1[0xb1] == 0) {
-        fn_82A69BD8(iVar3,&aiStack_98);
-      }
-      else {
-        aiStack_98 = uVar9 - iVar10;
-      }
-      piVar4 = *(int **)(iVar3 + 0x168);
-      *(int *)(iVar3 + 0x188) = *(int *)(iVar3 + 0x184) + aiStack_98;
-      iVar10 = *piVar4;
-      if ((0 < iVar10) && (param_1[0xb1] == 0)) {
-        if (iVar10 < aiStack_98) {
-          *(int *)(iVar3 + 0x184) = *(int *)(iVar3 + 0x184) + *piVar4;
-          *piVar4 = 0;
-        }
-        else {
-          *piVar4 = iVar10 - aiStack_98;
-          *(unsigned int *)(iVar3 + 0x184) = *(unsigned int *)(iVar3 + 0x188);
-        }
-        fn_82C2C380(iVar3);
-        if ((2 < *(int *)(iVar3 + 0x3c)) && (uVar9 = *(unsigned int *)(iVar3 + 0x17c), uVar9 != 0)) {
-          if (*(int *)(iVar3 + 0x1bc) == 0) {
-            if (*(int *)(iVar3 + 0x1c0) != 0) {
-              uVar9 = uVar9 << (*(unsigned int *)(iVar3 + 0x1c8) & 0x3f);
-            }
-          }
-          else {
-            uVar9 = uVar9 >> (*(unsigned int *)(iVar3 + 0x1c8) & 0x3f);
-          }
-          if ((int)(*(int *)(iVar3 + 0x188) - uVar9) < *(int *)(iVar3 + 0x184)) {
-            *(unsigned int *)(iVar3 + 0x184) = 0;
-            *(unsigned int *)(iVar3 + 0x188) = 0;
-            *(unsigned int *)(iVar3 + 0x17c) = 0;
-          }
-        }
-      }
-      if ((2 < *(int *)(iVar3 + 0x3c)) && (param_1[0xb1] == 0)) {
-        if (*(int *)(iVar3 + 0x1bc) == 0) {
-          uVar9 = *(unsigned int *)(iVar3 + 0x17c);
-          if (*(int *)(iVar3 + 0x1c0) != 0) {
-            uVar9 = uVar9 << (*(unsigned int *)(iVar3 + 0x1c8) & 0x3f);
-          }
-        }
-        else {
-          uVar9 = *(unsigned int *)(iVar3 + 0x17c) >> (*(unsigned int *)(iVar3 + 0x1c8) & 0x3f);
-        }
-        *(unsigned int *)(iVar3 + 0x188) = *(int *)(iVar3 + 0x188) - uVar9;
-      }
-      if (*(int *)(iVar3 + 0x188) < *(int *)(iVar3 + 0x184)) {
-LAB_82c17db4:
-        uVar13 = 0xffffffff80040002;
-        goto LAB_82c17f90;
-      }
-      *param_2 = (short)*(int *)(iVar3 + 0x188) - (short)*(int *)(iVar3 + 0x184);
-      if (*(int *)(iVar3 + 0x4c) != 0) {
-        if (param_3 == (short *)0x0) {
-          param_3 = &sStack_a0;
-        }
-        *param_3 = 0;
-        if (*(int *)(iVar3 + 0x3c) < 3) {
-          puVar5 = *(unsigned short **)(*(int *)(*(int *)(iVar3 + 0x140) + 0x1a8) + 8);
-          uVar1 = puVar5[-1];
-          uVar7 = (unsigned __int64)uVar1;
-          uVar2 = *puVar5;
-          uVar8 = (unsigned __int64)uVar2;
-          if (*(int *)(iVar3 + 0x1bc) == 0) {
-            if (*(int *)(iVar3 + 0x1c0) != 0) {
-              uVar9 = (unsigned int)(short)*(unsigned int *)(iVar3 + 0x1c8);
-              uVar8 = (unsigned __int64)(short)((int)(short)uVar2 << (uVar9 & 0x3f));
-              uVar7 = (unsigned __int64)(short)((int)(short)uVar1 << (uVar9 & 0x3f));
-            }
-          }
-          else {
-            uVar9 = (unsigned int)(short)*(unsigned int *)(iVar3 + 0x1c8);
-            uVar8 = (unsigned __int64)((int)(short)uVar2 >> (uVar9 & 0x3f));
-            uVar7 = (unsigned __int64)((int)(short)uVar1 >> (uVar9 & 0x3f));
-          }
-          fn_82A6E1C0(iVar3,1,uVar7,uVar8,&sStack_9e,&iStack_9c);
-          *param_3 = (*param_3 - sStack_9e) + (((unsigned __int64)(iStack_9c) >> 0) & 0xFFFF);
-        }
-        *(unsigned int *)(iVar3 + 0x4c) = 0;
-        *(__int64 *)(param_1 + 0x2e) = (__int64)*param_3 + *(__int64 *)(param_1 + 0x2e);
-      }
-    }
-    if ((*(int *)(iVar3 + 0xd4) != 0) && (*(short *)(iVar3 + 0x22) != 0)) {
-      iVar10 = 0;
-      do {
-        psVar6 = *(short **)(iVar10 * 0x6f0 + *(int *)(iVar3 + 0x140) + 0x1a8);
-        iVar11 = (int)*psVar6;
-        if (*(int *)(iVar3 + 0x3c) < 3) {
-          *(unsigned short *)(*(int *)(psVar6 + 4) + -2) =
-               *(unsigned short *)(*(int *)(psVar6 + 4) + iVar11 * 2 + -2);
-          **(unsigned short **)(psVar6 + 4) = (*(unsigned short **)(psVar6 + 4))[iVar11];
-          **(unsigned short **)(psVar6 + 6) = 0;
-          *psVar6 = 1;
-        }
-        else {
-          *(unsigned short *)(*(int *)(psVar6 + 4) + -2) =
-               *(unsigned short *)(iVar11 * 2 + *(int *)(psVar6 + 4) + -2);
-        }
-        sVar12 = (short)iVar10 + 1;
-        iVar10 = (int)sVar12;
-      } while ((int)sVar12 < (int)(unsigned int)*(unsigned short *)(iVar3 + 0x22));
-    }
-    param_1[0xd] = 1;
-    param_1[8] = 2;
-    if (2 < *(int *)(iVar3 + 0x3c)) {
-      fn_82A6D378(param_1,0);
-    }
-    if (*(short *)(param_1 + 4) < 1) {
-LAB_82c17f78:
-      uVar13 = 4;
-    }
-  }
-LAB_82c17f90:
-  if ((param_2 == (unsigned short *)0x0) || (*param_2 == 0)) {
-    param_1[0xad] = 2;
-  }
-  else {
-    param_1[0xad] = 3;
-    param_1[0xaf] = (unsigned int)*param_2;
-  }
-  return uVar13;
+    if (c->down)
+        return end >> c->shift;
+    if (c->up)
+        return end << c->shift;
+    return end;
 }
 
+int fn_82C17708(Decoder_82C17708 *self, unsigned short *samples, short *adjustment)
+{
+    Codec_82C17708 *c;
+    int hr = 0;
+    short i, temp, half;
+    if (!self || !samples || !(c = self->codec)) {
+        hr = 0x80070057;
+        goto done;
+    }
+    *samples = 0;
+    if (adjustment)
+        *adjustment = 0;
+    /* Resume at the saved state. Completed stages can fall through to the next one. */
+    for (;;) {
+        switch (self->state) {
+        case 4:
+            if (!self->done) {
+                for (i = 0; i < c->active; ++i)
+                    c->channel[c->indices[i]].scale = 0x7fff;
+                self->state = 5;
+                self->phase = 0;
+                self->part = 0;
+                self->first = 0;
+                self->second = 0;
+            }
+            for (i = 0; i < c->active; ++i)
+                c->channel[c->indices[i]].ready = 1;
+            c->ready = 1;
+        case 5:
+            if (self->codec->lossless == 1)
+                hr = fn_82C36898(self);
+            else {
+                hr = self->decode(self);
+                if (hr == 0x80040004) {
+                    if (!fn_82C30098(self->stream) || !self->last)
+                        goto done;
+                    self->state = 8;
+                    hr = 4;
+                    self->done = 1;
+                    self->remaining = 0;
+                    break;
+                }
+            }
+            if (hr < 0)
+                goto done;
+            if (self->phase == 8) {
+                if (self->done) {
+                    if (self->codec->lossless == 1) {
+                        self->state = 7;
+                        break;
+                    }
+                    if (self->skip) {
+                        self->state = 8;
+                        break;
+                    }
+                    self->state = 6;
+                } else {
+                    self->state = 8;
+                    break;
+                }
+            }
+        case 6:
+            if (c->version >= 3) {
+                unsigned bit = 0;
+                do {
+                    hr = fn_82C30370(self->stream, 1, &bit);
+                    if (hr < 0)
+                        goto done;
+                } while (bit != 1);
+            }
+            self->state = 7;
+        case 7:
+            if (c->version <= 2)
+                --self->remaining;
+            else
+                hr = fn_82C30660(self);
+            if (hr < 0)
+                goto done;
+            if (self->last)
+                self->remaining = 0;
+            self->state = 8;
+        case 8:
+            if (!adjustment)
+                adjustment = &temp;
+            if (self->codec->lossless == 1) {
+                fn_82A69D38(c, samples, 0, 0, self->flush);
+                if (adjustment)
+                    *adjustment = 0;
+            } else
+                fn_82C34630(c);
+            ++self->blocks;
+            for (i = 0; i < c->active; ++i) {
+                Channel_82C17708 *ch = &c->channel[c->indices[i]];
+                if (ch->index >= ch->window->count) {
+                    hr = 0x80040002;
+                    goto done;
+                }
+                ++ch->index;
+            }
+        case 9: {
+            int count;
+            if (!self->codec->lossless && c->mode == 3) {
+                if (self->skip)
+                    self->codec->hasStart = 1;
+                fn_82C31808(c, self->flush);
+            }
+            if (self->done) {
+                if (!self->codec->lossless) {
+                    if (c->writePos > c->readPos) {
+                        *samples = (unsigned short)(c->writePos - c->readPos);
+                        break;
+                    }
+                    if (c->readPos < 0 || c->readPos >= c->capacity / 2) {
+                        hr = 0x80004005;
+                        goto done;
+                    }
+                    if (self->flush)
+                        count = c->capacity - c->readPos;
+                    else
+                        fn_82A69BD8(c, &count);
+                    c->writePos = c->readPos + count;
+                    if (*c->pending > 0 && !self->flush) {
+                        if (*c->pending >= count) {
+                            *c->pending -= count;
+                            c->readPos = c->writePos;
+                        } else {
+                            c->readPos += *c->pending;
+                            *c->pending = 0;
+                        }
+                        fn_82C2C380(c);
+                        if (c->version >= 3 && c->end &&
+                            c->writePos - (int)adjustEnd(c, c->end) < c->readPos) {
+                            c->readPos = 0;
+                            c->writePos = 0;
+                            c->end = 0;
+                        }
+                    }
+                    if (c->version >= 3 && !self->flush) {
+                        unsigned end = c->down ? c->end >> c->shift : c->up ? c->end << c->shift : c->end;
+                        c->writePos -= end;
+                    }
+                    if (c->writePos < c->readPos) {
+                        hr = 0x80040002;
+                        goto done;
+                    }
+                    *samples = (unsigned short)(c->writePos - c->readPos);
+                    if (c->adjust) {
+                        if (!adjustment)
+                            adjustment = &temp;
+                        *adjustment = 0;
+                        if (c->version <= 2) {
+                            short center;
+                            short *lengths = c->channel[0].window->lengths;
+                            short lo = lengths[-1], hi = lengths[0];
+                            if (c->down) {
+                                hi >>= (short)c->shift;
+                                lo >>= (short)c->shift;
+                            } else if (c->up) {
+                                hi <<= (short)c->shift;
+                                lo <<= (short)c->shift;
+                            }
+                            fn_82A6E1C0(c, 1, lo, hi, &half, &center);
+                            *adjustment = (short)(*adjustment - half + center);
+                        }
+                        c->adjust = 0;
+                        self->position += *adjustment;
+                    }
+                }
+                if (c->history) {
+                    for (i = 0; i < c->channels; ++i) {
+                        Window_82C17708 *w = c->channel[i].window;
+                        int n = w->count;
+                        if (c->version <= 2) {
+                            w->lengths[-1] = w->lengths[n - 1];
+                            w->lengths[0] = w->lengths[n];
+                            w->starts[0] = 0;
+                            w->count = 1;
+                        } else
+                            w->lengths[-1] = w->lengths[n - 1];
+                    }
+                }
+                self->state = 2;
+                self->header = 1;
+                if (c->version > 2)
+                    fn_82A6D378(self, 0);
+                if (self->remaining <= 0)
+                    hr = 4;
+            } else
+                self->state = 4;
+            goto done;
+        }
+        case 0:
+            self->state = 2;
+            self->header = 2;
+            if (self->delay > 0)
+                --self->delay;
+            break;
+        case 2:
+            ++self->codec->frame;
+            self->done = 0;
+            self->blocks = 0;
+            c->end = 0;
+            self->stream[16] = 0;
+            if (self->codec->lossless == 1)
+                c->sample = 0;
+            else {
+                if (c->writePos > c->readPos) {
+                    *samples = (unsigned short)(c->writePos - c->readPos);
+                    break;
+                }
+                if (c->readPos >= c->capacity / 2) {
+                    c->writePos = 0;
+                    c->readPos = 0;
+                }
+            }
+            for (i = 0; i < c->channels; ++i) {
+                c->channel[i].index = 0;
+                if (c->lossless == 1)
+                    c->offsets[i] = 0;
+            }
+            self->state = 3;
+            break;
+        case 3:
+            if (self->remaining == 0) {
+                hr = 4;
+                goto done;
+            }
+            hr = fn_82C32738(self);
+            if (hr < 0)
+                goto done;
+            for (i = 0; i < c->channels; ++i)
+                c->channel[i].offset = 0;
+            self->state = 4;
+            break;
+        }
+    }
+done:
+    if (samples && *samples) {
+        self->status = 3;
+        self->samples = *samples;
+    } else
+        self->status = 2;
+    return hr;
+}

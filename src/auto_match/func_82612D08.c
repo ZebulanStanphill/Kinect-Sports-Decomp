@@ -1,467 +1,210 @@
 #include "xdk/vectorintrinsics.h"
+typedef unsigned int U32;
 
-extern int __restfpr_27();
-extern void fn_82535F50();
-extern int fn_82552720();
-extern int fn_825529B0();
-extern void fn_82552A18();
-extern void fn_82552B50();
-extern int fn_82613480();
-extern unsigned int lbl_82191EA0[];
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_83265A28[];
-extern float lbl_83296890;
-extern float lbl_83296BE0;
-extern float ltcg_pool_0_0f;
+typedef struct {
+    char pad[0xa0];
+    __vector4 position, direction;
+    char padc0[32];
+    unsigned char visible, pade1, active;
+    char pade3[0x190 - 0xe3];
+    int enabled;
+    char pad194[0x12];
+    unsigned char tracked;
+} Source;
 
-void fn_82612D08(unsigned int r3, double f1)
+typedef struct {
+    char pad[4];
+    char sound[20];
+    int flags, inherit, fixed;
+    char pad24[12];
+    float offsetMin[3], offsetMax[3];
+    float sizeMin, sizeMax;
+    float speedMin[3], speedMax[3];
+    float color[3], lifeMin, lifeMax, rate;
+} Settings;
+
+typedef struct {
+    void *voice;
+    char pad[8];
+} Sound;
+
+typedef struct {
+    int pad;
+    Source *source;
+    void *particles;
+    Settings *settings;
+    float time, interval;
+    char pad18[8];
+    __vector4 right, up, forward, previous, current;
+    unsigned char reset, audible;
+    Sound sound;
+    char *scene;
+    float distances[2];
+} Emitter;
+
+typedef struct {
+    __vector4 row[4];
+    char pad[32];
+    int valid;
+    char tail[12];
+} View;
+
+typedef struct {
+    char projection[64];
+    View view;
+} Camera;
+
+extern Camera lbl_83296BE0[2];
+extern View lbl_83296890;
+extern U32 lbl_83265A28;
+extern float __fres(float);
+extern int fn_825529B0(Sound *);
+extern void fn_82552B50(Sound *, int);
+extern void fn_82552720(void *, Sound *, void *, void *, int, __vector4 *, __vector4 *);
+extern void fn_82535F50(void *, __vector4 *);
+extern void fn_82552A18(Sound *, __vector4 *);
+extern void fn_82613480(void *, __vector4 *, __vector4 *, float, float, float, float, float, float, int);
+
+static __forceinline __vector4 vector(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack[368];
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r12, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f27, f28, f29, f30, f31;
-    __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v67, v68, v73, v77, v125, v126, v127;
+    __vector4 xy = __vrlimi(__lvlx(&x, 0), __lvlx(&y, 0), 4, 3);
+    __vector4 zw = __vrlimi(__lvlx(&z, 0), __lvlx(&w, 0), 4, 3);
+    return __vrlimi(xy, zw, 3, 2);
+}
 
-    r12 = ((unsigned int)stack) + (-104);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r29 = r3;
-    f31 = f1;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (400))));
-    if (((r11) != (0))) goto L_82612D78;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (113))));
-    if (((r11) == (0))) goto L_82612D78;
-    r31 = r3 + (116);
-    r3 = r31;
-    r3 = (unsigned int)fn_825529B0(r3);
-    if (((r3) == (0))) goto L_82612D78;
-    r4 = 1;
-    r3 = r31;
-    fn_82552B50(r3, r4);
-L_82612D78:
-    r11 = (unsigned int)&lbl_83296BE0;
-    r10 = (unsigned int)&lbl_83296890;
-    r11 = (unsigned int)&lbl_83296BE0;
-    r9 = r29 + (132);
-    r8 = r11 + (64);
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r7 = 2;
-    r6 = 160;
-    r5 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = (unsigned int)&lbl_83296890;
-    f27 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-L_82612DA4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (96))));
-    r11 = r8;
-    if (((r11) != (0))) goto L_82612DB8;
-    r11 = r10;
-L_82612DB8:
-    if (((r11) == (0))) goto L_82612E20;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r3 = 48;
-    r31 = 32;
-    v0 = *(const __vector4 *)(r11);
-    r30 = 16;
-    v11 = v67;
-    v13 = v77;
-    r28 = ((unsigned int)stack) + (160);
-    v6 = *(const __vector4 *)(((const char *)(r4) + (int)(r6)));
-    v12 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    v8 = __vspltw(v6, 0x2);
-    v10 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    v7 = __vspltw(v6, 0x1);
-    v9 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    v6 = __vspltw(v6, 0x0);
-    v12 = __vmaddfp(v10, v8, v12);
-    v12 = __vmaddfp(v7, v9, v12);
-    v0 = __vmaddfp(v6, v0, v12);
-    v12 = __vsel(v0, v13, v11);
-    v0 = __vmsum3fp(v12, v12);
-    *(__vector4 *)(r28) = v0;
-    f0 = (double)(*(const float *)((stack + (160))));
-    *(float *)((r9)) = (float)(f0);
-    goto L_82612E24;
-L_82612E20:
-    *(float *)((r9)) = (float)(f27);
-L_82612E24:
-    r7 = r7 + (-1);
-    r9 = r9 + (4);
-    r8 = r8 + (176);
-    if (((r7) != (0))) goto L_82612DA4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (226))));
-    if (((r11) != (0))) goto L_82612E50;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r10) + (224))));
-    if (((r11) == (0))) goto L_82613448;
-L_82612E50:
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    f0 = (double)(*(const float *)(((char *)(r8) + (124))));
-    if (((f0) == (f27))) goto L_82613448;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (400))));
-    if (((r11) == (0))) goto L_82613448;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (112))));
-    if (((r11) == (0))) goto L_82612E90;
-    r11 = 80;
-    v0 = *(const __vector4 *)(((const char *)(r10) + (int)(r6)));
-    r10 = 0;
-    *(unsigned char *)(((char *)(r29) + (112))) = (unsigned char)(r10);
-    *(__vector4 *)(((const char *)(r29) + (80))) = v0;
-    goto L_82613450;
-L_82612E90:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (32))));
-    f13 = (double)(*(const float *)(((char *)(r29) + (16))));
-    f29 = (double)(float)(f31 - f13);
-    if (((r11) != (0))) goto L_82612EA8;
-    f0 = (double)(float)(f0 * f29);
-L_82612EA8:
-    f13 = (double)(int)(f0);
-    *(double *)((stack + (104))) = (double)(f13);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (108))));
-    r9 = r11;
-    *(unsigned __int64 *)((stack + (104))) = (unsigned __int64)(r9);
-    f13 = (double)(*(const double *)((stack + (104))));
-    f13 = (double)(__int64)(f13);
-    r22 = r11 + (-1);
-    f13 = ((double)(float)(f13));
-    if (((f13) > (f0))) goto L_82612ED8;
-    r22 = r11;
-L_82612ED8:
-    r11 = (r22 & 0xFFFFFFFFu);
-    f0 = (double)(*(const float *)(((char *)(r29) + (20))));
-    *(unsigned __int64 *)((stack + (104))) = (unsigned __int64)(r11);
-    f13 = (double)(*(const double *)((stack + (104))));
-    f13 = (double)(__int64)(f13);
-    f11 = ((double)(float)(f13));
-    f28 = (double)(float)(f0 * f11);
-    if (((r22) == (0))) goto L_82613454;
-    r9 = r29 + (96);
-    v0 = *(const __vector4 *)(((const char *)(r10) + (int)(r6)));
-    r7 = 176;
-    r25 = r29 + (64);
-    r6 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)&lbl_821954B0;
-    *(__vector4 *)(r9) = v0;
-    r26 = r29 + (32);
-    v0 = *(const __vector4 *)(((const char *)(r10) + (176)));
-    r11 = (unsigned int)&lbl_821954B0;
-    *(__vector4 *)(r25) = v0;
-    f0 = (double)(*(const float *)(((char *)(r29) + (72))));
-    f0 = (-f0);
-    *(float *)((stack + (96))) = (float)(f0);
-    v8 = __lvlx((const void *)(r6), (int)(0));
-    v126 = __lvlx((const void *)(r5), (int)(0));
-    v0 = __vrlimi(v0, v126, 0x4, 3);
-    v8 = __vrlimi(v8, v126, 0x4, 3);
-    f12 = (double)(*(const float *)(((char *)(r11) + (452))));
-    v8 = __vrlimi(v8, v0, 0x3, 2);
-    *(__vector4 *)(r26) = v8;
-    f0 = (double)(*(const float *)(((char *)(r29) + (32))));
-    if (((f0) >= (f12))) goto L_82612F8C;
-    f13 = (double)(*(const float *)(((char *)(r11) + (1704))));
-    if (((f0) <= (f13))) goto L_82612F8C;
-    f0 = (double)(*(const float *)(((char *)(r29) + (40))));
-    if (((f0) >= (f12))) goto L_82612F8C;
-    if (((f0) <= (f13))) goto L_82612F8C;
-    r23 = r29 + (48);
-    *(__vector4 *)(r26) = v73;
-    *(__vector4 *)(r23) = v68;
-    goto L_82613010;
-L_82612F8C:
-    v11 = __vmsum3fp(v8, v8);
-    v0 = __vspltisw(0x1);
-    v13 = *(const __vector4 *)(r25);
-    v5 = __vspltisw(0x0);
-    r23 = r29 + (48);
-    v9 = __vpermwi(v13, 135);
-    v4 = __vpermwi(v13, 99);
-    v0 = __vcfsx(v0, 0x1);
-    v13 = __vrsqrtefp(v11);
-    v10 = v11;
-    v12 = __vmulfp(v11, v0);
-    v6 = __vcmpeqfp(v11, v5);
-    v11 = __vmulfp(v13, v13);
-    v7 = __vnmsubfp(v12, v11, v0);
-    v13 = __vmaddfp(v13, v7, v13);
-    v12 = __vmulfp(v8, v13);
-    v13 = __vsel(v12, v10, v6);
-    v12 = __vpermwi(v13, 135);
-    *(__vector4 *)(r26) = v13;
-    v13 = __vpermwi(v13, 99);
-    v12 = __vmulfp(v4, v12);
-    v8 = __vnmsubfp(v9, v13, v12);
-    v11 = __vmsum3fp(v8, v8);
-    v13 = __vrsqrtefp(v11);
-    v10 = v11;
-    v12 = __vmulfp(v11, v0);
-    v9 = __vcmpeqfp(v11, v5);
-    v11 = __vmulfp(v13, v13);
-    v0 = __vnmsubfp(v12, v11, v0);
-    v0 = __vmaddfp(v13, v0, v13);
-    v0 = __vmulfp(v8, v0);
-    v13 = __vsel(v0, v10, v9);
-    *(__vector4 *)(r23) = v13;
-L_82613010:
-    r24 = r29 + (80);
-    v0 = *(const __vector4 *)(r9);
-    r11 = ((unsigned int)stack) + (96);
-    *(float *)((stack + (96))) = (float)(f0);
-    v13 = *(const __vector4 *)(r24);
-    *(__vector4 *)(r24) = v0;
-    v125 = __vsubfp(v0, v13);
-    v0 = __lvlx((const void *)(r11), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r8) + (28))));
-    v127 = __vmulfp(v125, v0);
-    if (((r10) == (0))) goto L_82613078;
-    if (((f29) <= (f27))) goto L_82613078;
-    r11 = (unsigned int)&lbl_82191EA0;
-    r10 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)&lbl_82191EA0;
-    f0 = (double)(*(const float *)(((char *)(r11) + (216))));
-    f0 = (double)(float)(f29 * f0);
-    *(float *)((stack + (96))) = (float)(f0);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    v125 = __vmulfp(v125, v0);
-L_82613078:
-    r27 = 0;
-    if (((r22) == (0))) goto L_826133B0;
-    r11 = (unsigned int)&lbl_821CA45C;
-    f30 = (double)(float)(f31 - f29);
-    r10 = 0x00190000u;
-    r11 = (unsigned int)&lbl_821CA45C;
-    r9 = 0x3C6E0000u;
-    r30 = r10 | 0x660Du;
-    r31 = r9 | 0xF35Fu;
-    r28 = (unsigned int)&lbl_83265A28;
-    f31 = (double)(*(const float *)(((char *)(r11) + (4))));
-L_826130A8:
-    r8 = ((unsigned int)stack) + (100);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    r10 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)((int)r11 * (int)r30);
-    f13 = (double)(*(const float *)(((char *)(r9) + (56))));
-    f0 = (double)(*(const float *)(((char *)(r9) + (68))));
-    f12 = (double)(float)(f0 - f13);
-    r11 = r11 + r31;
-    r9 = ((unsigned int)stack) + (100);
-    r7 = (unsigned int)((int)r11 * (int)r30);
-    r6 = (r11 & 0x7FFFFFu);
-    r11 = r7 + r31;
-    r7 = r6 | 0x3F800000u;
-    r5 = (r11 & 0x7FFFFFu);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r7);
-    f0 = (double)(*(const float *)((stack + (96))));
-    r5 = r5 | 0x3F800000u;
-    f4 = (double)(float)(f0 - f31);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    r6 = (unsigned int)((int)r11 * (int)r30);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r5);
-    f9 = (double)(*(const float *)((stack + (96))));
-    f13 = (double)(float)(f12 * f4 + f13);
-    f11 = (double)(*(const float *)(((char *)(r7) + (52))));
-    f10 = (double)(*(const float *)(((char *)(r7) + (64))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    f10 = (double)(float)(f10 - f11);
-    r11 = r6 + r31;
-    r4 = (r27 & 0xFFFFFFFFu);
-    r6 = (r11 & 0x7FFFFFu);
-    r5 = (unsigned int)((int)r11 * (int)r30);
-    *(unsigned __int64 *)((stack + (112))) = (unsigned __int64)(r4);
-    f8 = (double)(*(const double *)((stack + (112))));
-    f8 = (double)(__int64)(f8);
-    f7 = (double)(*(const float *)(((char *)(r7) + (48))));
-    r6 = r6 | 0x3F800000u;
-    f6 = (double)(*(const float *)(((char *)(r7) + (60))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    f9 = (double)(float)(f9 - f31);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r6);
-    f5 = (double)(*(const float *)((stack + (96))));
-    f5 = (double)(float)(f5 - f31);
-    r11 = r5 + r31;
-    f6 = (double)(float)(f6 - f7);
-    f3 = (double)(*(const float *)(((char *)(r7) + (100))));
-    f0 = (double)(float)(f10 * f9 + f11);
-    *(float *)((stack + (96))) = (float)(f0);
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    r10 = ((unsigned int)stack) + (96);
-    f11 = (double)(*(const float *)(((char *)(r7) + (88))));
-    r6 = (unsigned int)((int)r11 * (int)r30);
-    v0 = *(const __vector4 *)(r24);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    f0 = ((double)(float)(f8));
-    *(float *)((stack + (96))) = (float)(f0);
-    f10 = (double)(float)(f3 - f11);
-    f9 = (double)(float)(f6 * f5 + f7);
-    *(float *)((stack + (100))) = (float)(f9);
-    v11 = __lvlx((const void *)(r8), (int)(0));
-    r8 = (r11 & 0x7FFFFFu);
-    *(float *)((stack + (100))) = (float)(f13);
-    r11 = r6 + r31;
-    v10 = __lvlx((const void *)(r9), (int)(0));
-    r8 = r8 | 0x3F800000u;
-    f13 = (double)(*(const float *)(((char *)(r7) + (96))));
-    r9 = (unsigned int)((int)r11 * (int)r30);
-    f12 = (double)(*(const float *)(((char *)(r7) + (84))));
-    v12 = __lvlx((const void *)(r10), (int)(0));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    v12 = __vspltw(v12, 0x0);
-    f13 = (double)(float)(f13 - f12);
-    v11 = __vrlimi(v11, v13, 0x4, 3);
-    r7 = (r11 & 0x7FFFFFu);
-    v10 = __vrlimi(v10, v126, 0x4, 3);
-    v11 = __vrlimi(v11, v10, 0x3, 2);
-    r11 = r9 + r31;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r8);
-    r9 = r7 | 0x3F800000u;
-    f7 = (double)(*(const float *)((stack + (100))));
-    f9 = (double)(*(const float *)(((char *)(r10) + (80))));
-    v0 = __vaddfp(v0, v11);
-    f8 = (double)(*(const float *)(((char *)(r10) + (92))));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r9);
-    f6 = (double)(*(const float *)((stack + (100))));
-    r10 = (r11 & 0x7FFFFFu);
-    f6 = (double)(float)(f6 - f31);
-    r9 = ((unsigned int)stack) + (96);
-    r10 = r10 | 0x3F800000u;
-    f8 = (double)(float)(f8 - f9);
-    f13 = (double)(float)(f13 * f6 + f12);
-    *(float *)((stack + (104))) = (float)(f13);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r10);
-    f5 = (double)(*(const float *)((stack + (96))));
-    f5 = (double)(float)(f5 - f31);
-    f13 = (double)(float)(f8 * f5 + f9);
-    *(float *)((stack + (96))) = (float)(f13);
-    f13 = (double)(float)(f7 - f31);
-    r8 = ((unsigned int)stack) + (104);
-    r7 = ((unsigned int)stack) + (104);
-    v9 = v0;
-    v12 = __lvlx((const void *)(r9), (int)(0));
-    v8 = *(const __vector4 *)(r26);
-    r6 = ((unsigned int)stack) + (128);
-    r3 = ((unsigned int)stack) + (132);
-    v10 = *(const __vector4 *)(r23);
-    v0 = __lvlx((const void *)(r8), (int)(0));
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    f13 = (double)(float)(f10 * f13 + f11);
-    *(float *)((stack + (104))) = (float)(f13);
-    v0 = __lvlx((const void *)(r7), (int)(0));
-    v0 = __vrlimi(v0, v126, 0x4, 3);
-    v12 = __vrlimi(v12, v0, 0x3, 2);
-    r5 = ((unsigned int)stack) + (136);
-    v13 = *(const __vector4 *)(r25);
-    r4 = ((unsigned int)stack) + (128);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    r21 = ((unsigned int)stack) + (160);
-    r20 = ((unsigned int)stack) + (144);
-    *(__vector4 *)(r6) = v12;
-    v12 = __lvlx((const void *)(r3), (int)(0));
-    v0 = __lvlx((const void *)(r5), (int)(0));
-    v11 = __lvlx((const void *)(r4), (int)(0));
-    v11 = __vspltw(v11, 0x0);
-    v11 = __vmulfp(v8, v11);
-    v12 = __vspltw(v12, 0x0);
-    v0 = __vspltw(v0, 0x0);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (28))));
-    *(__vector4 *)(r21) = v9;
-    v12 = __vmaddfp(v10, v12, v11);
-    v0 = __vmaddfp(v13, v0, v12);
-    *(__vector4 *)(r20) = v0;
-    if (((r9) == (0))) goto L_826132F0;
-    if (((f29) <= (f27))) goto L_826132F0;
-    v0 = __vaddfp(v0, v125);
-    r9 = ((unsigned int)stack) + (144);
-    *(__vector4 *)(r9) = v0;
-L_826132F0:
-    r11 = (unsigned int)((int)r11 * (int)r30);
-    f11 = (double)(*(const float *)(((char *)(r29) + (20))));
-    f0 = (double)(float)(f11 * f0);
-    f13 = (double)(*(const float *)(((char *)(r10) + (116))));
-    f12 = (double)(*(const float *)(((char *)(r10) + (120))));
-    f5 = f30;
-    *(float *)((stack + (104))) = (float)(f0);
-    f12 = (double)(float)(f12 - f13);
-    r11 = r11 + r31;
-    r10 = ((unsigned int)stack) + (104);
-    r9 = (unsigned int)((int)r11 * (int)r30);
-    r8 = (r11 & 0x7FFFFFu);
-    v13 = __lvlx((const void *)(r10), (int)(0));
-    r11 = r9 + r31;
-    r9 = r8 | 0x3F800000u;
-    r8 = (r11 & 0x7FFFFFu);
-    v13 = __vspltw(v13, 0x0);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r9);
-    r9 = ((unsigned int)stack) + (160);
-    r8 = r8 | 0x3F800000u;
-    r5 = ((unsigned int)stack) + (144);
-    v0 = __vmaddfp(v0, v13, v9);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r8);
-    f10 = (double)(*(const float *)((stack + (104))));
-    f10 = (double)(float)(f10 - f31);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    f9 = (double)(*(const float *)((stack + (100))));
-    f9 = (double)(float)(f9 - f31);
-    r4 = ((unsigned int)stack) + (160);
-    *(__vector4 *)(r9) = v0;
-    f0 = (double)(*(const float *)(((char *)(r10) + (72))));
-    f11 = (double)(*(const float *)(((char *)(r10) + (76))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    f11 = (double)(float)(f11 - f0);
-    f3 = (double)(*(const float *)(((char *)(r11) + (112))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    f2 = (double)(*(const float *)(((char *)(r11) + (108))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    f1 = (double)(*(const float *)(((char *)(r11) + (104))));
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r10);
-    f6 = (double)(float)(f12 * f9 + f13);
-    f4 = (double)(float)(f11 * f10 + f0);
-    r3 = (unsigned int)fn_82613480(r3, r4, r5);
-    r27 = r27 + (1);
-    if (((r27) < (r22))) goto L_826130A8;
-L_826133B0:
-    f0 = (double)(*(const float *)(((char *)(r29) + (16))));
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r29) + (113))));
-    f0 = (double)(float)(f0 + f28);
-    *(float *)(((char *)(r29) + (16))) = (float)(f0);
-    if (((r11) == (0))) goto L_82613428;
-    r31 = r29 + (116);
-    r3 = r31;
-    r3 = (unsigned int)fn_825529B0(r3);
-    if (((r3) != (0))) goto L_82613408;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r7 = 4;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    r6 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (128))));
-    r9 = r11 + (176);
-    r8 = r11 + (160);
-    r5 = r10 + (4);
-    r4 = r31;
-    r3 = r3 + (2124);
-    r3 = (unsigned int)fn_82552720(r3, r4, r5, r6, r7, r8, r9);
-L_82613408:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r3 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = r11 + (160);
-    fn_82535F50(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r3 = r31;
-    r4 = r11 + (176);
-    fn_82552A18(r3, r4);
-L_82613428:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    if (((r11) == (0))) goto L_82613454;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r10 = 1;
-    *(unsigned char *)(((char *)(r11) + (422))) = (unsigned char)(r10);
-    goto L_82613454;
-L_82613448:
-    r11 = 1;
-    *(unsigned char *)(((char *)(r29) + (112))) = (unsigned char)(r11);
-L_82613450:
-    *(float *)(((char *)(r29) + (16))) = (float)(f31);
-L_82613454:
-    r12 = ((unsigned int)stack) + (-104);
-    r3 = (unsigned int)__restfpr_27(r3, r4, r5);
-    return;
+static __forceinline __vector4 cross(__vector4 a, __vector4 b)
+{
+    __vector4 product = __vmulfp(__vpermwi(a, 99), __vpermwi(b, 135));
+    return __vnmsubfp(__vpermwi(a, 135), __vpermwi(b, 99), product);
+}
+
+static __forceinline __vector4 normalize(__vector4 d)
+{
+    __vector4 sq = __vmsum3fp(d, d);
+    __vector4 inv = __vrsqrtefp(sq);
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 correction = __vnmsubfp(__vmulfp(sq, half), __vmulfp(inv, inv), half);
+    inv = __vmaddfp(inv, correction, inv);
+    return __vsel(__vmulfp(d, inv), sq, __vcmpeqfp(sq, __vspltisw(0)));
+}
+
+static __forceinline __vector4 splat(float f)
+{
+    return __vspltw(__lvlx(&f, 0), 0);
+}
+
+typedef union {
+    unsigned int bits;
+    float value;
+} RandomBits;
+
+static __forceinline float randomRange(float lo, float hi)
+{
+    RandomBits r;
+
+    lbl_83265A28 = lbl_83265A28 * 1664525 + 1013904223;
+    r.bits = (lbl_83265A28 & 0x7fffff) | 0x3f800000;
+    return (hi - lo) * (r.value - 1.0f) + lo;
+}
+
+static __forceinline __vector4 randomVector(const float *lo, const float *hi)
+{
+    float z = randomRange(lo[2], hi[2]);
+    float y = randomRange(lo[1], hi[1]);
+    float x = randomRange(lo[0], hi[0]);
+    return vector(x, y, z, 0);
+}
+
+static __forceinline float distanceSquared(View *view, __vector4 position)
+{
+    __vector4 t = __vmaddfp(view->row[2], __vspltw(position, 2), view->row[3]);
+    __vector4 mask = __VMXGetReg(67);
+    __vector4 unit = __VMXGetReg(77);
+    t = __vmaddfp(__vspltw(position, 1), view->row[1], t);
+    t = __vmaddfp(__vspltw(position, 0), view->row[0], t);
+    t = __vsel(t, unit, mask);
+    t = __vmsum3fp(t, t);
+    return t.x;
+}
+
+void fn_82612D08(Emitter *self, float time)
+{
+    U32 i, count;
+    int whole;
+    float elapsed, amount, duration;
+    __vector4 delta, step;
+    if (!self->source->enabled && self->audible && fn_825529B0(&self->sound))
+        fn_82552B50(&self->sound, 1);
+    for (i = 0; i < 2; i++) {
+        View *view = &lbl_83296BE0[i].view;
+        if (!view->valid)
+            view = &lbl_83296890;
+        self->distances[i] = view ? distanceSquared(view, self->source->position) : 0.0f;
+    }
+    if ((!self->source->active && !self->source->visible) || self->settings->rate == 0.0f ||
+        !self->source->enabled) {
+        self->reset = 1;
+        self->time = time;
+        return;
+    }
+    if (self->reset) {
+        self->reset = 0;
+        self->previous = self->source->position;
+        self->time = time;
+        return;
+    }
+    elapsed = time - self->time;
+    amount = self->settings->rate;
+    if (!self->settings->fixed)
+        amount *= elapsed;
+    whole = (int)amount;
+    count = (float)whole > amount ? whole - 1 : whole;
+    duration = self->interval * count;
+    if (!count)
+        return;
+    self->current = self->source->position;
+    self->forward = self->source->direction;
+    self->right = vector(-self->forward.z, 0, self->forward.x, 0);
+    if (self->right.x < 0.0001f && self->right.x > -0.0001f && self->right.z < 0.0001f &&
+        self->right.z > -0.0001f) {
+        self->right = __VMXGetReg(73);
+        self->up = __VMXGetReg(68);
+    } else {
+        self->right = normalize(self->right);
+        {
+            __vector4 up = cross(self->forward, self->right);
+            self->up = normalize(up);
+        }
+    }
+    delta = __vsubfp(self->current, self->previous);
+    self->previous = self->current;
+    step = __vmulfp(delta, splat(__fres((float)count)));
+    if (self->settings->inherit && elapsed > 0)
+        delta = __vmulfp(delta, splat(__fres(elapsed * 0.9f)));
+    for (i = 0; i < count; i++) {
+        __vector4 offset = randomVector(self->settings->offsetMin, self->settings->offsetMax);
+        __vector4 speed = randomVector(self->settings->speedMin, self->settings->speedMax);
+        __vector4 position = __vmaddfp(step, splat((float)i), __vaddfp(self->previous, offset));
+        __vector4 velocity = __vmulfp(self->right, splat(speed.x));
+        float life, size;
+        velocity = __vmaddfp(self->up, splat(speed.y), velocity);
+        velocity = __vmaddfp(self->forward, splat(speed.z), velocity);
+        if (self->settings->inherit && elapsed > 0)
+            velocity = __vaddfp(velocity, delta);
+        position = __vmaddfp(velocity, splat(self->interval * (float)i), position);
+        life = randomRange(self->settings->lifeMin, self->settings->lifeMax);
+        size = randomRange(self->settings->sizeMin, self->settings->sizeMax);
+        fn_82613480(self->particles, &position, &velocity, self->settings->color[0], self->settings->color[1],
+                    self->settings->color[2], size, time - elapsed, life, self->settings->flags);
+    }
+    self->time += duration;
+    if (self->audible) {
+        if (!fn_825529B0(&self->sound))
+            fn_82552720(self->scene + 0x84c, &self->sound, self->settings->sound, 0, 4,
+                        &self->source->position, &self->source->direction);
+        fn_82535F50(self->sound.voice, &self->source->position);
+        fn_82552A18(&self->sound, &self->source->direction);
+    }
+    if (self->settings->fixed)
+        self->source->tracked = 1;
 }

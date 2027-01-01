@@ -1,150 +1,98 @@
-#include "xdk/vectorintrinsics.h"
+extern const float lbl_8218E8E8;
+extern const float lbl_821CA45C[];
 
-extern int fn_825453C0();
-extern int fn_825CB978();
-extern void fn_825CC518();
-extern void fn_82631578();
-extern void fn_82631920();
-extern int fn_8263CBB0();
-extern int fn_8263E9F0();
-extern float lbl_8218E8E8;
-extern float lbl_821916FC;
-extern unsigned int lbl_821CA45C[];
-extern unsigned int lbl_8327F940[];
-extern float ltcg_pool_0_0f;
+typedef struct {
+    char pad[0x68];
+    float duration, start, minimum;
+} Fade;
 
-double fn_825CB770(unsigned int r3, unsigned int r4)
+typedef struct {
+    char pad[0x54];
+    Fade *fade;
+    void *source;
+    char pad5c[8];
+    void *target;
+    char pad68[0x3c];
+    float *offset;
+    float time;
+    char padac[0x14];
+    int size;
+} Pass;
+
+typedef struct {
+    char pad[8];
+    unsigned __int64 dirty;
+    char pad10[0x2750];
+    float constants[4];
+} Device;
+
+/* The last two rectangle words are also passed on as raw shader constants. */
+typedef union {
+    int i;
+    float f;
+} Coord;
+
+typedef struct {
+    int left, top;
+    Coord right, bottom;
+} Rect;
+
+extern void *lbl_8327F940[];
+extern void fn_82631920(Device *, void *);
+extern void fn_82631578(Device *, void *);
+extern void fn_8263CBB0(Device *, int, void *, unsigned __int64);
+extern void fn_825453C0(int, int, float *, float *, Device *);
+extern void fn_8263E9F0(Device *, int, Rect *, int, int, void *, int, int, int, int, float, int, int);
+extern void fn_825CC518(Pass *, Device *, void *, void *);
+extern void fn_825CB978(Pass *, Device *);
+
+static __forceinline void Mark(unsigned __int64 *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f10 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
+    *p |= 1;
+}
 
-    *(double *)((stack + (-72))) = (double)(f29);
-    *(double *)((stack + (-64))) = (double)(f30);
-    *(double *)((stack + (-56))) = (double)(f31);
-    r11 = (unsigned int)&lbl_8327F940;
-    r30 = r3;
-    r27 = (unsigned int)&lbl_8327F940;
-    r3 = r4;
-    r31 = r4;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (-136))));
-    fn_82631920(r3, r4);
-    r3 = r31;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (200))));
-    fn_82631578(r3, r4);
-    r6 = 0;
-    r4 = 0;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (88))));
-    r6 = r6 | 0x80000000u;
-    r3 = r31;
-    r3 = (unsigned int)fn_8263CBB0(r3, r4, r5);
-    r11 = (unsigned int)&lbl_821916FC;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    r29 = 0;
-    *(unsigned int *)((stack + (144))) = (unsigned int)(r29);
-    f29 = (double)(*(const float *)((&lbl_821916FC)));
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r29);
-    f30 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f31 = f29;
-    *(float *)((stack + (136))) = (float)(f30);
-    *(unsigned int *)((stack + (152))) = (unsigned int)(r29);
-    *(float *)((stack + (140))) = (float)(f30);
-    *(unsigned int *)((stack + (156))) = (unsigned int)(r29);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (192))));
-    r28 = (unsigned int)((int)r11 >> 1);
-    goto L_825CB8A4;
-L_825CB804:
-    *(float *)((stack + (132))) = (float)(f31);
-    r7 = r31;
-    *(float *)((stack + (128))) = (float)(f31);
-    r6 = ((unsigned int)stack) + (128);
-    r5 = ((unsigned int)stack) + (136);
-    *(unsigned int *)((stack + (152))) = (unsigned int)(r28);
-    r4 = r28;
-    *(unsigned int *)((stack + (156))) = (unsigned int)(r28);
-    r3 = r28;
-    r3 = (unsigned int)fn_825453C0(r3, r4, r5);
-    r10 = 0;
-    r9 = 0;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (100))));
-    r7 = 0;
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r29);
-    r6 = 0;
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r29);
-    r5 = ((unsigned int)stack) + (144);
-    f1 = f30;
-    r4 = 0;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r29);
-    r3 = r31;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r29);
-    r3 = (unsigned int)fn_8263E9F0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (192))));
-    r11 = (unsigned int)((int)r11 >> 1);
-    if (((r28) != (r11))) goto L_825CB88C;
-    r6 = 0;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (100))));
-    r4 = 0;
-    r6 = r6 | 0x80000000u;
-    r3 = r31;
-    r3 = (unsigned int)fn_8263CBB0(r3, r4, r5);
-L_825CB88C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (192))));
-    r11 = (unsigned int)((int)r11 >> 2);
-    if (((int)(r28) <= (int)(r11))) goto L_825CB8A0;
-    f31 = (double)(float)(f31 * f29);
-L_825CB8A0:
-    r28 = (unsigned int)((int)r28 >> 1);
-L_825CB8A4:
-    if (((int)(r28) >= (int)(8))) goto L_825CB804;
-    r3 = r31;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r27) + (204))));
-    fn_82631578(r3, r4);
-    r10 = (unsigned int)&lbl_8218E8E8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (84))));
-    f0 = (double)(*(const float *)(((char *)(r30) + (168))));
-    f12 = (double)(*(const float *)((&lbl_8218E8E8)));
-    f13 = (double)(*(const float *)(((char *)(r11) + (108))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (164))));
-    f11 = (double)(*(const float *)((r10)));
-    r10 = (unsigned int)&lbl_821CA45C;
-    f12 = (double)(float)(f12 - f11);
-    if (((f0) < (f13))) goto L_825CB910;
-    f13 = (double)(float)(f0 - f13);
-    r11 = (r11 & 0xFFFFFFFFu);
-    r10 = (unsigned int)&lbl_821CA45C;
-    f11 = (double)(*(const float *)(((char *)(r11) + (104))));
-    f0 = (double)(*(const float *)(((char *)(r10) + (4))));
-    f10 = (double)(*(const float *)(((char *)(r11) + (112))));
-    f10 = (double)(float)(f0 - f10);
-    f13 = (double)(float)(f13 / f11);
-    f0 = (double)(float)(f0 - f13);
-    f0 = (double)(float)(f0 * f10);
-    goto L_825CB920;
-L_825CB910:
-    f13 = (double)(*(const float *)(((char *)(r11) + (112))));
-    f0 = (double)(*(const float *)(((char *)(r11) + (4))));
-    f0 = (double)(float)(f0 - f13);
-L_825CB920:
-    f13 = (double)(*(const float *)((stack + (152))));
-    r4 = r31;
-    f11 = (double)(*(const float *)((stack + (156))));
-    r3 = r30;
-    *(float *)(((char *)(r31) + (10080))) = (float)(f12);
-    *(float *)(((char *)(r31) + (10084))) = (float)(f0);
-    *(float *)(((char *)(r31) + (10088))) = (float)(f13);
-    *(float *)(((char *)(r31) + (10092))) = (float)(f11);
-    r11 = (unsigned int)(*(const unsigned __int64 *)(((char *)(r31) + (8))));
-    r11 = r11 | 0x1u;
-    *(unsigned __int64 *)(((char *)(r31) + (8))) = (unsigned __int64)(r11);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (88))));
-    r6 = r5;
-    fn_825CC518(r3, r4, r5, r6);
-    r4 = r31;
-    r3 = r30;
-    r3 = (unsigned int)fn_825CB978(r3, r4, r5);
-    f29 = (double)(*(const double *)((stack + (-72))));
-    f30 = (double)(*(const double *)((stack + (-64))));
-    f31 = (double)(*(const double *)((stack + (-56))));
-    return f1;
+void fn_825CB770(Pass *pass, Device *device)
+{
+    Rect rect;
+    float origin[2], extent[2];
+    float scale, x, y;
+    int size;
+    Fade *fade;
+    fn_82631920(device, *(void **)((char *)lbl_8327F940 - 0x88));
+    fn_82631578(device, lbl_8327F940[50]);
+    fn_8263CBB0(device, 0, pass->source, 0x80000000u);
+    scale = 2.0f;
+    origin[0] = 0.0f;
+    origin[1] = 0.0f;
+    rect.left = 0;
+    rect.top = 0;
+    rect.right.i = 0;
+    rect.bottom.i = 0;
+
+    for (size = pass->size >> 1; size >= 8; size >>= 1) {
+        extent[0] = extent[1] = scale;
+        rect.right.i = size;
+        rect.bottom.i = size;
+        fn_825453C0(size, size, origin, extent, device);
+        fn_8263E9F0(device, 0, &rect, 0, 0, pass->target, 0, 0, 0, 0, 0.0f, 0, 0);
+        if (size == (pass->size >> 1))
+            fn_8263CBB0(device, 0, pass->target, 0x80000000u);
+        if (size > (pass->size >> 2))
+            scale *= 2.0f;
+    }
+    fn_82631578(device, lbl_8327F940[51]);
+    fade = pass->fade;
+    x = lbl_8218E8E8 - *pass->offset;
+    if (pass->time >= fade->start)
+        y = (lbl_821CA45C[1] - (pass->time - fade->start) / pass->fade->duration) *
+            (lbl_821CA45C[1] - pass->fade->minimum);
+    else
+        y = lbl_821CA45C[1] - fade->minimum;
+    device->constants[0] = x;
+    device->constants[1] = y;
+    device->constants[2] = rect.right.f;
+    device->constants[3] = rect.bottom.f;
+    Mark(&device->dirty);
+    fn_825CC518(pass, device, pass->source, pass->source);
+    fn_825CB978(pass, device);
 }

@@ -1,192 +1,71 @@
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_826310E0();
+typedef struct Matrix {
+    __vector4 row[4];
+} Matrix;
 
-__vector4 fn_82540FA0(unsigned int r3, unsigned int r4)
+static __forceinline void Transpose(Matrix *t, Matrix m)
 {
-    __declspec(align(16)) unsigned char stack[160];
-    unsigned int r5, r6, r7, r8, r9, r10, r11;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v25, v26, v27, v28, v29, v30, v31;
+    __vector4 a = __vmrghw(m.row[0], m.row[2]);
+    __vector4 b = __vmrghw(m.row[1], m.row[3]);
+    __vector4 c = __vmrglw(m.row[0], m.row[2]);
+    __vector4 d = __vmrglw(m.row[1], m.row[3]);
+    t->row[0] = __vmrghw(a, b);
+    t->row[1] = __vmrglw(a, b);
+    t->row[2] = __vmrghw(c, d);
+    t->row[3] = __vmrglw(c, d);
+}
 
-    r8 = r3 + (65536);
-    r9 = 32;
-    r10 = 48;
-    r11 = 16;
-    r7 = r3 + (65536);
-    if (((r4) == (0))) goto L_82541144;
-    r8 = r8 + (-22400);
-    v0 = *(const __vector4 *)(r4);
-    r7 = r7 + (-22272);
-    v2 = *(const __vector4 *)(((const char *)(r4) + (32)));
-    v31 = *(const __vector4 *)(((const char *)(r4) + (48)));
-    v10 = *(const __vector4 *)(((const char *)(r8) + (16)));
-    v12 = *(const __vector4 *)(((const char *)(r8) + (32)));
-    v13 = *(const __vector4 *)(r8);
-    v11 = *(const __vector4 *)(((const char *)(r8) + (48)));
-    v9 = __vmrghw(v13, v12);
-    v7 = *(const __vector4 *)(((const char *)(r7) + (32)));
-    v8 = __vmrghw(v10, v11);
-    v5 = *(const __vector4 *)(((const char *)(r7) + (16)));
-    v13 = __vmrglw(v13, v12);
-    v6 = *(const __vector4 *)(((const char *)(r7) + (48)));
-    v11 = __vmrglw(v10, v11);
-    v10 = *(const __vector4 *)(r7);
-    v12 = *(const __vector4 *)(((const char *)(r4) + (16)));
-    r11 = ((unsigned int)stack) + (80);
-    v3 = __vmrghw(v9, v8);
-    v9 = __vmrglw(v9, v8);
-    v1 = __vmrghw(v13, v11);
-    v13 = __vmrglw(v13, v11);
-    v4 = __vmrghw(v10, v7);
-    v11 = __vmsum4fp(v0, v3);
-    v30 = __vmsum4fp(v0, v9);
-    v10 = __vmrglw(v10, v7);
-    v8 = __vmsum4fp(v0, v1);
-    v7 = __vmrghw(v5, v6);
-    v0 = __vmsum4fp(v0, v13);
-    v6 = __vmrglw(v5, v6);
-    v5 = __vmsum4fp(v12, v13);
-    v29 = __vmsum4fp(v12, v9);
-    v27 = __vmsum4fp(v12, v1);
-    v28 = __vmrglw(v4, v7);
-    v12 = __vmsum4fp(v12, v3);
-    v26 = __vmrglw(v10, v6);
-    v10 = __vmrghw(v10, v6);
-    v6 = __vmsum4fp(v2, v13);
-    v7 = __vmrghw(v4, v7);
-    v4 = __vmsum4fp(v2, v9);
-    v25 = __vmsum4fp(v2, v1);
-    v2 = __vmsum4fp(v2, v3);
-    v13 = __vmsum4fp(v31, v13);
-    v9 = __vmsum4fp(v31, v9);
-    v1 = __vmsum4fp(v31, v1);
-    v3 = __vmsum4fp(v31, v3);
-    v11 = __vmrghw(v11, v8);
-    v0 = __vmrghw(v30, v0);
-    v8 = __vmrghw(v29, v5);
-    v12 = __vmrghw(v12, v27);
-    v0 = __vmrghw(v11, v0);
-    v11 = __vmrghw(v4, v6);
-    v12 = __vmrghw(v12, v8);
-    v5 = __vmrghw(v2, v25);
-    v6 = __vmsum4fp(v0, v26);
-    v8 = __vmsum4fp(v0, v28);
-    v13 = __vmrghw(v9, v13);
-    v4 = __vmsum4fp(v0, v10);
-    v0 = __vmsum4fp(v0, v7);
-    v9 = __vmrghw(v3, v1);
-    v11 = __vmrghw(v5, v11);
-    v2 = __vmsum4fp(v12, v10);
-    v3 = __vmsum4fp(v12, v26);
-    v5 = __vmsum4fp(v12, v28);
-    v13 = __vmrghw(v9, v13);
-    v12 = __vmsum4fp(v12, v7);
-    v9 = __vmsum4fp(v11, v26);
-    v1 = __vmsum4fp(v11, v28);
-    v31 = __vmsum4fp(v11, v10);
-    v30 = __vmsum4fp(v13, v26);
-    v29 = __vmsum4fp(v13, v28);
-    v10 = __vmsum4fp(v13, v10);
-    v11 = __vmsum4fp(v11, v7);
-    v8 = __vmrghw(v8, v6);
-    v0 = __vmrghw(v0, v4);
-    v6 = __vmrghw(v5, v3);
-    v0 = __vmrghw(v0, v8);
-    v8 = __vmsum4fp(v13, v7);
-    v13 = __vmrghw(v12, v2);
-    v12 = __vmrghw(v1, v9);
-    v11 = __vmrghw(v11, v31);
-    r10 = ((unsigned int)stack) + (96);
-    v9 = __vmrghw(v29, v30);
-    r9 = ((unsigned int)stack) + (112);
-    v13 = __vmrghw(v13, v6);
-    r8 = ((unsigned int)stack) + (128);
-    *(__vector4 *)(r11) = v0;
-    v12 = __vmrghw(v11, v12);
-    v11 = __vmrghw(v8, v10);
-    v11 = __vmrghw(v11, v9);
-    *(__vector4 *)(r10) = v13;
-    *(__vector4 *)(r9) = v12;
-    *(__vector4 *)(r8) = v11;
-    goto L_8254121C;
-L_82541144:
-    r8 = r8 + (-22272);
-    r7 = r7 + (-22400);
-    r6 = ((unsigned int)stack) + (80);
-    r5 = ((unsigned int)stack) + (96);
-    r4 = ((unsigned int)stack) + (112);
-    v11 = *(const __vector4 *)(((const char *)(r8) + (int)(r11)));
-    v13 = *(const __vector4 *)(((const char *)(r8) + (int)(r9)));
-    v0 = *(const __vector4 *)(r8);
-    v12 = *(const __vector4 *)(((const char *)(r8) + (int)(r10)));
-    v10 = __vmrghw(v0, v13);
-    v8 = *(const __vector4 *)(((const char *)(r7) + (int)(r11)));
-    v9 = __vmrghw(v11, v12);
-    v7 = *(const __vector4 *)(((const char *)(r7) + (int)(r10)));
-    v12 = __vmrglw(v11, v12);
-    v11 = *(const __vector4 *)(((const char *)(r7) + (int)(r9)));
-    v0 = __vmrglw(v0, v13);
-    v13 = *(const __vector4 *)(r7);
-    r11 = ((unsigned int)stack) + (128);
-    v6 = __vmrghw(v10, v9);
-    v10 = __vmrglw(v10, v9);
-    v5 = __vmrghw(v0, v12);
-    v0 = __vmrglw(v0, v12);
-    v12 = __vmsum4fp(v13, v6);
-    v4 = __vmsum4fp(v13, v10);
-    v9 = __vmsum4fp(v13, v5);
-    v3 = __vmsum4fp(v8, v0);
-    v2 = __vmsum4fp(v8, v10);
-    v13 = __vmsum4fp(v13, v0);
-    v1 = __vmsum4fp(v8, v5);
-    v8 = __vmsum4fp(v8, v6);
-    v31 = __vmsum4fp(v11, v0);
-    v30 = __vmsum4fp(v11, v10);
-    v29 = __vmsum4fp(v11, v5);
-    v28 = __vmsum4fp(v7, v0);
-    v11 = __vmsum4fp(v11, v6);
-    v10 = __vmsum4fp(v7, v10);
-    v5 = __vmsum4fp(v7, v5);
-    v7 = __vmsum4fp(v7, v6);
-    v0 = __vmrghw(v12, v9);
-    v12 = __vmrghw(v2, v3);
-    v13 = __vmrghw(v4, v13);
-    v9 = __vmrghw(v8, v1);
-    v0 = __vmrghw(v0, v13);
-    v8 = __vmrghw(v30, v31);
-    v13 = __vmrghw(v9, v12);
-    v11 = __vmrghw(v11, v29);
-    v10 = __vmrghw(v10, v28);
-    v9 = __vmrghw(v7, v5);
-    v12 = __vmrghw(v11, v8);
-    *(__vector4 *)(r6) = v0;
-    *(__vector4 *)(r5) = v13;
-    v11 = __vmrghw(v9, v10);
-    *(__vector4 *)(r4) = v12;
-    *(__vector4 *)(r11) = v11;
-L_8254121C:
-    v10 = __vmrghw(v0, v12);
-    r11 = ((unsigned int)stack) + (80);
-    v9 = __vmrghw(v13, v11);
-    r10 = ((unsigned int)stack) + (96);
-    v0 = __vmrglw(v0, v12);
-    r9 = ((unsigned int)stack) + (112);
-    v13 = __vmrglw(v13, v11);
-    r8 = ((unsigned int)stack) + (128);
-    r7 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)((r3)));
-    v12 = __vmrghw(v10, v9);
-    r6 = 4;
-    v11 = __vmrglw(v10, v9);
-    r7 = (unsigned int)((unsigned __int64)r7 << 63);
-    v10 = __vmrghw(v0, v13);
-    r5 = ((unsigned int)stack) + (80);
-    v0 = __vmrglw(v0, v13);
-    r4 = 0;
-    *(__vector4 *)(r11) = v12;
-    *(__vector4 *)(r10) = v11;
-    *(__vector4 *)(r9) = v10;
-    *(__vector4 *)(r8) = v0;
-    fn_826310E0(r3, r4, r5, r6, r7);
-    return v1;
+static __forceinline __vector4 Pack(__vector4 a, __vector4 b, __vector4 c, __vector4 d)
+{
+    return __vmrghw(__vmrghw(a, c), __vmrghw(b, d));
+}
+
+static __forceinline void Multiply(Matrix *result, Matrix left, Matrix right)
+{
+    Matrix columns;
+    Transpose(&columns, right);
+    {
+        __vector4 d00 = __vmsum4fp(left.row[0], columns.row[0]);
+        __vector4 d01 = __vmsum4fp(left.row[0], columns.row[1]);
+        __vector4 d02 = __vmsum4fp(left.row[0], columns.row[2]);
+        __vector4 d03 = __vmsum4fp(left.row[0], columns.row[3]);
+        __vector4 d10 = __vmsum4fp(left.row[1], columns.row[0]);
+        __vector4 d11 = __vmsum4fp(left.row[1], columns.row[1]);
+        __vector4 d12 = __vmsum4fp(left.row[1], columns.row[2]);
+        __vector4 d13 = __vmsum4fp(left.row[1], columns.row[3]);
+        __vector4 d20 = __vmsum4fp(left.row[2], columns.row[0]);
+        __vector4 d21 = __vmsum4fp(left.row[2], columns.row[1]);
+        __vector4 d22 = __vmsum4fp(left.row[2], columns.row[2]);
+        __vector4 d23 = __vmsum4fp(left.row[2], columns.row[3]);
+        __vector4 d30 = __vmsum4fp(left.row[3], columns.row[0]);
+        __vector4 d31 = __vmsum4fp(left.row[3], columns.row[1]);
+        __vector4 d32 = __vmsum4fp(left.row[3], columns.row[2]);
+        __vector4 d33 = __vmsum4fp(left.row[3], columns.row[3]);
+        result->row[0] = Pack(d00, d01, d02, d03);
+        result->row[1] = Pack(d10, d11, d12, d13);
+        result->row[2] = Pack(d20, d21, d22, d23);
+        result->row[3] = Pack(d30, d31, d32, d33);
+    }
+}
+
+typedef struct {
+    void *device;
+    char pad[0xa880 - 4];
+    Matrix view, inverseTransposed, projection;
+} State;
+
+extern void fn_826310E0(void *, int, Matrix *, int, unsigned __int64);
+
+void fn_82540FA0(State *state, const Matrix *world)
+{
+    Matrix product, temp;
+    if (world) {
+        Multiply(&temp, *world, state->view);
+        Multiply(&product, temp, state->projection);
+    } else {
+        Multiply(&product, state->view, state->projection);
+    }
+    Transpose(&product, product);
+    fn_826310E0(state->device, 0, &product, 4, 0x8000000000000000ull);
 }

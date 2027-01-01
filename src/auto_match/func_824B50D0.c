@@ -1,170 +1,90 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_824B43C0();
-extern int fn_824B4730();
-extern float fn_82539560();
-extern unsigned int lbl_82191100[];
-extern double lbl_821954B0;
-extern unsigned int lbl_821C0384[];
-extern unsigned int lbl_821CA45C[];
-extern float lbl_831C4730;
-extern float ltcg_pool_0_0f;
-
-double fn_824B50D0(unsigned int r3, unsigned int r4)
+static __forceinline __vector4 Normalize3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[480];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f1 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f11 = 0.0, f12 = 0.0, f13 = 0.0, f31 = 0.0;
-    __vector4 v0, v8, v9, v10, v11, v12, v13, v71, v73, v125, v126, v127;
+    __vector4 d, h, rsq, rt, mask, rcp, zero, result;
 
-    *(double *)((stack + (-40))) = (double)(f31);
-    r31 = r3;
-    r6 = 0;
-    r5 = 2;
-    r3 = ((unsigned int)stack) + (96);
-    r29 = r4;
-    r3 = (unsigned int)fn_824B4730(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (96);
-    v0 = __vspltisw(0x1);
-    r10 = ((unsigned int)stack) + (96);
-    v125 = __vspltisw(0x0);
-    r4 = r29;
-    r6 = 13;
-    r5 = 12;
-    v10 = *(const __vector4 *)(r11);
-    v127 = __vcfsx(v0, 0x1);
-    v12 = __vmsum3fp(v10, v10);
-    r3 = ((unsigned int)stack) + (96);
-    v9 = v127;
-    v0 = __vrsqrtefp(v12);
-    v11 = v12;
-    v13 = __vmulfp(v12, v127);
-    v126 = __vcmpeqfp(v12, v125);
-    v12 = __vmulfp(v0, v0);
-    v0 = __vmaddfp(v0, v9, v0);
-    v0 = __vmulfp(v10, v0);
-    v0 = __vmsum3fp(v126, v73);
-    *(__vector4 *)(r10) = v0;
-    f0 = (double)(*(const float *)((stack + (96))));
-    *(float *)(((char *)(r31) + (76))) = (float)(f0);
-    r3 = (unsigned int)fn_824B4730(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (96);
-    v8 = v127;
-    r10 = ((unsigned int)stack) + (112);
-    r6 = 17;
-    r5 = 16;
-    r4 = r29;
-    v10 = *(const __vector4 *)(r11);
-    r3 = ((unsigned int)stack) + (96);
-    v11 = __vmsum3fp(v10, v10);
-    v0 = __vrsqrtefp(v11);
-    v13 = v11;
-    v12 = __vmulfp(v11, v127);
-    v9 = __vcmpeqfp(v11, v125);
-    v11 = __vmulfp(v0, v0);
-    v0 = __vmaddfp(v0, v8, v0);
-    v0 = __vmulfp(v10, v0);
-    v12 = __vsel(v0, v13, v9);
-    v0 = __vmsum3fp(v12, v73);
-    *(__vector4 *)(r10) = v0;
-    r3 = (unsigned int)fn_824B4730(r3, r4, r5);
-    r10 = ((unsigned int)stack) + (96);
-    v8 = v127;
-    r9 = ((unsigned int)stack) + (112);
-    f0 = (double)(*(const float *)((stack + (112))));
-    f0 = (f0 < 0.0 ? -f0 : f0);
-    r11 = (unsigned int)&lbl_821954B0;
-    r8 = (unsigned int)&lbl_821C0384;
-    r11 = (unsigned int)&lbl_821954B0;
-    v10 = *(const __vector4 *)(r10);
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    v12 = __vmsum3fp(v10, v10);
-    r8 = (unsigned int)&lbl_821C0384;
-    v0 = __vrsqrtefp(v12);
-    v13 = v12;
-    v11 = __vmulfp(v12, v127);
-    v9 = __vcmpeqfp(v12, v125);
-    v12 = __vmulfp(v0, v0);
-    v0 = __vmaddfp(v0, v8, v0);
-    v0 = __vmulfp(v10, v0);
-    v12 = __vsel(v0, v13, v9);
-    v0 = __vmsum3fp(v12, v73);
-    *(__vector4 *)(r9) = v0;
-    r9 = r11 + (40);
-    f13 = (double)(*(const float *)((stack + (112))));
-    f13 = (f13 < 0.0 ? -f13 : f13);
-    f12 = (double)(float)(f13 - f0);
-    r11 = (unsigned int)&lbl_831C4730;
-    f31 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r30 = (unsigned int)&lbl_831C4730;
-    r10 = (((r11 << 27) | (r11 >> 5)) & 0x00000004u);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r8);
-    r11 = (((r11 << 30) | (r11 >> 2)) & 0x00000004u);
-    r7 = 0;
-    r11 = (r10 | r11);
-    r6 = ((unsigned int)stack) + (80);
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (112);
-    f12 = (double)(*(const float *)(((const char *)(r9) + (int)(r11))));
-    f0 = (f12 >= 0.0) ? f13 : f0;
-    *(float *)(((char *)(r31) + (84))) = (float)(f0);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r3 = (unsigned int)fn_824B43C0(r3, r4, r5, r6);
-    r10 = (unsigned int)&lbl_821CA45C;
-    r9 = (unsigned int)&lbl_821CA45C;
-    f11 = (double)(*(const float *)(((char *)(r31) + (76))));
-    r11 = (unsigned int)&lbl_82191100;
-    r10 = (unsigned int)&lbl_82191100;
-    f5 = (double)(*(const float *)(((char *)(r9) + (4))));
-    if (((f11) <= (f31))) goto L_824B52A8;
-    f13 = f5;
-    goto L_824B52AC;
-L_824B52A8:
-    f13 = (double)(*(const float *)(((char *)(r10) + (5684))));
-L_824B52AC:
-    f0 = (double)(*(const float *)(((char *)(r30) + (12))));
-    f4 = f31;
-    f1 = (double)(*(const float *)((stack + (112))));
-    f3 = (double)(float)(f0 * f13);
-    f2 = f31;
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f13 = (f11 < 0.0 ? -f11 : f11);
-    r11 = 0;
-    *(float *)(((char *)(r31) + (88))) = (float)(f1);
-    *(unsigned int *)(((char *)(r31) + (72))) = (unsigned int)(r11);
-    f0 = (double)(*(const float *)((r30)));
-    if (((f13) < (f0))) goto L_824B5314;
-    f13 = (double)(*(const float *)(((char *)(r31) + (84))));
-    f0 = (double)(*(const float *)(((char *)(r30) + (8))));
-    if (((f13) < (f0))) goto L_824B5314;
-    f0 = (double)(*(const float *)(((char *)(r10) + (24))));
-    f13 = f1;
-    if (((f1) <= (f0))) goto L_824B5314;
-    r11 = 2;
-    if (((f11) > (f31))) goto L_824B5310;
-    r11 = 4;
-L_824B5310:
-    *(unsigned int *)(((char *)(r31) + (72))) = (unsigned int)(r11);
-L_824B5314:
-    v0 = __vmsum3fp(v126, v71);
-    r11 = ((unsigned int)stack) + (112);
-    *(__vector4 *)(r11) = v0;
-    f0 = (double)(*(const float *)((stack + (112))));
-    *(float *)(((char *)(r31) + (80))) = (float)(f0);
-    f13 = (double)(*(const float *)(((char *)(r30) + (4))));
-    if (((f0) < (f13))) goto L_824B5340;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
-    r11 = r11 | 0x1u;
-    *(unsigned int *)(((char *)(r31) + (72))) = (unsigned int)(r11);
-L_824B5340:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
-    if (((r11) == (0))) goto L_824B5354;
-    f1 = f5;
-    goto L_824B5358;
-L_824B5354:
-    f1 = f31;
-L_824B5358:
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return f1;
+    d = __vmsum3fp(v, v);
+    h = __vspltisw(1);
+    zero = __vspltisw(0);
+    h = __vcfsx(h, 1);
+    rsq = __vrsqrtefp(d);
+    rt = __vmulfp(d, h);
+    mask = __vcmpeqfp(d, zero);
+    rcp = __vmulfp(rsq, rsq);
+    h = __vnmsubfp(rt, rcp, h);
+    rsq = __vmaddfp(rsq, h, rsq);
+    result = __vmulfp(v, rsq);
+    return __vsel(result, d, mask);
+}
+
+typedef struct Gesture_824B50D0 {
+    char pad[0x48];
+    int flags;
+    float tilt, lift, legs, speed;
+} Gesture_824B50D0;
+
+typedef struct Tuning_824B50D0 {
+    float minTilt, minLift, minLegs, maxSpeed;
+    int window;
+} Tuning_824B50D0;
+
+typedef struct Value_824B50D0 {
+    __vector4 v;
+} Value_824B50D0;
+
+typedef struct Blender_824B50D0 {
+    void *vt;
+} Blender_824B50D0;
+
+extern Tuning_824B50D0 lbl_831C4730;
+extern void *lbl_821C0384;
+extern double fabs(double);
+extern void fn_824B4730(__vector4 *, void *, int, int);
+extern void fn_824B43C0(Value_824B50D0 *, void *, int, Blender_824B50D0 *, int);
+extern float fn_82539560(float, float, float, float, float);
+
+static __forceinline float Dot(__vector4 x, __vector4 axis)
+{
+    __vector4 v = __vmsum3fp(x, axis);
+    return v.vector4_f32[0];
+}
+
+float fn_824B50D0(Gesture_824B50D0 *self, void *history)
+{
+    Tuning_824B50D0 *tuning = &lbl_831C4730;
+    Blender_824B50D0 blender;
+
+    __vector4 temp, spine, left, right;
+    float a, b, sign;
+    fn_824B4730(&temp, history, 2, 0);
+    spine = Normalize3(temp);
+    temp = __vmsum3fp(spine, __VMXGetReg(73));
+    self->tilt = temp.vector4_f32[0];
+    fn_824B4730(&temp, history, 12, 13);
+    left = Normalize3(temp);
+    {
+        __vector4 dotLeft = __vmsum3fp(left, __VMXGetReg(73));
+        fn_824B4730(&temp, history, 16, 17);
+        right = Normalize3(temp);
+        a = (float)fabs(dotLeft.vector4_f32[0]);
+    }
+    b = (float)fabs(Dot(right, __VMXGetReg(73)));
+    self->legs = b - a >= 0.0f ? b : a;
+    {
+        Value_824B50D0 velocity;
+        blender.vt = &lbl_821C0384;
+        fn_824B43C0(&velocity, history, tuning->window, &blender, 0);
+        sign = self->tilt > 0.0f ? 1.0f : -1.0f;
+        self->speed = fn_82539560(velocity.v.vector4_f32[0], 0.0f, tuning->maxSpeed * sign, 0.0f, 1.0f);
+    }
+    self->flags = 0;
+    if (fabs(self->tilt) >= tuning->minTilt && self->legs >= tuning->minLegs && self->speed > 0.99f)
+        self->flags = self->tilt > 0.0f ? 2 : 4;
+    self->lift = Dot(spine, __VMXGetReg(71));
+    if (self->lift >= tuning->minLift)
+        self->flags |= 1;
+    if (self->flags)
+        return 1.0f;
+    return 0.0f;
 }

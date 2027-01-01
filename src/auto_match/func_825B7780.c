@@ -1,205 +1,144 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_180;
-extern unsigned int *auStack_188;
-extern unsigned int *auStack_1a0;
-extern int fn_822315A0();
-extern int fn_82517978();
-extern int fn_82526C70();
-extern int fn_8256BF18();
-extern int fn_8256C7E8();
-extern int fn_82580A78();
-extern int fn_82599418();
-extern int fn_825B7500();
-extern int fn_8260C1A8();
-extern int fn_8265C9E0();
-extern int fn_827D59F0();
-extern int fn_82A1E650();
-extern int fn_82A1E658();
-extern int fn_82A1E6A0();
-extern int XMemSet();
-extern int fn_82A1F4F8();
-extern unsigned int iStack_184;
-extern unsigned int iStack_190;
-extern unsigned int lbl_821C2258;
-extern unsigned int lbl_821C2CF8;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_83265A24;
-extern unsigned int lbl_8326F874;
-extern unsigned int lbl_832767C8;
-extern unsigned int uRam83281104;
-extern unsigned int uRam832822a0;
-extern unsigned int uStack_18c;
-extern unsigned int uStack_194;
-extern unsigned int uStack_198;
+typedef struct {
+    unsigned char kind, flags;
+    char name[30];
+} Entry;
 
+typedef struct {
+    void *object, *owner;
+} Pair;
 
-void fn_825B7780(void)
+typedef struct {
+    void *vtable;
+    char lock[0x1c];
+    int first, last, count, reserved, capacity;
+    int slots[16];
+    unsigned char flags[7][4];
+    float times[4];
+    int active, indices[4];
+} Manager;
 
+extern void *lbl_8326F874, *lbl_83281104;
+extern int lbl_83281108, lbl_8328110C, lbl_83281110, lbl_83281114, lbl_83281118, lbl_832822A0;
+extern const char lbl_821C8540[], lbl_821C8548[], lbl_821C8554[];
+extern char lbl_8326BA00[], *lbl_83265A24;
+extern Manager *lbl_832767C8;
+extern void *lbl_821C2CF8[], *lbl_821C2258[];
+extern int fn_82526C70(char *, unsigned, const char *, ...);
+extern int fn_82A1F4F8(const char *);
+extern int fn_82A1F470(void);
+extern void *fn_82A1E6A0(int, int, int, const char *);
+extern void fn_825B7728(void **);
+extern int fn_82580A78(void **, const char *, Entry **, unsigned *, void (*)(void **), int);
+extern void fn_82A1E650(void *, int);
+extern void fn_82A1E658(void *);
+extern void fn_825B7500(const char *, int *);
+extern void fn_8256BF18(void);
+extern void fn_8256C7E8(void);
+extern void XMemSet(void *, int, unsigned);
+extern Pair *fn_8260C1A8(Pair *, void *, int *, int *);
+extern void fn_822315A0(void *);
+extern void fn_82517978(Pair *, void *, void *, int);
+extern void *fn_827D59F0(void *, Pair *, int, int, int, int);
+extern void fn_82599418(void);
+extern Manager *fn_8265C9E0(unsigned);
+extern void RtlInitializeCriticalSection(void *);
+extern int strcmp(const char *, const char *);
+
+static __forceinline void InitManager(Manager *manager)
 {
-  char cVar1;
-  char cVar2;
-  unsigned int uVar3;
-  bool bVar4;
-  unsigned int uVar6;
-  unsigned __int64 uVar5;
-  unsigned int *puVar7;
-  unsigned __int64 uVar8;
-  char *pcVar9;
-  unsigned int *puVar10;
-  char *pcVar11;
-  int iVar12;
-  char *pcVar13;
-  __int64 lVar14;
-  unsigned int auStack_1a0 [2];
-  unsigned int uStack_198;
-  unsigned int uStack_194;
-  int iStack_190;
-  unsigned int uStack_18c;
-  unsigned char auStack_188 [4];
-  int iStack_184;
-  unsigned char auStack_180 [384];
-  
-  fn_82526C70(auStack_180,0x104,0xffffffff821c8538,0xffffffff831c0ee8,0xffffffff821c84f8,
-                    0xffffffff821c8528);
-  uVar6 = fn_82A1F4F8(auStack_180);
-  if (uVar6 == 0xffffffff) {
-    uVar5 = thunk_FUN_82a2b798();
-  }
-  else {
-    uVar5 = -(unsigned __int64)((uVar6 & 0x10) != 0) & 0x10b;
-  }
-  if ((int)uVar5 == 0) {
-    iStack_190 = 0;
-    uStack_18c = 0;
-    lbl_8326F874 = fn_82A1E6A0(uVar5,0,0,0);
-    auStack_1a0[0] = 0;
-    fn_82580A78(auStack_1a0,auStack_180,&iStack_190,&uStack_18c,0xffffffff825b7728,0);
-    fn_82A1E650(lbl_8326F874,0xffffffffffffffff);
-    fn_82A1E658(lbl_8326F874);
-    bVar4 = false;
-    uVar5 = (unsigned __int64)(uStack_18c >> 5);
-    if (uVar5 != 0) {
-      pcVar13 = (char *)(iStack_190 + 2);
-      do {
-        cVar1 = pcVar13[-2];
-        pcVar11 = pcVar13;
-        pcVar9 = "AMLocal";
-        if (cVar1 == '\0') {
-          do {
-            cVar1 = *pcVar11;
-            cVar2 = *pcVar9;
-            if (cVar1 == '\0') break;
-            pcVar11 = pcVar11 + 1;
-            pcVar9 = pcVar9 + 1;
-          } while (cVar1 == cVar2);
-          uVar8 = 0xffffffff8328110c;
-          pcVar11 = pcVar13;
-          pcVar9 = "AMServer";
-          if (cVar1 != cVar2) {
-            do {
-              cVar1 = *pcVar11;
-              cVar2 = *pcVar9;
-              if (cVar1 == '\0') break;
-              pcVar11 = pcVar11 + 1;
-              pcVar9 = pcVar9 + 1;
-            } while (cVar1 == cVar2);
-            pcVar11 = pcVar13;
-            pcVar9 = "AMLoctext";
-            if (cVar1 == cVar2) {
-              uVar8 = 0xffffffff83281110;
-            }
-            else {
-              do {
-                cVar1 = *pcVar11;
-                cVar2 = *pcVar9;
-                if (cVar1 == '\0') break;
-                pcVar11 = pcVar11 + 1;
-                pcVar9 = pcVar9 + 1;
-              } while (cVar1 == cVar2);
-              if (cVar1 != cVar2) goto LAB_825b79c0;
-              uVar8 = 0xffffffff83281114;
-            }
-          }
-          fn_825B7500(pcVar13,uVar8);
-        }
-        else if (cVar1 == '\x01') {
-          if (!bVar4) {
-            bVar4 = true;
-          }
-        }
-        else if (cVar1 == '\x02') {
-          fn_825B7500(pcVar13,0xffffffff83281118);
-          fn_8256BF18();
-          fn_8256C7E8();
-                    /* WARNING: Subroutine does not return */
-          XMemSet(0xffffffff8326ba00,0,0x200);
-        }
-LAB_825b79c0:
-        uVar5 = uVar5 - 1;
-        pcVar13 = pcVar13 + 0x20;
-      } while (uVar5 != 0);
+    int i;
+    manager->vtable = lbl_821C2CF8;
+    manager->first = 0;
+    manager->last = 0;
+    manager->count = 0;
+    manager->active = 0;
+    lbl_832767C8 = manager;
+    for (i = 0; i < 16; i++)
+        manager->slots[i] = 0;
+    for (i = 0; i < 4; i++) {
+        manager->flags[0][i] = 0;
+        manager->flags[1][i] = 0;
+        manager->flags[2][i] = 0;
+        manager->flags[3][i] = 0;
+        manager->flags[4][i] = 0;
+        manager->indices[i] = 0;
+        manager->flags[5][i] = 0;
+        manager->times[i] = 0.0f;
+        manager->flags[6][i] = 0;
     }
-    auStack_1a0[0] = 2;
-    uStack_198 = 4;
-    puVar7 = (unsigned int *)
-             fn_8260C1A8(auStack_188,*(unsigned int *)(lbl_83265A24 + 0x2c4),&uStack_198,
-                               auStack_1a0);
-    uVar3 = *puVar7;
-    iVar12 = puVar7[1];
-    *puVar7 = 0;
-    puVar7[1] = 0;
-    if (iStack_184 != 0) {
-      fn_822315A0();
-    }
-    uStack_198 = 0;
-    uStack_194 = 0;
-    fn_82517978(&uStack_198,uVar3,iVar12,0);
-    uRam83281104 = fn_827D59F0(lbl_83265A24,&uStack_198,1,0,0,0);
-    fn_82599418();
-    if (iVar12 != 0) {
-      fn_822315A0(iVar12);
-    }
-    uRam832822a0 = 0;
-    fn_825B7500(0xffffffff821caa88,0xffffffff83281108);
-    puVar7 = (unsigned int *)fn_8265C9E0(0xb4);
-    if (puVar7 != (unsigned int *)0x0) {
-      *puVar7 = &lbl_821C2CF8;
-      lVar14 = 0x10;
-      puVar7[8] = 0;
-      puVar10 = puVar7 + 0xc;
-      puVar7[9] = 0;
-      puVar7[10] = 0;
-      puVar7[0x28] = 0;
-      lbl_832767C8 = puVar7;
-      do {
-        puVar10 = puVar10 + 1;
-        *puVar10 = 0;
-        uVar3 = ltcg_pool_0_0f;
-        lVar14 = lVar14 + -1;
-      } while (lVar14 != 0);
-      iVar12 = 0;
-      lVar14 = 4;
-      puVar10 = puVar7 + 0x23;
-      do {
-        *(unsigned char *)((int)puVar7 + iVar12 + 0x74) = 0;
-        *(unsigned char *)((int)puVar7 + iVar12 + 0x78) = 0;
-        *(unsigned char *)((int)puVar7 + iVar12 + 0x7c) = 0;
-        *(unsigned char *)((int)puVar7 + iVar12 + 0x80) = 0;
-        *(unsigned char *)((int)puVar7 + iVar12 + 0x84) = 0;
-        puVar10[6] = 0;
-        *(unsigned char *)((int)puVar7 + iVar12 + 0x88) = 0;
-        puVar10 = puVar10 + 1;
-        *puVar10 = uVar3;
-        *(unsigned char *)((int)puVar7 + iVar12 + 0x8c) = 0;
-        iVar12 = iVar12 + 1;
-        lVar14 = lVar14 + -1;
-      } while (lVar14 != 0);
-      RtlInitializeCriticalSection(puVar7 + 1);
-      *puVar7 = &lbl_821C2258;
-    }
-  }
-  return;
+    RtlInitializeCriticalSection(manager->lock);
 }
 
+void fn_825B7780(void)
+{
+    char path[0x104];
+    int attrib, error, processed, loaded, i;
+    void *request;
+    unsigned bytes;
+    int count;
+    Entry *entries;
+    Entry *data;
+    Manager *manager;
+    fn_82526C70(path, sizeof(path), "%s%s%s", "GAME:\\", "AM\\", "Catalogue.bin");
+    attrib = fn_82A1F4F8(path);
+    error = attrib == -1 ? fn_82A1F470() : (attrib & 16 ? 267 : 0);
+    if (error)
+        return;
+    data = 0;
+    bytes = 0;
+    lbl_8326F874 = fn_82A1E6A0(0, 0, 0, 0);
+    request = 0;
+    fn_82580A78(&request, path, &data, &bytes, fn_825B7728, 0);
+    fn_82A1E650(lbl_8326F874, -1);
+    fn_82A1E658(lbl_8326F874);
+    processed = 0;
+    loaded = 0;
+    count = (int)(bytes / sizeof(Entry));
+    entries = data;
+    for (i = 0; i < count; ++i) {
+        Entry *e = &entries[i];
+        if (e->kind == 0) {
+            if (!strcmp(e->name, lbl_821C8540))
+                fn_825B7500(e->name, &lbl_8328110C);
+            else if (!strcmp(e->name, lbl_821C8548))
+                fn_825B7500(e->name, &lbl_83281110);
+            else if (!strcmp(e->name, lbl_821C8554))
+                fn_825B7500(e->name, &lbl_83281114);
+        } else if (e->kind == 1) {
+            if (!processed)
+                processed = 1;
+        } else if (e->kind == 2 && !loaded) {
+            fn_825B7500(e->name, &lbl_83281118);
+            fn_8256BF18();
+            fn_8256C7E8();
+            XMemSet(lbl_8326BA00, 0, 512);
+            loaded = 1;
+        }
+    }
+    {
+        int type = 2, mode = 4;
+        Pair result, *p, copy;
+        void *object, *owner;
+        p = fn_8260C1A8(&result, *(void **)(lbl_83265A24 + 0x2c4), &mode, &type);
+        object = p->object;
+        owner = p->owner;
+        p->object = 0;
+        p->owner = 0;
+        if (result.owner)
+            fn_822315A0(result.owner);
+        copy.object = 0;
+        copy.owner = 0;
+        fn_82517978(&copy, object, owner, 0);
+        lbl_83281104 = fn_827D59F0(lbl_83265A24, &copy, 1, 0, 0, 0);
+        fn_82599418();
+        if (owner)
+            fn_822315A0(owner);
+    }
+    lbl_832822A0 = 0;
+    fn_825B7500("DebugDLC\\", &lbl_83281108);
+    manager = fn_8265C9E0(sizeof(Manager));
+    if (manager) {
+        InitManager(manager);
+        manager->vtable = lbl_821C2258;
+    }
+}

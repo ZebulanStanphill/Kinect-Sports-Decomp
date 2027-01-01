@@ -1,184 +1,147 @@
-extern int *piRam83276538;
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern unsigned int *auStack_260;
-extern unsigned int *auStack_280;
-extern int fn_8225AF70();
-extern int fn_8225AF90();
-extern int fn_8225C590();
-extern int fn_82273C88();
-extern int fn_82273CD8();
-extern int fn_8229F148();
-extern int fn_8229F208();
-extern int fn_8251FE10();
-extern int fn_82522ED8();
-extern int fn_8265C9E0();
-extern int fn_82672C20();
-extern int fn_828EA610();
-extern int fn_82F64840();
-extern unsigned int lbl_821916FC;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_832767C8;
-extern unsigned int lbl_8327F894;
-extern unsigned int lbl_83283E40;
-extern unsigned int uStack_26c;
-extern unsigned int uStack_270;
-extern unsigned __int64 storeWordConditionalIndexed();
+typedef struct {
+    int requested;
 
+    union {
+        unsigned state;
+        int current;
+    };
+
+    void *movie;
+    int unk;
+    float elapsed;
+} Indicator_8225B108;
+
+typedef struct {
+    char pad[0xd8];
+    unsigned char busy;
+    char gap[0x33];
+    void *task;
+    int enabled, refresh, pending;
+} Item_8225B108;
+
+typedef struct {
+    Item_8225B108 **begin, **end;
+} List_8225B108;
+
+typedef struct {
+    int type, flags;
+    const char *text;
+    int extra;
+} Arg_8225B108;
+
+extern Indicator_8225B108 *lbl_83276538;
+extern float lbl_8327F880[];
+
+typedef struct {
+    int requests;
+    unsigned short first[128], second[260];
+} Paths_8225B108;
+
+extern Paths_8225B108 lbl_831D0968;
+extern long *lbl_832767C8;
+extern int lbl_83283E3C[];
+extern void *fn_8265C9E0(unsigned int);
+extern Indicator_8225B108 *fn_8229F148(void *);
+extern void fn_8229F208(Indicator_8225B108 *, int);
+extern void fn_82273CD8(Arg_8225B108 *, int);
+extern void fn_82273C88(Arg_8225B108 *);
+extern void fn_82672C20(void *, const char *, Arg_8225B108 *, int);
+extern int fn_8225AF70(int *);
+extern void fn_8225AF90(Item_8225B108 *);
+
+typedef struct {
+    int pad[4];
+    List_8225B108 list;
+} Manager_8225B108;
+
+extern Manager_8225B108 *fn_8225C590(void);
+extern unsigned char fn_828EA610(Item_8225B108 *);
+extern int fn_82F64840(unsigned short *, unsigned, const unsigned short *, unsigned);
+extern int fn_8251FE10(int *, unsigned short *, void *, int, Item_8225B108 *);
+extern void fn_82522ED8(void *);
+extern long _InterlockedExchangeAdd(long volatile *, long);
+
+static __forceinline Indicator_8225B108 *getIndicator(void)
+{
+    if (!lbl_83276538) {
+        void *p = fn_8265C9E0(sizeof(Indicator_8225B108));
+        lbl_83276538 = p ? fn_8229F148(p) : 0;
+    }
+    return lbl_83276538;
+}
+
+static __forceinline void initArg(Arg_8225B108 *arg)
+{
+    arg->type = 0;
+    arg->flags = 0;
+}
+
+static __forceinline unsigned char isPending(Item_8225B108 *item)
+{
+    return item->pending != 0;
+}
+
+static __forceinline int count(List_8225B108 *list)
+{
+    return list->end - list->begin;
+}
+
+static __forceinline Item_8225B108 *get(List_8225B108 *list, unsigned i)
+{
+    return i < (unsigned)count(list) ? list->begin[i] : 0;
+}
 
 void fn_8225B108(void)
-
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  float fVar3;
-  int *piVar4;
-  int iVar5;
-  char cVar7;
-  int iVar6;
-  unsigned int uVar9;
-  unsigned __int64 uVar8;
-  unsigned int *puVar10;
-  int iVar11;
-  unsigned int uVar12;
-  int iVar13;
-  bool bVar14;
-  char in_RESERVE;
-  unsigned char bVar15;
-  unsigned int auStack_280 [4];
-  unsigned int uStack_270;
-  unsigned int uStack_26c;
-  char *pcStack_268;
-  unsigned char auStack_260 [496];
-
-  if (piRam83276538 == (int *)0x0) {
-    iVar5 = fn_8265C9E0(0x14);
-    if (iVar5 == 0) {
-      piRam83276538 = (int *)0x0;
-    }
-    else {
-      piRam83276538 = (int *)fn_8229F148();
-    }
-  }
-  piVar4 = piRam83276538;
-  if (piRam83276538[1] == 0) {
-    iVar5 = *piRam83276538;
-    fVar3 = (float)piRam83276538[4] + lbl_8327F894;
-    piRam83276538[4] = (int)fVar3;
-    if ((iVar5 == 1) && (lbl_821916FC <= fVar3)) {
-      fn_8229F208(piVar4,1);
-    }
-  }
-  else if ((piRam83276538[1] == 1) && (*piRam83276538 == 0)) {
-    uStack_270 = 0;
-    uStack_26c = 0;
-    if (piRam83276538[1] != 0) {
-      piRam83276538[1] = 0;
-      piVar4[4] = ltcg_pool_0_0f;
-      fn_82273CD8(&uStack_270,4);
-      pcStack_268 = "appear";
-      fn_82672C20(piVar4[2],0xffffffff821ab71c,&uStack_270,1);
-    }
-    fn_82273C88(&uStack_270);
-  }
-  iVar5 = fn_8225AF70(0xffffffff831d0968);
-  if (iVar5 < 1) {
-    if (piRam83276538 == (int *)0x0) {
-      iVar5 = fn_8265C9E0(0x14);
-      if (iVar5 == 0) {
-        piRam83276538 = (int *)0x0;
-      }
-      else {
-        piRam83276538 = (int *)fn_8229F148();
-      }
-    }
-    *piRam83276538 = 1;
-  }
-  else {
-    if (piRam83276538 == (int *)0x0) {
-      iVar5 = fn_8265C9E0(0x14);
-      if (iVar5 == 0) {
-        piRam83276538 = (int *)0x0;
-      }
-      else {
-        piRam83276538 = (int *)fn_8229F148();
-      }
-    }
-    *piRam83276538 = 0;
-  }
-  iVar5 = fn_8225C590();
-  uVar12 = 0;
-  uVar9 = *(int *)(iVar5 + 0x14) - *(int *)(iVar5 + 0x10) >> 2;
-  bVar15 = (uVar9 == 0) << 1;
-  if (0 < (int)uVar9) {
-    iVar11 = 0;
-    do {
-      if (uVar12 < uVar9) {
-        iVar13 = *(int *)(*(int *)(iVar5 + 0x10) + iVar11);
-      }
-      else {
-        iVar13 = 0;
-      }
-      if (iVar13 != 0) {
-        if (*(int *)(iVar13 + 0x114) == 0) {
-LAB_8225b338:
-          bVar14 = false;
-        }
-        else {
-          uVar8 = (unsigned __int64)lbl_832767C8;
-          do {
-            puVar10 = (unsigned int *)(uVar8 + 0xa0);
-            uVar9 = *puVar10;
-            if (in_RESERVE != '\0') {
-              uVar2 = storeWordConditionalIndexed((unsigned __int64)uVar9,0,uVar8 + 0xa0);
-              *puVar10 = uVar2;
-              bVar15 = 2;
+    Indicator_8225B108 *ind = getIndicator();
+    List_8225B108 *list;
+    int i;
+    switch (ind->state) {
+    case 0:
+        ind->elapsed += lbl_8327F880[5];
+        if (ind->requested == 1 && ind->elapsed >= 2.0f)
+            fn_8229F208(ind, 1);
+        break;
+    case 1:
+        if (!ind->requested) {
+            Arg_8225B108 arg;
+            initArg(&arg);
+            if (ind->current != 0) {
+                ind->current = 0;
+                ind->elapsed = 0.0f;
+                fn_82273CD8(&arg, 4);
+                arg.text = "appear";
+                fn_82672C20(ind->movie, "_root.gotoAndPlay", &arg, 1);
             }
-          } while (!(bool)(bVar15 >> 1 & 1));
-          if ((((0 < (int)uVar9) || (*(int *)(iVar13 + 0x110) == 0)) ||
-              (cVar7 = fn_828EA610(iVar13), cVar7 != '\0')) ||
-             (bVar14 = true, *(char *)(iVar13 + 0xd8) != '\0')) goto LAB_8225b338;
+            fn_82273C88(&arg);
         }
-        if (bVar14) {
-          fn_8225AF90(iVar13);
-        }
-        bVar14 = *(int *)(iVar13 + 0x118) == 0;
-        bVar15 = bVar14 << 1;
-        if (!bVar14) {
-          uVar8 = (unsigned __int64)lbl_832767C8;
-          do {
-            puVar10 = (unsigned int *)(uVar8 + 0xa0);
-            uVar9 = *puVar10;
-            if (in_RESERVE != '\0') {
-              uVar2 = storeWordConditionalIndexed((unsigned __int64)uVar9,0,uVar8 + 0xa0);
-              *puVar10 = uVar2;
-              bVar15 = 2;
+        break;
+    }
+    if (fn_8225AF70(&lbl_831D0968.requests) > 0)
+        getIndicator()->requested = 0;
+    else
+        getIndicator()->requested = 1;
+    list = &fn_8225C590()->list;
+    for (i = 0; i < count(list); i++) {
+        Item_8225B108 *item = get(list, i);
+        if (item) {
+            unsigned char refresh = item->refresh && _InterlockedExchangeAdd(lbl_832767C8 + 40, 0) <= 0 &&
+                                    item->enabled && !fn_828EA610(item) && !item->busy;
+            if (refresh)
+                fn_8225AF90(item);
+            if (isPending(item) && _InterlockedExchangeAdd(lbl_832767C8 + 40, 0) <= 0 && item->enabled &&
+                !fn_828EA610(item) && !item->busy) {
+                unsigned short name[260];
+                int context;
+                void *task;
+                fn_82F64840(name, 260, lbl_831D0968.second, 259);
+                context = lbl_83283E3C[1];
+                task = item->task;
+                if (!fn_8251FE10(&context, name, task, 0, item))
+                    fn_82522ED8(task);
+                item->pending = 0;
+                item->task = 0;
             }
-          } while (!(bool)(bVar15 >> 1));
-          if (((int)uVar9 < 1) && (*(int *)(iVar13 + 0x110) != 0)) {
-            cVar7 = fn_828EA610(iVar13);
-            bVar15 = (cVar7 == '\0') << 1;
-            if ((cVar7 == '\0') &&
-               (bVar14 = *(char *)(iVar13 + 0xd8) == '\0', bVar15 = bVar14 << 1, bVar14)) {
-              fn_82F64840(auStack_260,0x104,0xffffffff831d0a6c,0x103);
-              auStack_280[0] = lbl_83283E40;
-              uVar1 = *(unsigned int *)(iVar13 + 0x10c);
-              iVar6 = fn_8251FE10(auStack_280,auStack_260,uVar1,0,iVar13);
-              bVar15 = (iVar6 == 0) << 1;
-              if (iVar6 == 0) {
-                fn_82522ED8(uVar1);
-              }
-              *(unsigned int *)(iVar13 + 0x118) = 0;
-              *(unsigned int *)(iVar13 + 0x10c) = 0;
-            }
-          }
         }
-      }
-      uVar12 = uVar12 + 1;
-      iVar11 = iVar11 + 4;
-      uVar9 = *(int *)(iVar5 + 0x14) - *(int *)(iVar5 + 0x10) >> 2;
-    } while ((int)uVar12 < (int)uVar9);
-  }
-  return;
+    }
 }

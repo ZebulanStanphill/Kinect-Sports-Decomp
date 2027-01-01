@@ -1,224 +1,186 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-typedef struct { unsigned __int64 lo, hi; } V16;
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-extern int fn_82250A18();
-extern int fn_822AA770();
-extern int fn_822AA7E0();
-extern int fn_822BD338();
-extern int fn_8237C500();
-extern int fn_824CCD80();
-extern int fn_824CD030();
-extern int fn_82560708();
-extern unsigned int lbl_831D1C40;
-extern unsigned int lbl_831D1C78;
-extern unsigned int lbl_831D1C7C;
-extern unsigned int lbl_831D1C80;
-extern unsigned int lbl_831D1C84;
-extern unsigned int lbl_831DCD58;
-extern unsigned int lbl_832975B0;
-extern unsigned int stack0x00000000;
-extern V16 loadVectorLeftIndexed128();
+#include "xdk/vectorintrinsics.h"
 
+typedef struct Options_82378EE8 {
+    int pad;
+    unsigned char enabled;
+} Options_82378EE8;
 
-void fn_82378EE8(int param_1)
+typedef struct Tuning_82378EE8 {
+    char pad[0x70];
+    int enabled;
+    int pad74;
+    float height;
+    char pad7C[0x2c];
+    float normalTime, longTime, specialTime, limit;
+} Tuning_82378EE8;
 
+typedef struct Animation_82378EE8 {
+    char pad[0x20];
+    char *state;
+} Animation_82378EE8;
+
+typedef struct Player_82378EE8 {
+    char pad[0x1c];
+    void *team;
+    int pad20;
+    int controller;
+    int pad28;
+    int side;
+    char pad30[0x114 - 0x30];
+    Animation_82378EE8 *animation;
+    char pad118[0x1c8 - 0x118];
+    int action;
+    char pad1CC[0x34c - 0x1cc];
+    int special;
+} Player_82378EE8;
+
+typedef struct Match_82378EE8 {
+    char pad[0x1f70];
+    __vector4 target;
+} Match_82378EE8;
+
+typedef struct Ball_82378EE8 {
+    char pad[0xa0];
+    int blocked;
+    char padA4[0x14];
+    int hitsPost;
+    char padBC[0x118 - 0xbc];
+    float time;
+    char pad11C[0x174 - 0x11c];
+    int active;
+    char pad178[0x18];
+    __vector4 fallback;
+    char pad1A0[0x10];
+    float delay;
+    int pad1B4;
+    int disabled;
+    char pad1BC[0x209c - 0x1bc];
+    int sent;
+    int pad20A0;
+    int pending, started;
+    char pad20AC[0x24];
+    Match_82378EE8 *match;
+    char pad20D4[12];
+    Player_82378EE8 *source, *player, *receiver;
+    int kind;
+    int pad20F0;
+    float power;
+    char pad20F8[0x18];
+    __vector4 position;
+    float extraTime, offset;
+    char pad2128[8];
+    Player_82378EE8 *previous, *other, *next;
+    int pad213C;
+    float nextPower;
+    int pad2144;
+    int nextKind;
+    char pad214C[0x44];
+    int following;
+} Ball_82378EE8;
+
+extern Options_82378EE8 *lbl_832975B0;
+extern Tuning_82378EE8 Tuning_831D1BD0;
+extern const __vector4 lbl_8329EA20;
+extern int lbl_831DCD58[];
+extern Options_82378EE8 *fn_82250A18(void);
+extern int fn_824CD030(int);
+extern int fn_82560708(void);
+extern int fn_824CCD80(int);
+extern void *fn_822AA770(void *);
+extern unsigned int fn_822AA7E0(void *);
+extern unsigned char fn_822BD338(void *, const char *);
+extern void fn_8237C500(Ball_82378EE8 *, float, int, int, int, int, float, __vector4);
+extern double __fsel(double, double, double);
+
+static __forceinline int ready(Player_82378EE8 *p)
 {
-  float fVar1;
-  bool bVar2;
-  bool bVar3;
-  bool bVar4;
-  bool bVar5;
-  bool bVar6;
-  bool bVar7;
-  unsigned __int64 in_r0;
-  int iVar8;
-  int iVar9;
-  char cVar11;
-  unsigned int uVar10;
-  unsigned __int64 uVar12;
-  double dVar13;
-  
-  iVar8 = lbl_832975B0;
-  if (lbl_832975B0 == 0) {
-    iVar8 = fn_82250A18();
-  }
-  cVar11 = *(char *)(iVar8 + 4);
-  *(unsigned int *)(param_1 + 0x2190) = 0;
-  if (lbl_831D1C40 == 0) {
-    return;
-  }
-  if ((*(int *)(param_1 + 0x174) == 0) && (cVar11 == '\0')) {
-    return;
-  }
-  if (*(int *)(param_1 + 0xa0) != 0) {
-    return;
-  }
-  if ((((*(int *)(param_1 + 0x20ec) < 0x18) && (*(int *)(param_1 + 0x20e8) != 0)) &&
-      (*(int *)(*(int *)(param_1 + 0x20e8) + 0x24) != 0)) &&
-     (iVar8 = fn_824CD030(), iVar8 != 0)) {
-    dVar13 = (double)(*(float *)(param_1 + 0x2120) + *(float *)(param_1 + 0x118));
-    if ((double)lbl_831D1C84 < dVar13) {
-      return;
-    }
-    loadVectorLeftIndexed128(in_r0,ZEXT48(&stack0x00000000) - 0x80);
-    if (*(int *)(param_1 + 0x209c) != 0) {
-      return;
-    }
-    iVar8 = fn_82560708();
-    if (iVar8 != 0) {
-      fn_824CCD80(*(unsigned int *)(*(int *)(param_1 + 0x20e8) + 0x24));
-    }
-    fn_8237C500(dVar13,(double)*(float *)(param_1 + 0x20f4),param_1);
-    *(unsigned int *)(param_1 + 0x20a4) = 1;
-    return;
-  }
-  if (((*(int *)(param_1 + 0x2138) != 0) && (*(int *)(*(int *)(param_1 + 0x2138) + 0x24) != 0)) &&
-     ((iVar8 = fn_824CD030(), iVar8 != 0 && (*(int *)(param_1 + 0x1b8) == 0)))) {
-    *(unsigned int *)(param_1 + 0x2190) = 1;
-    loadVectorLeftIndexed128(in_r0,ZEXT48(&stack0x00000000) - 0x80);
-    if (*(int *)(param_1 + 0x20a4) != 0) {
-      *(unsigned int *)(param_1 + 0x209c) = 1;
-      *(unsigned int *)(param_1 + 0x20a4) = 0;
-    }
-    if (*(int *)(param_1 + 0x209c) != 0) {
-      return;
-    }
-    iVar8 = fn_82560708();
-    if (iVar8 != 0) {
-      fn_824CCD80(*(unsigned int *)(*(int *)(param_1 + 0x2138) + 0x24));
-    }
-    fVar1 = *(float *)(param_1 + 0x1b0);
-LAB_82379470:
-    fn_8237C500((double)fVar1,(double)*(float *)(param_1 + 0x2140),param_1);
-    return;
-  }
-  iVar8 = *(int *)(param_1 + 0x20ec);
-  if ((0x17 < iVar8) || (cVar11 != '\0')) {
-    if (*(int *)(param_1 + 0x2134) == 0) {
-      return;
-    }
-    if (*(int *)(*(int *)(param_1 + 0x2134) + 0x24) == 0) {
-      return;
-    }
-    iVar8 = fn_824CD030();
-    if (iVar8 == 0) {
-      return;
-    }
-    if (*(int *)(param_1 + 0xb8) != 0) {
-      return;
-    }
-    *(unsigned int *)(param_1 + 0x20a8) = 0;
-    if (*(int *)(param_1 + 0x209c) != 0) {
-      return;
-    }
-    iVar8 = fn_82560708();
-    if (iVar8 != 0) {
-      fn_824CCD80(*(unsigned int *)(*(int *)(param_1 + 0x2134) + 0x24));
-    }
-    fVar1 = *(float *)(param_1 + 0x118);
-    goto LAB_82379470;
-  }
-  iVar9 = *(int *)(param_1 + 0x20e4);
-  if ((iVar9 == 0) || (*(int *)(iVar9 + 0x34c) == 0)) {
-    if (iVar8 < 5) {
-LAB_823791a4:
-      iVar8 = 0;
-LAB_823791a8:
-      if (iVar8 == 0) {
-        dVar13 = (double)lbl_831D1C78;
-        goto LAB_823791d0;
-      }
-    }
-    else if (7 < iVar8) {
-      if (iVar8 == 0xd) {
-        iVar8 = (int)*(float *)(param_1 + 0x20f4);
-        goto LAB_823791a8;
-      }
-      if (iVar8 != 0xf) goto LAB_823791a4;
-    }
-    dVar13 = (double)lbl_831D1C7C;
-  }
-  else {
-    dVar13 = (double)lbl_831D1C80;
-  }
-LAB_823791d0:
-  if (iVar9 == 0) {
-    return;
-  }
-  if (*(int *)(iVar9 + 0x24) == 0) {
-    return;
-  }
-  iVar8 = fn_824CD030();
-  if (iVar8 == 0) {
-    return;
-  }
-  if (dVar13 <= (double)*(float *)(param_1 + 0x118)) {
-    return;
-  }
-  iVar8 = *(int *)(param_1 + 0x20e4);
-  if (*(int *)(*(int *)(param_1 + 0x20e0) + 0x2c) == *(int *)(iVar8 + 0x2c)) {
-    iVar9 = fn_822AA770(*(unsigned int *)(*(int *)(param_1 + 0x20e0) + 0x1c));
-    bVar5 = true;
-    if (iVar9 == 0) goto LAB_8237922c;
-  }
-  else {
-LAB_8237922c:
-    bVar5 = false;
-  }
-  if (*(int *)(param_1 + 0x20ec) < 0x18) {
-    uVar12 = (unsigned __int64)*(unsigned int *)(&lbl_831DCD58 + *(int *)(param_1 + 0x20ec) * 4);
-  }
-  else {
-    uVar12 = 6;
-  }
-  cVar11 = fn_822BD338((unsigned __int64)*(unsigned int *)(*(int *)(iVar8 + 0x114) + 0x20) + 4,
-                             0xffffffff821ad284);
-  if (((cVar11 != '\0') || (iVar8 = *(int *)(*(int *)(param_1 + 0x20e4) + 0x1c8), iVar8 == 6)) ||
-     (bVar6 = false, iVar8 == 7)) {
-    bVar6 = true;
-  }
-  bVar7 = true;
-  if (((*(int *)(param_1 + 0x2130) == 0) || (*(int *)(param_1 + 0x2134) == 0)) ||
-     (bVar2 = true,
-     *(int *)(*(int *)(param_1 + 0x2130) + 0x2c) == *(int *)(*(int *)(param_1 + 0x2134) + 0x2c))) {
-    bVar2 = false;
-  }
-  if (((*(int *)(param_1 + 0x20e0) == 0) || (*(int *)(param_1 + 0x20e4) == 0)) ||
-     (bVar3 = true,
-     *(int *)(*(int *)(param_1 + 0x20e0) + 0x2c) == *(int *)(*(int *)(param_1 + 0x20e4) + 0x2c))) {
-    bVar3 = false;
-  }
-  if ((*(int *)(param_1 + 0x20e4) != 0) && (*(int *)(*(int *)(param_1 + 0x20e4) + 0x24) != 0)) {
-    iVar8 = fn_824CD030();
-    bVar4 = true;
-    if (iVar8 != 0) goto LAB_82379330;
-  }
-  bVar4 = false;
-LAB_82379330:
-  if ((((bVar2) && (bVar3)) && (bVar4)) &&
-     ((uVar10 = fn_822AA7E0(*(unsigned int *)(*(int *)(param_1 + 0x2130) + 0x1c)), 1 < uVar10 ||
-      (uVar10 = fn_822AA7E0(*(unsigned int *)(*(int *)(param_1 + 0x2134) + 0x1c)), 1 < uVar10)))
-     ) {
-    bVar7 = false;
-  }
-  if (((!bVar5) && ((int)(uVar12 - 2) == (int)uVar12 + -3 + (unsigned int)(uVar12 - 2 == 0))) && (!bVar6)) {
-    return;
-  }
-  if (!bVar7) {
-    return;
-  }
-  if (*(int *)(param_1 + 0x209c) != 0) {
-    return;
-  }
-  iVar8 = fn_82560708();
-  if (iVar8 != 0) {
-    fn_824CCD80(*(unsigned int *)(*(int *)(param_1 + 0x20e4) + 0x24));
-  }
-  fn_8237C500((double)(*(float *)(param_1 + 0x2124) + *(float *)(param_1 + 0x118)),
-                    (double)*(float *)(param_1 + 0x20f4),param_1);
-  *(unsigned int *)(param_1 + 0x20a8) = 1;
-  return;
+    return p && p->controller && fn_824CD030(p->controller);
 }
 
+static __forceinline __vector4 limited(Ball_82378EE8 *self)
+{
+    float height = Tuning_831D1BD0.height;
+    float y = self->position.y;
+    float value = (float)__fsel(height - y, y, height);
+    return __vsel(self->position, __vspltw(__lvlx(&value, 0), 0), lbl_8329EA20);
+}
+
+static __forceinline int extended(int kind, float power)
+{
+    switch (kind) {
+    case 5:
+    case 6:
+    case 7:
+    case 15:
+        return 1;
+    case 13:
+        return (int)power;
+    default:
+        return 0;
+    }
+}
+
+void fn_82378EE8(Ball_82378EE8 *self)
+{
+    int enabled = (lbl_832975B0 ? lbl_832975B0 : fn_82250A18())->enabled;
+    self->following = 0;
+    if (!Tuning_831D1BD0.enabled || (!self->active && !enabled) || self->blocked)
+        return;
+    if (self->kind < 24 && ready(self->receiver)) {
+        float time = self->extraTime + self->time;
+        if (time <= Tuning_831D1BD0.limit) {
+            __vector4 pos = limited(self);
+            if (!self->sent) {
+                int id = fn_82560708() ? fn_824CCD80(self->receiver->controller) : 0;
+                fn_8237C500(self, time, self->kind, id, 1, 1, self->power, pos);
+                self->pending = 1;
+            }
+        }
+    } else if (ready(self->next) && !self->disabled) {
+        __vector4 pos = limited(self);
+        self->following = 1;
+        if (self->pending) {
+            self->sent = 1;
+            self->pending = 0;
+        }
+        if (!self->sent) {
+            int id = fn_82560708() ? fn_824CCD80(self->next->controller) : 0;
+            fn_8237C500(self, self->delay, self->nextKind, id, 1, 0, self->nextPower, pos);
+        }
+    } else if (self->kind < 24 && !enabled) {
+        float limit;
+        if (self->player && self->player->special)
+            limit = Tuning_831D1BD0.specialTime;
+        else if (extended(self->kind, self->power))
+            limit = Tuning_831D1BD0.longTime;
+        else
+            limit = Tuning_831D1BD0.normalTime;
+        if (ready(self->player) && self->time < limit) {
+            Player_82378EE8 *player = self->player;
+            int same = self->source->side == player->side && fn_822AA770(self->source->team);
+            int type = self->kind >= 24 ? 6 : lbl_831DCD58[self->kind];
+            int pass = type != 2;
+            int jump = fn_822BD338(player->animation->state + 4, "prejump") || self->player->action == 6 ||
+                       self->player->action == 7;
+            int allow = 1;
+            int changed = self->previous && self->other && self->previous->side != self->other->side;
+            int opponent = self->source && self->player && self->source->side != self->player->side;
+            int valid = ready(self->player);
+            if (changed && opponent && valid &&
+                (fn_822AA7E0(self->previous->team) > 1 || fn_822AA7E0(self->other->team) > 1))
+                allow = 0;
+            if ((same || pass || jump) && allow && !self->sent) {
+                int id = fn_82560708() ? fn_824CCD80(self->player->controller) : 0;
+                fn_8237C500(self, self->offset + self->time, self->kind, id, 0, 0, self->power,
+                            self->match->target);
+                self->started = 1;
+            }
+        }
+    } else if (ready(self->other) && !self->hitsPost) {
+        self->started = 0;
+        if (!self->sent) {
+            int id = fn_82560708() ? fn_824CCD80(self->other->controller) : 0;
+            fn_8237C500(self, self->time, self->nextKind, id, 0, 0, self->nextPower, self->fallback);
+        }
+    }
+}

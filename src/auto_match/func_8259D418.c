@@ -1,403 +1,295 @@
-#define ZEXT48(x) ((unsigned __int64)((unsigned int)(x)))
-#define BADSPACEBASE char
-extern int fn_825207D0();
-extern int fn_8259DBB8();
-extern int fn_8259E2A0();
-extern int fn_8259EAA8();
-extern int fn_8259EB80();
-extern int fn_8262FE50();
-extern int fn_8262FEC8();
-extern int fn_82631290();
-extern int fn_82631578();
-extern int fn_82631920();
-extern int fn_8263CBB0();
-extern int fn_82837D98();
-extern int XMemCpy();
-extern int fn_82F68CC0();
-extern int fn_82F6E8D4();
-extern unsigned int lbl_8218EC94;
-extern unsigned int lbl_8218ECA8;
-extern unsigned int lbl_8218ECB4;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_8326F87C;
-extern unsigned int lbl_8326F880;
-extern unsigned int lbl_8326F8F4;
-extern unsigned int lbl_8326F8F8;
-extern unsigned int lbl_8326F8FC;
-extern unsigned int lbl_832767D4;
-extern unsigned int lbl_832767E8;
-extern unsigned int lbl_8329EAD0;
-extern unsigned int lbl_8329EAE0;
-extern unsigned int lbl_8329EAF0;
-extern unsigned int lbl_8329EB00;
-extern unsigned int register0x0000000c;
-extern unsigned int stack0x00000000;
-extern unsigned int uRam8329eae4;
-extern unsigned int uRam8329eae8;
-extern unsigned int uRam8329eaec;
-extern unsigned int uRam8329eaf4;
-extern unsigned int uRam8329eaf8;
-extern unsigned int uRam8329eafc;
-extern unsigned int uRam8329eb04;
-extern unsigned int uRam8329eb08;
-extern unsigned int uRam8329eb0c;
+#include "xdk/vectorintrinsics.h"
 
+typedef struct {
+    __vector4 row[4];
+} Matrix;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+typedef __declspec(align(8)) struct {
+    float x, y, z, w;
+} Color;
 
-void fn_8259D418(unsigned __int64 param_1,__int64 param_2,__int64 param_3,unsigned __int64 param_4,
-                  __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7)
+typedef struct {
+    char pad[8];
+    unsigned __int64 dirty;
+    char pad10[0x2710];
+    float constants[4];
+    char pad2730[0x3244 - 0x2730];
+    void *pixel, *vertex;
+} Device;
 
+typedef __declspec(align(16)) struct {
+    Device *device;
+    char pad4[0xa464 - 4];
+    int value;
+    char pada468[0xa880 - 0xa468];
+    Matrix view, inverse, projection;
+    char pada940[0xabbc - 0xa940];
+    float time;
+    char tail[0xac40 - 0xabc0];
+} Renderer;
+
+typedef struct {
+    void *first, *second;
+    char pad[0x4c - 8];
+    void *altFirst, *altSecond;
+} Resource;
+
+typedef __declspec(align(8)) struct {
+    Renderer *renderer;
+    int mode, index, slot;
+    char pad10[0x14];
+    float alpha;
+    unsigned flags;
+    char pad2c[8];
+    float amount;
+    Resource *resource;
+    int enabled, alternate, filter, variant, pad4c;
+} Context;
+
+typedef struct {
+    char pad[0x14];
+    void *surface;
+} Texture;
+typedef struct Draw Draw;
+
+struct Draw {
+    struct {
+        void *pad;
+        void (*render)(Draw *, Context *, Matrix *, void *, Color *, void *, void *);
+    } *vtable;
+};
+
+typedef struct {
+    char pad[0x1ac];
+    Draw *draw;
+} Layer;
+
+typedef struct {
+    unsigned count;
+    Layer **base, **special;
+    char pad[0x18];
+} Layers;
+typedef struct Data Data;
+
+struct Data {
+    struct {
+        char pad[0x80];
+        float (*alpha)(Data *);
+        void *pad84;
+        int (*active)(Data *);
+        void *pad8c;
+        int (*done)(Data *);
+    } *vtable;
+
+    char pad4[0x80 - 4];
+    Resource *base[4];
+    int fixed, identity;
+    char pad98[0x1c0 - 0x98];
+    int type;
+    char pad1c4[0x9b0 - 0x1c4];
+    int alternate;
+    char pad9b4[0x18];
+    Layers layers[2];
+    char pada14[0xac4 - 0xa14];
+    Resource *variants[4][4];
+    char padb04[0x31980 - 0xb04];
+    Texture *texture;
+    char pad31984[0x21];
+    unsigned char special[3];
+    float times[4];
+};
+
+typedef struct {
+    void *vtable;
+    Data *data;
+    int overrideAlpha;
+    char padc[0x10];
+    Texture *fallback, *detail;
+} Model;
+
+typedef struct {
+    int pad;
+    void *vertex, *pixel, *special;
+    int rest[2];
+} Shader;
+
+extern const Matrix lbl_8329EAD0;
+extern Layer *lbl_832767D4, *lbl_832767E8;
+extern int lbl_8218ECB4[];
+extern Shader lbl_8326F878[], lbl_8326F8F0[];
+
+extern void *memcpy(void *, const void *, unsigned);
+extern void fn_8259EB80(Model *, Context *, const Matrix *);
+extern void fn_8259EAA8(Renderer *);
+extern void fn_8259DBB8(Renderer *, const Renderer *);
+extern void fn_82837D98(void *, int, void **);
+extern void fn_8263CBB0(Device *, int, void *, unsigned __int64);
+extern void fn_8262FE50(void *);
+extern void fn_8262FEC8(void *);
+extern void fn_82631920(Device *, void *);
+extern void fn_82631578(Device *, void *);
+extern int fn_825207D0(const void *, const void *, unsigned);
+extern void XMemCpy(void *, const void *, unsigned);
+extern void fn_82631290(Device *, int, int *, int);
+extern int fn_8259E2A0(Model *, int, Renderer *, Matrix *, Matrix *, Matrix *, int, Context *, int);
+
+static __forceinline Resource *GetResource(Data *data, Context *ctx)
 {
-  float fVar1;
-  float fVar2;
-  unsigned int uVar3;
-  int (**pcVar4)();
-  unsigned int uVar5;
-  int iVar6;
-  unsigned int *puVar7;
-  unsigned __int64 *puVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  unsigned int uVar13;
-  unsigned int uVar14;
-  unsigned int uVar15;
-  unsigned int uVar16;
-  unsigned int uVar17;
-  unsigned int uVar18;
-  unsigned int uVar19;
-  int in_r0;
-  int iVar21;
-  int iVar22;
-  unsigned __int64 uVar20;
-  int iVar23;
-  unsigned int *puVar25;
-  unsigned __int64 uVar24;
-  __int64 lVar26;
-  __int64 lVar27;
-  int iVar28;
-  unsigned int *puVar29;
-  __int64 lVar30;
-  int iVar31;
-  int *piVar32;
-  unsigned int *puVar33;
-  unsigned int uVar34;
-  unsigned __int64 uVar35;
-  __int64 lVar36;
-  double dVar37;
-  double dVar38;
-  double dVar39;
-  unsigned int uVar40;
-  unsigned int uVar41;
-  unsigned int uVar42;
-  
-  lVar30 = -0xae70;
-  iVar21 = fn_82F6E8D4();
-  lVar30 = ZEXT48(&stack0x00000000) + lVar30;
-  iVar6 = (int)lVar30;
-  *(BADSPACEBASE **)iVar6 = register0x0000000c;
-  puVar25 = (unsigned int *)param_2;
-  piVar32 = (int *)*puVar25;
-  fn_82F68CC0(lVar30 + 0x150,piVar32 + 0x2a20,0x40);
-  fn_82F68CC0(lVar30 + 0x110,piVar32 + 0x2a40,0x40);
-  lVar27 = lVar30 + 200;
-  lVar26 = param_3 + -8;
-  lVar36 = 8;
-  iVar28 = *piVar32;
-  do {
-    lVar26 = lVar26 + 8;
-    lVar27 = lVar27 + 8;
-    *(unsigned __int64 *)lVar27 = *(unsigned __int64 *)lVar26;
-    uVar19 = uRam8329eb0c;
-    uVar18 = uRam8329eb08;
-    uVar17 = uRam8329eb04;
-    uVar16 = lbl_8329EB00;
-    uVar15 = uRam8329eafc;
-    uVar14 = uRam8329eaf8;
-    uVar13 = uRam8329eaf4;
-    uVar12 = lbl_8329EAF0;
-    uVar11 = uRam8329eaec;
-    uVar10 = uRam8329eae8;
-    uVar9 = uRam8329eae4;
-    uVar5 = lbl_8329EAE0;
-    lVar36 = lVar36 + -1;
-  } while (lVar36 != 0);
-  iVar22 = *(int *)(iVar21 + 4);
-  if ((*(int *)(iVar22 + 0x94) == 0) || (*(int *)(iVar22 + 0x90) == 0)) {
-    iVar31 = 0;
-  }
-  else {
-    puVar29 = (unsigned int *)((int)&lbl_8329EAD0 + in_r0 & 0xfffffff0);
-    uVar40 = puVar29[1];
-    uVar41 = puVar29[2];
-    uVar42 = puVar29[3];
-    iVar31 = 1;
-    puVar7 = (unsigned int *)(in_r0 + iVar6 + 0xd0 & 0xfffffff0);
-    *puVar7 = *puVar29;
-    puVar7[1] = uVar40;
-    puVar7[2] = uVar41;
-    puVar7[3] = uVar42;
-    puVar29 = (unsigned int *)(in_r0 + iVar6 + 0xe0 & 0xfffffff0);
-    *puVar29 = uVar5;
-    puVar29[1] = uVar9;
-    puVar29[2] = uVar10;
-    puVar29[3] = uVar11;
-    puVar29 = (unsigned int *)(in_r0 + iVar6 + 0xf0 & 0xfffffff0);
-    *puVar29 = uVar12;
-    puVar29[1] = uVar13;
-    puVar29[2] = uVar14;
-    puVar29[3] = uVar15;
-    puVar29 = (unsigned int *)(in_r0 + iVar6 + 0x100 & 0xfffffff0);
-    *puVar29 = uVar16;
-    puVar29[1] = uVar17;
-    puVar29[2] = uVar18;
-    puVar29[3] = uVar19;
-  }
-  uVar34 = puVar25[1];
-  dVar38 = (double)ltcg_pool_0_0f;
-  puVar8 = (unsigned __int64 *)param_5;
-  if (((((uVar34 == 8) || (uVar34 == 0x80)) || (uVar34 == 0x40)) ||
-      ((uVar34 == 1 && (puVar25[0x11] != 0)))) && ((double)*(float *)((int)puVar8 + 0xc) == dVar38))
-  {
-    return;
-  }
-  if (*(int *)(iVar22 + 0x1c0) != 3) {
-    if (uVar34 != 8) {
-      return;
-    }
-    fn_8259EB80(iVar21,param_2,param_3);
-    return;
-  }
-  if ((uVar34 == 1) && ((double)(float)puVar25[0xd] != dVar38)) {
-    iVar23 = lbl_832767E8;
-    if (*(int *)(iVar22 + 0x9b0) != 0) {
-      iVar23 = lbl_832767D4;
-    }
-    if (iVar23 != 0) {
-      if (((int)puVar25[0x12] < 0) ||
-         (iVar28 = (puVar25[0x12] * 4 + puVar25[2] + 0x2b1) * 4, *(int *)(iVar28 + iVar22) == 0)) {
-        iVar28 = (puVar25[2] + 0x20) * 4;
-      }
-      uVar5 = *(unsigned int *)(iVar28 + iVar22);
-      lVar26 = lVar30 + 0x68;
-      param_2 = param_2 + -8;
-      lVar27 = 10;
-      do {
-        param_2 = param_2 + 8;
-        lVar26 = lVar26 + 8;
-        *(unsigned __int64 *)lVar26 = *(unsigned __int64 *)param_2;
-        lVar27 = lVar27 + -1;
-      } while (lVar27 != 0);
-      *(unsigned int *)(iVar6 + 0xa8) = uVar5;
-      *(int *)(iVar6 + 0xb0) = iVar31;
-      piVar32 = *(int **)(iVar23 + 0x1ac);
-      *(unsigned int *)(iVar6 + 0xac) = 1;
-      (**(int (***)())(*piVar32 + 4))
-                (piVar32,lVar30 + 0x70,lVar30 + 0xd0,param_4,param_5,param_6,param_7);
-      return;
-    }
-  }
-  fn_8259EAA8(piVar32);
-  iVar22 = *(int *)(iVar21 + 4);
-  puVar33 = (unsigned int *)(iVar22 + 0x9cc);
-  if (*(int *)(iVar22 + 0x9b0) == 0) {
-    puVar33 = (unsigned int *)(iVar22 + 0x9f0);
-  }
-  iVar22 = (**(int (***)())(**(int **)(iVar21 + 4) + 0x88))();
-  if ((iVar22 == 0) || (*puVar33 == 0)) goto LAB_8259d8cc;
-  if (((int)puVar25[0x12] < 0) ||
-     (piVar32 = *(int **)((puVar25[0x12] * 4 + puVar25[2] + 0x2b1) * 4 + *(int *)(iVar21 + 4)),
-     piVar32 == (int *)0x0)) {
-    piVar32 = *(int **)((puVar25[2] + 0x20) * 4 + *(int *)(iVar21 + 4));
-  }
-  lVar27 = lVar30 + 0x68;
-  lVar26 = param_2 + -8;
-  lVar36 = 10;
-  do {
-    lVar26 = lVar26 + 8;
-    lVar27 = lVar27 + 8;
-    *(unsigned __int64 *)lVar27 = *(unsigned __int64 *)lVar26;
-    lVar36 = lVar36 + -1;
-  } while (lVar36 != 0);
-  fn_8259DBB8(lVar30 + 400,*puVar25);
-  uVar34 = puVar25[3];
-  *(int *)(iVar6 + 0x70) = iVar6 + 400;
-  *(float *)(iVar6 + 0xad4c) =
-       *(float *)(*puVar25 + 0xabbc) - *(float *)((uVar34 + 0xc66a) * 4 + *(int *)(iVar21 + 4));
-  *(int **)(iVar6 + 0xa8) = piVar32;
-  *(unsigned int *)(iVar6 + 0xac) = 1;
-  *(int *)(iVar6 + 0xb0) = iVar31;
-  if (iVar31 == 0) {
-    iVar22 = piVar32[1];
-  }
-  else {
-    iVar22 = piVar32[0x14];
-  }
-  if (iVar22 == 0) {
-    if (iVar31 == 0) {
-      iVar22 = *piVar32;
-    }
-    else {
-      iVar22 = piVar32[0x13];
-    }
-    if (iVar22 != 0) goto LAB_8259d79c;
-  }
-  else {
-LAB_8259d79c:
-    dVar39 = (double)lbl_821CA460;
-    if (*(int *)(iVar21 + 8) != 0) {
-      *(float *)(iVar6 + 0x94) = lbl_821CA460;
-      *(unsigned int *)(iVar6 + 0x98) = *(unsigned int *)(iVar6 + 0x98) & 0xfffffffe | 4;
-    }
-    dVar37 = (double)(**(int (***)())(**(int **)(iVar21 + 4) + 0x80))();
-    if (dVar37 < dVar39) {
-      *(unsigned int *)(iVar6 + 0x98) = *(unsigned int *)(iVar6 + 0x98) | 2;
-    }
-    uVar34 = 0;
-    if (*puVar33 != 0) {
-      iVar22 = 0;
-      do {
-        if (*(char *)(puVar25[3] + *(int *)(iVar21 + 4) + 0x319a5) == '\0') {
-          uVar3 = puVar33[1];
-        }
-        else {
-          uVar3 = puVar33[2];
-        }
-        iVar23 = *(int *)(uVar3 + iVar22);
-        if (iVar23 != 0) {
-          if (dVar39 <= dVar37) {
-            piVar32 = *(int **)(iVar23 + 0x1ac);
-            pcVar4 = *(int (***)())(*piVar32 + 4);
-            lVar26 = param_5;
-          }
-          else {
-            uVar20 = puVar8[1];
-            piVar32 = *(int **)(iVar23 + 0x1ac);
-            *(unsigned __int64 *)(iVar6 + 0xc0) = *puVar8;
-            *(unsigned __int64 *)(iVar6 + 200) = uVar20;
-            *(float *)(iVar6 + 0xcc) = (float)dVar37;
-            pcVar4 = *(int (***)())(*piVar32 + 4);
-            lVar26 = lVar30 + 0xc0;
-          }
-          (*pcVar4)(piVar32,lVar30 + 0x70,lVar30 + 0xd0,param_4,lVar26,param_6,param_7);
-        }
-        uVar34 = uVar34 + 1;
-        iVar22 = iVar22 + 4;
-      } while (uVar34 < *puVar33);
-    }
-  }
-  iVar22 = (**(int (***)())(**(int **)(iVar21 + 4) + 0x90))();
-  if (iVar22 != 0) {
-    return;
-  }
-LAB_8259d8cc:
-  uVar34 = puVar25[1];
-  if (uVar34 == 1) {
-    lVar26 = 5;
-    piVar32 = &lbl_8218EC94;
-  }
-  else if (((uVar34 == 4) || (uVar34 == 0x10)) || (uVar34 == 0x40)) {
-    lVar26 = 3;
-    piVar32 = (int *)&lbl_8218ECA8;
-  }
-  else {
-    if (uVar34 != 8) {
-      return;
-    }
-    lVar26 = 2;
-    piVar32 = (int *)&lbl_8218ECB4;
-  }
-  if (*(char *)(*(int *)(iVar21 + 4) + puVar25[3] + 0x319a5) != '\0') {
-    iVar22 = *(int *)(*(int *)(iVar21 + 4) + 0x31980);
-    if (iVar22 == 0) {
-      iVar22 = *(int *)(iVar21 + 0x1c);
-    }
-    fn_82837D98(*(unsigned int *)(iVar22 + 0x14),0,lVar30 + 0x60);
-    fn_8263CBB0(iVar28,6,*(unsigned int *)(iVar6 + 0x60),0x2000000);
-    fn_82837D98(*(unsigned int *)(*(int *)(iVar21 + 0x20) + 0x14),0,lVar30 + 0x60);
-    fn_8263CBB0(iVar28,7,*(unsigned int *)(iVar6 + 0x60),0x1000000);
-    fVar1 = *(float *)(*puVar25 + 0xabbc);
-    fVar2 = *(float *)((puVar25[3] + 0xc66a) * 4 + *(int *)(iVar21 + 4));
-    *(float *)(iVar28 + 0x2724) = (float)dVar38;
-    *(float *)(iVar28 + 0x2728) = (float)dVar38;
-    *(float *)(iVar28 + 0x272c) = (float)dVar38;
-    *(float *)(iVar28 + 0x2720) = fVar1 - fVar2;
-    *(unsigned __int64 *)(iVar28 + 8) = *(unsigned __int64 *)(iVar28 + 8) | 2;
-  }
-  if ((int)lVar26 != 0) {
-    do {
-      iVar22 = *piVar32;
-      uVar35 = (unsigned __int64)*(unsigned int *)(iVar28 + 0x3248);
-      if (puVar25[1] == 1) {
-        uVar24 = (unsigned __int64)(unsigned int)(&lbl_8326F87C)[iVar22 * 6];
-        if (uVar35 != 0) {
-          fn_8262FE50(uVar35);
-        }
-        if (uVar35 != (uVar24 & 0xffffffff)) {
-          fn_82631920(iVar28);
-        }
-        if (uVar35 != 0) {
-          fn_8262FEC8(uVar35);
-        }
-        uVar24 = (unsigned __int64)*(unsigned int *)(iVar28 + 0x3244);
-        uVar35 = (unsigned __int64)(unsigned int)(&lbl_8326F880)[iVar22 * 6];
-        if (uVar24 != 0) {
-          fn_8262FE50(uVar24);
-        }
-        if (uVar24 != (uVar35 & 0xffffffff)) {
-          fn_82631578(iVar28);
-        }
-        if (uVar24 != 0) {
-          fn_8262FEC8(uVar24);
-        }
-        puVar29 = (unsigned int *)*puVar25;
-        *(unsigned int *)(iVar6 + 100) = 1;
-        lVar27 = ZEXT48(puVar29) + 0xa464;
-        iVar23 = fn_825207D0(lVar27,lVar30 + 100,4);
-        if (iVar23 != 0) {
-          XMemCpy(lVar27,lVar30 + 100);
-          fn_82631290(*puVar29,1,lVar30 + 100,1);
-        }
-      }
-      else {
-        uVar24 = (unsigned __int64)(unsigned int)(&lbl_8326F8F4)[iVar22 * 6];
-        if (uVar35 != 0) {
-          fn_8262FE50(uVar35);
-        }
-        if (uVar35 != (uVar24 & 0xffffffff)) {
-          fn_82631920(iVar28);
-        }
-        if (uVar35 != 0) {
-          fn_8262FEC8(uVar35);
-        }
-        uVar35 = (unsigned __int64)*(unsigned int *)(iVar28 + 0x3244);
-        puVar29 = &lbl_8326F8FC;
-        if (*(char *)(puVar25[3] + *(int *)(iVar21 + 4) + 0x319a5) == '\0') {
-          puVar29 = &lbl_8326F8F8;
-        }
-        uVar24 = (unsigned __int64)(unsigned int)puVar29[iVar22 * 6];
-        if (uVar35 != 0) {
-          fn_8262FE50(uVar35);
-        }
-        if (uVar35 != (uVar24 & 0xffffffff)) {
-          fn_82631578(iVar28);
-        }
-        if (uVar35 != 0) {
-          fn_8262FEC8(uVar35);
-        }
-      }
-      uVar34 = puVar25[2];
-      uVar3 = *puVar25;
-      *(int *)(iVar6 + 0x54) = iVar31;
-      fn_8259E2A0(iVar21,iVar22,uVar3,lVar30 + 0xd0,lVar30 + 0x150,lVar30 + 0x110,uVar34,
-                        param_2);
-      lVar26 = lVar26 + -1;
-      piVar32 = piVar32 + 1;
-    } while (lVar26 != 0);
-  }
-  return;
+    if (ctx->variant >= 0 && data->variants[ctx->variant][ctx->index])
+        return data->variants[ctx->variant][ctx->index];
+    return data->base[ctx->index];
 }
 
+static __forceinline void Vertex(Device *device, void *shader)
+{
+    void *old = device->vertex;
+    if (old)
+        fn_8262FE50(old);
+    if (old != shader)
+        fn_82631920(device, shader);
+    if (old)
+        fn_8262FEC8(old);
+}
+
+static __forceinline void Pixel(Device *device, void *shader)
+{
+    void *old = device->pixel;
+    if (old)
+        fn_8262FE50(old);
+    if (old != shader)
+        fn_82631578(device, shader);
+    if (old)
+        fn_8262FEC8(old);
+}
+
+static __forceinline void Render(Layer *layer, Context *ctx, Matrix *world, void *a, Color *color, void *b,
+                                 void *c)
+{
+    Draw *draw = layer->draw;
+    draw->vtable->render(draw, ctx, world, a, color, b, c);
+}
+
+void fn_8259D418(Model *self, Context *ctx, const Matrix *input, void *a, Color *color, void *b, void *c)
+{
+    Renderer *renderer = ctx->renderer;
+    Device *device;
+    Matrix view, projection, world;
+    Renderer local;
+    Context copy;
+    int alternate, count, i, *passes;
+    Layers *layers;
+    memcpy(&view, &renderer->view, sizeof(Matrix));
+    memcpy(&projection, &renderer->projection, sizeof(Matrix));
+    device = renderer->device;
+    world = *input;
+    if (self->data->identity && self->data->fixed) {
+        world.row[0] = lbl_8329EAD0.row[0];
+        world.row[1] = lbl_8329EAD0.row[1];
+        world.row[2] = lbl_8329EAD0.row[2];
+        world.row[3] = lbl_8329EAD0.row[3];
+        alternate = 1;
+    } else
+        alternate = 0;
+    if ((ctx->mode == 8 || ctx->mode == 128 || ctx->mode == 64 || (ctx->mode == 1 && ctx->filter)) &&
+        color->w == 0.0f)
+        return;
+    if (self->data->type != 3) {
+        if (ctx->mode == 8)
+            fn_8259EB80(self, ctx, input);
+        return;
+    }
+    if (ctx->mode == 1 && ctx->amount != 0.0f) {
+        Layer *layer = self->data->alternate ? lbl_832767D4 : lbl_832767E8;
+        if (layer) {
+            Resource *resource = GetResource(self->data, ctx);
+            copy = *ctx;
+            copy.resource = resource;
+            copy.enabled = 1;
+            copy.alternate = alternate;
+            Render(layer, &copy, &world, a, color, b, c);
+            return;
+        }
+    }
+    fn_8259EAA8(renderer);
+    layers = self->data->alternate ? &self->data->layers[0] : &self->data->layers[1];
+    if (self->data->vtable->active(self->data) && layers->count) {
+        Resource *resource = GetResource(self->data, ctx);
+        copy = *ctx;
+        fn_8259DBB8(&local, ctx->renderer);
+        copy.renderer = &local;
+        local.time = ctx->renderer->time - self->data->times[ctx->slot];
+        copy.resource = resource;
+        copy.enabled = 1;
+        copy.alternate = alternate;
+        if ((alternate ? resource->altSecond : resource->second) ||
+            (alternate ? resource->altFirst : resource->first)) {
+            float alpha;
+            unsigned j;
+            if (self->overrideAlpha) {
+                copy.alpha = 1.0f;
+                copy.flags = (copy.flags & ~1u) | 4;
+            }
+            alpha = self->data->vtable->alpha(self->data);
+            if (alpha < 1.0f)
+                copy.flags |= 2;
+            for (j = 0; j < layers->count; ++j) {
+                Layer *layer = (self->data->special[ctx->slot] ? layers->special : layers->base)[j];
+                if (layer) {
+                    if (alpha < 1.0f) {
+                        Color tinted = *color;
+                        tinted.w = alpha;
+                        Render(layer, &copy, &world, a, &tinted, b, c);
+                    } else
+                        Render(layer, &copy, &world, a, color, b, c);
+                }
+            }
+        }
+        if (self->data->vtable->done(self->data))
+            return;
+    }
+    /* The three consecutive pass lists share a relocation at the final list. */
+    if (ctx->mode == 1) {
+        passes = lbl_8218ECB4 - 8;
+        count = 5;
+    } else if (ctx->mode == 4 || ctx->mode == 16 || ctx->mode == 64) {
+        passes = lbl_8218ECB4 - 3;
+        count = 3;
+    } else if (ctx->mode == 8) {
+        passes = lbl_8218ECB4;
+        count = 2;
+    } else
+        return;
+    if (self->data->special[ctx->slot]) {
+        void *surface;
+        Texture *texture = self->data->texture;
+        if (!texture)
+            texture = self->fallback;
+        fn_82837D98(texture->surface, 0, &surface);
+        fn_8263CBB0(device, 6, surface, 0x2000000);
+        fn_82837D98(self->detail->surface, 0, &surface);
+        fn_8263CBB0(device, 7, surface, 0x1000000);
+        device->constants[0] = ctx->renderer->time - self->data->times[ctx->slot];
+        device->constants[1] = device->constants[2] = device->constants[3] = 0.0f;
+        device->dirty |= 2;
+    }
+    for (i = 0; i < count; ++i) {
+        int pass = passes[i];
+        if (ctx->mode == 1) {
+            int value;
+            Renderer *r;
+            Vertex(device, lbl_8326F878[pass].vertex);
+            Pixel(device, lbl_8326F878[pass].pixel);
+            value = 1;
+            r = ctx->renderer;
+            if (fn_825207D0(&r->value, &value, 4)) {
+                XMemCpy(&r->value, &value, 4);
+                fn_82631290(r->device, 1, &value, 1);
+            }
+        } else {
+            Vertex(device, lbl_8326F8F0[pass].vertex);
+            Pixel(device,
+                  self->data->special[ctx->slot] ? lbl_8326F8F0[pass].special : lbl_8326F8F0[pass].pixel);
+        }
+        fn_8259E2A0(self, pass, ctx->renderer, &world, &view, &projection, ctx->index, ctx, alternate);
+    }
+}

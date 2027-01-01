@@ -1,316 +1,125 @@
-extern unsigned int uStack_1094;
-extern unsigned int uStack_494;
-extern unsigned int uStack_894;
-extern unsigned int uStack_c94;
+void __dcbt(int, const void *);
 
+typedef union SortKey_830831B0 {
+    unsigned __int64 value;
+    unsigned char bytes[8];
+} SortKey_830831B0;
 
-void fn_830831B0(__int64 param_1,int param_2,__int64 param_3)
-
+/* The caller rounds count to four entries. Count all four key bytes together,
+   then scatter from the least significant byte to the most significant. */
+void fn_830831B0(SortKey_830831B0 *data, int count, SortKey_830831B0 *buffer)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned char bVar3;
-  unsigned char bVar4;
-  unsigned char bVar5;
-  unsigned char bVar6;
-  unsigned char bVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  unsigned __int64 *puVar11;
-  unsigned __int64 *puVar12;
-  unsigned char *pbVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  unsigned int *puVar18;
-  __int64 lVar17;
-  int iVar19;
-  int iVar20;
-  unsigned __int64 uVar21;
-  unsigned __int64 uVar22;
-  unsigned __int64 uVar23;
-  unsigned __int64 uVar24;
-  int iVar25;
-  int iVar26;
-  __int64 lVar27;
-  int aiStack_2090 [256];
-  int aiStack_1c90 [256];
-  int aiStack_1890 [256];
-  int aiStack_1490 [255];
-  unsigned int uStack_1094;
-  int aiStack_1090 [255];
-  unsigned int uStack_c94;
-  int aiStack_c90 [255];
-  unsigned int uStack_894;
-  int aiStack_890 [255];
-  unsigned int uStack_494;
-  int aiStack_490 [292];
-  
-  puVar18 = &uStack_1094;
-  lVar27 = 0x40;
-  iVar20 = 0;
-  do {
-    puVar18[1] = 0;
-    puVar18[2] = 0;
-    puVar18[3] = 0;
-    puVar18 = puVar18 + 4;
-    *puVar18 = 0;
-    lVar27 = lVar27 + -1;
-  } while (lVar27 != 0);
-  puVar18 = &uStack_894;
-  lVar27 = 0x40;
-  do {
-    puVar18[1] = 0;
-    puVar18[2] = 0;
-    puVar18[3] = 0;
-    puVar18 = puVar18 + 4;
-    *puVar18 = 0;
-    lVar27 = lVar27 + -1;
-  } while (lVar27 != 0);
-  puVar18 = &uStack_c94;
-  lVar27 = 0x40;
-  do {
-    puVar18[1] = 0;
-    puVar18[2] = 0;
-    puVar18[3] = 0;
-    puVar18 = puVar18 + 4;
-    *puVar18 = 0;
-    lVar27 = lVar27 + -1;
-  } while (lVar27 != 0);
-  puVar18 = &uStack_494;
-  lVar27 = 0x40;
-  do {
-    puVar18[1] = 0;
-    puVar18[2] = 0;
-    puVar18[3] = 0;
-    puVar18 = puVar18 + 4;
-    *puVar18 = 0;
-    lVar27 = lVar27 + -1;
-  } while (lVar27 != 0);
-  if (0 < param_2) {
-    lVar17 = param_1 + 2;
-    lVar27 = (unsigned __int64)(param_2 - 1U >> 2) + 1;
-    do {
-      pbVar13 = (unsigned char *)lVar17;
-      bVar1 = pbVar13[-2];
-      bVar2 = pbVar13[-1];
-      bVar3 = *pbVar13;
-      iVar8 = aiStack_890[bVar3];
-      aiStack_1090[pbVar13[1]] = aiStack_1090[pbVar13[1]] + 1;
-      iVar9 = aiStack_c90[bVar2];
-      iVar15 = aiStack_490[bVar1];
-      aiStack_890[bVar3] = iVar8 + 1;
-      aiStack_c90[bVar2] = iVar9 + 1;
-      aiStack_490[bVar1] = iVar15 + 1;
-      dataCacheBlockTouch(lVar17 + 0x3fe);
-      bVar1 = pbVar13[6];
-      bVar2 = pbVar13[8];
-      bVar3 = pbVar13[7];
-      iVar8 = aiStack_890[bVar2];
-      iVar9 = aiStack_c90[bVar3];
-      iVar15 = aiStack_490[bVar1];
-      aiStack_1090[pbVar13[9]] = aiStack_1090[pbVar13[9]] + 1;
-      aiStack_890[bVar2] = iVar8 + 1;
-      aiStack_c90[bVar3] = iVar9 + 1;
-      aiStack_490[bVar1] = iVar15 + 1;
-      dataCacheBlockTouch(lVar17 + 0x3fe + (param_3 - param_1));
-      bVar1 = pbVar13[0x10];
-      bVar2 = pbVar13[0xf];
-      bVar3 = pbVar13[0xe];
-      bVar4 = pbVar13[0x19];
-      bVar5 = pbVar13[0x18];
-      bVar6 = pbVar13[0x17];
-      iVar8 = aiStack_890[bVar1];
-      iVar9 = aiStack_c90[bVar2];
-      bVar7 = pbVar13[0x16];
-      aiStack_1090[pbVar13[0x11]] = aiStack_1090[pbVar13[0x11]] + 1;
-      aiStack_890[bVar1] = iVar8 + 1;
-      aiStack_c90[bVar2] = iVar9 + 1;
-      iVar8 = aiStack_1090[bVar4];
-      aiStack_490[bVar3] = aiStack_490[bVar3] + 1;
-      iVar9 = aiStack_890[bVar5];
-      lVar17 = lVar17 + 0x20;
-      iVar15 = aiStack_c90[bVar6];
-      aiStack_1090[bVar4] = iVar8 + 1;
-      iVar8 = aiStack_490[bVar7];
-      aiStack_890[bVar5] = iVar9 + 1;
-      aiStack_c90[bVar6] = iVar15 + 1;
-      aiStack_490[bVar7] = iVar8 + 1;
-      lVar27 = lVar27 + -1;
-    } while (lVar27 != 0);
-  }
-  aiStack_1490[0] = (int)param_3;
-  aiStack_1890[0] = (int)param_1;
-  aiStack_1c90[0] = (int)param_3;
-  aiStack_2090[0] = (int)param_1;
-  lVar27 = 0x33;
-  do {
-    iVar8 = *(int *)((int)aiStack_490 + iVar20);
-    iVar9 = *(int *)((int)aiStack_c90 + iVar20);
-    iVar19 = *(int *)((int)aiStack_1090 + iVar20) * 8 + *(int *)((int)aiStack_1490 + iVar20);
-    iVar15 = *(int *)((int)aiStack_1c90 + iVar20);
-    iVar16 = *(int *)((int)aiStack_890 + iVar20) * 8 + *(int *)((int)aiStack_1890 + iVar20);
-    *(int *)((int)aiStack_1490 + iVar20 + 4) = iVar19;
-    iVar14 = *(int *)((int)aiStack_2090 + iVar20);
-    iVar25 = *(int *)((int)aiStack_c90 + iVar20 + 4);
-    iVar15 = iVar9 * 8 + iVar15;
-    iVar9 = *(int *)((int)aiStack_490 + iVar20 + 4);
-    iVar10 = *(int *)((int)aiStack_c90 + iVar20 + 8);
-    *(int *)((int)aiStack_1890 + iVar20 + 4) = iVar16;
-    iVar14 = iVar8 * 8 + iVar14;
-    iVar19 = *(int *)((int)aiStack_1090 + iVar20 + 4) * 8 + iVar19;
-    iVar16 = *(int *)((int)aiStack_890 + iVar20 + 4) * 8 + iVar16;
-    *(int *)((int)aiStack_1490 + iVar20 + 8) = iVar19;
-    iVar26 = iVar25 * 8 + iVar15;
-    iVar25 = iVar9 * 8 + iVar14;
-    iVar8 = *(int *)((int)aiStack_890 + iVar20 + 8);
-    iVar19 = *(int *)((int)aiStack_1090 + iVar20 + 8) * 8 + iVar19;
-    iVar9 = *(int *)((int)aiStack_490 + iVar20 + 8);
-    *(int *)((int)aiStack_1c90 + iVar20 + 4) = iVar15;
-    *(int *)((int)aiStack_1490 + iVar20 + 0xc) = iVar19;
-    *(int *)((int)aiStack_2090 + iVar20 + 4) = iVar14;
-    *(int *)((int)aiStack_1890 + iVar20 + 8) = iVar16;
-    *(int *)((int)aiStack_1c90 + iVar20 + 8) = iVar26;
-    iVar15 = *(int *)((int)aiStack_1090 + iVar20 + 0xc);
-    iVar16 = iVar8 * 8 + iVar16;
-    iVar26 = iVar10 * 8 + iVar26;
-    *(int *)((int)aiStack_2090 + iVar20 + 8) = iVar25;
-    iVar25 = iVar9 * 8 + iVar25;
-    *(int *)((int)aiStack_1890 + iVar20 + 0xc) = iVar16;
-    *(int *)((int)aiStack_1c90 + iVar20 + 0xc) = iVar26;
-    *(int *)((int)aiStack_2090 + iVar20 + 0xc) = iVar25;
-    iVar19 = iVar15 * 8 + iVar19;
-    iVar8 = *(int *)((int)aiStack_890 + iVar20 + 0x10);
-    iVar9 = *(int *)((int)aiStack_c90 + iVar20 + 0x10);
-    iVar25 = *(int *)((int)aiStack_490 + iVar20 + 0xc) * 8 + iVar25;
-    iVar15 = *(int *)((int)aiStack_490 + iVar20 + 0x10);
-    iVar26 = *(int *)((int)aiStack_c90 + iVar20 + 0xc) * 8 + iVar26;
-    iVar16 = *(int *)((int)aiStack_890 + iVar20 + 0xc) * 8 + iVar16;
-    *(int *)((int)aiStack_1490 + iVar20 + 0x10) = iVar19;
-    *(int *)((int)aiStack_1890 + iVar20 + 0x10) = iVar16;
-    *(int *)((int)aiStack_1c90 + iVar20 + 0x10) = iVar26;
-    *(int *)((int)aiStack_2090 + iVar20 + 0x10) = iVar25;
-    *(int *)((int)aiStack_1490 + iVar20 + 0x14) =
-         *(int *)((int)aiStack_1090 + iVar20 + 0x10) * 8 + iVar19;
-    *(int *)((int)aiStack_1890 + iVar20 + 0x14) = iVar8 * 8 + iVar16;
-    *(int *)((int)aiStack_1c90 + iVar20 + 0x14) = iVar9 * 8 + iVar26;
-    *(int *)((int)aiStack_2090 + iVar20 + 0x14) = iVar15 * 8 + iVar25;
-    iVar20 = iVar20 + 0x14;
-    lVar27 = lVar27 + -1;
-  } while (lVar27 != 0);
-  if (0 < param_2) {
-    lVar27 = param_1 + -8;
-    lVar17 = (unsigned __int64)(param_2 - 1U >> 2) + 1;
-    do {
-      iVar20 = (int)lVar27;
-      bVar1 = *(unsigned char *)(iVar20 + 0x13);
-      bVar2 = *(unsigned char *)(iVar20 + 0x23);
-      bVar3 = *(unsigned char *)(iVar20 + 0x1b);
-      uVar23 = *(unsigned __int64 *)(iVar20 + 8);
-      uVar22 = *(unsigned __int64 *)(iVar20 + 0x10);
-      uVar21 = *(unsigned __int64 *)(iVar20 + 0x18);
-      puVar11 = (unsigned __int64 *)aiStack_1490[*(unsigned char *)(iVar20 + 0xb)];
-      lVar27 = lVar27 + 0x20;
-      uVar24 = *(unsigned __int64 *)lVar27;
-      aiStack_1490[*(unsigned char *)(iVar20 + 0xb)] = (int)(puVar11 + 1);
-      puVar12 = (unsigned __int64 *)aiStack_1490[bVar1];
-      *puVar11 = uVar23;
-      aiStack_1490[bVar1] = (int)(puVar12 + 1);
-      puVar11 = (unsigned __int64 *)aiStack_1490[bVar3];
-      *puVar12 = uVar22;
-      *puVar11 = uVar21;
-      aiStack_1490[bVar3] = (int)(puVar11 + 1);
-      puVar11 = (unsigned __int64 *)aiStack_1490[bVar2];
-      aiStack_1490[bVar2] = (int)(puVar11 + 1);
-      *puVar11 = uVar24;
-      lVar17 = lVar17 + -1;
-    } while (lVar17 != 0);
-    if (0 < param_2) {
-      lVar27 = param_3 + -8;
-      lVar17 = (unsigned __int64)(param_2 - 1U >> 2) + 1;
-      do {
-        iVar20 = (int)lVar27;
-        bVar1 = *(unsigned char *)(iVar20 + 0x12);
-        bVar2 = *(unsigned char *)(iVar20 + 0x22);
-        bVar3 = *(unsigned char *)(iVar20 + 0x1a);
-        uVar23 = *(unsigned __int64 *)(iVar20 + 8);
-        uVar22 = *(unsigned __int64 *)(iVar20 + 0x10);
-        uVar21 = *(unsigned __int64 *)(iVar20 + 0x18);
-        puVar11 = (unsigned __int64 *)aiStack_1890[*(unsigned char *)(iVar20 + 10)];
-        lVar27 = lVar27 + 0x20;
-        uVar24 = *(unsigned __int64 *)lVar27;
-        aiStack_1890[*(unsigned char *)(iVar20 + 10)] = (int)(puVar11 + 1);
-        puVar12 = (unsigned __int64 *)aiStack_1890[bVar1];
-        *puVar11 = uVar23;
-        aiStack_1890[bVar1] = (int)(puVar12 + 1);
-        puVar11 = (unsigned __int64 *)aiStack_1890[bVar3];
-        *puVar12 = uVar22;
-        *puVar11 = uVar21;
-        aiStack_1890[bVar3] = (int)(puVar11 + 1);
-        puVar11 = (unsigned __int64 *)aiStack_1890[bVar2];
-        aiStack_1890[bVar2] = (int)(puVar11 + 1);
-        *puVar11 = uVar24;
-        lVar17 = lVar17 + -1;
-      } while (lVar17 != 0);
-      if (0 < param_2) {
-        param_1 = param_1 + -8;
-        lVar27 = (unsigned __int64)(param_2 - 1U >> 2) + 1;
-        do {
-          iVar20 = (int)param_1;
-          bVar1 = *(unsigned char *)(iVar20 + 0x11);
-          uVar23 = *(unsigned __int64 *)(iVar20 + 8);
-          bVar2 = *(unsigned char *)(iVar20 + 0x19);
-          bVar3 = *(unsigned char *)(iVar20 + 0x21);
-          uVar22 = *(unsigned __int64 *)(iVar20 + 0x10);
-          uVar21 = *(unsigned __int64 *)(iVar20 + 0x18);
-          puVar11 = (unsigned __int64 *)aiStack_1c90[*(unsigned char *)(iVar20 + 9)];
-          param_1 = param_1 + 0x20;
-          uVar24 = *(unsigned __int64 *)param_1;
-          aiStack_1c90[*(unsigned char *)(iVar20 + 9)] = (int)(puVar11 + 1);
-          puVar12 = (unsigned __int64 *)aiStack_1c90[bVar1];
-          *puVar11 = uVar23;
-          aiStack_1c90[bVar1] = (int)(puVar12 + 1);
-          *puVar12 = uVar22;
-          puVar11 = (unsigned __int64 *)aiStack_1c90[bVar2];
-          aiStack_1c90[bVar2] = (int)(puVar11 + 1);
-          puVar12 = (unsigned __int64 *)aiStack_1c90[bVar3];
-          *puVar11 = uVar21;
-          *puVar12 = uVar24;
-          aiStack_1c90[bVar3] = (int)(puVar12 + 1);
-          lVar27 = lVar27 + -1;
-        } while (lVar27 != 0);
-        if (0 < param_2) {
-          param_3 = param_3 + -8;
-          lVar27 = (unsigned __int64)(param_2 - 1U >> 2) + 1;
-          do {
-            iVar20 = (int)param_3;
-            bVar1 = *(unsigned char *)(iVar20 + 0x10);
-            uVar23 = *(unsigned __int64 *)(iVar20 + 8);
-            bVar2 = *(unsigned char *)(iVar20 + 0x18);
-            bVar3 = *(unsigned char *)(iVar20 + 0x20);
-            uVar22 = *(unsigned __int64 *)(iVar20 + 0x10);
-            uVar21 = *(unsigned __int64 *)(iVar20 + 0x18);
-            puVar11 = (unsigned __int64 *)aiStack_2090[*(unsigned char *)(iVar20 + 8)];
-            param_3 = param_3 + 0x20;
-            uVar24 = *(unsigned __int64 *)param_3;
-            aiStack_2090[*(unsigned char *)(iVar20 + 8)] = (int)(puVar11 + 1);
-            puVar12 = (unsigned __int64 *)aiStack_2090[bVar1];
-            *puVar11 = uVar23;
-            aiStack_2090[bVar1] = (int)(puVar12 + 1);
-            *puVar12 = uVar22;
-            puVar11 = (unsigned __int64 *)aiStack_2090[bVar2];
-            aiStack_2090[bVar2] = (int)(puVar11 + 1);
-            puVar12 = (unsigned __int64 *)aiStack_2090[bVar3];
-            *puVar11 = uVar21;
-            aiStack_2090[bVar3] = (int)(puVar12 + 1);
-            *puVar12 = uVar24;
-            lVar27 = lVar27 + -1;
-          } while (lVar27 != 0);
-        }
-      }
+    int i;
+    int c0[256], c1[256], c2[256], c3[256];
+    SortKey_830831B0 *p0[256], *p1[256], *p2[256], *p3[256];
+    for (i = 0; i < 256; i += 4) {
+        c0[i] = 0;
+        c0[i + 1] = 0;
+        c0[i + 2] = 0;
+        c0[i + 3] = 0;
     }
-  }
-  return;
+    for (i = 0; i < 256; i += 4) {
+        c1[i] = 0;
+        c1[i + 1] = 0;
+        c1[i + 2] = 0;
+        c1[i + 3] = 0;
+    }
+    for (i = 0; i < 256; i += 4) {
+        c2[i] = 0;
+        c2[i + 1] = 0;
+        c2[i + 2] = 0;
+        c2[i + 3] = 0;
+    }
+    for (i = 0; i < 256; i += 4) {
+        c3[i] = 0;
+        c3[i + 1] = 0;
+        c3[i + 2] = 0;
+        c3[i + 3] = 0;
+    }
+    for (i = 0; i < count; i += 4) {
+        ++c0[data[i].bytes[3]];
+        ++c1[data[i].bytes[2]];
+        ++c2[data[i].bytes[1]];
+        ++c3[data[i].bytes[0]];
+        __dcbt(0, data + i + 128);
+        ++c0[data[i + 1].bytes[3]];
+        ++c1[data[i + 1].bytes[2]];
+        ++c2[data[i + 1].bytes[1]];
+        ++c3[data[i + 1].bytes[0]];
+        __dcbt((int)((unsigned)buffer - (unsigned)data), data + i + 128);
+        ++c0[data[i + 2].bytes[3]];
+        ++c1[data[i + 2].bytes[2]];
+        ++c2[data[i + 2].bytes[1]];
+        ++c3[data[i + 2].bytes[0]];
+        ++c0[data[i + 3].bytes[3]];
+        ++c1[data[i + 3].bytes[2]];
+        ++c2[data[i + 3].bytes[1]];
+        ++c3[data[i + 3].bytes[0]];
+    }
+    p0[0] = buffer;
+    p1[0] = data;
+    p2[0] = buffer;
+    p3[0] = data;
+    for (i = 1; i < 256; ++i) {
+        p0[i] = p0[i - 1] + c0[i - 1];
+        p1[i] = p1[i - 1] + c1[i - 1];
+        p2[i] = p2[i - 1] + c2[i - 1];
+        p3[i] = p3[i - 1] + c3[i - 1];
+    }
+    for (i = 0; i < count; i += 4) {
+        SortKey_830831B0 v3 = data[i + 3];
+        SortKey_830831B0 v0 = data[i];
+        SortKey_830831B0 v1 = data[i + 1];
+        SortKey_830831B0 v2 = data[i + 2];
+        unsigned idx0 = data[i].bytes[3];
+        unsigned idx1 = data[i + 1].bytes[3];
+        unsigned idx2 = data[i + 2].bytes[3];
+        unsigned idx3 = data[i + 3].bytes[3];
+        *p0[idx0]++ = v0;
+        *p0[idx1]++ = v1;
+        *p0[idx2]++ = v2;
+        *p0[idx3]++ = v3;
+    }
+    for (i = 0; i < count; i += 4) {
+        SortKey_830831B0 v3 = buffer[i + 3];
+        SortKey_830831B0 v0 = buffer[i];
+        SortKey_830831B0 v1 = buffer[i + 1];
+        SortKey_830831B0 v2 = buffer[i + 2];
+        unsigned idx0 = buffer[i].bytes[2];
+        unsigned idx1 = buffer[i + 1].bytes[2];
+        unsigned idx2 = buffer[i + 2].bytes[2];
+        unsigned idx3 = buffer[i + 3].bytes[2];
+        *p1[idx0]++ = v0;
+        *p1[idx1]++ = v1;
+        *p1[idx2]++ = v2;
+        *p1[idx3]++ = v3;
+    }
+    for (i = 0; i < count; i += 4) {
+        SortKey_830831B0 v3 = data[i + 3];
+        SortKey_830831B0 v0 = data[i];
+        SortKey_830831B0 v1 = data[i + 1];
+        SortKey_830831B0 v2 = data[i + 2];
+        unsigned idx0 = data[i].bytes[1];
+        unsigned idx1 = data[i + 1].bytes[1];
+        unsigned idx2 = data[i + 2].bytes[1];
+        unsigned idx3 = data[i + 3].bytes[1];
+        *p2[idx0]++ = v0;
+        *p2[idx1]++ = v1;
+        *p2[idx2]++ = v2;
+        *p2[idx3]++ = v3;
+    }
+    for (i = 0; i < count; i += 4) {
+        SortKey_830831B0 v3 = buffer[i + 3];
+        SortKey_830831B0 v0 = buffer[i];
+        SortKey_830831B0 v1 = buffer[i + 1];
+        SortKey_830831B0 v2 = buffer[i + 2];
+        unsigned idx0 = buffer[i].bytes[0];
+        unsigned idx1 = buffer[i + 1].bytes[0];
+        unsigned idx2 = buffer[i + 2].bytes[0];
+        unsigned idx3 = buffer[i + 3].bytes[0];
+        *p3[idx0]++ = v0;
+        *p3[idx1]++ = v1;
+        *p3[idx2]++ = v2;
+        *p3[idx3]++ = v3;
+    }
 }
-

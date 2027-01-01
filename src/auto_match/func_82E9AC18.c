@@ -1,144 +1,72 @@
-extern unsigned int *auStack_440;
-extern unsigned int *auStack_570;
-extern unsigned int *auStack_580;
-extern unsigned int *auStack_670;
-extern unsigned int *auStack_680;
-extern unsigned int *auStack_8a0;
-extern unsigned int *auStack_9a0;
-extern int fn_82F2A8A8();
-extern int fn_82F2A9C8();
-extern unsigned int iStack_9a4;
-extern unsigned int uStack_9a8;
-extern unsigned int uStack_9ac;
+typedef struct Encoder_82E9AC18 {
+    char pad[0x1f8c];
+    void (*transform)(short *, int, short *, void *);
+    char pad2[0x2010 - 0x1f90];
+    void (*quantize)(struct Encoder_82E9AC18 *, short *, short *, short *, int, int *, int, int, int, int,
+                     int, int);
+    char pad3[0x2048 - 0x2014];
+    int quant;
+    char pad4[0x2070 - 0x204c];
+    int scale;
+    char pad5[0x4e14 - 0x2074];
+    void *tables[3], *lastTables[3];
+    char pad6[0x4e44 - 0x4e2c];
+    int index;
+    char pad7[0x6f80 - 0x4e48];
+    void (*subtract)(const unsigned char *, int, const unsigned char *, int, short *, int, int);
+} Encoder_82E9AC18;
 
+typedef struct Rate_82E9AC18 {
+    char pad[0x60];
+    int value;
+} Rate_82E9AC18;
 
-void fn_82E9AC18(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  unsigned __int64 param_5,unsigned __int64 param_6,unsigned __int64 param_7)
+extern unsigned fn_82F2A8A8(void *, unsigned, int, void *, unsigned *, unsigned *);
+extern unsigned fn_82F2A9C8(void *, unsigned, int, void *, unsigned *, unsigned *);
+#define BLOCK(offset, number)                                                                                \
+    do {                                                                                                     \
+        e->transform(residual + (offset), width, coeff, scratch);                                            \
+        e->quantize(e, pairs, &count, coeff, e->quant, &error, 64, e->scale, rate->value, arg13, arg12,      \
+                    number);                                                                                 \
+        if (count) {                                                                                         \
+            for (i = 0; i < count - 2; i += 2) {                                                             \
+                short *p = pairs + i;                                                                        \
+                bits += fn_82F2A8A8(e, p[1], p[0], table, &maxRun, &maxLevel);                               \
+            }                                                                                                \
+            run = pairs[i + 1];                                                                              \
+            level = pairs[i];                                                                                \
+            bits += fn_82F2A9C8(e, run, level, lastTable, &maxRun, &maxLevel);                               \
+            nonzero = 1;                                                                                     \
+        }                                                                                                    \
+    } while (0)
 
+void fn_82E9AC18(Encoder_82E9AC18 *e, const unsigned char *src, int srcStride, const unsigned char *pred,
+                 int predStride, int width, int height, Rate_82E9AC18 *rate, int *outBits, int *outError,
+                 int *outNonzero, int arg12, int arg13)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned short *puVar3;
-  int iVar4;
-  int iVar5;
-  int *piVar6;
-  int iVar7;
-  int iVar8;
-  int *in_stack_00000054;
-  int *in_stack_0000005c;
-  int *in_stack_00000064;
-  short asStack_9b0 [2];
-  unsigned int uStack_9ac;
-  unsigned int uStack_9a8;
-  int iStack_9a4;
-  unsigned short auStack_9a0 [128];
-  unsigned char auStack_8a0 [544];
-  unsigned char auStack_680 [16];
-  unsigned char auStack_670 [240];
-  unsigned char auStack_580 [16];
-  unsigned char auStack_570 [304];
-  unsigned char auStack_440 [1040];
-  
-  iVar7 = 0;
-  uStack_9a8 = 0;
-  uStack_9ac = 0;
-  uVar1 = *(unsigned int *)((*(int *)(param_1 + 0x4e44) + 0x1385) * 4 + param_1);
-  uVar2 = *(unsigned int *)((*(int *)(param_1 + 0x4e44) + 5000) * 4 + param_1);
-  iStack_9a4 = 0;
-  iVar8 = 0;
-  iVar5 = 0;
-  (**(int (***)())(param_1 + 0x6f80))(param_2,param_3,param_4,param_5,auStack_680,param_6,param_7);
-  (**(int (***)())(param_1 + 0x1f8c))(auStack_680,param_6,auStack_8a0,auStack_440);
-  (**(int (***)())(param_1 + 0x2010))
-            (param_1,auStack_9a0,asStack_9b0,auStack_8a0,*(unsigned int *)(param_1 + 0x2048),
-             &iStack_9a4,0x40,*(unsigned int *)(param_1 + 0x2070));
-  if (asStack_9b0[0] != 0) {
-    if (0 < (__int64)asStack_9b0[0] + -2) {
-      piVar6 = &iStack_9a4;
-      do {
-        puVar3 = (unsigned short *)((int)piVar6 + 6);
-        piVar6 = piVar6 + 1;
-        iVar4 = fn_82F2A8A8(param_1,*puVar3,*(unsigned short *)piVar6,uVar1,&uStack_9a8,&uStack_9ac);
-        iVar5 = iVar5 + 2;
-        iVar8 = iVar4 + iVar8;
-      } while (iVar5 < asStack_9b0[0] + -2);
-    }
-    iVar5 = fn_82F2A9C8(param_1,auStack_9a0[iVar5 + 1],auStack_9a0[iVar5],uVar2,&uStack_9a8,
-                              &uStack_9ac);
-    iVar8 = iVar5 + iVar8;
-    iVar5 = 1;
-  }
-  if (8 < (int)param_6) {
-    (**(int (***)())(param_1 + 0x1f8c))(auStack_670,param_6,auStack_8a0,auStack_440);
-    (**(int (***)())(param_1 + 0x2010))
-              (param_1,auStack_9a0,asStack_9b0,auStack_8a0,*(unsigned int *)(param_1 + 0x2048),
-               &iStack_9a4,0x40,*(unsigned int *)(param_1 + 0x2070));
-    if (asStack_9b0[0] != 0) {
-      iVar5 = 0;
-      if (0 < (__int64)asStack_9b0[0] + -2) {
-        piVar6 = &iStack_9a4;
-        do {
-          puVar3 = (unsigned short *)((int)piVar6 + 6);
-          piVar6 = piVar6 + 1;
-          iVar4 = fn_82F2A8A8(param_1,*puVar3,*(unsigned short *)piVar6,uVar1,&uStack_9a8,&uStack_9ac);
-          iVar5 = iVar5 + 2;
-          iVar8 = iVar4 + iVar8;
-        } while (iVar5 < asStack_9b0[0] + -2);
-      }
-      iVar5 = fn_82F2A9C8(param_1,auStack_9a0[iVar5 + 1],auStack_9a0[iVar5],uVar2,&uStack_9a8,
-                                &uStack_9ac);
-      iVar8 = iVar5 + iVar8;
-      iVar5 = 1;
-    }
-    if (8 < (int)param_7) {
-      (**(int (***)())(param_1 + 0x1f8c))(auStack_580,param_6,auStack_8a0,auStack_440);
-      (**(int (***)())(param_1 + 0x2010))
-                (param_1,auStack_9a0,asStack_9b0,auStack_8a0,*(unsigned int *)(param_1 + 0x2048),
-                 &iStack_9a4,0x40,*(unsigned int *)(param_1 + 0x2070));
-      if (asStack_9b0[0] != 0) {
-        iVar5 = 0;
-        if (0 < (__int64)asStack_9b0[0] + -2) {
-          piVar6 = &iStack_9a4;
-          do {
-            puVar3 = (unsigned short *)((int)piVar6 + 6);
-            piVar6 = piVar6 + 1;
-            iVar4 = fn_82F2A8A8(param_1,*puVar3,*(unsigned short *)piVar6,uVar1,&uStack_9a8,&uStack_9ac
-                                );
-            iVar5 = iVar5 + 2;
-            iVar8 = iVar4 + iVar8;
-          } while (iVar5 < asStack_9b0[0] + -2);
+    unsigned maxRun = 0, maxLevel = 0;
+    void *table = e->tables[e->index], *lastTable = e->lastTables[e->index];
+    int error = 0, bits, nonzero, i;
+    short level, run;
+    short *residual, *coeff;
+    void *scratch;
+    short count, pairs[128];
+    char work[0x3c0], res[0x240], coeffs[0x220];
+    bits = 0;
+    residual = (short *)(((unsigned)res + 31) & ~31u);
+    coeff = (short *)(((unsigned)coeffs + 31) & ~31u);
+    nonzero = 0;
+    scratch = (void *)(((unsigned)work + 63) & ~63u);
+    e->subtract(src, srcStride, pred, predStride, residual, width, height);
+    BLOCK(0, 0);
+    if (width > 8) {
+        BLOCK(8, 1);
+        if (height > 8) {
+            BLOCK(128, 2);
+            BLOCK(136, 3);
         }
-        iVar5 = fn_82F2A9C8(param_1,auStack_9a0[iVar5 + 1],auStack_9a0[iVar5],uVar2,
-                                  &uStack_9a8,&uStack_9ac);
-        iVar8 = iVar5 + iVar8;
-        iVar5 = 1;
-      }
-      (**(int (***)())(param_1 + 0x1f8c))(auStack_570,param_6,auStack_8a0,auStack_440);
-      (**(int (***)())(param_1 + 0x2010))
-                (param_1,auStack_9a0,asStack_9b0,auStack_8a0,*(unsigned int *)(param_1 + 0x2048),
-                 &iStack_9a4,0x40,*(unsigned int *)(param_1 + 0x2070));
-      if (asStack_9b0[0] != 0) {
-        if (0 < (__int64)asStack_9b0[0] + -2) {
-          piVar6 = &iStack_9a4;
-          do {
-            puVar3 = (unsigned short *)((int)piVar6 + 6);
-            piVar6 = piVar6 + 1;
-            iVar5 = fn_82F2A8A8(param_1,*puVar3,*(unsigned short *)piVar6,uVar1,&uStack_9a8,&uStack_9ac
-                                );
-            iVar7 = iVar7 + 2;
-            iVar8 = iVar5 + iVar8;
-          } while (iVar7 < asStack_9b0[0] + -2);
-        }
-        iVar5 = fn_82F2A9C8(param_1,auStack_9a0[iVar7 + 1],auStack_9a0[iVar7],uVar2,
-                                  &uStack_9a8,&uStack_9ac);
-        iVar8 = iVar5 + iVar8;
-        iVar5 = 1;
-      }
     }
-  }
-  *in_stack_00000054 = iVar8;
-  *in_stack_0000005c = iStack_9a4 >> 8;
-  *in_stack_00000064 = iVar5;
-  return;
+    *outBits = bits;
+    *outError = error >> 8;
+    *outNonzero = nonzero;
 }
-

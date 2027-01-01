@@ -1,252 +1,175 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Matrix_826ED8F0 {
+    float a, b, tx, c, d, ty;
+} Matrix_826ED8F0;
 
-extern int fn_8268CEC0();
-extern void fn_826EB3A8();
-extern int fn_826EC678();
-extern int fn_8270DF10();
-extern void fn_8277B700();
-extern float lbl_8200D8C4;
-extern float lbl_8200D8C8;
+typedef struct Renderer_826ED8F0 {
+    struct {
+        void *pad[8];
+        void (*matrix)(struct Renderer_826ED8F0 *, Matrix_826ED8F0 *);
+        void *pad24;
+        void (*color)(struct Renderer_826ED8F0 *, void *);
+        void *pad2c[4];
+        void (*vertices)(struct Renderer_826ED8F0 *, void *, unsigned int, int, void *);
+        void (*indices)(struct Renderer_826ED8F0 *, void *, unsigned int, int, void *);
+    } *vt;
+} Renderer_826ED8F0;
 
-double fn_826ED8F0(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Context_826ED8F0 {
+    struct {
+        char pad[12];
+        Renderer_826ED8F0 *renderer;
+    } *display;
+
+    char pad4[32];
+    float scale;
+} Context_826ED8F0;
+
+typedef struct Params_826ED8F0 {
+    Context_826ED8F0 *context;
+    char (*fills)[40];
+    char (*lines)[24];
+    Matrix_826ED8F0 matrix;
+    char color[24];
+    float tolerance;
+    int pad40;
+    int quality;
+    void *useStyles;
+} Params_826ED8F0;
+
+typedef struct Batch_826ED8F0 {
+    unsigned int meshes, strokes;
+    int primitive, indexCount, shape;
+} Batch_826ED8F0;
+
+typedef struct Stroke_826ED8F0 {
+    int style;
+    char pad[84];
+} Stroke_826ED8F0;
+
+typedef struct Shape_826ED8F0 {
+    char pad[0x14c];
+    int style;
+    int pad150;
+} Shape_826ED8F0;
+
+typedef struct Geometry_826ED8F0 {
+    char pad[8];
+    float width, height, scale;
+    char pad14;
+    unsigned char multi;
+    char pad16;
+    unsigned char mode;
+    int pad18;
+    char (*meshes)[40];
+    unsigned int meshCount;
+    int pad24;
+    Stroke_826ED8F0 *strokes;
+    unsigned int strokeCount;
+    int pad30;
+    unsigned int vertexCount;
+    char pad38[16];
+    Renderer_826ED8F0 *renderer;
+    int pad4c;
+    Batch_826ED8F0 *batches;
+    unsigned int count;
+    char pad58[16];
+    Shape_826ED8F0 **shapes;
+    void **gradients;
+} Geometry_826ED8F0;
+
+extern const float lbl_8200D8C4, lbl_8200D8C8;
+extern void fn_8268CEC0(Matrix_826ED8F0 *, Matrix_826ED8F0 *);
+extern void fn_8270DF10(Shape_826ED8F0 *, Context_826ED8F0 *, void *, Matrix_826ED8F0 *);
+extern void fn_8277B700(void *, Renderer_826ED8F0 *, void *);
+extern void fn_826EB3A8(void *, Context_826ED8F0 *, void *, void *, int, int, float, void *, unsigned char);
+extern void fn_826EC678(Stroke_826ED8F0 *, Context_826ED8F0 *, void *, Matrix_826ED8F0 *, float, float,
+                        unsigned char, unsigned char, unsigned char);
+
+static __forceinline void copyMatrix_826ED8F0(Matrix_826ED8F0 *dst, Matrix_826ED8F0 *src)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f1, f2, f7, f8, f9, f10, f11, f12, f13, f31;
-    unsigned int ctr;
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->tx = src->tx;
+    dst->c = src->c;
+    dst->d = src->d;
+    dst->ty = src->ty;
+}
 
-    *(double *)((stack + (-128))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r30 = r4;
-    f13 = (double)(*(const float *)(((char *)(r3) + (16))));
-    r31 = r3;
-    r4 = ((unsigned int)stack) + (144);
-    r3 = ((unsigned int)stack) + (112);
-    r11 = (unsigned int)(*(const unsigned int *)((r11)));
-    f12 = (double)(*(const float *)(((char *)(r30) + (12))));
-    r19 = r5;
-    f11 = (double)(*(const float *)(((char *)(r30) + (16))));
-    r24 = r30 + (12);
-    f10 = (double)(*(const float *)(((char *)(r30) + (20))));
-    f9 = (double)(*(const float *)(((char *)(r30) + (24))));
-    r21 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    f8 = (double)(*(const float *)(((char *)(r30) + (28))));
-    f7 = (double)(*(const float *)(((char *)(r30) + (32))));
-    *(float *)((stack + (112))) = (float)(f12);
-    *(float *)((stack + (116))) = (float)(f11);
-    *(float *)((stack + (144))) = (float)(f13);
-    *(float *)((stack + (120))) = (float)(f10);
-    *(float *)((stack + (148))) = (float)(f0);
-    *(float *)((stack + (124))) = (float)(f9);
-    *(float *)((stack + (152))) = (float)(f0);
-    *(float *)((stack + (128))) = (float)(f8);
-    *(float *)((stack + (156))) = (float)(f0);
-    *(float *)((stack + (132))) = (float)(f7);
-    *(float *)((stack + (160))) = (float)(f13);
-    *(float *)((stack + (164))) = (float)(f0);
-    r3 = (unsigned int)fn_8268CEC0(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((r21)));
-    r4 = r30 + (36);
-    r3 = r21;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (40))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (68))));
-    r20 = 0;
-    if (((int)(r11) > (int)(2))) goto L_826ED9B8;
-    r11 = (unsigned int)&lbl_8200D8C8;
-    f13 = (double)(*(const float *)(((char *)(r30) + (60))));
-    f0 = (double)(*(const float *)((&lbl_8200D8C8)));
-    if (((f13) >= (f0))) goto L_826ED9BC;
-L_826ED9B8:
-    r20 = 1;
-L_826ED9BC:
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r10 = (unsigned int)&lbl_8200D8C4;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (84))));
-    r25 = 1;
-    r18 = 0;
-    r22 = 0;
-    r23 = 0;
-    f13 = (double)(*(const float *)(((char *)(r11) + (36))));
-    f0 = (double)(*(const float *)((&lbl_8200D8C4)));
-    f31 = (double)(float)(f0 / f13);
-    if (((r9) <= (0))) goto L_826EDC5C;
-    r27 = 0;
-L_826ED9F0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
-    r11 = r27 + r11;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    if (((r11) == (-1))) goto L_826EDA34;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (104))));
-    r11 = (unsigned int)((int)r11 * (340));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r4 = (unsigned int)(*(const unsigned int *)((r30)));
-    r10 = (unsigned int)(*(const unsigned int *)((r10)));
-    r3 = r10 + r11;
-    r6 = ((unsigned int)stack) + (112);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (332))));
-    r11 = (unsigned int)((int)r11 * (40));
-    r5 = r11 + r9;
-    r3 = (unsigned int)fn_8270DF10(r3, r4, r5);
-    goto L_826EDC44;
-L_826EDA34:
-    r11 = (r25 & 0xFFu);
-    if (((r11) == (0))) goto L_826EDAC8;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r11 = r31 + (72);
-    r9 = 0;
-    r3 = r31 + (52);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r11);
-    *(unsigned char *)((stack + (100))) = (unsigned char)(r9);
-    if (((r10) == (0))) goto L_826EDA6C;
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r21;
-    fn_8277B700(r3, r4, r5);
-    goto L_826EDAAC;
-L_826EDA6C:
-    r10 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = r10 - r21;
-    r10 = r10 + (-1);
-    r11 = (r10 & r11);
-    if (((r11) == (0))) goto L_826EDAAC;
-    r11 = (unsigned int)(*(const unsigned int *)((r21)));
-    r7 = ((unsigned int)stack) + (96);
-    r6 = 0;
-    r5 = 0;
-    r4 = 0;
-    r3 = r21;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-L_826EDAAC:
-    r11 = (unsigned int)(*(const unsigned int *)((r21)));
-    r4 = ((unsigned int)stack) + (112);
-    r3 = r21;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r25 = 0;
-L_826EDAC8:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (108))));
-    r26 = 0;
-    if (((r11) == (0))) goto L_826EDADC;
-    r26 = (unsigned int)(*(const unsigned int *)((r11)));
-L_826EDADC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
-    r29 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r27) + (int)(r11))));
-    if (((r10) <= (0))) goto L_826EDB64;
-    r28 = (unsigned int)((int)r22 * (40));
-L_826EDAF4:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (32))));
-    if (((r22) >= (r10))) goto L_826EDB64;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (72))));
-    if (((r6) == (0))) goto L_826EDB14;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    goto L_826EDB18;
-L_826EDB14:
-    r5 = 0;
-L_826EDB18:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
-    r10 = r26;
-    r8 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (21))));
-    f1 = (double)(*(const float *)(((char *)(r31) + (16))));
-    r11 = r27 + r11;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r4 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = r9 + r28;
-    *(unsigned char *)((stack + (87))) = (unsigned char)(r8);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    fn_826EB3A8(r3, r4, r5, r6, r7, r8, f1, r9, r10);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
-    r29 = r29 + (1);
-    r22 = r22 + (1);
-    r28 = r28 + (40);
-    r10 = (unsigned int)(*(const unsigned int *)(((const char *)(r27) + (int)(r11))));
-    if (((r29) < (r10))) goto L_826EDAF4;
-L_826EDB64:
-    r11 = r27 + r11;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r11) == (0))) goto L_826EDC48;
-    f0 = (double)(*(const float *)((stack + (132))));
-    r4 = ((unsigned int)stack) + (176);
-    f0 = (double)(float)(f0 + f31);
-    *(float *)((stack + (196))) = (float)(f0);
-    f0 = (double)(*(const float *)((stack + (120))));
-    r3 = r21;
-    f13 = (double)(*(const float *)((stack + (112))));
-    f0 = (double)(float)(f0 + f31);
-    f12 = (double)(*(const float *)((stack + (116))));
-    f11 = (double)(*(const float *)((stack + (124))));
-    f10 = (double)(*(const float *)((stack + (128))));
-    *(float *)((stack + (176))) = (float)(f13);
-    *(float *)((stack + (180))) = (float)(f12);
-    *(float *)((stack + (188))) = (float)(f11);
-    *(float *)((stack + (192))) = (float)(f10);
-    *(float *)((stack + (184))) = (float)(f0);
-    r11 = (unsigned int)(*(const unsigned int *)((r21)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
-    r29 = 0;
-    r11 = r27 + r11;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r11) <= (0))) goto L_826EDC44;
-    r28 = (unsigned int)((int)r23 * (88));
-L_826EDBE0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (44))));
-    if (((r23) >= (r11))) goto L_826EDC44;
-    *(unsigned char *)((stack + (87))) = (unsigned char)(r19);
-    r10 = r20;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (40))));
-    r6 = r24;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    f2 = (double)(*(const float *)(((char *)(r31) + (8))));
-    r3 = r11 + r28;
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (23))));
-    r4 = (unsigned int)(*(const unsigned int *)((r30)));
-    f1 = (double)(*(const float *)(((char *)(r31) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r28))));
-    r11 = (unsigned int)((int)r11 * (24));
-    r5 = r11 + r8;
-    r3 = (unsigned int)fn_826EC678(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (80))));
-    r29 = r29 + (1);
-    r11 = r27 + r11;
-    r23 = r23 + (1);
-    r28 = r28 + (88);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    if (((r29) < (r11))) goto L_826EDBE0;
-L_826EDC44:
-    r25 = 1;
-L_826EDC48:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (84))));
-    r18 = r18 + (1);
-    r27 = r27 + (20);
-    if (((r18) < (r11))) goto L_826ED9F0;
-L_826EDC5C:
-    r11 = (unsigned int)(*(const unsigned int *)((r21)));
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-    r4 = 0;
-    r3 = r21;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (60))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    r11 = (unsigned int)(*(const unsigned int *)((r21)));
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-    r4 = 0;
-    r3 = r21;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (64))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    f31 = (double)(*(const double *)((stack + (-128))));
-    return f1;
+void fn_826ED8F0(Geometry_826ED8F0 *self, Params_826ED8F0 *params, unsigned char flags)
+{
+    Renderer_826ED8F0 *renderer = params->context->display->renderer;
+    Matrix_826ED8F0 matrix, scale;
+    unsigned char detailed, dirty;
+    float offset;
+    unsigned int i, mesh, stroke, j;
+    copyMatrix_826ED8F0(&matrix, &params->matrix);
+    scale.a = self->scale;
+    scale.b = 0.0f;
+    scale.tx = 0.0f;
+    scale.c = 0.0f;
+    scale.d = self->scale;
+    scale.ty = 0.0f;
+    fn_8268CEC0(&matrix, &scale);
+    renderer->vt->color(renderer, params->color);
+    detailed = 0;
+    if (params->quality > 2 || params->tolerance < lbl_8200D8C8)
+        detailed = 1;
+    offset = lbl_8200D8C4 / params->context->scale;
+    dirty = 1;
+    i = 0;
+    mesh = 0;
+    stroke = 0;
+    for (; i < self->count; ++i) {
+        int index = self->batches[i].shape;
+        if (index != -1) {
+            Shape_826ED8F0 *shape = &(*self->shapes)[index];
+            fn_8270DF10(shape, params->context, params->fills[shape->style], &matrix);
+            dirty = 1;
+        } else {
+            void *gradients;
+            if (dirty) {
+                struct {
+                    Renderer_826ED8F0 **data;
+                    unsigned char owned;
+                } range;
+
+                range.data = &self->renderer;
+                range.owned = 0;
+                if (self->vertexCount)
+                    fn_8277B700(&self->vertexCount, renderer, &range);
+                else {
+                    Renderer_826ED8F0 **binding = renderer == self->renderer ? &self->renderer : 0;
+                    if (binding)
+                        renderer->vt->vertices(renderer, 0, 0, 0, &range);
+                }
+                renderer->vt->matrix(renderer, &matrix);
+                dirty = 0;
+            }
+            gradients = 0;
+            if (self->gradients)
+                gradients = *self->gradients;
+            for (j = 0; j < self->batches[i].meshes && mesh < self->meshCount; ++j, ++mesh) {
+                fn_826EB3A8(self->meshes[mesh], params->context, params->useStyles ? params->fills : 0,
+                            params->useStyles, self->batches[i].primitive, self->batches[i].indexCount,
+                            self->scale, gradients, self->multi);
+            }
+            if (!self->batches[i].strokes)
+                continue;
+            {
+                Matrix_826ED8F0 shifted;
+                copyMatrix_826ED8F0(&shifted, &matrix);
+                shifted.tx += offset;
+                shifted.ty += offset;
+                renderer->vt->matrix(renderer, &shifted);
+            }
+            for (j = 0; j < self->batches[i].strokes && stroke < self->strokeCount; ++j, ++stroke) {
+                Stroke_826ED8F0 *line = &self->strokes[stroke];
+                fn_826EC678(line, params->context, params->lines[line->style], &params->matrix, self->height,
+                            self->width, self->mode, detailed, flags);
+            }
+            dirty = 1;
+        }
+    }
+    renderer->vt->vertices(renderer, 0, 0, 0, 0);
+    renderer->vt->indices(renderer, 0, 0, 0, 0);
 }

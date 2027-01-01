@@ -1,397 +1,113 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restfpr_23();
-extern float fn_82539560();
-extern double fn_8306E7E8();
-extern float fn_8306E888();
-extern int fn_8306EAD0(unsigned int, __vector4, __vector4);
-extern __vector4 fn_8306ECD8();
-extern void fn_8306F1D0();
-extern int fn_8306FB80();
-extern int fn_8306FEC0();
-extern int fn_830700D8();
-extern int fn_83070AC8(unsigned int, __vector4, unsigned int);
-extern int fn_83070BD8();
-extern int fn_83070F70();
-extern int fn_83071138();
-extern int fn_83071970();
-extern int fn_83071FF8();
-extern int fn_83072158();
-extern void fn_83072610();
-extern int fn_83072810();
-extern int fn_83072ED8();
-extern int fn_83073200();
-extern void fn_83073720();
-extern void fn_83073ED0();
-extern int fn_83074060();
-extern int fn_83074958();
-extern void fn_83075D30(__vector4, unsigned int, unsigned int);
-extern __vector4 fn_830763C8(__vector4, double);
-extern int memset();
-extern float lbl_82021534;
+typedef struct Options_83074F88 {
+    int motion, angle, height, unused, reset;
+    float legs, feet;
+} Options_83074F88;
 
-__vector4 fn_83074F88(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, double f1)
+extern float fn_82539560(float, float, float, float, float);
+extern float fn_8306E7E8(float, float);
+extern float fn_8306E888(float);
+extern int fn_8306EAD0(float *, __vector4, __vector4);
+extern __vector4 fn_8306ECD8(void);
+extern void fn_8306F1D0(void *, const void *, void *, int);
+extern void fn_8306FB80(void *, void *);
+extern void fn_8306FEC0(void *, void *, int, int, int, __vector4);
+extern void fn_830700D8(void *, void *, float, unsigned char, unsigned char, unsigned char);
+extern unsigned char fn_83070AC8(void *, const void *, int, float);
+extern void fn_83070BD8(void *, void *, void *, void *, int, unsigned char, unsigned char, float);
+extern void fn_83070F70(void *, const void *, void *, int, int, void *, float);
+extern void fn_83071138(void *, const void *, void *, float);
+extern void fn_83071970(void *, const void *, void *, float);
+extern void fn_83071FF8(void *, const void *, void *, float);
+extern void fn_83072158(void *, const void *, void *, float, unsigned char, unsigned char, float);
+extern void fn_83072610(void *, void *, float *, float *);
+extern void fn_83072810(void *, void *, float, float);
+extern void fn_83072ED8(void *, const void *, void *, float);
+extern void fn_83073200(void *, void *, float);
+extern void fn_83073720(void *, void *);
+extern void fn_83073ED0(void *, const void *, void *, float);
+extern void fn_83074060(void *, void *, float, float);
+extern void fn_83074958(void *, void *, float, float, unsigned char, int, int, int, int, void *, float);
+extern __vector4 *fn_83075D30(__vector4 *, void *, int);
+extern __vector4 fn_830763C8(__vector4, float);
+extern void *memset(void *, int, unsigned int);
+extern const float lbl_82021534;
+
+void fn_83074F88(char *self, const void *input, void *output, float elapsed, float amount,
+                 const Options_83074F88 *options, const int *weights)
 {
-    __declspec(align(16)) unsigned char stack_buf[608];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r10 = 0, r11 = 0, r12 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f2 = 0.0, f3 = 0.0, f4 = 0.0, f5 = 0.0, f23 = 0.0, f24 = 0.0, f25 = 0.0, f26 = 0.0, f27 = 0.0, f28 = 0.0, f29 = 0.0, f30 = 0.0, f31 = 0.0;
-    __vector4 v1, v2, v63, v127;
-
-    r12 = ((unsigned int)stack) + (-104);
-    r30 = r5;
-    f28 = f1;
-    r5 = 4;
-    r31 = r3;
-    r27 = r4;
-    r20 = r8;
-    r21 = r9;
-    r3 = (unsigned int)fn_83070AC8(r3, v1, r4);
-    r26 = r3;
-    f1 = f28;
-    r4 = r27;
-    r3 = r31;
-    r5 = 8;
-    r3 = (unsigned int)fn_83070AC8(r3, v1, r4);
-    r24 = r3;
-    r5 = 2;
-    f1 = f28;
-    r4 = r27;
-    r3 = r31;
-    r3 = (unsigned int)fn_83070AC8(r3, v1, r4);
-    r10 = (r26 & 0xFFu);
-    r23 = r3;
-    if (((r10) != (0))) goto L_83075040;
-    r11 = (r24 & 0xFFu);
-    if (((r11) != (0))) goto L_83075040;
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_83075040;
-    f0 = (double)(*(const float *)(((char *)(r31) + (1792))));
-    if (((f0) > (f25))) goto L_83075040;
-    f0 = (double)(*(const float *)(((char *)(r31) + (1824))));
-    if (((f0) > (f25))) goto L_83075040;
-    f0 = (double)(*(const float *)(((char *)(r31) + (1856))));
-    r11 = 0;
-    if (((f0) <= (f25))) goto L_83075044;
-L_83075040:
-    r11 = 1;
-L_83075044:
-    *(float *)((stack + (112))) = (float)(f25);
-    r5 = 8;
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (128);
-    r22 = (r11 & 0xFFu);
-    r25 = 0;
-    fn_83075D30(v1, r3, r4);
-    r29 = r3;
-    r5 = 4;
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (144);
-    fn_83075D30(v1, r3, r4);
-    r11 = r3;
-    r3 = ((unsigned int)stack) + (112);
-    v2 = *(const __vector4 *)(r29);
-    v1 = *(const __vector4 *)(r11);
-    r3 = (unsigned int)fn_8306EAD0(r3, v1, v2);
-    if (((r3) == (0))) goto L_830750B4;
-    f1 = (double)(*(const float *)((stack + (112))));
-    f1 = fn_8306E888(f1);
-    r11 = (unsigned int)&lbl_82021534;
-    f0 = (double)(*(const float *)((&lbl_82021534)));
-    r11 = 1;
-    if (((f1) > (f0))) goto L_830750B0;
-    r11 = 0;
-L_830750B0:
-    r25 = (r11 & 0xFFu);
-L_830750B4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (4))));
-    if (((r11) == (0))) goto L_830750E0;
-    r8 = r25;
-    f2 = (double)(*(const float *)((stack + (112))));
-    r7 = r22;
-    f1 = f28;
-    r5 = r30;
-    r4 = r27;
-    r3 = r31;
-    r3 = (unsigned int)fn_83072158(r3, r4, r5);
-L_830750E0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (8))));
-    if (((r11) == (0))) goto L_83075160;
-    r29 = r31 + (1808);
-    f1 = f28;
-    r28 = r31 + (1776);
-    r6 = r29;
-    r5 = r28;
-    r9 = r24;
-    r8 = r26;
-    r7 = 4;
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_83070BD8(r3, r4, r5);
-    r9 = r26;
-    r8 = r24;
-    f1 = f28;
-    r7 = 8;
-    r6 = r28;
-    r5 = r29;
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_83070BD8(r3, r4, r5);
-    r6 = r31 + (1840);
-    r9 = r23;
-    f1 = f28;
-    r8 = r23;
-    r7 = 2;
-    r5 = r6;
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_83070BD8(r3, r4, r5);
-L_83075160:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (12))));
-    if (((r11) == (0))) goto L_83075194;
-    r6 = 14;
-    r5 = r30;
-    r4 = r27;
-    r3 = r31;
-    fn_8306F1D0(r3, r4, r5, r6);
-    r6 = 18;
-    r5 = r30;
-    r4 = r27;
-    r3 = r31;
-    fn_8306F1D0(r3, r4, r5, r6);
-L_83075194:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (16))));
-    if (((r11) == (0))) goto L_830751BC;
-    r8 = r25;
-    f1 = f28;
-    r7 = r23;
-    r6 = r22;
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_830700D8(r3, r4, r5);
-L_830751BC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (20))));
-    if (((r11) == (0))) goto L_83075208;
-    r8 = r31 + (3136);
-    f1 = f28;
-    r7 = 7;
-    r6 = 6;
-    r5 = r30;
-    r4 = r27;
-    r3 = r31;
-    r3 = (unsigned int)fn_83070F70(r3, r4, r5);
-    r8 = r31 + (3216);
-    r7 = 11;
-    f1 = f28;
-    r6 = 10;
-    r5 = r30;
-    r4 = r27;
-    r3 = r31;
-    r3 = (unsigned int)fn_83070F70(r3, r4, r5);
-L_83075208:
-    r6 = ((unsigned int)stack) + (120);
-    r5 = ((unsigned int)stack) + (116);
-    r4 = r30;
-    r3 = r31;
-    fn_83072610(r3, r4, r5, r6);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (24))));
-    f24 = (double)(*(const float *)((stack + (116))));
-    if (((r11) == (0))) goto L_83075240;
-    r4 = r30;
-    f2 = f28;
-    r3 = r31;
-    f1 = f24;
-    r3 = (unsigned int)fn_83072810(r3, r4, r5);
-L_83075240:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (28))));
-    if (((r11) == (0))) goto L_83075258;
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_8306FB80(r3, r4, r5);
-L_83075258:
-    f1 = (double)(*(const float *)(((char *)(r20) + (20))));
-    if (((f1) <= (f25))) goto L_830753C4;
-    f5 = f31;
-    f3 = f27;
-    f2 = f26;
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f29 = f1;
-    f1 = (double)(*(const float *)((stack + (112))));
-    f1 = fn_8306E888(f1);
-    if (((f1) <= (f31))) goto L_830752E0;
-    f1 = (double)(*(const float *)((stack + (120))));
-    f23 = (double)(float)(f29 + f31);
-    f1 = fn_8306E888(f1);
-    f2 = f29;
-    f3 = f23;
-    f4 = f25;
-    f5 = f30;
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f29 = f1;
-    goto L_830752E4;
-L_830752E0:
-    f29 = f25;
-L_830752E4:
-    r11 = 1;
-    if (((f24) > (f0))) goto L_830752FC;
-    r11 = 0;
-L_830752FC:
-    f1 = (double)(*(const float *)(((char *)(r20) + (20))));
-    f3 = f27;
-    r29 = (r11 & 0xFFu);
-    f2 = f26;
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f27 = f1;
-    f1 = f24;
-    f31 = (double)(float)(f27 + f31);
-    f1 = fn_8306E888(f1);
-    f2 = f27;
-    f3 = f31;
-    f4 = f25;
-    f5 = f30;
-    f1 = fn_82539560(f1, f2, f3, f4, f5);
-    f2 = f1;
-    f1 = f29;
-    f1 = fn_8306E7E8(f1, f2);
-    f31 = f1;
-    r8 = 15;
-    r11 = r31 + (2592);
-    f1 = (double)(*(const float *)(((char *)(r20) + (20))));
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r8);
-    r7 = r29;
-    r10 = 14;
-    f3 = f28;
-    r9 = 13;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r11);
-    r8 = 12;
-    r4 = r30;
-    r3 = r31;
-    f2 = f31;
-    r3 = (unsigned int)fn_83074958(r3, r4, r5);
-    r8 = 19;
-    f1 = (double)(*(const float *)(((char *)(r20) + (20))));
-    r11 = r31 + (2864);
-    f3 = f28;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r8);
-    r10 = 18;
-    r9 = 17;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r11);
-    r8 = 16;
-    f2 = f31;
-    r7 = r29;
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_83074958(r3, r4, r5);
-L_830753C4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (32))));
-    if (((r11) == (0))) goto L_830753E4;
-    r5 = r30;
-    f1 = f28;
-    r4 = r27;
-    r3 = r31;
-    r3 = (unsigned int)fn_83072ED8(r3, r4, r5);
-L_830753E4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (36))));
-    if (((r11) == (0))) goto L_83075400;
-    r4 = r30;
-    f1 = f28;
-    r3 = r31;
-    r3 = (unsigned int)fn_83073200(r3, r4, r5);
-L_83075400:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r20) + (16))));
-    r5 = r30;
-    f1 = f28;
-    r4 = r27;
-    r3 = r31;
-    if (((r11) == (0))) goto L_83075434;
-    r3 = (unsigned int)fn_83071970(r3, r4, r5);
-    r5 = 64;
-    r4 = 0;
-    r3 = r31 + (2000);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    goto L_83075458;
-L_83075434:
-    r3 = (unsigned int)fn_83071FF8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (48))));
-    if (((r11) == (0))) goto L_83075458;
-    r5 = r30;
-    f1 = f28;
-    r4 = r27;
-    r3 = r31;
-    r3 = (unsigned int)fn_83071138(r3, r4, r5);
-L_83075458:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (52))));
-    if (((r11) == (0))) goto L_83075478;
-    r5 = r30;
-    f1 = f28;
-    r4 = r27;
-    r3 = r31;
-    fn_83073ED0(r3, r4, r5, f1);
-L_83075478:
-    r5 = 16;
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (144);
-    fn_83075D30(v1, r3, r4);
-    r29 = r3;
-    r5 = 12;
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (128);
-    fn_83075D30(v1, r3, r4);
-    r11 = r3;
-    r3 = ((unsigned int)stack) + (124);
-    v2 = *(const __vector4 *)(r29);
-    v1 = *(const __vector4 *)(r11);
-    r3 = (unsigned int)fn_8306EAD0(r3, v1, v2);
-    v1 = fn_8306ECD8();
-    f1 = (double)(*(const float *)((stack + (124))));
-    v1 = fn_830763C8(v1, f1);
-    f1 = (double)(*(const float *)(((char *)(r20) + (24))));
-    v127 = v1;
-    if (((f1) <= (f25))) goto L_830754DC;
-    r4 = r30;
-    f2 = f28;
-    r3 = r31;
-    r3 = (unsigned int)fn_83074060(r3, r4, r5);
-L_830754DC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (56))));
-    if (((r11) == (0))) goto L_83075520;
-    v1 = v127;
-    r7 = 14;
-    r6 = 13;
-    r5 = 12;
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_8306FEC0(r3, r4, r5);
-    v1 = v127;
-    r7 = 18;
-    r6 = 17;
-    r5 = 16;
-    r4 = r30;
-    r3 = r31;
-    r3 = (unsigned int)fn_8306FEC0(r3, r4, r5);
-L_83075520:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r21) + (40))));
-    if (((r11) == (0))) goto L_83075538;
-    r4 = r30;
-    r3 = r31;
-    fn_83073720(r3, r4);
-L_83075538:
-    r5 = 14;
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (144);
-    fn_83075D30(v1, r3, r4);
-    r11 = r3;
-    r10 = 2624;
-    r5 = 18;
-    r4 = r30;
-    r3 = ((unsigned int)stack) + (128);
-    v63 = *(const __vector4 *)(r11);
-    *(__vector4 *)(((const char *)(r31) + (2624))) = v63;
-    fn_83075D30(v1, r3, r4);
-    r11 = 2896;
-    v63 = *(const __vector4 *)(r3);
-    *(__vector4 *)(((const char *)(r31) + (2896))) = v63;
-    r12 = ((unsigned int)stack) + (-104);
-    r3 = (unsigned int)__restfpr_23(r3, r4, r5);
-    return v1;
+    unsigned char left = fn_83070AC8(self, input, 4, elapsed);
+    unsigned char right = fn_83070AC8(self, input, 8, elapsed);
+    unsigned char center = fn_83070AC8(self, input, 2, elapsed);
+    unsigned char active = left || right || center || *(float *)(self + 0x700) > 0.0f ||
+                           *(float *)(self + 0x720) > 0.0f || *(float *)(self + 0x740) > 0.0f;
+    unsigned char turning = 0;
+    float angle = 0.0f, tilt, offset, legAngle, lean;
+    __vector4 pair[2], rotation, axis;
+    if (fn_8306EAD0(&angle, *fn_83075D30(&pair[1], output, 4), *fn_83075D30(&pair[0], output, 8)))
+        turning = fn_8306E888(angle) > lbl_82021534;
+    if (weights[1])
+        fn_83072158(self, input, output, elapsed, active, turning, angle);
+    if (weights[2]) {
+        fn_83070BD8(self, output, self + 0x6f0, self + 0x710, 4, left, right, elapsed);
+        fn_83070BD8(self, output, self + 0x710, self + 0x6f0, 8, right, left, elapsed);
+        fn_83070BD8(self, output, self + 0x730, self + 0x730, 2, center, center, elapsed);
+    }
+    if (weights[3]) {
+        fn_8306F1D0(self, input, output, 14);
+        fn_8306F1D0(self, input, output, 18);
+    }
+    if (weights[4])
+        fn_830700D8(self, output, elapsed, active, center, turning);
+    if (weights[5]) {
+        fn_83070F70(self, input, output, 6, 7, self + 0xc40, elapsed);
+        fn_83070F70(self, input, output, 10, 11, self + 0xc90, elapsed);
+    }
+    fn_83072610(self, output, &tilt, &offset);
+    if (weights[6]) {
+        fn_83072810(self, output, tilt, elapsed);
+        lean = tilt;
+    } else
+        lean = tilt;
+    if (weights[7])
+        fn_8306FB80(self, output);
+    if (options->legs > 0.0f) {
+        float start = fn_82539560(options->legs, 0.4f, 0.85f, 0.9f, 0.6f);
+        float blend = fn_8306E888(angle) > 0.6f
+                          ? fn_82539560(fn_8306E888(offset), start, start + 0.2f, 0.0f, 1.0f)
+                          : 0.0f;
+        unsigned char raised = lean > 0.5f;
+        float end = fn_82539560(options->legs, 0.4f, 0.85f, 1.5f, 1.2f);
+        float strength = fn_8306E7E8(blend, fn_82539560(fn_8306E888(lean), end, end + 0.2f, 0.0f, 1.0f));
+        fn_83074958(self, output, options->legs, strength, raised, 12, 13, 14, 15, self + 0xa20, elapsed);
+        fn_83074958(self, output, options->legs, strength, raised, 16, 17, 18, 19, self + 0xb30, elapsed);
+    }
+    if (weights[8])
+        fn_83072ED8(self, input, output, elapsed);
+    if (weights[9])
+        fn_83073200(self, output, elapsed);
+    if (options->reset) {
+        fn_83071970(self, input, output, elapsed);
+        memset(self + 0x7d0, 0, 0x40);
+    } else {
+        fn_83071FF8(self, input, output, elapsed);
+        if (weights[12])
+            fn_83071138(self, input, output, elapsed);
+    }
+    if (weights[13])
+        fn_83073ED0(self, input, output, elapsed);
+    fn_8306EAD0(&legAngle, *fn_83075D30(&pair[0], output, 12), *fn_83075D30(&pair[1], output, 16));
+    axis = fn_8306ECD8();
+    rotation = fn_830763C8(axis, legAngle);
+    if (options->feet > 0.0f)
+        fn_83074060(self, output, options->feet, elapsed);
+    if (weights[14]) {
+        fn_8306FEC0(self, output, 12, 13, 14, rotation);
+        fn_8306FEC0(self, output, 16, 17, 18, rotation);
+    }
+    if (weights[10])
+        fn_83073720(self, output);
+    *(__vector4 *)(self + 0xa40) = *fn_83075D30(&pair[1], output, 14);
+    *(__vector4 *)(self + 0xb50) = *fn_83075D30(&pair[0], output, 18);
 }

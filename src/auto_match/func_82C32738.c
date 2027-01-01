@@ -1,257 +1,263 @@
-extern int fn_82A69BD8();
-extern int fn_82A6BD48();
-extern int fn_82A6CD50();
-extern int fn_82A6D378();
-extern int fn_82A75588();
-extern int fn_82C30370();
-extern int fn_82C306A8();
-extern int fn_82C3B0B8();
-extern unsigned int uStack_90;
+typedef struct Window_82C32738 {
+    short count;
+    char pad02[6];
+    short *lengths, *starts; /* lengths[-1] holds the previous window size. */
+} Window_82C32738;
 
+typedef struct Channel_82C32738 {
+    char pad00[0x70];
+    short scale, index, offset;
+    char pad76[0x1a8 - 0x76];
+    Window_82C32738 *window;
+    char pad1ac[0x6f0 - 0x1ac];
+} Channel_82C32738;
 
-unsigned __int64 fn_82C32738(int *param_1)
+typedef struct Codec_82C32738 {
+    char pad00[0x22];
+    unsigned short channels;
+    char pad24[0x3c - 0x24];
+    int version;
+    char pad40[8];
+    int mode, adjust;
+    char pad50[0xb0 - 0x50];
+    int lossless;
+    char padb4[0xc9 - 0xb4];
+    unsigned char scale;
+    char padca[8];
+    short sample;
+    int history, variable;
+    char paddc[8];
+    int divisions;
+    int unused;
+    int minimum;
+    char padf0[12];
+    int blockSize, frameSize;
+    char pad104[0x140 - 0x104];
+    Channel_82C32738 *channel;
+    char pad144[0x164 - 0x144];
+    int *offsets, *pending;
+    char pad16c[8];
+    unsigned hasStart, start, end;
+    int available, readPos, writePos;
+    char pad18c[0x1b8 - 0x18c];
+    int frame, down, up, reserved, shift;
+    char pad1cc[8];
+    int capacity;
+    char pad1d8[0x244 - 0x1d8];
+    short active;
+    short pad246;
+    short *indices;
+    char pad24c[12];
+    int hasLength;
+    int pad25c;
+    unsigned length;
+    int pad264;
+    unsigned lengthBits;
+    int pad26c;
+    int hasScale;
+    char pad274[0x2da - 0x274];
+    short ready;
+} Codec_82C32738;
 
+typedef struct Decoder_82C32738 {
+    Codec_82C32738 *codec;
+    char pad04[12];
+    short remaining;
+    char pad12[0x20 - 0x12];
+    int state, phase, part;
+    char pad2c[8];
+    int header;
+    char pad38[0x90 - 0x38];
+    unsigned char skip;
+    char pad91[5];
+    short first, second;
+    char pad9a[6];
+    int trim, delay;
+    char pada8[16];
+    __int64 position;
+    char padc0[0xd8 - 0xc0];
+    int done;
+    short blocks;
+    short padde;
+    unsigned stream[(0x1b4 - 0xe0) / 4];
+    int subframe;
+    char pad1b8[0x1f8 - 0x1b8];
+    int (*decode)(struct Decoder_82C32738 *);
+    char pad1fc[0x2b4 - 0x1fc];
+    int status, pad2b8, samples, last, flush;
+} Decoder_82C32738;
+
+extern void fn_82A69BD8(Codec_82C32738 *, int *);
+extern void fn_82A6D378(Decoder_82C32738 *, int);
+extern int fn_82C30370(void *, unsigned, unsigned *);
+extern int fn_82A6BD48(Codec_82C32738 *);
+extern void fn_82A6CD50(void *, unsigned);
+extern int fn_82A75588(void *, unsigned);
+extern int fn_82C306A8(Decoder_82C32738 *, int);
+extern int fn_82C3B0B8(Decoder_82C32738 *);
+
+static __forceinline unsigned logSize(unsigned value)
 {
-  int iVar1;
-  int iVar2;
-  short sVar3;
-  short sVar4;
-  unsigned __int64 uVar5;
-  unsigned int uVar6;
-  short sVar7;
-  int iVar8;
-  unsigned __int64 uVar9;
-  __int64 lVar10;
-  int *piVar11;
-  unsigned __int64 uVar12;
-  unsigned int uVar13;
-  unsigned int uStack_90;
-  int aiStack_8c;
-  
-  iVar1 = *param_1;
-  uVar9 = 0;
-  if ((*(int *)(iVar1 + 0xd8) == 0) || (1 < *(int *)(iVar1 + 0xe4))) {
-    if (*(int *)(iVar1 + 0xb0) == 1) {
-      *(unsigned int *)(iVar1 + 0x17c) = 0;
-    }
-    iVar2 = param_1[0xd];
-    while (iVar2 != 0) {
-      switch(param_1[0xd]) {
-      case 1:
-        if (*(int *)(iVar1 + 600) != 0) {
-          uVar9 = fn_82C30370(param_1 + 0x38,*(unsigned int *)(iVar1 + 0x268),
-                                (unsigned int *)(iVar1 + 0x260));
-          if ((int)uVar9 < 0) {
-            return uVar9;
-          }
-          if (param_1[0xb0] != 0) {
-            fn_82A6CD50(param_1 + 0x38,
-                         (unsigned __int64)*(unsigned int *)(iVar1 + 0x260) - (unsigned __int64)*(unsigned int *)(iVar1 + 0x268));
-          }
-        }
-        param_1[0xd] = 3;
-      case 3:
-        if ((2 < *(int *)(iVar1 + 0x3c)) && (uVar9 = fn_82C306A8(param_1,0), (int)uVar9 < 0)) {
-          return uVar9;
-        }
-        param_1[0x6d] = 0;
-        param_1[0xd] = 4;
-      case 4:
-        uVar9 = fn_82C3B0B8(param_1);
-        if ((int)uVar9 < 0) {
-          return uVar9;
-        }
-        param_1[0xd] = 5;
-      case 5:
-        if (*(int *)(iVar1 + 0x270) != 0) {
-          uVar9 = fn_82C30370(param_1 + 0x38,8,&uStack_90);
-          if ((int)uVar9 < 0) {
-            return uVar9;
-          }
-          *(char *)(iVar1 + 0xc9) = (char)uStack_90;
-        }
-        param_1[0xd] = 6;
-        break;
-      case 2:
-        if ((*(int *)(iVar1 + 0xd8) == 0) || (2 < *(int *)(iVar1 + 0x3c))) {
-          if (2 < *(int *)(iVar1 + 0x3c)) {
-            param_1[0xd] = 1;
-            fn_82A6D378(param_1,0);
-            break;
-          }
-        }
-        else {
-          uVar6 = 0;
-          uVar13 = *(unsigned int *)(iVar1 + 0xe4);
-          while (1 < uVar13) {
-            uVar6 = uVar6 + 1;
-            uVar13 = *(unsigned int *)(iVar1 + 0xe4) >> (uVar6 & 0x3f);
-          }
-          lVar10 = 0;
-          uVar13 = uVar6;
-          while (1 < uVar13) {
-            lVar10 = lVar10 + 1;
-            uVar13 = uVar6 >> ((unsigned int)lVar10 & 0x3f);
-          }
-          uVar12 = lVar10 + 1;
-          piVar11 = param_1 + 0x38;
-          uVar9 = fn_82A75588(piVar11,(uVar12 & 0x7fffffff) << 1);
-          if ((int)uVar9 < 0) {
-            return uVar9;
-          }
-          uVar9 = fn_82C30370(piVar11,uVar12,&uStack_90);
-          if ((int)uVar9 < 0) {
-            return uVar9;
-          }
-          uVar13 = *(unsigned int *)(iVar1 + 0x100);
-          uVar6 = 1 << (uStack_90 & 0x3f);
-          uVar5 = (((unsigned __int64)uVar13 & 0x7fffffff) << 1 | (unsigned __int64)(uVar13 >> 0x1f)) - 1;
-          trapWord(6,(unsigned __int64)uVar6,0);
-          sVar4 = (short)((int)uVar13 / (int)uVar6);
-          trapWord(5,(unsigned __int64)uVar6 & ~uVar5,0xffff);
-          uVar9 = fn_82C30370(piVar11,uVar12,&uStack_90,(int)uVar13 / (int)uVar6,uVar5);
-          if ((int)uVar9 < 0) {
-            return uVar9;
-          }
-          uVar13 = *(unsigned int *)(iVar1 + 0x100);
-          uVar6 = 1 << (uStack_90 & 0x3f);
-          trapWord(6,(unsigned __int64)uVar6,0);
-          sVar3 = (short)((int)uVar13 / (int)uVar6);
-          trapWord(5,(unsigned __int64)uVar6 &
-                     ~((((unsigned __int64)uVar13 & 0x7fffffff) << 1 | (unsigned __int64)(uVar13 >> 0x1f)) - 1),
-                   0xffff);
-          if (((((int)sVar4 < *(int *)(iVar1 + 0xec)) || ((int)uVar13 < (int)sVar4)) ||
-              ((int)sVar3 < *(int *)(iVar1 + 0xec))) || ((int)uVar13 < (int)sVar3)) {
-            return 0xffffffff80040002;
-          }
-          if (*(short *)(iVar1 + 0x22) != 0) {
-            iVar2 = 0;
-            do {
-              iVar8 = iVar2 * 0x6f0 + *(int *)(iVar1 + 0x140);
-              sVar7 = (short)iVar2 + 1;
-              iVar2 = (int)sVar7;
-              *(short *)(*(int *)(*(int *)(iVar8 + 0x1a8) + 8) + -2) = sVar4;
-              **(unsigned short **)(iVar8 + 0x1a8) = 0;
-              **(short **)(*(int *)(iVar8 + 0x1a8) + 8) = sVar3;
-              **(unsigned short **)(*(int *)(iVar8 + 0x1a8) + 0xc) = 0;
-              **(short **)(iVar8 + 0x1a8) = **(short **)(iVar8 + 0x1a8) + 1;
-            } while ((int)sVar7 < (int)(unsigned int)*(unsigned short *)(iVar1 + 0x22));
-          }
-        }
-        param_1[0xd] = 0xb;
-        break;
-      case 6:
-        uStack_90 = 0;
-        if (2 < *(int *)(iVar1 + 0x3c)) {
-          *(unsigned int *)(iVar1 + 0x174) = 0;
-          uVar9 = fn_82C30370(param_1 + 0x38,1,&uStack_90);
-          if ((int)uVar9 < 0) {
-            return uVar9;
-          }
-          if (uStack_90 != 0) {
-            param_1[0xd] = 7;
-            break;
-          }
-        }
-        param_1[0xd] = 0xb;
-        break;
-      case 7:
-        uVar9 = fn_82C30370(param_1 + 0x38,1,&uStack_90);
-        if ((int)uVar9 < 0) {
-          return uVar9;
-        }
-        *(unsigned int *)(iVar1 + 0x174) = uStack_90;
-        param_1[0xd] = ((unsigned int)LZCOUNT(uStack_90) >> 5) + 8;
-        break;
-      case 8:
-        lVar10 = 0;
-        uVar13 = *(unsigned int *)(iVar1 + 0xfc);
-        while (1 < uVar13) {
-          lVar10 = lVar10 + 1;
-          uVar13 = *(unsigned int *)(iVar1 + 0xfc) >> ((unsigned int)lVar10 & 0x3f);
-        }
-        uStack_90 = 0;
-        uVar9 = fn_82C30370(param_1 + 0x38,lVar10,&uStack_90);
-        if ((int)uVar9 < 0) {
-          return uVar9;
-        }
-        *(unsigned int *)(iVar1 + 0x178) = uStack_90;
-        param_1[0xd] = 9;
-        break;
-      case 9:
-        uVar9 = fn_82C30370(param_1 + 0x38,1,&uStack_90);
-        if ((int)uVar9 < 0) {
-          return uVar9;
-        }
-        param_1[0xd] = ((unsigned int)LZCOUNT(uStack_90) >> 5) + 10;
-        break;
-      case 10:
-        lVar10 = 0;
-        uVar13 = *(unsigned int *)(iVar1 + 0xfc);
-        while (1 < uVar13) {
-          lVar10 = lVar10 + 1;
-          uVar13 = *(unsigned int *)(iVar1 + 0xfc) >> ((unsigned int)lVar10 & 0x3f);
-        }
-        uStack_90 = 0;
-        uVar9 = fn_82C30370(param_1 + 0x38,lVar10,&uStack_90);
-        if ((int)uVar9 < 0) {
-          return uVar9;
-        }
-        *(unsigned int *)(iVar1 + 0x17c) = uStack_90;
-        param_1[0xd] = 0xb;
-        break;
-      case 0xb:
-        if (((2 < *(int *)(iVar1 + 0x3c)) && (param_1[0x28] != 0)) && (param_1[0x29] == 0)) {
-          iVar2 = fn_82A6BD48(iVar1);
-          lVar10 = (__int64)iVar2;
-          if (*(__int64 *)(param_1 + 0x2e) < lVar10) {
-LAB_82c32cfc:
-            param_1[0x2e] = 0;
-            param_1[0x2f] = 0;
-          }
-          else {
-            uVar13 = *(unsigned int *)(iVar1 + 0x17c);
-            if ((uVar13 == 0) || (*(int *)(iVar1 + 0xb0) == 1)) {
-              *(__int64 *)(param_1 + 0x2e) = *(__int64 *)(param_1 + 0x2e) - lVar10;
-            }
-            else {
-              if (*(int *)(iVar1 + 0x1bc) == 0) {
-                if (*(int *)(iVar1 + 0x1c0) != 0) {
-                  uVar13 = uVar13 << (*(unsigned int *)(iVar1 + 0x1c8) & 0x3f);
-                }
-              }
-              else {
-                uVar13 = uVar13 >> (*(unsigned int *)(iVar1 + 0x1c8) & 0x3f);
-              }
-              fn_82A69BD8(iVar1,&aiStack_8c);
-              if (*(int *)(iVar1 + 0x184) < *(int *)(iVar1 + 0x188)) {
-                aiStack_8c = (*(int *)(iVar1 + 0x184) - *(int *)(iVar1 + 0x188)) + aiStack_8c;
-              }
-              if ((int)uVar13 <= aiStack_8c) {
-                if ((int)(aiStack_8c - uVar13) < iVar2) {
-                  *(__int64 *)(param_1 + 0x2e) =
-                       *(__int64 *)(param_1 + 0x2e) - (__int64)(int)(aiStack_8c - uVar13);
-                }
-                else {
-                  *(__int64 *)(param_1 + 0x2e) = *(__int64 *)(param_1 + 0x2e) - lVar10;
-                }
-              }
-              if (*(__int64 *)(param_1 + 0x2e) < 0) goto LAB_82c32cfc;
-            }
-          }
-          param_1[0x28] = 0;
-        }
-        param_1[0xd] = 0;
-      }
-      iVar2 = param_1[0xd];
-    }
-    if (*(int *)(iVar1 + 0xb0) == 1) {
-      *(int *)(iVar1 + 0x180) = *(int *)(iVar1 + 0x100) - *(int *)(iVar1 + 0x17c);
-    }
-  }
-  else {
-    uVar9 = 0xffffffff80040002;
-  }
-  return uVar9;
+    unsigned n = 0;
+    while ((value >> n) > 1)
+        ++n;
+    return n;
 }
 
+int fn_82C32738(Decoder_82C32738 *self)
+{
+    Codec_82C32738 *c = self->codec;
+    int hr = 0;
+    unsigned value, bitsToRead;
+    int samples;
+    if (c->variable && c->divisions <= 1) {
+        hr = 0x80040002;
+        goto done;
+    }
+    if (c->lossless == 1)
+        c->end = 0;
+    /* A short read leaves the current header stage available for the next call. */
+    while (self->header) {
+        switch (self->header) {
+        case 2:
+            if (c->variable && c->version <= 2) {
+                unsigned bits = logSize(logSize(c->divisions)) + 1;
+                short prev, cur, i;
+                hr = fn_82A75588(self->stream, bits * 2);
+                if (hr < 0)
+                    goto done;
+                hr = fn_82C30370(self->stream, bits, &value);
+                if (hr < 0)
+                    goto done;
+                prev = (short)(c->frameSize / (1 << value));
+                hr = fn_82C30370(self->stream, bits, &value);
+                if (hr < 0)
+                    goto done;
+                cur = (short)(c->frameSize / (1 << value));
+                if (prev < c->minimum || prev > c->frameSize || cur < c->minimum || cur > c->frameSize)
+                    return 0x80040002;
+                for (i = 0; i < c->channels; ++i) {
+                    Channel_82C32738 *ch = &c->channel[i];
+                    ch->window->lengths[-1] = prev;
+                    ch->window->count = 0;
+                    ch->window->lengths[0] = cur;
+                    ch->window->starts[0] = 0;
+                    ++ch->window->count;
+                }
+                self->header = 11;
+                break;
+            } else if (c->version > 2) {
+                self->header = 1;
+                fn_82A6D378(self, 0);
+                break;
+            }
+            self->header = 11;
+            break;
+        case 1:
+            if (c->hasLength) {
+                hr = fn_82C30370(self->stream, c->lengthBits, &c->length);
+                if (hr < 0)
+                    goto done;
+                if (self->last)
+                    fn_82A6CD50(self->stream, c->length - c->lengthBits);
+            }
+            self->header = 3;
+        case 3:
+            if (c->version > 2) {
+                hr = fn_82C306A8(self, 0);
+                if (hr < 0)
+                    goto done;
+            }
+            self->subframe = 0;
+            self->header = 4;
+        case 4:
+            hr = fn_82C3B0B8(self);
+            if (hr < 0)
+                goto done;
+            self->header = 5;
+        case 5:
+            if (c->hasScale) {
+                hr = fn_82C30370(self->stream, 8, &value);
+                if (hr < 0)
+                    goto done;
+                c->scale = (unsigned char)value;
+            }
+            self->header = 6;
+            break;
+        case 6:
+            value = 0;
+            if (c->version > 2) {
+                c->hasStart = 0;
+                hr = fn_82C30370(self->stream, 1, &value);
+                if (hr < 0)
+                    goto done;
+            }
+            if (!value)
+                self->header = 11;
+            else
+                self->header = 7;
+            break;
+        case 7:
+            hr = fn_82C30370(self->stream, 1, &value);
+            if (hr < 0)
+                goto done;
+            c->hasStart = value;
+            self->header = value ? 8 : 9;
+            break;
+        case 8:
+            bitsToRead = logSize(c->blockSize);
+            value = 0;
+            hr = fn_82C30370(self->stream, bitsToRead, &value);
+            if (hr < 0)
+                goto done;
+            c->start = value;
+            self->header = 9;
+            break;
+        case 9:
+            hr = fn_82C30370(self->stream, 1, &value);
+            if (hr < 0)
+                goto done;
+            self->header = value ? 10 : 11;
+            break;
+        case 10:
+            bitsToRead = logSize(c->blockSize);
+            value = 0;
+            hr = fn_82C30370(self->stream, bitsToRead, &value);
+            if (hr < 0)
+                goto done;
+            c->end = value;
+            self->header = 11;
+            break;
+        case 11:
+            if (c->version > 2 && self->trim && !self->delay) {
+                int length = fn_82A6BD48(c);
+                if (length <= self->position) {
+                    if (c->end && c->lossless != 1) {
+                        int end = c->down ? c->end >> c->shift : c->up ? c->end << c->shift : c->end;
+                        fn_82A69BD8(c, &samples);
+                        if (c->writePos > c->readPos)
+                            samples -= c->writePos - c->readPos;
+                        if (samples >= end) {
+                            if (samples - end < length)
+                                self->position -= samples - end;
+                            else
+                                self->position -= length;
+                        }
+                        if (self->position < 0) {
+                            self->position = 0;
+                        }
+                    } else
+                        self->position -= length;
+                } else
+                    self->position = 0;
+                self->trim = 0;
+            }
+            self->header = 0;
+            break;
+        }
+    }
+    if (c->lossless == 1)
+        c->available = c->frameSize - c->end;
+done:
+    return hr;
+}

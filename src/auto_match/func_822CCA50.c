@@ -1,161 +1,101 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_822CCD90();
-extern int fn_82507908();
-extern int fn_82526A20();
-extern int fn_82552720();
-extern int fn_82552D10();
-extern int fn_825619C0();
-extern unsigned int lbl_82192438[];
-extern unsigned int lbl_82196750[];
-extern unsigned int lbl_83280B88[];
-extern float ltcg_pool_0_0f;
-
-void fn_822CCA50(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1)
+static __forceinline float length3(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack_buf[320];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f13, f31;
-    __vector4 v0, v1, v2, v3, v8, v9, v10, v11, v12, v13, v58, v59, v77;
+    __vector4 d = __vmsum3fp(v, v);
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 inv = __vrsqrtefp(d);
+    __vector4 zero = __vcmpeqfp(d, __vspltisw(0));
+    __vector4 error = __vnmsubfp(__vmulfp(d, half), __vmulfp(inv, inv), half);
+    inv = __vmaddfp(inv, error, inv);
+    v = __vsel(__vmulfp(d, inv), d, zero);
+    return v.x;
+}
 
-    *(double *)((stack + (-72))) = (double)(f31);
-    r30 = r3;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r29 = r4;
-    f31 = f1;
-    r25 = r6;
-    if (((r3) == (0))) goto L_822CCAF8;
-    r11 = (r7 & 0xFFu);
-    if (((r11) != (0))) goto L_822CCA98;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    f13 = (double)(*(const float *)(((char *)(r30) + (12))));
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    if (((f13) != (f0))) goto L_822CCAF8;
-L_822CCA98:
-    r4 = r29;
-    r3 = (unsigned int)fn_82507908(r3, r4);
-    r11 = (unsigned int)&lbl_83280B88;
-    r10 = (unsigned int)&lbl_82196750;
-    r31 = r3;
-    r26 = 16;
-    r28 = (unsigned int)&lbl_83280B88;
-    r27 = (unsigned int)&lbl_82196750;
-    if (((r31) != (0))) goto L_822CCBBC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (88))));
-    if (((r11) == (0))) goto L_822CCAF8;
-    r8 = 0;
-    r7 = r30 + (92);
-L_822CCAD0:
-    r4 = r29;
-    r3 = r7;
-    r3 = (unsigned int)fn_82526A20(r3, r4);
-    if (((r3) == (0))) goto L_822CCB08;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (88))));
-    r8 = r8 + (1);
-    r7 = r7 + (140);
-    if (((r8) < (r11))) goto L_822CCAD0;
-L_822CCAF8:
-    r3 = 0;
-L_822CCAFC:
-    f31 = (double)(*(const double *)((stack + (-72))));
-    return;
-L_822CCB08:
-    r11 = (unsigned int)((int)r8 * (140));
-    r11 = r11 + r30;
-    r31 = r11 + (92);
-    if (((r31) == (0))) goto L_822CCAF8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-    v58 = *(const __vector4 *)(r11);
-    if (((r3) == (0))) goto L_822CCB40;
-    r4 = ((unsigned int)stack) + (80);
-    v59 = *(const __vector4 *)(((const char *)(r3) + (int)(r26)));
-    r3 = (unsigned int)fn_825619C0(r3, r4);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-    goto L_822CCB50;
-L_822CCB40:
-    r11 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r27);
-    v59 = v77;
-    *(__vector4 *)(r11) = v0;
-L_822CCB50:
-    v0 = __vsubfp(v58, v59);
-    v13 = __vspltisw(0x1);
-    v11 = __vspltisw(0x0);
-    r11 = (unsigned int)&lbl_82192438;
-    r10 = ((unsigned int)stack) + (96);
-    r11 = (unsigned int)&lbl_82192438;
-    v10 = __vcfsx(v13, 0x1);
-    f0 = (double)(*(const float *)(((char *)(r11) + (72))));
-    v8 = __vmsum3fp(v0, v0);
-    v0 = __vrsqrtefp(v8);
-    v9 = __vcmpeqfp(v8, v11);
-    v12 = __vmulfp(v8, v10);
-    v11 = __vmulfp(v0, v0);
-    v10 = __vnmsubfp(v12, v11, v10);
-    v0 = __vmaddfp(v0, v10, v0);
-    v0 = __vmulfp(v8, v0);
-    v12 = __vsel(v0, v8, v9);
-    *(__vector4 *)(r10) = v12;
-    f13 = (double)(*(const float *)((stack + (96))));
-    if (((f13) >= (f0))) goto L_822CCBAC;
-    r31 = r31 + (128);
-    goto L_822CCBB0;
-L_822CCBAC:
-    r31 = r31 + (132);
-L_822CCBB0:
-    if (((r31) == (0))) goto L_822CCAF8;
-    goto L_822CCBC0;
-L_822CCBBC:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-L_822CCBC0:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (32))));
-    r29 = r30 + (32);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (36))));
-    if (((r11) == (r10))) goto L_822CCC48;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    r10 = ((unsigned int)stack) + (96);
-    r9 = (r25 & 0xFFu);
-    v58 = *(const __vector4 *)(r11);
-    *(__vector4 *)(r10) = v58;
-    if (((r9) == (0))) goto L_822CCC30;
-    if (((r3) == (0))) goto L_822CCC0C;
-    r4 = ((unsigned int)stack) + (80);
-    v59 = *(const __vector4 *)(((const char *)(r3) + (int)(r26)));
-    r3 = (unsigned int)fn_825619C0(r3, r4);
-    r11 = ((unsigned int)stack) + (80);
-    v3 = *(const __vector4 *)(r11);
-    goto L_822CCC14;
-L_822CCC0C:
-    v3 = *(const __vector4 *)(r27);
-    v59 = v77;
-L_822CCC14:
-    v2 = v59;
-    r3 = ((unsigned int)stack) + (80);
-    v1 = v58;
-    r3 = (unsigned int)fn_822CCD90(r3, r4);
-    r11 = ((unsigned int)stack) + (96);
-    v0 = *(const __vector4 *)(r3);
-    *(__vector4 *)(r11) = v0;
-L_822CCC30:
-    r6 = r29;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r31;
-    r3 = (unsigned int)fn_82552D10(r3, r4, r5);
-    goto L_822CCC68;
-L_822CCC48:
-    r9 = 0;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    r7 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r6 = 0;
-    r5 = r31;
-    r4 = r30 + (16);
-    r3 = (unsigned int)fn_82552720(r3, r4, r5, r6, r7, r8, r9);
-L_822CCC68:
-    *(float *)(((char *)(r30) + (12))) = (float)(f31);
-    r3 = 1;
-    goto L_822CCAFC;
+typedef struct {
+    char name[128];
+    unsigned int nearId, farId;
+    int extra;
+} Cue_822CCA50;
+
+typedef struct {
+    char pad[8];
+    void *device;
+    float volume;
+    char handle[12];
+    void *bank;
+    void *begin, *end;
+    char gap[12];
+    __vector4 *position;
+    char gap38[32];
+    unsigned count;
+    Cue_822CCA50 cues[1];
+} Sound_822CCA50;
+
+typedef struct {
+    char pad[16];
+    __vector4 position;
+} Listener_822CCA50;
+
+extern Listener_822CCA50 *lbl_83280B88[];
+extern const __vector4 lbl_82196750;
+extern void fn_825619C0(Listener_822CCA50 *, __vector4 *);
+extern unsigned int *fn_82507908(void *, const char *);
+extern int fn_82526A20(const char *, const char *);
+extern __vector4 *fn_822CCD90(__vector4 *, __vector4, __vector4, __vector4);
+extern void fn_82552D10(void *, unsigned int *, __vector4 *, void *);
+extern void fn_82552720(void *, void *, unsigned int *, int, int, __vector4 *, int);
+
+static __forceinline __vector4 listenerPosition(__vector4 *orientation)
+{
+    Listener_822CCA50 *listener = lbl_83280B88[4];
+    if (listener) {
+        __vector4 pos = listener->position;
+        fn_825619C0(listener, orientation);
+        return pos;
+    }
+    *orientation = lbl_82196750;
+    return __VMXGetReg(77);
+}
+
+unsigned char fn_822CCA50(Sound_822CCA50 *sound, const char *name, float volume, unsigned char relative,
+                          unsigned char force)
+{
+    unsigned int *id;
+    if (!sound->bank || (!force && sound->volume != 0.0f))
+        return 0;
+    id = fn_82507908(sound->bank, name);
+    if (!id) {
+        unsigned i;
+        Cue_822CCA50 *cue = 0;
+        __vector4 pos, listener, orientation;
+        if (!sound->count)
+            return 0;
+        i = 0;
+        do {
+            if (!fn_82526A20(sound->cues[i].name, name)) {
+                cue = &sound->cues[i];
+                break;
+            }
+        } while (++i < sound->count);
+        if (!cue)
+            return 0;
+        pos = *sound->position;
+        listener = listenerPosition(&orientation);
+        id = length3(__vsubfp(pos, listener)) < 5.0f ? &cue->nearId : &cue->farId;
+        if (!id)
+            return 0;
+    }
+    if (sound->begin != sound->end) {
+        __vector4 pos = *sound->position;
+        if (relative) {
+            __vector4 direction;
+            __vector4 listener = listenerPosition(&direction);
+            pos = *fn_822CCD90(&direction, pos, listener, direction);
+        }
+        fn_82552D10(sound->device, id, &pos, &sound->begin);
+    } else
+        fn_82552720(sound->device, sound->handle, id, 0, 0, sound->position, 0);
+    sound->volume = volume;
+    return 1;
 }

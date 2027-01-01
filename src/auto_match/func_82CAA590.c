@@ -1,153 +1,52 @@
-extern int fn_82F42F10();
-extern unsigned int uStack0000001c;
-extern unsigned int uStack00000024;
-extern unsigned int uStack0000003c;
-extern unsigned int uStack00000044;
-extern unsigned int uStack_a0;
 
 
-void fn_82CAA590(unsigned char *param_1,unsigned int param_2,unsigned int param_3,unsigned __int64 param_4,unsigned __int64 param_5,
-                  unsigned __int64 param_6,unsigned __int64 param_7,unsigned int param_8)
+extern void fn_82F42F10(unsigned char *, const unsigned char *, int *, int, int);
 
+static __forceinline void expandColumn(unsigned char *destination, const unsigned char *column, int *tmp,
+                                       int height, int stride)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  unsigned char bVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned char *pbVar7;
-  unsigned __int64 uVar6;
-  unsigned char *pbVar8;
-  unsigned int *puVar9;
-  int iVar10;
-  unsigned int uVar11;
-  unsigned char *pbVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  int iVar17;
-  unsigned char *pbVar18;
-  unsigned __int64 uVar19;
-  unsigned __int64 uVar20;
-  unsigned char *pbVar21;
-  unsigned char *pbVar22;
-  __int64 lVar23;
-  unsigned __int64 uVar24;
-  unsigned int uStack0000001c;
-  unsigned int uStack00000024;
-  unsigned int uStack0000003c;
-  unsigned int uStack00000044;
-  unsigned int *in_stack_0000005c;
-  unsigned int uStack_a0;
-  
-  uStack0000003c = (unsigned int)param_6;
-  uStack00000044 = (unsigned int)param_7;
-  uStack_a0 = (unsigned int)param_4;
-  uVar19 = param_6;
-  uVar20 = param_7;
-  if (0 < (int)uStack_a0) {
-    uVar5 = param_8 & 0x7fffffff;
-    iVar13 = param_8 * 2;
-    iVar4 = (int)param_5;
-    iVar10 = param_8 * 4 + uVar5 * -2;
-    iVar17 = (int)(param_5 - 2) * param_8;
-    iVar14 = (int)(param_5 - 4);
-    iVar16 = iVar14 * param_8;
-    iVar15 = (iVar4 + -6) * param_8;
-    pbVar18 = param_1 + iVar13;
-    do {
-      pbVar7 = pbVar18 + iVar10;
-      pbVar8 = pbVar18 + param_8 * 6 + uVar5 * -2;
-      *in_stack_0000005c =
-           (int)(((unsigned int)*param_1 * 0x22 - ((unsigned int)*pbVar18 + (unsigned int)*pbVar18 * 2)) +
-                 (unsigned int)pbVar18[iVar10] + 0x10) >> 5;
-      in_stack_0000005c[1] =
-           (int)((unsigned int)*param_1 * 0x19 + ((unsigned int)*pbVar18 * 8 - (unsigned int)*pbVar18) + 0x10) >> 5;
-      in_stack_0000005c[2] =
-           (int)(((unsigned int)*param_1 * 2 - (unsigned int)pbVar18[iVar10]) * 3 + (unsigned int)*pbVar18 * 0x1c +
-                 (unsigned int)*pbVar8 + 0x10) >> 5;
-      uVar11 = (((unsigned int)pbVar18[iVar10] * 3 + (unsigned int)*pbVar18 * 0xe) - (unsigned int)*param_1) + 8;
-      in_stack_0000005c[3] = (int)(uVar11 * 2 | uVar11 >> 0x1f) >> 5;
-      if (4 < iVar14) {
-        lVar23 = ((param_5 - 9 & 0xffffffff) >> 1) + 1;
-        puVar9 = in_stack_0000005c + 3;
-        pbVar21 = param_1 + uVar5 * -2;
-        pbVar22 = param_1 + param_8 * 8 + uVar5 * -2;
-        pbVar12 = pbVar18;
-        do {
-          pbVar22 = pbVar22 + iVar13;
-          puVar9[1] = (int)(((unsigned int)*pbVar12 * 2 - (unsigned int)*pbVar8) * 3 + (unsigned int)*pbVar7 * 0x1c +
-                            (unsigned int)*pbVar22 + 0x10) >> 5;
-          bVar1 = *pbVar12;
-          pbVar12 = pbVar12 + iVar13;
-          bVar2 = *pbVar7;
-          pbVar7 = pbVar7 + iVar13;
-          pbVar21 = pbVar21 + iVar13;
-          bVar3 = *pbVar8;
-          pbVar8 = pbVar8 + iVar13;
-          puVar9 = puVar9 + 2;
-          *puVar9 = (int)(((unsigned int)bVar3 * 2 - (unsigned int)bVar1) * 3 + (unsigned int)bVar2 * 0x1c + (unsigned int)*pbVar21
-                         + 0x10) >> 5;
-          lVar23 = lVar23 + -1;
-        } while (lVar23 != 0);
-        param_4 = (unsigned __int64)uStack_a0;
-        uVar19 = param_6 & 0xffffffff;
-        uVar20 = param_7 & 0xffffffff;
-      }
-      uVar11 = (((unsigned int)param_1[iVar15] * 3 + (unsigned int)param_1[iVar16] * 0xe) - (unsigned int)param_1[iVar17]) +
-               8;
-      *(int *)((int)((param_5 - 4 & 0xffffffff) << 2) + (int)in_stack_0000005c) =
-           (int)(uVar11 * 2 | uVar11 >> 0x1f) >> 5;
-      *(int *)((int)((param_5 - 3 & 0xffffffff) << 2) + (int)in_stack_0000005c) =
-           (int)(((unsigned int)param_1[iVar17] * 2 - (unsigned int)param_1[iVar15]) * 3 +
-                 (unsigned int)param_1[(iVar4 + -8) * param_8] + (unsigned int)param_1[iVar16] * 0x1c + 0x10) >> 5;
-      *(int *)((int)((param_5 - 2 & 0xffffffff) << 2) + (int)in_stack_0000005c) =
-           (int)((unsigned int)param_1[iVar17] * 0x19 + ((unsigned int)param_1[iVar16] * 8 - (unsigned int)param_1[iVar16])
-                + 0x10) >> 5;
-      *(int *)((int)in_stack_0000005c + (int)((param_5 & 0xffffffff) << 2) + -4) =
-           (int)(((unsigned int)param_1[iVar17] * 0x22 - ((unsigned int)param_1[iVar16] + (unsigned int)param_1[iVar16] * 2)
-                 ) + (unsigned int)param_1[iVar15] + 0x10) >> 5;
-      if (0 < iVar4) {
-        pbVar7 = param_1 + -param_8;
-        uVar24 = param_5;
-        puVar9 = in_stack_0000005c;
-        do {
-          uVar11 = *puVar9;
-          if (0xff < uVar11) {
-            uVar11 = 0xffffffffU - ((int)uVar11 >> 0x1f) & 0xff;
-          }
-          puVar9 = puVar9 + 1;
-          pbVar7 = pbVar7 + param_8;
-          *pbVar7 = (unsigned char)uVar11;
-          uVar24 = uVar24 - 1;
-        } while (uVar24 != 0);
-      }
-      param_4 = param_4 - 1;
-      param_1 = param_1 + 1;
-      uStack_a0 = (unsigned int)param_4;
-      pbVar18 = pbVar18 + 1;
-    } while (param_4 != 0);
-  }
-  if (0 < (int)uVar19) {
-    uVar6 = (unsigned __int64)param_2;
-    uVar24 = uVar19;
-    uStack0000001c = param_2;
-    uStack00000024 = param_3;
-    do {
-      lVar23 = fn_82F42F10(uVar6,uVar6,in_stack_0000005c,uVar20);
-      uVar24 = uVar24 - 1;
-      uVar6 = lVar23 + 1;
-    } while (uVar24 != 0);
-    if (0 < (int)uVar19) {
-      uVar24 = (unsigned __int64)uStack00000024;
-      do {
-        lVar23 = fn_82F42F10(uVar24,uVar24,in_stack_0000005c,uVar20);
-        uVar19 = uVar19 - 1;
-        uVar24 = lVar23 + 1;
-      } while (uVar19 != 0);
+    int last = height - 4;
+    int i;
+
+    tmp[0] = (34 * column[0] - 3 * column[stride * 2] + column[stride * 4] + 16) >> 5;
+    tmp[1] = (25 * column[0] + 7 * column[stride * 2] + 16) >> 5;
+    tmp[2] =
+        (3 * (2 * column[0] - column[stride * 4]) + 28 * column[stride * 2] + column[stride * 6] + 16) >> 5;
+    tmp[3] = (2 * (3 * column[stride * 4] + 14 * column[stride * 2] - column[0] + 8)) >> 5;
+    for (i = 4; i < last; i += 2) {
+        tmp[i] = (3 * (2 * column[(i - 2) * stride] - column[(i + 2) * stride]) + 28 * column[i * stride] +
+                  column[(i + 4) * stride] + 16) >>
+                 5;
+        tmp[i + 1] = (3 * (2 * column[(i + 2) * stride] - column[(i - 2) * stride]) +
+                      28 * column[i * stride] + column[(i - 4) * stride] + 16) >>
+                     5;
     }
-  }
-  return;
+    tmp[last] = (2 * (3 * column[(height - 6) * stride] + 14 * column[(height - 4) * stride] -
+                      column[(height - 2) * stride] + 8)) >>
+                5;
+    tmp[height - 3] = (3 * (2 * column[(height - 2) * stride] - column[(height - 6) * stride]) +
+                       28 * column[(height - 4) * stride] + column[(height - 8) * stride] + 16) >>
+                      5;
+    tmp[height - 2] = (25 * column[(height - 2) * stride] + 7 * column[(height - 4) * stride] + 16) >> 5;
+    tmp[height - 1] = (34 * column[(height - 2) * stride] - 3 * column[(height - 4) * stride] +
+                       column[(height - 6) * stride] + 16) >>
+                      5;
+    for (i = 0; i < height; i++) {
+        int v = tmp[i];
+        if ((unsigned)v > 255)
+            v = v < 0 ? 0 : 255;
+        destination[i * stride] = (unsigned char)v;
+    }
 }
 
+void fn_82CAA590(unsigned char *y, unsigned char *u, unsigned char *v, int width, int height, int chromaWidth,
+                 int chromaHeight, int stride, int chromaStride, int *tmp)
+{
+    int i;
+    for (i = 0; i < width; i++, y++)
+        expandColumn(y, y, tmp, height, stride);
+    for (i = 0; i < chromaWidth; i++, u++)
+        fn_82F42F10(u, u, tmp, chromaHeight, chromaStride);
+    for (i = 0; i < chromaWidth; i++, v++)
+        fn_82F42F10(v, v, tmp, chromaHeight, chromaStride);
+}

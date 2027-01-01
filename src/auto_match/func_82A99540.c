@@ -1,287 +1,224 @@
-extern unsigned int *auStack_100;
-extern unsigned int *auStack_110;
-extern unsigned int *auStack_200;
-extern unsigned int *auStack_290;
-extern int fn_8265C940();
-extern int fn_8265C990();
-extern int fn_82A976B8();
-extern int fn_82AA8998();
-extern int fn_82AA89B8();
-extern int fn_82AA8A98();
-extern int fn_82AA8B50();
-extern int fn_82AA8BD0();
-extern int fn_82AA8D50();
-extern int fn_82AAB5D8();
-extern int fn_82AABB18();
-extern int fn_82AABFE0();
-extern int fn_82AAC0C8();
-extern int fn_82D7E470();
-extern unsigned int iStack_198;
-extern unsigned int iStack_1b4;
-extern unsigned int iStack_1b8;
-extern unsigned int iStack_1dc;
-extern unsigned int iStack_1ec;
-extern unsigned int iStack_260;
-extern unsigned int iStack_264;
-extern unsigned int iStack_268;
-extern unsigned int iStack_26c;
-extern unsigned int iStack_274;
-extern unsigned int iStack_f4;
-extern unsigned int iStack_f8;
-extern unsigned int lbl_821A7F10;
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_1a6;
-extern unsigned int uStack_1a8;
-extern unsigned int uStack_1c2;
-extern unsigned int uStack_240;
-extern unsigned int uStack_244;
-extern unsigned int uStack_248;
-extern unsigned int uStack_270;
-extern unsigned int uStack_ee;
+extern void *memset(void *, int, unsigned);
 
+typedef struct {
+    int x, y;
+} Point_82A99540;
 
-unsigned __int64
-fn_82A99540(__int64 param_1,__int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-             unsigned __int64 param_5,int *param_6,unsigned __int64 param_7,unsigned __int64 param_8)
+typedef struct {
+    int left, top, right, bottom;
+} Rect_82A99540;
 
+typedef struct {
+    void *data;
+    int pitch, width, height;
+    unsigned short channels, flag;
+    int extra;
+} Level_82A99540;
+
+typedef struct {
+    int cropped, y, x, width, height;
+    char pad14[0x14];
+    int mode, flags, scaled, enabled[5];
+    Level_82A99540 *levels[5];
+    char pad5c[0x14];
+} Options_82A99540;
+
+typedef struct {
+    char pad0[8];
+    unsigned short magic;
+    char padA[10];
+    unsigned images;
+    char pad18[12];
+    unsigned nameSize;
+    char pad28[0x16];
+    unsigned short flags;
+    char pad40[8];
+    int height, width;
+    char pad50[8];
+    unsigned short encoding, bits, channels;
+    char pad5e[10];
+    unsigned commentSize;
+    char pad6c[0x74];
+    Options_82A99540 *options;
+    Level_82A99540 *output;
+    void *scratch;
+} Decoder_82A99540;
+
+extern int fn_82AA8998(const void *, unsigned, Decoder_82A99540 *);
+extern int fn_82AA89B8(Decoder_82A99540 *);
+extern char *fn_8265C940(unsigned, unsigned);
+extern void fn_8265C990(char *, unsigned);
+extern int fn_82AA8A98(Decoder_82A99540 *, char *);
+extern int fn_82AA8B50(Decoder_82A99540 *, int *);
+extern int fn_82AA8BD0(Decoder_82A99540 *, int);
+extern int fn_82AA8D50(Decoder_82A99540 *, char *, int);
+extern int fn_82AABB18(Decoder_82A99540 *);
+extern int fn_82AAB5D8(Decoder_82A99540 *);
+extern void fn_82AABFE0(Decoder_82A99540 *);
+extern int fn_82D7E470(Decoder_82A99540 *);
+extern int fn_82AAC0C8(char *, unsigned, Level_82A99540 *, unsigned short);
+extern int fn_82A976B8(char *, unsigned, int, int, int, Point_82A99540 *, char *, unsigned, int,
+                       Rect_82A99540 *, int, float);
+extern unsigned char lbl_821A7F10[];
+#define FAILED_DECODE ((int)0x80004005)
+#define NO_MEMORY ((int)0x8007000e)
+
+int fn_82A99540(char *dest, unsigned pitch, int width, int height, int format, Point_82A99540 *origin,
+                const void *data, unsigned size, Rect_82A99540 *crop, unsigned mip)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  unsigned char *puVar6;
-  int *piVar7;
-  unsigned __int64 uVar8;
-  unsigned int uVar9;
-  __int64 lVar10;
-  __int64 lVar11;
-  int *in_stack_00000054;
-  int in_stack_0000005c;
-  unsigned int auStack_290 [2];
-  int aiStack_288 [5];
-  int iStack_274;
-  unsigned int uStack_270;
-  int iStack_26c;
-  int iStack_268;
-  int iStack_264;
-  int iStack_260;
-  unsigned int uStack_248;
-  unsigned int uStack_244;
-  unsigned int uStack_240;
-  int aiStack_23c [15];
-  unsigned char auStack_200 [8];
-  short sStack_1f8;
-  int iStack_1ec;
-  int iStack_1dc;
-  unsigned short uStack_1c2;
-  int iStack_1b8;
-  int iStack_1b4;
-  unsigned short uStack_1a8;
-  unsigned short uStack_1a6;
-  short sStack_1a4;
-  int iStack_198;
-  unsigned int *puStack_120;
-  unsigned char *puStack_11c;
-  unsigned char *puStack_118;
-  unsigned char auStack_110 [16];
-  unsigned char auStack_100 [8];
-  int iStack_f8;
-  int iStack_f4;
-  short sStack_f0;
-  unsigned short uStack_ee;
-  
-  uVar8 = 0;
-  if (param_6 == (int *)0x0) {
-    aiStack_288[0] = 0;
-    param_6 = aiStack_288;
-    aiStack_288[1] = 0;
-  }
-  iStack_26c = 0;
-  iStack_264 = 0;
-  iStack_268 = 0;
-  iStack_260 = 0;
-  puStack_120 = &uStack_270;
-  aiStack_23c[1] = 0;
-  aiStack_23c[2] = 0;
-  aiStack_23c[3] = 0;
-  aiStack_23c[4] = 0;
-  uStack_248 = 4;
-  uStack_244 = 7;
-  aiStack_23c[in_stack_0000005c] = 1;
-  uStack_240 = (unsigned int)(in_stack_0000005c != 0);
-  if (in_stack_00000054 != (int *)0x0) {
-    iStack_268 = *in_stack_00000054;
-    iStack_26c = in_stack_00000054[1];
-    iStack_264 = in_stack_00000054[2] - iStack_268;
-    iStack_260 = in_stack_00000054[3] - iStack_26c;
-  }
-  uStack_270 = (unsigned int)(in_stack_00000054 != (int *)0x0);
-  puStack_118 = auStack_110;
-  iVar1 = fn_82AA8998(param_7,param_8,auStack_200);
-  if (iVar1 != 0) {
-    return 0xffffffff80004005;
-  }
-  iVar1 = fn_82AA89B8(auStack_200);
-  if (iVar1 != 0) {
-    return 0xffffffff80004005;
-  }
-  if (sStack_1f8 != 0x19a) {
-    return 0xffffffff80004005;
-  }
-  if (iStack_1ec != 1) {
-    return 0xffffffff80004005;
-  }
-  if (iStack_1dc != 0) {
-    iVar1 = fn_8265C940(iStack_1dc,0x24870000);
-    if (iVar1 == 0) {
-      return 0xffffffff8007000e;
-    }
-    iVar2 = fn_82AA8A98(auStack_200,iVar1);
-    if (iVar2 != 0) {
-      return 0xffffffff80004005;
-    }
-    *(unsigned char *)(iVar1 + iStack_1dc + -1) = 0;
-    fn_8265C990(iVar1,0x24870000);
-  }
-  auStack_290[0] = 0;
-  iVar1 = fn_82AA8B50(auStack_200,auStack_290);
-  if (iVar1 != 0) {
-    return 0xffffffff80004005;
-  }
-  iVar1 = fn_82AA8BD0(auStack_200,0);
-  if (iVar1 != 0) {
-    return 0xffffffff80004005;
-  }
-  if (iStack_198 != 0) {
-    iVar1 = fn_8265C940(iStack_198,0x24870000);
-    if (iVar1 == 0) {
-      return 0xffffffff8007000e;
-    }
-    iVar2 = fn_82AA8D50(auStack_200,iVar1,0);
-    if (iVar2 != 0) {
-      return 0xffffffff80004005;
-    }
-    *(unsigned char *)(iVar1 + iStack_198 + -1) = 0;
-    fn_8265C990(iVar1,0x24870000);
-  }
-  iVar1 = fn_82AABB18(auStack_200);
-  if (iVar1 != 0) {
-    return 0xffffffff80004005;
-  }
-  if (sStack_1a4 == 1) {
-    if (uStack_1a6 < 9) {
-      uVar9 = 0x28000002;
-    }
-    else {
-      uVar9 = 0x28000058;
-    }
-    goto LAB_82a997e4;
-  }
-  if (sStack_1a4 == 2) {
-    if (uStack_1a6 < 9) {
-      uVar9 = 0x800004a;
-    }
-    else {
-      uVar9 = 0x2d200099;
-    }
-    goto LAB_82a997e4;
-  }
-  if (sStack_1a4 == 3) {
-    if (8 < uStack_1a6) {
-LAB_82a997dc:
-      uVar9 = 0x1a20005a;
-      goto LAB_82a997e4;
-    }
-    uVar9 = 0x2a200000;
-  }
-  else {
-    if (8 < uStack_1a6) goto LAB_82a997dc;
-    uVar9 = 0x1a200000;
-  }
-  uVar9 = uVar9 | 0x86;
-LAB_82a997e4:
-  puStack_11c = auStack_100;
-  piVar5 = aiStack_23c + 4;
-  puVar6 = auStack_100;
-  lVar11 = 5;
-  do {
-    piVar5 = piVar5 + 1;
-    *piVar5 = (int)puVar6;
-    puVar6 = puVar6 + 0x18;
-    lVar11 = lVar11 + -1;
-  } while (lVar11 != 0);
-  iVar2 = iStack_1b4;
-  iVar1 = iStack_1b8;
-  if (uStack_240 == 0) {
-    uStack_ee = uStack_1c2 >> 0xd & 1;
-    iStack_f4 = iStack_1b8;
-    iStack_f8 = iStack_1b4;
-    sStack_f0 = sStack_1a4;
-  }
-  else {
-    piVar5 = aiStack_23c;
-    piVar7 = &iStack_f8;
-    lVar11 = 5;
-    do {
-      iVar3 = *piVar5;
-      piVar7[1] = iStack_1b8;
-      *piVar7 = iStack_1b4;
-      *(short *)(piVar7 + 2) = sStack_1a4;
-      *(unsigned short *)((int)piVar7 + 10) = uStack_1c2 >> 0xd & 1;
-      if (iVar3 != 0) {
-        iVar1 = iStack_1b8;
-        iVar2 = iStack_1b4;
-      }
-      iStack_1b8 = iStack_1b8 >> 1;
-      if (iStack_1b8 < 1) {
-        iStack_1b8 = 1;
-      }
-      iStack_1b4 = iStack_1b4 >> 1;
-      if (iStack_1b4 < 1) {
-        iStack_1b4 = 1;
-      }
-      piVar7 = piVar7 + 6;
-      piVar5 = piVar5 + 1;
-      lVar11 = lVar11 + -1;
-    } while (lVar11 != 0);
-  }
-  if ((unsigned int)param_5 == uVar9) {
-    lVar10 = (__int64)param_6[1] * (__int64)(int)param_2 +
-             (__int64)*param_6 * (__int64)(int)(unsigned int)((unsigned char)(&lbl_821A7F10)[uVar9 & 0x3f] >> 3) +
-             param_1;
-    lVar11 = param_2;
-  }
-  else {
-    lVar11 = (__int64)(int)(unsigned int)((unsigned char)(&lbl_821A7F10)[uVar9 & 0x3f] >> 3) * (__int64)iVar2;
-    lVar10 = fn_8265C940((__int64)(int)lVar11 * (__int64)iVar1,0x24870000);
-    if (lVar10 == 0) {
-      return 0xffffffff8007000e;
-    }
-  }
-  iVar3 = fn_82AAC0C8(lVar10,lVar11,auStack_100 + in_stack_0000005c * 0x18,uStack_1a8);
-  if (iVar3 != 0) {
-    return 0xffffffff80004005;
-  }
-  iVar3 = fn_82AAB5D8(auStack_200);
-  fn_82AABFE0(auStack_200);
-  iVar4 = fn_82D7E470(auStack_200);
-  if (iVar4 != 0) {
-    uVar8 = 0xffffffff80004005;
-  }
-  if (iVar3 < 0) {
-    uVar8 = 0xffffffff80004005;
-  }
-  if ((unsigned int)param_5 != uVar9) {
-    aiStack_288[3] = 0;
-    aiStack_288[2] = 0;
-    aiStack_288[4] = iVar2;
-    iStack_274 = iVar1;
-    uVar8 = fn_82A976B8((double)lbl_821AAD20,param_1,param_2,param_3,param_4,param_5,param_6,
-                              lVar10,lVar11);
-    fn_8265C990(lVar10,0x24870000);
-    return uVar8;
-  }
-  return uVar8;
-}
+    struct {
+        int index;
+        int reserved;
+        Point_82A99540 point;
+        Rect_82A99540 bounds;
+        Options_82A99540 options;
+        Decoder_82A99540 decoder;
+        int reserved2;
+        char scratch[16];
+    } local;
 
+    Level_82A99540 levels[5];
+    int result = 0, status, srcFormat;
+    int w, h;
+    unsigned i, n, stride, bytes;
+    char *pixels;
+    if (!origin) {
+        local.point.x = 0;
+        local.point.y = 0;
+        origin = &local.point;
+    }
+    local.options.cropped = 0;
+    local.options.y = 0;
+    local.options.width = 0;
+    local.options.x = 0;
+    local.options.height = 0;
+    local.options.scaled = 0;
+    memset(local.options.enabled, 0, sizeof local.options.enabled);
+
+    local.options.mode = 4;
+    local.options.flags = 7;
+    local.options.enabled[mip] = 1;
+    local.decoder.options = &local.options;
+    if (mip)
+        local.options.scaled = 1;
+    if (crop) {
+        local.options.cropped = 1;
+        local.options.y = crop->top;
+        local.options.x = crop->left;
+        local.options.width = crop->right - crop->left;
+        local.options.height = crop->bottom - crop->top;
+    }
+
+    local.decoder.scratch = local.scratch;
+    if (fn_82AA8998(data, size, &local.decoder))
+        return FAILED_DECODE;
+    if (fn_82AA89B8(&local.decoder))
+        return FAILED_DECODE;
+    if (local.decoder.magic != 0x19a)
+        return FAILED_DECODE;
+    if (local.decoder.images != 1)
+        return FAILED_DECODE;
+    if (local.decoder.nameSize) {
+        n = local.decoder.nameSize;
+        pixels = fn_8265C940(n, 0x24870000);
+        if (!pixels)
+            return NO_MEMORY;
+        if (fn_82AA8A98(&local.decoder, pixels))
+            return FAILED_DECODE;
+        pixels[n - 1] = 0;
+        fn_8265C990(pixels, 0x24870000);
+    }
+    local.index = 0;
+    if (fn_82AA8B50(&local.decoder, &local.index))
+        return FAILED_DECODE;
+    if (fn_82AA8BD0(&local.decoder, 0))
+        return FAILED_DECODE;
+    if (local.decoder.commentSize) {
+        n = local.decoder.commentSize;
+        pixels = fn_8265C940(n, 0x24870000);
+        if (!pixels)
+            return NO_MEMORY;
+        if (fn_82AA8D50(&local.decoder, pixels, 0))
+            return FAILED_DECODE;
+        pixels[n - 1] = 0;
+        fn_8265C990(pixels, 0x24870000);
+    }
+    if (fn_82AABB18(&local.decoder))
+        return FAILED_DECODE;
+    {
+        int levelH, levelW;
+        unsigned short channels = local.decoder.channels;
+        if (channels == 1)
+            srcFormat = local.decoder.bits <= 8 ? 0x28000002 : 0x28000058;
+        else if (channels == 2)
+            srcFormat = local.decoder.bits <= 8 ? 0x0800004a : 0x2d200099;
+        else if (channels == 3)
+            srcFormat = local.decoder.bits <= 8 ? 0x2a200086 : 0x1a20005a;
+        else
+            srcFormat = local.decoder.bits <= 8 ? 0x1a200086 : 0x1a20005a;
+        levelH = h = local.decoder.height;
+        levelW = w = local.decoder.width;
+        local.decoder.output = levels;
+        for (i = 0; i < 5; i++)
+            local.options.levels[i] = &levels[i];
+        {
+            unsigned short flags = local.decoder.flags;
+            if (local.options.scaled) {
+
+                for (i = 0; i < 5; i++) {
+
+                    levels[i].height = levelH;
+                    levels[i].width = levelW;
+                    levels[i].channels = channels;
+                    levels[i].flag = (flags >> 13) & 1;
+
+                    if (local.options.enabled[i]) {
+                        h = levelH;
+                        w = levelW;
+                    }
+                    levelH >>= 1;
+                    if (levelH < 1)
+                        levelH = 1;
+                    levelW >>= 1;
+                    if (levelW < 1)
+                        levelW = 1;
+                }
+            } else {
+                levels[0].width = levelW;
+                levels[0].height = levelH;
+                levels[0].channels = channels;
+                levels[0].flag = (flags >> 13) & 1;
+            }
+        }
+    }
+    bytes = lbl_821A7F10[srcFormat & 63] >> 3;
+    if (format == srcFormat) {
+        stride = pitch;
+        pixels = dest + (origin->y * pitch + origin->x * bytes);
+    } else {
+        n = bytes * w * h;
+        pixels = fn_8265C940(n, 0x24870000);
+        stride = bytes * w;
+        if (!pixels)
+            return NO_MEMORY;
+    }
+
+    if (fn_82AAC0C8(pixels, stride, &levels[mip], local.decoder.encoding))
+        return FAILED_DECODE;
+
+    status = fn_82AAB5D8(&local.decoder);
+    fn_82AABFE0(&local.decoder);
+    if (fn_82D7E470(&local.decoder))
+        result = FAILED_DECODE;
+    if (status < 0)
+        result = FAILED_DECODE;
+    if (format != srcFormat) {
+        local.bounds.left = local.bounds.top = 0;
+        local.bounds.right = w;
+        local.bounds.bottom = h;
+        result = fn_82A976B8(dest, pitch, width, height, format, origin, pixels, stride, srcFormat,
+                             &local.bounds, 0, 0.0f);
+        fn_8265C990(pixels, 0x24870000);
+    }
+    return result;
+}
