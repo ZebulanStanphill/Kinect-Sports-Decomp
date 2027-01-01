@@ -1,148 +1,85 @@
-extern int fn_82F68CC0();
+typedef unsigned char Byte;
+typedef struct Format Format;
 
+struct Format {
+    char pad[0x58];
+    int bytes;
+    char gap[0x12];
+    unsigned short bits;
+    char rest[0x198];
+    void (*write)(int, Byte *, Format *, int);
+    int (*read)(Byte *, int, unsigned short, int);
+};
 
-unsigned __int64 fn_82A538A8(int *param_1,__int64 param_2,unsigned short *param_3,int param_4)
+typedef struct {
+    Format *format;
+    char pad[0x144];
+    int step, scale, unused, phase;
+    int *previous, *last;
+    char rest[8];
+    int channels;
+} Resampler;
 
+extern void *memcpy(void *, const void *, unsigned);
+
+int fn_82A538A8(Resampler *s, Byte *data, unsigned short *count, int capacity)
 {
-  unsigned int uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  unsigned __int64 uVar11;
-  unsigned __int64 uVar12;
-  int iVar14;
-  __int64 lVar13;
-  int iVar15;
-  __int64 lVar16;
-  __int64 lVar17;
-  __int64 lVar18;
-  unsigned __int64 uVar19;
-  
-  iVar14 = param_1[0x53];
-  uVar1 = param_1[0x55];
-  iVar15 = (unsigned int)*param_3 * iVar14;
-  iVar2 = *param_1;
-  uVar3 = param_1[0x5a];
-  uVar19 = (unsigned __int64)uVar3;
-  uVar4 = param_1[0x52];
-  if (iVar15 < (int)uVar1) {
-    param_1[0x55] = uVar1 - iVar15;
-    if ((*param_3 != 0) && (lVar16 = 0, 0 < (int)uVar3)) {
-      iVar14 = 0;
-      do {
-        uVar5 = (**(int (***)())(iVar2 + 0x20c))
-                          (param_2,*(unsigned int *)(iVar2 + 0x58),*(unsigned short *)(iVar2 + 0x6e),
-                           (__int64)(int)(*param_3 - 1) * (__int64)(int)uVar3 + lVar16);
-        lVar16 = lVar16 + 1;
-        *(unsigned int *)(param_1[0x56] + iVar14) = uVar5;
-        iVar14 = iVar14 + 4;
-      } while ((int)lVar16 < (int)uVar3);
+    Format *fmt = s->format;
+    int channels = s->channels, step = s->step, scale = s->scale;
+    int total = *count * scale;
+    int i, last, frames, pos, whole, offset, frac;
+    Byte *src, *dst, *first;
+    int shortInput = total < s->phase;
+    if (shortInput) {
+        s->phase -= total;
+        if (*count) {
+            for (i = 0; i < channels; i++)
+                s->previous[i] = fmt->read(data, fmt->bytes, fmt->bits, (*count - 1) * channels + i);
+        }
+        *count = 0;
+        return 0;
     }
-    *param_3 = 0;
+    last = (total - s->phase) / step;
+    frames = last + 1;
+    if (capacity / fmt->bytes / channels < frames)
+        return 0x80070057;
+    pos = last * step + s->phase;
+    whole = pos / scale;
+    for (i = 0; i < channels; i++)
+        s->last[i] = fmt->read(data, fmt->bytes, fmt->bits, (*count - 1) * channels + i);
+    src = data + fmt->bytes * whole * channels;
+    dst = data + fmt->bytes * (whole > last ? whole : last) * channels;
+    offset = 0;
+    if (whole > last)
+        offset = whole - last;
+    first = data + fmt->bytes * channels;
+    frac = pos - whole * scale;
+    while (src >= first) {
+        for (i = 0; i < channels; i++) {
+            int next = frac ? fmt->read(src, fmt->bytes, fmt->bits, i) : 0;
+            int sample =
+                (fmt->read(src, fmt->bytes, fmt->bits, i - channels) * (scale - frac) + next * frac) / scale;
+            fmt->write(sample, dst, fmt, i);
+        }
+        frac -= step;
+        if (frac <= 0) {
+            int advance = (frac - scale + 1) / scale;
+            frac -= advance * scale;
+            src += fmt->bytes * advance * channels;
+        }
+        dst -= fmt->bytes * channels;
+    }
+    if (s->phase > 0 && s->phase < scale) {
+        for (i = 0; i < channels; i++) {
+            int next = fmt->read(data, fmt->bytes, fmt->bits, i);
+            fmt->write((s->previous[i] * (scale - frac) + next * frac) / scale, dst, fmt, i);
+        }
+    }
+    for (i = 0; i < channels; i++)
+        s->previous[i] = s->last[i];
+    s->phase = pos - *count * scale + step;
+    if (offset)
+        memcpy(data, data + fmt->bytes * offset * channels, frames * fmt->bytes * channels);
+    *count = (unsigned short)frames;
     return 0;
-  }
-  iVar15 = (int)(iVar15 - uVar1) / (int)uVar4;
-  iVar8 = iVar15 + 1;
-  if ((param_4 / *(int *)(iVar2 + 0x58)) / (int)uVar3 < iVar8) {
-    return 0xffffffff80070057;
-  }
-  lVar16 = (__int64)iVar15 * (__int64)(int)uVar4 + (unsigned __int64)uVar1;
-  lVar17 = 0;
-  iVar9 = (int)lVar16;
-  iVar6 = iVar9 / iVar14;
-  if (0 < (int)uVar3) {
-    iVar7 = 0;
-    do {
-      uVar5 = (**(int (***)())(iVar2 + 0x20c))
-                        (param_2,*(unsigned int *)(iVar2 + 0x58),*(unsigned short *)(iVar2 + 0x6e),
-                         (__int64)(int)(*param_3 - 1) * (__int64)(int)uVar3 + lVar17);
-      lVar17 = lVar17 + 1;
-      *(unsigned int *)(iVar7 + param_1[0x57]) = uVar5;
-      iVar7 = iVar7 + 4;
-    } while ((int)lVar17 < (int)uVar3);
-  }
-  iVar7 = *(int *)(iVar2 + 0x58);
-  uVar12 = (__int64)(iVar7 * iVar6) * (__int64)(int)uVar3 + param_2;
-  iVar10 = iVar6;
-  if (iVar6 <= iVar15) {
-    iVar10 = iVar15;
-  }
-  lVar17 = (__int64)(iVar7 * iVar10) * (__int64)(int)uVar3 + param_2;
-  iVar10 = 0;
-  if (iVar15 < iVar6) {
-    iVar10 = iVar6 - iVar15;
-  }
-  uVar11 = (__int64)iVar7 * (__int64)(int)uVar3 + param_2;
-  lVar16 = lVar16 - (__int64)iVar6 * (__int64)iVar14;
-  if ((uVar11 & 0xffffffff) <= (uVar12 & 0xffffffff)) {
-    do {
-      lVar18 = 0;
-      if (0 < (int)uVar3) {
-        iVar15 = (int)lVar16;
-        lVar13 = -uVar19;
-        do {
-          if (iVar15 == 0) {
-            iVar6 = 0;
-          }
-          else {
-            iVar6 = (**(int (***)())(iVar2 + 0x20c))
-                              (uVar12,*(unsigned int *)(iVar2 + 0x58),*(unsigned short *)(iVar2 + 0x6e),
-                               lVar18);
-          }
-          iVar7 = (**(int (***)())(iVar2 + 0x20c))
-                            (uVar12,*(unsigned int *)(iVar2 + 0x58),*(unsigned short *)(iVar2 + 0x6e),
-                             lVar13);
-          (**(int (***)())(iVar2 + 0x208))
-                    ((iVar7 * (iVar14 - iVar15) + iVar6 * iVar15) / iVar14,lVar17,iVar2,lVar18);
-          lVar18 = lVar18 + 1;
-          lVar13 = lVar13 + 1;
-        } while ((int)lVar18 < (int)uVar3);
-      }
-      lVar16 = lVar16 - (unsigned __int64)uVar4;
-      if (lVar16 < 1) {
-        iVar15 = (((int)lVar16 - iVar14) + 1) / iVar14;
-        lVar16 = lVar16 - (__int64)iVar15 * (__int64)iVar14;
-        uVar12 = (__int64)(*(int *)(iVar2 + 0x58) * iVar15) * (__int64)(int)uVar3 + uVar12;
-      }
-      lVar17 = lVar17 - (__int64)*(int *)(iVar2 + 0x58) * (__int64)(int)uVar3;
-    } while ((uVar11 & 0xffffffff) <= (uVar12 & 0xffffffff));
-  }
-  if ((0 < param_1[0x55]) && (param_1[0x55] < iVar14)) {
-    lVar18 = 0;
-    if ((int)uVar3 < 1) goto LAB_82a53bc0;
-    iVar15 = 0;
-    do {
-      iVar6 = (**(int (***)())(iVar2 + 0x20c))
-                        (param_2,*(unsigned int *)(iVar2 + 0x58),*(unsigned short *)(iVar2 + 0x6e),lVar18)
-      ;
-      (**(int (***)())(iVar2 + 0x208))
-                ((*(int *)(param_1[0x56] + iVar15) * (iVar14 - (int)lVar16) + iVar6 * (int)lVar16) /
-                 iVar14,lVar17,iVar2,lVar18);
-      lVar18 = lVar18 + 1;
-      iVar15 = iVar15 + 4;
-    } while ((int)lVar18 < (int)uVar3);
-  }
-  if (0 < (int)uVar3) {
-    iVar15 = 0;
-    do {
-      *(unsigned int *)(param_1[0x56] + iVar15) = *(unsigned int *)(iVar15 + param_1[0x57]);
-      iVar15 = iVar15 + 4;
-      uVar19 = uVar19 - 1;
-    } while (uVar19 != 0);
-  }
-LAB_82a53bc0:
-  param_1[0x55] = (iVar9 - (unsigned int)*param_3 * iVar14) + uVar4;
-  if (iVar10 != 0) {
-    fn_82F68CC0(param_2,(__int64)(*(int *)(iVar2 + 0x58) * iVar10) * (__int64)(int)uVar3 +
-                         param_2,(__int64)(iVar8 * *(int *)(iVar2 + 0x58)) * (__int64)(int)uVar3);
-  }
-  *param_3 = (unsigned short)iVar8;
-  return 0;
 }
-

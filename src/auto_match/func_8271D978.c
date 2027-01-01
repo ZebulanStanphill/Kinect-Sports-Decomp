@@ -1,125 +1,125 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Node_8271D978 {
+    int reserved[2];
+    unsigned refs;
+} Node_8271D978;
 
-extern int fn_82681728();
-extern void fn_826944C8();
-extern int fn_82695FA0();
-extern void fn_82696330();
-extern void fn_826A7398();
-extern void fn_82713EE8();
-extern int fn_8271D378();
-extern int fn_8271D8E0();
+typedef Node_8271D978 *String_8271D978;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct Strings_8271D978 {
+    char *root;
+    unsigned char version;
+} Strings_8271D978;
 
-void fn_8271D978(void *param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+typedef struct Env_8271D978 {
+    char reserved[0x78];
+    Strings_8271D978 strings;
+} Env_8271D978;
 
+typedef struct Rect_8271D978 {
+    float left, top, right, bottom;
+} Rect_8271D978;
+
+typedef struct Value_8271D978 {
+    unsigned __int64 data[2];
+} Value_8271D978;
+typedef struct View_8271D978 View_8271D978;
+
+typedef struct Methods_8271D978 {
+    void *pad0;
+    View_8271D978 *(*definition)(View_8271D978 *);
+    void *pad8[8];
+    Rect_8271D978 *(*original)(Rect_8271D978 *, View_8271D978 *);
+    void *pad2c[20];
+    Rect_8271D978 *(*visible)(Rect_8271D978 *, View_8271D978 *);
+    Rect_8271D978 *(*safe)(Rect_8271D978 *, View_8271D978 *);
+} Methods_8271D978;
+
+struct View_8271D978 {
+    Methods_8271D978 *methods;
+};
+
+extern View_8271D978 *fn_826A7398(Env_8271D978 *);
+extern Value_8271D978 *fn_8271D8E0(Value_8271D978 *, Env_8271D978 *, Rect_8271D978 *);
+extern void fn_82695FA0(Value_8271D978 *, Value_8271D978 *);
+extern void fn_82696330(Value_8271D978 *);
+extern unsigned char fn_82713EE8(void *, Env_8271D978 *, String_8271D978 *, Value_8271D978 *);
+extern void fn_82681728(String_8271D978 *, void *, const char *);
+extern void fn_826944C8(Node_8271D978 *);
+extern unsigned char fn_8271D378(String_8271D978 *, String_8271D978 *, int);
+
+static __forceinline void release(String_8271D978 str)
 {
-  byte bVar1;
-  void *pvVar2;
-  bool bVar3;
-  char cVar7;
-  undefined8 uVar4;
-  float *pfVar5;
-  int *piVar6;
-  longlong lVar8;
-  uint *puVar9;
-  int aiStack_80 [4];
-  float fStack_70;
-  float fStack_6c;
-  float fStack_68;
-  float fStack_64;
-  float afStack_60 [4];
-  float afStack_50 [6];
-  
-  pvVar2 = (void *)param_2;
-  puVar9 = (uint *)((int)pvVar2 + 0x78);
-  if (*(char *)(*(int *)((int)pvVar2 + 0x78) + 0x2a4) != '\x01') {
-LAB_8271dc10:
-    fn_82713EE8(param_1,param_2);
-    return;
-  }
-  bVar1 = *(byte *)((int)pvVar2 + 0x7c);
-  fn_82681728(aiStack_80,(ulonglong)*puVar9 + 0x254,0xffffffff8200ffc8);
-  cVar7 = fn_8271D378(aiStack_80,param_3,-(6 < bVar1) & 1);
-  lVar8 = (ulonglong)*(uint *)(aiStack_80[0] + 8) - 1;
-  *(int *)(aiStack_80[0] + 8) = (int)lVar8;
-  if (lVar8 == 0) {
-    fn_826944C8(aiStack_80[0]);
-  }
-  if (cVar7 == '\0') {
-    bVar1 = *(byte *)((int)pvVar2 + 0x7c);
-    fn_82681728(aiStack_80,(ulonglong)*puVar9 + 0x254,0xffffffff8200ffbc);
-    cVar7 = fn_8271D378(aiStack_80,param_3,-(6 < bVar1) & 1);
-    lVar8 = (ulonglong)*(uint *)(aiStack_80[0] + 8) - 1;
-    *(int *)(aiStack_80[0] + 8) = (int)lVar8;
-    if (lVar8 == 0) {
-      fn_826944C8(aiStack_80[0]);
+    if (--str->refs == 0)
+        fn_826944C8(str);
+}
+
+static __forceinline unsigned char equals(Strings_8271D978 *strings, String_8271D978 *value, const char *name,
+                                          int sensitive)
+{
+    String_8271D978 key;
+    unsigned char result;
+    fn_82681728(&key, strings->root + 0x254, name);
+    result = fn_8271D378(&key, value, sensitive);
+    release(key);
+    return result;
+}
+
+unsigned char fn_8271D978(void *self, Env_8271D978 *env, String_8271D978 *name, Value_8271D978 *out)
+{
+    Strings_8271D978 *strings = &env->strings;
+    if (env->strings.root[0x2a4] == 1) {
+        View_8271D978 *view;
+        Rect_8271D978 safe;
+        if (equals(strings, name, "visibleRect", strings->version > 6)) {
+            Rect_8271D978 rect;
+            view = fn_826A7398(env);
+            view->methods->visible(&rect, view);
+            {
+                Value_8271D978 value;
+                fn_82695FA0(out, fn_8271D8E0(&value, env, &rect));
+                fn_82696330(&value);
+            }
+            return 1;
+        }
+        if (equals(strings, name, "safeRect", strings->version > 6)) {
+
+            unsigned char empty;
+            view = fn_826A7398(env);
+            view->methods->safe(&safe, view);
+            empty = safe.left >= safe.right || safe.top >= safe.bottom;
+            if (empty) {
+                Rect_8271D978 visible, *r;
+                view = fn_826A7398(env);
+                r = view->methods->visible(&visible, view);
+                {
+                    float b = r->bottom, c = r->right, t = r->top, l = r->left;
+                    safe.left = l;
+                    safe.top = t;
+                    safe.right = c;
+                    safe.bottom = b;
+                }
+            }
+            {
+                Value_8271D978 value;
+                fn_82695FA0(out, fn_8271D8E0(&value, env, &safe));
+                fn_82696330(&value);
+            }
+            return 1;
+        }
+        if (equals(strings, name, "originalRect", strings->version > 6)) {
+            Rect_8271D978 rect;
+            view = fn_826A7398(env);
+            {
+                View_8271D978 *def = view->methods->definition(view);
+                def->methods->original(&rect, def);
+            }
+            {
+                Value_8271D978 value;
+                fn_82695FA0(out, fn_8271D8E0(&value, env, &rect));
+                fn_82696330(&value);
+            }
+            return 1;
+        }
     }
-    if (cVar7 == '\0') {
-      bVar1 = *(byte *)((int)pvVar2 + 0x7c);
-      fn_82681728(aiStack_80,(ulonglong)*puVar9 + 0x254,0xffffffff8200ffac);
-      cVar7 = fn_8271D378(aiStack_80,param_3,-(6 < bVar1) & 1);
-      lVar8 = (ulonglong)*(uint *)(aiStack_80[0] + 8) - 1;
-      *(int *)(aiStack_80[0] + 8) = (int)lVar8;
-      if (lVar8 == 0) {
-        fn_826944C8(aiStack_80[0]);
-      }
-      if (cVar7 == '\0') goto LAB_8271dc10;
-      lVar8 = param_2;
-      fn_826A7398(pvVar2);
-      piVar6 = (int *)(**(code **)(*(int *)lVar8 + 4))();
-      (**(code **)(*piVar6 + 0x28))(afStack_50,piVar6);
-      uVar4 = fn_8271D8E0(afStack_60,param_2,afStack_50);
-      fn_82695FA0(param_4,uVar4);
-      pfVar5 = afStack_60;
-      goto LAB_8271da4c;
-    }
-    lVar8 = param_2;
-    fn_826A7398(pvVar2);
-    (**(code **)(*(int *)lVar8 + 0x80))(&fStack_70,lVar8);
-    if ((fStack_68 <= fStack_70) || (bVar3 = false, fStack_64 <= fStack_6c)) {
-      bVar3 = true;
-    }
-    if (bVar3) {
-      lVar8 = param_2;
-      fn_826A7398(pvVar2);
-      pfVar5 = (float *)(**(code **)(*(int *)lVar8 + 0x7c))(afStack_50,lVar8);
-      fStack_64 = pfVar5[3];
-      fStack_68 = pfVar5[2];
-      fStack_6c = pfVar5[1];
-      fStack_70 = *pfVar5;
-    }
-    pfVar5 = &fStack_70;
-  }
-  else {
-    lVar8 = param_2;
-    fn_826A7398(pvVar2);
-    (**(code **)(*(int *)lVar8 + 0x7c))(afStack_60,lVar8);
-    pfVar5 = afStack_60;
-  }
-  uVar4 = fn_8271D8E0(afStack_50,param_2,pfVar5);
-  fn_82695FA0(param_4,uVar4);
-  pfVar5 = afStack_50;
-LAB_8271da4c:
-  fn_82696330(pfVar5);
-  return;
+    return fn_82713EE8(self, env, name, out);
 }

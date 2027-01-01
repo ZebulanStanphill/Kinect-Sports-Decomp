@@ -1,145 +1,176 @@
-extern unsigned int *auStack_68;
-extern unsigned int fStack_60;
-extern int fn_82AA66A8();
-extern int fn_82ABDD90();
-extern int fn_82AC6560();
-extern int fn_82AD17B0();
-extern int fn_82AD18C0();
-extern int fn_82AE4E18();
-extern int fn_82AE60E8();
-extern int fn_82B45478();
-extern int fn_82B80940();
-extern int fn_82B80A80();
-extern int fn_82B840F8();
-extern int fn_82B841E8();
-extern int fn_82B85C68();
-extern int fn_82B86888();
-extern unsigned int lbl_821AAD20;
-extern unsigned int uStack_54;
-extern unsigned int uStack_58;
-extern unsigned int uStack_5c;
-extern unsigned int uStack_70;
-extern unsigned int uStack_74;
-extern unsigned int uStack_78;
-extern unsigned int uStack_7c;
+typedef struct {
+    unsigned prev, next;
+} Link_82B8A7A0;
 
+typedef struct {
+    void *links[2];
+    unsigned pad : 10, inputs : 3, extra : 2, outputs : 3, opcode : 7, other : 2, mask : 4, unused : 1;
+    char padC[0x18];
+    Link_82B8A7A0 link;
+} Inst_82B8A7A0;
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
+typedef struct {
+    unsigned pad : 1, temp : 1, other : 5, reg : 8, count : 4, low : 13;
+} Operand_82B8A7A0;
 
-int * fn_82B8A7A0(int *param_1,int param_2,unsigned int param_3,unsigned __int64 param_4)
+typedef struct {
+    Inst_82B8A7A0 *value;
+    unsigned high : 15, keep : 1, slot : 14, type : 2;
+} Binding_82B8A7A0;
 
+typedef struct {
+    unsigned pad : 12, kind : 2, id : 14, mask : 4;
+    unsigned extra;
+} Mapping_82B8A7A0;
+
+typedef struct {
+    int pad, type;
+    char data[0x10];
+    void *name;
+} Type_82B8A7A0;
+
+typedef struct {
+    int pad[5];
+    Type_82B8A7A0 *type;
+} Object_82B8A7A0;
+
+typedef struct {
+    int pad[4];
+    Object_82B8A7A0 *object;
+    Type_82B8A7A0 *type;
+} Ref_82B8A7A0;
+
+typedef struct {
+    int pad[8];
+    Ref_82B8A7A0 *ref;
+} Decl_82B8A7A0;
+
+typedef struct {
+    unsigned pad : 15, count : 14, type : 3;
+    unsigned special : 1, rest : 24, kind : 3, flags : 4;
+    char pad8[16];
+    Binding_82B8A7A0 *bindings;
+    Mapping_82B8A7A0 *items;
+    unsigned extra;
+    Decl_82B8A7A0 *decl;
+} Param_82B8A7A0;
+
+typedef struct {
+    unsigned pad, first, unused;
+    Param_82B8A7A0 *params;
+    char pad10[0x18];
+    unsigned flags;
+    char pad2c[0x208];
+    char *env;
+} Context_82B8A7A0;
+
+typedef struct {
+    unsigned high : 27, kind : 5;
+    unsigned unused[2], flags;
+    unsigned pad : 3, id : 14, index : 15;
+} Extra_82B8A7A0;
+
+extern unsigned _CountLeadingZeros(unsigned);
+extern void fn_82B80940(Context_82B8A7A0 *, unsigned, unsigned, unsigned *, unsigned *, unsigned *,
+                        unsigned *, int *);
+extern void *fn_82AE60E8(void *, unsigned, int);
+extern unsigned fn_82ABDD90(void *, unsigned, unsigned, unsigned);
+extern Inst_82B8A7A0 *fn_82AC6560(void *, unsigned, int);
+extern void fn_82B840F8(Inst_82B8A7A0 *, void *, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned,
+                        int, unsigned);
+extern void fn_82B80A80(void *, Param_82B8A7A0 *, unsigned, unsigned, unsigned, Inst_82B8A7A0 *);
+__declspec(noreturn) extern void fn_82AA66A8(void *, int, ...);
+extern Object_82B8A7A0 *fn_82B45478(void *, Object_82B8A7A0 *, int);
+extern void fn_82AE4E18(void *, Type_82B8A7A0 *, int, unsigned *, unsigned *, unsigned char *);
+extern Inst_82B8A7A0 *fn_82B841E8(void *, void *, void *, int, int, int);
+extern Operand_82B8A7A0 *fn_82AD17B0(void *, Inst_82B8A7A0 *);
+extern void *fn_82B86888(void *, unsigned, float *, unsigned);
+extern Operand_82B8A7A0 *fn_82AD18C0(void *, void *, int);
+extern Inst_82B8A7A0 *fn_82B85C68(void *, void *, void *, Operand_82B8A7A0 *, Operand_82B8A7A0 *);
+
+static __forceinline unsigned firstBlock(Context_82B8A7A0 *ctx)
 {
-  unsigned int uVar2;
-  unsigned __int64 uVar1;
-  int iVar3;
-  unsigned int *puVar4;
-  int iVar5;
-  int iVar6;
-  unsigned int uVar7;
-  unsigned int *puVar8;
-  char acStack_80 [4];
-  unsigned int uStack_7c;
-  unsigned int uStack_78;
-  unsigned int uStack_74;
-  unsigned __int64 uStack_70;
-  unsigned int auStack_68 [2];
-  float fStack_60;
-  unsigned int uStack_5c;
-  unsigned int uStack_58;
-  unsigned int uStack_54;
-  
-  puVar8 = (unsigned int *)(param_3 * 0x28 + *(int *)(param_2 + 0xc));
-  uVar2 = puVar8[6];
-  if (uVar2 != 0) {
-    iVar3 = (int)((param_4 & 0xffffffff) << 3);
-    uVar7 = *(unsigned int *)(iVar3 + uVar2 + 4);
-    *param_1 = *(int *)(iVar3 + uVar2);
-    param_1[1] = uVar7;
-    if ((uVar7 & 3) == 1) {
-      return param_1;
-    }
-  }
-  fn_82B80940(param_2,param_3,param_4,&uStack_7c,&uStack_70,&uStack_74,auStack_68,&uStack_78);
-  if (puVar8[6] == 0) {
-    uVar2 = fn_82AE60E8(param_2,((unsigned __int64)(*puVar8 >> 3) & 0x3fff) << 3,0);
-    puVar8[6] = uVar2;
-  }
-  uStack_70 = ((((unsigned __int64)(uStack_70)) & (~(((unsigned __int64)0xFFFFFFFF) << 0))) | ((((unsigned __int64)(0)) & ((unsigned __int64)0xFFFFFFFF)) << 0));
-  if ((puVar8[1] & 0x80000000) != 0) {
-    iVar3 = *(int *)(*(int *)(puVar8[9] + 0x20) + 0x10);
-    if (iVar3 == 0) {
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_2,0xe23,
-                        *(unsigned int *)(*(int *)(*(int *)(puVar8[9] + 0x20) + 0x14) + 0x18));
-    }
-    iVar3 = fn_82B45478(param_2,iVar3,0x12);
-    iVar3 = *(int *)(iVar3 + 0x14);
-    if (*(int *)(iVar3 + 4) != 3) {
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_2,0x12c1);
-    }
-    acStack_80[0] = '\0';
-    fn_82AE4E18(param_2,iVar3,3,&uStack_74,auStack_68,acStack_80);
-    if (acStack_80[0] != '\0') {
-                    /* WARNING: Subroutine does not return */
-      fn_82AA66A8(param_2,0x119d,*(unsigned int *)(iVar3 + 0x18));
-    }
-    iVar3 = fn_82B841E8(param_2,(unsigned __int64)*(unsigned int *)(param_2 + 0x234),
-                          (unsigned __int64)*(unsigned int *)(param_2 + 0x234) + 0x10,0x78,0,1);
-    *(unsigned int *)(iVar3 + 8) = *(unsigned int *)(iVar3 + 8) & 0xffffffe1 | 2;
-    puVar4 = (unsigned int *)fn_82AD17B0(param_2,iVar3);
-    uStack_5c = lbl_821AAD20;
-    uVar2 = *puVar4;
-    iVar3 = (int)((param_4 & 0xffffffff) << 3);
-    *puVar4 = uVar2 | 0x40000000;
-    uStack_58 = uStack_5c;
-    uStack_54 = uStack_5c;
-    *puVar4 = (auStack_68[0] & 0xff) << 0x11 | uVar2 & 0xfe001fff | 0x40000000 | 0x2000;
-    uStack_70 = (unsigned __int64)(*(unsigned int *)(iVar3 + puVar8[7]) >> 4) & 0x3fff;
-    fStack_60 = (float)uStack_70;
-    uVar1 = fn_82B86888(param_2,1,&fStack_60,0);
-    uVar1 = fn_82AD18C0(param_2,uVar1,0);
-    iVar5 = fn_82B85C68(param_2,(unsigned __int64)*(unsigned int *)(param_2 + 0x234),
-                          (unsigned __int64)*(unsigned int *)(param_2 + 0x234) + 0x18,puVar4,uVar1);
-    uVar2 = *(unsigned int *)(iVar5 + 8);
-    iVar6 = fn_82ABDD90(param_2,uVar2 >> 7 & 0x7f,uVar2 >> 0x13 & 7,uVar2 >> 0xe & 7);
-    puVar4 = (unsigned int *)(iVar6 + iVar5 + -0x18);
-    *param_1 = iVar5;
-    uVar2 = param_1[1];
-    *puVar4 = *puVar4 & 0xffffffe0 | 1;
-    puVar4[3] = puVar4[3] | 0x20000;
-    puVar4[4] = param_3 & 0x7fff | (uStack_7c & 0x3fff) << 0xf | puVar4[4] & 0xe0000000;
-    uVar2 = (unsigned int)((0x1fU - LZCOUNT(*(unsigned int *)(iVar3 + puVar8[7]) & 0xf) & 0xffffffff) << 2) & 0xfffc
-            | uVar2 & 0x10000 | 1;
-    goto LAB_82b8ab4c;
-  }
-  uVar1 = fn_82ABDD90(param_2,0x7c,0,uStack_78);
-  uVar1 = fn_82AC6560(param_2,uVar1,0x23);
-  iVar3 = (int)((param_4 & 0x1fffffff) << 3);
-  fn_82B840F8(uVar1,param_2,0x7c,
-                -(unsigned int)((*(unsigned int *)(param_2 + 4) & 1) == 0) & *(unsigned int *)(param_2 + 4),param_3,
-                uStack_7c,(((unsigned __int64)(uStack_70) >> 0) & 0xFFFFFFFF),uStack_74);
-  uVar2 = (unsigned int)uVar1 & 0xfffffffe;
-  uVar7 = -(unsigned int)((*(unsigned int *)(param_2 + 4) & 1) == 0) & *(unsigned int *)(param_2 + 4);
-  *(unsigned int *)(uVar2 + 0x24) = *(unsigned int *)(uVar7 + 0x10);
-  *(unsigned int *)(*(unsigned int *)(uVar7 + 0x10) & 0xfffffffe) = uVar2;
-  *(unsigned int *)(uVar2 + 0x28) = uVar7 - 0x14 | 1;
-  *(unsigned int *)(uVar7 + 0x10) = uVar2 + 0x28;
-  uVar2 = puVar8[1] >> 4 & 7;
-  if (uVar2 == 0) {
-    uVar2 = *(unsigned int *)(param_2 + 0x28) | 0x20000;
-LAB_82b8a944:
-    *(unsigned int *)(param_2 + 0x28) = uVar2;
-  }
-  else if (uVar2 == 1) {
-    uVar2 = *(unsigned int *)(param_2 + 0x28) | 1;
-    goto LAB_82b8a944;
-  }
-  fn_82B80A80(param_2,puVar8,uStack_7c,uStack_74,auStack_68[0],uVar1);
-  uVar2 = *(unsigned int *)(iVar3 + puVar8[6] + 4);
-  *param_1 = *(int *)(iVar3 + puVar8[6]);
-LAB_82b8ab4c:
-  param_1[1] = uVar2;
-  return param_1;
+    return (ctx->first & 1) ? 0 : ctx->first;
 }
 
+static __forceinline void append(Link_82B8A7A0 *head, Inst_82B8A7A0 *inst)
+{
+    Link_82B8A7A0 *link = &((Inst_82B8A7A0 *)((unsigned)inst & ~1u))->link;
+    link->prev = head->prev;
+    *(unsigned *)(head->prev & ~1u) = (unsigned)link - 0x24;
+    link->next = ((unsigned)head - 0x24) | 1;
+    head->prev = (unsigned)&link->next;
+}
+
+Binding_82B8A7A0 *fn_82B8A7A0(Binding_82B8A7A0 *out, Context_82B8A7A0 *ctx, unsigned index, unsigned slot)
+{
+    Param_82B8A7A0 *p = &ctx->params[index];
+    unsigned id, first, mask, end, total;
+    int count;
+    Inst_82B8A7A0 *inst;
+    if (p->bindings) {
+        *out = p->bindings[slot];
+        if ((int)out->type == 1)
+            return out;
+    }
+    fn_82B80940(ctx, index, slot, &id, &mask, &first, &end, &count);
+    total = p->count;
+    if (!p->bindings)
+        p->bindings = fn_82AE60E8(ctx, total * 8, 0);
+    if (!p->special) {
+        int n = count;
+        unsigned start, key;
+        inst = fn_82AC6560(ctx, fn_82ABDD90(ctx, 124, 0, n), 35);
+        start = first;
+        key = id;
+        fn_82B840F8(inst, ctx, 124, firstBlock(ctx), index, key, mask, start, n, p->items[slot].kind);
+        append((Link_82B8A7A0 *)(firstBlock(ctx) + 16), inst);
+        if (p->kind == 0)
+            ctx->flags |= 0x20000;
+        else if (p->kind == 1)
+            ctx->flags |= 1;
+        fn_82B80A80(ctx, p, key, start, end, inst);
+        *out = p->bindings[slot];
+    } else {
+        Ref_82B8A7A0 *ref = p->decl->ref;
+        Type_82B8A7A0 *type;
+        unsigned char invalid;
+        Operand_82B8A7A0 *a, *b;
+        Extra_82B8A7A0 *extra;
+        float values[4];
+        unsigned key[4];
+        if (!ref->object)
+            fn_82AA66A8(ctx, 0xe23, ref->type->name);
+        type = fn_82B45478(ctx, ref->object, 18)->type;
+        if (type->type != 3)
+            fn_82AA66A8(ctx, 0x12c1);
+        invalid = 0;
+        fn_82AE4E18(ctx, type, 3, &first, &end, &invalid);
+        if (invalid)
+            fn_82AA66A8(ctx, 0x119d, type->name);
+        inst = fn_82B841E8(ctx, ctx->env, ctx->env + 16, 120, 0, 1);
+        inst->mask = 1;
+        a = fn_82AD17B0(ctx, inst);
+        a->temp = 1;
+        a->reg = end;
+        a->count = 1;
+        key[0] = 0;
+        values[1] = 0.0f;
+        values[2] = 0.0f;
+        values[3] = 0.0f;
+        values[0] = (float)p->items[slot].id;
+        b = fn_82AD18C0(ctx, fn_82B86888(ctx, 1, values, key[0]), 0);
+        inst = fn_82B85C68(ctx, ctx->env, ctx->env + 24, a, b);
+        extra = (Extra_82B8A7A0 *)((char *)inst - 24 +
+                                   fn_82ABDD90(ctx, inst->opcode, inst->inputs, inst->outputs));
+        out->value = inst;
+        extra->kind = 1;
+        extra->flags |= 0x20000;
+        extra->id = id;
+        extra->index = index;
+        out->slot = 31 - _CountLeadingZeros(p->items[slot].mask);
+        out->type = 1;
+        out->high = 0;
+    }
+    return out;
+}

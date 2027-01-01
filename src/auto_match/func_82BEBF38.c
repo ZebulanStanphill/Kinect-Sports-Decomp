@@ -1,202 +1,155 @@
-typedef unsigned char bool;
-#define false 0
-extern int fn_82BE51E8();
-extern int fn_82BE5240();
-extern int fn_82BE52B8();
-extern int fn_82BE56B0();
-extern int fn_82BE5C30();
-extern int fn_82BE5C78();
-extern int fn_82BE5CC0();
-extern int fn_82BE5D08();
-extern int fn_82BE5F40();
-extern int fn_82BE68A0();
-extern int fn_82BE6950();
-extern int fn_82BEB628();
-extern int fn_82BF2DC8();
-extern unsigned int lbl_820EBE90;
-extern unsigned int lbl_831751CC;
+typedef unsigned char byte;
+typedef unsigned short ushort;
+typedef unsigned int uint;
 
+typedef struct {
+    void *vtable;
+    char base[16];
+    byte index;
+    ushort port;
+} Port;
 
-bool fn_82BEBF38(int param_1)
+typedef struct {
+    char base[16];
+    int valid;
+    char pad[12];
+    uint pos;
+    char reserved[44];
+    char addresses[16], ports[16];
+    unsigned __int64 id;
+    ushort value, number;
+    int hasNumber;
+    byte a;
+    int hasA;
+    byte b;
+    int hasB;
+    byte c;
+    int hasC;
+} Request;
 
+extern void fn_82BE51E8(void *, const char *);
+extern void fn_82BE5240(Request *, int, const char *);
+extern void fn_82BE52B8(void *, void *);
+extern void *fn_82BE56B0(uint);
+extern byte fn_82BE5C30(Request *);
+extern ushort fn_82BE5C78(Request *);
+extern uint fn_82BE5CC0(Request *);
+extern unsigned __int64 fn_82BE5D08(Request *);
+extern int fn_82BE5F40(Request *, byte);
+extern int fn_82BE68A0(Request *);
+extern char *fn_82BE6950(Request *);
+extern void *fn_82BEB628(void *, void *);
+extern void *fn_82BF2DC8(void *, char *, int);
+extern uint lbl_820EBE90;
+extern void (*lbl_831751CC)(void *);
+
+#define READ_ADDRESS(indexValue)                                                                             \
+    do {                                                                                                     \
+        str = fn_82BE6950(r);                                                                                \
+        if (!str)                                                                                            \
+            return 0;                                                                                        \
+        mem = fn_82BE56B0(28);                                                                               \
+        item = mem ? fn_82BF2DC8(mem, str, (indexValue)) : 0;                                                \
+        if (!item)                                                                                           \
+            return 0;                                                                                        \
+        mem = fn_82BE56B0(12);                                                                               \
+        node = mem ? fn_82BEB628(mem, item) : 0;                                                             \
+        if (!node)                                                                                           \
+            goto error;                                                                                      \
+        fn_82BE52B8(r->addresses, node);                                                                     \
+        lbl_831751CC(str);                                                                                   \
+    } while (0)
+#define READ_PORT(indexValue)                                                                                \
+    do {                                                                                                     \
+        p = (Port *)fn_82BE56B0(sizeof(Port));                                                               \
+        if (p) {                                                                                             \
+            n = fn_82BE5C78(r);                                                                              \
+            fn_82BE51E8(p, "CPortIndexPair");                                                                \
+            p->vtable = &lbl_820EBE90;                                                                       \
+            p->index = (indexValue);                                                                         \
+            p->port = n;                                                                                     \
+        } else                                                                                               \
+            p = 0;                                                                                           \
+        if (!p)                                                                                              \
+            return 0;                                                                                        \
+        mem = fn_82BE56B0(12);                                                                               \
+        node = mem ? fn_82BEB628(mem, p) : 0;                                                                \
+        if (!node)                                                                                           \
+            goto error;                                                                                      \
+        fn_82BE52B8(r->ports, node);                                                                         \
+    } while (0)
+
+int fn_82BEBF38(Request *r)
 {
-  unsigned int uVar1;
-  int iVar6;
-  char cVar11;
-  unsigned int uVar7;
-  unsigned __int64 uVar2;
-  unsigned char uVar12;
-  unsigned short uVar10;
-  __int64 lVar3;
-  unsigned __int64 uVar4;
-  unsigned __int64 uVar5;
-  int iVar8;
-  unsigned int *puVar9;
-  bool bVar13;
-  char cVar14;
-  
-  *(unsigned int *)(param_1 + 0x20) = 0;
-  cVar14 = '\0';
-  iVar6 = fn_82BE68A0();
-  if ((iVar6 == 0) || (cVar11 = fn_82BE5C30(param_1), cVar11 != -0x36)) {
-LAB_82bebf60:
-    bVar13 = false;
-  }
-  else {
-    uVar7 = fn_82BE5CC0(param_1);
-    iVar6 = *(int *)(param_1 + 0x20);
-    cVar11 = '\0';
-    if (uVar7 != 0) {
-LAB_82bebfb0:
-      cVar14 = cVar11;
-      uVar2 = fn_82BE5C30(param_1);
-      uVar1 = (unsigned int)uVar2 & 0xff;
-      if (uVar1 < 0x49) {
-        if (uVar1 == 0x48) {
-          lVar3 = fn_82BE6950(param_1);
-          if (lVar3 != 0) {
-            uVar4 = fn_82BE56B0(0x1c);
-            if ((uVar4 & 0xffffffff) == 0) goto LAB_82bec0d4;
-            uVar2 = 3;
-            goto LAB_82bec0c4;
-          }
-          goto LAB_82bebf60;
+    void *item, *mem, *node;
+    Port *p;
+    char *str;
+    ushort n;
+    byte count = 0;
+    uint size, start;
+    r->pos = 0;
+    if (!fn_82BE68A0(r))
+        return 0;
+    if (fn_82BE5C30(r) != 0xca)
+        return 0;
+    size = fn_82BE5CC0(r);
+    start = r->pos;
+    while (r->pos - start < size) {
+        byte tag = fn_82BE5C30(r);
+        switch (tag) {
+        case 0x48:
+            READ_ADDRESS(3);
+            break;
+        case 0x0d:
+            r->number = fn_82BE5C78(r);
+            r->hasNumber = 1;
+            break;
+        case 0x22:
+            READ_ADDRESS(5);
+            break;
+        case 0x2d:
+            READ_ADDRESS(4);
+            break;
+        case 0x3a:
+            r->value = fn_82BE5C78(r);
+            break;
+        case 0x3b:
+            r->id = fn_82BE5D08(r);
+            ++count;
+            break;
+        case 0x3f:
+            r->b = fn_82BE5C30(r);
+            r->hasB = 1;
+            break;
+        case 0x49:
+            READ_PORT(3);
+            break;
+        case 0x4a:
+            READ_PORT(4);
+            break;
+        case 0x4b:
+            READ_PORT(5);
+            break;
+        case 0x54:
+            r->a = fn_82BE5C30(r);
+            r->hasA = 1;
+            break;
+        case 0x56:
+            r->c = fn_82BE5C30(r);
+            r->hasC = 1;
+            break;
+        case 0x57:
+            fn_82BE5C30(r);
+            break;
+        default:
+            if (!fn_82BE5F40(r, tag))
+                return 0;
+            break;
         }
-        if (uVar1 == 0xd) {
-          uVar10 = fn_82BE5C78(param_1);
-          *(unsigned short *)(param_1 + 0x7a) = uVar10;
-          *(unsigned int *)(param_1 + 0x7c) = 1;
-        }
-        else {
-          if (uVar1 == 0x22) {
-            lVar3 = fn_82BE6950(param_1);
-            if (lVar3 == 0) goto LAB_82bebf60;
-            uVar4 = fn_82BE56B0(0x1c);
-            if ((uVar4 & 0xffffffff) != 0) {
-              uVar2 = 5;
-              goto LAB_82bec0c4;
-            }
-LAB_82bec0d4:
-            uVar4 = 0;
-          }
-          else {
-            if (uVar1 != 0x2d) {
-              if (uVar1 == 0x3a) {
-                uVar10 = fn_82BE5C78(param_1);
-                *(unsigned short *)(param_1 + 0x78) = uVar10;
-              }
-              else if (uVar1 == 0x3b) {
-                uVar2 = fn_82BE5D08(param_1);
-                *(unsigned __int64 *)(param_1 + 0x70) = uVar2;
-                cVar14 = cVar14 + '\x01';
-              }
-              else {
-                if (uVar1 != 0x3f) goto LAB_82bec158;
-                uVar12 = fn_82BE5C30(param_1);
-                *(unsigned char *)(param_1 + 0x88) = uVar12;
-                *(unsigned int *)(param_1 + 0x8c) = 1;
-              }
-              goto LAB_82bec27c;
-            }
-            lVar3 = fn_82BE6950(param_1);
-            if (lVar3 == 0) goto LAB_82bebf60;
-            uVar4 = fn_82BE56B0(0x1c);
-            if ((uVar4 & 0xffffffff) == 0) goto LAB_82bec0d4;
-            uVar2 = 4;
-LAB_82bec0c4:
-            uVar4 = fn_82BF2DC8(uVar4,lVar3,uVar2);
-          }
-          if ((uVar4 & 0xffffffff) == 0) goto LAB_82bebf60;
-          uVar5 = fn_82BE56B0(0xc);
-          if ((uVar5 & 0xffffffff) == 0) {
-            iVar8 = 0;
-          }
-          else {
-            iVar8 = fn_82BEB628(uVar5,uVar4);
-          }
-          if (iVar8 == 0) goto LAB_82bec2a4;
-          fn_82BE52B8(param_1 + 0x50);
-          (*(int (**)())lbl_831751CC)(lVar3);
-        }
-      }
-      else {
-        if (uVar1 == 0x49) {
-          puVar9 = (unsigned int *)fn_82BE56B0(0x18,uVar2);
-          if (puVar9 != (unsigned int *)0x0) {
-            uVar10 = fn_82BE5C78(param_1);
-            fn_82BE51E8(puVar9,0xffffffff820eafa0);
-            uVar12 = 3;
-            goto LAB_82bec22c;
-          }
-LAB_82bec23c:
-          puVar9 = (unsigned int *)0x0;
-        }
-        else {
-          if (uVar1 == 0x4a) {
-            puVar9 = (unsigned int *)fn_82BE56B0(0x18,uVar2);
-            if (puVar9 == (unsigned int *)0x0) goto LAB_82bec23c;
-            uVar10 = fn_82BE5C78(param_1);
-            fn_82BE51E8(puVar9,0xffffffff820eafa0);
-            uVar12 = 4;
-          }
-          else {
-            if (uVar1 != 0x4b) {
-              if (uVar1 == 0x54) {
-                uVar12 = fn_82BE5C30(param_1);
-                *(unsigned char *)(param_1 + 0x80) = uVar12;
-                *(unsigned int *)(param_1 + 0x84) = 1;
-              }
-              else if (uVar1 == 0x56) {
-                uVar12 = fn_82BE5C30(param_1);
-                *(unsigned char *)(param_1 + 0x90) = uVar12;
-                *(unsigned int *)(param_1 + 0x94) = 1;
-              }
-              else {
-                if (uVar1 != 0x57) {
-LAB_82bec158:
-                  iVar8 = fn_82BE5F40(param_1);
-                  if (iVar8 != 0) goto LAB_82bec27c;
-                  goto LAB_82bebf60;
-                }
-                fn_82BE5C30(param_1);
-              }
-              goto LAB_82bec27c;
-            }
-            puVar9 = (unsigned int *)fn_82BE56B0(0x18,uVar2);
-            if (puVar9 == (unsigned int *)0x0) goto LAB_82bec23c;
-            uVar10 = fn_82BE5C78(param_1);
-            fn_82BE51E8(puVar9,0xffffffff820eafa0);
-            uVar12 = 5;
-          }
-LAB_82bec22c:
-          *(unsigned short *)((int)puVar9 + 0x16) = uVar10;
-          *(unsigned char *)(puVar9 + 5) = uVar12;
-          *puVar9 = &lbl_820EBE90;
-        }
-        if (puVar9 == (unsigned int *)0x0) goto LAB_82bebf60;
-        uVar4 = fn_82BE56B0(0xc);
-        if ((uVar4 & 0xffffffff) == 0) {
-          iVar8 = 0;
-        }
-        else {
-          iVar8 = fn_82BEB628(uVar4,puVar9);
-        }
-        if (iVar8 == 0) {
-LAB_82bec2a4:
-          fn_82BE5240(param_1,0x65,0xffffffff820eafd8);
-          *(unsigned int *)(param_1 + 0x10) = 0;
-          return false;
-        }
-        fn_82BE52B8(param_1 + 0x60);
-      }
-LAB_82bec27c:
-      cVar11 = cVar14;
-      if (uVar7 <= (unsigned int)(*(int *)(param_1 + 0x20) - iVar6)) goto LAB_82bec28c;
-      goto LAB_82bebfb0;
     }
-LAB_82bec28c:
-    bVar13 = cVar14 == '\x01';
-  }
-  return bVar13;
+    return count == 1;
+error:
+    fn_82BE5240(r, 101, "CMassiveListNode in Parse()");
+    r->valid = 0;
+    return 0;
 }
-

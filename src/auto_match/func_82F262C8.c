@@ -1,149 +1,93 @@
-unsigned __int64
-fn_82F262C8(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int param_4,unsigned __int64 param_5,
-             int param_6,int param_7,int param_8)
+typedef struct {
+    char pad[0x2d0];
+    unsigned int mode;
+    char pad2d4[0x87c - 0x2d4];
+    int alternate;
+} Context_82F262C8;
 
+static __forceinline int median(int a, int b, int c)
 {
-  short sVar1;
-  int iVar2;
-  int iVar3;
-  __int64 lVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  int *in_stack_00000054;
-  int *in_stack_0000005c;
-  int in_stack_00000064;
-  
-  iVar3 = (int)param_2;
-  uVar6 = ((__int64)(int)param_3 * (__int64)(int)param_5 + param_2) - 1;
-  if (in_stack_00000064 == 0) {
-    if (iVar3 == 0) {
-      if ((*(int *)(param_1 + 0x2d0) == 1) && (0 < (int)param_4)) {
-        uVar6 = (uVar6 - param_5) + 1;
-        goto LAB_82f26338;
-      }
-      iVar9 = 0;
-      iVar11 = 0;
-    }
-    else {
-      iVar10 = (int)((uVar6 & 0xffffffff) << 1);
-      iVar11 = (int)*(short *)(iVar10 + param_7);
-      iVar9 = (int)*(short *)(iVar10 + param_8);
-    }
-    uVar6 = (uVar6 - param_5) + 1;
-    iVar10 = (int)((uVar6 & 0xffffffff) << 1);
-    sVar1 = *(short *)(iVar10 + param_7);
-    iVar12 = (int)sVar1;
-    iVar10 = (int)*(short *)(iVar10 + param_8);
-    if (param_4 == 0) {
-      if ((*(int *)(param_1 + 0x87c) != 0) || (iVar3 != 0)) {
-        if ((((param_2 ^ param_3) & 1) == 0) || (lVar4 = 0, (int)param_5 + -1 <= iVar3)) {
-          lVar4 = 1;
-        }
-        uVar6 = uVar6 + lVar4 * -2;
-      }
-      uVar6 = uVar6 + 1;
-    }
-    else if (param_4 == 1) {
-      uVar6 = ((((~(param_5 - 2 ^ param_2) & 0xffffffff) >> 0x1f) +
-                (unsigned __int64)(param_5 - 2 <= param_2) & 1) * 3 + uVar6) - 1;
-    }
-    else if (param_4 < 3) {
-      uVar6 = (((((~(param_5 - 1 ^ param_2) & 0xffffffff) >> 0x1f) +
-                (unsigned __int64)(param_5 - 1 <= param_2)) * 2 & 2) + uVar6) - 1;
-    }
-    iVar2 = (int)((uVar6 & 0xffffffff) << 1);
-    iVar7 = (int)*(short *)(iVar2 + param_7);
-    iVar2 = (int)*(short *)(iVar2 + param_8);
-    uVar5 = ((unsigned int)LZCOUNT(iVar7 + -0x4000) >> 5) + ((unsigned int)LZCOUNT(sVar1 + -0x4000) >> 5) +
-            ((unsigned int)LZCOUNT(iVar11 + -0x4000) >> 5);
-    if (1 < uVar5) {
-      *in_stack_00000054 = 0x4000;
-      *in_stack_0000005c = 0;
-      *in_stack_00000054 = 0;
-      return 1;
-    }
-    if (uVar5 == 1) {
-      if (iVar12 == 0x4000) {
-        iVar10 = 0;
-        iVar12 = 0;
-      }
-      else if (iVar7 == 0x4000) {
-        iVar2 = 0;
-        iVar7 = 0;
-      }
-      else if (iVar11 == 0x4000) {
-        iVar9 = 0;
-        iVar11 = 0;
-      }
-    }
-    iVar8 = iVar12;
-    if (iVar7 < iVar12) {
-      iVar8 = iVar7;
-      iVar7 = iVar12;
-    }
-    if ((iVar8 <= iVar11) && (iVar8 = iVar7, iVar11 < iVar7)) {
-      iVar8 = iVar11;
-    }
-    *in_stack_00000054 = iVar8;
-    if (iVar2 < iVar10) {
-      if (iVar9 < iVar2) {
-LAB_82f2655c:
-        iVar10 = iVar2;
-      }
-      else if (iVar9 < iVar10) {
-        iVar10 = iVar9;
-      }
-    }
-    else if ((iVar10 <= iVar9) && (iVar10 = iVar9, iVar2 <= iVar9)) goto LAB_82f2655c;
-LAB_82f26350:
-    *in_stack_0000005c = iVar10;
-    if (*in_stack_00000054 == 0x4000) {
-      *in_stack_0000005c = 0;
-      *in_stack_00000054 = 0;
-      return 1;
-    }
-  }
-  else {
-    if (0 < iVar3) {
-LAB_82f26338:
-      iVar10 = (int)((uVar6 & 0xffffffff) << 1);
-      *in_stack_00000054 = (int)*(short *)(iVar10 + param_7);
-      iVar10 = (int)*(short *)(iVar10 + param_8);
-      goto LAB_82f26350;
-    }
-    *in_stack_0000005c = 0;
-    *in_stack_00000054 = 0;
-  }
-  iVar10 = *in_stack_00000054;
-  iVar9 = -0x3c;
-  iVar11 = iVar10 + iVar3 * 0x20;
-  iVar3 = *in_stack_0000005c + (int)param_3 * 0x20;
-  if (param_4 != 1) {
-    iVar9 = -0x1c;
-  }
-  iVar2 = param_6 * 0x20 + -4;
-  iVar12 = (int)((param_5 & 0xffffffff) << 5) + -4;
-  if (iVar11 < iVar9) {
-    iVar12 = (iVar10 - iVar11) + iVar9;
-  }
-  else {
-    if (iVar11 <= iVar12) goto LAB_82f265d8;
-    iVar12 = (iVar10 - iVar11) + iVar12;
-  }
-  *in_stack_00000054 = iVar12;
-LAB_82f265d8:
-  if (iVar3 < iVar9) {
-    *in_stack_0000005c = (*in_stack_0000005c - iVar3) + iVar9;
-  }
-  else if (iVar2 < iVar3) {
-    *in_stack_0000005c = (*in_stack_0000005c - iVar3) + iVar2;
-  }
-  return 0;
+    if (a > b)
+        return b > c ? b : a > c ? c : a;
+    return a > c ? a : b > c ? c : b;
 }
 
+int fn_82F262C8(Context_82F262C8 *ctx, int x, int y, int type, int width, int height, const short *xs,
+                const short *ys, int *dx, int *dy, int firstRow)
+{
+    int pos = y * width + x;
+    int baseX = x * 32, baseY = y * 32;
+    int px, py, lo, hiX, hiY;
+    pos--;
+    if (!firstRow) {
+        int ax, ay, bx, by, cx, cy, missing;
+        if (x) {
+            cx = xs[pos];
+            cy = ys[pos];
+        } else if (ctx->mode == 1 && type > 0) {
+            pos = pos - width + 1;
+            *dx = xs[pos];
+            *dy = ys[pos];
+            goto check;
+        } else
+            cx = cy = 0;
+        pos = pos - width + 1;
+        ax = xs[pos];
+        ay = ys[pos];
+        switch (type) {
+        case 0:
+            if (ctx->alternate || x)
+                pos -= 2 * (!((x ^ y) & 1) || x >= width - 1);
+            pos++;
+            break;
+        case 1:
+            pos += 3 * (x < width - 2) - 1;
+            break;
+        case 2:
+            pos += 2 * (x < width - 1) - 1;
+            break;
+        }
+        bx = xs[pos];
+        by = ys[pos];
+        /* A horizontal component of 0x4000 marks a missing predictor. */
+        missing = (ax == 0x4000) + (bx == 0x4000) + (cx == 0x4000);
+        if (missing > 1) {
+            *dx = 0x4000;
+            goto check;
+        }
+        if (missing == 1) {
+            if (ax == 0x4000)
+                ax = ay = 0;
+            else if (bx == 0x4000)
+                bx = by = 0;
+            else if (cx == 0x4000)
+                cx = cy = 0;
+        }
+        *dx = median(ax, bx, cx);
+        *dy = median(ay, by, cy);
+    } else if (x > 0) {
+        *dx = xs[pos];
+        *dy = ys[pos];
+    } else {
+        *dx = *dy = 0;
+    }
+check:
+    if (*dx == 0x4000) {
+        *dx = *dy = 0;
+        return 1;
+    }
+    px = *dx + baseX;
+    py = *dy + baseY;
+    lo = type == 1 ? -60 : -28;
+    hiX = width * 32 - 4;
+    hiY = height * 32 - 4;
+    if (px < lo)
+        *dx += lo - px;
+    else if (px > hiX)
+        *dx += hiX - px;
+    if (py < lo)
+        *dy += lo - py;
+    else if (py > hiY)
+        *dy += hiY - py;
+    return 0;
+}

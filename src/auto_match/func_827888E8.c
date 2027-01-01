@@ -1,139 +1,89 @@
-typedef unsigned char bool;
-extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern int fn_82F6A53C();
-extern int fn_82F6A588();
-extern unsigned int lbl_82002AE0;
-extern float lbl_820155AC;
-extern unsigned int lbl_820155B0;
-extern unsigned int lbl_820155B4;
+typedef struct {
+    float x, y, z;
+} Point;
 
+typedef struct {
+    char pad[12];
+    Point **vertices;
+    char pad10[28];
+    unsigned **indices;
+    char pad30[24];
+    unsigned **edges;
+} Mesh;
 
-void fn_827888E8(unsigned __int64 param_1,double param_2)
+extern const unsigned lbl_820155B0[];
+extern const float lbl_820155AC;
+extern float __fsqrts(float);
+extern double fabs(double);
 
+static __forceinline Point vertex(Mesh *mesh, unsigned edge, unsigned endpoint)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  int iVar4;
-  int iVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  unsigned int uVar10;
-  unsigned int uVar11;
-  unsigned int uVar12;
-  int iVar13;
-  float fVar14;
-  float fVar15;
-  int iVar16;
-  float fVar17;
-  float fVar18;
-  float fVar19;
-  float fVar20;
-  int iVar21;
-  int iVar22;
-  unsigned __int64 in_r6;
-  unsigned __int64 in_r7;
-  int iVar23;
-  float *in_r8;
-  float *in_r9;
-  int iVar24;
-  bool bVar25;
-  double extraout_f1;
-  double dVar26;
-  double dVar27;
-  double dVar28;
-  
-  iVar21 = fn_82F6A53C();
-  iVar4 = *(int *)(iVar21 + 0x2c);
-  iVar5 = *(int *)(iVar21 + 0xc);
-  uVar10 = *(unsigned int *)(*(int *)(((unsigned int)in_r6 >> 4 & 0xffffffc) + *(int *)(iVar21 + 0x48)) +
-                    ((unsigned int)((in_r6 & 0xffffffff) << 2) & 0xfc));
-  uVar11 = *(unsigned int *)(*(int *)(((unsigned int)in_r7 >> 4 & 0xffffffc) + *(int *)(iVar21 + 0x48)) +
-                    ((unsigned int)((in_r7 & 0xffffffff) << 2) & 0xfc));
-  uVar12 = *(unsigned int *)(((&lbl_820155B4)[uVar10 & 3] + (uVar10 >> 2 & 0xff) * 0xf) * 4 +
-                    *(int *)((uVar10 >> 8 & 0xfffffc) + iVar4));
-  uVar10 = *(unsigned int *)((*(int *)(&lbl_820155B0 + (uVar10 & 3) * 4) + (uVar10 >> 2 & 0xff) * 0xf) * 4 +
-                    *(int *)((uVar10 >> 8 & 0xfffffc) + iVar4));
-  iVar22 = (uVar12 & 0xff) * 0xc;
-  iVar21 = *(int *)((uVar12 >> 6 & 0x3fffffc) + iVar5);
-  iVar13 = *(int *)((uVar10 >> 6 & 0x3fffffc) + iVar5);
-  fVar14 = *(float *)(iVar21 + iVar22);
-  iVar23 = (uVar10 & 0xff) * 0xc;
-  uVar10 = *(unsigned int *)((*(int *)(&lbl_820155B0 + (uVar11 & 3) * 4) + (uVar11 >> 2 & 0xff) * 0xf) * 4 +
-                    *(int *)((uVar11 >> 8 & 0xfffffc) + iVar4));
-  fVar15 = *(float *)(iVar13 + iVar23);
-  iVar24 = (uVar10 & 0xff) * 0xc;
-  iVar16 = *(int *)((uVar10 >> 6 & 0x3fffffc) + iVar5);
-  fVar6 = *(float *)(iVar13 + iVar23 + 4);
-  fVar17 = *(float *)(iVar16 + iVar24);
-  fVar7 = *(float *)(iVar21 + iVar22 + 4);
-  fVar8 = *(float *)(iVar16 + iVar24 + 4);
-  fVar3 = fVar7 - fVar6;
-  uVar10 = *(unsigned int *)(((&lbl_820155B4)[uVar11 & 3] + (uVar11 >> 2 & 0xff) * 0xf) * 4 +
-                    *(int *)((uVar11 >> 8 & 0xfffffc) + iVar4));
-  iVar21 = (uVar10 & 0xff) * 0xc;
-  iVar4 = *(int *)((uVar10 >> 6 & 0x3fffffc) + iVar5);
-  fVar18 = *(float *)(iVar4 + iVar21);
-  dVar27 = (double)SQRT(fVar3 * fVar3 + (fVar14 - fVar15) * (fVar14 - fVar15));
-  fVar9 = *(float *)(iVar4 + iVar21 + 4);
-  fVar1 = (float)((double)lbl_82002AE0 / dVar27);
-  fVar19 = fVar9 - fVar8;
-  fVar2 = (float)((double)((fVar15 - fVar14) * fVar1) * extraout_f1);
-  fVar3 = (float)((double)(fVar1 * fVar3) * extraout_f1);
-  dVar26 = (double)SQRT(fVar19 * fVar19 + (fVar18 - fVar17) * (fVar18 - fVar17));
-  fVar1 = (float)((double)lbl_82002AE0 / dVar26);
-  fVar20 = fVar2 + fVar7;
-  fVar2 = fVar2 + fVar6;
-  fVar6 = fVar3 + fVar14;
-  fVar15 = fVar15 + fVar3;
-  fVar3 = (float)((double)(fVar1 * fVar19) * extraout_f1);
-  fVar1 = (float)((double)((fVar17 - fVar18) * fVar1) * extraout_f1);
-  fVar18 = fVar18 + fVar3;
-  fVar17 = fVar17 + fVar3;
-  fVar8 = fVar1 + fVar8;
-  fVar1 = fVar1 + fVar9;
-  fVar9 = fVar18 - fVar17;
-  fVar19 = fVar1 - fVar8;
-  fVar3 = fVar19 * (fVar6 - fVar15) - fVar9 * (fVar20 - fVar2);
-  bVar25 = (float)(dVar26 + dVar27) * lbl_820155AC <= ABS(fVar3);
-  if (bVar25) {
-    fVar3 = ((fVar2 - fVar8) * fVar9 - (fVar15 - fVar17) * fVar19) / fVar3;
-    fVar15 = (fVar6 - fVar15) * fVar3 + fVar15;
-    fVar2 = (fVar20 - fVar2) * fVar3 + fVar2;
-  }
-  else {
-    fVar15 = (fVar15 + fVar6 + fVar17 + fVar18) * 0.25f;
-    fVar2 = (fVar2 + fVar20 + fVar8 + fVar1) * 0.25f;
-  }
-  *in_r8 = fVar15;
-  *in_r9 = fVar2;
-  if (bVar25) {
-    fVar1 = fVar14 - *in_r8;
-    dVar28 = (double)SQRT((fVar7 - *in_r9) * (fVar7 - *in_r9) + fVar1 * fVar1);
-    if (dVar27 < dVar26) {
-      dVar27 = dVar26;
-    }
-    if (dVar27 < param_2) {
-      param_2 = dVar27;
-    }
-    if (param_2 < dVar28) {
-      fVar1 = (float)(param_2 / dVar28);
-      *in_r8 = (*in_r8 - fVar14) * fVar1 + fVar14;
-      *in_r9 = (*in_r9 - fVar7) * fVar1 + fVar7;
-    }
-  }
-  else if (dVar27 <= dVar26) {
-    *in_r8 = fVar17;
-    *in_r9 = fVar8;
-  }
-  else {
-    *in_r8 = fVar6;
-    *in_r9 = fVar20;
-  }
-  fn_82F6A588();
-  return;
+    unsigned **indices = mesh->indices;
+    unsigned id = indices[edge >> 10][((edge >> 2) & 255) * 15 + lbl_820155B0[(edge & 3) + endpoint]];
+    return mesh->vertices[id >> 8][id & 255];
 }
 
+void fn_827888E8(Mesh *mesh, float offset, float limit, unsigned first, unsigned second, float *outX,
+                 float *outY)
+{
+    unsigned i = mesh->edges[first >> 6][first & 63];
+    unsigned j = mesh->edges[second >> 6][second & 63];
+    Point a = vertex(mesh, i, 0), b = vertex(mesh, i, 1);
+    float ax = a.x, ay = a.y, bx = b.x, by = b.y;
+    float dx = bx - ax, dy = by - ay;
+    float length1 = __fsqrts(dx * dx + dy * dy);
+    float inv = 1.0f / length1;
+    float shiftX = dy * inv * offset, shiftY = (ax - bx) * inv * offset;
+    Point c = vertex(mesh, j, 0), d = vertex(mesh, j, 1);
+    float cx = c.x, cy = c.y, ex = d.x, ey = d.y;
+    float du = ex - cx, dv = ey - cy;
+    float length2 = __fsqrts(du * du + dv * dv);
+    float inv2 = 1.0f / length2;
+    float shiftU = dv * inv2 * offset, shiftV = (cx - ex) * inv2 * offset;
+    float den, x, y;
+    unsigned char found;
+    bx += shiftX;
+    by += shiftY;
+    cx += shiftU;
+    ay += shiftY;
+    cy += shiftV;
+    ex += shiftU;
+    ax += shiftX;
+    ey += shiftV;
+    dx = bx - ax;
+    dy = by - ay;
+    du = ex - cx;
+    dv = ey - cy;
+    den = dv * dx - du * dy;
+    if ((float)fabs(den) < (length1 + length2) * lbl_820155AC) {
+        x = (ax + bx + cx + ex) * 0.25f;
+        y = (ay + by + cy + ey) * 0.25f;
+        found = 0;
+    } else {
+        float t = ((ay - cy) * du - (ax - cx) * dv) / den;
+        x = dx * t + ax;
+        y = dy * t + ay;
+        found = 1;
+    }
+    *outX = x;
+    *outY = y;
+    if (found) {
+        float distY = b.y - *outY, distX = b.x - *outX;
+        float dist = __fsqrts(distX * distX + distY * distY);
+        if (length1 < length2)
+            length1 = length2;
+        if (limit > length1)
+            limit = length1;
+        if (dist > limit) {
+            float scale = limit / dist;
+            *outX = (*outX - b.x) * scale + b.x;
+            *outY = (*outY - b.y) * scale + b.y;
+        }
+    } else if (length1 > length2) {
+        *outX = bx;
+        *outY = by;
+    } else {
+        *outX = cx;
+        *outY = cy;
+    }
+}

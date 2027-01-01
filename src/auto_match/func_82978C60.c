@@ -1,338 +1,251 @@
-#define true 1
+typedef struct Value_82978C60 {
+    unsigned int flags, type;
+    int index;
+    char padC[0x14];
+    double number;
+    char pad28[8];
+    unsigned int replacement;
+    char pad34[0x14];
+    unsigned int producer;
+} Value_82978C60;
+
+typedef struct Op_82978C60 {
+    unsigned int opcode, other, *inputs, count, *outputs;
+    char pad14[0x28];
+    void *location;
+} Op_82978C60;
+
+typedef struct Type_82978C60 {
+    int pad;
+    unsigned int flags;
+} Type_82978C60;
+
+typedef struct Compiler_82978C60 {
+    char pad[0x10];
+    Type_82978C60 **types;
+    Value_82978C60 **values;
+    Op_82978C60 **ops;
+    char pad1C[0x78 - 0x1c];
+    int constantType;
+} Compiler_82978C60;
+
+extern int fn_82964628(Compiler_82978C60 *, int, int, int, double);
+extern void fn_82975B00(Compiler_82978C60 *, void *, int, const char *, ...);
 extern double sqrt(double);
-#define SQRT(x) sqrt(x)
-extern int fn_82964628();
-extern int fn_82975B00();
-extern int sin();
-extern int cos();
-extern int fn_82F64F30();
-extern int fn_82F655D8();
-extern int fn_82F65D50();
-extern int fn_82F65E18();
-extern int fn_82F65E20();
-extern int fn_82F68918();
-extern int fn_82F6DFB0();
-extern unsigned int lbl_82002C40;
-extern unsigned int lbl_82005710;
-extern unsigned int lbl_82005758;
-extern unsigned int lbl_8200E890;
+extern double sin(double);
+extern double cos(double);
+extern double fn_82F64F30(double);
+extern double fn_82F655D8(double, double);
+extern double fn_82F65D50(double);
+extern double fn_82F65E18(double);
+extern double fn_82F65E20(double);
+extern double fn_82F68918(double);
+extern int fn_82F6DFB0(double);
 
-
-unsigned __int64 fn_82978C60(int param_1,unsigned int *param_2,int param_3,int param_4)
-
+static __forceinline unsigned int outputIndex(Op_82978C60 *op, unsigned int id)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  int iVar4;
-  unsigned int uVar5;
-  unsigned __int64 uVar6;
-  unsigned __int64 uVar7;
-  int *piVar8;
-  unsigned int uVar9;
-  unsigned int uVar10;
-  int *piVar11;
-  int iVar12;
-  unsigned int uVar13;
-  unsigned int *puVar14;
-  int iVar15;
-  double dVar16;
-  double dVar17;
-  
-  iVar4 = *(int *)(param_1 + 0x14);
-  puVar1 = *(unsigned int **)(param_3 * 4 + iVar4);
-  uVar5 = *(unsigned int *)(*(int *)(param_4 * 4 + iVar4) + 0x30);
-  puVar2 = *(unsigned int **)(uVar5 * 4 + iVar4);
-  uVar9 = *(unsigned int *)(*(int *)(puVar1[1] * 4 + *(int *)(param_1 + 0x10)) + 4);
-  if ((uVar9 & 1) == 0) {
-    return 0;
-  }
-  if ((uVar9 & 0x1000) != 0) {
-    return 0;
-  }
-  uVar3 = *param_2 & 0xfff00000;
-  uVar9 = *puVar2;
-  uVar10 = *puVar1;
-  if (uVar3 == 0x10000000) {
-    puVar1[0xc] = uVar5;
-    *puVar1 = uVar10 | uVar9 & 0x1f;
-    return 0;
-  }
-  uVar13 = *puVar1;
-  *puVar1 = uVar9 & 0x40 | uVar13;
-  if (((uVar13 & 0xe000000) == 0) &&
-     ((((uVar3 == 0x10100000 || (uVar3 == 0x10300000)) || (uVar3 == 0x10400000)) ||
-      ((uVar3 == 0x10d00000 || (uVar3 == 0x10e00000)))))) {
-    *puVar1 = *puVar2 & 0xe000000 | *puVar1;
-  }
-  if (uVar3 == 0x10100000) {
-    uVar13 = (uVar9 & 0x1f) >> 1 & 4 | (uVar9 & 4) << 1 | uVar9 & 0x13 | *puVar1;
-LAB_82978dcc:
-    *puVar1 = uVar13;
-  }
-  else {
-    if (uVar3 == 0x10300000) {
-      if (((uVar9 & 4) != 0) && ((uVar9 & 8) != 0)) goto LAB_82978d84;
-      uVar13 = uVar9 & 0xc | *puVar1;
-      goto LAB_82978dcc;
-    }
-    if (((uVar3 == 0x10400000) || (uVar3 == 0x10500000)) || (uVar3 == 0x10700000)) {
-LAB_82978d84:
-      uVar13 = *puVar1 | 4;
-      goto LAB_82978dcc;
-    }
-  }
-  iVar4 = *(int *)(param_1 + 0x10);
-  uVar13 = *(unsigned int *)(*(int *)(puVar2[1] * 4 + iVar4) + 4);
-  dVar17 = lbl_82005710;
-  if (((uVar13 & 0x100) == 0) || (puVar2[2] != 0xffffffff)) {
-    if ((((uVar9 & 1) != 0) && (uVar3 == 0x10400000)) ||
-       (((uVar9 & 2) != 0 && (uVar3 == 0x10400000)))) goto LAB_82978fb8;
-    if ((uVar9 & 8) != 0) {
-      if (uVar3 == 0x10600000) {
-        if ((uVar10 & 0x40) != 0) {
-          return 0;
-        }
-        if ((uVar9 & 4) != 0) {
-          return 0;
-        }
-        fn_82975B00(param_1,param_2[0xf],0xfa2,0xffffffff820389bc);
-        return 0;
-      }
-      if (uVar3 == 0x10700000) {
-        if ((uVar10 & 0x40) != 0) {
-          return 0;
-        }
-        uVar6 = 0xfa3;
-        uVar7 = 0xffffffff820389e8;
-        goto LAB_82979024;
-      }
-    }
-    if (((uVar13 & 0x200) == 0) || ((uVar3 != 0x10d00000 && (uVar3 != 0x10e00000)))) {
-      if ((uVar10 & 0x40) != 0) {
-        return 0;
-      }
-      if ((uVar13 & 2) == 0) {
-        return 0;
-      }
-      if (((((uVar3 == 0x10100000) &&
-            (puVar14 = *(unsigned int **)(puVar2[0x12] * 4 + *(int *)(param_1 + 0x18)),
-            (*puVar14 & 0xfff00000) == 0x10100000)) ||
-           ((uVar3 == 0x10300000 &&
-            (puVar14 = *(unsigned int **)(puVar2[0x12] * 4 + *(int *)(param_1 + 0x18)),
-            (*puVar14 & 0xfff00000) == 0x10300000)))) ||
-          ((uVar3 == 0x10500000 &&
-           (puVar14 = *(unsigned int **)(puVar2[0x12] * 4 + *(int *)(param_1 + 0x18)),
-           (*puVar14 & 0xfff00000) == 0x10600000)))) ||
-         ((uVar3 == 0x10600000 &&
-          (puVar14 = *(unsigned int **)(puVar2[0x12] * 4 + *(int *)(param_1 + 0x18)),
-          (*puVar14 & 0xfff00000) == 0x10500000)))) {
-        uVar9 = puVar14[3];
-        uVar10 = 0;
-        if (uVar9 != 0) {
-          iVar12 = 0;
-          do {
-            if (*(unsigned int *)(iVar12 + puVar14[4]) == uVar5) break;
-            uVar10 = uVar10 + 1;
-            iVar12 = iVar12 + 4;
-          } while (uVar10 < uVar9);
-        }
-        if (uVar10 < uVar9) {
-          uVar5 = *(unsigned int *)(*(int *)(*(int *)(uVar10 * 4 + puVar14[2]) * 4 +
-                                    *(int *)(param_1 + 0x14)) + 0x30);
-LAB_82979234:
-          puVar1[0xc] = uVar5;
-          return 0;
-        }
-      }
-      if (uVar3 == 0x10300000) {
-        puVar14 = *(unsigned int **)(puVar2[0x12] * 4 + *(int *)(param_1 + 0x18));
-        if ((*puVar14 & 0xfff00000) == 0x20500000) {
-          uVar9 = 0;
-          if (puVar14[3] != 0) {
-            iVar12 = 0;
-            do {
-              if (*(unsigned int *)(iVar12 + puVar14[4]) == uVar5) break;
-              uVar9 = uVar9 + 1;
-              iVar12 = iVar12 + 4;
-            } while (uVar9 < puVar14[3]);
-          }
-          uVar10 = puVar14[3];
-          uVar13 = 0;
-          piVar8 = (int *)(uVar9 * 4 + puVar14[2]);
-          piVar11 = (int *)((uVar10 + uVar9) * 4 + puVar14[2]);
-          do {
-            iVar12 = *(int *)(*piVar8 * 4 + *(int *)(param_1 + 0x14));
-            if (((*(unsigned int *)(*(int *)(*(int *)(iVar12 + 4) * 4 + iVar4) + 4) & 2) != 0) &&
-               (puVar14 = *(unsigned int **)(*(int *)(iVar12 + 0x48) * 4 + *(int *)(param_1 + 0x18)),
-               (*puVar14 & 0xfff00000) == 0x10700000)) {
-              uVar9 = 0;
-              if (puVar14[3] != 0) {
-                iVar15 = 0;
-                do {
-                  if (*(int *)(iVar15 + puVar14[4]) == *piVar8) break;
-                  uVar9 = uVar9 + 1;
-                  iVar15 = iVar15 + 4;
-                } while (uVar9 < puVar14[3]);
-              }
-              if (*(int *)(uVar9 * 4 + puVar14[2]) == *piVar11) {
-                uVar5 = *(unsigned int *)(iVar12 + 0x30);
-                goto LAB_82979234;
-              }
-            }
-            uVar13 = uVar13 + 1;
-            piVar8 = piVar8 + uVar10;
-            piVar11 = piVar11 + -uVar10;
-          } while (uVar13 < 2);
-        }
-      }
-      if (uVar3 != 0x10500000) {
-        return 0;
-      }
-      puVar2 = *(unsigned int **)(puVar2[0x12] * 4 + *(int *)(param_1 + 0x18));
-      if ((*puVar2 & 0xfff00000) != 0x20500000) {
-        return 0;
-      }
-      uVar9 = puVar2[3];
-      uVar10 = 0;
-      if (uVar9 != 0) {
-        iVar12 = 0;
-        do {
-          if (*(unsigned int *)(iVar12 + puVar2[4]) == uVar5) break;
-          uVar10 = uVar10 + 1;
-          iVar12 = iVar12 + 4;
-        } while (uVar10 < uVar9);
-      }
-      uVar5 = 0;
-      piVar8 = (int *)(uVar10 * 4 + puVar2[2]);
-      do {
-        iVar12 = *(int *)(*piVar8 * 4 + *(int *)(param_1 + 0x14));
-        if (((*(unsigned int *)(*(int *)(*(int *)(iVar12 + 4) * 4 + iVar4) + 4) & 2) != 0) &&
-           (puVar2 = *(unsigned int **)(*(int *)(iVar12 + 0x48) * 4 + *(int *)(param_1 + 0x18)),
-           (*puVar2 & 0xfff00000) == 0x10600000)) {
-          uVar10 = 0;
-          if (puVar2[3] != 0) {
-            iVar12 = 0;
-            do {
-              if (*(int *)(iVar12 + puVar2[4]) == *piVar8) break;
-              uVar10 = uVar10 + 1;
-              iVar12 = iVar12 + 4;
-            } while (uVar10 < puVar2[3]);
-          }
-          uVar10 = **(unsigned int **)(*(int *)(uVar10 * 4 + puVar2[2]) * 4 + *(int *)(param_1 + 0x14));
-          if (((uVar10 & 4) != 0) && ((uVar10 & 8) != 0)) break;
-        }
-        uVar5 = uVar5 + 1;
-        piVar8 = piVar8 + uVar9;
-        if (1 < uVar5) {
-          return 0;
-        }
-      } while( true );
-    }
-    goto LAB_82978fb8;
-  }
-  if (0x10800000 < uVar3) {
-    if (uVar3 == 0x10900000) {
-                    /* WARNING: Subroutine does not return */
-      cos(*(unsigned __int64 *)(puVar2 + 8));
-    }
-    if (uVar3 == 0x10a00000) {
-      if (((uVar10 & 0x40) != 0) ||
-         ((lbl_8200E890 <= *(double *)(puVar2 + 8) && (*(double *)(puVar2 + 8) <= lbl_82005758)))) {
-        dVar17 = (double)fn_82F65D50(*(unsigned __int64 *)(puVar2 + 8));
-        goto LAB_82978fb8;
-      }
-      uVar6 = 0xfa5;
-      uVar7 = 0xffffffff82038990;
-    }
-    else {
-      if (uVar3 != 0x10b00000) {
-        if (uVar3 == 0x10c00000) {
-          dVar17 = (double)fn_82F64F30(*(unsigned __int64 *)(puVar2 + 8));
-        }
-        else if ((uVar3 != 0x10d00000) && (uVar3 != 0x10e00000)) {
-          return 0;
-        }
-        goto LAB_82978fb8;
-      }
-      if (((uVar10 & 0x40) != 0) ||
-         ((lbl_8200E890 <= *(double *)(puVar2 + 8) && (*(double *)(puVar2 + 8) <= lbl_82005758)))) {
-        dVar17 = (double)fn_82F65E18(*(unsigned __int64 *)(puVar2 + 8));
-        goto LAB_82978fb8;
-      }
-      uVar6 = 0xfa6;
-      uVar7 = 0xffffffff820389a4;
-    }
-LAB_82979024:
-    fn_82975B00(param_1,param_2[0xf],uVar6,uVar7);
-    dVar17 = lbl_82005710;
-    goto LAB_82978fb8;
-  }
-  if (uVar3 == 0x10800000) {
-                    /* WARNING: Subroutine does not return */
-    sin(*(unsigned __int64 *)(puVar2 + 8));
-  }
-  if (uVar3 == 0x10100000) {
-    dVar17 = -*(double *)(puVar2 + 8);
-    goto LAB_82978fb8;
-  }
-  if (uVar3 == 0x10300000) {
-    if (((uVar10 & 0x40) == 0) && (*(double *)(puVar2 + 8) == lbl_82005710)) goto LAB_82978fb8;
-    dVar17 = *(double *)(puVar2 + 8);
-LAB_82978f48:
-    dVar17 = lbl_82005758 / dVar17;
-  }
-  else {
-    if (uVar3 == 0x10400000) {
-      iVar4 = fn_82F6DFB0(*(unsigned __int64 *)(puVar2 + 8));
-      dVar17 = lbl_82005710;
-      if (iVar4 != 0) {
-        dVar17 = (double)fn_82F68918(*(unsigned __int64 *)(puVar2 + 8));
-        dVar17 = *(double *)(puVar2 + 8) - dVar17;
-      }
-      goto LAB_82978fb8;
-    }
-    if (uVar3 == 0x10500000) {
-      dVar17 = (double)fn_82F655D8(lbl_82002C40,*(unsigned __int64 *)(puVar2 + 8));
-      goto LAB_82978fb8;
-    }
-    if (uVar3 == 0x10600000) {
-      if (((uVar10 & 0x40) == 0) && (*(double *)(puVar2 + 8) == lbl_82005710)) {
-        return 0;
-      }
-      if (lbl_82005710 <= *(double *)(puVar2 + 8)) {
-        dVar17 = (double)fn_82F65E20();
-        dVar16 = (double)fn_82F65E20(lbl_82002C40);
-        dVar17 = dVar17 / dVar16;
-        goto LAB_82978fb8;
-      }
-      uVar6 = 0xfa2;
-      uVar7 = 0xffffffff820389bc;
-    }
-    else {
-      if (uVar3 != 0x10700000) {
-        return 0;
-      }
-      if ((uVar10 & 0x40) != 0) {
-LAB_82978e90:
-        dVar17 = SQRT(*(double *)(puVar2 + 8));
-        goto LAB_82978f48;
-      }
-      if (lbl_82005710 <= *(double *)(puVar2 + 8)) {
-        if (*(double *)(puVar2 + 8) != lbl_82005710) goto LAB_82978e90;
-        uVar6 = 0xfa1;
-        uVar7 = 0xffffffff820389d4;
-      }
-      else {
-        uVar6 = 0xfa3;
-        uVar7 = 0xffffffff820389e8;
-      }
-    }
-    fn_82975B00(param_1,param_2[0xf],uVar6,uVar7);
-  }
-LAB_82978fb8:
-  uVar5 = fn_82964628(dVar17,param_1,*(unsigned int *)(param_1 + 0x78),0,0);
-  puVar1[0xc] = uVar5;
-  return 0;
+    const Op_82978C60 *producer = op;
+    unsigned int i;
+    for (i = 0; i < producer->count; i++)
+        if (producer->outputs[i] == id)
+            break;
+    return i;
 }
 
+#define OPCODE(op) ((op)->opcode & 0xfff00000u)
+
+int fn_82978C60(Compiler_82978C60 *self, Op_82978C60 *inst, unsigned int dst, unsigned int src)
+{
+    Value_82978C60 *target = self->values[dst];
+    unsigned int source = self->values[src]->replacement;
+    Value_82978C60 *input = self->values[source];
+    unsigned int type = self->types[target->type]->flags;
+    unsigned int op = OPCODE(inst);
+    unsigned int flags, relaxed, kind, i, j;
+    Op_82978C60 *parent, *inner;
+    double result;
+    if (!(type & 1) || (type & 0x1000))
+        return 0;
+    flags = input->flags & 31;
+    relaxed = target->flags & 64;
+    if (op == 0x10000000) {
+        target->flags |= flags;
+        target->replacement = source;
+        return 0;
+    }
+    target->flags |= input->flags & 64;
+    if (!(target->flags & 0xe000000) &&
+        (op == 0x10100000 || op == 0x10300000 || op == 0x10400000 || op == 0x10d00000 || op == 0x10e00000))
+        target->flags |= input->flags & 0xe000000;
+    switch (op) {
+    case 0x10100000:
+        target->flags |= ((flags & 8) >> 1) | ((flags & 4) << 1) | (flags & ~12u);
+        break;
+    case 0x10300000:
+        if ((flags & 4) && (flags & 8))
+            target->flags |= 4;
+        else
+            target->flags |= flags & 12;
+        break;
+    case 0x10400000:
+    case 0x10500000:
+    case 0x10700000:
+        target->flags |= 4;
+        break;
+    }
+    kind = self->types[input->type]->flags;
+    if ((kind & 0x100) && input->index == -1) {
+        switch (op) {
+        case 0x10100000:
+            result = -input->number;
+            break;
+        case 0x10300000:
+            if (!relaxed && input->number == 0.0)
+                result = 0.0;
+            else
+                result = 1.0 / input->number;
+            break;
+        case 0x10400000:
+            if (fn_82F6DFB0(input->number))
+                result = input->number - fn_82F68918(input->number);
+            else
+                result = 0.0;
+            break;
+        case 0x10500000:
+            result = fn_82F655D8(2.0, input->number);
+            break;
+        case 0x10600000:
+            if (!relaxed && input->number == 0.0)
+                return 0;
+            if (input->number < 0.0) {
+                fn_82975B00(self, inst->location, 4002, "indefinite logarithm");
+                result = 0.0;
+            } else {
+                double logValue = fn_82F65E20(input->number);
+                result = logValue / fn_82F65E20(2.0);
+            }
+            break;
+        case 0x10700000:
+            if (!relaxed && input->number < 0.0) {
+                fn_82975B00(self, inst->location, 4003, "imaginary square root");
+                result = 0.0;
+            } else if (!relaxed && input->number == 0.0) {
+                fn_82975B00(self, inst->location, 4001, "division by zero");
+                result = 0.0;
+            } else
+                result = 1.0 / sqrt(input->number);
+            break;
+        case 0x10800000:
+            result = sin(input->number);
+            break;
+        case 0x10900000:
+            result = cos(input->number);
+            break;
+        case 0x10a00000:
+            if (!relaxed && (input->number < -1.0 || input->number > 1.0)) {
+                fn_82975B00(self, inst->location, 4005, "indefinite arcsine");
+                result = 0.0;
+            } else
+                result = fn_82F65D50(input->number);
+            break;
+        case 0x10b00000:
+            if (!relaxed && (input->number < -1.0 || input->number > 1.0)) {
+                fn_82975B00(self, inst->location, 4006, "indefinite arccosine");
+                result = 0.0;
+            } else
+                result = fn_82F65E18(input->number);
+            break;
+        case 0x10c00000:
+            result = fn_82F64F30(input->number);
+            break;
+        case 0x10d00000:
+        case 0x10e00000:
+            result = 0.0;
+            break;
+        default:
+            return 0;
+        }
+        goto constant;
+    }
+    if ((flags & 1) && op == 0x10400000) {
+        result = 0.0;
+        goto constant;
+    }
+    if ((flags & 2) && op == 0x10400000) {
+        result = 0.0;
+        goto constant;
+    }
+    if (flags & 8) {
+        switch (op) {
+        case 0x10600000:
+            if (!relaxed && !(flags & 4))
+                fn_82975B00(self, inst->location, 4002, "indefinite logarithm");
+            return 0;
+        case 0x10700000:
+            if (relaxed)
+                return 0;
+            fn_82975B00(self, inst->location, 4003, "imaginary square root");
+            {
+                result = 0.0;
+                goto constant;
+            }
+        }
+    }
+    if ((kind & 0x200) && (op == 0x10d00000 || op == 0x10e00000)) {
+        result = 0.0;
+        goto constant;
+    }
+    if (relaxed || !(kind & 2))
+        return 0;
+
+    if ((op == 0x10100000 && OPCODE(self->ops[input->producer]) == 0x10100000) ||
+        (op == 0x10300000 && OPCODE(self->ops[input->producer]) == 0x10300000) ||
+        (op == 0x10500000 && OPCODE(self->ops[input->producer]) == 0x10600000) ||
+        (op == 0x10600000 && OPCODE(self->ops[input->producer]) == 0x10500000)) {
+        parent = self->ops[input->producer];
+        i = outputIndex(parent, source);
+        if (i < parent->count) {
+            target->replacement = self->values[parent->inputs[i]]->replacement;
+            return 0;
+        }
+    }
+    if (op == 0x10300000 && OPCODE(self->ops[input->producer]) == 0x20500000) {
+        parent = self->ops[input->producer];
+        i = outputIndex(parent, source);
+        for (j = 0; j < 2; j++) {
+            unsigned int a = parent->inputs[j * parent->count + i],
+                         b = parent->inputs[(1 - j) * parent->count + i];
+            Value_82978C60 *v = self->values[a];
+            if (!(self->types[v->type]->flags & 2))
+                continue;
+            inner = self->ops[v->producer];
+            if (OPCODE(inner) == 0x10700000 && inner->inputs[outputIndex(inner, a)] == b) {
+                target->replacement = v->replacement;
+                return 0;
+            }
+        }
+    }
+    if (OPCODE(self->ops[input->producer]) == 0x20500000 && op == 0x10500000) {
+        parent = self->ops[input->producer];
+        i = outputIndex(parent, source);
+        for (j = 0; j < 2; j++) {
+            unsigned int a = parent->inputs[j * parent->count + i];
+            Value_82978C60 *v = self->values[a];
+            if (!(self->types[v->type]->flags & 2))
+                continue;
+            inner = self->ops[v->producer];
+            if (OPCODE(inner) == 0x10600000) {
+                unsigned int f = self->values[inner->inputs[outputIndex(inner, a)]]->flags;
+                if ((f & 4) && (f & 8)) {
+                    result = 0.0;
+                    goto constant;
+                }
+            }
+        }
+    }
+    return 0;
+
+constant:
+    target->replacement = fn_82964628(self, self->constantType, 0, 0, result);
+    return 0;
+}

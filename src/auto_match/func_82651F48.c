@@ -1,240 +1,146 @@
-#define NAN(x) ((x) != (x))
-extern double _seed_nan;
-extern int fn_826518E0();
-extern int fn_82651A20();
-extern int fn_82F6B030();
-extern __int64 lRam83275b70;
-extern __int64 lRam83275bc0;
-extern __int64 lRam83275be0;
-extern __int64 lRam83275be8;
-extern __int64 lRam83275bf0;
-extern __int64 lRam83275c50;
-extern __int64 lRam83275d18;
-extern __int64 lRam83275d20;
-extern __int64 lRam83275d28;
-extern __int64 lRam83275d30;
-extern __int64 lRam83275d38;
-extern __int64 lRam83275dc0;
-extern __int64 lRam83275e10;
-extern __int64 lRam83275e30;
-extern __int64 lRam83275e38;
-extern __int64 lRam83275e40;
-extern __int64 lRam83275ea0;
-extern __int64 lRam83275f68;
-extern __int64 lRam83275f70;
-extern __int64 lRam83275f78;
-extern __int64 lRam83275f80;
-extern __int64 lRam83275f88;
-extern unsigned int lbl_82005748;
-extern unsigned int lbl_821CA460;
-extern unsigned int ltcg_pool_0_0f;
-extern unsigned int lbl_83275B68;
-extern unsigned int lbl_83275DB8;
-extern unsigned int uRam83275d90;
-extern unsigned int uStack_38;
+typedef unsigned __int64 Counter_82651F48;
 
+typedef union Adjustment_82651F48 {
+    Counter_82651F48 value;
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+    struct {
+        unsigned high, low;
+    } parts;
+} Adjustment_82651F48;
 
-double fn_82651F48(int param_1,int param_2)
+typedef struct Device_82651F48 {
+    char pad0[0x2a90];
+    unsigned long *timestamps;
+    char pad2a94[0x4188 - 0x2a94];
+    unsigned frame;
+    char pad418c[0x5520 - 0x418c];
+    unsigned ticks;
+    char pad5524[8];
+    float elapsed, scale;
+    char pad5534[0x14];
+    unsigned busy, idle, cursor;
+    char pad5554[0x5c10 - 0x5554];
+    unsigned count;
+} Device_82651F48;
 
+extern unsigned lbl_83275D90;
+extern int fn_826518E0(Device_82651F48 *device);
+extern float fn_82651A20(Counter_82651F48 numerator, Counter_82651F48 denominator);
+unsigned long _byteswap_ulong(unsigned long);
+
+static __forceinline float percent(float x)
 {
-  float fVar1;
-  unsigned int uVar2;
-  unsigned char *pbVar3;
-  __int64 lVar4;
-  int iVar6;
-  __int64 lVar5;
-  unsigned __int64 uVar7;
-  unsigned int uVar8;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  __int64 lVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  unsigned __int64 uStack_38;
-  
-  switch(param_2) {
-  case 0:
-    return (double)((float)*(unsigned int *)(param_1 + 0x5520) * *(float *)(param_1 + 0x5530));
-  case 1:
-    if (*(unsigned int *)(param_1 + 0x5520) != 0) {
-      return (double)(*(float *)(param_1 + 0x552c) / (float)*(unsigned int *)(param_1 + 0x5520));
-    }
-    break;
-  case 2:
-    uVar8 = *(unsigned int *)(param_1 + 0x4188);
-    goto code_r0x82651ffc;
-  case 3:
-    fVar1 = (float)*(unsigned int *)(param_1 + 0x5548) / (float)*(unsigned int *)(param_1 + 0x5520);
-    goto code_r0x82652044;
-  case 4:
-    uVar2 = *(unsigned int *)(param_1 + 0x5520);
-    uVar8 = *(unsigned int *)(param_1 + 0x554c);
-    goto code_r0x82652090;
-  case 5:
-    uVar2 = *(unsigned int *)(param_1 + 0x5520);
-    uVar8 = (uVar2 - *(int *)(param_1 + 0x554c)) - *(int *)(param_1 + 0x5548);
-code_r0x82652090:
-    fVar1 = (float)uVar8 / (float)uVar2;
-code_r0x82652044:
-    dVar12 = (double)lbl_82005748;
-    dVar13 = (double)(float)((double)fVar1 * dVar12);
-    if (dVar13 < (double)ltcg_pool_0_0f) {
-      return (double)ltcg_pool_0_0f;
-    }
-    if (dVar13 <= dVar12) {
-      return dVar13;
-    }
-    return dVar12;
-  case 6:
-    uVar8 = *(unsigned int *)(param_1 + 0x5550);
-    iVar6 = *(int *)(param_1 + 0x2a90);
-    pbVar3 = (unsigned char *)(((uVar8 + 1 & 7) + 0x10) * 4 + iVar6);
-    uVar10 = (unsigned __int64)pbVar3[3] << 0x18 | (unsigned __int64)pbVar3[2] << 0x10 | (unsigned __int64)pbVar3[1] << 8
-             | (unsigned __int64)*pbVar3;
-    pbVar3 = (unsigned char *)(((uVar8 - 1 & 7) + 0x10) * 4 + iVar6);
-    uVar9 = (unsigned __int64)pbVar3[3] << 0x18 | (unsigned __int64)pbVar3[2] << 0x10 | (unsigned __int64)pbVar3[1] << 8
-            | (unsigned __int64)*pbVar3;
-    pbVar3 = (unsigned char *)(((uVar8 & 7) + 0x10) * 4 + iVar6);
-    uVar7 = (unsigned __int64)pbVar3[3] << 0x18 | (unsigned __int64)pbVar3[2] << 0x10 | (unsigned __int64)pbVar3[1] << 8
-            | (unsigned __int64)*pbVar3;
-    if (uVar10 == 0) {
-      return (_seed_nan);
-    }
-    *(unsigned int *)(param_1 + 0x5550) = uVar8 + 2;
-    if (uVar7 == 0) {
-      return (_seed_nan);
-    }
-    if (uVar9 == 0) {
-      return (_seed_nan);
-    }
-    if (uVar7 <= uVar9) {
-      uVar7 = uVar7 + 0x100000000;
-    }
-    if (uVar10 <= uVar7) {
-      uVar10 = uVar10 + 0x100000000;
-    }
-    dVar12 = (double)fn_82F6B030(uVar10 - uVar7);
-    lVar5 = uVar10 - uVar9;
-    goto code_r0x8265223c;
-  case 7:
-  case 0x12:
-    iVar6 = fn_826518E0();
-    if (iVar6 != 0) {
-      lVar11 = lbl_83275B68 - lbl_83275DB8;
-      uStack_38 = (unsigned __int64)uRam83275d90;
-      lVar5 = lRam83275b70 - lRam83275dc0;
-      if (param_2 == 7) {
-        lVar5 = lVar5 - uStack_38;
-      }
-      if (lVar5 != 0) {
-        dVar12 = (double)fn_82F6B030();
-        dVar13 = (double)fn_82F6B030(lVar11);
-        fVar1 = lbl_821CA460 - (float)(dVar12 / dVar13);
-        goto code_r0x82652044;
-      }
-    }
-    break;
-  case 8:
-    iVar6 = fn_826518E0();
-    if (iVar6 == 0) {
-      return (_seed_nan);
-    }
-    lVar5 = lRam83275be0 - lRam83275e30;
-    lVar11 = lRam83275be8;
-    lVar4 = lRam83275e38;
-    goto joined_r0x826522e4;
-  case 9:
-    iVar6 = fn_826518E0();
-    if (iVar6 == 0) {
-      return (_seed_nan);
-    }
-    if (lRam83275be0 == lRam83275e30) {
-      return (_seed_nan);
-    }
-    dVar12 = (double)fn_82F6B030();
-    dVar13 = (double)fn_82F6B030(lRam83275be8 - lRam83275e38);
-    dVar13 = dVar12 - dVar13;
-    dVar14 = (double)fn_82F6B030(lRam83275bf0 - lRam83275e40);
-    dVar12 = (dVar13 - dVar14) / dVar12;
-    goto code_r0x82652248;
-  case 10:
-    iVar6 = fn_826518E0();
-    if (iVar6 == 0) {
-      return (_seed_nan);
-    }
-    lVar5 = lRam83275be0 - lRam83275e30;
-    lVar11 = lRam83275bf0;
-    lVar4 = lRam83275e40;
-joined_r0x826522e4:
-    if (lVar5 == 0) {
-      return (_seed_nan);
-    }
-    dVar12 = (double)fn_82F6B030(lVar11 - lVar4);
-code_r0x8265223c:
-    dVar13 = (double)fn_82F6B030(lVar5);
-    dVar12 = dVar12 / dVar13;
-code_r0x82652248:
-    fVar1 = (float)dVar12;
-    goto code_r0x82652044;
-  case 0xb:
-    iVar6 = fn_826518E0();
-    if (iVar6 == 0) {
-      return (_seed_nan);
-    }
-    lVar5 = ((lRam83275d20 - lRam83275f70) - lRam83275f68) + lRam83275d18;
-    goto code_r0x8265232c;
-  case 0xc:
-    iVar6 = fn_826518E0();
-    lVar5 = lRam83275d28;
-    lVar11 = lRam83275f78;
-    if (iVar6 == 0) {
-      return (_seed_nan);
-    }
-    goto code_r0x8265235c;
-  case 0xd:
-    iVar6 = fn_826518E0();
-    lVar5 = lRam83275c50;
-    lVar11 = lRam83275ea0;
-    goto joined_r0x82652394;
-  case 0xe:
-    iVar6 = fn_826518E0();
-    lVar5 = lRam83275bc0;
-    lVar11 = lRam83275e10;
-joined_r0x82652394:
-    if (iVar6 != 0) {
-code_r0x8265235c:
-      lVar5 = lVar5 - lVar11;
-code_r0x8265232c:
-      lVar11 = lbl_83275B68 - lbl_83275DB8;
-code_r0x82652330:
-      dVar12 = (double)fn_82651A20(lVar5,lVar11);
-      return dVar12;
-    }
-    break;
-  case 0xf:
-    iVar6 = fn_826518E0();
-    lVar5 = lRam83275d30;
-    lVar11 = lRam83275f80;
-    goto joined_r0x826523f0;
-  case 0x10:
-    iVar6 = fn_826518E0();
-    lVar5 = lRam83275d38;
-    lVar11 = lRam83275f88;
-joined_r0x826523f0:
-    if (iVar6 == 0) {
-      return (_seed_nan);
-    }
-    lVar5 = (lVar5 - lVar11) * 2;
-    lVar11 = lbl_83275B68 - lbl_83275DB8;
-    goto code_r0x82652330;
-  case 0x11:
-    uVar8 = *(unsigned int *)(param_1 + 0x5c10);
-code_r0x82651ffc:
-    return (double)uVar8;
-  }
-  return (_seed_nan);
+    x *= 100.0f;
+    return x < 0.0f ? 0.0f : x > 100.0f ? 100.0f : x;
 }
 
+static __forceinline Counter_82651F48 delta(unsigned offset)
+{
+    /* Current and previous hardware counter snapshots are 0x250 bytes apart. */
+    char *base = (char *)&lbl_83275D90;
+    Counter_82651F48 prev = *(Counter_82651F48 *)(base + offset);
+    Counter_82651F48 now = *(Counter_82651F48 *)(base + offset - 0x250);
+    return now - prev;
+}
+
+float fn_82651F48(Device_82651F48 *device, int index)
+{
+    unsigned nanBits = 0x7fffffff;
+    Counter_82651F48 total, part;
+    switch (index) {
+    case 0:
+        return (float)device->ticks * device->scale;
+    case 1:
+        if (device->ticks)
+            return device->elapsed / (float)device->ticks;
+        break;
+    case 2:
+        return (float)device->frame;
+    case 3:
+        return percent((float)device->busy / (float)device->ticks);
+    case 4:
+        return percent((float)device->idle / (float)device->ticks);
+    case 5:
+        return percent((float)(device->ticks - device->idle - device->busy) / (float)device->ticks);
+    case 6: {
+        unsigned i = device->cursor;
+        Counter_82651F48 next = _byteswap_ulong(device->timestamps[16 + ((i + 1) & 7)]);
+        Counter_82651F48 cur = _byteswap_ulong(device->timestamps[16 + (i & 7)]);
+        Counter_82651F48 prev = _byteswap_ulong(device->timestamps[16 + ((i - 1) & 7)]);
+        if (!next)
+            break;
+        device->cursor = i + 2;
+        if (!cur || !prev)
+            break;
+        if (cur <= prev)
+            cur += 1ULL << 32;
+        if (next <= cur)
+            next += 1ULL << 32;
+        return percent((float)((double)(next - cur) / (double)(next - prev)));
+    }
+    case 17:
+        return (float)device->count;
+    case 7:
+    case 18:
+        if (fn_826518E0(device)) {
+            Adjustment_82651F48 correction;
+            correction.parts.high = 0;
+            correction.parts.low = lbl_83275D90;
+            total = delta(0x28);
+            part = delta(0x30);
+            if (index == 7)
+                part -= correction.value;
+            if (part)
+                return percent(1.0f - (float)((double)part / (double)total));
+        }
+        break;
+    case 8:
+        if (fn_826518E0(device)) {
+            total = delta(0xa0);
+            if (total)
+                return percent((float)((double)delta(0xa8) / (double)total));
+        }
+        break;
+    case 9:
+        if (fn_826518E0(device)) {
+            total = delta(0xa0);
+            if (total) {
+                double ticks = (double)total;
+                return percent((float)((ticks - (double)delta(0xa8) - (double)delta(0xb0)) / ticks));
+            }
+        }
+        break;
+    case 10:
+        if (fn_826518E0(device)) {
+            total = delta(0xa0);
+            if (total)
+                return percent((float)((double)delta(0xb0) / (double)total));
+        }
+        break;
+    case 11:
+        if (fn_826518E0(device))
+            return fn_82651A20(delta(0x1e0) + delta(0x1d8), delta(0x28));
+        break;
+    case 12:
+        if (fn_826518E0(device))
+            return fn_82651A20(delta(0x1e8), delta(0x28));
+        break;
+    case 13:
+        if (fn_826518E0(device))
+            return fn_82651A20(delta(0x110), delta(0x28));
+        break;
+    case 14:
+        if (fn_826518E0(device))
+            return fn_82651A20(delta(0x80), delta(0x28));
+        break;
+    case 15:
+        if (fn_826518E0(device))
+            return fn_82651A20(2 * delta(0x1f0), delta(0x28));
+        break;
+    case 16:
+        if (fn_826518E0(device))
+            return fn_82651A20(2 * delta(0x1f8), delta(0x28));
+        break;
+    }
+    return *(float *)&nanBits;
+}

@@ -1,107 +1,122 @@
-extern unsigned int *auStack_3b0;
-extern unsigned int *auStack_600;
-extern int fn_82CC3930();
-extern unsigned int uRam8329f07c;
-extern unsigned int uRam8329f088;
+typedef unsigned char Byte;
+typedef unsigned short Half;
+typedef unsigned __int64 Macroblock;
 
+typedef struct Decoder {
+    Byte pad[0x56fc];
+    Byte *coefficients;
+    int reserved[2];
+    unsigned *positions;
+    Byte gap[0xb0b4 - 0x570c];
+    int count;
+} Decoder;
 
-unsigned __int64 fn_830BA210(int param_1,int param_2,int *param_3)
+typedef struct Frame {
+    Byte pad[0x32];
+    Half width, height;
+    Byte pad36[0x14];
+    Half pitch;
+    Byte pad4c[0xe];
+    Half strides[2];
+    Byte pad5e[0x188 - 0x5e];
+    Byte *quant;
+    Byte pad18c[0x230 - 0x18c];
+    Byte *planes[6];
+    Byte pad248[0x520 - 0x248];
+    Macroblock *blocks;
+} Frame;
 
+typedef struct Row {
+    int indexY, indexUV;
+    int offsets[2];
+    Half y, x;
+    int pad[2];
+    Byte *coefficients;
+    unsigned *positions;
+    int reserved;
+    Byte *block, *workspace;
+} Row;
+
+void __dcbt(int, const void *);
+void __dcbz128(int, void *);
+extern void *lbl_8329F07C, *lbl_8329F088;
+extern void fn_82CC3930(Byte *, Byte *, Byte *, void *, Byte *, int, void *);
+
+int fn_830BA210(Decoder *decoder, Frame *frame, Row *row)
 {
-  unsigned short uVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned short uVar4;
-  __int64 lVar5;
-  unsigned int uVar6;
-  unsigned int uVar7;
-  unsigned int *puVar8;
-  unsigned __int64 uVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  unsigned int uVar14;
-  unsigned int uVar15;
-  unsigned __int64 *puVar16;
-  unsigned __int64 *puVar17;
-  int iVar18;
-  unsigned int *puStack_66c;
-  unsigned char auStack_600 [592];
-  unsigned char auStack_3b0 [944];
-  
-  puVar16 = *(unsigned __int64 **)(param_2 + 0x520);
-  param_3[10] = (int)auStack_600;
-  param_3[0xb] = (int)auStack_3b0;
-  param_3[7] = *(int *)(param_1 + 0x56fc);
-  puVar8 = *(unsigned int **)(param_1 + 0x5708);
-  puStack_66c = puVar8 + 1;
-  param_3[8] = (int)puVar8;
-  uVar2 = *puVar8;
-  iVar13 = 0;
-  *param_3 = 0;
-  iVar12 = 0;
-  param_3[1] = 0;
-  iVar11 = 0;
-  *(unsigned short *)(param_3 + 4) = 0;
-  iVar10 = 0;
-  uVar6 = uVar2 & 0xffff;
-  uVar7 = uVar2 >> 0x10 & 0x3ff;
-  uVar1 = *(unsigned short *)(param_2 + 0x4a);
-  uVar14 = 0;
-  uVar2 = (unsigned int)(*(unsigned short *)(param_2 + 0x32) >> 1);
-  uVar4 = *(unsigned short *)(param_2 + 0x34) >> 1;
-  if (uVar4 != 0) {
-    do {
-      param_3[2] = iVar11;
-      param_3[3] = iVar10;
-      *(unsigned short *)((int)param_3 + 0x12) = 0;
-      if ((uVar14 == uVar7) && (uVar15 = 0, puVar17 = puVar16, uVar2 != 0)) {
-        do {
-          while (uVar15 != uVar6) {
-            uVar15 = uVar15 + 1;
-            puVar17 = puVar17 + 1;
-            *param_3 = *param_3 + 2;
-            param_3[1] = param_3[1] + 1;
-            param_3[2] = param_3[2] + 0x10;
-            param_3[3] = param_3[3] + 8;
-            *(short *)((int)param_3 + 0x12) = *(short *)((int)param_3 + 0x12) + 2;
-            if (uVar2 <= uVar15) goto LAB_830ba3f4;
-          }
-          uVar9 = *puVar17;
-          iVar18 = 0;
-          do {
-            uVar6 = param_3[7];
-            lVar5 = (unsigned __int64)uVar6 - 0x80;
-            uVar7 = *(unsigned int *)((iVar18 + 0x8c) * 4 + param_2);
-            uVar3 = param_3[(iVar18 >> 2) + 2];
-            param_3[7] = (int)lVar5;
-            dataCacheBlockTouch((unsigned __int64)uVar6 - 0x100);
-            dataCacheBlockClearToZero((unsigned __int64)(unsigned int)param_3[10]);
-            fn_82CC3930(lVar5,param_3[10],
-                            (uVar9 >> 0x38 & 0x3f) * 0x40 + (unsigned __int64)*(unsigned int *)(param_2 + 0x188),
-                            uRam8329f07c,(unsigned __int64)uVar7 + (unsigned __int64)uVar3,
-                            *(unsigned short *)(((iVar18 >> 2) + 0x2d) * 2 + param_2),uRam8329f088);
-            iVar18 = iVar18 + 1;
-          } while (iVar18 < 6);
-          puVar8 = puStack_66c + 1;
-          uVar7 = *puStack_66c >> 0x10 & 0x3ff;
-          uVar6 = *puStack_66c & 0xffff;
-          puStack_66c = puVar8;
-        } while (uVar14 == uVar7);
-      }
-LAB_830ba3f4:
-      iVar13 = uVar2 * 4 + iVar13;
-      puVar16 = puVar16 + uVar2;
-      *param_3 = iVar13;
-      iVar12 = uVar2 + iVar12;
-      *(short *)(param_3 + 4) = *(short *)(param_3 + 4) + 2;
-      param_3[1] = iVar12;
-      uVar14 = uVar14 + 1;
-      iVar11 = (unsigned int)uVar1 * 0x10 + iVar11;
-      iVar10 = (unsigned int)uVar1 * 4 + iVar10;
-    } while (uVar14 < uVar4);
-  }
-  return 0;
-}
+    Byte *coefficients = decoder->coefficients;
+    Byte block[0x2b0];
+    unsigned workspace[0x310 / 4];
+    Macroblock *blocks = frame->blocks, *line = blocks;
+    /* The stream tracks a remaining count, but the loop advances by the encoded positions. */
+    int left = decoder->count;
+    unsigned *positions, position, tx, ty, width, height, pitch, x, y;
+    int indexY = 0, indexUV = 0, offsetY = 0, offsetUV = 0;
+    Byte **cursor = &row->coefficients;
+    row->block = (Byte *)(((unsigned)block + 127) & ~127);
+    row->workspace = (Byte *)(((unsigned)workspace + 12) & ~15);
+    *cursor = coefficients;
+    row->positions = positions = decoder->positions;
+    position = *positions++;
+    left--;
+    ty = (position >> 16) & 1023;
+    tx = position & 0xffff;
+    row->indexY = 0;
+    row->indexUV = 0;
+    row->y = 0;
+    width = frame->width / 2;
+    height = frame->height / 2;
+    pitch = frame->pitch;
+    for (y = 0; y < height; y++) {
+        row->offsets[0] = offsetY;
+        row->offsets[1] = offsetUV;
+        row->x = 0;
+        if (y == ty) {
+            x = 0;
+            if (width)
+                for (;;) {
+                    if (x == tx) {
+                        Byte qp = (Byte)(*blocks >> 56) & 63;
+                        int i;
+                        for (i = 0; i < 6; i++) {
+                            Byte *dst = frame->planes[i] + row->offsets[i >> 2];
+                            Byte *buffer = row->block;
+                            Byte *coeffs = *cursor - 128;
+                            *cursor = coeffs;
+                            __dcbt(-128, *cursor);
+                            __dcbz128(0, buffer);
+                            fn_82CC3930(coeffs, row->block, frame->quant + qp * 64, lbl_8329F07C, dst,
+                                        frame->strides[i >> 2], lbl_8329F088);
+                        }
+                        position = *positions++;
+                        left--;
+                        tx = position & 0xffff;
+                        ty = (position >> 16) & 1023;
+                        if (y != ty)
+                            break;
+                    } else {
+                        x++;
+                        blocks++;
+                        row->indexY += 2;
+                        row->indexUV++;
+                        row->offsets[0] += 16;
+                        row->offsets[1] += 8;
+                        row->x += 2;
+                        if (x >= width)
+                            break;
+                    }
+                }
+        }
 
+        indexY += 4 * width;
+        indexUV += width;
+        row->indexY = indexY;
+        row->y += 2;
+        row->indexUV = indexUV;
+        line += width;
+        blocks = line;
+        offsetY += 16 * pitch;
+        offsetUV += 4 * pitch;
+    }
+    return 0;
+}

@@ -1,185 +1,138 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct {
+    unsigned pad[4], id, pad14[3];
+    int value;
+    unsigned extra;
+} Setting_82BD6378;
 
-extern int XamUserCheckPrivilege();
-extern int XamUserGetSigninState();
-extern int XamUserReadProfileSettings();
-extern int XamVoiceHeadsetPresent();
-extern unsigned int fn_82A1E740();
-extern void fn_82BD51F0();
-extern int fn_82BD9BA0();
+typedef struct {
+    unsigned count;
+    Setting_82BD6378 *entries;
+} Results_82BD6378;
 
-/* WARNING: Inlined function: __savegprlr_26 */
+typedef struct {
+    unsigned pad[9];
+    int unrestricted;
+    char pad28[0x38];
+    unsigned __int64 *users[34];
+    char pade8[0x34];
+    int refresh;
+} Manager_82BD6378;
 
-void fn_82BD6378(undefined4 *param_1)
+typedef struct {
+    unsigned index, pad[2];
+    void *voice;
+    char pad10[0x8c];
+    Manager_82BD6378 *manager;
+    unsigned request[7];
+    Results_82BD6378 *results;
+    unsigned size;
+    float volume;
+    int pending, present;
+    unsigned flags;
+} User_82BD6378;
 
+extern int XamVoiceHeadsetPresent(void *);
+extern int XamUserGetSigninState(unsigned);
+extern unsigned fn_82A1E740(unsigned *, void *, int);
+extern void fn_82BD9BA0(unsigned __int64 *);
+extern void fn_82BD51F0(Manager_82BD6378 *, User_82BD6378 *);
+extern unsigned lbl_83171DF4[];
+extern unsigned XamUserReadProfileSettings(unsigned, unsigned, unsigned, void *, unsigned, unsigned *,
+                                           unsigned *, Results_82BD6378 *, unsigned *);
+extern unsigned XamUserCheckPrivilege(unsigned, unsigned, int *);
+
+static __forceinline void defaults(User_82BD6378 *user, int *changed)
 {
-  bool bVar1;
-  bool bVar2;
-  int iVar3;
-  uint uVar4;
-  ulonglong uVar5;
-  int iVar6;
-  uint uVar7;
-  int aiStack_50 [2];
-  ulonglong uStack_48;
-  
-  bVar2 = false;
-  bVar1 = false;
-  if (param_1[3] != 0) {
-    iVar3 = XamVoiceHeadsetPresent();
-    if (param_1[0x33] == 0) {
-LAB_82bd63c0:
-      if (iVar3 != 0) {
-LAB_82bd63c8:
-        bVar2 = true;
-        bVar1 = true;
-      }
+    if (user->flags != 0x26404) {
+        user->flags = 0x26404;
+        *changed = 1;
     }
-    else {
-      if (iVar3 == 0) goto LAB_82bd63c8;
-      if (param_1[0x33] == 0) goto LAB_82bd63c0;
-    }
-    param_1[0x33] = iVar3;
-  }
-  if ((*(int *)(param_1[0x27] + 0x11c) == 0) && (param_1[0x32] == 0)) {
-LAB_82bd6570:
-    if (!bVar1) goto LAB_82bd65b0;
-  }
-  else {
-    iVar3 = XamUserGetSigninState(*param_1);
-    if (param_1[0x32] != 0) {
-      uVar4 = fn_82A1E740(param_1 + 0x28,(void *)0x0,0);
-      if ((iVar3 == 0) || (uVar4 != 0)) {
-        if (param_1[0x28] != 0x3e5) {
-          param_1[0x32] = 0;
-          goto LAB_82bd6554;
+}
+
+void fn_82BD6378(User_82BD6378 *user)
+{
+    int changed = 0, refresh = 0, signin, present, allowed;
+    unsigned status, i, permission;
+    if (user->voice) {
+        present = XamVoiceHeadsetPresent(user->voice);
+        if ((user->present && !present) || (!user->present && present)) {
+            changed = 1;
+            refresh = 1;
         }
-      }
-      else {
-        uVar4 = 0;
-        param_1[0x32] = 0;
-        if (*(int *)param_1[0x2f] != 0) {
-          iVar3 = 0;
-          do {
-            iVar6 = *(int *)(param_1[0x2f] + 4) + iVar3;
-            uVar5 = (ulonglong)*(uint *)(iVar6 + 0x10) - 0x1004000c;
-            if (uVar5 == 0) {
-              if (*(int *)(iVar6 + 0x20) == 0) {
-                uVar7 = param_1[0x34] & 0xfffffffe;
-              }
-              else {
-                uVar7 = param_1[0x34] | 1;
-              }
-LAB_82bd6524:
-              param_1[0x34] = uVar7;
+        user->present = present;
+    }
+    if (user->manager->refresh || user->pending) {
+        signin = XamUserGetSigninState(user->index);
+        if (user->pending) {
+            status = fn_82A1E740(user->request, 0, 0);
+            if (signin && status == 0) {
+                user->pending = 0;
+                for (i = 0; i < user->results->count; i++) {
+                    Setting_82BD6378 *s = &user->results->entries[i];
+                    switch (s->id) {
+                    case 0x1004000c:
+                        if (s->value)
+                            user->flags |= 1;
+                        else
+                            user->flags &= ~1;
+                        break;
+                    case 0x1004000d:
+                        if (s->value)
+                            user->flags |= 2;
+                        else
+                            user->flags &= ~2;
+                        if (s->value != 1)
+                            user->flags |= 4;
+                        else
+                            user->flags &= ~4;
+                        refresh = 1;
+                        break;
+                    case 0x1004000e:
+                        if (s->value > 100)
+                            s->value = 100;
+                        if ((float)s->value != user->volume) {
+                            user->flags &= ~0xff00;
+                            user->flags |= s->value << 8;
+                            changed = 1;
+                        }
+                        break;
+                    }
+                }
+            } else if (user->request[0] != 997) {
+                user->pending = 0;
+                defaults(user, &changed);
             }
-            else {
-              if ((uVar5 & 0xffffffff) == 1) {
-                if (*(int *)(iVar6 + 0x20) == 0) {
-                  uVar7 = param_1[0x34] & 0xfffffffd;
-                }
-                else {
-                  uVar7 = param_1[0x34] | 2;
-                }
-                param_1[0x34] = uVar7;
-                if (*(int *)(iVar6 + 0x20) == 1) {
-                  uVar7 = uVar7 & 0xfffffffb;
-                }
-                else {
-                  uVar7 = uVar7 | 4;
-                }
-                bVar1 = true;
-                goto LAB_82bd6524;
-              }
-              if ((uVar5 & 0xffffffff) == 2) {
-                if (100 < *(int *)(iVar6 + 0x20)) {
-                  *(undefined4 *)(iVar6 + 0x20) = 100;
-                }
-                uStack_48 = (ulonglong)*(int *)(iVar6 + 0x20);
-                if ((float)(longlong)uStack_48 != (float)param_1[0x31]) {
-                  *(undefined1 *)((int)param_1 + 0xd2) = 0;
-                  bVar2 = true;
-                  uVar7 = *(int *)(iVar6 + 0x20) << 8 | param_1[0x34];
-                  goto LAB_82bd6524;
-                }
-              }
-            }
-            uVar4 = uVar4 + 1;
-            iVar3 = iVar3 + 0x28;
-          } while (uVar4 < *(uint *)param_1[0x2f]);
+        } else if (signin) {
+            unsigned index = user->index;
+            status = XamUserReadProfileSettings(0xfffe07d1, index, 0, 0, 3, lbl_83171DF4, &user->size,
+                                                user->results, user->request);
+            if (!status || status == 997)
+                user->pending = 1;
+            else
+                defaults(user, &changed);
+            if (XamUserCheckPrivilege(user->index, 252, &allowed) || allowed == 1)
+                permission = 0x20000;
+            else if (!XamUserCheckPrivilege(user->index, 251, &allowed) && allowed == 1)
+                permission = 0x10000;
+            else
+                permission = 0;
+            if (user->manager->unrestricted)
+                permission = 0x20000;
+            user->flags = (user->flags & ~0xf0000) | permission;
+            refresh = 1;
+        } else
+            defaults(user, &changed);
+    }
+    if (refresh == 1) {
+        for (i = 0; i < 34; i++) {
+            if (user->manager->users[i] && *user->manager->users[i])
+                fn_82BD9BA0(user->manager->users[i]);
         }
-      }
-      goto LAB_82bd6570;
+        changed = 1;
     }
-    if (iVar3 == 0) {
-LAB_82bd6554:
-      if (param_1[0x34] != 0x26404) {
-        param_1[0x34] = 0x26404;
-        bVar2 = true;
-      }
-      goto LAB_82bd6570;
+    if (changed == 1) {
+        user->flags &= ~8;
+        user->volume = ((user->flags >> 8) & 255) * 0.01f;
+        fn_82BD51F0(user->manager, user);
     }
-    iVar3 = XamUserReadProfileSettings
-                      (0xfffffffffffe07d1,*param_1,0,0,3,0xffffffff83171df4,param_1 + 0x30,
-                       param_1[0x2f]);
-    if ((iVar3 == 0) || (iVar3 == 0x3e5)) {
-      param_1[0x32] = 1;
-    }
-    else if (param_1[0x34] != 0x26404) {
-      param_1[0x34] = 0x26404;
-    }
-    iVar3 = XamUserCheckPrivilege(*param_1,0xfc,aiStack_50);
-    if ((iVar3 == 0) && (aiStack_50[0] != 1)) {
-      iVar3 = XamUserCheckPrivilege(*param_1,0xfb,aiStack_50);
-      if ((iVar3 == 0) && (aiStack_50[0] == 1)) {
-        uVar4 = 0x10000;
-      }
-      else {
-        uVar4 = 0;
-      }
-    }
-    else {
-      uVar4 = 0x20000;
-    }
-    if (*(int *)(param_1[0x27] + 0x24) != 0) {
-      uVar4 = 0x20000;
-    }
-    param_1[0x34] = param_1[0x34] & 0xfff0ffff | uVar4;
-  }
-  uVar4 = 0x60;
-  do {
-    if ((*(longlong **)(uVar4 + param_1[0x27]) != (longlong *)0x0) &&
-       (**(longlong **)(uVar4 + param_1[0x27]) != 0)) {
-      fn_82BD9BA0();
-    }
-    uVar4 = uVar4 + 4;
-  } while (uVar4 < 0xe8);
-  bVar2 = true;
-LAB_82bd65b0:
-  if (bVar2) {
-    param_1[0x34] = param_1[0x34] & 0xfffffff7;
-    uStack_48 = (ulonglong)*(byte *)((int)param_1 + 0xd2);
-    param_1[0x31] = (float)uStack_48 * 0.01;
-    fn_82BD51F0((void *)param_1[0x27],param_1);
-  }
-  return;
 }

@@ -1,208 +1,91 @@
-#define true 1
-extern int fn_82CC1AA8();
-extern int fn_82F65D50();
-extern int fn_82F68CC0();
-extern int fn_82F6A53C();
-extern int fn_82F6A588();
-extern unsigned int lbl_82005730;
-extern unsigned int lbl_82110F68;
-extern unsigned int lbl_82110F70;
-extern unsigned int lbl_82110F78;
+typedef unsigned char Byte;
+extern const double lbl_82110F68, lbl_82110F70, lbl_82110F78;
+extern double fn_82F65D50(double);
+extern void *memcpy(void *, const void *, unsigned);
+extern void fn_82CC1AA8(Byte *, const Byte *, const Byte *, const Byte *, const Byte *, int, double, int, int,
+                        int, int, int);
 
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-void fn_82CC1E70(unsigned __int64 param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,
-                  __int64 param_5,int param_6,unsigned __int64 param_7,unsigned __int64 param_8)
-
+/* Copy the two sides of a diagonal transition, then render its interior. */
+void fn_82CC1E70(int w, int h, Byte *y, Byte *u, Byte *v, Byte *otherY, Byte *otherU, Byte *otherV,
+                 Byte *outY, Byte *outU, Byte *outV, int size, int progress)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  unsigned int uVar6;
-  __int64 lVar7;
-  unsigned int uVar8;
-  int iVar9;
-  unsigned __int64 uVar10;
-  unsigned __int64 uVar11;
-  __int64 lVar12;
-  unsigned __int64 uVar13;
-  unsigned __int64 uVar14;
-  unsigned __int64 uVar15;
-  unsigned int uVar17;
-  __int64 lVar16;
-  __int64 lVar18;
-  __int64 lVar19;
-  unsigned __int64 uVar20;
-  int iVar21;
-  __int64 lVar22;
-  __int64 lVar23;
-  double dVar24;
-  double dVar25;
-  double dVar26;
-  double dVar27;
-  double dVar28;
-  double dVar29;
-  double dVar30;
-  double dVar31;
-  unsigned int in_stack_00000054;
-  unsigned int in_stack_0000005c;
-  unsigned int in_stack_00000064;
-  int in_stack_0000006c;
-  int in_stack_00000074;
-  
-  lVar7 = fn_82F6A53C();
-  iVar5 = (int)param_2;
-  uVar6 = (unsigned int)lVar7;
-  dVar31 = (double)(__int64)in_stack_0000006c;
-  iVar4 = (int)uVar6 >> 1;
-  lVar12 = (__int64)iVar4;
-  uVar14 = (unsigned __int64)in_stack_00000054;
-  dVar27 = -((double)(__int64)in_stack_00000074 * lbl_82110F70 - (double)(__int64)(int)(uVar6 - 1)
-            );
-  dVar26 = (dVar27 - (double)(__int64)(int)(uVar6 - 1)) + (double)(__int64)(iVar5 + -1);
-  uVar8 = (unsigned int)((dVar26 + dVar27) - dVar31 * lbl_82110F78);
-  uVar1 = (unsigned int)(dVar31 * lbl_82110F78 + dVar26 + dVar27);
-  uVar10 = (unsigned __int64)uVar8;
-  dVar30 = lbl_82110F70;
-  if (0 < iVar5) {
-    lVar18 = lVar7 - (unsigned __int64)uVar1;
-    lVar19 = uVar10 + 1;
-    uVar15 = param_2;
-    do {
-      lVar16 = lVar19;
-      if ((int)uVar6 <= (int)lVar19) {
-        lVar16 = lVar7;
-      }
-      if (0 < (int)lVar16) {
-        fn_82F68CC0(uVar14);
-      }
-      lVar16 = lVar18;
-      if ((int)uVar6 <= (int)lVar18) {
-        lVar16 = lVar7;
-      }
-      if (0 < (int)lVar16) {
-        fn_82F68CC0((lVar7 - lVar16) + uVar14);
-      }
-      uVar15 = uVar15 - 1;
-      lVar19 = lVar19 + -1;
-      uVar14 = uVar14 + lVar7;
-      lVar18 = lVar18 + 1;
-    } while (uVar15 != 0);
-  }
-  iVar9 = 0;
-  if (0 < iVar5) {
-    uVar17 = uVar1;
-    do {
-      lVar18 = (__int64)((int)((uVar8 - uVar1) + uVar17) >> 1) + 1;
-      if (iVar4 <= (int)lVar18) {
-        lVar18 = lVar12;
-      }
-      if (0 < (int)lVar18) {
-        lVar19 = (__int64)(iVar9 >> 1) * (__int64)iVar4;
-        fn_82F68CC0(lVar19 + (unsigned __int64)in_stack_0000005c,lVar19 + param_4,lVar18);
-        fn_82F68CC0(lVar19 + (unsigned __int64)in_stack_00000064,lVar19 + param_5,lVar18);
-      }
-      lVar18 = lVar12 - ((int)uVar17 >> 1);
-      if (iVar4 <= (int)lVar18) {
-        lVar18 = lVar12;
-      }
-      if (0 < (int)lVar18) {
-        lVar19 = (__int64)((iVar9 >> 1) + 1) * (__int64)iVar4 - lVar18;
-        fn_82F68CC0(lVar19 + (unsigned __int64)in_stack_0000005c,lVar19 + param_7,lVar18);
-        fn_82F68CC0(lVar19 + (unsigned __int64)in_stack_00000064,lVar19 + param_8,lVar18);
-      }
-      iVar9 = iVar9 + 2;
-      uVar17 = uVar17 - 2;
-    } while (iVar9 < iVar5);
-  }
-  iVar9 = iVar4 + -1;
-  in_stack_00000054 = in_stack_00000054 - (int)param_3;
-  uVar8 = param_6 - (int)param_3;
-  uVar20 = -(unsigned __int64)(uVar10 + 1 < 0xffffffff80000000) & uVar10 + 1;
-  uVar14 = param_7;
-  uVar15 = param_4;
-  uVar11 = param_3;
-  uVar13 = param_2;
-  dVar25 = lbl_82110F68;
-  dVar28 = lbl_82005730;
-  while( true ) {
-    uVar17 = uVar1;
-    if ((int)uVar6 <= (int)uVar1) {
-      uVar17 = uVar6;
+    const double scale = lbl_82110F70, pi = lbl_82110F68, root = lbl_82110F78;
+    double radius = size;
+    double cx = (w - 1) - progress * scale;
+    double cy = (cx - (w - 1)) + (h - 1);
+    int left = (int)((cy + cx) - radius * root);
+    int right = (int)(radius * root + (cy + cx));
+    int cw = w >> 1, ch = h >> 1;
+    int row, x;
+    for (row = 0; row < h; row++) {
+        int n = MIN(left - row + 1, w);
+        if (n > 0)
+            memcpy(outY + row * w, y + row * w, n);
+        n = MIN(w - (right - row), w);
+        if (n > 0) {
+            int off = row * w + w - n;
+            memcpy(outY + off, otherY + off, n);
+        }
     }
-    iVar21 = (int)uVar20;
-    if ((int)uVar17 <= iVar21) break;
-    dVar29 = (((double)(__int64)iVar21 - dVar27) - dVar26) * dVar30;
-    dVar24 = (double)fn_82F65D50(dVar29 / dVar31);
-    lVar18 = uVar20 + uVar11;
-    uVar17 = (unsigned int)((dVar24 * dVar31 - dVar29) * dVar30 + dVar28);
-    uVar2 = (unsigned int)(((dVar25 - dVar24) * dVar31 - dVar29) * dVar30 + dVar28);
-    fn_82CC1AA8(dVar29,lVar18 + (unsigned __int64)in_stack_00000054,
-                  (__int64)(int)(uVar6 + 1) * (__int64)(int)uVar17 + uVar20 + uVar11,
-                  (__int64)(int)(uVar6 + 1) * (__int64)(int)uVar2 + uVar20 + uVar11,lVar18,
-                  lVar18 + (unsigned __int64)uVar8,lVar7 + -1,uVar13 - uVar2,
-                  ((unsigned __int64)uVar17 - lVar7) + uVar20 + 1);
-    if ((uVar20 & 1) == 0) {
-      lVar22 = (__int64)(iVar21 >> 1);
-      lVar16 = (__int64)(iVar4 + 1) * (__int64)((int)uVar17 >> 1) + lVar22;
-      lVar19 = (__int64)(iVar4 + 1) * (__int64)((int)uVar2 >> 1) + lVar22;
-      lVar18 = (((int)uVar17 >> 1) - lVar12) + lVar22;
-      fn_82CC1AA8(dVar29,lVar22 + (unsigned __int64)in_stack_0000005c,lVar16 + uVar15,lVar19 + uVar15,
-                    lVar22 + uVar15,lVar22 + uVar14,iVar9,lVar18,lVar18 + 1);
-      fn_82CC1AA8(dVar29,lVar22 + (unsigned __int64)in_stack_00000064,lVar16 + param_5,lVar19 + param_5,
-                    lVar22 + param_5,lVar22 + (param_8 & 0xffffffff));
-      uVar13 = param_2 & 0xffffffff;
-      uVar11 = param_3 & 0xffffffff;
-      uVar14 = param_7 & 0xffffffff;
-      uVar15 = param_4 & 0xffffffff;
+    for (row = 0; row < h; row += 2) {
+        int n = MIN(((left - row) >> 1) + 1, cw);
+        if (n > 0) {
+            int off = (row >> 1) * cw;
+            memcpy(outU + off, u + off, n);
+            memcpy(outV + off, v + off, n);
+        }
+        n = MIN(cw - ((right - row) >> 1), cw);
+        if (n > 0) {
+            int off = ((row >> 1) + 1) * cw - n;
+            memcpy(outU + off, otherU + off, n);
+            memcpy(outV + off, otherV + off, n);
+        }
     }
-    uVar20 = uVar20 + 1;
-  }
-  lVar12 = (uVar10 - lVar7) + 2;
-  if ((int)lVar12 < 1) {
-    lVar12 = 1;
-  }
-  lVar18 = (__int64)(int)lVar12 * (__int64)(int)uVar6 + lVar7 + -1;
-  uVar14 = ((unsigned __int64)uVar1 - lVar7) + 2;
-  lVar19 = lVar18 + uVar11;
-  uVar10 = uVar14;
-  while( true ) {
-    lVar16 = lVar12 + 1;
-    iVar21 = (int)uVar13;
-    if ((int)uVar10 <= (int)uVar13) {
-      iVar21 = (int)uVar10;
+    for (x = MAX(0, left + 1); x < MIN(right, w); x++) {
+        double delta = ((x - cx) - cy) * scale;
+        double angle = fn_82F65D50(delta / radius);
+        int a = (int)((angle * radius - delta) * scale + 0.5);
+        int b = (int)(((pi - angle) * radius - delta) * scale + 0.5);
+        fn_82CC1AA8(outY + x, y + (w + 1) * a + x, y + (w + 1) * b + x, y + x, otherY + x, w - 1, delta,
+                    a - w + x + 1, h - a, b - w + x + 1, h - b, MIN(x + 1, h));
+        if (!(x & 1)) {
+            int c = x >> 1;
+            int p, q;
+            a >>= 1;
+            b >>= 1;
+            p = (cw + 1) * a + c;
+            q = (cw + 1) * b + c;
+            fn_82CC1AA8(outU + c, u + p, u + q, u + c, otherU + c, cw - 1, delta, a - cw + c + 1, ch - a,
+                        b - cw + c + 1, ch - b, MIN(c + 1, ch));
+            fn_82CC1AA8(outV + c, v + p, v + q, v + c, otherV + c, cw - 1, delta, a - cw + c + 1, ch - a,
+                        b - cw + c + 1, ch - b, MIN(c + 1, ch));
+        }
     }
-    if (iVar21 <= (int)lVar12) break;
-    uVar15 = lVar16 + lVar7 + -2;
-    dVar29 = (((double)(__int64)(int)uVar15 - dVar27) - dVar26) * dVar30;
-    dVar24 = (double)fn_82F65D50(dVar29 / dVar31);
-    iVar21 = (int)((dVar24 * dVar31 - dVar29) * dVar30 + dVar28);
-    iVar3 = (int)(((dVar25 - dVar24) * dVar31 - dVar29) * dVar30 + dVar28);
-    fn_82CC1AA8(dVar29,lVar19 + (unsigned __int64)in_stack_00000054,
-                  (__int64)(int)(uVar6 + 1) * (__int64)iVar21 + lVar18 + (param_3 & 0xffffffff),
-                  (__int64)(int)(uVar6 + 1) * (__int64)iVar3 + lVar18 + (param_3 & 0xffffffff),
-                  lVar19,lVar19 + (unsigned __int64)uVar8,lVar7 + -1,(unsigned __int64)uVar8,iVar21);
-    if ((uVar15 & 1) == 0) {
-      iVar21 = iVar21 >> 1;
-      iVar3 = iVar3 >> 1;
-      lVar23 = (__int64)((int)lVar16 >> 1) * (__int64)iVar4 + (__int64)((int)(lVar7 + -2) >> 1);
-      lVar22 = (__int64)iVar21 * (__int64)iVar4 + lVar23 + (__int64)iVar21;
-      uVar10 = param_4 & 0xffffffff;
-      lVar12 = (__int64)iVar3 * (__int64)iVar4 + lVar23 + (__int64)iVar3;
-      fn_82CC1AA8(dVar29,lVar23 + (unsigned __int64)in_stack_0000005c,lVar22 + uVar10,lVar12 + uVar10,
-                    lVar23 + uVar10,lVar23 + (param_7 & 0xffffffff),iVar9,
-                    (__int64)(iVar5 >> 1) - (__int64)iVar3,(__int64)iVar21);
-      fn_82CC1AA8(dVar29,lVar23 + (unsigned __int64)in_stack_00000064,lVar22 + param_5,lVar12 + param_5,
-                    lVar23 + param_5,lVar23 + (param_8 & 0xffffffff),iVar9);
-      uVar13 = param_2 & 0xffffffff;
-      uVar10 = uVar14 & 0xffffffff;
+    for (row = MAX(left - w + 2, 1); row < MIN(h, right - w + 2); row++) {
+        int column = row + w - 1;
+        double delta = ((column - cx) - cy) * scale;
+        double angle = fn_82F65D50(delta / radius);
+        int a = (int)((angle * radius - delta) * scale + 0.5);
+        int b = (int)(((pi - angle) * radius - delta) * scale + 0.5);
+        int off = row * w + w - 1;
+        fn_82CC1AA8(outY + off, y + (w + 1) * a + off, y + (w + 1) * b + off, y + off, otherY + off, w - 1,
+                    delta, a, h - row - a, b, h - row - b, MIN(w, h - row));
+        if (!(column & 1)) {
+            int r = (row + 1) >> 1;
+            int c = (w - 2) >> 1;
+            int p, q;
+            off = r * cw + c;
+            a >>= 1;
+            b >>= 1;
+            p = a * cw + off + a;
+            q = b * cw + off + b;
+            fn_82CC1AA8(outU + off, u + p, u + q, u + off, otherU + off, cw - 1, delta, a, ch - a - r, b,
+                        ch - b - r, MIN(((w - 1) >> 1) + 1, ch - r));
+            fn_82CC1AA8(outV + off, v + p, v + q, v + off, otherV + off, cw - 1, delta, a, ch - a - r, b,
+                        ch - b - r, MIN(((w - 1) >> 1) + 1, ch - r));
+        }
     }
-    lVar18 = lVar18 + lVar7;
-    lVar19 = lVar19 + lVar7;
-    lVar12 = lVar16;
-  }
-  fn_82F6A588();
-  return;
 }
-

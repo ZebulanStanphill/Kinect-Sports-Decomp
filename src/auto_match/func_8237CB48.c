@@ -1,192 +1,144 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+#include "xdk/vectorintrinsics.h"
 
-extern unsigned int DAT_831cb374;
-extern unsigned int DAT_831d267c;
-extern unsigned int DAT_831d26d8;
-extern void fn_822315A0();
-extern int fn_8237CE20();
-extern void fn_8237E180();
-extern void fn_8237E330();
-extern int fn_8237E468();
-extern int fn_8237E710();
-extern int fn_8237FA88();
-extern unsigned int * fn_824D2AE8();
-extern int fn_82570840();
-extern unsigned char fn_825709D8();
-extern float fn_82809CB0();
-extern unsigned int lbl_831D1CA8;
-extern int loadVectorLeftIndexed128();
+typedef struct {
+    char pad[0x40];
+    unsigned mode;
+} Action;
 
-void fn_8237CB48(double param_1,void *param_2,undefined8 param_3,int param_4)
+typedef struct {
+    char pad[0x54];
+    int state;
+    char pad58[0x48];
+    Action *action;
+    char padA4[0x934];
+    int ready;
+} Game;
 
+typedef struct {
+    char pad[0x20];
+    __vector4 pos;
+    char pad30[0x70];
+    int active;
+} Target;
+
+typedef struct {
+    Target *ptr;
+    void *control;
+} Ref;
+
+typedef struct {
+    char pad[0x240];
+    Game *game;
+    char pad244[8];
+    Ref target;
+    char pad254[0x30];
+    int mode;
+    float elapsed;
+    char pad28c[12];
+    char *base, *side, *special, *settings;
+    char pad2a8[0x1c];
+    void *manager;
+    float offset;
+    char pad2cc[12];
+    void *effect;
+    char pad2dc[12];
+    int handle;
+} Camera;
+
+extern char lbl_831CB348[], lbl_831D1CA8[];
+extern float lbl_831D2610[];
+extern void fn_8237E710(Camera *, int, int);
+extern Ref *fn_824D2AE8(Ref *, Ref *);
+extern float fn_82809CB0(float);
+extern void fn_822315A0(void *);
+extern void fn_8237E468(Camera *);
+extern void fn_8237E330(Camera *);
+extern void fn_8237E180(Camera *);
+extern void fn_8237CE20(Camera *, float);
+extern void fn_8237FA88(Camera *, char *, float);
+extern int fn_82570840(void *, void **, int, void *);
+extern int fn_825709D8(void *, int, __vector4 *, float, float);
+
+void fn_8237CB48(Camera *self, float dt, int reset)
 {
-  unsigned int stack0x00000000 = 0;
-
-  int iVar1;
-  uint uVar2;
-  void *pvVar3;
-  undefined4 *puVar4;
-  undefined8 in_r0;
-  int iVar5;
-  undefined8 uVar6;
-  longlong lVar7;
-  double dVar8;
-  double dVar9;
-  undefined4 in_register_00010000;
-  undefined4 in_ACC;
-  undefined4 in_register_00010008;
-  undefined4 in_vr0;
-  float fVar10;
-  float fStack_40;
-  void *pvStack_3c;
-  float afStack_30 [2];
-  float fStack_28;
-  
-  iVar5 = *(int *)((int)param_2 + 0x240);
-  *(float *)((int)param_2 + 0x288) = (float)(param_1 + (double)*(float *)((int)param_2 + 0x288));
-  iVar1 = *(int *)(iVar5 + 0x54);
-  if (iVar1 == 0) {
-    if (param_4 != 0) {
-      lVar7 = 1;
-LAB_8237cc4c:
-      uVar6 = 2;
-      goto LAB_8237cc50;
+    Game *game;
+    self->elapsed += dt;
+    game = self->game;
+    switch (game->state) {
+    case 0:
+        if (reset)
+            fn_8237E710(self, 2, 1);
+        break;
+    case 5:
+        if (game->ready && self->mode != 5)
+            fn_8237E710(self, 5, 1);
+        break;
+    case 6:
+        if (self->mode != 3)
+            fn_8237E710(self, 3, 1);
+        break;
+    case 12:
+    case 15:
+        if (self->mode != 4 && ((int)game->action == 0 || game->action->mode != 1))
+            fn_8237E710(self, 4, 1);
+        break;
+    case 18:
+        fn_8237E710(self, 1, 0);
+        break;
+    default:
+        if (self->mode != 2)
+            fn_8237E710(self, 2, self->mode != 1);
+        break;
     }
-  }
-  else if (iVar1 == 5) {
-    if ((*(int *)(iVar5 + 0x9d8) != 0) && (*(int *)((int)param_2 + 0x284) != 5)) {
-      lVar7 = 1;
-      uVar6 = 5;
-      goto LAB_8237cc50;
-    }
-  }
-  else if (iVar1 == 6) {
-    if (*(int *)((int)param_2 + 0x284) != 3) {
-      lVar7 = 1;
-      uVar6 = 3;
-      goto LAB_8237cc50;
-    }
-  }
-  else if ((iVar1 == 0xc) || (iVar1 == 0xf)) {
-    if ((*(int *)((int)param_2 + 0x284) != 4) &&
-       ((*(int *)(iVar5 + 0xa0) == 0 || (*(int *)(*(int *)(iVar5 + 0xa0) + 0x40) != 1)))) {
-      lVar7 = 1;
-      uVar6 = 4;
-      goto LAB_8237cc50;
-    }
-  }
-  else if (iVar1 == 0x12) {
-    lVar7 = 0;
-    uVar6 = 1;
-LAB_8237cc50:
-    fn_8237E710(param_2,uVar6,lVar7);
-  }
-  else {
-    uVar2 = *(uint *)((int)param_2 + 0x284);
-    if (uVar2 != 2) {
-      lVar7 = (ulonglong)uVar2 - 1;
-      lVar7 = lVar7 - (((ulonglong)uVar2 - 2) + (ulonglong)(lVar7 == 0));
-      goto LAB_8237cc4c;
-    }
-  }
-  fn_824D2AE8(&fStack_40,(void *)((int)param_2 + 0x24c));
-  dVar9 = 0.0;
-  if ((fStack_40 != 0.0) && (*(int *)((int)fStack_40 + 0xa0) != 0)) {
-    puVar4 = (undefined4 *)((int)fStack_40 + 0x20U & 0xfffffff0);
-    in_register_00010000 = *puVar4;
-    in_ACC = puVar4[1];
-    in_register_00010008 = puVar4[2];
-    in_vr0 = puVar4[3];
-    puVar4 = (undefined4 *)((int)afStack_30 + (int)in_r0 & 0xfffffff0);
-    *puVar4 = in_register_00010000;
-    puVar4[1] = in_ACC;
-    puVar4[2] = in_register_00010008;
-    puVar4[3] = in_vr0;
-    fVar10 = fn_82809CB0(fStack_28);
-    if (fVar10 < DAT_831d267c) {
-      dVar8 = (double)afStack_30[0];
-      *(float *)((int)param_2 + 0x2c8) = afStack_30[0];
-      if (dVar8 <= dVar9) {
-        dVar8 = dVar8 - (double)DAT_831d26d8;
-      }
-      else {
-        dVar8 = (double)DAT_831d26d8 + dVar8;
-      }
-      *(float *)((int)param_2 + 0x2c8) = (float)dVar8;
-    }
-  }
-  if (pvStack_3c != (void *)0x0) {
-    fn_822315A0(pvStack_3c);
-  }
-  uVar2 = *(uint *)((int)param_2 + 0x284);
-  *(undefined **)((int)param_2 + 0x2a4) = &DAT_831cb374;
-  if (uVar2 < 2) {
-    *(undefined **)((int)param_2 + 0x298) = &lbl_831D1CA8;
-    lVar7 = -0x7ce2e334;
-  }
-  else if (uVar2 == 2) {
-    fn_8237CE20(param_1,param_2);
-    lVar7 = (ulonglong)*(uint *)((int)param_2 + 0x298) + 0x24;
-  }
-  else {
-    if (uVar2 < 4) {
-      fn_8237E180(param_2);
-    }
-    else {
-      if (uVar2 != 4) {
-        if (5 < uVar2) goto LAB_8237cd80;
-        fn_8237E468(param_2);
-        lVar7 = (ulonglong)*(uint *)((int)param_2 + 0x2a0) + 0x3c;
-        goto LAB_8237cd74;
-      }
-      fn_8237E330(param_2);
-    }
-    lVar7 = (ulonglong)*(uint *)((int)param_2 + 0x29c) + 0x1c;
-  }
-LAB_8237cd74:
-  fn_8237FA88(param_1,param_2,lVar7);
-LAB_8237cd80:
-  iVar5 = *(int *)((int)param_2 + 0x2e8);
-  if (iVar5 == -1) {
-    if ((*(int *)((int)param_2 + 0x2d8) != 0) && (*(void **)((int)param_2 + 0x2c4) != (void *)0x0))
     {
-      iVar5 = fn_82570840(*(void **)((int)param_2 + 0x2c4),(int)param_2 + 0x2d8,'\x01',
-                          (int)param_2 + 0x20);
-      *(int *)((int)param_2 + 0x2e8) = iVar5;
+        Ref target;
+        fn_824D2AE8(&target, &self->target);
+        if (target.ptr && target.ptr->active) {
+            __vector4 p = target.ptr->pos;
+            if (fn_82809CB0(p.z) < lbl_831D2610[27]) {
+                self->offset = p.x;
+                if (self->offset > 0.0f)
+                    self->offset = lbl_831D2610[50] + self->offset;
+                else
+                    self->offset -= lbl_831D2610[50];
+            }
+        }
+        if (target.control)
+            fn_822315A0(target.control);
     }
-  }
-  else {
-    fStack_40 = 1.0;
-    if (*(int *)((int)param_2 + 0x284) == 2) {
-      fStack_40 = (float)dVar9;
+    self->settings = lbl_831CB348 + 0x2c;
+    switch (self->mode) {
+    case 0:
+    case 1:
+        self->base = lbl_831D1CA8;
+        fn_8237FA88(self, self->base + 0x24, dt);
+        break;
+    case 2:
+        fn_8237CE20(self, dt);
+        fn_8237FA88(self, self->base + 0x24, dt);
+        break;
+    case 3:
+        fn_8237E180(self);
+        fn_8237FA88(self, self->side + 0x1c, dt);
+        break;
+    case 4:
+        fn_8237E330(self);
+        fn_8237FA88(self, self->side + 0x1c, dt);
+        break;
+    case 5:
+        fn_8237E468(self);
+        fn_8237FA88(self, self->special + 0x3c, dt);
+        break;
     }
-    pvVar3 = *(void **)((int)param_2 + 0x2c4);
-    loadVectorLeftIndexed128(in_r0,ZEXT48(&stack0x00000000) - 0x40);
-    puVar4 = (undefined4 *)((int)afStack_30 + (int)in_r0 & 0xfffffff0);
-    *puVar4 = in_register_00010000;
-    puVar4[1] = in_ACC;
-    puVar4[2] = in_register_00010008;
-    puVar4[3] = in_vr0;
-    fn_825709D8(pvVar3,iVar5,(int)afStack_30);
-  }
-  return;
+    if (self->handle == -1) {
+        if (self->effect && self->manager)
+            self->handle = fn_82570840(self->manager, &self->effect, 1, (char *)self + 0x20);
+    } else {
+        float amount = 1.0f;
+        __vector4 color;
+        if (self->mode == 2)
+            amount = 0.0f;
+        color = __vspltw(__lvlx(&amount, 0), 0);
+        fn_825709D8(self->manager, self->handle, &color, amount, 1.0f);
+    }
 }

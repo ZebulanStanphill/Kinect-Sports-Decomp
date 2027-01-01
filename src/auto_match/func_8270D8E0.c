@@ -1,118 +1,144 @@
-typedef unsigned char undefined, undefined1, byte, bool, uchar;
-typedef signed char schar;
-#define true 1
-#define false 0
-typedef unsigned short undefined2, ushort, word;
-typedef unsigned int undefined4, uint, dword, ulong;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef int code();
-#define CONCAT44(h, l) ((unsigned __int64)(((unsigned __int64)(unsigned int)(h) << 32) | (unsigned int)(l)))
-#define CONCAT22(h, l) ((unsigned int)(((unsigned int)(unsigned short)(h) << 16) | (unsigned short)(l)))
-#define CONCAT11(h, l) ((unsigned short)(((unsigned short)(unsigned char)(h) << 8) | (unsigned char)(l)))
-#define SUB84(x, n) ((unsigned int)((unsigned __int64)(x) >> ((n) * 8)))
-#define SUB42(x, n) ((unsigned short)((unsigned int)(x) >> ((n) * 8)))
-#define SUB41(x, n) ((unsigned char)((unsigned int)(x) >> ((n) * 8)))
-#define ZEXT48(x) ((unsigned __int64)(unsigned int)(x))
-#define SEXT48(x) ((__int64)(int)(x))
-#define CARRY4(a, b) (((unsigned int)(a) + (unsigned int)(b)) < (unsigned int)(a))
-#define SCARRY4(a, b) ((((int)(a) > 0 && (int)(b) > 0 && (int)((a) + (b)) < 0) || ((int)(a) < 0 && (int)(b) < 0 && (int)((a) + (b)) >= 0)))
-#define SBORROW4(a, b) ((((int)(a) >= 0 && (int)(b) < 0 && (int)((a) - (b)) < 0) || ((int)(a) < 0 && (int)(b) >= 0 && (int)((a) - (b)) >= 0)))
+typedef struct Matrix_8270D8E0 {
+    float a, b, tx, c, d, ty;
+} Matrix_8270D8E0;
 
-extern void fn_8268CC00();
-extern int fn_8268CD40();
-extern void fn_8268CF60();
-extern void fn_8268D1D0();
+typedef struct Point_8270D8E0 {
+    float x, y;
+} Point_8270D8E0;
 
-/* WARNING: Inlined function: __savegprlr_28 */
-/* WARNING: Inlined function: __savefpr_14 */
-/* WARNING: Inlined function: __restfpr_14 */
+typedef struct Grid_8270D8E0 {
+    char pad0[8];
+    float x, y, width, height;
+    Matrix_8270D8E0 transform, pre;
+    char pad48[4];
+    float left, top, right, bottom;
+    unsigned char identity;
+    char pad5d[3];
+    float x1, y1, x2, y2;
+    Matrix_8270D8E0 post, regions[9];
+} Grid_8270D8E0;
 
-void fn_8270D8E0(int param_1)
+extern void fn_8268CC00(Matrix_8270D8E0 *);
+extern void fn_8268CD40(Matrix_8270D8E0 *, Matrix_8270D8E0 *);
+extern void fn_8268CF60(Matrix_8270D8E0 *, Matrix_8270D8E0 *);
+extern void fn_8268D1D0(Matrix_8270D8E0 *, float, float, float, float, float *);
+float __fsqrts(float);
 
+static __forceinline void interpolate(Point_8270D8E0 *out, Point_8270D8E0 *base, Point_8270D8E0 *from,
+                                      Point_8270D8E0 *to, float t)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  undefined1 *puVar9;
-  undefined1 uVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  undefined4 uStack_f0;
-  undefined4 uStack_ec;
-  undefined4 uStack_e8;
-  undefined4 uStack_e4;
-  undefined4 uStack_e0;
-  undefined4 uStack_dc;
-  undefined1 auStack_d0 [168];
-  
-  if ((((*(float *)(param_1 + 0x30) != 1.0) || (*(float *)(param_1 + 0x34) != 0.0)) ||
-      (*(float *)(param_1 + 0x3c) != 0.0)) || (uVar10 = 1, *(float *)(param_1 + 0x40) != 1.0)) {
-    uVar10 = 0;
-  }
-  *(undefined1 *)(param_1 + 0x5c) = uVar10;
-  fn_8268CC00(&uStack_f0);
-  fn_8268CD40(&uStack_f0,param_1 + 0x18);
-  *(undefined4 *)(param_1 + 0x70) = uStack_f0;
-  *(undefined4 *)(param_1 + 0x74) = uStack_ec;
-  *(undefined4 *)(param_1 + 0x78) = uStack_e8;
-  *(undefined4 *)(param_1 + 0x7c) = uStack_e4;
-  *(undefined4 *)(param_1 + 0x80) = uStack_e0;
-  *(undefined4 *)(param_1 + 0x84) = uStack_dc;
-  fn_8268CC00(auStack_d0);
-  fn_8268CD40(auStack_d0,param_1 + 0x30);
-  puVar9 = auStack_d0;
-  fn_8268CF60((void *)(param_1 + 0x70),puVar9);
-  fVar1 = *(float *)(param_1 + 8);
-  fVar2 = *(float *)(param_1 + 0xc);
-  fVar7 = *(float *)(param_1 + 0x10) + fVar1;
-  fVar3 = *(float *)(param_1 + 0x4c);
-  fVar8 = *(float *)(param_1 + 0x14) + fVar2;
-  fVar4 = *(float *)(param_1 + 0x50);
-  fVar5 = *(float *)(param_1 + 0x54);
-  fVar6 = *(float *)(param_1 + 0x58);
-  if (fVar1 <= fVar3) {
-    fVar3 = fVar1 - 0.1;
-  }
-  if (fVar2 <= fVar4) {
-    fVar4 = fVar2 - 0.1;
-  }
-  if (fVar5 <= fVar7) {
-    fVar5 = fVar1 + 0.1;
-  }
-  if (fVar6 <= fVar8) {
-    fVar6 = fVar2 + 0.1;
-  }
-  fn_8268D1D0((void *)(param_1 + 0x88),fVar3,fVar4,fVar1,fVar2,(int)puVar9);
-  fn_8268D1D0((void *)(param_1 + 0xa0),fVar1,fVar4,fVar7,fVar2,(int)puVar9);
-  fn_8268D1D0((void *)(param_1 + 0xb8),fVar7,fVar4,fVar5,fVar2,(int)puVar9);
-  dVar16 = (double)fVar8;
-  dVar15 = (double)fVar1;
-  fn_8268D1D0((void *)(param_1 + 0xd0),fVar3,fVar2,fVar1,fVar8,(int)puVar9);
-  dVar14 = (double)fVar7;
-  dVar13 = (double)fVar2;
-  fn_8268D1D0((void *)(param_1 + 0xe8),(float)dVar15,fVar2,fVar7,(float)dVar16,(int)puVar9);
-  dVar11 = (double)fVar5;
-  fn_8268D1D0((void *)(param_1 + 0x100),(float)dVar14,(float)dVar13,fVar5,(float)dVar16,(int)puVar9)
-  ;
-  dVar12 = (double)fVar6;
-  fn_8268D1D0((void *)(param_1 + 0x118),fVar3,(float)dVar16,(float)dVar15,fVar6,(int)puVar9);
-  fn_8268D1D0((void *)(param_1 + 0x130),(float)dVar15,(float)dVar16,(float)dVar14,(float)dVar12,
-              (int)puVar9);
-  fn_8268D1D0((void *)(param_1 + 0x148),(float)dVar14,(float)dVar16,(float)dVar11,(float)dVar12,
-              (int)puVar9);
-  *(float *)(param_1 + 0x60) = (float)dVar15;
-  *(float *)(param_1 + 100) = (float)dVar13;
-  *(float *)(param_1 + 0x68) = (float)dVar14;
-  *(float *)(param_1 + 0x6c) = (float)dVar16;
-  return;
+    out->x = base->x + (to->x - from->x) * t;
+    out->y = base->y + (to->y - from->y) * t;
+}
+
+static __forceinline void inset(Point_8270D8E0 *out, Point_8270D8E0 *base, Point_8270D8E0 *from,
+                                Point_8270D8E0 *to, float t)
+{
+    out->x = base->x - (to->x - from->x) * t;
+    out->y = base->y - (to->y - from->y) * t;
+}
+
+static __forceinline void region(Matrix_8270D8E0 *out, float left, float top, float right, float bottom,
+                                 Point_8270D8E0 *a, Point_8270D8E0 *b, Point_8270D8E0 *c)
+{
+    float v[6];
+    v[0] = a->x;
+    v[1] = a->y;
+    v[2] = b->x;
+    v[3] = b->y;
+    v[4] = c->x;
+    v[5] = c->y;
+    fn_8268D1D0(out, left, top, right, bottom, v);
+}
+
+void fn_8270D8E0(Grid_8270D8E0 *grid)
+{
+    Matrix_8270D8E0 *pre = &grid->pre, *m, *post;
+    Matrix_8270D8E0 inverse, local;
+    /* Grid rows run from a through d, e through h, i through l and p through s. */
+    Point_8270D8E0 a, b, c, d, e, f, g, h, i, j, k, l, p, q, r, s;
+    float x1, x2, y1, y2, left, right, top, bottom, dx, dy, sx, sy, u, v, w, z, scale;
+    grid->identity = pre->a == 1.0f && pre->b == 0.0f && pre->c == 0.0f && pre->d == 1.0f;
+    fn_8268CC00(&inverse);
+    m = &grid->transform;
+    fn_8268CD40(&inverse, m);
+    post = &grid->post;
+    post->a = inverse.a;
+    post->b = inverse.b;
+    post->tx = inverse.tx;
+    post->c = inverse.c;
+    post->d = inverse.d;
+    post->ty = inverse.ty;
+    fn_8268CC00(&local);
+    fn_8268CD40(&local, pre);
+    fn_8268CF60(post, &local);
+    x1 = grid->x;
+    y1 = grid->y;
+    x2 = grid->width + x1;
+    y2 = grid->height + y1;
+    left = grid->left;
+    top = grid->top;
+    right = grid->right;
+    bottom = grid->bottom;
+    if (left >= x1)
+        left = x1 - 0.1f;
+    if (top >= y1)
+        top = y1 - 0.1f;
+    if (right <= x2)
+        right = x1 + 0.1f;
+    if (bottom <= y2)
+        bottom = y1 + 0.1f;
+    a.x = m->tx + m->a * left + m->b * top;
+    a.y = m->ty + m->c * left + m->d * top;
+    d.x = m->a * right + m->tx + m->b * top;
+    d.y = m->c * right + m->ty + m->d * top;
+    p.x = m->b * bottom + m->tx + m->a * left;
+    p.y = m->d * bottom + m->ty + m->c * left;
+    s.x = m->b * bottom + m->a * right + m->tx;
+    s.y = m->d * bottom + m->c * right + m->ty;
+    dx = d.x - a.x;
+    dy = d.y - a.y;
+    sx = 1.0f / __fsqrts(dx * dx + dy * dy);
+    dx = s.x - d.x;
+    dy = s.y - d.y;
+    sy = 1.0f / __fsqrts(dx * dx + dy * dy);
+    u = (x1 - left) * sx;
+    v = (right - x2) * sx;
+    w = (y1 - top) * sy;
+    z = (bottom - y2) * sy;
+    if (v + u > 1.0f) {
+        scale = 1.0f / (v + u + 0.05f);
+        u = scale * u;
+        v = scale * v;
+    }
+    if (z + w > 1.0f) {
+        scale = 1.0f / (z + w + 0.05f);
+        w = scale * w;
+        z = scale * z;
+    }
+    interpolate(&b, &a, &a, &d, u);
+    inset(&c, &d, &a, &d, v);
+    interpolate(&e, &a, &a, &p, w);
+    interpolate(&h, &d, &d, &s, w);
+    inset(&i, &p, &a, &p, z);
+    inset(&l, &s, &d, &s, z);
+    interpolate(&f, &e, &a, &d, u);
+    inset(&g, &h, &a, &d, v);
+    interpolate(&j, &i, &p, &s, u);
+    inset(&k, &l, &p, &s, v);
+    region(grid->regions, left, top, x1, y1, &a, &b, &f);
+    region(grid->regions + 1, x1, top, x2, y1, &b, &c, &g);
+    region(grid->regions + 2, x2, top, right, y1, &c, &d, &h);
+    region(grid->regions + 3, left, y1, x1, y2, &e, &f, &j);
+    region(grid->regions + 4, x1, y1, x2, y2, &f, &g, &k);
+    region(grid->regions + 5, x2, y1, right, y2, &g, &h, &l);
+    interpolate(&q, &p, &p, &s, u);
+    region(grid->regions + 6, left, y2, x1, bottom, &i, &j, &q);
+    inset(&r, &s, &p, &s, v);
+    region(grid->regions + 7, x1, y2, x2, bottom, &j, &k, &r);
+    region(grid->regions + 8, x2, y2, right, bottom, &k, &l, &s);
+    grid->x1 = x1;
+    grid->y1 = y1;
+    grid->x2 = x2;
+    grid->y2 = y2;
 }

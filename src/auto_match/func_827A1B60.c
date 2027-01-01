@@ -1,141 +1,193 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82755588();
-extern int fn_827555D8();
-extern int fn_82756488();
-extern int fn_82756F70();
-extern int fn_827912D8();
-extern int fn_827A0BD0();
-extern int fn_827A9228();
-extern unsigned int iStack_60;
-extern unsigned int iStack_64;
-extern unsigned int lbl_820153EC;
-extern unsigned int lbl_820885C8;
-extern unsigned int uStack_c8;
+typedef unsigned char Bool;
+typedef unsigned short U16;
 
+typedef struct {
+    float left, top, right, bottom;
+} Rect;
 
-unsigned __int64 fn_827A1B60(int param_1,float *param_2,unsigned __int64 param_3)
+typedef union {
+    U16 bits;
+    unsigned char bytes[2];
+} GlyphFlags;
 
+typedef struct {
+    U16 index, advance, size;
+
+    GlyphFlags flags;
+} Glyph;
+typedef struct Font Font;
+
+typedef struct {
+    void *pad[12];
+    void (*bounds)(Font *, int, Rect *);
+} FontOps;
+
+struct Font {
+    FontOps *ops;
+    int pad;
+    float ascent, descent;
+};
+
+typedef struct {
+    char pad[12];
+    Font *font;
+} Handle;
+
+typedef struct {
+    char pad[20];
+    Handle *handle;
+} Style;
+
+typedef struct {
+    char pad[16];
+    int x, y;
+    unsigned width, height;
+} Image;
+
+typedef struct {
+    Glyph *current, *end;
+    char pad[0x44];
+    Style *style;
+    Image *image;
+    unsigned state[2];
+} GlyphIterator;
+
+typedef union {
+    struct {
+        int x, y;
+        char pad[6];
+        U16 baseline;
+    } compact;
+
+    struct {
+        int x, y;
+        char pad[18];
+        U16 baseline;
+    } full;
+} LineLayout;
+
+typedef struct {
+    unsigned header;
+    unsigned length, position;
+
+    LineLayout data;
+} Line;
+
+typedef struct {
+    Line **lines;
+    unsigned count;
+} Lines;
+
+typedef struct {
+    Lines *buffer;
+    int offset, index;
+    float offsetY;
+    Bool flags;
+} Cursor;
+
+typedef struct {
+    char pad[8];
+    void *text;
+    char rest[0x18];
+    Lines lines;
+} Document;
+
+extern float lbl_820153EC;
+extern unsigned fn_827912D8(void *);
+extern void fn_827A0BD0(Document *);
+extern Cursor *fn_827A9228(Cursor *, Lines *, unsigned);
+extern GlyphIterator *fn_82756F70(GlyphIterator *, Line *);
+extern void fn_827555D8(GlyphIterator *);
+extern float fn_82755588(Glyph *);
+extern void fn_82756488(GlyphIterator *);
+
+static __forceinline Bool invalid(Cursor *c)
 {
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  unsigned short uVar5;
-  int *piVar6;
-  float fVar7;
-  bool bVar8;
-  float fVar9;
-  unsigned __int64 uVar10;
-  unsigned int uVar11;
-  unsigned __int64 uVar12;
-  int iVar13;
-  unsigned __int64 uVar14;
-  int iVar15;
-  double dVar16;
-  int * apiStack_d0;
-  unsigned int uStack_c8;
-  unsigned short *puStack_b0;
-  unsigned short *puStack_ac;
-  int iStack_64;
-  int iStack_60;
-  
-  uVar10 = fn_827912D8(*(unsigned int *)(param_1 + 8));
-  if ((param_2 == (float *)0x0) || ((uVar10 & 0xffffffff) < (param_3 & 0xffffffff))) {
-    uVar12 = 0;
-  }
-  else {
-    fn_827A0BD0(param_1);
-    fn_827A9228(&apiStack_d0,param_1 + 0x24,param_3);
-    uVar12 = 0;
-    if (((apiStack_d0 == (int *)0x0) || ((unsigned int)apiStack_d0[1] <= uStack_c8)) ||
-       (bVar8 = false, (int)uStack_c8 < 0)) {
-      bVar8 = true;
-    }
-    if (!bVar8) {
-      piVar6 = *(int **)(uStack_c8 * 4 + *apiStack_d0);
-      uVar10 = (unsigned __int64)(unsigned int)piVar6[2];
-      if ((*piVar6 < 0) && (uVar10 = (unsigned __int64)(unsigned int)piVar6[2] & 0xffffff, uVar10 == 0xffffff)) {
-        uVar10 = 0xffffffffffffffff;
-      }
-      fn_82756F70(&puStack_b0,piVar6);
-      iVar13 = 0;
-      uVar14 = 0;
-      while( true ) {
-        if ((puStack_b0 == (unsigned short *)0x0) || (bVar8 = false, puStack_ac <= puStack_b0)) {
-          bVar8 = true;
-        }
-        if (bVar8) goto LAB_827a1ef0;
-        if ((uVar14 & 0xffffffff) == (param_3 - uVar10 & 0xffffffff)) break;
-        uVar11 = (unsigned int)puStack_b0[1];
-        if ((puStack_b0[3] >> 6 & 1) != 0) {
-          uVar11 = -uVar11;
-        }
-        iVar13 = uVar11 + iVar13;
-        fn_827555D8(&puStack_b0);
-        uVar14 = uVar14 + 1;
-      }
-      uVar12 = 1;
-      if ((puStack_b0[3] >> 0xb & 1) == 0) {
-        if (iStack_64 == 0) {
-          iVar15 = 0;
-        }
-        else {
-          iVar15 = *(int *)(iStack_64 + 0x14);
-        }
-        dVar16 = (double)fn_82755588(puStack_b0);
-        uVar10 = (unsigned __int64)*puStack_b0;
-        dVar16 = (double)(float)(dVar16 * (double)lbl_820153EC);
-        if (0xfffe < uVar10) {
-          uVar10 = 0xffffffffffffffff;
-        }
-        (**(int (***)())(**(int **)(iVar15 + 0xc) + 0x30))(*(int **)(iVar15 + 0xc),uVar10,param_2);
-        if ((puStack_b0[3] & 0x100) != 0) {
-          param_2[2] = (param_2[2] - *param_2) * 0.333333343f + *param_2;
-        }
-        fVar1 = *param_2;
-        fVar2 = param_2[2];
-        fVar3 = *(float *)(*(int *)(iVar15 + 0xc) + 8);
-        fVar4 = *(float *)(*(int *)(iVar15 + 0xc) + 0xc);
-        *param_2 = (float)((double)fVar1 * dVar16);
-        param_2[2] = (float)((double)fVar2 * dVar16);
-        fVar9 = lbl_820885C8;
-        if (*piVar6 < 0) {
-          uVar5 = *(unsigned short *)((int)piVar6 + 0x1a);
-        }
-        else {
-          uVar5 = *(unsigned short *)((int)piVar6 + 0x26);
-        }
-        fVar7 = -(float)((double)*(float *)(*(int *)(iVar15 + 0xc) + 8) * dVar16 - (double)uVar5) +
-                lbl_820885C8;
-        param_2[1] = fVar7;
-        param_2[3] = fVar7 + (float)((double)(fVar4 + fVar3) * dVar16);
-        iVar15 = piVar6[4];
-        *param_2 = (float)(__int64)iVar13 + fVar9 + (float)((double)fVar1 * dVar16);
-        param_2[2] = (float)(__int64)iVar13 + fVar9 + (float)((double)fVar2 * dVar16);
-        fVar7 = fVar7 + (float)(__int64)iVar15;
-        fVar1 = param_2[3] + (float)(__int64)iVar15;
-      }
-      else {
-        fVar7 = -(float)(__int64)*(int *)(iStack_60 + 0x10);
-        *param_2 = fVar7;
-        param_2[1] = -(float)(__int64)*(int *)(iStack_60 + 0x14);
-        param_2[2] = (float)*(unsigned int *)(iStack_60 + 0x18) + fVar7;
-        param_2[3] = (float)*(unsigned int *)(iStack_60 + 0x1c) + param_2[1];
-        fVar2 = (float)(__int64)iVar13 + lbl_820885C8;
-        fVar1 = (float)(__int64)piVar6[4] + lbl_820885C8;
-        *param_2 = fVar2 + fVar7;
-        param_2[2] = param_2[2] + fVar2;
-        fVar7 = param_2[1] + fVar1;
-        fVar1 = param_2[3] + fVar1;
-      }
-      param_2[3] = fVar1;
-      param_2[1] = fVar7;
-LAB_827a1ef0:
-      fn_82756488(&puStack_b0);
-    }
-  }
-  return uVar12;
+    return !c->buffer || (unsigned)c->index >= c->buffer->count || c->index < 0;
 }
 
+static __forceinline Bool atEnd(GlyphIterator *it)
+{
+    return !it->current || it->current >= it->end;
+}
+
+static __forceinline int lineY(Line *line)
+{
+    return ((Bool)(line->header >> 31)) ? line->data.compact.y : line->data.full.y;
+}
+
+static __forceinline void offsetRect(Rect *r, float x, float y)
+{
+    r->left += x;
+    r->right += x;
+    r->top += y;
+    r->bottom += y;
+}
+
+Bool fn_827A1B60(Document *doc, Rect *r, unsigned pos)
+{
+    unsigned length = fn_827912D8(doc->text);
+    Cursor c;
+    Bool found;
+    if (!r || pos > length)
+        return 0;
+    fn_827A0BD0(doc);
+    fn_827A9228(&c, &doc->lines, pos);
+    found = 0;
+    if (!invalid(&c)) {
+        Line *line = c.buffer->lines[c.index];
+        unsigned start;
+        GlyphIterator it;
+        unsigned i;
+        int x;
+        if (((Bool)(line->header >> 31))) {
+            start = line->position & 0xffffff;
+            if (start == 0xffffff)
+                start = -1;
+        } else
+            start = line->position;
+        pos -= start;
+        fn_82756F70(&it, line);
+        x = 0;
+        for (i = 0; !atEnd(&it); ++i) {
+            Glyph *g = it.current;
+            if (i == pos) {
+                found = 1;
+                if (!((Bool)(g->flags.bits >> 11) & 1)) {
+                    Handle *handle = it.style ? it.style->handle : 0;
+                    float scale = fn_82755588(g) * lbl_820153EC;
+                    unsigned index = g->index;
+                    Font *font;
+                    float height, baseline;
+                    if (index >= 0xffff)
+                        index = -1;
+                    font = handle->font;
+                    font->ops->bounds(font, index, r);
+                    if (g->flags.bytes[0] & 1)
+                        r->right = (r->right - r->left) * (1.0f / 3.0f) + r->left;
+                    height = (handle->font->descent + handle->font->ascent) * scale;
+                    r->left *= scale;
+                    r->right *= scale;
+                    baseline = ((Bool)(line->header >> 31)) ? (float)line->data.compact.baseline
+                                                            : (float)line->data.full.baseline;
+                    r->top = baseline - handle->font->ascent * scale + 40.0f;
+                    r->bottom = r->top + height;
+                    offsetRect(r, (float)x + 40.0f, (float)lineY(line));
+                } else {
+                    Image *image = it.image;
+                    float left = -(float)image->x;
+                    r->left = left;
+                    r->top = -(float)image->y;
+                    r->right = (float)image->width + left;
+                    r->bottom = (float)image->height + r->top;
+                    offsetRect(r, (float)x + 40.0f, (float)lineY(line) + 40.0f);
+                }
+                break;
+            }
+            x += ((Bool)(g->flags.bits >> 6) & 1) ? -g->advance : g->advance;
+            fn_827555D8(&it);
+        }
+        fn_82756488(&it);
+    }
+    return found;
+}

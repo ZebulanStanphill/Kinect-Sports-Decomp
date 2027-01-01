@@ -1,283 +1,215 @@
-extern unsigned int lbl_82002AE0;
-extern unsigned int lbl_82002C28;
-extern unsigned int lbl_82002C5C;
-extern unsigned int lbl_82005344;
-extern unsigned int lbl_820F3FA0;
-extern unsigned int lbl_820F99C8;
-extern unsigned int uStack_ec;
+typedef struct Decoder {
+    char pad[0x3c];
+    int version;
+    char pad40[0x10];
+    int rate;
+    char pad54[0xa0];
+    int levels;
+    int padf8;
+    int size;
+    char pad100[0x30];
+    int count;
+    int *current;
+    char pad138[0x1c];
+    int *counts;
+    int *bands;
+} Decoder;
 
+extern const unsigned lbl_820F3FA0[], lbl_820F99C8[];
 
-void fn_82C30CE8(int param_1)
-
+void fn_82C30CE8(Decoder *d)
 {
-  float fVar1;
-  int iVar2;
-  float fVar3;
-  float fVar4;
-  int iVar5;
-  int *piVar6;
-  int iVar7;
-  int iVar8;
-  int *piVar9;
-  unsigned int uVar10;
-  int iVar11;
-  int iVar12;
-  int *piVar13;
-  unsigned int uVar14;
-  int *piVar15;
-  unsigned int uStack_ec;
-  
-  fVar4 = lbl_82005344;
-  fVar3 = lbl_82002C28;
-  iVar5 = 0x19;
-  if (*(int *)(param_1 + 0x3c) < 3) {
-    piVar13 = &lbl_820F3FA0;
-  }
-  else {
-    iVar5 = 0x1c;
-    piVar13 = (int *)&lbl_820F99C8;
-  }
-  piVar15 = *(int **)(param_1 + 0x158);
-  fVar1 = lbl_82002AE0 / (float)(__int64)*(int *)(param_1 + 0x50);
-  if (*(int *)(param_1 + 0x3c) == 1) {
-    iVar7 = 0;
-    *piVar15 = 0;
-    fVar3 = lbl_82002C5C;
-    if (iVar5 != 0) {
-      uVar10 = *(unsigned int *)(param_1 + 0xfc);
-      piVar6 = piVar15;
-      do {
-        piVar6 = piVar6 + 1;
-        iVar12 = (int)((float)(uVar10 * *piVar13) * fVar1 + fVar3);
-        *piVar6 = iVar12;
-        uVar10 = *(unsigned int *)(param_1 + 0xfc);
-        iVar8 = ((int)uVar10 >> 1) + (unsigned int)((int)uVar10 < 0 && (uVar10 & 1) != 0);
-        if (iVar8 < iVar12) {
-          piVar15[iVar7 + 1] = iVar8;
-          **(int **)(param_1 + 0x154) = iVar7 + 1;
-          break;
+    int limit = d->version <= 2 ? 25 : 28;
+    const unsigned *frequencies = d->version <= 2 ? lbl_820F3FA0 : lbl_820F99C8;
+    float scale = 1.0f / d->rate;
+    int *bands = d->bands;
+    int i, j, divisor;
+    int *out;
+    if (d->version == 1) {
+        bands[0] = 0;
+        for (i = 0; i < limit; i++) {
+            bands[i + 1] = (int)((float)(d->size * frequencies[i]) * scale + 0.5f);
+            if (bands[i + 1] > d->size / 2) {
+                bands[i + 1] = d->size / 2;
+                d->counts[0] = i + 1;
+                break;
+            }
         }
-        iVar7 = iVar7 + 1;
-        piVar13 = piVar13 + 1;
-      } while (iVar7 < iVar5);
+    } else {
+        for (i = 0, divisor = 1; i < d->levels; i++, divisor *= 2, bands += 29) {
+            int n;
+            bands[0] = 0;
+            n = d->size / divisor;
+            if (d->version <= 2) {
+                if (d->rate >= 44100) {
+                    if (n == 1024) {
+                        d->counts[i] = 17;
+                        bands[1] = 5;
+                        bands[2] = 12;
+                        bands[3] = 18;
+                        bands[4] = 25;
+                        bands[5] = 34;
+                        bands[6] = 46;
+                        bands[7] = 54;
+                        bands[8] = 63;
+                        bands[9] = 86;
+                        bands[10] = 102;
+                        bands[11] = 123;
+                        bands[12] = 149;
+                        bands[13] = 179;
+                        bands[14] = 221;
+                        bands[15] = 279;
+                        bands[16] = 360;
+                        bands[17] = 512;
+                    } else if (n == 512) {
+                        d->counts[i] = 15;
+                        bands[1] = 5;
+                        bands[2] = 11;
+                        bands[3] = 17;
+                        bands[4] = 23;
+                        bands[5] = 31;
+                        bands[6] = 37;
+                        bands[7] = 43;
+                        bands[8] = 51;
+                        bands[9] = 62;
+                        bands[10] = 74;
+                        bands[11] = 89;
+                        bands[12] = 110;
+                        bands[13] = 139;
+                        bands[14] = 180;
+                        bands[15] = 256;
+                    } else if (n == 256) {
+                        d->counts[i] = 12;
+                        bands[1] = 4;
+                        bands[2] = 9;
+                        bands[3] = 12;
+                        bands[4] = 16;
+                        bands[5] = 21;
+                        bands[6] = 26;
+                        bands[7] = 37;
+                        bands[8] = 45;
+                        bands[9] = 55;
+                        bands[10] = 70;
+                        bands[11] = 90;
+                        bands[12] = 128;
+                    } else
+                        goto calculate;
+                } else if (d->rate >= 32000) {
+                    if (n == 1024) {
+                        d->counts[i] = 16;
+                        bands[1] = 6;
+                        bands[2] = 13;
+                        bands[3] = 20;
+                        bands[4] = 29;
+                        bands[5] = 41;
+                        bands[6] = 55;
+                        bands[7] = 74;
+                        bands[8] = 101;
+                        bands[9] = 141;
+                        bands[10] = 170;
+                        bands[11] = 205;
+                        bands[12] = 246;
+                        bands[13] = 304;
+                        bands[14] = 384;
+                        bands[15] = 496;
+                        bands[16] = 512;
+                    } else if (n == 512) {
+                        d->counts[i] = 15;
+                        bands[1] = 5;
+                        bands[2] = 10;
+                        bands[3] = 15;
+                        bands[4] = 20;
+                        bands[5] = 28;
+                        bands[6] = 37;
+                        bands[7] = 50;
+                        bands[8] = 70;
+                        bands[9] = 85;
+                        bands[10] = 102;
+                        bands[11] = 123;
+                        bands[12] = 152;
+                        bands[13] = 192;
+                        bands[14] = 248;
+                        bands[15] = 256;
+                    } else if (n == 256) {
+                        d->counts[i] = 11;
+                        bands[1] = 4;
+                        bands[2] = 9;
+                        bands[3] = 14;
+                        bands[4] = 19;
+                        bands[5] = 25;
+                        bands[6] = 35;
+                        bands[7] = 51;
+                        bands[8] = 76;
+                        bands[9] = 96;
+                        bands[10] = 124;
+                        bands[11] = 128;
+                    } else
+                        goto calculate;
+                } else if (d->rate >= 22050) {
+                    if (n == 512) {
+                        d->counts[i] = 14;
+                        bands[1] = 5;
+                        bands[2] = 12;
+                        bands[3] = 18;
+                        bands[4] = 25;
+                        bands[5] = 34;
+                        bands[6] = 46;
+                        bands[7] = 63;
+                        bands[8] = 86;
+                        bands[9] = 102;
+                        bands[10] = 123;
+                        bands[11] = 149;
+                        bands[12] = 179;
+                        bands[13] = 221;
+                        bands[14] = 256;
+                    } else if (n == 256) {
+                        d->counts[i] = 10;
+                        bands[1] = 5;
+                        bands[2] = 11;
+                        bands[3] = 17;
+                        bands[4] = 23;
+                        bands[5] = 31;
+                        bands[6] = 43;
+                        bands[7] = 62;
+                        bands[8] = 89;
+                        bands[9] = 110;
+                        bands[10] = 128;
+                    } else
+                        goto calculate;
+                } else
+                    goto calculate;
+                for (j = 0; j < d->counts[i]; j++)
+                    bands[j + 1] = ((bands[j + 1] + 2) / 4) * 4;
+            } else {
+                int used;
+                float ratio;
+            calculate:
+                used = 1;
+                out = bands;
+                ratio = (float)n * scale;
+                j = 0;
+                do {
+                    int point;
+                    if (d->version <= 2)
+                        point = (int)((frequencies[j] * ratio + 2.0f) * 0.25f) * 4;
+                    else {
+                        point = frequencies[j] * n / d->rate + 2;
+                        point -= point % 4;
+                    }
+                    if (point > *out) {
+                        *++out = point;
+                        used++;
+                    }
+                    j++;
+                } while (j < limit && *out < n / 2);
+                bands[used - 1] = n / 2;
+                d->counts[i] = used - 1;
+            }
+        }
     }
-  }
-  else {
-    iVar12 = 0;
-    iVar7 = 0;
-    uStack_ec = 1;
-    if (0 < *(int *)(param_1 + 0xf4)) {
-      do {
-        *piVar15 = 0;
-        uVar14 = *(unsigned int *)(param_1 + 0xfc);
-        uVar10 = (int)uVar14 / (int)uStack_ec;
-        trapWord(6,(unsigned __int64)uStack_ec,0);
-        trapWord(5,(unsigned __int64)uStack_ec &
-                   ~((((unsigned __int64)uVar14 & 0x7fffffff) << 1 | (unsigned __int64)(uVar14 >> 0x1f)) - 1),
-                 0xffff);
-        if (2 < *(int *)(param_1 + 0x3c)) goto LAB_82c313c8;
-        iVar8 = *(int *)(param_1 + 0x50);
-        if (iVar8 < 0xac44) {
-          if (31999 < iVar8) {
-            if (uVar10 == 0x400) {
-              *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x154)) = 0x10;
-              piVar15[1] = 6;
-              piVar15[6] = 0x37;
-              piVar15[3] = 0x14;
-              piVar15[4] = 0x1d;
-              piVar15[5] = 0x29;
-              piVar15[2] = 0xd;
-              piVar15[8] = 0x65;
-              piVar15[9] = 0x8d;
-              piVar15[0xb] = 0xcd;
-              piVar15[0xc] = 0xf6;
-              piVar15[0xe] = 0x180;
-              piVar15[7] = 0x4a;
-              piVar15[10] = 0xaa;
-              piVar15[0xd] = 0x130;
-              piVar15[0xf] = 0x1f0;
-              piVar15[0x10] = 0x200;
-            }
-            else if (uVar10 == 0x200) {
-              *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x154)) = 0xf;
-              piVar15[2] = 10;
-              piVar15[4] = 0x14;
-              piVar15[7] = 0x32;
-              piVar15[8] = 0x46;
-              piVar15[9] = 0x55;
-              piVar15[0xd] = 0xc0;
-              piVar15[1] = 5;
-              piVar15[3] = 0xf;
-              piVar15[5] = 0x1c;
-              piVar15[6] = 0x25;
-              piVar15[10] = 0x66;
-              piVar15[0xb] = 0x7b;
-              piVar15[0xc] = 0x98;
-              piVar15[0xe] = 0xf8;
-              piVar15[0xf] = 0x100;
-            }
-            else {
-              if (uVar10 != 0x100) goto LAB_82c313c8;
-              *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x154)) = 0xb;
-              piVar15[1] = 4;
-              piVar15[2] = 9;
-              piVar15[3] = 0xe;
-              piVar15[4] = 0x13;
-              piVar15[5] = 0x19;
-              piVar15[6] = 0x23;
-              piVar15[7] = 0x33;
-              piVar15[8] = 0x4c;
-              piVar15[9] = 0x60;
-              piVar15[10] = 0x7c;
-              piVar15[0xb] = 0x80;
-            }
-            goto LAB_82c30f30;
-          }
-          if (0x5621 < iVar8) {
-            if (uVar10 == 0x200) {
-              *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x154)) = 0xe;
-              piVar15[1] = 5;
-              piVar15[2] = 0xc;
-              piVar15[3] = 0x12;
-              piVar15[4] = 0x19;
-              piVar15[5] = 0x22;
-              piVar15[6] = 0x2e;
-              piVar15[7] = 0x3f;
-              piVar15[8] = 0x56;
-              piVar15[9] = 0x66;
-              piVar15[10] = 0x7b;
-              piVar15[0xb] = 0x95;
-              piVar15[0xc] = 0xb3;
-              piVar15[0xd] = 0xdd;
-              piVar15[0xe] = 0x100;
-            }
-            else {
-              if (uVar10 != 0x100) goto LAB_82c313c8;
-              *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x154)) = 10;
-              piVar15[6] = 0x2b;
-              piVar15[7] = 0x3e;
-              piVar15[8] = 0x59;
-              piVar15[1] = 5;
-              piVar15[2] = 0xb;
-              piVar15[3] = 0x11;
-              piVar15[4] = 0x17;
-              piVar15[5] = 0x1f;
-              piVar15[9] = 0x6e;
-              piVar15[10] = 0x80;
-            }
-            goto LAB_82c30f30;
-          }
-LAB_82c313c8:
-          iVar11 = 0;
-          iVar8 = 1;
-          piVar9 = piVar13 + -1;
-          piVar6 = piVar15;
-          do {
-            iVar11 = iVar11 + 1;
-            if (*(int *)(param_1 + 0x3c) < 3) {
-              iVar2 = (int)(((float)(unsigned int)piVar9[1] * (float)(__int64)(int)uVar10 * fVar1 + fVar4)
-                           * fVar3) << 2;
-            }
-            else {
-              trapWord(6,(unsigned __int64)*(unsigned int *)(param_1 + 0x50),0);
-              uVar14 = (int)(((__int64)piVar9[1] * (__int64)(int)uVar10 & 0xffffffffU) /
-                            (unsigned __int64)*(unsigned int *)(param_1 + 0x50)) + 2;
-              iVar2 = (((int)uVar14 >> 2) + (unsigned int)((int)uVar14 < 0 && (uVar14 & 3) != 0)) * 4;
-            }
-            piVar9 = piVar9 + 1;
-            if (*piVar6 < iVar2) {
-              piVar6 = piVar6 + 1;
-              *piVar6 = iVar2;
-              iVar8 = iVar8 + 1;
-            }
-          } while ((iVar11 < iVar5) &&
-                  (*piVar6 < (int)(((int)uVar10 >> 1) + (unsigned int)((int)uVar10 < 0 && (uVar10 & 1) != 0)
-                                  )));
-          piVar15[iVar8 + -1] = ((int)uVar10 >> 1) + (unsigned int)((int)uVar10 < 0 && (uVar10 & 1) != 0);
-          *(int *)(iVar12 + *(int *)(param_1 + 0x154)) = iVar8 + -1;
-        }
-        else {
-          if (uVar10 == 0x400) {
-            *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x154)) = 0x11;
-            piVar15[0x10] = 0x168;
-            piVar15[1] = 5;
-            piVar15[2] = 0xc;
-            piVar15[3] = 0x12;
-            piVar15[4] = 0x19;
-            piVar15[5] = 0x22;
-            piVar15[6] = 0x2e;
-            piVar15[7] = 0x36;
-            piVar15[8] = 0x3f;
-            piVar15[9] = 0x56;
-            piVar15[10] = 0x66;
-            piVar15[0xb] = 0x7b;
-            piVar15[0xc] = 0x95;
-            piVar15[0xd] = 0xb3;
-            piVar15[0xe] = 0xdd;
-            piVar15[0xf] = 0x117;
-            piVar15[0x11] = 0x200;
-          }
-          else if (uVar10 == 0x200) {
-            *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x154)) = 0xf;
-            piVar15[4] = 0x17;
-            piVar15[1] = 5;
-            piVar15[8] = 0x33;
-            piVar15[9] = 0x3e;
-            piVar15[0xb] = 0x59;
-            piVar15[0xd] = 0x8b;
-            piVar15[0xe] = 0xb4;
-            piVar15[2] = 0xb;
-            piVar15[3] = 0x11;
-            piVar15[5] = 0x1f;
-            piVar15[6] = 0x25;
-            piVar15[7] = 0x2b;
-            piVar15[10] = 0x4a;
-            piVar15[0xf] = 0x100;
-            piVar15[0xc] = 0x6e;
-          }
-          else {
-            if (uVar10 != 0x100) goto LAB_82c313c8;
-            *(unsigned int *)(iVar12 + *(int *)(param_1 + 0x154)) = 0xc;
-            piVar15[1] = 4;
-            piVar15[2] = 9;
-            piVar15[4] = 0x10;
-            piVar15[5] = 0x15;
-            piVar15[6] = 0x1a;
-            piVar15[8] = 0x2d;
-            piVar15[3] = 0xc;
-            piVar15[7] = 0x25;
-            piVar15[9] = 0x37;
-            piVar15[10] = 0x46;
-            piVar15[0xb] = 0x5a;
-            piVar15[0xc] = 0x80;
-          }
-LAB_82c30f30:
-          iVar8 = 0;
-          piVar6 = piVar15;
-          if (0 < *(int *)(iVar12 + *(int *)(param_1 + 0x154))) {
-            do {
-              iVar8 = iVar8 + 1;
-              uVar10 = piVar6[1] + 2;
-              piVar6[1] = (((int)uVar10 >> 2) + (unsigned int)((int)uVar10 < 0 && (uVar10 & 3) != 0)) * 4;
-              piVar6 = piVar6 + 1;
-            } while (iVar8 < *(int *)(iVar12 + *(int *)(param_1 + 0x154)));
-          }
-        }
-        piVar15 = piVar15 + 0x1d;
-        iVar12 = iVar12 + 4;
-        iVar7 = iVar7 + 1;
-        uStack_ec = uStack_ec << 1 | uStack_ec >> 0x1f;
-      } while (iVar7 < *(int *)(param_1 + 0xf4));
+    d->current = d->bands;
+    d->count = d->counts[0];
+    /* The final level traversal has no remaining work in the original code. */
+    for (i = 0; i < d->levels; i++) {
     }
-  }
-  iVar5 = 0;
-  *(unsigned int *)(param_1 + 0x134) = *(unsigned int *)(param_1 + 0x158);
-  *(unsigned int *)(param_1 + 0x130) = **(unsigned int **)(param_1 + 0x154);
-  if (0 < *(int *)(param_1 + 0xf4)) {
-    do {
-      iVar5 = iVar5 + 1;
-    } while (iVar5 < *(int *)(param_1 + 0xf4));
-  }
-  return;
 }
-

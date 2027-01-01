@@ -1,287 +1,152 @@
-extern unsigned int *auStack_5c;
-extern int fn_828FA8D8();
-extern int fn_828FBE30();
-extern int fn_828FC450();
-extern int fn_828FCDE0();
-extern int fn_82934540();
-extern unsigned int lbl_8202C578;
-extern unsigned int lbl_8202C57C;
-extern unsigned int lbl_8202C580;
-extern unsigned int lbl_8202C724;
-extern unsigned int lbl_8202C728;
-extern unsigned int lbl_8202C72C;
-extern unsigned int lbl_8202C730;
+typedef unsigned U;
 
+typedef struct {
+    void *key;
+    U index, size;
+} Register;
 
-unsigned __int64
-fn_828FD0A0(int param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned __int64 param_4,unsigned char *param_5,
-             int param_6,unsigned int *param_7,unsigned int *param_8)
+typedef struct {
+    Register *bucket[7];
+} Table;
 
+typedef struct {
+    Table constants, inputs, outputs, temps, other;
+    U next[4], inputCount, outputCount, tempCount, unused, constantCount;
+    int allowOutput, version;
+} Assembler;
+
+typedef struct {
+    char pad[24];
+    U offset;
+} Address;
+
+extern const char lbl_8202C580[], lbl_8202C57C[], lbl_8202C578[];
+extern const char lbl_8202C730[], lbl_8202C724[], lbl_8202C728[], lbl_8202C72C[];
+extern U strlen(const char *);
+extern int memcmp(const void *, const void *, U);
+extern void fn_828FA8D8(void *, void *, unsigned, const char *, ...);
+extern long fn_828FBE30(const char *, unsigned char *, unsigned char *);
+extern Register *fn_828FC450(Table *, const char *);
+extern void fn_828FCDE0(Table *, const char *, U, U);
+extern long fn_82934540(void *, void *, const char *, U *);
+
+#define ERROR(msg)                                                                                           \
+    do {                                                                                                     \
+        fn_828FA8D8(messages, loc, 2005, msg, name);                                                         \
+        return 0x80004005;                                                                                   \
+    } while (0)
+
+long fn_828FD0A0(Assembler *a, void *messages, void *vars, void *loc, const char *name, const Address *addr,
+                 U *type, U *extra, U *index)
 {
-  unsigned char bVar1;
-  unsigned char bVar2;
-  int iVar3;
-  int iVar4;
-  unsigned __int64 uVar5;
-  unsigned char *pbVar6;
-  unsigned char *pbVar7;
-  unsigned int uVar8;
-  unsigned char *pbVar9;
-  unsigned char *pbVar10;
-  unsigned char *pbVar11;
-  unsigned int uVar12;
-  unsigned int *in_stack_00000054;
-  unsigned char bStack_60;
-  char acStack_5f [3];
-  unsigned int auStack_5c [23];
-  
-  pbVar10 = param_5;
-  do {
-    bVar1 = *pbVar10;
-    pbVar10 = pbVar10 + 1;
-  } while (bVar1 != 0);
-  if (pbVar10 + (-1 - (int)param_5) < (unsigned char *)0x3) {
-    uVar5 = 0xffffffff8202c810;
-    goto LAB_828fd0f8;
-  }
-  *param_7 = 0;
-  *param_8 = 0;
-  pbVar7 = &lbl_8202C580;
-  *in_stack_00000054 = 0;
-  pbVar10 = param_5;
-  do {
-    bVar1 = *pbVar10;
-    bVar2 = *pbVar7;
-    if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-    pbVar10 = pbVar10 + 1;
-    pbVar7 = pbVar7 + 1;
-  } while (pbVar10 != param_5 + 2);
-  if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-    pbVar7 = &lbl_8202C57C;
-    pbVar10 = param_5;
-    do {
-      bVar1 = *pbVar10;
-      bVar2 = *pbVar7;
-      if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-      pbVar10 = pbVar10 + 1;
-      pbVar7 = pbVar7 + 1;
-    } while (pbVar10 != param_5 + 2);
-    if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-      pbVar7 = &lbl_8202C730;
-      pbVar10 = param_5;
-      do {
-        bVar1 = *pbVar10;
-        bVar2 = *pbVar7;
-        if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-        pbVar10 = pbVar10 + 1;
-        pbVar7 = pbVar7 + 1;
-      } while (pbVar10 != param_5 + 2);
-      pbVar9 = &lbl_8202C72C;
-      pbVar7 = &lbl_8202C728;
-      pbVar10 = &lbl_8202C724;
-      if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-        pbVar11 = param_5;
-        pbVar6 = pbVar10;
-        do {
-          bVar1 = *pbVar11;
-          bVar2 = *pbVar6;
-          if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-          pbVar11 = pbVar11 + 1;
-          pbVar6 = pbVar6 + 1;
-        } while (pbVar11 != param_5 + 2);
-        if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-          pbVar11 = param_5;
-          pbVar6 = pbVar7;
-          do {
-            bVar1 = *pbVar11;
-            bVar2 = *pbVar6;
-            if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-            pbVar11 = pbVar11 + 1;
-            pbVar6 = pbVar6 + 1;
-          } while (pbVar11 != param_5 + 2);
-          if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-            pbVar11 = param_5;
-            pbVar6 = pbVar9;
-            do {
-              bVar1 = *pbVar11;
-              bVar2 = *pbVar6;
-              if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-              pbVar11 = pbVar11 + 1;
-              pbVar6 = pbVar6 + 1;
-            } while (pbVar11 != param_5 + 2);
-            if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) != 0) {
-              if (*(int *)(param_1 + 0xb0) != 0) {
-                pbVar7 = &lbl_8202C578;
-                pbVar10 = param_5;
-                do {
-                  bVar1 = *pbVar10;
-                  bVar2 = *pbVar7;
-                  if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-                  pbVar10 = pbVar10 + 1;
-                  pbVar7 = pbVar7 + 1;
-                } while (pbVar10 != param_5 + 2);
-                if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-                  *param_7 = 6;
-                  iVar3 = fn_828FC450(param_1 + 0x38,param_5);
-                  if (iVar3 == 0) {
-                    iVar3 = fn_828FBE30(param_5 + 2,&bStack_60,acStack_5f);
-                    if (iVar3 < 0) {
-                      uVar5 = 0xffffffff8202c6fc;
-                      goto LAB_828fd0f8;
-                    }
-                    *in_stack_00000054 = *(unsigned int *)(param_1 + 0xa0);
-                    fn_828FCDE0(param_1 + 0x38,param_5,*(unsigned int *)(param_1 + 0xa0),1);
-                    *(int *)(param_1 + 0xa0) = *(int *)(param_1 + 0xa0) + 1;
-                  }
-                  else {
-                    *in_stack_00000054 = *(unsigned int *)(iVar3 + 4);
-                  }
-                  if (param_6 == 0) {
-                    return 0;
-                  }
-                  uVar5 = 0xffffffff8202c6bc;
-                  goto LAB_828fd0f8;
+    Register *entry;
+    unsigned char usage, number;
+    U size, kind;
+    long hr;
+    if (strlen(name) <= 2)
+        ERROR("invalid register, input, or constant name '%s'");
+    *type = 0;
+    *extra = 0;
+    *index = 0;
+    if (!memcmp(name, lbl_8202C580, 2)) {
+        if (a->version >= 10 && a->version <= 13) {
+            if (fn_828FBE30(name + 2, &usage, &number) < 0)
+                goto badInput;
+            if (usage == 5) {
+                *type = 3;
+                *index = number;
+            } else if (usage == 10) {
+                *type = 1;
+                *index = number;
+            } else
+                ERROR("Invalid pixel shader input register '%s' specified");
+        } else {
+            *type = 1;
+            entry = fn_828FC450(&a->inputs, name);
+            if (entry)
+                *index = entry->index;
+            else {
+                if (fn_828FBE30(name + 2, &number, &usage) < 0) {
+                badInput:
+                    ERROR("Invalid input register '%s' specified");
                 }
-              }
-              uVar5 = 0xffffffff8202c630;
-              goto LAB_828fd0f8;
+                *index = a->inputCount;
+                fn_828FCDE0(&a->inputs, name, a->inputCount, 1);
+                a->inputCount++;
             }
-          }
+            if (addr)
+                ERROR("addressing operations are not allowed on input registers '%s'");
         }
-      }
-      pbVar11 = param_5;
-      do {
-        bVar1 = *pbVar11;
-        bVar2 = *pbVar10;
-        if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-        pbVar11 = pbVar11 + 1;
-        pbVar10 = pbVar10 + 1;
-      } while (pbVar11 != param_5 + 2);
-      if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-        uVar8 = 0xe;
-        iVar3 = 0;
-      }
-      else {
-        pbVar10 = param_5;
-        do {
-          bVar1 = *pbVar10;
-          bVar2 = *pbVar7;
-          if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-          pbVar10 = pbVar10 + 1;
-          pbVar7 = pbVar7 + 1;
-        } while (pbVar10 != param_5 + 2);
-        if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-          uVar8 = 7;
-          iVar3 = 1;
-        }
+    } else if (!memcmp(name, lbl_8202C57C, 2)) {
+        *type = 0;
+        entry = fn_828FC450(&a->temps, name);
+        if (entry)
+            *index = entry->index;
         else {
-          pbVar10 = param_5;
-          do {
-            bVar1 = *pbVar10;
-            bVar2 = *pbVar9;
-            if ((unsigned __int64)bVar1 - (unsigned __int64)bVar2 != 0) break;
-            pbVar10 = pbVar10 + 1;
-            pbVar9 = pbVar9 + 1;
-          } while (pbVar10 != param_5 + 2);
-          if ((int)((unsigned __int64)bVar1 - (unsigned __int64)bVar2) == 0) {
-            uVar8 = 10;
-            iVar3 = 2;
-          }
-          else {
-            uVar8 = 2;
-            iVar3 = 3;
-          }
+            *index = a->tempCount;
+            fn_828FCDE0(&a->temps, name, a->tempCount, 1);
+            a->tempCount++;
         }
-      }
-      *param_7 = uVar8;
-      iVar4 = fn_828FC450(param_1,param_5);
-      if (iVar4 == 0) {
-        uVar5 = fn_82934540(param_3,param_4,param_5,auStack_5c);
-        if ((int)uVar5 < 0) {
-          return uVar5;
+        if (addr)
+            ERROR("addressing operations not allowed on temporary registers '%s'");
+    } else if (!memcmp(name, lbl_8202C730, 2) || !memcmp(name, lbl_8202C724, 2) ||
+               !memcmp(name, lbl_8202C728, 2) || !memcmp(name, lbl_8202C72C, 2)) {
+        if (!memcmp(name, lbl_8202C724, 2)) {
+            *type = 14;
+            kind = 0;
+        } else if (!memcmp(name, lbl_8202C728, 2)) {
+            *type = 7;
+            kind = 1;
+        } else if (!memcmp(name, lbl_8202C72C, 2)) {
+            *type = 10;
+            kind = 2;
+        } else {
+            *type = 2;
+            kind = 3;
         }
-        if (auStack_5c[0] == 0) {
-          fn_828FA8D8(param_2,param_4,0x7d5,0xffffffff8202c5f0,param_5,param_5 + 2);
-          return 0xffffffff80004005;
+        entry = fn_828FC450(&a->constants, name);
+        if (entry) {
+            *index = entry->index;
+            size = entry->size;
+        } else {
+            hr = fn_82934540(vars, loc, name, &size);
+            if (hr < 0)
+                return hr;
+            if (!size) {
+                fn_828FA8D8(messages, loc, 2005, "constant register '%s' must be defined as a variable '%s'",
+                            name, name + 2);
+                return 0x80004005;
+            }
+            *index = a->next[kind];
+            fn_828FCDE0(&a->constants, name, a->next[kind], size);
+            a->next[kind] += size;
+            a->constantCount++;
         }
-        iVar3 = (iVar3 + 0x23) * 4;
-        *in_stack_00000054 = *(unsigned int *)(iVar3 + param_1);
-        fn_828FCDE0(param_1,param_5,*(unsigned int *)(iVar3 + param_1));
-        *(unsigned int *)(iVar3 + param_1) = *(int *)(iVar3 + param_1) + auStack_5c[0];
-        *(int *)(param_1 + 0xac) = *(int *)(param_1 + 0xac) + 1;
-      }
-      else {
-        *in_stack_00000054 = *(unsigned int *)(iVar4 + 4);
-        auStack_5c[0] = *(unsigned int *)(iVar4 + 8);
-      }
-      if (param_6 == 0) {
-        return 0;
-      }
-      if (auStack_5c[0] < *(unsigned int *)(param_6 + 0x18)) {
-        fn_828FA8D8(param_2,param_4,0x7d5,0xffffffff8202c5a0,param_5);
-        return 0xffffffff80004005;
-      }
-      uVar12 = *(unsigned int *)(param_6 + 0x18) + *in_stack_00000054;
-LAB_828fd664:
-      *in_stack_00000054 = uVar12;
-      return 0;
-    }
-    *param_7 = 0;
-    iVar3 = fn_828FC450(param_1 + 0x54,param_5);
-    if (iVar3 == 0) {
-      *in_stack_00000054 = *(unsigned int *)(param_1 + 0xa4);
-      fn_828FCDE0(param_1 + 0x54,param_5,*(unsigned int *)(param_1 + 0xa4),1);
-      *(int *)(param_1 + 0xa4) = *(int *)(param_1 + 0xa4) + 1;
-    }
-    else {
-      *in_stack_00000054 = *(unsigned int *)(iVar3 + 4);
-    }
-    if (param_6 == 0) {
-      return 0;
-    }
-    uVar5 = 0xffffffff8202c734;
-    goto LAB_828fd0f8;
-  }
-  if ((*(int *)(param_1 + 0xb4) < 10) || (0xd < *(int *)(param_1 + 0xb4))) {
-    *param_7 = 1;
-    iVar3 = fn_828FC450(param_1 + 0x1c,param_5);
-    if (iVar3 == 0) {
-      iVar3 = fn_828FBE30(param_5 + 2,&bStack_60,acStack_5f);
-      if (iVar3 < 0) goto LAB_828fd20c;
-      *in_stack_00000054 = *(unsigned int *)(param_1 + 0x9c);
-      fn_828FCDE0(param_1 + 0x1c,param_5,*(unsigned int *)(param_1 + 0x9c),1);
-      *(int *)(param_1 + 0x9c) = *(int *)(param_1 + 0x9c) + 1;
-    }
-    else {
-      *in_stack_00000054 = *(unsigned int *)(iVar3 + 4);
-    }
-    if (param_6 == 0) {
-      return 0;
-    }
-    uVar5 = 0xffffffff8202c774;
-  }
-  else {
-    iVar3 = fn_828FBE30(param_5 + 2,acStack_5f,&bStack_60);
-    if (-1 < iVar3) {
-      if (acStack_5f[0] == '\x05') {
-        uVar8 = 3;
-      }
-      else {
-        if (acStack_5f[0] != '\n') {
-          uVar5 = 0xffffffff8202c7dc;
-          goto LAB_828fd0f8;
+        if (addr) {
+            if (addr->offset > size) {
+                fn_828FA8D8(messages, loc, 2005,
+                            "constant register address out of bounds on constant '%s', size %d, offset %d",
+                            name, size, addr->offset);
+                return 0x80004005;
+            }
+            *index += addr->offset;
         }
-        uVar8 = 1;
-      }
-      uVar12 = (unsigned int)bStack_60;
-      *param_7 = uVar8;
-      goto LAB_828fd664;
-    }
-LAB_828fd20c:
-    uVar5 = 0xffffffff8202c7b4;
-  }
-LAB_828fd0f8:
-  fn_828FA8D8(param_2,param_4,0x7d5,uVar5,param_5);
-  return 0xffffffff80004005;
+    } else if (a->allowOutput && !memcmp(name, lbl_8202C578, 2)) {
+        *type = 6;
+        entry = fn_828FC450(&a->outputs, name);
+        if (entry)
+            *index = entry->index;
+        else {
+            if (fn_828FBE30(name + 2, &number, &usage) < 0)
+                ERROR("Invalid output register '%s' specified");
+            *index = a->outputCount;
+            fn_828FCDE0(&a->outputs, name, a->outputCount, 1);
+            a->outputCount++;
+        }
+        if (addr)
+            ERROR("addressing operations are not allowed on output registers '%s'");
+    } else
+        ERROR("'%s' is not a valid register name.  Registers must start with v_, r_, c_, b_, or i_ "
+              "depending on the register type. (o_ for vs_3_0 only)");
+    return 0;
 }
-

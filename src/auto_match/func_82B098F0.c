@@ -1,119 +1,140 @@
-extern unsigned int *auStack_50;
-extern int fn_82ABE2E0();
-extern int fn_82ACA5E0();
-extern int fn_82AD1B28();
-extern int fn_82AF8968();
-extern int fn_82AFA378();
-extern int fn_82AFF840();
-extern int fn_82B161E8();
-extern int fn_82B16698();
-extern int fn_82B25328();
-extern int fn_82B8AC10();
-extern int fn_82BA02A8();
+typedef struct Inst_82B098F0 Inst_82B098F0;
 
+typedef struct Use_82B098F0 {
+    unsigned high : 4, count : 3, pad : 12, swizzle : 8, mods : 5;
+    struct Use_82B098F0 *next, *nextUser;
+    Inst_82B098F0 *value, *user;
+} Use_82B098F0;
 
-int fn_82B098F0(int param_1,unsigned __int64 param_2,int param_3,unsigned __int64 param_4)
+typedef struct {
+    unsigned pad : 5, done : 1, pending : 1, unused : 3, n : 3, extra : 2, count : 3, opcode : 7, flag : 1,
+        skip : 1, mask : 4, end : 1;
+} Flags_82B098F0;
 
+struct Inst_82B098F0 {
+    Use_82B098F0 *inputs, *users;
+    Flags_82B098F0 flags;
+    unsigned data[4];
+    void *block;
+    unsigned more[3];
+    Use_82B098F0 *src[4];
+};
+
+typedef struct {
+    char pad[0x28c];
+    void *list, *unused, *work;
+} Context_82B098F0;
+
+typedef struct {
+    unsigned __int64 pairs;
+    unsigned count;
+} Matches_82B098F0;
+
+extern void fn_82BA02A8(Context_82B098F0 *, void *);
+extern unsigned char fn_82ABE2E0(Inst_82B098F0 *);
+extern unsigned char fn_82ACA5E0(Inst_82B098F0 *);
+extern void fn_82B8AC10(Context_82B098F0 *, Inst_82B098F0 *, void *, int);
+extern void fn_82B16698(Context_82B098F0 *, Inst_82B098F0 *, void *);
+extern void fn_82B25328(Context_82B098F0 *, Inst_82B098F0 *, unsigned, void *, int);
+extern void fn_82AD1B28(Inst_82B098F0 *);
+extern unsigned char fn_82AF8968(Context_82B098F0 *, Inst_82B098F0 *, Inst_82B098F0 *, Matches_82B098F0 *);
+extern Inst_82B098F0 *fn_82AFF840(Context_82B098F0 *, Matches_82B098F0 *, Inst_82B098F0 *, int, int);
+extern void fn_82B161E8(Context_82B098F0 *, Inst_82B098F0 *, void *);
+extern void fn_82AFA378(Context_82B098F0 *, Inst_82B098F0 *);
+
+static __forceinline int active(void *p)
 {
-  unsigned int *puVar1;
-  unsigned int *puVar2;
-  unsigned int uVar3;
-  char cVar4;
-  unsigned int uVar5;
-  int *piVar6;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  unsigned char auStack_50 [80];
-  
-  fn_82BA02A8();
-  uVar8 = (unsigned __int64)*(unsigned int *)(param_3 + 8);
-  uVar5 = *(unsigned int *)(param_3 + 8) >> 7 & 0x7f;
-  if ((uVar5 != 0x73) && (uVar5 != 0x7d)) {
-    cVar4 = fn_82ABE2E0(param_3);
-    if (cVar4 == '\0') {
-      if (uVar5 == 0x6e) {
-        piVar6 = (int *)(param_3 + 0x2c);
-        for (uVar7 = 0; (uVar7 & 0xffffffff) < (uVar8 >> 0x13 & 7); uVar7 = uVar7 + 1) {
-          if ((*(unsigned int *)(*(int *)(*piVar6 + 0xc) + 8) >> 0x1a & 1) != 0) {
-            fn_82B098F0(param_1,param_2,*(int *)(*piVar6 + 0xc),param_4 + 1);
-            uVar8 = (unsigned __int64)*(unsigned int *)(param_3 + 8);
-            if ((*(unsigned int *)(param_3 + 8) & 0x3f80) == 0x3980) goto LAB_82b0994c;
-          }
-          piVar6 = piVar6 + 1;
-        }
-      }
-      fn_82B16698(param_1,param_3,*(unsigned int *)(param_1 + 0x294));
-      uVar5 = *(unsigned int *)(param_3 + 8);
-      uVar3 = uVar5 >> 7 & 0x7f;
-      if ((uVar3 != 0x73) &&
-         ((((unsigned __int64)*(unsigned int *)(param_3 + 0x1c) == (param_2 & 0xffffffff) || (uVar3 == 0x71)) ||
-          (uVar3 == 0x7c)))) {
-        if (((uVar5 >> 0x19 & 1) == 0) && ((uVar5 >> 5 & 1) == 0)) {
-          cVar4 = fn_82ACA5E0(param_3);
-          if (cVar4 == '\0') {
-            if (uVar3 == 100) {
-              puVar2 = *(unsigned int **)(param_3 + 0x30);
-              if ((uVar5 >> 1 & 3) == 0) {
-                *puVar2 = *puVar2 >> 2 & 0x60 | 0x1c80 | *puVar2 & 0xfffffc9f;
-                for (puVar1 = *(unsigned int **)(param_3 + 4); puVar1 != (unsigned int *)0x0;
-                    puVar1 = (unsigned int *)puVar1[2]) {
-                  if (puVar1[4] != 0) {
-                    uVar5 = *puVar1;
-                    if ((uVar5 & 0xe000000) != 0) {
-                      *puVar1 = ((((0x44U >> (uVar5 >> 10 & 6) & 3) << 2 |
-                                  0x44U >> (uVar5 >> 8 & 6) & 3) << 2 |
-                                 0x44U >> (uVar5 >> 6 & 6) & 3) << 2 | 0x44U >> (uVar5 >> 4 & 6) & 3
-                                ) << 5 | uVar5 & 0xffffe01f;
-                    }
-                  }
-                }
-                fn_82AD1B28(param_3);
-                uVar5 = *(unsigned int *)(param_3 + 8);
-              }
-              if ((uVar5 >> 1 & 0xc) == 0) {
-                if (0x2000000 < (*puVar2 & 0xe000000)) {
-                  *puVar2 = *puVar2 & 0xf1ffffff | 0x2000000;
-                  fn_82B161E8(param_1,puVar2[3],*(unsigned int *)(param_1 + 0x294));
-                }
-              }
-            }
-          }
-          else {
-            if (((**(unsigned int **)(param_3 + 0x2c) >> 0xb ^ uVar5) & 0x1c000) != 0) {
-              fn_82B25328(param_1,param_3,uVar5 >> 1 & 0xf,*(unsigned int *)(param_1 + 0x28c),1)
-              ;
-              fn_82AD1B28(param_3);
-            }
-            cVar4 = fn_82AF8968(param_1,param_3,param_3,auStack_50);
-            if (cVar4 != '\0') {
-              param_3 = fn_82AFF840(param_1,auStack_50,param_3,1,0);
-            }
-          }
-          if ((param_4 & 0xffffffff) == 0) {
-            for (puVar2 = *(unsigned int **)(param_3 + 4); puVar2 != (unsigned int *)0x0; puVar2 = (unsigned int *)puVar2[2]
-                ) {
-              uVar5 = puVar2[4];
-              if (((uVar5 != 0) && ((*(unsigned int *)(uVar5 + 8) & 0x3f80) == 0x3700)) &&
-                 ((*puVar2 & 0xe000000) != 0)) goto LAB_82b09bb4;
-            }
-            uVar5 = 0;
-LAB_82b09bb4:
-            if (uVar5 != 0) {
-              fn_82AFA378(param_1);
-            }
-          }
-        }
-        goto LAB_82b09bc4;
-      }
-    }
-    else {
-      fn_82B8AC10(param_1,param_3,*(unsigned int *)(param_1 + 0x28c),1);
-    }
-  }
-LAB_82b0994c:
-  param_3 = 0;
-LAB_82b09bc4:
-  fn_82BA02A8(param_1,param_2);
-  return param_3;
+    if (p)
+        return 1;
+    return 0;
 }
 
+static __forceinline int less(unsigned a, unsigned b)
+{
+    if (a < b)
+        return 1;
+    return 0;
+}
+
+static __forceinline Inst_82B098F0 *findUser(Inst_82B098F0 *inst)
+{
+    Use_82B098F0 *u;
+    for (u = inst->users; active(u); u = u->nextUser)
+        if (u->user && u->user->flags.opcode == 110 && u->count)
+            return u->user;
+    return 0;
+}
+
+Inst_82B098F0 *fn_82B098F0(Context_82B098F0 *ctx, void *block, Inst_82B098F0 *inst, unsigned depth)
+{
+    Flags_82B098F0 flags;
+    unsigned i, sw, mask;
+    Use_82B098F0 *u, *src;
+    Matches_82B098F0 matches;
+    fn_82BA02A8(ctx, block);
+    flags = inst->flags;
+    if (flags.opcode == 115 || flags.opcode == 125)
+        goto discard;
+    if (fn_82ABE2E0(inst)) {
+        fn_82B8AC10(ctx, inst, ctx->list, 1);
+    discard:
+        inst = 0;
+        fn_82BA02A8(ctx, block);
+        return inst;
+    }
+    if (flags.opcode == 110) {
+        for (i = 0; less(i, flags.n); i++) {
+            Inst_82B098F0 *value = inst->src[i]->value;
+            if ((unsigned char)value->flags.done) {
+                fn_82B098F0(ctx, block, value, depth + 1);
+                flags = inst->flags;
+                if (flags.opcode == 115)
+                    goto discard;
+            }
+        }
+    }
+    fn_82B16698(ctx, inst, ctx->work);
+    flags = inst->flags;
+    if (flags.opcode == 115 || (inst->block != block && flags.opcode != 113 && flags.opcode != 124))
+        goto discard;
+    if ((unsigned char)flags.pending || (unsigned char)flags.skip)
+        goto finish;
+    if (fn_82ACA5E0(inst)) {
+        if (flags.count != inst->src[0]->count) {
+            fn_82B25328(ctx, inst, flags.mask, ctx->list, 1);
+            fn_82AD1B28(inst);
+        }
+        if (fn_82AF8968(ctx, inst, inst, &matches))
+            inst = fn_82AFF840(ctx, &matches, inst, 1, 0);
+    } else if (flags.opcode == 100) {
+        src = inst->src[1];
+        mask = flags.mask;
+        if (!(mask & 3)) {
+            src->swizzle = (src->swizzle & ~0x1b) | ((src->swizzle >> 2) & 3) | 0xe4;
+            for (u = inst->users; active(u); u = u->nextUser) {
+                if (u->user && u->count) {
+                    sw = u->swizzle;
+                    u->swizzle =
+                        ((((((0x44u >> ((sw >> 5) & 6)) & 3) << 2 | ((0x44u >> ((sw >> 3) & 6)) & 3)) << 2 |
+                           ((0x44u >> ((sw >> 1) & 6)) & 3))
+                          << 2) |
+                         ((0x44u >> ((sw & 3) << 1)) & 3));
+                }
+            }
+            fn_82AD1B28(inst);
+            mask = inst->flags.mask;
+        }
+        if (!(mask & 12) && src->count > 1) {
+            src->count = 1;
+            fn_82B161E8(ctx, src->value, ctx->work);
+        }
+    }
+    if (!depth) {
+        Inst_82B098F0 *user = findUser(inst);
+        if (user)
+            fn_82AFA378(ctx, user);
+    }
+finish:
+    fn_82BA02A8(ctx, block);
+    return inst;
+}

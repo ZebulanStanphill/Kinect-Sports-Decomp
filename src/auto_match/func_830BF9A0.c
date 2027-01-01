@@ -1,174 +1,161 @@
-#define true 1
-extern int fn_82CC3F68();
-extern int fn_830BF860();
-extern int fn_830BF8B0();
-extern int fn_830BF900();
-extern int fn_830BF950();
-extern int fn_830C10E0();
-extern unsigned int uRam8329f07c;
-extern unsigned int uRam8329f088;
-extern unsigned int uStack_a0;
-extern unsigned int uStack_b8;
-extern unsigned int uStack_bc;
-extern unsigned int uStack_c0;
+void __dcbt(int offset, const void *base);
 
+typedef struct MB_830BF9A0 {
+    unsigned int bit0 : 1;
+    unsigned int pad1_14 : 14;
+    unsigned int alternate : 1;
+    unsigned int pad16_19 : 4;
+    unsigned int smooth : 1;
+    unsigned int pad21_31 : 11;
+    unsigned char tableIndex;
+    unsigned char pad05[0x13];
+} MB_830BF9A0;
 
-unsigned __int64 fn_830BF9A0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
+typedef struct Dec_830BF9A0 {
+    unsigned char pad0000[0x88];
+    int width;
+    unsigned char pad008C[0xdc - 0x8c];
+    int yOff;
+    int uvOff;
+    int yStride;
+    int uvStride;
+    unsigned char pad00EC[0x110 - 0xec];
+    MB_830BF9A0 *mbs;
+    unsigned char pad0114[0xec0 - 0x114];
+    unsigned char *baseY;
+    unsigned char *baseU;
+    unsigned char *baseV;
+    unsigned char pad0ECC[0x50d8 - 0xecc];
+    short *ovlY;
+    short *ovlU;
+    short *ovlV;
+    unsigned char pad50E4[0x56fc - 0x50e4];
+    unsigned char *streamEnd;
+} Dec_830BF9A0;
 
+typedef struct Frame_830BF9A0 {
+    unsigned char pad000[0x21];
+    unsigned char overlapFlag;
+    unsigned char pad022[0x32 - 0x22];
+    unsigned short widthBlocks;
+    unsigned short heightBlocks;
+    unsigned char pad036[0x4a - 0x36];
+    unsigned short yDstStride;
+    unsigned short uvDstStride;
+    unsigned char pad04E[0x5a - 0x4e];
+    unsigned short scale[2];
+    unsigned char pad05E[0x15c - 0x5e];
+    int *luma, *chroma;
+    char pad164[0x188 - 0x164];
+    unsigned char *table;
+    unsigned char pad18C[0x230 - 0x18c];
+    unsigned int quantizerOffset[6];
+    unsigned char pad248[0x568 - 0x248];
+    unsigned char *workspace;
+    char pad56c[0x5c8 - 0x56c];
+
+    struct {
+        unsigned char *p;
+        char pad[12];
+    } streams[];
+} Frame_830BF9A0;
+
+typedef struct Slice_830BF9A0 {
+    unsigned char pad00[0x08];
+    unsigned int quantizer[2];
+    unsigned char pad10[0x1c - 0x10];
+    unsigned char *cursor;
+    unsigned int *f20;
+} Slice_830BF9A0;
+
+extern void fn_82CC3F68(unsigned char *, unsigned char *, unsigned char *, unsigned int, unsigned int,
+                        unsigned short, unsigned int);
+extern void fn_830BF860(unsigned char *, short *, short *, short *, int, int);
+extern void fn_830BF8B0(unsigned char *, short *, short *, short *, int, int);
+extern void fn_830BF900(unsigned char *, unsigned char *, unsigned char *, unsigned char *, unsigned short,
+                        unsigned short);
+extern void fn_830BF950(unsigned char *, unsigned char *, unsigned char *, unsigned char *, unsigned short,
+                        unsigned short);
+extern unsigned int lbl_8329F07C;
+extern unsigned int lbl_8329F088;
+
+extern void fn_830C10E0(Frame_830BF9A0 *, unsigned char *, unsigned char *, unsigned char *, short *, short *,
+                        short *);
+
+int fn_830BF9A0(Dec_830BF9A0 *dec, Frame_830BF9A0 *frame, Slice_830BF9A0 *slice, int stream, int first,
+                int end)
 {
-  unsigned char bVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  unsigned int uVar4;
-  unsigned int uVar5;
-  int iVar6;
-  int iVar7;
-  unsigned short uVar8;
-  __int64 lVar9;
-  __int64 lVar10;
-  unsigned int uVar11;
-  unsigned __int64 uVar12;
-  unsigned __int64 uVar13;
-  unsigned __int64 uVar14;
-  unsigned __int64 uVar15;
-  unsigned __int64 uVar16;
-  int iVar17;
-  unsigned int *puVar18;
-  unsigned int *puVar19;
-  int iVar20;
-  unsigned __int64 uVar21;
-  unsigned int uStack_c0;
-  unsigned int uStack_bc;
-  unsigned int uStack_b8;
-  unsigned int uStack_a0;
-  
-  uVar11 = *(unsigned int *)(param_1 + 0xdc);
-  iVar7 = *(int *)(param_1 + 0x88) << 4;
-  uVar2 = *(unsigned int *)(param_1 + 0xec0);
-  uVar3 = *(unsigned int *)(param_1 + 0xe0);
-  uVar4 = *(unsigned int *)(param_1 + 0xec4);
-  uVar8 = *(unsigned short *)(param_2 + 0x32) >> 1;
-  uVar5 = *(unsigned int *)(param_1 + 0xec8);
-  iVar6 = *(int *)(param_1 + 0x110);
-  bVar1 = *(unsigned char *)(param_2 + 0x21);
-  if (param_4 == 0) {
-    *(unsigned int *)(param_3 + 0x1c) = *(unsigned int *)(param_1 + 0x56fc);
-  }
-  else {
-    *(unsigned int *)(param_3 + 0x1c) = *(unsigned int *)(param_4 * 0x10 + param_2 + 0x5c8);
-  }
-  lVar10 = (__int64)(int)((unsigned int)*(unsigned short *)(param_2 + 0x4c) << 3) * (__int64)param_5;
-  uVar15 = (__int64)(int)((unsigned int)*(unsigned short *)(param_2 + 0x4a) << 4) * (__int64)param_5 +
-           (unsigned __int64)uVar2 + (unsigned __int64)uVar11;
-  uVar16 = lVar10 + (unsigned __int64)uVar4 + (unsigned __int64)uVar3;
-  uVar21 = lVar10 + (unsigned __int64)uVar5 + (unsigned __int64)uVar3;
-  uStack_bc = (unsigned int)uVar15;
-  puVar18 = (unsigned int *)((unsigned int)uVar8 * param_5 * 0x18 + iVar6);
-  uStack_c0 = (unsigned int)uVar16;
-  uStack_b8 = (unsigned int)uVar21;
-  if (param_5 < param_6) {
-    uStack_a0 = param_6 - param_5;
-    while( true ) {
-      uVar14 = (unsigned __int64)*(unsigned int *)(param_1 + 0x50d8);
-      uVar11 = 0;
-      uVar13 = (unsigned __int64)*(unsigned int *)(param_1 + 0x50dc);
-      uVar12 = (unsigned __int64)*(unsigned int *)(param_1 + 0x50e0);
-      if (uVar8 != 0) {
-        iVar6 = (int)uVar16;
-        iVar17 = 0;
-        do {
-          iVar20 = 0;
-          lVar10 = 0;
-          puVar19 = (unsigned int *)(param_2 + 0x22c);
-          do {
-            puVar19 = puVar19 + 1;
-            uVar2 = *puVar19;
-            lVar9 = (unsigned __int64)*(unsigned int *)(param_3 + 0x1c) - 0x80;
-            uVar3 = *(unsigned int *)(((iVar20 >> 2) + 2) * 4 + param_3);
-            dataCacheBlockTouch((unsigned __int64)*(unsigned int *)(param_3 + 0x1c) - 0x100);
-            *(int *)(param_3 + 0x1c) = (int)lVar9;
-            fn_82CC3F68(lVar9,lVar10 + (unsigned __int64)*(unsigned int *)(param_2 + 0x568),
-                            (unsigned __int64)*(unsigned char *)(puVar18 + 1) * 0x40 +
-                            (unsigned __int64)*(unsigned int *)(param_2 + 0x188),uRam8329f07c,
-                            (unsigned __int64)uVar3 + (unsigned __int64)uVar2,
-                            *(unsigned short *)(((iVar20 >> 2) + 0x2d) * 2 + param_2),uRam8329f088);
-            lVar10 = lVar10 + 0x80;
-            iVar20 = iVar20 + 1;
-          } while ((int)lVar10 < 0x300);
-          if ((bVar1 & 1) == 0) {
-            if ((*puVar18 & 0x10000) == 0) {
-              fn_830BF900();
+    int width = frame->widthBlocks >> 1;
+    int yStride = dec->width << 4;
+    int uvStride = yStride >> 1;
+    unsigned char *rowY = dec->baseY + dec->yOff;
+    unsigned char *rowU = dec->baseU + dec->uvOff;
+    unsigned char *rowV = dec->baseV + dec->uvOff;
+    MB_830BF9A0 *mb = dec->mbs;
+    unsigned char overlap = frame->overlapFlag;
+    int y;
+    if (!stream)
+        slice->cursor = dec->streamEnd;
+    else
+        slice->cursor = frame->streams[stream].p;
+    mb += width * first;
+    rowY += (frame->yDstStride << 4) * first;
+    rowU += (frame->uvDstStride << 3) * first;
+    rowV += (frame->uvDstStride << 3) * first;
+    for (y = first; y < end; y++) {
+        int x;
+        unsigned char *pY = rowY, *pU = rowU, *pV = rowV;
+        short *sY = dec->ovlY, *sU = dec->ovlU, *sV = dec->ovlV;
+        for (x = 0; x < width; x++) {
+            int blk;
+            for (blk = 0; blk < 6; blk++) {
+                unsigned int q = frame->quantizerOffset[blk];
+                unsigned char *p = slice->cursor - 128;
+                unsigned int sq = slice->quantizer[blk >> 2] + q;
+                __dcbt(-128, p);
+                {
+                    unsigned char **current = &slice->cursor;
+                    *current = p;
+                }
+                fn_82CC3F68(p, frame->workspace + (blk << 7), frame->table + mb->tableIndex * 64,
+                            lbl_8329F07C, sq, frame->scale[blk >> 2], lbl_8329F088);
             }
-            else {
-              fn_830BF950(*(unsigned int *)(param_2 + 0x568),uVar15,uVar16,
-                              (unsigned int)((int)uVar21 - iVar6) + uVar16,*(unsigned short *)(param_2 + 0x4a),
-                              *(unsigned short *)(param_2 + 0x4c));
+            if (overlap & 1) {
+                int col = x << 1;
+                if (mb->smooth) {
+                    frame->chroma[x] = 1;
+                    frame->luma[col] = frame->luma[col + 1] = frame->luma[col + frame->widthBlocks] =
+                        frame->luma[col + frame->widthBlocks + 1] = 1;
+                } else {
+                    frame->chroma[x] = 0;
+                    frame->luma[col] = frame->luma[col + 1] = frame->luma[col + frame->widthBlocks] =
+                        frame->luma[col + frame->widthBlocks + 1] = 0;
+                }
+                if (!mb->alternate)
+                    fn_830BF860(frame->workspace, sY, sU, sV, yStride, uvStride);
+                else
+                    fn_830BF8B0(frame->workspace, sY, sU, sV, yStride, uvStride);
+                sY += 16;
+                sU += 8;
+                sV += 8;
+            } else {
+                if (!mb->alternate)
+                    fn_830BF900(frame->workspace, pY, pU, pV, frame->yDstStride, frame->uvDstStride);
+                else
+                    fn_830BF950(frame->workspace, pY, pU, pV, frame->yDstStride, frame->uvDstStride);
             }
-          }
-          else {
-            lVar10 = ((unsigned __int64)uVar11 & 0x7fffffff) * 2;
-            iVar20 = (int)(((unsigned __int64)uVar11 & 0x1fffffff) << 3);
-            if ((*puVar18 & 0x800) == 0) {
-              *(unsigned int *)(*(int *)(param_2 + 0x160) + iVar17) = 0;
-              *(unsigned int *)
-               ((int)(((unsigned __int64)*(unsigned short *)(param_2 + 0x32) + lVar10 + 1 & 0xffffffff) << 2) +
-               *(int *)(param_2 + 0x15c)) = 0;
-              *(unsigned int *)
-               ((int)(((unsigned __int64)*(unsigned short *)(param_2 + 0x32) + lVar10 & 0xffffffff) << 2) +
-               *(int *)(param_2 + 0x15c)) = 0;
-              *(unsigned int *)(iVar20 + *(int *)(param_2 + 0x15c) + 4) = 0;
-              *(unsigned int *)(iVar20 + *(int *)(param_2 + 0x15c)) = 0;
-            }
-            else {
-              *(unsigned int *)(*(int *)(param_2 + 0x160) + iVar17) = 1;
-              *(unsigned int *)
-               ((int)(((unsigned __int64)*(unsigned short *)(param_2 + 0x32) + lVar10 + 1 & 0xffffffff) << 2) +
-               *(int *)(param_2 + 0x15c)) = 1;
-              *(unsigned int *)
-               ((int)(((unsigned __int64)*(unsigned short *)(param_2 + 0x32) + lVar10 & 0xffffffff) << 2) +
-               *(int *)(param_2 + 0x15c)) = 1;
-              *(unsigned int *)(iVar20 + *(int *)(param_2 + 0x15c) + 4) = 1;
-              *(unsigned int *)(iVar20 + *(int *)(param_2 + 0x15c)) = 1;
-            }
-            if ((*puVar18 & 0x10000) == 0) {
-              fn_830BF860();
-              uVar14 = uVar14 + 0x20;
-              uVar13 = uVar13 + 0x10;
-              uVar12 = uVar12 + 0x10;
-            }
-            else {
-              fn_830BF8B0(*(unsigned int *)(param_2 + 0x568),uVar14,uVar13,uVar12,iVar7,iVar7 >> 1
-                             );
-              uVar14 = uVar14 + 0x20;
-              uVar13 = uVar13 + 0x10;
-              uVar12 = uVar12 + 0x10;
-            }
-          }
-          uVar11 = uVar11 + 1;
-          uVar15 = uVar15 + 0x10;
-          uVar16 = uVar16 + 8;
-          puVar18 = puVar18 + 6;
-          iVar17 = iVar17 + 4;
-        } while ((int)uVar11 < (int)(unsigned int)uVar8);
-        uVar21 = (unsigned __int64)uStack_b8;
-        uVar16 = (unsigned __int64)uStack_c0;
-        uVar15 = (unsigned __int64)uStack_bc;
-      }
-      if ((bVar1 & 1) != 0) {
-        fn_830C10E0(param_2,uVar15,uVar16,uVar21,*(unsigned int *)(param_1 + 0x50d8),
-                        *(unsigned int *)(param_1 + 0x50dc),*(unsigned int *)(param_1 + 0x50e0));
-      }
-      uVar12 = (unsigned __int64)uStack_a0;
-      uStack_c0 = *(int *)(param_1 + 0xe8) + (int)uVar16;
-      uStack_bc = (int)uVar15 + *(int *)(param_1 + 0xe4);
-      uStack_b8 = *(int *)(param_1 + 0xe8) + (int)uVar21;
-      uStack_a0 = (unsigned int)(uVar12 - 1);
-      if (uVar12 - 1 == 0) break;
-      uVar21 = (unsigned __int64)uStack_b8;
-      uVar16 = (unsigned __int64)uStack_c0;
-      uVar15 = (unsigned __int64)uStack_bc;
+            pY += 16;
+            pU += 8;
+            pV += 8;
+            ++mb;
+        }
+        if (overlap & 1) {
+            short **overlapY = &dec->ovlY;
+            fn_830C10E0(frame, rowY, rowU, rowV, *overlapY, dec->ovlU, dec->ovlV);
+        }
+        rowY += dec->yStride;
+        rowU += dec->uvStride;
+        rowV += dec->uvStride;
     }
-  }
-  return 0;
+    return 0;
 }
-

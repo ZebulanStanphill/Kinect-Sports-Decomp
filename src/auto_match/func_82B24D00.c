@@ -1,152 +1,144 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-#define CONCAT44(h,l) ((unsigned __int64)((((unsigned int)(h)) << 32) | ((unsigned int)(l))))
-extern int fn_82ABE250();
-extern int fn_82ACB180();
-extern int fn_82AF87E0();
-extern int fn_82B1A538();
-extern int fn_82B209D8();
-extern int fn_82B4B410();
-extern unsigned int iStack_60;
-extern unsigned int iStack_68;
-extern unsigned int iStack_70;
-extern unsigned int iStack_78;
-extern unsigned int iStack_80;
-extern unsigned int iStack_88;
-extern unsigned int uStack_64;
-extern unsigned int uStack_74;
-extern unsigned int uStack_84;
+typedef struct {
+    unsigned id;
+    int index;
+    unsigned flags;
+} Key_82B24D00;
 
+typedef struct {
+    Key_82B24D00 *key;
+    unsigned count;
+} Pair_82B24D00;
 
-unsigned int * fn_82B24D00(unsigned __int64 param_1,int param_2)
+typedef struct {
+    unsigned prev, next;
+} List_82B24D00;
 
+typedef union {
+    Key_82B24D00 keys[1];
+    Pair_82B24D00 pairs[1];
+} Items_82B24D00;
+
+typedef struct {
+    List_82B24D00 links;
+    unsigned count, capacity;
+    Items_82B24D00 data;
+} Block_82B24D00;
+
+typedef struct {
+    List_82B24D00 *list;
+    Block_82B24D00 *block;
+    unsigned index;
+} Iter_82B24D00;
+
+extern List_82B24D00 *fn_82ABE250(void *, int, int);
+extern List_82B24D00 **fn_82ACB180(Iter_82B24D00 *);
+extern Key_82B24D00 *fn_82B1A538(Iter_82B24D00 *);
+extern int fn_82B209D8(List_82B24D00 *, Key_82B24D00);
+extern Block_82B24D00 *fn_82AF87E0(List_82B24D00 *, int);
+extern Block_82B24D00 *fn_82B4B410(List_82B24D00 *, int);
+
+static __forceinline List_82B24D00 *create(void *ctx, int tag)
 {
-  int iVar1;
-  unsigned int uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  bool bVar6;
-  bool bVar7;
-  unsigned int *puVar8;
-  unsigned int *puVar9;
-  unsigned int *puVar10;
-  int *piVar11;
-  unsigned int uVar12;
-  int *piVar13;
-  int iVar14;
-  int iVar15;
-  unsigned int uVar16;
-  struct { int first; unsigned int second; } stack_pair_88;
-
-  int iStack_80;
-  int iStack_78;
-  unsigned int uStack_74;
-  int iStack_70;
-  int iStack_68;
-  unsigned int uStack_64;
-  int iStack_60;
-  
-  puVar9 = (unsigned int *)fn_82ABE250(param_1,8,0x3a);
-  puVar8 = puVar9 + 1;
-  puVar9[1] = (unsigned int)puVar9 | 1;
-  *puVar9 = (unsigned int)puVar8 | 1;
-  puVar10 = (unsigned int *)fn_82ABE250(param_1,8,0x33);
-  puVar10[1] = (unsigned int)puVar10 | 1;
-  *puVar10 = (unsigned int)(puVar10 + 1) | 1;
-  iStack_60 = 0;
-  uStack_64 = -(unsigned int)((*(unsigned int *)(param_2 + 4) & 1) == 0) & *(unsigned int *)(param_2 + 4);
-  iStack_68 = param_2;
-  do {
-    if ((uStack_64 == 0) || (bVar6 = false, iStack_60 == *(int *)(uStack_64 + 8))) {
-      bVar6 = true;
-    }
-    if (bVar6) {
-      return puVar9;
-    }
-    piVar11 = (int *)fn_82ACB180(&iStack_68);
-    iVar1 = *piVar11;
-    iStack_80 = 0;
-    stack_pair_88.second = -(unsigned int)((*(unsigned int *)(iVar1 + 4) & 1) == 0) & *(unsigned int *)(iVar1 + 4);
-    stack_pair_88.first = iVar1;
-    while( true ) {
-      if ((stack_pair_88.second == 0) || (bVar6 = false, iStack_80 == *(int *)(stack_pair_88.second + 8))) {
-        bVar6 = true;
-      }
-      if (bVar6) break;
-      piVar11 = (int *)fn_82B1A538(&stack_pair_88.first);
-      uVar12 = fn_82B209D8(puVar10,*(unsigned __int64 *)piVar11,(unsigned __int64)(unsigned int)piVar11[2] << 0x20);
-      if (uVar12 == 0xffffffff) {
-        if ((*puVar8 & 1) == 0) {
-          uVar12 = *puVar9 & 0xfffffffe;
-          iVar14 = uVar12 - 4;
-          if ((iVar14 == 0) || (*(unsigned int *)(uVar12 + 8) < *(int *)(uVar12 + 4) + 1U))
-          goto LAB_82b24f88;
-        }
-        else {
-LAB_82b24f88:
-          iVar14 = fn_82AF87E0(puVar9,1);
-        }
-        iVar3 = *(int *)(iVar14 + 8);
-        *(int *)(iVar14 + 8) = iVar3 + 1;
-        *(unsigned __int64 *)((iVar3 + 2) * 8 + iVar14) = CONCAT44(piVar11,1);
-        iVar14 = *piVar11;
-        iVar3 = piVar11[1];
-        iVar4 = piVar11[2];
-        if ((puVar10[1] & 1) == 0) {
-          uVar12 = *puVar10 & 0xfffffffe;
-          iVar15 = uVar12 - 4;
-          if ((iVar15 == 0) || (*(unsigned int *)(uVar12 + 8) < *(int *)(uVar12 + 4) + 1U))
-          goto LAB_82b24fec;
-        }
-        else {
-LAB_82b24fec:
-          iVar15 = fn_82B4B410(puVar10,1);
-        }
-        iVar5 = *(int *)(iVar15 + 8) * 0xc + iVar15;
-        *(int *)(iVar15 + 8) = *(int *)(iVar15 + 8) + 1;
-        *(int *)(iVar5 + 0x10) = iVar14;
-        *(int *)(iVar5 + 0x14) = iVar3;
-        *(int *)(iVar5 + 0x18) = iVar4;
-      }
-      else {
-        bVar6 = false;
-        iStack_70 = 0;
-        uStack_74 = -(unsigned int)((*(unsigned int *)(iVar1 + 4) & 1) == 0) & *(unsigned int *)(iVar1 + 4);
-        iStack_78 = iVar1;
-        do {
-          if ((uStack_74 == 0) || (bVar7 = false, iStack_70 == *(int *)(uStack_74 + 8))) {
-            bVar7 = true;
-          }
-          if ((bVar7) || (piVar13 = (int *)fn_82B1A538(&iStack_78), piVar13 == piVar11))
-          goto LAB_82b24edc;
-          if ((*piVar13 != *piVar11) ||
-             ((piVar13[1] != piVar11[1] ||
-              (bVar7 = true,
-              (CONCAT44(piVar13[2] ^ piVar11[2],piVar13[2] ^ piVar11[2]) & 0xfffffffffffffffb) != 0)
-              ))) {
-            bVar7 = false;
-          }
-        } while (!bVar7);
-        bVar6 = true;
-LAB_82b24edc:
-        if (!bVar6) {
-          uVar16 = -(unsigned int)((*puVar8 & 1) == 0) & *puVar8;
-          uVar2 = *(unsigned int *)(uVar16 + 8);
-          if (uVar2 <= uVar12) {
-            do {
-              uVar12 = uVar12 - uVar2;
-              uVar16 = *(unsigned int *)((uVar16 & 0xfffffffe) + 4);
-              uVar16 = -(unsigned int)((uVar16 & 1) == 0) & uVar16;
-              uVar2 = *(unsigned int *)(uVar16 + 8);
-            } while (uVar2 <= uVar12);
-          }
-          iVar14 = uVar12 * 8 + uVar16;
-          *(int *)(iVar14 + 0x14) = *(int *)(iVar14 + 0x14) + 1;
-        }
-      }
-    }
-  } while( true );
+    List_82B24D00 *p = fn_82ABE250(ctx, 8, tag);
+    p->next = (unsigned)p | 1;
+    p->prev = (unsigned)&p->next | 1;
+    return p;
 }
 
+static __forceinline Block_82B24D00 *first(List_82B24D00 *list)
+{
+    return list->next & 1 ? 0 : (Block_82B24D00 *)list->next;
+}
+
+static __forceinline void begin(Iter_82B24D00 *it, List_82B24D00 *list)
+{
+    it->block = first(list);
+    it->list = list;
+    it->index = 0;
+}
+
+static __forceinline unsigned char end(Iter_82B24D00 *it)
+{
+    return !it->block || it->index == it->block->count;
+}
+
+static __forceinline unsigned char equal(Key_82B24D00 *a, Key_82B24D00 *b)
+{
+    return a->id == b->id && a->index == b->index && (a->flags & ~4u) == (b->flags & ~4u);
+}
+
+static __forceinline Block_82B24D00 *last(List_82B24D00 *list)
+{
+    if (list->next & 1)
+        return 0;
+    return (Block_82B24D00 *)((list->prev & ~1u) - 4);
+}
+
+static __forceinline Pair_82B24D00 *get(List_82B24D00 *list, unsigned index)
+{
+    Block_82B24D00 *b = first(list);
+    while (index >= b->count) {
+        index -= b->count;
+        b = first((List_82B24D00 *)((unsigned)b & ~1u));
+    }
+    return &b->data.pairs[index];
+}
+
+static __forceinline void addPair(List_82B24D00 *list, Pair_82B24D00 pair)
+{
+    Block_82B24D00 *b = last(list);
+    if (!b || b->count + 1 > b->capacity)
+        b = fn_82AF87E0(list, 1);
+    {
+        Pair_82B24D00 *p = &b->data.pairs[b->count++];
+        *p = pair;
+    }
+}
+
+static __forceinline void addKey(List_82B24D00 *list, Key_82B24D00 key)
+{
+    Block_82B24D00 *b = last(list);
+    if (!b || b->count + 1 > b->capacity)
+        b = fn_82B4B410(list, 1);
+    {
+        Key_82B24D00 *p = &b->data.keys[b->count++];
+        *p = key;
+    }
+}
+
+List_82B24D00 *fn_82B24D00(void *ctx, List_82B24D00 *groups)
+{
+    List_82B24D00 *counts = create(ctx, 58), *keys = create(ctx, 51);
+    Iter_82B24D00 outer, inner, scan;
+    for (begin(&outer, groups); !end(&outer);) {
+        List_82B24D00 *group = *fn_82ACB180(&outer);
+        inner.index = 0;
+        inner.block = first(group);
+        inner.list = group;
+        for (; !end(&inner);) {
+            Key_82B24D00 *key = fn_82B1A538(&inner);
+            int index = fn_82B209D8(keys, *key);
+            if (index != -1) {
+                unsigned char found = 0;
+                for (begin(&scan, group); !end(&scan);) {
+                    Key_82B24D00 *prev = fn_82B1A538(&scan);
+                    if (prev == key)
+                        break;
+                    if (equal(prev, key)) {
+                        found = 1;
+                        break;
+                    }
+                }
+                if (!found)
+                    get(counts, index)->count++;
+            } else {
+                Pair_82B24D00 pair;
+                pair.key = key;
+                pair.count = 1;
+                addPair(counts, pair);
+                addKey(keys, *key);
+            }
+        }
+    }
+    return counts;
+}
