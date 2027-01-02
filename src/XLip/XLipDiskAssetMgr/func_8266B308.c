@@ -1,1 +1,0 @@
-extern void fn_82667010(void *,void *); void *fn_8266B308(char *p,void *q){fn_82667010(p+12,q);return p;}
