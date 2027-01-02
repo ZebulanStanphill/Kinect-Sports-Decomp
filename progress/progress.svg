@@ -58,10 +58,10 @@
 <text x="352" y="359.5" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#d97706">79.6839%</text>
 <line x1="38" y1="371.0" x2="354" y2="371.0" stroke="#e5e9ef" stroke-width="1"/>
 <text x="40" y="390.0" class="font" font-size="12" fill="#59636e">Complete units</text>
-<text x="352" y="390.0" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#1f2328">51,097 / 88,781</text>
+<text x="352" y="390.0" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#1f2328">50,967 / 88,584</text>
 <line x1="38" y1="401.5" x2="354" y2="401.5" stroke="#e5e9ef" stroke-width="1"/>
 <text x="40" y="420.5" class="font" font-size="12" fill="#59636e">Units with source</text>
-<text x="352" y="420.5" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#1f2328">59,001</text>
+<text x="352" y="420.5" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#1f2328">58,871</text>
 <rect x="382" y="154" width="514" height="300" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
 <text x="398" y="180" class="font" font-size="13" font-weight="700" fill="#1f2328">Progress History</text>
 <text x="880" y="180" text-anchor="end" class="mono" font-size="10.5" fill="#59636e">554 snapshots</text>
