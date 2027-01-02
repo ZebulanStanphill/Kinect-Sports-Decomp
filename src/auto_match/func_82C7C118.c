@@ -65,9 +65,9 @@ static __forceinline byte *nextCode(byte *data, uint size)
 static __forceinline uint savePrefix(Decoder_82C7C118 *d, byte *end, uint size)
 {
     if (size > 2 && end[-1] == 1 && end[-2] == 0 && end[-3] == 0) {
-        d->prefix[2] = 1;
         d->pending = 3;
         d->prefix[0] = 0;
+        d->prefix[2] = 1;
         d->prefix[1] = 0;
     } else if (size > 1 && end[-1] == 0 && end[-2] == 0) {
         d->pending = 2;
@@ -195,11 +195,11 @@ int fn_82C7C118(Decoder_82C7C118 *d, byte *data, uint size, byte **output, uint 
                             if (rc == 1) {
                                 if (used > d->capacity - 2)
                                     goto failed;
+                                result = 1;
                                 scratch[used++] = slice >> 1;
                                 scratch[used++] = *p & 127;
                                 length -= 2;
                                 payload += 2;
-                                result = 1;
                             } else if (rc == -1)
                                 return 1;
                             else
@@ -304,8 +304,10 @@ int fn_82C7C118(Decoder_82C7C118 *d, byte *data, uint size, byte **output, uint 
     }
     if (used >= d->capacity)
         return 1;
-    if (more && !saved)
-        used = savePrefix(d, scratch + used, used);
+    if (more && !saved) {
+        byte *end = scratch + used;
+        used = savePrefix(d, end, used);
+    }
     *output = scratch;
     *outSize = used;
     *hasMore = more;

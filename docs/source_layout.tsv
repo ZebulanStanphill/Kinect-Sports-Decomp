@@ -1178,7 +1178,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/ir/vregtable.cpp	e:\xenon\xdk-main-jul
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/globalregs.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\globalregs.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/interference.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\interference.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA368.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert	direct
-XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA760.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	between-anchors	strong
+XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA760.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA888.c	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	between-anchors	strong
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBAAE0.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert	direct
 XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBB1A8.cpp	e:\xenon\xdk-main-jul10\core\private\xtl\graphics\xgraphics\ucode\compiler\opt\opt.cpp	assert	direct

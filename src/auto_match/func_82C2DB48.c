@@ -40,11 +40,15 @@ int fn_82C2DB48(Limiter *p, int n, int rate, float peak, int release)
     if (!sinc)
         return 0x8007000e;
     hilbert = (double *)fn_82C2B580(len * sizeof(double));
-    if (!hilbert)
-        goto oom;
+    if (!hilbert) {
+        hr = 0x8007000e;
+        goto done;
+    }
     taps = (double *)fn_82C2B580(count * sizeof(double));
-    if (!taps)
-        goto oom;
+    if (!taps) {
+        hr = 0x8007000e;
+        goto done;
+    }
     for (i = 0, t = -2 * n; i < len; ++i, ++t) {
         if (t) {
             double x = 2 * t * 1.0995574287564276;
@@ -102,7 +106,6 @@ int fn_82C2DB48(Limiter *p, int n, int rate, float peak, int release)
     self->history = fn_82C2B580(release * 28);
     if (self->history)
         goto done;
-oom:
     hr = 0x8007000e;
 done:
     fn_82C2B590(sinc);

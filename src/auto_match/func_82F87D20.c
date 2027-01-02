@@ -30,8 +30,8 @@ extern int fn_82F85CD8(int fd);
 
 #define ENTRY (lbl_8329F620[*descriptor >> 5][*descriptor & 31])
 
-int fn_82F87D20(int *locked, int *descriptor, const unsigned short *path, int openFlags, int shareFlags,
-                int permissions)
+static __forceinline int openFile(int *descriptor, int *locked, const unsigned short *path, int openFlags,
+                                  int shareFlags, int permissions)
 {
     int mode = 0;
     int error = 0;
@@ -191,4 +191,10 @@ int fn_82F87D20(int *locked, int *descriptor, const unsigned short *path, int op
         return error;
     }
     fn_82F63C78(0, 0, 0, 0, 0);
+}
+
+int fn_82F87D20(int *locked, int *descriptor, const unsigned short *path, int openFlags, int shareFlags,
+                int permissions)
+{
+    return openFile(descriptor, locked, path, openFlags, shareFlags, permissions);
 }

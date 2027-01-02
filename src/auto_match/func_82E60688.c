@@ -118,11 +118,14 @@ extern const Guid_82E60688 lbl_82153828;
 
 int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
 {
-    AmMediaType_82E60688 *pMediaType;
-    Profile_82E60688 *pProfile;
-    AudioType_82E60688 *pAudio;
+    struct {
+        AmMediaType_82E60688 *pMediaType;
+        Profile_82E60688 *pProfile;
+        AudioType_82E60688 *pAudio;
+        int tmpVal;
+    } state;
+
     Guid_82E60688 majorType;
-    int tmpVal;
     unsigned char *pErrorCorr;
     unsigned char *pVideoData;
     int hr;
@@ -131,11 +134,11 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
         return (int)0x80070057;
     }
 
-    pProfile = 0;
+    state.pProfile = 0;
     pErrorCorr = 0;
-    pAudio = 0;
+    state.pAudio = 0;
     pVideoData = 0;
-    pMediaType = 0;
+    state.pMediaType = 0;
 
     hr = fn_82E5C8D8(pStream, pOutput->vt->GetStreamNumber(pOutput));
     if (hr < 0) {
@@ -153,22 +156,22 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
     if (hr < 0) {
         goto done;
     }
-    hr = pOutput->vt->GetProfile(pOutput, &pProfile);
+    hr = pOutput->vt->GetProfile(pOutput, &state.pProfile);
     if (hr < 0) {
         goto done;
     }
-    if (pProfile == 0) {
+    if (state.pProfile == 0) {
         hr = (int)0xC00D36BB;
         goto done;
     }
 
-    hr = pProfile->vt->GetRepresentation(pProfile, lbl_82153828, &pMediaType);
+    hr = state.pProfile->vt->GetRepresentation(state.pProfile, lbl_82153828, &state.pMediaType);
     if (hr < 0) {
         goto done;
     }
 
     majorType = lbl_8202E618;
-    hr = pProfile->vt->GetMajorType(pProfile, &majorType);
+    hr = state.pProfile->vt->GetMajorType(state.pProfile, &majorType);
     if (hr < 0) {
         goto done;
     }
@@ -180,11 +183,11 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
         if (hr < 0) {
             goto done;
         }
-        hr = pProfile->vt->QueryInterface(pProfile, lbl_821531C8, &pAudio);
+        hr = state.pProfile->vt->QueryInterface(state.pProfile, lbl_821531C8, &state.pAudio);
         if (hr < 0) {
             goto done;
         }
-        wfex = pAudio->vt->GetAudioFormat(pAudio);
+        wfex = state.pAudio->vt->GetAudioFormat(state.pAudio);
         if (wfex == 0) {
             hr = (int)0x8000FFFF;
             goto done;
@@ -193,8 +196,8 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
         if (hr < 0) {
             goto done;
         }
-        tmpVal = 0;
-        fn_82E5FD40(pProfile, (unsigned int *)&tmpVal);
+        state.tmpVal = 0;
+        fn_82E5FD40(state.pProfile, (unsigned int *)&state.tmpVal);
         if (wfex->wFormatTag == 0x55) {
             unsigned short blk;
 
@@ -215,6 +218,8 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
             hr = fn_82E5CCB0(pStream, pErrorCorr, 9);
         } else {
             unsigned short blk;
+            /* The packed error correction header starts with one byte before its three words. */
+            unsigned short __unaligned *header;
 
             hr = fn_82E5C890(pStream, lbl_820ED038);
             if (hr < 0) {
@@ -226,11 +231,11 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
                 goto done;
             }
             memset(pErrorCorr, 0, 8);
-            blk = (unsigned short)tmpVal;
-            pErrorCorr[0] = 1;
-            *(unsigned short *)(pErrorCorr + 3) = blk;
-            *(unsigned short *)(pErrorCorr + 1) = blk;
-            *(unsigned short *)(pErrorCorr + 5) = 1;
+            header = (unsigned short __unaligned *)(pErrorCorr + 1);
+            blk = (unsigned short)state.tmpVal;
+            header[1] = blk;
+            header[0] = blk;
+            header[2] = pErrorCorr[0] = 1;
             hr = fn_82E5CCB0(pStream, pErrorCorr, 8);
         }
     } else if (memcmp(&lbl_821537B8, &majorType, sizeof(Guid_82E60688)) == 0) {
@@ -244,7 +249,7 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
         unsigned int allocSize;
         unsigned char *dstBmi;
 
-        if (pMediaType == 0) {
+        if (state.pMediaType == 0) {
             hr = (int)0xC00D36BB;
             goto release_interfaces;
         }
@@ -252,25 +257,25 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
         if (hr < 0) {
             goto done;
         }
-        if (memcmp(&pMediaType->formattype, &lbl_821533D8, sizeof(Guid_82E60688)) != 0) {
-            pProfile->vt->FreeRepresentation(pProfile, lbl_82153828, pMediaType);
-            pMediaType = 0;
-            hr = pProfile->vt->GetRepresentation(pProfile, lbl_821533D8, &pMediaType);
+        if (memcmp(&state.pMediaType->formattype, &lbl_821533D8, sizeof(Guid_82E60688)) != 0) {
+            state.pProfile->vt->FreeRepresentation(state.pProfile, lbl_82153828, state.pMediaType);
+            state.pMediaType = 0;
+            hr = state.pProfile->vt->GetRepresentation(state.pProfile, lbl_821533D8, &state.pMediaType);
             if (hr < 0) {
                 goto done;
             }
         }
-        if (pMediaType->cbFormat < 0x58 ||
-            memcmp(&pMediaType->formattype, &lbl_821533D8, sizeof(Guid_82E60688)) != 0) {
+        if (state.pMediaType->cbFormat < 0x58 ||
+            memcmp(&state.pMediaType->formattype, &lbl_821533D8, sizeof(Guid_82E60688)) != 0) {
             hr = (int)0x8000FFFF;
             goto done;
         }
-        vih = (VideoInfoHeader_82E60688 *)pMediaType->pbFormat;
+        vih = (VideoInfoHeader_82E60688 *)state.pMediaType->pbFormat;
         if (vih == 0) {
             hr = (int)0x8000FFFF;
             goto done;
         }
-        hr = fn_82E27130(pMediaType->formattype, vih);
+        hr = fn_82E27130(state.pMediaType->formattype, vih);
         if (hr < 0) {
             goto done;
         }
@@ -291,11 +296,11 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
             goto done;
         }
         hdrTotal = bmiSize + 0x30;
-        if (hdrTotal > pMediaType->cbFormat) {
+        if (hdrTotal > state.pMediaType->cbFormat) {
             hr = (int)0x80070057;
             goto done;
         }
-        extraSize = pMediaType->cbFormat - hdrTotal;
+        extraSize = state.pMediaType->cbFormat - hdrTotal;
         totalBmi = extraSize + bmiSize;
         allocSize = totalBmi + 0xb;
         pVideoData = fn_82E50BE8(allocSize, 0, 0, 0, 0);
@@ -310,20 +315,21 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
         *(unsigned short *)(pVideoData + 9) = (unsigned short)totalBmi;
         memcpy(dstBmi, bmi, totalBmi);
 
-        tmpVal = 0;
-        hr = pProfile->vt->GetFlag88(pProfile, &tmpVal);
+        state.tmpVal = 0;
+        hr = state.pProfile->vt->GetFlag88(state.pProfile, &state.tmpVal);
         if (hr < 0) {
             goto done;
         }
-        if (tmpVal != 0) {
-            hr = fn_82E27538(bmi, pMediaType->cbFormat - 0x30, dstBmi + 0x14, 0);
+        if (state.tmpVal != 0) {
+            hr = fn_82E27538(bmi, state.pMediaType->cbFormat - 0x30, dstBmi + 0x14, 0);
             if (hr < 0) {
                 goto done;
             }
         }
         *(unsigned int *)(dstBmi + 0) = totalBmi;
         if (extraSize != 0) {
-            memcpy(pVideoData + (totalBmi - extraSize) + 0xb, pMediaType->pbFormat + hdrTotal, extraSize);
+            memcpy(pVideoData + (totalBmi - extraSize) + 0xb, state.pMediaType->pbFormat + hdrTotal,
+                   extraSize);
         }
         *(unsigned int *)(dstBmi + 0x1c) = 0;
         *(unsigned int *)(dstBmi + 0x18) = 0;
@@ -343,18 +349,18 @@ int fn_82E60688(Output_82E60688 *pOutput, void *pStream)
     }
 
 done:
-    if (pMediaType != 0) {
-        pProfile->vt->FreeRepresentation(pProfile, lbl_82153828, pMediaType);
-        pMediaType = 0;
+    if (state.pMediaType != 0) {
+        state.pProfile->vt->FreeRepresentation(state.pProfile, lbl_82153828, state.pMediaType);
+        state.pMediaType = 0;
     }
 release_interfaces:
-    if (pProfile != 0) {
-        pProfile->vt->Release(pProfile);
-        pProfile = 0;
+    if (state.pProfile != 0) {
+        state.pProfile->vt->Release(state.pProfile);
+        state.pProfile = 0;
     }
-    if (pAudio != 0) {
-        pAudio->vt->Release(pAudio);
-        pAudio = 0;
+    if (state.pAudio != 0) {
+        state.pAudio->vt->Release(state.pAudio);
+        state.pAudio = 0;
     }
     if (pErrorCorr != 0) {
         fn_82E4FE40(pErrorCorr);

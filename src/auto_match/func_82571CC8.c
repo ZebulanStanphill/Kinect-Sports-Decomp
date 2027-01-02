@@ -184,9 +184,9 @@ static __forceinline char IsCharacter_82571CC8(Body_82571CC8 *body)
 static __forceinline unsigned char HasProp_82571CC8(Body_82571CC8 *body, unsigned int key)
 {
     int i;
-
+    Body_82571CC8 *owner = body;
     for (i = 0; i < body->propCount; i++) {
-        if (body->props[i].key == key) {
+        if (owner->props[i].key == key) {
             return 1;
         }
     }

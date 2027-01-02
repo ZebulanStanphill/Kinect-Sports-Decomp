@@ -17,7 +17,7 @@ typedef struct {
 
 typedef struct {
     char pad[0x2d0];
-    unsigned width, height, count;
+    int width, height, count;
     char pad2dc[0x8c4 - 0x2dc];
     int mode0, mode1, unused, mode3, disable;
     char pad8d8[8];
@@ -48,7 +48,7 @@ typedef struct {
 } Decoder;
 
 #define FILL(value)                                                                                          \
-    for (sum = 0, i = 0; i < (int)d->count; i++) {                                                           \
+    for (sum = 0, i = 0; i < d->count; i++) {                                                                \
         p[i] = (char)(value);                                                                                \
         sum += p[i];                                                                                         \
     }
@@ -70,8 +70,7 @@ void fn_82F19330(Decoder *d, int plane)
     int tiles = lbl_831B8F14[3] + 1, dtiles = lbl_831B8F14[4] + 1;
     int rows = lbl_831B8F14[5] + 1, cols = lbl_831B8F14[6] + 1;
     int i, k, x, y, sum, invert, left, top;
-    char *it;
-    char *p, *delta;
+    char *p, *delta, *q;
     best += d->count;
     switch (plane) {
     case 0:
@@ -80,7 +79,11 @@ void fn_82F19330(Decoder *d, int plane)
         break;
     case 1:
         p = d->plane1;
-        FILL((mb[i].type == 1 || mb[i].type == 5 || mb[i].type == 6) != 0);
+        for (sum = 0, i = 0; i < d->count; i++) {
+            char type = mb[i].type;
+            p[i] = (char)((type == 1 || type == 5 || type == 6) != 0);
+            sum += p[i];
+        }
         break;
     case 2:
         p = d->plane2;
@@ -107,42 +110,42 @@ void fn_82F19330(Decoder *d, int plane)
         FILL(mb[i].alt);
         break;
     }
-    invert = 2 * sum > (int)d->count;
+    invert = 2 * sum > d->count;
     /* The second half of the plane holds prediction errors. */
-    delta = p + d->count;
-    for (y = 0; y < (int)d->height; y++) {
-        for (x = 0; x < (int)d->width; x++, p++, delta++) {
+    q = p + d->count;
+    for (y = 0; y < d->height; y++) {
+        for (x = 0; x < d->width; x++, p++, q++) {
             int pred;
             if (x + y == 0)
                 pred = invert;
             else if (y == 0)
                 pred = p[-1];
             else if (x == 0)
-                pred = p[-(int)d->width];
-            else if (p[-1] == p[-(int)d->width])
+                pred = p[-d->width];
+            else if (p[-1] == p[-d->width])
                 pred = p[-1];
             else
                 pred = invert;
-            *delta = (*p ^ pred) == 0 ? 0 : 1;
+            *q = (*p ^ pred) == 0 ? 0 : 1;
         }
     }
     delta = p;
     p -= d->count;
-    for (i = 0; i < (int)d->count; i++)
-        p[i] ^= (char)invert;
-    if (d->count & 1)
+    for (x = 0; x < d->count; x++)
+        p[x] ^= (char)invert;
+    if ((d->count & 1U) != 0)
         pairs = dpairs = 2;
-    for (i = d->count & 1; i < (int)d->count; i += 2) {
+    for (i = d->count & 1; i < d->count; i += 2) {
         pairs += lbl_82162860[p[i] + p[i + 1]];
         dpairs += lbl_82162860[delta[i] + delta[i + 1]];
     }
     SELECT(pairs, 1);
     SELECT(dpairs, 2);
-    if (d->height % 3 == 0 && d->width % 3 != 0) {
-        left = d->width % 2;
-        top = 0;
-        for (y = 0; y < (int)d->height; y += 3) {
-            for (x = left; x < (int)d->width; x += 2) {
+    top = 0;
+    if (((unsigned int)d->height % 3) == 0 && ((unsigned int)d->width % 3) != 0) {
+        left = d->width & 1;
+        for (y = 0; y < d->height; y += 3) {
+            for (x = left; x < d->width; x += 2) {
                 int a, b;
                 k = y * d->width + x;
                 a = p[k];
@@ -164,10 +167,10 @@ void fn_82F19330(Decoder *d, int plane)
             }
         }
     } else {
-        left = d->width % 3;
-        top = d->height % 2;
-        for (y = top; y < (int)d->height; y += 2) {
-            for (x = left; x < (int)d->width; x += 3) {
+        left = (unsigned int)d->width % 3;
+        top = d->height & 1;
+        for (y = top; y < d->height; y += 2) {
+            for (x = left; x < d->width; x += 3) {
                 int a, b;
                 k = y * d->width + x;
                 a = p[k];
@@ -189,12 +192,12 @@ void fn_82F19330(Decoder *d, int plane)
         }
     }
     for (x = 0; x < left; x++) {
-        for (y = 0; y < (int)d->height; y++)
+        for (y = 0; y < d->height; y++)
             if (p[y * d->width + x]) {
                 tiles += d->height;
                 break;
             }
-        for (y = 0; y < (int)d->height; y++)
+        for (y = 0; y < d->height; y++)
             if (delta[y * d->width + x]) {
                 dtiles += d->height;
                 break;
@@ -203,12 +206,13 @@ void fn_82F19330(Decoder *d, int plane)
         dtiles++;
     }
     if (top != 0) {
-        for (x = left; x < (int)d->width; x++)
+        char *it;
+        for (x = left; x < d->width; x++)
             if (p[x]) {
                 tiles += d->width - left;
                 break;
             }
-        for (x = left, it = delta + left; x < (int)d->width; x++, it++)
+        for (x = left, it = delta + left; x < d->width; x++, it++)
             if (*it) {
                 dtiles += d->width - left;
                 break;
@@ -217,8 +221,8 @@ void fn_82F19330(Decoder *d, int plane)
     SELECT(tiles, 3);
     SELECT(dtiles, 4);
     rows += d->height;
-    for (y = 0; y < (int)d->height; y++) {
-        for (x = 0; x < (int)d->width; x++)
+    for (y = 0; y < d->height; y++) {
+        for (x = 0; x < d->width; x++)
             if (p[y * d->width + x]) {
                 rows += d->width;
                 break;
@@ -226,8 +230,8 @@ void fn_82F19330(Decoder *d, int plane)
     }
     SELECT(rows, 5);
     cols += d->width;
-    for (x = 0; x < (int)d->width; x++) {
-        for (y = 0; y < (int)d->height; y++)
+    for (x = 0; x < d->width; x++) {
+        for (y = 0; y < d->height; y++)
             if (p[y * d->width + x]) {
                 cols += d->height;
                 break;

@@ -1,233 +1,107 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_8262F8D8();
-extern void fn_8262FBD8();
-extern int fn_82630040();
-extern int fn_82630168();
-extern double lbl_821954B0;
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+typedef struct Buffer_82577FB0 {
+    char pad0[0x18];
+    unsigned address, size;
+} Buffer_82577FB0;
 
-void fn_82577FB0(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Item_82577FB0 {
+    char pad0[12];
+    int count;
+} Item_82577FB0;
+
+typedef struct Mesh_82577FB0 {
+    char pad0[0x20];
+    __vector4 points[3];
+    char pad50[0x118 - 0x50];
+    Buffer_82577FB0 *vertices, *weights;
+    float *weightData;
+    int initialized;
+    Item_82577FB0 *item;
+    char pad12c[8];
+    Buffer_82577FB0 *extra;
+    float *extraData;
+    int hasExtra;
+} Mesh_82577FB0;
+
+typedef struct Vertex_82577FB0 {
+    float x, y, z;
+} Vertex_82577FB0;
+
+extern Buffer_82577FB0 *fn_82630040(unsigned, int, int);
+extern Buffer_82577FB0 *fn_82630168(unsigned, int, int, int);
+extern void *fn_8262F8D8(Buffer_82577FB0 *, int, int, unsigned, int, unsigned, unsigned, int, int);
+extern void fn_8262FBD8(Buffer_82577FB0 *, unsigned, int);
+
+static __forceinline __vector4 Step(const __vector4 *start, const __vector4 *end)
 {
-    __declspec(align(16)) unsigned char stack[208];
-    unsigned int r6, r7, r8, r9, r10, r11, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f7, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v5, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr;
+    __vector4 v;
+    v.x = (end->x - start->x) / 31.0f;
+    v.y = (end->y - start->y) / 31.0f;
+    v.z = (end->z - start->z) / 31.0f;
+    v.w = 0.0f;
+    return v;
+}
 
-    r31 = r3;
-    r26 = r5;
-    r27 = 0;
-    r25 = 1;
-    if (((r4) == (0))) goto L_82578254;
-    r3 = 0x00000000u;
-    r5 = 0;
-    r4 = 0;
-    r3 = r3 | 0xB430u;
-    r29 = r31 + (280);
-    r3 = (unsigned int)fn_82630040(r3, r4, r5);
-    r11 = 0x03000000u;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r11);
-    r10 = 0;
-    *(unsigned int *)(((char *)(r31) + (280))) = (unsigned int)(r3);
-    r3 = (r3 & 0xFFFFFFFFu);
-    r7 = 0;
-    r5 = 0;
-    r4 = 10;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r6 = (r11 & 0xFFFFFFFCu);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r8 = r6;
-    r9 = ((r11) & 0x03FFFFFCu);
-    r3 = (unsigned int)fn_8262F8D8(r3, r4, r5);
-    f12 = (double)(*(const float *)(((char *)(r31) + (32))));
-    f11 = (double)(*(const float *)(((char *)(r31) + (48))));
-    r11 = (unsigned int)&lbl_821954B0;
-    f8 = (double)(*(const float *)(((char *)(r31) + (64))));
-    f11 = (double)(float)(f11 - f12);
-    f0 = (double)(*(const float *)(((char *)(r31) + (36))));
-    f12 = (double)(float)(f8 - f12);
-    f13 = (double)(*(const float *)(((char *)(r31) + (40))));
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    f10 = (double)(*(const float *)(((char *)(r31) + (52))));
-    r11 = (unsigned int)&lbl_821954B0;
-    f9 = (double)(*(const float *)(((char *)(r31) + (56))));
-    f10 = (double)(float)(f10 - f0);
-    f7 = (double)(*(const float *)(((char *)(r31) + (68))));
-    f9 = (double)(float)(f9 - f13);
-    f8 = (double)(*(const float *)(((char *)(r31) + (72))));
-    f7 = (double)(float)(f7 - f0);
-    f8 = (double)(float)(f8 - f13);
-    f13 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    f0 = (double)(*(const float *)(((char *)(r11) + (1708))));
-    r11 = ((unsigned int)stack) + (128);
-    r10 = ((unsigned int)stack) + (112);
-    *(float *)((stack + (140))) = (float)(f13);
-    f11 = (double)(float)(f11 * f0);
-    *(float *)((stack + (124))) = (float)(f13);
-    *(float *)((stack + (128))) = (float)(f11);
-    f12 = (double)(float)(f12 * f0);
-    *(float *)((stack + (112))) = (float)(f12);
-    r30 = r31 + (32);
-    r28 = r27;
-    f10 = (double)(float)(f10 * f0);
-    *(float *)((stack + (132))) = (float)(f10);
-    f13 = (double)(float)(f9 * f0);
-    *(float *)((stack + (136))) = (float)(f13);
-    f11 = (double)(float)(f7 * f0);
-    *(float *)((stack + (116))) = (float)(f11);
-    f0 = (double)(float)(f8 * f0);
-    *(float *)((stack + (120))) = (float)(f0);
-    v10 = *(const __vector4 *)(r11);
-    r4 = r3 + (24);
-    v13 = *(const __vector4 *)(r10);
-    r5 = 4;
-    r6 = 8;
-L_825780D0:
-    r11 = r28;
-    r9 = ((unsigned int)stack) + (96);
-    *(unsigned __int64 *)((stack + (112))) = (unsigned __int64)(r11);
-    f0 = (double)(*(const double *)((stack + (112))));
-    f0 = (double)(__int64)(f0);
-    r10 = 31;
-    f0 = ((double)(float)(f0));
-    *(float *)((stack + (96))) = (float)(f0);
-    v0 = __lvlx((const void *)(r9), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    r11 = r4;
-    ctr = r10;
-    r7 = r27;
-    v11 = __vmulfp(v10, v0);
-    r4 = r4 + (1488);
-L_8257810C:
-    r10 = r7;
-    v0 = *(const __vector4 *)(r30);
-    v0 = __vaddfp(v0, v11);
-    r9 = ((unsigned int)stack) + (96);
-    *(unsigned __int64 *)((stack + (128))) = (unsigned __int64)(r10);
-    f0 = (double)(*(const double *)((stack + (128))));
-    f0 = (double)(__int64)(f0);
-    r10 = r11 + (-24);
-    f0 = ((double)(float)(f0));
-    *(float *)((stack + (96))) = (float)(f0);
-    v12 = __lvlx((const void *)(r9), (int)(0));
-    v12 = __vspltw(v12, 0x0);
-    v0 = __vmaddfp(v13, v12, v0);
-    r9 = r11 + (-12);
-    r8 = r11 + (12);
-    r7 = r7 + (1);
-    v12 = __vaddfp(v0, v10);
-    v9 = __vspltw(v0, 0x0);
-    v8 = __vaddfp(v0, v13);
-    v7 = __vspltw(v0, 0x1);
-    v0 = __vspltw(v0, 0x2);
-    __stvewx(v9, (void *)(r10), (int)(0));
-    __stvewx(v7, (void *)(r10), (int)(r5));
-    __stvewx(v0, (void *)(r10), (int)(r6));
-    v0 = __vaddfp(v12, v13);
-    v6 = __vspltw(v12, 0x0);
-    v5 = __vspltw(v12, 0x1);
-    v12 = __vspltw(v12, 0x2);
-    v9 = __vspltw(v8, 0x0);
-    v7 = __vspltw(v8, 0x1);
-    v8 = __vspltw(v8, 0x2);
-    __stvewx(v6, (void *)(r9), (int)(0));
-    __stvewx(v5, (void *)(r9), (int)(r5));
-    __stvewx(v12, (void *)(r9), (int)(r6));
-    __stvewx(v9, (void *)(r11), (int)(0));
-    __stvewx(v7, (void *)(r11), (int)(r5));
-    v6 = __vspltw(v0, 0x0);
-    __stvewx(v8, (void *)(r11), (int)(r6));
-    v5 = __vspltw(v0, 0x1);
-    r11 = r11 + (48);
-    v0 = __vspltw(v0, 0x2);
-    __stvewx(v6, (void *)(r8), (int)(0));
-    __stvewx(v5, (void *)(r8), (int)(r5));
-    __stvewx(v0, (void *)(r8), (int)(r6));
-    if (--ctr != 0) goto L_8257810C;
-    r28 = r28 + (1);
-    if (((int)(r28) < (int)(31))) goto L_825780D0;
-    r3 = (unsigned int)(*(const unsigned int *)((r29)));
-    r5 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r4 = (r11 & 0xFFFFFFFCu);
-    fn_8262FBD8(r3, r4, r5);
-    r6 = 0;
-    r5 = 6;
-    r4 = 0;
-    r3 = 15376;
-    r3 = (unsigned int)fn_82630168(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (284))) = (unsigned int)(r3);
-    r3 = (r3 & 0xFFFFFFFFu);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r27);
-    r10 = 2;
-    r7 = 0;
-    r5 = 0;
-    r4 = 12;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r8 = r6;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r3 = (unsigned int)fn_8262F8D8(r3, r4, r5);
-    r11 = 3844;
-    r30 = r3;
-    ctr = r11;
-    r10 = r3 + (-4);
-    r11 = 0x3F800000u;
-L_82578234:
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r11);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_82578234;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (284))));
-    r5 = 0;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    fn_8262FBD8(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (288))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (292))) = (unsigned int)(r25);
-L_82578254:
-    if (((r26) == (0))) goto L_82578300;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (296))));
-    r6 = 0;
-    r5 = 6;
-    r4 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r3 = (r11 << 4);
-    r3 = (unsigned int)fn_82630168(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (308))) = (unsigned int)(r3);
-    r3 = (r3 & 0xFFFFFFFFu);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r27);
-    r10 = 2;
-    r7 = 0;
-    r5 = 0;
-    r4 = 12;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (28))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    r8 = r6;
-    r3 = (unsigned int)fn_8262F8D8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (296))));
-    r30 = r3;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r11 = r27;
-    r10 = (r10 << 2);
-    if (((int)(r10) <= (int)(0))) goto L_825782E8;
-    r9 = (unsigned int)&lbl_821CA45C;
-    r10 = r3 + (-4);
-    r9 = (unsigned int)&lbl_821CA45C;
-    f0 = (double)(*(const float *)(((char *)(r9) + (4))));
-L_825782CC:
-    *(float *)(((char *)(r10) + (4))) = (float)(f0);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (296))));
-    r11 = r11 + (1);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (12))));
-    r9 = (r9 << 2);
-    if (((int)(r11) < (int)(r9))) goto L_825782CC;
-L_825782E8:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (308))));
-    r5 = 0;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (24))));
-    fn_8262FBD8(r3, r4, r5);
-    *(unsigned int *)(((char *)(r31) + (312))) = (unsigned int)(r30);
-    *(unsigned int *)(((char *)(r31) + (316))) = (unsigned int)(r25);
-L_82578300:
-    return;
+static __forceinline __vector4 Splat(float x)
+{
+    return __vspltw(__lvlx(&x, 0), 0);
+}
+
+static __forceinline void Store(Vertex_82577FB0 *p, __vector4 v)
+{
+    __stvewx(__vspltw(v, 0), p, 0);
+    __stvewx(__vspltw(v, 1), p, 4);
+    __stvewx(__vspltw(v, 2), p, 8);
+}
+
+static __forceinline float *Map(Buffer_82577FB0 *buf)
+{
+    return fn_8262F8D8(buf, 12, 0, buf->address, 0, buf->address, buf->size, 2, 0);
+}
+
+void fn_82577FB0(Mesh_82577FB0 *self, int grid, int extra)
+{
+    int i, j;
+    float *values;
+    if (grid) {
+        Buffer_82577FB0 *buffer = self->vertices = fn_82630040(0xb430, 0, 0);
+        unsigned base = buffer->address & ~3u;
+        Vertex_82577FB0 *out =
+            fn_8262F8D8(buffer, 10, 0, base, 0, base, buffer->size & 0x3fffffc, 0, 0x3000000);
+        __vector4 dx = Step(self->points, self->points + 1);
+        __vector4 dy = Step(self->points, self->points + 2);
+        /* Each of the 31 by 31 cells contributes four three-component vertices. */
+        for (i = 0; i < 31; i++) {
+            __vector4 row = __vmulfp(dx, Splat((float)i));
+            for (j = 0; j < 31; j++) {
+                __vector4 p = __vmaddfp(dy, Splat((float)j), __vaddfp(self->points[0], row));
+                __vector4 q = __vaddfp(p, dx);
+                __vector4 r = __vaddfp(p, dy);
+                __vector4 s = __vaddfp(q, dy);
+                Store(out, p);
+                Store(out + 1, q);
+                Store(out + 2, r);
+                Store(out + 3, s);
+                out += 4;
+            }
+        }
+        fn_8262FBD8(self->vertices, self->vertices->address & ~3u, 0);
+        self->weights = fn_82630168(0x3c10, 0, 6, 0);
+        values = Map(self->weights);
+        for (i = 0; i < 31 * 31 * 4; i++)
+            values[i] = 1.0f;
+        fn_8262FBD8(self->weights, self->weights->address, 0);
+        self->weightData = values;
+        self->initialized = 1;
+    }
+    if (extra) {
+        self->extra = fn_82630168(self->item->count * 16, 0, 6, 0);
+        values = Map(self->extra);
+        for (i = 0; i < self->item->count * 4; i++)
+            values[i] = 1.0f;
+        fn_8262FBD8(self->extra, self->extra->address, 0);
+        self->extraData = values;
+        self->hasExtra = 1;
+    }
 }

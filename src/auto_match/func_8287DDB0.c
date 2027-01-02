@@ -71,6 +71,13 @@ static __forceinline const float *minOf(const float *a, const float *b)
     return (*b < *a) ? b : a;
 }
 
+static __forceinline float clamp(float v)
+{
+    float low = 0.0f;
+    float high = 1.0f;
+    return *minOf(maxOf(&v, &low), &high);
+}
+
 static __forceinline unsigned int historySum(Deque_8287DDB0 *history)
 {
     DequeIter_8287DDB0 last;
@@ -144,10 +151,7 @@ void fn_8287DDB0(void *self, Stream_8287DDB0 *stream, unsigned __int64 now)
 
         if (sent != 0) {
             float quality = (float)(lost >= 3 ? lost : 0) / (float)sent;
-            float low = 0.0f;
-            float high = 1.0f;
-
-            quality = *minOf(maxOf(&quality, &low), &high);
+            quality = clamp(quality);
             if (stream->qualityIndex == floatSize(&stream->qualities)) {
                 fn_8233E620(&stream->qualities, &quality);
             } else {

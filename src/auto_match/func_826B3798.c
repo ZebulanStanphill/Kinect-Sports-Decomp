@@ -169,14 +169,13 @@ static __forceinline Member *member(Scope *scope)
 Byte fn_826B3798(Movie *m, Query *q)
 {
 
-    Value tmp, argumentValue;
+    Value empty, argumentValue;
     Object *global;
     Pair pair;
     Byte status;
     if (!q->out)
         return 0;
     if (q->owner) {
-        Value empty;
         empty.type = 4;
         empty.data.ptr = 0;
         fn_82695FA0(q->owner, &empty);
@@ -244,41 +243,44 @@ Byte fn_826B3798(Movie *m, Query *q)
                 }
             } else if (m->env.version >= 6 && fn_826A18A8(&env->root->super, q->name, m->env.version > 6)) {
                 Frame *f = current(m);
-                if (f && f->link && f->link->obj) {
-                    Object *obj = f->link->obj;
-                    Object *super;
-                    Value self;
-                    Query request;
-                    void *memory;
-                    obj->refs = (obj->refs + 1) & 0x8fffffff;
-                    self.type = 0;
-                    request.name = &env->root->self;
-                    request.out = &self;
-                    request.scopes = q->scopes;
-                    request.count = 0;
-                    request.owner = 0;
-                    request.flags = 0;
-                    fn_826AE0C0(m, &request);
-                    obj->member.vt->pair(&pair, &obj->member, env);
-                    memory = fn_8267B890(env->root->heap, 72, 0);
-                    if (memory) {
-                        void *proto = obj->member.proto;
-                        super = fn_826AB790(memory, proto, fn_82696AD0(&self, m), &pair);
-                    } else
-                        super = 0;
-                    fn_82696BC8(q->out, super);
-                    fn_826B35F0(m, &env->root->super, q->out);
-                    if (!(pair.flags & 2) && pair.first)
-                        fn_826824B0(pair.first);
-                    pair.first = 0;
-                    if (!(pair.flags & 1) && pair.second)
-                        fn_826824B0(pair.second);
-                    pair.second = 0;
-                    fn_82696330(&self);
-                    fn_826824B0(obj);
-                    if (super)
-                        fn_826824B0(super);
-                    return 1;
+                if (f) {
+                    Link *link = f->link;
+                    if (link && link->obj) {
+                        Object *obj = link->obj;
+                        Object *super;
+                        Value self;
+                        Query request;
+                        void *memory;
+                        obj->refs = (obj->refs + 1) & 0x8fffffff;
+                        self.type = 0;
+                        request.name = &env->root->self;
+                        request.out = &self;
+                        request.scopes = q->scopes;
+                        request.count = 0;
+                        request.owner = 0;
+                        request.flags = 0;
+                        fn_826AE0C0(m, &request);
+                        obj->member.vt->pair(&pair, &obj->member, env);
+                        memory = fn_8267B890(env->root->heap, 72, 0);
+                        if (memory) {
+                            void *proto = obj->member.proto;
+                            super = fn_826AB790(memory, proto, fn_82696AD0(&self, m), &pair);
+                        } else
+                            super = 0;
+                        fn_82696BC8(q->out, super);
+                        fn_826B35F0(m, &env->root->super, q->out);
+                        if (!(pair.flags & 2) && pair.first)
+                            fn_826824B0(pair.first);
+                        pair.first = 0;
+                        if (!(pair.flags & 1) && pair.second)
+                            fn_826824B0(pair.second);
+                        pair.second = 0;
+                        fn_82696330(&self);
+                        fn_826824B0(obj);
+                        if (super)
+                            fn_826824B0(super);
+                        return 1;
+                    }
                 }
             }
         }
@@ -291,6 +293,7 @@ Byte fn_826B3798(Movie *m, Query *q)
         return 0;
     if (m->target->member.vt->get(&m->target->member, &m->env, q->name, q->out)) {
         if (q->owner) {
+            Value tmp;
             fn_82695520(&tmp, m->target);
             fn_82695FA0(q->owner, &tmp);
             fn_82696330(&tmp);
@@ -305,6 +308,7 @@ Byte fn_826B3798(Movie *m, Query *q)
     }
     if (global && global->member.vt->lookup(&global->member, m, q->name, q->out)) {
         if (q->owner) {
+            Value tmp;
             fn_826961B0(&tmp, global);
             fn_82695FA0(q->owner, &tmp);
             fn_82696330(&tmp);

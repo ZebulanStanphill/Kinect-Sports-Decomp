@@ -85,8 +85,18 @@ int fn_82C15150(Reader_82C15150 *r, unsigned int size, void *context, unsigned i
     if (avail < 64 || fn_82C038C8(r, r->pos + base + 60, 4, &data) != 4 || !data) {
         return 3;
     }
-    LOAD_WORD(count1, data);
-    LOAD_WORD(count2, data);
+    {
+        unsigned int high = data[1];
+        unsigned int low = data[0];
+        data += 2;
+        count1 = (unsigned short)(high * 256 + low);
+    }
+    {
+        unsigned int high = data[1];
+        unsigned int low = data[0];
+        data += 2;
+        count2 = (unsigned short)(high * 256 + low);
+    }
     pos = 64;
 
     if (count1 != 0) {

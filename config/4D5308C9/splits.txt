@@ -122541,7 +122541,7 @@ auto_match/func_82B658E0.c:
 	.pdata      start:0x8220FF28 end:0x8220FF30
 	.text       start:0x82B658E0 end:0x82B65C78
 
-auto_match/func_82B65C78.c:
+auto_match/func_82B65C78.cpp:
 	.pdata      start:0x8220FF30 end:0x8220FF38
 	.text       start:0x82B65C78 end:0x82B661DC
 
@@ -124693,7 +124693,7 @@ XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA368.c:
 	.pdata      start:0x82211460 end:0x82211468
 	.text       start:0x82BBA368 end:0x82BBA760
 
-XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA760.c:
+XDK/xtl/graphics/xgraphics/ucode/compiler/opt/opt/func_82BBA760.cpp:
 	.pdata      start:0x82211468 end:0x82211470
 	.text       start:0x82BBA760 end:0x82BBA884
 
@@ -139980,7 +139980,7 @@ auto_match/func_82D37118.c:
 	.pdata      start:0x822170A8 end:0x822170B0
 	.text       start:0x82D37118 end:0x82D37248
 
-auto_match/func_82D37248.c:
+auto_match/func_82D37248.cpp:
 	.pdata      start:0x822170B0 end:0x822170B8
 	.text       start:0x82D37248 end:0x82D37494
 
@@ -140031,7 +140031,7 @@ auto_match/func_82D38888.c:
 	.pdata      start:0x822170F0 end:0x822170F8
 	.text       start:0x82D38888 end:0x82D38C90
 
-auto_match/func_82D38C90.c:
+auto_match/func_82D38C90.cpp:
 	.pdata      start:0x822170F8 end:0x82217100
 	.text       start:0x82D38C90 end:0x82D390BC
 
@@ -142809,7 +142809,7 @@ auto_match/func_82D5C778.c:
 	.pdata      start:0x82217E90 end:0x82217E98
 	.text       start:0x82D5C778 end:0x82D5C7F8
 
-auto_match/func_82D5C7F8.c:
+auto_match/func_82D5C7F8.cpp:
 	.pdata      start:0x82217E98 end:0x82217EA0
 	.text       start:0x82D5C7F8 end:0x82D5CD74
 
@@ -150789,7 +150789,7 @@ auto_match/func_82DE7058.c:
 	.pdata      start:0x8221A8A0 end:0x8221A8A8
 	.text       start:0x82DE7058 end:0x82DE7244
 
-auto_match/func_82DE7248.c:
+auto_match/func_82DE7248.cpp:
 	.pdata      start:0x8221A8A8 end:0x8221A8B0
 	.text       start:0x82DE7248 end:0x82DE7468
 
@@ -188142,7 +188142,7 @@ auto_match/func_830855B0.c:
 auto_match/func_83085650.c:
 	.text       start:0x83085650 end:0x83085678
 
-auto_match/func_83085678.c:
+auto_match/func_83085678.cpp:
 	.pdata      start:0x822288F8 end:0x82228900
 	.text       start:0x83085678 end:0x83085A44
 
@@ -189142,7 +189142,7 @@ auto_match/func_830A1070.c:
 	.pdata      start:0x82228E80 end:0x82228E88
 	.text       start:0x830A1070 end:0x830A111C
 
-auto_match/func_830A1120.c:
+auto_match/func_830A1120.cpp:
 	.pdata      start:0x82228E88 end:0x82228E90
 	.text       start:0x830A1120 end:0x830A145C
 

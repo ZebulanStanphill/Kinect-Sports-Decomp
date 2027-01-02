@@ -1,241 +1,136 @@
 #include "xdk/vectorintrinsics.h"
 
-__vector4 __vsrw(__vector4 a, __vector4 b);
-__vector4 __vupkhsh(__vector4 a);
-void __dcbt(int offset, const void *base);
+__vector4 __vadduws(__vector4, __vector4);
+__vector4 __vsrw(__vector4, __vector4);
+__vector4 __vupkhsh(__vector4);
+void __dcbt(int, const void *);
+extern const float lbl_8208E088;
 
-extern float lbl_8208E088;
+typedef struct Buffer_830421A8 {
+    void *data;
+    unsigned mask, reserved;
+    unsigned short stride, frames;
+} Buffer_830421A8;
 
-__vector4 fn_830421A8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6, __vector4 v7, __vector4 v8, __vector4 v9, __vector4 v10, __vector4 v11, __vector4 v12)
+typedef struct Resampler_830421A8 {
+    short last[12];
+    unsigned readOffset, writeOffset, position, step;
+} Resampler_830421A8;
+
+static __forceinline float Interpolate(short a, short b, unsigned frac, float scale)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f10, f11, f12, f13;
-    __vector4 v0, v13, v26, v27, v28, v29, v30, v31, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr;
+    int sample = (int)(((unsigned)a << 16) + (b - a) * frac);
+    return (float)sample * scale;
+}
 
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (32))));
-    r9 = 0x00000000u;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (36))));
-    r25 = r6 + (32);
-    r29 = r9 | 0xFFFFu;
-    r30 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (28))));
-    r8 = r10 - r11;
-    r26 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (14))));
-    r23 = r5 - r30;
-    r7 = r8 + r29;
-    r24 = r6 + (28);
-    r28 = (r7 / r10);
-    r27 = r3 + (14);
-    r31 = (r11 >> 16);
-    r7 = (r11 & 0xFFFFu);
-    if (((r23) >= (r28))) goto L_830421FC;
-    r28 = r23;
-L_830421FC:
-    r9 = 8;
-    r21 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r5 = (unsigned int)(*(const unsigned int *)((r3)));
-    r22 = r6 + (24);
-    r8 = 0;
-    ctr = r9;
-    r9 = (r21 << 1);
-    r9 = r9 + r5;
-    r9 = r9 + (-2);
-L_83042220:
-    __dcbt((int)(r9), (const void *)(r8));
-    r8 = r8 + (128);
-    if (--ctr != 0) goto L_83042220;
-    r21 = (unsigned int)&lbl_8208E088;
-    r8 = (unsigned int)(*(const unsigned int *)((r4)));
-    r5 = (r30 << 2);
-    r3 = (unsigned int)(*(const unsigned short *)((r6)));
-    r8 = r5 + r8;
-    f0 = (double)(*(const float *)((&lbl_8208E088)));
-    if (((r28) == (0))) goto L_8304229C;
-    r31 = (unsigned int)(*(const unsigned short *)(((char *)(r9) + (2))));
-    r5 = (unsigned int)(short)r3;
-    r30 = (r3 << 16);
-    ctr = r28;
-    r3 = (unsigned int)(short)r31;
-L_83042260:
-    r31 = r3 - r5;
-    r11 = r10 + r11;
-    r7 = (unsigned int)((int)r31 * (int)r7);
-    r7 = r7 + r30;
-    r31 = (r11 >> 16);
-    r21 = r7;
-    r7 = (r11 & 0xFFFFu);
-    *(unsigned __int64 *)((stack + (-176))) = (unsigned __int64)(r21);
-    f13 = (double)(*(const double *)((stack + (-176))));
-    f12 = (double)(__int64)(f13);
-    f11 = ((double)(float)(f12));
-    f10 = (double)(float)(f11 * f0);
-    *(float *)((r8)) = (float)(f10);
-    r8 = r8 + (4);
-    if (--ctr != 0) goto L_83042260;
-L_8304229C:
-    r3 = (r26 << 16);
-    r5 = r23 - r28;
-    r3 = r3 - r11;
-    r3 = r3 + r10;
-    r30 = r5;
-    r3 = r3 + (-1);
-    r3 = (r3 / r10);
-    if (((r5) < (r3))) goto L_830422C8;
-    r30 = r3;
-L_830422C8:
-    r5 = r30;
-    if (((r30) < (4))) goto L_83042440;
-    r7 = (r10 << 1);
-    *(unsigned int *)((stack + (-160))) = (unsigned int)(r29);
-    r5 = (r10 << 1);
-    r7 = r10 + r7;
-    r29 = ((unsigned int)stack) + (-176);
-    *(unsigned int *)((stack + (-176))) = (unsigned int)(r11);
-    r31 = ((unsigned int)stack) + (-144);
-    r5 = r5 + r11;
-    r7 = r7 + r11;
-    r21 = r10 + r11;
-    *(unsigned int *)((stack + (-168))) = (unsigned int)(r5);
-    r3 = 16;
-    *(unsigned int *)((stack + (-164))) = (unsigned int)(r7);
-    r5 = ((unsigned int)stack) + (-144);
-    *(unsigned int *)((stack + (-172))) = (unsigned int)(r21);
-    r7 = ((unsigned int)stack) + (-128);
-    *(unsigned int *)((stack + (-144))) = (unsigned int)(r3);
-    v0 = *(const __vector4 *)(r29);
-    r29 = (r10 << 2);
-    v62 = *(const __vector4 *)(r31);
-    r31 = 2;
-    *(unsigned int *)((stack + (-144))) = (unsigned int)(r29);
-    r29 = ((unsigned int)stack) + (-160);
-    *(unsigned int *)((stack + (-128))) = (unsigned int)(r31);
-    v61 = *(const __vector4 *)(r5);
-    v60 = *(const __vector4 *)(r7);
-    v62 = __vspltw(v62, 0x0);
-    v59 = *(const __vector4 *)(r29);
-    v63 = __vspltw(v59, 0x0);
-    v58 = __vand(v0, v63);
-    r7 = (r30 >> 2);
-    r5 = (r30 & 0xFFFFFFFCu);
-    v9 = __vspltw(v61, 0x0);
-    v8 = __vspltw(v60, 0x0);
-    r5 = r30 - r5;
-    v13 = __vsrw(v0, v62);
-    v11 = __vcfux(v58, 0x10);
-    if (((r7) == (0))) goto L_83042438;
-    ctr = r7;
-L_83042374:
-    r11 = ((unsigned int)stack) + (-144);
-    r31 = ((unsigned int)stack) + (-160);
-    r29 = 1024;
-    *(__vector4 *)(r11) = v13;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (-144))));
-    r7 = (r11 << 1);
-    r7 = r7 + r9;
-    *(__vector4 *)(r31) = v12;
-    __dcbt((int)(r7), (const void *)(r29));
-    v10 = __lvlx((const void *)(r11), (int)(r9));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (-148))));
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (-156))));
-    r31 = (unsigned int)(*(const unsigned int *)((stack + (-152))));
-    r29 = (unsigned int)(*(const unsigned int *)((stack + (-160))));
-    r21 = (unsigned int)(*(const unsigned int *)((stack + (-132))));
-    v57 = __vand(v0, v63);
-    v7 = __lvlx((const void *)(r11), (int)(r9));
-    r20 = (unsigned int)(*(const unsigned int *)((stack + (-140))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (-136))));
-    v6 = __lvlx((const void *)(r7), (int)(r9));
-    v5 = __lvlx((const void *)(r31), (int)(r9));
-    v13 = __vsrw(v0, v62);
-    v4 = __lvlx((const void *)(r29), (int)(r9));
-    v3 = __vmrghh(v6, v7);
-    v2 = __lvlx((const void *)(r21), (int)(r9));
-    v1 = __lvlx((const void *)(r20), (int)(r9));
-    v31 = __vmrghh(v4, v5);
-    v30 = __lvlx((const void *)(r11), (int)(r9));
-    v29 = __vmrghh(v1, v2);
-    v28 = __vmrghh(v10, v30);
-    v27 = __vmrghh(v31, v3);
-    v26 = __vmrghh(v28, v29);
-    v56 = __vupkhsh(v27);
-    v55 = __vupkhsh(v26);
-    v54 = __vcfsx(v56, 0xf);
-    v12 = __vcfsx(v55, 0xf);
-    v10 = __vsubfp(v54, v12);
-    v12 = __vmaddfp(v10, v11, v12);
-    v11 = __vcfux(v57, 0x10);
-    __stvlx(v12, (void *)(r8), (int)(0));
-    __stvrx(v12, (void *)(r8), (int)(r3));
-    r8 = r8 + (16);
-    if (--ctr != 0) goto L_83042374;
-    r11 = ((unsigned int)stack) + (-176);
-    *(__vector4 *)(r11) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (-176))));
-L_83042438:
-    r31 = (r11 >> 16);
-    r7 = (r11 & 0xFFFFu);
-L_83042440:
-    if (((r5) == (0))) goto L_830424A4;
-    ctr = r5;
-    r5 = r8 + (-4);
-L_83042450:
-    r8 = (r31 << 1);
-    r11 = r10 + r11;
-    r8 = r8 + r9;
-    r31 = (r11 >> 16);
-    r3 = (unsigned int)(*(const unsigned short *)((r8)));
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r8) + (2))));
-    r29 = (unsigned int)(short)r3;
-    r8 = (unsigned int)(short)r8;
-    r8 = r8 - r29;
-    r8 = (unsigned int)((int)r8 * (int)r7);
-    r3 = r8 + r3;
-    r7 = (r11 & 0xFFFFu);
-    r8 = r3;
-    *(unsigned __int64 *)((stack + (-176))) = (unsigned __int64)(r8);
-    f13 = (double)(*(const double *)((stack + (-176))));
-    f12 = (double)(__int64)(f13);
-    f11 = ((double)(float)(f12));
-    f10 = (double)(float)(f11 * f0);
-    *(float *)(((char *)(r5) + (4))) = (float)(f10);
-    if (--ctr != 0) goto L_83042450;
-L_830424A4:
-    r10 = r31;
-    if (((r31) < (r26))) goto L_830424B4;
-    r10 = r26;
-L_830424B4:
-    if (((r10) == (0))) goto L_830424C8;
-    r8 = (r10 << 1);
-    r7 = (unsigned int)(*(const unsigned short *)(((const char *)(r8) + (int)(r9))));
-    *(unsigned short *)((r6)) = (unsigned short)(r7);
-L_830424C8:
-    r8 = (r10 << 16);
-    r9 = r30 + r28;
-    r7 = r11 - r8;
-    *(unsigned int *)((r25)) = (unsigned int)(r7);
-    r6 = (unsigned int)(*(const unsigned short *)((r27)));
-    r5 = r6 - r10;
-    *(unsigned short *)((r27)) = (unsigned short)(r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r11 = r9 + r11;
-    *(unsigned short *)(((char *)(r4) + (14))) = (unsigned short)(r11);
-    if (((r10) != (r26))) goto L_83042500;
-    r11 = 0;
-    goto L_83042508;
-L_83042500:
-    r11 = (unsigned int)(*(const unsigned int *)((r22)));
-    r11 = r10 + r11;
-L_83042508:
-    *(unsigned int *)((r22)) = (unsigned int)(r11);
-    if (((r9) != (r23))) goto L_8304251C;
-    r3 = 45;
-    return v1;
-L_8304251C:
-    r11 = (unsigned int)(*(const unsigned int *)((r24)));
-    r3 = 43;
-    r11 = r9 + r11;
-    *(unsigned int *)((r24)) = (unsigned int)(r11);
-    return v1;
+static __forceinline __vector4 Splat(unsigned n)
+{
+    __vector4 v;
+    v.u[0] = n;
+    return __vspltw(v, 0);
+}
+
+static __forceinline __vector4 Gather(const short *src, __vector4 offset)
+{
+    __vector4 a = __lvlx(src, offset.u[0]);
+    __vector4 b = __lvlx(src, offset.u[1]);
+    __vector4 c = __lvlx(src, offset.u[2]);
+    __vector4 d = __lvlx(src, offset.u[3]);
+    return __vmrghh(__vmrghh(a, c), __vmrghh(b, d));
+}
+
+int fn_830421A8(Buffer_830421A8 *input, Buffer_830421A8 *output, unsigned frames, Resampler_830421A8 *state)
+{
+    unsigned remaining = frames - state->writeOffset;
+    unsigned available = input->frames;
+    unsigned pos = state->position, step = state->step;
+    unsigned index = pos >> 16, frac = pos & 65535;
+    unsigned lead = (65536 - pos + step - 1) / step;
+    unsigned i, count, tail, produced, used;
+    const short *src;
+    float scale;
+    float *dst;
+    short last;
+    short first;
+    if (remaining < lead)
+        lead = remaining;
+    src = (const short *)input->data + state->readOffset - 1;
+    for (i = 0; i < 1024; i += 128)
+        __dcbt(i, src);
+    scale = lbl_8208E088;
+    dst = (float *)output->data + state->writeOffset;
+    last = state->last[0];
+    /* Interpolate from the previous buffer only if the phase starts before frame one. */
+    if (lead) {
+        first = src[1];
+        for (i = lead; i; i--) {
+            *dst++ = Interpolate(last, first, frac, scale);
+            pos += step;
+            index = pos >> 16;
+            frac = pos & 65535;
+        }
+    }
+    i = ((available << 16) - pos + step - 1) / step;
+    count = remaining - lead < i ? remaining - lead : i;
+    tail = count;
+    /* Four 16.16 phases select adjacent signed PCM samples for each VMX batch. */
+    if (count >= 4) {
+        __vector4 phase, mask, shift, advance, stride, indices, fraction;
+        unsigned groups = count / 4;
+        phase.u[0] = pos;
+        phase.u[1] = pos + step;
+        phase.u[2] = pos + 2 * step;
+        phase.u[3] = pos + step + (step << 1);
+        mask.u[0] = 65535;
+        shift = Splat(16);
+        advance = Splat(4 * step);
+        mask = __vspltw(mask, 0);
+        stride = Splat(2);
+        indices = __vsrw(phase, shift);
+        fraction = __vcfux(__vand(phase, mask), 16);
+        tail -= 4 * groups;
+        while (groups--) {
+            __vector4 offsets = __vadduws(indices, indices);
+            __vector4 next = __vadduws(offsets, stride);
+            __vector4 a, b, left, right, value;
+            __dcbt(1024, src + offsets.u[0]);
+            b = Gather(src, next);
+            a = Gather(src, offsets);
+            phase = __vadduws(phase, advance);
+            indices = __vsrw(phase, shift);
+            left = __vcfsx(__vupkhsh(a), 15);
+            right = __vcfsx(__vupkhsh(b), 15);
+            value = __vmaddfp(__vsubfp(right, left), fraction, left);
+            fraction = __vcfux(__vand(phase, mask), 16);
+            __stvlx(value, dst, 0);
+            __stvrx(value, dst, 16);
+            dst += 4;
+        }
+        pos = phase.u[0];
+        index = pos >> 16;
+        frac = pos & 65535;
+    }
+    /* Finish the incomplete batch and retain the last consumed frame. */
+    while (tail--) {
+        *dst++ = Interpolate(src[index], src[index + 1], frac, scale);
+        pos += step;
+        index = pos >> 16;
+        frac = pos & 65535;
+    }
+    used = index < available ? index : available;
+    if (used) {
+        state->last[0] = src[used];
+    }
+    produced = count + lead;
+    state->position = pos - (used << 16);
+    input->frames -= used;
+    output->frames = state->writeOffset + produced;
+    if (used == available)
+        state->readOffset = 0;
+    else
+        state->readOffset += used;
+    if (produced == remaining)
+        return 45;
+    state->writeOffset += produced;
+    return 43;
 }
