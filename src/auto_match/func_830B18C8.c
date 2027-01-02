@@ -1,212 +1,105 @@
+// Solve and apply the contact impulse, limiting its normal and tangential components.
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_830B16E8();
-extern int fn_830B1810();
-extern int fn_830B1CB0();
-extern unsigned int lbl_8209AB20[];
-extern unsigned int lbl_83265715[];
+typedef __vector4 Vec;
 
-double fn_830B18C8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, double f1, double f2, double f3, double f4, double f5, double f6)
+typedef struct {
+    float friction, restitution, maxImpulse, maxVelocity, bias, extraFriction;
+    unsigned char limited;
+} Contact;
+
+typedef struct {
+    char pad[0x130];
+    Vec mass[3];
+    Vec inverse[3];
+} Jacobian;
+
+extern unsigned char lbl_83265715;
+extern const Vec lbl_8209AB20;
+extern void fn_830B1CB0(unsigned char *);
+extern void fn_830B1810(const Jacobian *, void *, void *, Vec *);
+extern void fn_830B16E8(const Jacobian *, const Vec *, void *, void *);
+double __fsel(double, double, double);
+float __fsqrts(float);
+
+static __forceinline Vec splat(const float *value)
 {
-    __declspec(align(16)) unsigned char stack[192];
-    unsigned int r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    double f0, f7, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v9, v10, v11, v12, v13;
+    return __vspltw(__lvlx(value, 0), 0);
+}
 
-    r11 = (unsigned int)&lbl_83265715;
-    r30 = r3;
-    r29 = (unsigned int)&lbl_83265715;
-    r31 = r4;
-    r28 = r5;
-    r11 = (unsigned int)(*(const unsigned char *)((&lbl_83265715)));
-    r27 = r6;
-    if (((r11) != (0))) goto L_830B191C;
-    r3 = r29;
-    r3 = (unsigned int)fn_830B1CB0(r3);
-    r11 = (unsigned int)(*(const unsigned char *)((r29)));
-    if (((r11) != (0))) goto L_830B191C;
-L_830B190C:
-    return;
-L_830B191C:
-    r6 = ((unsigned int)stack) + (96);
-    r5 = r27;
-    r4 = r28;
-    r3 = r30;
-    r3 = (unsigned int)fn_830B1810(r3, r4, r5);
-    f0 = (double)(*(const float *)(((char *)(r31) + (12))));
-    f13 = (double)(*(const float *)((stack + (96))));
-    if (((f13) <= (f0))) goto L_830B1950;
-    f13 = (double)(*(const float *)(((char *)(r31) + (16))));
-    *(float *)((stack + (96))) = (float)(f0);
-    if (((f0) >= (f13))) goto L_830B190C;
-L_830B1950:
-    r11 = (unsigned int)&lbl_8209AB20;
-    f13 = (double)(*(const float *)(((char *)(r31) + (4))));
-    r10 = ((unsigned int)stack) + (96);
-    f12 = (double)(*(const float *)(((char *)(r31) + (16))));
-    r9 = (unsigned int)&lbl_8209AB20;
-    f11 = (double)(*(const float *)(((char *)(r31) + (8))));
-    r8 = ((unsigned int)stack) + (96);
-    r7 = ((unsigned int)stack) + (96);
-    r11 = r30 + (352);
-    v13 = *(const __vector4 *)(r10);
-    r6 = 16;
-    v0 = *(const __vector4 *)(r9);
-    r5 = 32;
-    v12 = __vxor(v13, v0);
-    r4 = ((unsigned int)stack) + (112);
-    r3 = 0;
-    v11 = *(const __vector4 *)(r11);
-    r10 = 1;
-    v13 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    *(__vector4 *)(r8) = v12;
-    f0 = (double)(*(const float *)((stack + (96))));
-    f7 = (double)(float)(f13 * f0);
-    f10 = (double)(float)(f12 + f0);
-    v10 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    *(unsigned char *)(((char *)(r31) + (24))) = (unsigned char)(r3);
-    f13 = (double)(float)(f10 + f7);
-    *(float *)((stack + (96))) = (float)(f13);
-    v0 = *(const __vector4 *)(r7);
-    v9 = __vspltw(v0, 0x0);
-    v12 = __vmulfp(v11, v9);
-    v11 = __vspltw(v0, 0x1);
-    v9 = __vspltw(v0, 0x2);
-    v13 = __vmaddfp(v13, v11, v12);
-    v13 = __vmaddfp(v10, v9, v13);
-    *(__vector4 *)(r4) = v13;
-    f1 = (double)(*(const float *)((stack + (112))));
-    if (((f1) <= (f11))) goto L_830B1A10;
-    r11 = ((unsigned int)stack) + (84);
-    f0 = (double)(float)(f11 / f1);
-    *(float *)((stack + (84))) = (float)(f0);
-    r9 = ((unsigned int)stack) + (112);
-    *(unsigned char *)(((char *)(r31) + (24))) = (unsigned char)(r10);
-    v12 = __lvlx((const void *)(r11), (int)(0));
-    v11 = __vspltw(v12, 0x0);
-    v13 = __vmulfp(v13, v11);
-    *(__vector4 *)(r9) = v13;
-    f1 = (double)(*(const float *)((stack + (112))));
-L_830B1A10:
-    v12 = __vmulfp(v13, v13);
-    r11 = ((unsigned int)stack) + (128);
-    f0 = (double)(*(const float *)((r31)));
-    f12 = (double)(float)(f0 * f0);
-    *(__vector4 *)(r11) = v12;
-    f8 = (double)(*(const float *)((stack + (128))));
-    f10 = (double)(*(const float *)((stack + (136))));
-    f9 = (double)(*(const float *)((stack + (132))));
-    f4 = (double)(float)(f10 + f9);
-    f5 = (double)(float)(f12 * f8);
-    if (((f4) > (f5))) goto L_830B1A50;
-    if (((f1) >= (f6))) goto L_830B1BF0;
-L_830B1A50:
-    f0 = (double)(*(const float *)((stack + (100))));
-    r11 = ((unsigned int)stack) + (112);
-    f12 = (double)(*(const float *)(((char *)(r30) + (316))));
-    f10 = (double)(float)(f0 * f0);
-    f12 = (double)(float)(f12 * f13);
-    v13 = __vxor(v13, v13);
-    f0 = (double)(*(const float *)((stack + (104))));
-    *(float *)((stack + (80))) = (float)(f12);
-    *(__vector4 *)(r11) = v13;
-    f8 = (double)(float)(f0 * f0 + f10);
-    if (((f12) <= (f11))) goto L_830B1A8C;
-    *(float *)((stack + (80))) = (float)(f11);
-    f12 = f11;
-    *(unsigned char *)(((char *)(r31) + (24))) = (unsigned char)(r10);
-L_830B1A8C:
-    r9 = ((unsigned int)stack) + (80);
-    f2 = (double)(*(const float *)((r31)));
-    r11 = r30 + (304);
-    f9 = (double)(*(const float *)(((char *)(r30) + (340))));
-    r8 = ((unsigned int)stack) + (96);
-    f1 = (double)(float)(f2 * f12);
-    f5 = (double)(*(const float *)(((char *)(r30) + (344))));
-    f4 = (double)(*(const float *)(((char *)(r30) + (324))));
-    v13 = __lvlx((const void *)(r9), (int)(0));
-    v12 = __vspltw(v13, 0x0);
-    v13 = *(const __vector4 *)(r11);
-    f3 = (double)(*(const float *)(((char *)(r30) + (332))));
-    v10 = __vnmsubfp(v13, v12, v0);
-    f10 = (double)(float)(f1 * f1);
-    *(__vector4 *)(r8) = v10;
-    f13 = (double)(*(const float *)((stack + (100))));
-    f0 = (double)(*(const float *)((stack + (104))));
-    f2 = (double)(float)(f9 * f0);
-    f1 = (double)(float)(f9 * f13);
-    f13 = (double)(float)(f5 * f13 - f2);
-    f9 = (double)(float)(f4 * f0 - f1);
-    f0 = (double)(float)(f13 * f3);
-    *(float *)((stack + (80))) = (float)(f0);
-    f13 = (double)(float)(f9 * f3);
-    *(float *)((stack + (84))) = (float)(f13);
-    f5 = (double)(float)(f0 * f0);
-    f9 = (double)(float)(f13 * f13 + f5);
-    if (((f9) <= (f10))) goto L_830B1B18;
-    f10 = (double)(float)(f10 / f9);
-    f0 = (double)(float)(f9 * f0);
-    *(float *)((stack + (80))) = (float)(f0);
-    f13 = (double)(float)(f9 * f13);
-    *(float *)((stack + (84))) = (float)(f13);
-L_830B1B18:
-    r9 = ((unsigned int)stack) + (80);
-    f10 = (double)(*(const float *)(((char *)(r30) + (316))));
-    r8 = 320;
-    *(float *)((stack + (116))) = (float)(f0);
-    r7 = ((unsigned int)stack) + (84);
-    *(float *)((stack + (120))) = (float)(f13);
-    r6 = 336;
-    r5 = ((unsigned int)stack) + (96);
-    v0 = __lvlx((const void *)(r9), (int)(0));
-    v11 = __vspltw(v0, 0x0);
-    v12 = *(const __vector4 *)(((const char *)(r30) + (320)));
-    v13 = __lvlx((const void *)(r7), (int)(0));
-    v0 = __vspltw(v13, 0x0);
-    v13 = *(const __vector4 *)(((const char *)(r30) + (336)));
-    v10 = __vnmsubfp(v12, v11, v10);
-    v12 = __vnmsubfp(v13, v0, v10);
-    *(__vector4 *)(r5) = v12;
-    f9 = (double)(*(const float *)((stack + (96))));
-    f7 = (double)(float)(f9 - f7);
-    f5 = (double)(float)(f7 * f10);
-    f4 = (-f5);
-    f0 = (f4 >= 0.0) ? f6 : f5;
-    *(float *)((stack + (84))) = (float)(f0);
-    f3 = (double)(float)(f0 + f12);
-    if (((f3) <= (f11))) goto L_830B1B8C;
-    f0 = (double)(float)(f11 - f12);
-    *(float *)((stack + (84))) = (float)(f0);
-    *(unsigned char *)(((char *)(r31) + (24))) = (unsigned char)(r10);
-L_830B1B8C:
-    r9 = ((unsigned int)stack) + (84);
-    v13 = *(const __vector4 *)(r11);
-    r8 = ((unsigned int)stack) + (96);
-    f13 = (double)(float)(f0 + f12);
-    f12 = (double)(*(const float *)(((char *)(r31) + (20))));
-    f10 = (double)(*(const float *)(((char *)(r30) + (316))));
-    v0 = __lvlx((const void *)(r9), (int)(0));
-    v0 = __vspltw(v0, 0x0);
-    v12 = __vnmsubfp(v13, v0, v12);
-    *(__vector4 *)(r8) = v12;
-    f0 = (double)(*(const float *)((stack + (100))));
-    f9 = (double)(float)(f0 * f0);
-    f0 = (double)(*(const float *)((stack + (104))));
-    f7 = (double)(float)(f0 * f0 + f9);
-    f6 = (double)(float)(f7 - f8);
-    f5 = (f6 >= 0.0) ? f8 : f7;
-    f3 = (double)(float)(f4 * f12);
-    f1 = (double)(float)(f3 * f10 + f13);
-    *(float *)((stack + (112))) = (float)(f1);
-    if (((f1) <= (f11))) goto L_830B1BF0;
-    *(float *)((stack + (112))) = (float)(f11);
-    f1 = f11;
-    *(unsigned char *)(((char *)(r31) + (24))) = (unsigned char)(r10);
-L_830B1BF0:
-    r6 = r27;
-    r5 = r28;
-    r4 = ((unsigned int)stack) + (112);
-    r3 = r30;
-    r3 = (unsigned int)fn_830B16E8(r3, r4, r5);
-    return f1;
+float fn_830B18C8(const Jacobian *jac, Contact *contact, void *a, void *b)
+{
+    Vec velocity, impulse, squared;
+    const Vec *inv;
+    float bounce, limit;
+    if (!lbl_83265715) {
+        fn_830B1CB0(&lbl_83265715);
+        if (!lbl_83265715)
+            return 0.0f;
+    }
+    fn_830B1810(jac, a, b, &velocity);
+    if (velocity.x > contact->maxVelocity) {
+        velocity.x = contact->maxVelocity;
+        if (velocity.x >= contact->bias)
+            return 0.0f;
+    }
+    limit = contact->maxImpulse;
+    velocity = __vxor(velocity, lbl_8209AB20);
+    bounce = contact->restitution * velocity.x;
+    velocity.x = (contact->bias + velocity.x) + bounce;
+    inv = jac->inverse;
+    impulse = __vmulfp(inv[0], __vspltw(velocity, 0));
+    impulse = __vmaddfp(inv[1], __vspltw(velocity, 1), impulse);
+    impulse = __vmaddfp(inv[2], __vspltw(velocity, 2), impulse);
+    contact->limited = 0;
+    if (impulse.x > limit) {
+        float factor = limit / impulse.x;
+        impulse = __vmulfp(impulse, splat(&factor));
+        contact->limited = 1;
+    }
+    squared = __vmulfp(impulse, impulse);
+    if (squared.z + squared.y > contact->friction * contact->friction * squared.x || impulse.x < 0.0f) {
+        float before = velocity.y * velocity.y + velocity.z * velocity.z;
+        float normal = jac->mass[0].w * velocity.x;
+        float y, z, mag, bound, correction, after;
+        unsigned char *pLimited;
+        impulse = __vxor(impulse, impulse);
+        pLimited = &contact->limited;
+        if (normal > limit) {
+            normal = limit;
+            *pLimited = 1;
+        }
+        velocity = __vnmsubfp(jac->mass[0], splat(&normal), velocity);
+        bound = contact->friction * normal;
+        bound *= bound;
+        y = (jac->mass[2].z * velocity.y - jac->mass[2].y * velocity.z) * jac->mass[1].w;
+        z = (jac->mass[1].y * velocity.z - jac->mass[2].y * velocity.y) * jac->mass[1].w;
+        mag = y * y + z * z;
+        if (mag > bound) {
+            float scale = __fsqrts(bound / mag);
+            y = scale * y;
+            z = scale * z;
+        }
+        impulse.y = y;
+        impulse.z = z;
+        velocity = __vnmsubfp(jac->mass[1], splat(&y), velocity);
+        velocity = __vnmsubfp(jac->mass[2], splat(&z), velocity);
+        correction = (velocity.x - bounce) * jac->mass[0].w;
+        correction = (float)__fsel(-correction, 0.0f, correction);
+        if (correction + normal > limit) {
+            correction = limit - normal;
+            *pLimited = 1;
+        }
+        normal += correction;
+        velocity = __vnmsubfp(jac->mass[0], splat(&correction), velocity);
+        after = velocity.y * velocity.y + velocity.z * velocity.z;
+        impulse.x = normal + __fsqrts((float)__fsel(after - before, before, after)) * contact->extraFriction *
+                                 jac->mass[0].w;
+        if (impulse.x > limit) {
+            impulse.x = limit;
+            *pLimited = 1;
+        }
+    }
+    fn_830B16E8(jac, &impulse, a, b);
+    return impulse.x;
 }

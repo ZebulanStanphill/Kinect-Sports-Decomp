@@ -1,138 +1,85 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_825E5540();
-extern int fn_825E6FA0();
-extern int fn_825E97C0();
-extern int fn_825EB010();
-extern int fn_825EB260();
-extern void fn_825EB400(unsigned int, __vector4);
-extern void fn_825EB540();
-extern void fn_825EC130();
-extern double fn_828094D0();
-extern float lbl_821916FC;
-extern double lbl_821954B0;
-extern float ltcg_pool_0_0f;
-
-__vector4 fn_825EAE38(unsigned int r3)
+static __forceinline __vector4 VectorSet(float x, float y, float z, float w)
 {
-    __declspec(align(16)) unsigned char stack_buf[304];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r4, r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    double f0, f1, f7, f13, f30, f31;
-    __vector4 v0, v1, v9, v12, v13;
+    __vector4 v0, v1, v2, v3;
 
-    *(double *)((stack + (-56))) = (double)(f30);
-    *(double *)((stack + (-48))) = (double)(f31);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r9 = (unsigned int)&lbl_821954B0;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    r31 = r3;
-    r10 = (r10 << 9);
-    r30 = (unsigned int)&lbl_821954B0;
-    r11 = r10 + r11;
-    f0 = (double)(*(const float *)(((char *)(r30) + (60))));
-    f13 = (double)(*(const float *)(((char *)(r11) + (352))));
-    f0 = (double)(float)(f13 * f0);
-    f13 = (double)(*(const double *)(((char *)(r30) + (112))));
-    f0 = (f0 * f13);
-    f31 = ((double)(float)(f0));
-    f1 = f31;
-    f1 = fn_828094D0();
-    f0 = (double)(*(const float *)(((char *)(r30) + (2272))));
-    f30 = f1;
-    f1 = f0;
-    f1 = fn_828094D0();
-    f0 = (double)(*(const float *)(((char *)(r30) + (2276))));
-    f13 = (double)(float)(f30 / f1);
-    f0 = (double)(float)(f31 * f0);
-    *(float *)(((char *)(r31) + (56))) = (float)(f13);
-    *(float *)(((char *)(r31) + (60))) = (float)(f0);
-    r3 = r31;
-    r3 = (unsigned int)fn_825EB010(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r3 = r11 + (8);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r3 = (unsigned int)fn_825E6FA0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r11 = r11 + (1);
-    r11 = (r11 << 2);
-    r29 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    if (((int)(r29) <= (int)(0))) goto L_825EAF78;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    r30 = 0;
-    r11 = (unsigned int)&ltcg_pool_0_0f;
-    v9 = __lvlx((const void *)(r11), (int)(0));
-    r11 = (unsigned int)&lbl_821916FC;
-    f7 = (double)(*(const float *)((&lbl_821916FC)));
-L_825EAEFC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r10 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r8 = ((unsigned int)stack) + (80);
-    r11 = r11 + (3);
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r7 = ((unsigned int)stack) + (84);
-    r11 = (r11 << 2);
-    r6 = ((unsigned int)stack) + (96);
-    r4 = ((unsigned int)stack) + (96);
-    r28 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r9))));
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r28) + (int)(r30))));
-    r5 = r11 + (16);
-    f0 = (double)(*(const float *)(((char *)(r11) + (32))));
-    f0 = (double)(float)(f0 * f7);
-    *(float *)((stack + (80))) = (float)(f0);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    v0 = __vrlimi(v0, v9, 0x4, 3);
-    *(float *)((stack + (80))) = (float)(f0);
-    *(float *)((stack + (84))) = (float)(f0);
-    v13 = __lvlx((const void *)(r8), (int)(0));
-    v12 = __lvlx((const void *)(r7), (int)(0));
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v12 = __vrlimi(v12, v0, 0x3, 2);
-    *(__vector4 *)(r6) = v12;
-    r3 = (unsigned int)fn_825E5540(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r28) + (int)(r30))));
-    r29 = r29 + (-1);
-    r30 = r30 + (24);
-    *(unsigned int *)(((char *)(r11) + (116))) = (unsigned int)(r3);
-    if (((r29) != (0))) goto L_825EAEFC;
-L_825EAF78:
-    r4 = 0;
-    r3 = r31;
-    fn_825EC130(r3, r4);
-    r4 = 1;
-    r3 = r31;
-    fn_825EC130(r3, r4);
-    r4 = 2;
-    r3 = r31;
-    fn_825EC130(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (3232))));
-    if (((r11) == (0))) goto L_825EAFB8;
-    r4 = 3;
-    r3 = r31;
-    fn_825EC130(r3, r4);
-L_825EAFB8:
-    r3 = r31;
-    fn_825EB540(r3);
-    r3 = r31;
-    r3 = (unsigned int)fn_825EB260(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r9 = 64;
-    r10 = (r10 << 9);
-    r3 = r31;
-    r11 = r10 + r11;
-    v1 = *(const __vector4 *)(((const char *)(r11) + (64)));
-    fn_825EB400(r3, v1);
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (52))));
-    r3 = (unsigned int)fn_825E97C0(r3, r4, r5);
-    f30 = (double)(*(const double *)((stack + (-56))));
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return v1;
+    v0 = __lvlx(&x, 0);
+    v1 = __lvlx(&y, 0);
+    v2 = __lvlx(&z, 0);
+    v3 = __lvlx(&w, 0);
+    v0 = __vrlimi(v0, v1, 0x4, 3);
+    v2 = __vrlimi(v2, v3, 0x4, 3);
+    v0 = __vrlimi(v0, v2, 0x3, 2);
+    return v0;
+}
+
+typedef struct {
+    char pad[0x10];
+    __vector4 position;
+    float size;
+    char pad24[0x50];
+    unsigned handle;
+} Item;
+
+typedef struct {
+    Item *item;
+    char pad[20];
+} Entry;
+
+typedef struct {
+    char pad[0x40];
+    __vector4 origin;
+    char pad50[0x110];
+    float degrees;
+    char pad164[0x9c];
+} View;
+
+typedef struct {
+    int pad;
+    View *views;
+    int *table;
+    void *data;
+    int index;
+    char pad14[0x1c];
+    void *owner, *target;
+    float ratio, scale;
+} State;
+
+extern float fn_828094D0(float);
+extern void fn_825EB010(State *);
+extern void fn_825E6FA0(void *, void *, void *);
+extern unsigned fn_825E5540(void *, __vector4 *, __vector4 *);
+extern void fn_825EC130(State *, int);
+extern void fn_825EB540(State *);
+extern void fn_825EB260(State *);
+extern void fn_825EB400(State *, __vector4);
+extern void fn_825E97C0(void *, int *, View *, int);
+
+void fn_825EAE38(State *self)
+{
+    int i, n;
+    float angle = (float)(self->views[self->index].degrees * 0.017453292f * 0.5);
+    float tangent = fn_828094D0(angle);
+    self->ratio = tangent / fn_828094D0(0.47996557f);
+    self->scale = angle * 2.0834827f;
+    fn_825EB010(self);
+    fn_825E6FA0((char *)self->views + 8, self->data, self->owner);
+    n = self->table[self->index + 1];
+    for (i = 0; i < n; i++) {
+        Entry *entries = (Entry *)self->table[self->index + 3];
+        Item *item = entries[i].item;
+        float size = item->size * 2.0f;
+        __vector4 extent = VectorSet(size, size, size, 0.0f);
+        entries[i].item->handle = fn_825E5540(self->owner, &extent, &item->position);
+    }
+    fn_825EC130(self, 0);
+    fn_825EC130(self, 1);
+    fn_825EC130(self, 2);
+    if (*(int *)((char *)self->views + 0xca0))
+        fn_825EC130(self, 3);
+    fn_825EB540(self);
+    fn_825EB260(self);
+    fn_825EB400(self, self->views[self->index].origin);
+    fn_825E97C0(self->target, self->table, self->views, self->index);
 }

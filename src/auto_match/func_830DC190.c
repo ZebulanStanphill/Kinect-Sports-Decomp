@@ -1,30 +1,29 @@
+// WMV inverse transform for an 8 by 4 block of signed 16-bit coefficients.
 #include "xdk/vectorintrinsics.h"
 
-__vector4 fn_830DC190(unsigned int r3, unsigned int r4)
+void fn_830DC190(const __vector4 *src, __vector4 *dst)
 {
-    unsigned int r9, r10, r11;
-    __vector4 v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v24, v25, v26, v27, v28, v29, v30, v31, v69, v72;
+    __vector4 v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, evenMask, oddMask, v16, v17, v18, v19,
+        v24, v25, v26, v27, v28, v29, v30, v31;
 
-    r11 = 48;
-    v1 = *(const __vector4 *)(r3);
-    r10 = 32;
+    // Eight-point transform of the even and odd coefficients packed into opposite halves.
+    v1 = src[0];
     v30 = __vspltish(0x2);
     v13 = __vspltish(0x3);
-    r9 = 16;
     v5 = __vsldoi(v1, v1, 8);
-    v14 = v69;
+    evenMask = __VMXGetReg(69);
     v31 = __vspltish(0x4);
-    v15 = v72;
-    v3 = *(const __vector4 *)(((const char *)(r11) + (int)(r3)));
+    oddMask = __VMXGetReg(72);
+    v3 = src[3];
     v29 = __vspltish(0x1);
-    v2 = *(const __vector4 *)(((const char *)(r10) + (int)(r3)));
+    v2 = src[2];
     v25 = __vslh(v1, v30);
     v6 = __vsldoi(v3, v3, 8);
     v24 = __vslh(v2, v30);
     v7 = __vsldoi(v2, v2, 8);
     v2 = __vslh(v2, v13);
     v26 = __vslh(v5, v29);
-    v4 = *(const __vector4 *)(((const char *)(r9) + (int)(r3)));
+    v4 = src[1];
     v11 = __vslh(v5, v30);
     v12 = __vaddshs(v5, v6);
     v8 = __vsldoi(v4, v4, 8);
@@ -91,6 +90,8 @@ __vector4 fn_830DC190(unsigned int r3, unsigned int r4)
     v9 = __vsubuhm(v9, v4);
     v4 = __vaddshs(v1, v3);
     v1 = __vsubuhm(v1, v3);
+
+    // Combine the halves and shift each row by three.
     v24 = __vaddshs(v8, v5);
     v31 = __vsubuhm(v8, v5);
     v25 = __vaddshs(v4, v10);
@@ -110,6 +111,8 @@ __vector4 fn_830DC190(unsigned int r3, unsigned int r4)
     v24 = __vsrah(v24, v13);
     v25 = __vsrah(v25, v13);
     v27 = __vsrah(v27, v13);
+
+    // Transpose the rows with the permutation masks held in v69 and v72.
     v18 = __vmrghh(v28, v29);
     v19 = __vmrghh(v30, v31);
     v30 = __vspltish(0x8);
@@ -121,10 +124,12 @@ __vector4 fn_830DC190(unsigned int r3, unsigned int r4)
     v13 = __vspltish(0x4);
     v24 = __vmrghw(v16, v17);
     v25 = __vmrglw(v16, v17);
-    v5 = __vperm(v24, v28, v15);
-    v4 = __vperm(v24, v28, v14);
-    v6 = __vperm(v25, v29, v14);
-    v7 = __vperm(v25, v29, v15);
+    v5 = __vperm(v24, v28, oddMask);
+    v4 = __vperm(v24, v28, evenMask);
+    v6 = __vperm(v25, v29, evenMask);
+    v7 = __vperm(v25, v29, oddMask);
+
+    // Four-point transform with a rounding bias of 32.
     v26 = __vslh(v5, v11);
     v30 = __vslh(v5, v13);
     v3 = __vsubuhm(v4, v6);
@@ -153,9 +158,8 @@ __vector4 fn_830DC190(unsigned int r3, unsigned int r4)
     v13 = __vsrah(v13, v9);
     v11 = __vsrah(v11, v9);
     v12 = __vsrah(v12, v9);
-    *(__vector4 *)(r4) = v10;
-    *(__vector4 *)(((const char *)(r11) + (int)(r4))) = v13;
-    *(__vector4 *)(((const char *)(r9) + (int)(r4))) = v11;
-    *(__vector4 *)(((const char *)(r10) + (int)(r4))) = v12;
-    return v1;
+    dst[0] = v10;
+    dst[3] = v13;
+    dst[1] = v11;
+    dst[2] = v12;
 }

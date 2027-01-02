@@ -1,165 +1,107 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82FEF800();
-extern int fn_82FEFD50();
-extern int fn_82FF1DC0();
-extern int fn_8301F370();
-extern int fn_83025288();
-extern int fn_83027BC0();
-extern unsigned int lbl_8217C380[];
-extern float lbl_831BC804;
-extern float lbl_831BC808;
+typedef unsigned char Bool;
 
-void fn_8301CD48(unsigned int r3, unsigned int r4)
+typedef struct {
+    char pad[0x160];
+    float gains[2];
+} Voice;
+
+typedef struct {
+    char pad[0x24];
+    unsigned format;
+} Sound;
+typedef struct Context Context;
+
+typedef struct {
+    void *pad[9];
+    void (*getGains)(Context *, float *);
+} VTable;
+
+struct Context {
+    VTable *vt;
+    char pad[0x68];
+    Sound *sound;
+    char pad70[0x6a];
+    Bool flags;
+};
+
+typedef struct {
+    int mode, count;
+    char rest[40];
+} Params;
+
+typedef struct {
+    char pad[0x2e];
+    unsigned short flags;
+} Bus;
+
+typedef struct {
+    __vector4 volumes[4];
+} Gains;
+
+extern __vector4 lbl_8217C380;
+extern float lbl_831BC804, lbl_831BC808;
+extern void fn_82FF1DC0(Context *, Params *);
+extern void *fn_82FEF800(unsigned *, Context *);
+extern Bool fn_83025288(void *);
+extern void fn_8301F370(Context *, float *, Params *, unsigned, Gains *, Gains *, float *, Bool);
+extern Bus *fn_82FEFD50(Context *);
+extern void fn_83027BC0(Bus *, Context *, Gains *);
+
+#define CHECK_SILENCE(group)                                                                                 \
+    do {                                                                                                     \
+        Gains *g = (group);                                                                                  \
+        unsigned a, b;                                                                                       \
+        __vector4 limit = __vspltw(__lvlx(&lbl_831BC804, 0), 0);                                             \
+        __vector4 v = g->volumes[1];                                                                         \
+        __vcmpgtfpR(g->volumes[0], limit, &a);                                                               \
+        __vcmpgtfpR(__vperm(v, v, lbl_8217C380), limit, &b);                                                 \
+        result = (a & b & 32) != 0;                                                                          \
+    } while (0)
+
+Bool fn_8301CD48(Voice *self, Context *ctx)
 {
-    __declspec(align(16)) unsigned char stack[448];
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    double f0, f13;
-    __vector4 v0, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr;
-    unsigned int cr6;
-
-    r11 = 0;
-    r31 = r4;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    r30 = r3;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = r31;
-    r3 = (unsigned int)fn_82FF1DC0(r3, r4);
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r29 = r30 + (352);
-    r3 = r31;
-    r4 = r29;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (36))));
-    ctr = r9;
-    r3 = ((unsigned int (*)())ctr)();
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (108))));
-    if (((r8) != (1))) goto L_8301CDEC;
-    r10 = (unsigned int)&lbl_831BC808;
-    f13 = (double)(*(const float *)((r29)));
-    f0 = (double)(*(const float *)((&lbl_831BC808)));
-    if (((f13) > (f0))) goto L_8301CDDC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    r10 = ((r11) & 0x00020000u);
-    if (((r10) == (0))) goto L_8301CDCC;
-    f13 = (double)(*(const float *)(((char *)(r30) + (356))));
-    if (((f13) > (f0))) goto L_8301CDDC;
-L_8301CDCC:
-    r11 = 1;
-    r3 = (r11 & 0xFFu);
-    return;
-L_8301CDDC:
-    r11 = 0;
-    r3 = (r11 & 0xFFu);
-    return;
-L_8301CDEC:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (36))));
-    r10 = 0;
-    r11 = (r11 >> 14);
-    r9 = (r11 & 0x3FFFFu);
-    r9 = ((r9) & 0xFFFFFFF7u);
-    if (((r9) == (0))) goto L_8301CE0C;
-    r10 = 4;
-L_8301CE0C:
-    r11 = ((r11) & 0x00000008u);
-    r4 = r31;
-    r3 = ((unsigned int)stack) + (80);
-    r30 = (r11 | r10);
-    r3 = (unsigned int)fn_82FEF800(r3, r4);
-    r3 = (unsigned int)fn_83025288(r3);
-    r28 = r3;
-    r10 = r3;
-    r9 = ((unsigned int)stack) + (84);
-    r8 = ((unsigned int)stack) + (144);
-    r7 = ((unsigned int)stack) + (272);
-    r6 = r30;
-    r5 = ((unsigned int)stack) + (96);
-    r4 = r29;
-    r3 = r31;
-    r3 = (unsigned int)fn_8301F370(r3, r4, r5);
-    r10 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (218))));
-    r9 = ((r10) & 0x00000002u);
-    if (((r9) == (0))) goto L_8301CE84;
-    r3 = r31;
-    r3 = (unsigned int)fn_82FEFD50(r3, r4, r5);
-    r5 = ((unsigned int)stack) + (144);
-    r4 = r31;
-    r30 = r3;
-    r3 = (unsigned int)fn_83027BC0(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r30) + (46))));
-    r3 = ((r11 >> 9) & 0x00000001u);
-    return;
-L_8301CE84:
-    r11 = (unsigned int)&lbl_831BC804;
-    r10 = ((unsigned int)stack) + (144);
-    r9 = (unsigned int)&lbl_831BC804;
-    v62 = *(const __vector4 *)(r10);
-    v61 = __lvlx((const void *)(r9), (int)(0));
-    v63 = __vspltw(v61, 0x0);
-    v60 = __vcmpgtfpR(v62, v63, &cr6);
-    r7 = (unsigned int)&lbl_8217C380;
-    r6 = ((unsigned int)stack) + (160);
-    r5 = (unsigned int)&lbl_8217C380;
-    v62 = *(const __vector4 *)(r6);
-    v0 = *(const __vector4 *)(r5);
-    v59 = __vperm(v62, v62, v0);
-    v58 = __vcmpgtfpR(v59, v63, &cr6);
-    r3 = (r4 & r8);
-    r11 = ((r3) & 0x00000020u);
-    r10 = r11 + (-1);
-    r9 = (r3 & 0xFFu);
-    if (((r9) == (0))) goto L_8301CFE0;
-    r11 = r30;
-    r10 = 0;
-    if (((r30) == (0))) goto L_8301CF04;
-L_8301CEF0:
-    r9 = r11 + (-1);
-    r10 = r10 + (1);
-    r11 = (r9 & r11);
-    if (((r11) != (0))) goto L_8301CEF0;
-L_8301CF04:
-    r11 = (unsigned int)(1 - (int)r10);
-    r11 = (r9 & 0x1u);
-    if (((r11) == (0))) goto L_8301CF4C;
-    r10 = ((unsigned int)stack) + (208);
-    v57 = *(const __vector4 *)(r10);
-    v56 = __vcmpgtfpR(v57, v63, &cr6);
-    r8 = ((unsigned int)stack) + (224);
-    v62 = *(const __vector4 *)(r8);
-    v55 = __vperm(v62, v62, v0);
-    v54 = __vcmpgtfpR(v55, v63, &cr6);
-    r6 = (r7 & r9);
-    r5 = ((r6) & 0x00000020u);
-    r4 = r5 + (-1);
-L_8301CF4C:
-    r10 = (r3 & 0xFFu);
-    if (((r10) == (0))) goto L_8301CFE0;
-    r10 = (r28 & 0xFFu);
-    if (((r10) == (0))) goto L_8301CFE0;
-    r10 = ((unsigned int)stack) + (272);
-    v53 = *(const __vector4 *)(r10);
-    v52 = __vcmpgtfpR(v53, v63, &cr6);
-    r8 = ((unsigned int)stack) + (288);
-    v62 = *(const __vector4 *)(r8);
-    v51 = __vperm(v62, v62, v0);
-    v50 = __vcmpgtfpR(v51, v63, &cr6);
-    r6 = (r7 & r9);
-    r5 = ((r6) & 0x00000020u);
-    r4 = r5 + (-1);
-    r10 = (r3 & 0xFFu);
-    if (((r10) == (0))) goto L_8301CFE0;
-    if (((r11) == (0))) goto L_8301CFE0;
-    r11 = ((unsigned int)stack) + (336);
-    v49 = *(const __vector4 *)(r11);
-    v48 = __vcmpgtfpR(v49, v63, &cr6);
-    r9 = ((unsigned int)stack) + (352);
-    v62 = *(const __vector4 *)(r9);
-    v47 = __vperm(v62, v62, v0);
-    v46 = __vcmpgtfpR(v47, v63, &cr6);
-    r7 = (r8 & r10);
-    r6 = ((r7) & 0x00000020u);
-    r5 = r6 + (-1);
-L_8301CFE0:
-    return;
+    Params params;
+    Gains main[2], aux[2];
+    unsigned key, mask, channels, i, n;
+    float level;
+    Bool hasAux, result, multi;
+    Sound *sound;
+    params.count = 0;
+    fn_82FF1DC0(ctx, &params);
+    ctx->vt->getGains(ctx, self->gains);
+    sound = ctx->sound;
+    if (params.mode == 1) {
+        return !(self->gains[0] > lbl_831BC808 ||
+                 ((sound->format & 0x20000) && self->gains[1] > lbl_831BC808));
+    }
+    channels = sound->format >> 14;
+    mask = 0;
+    if (channels & 0x3fff7u)
+        mask = 4;
+    mask |= channels & 8;
+    hasAux = fn_83025288(fn_82FEF800(&key, ctx));
+    fn_8301F370(ctx, self->gains, &params, mask, aux, main, &level, hasAux);
+    if (ctx->flags & 2) {
+        Bus *bus = fn_82FEFD50(ctx);
+        fn_83027BC0(bus, ctx, main);
+        return (bus->flags >> 9) & 1;
+    }
+    CHECK_SILENCE(main);
+    if (result) {
+        i = mask;
+        n = 0;
+        for (; i; i = (i - 1) & i)
+            n++;
+        multi = n > 1;
+        if (multi)
+            CHECK_SILENCE(main + 1);
+        if (result && hasAux) {
+            CHECK_SILENCE(aux);
+            if (result && multi)
+                CHECK_SILENCE(aux + 1);
+        }
+    }
+    return result;
 }

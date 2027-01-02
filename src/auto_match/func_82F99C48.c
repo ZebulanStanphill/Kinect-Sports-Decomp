@@ -1,239 +1,104 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_82F64A40();
-extern float lbl_8216C63C;
-extern float lbl_8216C848;
-extern float lbl_8217BA98;
-extern unsigned int lbl_831BC660[];
-extern unsigned int lbl_831BC670[];
+__vector4 __vlogefp(__vector4 v);
 
-double fn_82F99C48(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct Dynamics_82F99C48 {
+    char pad0[0x10];
+    unsigned channels;
+    unsigned int sampleRate; /* 0x14 */
+    char pad18[0x4];
+    float smoothing;   /* 0x1c */
+    float *state;      /* 0x20 */
+    float attackTime;  /* 0x24 */
+    float attackCoef;  /* 0x28 */
+    float releaseTime; /* 0x2c */
+    float releaseCoef; /* 0x30 */
+    unsigned char processLfe;
+} Dynamics_82F99C48;
+
+typedef struct Buffer_82F99C48 {
+    float *data; /* 0x0 */
+    unsigned mask, reserved;
+    unsigned short stride;     /* 0xc */
+    unsigned short frameCount; /* 0xe */
+} Buffer_82F99C48;
+
+typedef struct Params_82F99C48 {
+    float threshold; /* 0x0 */
+    float ratio;     /* 0x4 */
+    float attack;    /* 0x8 */
+    float release;   /* 0xc */
+} Params_82F99C48;
+
+static __vector4 lbl_831BC660 = {0.1660964f, 0.1660964f, 0.1660964f, 0.1660964f};
+static const __vector4 lbl_831BC670 = {3.0103f, 3.0103f, 3.0103f, 3.0103f};
+double fn_82F64A40(double x);
+
+void fn_82F99C48(Dynamics_82F99C48 *self, Buffer_82F99C48 *buffer, const Params_82F99C48 *params)
 {
-    __declspec(align(16)) unsigned char stack_buf[400];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    double f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f30, f31;
-    __vector4 v0, v10, v11, v12, v13, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63, v125, v126, v127;
-    unsigned int ctr;
+    __vector4 threshold;
+    __vector4 slope;
+    __vector4 attack;
+    __vector4 release;
+    __vector4 gain;
+    __vector4 level;
+    __vector4 coef;
+    __vector4 scale;
+    float slopeValue;
+    float power;
+    float smoothing;
+    float mean;
+    float factor;
+    float *state;
+    float *channel[8];
+    unsigned channels, j;
+    int i;
+    float inverse;
 
-    *(double *)((stack + (-56))) = (double)(f30);
-    *(double *)((stack + (-48))) = (double)(f31);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (4))));
-    r28 = r3;
-    r30 = r4;
-    r10 = ((r11) & 0x00000008u);
-    r31 = r5;
-    if (((r10) == (0))) goto L_82F99CA8;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (52))));
-    if (((r11) != (0))) goto L_82F99CA8;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r29 = r11 + (-1);
-    goto L_82F99CAC;
-L_82F99CA8:
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (16))));
-L_82F99CAC:
-    r11 = (r29 & 0xFFFFFFFFu);
-    f13 = (double)(*(const float *)(((char *)(r31) + (4))));
-    f12 = (double)(*(const float *)(((char *)(r31) + (8))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r11);
-    f11 = (double)(*(const double *)((stack + (80))));
-    f10 = (double)(__int64)(f11);
-    r9 = ((unsigned int)stack) + (80);
-    f9 = ((double)(float)(f10));
-    r8 = (unsigned int)&lbl_8216C63C;
-    f8 = (double)(*(const float *)(((char *)(r28) + (36))));
-    f7 = (double)(float)(f13 - f0);
-    *(float *)((stack + (80))) = (float)(f7);
-    v126 = __lvlx((const void *)(r31), (int)(0));
-    v125 = __lvlx((const void *)(r9), (int)(0));
-    f31 = (double)(*(const float *)((&lbl_8216C63C)));
-    f30 = (double)(float)(f0 / f9);
-    if (((f12) == (f8))) goto L_82F99D30;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (20))));
-    *(float *)(((char *)(r28) + (36))) = (float)(f12);
-    f0 = f12;
-    f10 = (double)(*(const float *)(((char *)(r31) + (8))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
-    f13 = (double)(*(const double *)((stack + (80))));
-    f12 = (double)(__int64)(f13);
-    f11 = ((double)(float)(f12));
-    f9 = (double)(float)(f11 * f10);
-    f1 = (double)(float)(f31 / f9);
-    r3 = (unsigned int)fn_82F64A40();
-    f8 = ((double)(float)(f1));
-    *(float *)(((char *)(r28) + (40))) = (float)(f8);
-L_82F99D30:
-    r11 = 40;
-    f0 = (double)(*(const float *)(((char *)(r31) + (12))));
-    f13 = (double)(*(const float *)(((char *)(r28) + (44))));
-    v127 = __lvlx((const void *)(r28), (int)(40));
-    if (((f0) == (f13))) goto L_82F99D78;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (20))));
-    *(float *)(((char *)(r28) + (44))) = (float)(f0);
-    f13 = (double)(*(const float *)(((char *)(r31) + (12))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
-    f12 = (double)(*(const double *)((stack + (80))));
-    f11 = (double)(__int64)(f12);
-    f10 = ((double)(float)(f11));
-    f9 = (double)(float)(f10 * f13);
-    f1 = (double)(float)(f31 / f9);
-    r3 = (unsigned int)fn_82F64A40(r3);
-    f8 = ((double)(float)(f1));
-    *(float *)(((char *)(r28) + (48))) = (float)(f8);
-L_82F99D78:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (32))));
-    r9 = ((unsigned int)stack) + (96);
-    r8 = 48;
-    f8 = (double)(*(const float *)(((char *)(r28) + (28))));
-    r11 = 0;
-    v11 = __lvlx((const void *)(r10), (int)(0));
-    v59 = __lvlx((const void *)(r28), (int)(48));
-    f11 = (double)(*(const float *)(((char *)(r10) + (4))));
-    *(__vector4 *)(r9) = v11;
-    if (((r29) == (0))) goto L_82F99DCC;
-    r10 = ((unsigned int)stack) + (124);
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r30) + (12))));
-    r7 = (unsigned int)(*(const unsigned int *)((r30)));
-    ctr = r29;
-L_82F99DB4:
-    r9 = (unsigned int)((int)r8 * (int)r11);
-    r9 = (r9 << 2);
-    r11 = r11 + (1);
-    r9 = r9 + r7;
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    if (--ctr != 0) goto L_82F99DB4;
-L_82F99DCC:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r30) + (14))));
-    r30 = r11 + (-1);
-    if (((int)(r30) < (int)(0))) goto L_82F99FA0;
-    r11 = (unsigned int)&lbl_831BC660;
-    v62 = __vspltisw(-0x1);
-    r10 = (unsigned int)&lbl_831BC670;
-    v63 = __vspltisw(0x0);
-    r9 = (unsigned int)&lbl_8216C848;
-    r7 = (unsigned int)&lbl_831BC660;
-    v60 = __vslw(v62, v62);
-    r6 = (unsigned int)&lbl_831BC670;
-    f10 = (double)(*(const float *)((&lbl_8216C848)));
-    v61 = *(const __vector4 *)(r7);
-    v62 = *(const __vector4 *)(r6);
-L_82F99E0C:
-    f0 = f9;
-    r10 = 0;
-    f13 = f9;
-    f12 = f9;
-    if (((int)(r29) < (int)(2))) goto L_82F99E50;
-    r11 = ((unsigned int)stack) + (124);
-    r8 = r29 + (-1);
-L_82F99E2C:
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = r10 + (2);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r11 = (unsigned int)(((char *)(r11) + (8)));
-    f7 = (double)(*(const float *)((r7)));
-    f6 = (double)(*(const float *)((r9)));
-    f0 = (double)(float)(f7 * f7 + f0);
-    f13 = (double)(float)(f6 * f6 + f13);
-    if (((r10) < (r8))) goto L_82F99E2C;
-L_82F99E50:
-    if (((r10) >= (r29))) goto L_82F99E6C;
-    r11 = (r10 << 2);
-    r10 = ((unsigned int)stack) + (128);
-    r9 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r10))));
-    f12 = (double)(*(const float *)((r9)));
-    f12 = (double)(float)(f12 * f12);
-L_82F99E6C:
-    f0 = (double)(float)(f0 + f13);
-    r11 = ((unsigned int)stack) + (80);
-    v12 = v59;
-    r10 = ((unsigned int)stack) + (112);
-    v13 = v127;
-    r6 = 0;
-    f13 = (double)(float)(f0 + f12);
-    f12 = (double)(float)(f13 * f30 + f10);
-    f11 = (double)(float)(f11 - f12);
-    f11 = (double)(float)(f11 * f8 + f12);
-    *(float *)((stack + (80))) = (float)(f11);
-    v58 = __lvlx((const void *)(r11), (int)(0));
-    v56 = __vmulfp(v57, v62);
-    v55 = __vsubfp(v126, v56);
-    v0 = __vmaxfp(v55, v63);
-    v54 = __vsubfp(v0, v11);
-    v10 = __vsubfp(v11, v0);
-    v11 = __vcmpgefp(v54, v63);
-    v11 = __vsel(v13, v12, v11);
-    v11 = __vmaddfp(v11, v10, v0);
-    v53 = __vxor(v11, v60);
-    v52 = __vmulfp(v53, v125);
-    v51 = __vmulfp(v52, v61);
-    v50 = __vexptefp(v51);
-    *(__vector4 *)(r10) = v50;
-    f0 = (double)(*(const float *)((stack + (112))));
-    if (((int)(r29) < (int)(4))) goto L_82F99F54;
-    r11 = ((unsigned int)stack) + (124);
-    r31 = r29 + (-3);
-L_82F99EE8:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r6 = r6 + (4);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r5 = r10 + (4);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r4 = r9 + (4);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r5);
-    r3 = r8 + (4);
-    f13 = (double)(*(const float *)((r10)));
-    r5 = r7 + (4);
-    f12 = (double)(float)(f13 * f0);
-    *(float *)((r10)) = (float)(f12);
-    f7 = (double)(*(const float *)((r9)));
-    f6 = (double)(float)(f7 * f0);
-    *(float *)((r9)) = (float)(f6);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r4);
-    f5 = (double)(*(const float *)((r8)));
-    f4 = (double)(float)(f5 * f0);
-    *(float *)((r8)) = (float)(f4);
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r3);
-    f3 = (double)(*(const float *)((r7)));
-    f2 = (double)(float)(f3 * f0);
-    *(float *)((r7)) = (float)(f2);
-    *(unsigned int *)(((char *)(r11) + (16))) = (unsigned int)(r5);
-    r11 = (unsigned int)(((char *)(r11) + (16)));
-    if (((r6) < (r31))) goto L_82F99EE8;
-L_82F99F54:
-    if (((r6) >= (r29))) goto L_82F99F90;
-    r10 = (r6 << 2);
-    r11 = ((unsigned int)stack) + (128);
-    r9 = r29 - r6;
-    r11 = r10 + r11;
-    r11 = r11 + (-4);
-    ctr = r9;
-L_82F99F74:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r9 = r10 + (4);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r9);
-    r11 = (unsigned int)(((char *)(r11) + (4)));
-    f13 = (double)(*(const float *)((r10)));
-    f12 = (double)(float)(f13 * f0);
-    *(float *)((r10)) = (float)(f12);
-    if (--ctr != 0) goto L_82F99F74;
-L_82F99F90:
-    r30 = r30 + (-1);
-    if (((int)(r30) >= (int)(0))) goto L_82F99E0C;
-    r11 = ((unsigned int)stack) + (96);
-    *(__vector4 *)(r11) = v11;
-L_82F99FA0:
-    r11 = (unsigned int)&lbl_8217BA98;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (32))));
-    f13 = (double)(*(const float *)((stack + (96))));
-    f0 = (double)(*(const float *)((&lbl_8217BA98)));
-    f12 = (double)(float)(f11 + f0);
-    f11 = (double)(float)(f12 - f0);
-    *(float *)(((char *)(r10) + (4))) = (float)(f11);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (32))));
-    *(float *)((r9)) = (float)(f13);
-    f30 = (double)(*(const double *)((stack + (-56))));
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return f1;
+    if ((buffer->mask & 8) && !self->processLfe)
+        channels = self->channels - 1;
+    else
+        channels = self->channels;
+    inverse = 1.0f / (float)channels;
+    threshold = __lvlx(params, 0);
+    slopeValue = params->ratio - 1.0f;
+    slope = __lvlx(&slopeValue, 0);
+    if (params->attack != self->attackTime) {
+        self->attackTime = params->attack;
+        self->attackCoef = (float)fn_82F64A40((-2.2f) / ((float)self->sampleRate * params->attack));
+    }
+    attack = __lvlx(&self->attackCoef, 0);
+    if (params->release != self->releaseTime) {
+        self->releaseTime = params->release;
+        self->releaseCoef = (float)fn_82F64A40((-2.2f) / ((float)self->sampleRate * params->release));
+    }
+    state = self->state;
+    smoothing = self->smoothing;
+    gain = __lvlx(state, 0);
+    release = __lvlx(&self->releaseCoef, 0);
+    power = state[1];
+    for (j = 0; j < channels; j++)
+        channel[j] = buffer->data + buffer->stride * j;
+    for (i = buffer->frameCount - 1; i >= 0; i--) {
+        float sum = 0.0f;
+        for (j = 0; j < channels; j++) {
+            float x = *channel[j];
+            sum += x * x;
+        }
+        mean = sum * inverse + 1.0e-25f;
+        power = (power - mean) * smoothing + mean;
+        level = __vmaxfp(__vsubfp(threshold, __vmulfp(__vlogefp(__lvlx(&power, 0)), lbl_831BC670)),
+                         __vspltisw(0));
+        coef = __vsel(attack, release, __vcmpgefp(__vsubfp(level, gain), __vspltisw(0)));
+        gain = __vaddfp(__vmulfp(coef, __vsubfp(gain, level)), level);
+        scale = __vexptefp(
+            __vmulfp(__vmulfp(__vxor(gain, __vslw(__vspltisw(-1), __vspltisw(-1))), slope), lbl_831BC660));
+        factor = scale.x;
+        for (j = 0; j < channels; j++) {
+            float *p = channel[j]++;
+            *p = *p * factor;
+        }
+    }
+    self->state[1] = (power + 1.0e-18f) - 1.0e-18f;
+    self->state[0] = gain.x;
 }

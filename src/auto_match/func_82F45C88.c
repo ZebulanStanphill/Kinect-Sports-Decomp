@@ -1,136 +1,68 @@
 #include "xdk/vectorintrinsics.h"
 
-__vector4 __vsububm(__vector4 a, __vector4 b);
-__vector4 __vsubsbs(__vector4 a, __vector4 b);
-
+__vector4 __vsububm(__vector4, __vector4);
+__vector4 __vsubsbs(__vector4, __vector4);
+__vector4 __vsrab(__vector4, __vector4);
+__vector4 __vaddubm(__vector4, __vector4);
+__vector4 __vrlh(__vector4, __vector4);
 extern float lbl_8324D79C;
 
-__vector4 fn_82F45C88(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6, __vector4 v7, __vector4 v8)
-{
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    double f0;
-    __vector4 v0, v9, v10, v11, v12, v13, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr;
+typedef union {
+    __vector4 v;
+    unsigned char bytes[16];
+    unsigned short words[8];
+} Block;
 
-    r9 = (r4 << 1);
-    v12 = __vspltisb(0x7);
-    r8 = (r7 << 1);
-    v11 = __vspltisb(0x8);
-    r11 = 4;
-    v10 = __vspltish(0x4);
-    v0 = __vspltisb(0x0);
-    r9 = r4 + r9;
-    r10 = 0;
-    *(unsigned int *)((stack + (-88))) = (unsigned int)(r4);
-    r30 = (r4 << 1);
-    *(unsigned int *)((stack + (-84))) = (unsigned int)(r9);
-    r29 = r7 + r8;
-    *(unsigned int *)((stack + (-96))) = (unsigned int)(r10);
-    r28 = (r7 << 1);
-    *(unsigned int *)((stack + (-80))) = (unsigned int)(r10);
-    r27 = 32;
-    v13 = __vslb(v12, v12);
-    r6 = r5 + r6;
-    r8 = (r4 << 2);
-    r31 = 16;
-    *(unsigned int *)((stack + (-92))) = (unsigned int)(r30);
-    v9 = v0;
-    *(unsigned int *)((stack + (-76))) = (unsigned int)(r28);
-    *(unsigned int *)((stack + (-72))) = (unsigned int)(r7);
-    ctr = r11;
-    *(unsigned int *)((stack + (-68))) = (unsigned int)(r29);
-    r9 = (r7 << 2);
-    *(unsigned char *)((stack + (-49))) = (unsigned char)(r27);
-    r5 = ((unsigned int)stack) + (-96);
-    r4 = ((unsigned int)stack) + (-80);
-L_82F45D14:
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r4))));
-    r7 = (unsigned int)(*(const unsigned int *)(((const char *)(r10) + (int)(r5))));
-    r10 = r10 + (4);
-    r11 = r11 + r6;
-    r7 = r7 + r3;
-    v63 = *(const __vector4 *)(((const char *)(r11) + (int)(r31)));
-    v62 = *(const __vector4 *)(r11);
-    v6 = __lvsl((const void *)(r11), (int)(0));
-    r11 = r9 + r11;
-    v5 = *(const __vector4 *)(r7);
-    r7 = r8 + r7;
-    v4 = __vperm(v62, v63, v6);
-    v3 = __vsububm(v5, v13);
-    v61 = *(const __vector4 *)(((const char *)(r11) + (int)(r31)));
-    v2 = __vsububm(v4, v13);
-    v60 = *(const __vector4 *)(r11);
-    v1 = __lvsl((const void *)(r11), (int)(0));
-    r11 = r9 + r11;
-    v31 = *(const __vector4 *)(r7);
-    r7 = r8 + r7;
-    v30 = __vperm(v60, v61, v1);
-    v29 = __vsububm(v31, v13);
-    v11 = __vsubsbs(v3, v2);
-    v59 = *(const __vector4 *)(((const char *)(r11) + (int)(r31)));
-    v58 = *(const __vector4 *)(r11);
-    v28 = __vsububm(v30, v13);
-    v6 = __lvsl((const void *)(r11), (int)(0));
-    v5 = *(const __vector4 *)(r7);
-    r11 = r9 + r11;
-    v4 = __vperm(v58, v59, v6);
-    v3 = __vsububm(v5, v13);
-    v2 = __vsubsbs(v29, v28);
-    v1 = *(const __vector4 *)(((const char *)(r8) + (int)(r7)));
-    v31 = __vxor(v11, v10);
-    v30 = __vsububm(v1, v13);
-    v29 = __vsububm(v4, v13);
-    v57 = *(const __vector4 *)(((const char *)(r11) + (int)(r31)));
-    v56 = *(const __vector4 *)(r11);
-    v11 = __vsubsbs(v31, v10);
-    v6 = __lvsl((const void *)(r11), (int)(0));
-    v5 = __vsubsbs(v3, v29);
-    v4 = __vperm(v56, v57, v6);
-    v3 = __vmrglb(v0, v11);
-    v1 = __vmrghb(v0, v11);
-    v11 = v2;
-    v31 = __vsububm(v4, v13);
-    v30 = __vsubsbs(v30, v31);
-    v29 = __vadduhm(v1, v3);
-    v28 = __vxor(v11, v10);
-    v9 = __vadduhm(v9, v29);
-    v11 = __vsubsbs(v28, v10);
-    v27 = __vmrglb(v0, v11);
-    v26 = __vmrghb(v0, v11);
-    v11 = v5;
-    v25 = __vadduhm(v26, v27);
-    v24 = __vxor(v11, v10);
-    v9 = __vadduhm(v9, v25);
-    v11 = __vsubsbs(v24, v10);
-    v23 = __vmrglb(v0, v11);
-    v22 = __vmrghb(v0, v11);
-    v11 = v30;
-    v21 = __vadduhm(v22, v23);
-    v20 = __vxor(v11, v10);
-    v9 = __vadduhm(v9, v21);
-    v11 = __vsubsbs(v20, v10);
-    v19 = __vmrglb(v0, v11);
-    v18 = __vmrghb(v0, v11);
-    v17 = __vadduhm(v18, v19);
-    v9 = __vadduhm(v9, v17);
-    if (--ctr != 0) goto L_82F45D14;
-    v0 = __vslo(v9, v7);
-    r11 = ((unsigned int)stack) + (-64);
-    r10 = (unsigned int)&lbl_8324D79C;
-    r8 = ((unsigned int)stack) + (-80);
-    v0 = __vadduhm(v9, v0);
-    r7 = ((unsigned int)stack) + (-80);
-    v55 = *(const __vector4 *)(r11);
-    f0 = (double)(*(const float *)((&lbl_8324D79C)));
-    f0 = (double)(float)(f0 + f13);
-    *(float *)((&lbl_8324D79C)) = (float)(f0);
-    v0 = __vadduhm(v0, v13);
-    v12 = __vslo(v0, v8);
-    *(__vector4 *)(r8) = v0;
-    v11 = __vadduhm(v0, v12);
-    *(__vector4 *)(r7) = v11;
-    r3 = (unsigned int)(*(const unsigned short *)((stack + (-80))));
-    return v1;
+/* Load a reference row at an arbitrary byte boundary, then compare signed samples. */
+#define DIFFERENCE(a, b)                                                                                     \
+    __vsubsbs(                                                                                               \
+        __vsububm(*(const __vector4 *)(a), bias),                                                            \
+        __vsububm(__vperm(*(const __vector4 *)(b), *(const __vector4 *)((b) + 16), __lvsl(b, 0)), bias))
+#define ACCUMULATE(d)                                                                                        \
+    do {                                                                                                     \
+        __vector4 sign = __vsrab(d, seven);                                                                  \
+        __vector4 magnitude = __vsubsbs(__vxor(d, sign), sign);                                              \
+        sum = __vadduhm(sum, __vadduhm(__vmrghb(zero, magnitude), __vmrglb(zero, magnitude)));               \
+    } while (0)
+
+unsigned fn_82F45C88(const unsigned char *src, int pitch, const unsigned char *base, int offset, int stride)
+{
+    __vector4 seven = __vspltisb(7);
+    __vector4 bias = __vslb(seven, seven);
+    __vector4 shift16 = __vaddubm(__vspltisb(8), __vspltisb(8));
+    __vector4 four = __vspltish(4);
+    __vector4 shift64 = __vrlh(four, four);
+    __vector4 zero = __vspltisb(0);
+    __vector4 sum = zero;
+    Block shift, result;
+    int rows[4] = {0, 2 * pitch, pitch, 3 * pitch};
+    int refs[4] = {0, 2 * stride, stride, 3 * stride};
+    const unsigned char *ref = base + offset;
+    int i;
+    shift.bytes[15] = 32;
+    for (i = 0; i < 4; i++) {
+        const unsigned char *a = src + rows[i];
+        const unsigned char *b = ref + refs[i];
+        __vector4 d0, d1, d2, d3;
+        d0 = DIFFERENCE(a, b);
+        a += 4 * pitch;
+        b += 4 * stride;
+        d1 = DIFFERENCE(a, b);
+        a += 4 * pitch;
+        b += 4 * stride;
+        d2 = DIFFERENCE(a, b);
+        a += 4 * pitch;
+        b += 4 * stride;
+        d3 = DIFFERENCE(a, b);
+        ACCUMULATE(d0);
+        ACCUMULATE(d1);
+        ACCUMULATE(d2);
+        ACCUMULATE(d3);
+    }
+    sum = __vadduhm(sum, __vslo(sum, shift64));
+    sum = __vadduhm(sum, __vslo(sum, shift.v));
+    result.v = sum;
+    result.v = __vadduhm(result.v, __vslo(result.v, shift16));
+    lbl_8324D79C += 1.0f;
+    return result.words[0];
 }

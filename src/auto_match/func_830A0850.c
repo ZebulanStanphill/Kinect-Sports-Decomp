@@ -1,204 +1,159 @@
+// Build one angular motor row, unwrapping the current angle against the runtime limit.
 #include "xdk/vectorintrinsics.h"
 
-extern float fn_82CECE68();
-extern int fn_830A6E50();
-extern float lbl_82015468;
-extern unsigned int lbl_8209AB20[];
-extern unsigned int lbl_82132D10[];
-extern unsigned int lbl_82187DE0[];
+typedef __vector4 Vec;
 
-__vector4 fn_830A0850(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
+typedef struct {
+    Vec col[3];
+} Rotation;
+
+typedef struct {
+    char pad[0x30];
+    Vec inverseMass;
+    Vec center;
+    Rotation coreFromWorld;
+} Body;
+
+typedef struct {
+    float impulse, internal;
+} Result;
+
+typedef struct {
+    float step, substep, invSubstep;
+    char padC[0x24];
+    const Body *a, *b;
+    const Rotation *frameA, *frameB;
+    char pad40[0xc];
+    Result *runtime;
+} Query;
+
+typedef struct {
+    float virtualMass;
+    const Query *stepInfo;
+    Result last;
+    float deltaTarget, error;
+} MotorInput;
+
+typedef struct {
+    float position, velocity, maxForce, minForce, tau, damping;
+} MotorOutput;
+
+typedef struct {
+    Vec angularA, angularB;
+    float maximum, minimum, velocity, tau, damping;
+    char pad34[12];
+} Schema;
+
+typedef struct {
+    Schema *current;
+} Output;
+
+extern const Vec lbl_82132D10, lbl_8209AB20;
+extern float fn_82CECE68(float, float);
+extern void fn_830A6E50(const void *, const MotorInput *, MotorOutput *);
+
+static __forceinline float scalar(Vec v)
 {
-    __declspec(align(16)) unsigned char stack[256];
-    unsigned int r8, r9, r10, r11, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31;
+    float s;
+    __stvewx(v, &s, 0);
+    return s;
+}
 
-    r10 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (4))));
-    r31 = r3;
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (6))));
-    r30 = r4;
-    r9 = (unsigned int)(short)r10;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (76))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (16))));
-    r8 = (unsigned int)(short)r8;
-    r26 = r5;
-    r29 = r7;
-    r24 = r4 + (76);
-    r22 = r9 + r11;
-    r28 = r8 + r11;
-    if (((r10) == (0))) goto L_830A0B64;
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (2))));
-    if (((r11) == (0))) goto L_830A0B64;
-    r11 = (unsigned int)&lbl_82187DE0;
-    r9 = (unsigned int)(*(const unsigned char *)(((char *)(r3) + (3))));
-    r23 = r10;
-    r11 = (unsigned int)&lbl_82187DE0;
-    r8 = ((unsigned int)stack) + (84);
-    r7 = r11 + (1);
-    r5 = r11 + (2);
-    r4 = ((unsigned int)stack) + (80);
-    r11 = r11 + r6;
-    r10 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r7))));
-    r27 = r3 + (3);
-    r9 = (unsigned int)(*(const unsigned char *)(((const char *)(r9) + (int)(r5))));
-    r10 = r10 + r26;
-    r9 = r9 + r6;
-    v0 = *(const __vector4 *)(r10);
-    v13 = *(const __vector4 *)(r9);
-    v12 = __vmsum3fp(v13, v0);
-    v11 = __vpermwi(v13, 135);
-    v10 = __vpermwi(v13, 99);
-    __stvewx(v12, (void *)(r8), (int)(0));
-    v9 = *(const __vector4 *)(r11);
-    v8 = __vpermwi(v9, 99);
-    v7 = __vpermwi(v9, 135);
-    v6 = __vmulfp(v11, v8);
-    v5 = __vmulfp(v10, v7);
-    v4 = __vsubfp(v5, v6);
-    v3 = __vmsum3fp(v4, v0);
-    __stvewx(v3, (void *)(r4), (int)(0));
-    f2 = (double)(*(const float *)((stack + (80))));
-    f1 = (double)(*(const float *)((stack + (84))));
-    f1 = fn_82CECE68(f1, f2);
-    r3 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (8))));
-    r11 = (unsigned int)(short)r3;
-    if (((r11) == (0))) goto L_830A0994;
-    r10 = (unsigned int)(*(const unsigned int *)((r24)));
-    r7 = r11 + r10;
-    r6 = (unsigned int)&lbl_82015468;
-    f12 = (double)(*(const float *)(((char *)(r7) + (4))));
-    f0 = (double)(float)(f12 * f0);
-    f12 = (double)(*(const float *)((&lbl_82015468)));
-    f11 = (double)(float)(f0 - f1);
-    if (((f11) <= (f13))) goto L_830A0978;
-L_830A0968:
-    f1 = (double)(float)(f1 + f12);
-    f11 = (double)(float)(f0 - f1);
-    if (((f11) > (f13))) goto L_830A0968;
-L_830A0978:
-    f11 = (double)(float)(f1 - f0);
-    if (((f11) <= (f13))) goto L_830A0994;
-L_830A0984:
-    f1 = (double)(float)(f1 - f12);
-    f11 = (double)(float)(f1 - f0);
-    if (((f11) > (f13))) goto L_830A0984;
-L_830A0994:
-    r11 = (unsigned int)(*(const unsigned char *)((r22)));
-    if (((r11) != (0))) goto L_830A09A4;
-    *(float *)((r28)) = (float)(f1);
-L_830A09A4:
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (48))));
-    r7 = 16;
-    r5 = (unsigned int)(*(const unsigned char *)((r27)));
-    r11 = r9 + (80);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (52))));
-    r25 = 32;
-    r21 = (unsigned int)(*(const unsigned int *)((r29)));
-    r4 = (unsigned int)&lbl_8209AB20;
-    *(float *)((stack + (104))) = (float)(f0);
-    r6 = r10 + r26;
-    *(float *)((stack + (108))) = (float)(f0);
-    r3 = (unsigned int)&lbl_8209AB20;
-    v0 = *(const __vector4 *)(r11);
-    r10 = r8 + (80);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    r27 = 48;
-    v10 = *(const __vector4 *)(((const char *)(r11) + (32)));
-    r11 = (unsigned int)&lbl_82132D10;
-    v8 = *(const __vector4 *)(r6);
-    v7 = __vspltw(v8, 0x0);
-    v12 = __vmulfp(v0, v7);
-    v11 = __vspltw(v8, 0x1);
-    v9 = __vspltw(v8, 0x2);
-    v0 = *(const __vector4 *)(r3);
-    v6 = __vxor(v8, v0);
-    r6 = (unsigned int)&lbl_82132D10;
-    r11 = ((unsigned int)stack) + (84);
-    v5 = __vspltw(v6, 0x0);
-    r5 = ((unsigned int)stack) + (128);
-    v8 = __vspltw(v6, 0x1);
-    r4 = ((unsigned int)stack) + (96);
-    v0 = __vspltw(v6, 0x2);
-    r3 = r23;
-    v13 = __vmaddfp(v13, v11, v12);
-    v13 = __vmaddfp(v10, v9, v13);
-    *(__vector4 *)(r21) = v13;
-    v12 = *(const __vector4 *)(((const char *)(r10) + (16)));
-    v13 = *(const __vector4 *)(((const char *)(r10) + (32)));
-    v4 = *(const __vector4 *)(r10);
-    v11 = __vmulfp(v4, v5);
-    v12 = __vmaddfp(v12, v8, v11);
-    v3 = *(const __vector4 *)(r21);
-    v0 = __vmaddfp(v13, v0, v12);
-    *(__vector4 *)(((const char *)(r21) + (16))) = v0;
-    v2 = __vmulfp(v0, v0);
-    v13 = *(const __vector4 *)(((const char *)(r9) + (48)));
-    v0 = *(const __vector4 *)(r6);
-    v1 = *(const __vector4 *)(((const char *)(r8) + (48)));
-    v12 = __vmulfp(v2, v1);
-    v11 = __vmulfp(v3, v3);
-    v13 = __vmaddfp(v11, v13, v12);
-    v31 = __vmsum3fp(v13, v0);
-    __stvewx(v31, (void *)(r11), (int)(0));
-    f13 = (double)(*(const float *)((stack + (84))));
-    f12 = (double)(float)(f13 + f0);
-    f11 = (double)(float)(f0 / f12);
-    *(float *)(((char *)(r21) + (12))) = (float)(f11);
-    r10 = (unsigned int)(*(const unsigned int *)((r24)));
-    f10 = (double)(*(const float *)(((char *)(r31) + (12))));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r30);
-    *(float *)((stack + (96))) = (float)(f11);
-    r9 = (unsigned int)(*(const unsigned __int64 *)((r10)));
-    *(unsigned __int64 *)((stack + (104))) = (unsigned __int64)(r9);
-    f9 = (double)(*(const float *)((r28)));
-    f8 = (double)(float)(f10 - f9);
-    *(float *)((stack + (112))) = (float)(f8);
-    f7 = (double)(*(const float *)((r28)));
-    f6 = (double)(float)(f7 - f1);
-    *(float *)((stack + (116))) = (float)(f6);
-    r3 = (unsigned int)fn_830A6E50(r3, r4, r5);
-    f5 = (double)(*(const float *)(((char *)(r30) + (8))));
-    f4 = (double)(*(const float *)((stack + (128))));
-    r8 = 15;
-    f3 = (double)(float)(f5 * f4);
-    *(float *)(((char *)(r21) + (28))) = (float)(f3);
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    *(unsigned char *)(((char *)(r11) + (3))) = (unsigned char)(r8);
-    r7 = r11 + (64);
-    f2 = (double)(*(const float *)(((char *)(r30) + (4))));
-    f1 = (double)(*(const float *)((stack + (136))));
-    f0 = (double)(float)(f2 * f1);
-    *(float *)(((char *)(r11) + (32))) = (float)(f0);
-    f13 = (double)(*(const float *)(((char *)(r30) + (4))));
-    *(unsigned int *)((r29)) = (unsigned int)(r7);
-    f12 = (double)(*(const float *)((stack + (140))));
-    f11 = (double)(float)(f13 * f12);
-    *(float *)(((char *)(r11) + (36))) = (float)(f11);
-    f10 = (double)(*(const float *)((stack + (132))));
-    *(float *)(((char *)(r11) + (40))) = (float)(f10);
-    f9 = (double)(*(const float *)((stack + (144))));
-    *(float *)(((char *)(r11) + (44))) = (float)(f9);
-    f8 = (double)(*(const float *)((stack + (148))));
-    *(float *)(((char *)(r11) + (48))) = (float)(f8);
-    f0 = (double)(*(const float *)(((char *)(r31) + (12))));
-    f7 = (double)(*(const float *)((r28)));
-    if (((f7) != (f0))) goto L_830A0B50;
-    r11 = (unsigned int)(*(const unsigned char *)((r22)));
-    if (((r11) != (0))) goto L_830A0B80;
-L_830A0B50:
-    r11 = 1;
-    *(float *)((r28)) = (float)(f0);
-    *(unsigned char *)((r22)) = (unsigned char)(r11);
-    return v1;
-L_830A0B64:
-    r11 = (unsigned int)(*(const unsigned int *)((r29)));
-    r10 = 3;
-    r9 = 1;
-    r8 = r11 + (16);
-    *(unsigned char *)(((char *)(r11) + (3))) = (unsigned char)(r10);
-    *(unsigned char *)(((char *)(r11) + (4))) = (unsigned char)(r9);
-    *(unsigned int *)((r29)) = (unsigned int)(r8);
-L_830A0B80:
-    return v1;
+static __forceinline Vec cross(Vec a, Vec b)
+{
+    return __vsubfp(__vmulfp(__vpermwi(a, 99), __vpermwi(b, 135)),
+                    __vmulfp(__vpermwi(a, 135), __vpermwi(b, 99)));
+}
+
+static __forceinline Vec rotate(const Rotation *m, Vec v)
+{
+    Vec t = __vmulfp(m->col[0], __vspltw(v, 0));
+    t = __vmaddfp(m->col[1], __vspltw(v, 1), t);
+    return __vmaddfp(m->col[2], __vspltw(v, 2), t);
+}
+
+static __forceinline void skip(Output *out, unsigned char n)
+{
+    unsigned char *p = (unsigned char *)out->current;
+    p[3] = 3;
+    p[4] = n;
+    out->current = (Schema *)(p + 16);
+}
+
+static __forceinline float buildRow(Schema *row, const Body *a, const Body *b, Vec axis)
+{
+    Vec sum;
+    Vec opposite = __vxor(axis, lbl_8209AB20);
+    row->angularA = rotate(&a->coreFromWorld, axis);
+    row->angularB = rotate(&b->coreFromWorld, opposite);
+    sum = __vmulfp(__vmulfp(row->angularB, row->angularB), b->inverseMass);
+    sum = __vmaddfp(__vmulfp(row->angularA, row->angularA), a->inverseMass, sum);
+    row->angularA.w = 1.0f / (scalar(__vmsum3fp(sum, lbl_82132D10)) + 1.1920929e-7f);
+    return row->angularA.w;
+}
+
+static __forceinline void finishRow(Schema *row, Output *out, const Query *q, const MotorOutput *m)
+{
+    Schema *s;
+    row->angularB.w = q->invSubstep * m->position;
+    s = out->current;
+    ((unsigned char *)s)[3] = 15;
+    s->maximum = q->substep * m->maxForce;
+    s->minimum = q->substep * m->minForce;
+    s->velocity = m->velocity;
+    s->tau = m->tau;
+    s->damping = m->damping;
+    out->current = s + 1;
+}
+
+typedef struct {
+    unsigned short type;
+    unsigned char enabled, axis;
+    short initializedOffset, previousOffset, limitOffset;
+    float target;
+    const void *motor;
+} AngularMotor;
+
+extern const unsigned char lbl_82187DE0[];
+extern const float lbl_82015468;
+
+void fn_830A0850(const AngularMotor *atom, const Query *q, const Rotation *a, const Rotation *b, Output *out)
+{
+    unsigned char *initialized = (unsigned char *)q->runtime + atom->initializedOffset;
+    float *previous = (float *)((char *)q->runtime + atom->previousOffset);
+    if (atom->motor && atom->enabled) {
+        const void *motor = atom->motor;
+        int i = atom->axis;
+        Vec ref = *(const Vec *)((const char *)a + lbl_82187DE0[i + 1]);
+        Vec perp = *(const Vec *)((const char *)b + lbl_82187DE0[i + 2]);
+        Vec tangent = cross(perp, b->col[i]);
+        float angle = fn_82CECE68(scalar(__vmsum3fp(perp, ref)), scalar(__vmsum3fp(tangent, ref)));
+        MotorInput input;
+        MotorOutput output;
+        Schema *row;
+        if (atom->limitOffset) {
+            const Result *limit = (const Result *)((const char *)q->runtime + atom->limitOffset);
+            float last = limit->internal * -1.0f;
+            while (last - angle > 3.14159265f)
+                angle += lbl_82015468;
+            while (angle - last > 3.14159265f)
+                angle -= lbl_82015468;
+        }
+        if (!*initialized)
+            *previous = angle;
+        input.last.impulse = input.last.internal = 0.0f;
+        row = out->current;
+        input.virtualMass = buildRow(row, q->a, q->b, a->col[atom->axis]);
+        input.stepInfo = q;
+        input.last = *q->runtime;
+        input.deltaTarget = atom->target - *previous;
+        input.error = *previous - angle;
+        fn_830A6E50(motor, &input, &output);
+        finishRow(row, out, q, &output);
+        if (*previous != atom->target || !*initialized) {
+            *previous = atom->target;
+            *initialized = 1;
+        }
+    } else
+        skip(out, 1);
 }

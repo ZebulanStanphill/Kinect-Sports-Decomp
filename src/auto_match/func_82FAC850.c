@@ -1,106 +1,171 @@
-typedef unsigned char bool;
-#define true 1
-#define false 0
-extern int fn_82FA6C50();
-extern int fn_82FAE0B0();
-extern int fn_82FAE140();
-extern int fn_82FB1410();
-extern int fn_82FB34A0();
-extern int iRam00000188;
-extern unsigned int uStack_a0;
+typedef unsigned short U16;
+typedef struct Buffer Buffer;
 
+typedef struct {
+    char pad[0x158];
+    U16 (*count)(Buffer *);
+} BufferOps;
 
-void fn_82FAC850(int param_1,__int64 param_2,unsigned __int64 param_3,int param_4)
+struct Buffer {
+    BufferOps *ops;
+};
 
+typedef struct {
+    unsigned id, key;
+    int start, length;
+    unsigned period;
+    int offset;
+} Event;
+
+typedef struct {
+    Event *first, *last;
+} Events;
+
+typedef struct {
+    char pad[0x98];
+    Events events;
+} Track;
+
+typedef struct {
+    char pad[0x14];
+    unsigned : 1;
+    unsigned loop : 1;
+    unsigned type : 5;
+    unsigned : 25;
+    int unknown;
+    U16 format;
+    char pad1e[10];
+    int delay;
+} Sound;
+
+typedef struct {
+    char pad[16];
+    char data[24];
+    int value;
+} Settings;
+
+typedef struct {
+    char pad[0x38];
+    Settings *settings;
+} Owner;
+
+typedef struct {
+    char pad[12];
+    Owner *owner;
+    char pad10[0x28];
+    char queue[0x28];
+    Buffer *buffer;
+    int unknown;
+    int skip;
+    U16 *ids;
+    char pad70[8];
+    U16 flags;
+} Stream;
+typedef struct Voice Voice;
+
+typedef struct {
+    void (*unused)(void);
+    void (*release)(Voice *, int);
+} VoiceOps;
+
+struct Voice {
+    VoiceOps *ops;
+};
+
+typedef struct {
+    char pad[0x188];
+    Voice voice;
+} Playback;
+
+typedef struct {
+    int end;
+    Playback *playback;
+} Pending;
+
+extern Track *fn_82FAE0B0(Buffer *, U16);
+extern Sound *fn_82FB1410(Track *, unsigned);
+extern int fn_82FA6C50(Stream *, Track *, Sound *, int, int *, void *, Event *, unsigned, int, Playback **);
+extern int fn_82FAE140(Buffer *);
+extern void *fn_82FB34A0(void *, Pending *);
+
+static __forceinline unsigned char is_loop(const Sound *sound)
 {
-  unsigned int uVar1;
-  unsigned int uVar2;
-  unsigned int uVar4;
-  int iVar5;
-  int iVar6;
-  unsigned __int64 uVar3;
-  bool bVar7;
-  __int64 lVar8;
-  int iVar9;
-  unsigned int uVar10;
-  unsigned __int64 uVar11;
-  int iVar12;
-  unsigned int *puVar13;
-  unsigned int uStack_a0;
-  int aiStack_98 [10];
-  
-  uVar4 = (**(int (***)())(**(int **)(param_1 + 0x60) + 0x158))();
-  if ((uVar4 & 0xffff) != 0) {
-    uVar11 = (unsigned __int64)uStack_a0;
-    uVar10 = 0;
-    do {
-      iVar5 = fn_82FAE0B0(*(unsigned int *)(param_1 + 0x60),uVar10);
-      puVar13 = *(unsigned int **)(iVar5 + 0x98);
-      if (puVar13 != *(unsigned int **)(iVar5 + 0x9c)) {
-        do {
-          if (*puVar13 == (unsigned int)*(unsigned short *)(*(int *)(param_1 + 0x6c) + uVar10 * 2)) {
-            iVar9 = 0;
-            iVar6 = fn_82FB1410(iVar5,puVar13[1]);
-            if (iVar6 != 0) {
-              iVar12 = (int)param_2;
-              if (((*(unsigned int *)(iVar6 + 0x14) & 0x3e000000) == 0x2000000) &&
-                 (((*(unsigned int *)(iVar6 + 0x14) >> 0x1e & 1) == 0 ||
-                  (((int)puVar13[2] < iVar12 && (puVar13[5] == 0)))))) {
-                iVar9 = *(int *)(iVar6 + 0x28);
-              }
-              if (*(short *)(iVar6 + 0x1c) == 3) {
-                iVar9 = iVar9 + 0x180;
-              }
-              bVar7 = false;
-              uVar1 = puVar13[2];
-              iVar9 = uVar1 - iVar9;
-              if ((*(unsigned short *)(param_1 + 0x78) & 0x8000) == 0) {
-                if ((iVar12 <= iVar9) && (iVar9 < iVar12 + param_4)) {
-                  uVar11 = (unsigned __int64)puVar13[5];
-                  bVar7 = true;
-                }
-              }
-              else {
-                lVar8 = (unsigned __int64)*(unsigned int *)(param_1 + 0x68) + param_2;
-                if ((iVar9 < iVar12 + param_4) && ((int)lVar8 < (int)(puVar13[3] + uVar1))) {
-                  lVar8 = lVar8 - (unsigned __int64)uVar1;
-                  bVar7 = true;
-                  if (lVar8 < 0) {
-                    lVar8 = 0;
-                  }
-                  uVar1 = puVar13[4];
-                  trapWord(6,(unsigned __int64)uVar1,0);
-                  uVar11 = ((unsigned __int64)puVar13[5] + lVar8) -
-                           (__int64)
-                           (int)(((unsigned __int64)puVar13[5] + lVar8 & 0xffffffff) / (unsigned __int64)uVar1) *
-                           (__int64)(int)uVar1;
-                }
-              }
-              if (bVar7) {
-                aiStack_98[2] = 0;
-                iVar9 = *(int *)(*(int *)(param_1 + 0xc) + 0x38);
-                uVar2 = *(unsigned int *)(iVar9 + 0x28);
-                uVar3 = fn_82FB1410(iVar5,puVar13[1]);
-                iVar9 = fn_82FA6C50(param_1,iVar5,uVar3,uVar2,aiStack_98 + 2,iVar9 + 0x10,puVar13,
-                                      uVar11);
-                if (iVar9 == 1) {
-                  aiStack_98[1] = 0;
-                  aiStack_98[0] = fn_82FAE140(*(unsigned int *)(param_1 + 0x60));
-                  aiStack_98[0] = (puVar13[3] + puVar13[2]) - aiStack_98[0];
-                  iVar9 = fn_82FB34A0(param_1 + 0x38,aiStack_98);
-                  if (iVar9 == 0) {
-                    (**(int (***)())(iRam00000188 + 4))(0x188,0);
-                  }
-                }
-              }
-            }
-          }
-          puVar13 = puVar13 + 6;
-        } while (puVar13 != *(unsigned int **)(iVar5 + 0x9c));
-      }
-      uVar10 = uVar10 + 1 & 0xffff;
-    } while (uVar10 < (uVar4 & 0xffff));
-  }
-  return;
+    return (unsigned char)sound->loop;
 }
 
+void fn_82FAC850(Stream *s, int start, int base, int length)
+{
+    U16 count = s->buffer->ops->count(s->buffer);
+    U16 i;
+    for (i = 0; i < count; i++) {
+        Track *track = fn_82FAE0B0(s->buffer, i);
+        Events *events = &track->events;
+        Event *e;
+        for (e = events->first; e != events->last; ++e) {
+            int delay, pos, delta;
+            unsigned offset;
+            unsigned char play;
+            Sound *sound;
+            if (e->id != s->ids[i])
+                continue;
+            delay = 0;
+            sound = fn_82FB1410(track, e->key);
+            if (!sound)
+                continue;
+            if (sound->type == 1 && (!is_loop(sound) || (start > e->start && !e->offset)))
+                delay = sound->delay;
+            if (sound->format == 3)
+                delay += 384;
+            pos = e->start - delay;
+            play = 0;
+            delta = 0;
+            if (!(s->flags & 0x8000)) {
+                if (pos >= start && pos < start + length) {
+                    play = 1;
+                    delta = pos - start + delay;
+                    offset = e->offset;
+                }
+            } else {
+                int cursor = s->skip + start;
+                if (pos < start + length && e->length + e->start > cursor) {
+                    int elapsed = cursor - e->start;
+                    play = 1;
+                    delta = s->skip;
+                    if (elapsed < 0) {
+                        delta -= elapsed;
+                        elapsed = 0;
+                    }
+                    offset = (e->offset + elapsed) % e->period;
+                }
+            }
+            if (play) {
+                int when = delta + base;
+                if (sound->format == 3)
+                    when -= 384;
+                {
+                    struct {
+                        int status;
+                        char data[4];
+                    } result;
+
+                    Playback *playback;
+                    Settings *settings;
+                    result.status = 0;
+                    playback = 0;
+                    settings = s->owner->settings;
+                    {
+                        int value = settings->value;
+                        if (fn_82FA6C50(s, track, fn_82FB1410(track, e->key), value, &result.status,
+                                        settings->data, e, offset, when, &playback) == 1) {
+                            Pending entry;
+                            entry.playback = playback;
+                            entry.end = e->length + e->start - fn_82FAE140(s->buffer);
+                            if (!fn_82FB34A0(s->queue, &entry))
+                                playback->voice.ops->release(&playback->voice, 0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

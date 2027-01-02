@@ -104,7 +104,10 @@ int fn_82F71500(int signal)
         }
         if (signal == 8) {
             for (index = lbl_8216AA70; index < lbl_8216AA74 + lbl_8216AA70; index++) {
-                thread->actions[index].action = 0;
+                unsigned int offset = index * sizeof(*thread->actions);
+                ExceptionAction_82F71500 *cell =
+                    (ExceptionAction_82F71500 *)((char *)thread->actions + offset);
+                cell->action = 0;
             }
         } else {
             *slot = 0;

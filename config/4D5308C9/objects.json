@@ -22353,10 +22353,13 @@
         ]
       },
       "auto_match/func_822D8B38.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
-        ]
+          "/O1",
+          "/QVMXReserve"
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true
       },
       "auto_match/func_822D8CC0.c": {
         "status": "Matching",
@@ -36445,11 +36448,13 @@
         ]
       },
       "auto_match/func_82383FB0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2",
+          "/O1",
           "/QVMXReserve"
-        ]
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true
       },
       "auto_match/func_82384110.c": {
         "status": "Matching",
@@ -50764,10 +50769,11 @@
           "/O1"
         ]
       },
-      "auto_match/func_8242A608.c": {
-        "status": "NonMatching",
+      "auto_match/func_8242A608.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O1",
+          "/QVMXReserve"
         ]
       },
       "auto_match/func_8242A7F0.c": {
@@ -63307,11 +63313,13 @@
         ]
       },
       "auto_match/func_824B3C70.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1",
           "/QVMXReserve"
-        ]
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true
       },
       "auto_match/func_824B3EC8.c": {
         "status": "Matching",
@@ -67875,11 +67883,13 @@
         ]
       },
       "auto_match/func_824E44A8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1",
           "/QVMXReserve"
-        ]
+        ],
+        "ltcg_units": [],
+        "ltcg_pool": true
       },
       "auto_match/func_824E4698.c": {
         "status": "Matching",
@@ -81785,7 +81795,7 @@
         ]
       },
       "auto_match/func_8259C110.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -82727,10 +82737,12 @@
           "/O2"
         ]
       },
-      "auto_match/func_825AC298.c": {
-        "status": "NonMatching",
+      "auto_match/func_825AC298.cpp": {
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O1",
+          "/Oi",
+          "/QVMXReserve"
         ]
       },
       "auto_match/func_825AC4A0.cpp": {
@@ -93617,9 +93629,9 @@
         ]
       },
       "auto_match/func_8263A508.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
+          "/O1"
         ]
       },
       "auto_match/func_8263A7E0.c": {
@@ -153861,9 +153873,10 @@
         ]
       },
       "auto_match/func_8282BFF0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O1"
+          "/O1",
+          "/Oi"
         ]
       },
       "auto_match/func_8282C280.c": {
@@ -168820,7 +168833,7 @@
         ]
       },
       "auto_match/func_82894298.cpp": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -177327,8 +177340,8 @@
           "/O2"
         ]
       },
-      "auto_match/func_828D2110.c": {
-        "status": "NonMatching",
+      "auto_match/func_828D2110.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -178210,11 +178223,12 @@
           "/O2"
         ]
       },
-      "auto_match/func_828D97D8.c": {
-        "status": "NonMatching",
+      "auto_match/func_828D97D8.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "vc_include": true
       },
       "auto_match/func_828D9A48.c": {
         "status": "Matching",
@@ -187235,7 +187249,7 @@
         ]
       },
       "auto_match/func_82965C70.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ],
@@ -191764,7 +191778,7 @@
         ]
       },
       "auto_match/func_829DFCD8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -194702,9 +194716,10 @@
         ]
       },
       "auto_match/func_82A071C0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
+          "/O2",
+          "/fp:precise"
         ]
       },
       "auto_match/func_82A07430.c": {
@@ -194814,10 +194829,20 @@
         ]
       },
       "auto_match/func_82A09E88.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2"
-        ]
+          "/O2",
+          "/fp:precise"
+        ],
+        "ltcg_units": [
+          "auto_match/func_82A056D0.c"
+        ],
+        "pool_aliases": {
+          "halfScale": "__real@3f000000",
+          "highScale": "__real@3f666666",
+          "levelDivisor": "__real@40400000",
+          "__pool@_0": "__real@00000000"
+        }
       },
       "auto_match/func_82A0A0B8.c": {
         "status": "NonMatching",
@@ -206442,7 +206467,7 @@
         ]
       },
       "auto_match/func_82A987D8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -232566,10 +232591,9 @@
         ]
       },
       "auto_match/func_82C8E218.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2",
-          "/QVMXReserve"
+          "/O2"
         ]
       },
       "auto_match/func_82C8E408.c": {
@@ -250956,12 +250980,15 @@
           "/O2"
         ]
       },
-      "auto_match/func_82D68D10.c": {
-        "status": "NonMatching",
+      "auto_match/func_82D68D10.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/QVMXReserve"
-        ]
+        ],
+        "pool_aliases": {
+          "__real@3b03126f": "lbl_8205751C"
+        }
       },
       "auto_match/func_82D68F28.c": {
         "status": "NonMatching",
@@ -252300,8 +252327,8 @@
           "/QVMXReserve"
         ]
       },
-      "auto_match/func_82D773C0.c": {
-        "status": "NonMatching",
+      "auto_match/func_82D773C0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/QVMXReserve"
@@ -281700,11 +281727,14 @@
         ]
       },
       "auto_match/func_82ED95B8.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2",
           "/QVMXReserve"
-        ]
+        ],
+        "pool_aliases": {
+          "__real@0000000000000000": "lbl_82005710"
+        }
       },
       "auto_match/func_82ED9AF0.c": {
         "status": "Matching",
@@ -291213,9 +291243,10 @@
         ]
       },
       "auto_match/func_82F55368.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2",
+          "/O1",
+          "/Oi",
           "/QVMXReserve"
         ]
       },
@@ -293523,7 +293554,7 @@
         ]
       },
       "auto_match/func_82F65FE0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -296245,8 +296276,8 @@
           "/O1"
         ]
       },
-      "auto_match/func_82F82BD0.c": {
-        "status": "NonMatching",
+      "auto_match/func_82F82BD0.cpp": {
+        "status": "Matching",
         "extra_cflags": [
           "/O1"
         ]
@@ -302920,7 +302951,7 @@
         ]
       },
       "auto_match/func_82FB8808.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -307257,7 +307288,7 @@
         ]
       },
       "auto_match/func_82FF6CD0.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
         ]
@@ -312386,10 +312417,9 @@
         ]
       },
       "auto_match/func_8301CD48.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
-          "/O2",
-          "/QVMXReserve"
+          "/O2"
         ]
       },
       "auto_match/func_8301CFE8.c": {
@@ -318441,10 +318471,13 @@
         ]
       },
       "auto_match/func_83043290.c": {
-        "status": "NonMatching",
+        "status": "Matching",
         "extra_cflags": [
           "/O2"
-        ]
+        ],
+        "pool_aliases": {
+          "__real@37800000": "lbl_82054148"
+        }
       },
       "auto_match/func_830435E8.c": {
         "status": "NonMatching",

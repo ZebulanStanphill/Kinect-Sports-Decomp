@@ -1,149 +1,109 @@
+// Apply the tangential surface velocity while building the contact constraints.
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_830A4688();
-extern void fn_830A5CF0(__vector4, unsigned int, unsigned int);
-extern unsigned int lbl_8209AB20[];
-extern unsigned int lbl_82132790[];
+typedef __vector4 Vec;
 
-void fn_830A1F78(unsigned int r3, unsigned int r4, unsigned int r5)
+typedef struct {
+    Vec col[3];
+} Rotation;
+
+typedef struct {
+    unsigned char type;
+    int index;
+    float gravityFactor;
+    Vec linear, angular, scratch, inverseMass;
+    Rotation coreFromWorld;
+} Accumulator;
+
+typedef __declspec(align(16)) struct {
+    char pad[0x30];
+    Accumulator *a, *b;
+    char pad38[0x10];
+    void *constraint;
+    void *runtime;
+    int indexA, indexB;
+    char pad58[8];
+} Query;
+
+typedef struct {
+    unsigned char pad[6];
+    unsigned short count;
+    unsigned char pad8[2], flags;
+    char padB[0x35];
+    Vec normal;
+} Contact;
+
+typedef struct {
+    char pad[0x14];
+    Contact *contact;
+    Vec velocity;
+} Modifier;
+
+typedef struct {
+    unsigned char pad, flags, pad2, type;
+    unsigned short a, b;
+    void *data, *constraint;
+} Header;
+
+typedef struct {
+    Header *cursor;
+} Output;
+
+extern const Vec lbl_8209AB20, lbl_82132790;
+extern void fn_830A5CF0(const Vec *, int, Output *);
+extern void fn_830A4688(Contact *, Query *, int, Output *);
+
+static __forceinline void copyBody(Accumulator *dst, const Accumulator *src)
 {
-    __declspec(align(16)) unsigned char stack[416];
-    unsigned int r6, r7, r8, r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0;
-    __vector4 v0, v1, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr;
+    dst->type = src->type;
+    dst->index = src->index;
+    dst->gravityFactor = src->gravityFactor;
+    dst->linear = src->linear;
+    dst->angular = src->angular;
+    dst->scratch = src->scratch;
+    dst->inverseMass = src->inverseMass;
+    {
+        const Rotation *rot = &src->coreFromWorld;
+        dst->coreFromWorld.col[0] = rot->col[0];
+        dst->coreFromWorld.col[1] = rot->col[1];
+        dst->coreFromWorld.col[2] = rot->col[2];
+    }
+}
 
-    r6 = 32;
-    r9 = 12;
-    r10 = ((unsigned int)stack) + (216);
-    r30 = r5;
-    r11 = r4 + (-8);
-    v12 = *(const __vector4 *)(((const char *)(r3) + (32)));
-    ctr = r9;
-L_830A1FA0:
-    if (--ctr != 0) goto L_830A1FA0;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r9 = 1;
-    r31 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (20))));
-    r27 = ((unsigned int)stack) + (176);
-    r11 = r11 + (-16);
-    r26 = ((unsigned int)stack) + (192);
-    *(unsigned int *)((r30)) = (unsigned int)(r11);
-    r8 = r11 + (16);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (80))));
-    r25 = ((unsigned int)stack) + (208);
-    r5 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (6))));
-    r10 = r10 + r31;
-    r3 = (unsigned int)(*(const unsigned char *)(((char *)(r31) + (10))));
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (72))));
-    r24 = 48;
-    r10 = r10 + (48);
-    r28 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (84))));
-    *(unsigned char *)(((char *)(r11) + (3))) = (unsigned char)(r9);
-    r9 = 16;
-    *(unsigned char *)(((char *)(r11) + (1))) = (unsigned char)(r3);
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r29);
-    r29 = ((unsigned int)stack) + (144);
-    *(unsigned short *)(((char *)(r11) + (6))) = (unsigned short)(r28);
-    r28 = ((unsigned int)stack) + (160);
-    *(unsigned short *)(((char *)(r11) + (4))) = (unsigned short)(r7);
-    r7 = 64;
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r10);
-    *(unsigned int *)((r30)) = (unsigned int)(r8);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (80))));
-    r8 = ((r3 >> 5) & 0x00000001u);
-    r5 = ((unsigned int)stack) + (112);
-    r3 = ((unsigned int)stack) + (128);
-    if (((r8) != (0))) goto L_830A209C;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (48))));
-    r22 = ((unsigned int)stack) + (96);
-    r10 = (unsigned int)(*(const unsigned char *)((r11)));
-    *(unsigned char *)((stack + (96))) = (unsigned char)(r10);
-    r10 = r11 + (80);
-    r23 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r23);
-    f0 = (double)(*(const float *)(((char *)(r11) + (8))));
-    *(float *)((stack + (104))) = (float)(f0);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (16)));
-    *(__vector4 *)(r5) = v0;
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r6)));
-    *(__vector4 *)(r3) = v13;
-    v11 = *(const __vector4 *)(((const char *)(r11) + (48)));
-    *(__vector4 *)(r29) = v11;
-    v10 = *(const __vector4 *)(((const char *)(r11) + (64)));
-    *(__vector4 *)(r28) = v10;
-    v9 = *(const __vector4 *)(r10);
-    *(__vector4 *)(r27) = v9;
-    v8 = *(const __vector4 *)(((const char *)(r10) + (16)));
-    *(__vector4 *)(r26) = v8;
-    v7 = *(const __vector4 *)(((const char *)(r10) + (int)(r6)));
-    *(unsigned int *)(((char *)(r4) + (48))) = (unsigned int)(r22);
-    goto L_830A2108;
-L_830A209C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (52))));
-    r22 = (unsigned int)&lbl_82132790;
-    r10 = (unsigned int)(*(const unsigned char *)((r11)));
-    *(unsigned char *)((stack + (96))) = (unsigned char)(r10);
-    r10 = r11 + (80);
-    r23 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r23);
-    r23 = (unsigned int)&lbl_82132790;
-    f0 = (double)(*(const float *)(((char *)(r11) + (8))));
-    r22 = ((unsigned int)stack) + (96);
-    *(float *)((stack + (104))) = (float)(f0);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r9)));
-    *(__vector4 *)(r5) = v0;
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r6)));
-    *(__vector4 *)(r3) = v13;
-    v11 = *(const __vector4 *)(((const char *)(r11) + (int)(r24)));
-    *(__vector4 *)(r29) = v11;
-    v10 = *(const __vector4 *)(((const char *)(r11) + (int)(r7)));
-    *(__vector4 *)(r28) = v10;
-    v9 = *(const __vector4 *)(r10);
-    *(__vector4 *)(r27) = v9;
-    v8 = *(const __vector4 *)(((const char *)(r10) + (int)(r9)));
-    *(__vector4 *)(r26) = v8;
-    v7 = *(const __vector4 *)(((const char *)(r10) + (int)(r6)));
-    *(unsigned int *)(((char *)(r4) + (52))) = (unsigned int)(r22);
-    v0 = *(const __vector4 *)(r23);
-    v12 = __vxor(v12, v0);
-L_830A2108:
-    *(__vector4 *)(r25) = v7;
-    r11 = (unsigned int)&lbl_8209AB20;
-    v0 = *(const __vector4 *)(((const char *)(r31) + (int)(r7)));
-    v13 = __vmsum3fp(v0, v12);
-    v12 = __vnmsubfp(v0, v13, v12);
-    r28 = (unsigned int)&lbl_8209AB20;
-    r10 = ((unsigned int)stack) + (80);
-    r9 = r8 + (-1);
-    r5 = r30;
-    v11 = *(const __vector4 *)(r28);
-    r3 = ((unsigned int)stack) + (80);
-    r4 = r29;
-    v0 = __vxor(v12, v11);
-    *(__vector4 *)(r10) = v0;
-    fn_830A5CF0(v1, r3, r4);
-    r8 = ((unsigned int)stack) + (112);
-    r7 = ((unsigned int)stack) + (80);
-    r11 = ((unsigned int)stack) + (112);
-    r5 = 0;
-    r6 = r30;
-    v13 = *(const __vector4 *)(r8);
-    r4 = ((unsigned int)stack) + (224);
-    v12 = *(const __vector4 *)(r7);
-    r3 = r31;
-    v11 = __vaddfp(v13, v12);
-    *(__vector4 *)(r11) = v11;
-    r3 = (unsigned int)fn_830A4688(r3, r4, r5);
-    r10 = ((unsigned int)stack) + (80);
-    v0 = *(const __vector4 *)(r28);
-    r9 = ((unsigned int)stack) + (80);
-    r5 = r30;
-    r4 = r29;
-    r3 = ((unsigned int)stack) + (80);
-    v10 = *(const __vector4 *)(r10);
-    v9 = __vxor(v10, v0);
-    *(__vector4 *)(r9) = v9;
-    fn_830A5CF0(v1, r3, r4);
-    return;
+void fn_830A1F78(Modifier *self, Query *input, Output *out)
+{
+    Vec velocity;
+    Vec direction = self->velocity;
+    Query local = *input;
+    Accumulator body;
+    Contact *contact = self->contact;
+    Header *h = --out->cursor;
+    int useB;
+    void *data = (char *)contact + 0x30 + contact->count * 32;
+    unsigned char flags = contact->flags;
+    int b = input->indexB, a = input->indexA;
+    void *constraint = input->constraint;
+    h->flags = flags;
+    h->a = (unsigned short)a;
+    h->b = (unsigned short)b;
+    h->data = data;
+    h->type = 1;
+    h->constraint = constraint;
+    out->cursor = h + 1;
+    useB = input->indexA == 0;
+    if (!useB) {
+        copyBody(&body, input->a);
+        input->a = &body;
+    } else {
+        copyBody(&body, input->b);
+        input->b = &body;
+        direction = __vxor(direction, lbl_82132790);
+    }
+    velocity = __vnmsubfp(contact->normal, __vmsum3fp(contact->normal, direction), direction);
+    velocity = __vxor(velocity, lbl_8209AB20);
+    fn_830A5CF0(&velocity, useB != 0, out);
+    body.linear = __vaddfp(body.linear, velocity);
+    fn_830A4688(contact, &local, 0, out);
+    velocity = __vxor(velocity, lbl_8209AB20);
+    fn_830A5CF0(&velocity, useB != 0, out);
 }

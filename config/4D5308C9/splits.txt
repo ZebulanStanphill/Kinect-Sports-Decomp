@@ -28275,7 +28275,7 @@ auto_match/func_8242A598.c:
 	.pdata      start:0x821E90B8 end:0x821E90C0
 	.text       start:0x8242A598 end:0x8242A608
 
-auto_match/func_8242A608.c:
+auto_match/func_8242A608.cpp:
 	.pdata      start:0x821E90C0 end:0x821E90C8
 	.text       start:0x8242A608 end:0x8242A7EC
 
@@ -46005,7 +46005,7 @@ auto_match/func_825AC158.c:
 	.pdata      start:0x821F0C28 end:0x821F0C30
 	.text       start:0x825AC158 end:0x825AC298
 
-auto_match/func_825AC298.c:
+auto_match/func_825AC298.cpp:
 	.pdata      start:0x821F0C30 end:0x821F0C38
 	.text       start:0x825AC298 end:0x825AC488
 
@@ -100020,7 +100020,7 @@ auto_match/func_828D20A0.c:
 	.pdata      start:0x82206068 end:0x82206070
 	.text       start:0x828D20A0 end:0x828D210C
 
-auto_match/func_828D2110.c:
+auto_match/func_828D2110.cpp:
 	.pdata      start:0x82206070 end:0x82206078
 	.text       start:0x828D2110 end:0x828D25A4
 
@@ -100529,7 +100529,7 @@ auto_match/func_828D9620.c:
 	.pdata      start:0x822063F0 end:0x822063F8
 	.text       start:0x828D9620 end:0x828D97D4
 
-auto_match/func_828D97D8.c:
+auto_match/func_828D97D8.cpp:
 	.pdata      start:0x822063F8 end:0x82206400
 	.text       start:0x828D97D8 end:0x828D9A44
 
@@ -143600,7 +143600,7 @@ auto_match/func_82D68C88.c:
 	.pdata      start:0x82218400 end:0x82218408
 	.text       start:0x82D68C88 end:0x82D68D0C
 
-auto_match/func_82D68D10.c:
+auto_match/func_82D68D10.cpp:
 	.pdata      start:0x82218408 end:0x82218410
 	.text       start:0x82D68D10 end:0x82D68F28
 
@@ -144415,7 +144415,7 @@ auto_match/func_82D76E68.c:
 	.pdata      start:0x82218890 end:0x82218898
 	.text       start:0x82D76E68 end:0x82D773C0
 
-auto_match/func_82D773C0.c:
+auto_match/func_82D773C0.cpp:
 	.pdata      start:0x82218898 end:0x822188A0
 	.text       start:0x82D773C0 end:0x82D77620
 
@@ -170147,7 +170147,7 @@ auto_match/func_82F82998.c:
 	.pdata      start:0x82222098 end:0x822220A0
 	.text       start:0x82F82998 end:0x82F82BC4
 
-auto_match/func_82F82BD0.c:
+auto_match/func_82F82BD0.cpp:
 	.pdata      start:0x822220A0 end:0x822220B0
 	.text       start:0x82F82BD0 end:0x82F82D40
 

@@ -1,128 +1,99 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int _blkmov();
-extern void fn_8265C940();
-extern void fn_82A8B5F8();
-extern int fn_82A8BB10();
-extern int fn_82A8E918();
-extern int fn_82A90338();
-extern int memcpy();
-extern unsigned int lbl_820D2760[];
-extern unsigned int lbl_8217D960[];
-extern unsigned int lbl_821CB794[];
-extern unsigned int lbl_831BCB88[];
+typedef struct Mixer {
+    char data[0x5988];
+    unsigned size;
+    void *buffer, *allocation;
+} Mixer;
 
-void fn_8306D450(unsigned int r3, unsigned int r4, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13)
+typedef struct Bank {
+    void *data;
+    unsigned size;
+} Bank;
+
+typedef struct Stream {
+    void *vtable;
+    char pad[0x1c];
+} Stream;
+
+typedef struct Pose {
+    char data[0xd80];
+    int index;
+    float x, y, z, w;
+    int active, a, b;
+    float time;
+    int flags;
+    float weight;
+    int pad;
+} Pose;
+
+typedef struct State {
+    Mixer mixers[2];
+    char pad[8];
+    Pose poses[2];
+    char transforms[72][48];
+    unsigned owner;
+} State;
+
+extern Bank lbl_831BCB88[2];
+extern char lbl_821CB794[];
+extern __vector4 lbl_820D2760, lbl_8217D960;
+extern void fn_82A8BB10(Mixer *, void *, void *);
+extern void fn_82A8B5F8(Stream *, void *, unsigned, unsigned);
+extern void fn_82A8E918(Stream *, unsigned *);
+extern void *fn_8265C940(unsigned, unsigned);
+extern void fn_82A90338(Mixer *, Stream *);
+extern void *memcpy(void *, const void *, unsigned);
+extern void _blkmov(void *, const void *, unsigned);
+
+static __forceinline void initPose(Pose *p)
 {
-    __declspec(align(16)) unsigned char stack_buf[496];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0;
-    __vector4 v61, v62, v63;
+    p->index = 0;
+    p->x = 0.0f;
+    p->y = 0.0f;
+    p->z = 0.0f;
+    p->w = 1.0f;
+    p->active = 1;
+    p->a = 0;
+    p->b = 0;
+    p->time = 0.0f;
+    p->flags = 0;
+    p->weight = 0.0f;
+}
 
-    r25 = 1;
-    r29 = r3;
-    r26 = r4;
-    r30 = r3;
-    r31 = r25;
-L_8306D470:
-    r5 = 0;
-    r4 = 0;
-    r3 = r30;
-    r3 = (unsigned int)fn_82A8BB10(r3, r4, r5);
-    r31 = r31 + (-1);
-    r30 = r30 + (22932);
-    if (((int)(r31) >= (int)(0))) goto L_8306D470;
-    r10 = 0x00000000u;
-    r11 = (unsigned int)&lbl_831BCB88;
-    r10 = r10 | 0xDC10u;
-    r27 = (unsigned int)&lbl_831BCB88;
-    r11 = (unsigned int)&lbl_821CB794;
-    r31 = r29 + (22928);
-    r28 = r27;
-    *(unsigned int *)(((const char *)(r29) + (int)(r10))) = (unsigned int)(r26);
-    r30 = 0;
-    r26 = (unsigned int)&lbl_821CB794;
-L_8306D4B4:
-    r6 = 0;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (4))));
-    r3 = ((unsigned int)stack) + (96);
-    r4 = (unsigned int)(*(const unsigned int *)((r28)));
-    fn_82A8B5F8(r3, r4, r5, r6);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r30);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82A8E918(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    if (((r11) == (0))) goto L_8306D4F8;
-    r4 = 0x20980000u;
-    r3 = r11;
-    fn_8265C940(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(unsigned int *)((r31)) = (unsigned int)(r3);
-L_8306D4F8:
-    r10 = (unsigned int)(*(const unsigned int *)((r31)));
-    r4 = ((unsigned int)stack) + (96);
-    *(unsigned int *)(((char *)(r31) + (-8))) = (unsigned int)(r11);
-    r3 = r31 + (-22928);
-    *(unsigned int *)(((char *)(r31) + (-4))) = (unsigned int)(r10);
-    r3 = (unsigned int)fn_82A90338(r3, r4, r5);
-    r28 = r28 + (8);
-    r11 = r27 + (16);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r26);
-    r31 = r31 + (22932);
-    if (((int)(r28) < (int)(r11))) goto L_8306D4B4;
-    v63 = __vspltisw(0x0);
-    r11 = (unsigned int)&lbl_820D2760;
-    r10 = (unsigned int)&lbl_8217D960;
-    r11 = (unsigned int)&lbl_820D2760;
-    r10 = (unsigned int)&lbl_8217D960;
-    v63 = __vupkd3d(v63, 0x4);
-    r9 = ((unsigned int)stack) + (144);
-    r8 = ((unsigned int)stack) + (128);
-    r7 = ((unsigned int)stack) + (160);
-    v62 = *(const __vector4 *)(r11);
-    v63 = __vpermwi(v63, 171);
-    v61 = *(const __vector4 *)(r10);
-    r10 = r29 + (65536);
-    *(__vector4 *)(r8) = v62;
-    *(__vector4 *)(r7) = v61;
-    r7 = r29 + (65536);
-    r10 = r10 + (-19664);
-    r31 = r29 + (65536);
-    r7 = r7 + (-16160);
-    *(__vector4 *)(r9) = v63;
-    r31 = r31 + (-12656);
-    r4 = ((unsigned int)stack) + (128);
-    *(float *)(((char *)(r10) + (3460))) = (float)(f0);
-    *(unsigned int *)(((char *)(r10) + (3456))) = (unsigned int)(r30);
-    *(float *)(((char *)(r10) + (3464))) = (float)(f0);
-    *(unsigned int *)(((char *)(r10) + (3476))) = (unsigned int)(r25);
-    *(float *)(((char *)(r10) + (3468))) = (float)(f0);
-    *(unsigned int *)(((char *)(r10) + (3480))) = (unsigned int)(r30);
-    *(float *)(((char *)(r10) + (3472))) = (float)(f13);
-    *(unsigned int *)(((char *)(r10) + (3484))) = (unsigned int)(r30);
-    *(float *)(((char *)(r10) + (3488))) = (float)(f0);
-    *(unsigned int *)(((char *)(r10) + (3492))) = (unsigned int)(r30);
-    *(float *)(((char *)(r10) + (3496))) = (float)(f0);
-    r5 = 48;
-    r3 = r31;
-    *(float *)(((char *)(r7) + (3460))) = (float)(f0);
-    *(float *)(((char *)(r7) + (3464))) = (float)(f0);
-    *(unsigned int *)(((char *)(r7) + (3456))) = (unsigned int)(r30);
-    *(float *)(((char *)(r7) + (3468))) = (float)(f0);
-    *(unsigned int *)(((char *)(r7) + (3476))) = (unsigned int)(r25);
-    *(float *)(((char *)(r7) + (3472))) = (float)(f13);
-    *(unsigned int *)(((char *)(r7) + (3480))) = (unsigned int)(r30);
-    *(float *)(((char *)(r7) + (3488))) = (float)(f0);
-    *(unsigned int *)(((char *)(r7) + (3484))) = (unsigned int)(r30);
-    *(float *)(((char *)(r7) + (3496))) = (float)(f0);
-    *(unsigned int *)(((char *)(r7) + (3492))) = (unsigned int)(r30);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r5 = 3408;
-    r4 = r31;
-    r3 = r31 + (48);
-    r3 = (unsigned int)_blkmov(r3, r4, r5);
-    r3 = r29;
-    return;
+State *fn_8306D450(State *self, unsigned owner)
+{
+    Mixer *m = self->mixers;
+    Stream stream;
+    int i = 1;
+    __vector4 transform[3];
+    do {
+        fn_82A8BB10(m, 0, 0);
+        m++;
+    } while (--i >= 0);
+    self->owner = owner;
+    for (i = 0; i < 2; i++) {
+        unsigned size;
+        Mixer *mixer = &self->mixers[i];
+        fn_82A8B5F8(&stream, lbl_831BCB88[i].data, lbl_831BCB88[i].size, 0);
+        size = 0;
+        fn_82A8E918(&stream, &size);
+        if (size)
+            mixer->allocation = fn_8265C940(size, 0x20980000);
+        mixer->size = size;
+        mixer->buffer = mixer->allocation;
+        fn_82A90338(mixer, &stream);
+        stream.vtable = lbl_821CB794;
+    }
+    transform[0] = lbl_820D2760;
+    transform[1] = __vpermwi(__vupkd3d(__vspltisw(0), 1), 171);
+    transform[2] = lbl_8217D960;
+    initPose(&self->poses[0]);
+    initPose(&self->poses[1]);
+    {
+        char *base = self->transforms[0];
+        memcpy(base, transform, 48);
+        _blkmov(base + 48, base, 71 * 48);
+    }
+    return self;
 }

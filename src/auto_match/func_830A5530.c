@@ -1,297 +1,152 @@
+// Factor the block tridiagonal chain matrix into three 3-by-3 blocks per link.
 #include "xdk/vectorintrinsics.h"
 
-extern void fn_82CEC688();
-extern void fn_82CEC6D8();
-extern unsigned int lbl_82132D10[];
+typedef __vector4 Vec;
 
-__vector4 fn_830A5530(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1, double f2, double f3, __vector4 v1, __vector4 v2, __vector4 v3, __vector4 v4, __vector4 v5, __vector4 v6, __vector4 v7, __vector4 v8, __vector4 v9, __vector4 v10, __vector4 v11, __vector4 v12, __vector4 v13)
+typedef struct {
+    Vec col[3];
+} Matrix;
+
+typedef struct {
+    Vec linear, angularA, angularB;
+} Jacobian;
+
+typedef struct {
+    Matrix lower, diagonal, upper;
+} Factors;
+
+typedef struct {
+    unsigned short count;
+    unsigned char flags, type;
+    int size;
+    float tau, damping;
+} Header;
+
+typedef struct {
+    char *cursor;
+} Output;
+
+extern void fn_82CEC688(Matrix *, const Matrix *, const Matrix *);
+extern void fn_82CEC6D8(Matrix *);
+extern const Vec lbl_82132D10;
+double __fsel(double, double, double);
+
+static __forceinline float sum3(Vec v)
 {
-    __declspec(align(16)) unsigned char stack_buf[656];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9, r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f29, f30, f31;
-    __vector4 v0, v28, v29, v30, v31, v127;
-    unsigned int ctr;
+    float f;
+    __stvewx(__vmsum3fp(v, lbl_82132D10), &f, 0);
+    return f;
+}
 
-    *(double *)((stack + (-176))) = (double)(f29);
-    *(double *)((stack + (-168))) = (double)(f30);
-    *(double *)((stack + (-160))) = (double)(f31);
-    r15 = (unsigned int)(*(const unsigned int *)((stack + (612))));
-    r10 = (r3 & 0xFFFFu);
-    r26 = r8;
-    f29 = f3;
-    r9 = (unsigned int)((int)r10 * (308));
-    r11 = (unsigned int)(*(const unsigned int *)((r15)));
-    r8 = r9 + (51);
-    r6 = 30;
-    r5 = (r8 & 0xFFFFFFF0u);
-    *(unsigned char *)(((char *)(r11) + (3))) = (unsigned char)(r6);
-    *(float *)(((char *)(r11) + (8))) = (float)(f1);
-    *(float *)(((char *)(r11) + (12))) = (float)(f2);
-    r19 = r3;
-    r9 = r3 + (1);
-    *(unsigned short *)((r11)) = (unsigned short)(r10);
-    r14 = r11 + (4);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r5);
-    r8 = r7;
-    if (((int)(r9) <= (int)(0))) goto L_830A55C4;
-    r10 = (r10 & 0xFFFFu);
-    ctr = r9;
-    r9 = (unsigned int)((int)r10 * (304));
-    r10 = r9 - r7;
-    r10 = r10 + r11;
-    r10 = r10 + (32);
-L_830A55B4:
-    r9 = (unsigned int)(*(const unsigned int *)((r8)));
-    *(unsigned int *)(((const char *)(r10) + (int)(r8))) = (unsigned int)(r9);
-    r8 = r8 + (4);
-    if (--ctr != 0) goto L_830A55B4;
-L_830A55C4:
-    r10 = (unsigned int)(*(const unsigned short *)((r11)));
-    r7 = ((unsigned int)stack) + (96);
-    r6 = ((unsigned int)stack) + (192);
-    v13 = __vxor(v13, v13);
-    v12 = __vxor(v0, v0);
-    r5 = ((unsigned int)stack) + (112);
-    r8 = (unsigned int)(*(const unsigned int *)((r15)));
-    r4 = r10 + r9;
-    r3 = ((unsigned int)stack) + (208);
-    *(__vector4 *)(r7) = v13;
-    r10 = (unsigned int)((int)r10 * (304));
-    *(__vector4 *)(r6) = v12;
-    r7 = ((unsigned int)stack) + (128);
-    *(__vector4 *)(r5) = v13;
-    r6 = ((unsigned int)stack) + (224);
-    *(__vector4 *)(r3) = v12;
-    r9 = (r4 << 4);
-    r10 = r10 + r11;
-    r11 = r9 + r11;
-    *(__vector4 *)(r7) = v13;
-    r18 = r8 + (16);
-    *(__vector4 *)(r6) = v12;
-    r10 = r10 + (32);
-    r11 = r11 + (16);
-    r20 = 0;
-    if (((int)(r19) <= (int)(0))) goto L_830A5984;
-    r28 = r10 + (4);
-    r31 = r11 + (80);
-    r11 = (unsigned int)&lbl_82132D10;
-    r16 = r19 + (-1);
-    r21 = 0;
-    r29 = r18 + (16);
-    r24 = 48;
-    r23 = -16;
-    r25 = 16;
-    r22 = 32;
-    r17 = (unsigned int)&lbl_82132D10;
-L_830A5670:
-    r4 = 0;
-    v3 = *(const __vector4 *)(r17);
-    r8 = ((unsigned int)stack) + (240);
-    if (((int)(r4) >= (int)(3))) goto L_830A5718;
-L_830A5684:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r7 = (unsigned int)(3 - (int)r4);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r28) + (-4))));
-    v8 = *(const __vector4 *)(r29);
-    r11 = r11 + r26;
-    v6 = *(const __vector4 *)(((const char *)(r29) + (int)(r23)));
-    r10 = r10 + r26;
-    v4 = *(const __vector4 *)(((const char *)(r29) + (int)(r25)));
-    r9 = r8 + (-4);
-    ctr = r7;
-    r7 = r23;
-    r6 = ((unsigned int)stack) + (84);
-    v10 = *(const __vector4 *)(((const char *)(r11) + (int)(r24)));
-    r11 = r29;
-    v9 = *(const __vector4 *)(((const char *)(r10) + (int)(r24)));
-    v7 = __vspltw(v10, 0x3);
-    v5 = __vspltw(v9, 0x3);
-    r10 = r8 + (-16);
-    r5 = r25;
-L_830A56D0:
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r5)));
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r7)));
-    v11 = __vmulfp(v4, v13);
-    v0 = __vmulfp(v6, v0);
-    v2 = *(const __vector4 *)(r11);
-    v12 = __vmulfp(v8, v2);
-    r11 = r11 + (48);
-    v11 = __vmulfp(v11, v10);
-    v13 = __vmulfp(v7, v0);
-    v12 = __vmaddfp(v12, v9, v11);
-    v0 = __vmaddfp(v5, v0, v13);
-    v1 = __vaddfp(v12, v0);
-    v31 = __vmsum3fp(v1, v3);
-    __stvewx(v31, (void *)(r6), (int)(0));
-    f0 = (double)(*(const float *)((stack + (84))));
-    *(float *)(((char *)(r10) + (16))) = (float)(f0);
-    *(float *)(((char *)(r9) + (4))) = (float)(f0);
-    if (--ctr != 0) goto L_830A56D0;
-L_830A5718:
-    f0 = (double)(*(const float *)((r8)));
-    r4 = r4 + (1);
-    f13 = (double)(float)(f0 + f29);
-    *(float *)((r8)) = (float)(f13);
-    r29 = r29 + (48);
-    r8 = r8 + (20);
-    if (((int)(r4) < (int)(3))) goto L_830A5684;
-    r11 = ((unsigned int)stack) + (144);
-    v127 = __vxor(v127, v127);
-    r10 = ((unsigned int)stack) + (160);
-    r9 = ((unsigned int)stack) + (176);
-    *(__vector4 *)(r11) = v127;
-    *(__vector4 *)(r10) = v127;
-    *(__vector4 *)(r9) = v127;
-    if (((int)(r20) >= (int)(r16))) goto L_830A57E8;
-    r11 = r21 + (144);
-    r5 = ((unsigned int)stack) + (144);
-    r4 = r11 + r18;
-    r9 = r21 + r18;
-    r3 = 3;
-L_830A5770:
-    r8 = 3;
-    r11 = r4;
-    r10 = r5 + (-16);
-    r7 = r24;
-    r6 = ((unsigned int)stack) + (80);
-    ctr = r8;
-L_830A5788:
-    r8 = (unsigned int)(*(const unsigned int *)((r28)));
-    v0 = *(const __vector4 *)(r11);
-    v13 = *(const __vector4 *)(((const char *)(r11) + (int)(r25)));
-    r11 = r11 + (48);
-    v12 = *(const __vector4 *)(r9);
-    r8 = r8 + r26;
-    v11 = *(const __vector4 *)(((const char *)(r9) + (int)(r22)));
-    v10 = __vmulfp(v12, v0);
-    v9 = __vmulfp(v11, v13);
-    v8 = *(const __vector4 *)(((const char *)(r8) + (int)(r7)));
-    v7 = __vspltw(v8, 0x3);
-    v6 = __vmulfp(v7, v10);
-    v5 = __vmulfp(v9, v8);
-    v4 = __vsubfp(v5, v6);
-    v2 = __vmsum3fp(v4, v3);
-    __stvewx(v2, (void *)(r6), (int)(0));
-    f0 = (double)(*(const float *)((stack + (80))));
-    *(float *)(((char *)(r10) + (16))) = (float)(f0);
-    if (--ctr != 0) goto L_830A5788;
-    r3 = r3 + (-1);
-    r9 = r9 + (48);
-    r5 = r5 + (4);
-    if (((r3) != (0))) goto L_830A5770;
-    goto L_830A5804;
-L_830A57E8:
-    r11 = ((unsigned int)stack) + (144);
-    v0 = __vxor(v127, v127);
-    r10 = ((unsigned int)stack) + (160);
-    r9 = ((unsigned int)stack) + (176);
-    *(__vector4 *)(r11) = v0;
-    *(__vector4 *)(r10) = v0;
-    *(__vector4 *)(r9) = v0;
-L_830A5804:
-    f0 = (double)(*(const float *)((stack + (96))));
-    r4 = r31 + (-80);
-    f13 = (double)(*(const float *)((stack + (116))));
-    r5 = ((unsigned int)stack) + (192);
-    f12 = (double)(*(const float *)((stack + (136))));
-    r3 = ((unsigned int)stack) + (288);
-    f11 = (double)(*(const float *)((stack + (112))));
-    f10 = (double)(*(const float *)((stack + (100))));
-    f9 = (double)(*(const float *)((stack + (128))));
-    f8 = (double)(*(const float *)((stack + (104))));
-    f7 = (double)(*(const float *)((stack + (132))));
-    f6 = (double)(*(const float *)((stack + (120))));
-    *(float *)(((char *)(r31) + (-80))) = (float)(f0);
-    *(float *)(((char *)(r31) + (-60))) = (float)(f13);
-    *(float *)(((char *)(r31) + (-40))) = (float)(f12);
-    *(float *)(((char *)(r31) + (-68))) = (float)(f30);
-    *(float *)(((char *)(r31) + (-52))) = (float)(f30);
-    *(float *)(((char *)(r31) + (-36))) = (float)(f30);
-    *(float *)(((char *)(r31) + (-76))) = (float)(f11);
-    *(float *)(((char *)(r31) + (-64))) = (float)(f10);
-    *(float *)(((char *)(r31) + (-72))) = (float)(f9);
-    *(float *)(((char *)(r31) + (-48))) = (float)(f8);
-    *(float *)(((char *)(r31) + (-56))) = (float)(f7);
-    *(float *)(((char *)(r31) + (-44))) = (float)(f6);
-    fn_82CEC688(r3, r4, r5);
-    r10 = ((unsigned int)stack) + (240);
-    r11 = ((unsigned int)stack) + (272);
-    r9 = ((unsigned int)stack) + (256);
-    r30 = r31 + (-32);
-    r8 = ((unsigned int)stack) + (288);
-    v13 = *(const __vector4 *)(r10);
-    r7 = ((unsigned int)stack) + (304);
-    v11 = v13;
-    r6 = ((unsigned int)stack) + (320);
-    v0 = *(const __vector4 *)(r11);
-    r3 = r30;
-    v12 = *(const __vector4 *)(r9);
-    *(__vector4 *)(r30) = v13;
-    *(__vector4 *)(r31) = v0;
-    *(__vector4 *)(((const char *)(r31) + (int)(r23))) = v12;
-    v10 = *(const __vector4 *)(r8);
-    v9 = __vsubfp(v11, v10);
-    *(__vector4 *)(r30) = v9;
-    v8 = *(const __vector4 *)(((const char *)(r31) + (int)(r23)));
-    v7 = *(const __vector4 *)(r7);
-    v6 = __vsubfp(v8, v7);
-    *(__vector4 *)(((const char *)(r31) + (int)(r23))) = v6;
-    v5 = *(const __vector4 *)(r31);
-    v4 = *(const __vector4 *)(r6);
-    v3 = __vsubfp(v5, v4);
-    *(__vector4 *)(r31) = v3;
-    f5 = (double)(*(const float *)(((char *)(r31) + (-32))));
-    f4 = (double)(float)(f5 - f31);
-    f3 = (f4 >= 0.0) ? f5 : f31;
-    *(float *)(((char *)(r31) + (-32))) = (float)(f3);
-    f2 = (double)(*(const float *)(((char *)(r31) + (-12))));
-    f1 = (double)(float)(f2 - f31);
-    f0 = (f1 >= 0.0) ? f2 : f31;
-    *(float *)(((char *)(r31) + (-12))) = (float)(f0);
-    f13 = (double)(*(const float *)(((char *)(r31) + (8))));
-    f12 = (double)(float)(f13 - f31);
-    f11 = (f12 >= 0.0) ? f13 : f31;
-    *(float *)(((char *)(r31) + (8))) = (float)(f11);
-    fn_82CEC6D8();
-    r27 = r31 + (16);
-    r5 = ((unsigned int)stack) + (144);
-    r4 = r30;
-    r3 = r27;
-    fn_82CEC688(r3, r4, r5);
-    r5 = ((unsigned int)stack) + (192);
-    r4 = ((unsigned int)stack) + (208);
-    v2 = *(const __vector4 *)(r27);
-    r20 = r20 + (1);
-    r3 = ((unsigned int)stack) + (144);
-    r11 = ((unsigned int)stack) + (160);
-    *(__vector4 *)(r5) = v2;
-    r21 = r21 + (144);
-    v1 = *(const __vector4 *)(((const char *)(r31) + (int)(r22)));
-    r28 = r28 + (4);
-    *(__vector4 *)(r4) = v1;
-    r10 = ((unsigned int)stack) + (176);
-    v31 = *(const __vector4 *)(((const char *)(r31) + (int)(r24)));
-    r9 = ((unsigned int)stack) + (96);
-    v30 = *(const __vector4 *)(r3);
-    r8 = ((unsigned int)stack) + (112);
-    v29 = *(const __vector4 *)(r11);
-    r7 = ((unsigned int)stack) + (128);
-    r6 = ((unsigned int)stack) + (224);
-    v28 = *(const __vector4 *)(r10);
-    r31 = r31 + (144);
-    *(__vector4 *)(r9) = v30;
-    *(__vector4 *)(r8) = v29;
-    *(__vector4 *)(r7) = v28;
-    *(__vector4 *)(r6) = v31;
-    if (((int)(r20) < (int)(r19))) goto L_830A5670;
-L_830A5984:
-    r10 = (unsigned int)(*(const unsigned int *)((r14)));
-    r11 = (unsigned int)(*(const unsigned int *)((r15)));
-    r11 = r10 + r11;
-    *(unsigned int *)((r15)) = (unsigned int)(r11);
-    f29 = (double)(*(const double *)((stack + (-176))));
-    f30 = (double)(*(const double *)((stack + (-168))));
-    f31 = (double)(*(const double *)((stack + (-160))));
-    return v1;
+static __forceinline void clear(Matrix *m)
+{
+    Vec zero = __vspltisw(0);
+    m->col[0] = zero;
+    m->col[1] = zero;
+    m->col[2] = zero;
+}
+
+static __forceinline float diagonalEntry(const Jacobian *a, const Jacobian *b, Vec massA, Vec massB)
+{
+    Vec linear = __vmulfp(a->linear, b->linear);
+    Vec angularA = __vmulfp(a->angularA, b->angularA);
+    Vec angularB = __vmulfp(a->angularB, b->angularB);
+    Vec l = __vmulfp(__vspltw(massB, 3), linear);
+    Vec r = __vmulfp(angularB, massB);
+    r = __vmaddfp(angularA, massA, r);
+    l = __vmaddfp(__vspltw(massA, 3), linear, l);
+    return sum3(__vaddfp(r, l));
+}
+
+static __forceinline void transpose(Matrix *t, const Matrix *m)
+{
+    t->col[0].x = m->col[0].x;
+    t->col[1].y = m->col[1].y;
+    t->col[2].z = m->col[2].z;
+    t->col[2].w = t->col[1].w = t->col[0].w = 0.0f;
+    t->col[0].y = m->col[1].x;
+    t->col[1].x = m->col[0].y;
+    t->col[0].z = m->col[2].x;
+    t->col[2].x = m->col[0].z;
+    t->col[1].z = m->col[2].y;
+    t->col[2].y = m->col[1].z;
+}
+
+void fn_830A5530(int count, float tau, float damping, float cfm, const int *indices, const char *bodies,
+                 Jacobian *end, void *runtime, Output *out)
+{
+    Header *head = (Header *)out->cursor;
+    Matrix previous, product;
+    int *offsets;
+    Factors *factor;
+    Jacobian *rows;
+    int i, j, k;
+    Jacobian *current;
+    head->type = 30;
+    head->tau = tau;
+    head->damping = damping;
+    head->count = (unsigned short)count;
+    head->size = (head->count * 0x134 + 0x33) & ~15;
+    offsets = (int *)((char *)head + head->count * 0x130 + 0x20);
+    for (i = 0; i < count + 1; ++i)
+        *offsets++ = *indices++;
+    offsets = (int *)((char *)head + head->count * 0x130 + 0x20);
+    factor = (Factors *)((char *)head + head->count * 0x90 + 0x10);
+    rows = (Jacobian *)(out->cursor + 16);
+    current = rows;
+    clear(&previous);
+    clear(&product);
+    for (i = 0; i < count; i++) {
+        Matrix diag, next, temp;
+        const Jacobian *row = rows + i * 3;
+        Matrix *d = &factor->diagonal;
+        for (j = 0; j < 3; j++) {
+            Vec massA = *(const Vec *)(bodies + offsets[i] + 0x30);
+            Vec massB = *(const Vec *)(bodies + offsets[i + 1] + 0x30);
+            float *column = diag.col[j].v + j;
+            for (k = j; k < 3; k++) {
+                float v = diagonalEntry(current, current + (k - j), massA, massB);
+                diag.col[k].v[j] = v;
+                *column++ = v;
+            }
+            diag.col[j].v[j] += cfm;
+            diag.col[j].w = 0.0f;
+            ++current;
+        }
+        clear(&next);
+        if (i < count - 1) {
+            for (j = 0; j < 3; j++) {
+                for (k = 0; k < 3; k++) {
+                    Vec mass = *(const Vec *)(bodies + offsets[i + 1] + 0x30);
+                    Vec linear = __vmulfp(row[j].linear, row[3 + k].linear);
+                    Vec angular = __vmulfp(row[j].angularB, row[3 + k].angularA);
+                    next.col[k].v[j] =
+                        sum3(__vsubfp(__vmulfp(angular, mass), __vmulfp(__vspltw(mass, 3), linear)));
+                }
+            }
+        } else
+            clear(&next);
+        transpose(&factor->lower, &previous);
+        fn_82CEC688(&temp, &factor->lower, &product);
+        d->col[0] = diag.col[0];
+        d->col[2] = diag.col[2];
+        d->col[1] = diag.col[1];
+        d->col[0] = __vsubfp(d->col[0], temp.col[0]);
+        d->col[1] = __vsubfp(d->col[1], temp.col[1]);
+        d->col[2] = __vsubfp(d->col[2], temp.col[2]);
+        for (j = 0; j < 3; j++) {
+            float value = d->col[j].v[j];
+            d->col[j].v[j] = (float)__fsel(value - 1.1920929e-7f, value, 1.1920929e-7f);
+        }
+        fn_82CEC6D8(d);
+        fn_82CEC688(&factor->upper, d, &next);
+        product.col[0] = factor->upper.col[0];
+        product.col[1] = factor->upper.col[1];
+        product.col[2] = factor->upper.col[2];
+        previous.col[0] = next.col[0];
+        previous.col[1] = next.col[1];
+        previous.col[2] = next.col[2];
+        factor++;
+    }
+    out->cursor += head->size;
 }

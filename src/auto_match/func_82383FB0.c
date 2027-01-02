@@ -1,98 +1,60 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int fn_823838E0();
-extern float lbl_821922C0;
-extern unsigned int lbl_821B3BC0[];
-extern unsigned int lbl_821CA45C[];
-extern float ltcg_pool_0_0f;
+#define SET_VECTOR(dst, X, Y, Z, W)                                                                          \
+    do {                                                                                                     \
+        float x = (X), y = (Y), z = (Z), w = (W);                                                            \
+        __vector4 vx = __lvlx(&x, 0);                                                                        \
+        __vector4 vy = __lvlx(&y, 0);                                                                        \
+        __vector4 vz = __lvlx(&z, 0);                                                                        \
+        __vector4 vw = __lvlx(&w, 0);                                                                        \
+        vx = __vrlimi(vx, vy, 4, 3);                                                                         \
+        vz = __vrlimi(vz, vw, 4, 3);                                                                         \
+        (dst) = __vrlimi(vx, vz, 3, 2);                                                                      \
+    } while (0)
 
-void fn_82383FB0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9, unsigned int r10)
+typedef struct {
+    void *vt;
+    char pad[12];
+    char first[0xf0], second[0xf0];
+    int state;
+    char gap[12];
+    __vector4 low, high, a, b, c;
+    float values[6];
+    int x, y, flags[4], count, paired, kind;
+    float *settings;
+} Self;
+
+extern char lbl_821B3BC0[];
+extern void fn_823838E0(void *, int, int, int);
+
+Self *fn_82383FB0(Self *self, float *settings, int *x, int *y, int kind, int paired, int a, int b)
 {
-    unsigned int r11, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0;
-    __vector4 v0, v11, v12, v13, v77;
-
-    r11 = (unsigned int)&lbl_821B3BC0;
-    r31 = r3;
-    r11 = (unsigned int)&lbl_821B3BC0;
-    r30 = r4;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r29 = r5;
-    r28 = r6;
-    r6 = r10;
-    r5 = r9;
-    r3 = r3 + (16);
-    r4 = 6;
-    r27 = r7;
-    r26 = r8;
-    r25 = r9;
-    r24 = r10;
-    r3 = (unsigned int)fn_823838E0(r3, r4, r5);
-    r3 = r31 + (256);
-    r11 = ((r11 >> 5) & 0x00000001u);
-    r6 = r24;
-    r11 = r11 ^ 0x1u;
-    r5 = r25;
-    r4 = r11 + (1);
-    r3 = (unsigned int)fn_823838E0(r3, r4, r5);
-    r5 = (unsigned int)&ltcg_pool_0_0f;
-    r10 = r31 + (512);
-    *(unsigned int *)(((char *)(r31) + (652))) = (unsigned int)(r30);
-    r8 = 544;
-    *(unsigned int *)(((char *)(r31) + (644))) = (unsigned int)(r26);
-    r6 = 560;
-    *(unsigned int *)(((char *)(r31) + (648))) = (unsigned int)(r27);
-    r4 = 576;
-    r9 = r31 + (528);
-    f0 = (double)(*(const float *)((&ltcg_pool_0_0f)));
-    r11 = 1;
-    *(__vector4 *)(r10) = v77;
-    r7 = 0;
-    *(__vector4 *)(((const char *)(r31) + (544))) = v77;
-    *(unsigned int *)(((char *)(r31) + (624))) = (unsigned int)(r11);
-    *(__vector4 *)(((const char *)(r31) + (560))) = v77;
-    *(unsigned int *)(((char *)(r31) + (628))) = (unsigned int)(r11);
-    *(__vector4 *)(((const char *)(r31) + (576))) = v77;
-    *(unsigned int *)(((char *)(r31) + (632))) = (unsigned int)(r11);
-    *(float *)(((char *)(r31) + (592))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (636))) = (unsigned int)(r11);
-    *(float *)(((char *)(r31) + (596))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (496))) = (unsigned int)(r7);
-    *(float *)(((char *)(r31) + (600))) = (float)(f0);
-    *(unsigned int *)(((char *)(r31) + (640))) = (unsigned int)(r7);
-    *(float *)(((char *)(r31) + (604))) = (float)(f0);
-    *(float *)(((char *)(r31) + (608))) = (float)(f0);
-    r11 = (unsigned int)&lbl_821922C0;
-    *(float *)(((char *)(r31) + (612))) = (float)(f0);
-    r8 = 4;
-    *(__vector4 *)(r9) = v77;
-    r11 = (unsigned int)&lbl_821922C0;
-    r7 = (unsigned int)&ltcg_pool_0_0f;
-    r6 = r11 + (1136);
-    r5 = r11 + (-1056);
-    r4 = (unsigned int)(*(const unsigned int *)((r29)));
-    r30 = 12;
-    *(unsigned int *)(((char *)(r31) + (616))) = (unsigned int)(r4);
-    r4 = (unsigned int)&lbl_821CA45C;
-    r3 = (unsigned int)(*(const unsigned int *)((r28)));
-    r4 = (unsigned int)&lbl_821CA45C;
-    *(unsigned int *)(((char *)(r31) + (620))) = (unsigned int)(r3);
-    r29 = 20;
-    v0 = __lvlx((const void *)(r6), (int)(4));
-    r3 = r31;
-    v13 = __lvlx((const void *)(r7), (int)(0));
-    v12 = __lvlx((const void *)(r5), (int)(12));
-    v11 = v12;
-    v11 = __vrlimi(v11, v0, 0x4, 3);
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v11 = __vrlimi(v11, v12, 0x3, 2);
-    *(__vector4 *)(r10) = v11;
-    v0 = __lvlx((const void *)(r4), (int)(4));
-    v12 = __lvlx((const void *)(r11), (int)(20));
-    v11 = v12;
-    v11 = __vrlimi(v11, v0, 0x4, 3);
-    v12 = __vrlimi(v12, v13, 0x4, 3);
-    v11 = __vrlimi(v11, v12, 0x3, 2);
-    *(__vector4 *)(r9) = v11;
-    return;
+    self->vt = lbl_821B3BC0;
+    fn_823838E0(self->first, 6, a, b);
+    fn_823838E0(self->second, paired ? 2 : 1, a, b);
+    self->settings = settings;
+    self->paired = paired;
+    self->kind = kind;
+    self->low = __VMXGetReg(77);
+    self->high = __VMXGetReg(77);
+    self->a = __VMXGetReg(77);
+    self->b = __VMXGetReg(77);
+    self->c = __VMXGetReg(77);
+    self->values[0] = 0;
+    self->values[1] = 0;
+    self->values[2] = 0;
+    self->values[3] = 0;
+    self->values[4] = 0;
+    self->values[5] = 0;
+    self->flags[0] = 1;
+    self->flags[1] = 1;
+    self->flags[2] = 1;
+    self->flags[3] = 1;
+    self->state = 0;
+    self->count = 0;
+    self->x = *x;
+    self->y = *y;
+    SET_VECTOR(self->low, -20.0f, -1.0f, -20.0f, 0);
+    SET_VECTOR(self->high, 20.0f, 1.0f, 20.0f, 0);
+    return self;
 }

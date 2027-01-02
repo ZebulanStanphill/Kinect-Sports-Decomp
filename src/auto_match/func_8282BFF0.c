@@ -2,7 +2,6 @@
 void *memcpy(void *dst, const void *src, unsigned int n);
 char *strncpy(char *dst, const char *src, unsigned int n);
 int strcmp(const char *a, const char *b);
-#pragma intrinsic(strcmp)
 
 typedef struct VerStr_8282BFF0 {
     char s[14];

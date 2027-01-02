@@ -1,132 +1,75 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int XMemSet();
-extern int fn_82520158();
-extern int fn_82575FA8();
-extern unsigned int lbl_82192730[];
-extern unsigned int lbl_821C144C[];
-extern float ltcg_pool_0_0f;
+#define SET_VECTOR(dst, X, Y, Z, W)                                                                          \
+    do {                                                                                                     \
+        float x = (X), y = (Y), z = (Z), w = (W);                                                            \
+        __vector4 vx = __lvlx(&x, 0);                                                                        \
+        __vector4 vy = __lvlx(&y, 0);                                                                        \
+        __vector4 vz = __lvlx(&z, 0);                                                                        \
+        __vector4 vw = __lvlx(&w, 0);                                                                        \
+        vx = __vrlimi(vx, vy, 4, 3);                                                                         \
+        vz = __vrlimi(vz, vw, 4, 3);                                                                         \
+        (dst) = __vrlimi(vx, vz, 3, 2);                                                                      \
+    } while (0)
 
-double fn_824E44A8(unsigned int r3, unsigned int r4)
+typedef struct {
+    char pad[0xa0];
+    __vector4 position;
+} Effect;
+
+typedef struct {
+    char pad[0xa0];
+    __vector4 vector;
+    char padB0[0x20];
+    unsigned char enabled;
+    char padD1[0x1f];
+    unsigned magic;
+    char padF4[12];
+} Desc;
+
+typedef struct {
+    char pad[0x828];
+    float scale;
+} Settings;
+
+typedef struct {
+    Settings *settings;
+} System;
+
+typedef struct {
+    void *vt;
+    System *system;
+    Effect *red, *white, *blue;
+} Tape;
+
+extern char lbl_821C144C[];
+extern void XMemSet(void *, int, unsigned);
+extern void fn_82520158(const char *, unsigned *, int);
+extern Effect *fn_82575FA8(System *, unsigned *, Desc *, int, int, float, int, float, int, int);
+
+Tape *fn_824E44A8(Tape *self, System *system)
 {
-    __declspec(align(16)) unsigned char stack_buf[560];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5, r6, r7, r8, r9, r10, r11, r28, r29, r30, r31;
-    double f1, f2, f30, f31;
-    __vector4 v0, v11, v12, v13, v69;
-
-    *(double *)((stack + (-56))) = (double)(f30);
-    *(double *)((stack + (-48))) = (double)(f31);
-    r11 = (unsigned int)&lbl_821C144C;
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r4);
-    r28 = r4;
-    r11 = (unsigned int)&lbl_821C144C;
-    r30 = r3;
-    *(unsigned int *)((r3)) = (unsigned int)(r11);
-    r5 = 256;
-    r4 = 0;
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r3 = ((unsigned int)stack) + (112);
-    f30 = (double)(*(const float *)(((char *)(r11) + (2088))));
-    r3 = (unsigned int)XMemSet(r3, r4, r5);
-    r11 = 0x0FEE0000u;
-    r10 = ((unsigned int)stack) + (272);
-    r11 = r11 | 0xB1E0u;
-    r9 = 1;
-    *(unsigned int *)((stack + (352))) = (unsigned int)(r11);
-    r5 = 0;
-    *(__vector4 *)(r10) = v69;
-    *(unsigned char *)((stack + (320))) = (unsigned char)(r9);
-    r4 = ((unsigned int)stack) + (104);
-    r3 = (unsigned int)fn_82520158(r3, r4, r5);
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82520158(r3, r4, r5);
-    r5 = 0;
-    r4 = ((unsigned int)stack) + (100);
-    r3 = (unsigned int)fn_82520158(r3, r4, r5);
-    r11 = (unsigned int)&lbl_82192730;
-    r31 = 0;
-    f1 = f30;
-    r29 = (unsigned int)&lbl_82192730;
-    r3 = r28;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r31);
-    r9 = 0;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r31);
-    r7 = 0;
-    r6 = 1;
-    f31 = (double)(*(const float *)(((char *)(r29) + (4))));
-    r5 = ((unsigned int)stack) + (112);
-    r4 = ((unsigned int)stack) + (104);
-    f2 = f31;
-    r3 = (unsigned int)fn_82575FA8(r3, r4, r5);
-    *(unsigned int *)(((char *)(r30) + (8))) = (unsigned int)(r3);
-    r3 = r28;
-    f1 = f30;
-    r9 = 0;
-    f2 = f31;
-    r7 = 0;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r31);
-    r6 = 1;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r31);
-    r5 = ((unsigned int)stack) + (112);
-    r4 = ((unsigned int)stack) + (96);
-    r3 = (unsigned int)fn_82575FA8(r3, r4, r5);
-    *(unsigned int *)(((char *)(r30) + (12))) = (unsigned int)(r3);
-    r9 = 0;
-    f2 = f31;
-    r7 = 0;
-    f1 = f30;
-    r6 = 1;
-    *(unsigned int *)((stack + (92))) = (unsigned int)(r31);
-    r5 = ((unsigned int)stack) + (112);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r31);
-    r4 = ((unsigned int)stack) + (100);
-    r3 = r28;
-    r3 = (unsigned int)fn_82575FA8(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (8))));
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    *(unsigned int *)(((char *)(r30) + (16))) = (unsigned int)(r3);
-    r8 = 28;
-    r9 = 160;
-    r10 = (unsigned int)&ltcg_pool_0_0f;
-    if (((r11) == (0))) goto L_824E4624;
-    r7 = r29 + (-17824);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    v13 = v0;
-    v12 = v0;
-    v11 = __lvlx((const void *)(r7), (int)(28));
-    v13 = __vrlimi(v13, v11, 0x4, 3);
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v13 = __vrlimi(v13, v12, 0x3, 2);
-    *(__vector4 *)(((const char *)(r11) + (160))) = v13;
-L_824E4624:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    if (((r11) == (0))) goto L_824E4654;
-    r7 = r29 + (-17824);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    v13 = v0;
-    v12 = v0;
-    v11 = __lvlx((const void *)(r7), (int)(r8));
-    v13 = __vrlimi(v13, v11, 0x4, 3);
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v13 = __vrlimi(v13, v12, 0x3, 2);
-    *(__vector4 *)(((const char *)(r11) + (int)(r9))) = v13;
-L_824E4654:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    if (((r11) == (0))) goto L_824E4684;
-    r7 = r29 + (-17824);
-    v0 = __lvlx((const void *)(r10), (int)(0));
-    v13 = v0;
-    v12 = v0;
-    v11 = __lvlx((const void *)(r7), (int)(r8));
-    v13 = __vrlimi(v13, v11, 0x4, 3);
-    v12 = __vrlimi(v12, v0, 0x4, 3);
-    v13 = __vrlimi(v13, v12, 0x3, 2);
-    *(__vector4 *)(((const char *)(r11) + (int)(r9))) = v13;
-L_824E4684:
-    r3 = r30;
-    f30 = (double)(*(const double *)((stack + (-56))));
-    f31 = (double)(*(const double *)((stack + (-48))));
-    return f1;
+    Desc d;
+    unsigned red, white, blue;
+    float scale;
+    self->system = system;
+    self->vt = lbl_821C144C;
+    scale = system->settings->scale;
+    XMemSet(&d, 0, sizeof(d));
+    d.magic = 0xfeeb1e0;
+    d.vector = __VMXGetReg(69);
+    d.enabled = 1;
+    fn_82520158("fxFootBallRedTickerTape", &red, 0);
+    fn_82520158("fxFootBallWhiteTickerTape", &white, 0);
+    fn_82520158("fxFootBallBlueTickerTape", &blue, 0);
+    self->red = fn_82575FA8(system, &red, &d, 1, 0, scale, 0, -1.0f, 0, 0);
+    self->white = fn_82575FA8(system, &white, &d, 1, 0, scale, 0, -1.0f, 0, 0);
+    self->blue = fn_82575FA8(system, &blue, &d, 1, 0, scale, 0, -1.0f, 0, 0);
+    if (self->red)
+        SET_VECTOR(self->red->position, 0, 40, 0, 0);
+    if (self->white)
+        SET_VECTOR(self->white->position, 0, 40, 0, 0);
+    if (self->blue)
+        SET_VECTOR(self->blue->position, 0, 40, 0, 0);
+    return self;
 }

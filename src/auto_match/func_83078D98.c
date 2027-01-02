@@ -1,97 +1,80 @@
 #include "xdk/vectorintrinsics.h"
 
-extern __vector4 fn_83075E30();
-extern void fn_83078738();
-extern int fn_8307D500(__vector4);
+typedef struct Matrix {
+    __vector4 rows[4];
+} Matrix;
+
+typedef struct Settings {
+    int indices[4];
+    float weight, threshold;
+} Settings;
+
+typedef struct Joint {
+    __vector4 position, original, direction;
+    float scale, length;
+    void *owner;
+    struct Joint *parent;
+    Settings settings;
+    int pad58;
+    unsigned char dirty;
+    Matrix transform;
+    char padA0[0x80];
+    __vector4 rotation[4];
+    char pad160[9];
+    unsigned char enabled;
+    float limits[6];
+} Joint;
+
 extern float lbl_82079F6C;
-extern unsigned int lbl_8315FA80[];
+extern int lbl_8315FA80;
 
-void fn_83078D98(unsigned int r3, unsigned int r4, unsigned int r5, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12, double f13, __vector4 v1, __vector4 v2)
+extern __vector4 fn_83075E30(void);
+extern Matrix *fn_8307D500(Matrix *, __vector4);
+extern void fn_83078738(Joint *);
+
+void fn_83078D98(Joint *joint, __vector4 position, __vector4 direction, void *owner, Joint *parent)
 {
-    __declspec(align(16)) unsigned char stack_buf[464];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f31 = 0.0;
-    __vector4 v62, v63;
+    __vector4 scale;
+    if (!lbl_8315FA80)
+        position.vector4_f32[2] = -position.vector4_f32[2];
+    joint->owner = owner;
+    joint->parent = parent;
+    joint->position = position;
+    joint->original = position;
+    joint->direction = direction;
+    joint->scale = 1.0f;
+    joint->length = 1.0f;
+    joint->rotation[0] = fn_83075E30();
+    joint->rotation[2] = fn_83075E30();
+    joint->rotation[1] = fn_83075E30();
+    joint->rotation[3] = fn_83075E30();
+    joint->enabled = 0;
+    joint->dirty = 0;
+    joint->limits[0] = -3.14159265f;
+    joint->limits[1] = 3.14159265f;
+    joint->limits[2] = -3.14159265f;
+    joint->limits[3] = 3.14159265f;
+    joint->limits[4] = -3.14159265f;
+    joint->limits[5] = 3.14159265f;
+    scale.vector4_f32[0] = scale.vector4_f32[1] = scale.vector4_f32[2] = scale.vector4_f32[3] = joint->length;
+    {
+        Matrix temp;
+        Matrix *m = fn_8307D500(&temp, __vmulfp(joint->direction, scale));
+        Matrix *dst = &joint->transform;
+        dst->rows[0] = m->rows[0];
+        dst->rows[1] = m->rows[1];
+        dst->rows[2] = m->rows[2];
+        dst->rows[3] = m->rows[3];
+    }
+    {
+        Settings *s = &joint->settings;
 
-    *(double *)((stack + (-40))) = (double)(f31);
-    r11 = (unsigned int)&lbl_8315FA80;
-    r10 = ((unsigned int)stack) + (240);
-    r31 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_8315FA80)));
-    *(__vector4 *)(r10) = v1;
-    if (((r11) != (0))) goto L_83078DD8;
-    r11 = ((unsigned int)stack) + (240);
-    f0 = (double)(*(const float *)((stack + (248))));
-    f0 = (-f0);
-    *(float *)((stack + (248))) = (float)(f0);
-    v1 = *(const __vector4 *)(r11);
-L_83078DD8:
-    *(unsigned int *)(((char *)(r31) + (56))) = (unsigned int)(r4);
-    r29 = 16;
-    *(__vector4 *)(r31) = v1;
-    r30 = r31 + (32);
-    *(unsigned int *)(((char *)(r31) + (60))) = (unsigned int)(r5);
-    *(float *)(((char *)(r31) + (48))) = (float)(f31);
-    *(float *)(((char *)(r31) + (52))) = (float)(f31);
-    *(__vector4 *)(((const char *)(r31) + (16))) = v1;
-    *(__vector4 *)(r30) = v2;
-    v1 = fn_83075E30();
-    r11 = 288;
-    *(__vector4 *)(((const char *)(r31) + (288))) = v1;
-    v1 = fn_83075E30();
-    r11 = 320;
-    *(__vector4 *)(((const char *)(r31) + (320))) = v1;
-    v1 = fn_83075E30();
-    r11 = 304;
-    *(__vector4 *)(((const char *)(r31) + (304))) = v1;
-    v1 = fn_83075E30();
-    f0 = (double)(*(const float *)(((char *)(r31) + (52))));
-    r8 = 336;
-    v63 = *(const __vector4 *)(r30);
-    r11 = 0;
-    *(float *)((stack + (92))) = (float)(f0);
-    r7 = ((unsigned int)stack) + (80);
-    *(float *)((stack + (88))) = (float)(f0);
-    *(unsigned char *)(((char *)(r31) + (361))) = (unsigned char)(r11);
-    *(unsigned char *)(((char *)(r31) + (92))) = (unsigned char)(r11);
-    *(__vector4 *)(((const char *)(r31) + (336))) = v1;
-    r3 = ((unsigned int)stack) + (96);
-    *(float *)(((char *)(r31) + (364))) = (float)(f13);
-    *(float *)(((char *)(r31) + (368))) = (float)(f12);
-    *(float *)(((char *)(r31) + (372))) = (float)(f13);
-    *(float *)(((char *)(r31) + (376))) = (float)(f12);
-    *(float *)(((char *)(r31) + (380))) = (float)(f13);
-    *(float *)(((char *)(r31) + (384))) = (float)(f12);
-    *(float *)((stack + (84))) = (float)(f0);
-    *(float *)((stack + (80))) = (float)(f0);
-    v62 = *(const __vector4 *)(r7);
-    v1 = __vmulfp(v63, v62);
-    r3 = (unsigned int)fn_8307D500(v1);
-    r11 = r31 + (96);
-    r7 = r3;
-    v63 = *(const __vector4 *)(r3);
-    r8 = 32;
-    r9 = 48;
-    r10 = 20;
-    *(__vector4 *)(r11) = v63;
-    r6 = (unsigned int)&lbl_82079F6C;
-    v63 = *(const __vector4 *)(((const char *)(r7) + (int)(r29)));
-    r3 = r31;
-    *(__vector4 *)(((const char *)(r11) + (int)(r29))) = v63;
-    v63 = *(const __vector4 *)(((const char *)(r7) + (32)));
-    *(__vector4 *)(((const char *)(r11) + (32))) = v63;
-    v63 = *(const __vector4 *)(((const char *)(r7) + (48)));
-    *(__vector4 *)(((const char *)(r11) + (48))) = v63;
-    *(unsigned int *)(((char *)(r31) + (64))) = (unsigned int)(r10);
-    *(unsigned int *)(((char *)(r31) + (68))) = (unsigned int)(r10);
-    f0 = (double)(*(const float *)((&lbl_82079F6C)));
-    *(unsigned int *)(((char *)(r31) + (72))) = (unsigned int)(r10);
-    r11 = r31 + (64);
-    *(unsigned int *)(((char *)(r31) + (76))) = (unsigned int)(r10);
-    *(float *)(((char *)(r31) + (80))) = (float)(f31);
-    *(float *)(((char *)(r31) + (84))) = (float)(f0);
-    fn_83078738(r3);
-    f31 = (double)(*(const double *)((stack + (-40))));
-    return;
+        joint->settings.indices[0] = 20;
+        joint->settings.indices[1] = 20;
+        s->weight = 1.0f;
+        joint->settings.indices[2] = 20;
+        joint->settings.indices[3] = 20;
+        s->threshold = lbl_82079F6C;
+    }
+    fn_83078738(joint);
 }
