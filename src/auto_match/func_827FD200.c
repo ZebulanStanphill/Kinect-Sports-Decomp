@@ -2,187 +2,118 @@
 
 void __dcbt(int offset, const void *base);
 
-extern int __restvmx_124();
-extern void fn_827F6950();
-extern void fn_827F6960();
-extern int fn_827F7210();
-extern int fn_828116B8();
+typedef struct Transform_827FD200 {
+    __vector4 rotation;
+    __vector4 translation;
+    __vector4 scale;
+} Transform_827FD200;
 
-void fn_827FD200(unsigned int r3, unsigned int r4, unsigned int r5, double f1)
+typedef struct Pose_827FD200 Pose_827FD200;
+
+extern unsigned short fn_827F7210(Pose_827FD200 *pose);
+extern void fn_827F6960(Pose_827FD200 *pose, void **out);
+extern void fn_827F6950(Pose_827FD200 *pose, Transform_827FD200 **out);
+extern int fn_828116B8(void *mask, unsigned int index);
+
+static __forceinline __vector4 BlendRot(__vector4 qa, __vector4 qb, __vector4 vw)
 {
-    __declspec(align(16)) unsigned char stack_buf[368];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r6, r7, r8, r9, r10, r11, r12, r27, r28, r29, r30, r31;
-    double f31;
-    __vector4 v0, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v124, v125, v126, v127;
+    __vector4 negOne = __vspltisw(-1);
+    __vector4 zero = __vspltisw(0);
+    __vector4 sign = __vslw(negOne, negOne);
+    __vector4 dot = __vmsum4fp(qa, qb);
+    __vector4 negW = __vxor(vw, sign);
+    __vector4 qaScaled = __vmaddfp(negW, qa, qa);
+    __vector4 mask = __vcmpgefp(zero, dot);
+    __vector4 wb = __vsel(vw, negW, mask);
+    __vector4 q = __vmaddfp(wb, qb, qaScaled);
+    __vector4 rsq = __vrsqrtefp(__vmsum4fp(q, q));
+    return __vmulfp(q, rsq);
+}
 
-    *(double *)((stack + (-56))) = (double)(f31);
-    r12 = ((unsigned int)stack) + (-64);
-    r31 = r3;
-    f31 = f1;
-    r29 = r4;
-    r28 = r5;
-    r3 = (unsigned int)fn_827F7210(r3);
-    r30 = r3;
-    r3 = r29;
-    r4 = ((unsigned int)stack) + (92);
-    fn_827F6960(r3, r4);
-    r4 = ((unsigned int)stack) + (88);
-    r3 = r31;
-    fn_827F6950(r3, r4);
-    r4 = ((unsigned int)stack) + (84);
-    r3 = r29;
-    fn_827F6950(r3, r4);
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r28;
-    fn_827F6950(r3, r4);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    __dcbt((int)(0), (const void *)(r11));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    __dcbt((int)(0), (const void *)(r10));
-    r9 = 128;
-    __dcbt((int)(r11), (const void *)(r9));
-    __dcbt((int)(r10), (const void *)(r9));
-    r9 = ((unsigned int)stack) + (96);
-    *(float *)((stack + (108))) = (float)(f31);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r31 = 128;
-    r27 = (r30 & 0xFFFFu);
-    v0 = *(const __vector4 *)(r9);
-    v127 = __vspltw(v0, 0x3);
-    if (((r27) == (0))) goto L_827FD4A4;
-    r28 = 0;
-    r29 = 16;
-    r30 = 32;
-    if (((r11) != (r8))) goto L_827FD3A4;
-L_827FD2B0:
-    if (((r31) < (128))) goto L_827FD2CC;
-    r31 = r31 + (-128);
-    r9 = 256;
-    __dcbt((int)(r11), (const void *)(r9));
-    r11 = 256;
-    __dcbt((int)(r10), (const void *)(r11));
-L_827FD2CC:
-    r4 = r28;
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    r3 = (unsigned int)fn_828116B8(r3, r4);
-    if (((r3) == (0))) goto L_827FD364;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    v0 = __vspltisw(-0x1);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    v5 = __vspltisw(0x0);
-    v13 = v127;
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    v11 = __vslw(v0, v0);
-    v0 = *(const __vector4 *)(r11);
-    v12 = *(const __vector4 *)(r10);
-    v4 = __vmsum4fp(v0, v12);
-    v9 = *(const __vector4 *)(((const char *)(r11) + (int)(r30)));
-    v8 = *(const __vector4 *)(((const char *)(r10) + (int)(r30)));
-    v10 = __vxor(v127, v11);
-    v7 = __vsubfp(v8, v9);
-    v11 = *(const __vector4 *)(((const char *)(r11) + (int)(r29)));
-    v8 = *(const __vector4 *)(((const char *)(r10) + (int)(r29)));
-    v8 = __vsubfp(v8, v11);
-    v6 = __vmaddfp(v10, v0, v0);
-    v0 = v10;
-    v10 = v7;
-    v5 = __vcmpgefp(v5, v4);
-    v10 = __vmaddfp(v10, v127, v9);
-    v9 = __vsel(v13, v0, v5);
-    v0 = __vmaddfp(v9, v12, v6);
-    v13 = __vmsum4fp(v0, v0);
-    v13 = __vrsqrtefp(v13);
-    v0 = __vmulfp(v0, v13);
-    *(__vector4 *)(r9) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(__vector4 *)(((const char *)(r11) + (int)(r29))) = v11;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(__vector4 *)(((const char *)(r11) + (int)(r30))) = v10;
-L_827FD364:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r10 = r28 + (1);
-    r8 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r31 = r31 + (48);
-    r7 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r9 = (r10 & 0xFFFFu);
-    r6 = r11 + (48);
-    r11 = r8 + (48);
-    r10 = r7 + (48);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r6);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    r28 = r9;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
-    if (((r9) < (r27))) goto L_827FD2B0;
-    goto L_827FD4A4;
-L_827FD3A4:
-    if (((r31) < (128))) goto L_827FD3BC;
-    r31 = r31 + (-128);
-    r9 = 256;
-    __dcbt((int)(r11), (const void *)(r9));
-    __dcbt((int)(r10), (const void *)(r9));
-L_827FD3BC:
-    r4 = r28;
-    v126 = *(const __vector4 *)(r11);
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (92))));
-    v125 = *(const __vector4 *)(((const char *)(r11) + (int)(r29)));
-    v124 = *(const __vector4 *)(((const char *)(r11) + (int)(r30)));
-    r3 = (unsigned int)fn_828116B8(r3, r4);
-    r31 = r31 + (48);
-    if (((r3) == (0))) goto L_827FD454;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    v0 = __vspltisw(-0x1);
-    v9 = __vspltisw(0x0);
-    v7 = v126;
-    v13 = v127;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    v0 = __vslw(v0, v0);
-    v12 = *(const __vector4 *)(r11);
-    v6 = __vmsum4fp(v126, v12);
-    v11 = *(const __vector4 *)(((const char *)(r11) + (int)(r29)));
-    v8 = __vsubfp(v11, v125);
-    v10 = *(const __vector4 *)(((const char *)(r11) + (int)(r30)));
-    v0 = __vxor(v127, v0);
-    v10 = __vsubfp(v10, v124);
-    v7 = __vmaddfp(v7, v0, v126);
-    v8 = __vmaddfp(v8, v127, v125);
-    v10 = __vmaddfp(v10, v127, v124);
-    v9 = __vcmpgefp(v9, v6);
-    v11 = __vsel(v13, v0, v9);
-    v0 = __vmaddfp(v11, v12, v7);
-    v13 = __vmsum4fp(v0, v0);
-    v13 = __vrsqrtefp(v13);
-    v0 = __vmulfp(v0, v13);
-    *(__vector4 *)(r10) = v0;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(__vector4 *)(((const char *)(r11) + (int)(r29))) = v8;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(__vector4 *)(((const char *)(r11) + (int)(r30))) = v10;
-    goto L_827FD46C;
-L_827FD454:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(__vector4 *)(r11) = v126;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(__vector4 *)(((const char *)(r11) + (int)(r29))) = v125;
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    *(__vector4 *)(((const char *)(r11) + (int)(r30))) = v124;
-L_827FD46C:
-    r9 = (unsigned int)(*(const unsigned int *)((stack + (80))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r9 = r9 + (48);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (88))));
-    r10 = r10 + (48);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r9);
-    r9 = r28 + (1);
-    r11 = r11 + (48);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
-    r9 = (r9 & 0xFFFFu);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r11);
-    r28 = r9;
-    if (((r9) < (r27))) goto L_827FD3A4;
-L_827FD4A4:
-    r12 = ((unsigned int)stack) + (-64);
-    r3 = (unsigned int)__restvmx_124(r3, r4);
-    f31 = (double)(*(const double *)((stack + (-56))));
-    return;
+void fn_827FD200(Pose_827FD200 *a, Pose_827FD200 *b, Pose_827FD200 *c, float w)
+{
+    Transform_827FD200 *pc;
+    Transform_827FD200 *pb;
+    Transform_827FD200 *pa;
+    void *mask;
+    __vector4 tmp;
+    __vector4 vw;
+    unsigned short count;
+    unsigned int bytes;
+    unsigned short i;
+
+    count = fn_827F7210(a);
+    fn_827F6960(b, &mask);
+    fn_827F6950(a, &pa);
+    fn_827F6950(b, &pb);
+    fn_827F6950(c, &pc);
+
+    __dcbt(0, pa);
+    __dcbt(0, pb);
+    __dcbt(0x80, pa);
+    __dcbt(0x80, pb);
+
+    tmp.vector4_f32[3] = w;
+    vw = __vspltw(tmp, 3);
+    bytes = 0x80;
+
+    if (pa == pc) {
+        for (i = 0; i < count; i++) {
+            if (bytes >= 0x80) {
+                bytes -= 0x80;
+                __dcbt(0x100, pa);
+                __dcbt(0x100, pb);
+            }
+            if (fn_828116B8(mask, i)) {
+                __vector4 ra = pa->rotation;
+                __vector4 rb = pb->rotation;
+                __vector4 sa = pa->scale;
+                __vector4 sb = pb->scale;
+                __vector4 ta = pa->translation;
+                __vector4 tb = pb->translation;
+                __vector4 q = BlendRot(ra, rb, vw);
+                __vector4 t = __vmaddfp(vw, __vsubfp(tb, ta), ta);
+                __vector4 s = __vmaddfp(vw, __vsubfp(sb, sa), sa);
+                pc->rotation = q;
+                pc->translation = t;
+                pc->scale = s;
+            }
+            pc++;
+            pa++;
+            pb++;
+            bytes += sizeof(Transform_827FD200);
+        }
+    } else {
+        for (i = 0; i < count; i++) {
+            __vector4 rot, trans, scale;
+            if (bytes >= 0x80) {
+                bytes -= 0x80;
+                __dcbt(0x100, pa);
+                __dcbt(0x100, pb);
+            }
+            rot = pa->rotation;
+            trans = pa->translation;
+            scale = pa->scale;
+            if (fn_828116B8(mask, i)) {
+                __vector4 rb = pb->rotation;
+                __vector4 tb = pb->translation;
+                __vector4 sb = pb->scale;
+                __vector4 q = BlendRot(rot, rb, vw);
+                __vector4 t = __vmaddfp(vw, __vsubfp(tb, trans), trans);
+                __vector4 s = __vmaddfp(vw, __vsubfp(sb, scale), scale);
+                bytes += sizeof(Transform_827FD200);
+                pc->rotation = q;
+                pc->translation = t;
+                pc->scale = s;
+            } else {
+                bytes += sizeof(Transform_827FD200);
+                pc->rotation = rot;
+                pc->translation = trans;
+                pc->scale = scale;
+            }
+            pc++;
+            pb++;
+            pa++;
+        }
+    }
 }

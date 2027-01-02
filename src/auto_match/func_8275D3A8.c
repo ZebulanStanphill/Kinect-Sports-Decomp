@@ -97,57 +97,53 @@ static __forceinline unsigned int Read5Bits(BitReader_8275D3A8 *r)
 static __forceinline unsigned int Read4Bits(BitReader_8275D3A8 *r)
 {
     const unsigned char *p;
-    unsigned int v, lo, hi;
+    unsigned int v;
 
     switch (r->bitPos) {
     case 0:
         v = r->data[r->bytePos] >> 4;
         r->bitPos = 4;
-        return v;
+        break;
     case 1:
         v = (r->data[r->bytePos] >> 3) & 0xF;
         r->bitPos = 5;
-        return v;
+        break;
     case 2:
         v = (r->data[r->bytePos] >> 2) & 0xF;
         r->bitPos = 6;
-        return v;
+        break;
     case 3:
         v = (r->data[r->bytePos] >> 1) & 0xF;
         r->bitPos = 7;
-        return v;
+        break;
     case 4:
         v = r->data[r->bytePos] & 0xF;
         r->bitPos = 0;
         r->bytePos++;
-        return v;
+        break;
     case 5:
         p = r->data + r->bytePos;
-        hi = (p[0] & 0x7) << 1;
-        lo = p[1] >> 7;
-        v = hi | lo;
+        v = ((p[0] & 0x7) << 1) | (p[1] >> 7);
         r->bitPos = 1;
         r->bytePos++;
-        return v;
+        break;
     case 6:
         p = r->data + r->bytePos;
-        hi = (p[0] & 0x3) << 2;
-        lo = p[1] >> 6;
-        v = hi | lo;
+        v = ((p[0] & 0x3) << 2) | (p[1] >> 6);
         r->bitPos = 2;
         r->bytePos++;
-        return v;
+        break;
     case 7:
         p = r->data + r->bytePos;
-        hi = (p[0] & 0x1) << 3;
-        lo = p[1] >> 5;
-        v = hi | lo;
+        v = ((p[0] & 0x1) << 3) | (p[1] >> 5);
         r->bitPos = 3;
         r->bytePos++;
-        return v;
+        break;
     default:
-        return 0;
+        v = 0;
+        break;
     }
+    return v;
 }
 
 static __forceinline void AlignReader(BitReader_8275D3A8 *r)
@@ -218,12 +214,10 @@ void fn_8275D3A8(ShapeParser_8275D3A8 *self)
             self->recordType = 3;
             FlushPath(self);
             fill = fn_826E7468(&self->reader, self->numFillBits);
-            if (fill != 0) {
+            if (fill > 0) {
                 fill += self->fillBase;
-                self->fill0 = fill;
-            } else {
-                self->fill0 = fill;
             }
+            self->fill0 = fill;
         }
         if ((flags & 4) && self->numFillBits != 0) {
             int fill;

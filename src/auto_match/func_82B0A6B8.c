@@ -183,17 +183,23 @@ static __forceinline unsigned char TryPass1(Context_82B0A6B8 *ctx, Cand_82B0A6B8
                                             Inst_82B0A6B8 *inst, Block_82B0A6B8 *blk, unsigned char *flag,
                                             unsigned char *merged)
 {
-    unsigned char retry = *flag;
+    unsigned char retry = 0;
     unsigned int i = 0;
     if (count != 0) {
+        int hit = 0;
         do {
             if (fn_82B09CD8(ctx, arr[i].inst, inst, blk, arr, count, 1, flag)) {
-                *merged = 1;
-                return 0;
+                hit = 1;
+                break;
             }
             i++;
         } while (i < count);
-        return *flag;
+        if (!hit) {
+            retry = *flag;
+        } else {
+            *merged = 1;
+            retry = 0;
+        }
     }
     return retry;
 }

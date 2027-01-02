@@ -1,241 +1,252 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int KeTlsGetValue();
-extern int fn_82D77620();
-extern unsigned int lbl_8323B4A0[];
+typedef struct ProfTls_82D62140 {
+    int unk0;
+    void **cur;
+    int unk8;
+    void **end;
+} ProfTls_82D62140;
 
-double fn_82D62140(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, unsigned int r9)
+typedef struct Transform_82D62140 {
+    __vector4 col[4];
+} Transform_82D62140;
+
+typedef struct Shape_82D62140 Shape_82D62140;
+
+typedef struct ShapeVt_82D62140 {
+    void *f[16];
+    int (*weldContactPoint)(Shape_82D62140 *self, unsigned short *feature, unsigned char *welded,
+                            __vector4 *pos, const Transform_82D62140 *tB, const Shape_82D62140 *caps,
+                            const Transform_82D62140 *tA, __vector4 *normal);
+} ShapeVt_82D62140;
+
+struct Shape_82D62140 {
+    ShapeVt_82D62140 *vt;
+    char pad04[0xc];
+    float radius;
+    char pad14[0xc];
+    __vector4 vertices[3];
+};
+
+typedef struct Body_82D62140 {
+    Shape_82D62140 *shape;
+    int pad4;
+    const Transform_82D62140 *transform;
+} Body_82D62140;
+
+typedef struct ColInput_82D62140 {
+    char pad0[8];
+    float tolerance;
+} ColInput_82D62140;
+
+typedef struct ContactMgr_82D62140 ContactMgr_82D62140;
+
+typedef struct ContactMgrVt_82D62140 {
+    void *f0;
+    void *f1;
+    void *f2;
+    unsigned short (*addContactPoint)(ContactMgr_82D62140 *self, Body_82D62140 *a, Body_82D62140 *b,
+                                      ColInput_82D62140 *colInput, void *output, int zero, void *cp);
+    int (*reserveContactPoints)(ContactMgr_82D62140 *self, int n);
+    void (*removeContactPoint)(ContactMgr_82D62140 *self, unsigned short id, void *owner);
+} ContactMgrVt_82D62140;
+
+struct ContactMgr_82D62140 {
+    ContactMgrVt_82D62140 *vt;
+};
+
+typedef struct AgentInput_82D62140 {
+    Body_82D62140 *bodyA;
+    Body_82D62140 *bodyB;
+    int pad8;
+    ColInput_82D62140 *colInput;
+    ContactMgr_82D62140 *contactMgr;
+} AgentInput_82D62140;
+
+typedef struct ContactPoint_82D62140 {
+    __vector4 pos;
+    __vector4 normal;
+} ContactPoint_82D62140;
+
+typedef struct OutContact_82D62140 {
+    __vector4 pos;
+    __vector4 normal;
+    unsigned int id;
+    char pad24[0xc];
+} OutContact_82D62140;
+
+typedef struct PotentialEntry_82D62140 {
+    OutContact_82D62140 *contact;
+    void *entry;
+    void *cache;
+} PotentialEntry_82D62140;
+
+typedef struct PotentialInfo_82D62140 {
+    PotentialEntry_82D62140 *cur;
+    OutContact_82D62140 **cur2;
+} PotentialInfo_82D62140;
+
+typedef struct Output_82D62140 {
+    OutContact_82D62140 *curContact;
+    void *constraintOwner;
+    char pad08[0x3078];
+    PotentialInfo_82D62140 *potentialInfo;
+} Output_82D62140;
+
+typedef struct Entry_82D62140 {
+    unsigned char pad0[2];
+    unsigned char numContacts;
+} Entry_82D62140;
+
+typedef struct Cache_82D62140 {
+    unsigned short contactIds[3];
+    unsigned short pad6;
+    char f8[0x18];
+} Cache_82D62140;
+
+typedef struct Feature_82D62140 {
+    unsigned char welded;
+    unsigned char pad1;
+    unsigned short key;
+    unsigned int pad4;
+} Feature_82D62140;
+
+extern unsigned int lbl_8323B4A0;
+extern void *KeTlsGetValue(unsigned int index);
+extern unsigned __int64 __mftb(void);
+extern void fn_82D77620(__vector4 *pA, float rA, __vector4 *pB, float rB, void *cache8, float maxDist,
+                        int one, ContactPoint_82D62140 *contacts, Feature_82D62140 *features);
+
+static __forceinline void TimerMarker(const char *name)
 {
-    __declspec(align(16)) unsigned char stack[496];
-    unsigned int r10, r11, r14, r15, r16, r17, r18, r19, r20, r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f1, f2, f13;
-    __vector4 v0, v6, v7, v8, v9, v10, v11, v12, v13;
-    unsigned int ctr;
+    ProfTls_82D62140 *t = (ProfTls_82D62140 *)KeTlsGetValue(lbl_8323B4A0);
+    void **p = t->cur;
+    if (p < t->end) {
+        p[0] = (void *)name;
+        p[1] = (void *)(unsigned int)__mftb();
+        t->cur = p + 3;
+    }
+}
 
-    r14 = (unsigned int)&lbl_8323B4A0;
-    *(unsigned int *)((stack + (540))) = (unsigned int)(r6);
-    r30 = r3;
-    r15 = r4;
-    r16 = r5;
-    r26 = r7;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_8323B4A0)));
-    r3 = (unsigned int)KeTlsGetValue(r3);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r10))) goto L_82D62198;
-    *(unsigned int *)((r11)) = (unsigned int)(r9);
-    r6 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r6);
-L_82D62198:
-    r10 = (unsigned int)(*(const unsigned int *)((r30)));
-    r18 = 16;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r6 = 32;
-    r7 = 48;
-    r8 = 2;
-    r20 = 0;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (8))));
-    r9 = ((unsigned int)stack) + (176);
-    r17 = (unsigned int)(*(const unsigned int *)((r10)));
-    r22 = (unsigned int)(*(const unsigned int *)((r11)));
-    r10 = r17 + (48);
-    ctr = r8;
-    v11 = *(const __vector4 *)(r5);
-    v10 = *(const __vector4 *)(((const char *)(r5) + (16)));
-    v9 = *(const __vector4 *)(((const char *)(r5) + (32)));
-    v8 = *(const __vector4 *)(((const char *)(r5) + (48)));
-L_82D621DC:
-    v0 = *(const __vector4 *)(r10);
-    r10 = r10 + (-16);
-    v7 = __vspltw(v0, 0x0);
-    v13 = __vspltw(v0, 0x1);
-    v12 = __vspltw(v0, 0x2);
-    v0 = __vmulfp(v11, v7);
-    v0 = __vmaddfp(v10, v13, v0);
-    v0 = __vmaddfp(v9, v12, v0);
-    v6 = __vaddfp(v0, v8);
-    *(__vector4 *)(r9) = v6;
-    r9 = r9 + (-16);
-    if (--ctr != 0) goto L_82D621DC;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (8))));
-    r9 = 3;
-    r10 = ((unsigned int)stack) + (320);
-    r11 = r22 + (64);
-    v11 = *(const __vector4 *)(r8);
-    ctr = r9;
-    v10 = *(const __vector4 *)(((const char *)(r8) + (int)(r18)));
-    v9 = *(const __vector4 *)(((const char *)(r8) + (int)(r6)));
-    v8 = *(const __vector4 *)(((const char *)(r8) + (int)(r7)));
-L_82D62230:
-    v0 = *(const __vector4 *)(r11);
-    r11 = r11 + (-16);
-    v7 = __vspltw(v0, 0x0);
-    v13 = __vspltw(v0, 0x1);
-    v12 = __vspltw(v0, 0x2);
-    v0 = __vmulfp(v11, v7);
-    v0 = __vmaddfp(v10, v13, v0);
-    v0 = __vmaddfp(v9, v12, v0);
-    v6 = __vaddfp(v0, v8);
-    *(__vector4 *)(r10) = v6;
-    r10 = r10 + (-16);
-    if (--ctr != 0) goto L_82D62230;
-    f2 = (double)(*(const float *)(((char *)(r22) + (16))));
-    r8 = ((unsigned int)stack) + (128);
-    f1 = (double)(*(const float *)(((char *)(r17) + (16))));
-    r10 = ((unsigned int)stack) + (192);
-    r9 = 1;
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r8);
-    r7 = r16 + (8);
-    r5 = ((unsigned int)stack) + (288);
-    r3 = ((unsigned int)stack) + (160);
-    r3 = (unsigned int)fn_82D77620(r3, r5);
-    f0 = (double)(*(const float *)((stack + (252))));
-    f13 = (double)(*(const float *)((stack + (220))));
-    r19 = 0;
-    if (((f13) < (f0))) goto L_82D622A8;
-    r19 = 1;
-L_82D622A8:
-    r11 = 0x00000000u;
-    r24 = 0;
-    r25 = r16;
-    r27 = ((unsigned int)stack) + (208);
-    r23 = ((unsigned int)stack) + (130);
-    r21 = r11 | 0xFFFFu;
-L_82D622C0:
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (12))));
-    f0 = (double)(*(const float *)(((char *)(r27) + (12))));
-    r28 = (unsigned int)(*(const unsigned short *)((r25)));
-    r31 = r27 + (-16);
-    f13 = (double)(*(const float *)(((char *)(r6) + (8))));
-    if (((f0) >= (f13))) goto L_82D62460;
-    r29 = (r28 & 0xFFFFu);
-    if (((r29) != (65535))) goto L_82D6235C;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (12416))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    if (((r11) == (0))) goto L_82D62338;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (16))));
-    r4 = 1;
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) != (0))) goto L_82D6235C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (12416))));
-    r11 = (unsigned int)(*(const unsigned int *)((r10)));
-    r9 = r11 + (12);
-    *(unsigned int *)((r10)) = (unsigned int)(r9);
-    r8 = (unsigned int)(*(const unsigned int *)((r26)));
-    *(unsigned int *)((r11)) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r16);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r15);
-    goto L_82D62368;
-L_82D62338:
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    r9 = r31;
-    r8 = 0;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r7 = r26;
-    r4 = (unsigned int)(*(const unsigned int *)((r30)));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r28 = r3;
-L_82D6235C:
-    r29 = (r28 & 0xFFFFu);
-    if (((r29) == (65535))) goto L_82D6248C;
-L_82D62368:
-    r11 = (unsigned int)(*(const unsigned char *)(((char *)(r23) + (-2))));
-    *(unsigned char *)((stack + (96))) = (unsigned char)(r11);
-    if (((r11) == (0))) goto L_82D6240C;
-    r11 = ((unsigned int)stack) + (112);
-    v0 = *(const __vector4 *)(r27);
-    r9 = (unsigned int)(*(const unsigned int *)((r30)));
-    r10 = ((unsigned int)stack) + (112);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r8 = r17;
-    r6 = r31;
-    r5 = ((unsigned int)stack) + (96);
-    *(__vector4 *)(r11) = v0;
-    r4 = (unsigned int)(*(const unsigned int *)((r22)));
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r4) + (64))));
-    r4 = r23;
-    r3 = r22;
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (8))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (8))));
-    ctr = r11;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r3) != (0))) goto L_82D623F0;
-    if (((r29) == (65535))) goto L_82D62490;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r4 = r28;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    *(unsigned short *)((r25)) = (unsigned short)(r21);
-    goto L_82D62490;
-L_82D623F0:
-    if (((r3) != (1))) goto L_82D6240C;
-    r11 = ((unsigned int)stack) + (112);
-    v0 = *(const __vector4 *)(r27);
-    v13 = *(const __vector4 *)(r11);
-    v13 = __vrlimi(v13, v0, 0x1, 0);
-    *(__vector4 *)(r27) = v13;
-L_82D6240C:
-    r11 = (unsigned int)(*(const unsigned int *)((r26)));
-    v0 = *(const __vector4 *)(r31);
-    r20 = r20 + (1);
-    r10 = r11 + (48);
-    *(unsigned int *)((r26)) = (unsigned int)(r10);
-    *(__vector4 *)(r11) = v0;
-    v13 = *(const __vector4 *)(r27);
-    *(unsigned int *)(((char *)(r11) + (32))) = (unsigned int)(r29);
-    *(__vector4 *)(((const char *)(r11) + (int)(r18))) = v13;
-    if (((r24) != (r19))) goto L_82D6248C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (12416))));
-    if (((r10) == (0))) goto L_82D6248C;
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r9 = r10 + (4);
-    *(unsigned int *)((r8)) = (unsigned int)(r11);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r7 = r11 + (4);
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r7);
-    goto L_82D6248C;
-L_82D62460:
-    r11 = (r28 & 0xFFFFu);
-    if (((r11) == (65535))) goto L_82D6248C;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (16))));
-    r4 = r28;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (4))));
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (20))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r28 = r21;
-L_82D6248C:
-    *(unsigned short *)((r25)) = (unsigned short)(r28);
-L_82D62490:
-    r24 = r24 + (1);
-    r23 = r23 + (8);
-    r27 = r27 + (32);
-    r25 = r25 + (2);
-    if (((int)(r24) < (int)(3))) goto L_82D622C0;
-    r11 = (r19 << 5);
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (540))));
-    r9 = ((unsigned int)stack) + (208);
-    v0 = *(const __vector4 *)(((const char *)(r11) + (int)(r9)));
-    *(__vector4 *)(r10) = v0;
-    *(unsigned char *)(((char *)(r15) + (2))) = (unsigned char)(r20);
-    r3 = (unsigned int)KeTlsGetValue(r3, r4, r5);
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (12))));
-    r10 = r3;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    if (((r11) >= (r7))) goto L_82D624F8;
-    *(unsigned int *)((r11)) = (unsigned int)(r8);
-    r5 = r11 + (12);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r3) + (4))) = (unsigned int)(r5);
-L_82D624F8:
-    r3 = r16 + (32);
-    return f1;
+static __forceinline void transformPoints(const Transform_82D62140 *t, const __vector4 *in, int n,
+                                          __vector4 *out)
+{
+    __vector4 c0 = t->col[0];
+    __vector4 c1 = t->col[1];
+    __vector4 c2 = t->col[2];
+    __vector4 c3 = t->col[3];
+    int i = n - 1;
+    do {
+        __vector4 v = in[i];
+        __vector4 x = __vspltw(v, 0);
+        __vector4 y = __vspltw(v, 1);
+        __vector4 z = __vspltw(v, 2);
+        __vector4 r = __vmulfp(c0, x);
+        r = __vmaddfp(c1, y, r);
+        r = __vmaddfp(c2, z, r);
+        out[i] = __vaddfp(r, c3);
+    } while (--i >= 0);
+}
+
+void *fn_82D62140(AgentInput_82D62140 *input, Entry_82D62140 *entry, Cache_82D62140 *cache,
+                  __vector4 *outSeparatingNormal, Output_82D62140 *output)
+{
+    Body_82D62140 *bodyA;
+    Body_82D62140 *bodyB;
+    Shape_82D62140 *caps;
+    Shape_82D62140 *tri;
+    __vector4 pA[2];
+    __vector4 pB[3];
+    ContactPoint_82D62140 contacts[3];
+    Feature_82D62140 features[3];
+    int closestIdx;
+    int numContacts;
+    int i;
+
+    TimerMarker("TtCapsTri3");
+    bodyA = input->bodyA;
+    bodyB = input->bodyB;
+    numContacts = 0;
+    caps = bodyA->shape;
+    tri = bodyB->shape;
+    transformPoints(bodyA->transform, caps->vertices, 2, pA);
+    transformPoints(bodyB->transform, tri->vertices, 3, pB);
+
+    fn_82D77620(pA, caps->radius, pB, tri->radius, cache->f8, 3.402820018375656e+38f, 1, contacts, features);
+
+    closestIdx = 0;
+    if (!(contacts[0].normal.vector4_f32[3] < contacts[1].normal.vector4_f32[3])) {
+        closestIdx = 1;
+    }
+
+    for (i = 0; i < 3; i++) {
+        unsigned short id = cache->contactIds[i];
+        if (contacts[i].normal.vector4_f32[3] < input->colInput->tolerance) {
+            if (id == 0xFFFF) {
+                if ((int)output->potentialInfo != 0) {
+                    if (input->contactMgr->vt->reserveContactPoints(input->contactMgr, 1) == 0) {
+                        PotentialEntry_82D62140 *pe = output->potentialInfo->cur;
+                        output->potentialInfo->cur = pe + 1;
+                        pe->contact = output->curContact;
+                        pe->cache = cache;
+                        pe->entry = entry;
+                        goto valid_contact;
+                    }
+                } else {
+                    id = input->contactMgr->vt->addContactPoint(input->contactMgr, input->bodyA, input->bodyB,
+                                                                input->colInput, output, 0, &contacts[i]);
+                }
+            }
+            if (id == 0xFFFF) {
+                goto store_id;
+            }
+        valid_contact:
+            {
+                unsigned char welded = features[i].welded;
+                if (welded != 0) {
+                    __vector4 normalCopy = contacts[i].normal;
+                    int res = tri->vt->weldContactPoint(tri, &features[i].key, &welded, &contacts[i].pos,
+                                                        input->bodyB->transform, caps,
+                                                        input->bodyA->transform, &normalCopy);
+                    if (res == 0) {
+                        if (id != 0xFFFF) {
+                            input->contactMgr->vt->removeContactPoint(input->contactMgr, id,
+                                                                      output->constraintOwner);
+                            cache->contactIds[i] = 0xFFFF;
+                        }
+                        continue;
+                    } else if (res == 1) {
+                        contacts[i].normal = __vrlimi(normalCopy, contacts[i].normal, 1, 0);
+                    }
+                }
+            }
+            {
+                OutContact_82D62140 *oc = output->curContact;
+                numContacts++;
+                output->curContact = oc + 1;
+                oc->pos = contacts[i].pos;
+                oc->normal = contacts[i].normal;
+                oc->id = id;
+                if (i == closestIdx) {
+                    PotentialInfo_82D62140 *pi = output->potentialInfo;
+                    if ((int)pi != 0) {
+                        *(pi->cur2) = oc;
+                        pi->cur2++;
+                    }
+                }
+            }
+        } else {
+            if (id != 0xFFFF) {
+                input->contactMgr->vt->removeContactPoint(input->contactMgr, id, output->constraintOwner);
+                id = 0xFFFF;
+            }
+        }
+    store_id:
+        cache->contactIds[i] = id;
+    }
+
+    *outSeparatingNormal = contacts[closestIdx].normal;
+    entry->numContacts = (unsigned char)numContacts;
+    TimerMarker("Et");
+    return (char *)cache + 0x20;
 }

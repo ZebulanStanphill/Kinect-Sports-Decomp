@@ -1,40 +1,4 @@
-extern unsigned int *auStack_100;
-extern unsigned int *auStack_120;
-extern unsigned int *auStack_140;
-extern unsigned int *auStack_160;
-extern unsigned int *auStack_180;
-extern unsigned int *auStack_1a0;
-extern unsigned int *auStack_1c0;
-extern unsigned int *auStack_1e0;
-extern unsigned int *auStack_200;
-extern unsigned int *auStack_220;
-extern unsigned int *auStack_240;
-extern unsigned int *auStack_260;
-extern unsigned int *auStack_280;
-extern unsigned int *auStack_2a0;
-extern unsigned int *auStack_2c0;
-extern unsigned int *auStack_2e0;
-extern unsigned int *auStack_300;
-extern unsigned int *auStack_320;
-extern unsigned int *auStack_340;
-extern unsigned int *auStack_360;
-extern unsigned int *auStack_380;
-extern unsigned int *auStack_3a0;
-extern unsigned int *auStack_3c0;
-extern unsigned int *auStack_3e0;
-extern unsigned int *auStack_400;
-extern unsigned int *auStack_420;
-extern unsigned int *auStack_490;
-extern unsigned int *auStack_4a0;
-extern unsigned int *auStack_4c0;
-extern unsigned int *auStack_510;
-extern unsigned int *auStack_5c8;
-extern unsigned int *auStack_5e0;
-extern unsigned int *auStack_5f0;
-extern unsigned int *auStack_600;
-extern unsigned int *auStack_c0;
-extern unsigned int *auStack_e0;
-extern unsigned int fStack_610;
+extern int appendCornerState();
 extern int fn_82230110();
 extern int fn_82230218();
 extern int fn_82230300();
@@ -64,7 +28,6 @@ extern int fn_82304538();
 extern int fn_8234F250();
 extern int fn_82359BB0();
 extern int fn_82365BD8();
-extern int fn_82376640();
 extern int fn_823F2E20();
 extern int fn_824060E8();
 extern int fn_82522588();
@@ -72,753 +35,682 @@ extern int fn_8255FD70();
 extern int fn_82560010();
 extern int fn_8265C9E0();
 extern int fn_827D9C88();
-extern unsigned int iStack_47c;
-extern unsigned int iStack_49c;
-extern unsigned int iStack_4bc;
-extern unsigned int iStack_4cc;
-extern unsigned int iStack_4d0;
-extern unsigned int iStack_4ec;
-extern unsigned int iStack_50c;
-extern unsigned int iStack_5cc;
-extern unsigned int iStack_5d4;
-extern unsigned int iStack_5dc;
-extern unsigned int iStack_5fc;
-extern unsigned int iStack_604;
-extern unsigned int iStack_60c;
-extern unsigned int lbl_821917D4;
-extern unsigned int lbl_82191FCC;
 extern unsigned int lbl_821A8D8C;
 extern unsigned int lbl_821AD588;
 extern unsigned int lbl_821AEBEC;
 extern unsigned int lbl_821AEEC0;
-extern unsigned int uStack_42c;
-extern unsigned int uStack_44c;
-extern unsigned int uStack_52c;
-extern unsigned int uStack_5d0;
-extern unsigned int uStack_5d8;
-extern unsigned int uStack_608;
 
+typedef struct {
+    unsigned int *value;
+    unsigned int *owner;
+} StateRef_822FC818;
 
-unsigned int * fn_822FC818(unsigned int *param_1,int param_2)
+typedef union {
+    StateRef_822FC818 ref;
+    float f;
+} StateSlot_822FC818;
 
+typedef struct {
+    unsigned int **begin;
+    unsigned int **end;
+    unsigned int *cap;
+    unsigned int extra;
+} StateVec_822FC818;
+
+typedef struct {
+    unsigned int *begin;
+    unsigned int *end;
+    unsigned int *cap;
+    unsigned int extra;
+} NameVec_822FC818;
+
+typedef union {
+    const char *cornerClips[8];
+    StateVec_822FC818 tempStates;
+    NameVec_822FC818 tackleRun;
+} BlockF0_822FC818;
+
+typedef struct {
+    void *buf;
+    unsigned int pad[4];
+    unsigned int cap;
+    unsigned int pad2[2];
+} Str_822FC818;
+
+unsigned int *fn_822FC818(unsigned int *machine, int context)
 {
-  int iVar1;
-  unsigned int uVar2;
-  unsigned int uVar3;
-  char *pcVar4;
-  unsigned int *puVar5;
-  unsigned __int64 uVar6;
-  unsigned int *puVar11;
-  char cVar16;
-  unsigned int *puVar12;
-  unsigned __int64 uVar7;
-  unsigned __int64 uVar8;
-  int iVar13;
-  unsigned __int64 uVar9;
-  unsigned __int64 uVar10;
-  unsigned int *puVar14;
-  unsigned int *puVar15;
-  unsigned int *puVar17;
-  __int64 lVar18;
-  unsigned int *puVar19;
-  __int64 lVar20;
-  unsigned int *puVar21;
-  char **ppcVar22;
-  unsigned int *puVar23;
-  unsigned int *puVar24;
-  unsigned int *puVar25;
-  unsigned int *puVar26;
-  unsigned int *puVar27;
-  unsigned int *puVar28;
-  unsigned int *puVar29;
-  unsigned int uVar30;
-  double dVar31;
-  unsigned int *puStack_620;
-  unsigned int *puStack_61c;
-  unsigned int *puStack_618;
-  unsigned int *puStack_614;
-  struct { float first; int second; } stack_pair_610;
+    int animSet;
+    unsigned int uVar2;
+    unsigned int uVar3;
+    const char *clipName;
+    void *strPtr;
+    unsigned int *puVar11;
+    unsigned int *puVar12;
+    unsigned char ok;
+    int iVar13;
+    unsigned int uVar7;
+    unsigned int uVar8;
+    unsigned int *turnValue;
+    unsigned int *ballState;
+    unsigned int *puVar15;
+    unsigned int *animTable;
+    unsigned int *defaultState;
+    unsigned int **it;
+    unsigned int **end;
+    unsigned int **it2;
+    unsigned int **end2;
+    const char **nameIt;
+    int count;
+    unsigned int idx;
+    unsigned int total;
+    /* Bitmask tracking constructed temporary strings. */
+    unsigned int constructed;
 
-  unsigned int uStack_608;
-  int iStack_604;
-  unsigned char auStack_600 [4];
-  int iStack_5fc;
-  unsigned char auStack_5f0 [16];
-  unsigned char auStack_5e0 [4];
-  int iStack_5dc;
-  struct { unsigned int first; int second; } stack_pair_5d8;
+    struct {
+        StateSlot_822FC818 slot70;
+        StateRef_822FC818 slot78;
+        StateSlot_822FC818 slot80;
+        StateRef_822FC818 runState;
+        StateRef_822FC818 transitions;
+        unsigned int pad98[2];
+        unsigned char actor[16];
+        StateRef_822FC818 slotB0;
+        StateRef_822FC818 lastState;
+        StateRef_822FC818 msmdState;
+        StateRef_822FC818 slotC8;
+        StateVec_822FC818 shotStates;
+        StateVec_822FC818 turnStates;
+        BlockF0_822FC818 blockF0;
+        StateVec_822FC818 passStates;
+        StateVec_822FC818 footplayStates;
+        StateVec_822FC818 tapballStates;
+        StateVec_822FC818 awaitStates;
+        Str_822FC818 msmdStr;
+        StateVec_822FC818 pointStates;
+        StateRef_822FC818 idleLookup;
+        unsigned int pad188[2];
+        StateVec_822FC818 standlookStates;
+        NameVec_822FC818 controlNoTurn;
+        StateVec_822FC818 wallStates;
+        NameVec_822FC818 tackleNames;
+        StateRef_822FC818 tmpState;
+        unsigned int pad1d8[2];
+        StateVec_822FC818 interceptStates;
+        StateRef_822FC818 idleWrapped;
+        unsigned int pad1f8[2];
+        NameVec_822FC818 tackleReact;
+        NameVec_822FC818 controlWithTurn;
+        StateVec_822FC818 hitreactStates;
+        Str_822FC818 wallPrefix;
+        Str_822FC818 runStr;
+        unsigned char wallLookStr[32];
+        unsigned char throwinLongStr[32];
+        unsigned char str2b0[32];
+        unsigned char str2d0[32];
+        unsigned char throwinIdleSetStr[32];
+        unsigned char str310[32];
+        unsigned char throwinStr[32];
+        unsigned char str350[32];
+        unsigned char shotStaticStr[32];
+        unsigned char str390[32];
+        unsigned char tackleClipStr[32];
+        unsigned char str3d0[32];
+        unsigned char str3f0[32];
+        unsigned char str410[32];
+        unsigned char str430[32];
+        unsigned char str450[32];
+        unsigned char cornerClipStr[32];
+        unsigned char str490[32];
+        unsigned char shotMinigameStr[32];
+        unsigned char str4d0[32];
+        unsigned char str4f0[32];
+        unsigned char str510[32];
+        unsigned char msmdNoRotStr[32];
+        unsigned char str550[32];
+        unsigned char throwinIdleStr[32];
+        unsigned char str590[32];
+        unsigned char str5b0[32];
+        unsigned char str5d0[32];
+    } local;
 
-  unsigned int uStack_5d0;
-  int iStack_5cc;
-  unsigned char auStack_5c8 [8];
-  unsigned int *puStack_5c0;
-  unsigned int *puStack_5bc;
-  unsigned int *puStack_5b0;
-  unsigned int *puStack_5ac;
-  char *pcStack_5a0;
-  char *pcStack_59c;
-  char *pcStack_598;
-  char *pcStack_594;
-  char *pcStack_590;
-  char *pcStack_58c;
-  char *pcStack_588;
-  char *pcStack_584;
-  unsigned int *puStack_580;
-  unsigned int *puStack_57c;
-  unsigned int *puStack_570;
-  unsigned int *puStack_56c;
-  unsigned int *puStack_560;
-  unsigned int *puStack_55c;
-  unsigned int *puStack_550;
-  unsigned int *puStack_54c;
-  unsigned int ****appppuStack_540 [5];
-  unsigned int uStack_52c;
-  unsigned int *puStack_520;
-  unsigned int *puStack_51c;
-  unsigned char auStack_510 [4];
-  int iStack_50c;
-  unsigned int *puStack_500;
-  unsigned int *puStack_4fc;
-  unsigned int *puStack_4f0;
-  int iStack_4ec;
-  unsigned int *puStack_4e0;
-  unsigned int *puStack_4dc;
-  int iStack_4d0;
-  int iStack_4cc;
-  unsigned char auStack_4c0 [4];
-  int iStack_4bc;
-  unsigned int *puStack_4b0;
-  unsigned int *puStack_4ac;
-  unsigned char auStack_4a0 [4];
-  int iStack_49c;
-  unsigned char auStack_490 [16];
-  unsigned int *puStack_480;
-  int iStack_47c;
-  unsigned int *puStack_470;
-  unsigned int *puStack_46c;
-  unsigned int ****appppuStack_460 [5];
-  unsigned int uStack_44c;
-  unsigned int ****appppuStack_440 [5];
-  unsigned int uStack_42c;
-  unsigned char auStack_420 [32];
-  unsigned char auStack_400 [32];
-  unsigned char auStack_3e0 [32];
-  unsigned char auStack_3c0 [32];
-  unsigned char auStack_3a0 [32];
-  unsigned char auStack_380 [32];
-  unsigned char auStack_360 [32];
-  unsigned char auStack_340 [32];
-  unsigned char auStack_320 [32];
-  unsigned char auStack_300 [32];
-  unsigned char auStack_2e0 [32];
-  unsigned char auStack_2c0 [32];
-  unsigned char auStack_2a0 [32];
-  unsigned char auStack_280 [32];
-  unsigned char auStack_260 [32];
-  unsigned char auStack_240 [32];
-  unsigned char auStack_220 [32];
-  unsigned char auStack_200 [32];
-  unsigned char auStack_1e0 [32];
-  unsigned char auStack_1c0 [32];
-  unsigned char auStack_1a0 [32];
-  unsigned char auStack_180 [32];
-  unsigned char auStack_160 [32];
-  unsigned char auStack_140 [32];
-  unsigned char auStack_120 [32];
-  unsigned char auStack_100 [32];
-  unsigned char auStack_e0 [32];
-  unsigned char auStack_c0 [192];
+    local.slot70.ref.value = 0;
+    constructed = 0;
+    fn_822C7FD8(machine, context);
+    *machine = (unsigned int)&lbl_821AEBEC;
+    defaultState = machine + 0x30;
+    machine[0x30] = 0;
+    machine[0x31] = 0;
+    animSet = machine[0x20];
+    uVar2 = **(unsigned int **)(context + 0x50);
+    fn_822C7078(local.actor, fn_824060E8(&local.msmdState, machine + 0xd), uVar2 + 0x80, uVar2 + 0xc0);
+    fn_822D53F8(&local.transitions, animSet);
 
-  puStack_620 = (unsigned int *)0x0;
-  fn_822C7FD8();
-  *param_1 = &lbl_821AEBEC;
-  puVar19 = param_1 + 0x30;
-  param_1[0x30] = 0;
-  param_1[0x31] = 0;
-  iVar1 = param_1[0x20];
-  uVar2 = **(unsigned int **)(param_2 + 0x50);
-  fn_824060E8(&uStack_5d0,param_1 + 0xd);
-  fn_822C7078(auStack_5f0,&uStack_5d0,(unsigned __int64)uVar2 + 0x80,(unsigned __int64)uVar2 + 0xc0);
-  fn_822D53F8(auStack_600,iVar1);
-  fn_82230110(appppuStack_440,0xffffffff821acfe4);
-  if (uStack_42c < 0x10) {
-    appppuStack_440[0] = appppuStack_440;
-  }
-  fn_822C8A18(&uStack_608,param_1,appppuStack_440[0]);
-  uVar6 = fn_822C8A18(auStack_510,param_1,0xffffffff821aca8c);
-  uVar6 = fn_82522588(auStack_4a0,uVar6);
-  fn_823F2E20(puVar19,uVar6);
-  if (iStack_49c != 0) {
-    fn_822315A0();
-  }
-  if (iStack_50c != 0) {
-    fn_822315A0();
-  }
-  fn_82230110(appppuStack_540,0xffffffff821aca94);
-  if (uStack_52c < 0x10) {
-    appppuStack_540[0] = appppuStack_540;
-  }
-  fn_822C8A18(&uStack_5d0,param_1,appppuStack_540[0]);
-  iVar13 = **(int **)(param_2 + 0x50);
-  puVar11 = (unsigned int *)fn_8265C9E0(100);
-  if (puVar11 == (unsigned int *)0x0) {
-    puVar11 = (unsigned int *)0x0;
-  }
-  else {
-    puVar11[1] = 1;
-    puVar12 = puVar11 + 3;
-    puVar11[2] = 1;
-    *puVar11 = &lbl_821AD588;
-    if (puVar12 != (unsigned int *)0x0) {
-      fn_82230110(auStack_160,0xffffffff821ace70);
-      fn_822C70F0(puVar12,auStack_160,auStack_5f0);
-      puVar11[0x18] = iVar13 + 0x254;
-      *puVar12 = &lbl_821AEEC0;
-      fn_82230300(auStack_160,1,0);
+    fn_82230110(&local.runStr, "run");
+    strPtr = local.runStr.buf;
+    if (local.runStr.cap < 16)
+        strPtr = &local.runStr;
+    fn_822C8A18(&local.runState, machine, strPtr);
+
+    fn_823F2E20(defaultState,
+                fn_82522588(&local.idleWrapped, fn_822C8A18(&local.idleLookup, machine, "idle")));
+    if (local.idleWrapped.owner != 0)
+        fn_822315A0(local.idleWrapped.owner);
+    if (local.idleLookup.owner != 0)
+        fn_822315A0(local.idleLookup.owner);
+
+    fn_82230110(&local.msmdStr, "msmd");
+    strPtr = local.msmdStr.buf;
+    if (local.msmdStr.cap < 16)
+        strPtr = &local.msmdStr;
+    fn_822C8A18(&local.msmdState, machine, strPtr);
+
+    iVar13 = **(int **)(context + 0x50);
+    puVar11 = (unsigned int *)fn_8265C9E0(0x64);
+    if (puVar11 != 0) {
+        puVar11[1] = 1;
+        puVar12 = puVar11 + 3;
+        puVar11[2] = 1;
+        *puVar11 = (unsigned int)&lbl_821AD588;
+        if (puVar12 != 0) {
+            fn_82230110(local.msmdNoRotStr, "msmd_norotation");
+            constructed |= 1;
+            fn_822C70F0(puVar12, local.msmdNoRotStr, local.actor);
+            puVar11[0x18] = iVar13 + 0x254;
+            *puVar12 = (unsigned int)&lbl_821AEEC0;
+        }
+        if (constructed & 1) {
+            constructed &= ~1u;
+            fn_82230300(local.msmdNoRotStr, 1, 0);
+        }
+    } else {
+        puVar11 = 0;
     }
-  }
-  puStack_620 = (unsigned int *)0x0;
-  puStack_61c = (unsigned int *)0x0;
-  if ((puVar11 != (unsigned int *)0x0) && (cVar16 = fn_8223AAC0(puVar11), cVar16 != '\0')) {
-    puStack_620 = puVar11 + 3;
-    puStack_61c = puVar11;
-  }
-  fn_822C8B40(param_1,&puStack_620);
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  uVar6 = fn_822C7578(puVar11 + 0x13,appppuStack_540);
-  fn_82230218(uVar6,appppuStack_540,0,0xffffffffffffffff);
-  uVar3 = param_1[0x20];
-  puVar12 = (unsigned int *)fn_8265C9E0(0xac);
-  if (puVar12 == (unsigned int *)0x0) {
-    puVar12 = (unsigned int *)0x0;
-  }
-  else {
-    puVar12[1] = 1;
-    puVar12[2] = 1;
-    *puVar12 = &lbl_821AD588;
-    if (puVar12 + 3 != (unsigned int *)0x0) {
-      fn_82230110(auStack_3a0,0xffffffff821ae904);
-      fn_82230110(auStack_120,0xffffffff821ae914);
-      fn_822FB078(puVar12 + 3,auStack_120,auStack_5f0,uVar3,auStack_3a0);
-      fn_82230300(auStack_120,1,0);
-      fn_82230300(auStack_3a0,1,0);
+    local.slot70.ref.value = 0;
+    local.slot70.ref.owner = 0;
+    if (puVar11 != 0 && (ok = (unsigned char)fn_8223AAC0(puVar11), ok != 0)) {
+        local.slot70.ref.value = puVar11 + 3;
+        local.slot70.ref.owner = puVar11;
     }
-  }
-  puStack_618 = puVar12 + 3;
-  puStack_614 = puVar12;
-  fn_82365BD8(&puStack_620,&puStack_618);
-  fn_822C8B40(param_1,&puStack_620);
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  dVar31 = (double)lbl_821917D4;
-  stack_pair_610.first = lbl_821917D4;
-  uVar7 = fn_8265C9E0(0x34);
-  if ((uVar7 & 0xffffffff) == 0) {
-    uVar7 = 0;
-  }
-  else {
-    uVar7 = fn_822FF2F0(uVar7,&stack_pair_610.first,param_2 + 0x44);
-  }
-  stack_pair_610.first = (float)dVar31;
-  puStack_620 = lbl_82191FCC;
-  uVar2 = **(unsigned int **)(param_2 + 0x50);
-  uVar3 = *(unsigned int *)(*(int *)(param_2 + 0x48) + 4);
-  uVar8 = fn_8265C9E0(0xe4);
-  if ((uVar8 & 0xffffffff) == 0) {
-    uVar8 = 0;
-  }
-  else {
-    uVar8 = fn_822FF3A8(uVar8,0xffffffff821ae92c,auStack_5f0,(unsigned __int64)uVar2 + 0x80,uVar3,
-                              0xffffffff821ae920,&puStack_620,&stack_pair_610.first);
-  }
-  lVar18 = uVar8 + 0xc;
-  uVar2 = *puVar19;
-  uVar6 = fn_822C7578(uVar8 + 0x4c,(unsigned __int64)uVar2 + 4);
-  fn_82230218(uVar6,(unsigned __int64)uVar2 + 4,0,0xffffffffffffffff);
-  uVar6 = fn_822C7578(uVar8 + 0x4c,(unsigned __int64)uStack_608 + 4);
-  fn_82230218(uVar6,(unsigned __int64)uStack_608 + 4,0,0xffffffffffffffff);
-  puStack_620 = (unsigned int *)0x0;
-  puStack_61c = (unsigned int *)0x0;
-  if (((uVar8 & 0xffffffff) != 0) && (cVar16 = fn_8223AAC0(uVar8), cVar16 != '\0')) {
-    puStack_620 = (unsigned int *)lVar18;
-    puStack_61c = (unsigned int *)(int)uVar8;
-  }
-  fn_822C8B40(param_1,&puStack_620);
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  uVar6 = fn_822C7578((unsigned __int64)*puVar19 + 0x40,uVar7 + 0x10);
-  fn_82230218(uVar6,uVar8 + 0x10,0,0xffffffffffffffff);
-  puStack_620 = (unsigned int *)0x0;
-  puStack_61c = (unsigned int *)0x0;
-  if (((uVar7 & 0xffffffff) != 0) && (cVar16 = fn_8223AAC0(uVar7), cVar16 != '\0')) {
-    puStack_620 = (unsigned int *)((int)uVar7 + 0xc);
-    puStack_61c = (unsigned int *)(int)uVar7;
-  }
-  fn_82376640((unsigned __int64)*puVar19 + 0x30,&puStack_620);
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  pcStack_5a0 = "cornerkick";
-  pcStack_59c = "headerfromcorner";
-  pcStack_598 = "lefthandup";
-  pcStack_594 = "leftkickhighfromcorner";
-  pcStack_590 = "leftkicklowfromcorner";
-  pcStack_58c = "righthandup";
-  pcStack_588 = "rightkickhighfromcorner";
-  puVar17 = (unsigned int *)(iVar1 + 0x24);
-  pcStack_584 = "rightkicklowfromcorner";
-  ppcVar22 = &pcStack_5a0;
-  lVar20 = 8;
-  do {
-    pcVar4 = *ppcVar22;
-    iVar13 = fn_82560010(*puVar17,pcVar4);
-    if (iVar13 != 0) {
-      fn_82365BD8(&stack_pair_610.first,puVar19);
-      fn_82365BD8(&puStack_620,puVar19);
-      fn_82230110(auStack_220,pcVar4);
-      fn_822FED38(&stack_pair_5d8.first,param_1,iVar1,auStack_5f0,auStack_220,&uStack_608,&puStack_620,
-                        auStack_600);
-      if (stack_pair_5d8.second != 0) {
-        fn_822315A0();
-      }
-      fn_82230300(auStack_220,1,0);
-      if (puStack_61c != (unsigned int *)0x0) {
-        fn_822315A0();
-      }
-      if (stack_pair_610.second != 0) {
-        fn_822315A0();
-      }
+    fn_822C8B40(machine, &local.slot70.ref);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+    fn_82230218(fn_822C7578(puVar11 + 0x13, &local.msmdStr), &local.msmdStr, 0, -1);
+
+    uVar3 = machine[0x20];
+    puVar12 = (unsigned int *)fn_8265C9E0(0xac);
+    if (puVar12 != 0) {
+        puVar12[1] = 1;
+        puVar12[2] = 1;
+        *puVar12 = (unsigned int)&lbl_821AD588;
+        if (puVar12 + 3 != 0) {
+            fn_82230110(local.throwinIdleSetStr, "idleset_throwin");
+            constructed |= 2;
+            fn_82230110(local.throwinIdleStr, "throwinidle");
+            constructed |= 4;
+            fn_822FB078(puVar12 + 3, local.throwinIdleStr, local.actor, uVar3, local.throwinIdleSetStr);
+        }
+        if (constructed & 4) {
+            constructed &= ~4u;
+            fn_82230300(local.throwinIdleStr, 1, 0);
+        }
+        if (constructed & 2)
+            fn_82230300(local.throwinIdleSetStr, 1, 0);
+    } else {
+        puVar12 = 0;
     }
-    lVar20 = lVar20 + -1;
-    ppcVar22 = ppcVar22 + 1;
-  } while (lVar20 != 0);
-  fn_82365BD8(&stack_pair_610.first,puVar19);
-  fn_82365BD8(&puStack_620,&puStack_618);
-  fn_82230110(auStack_360,0xffffffff821ae9cc);
-  fn_822FED38(&stack_pair_5d8.first,param_1,iVar1,auStack_5f0,auStack_360,&uStack_608,&puStack_620,
-                    auStack_600);
-  if (stack_pair_5d8.second != 0) {
-    fn_822315A0();
-  }
-  fn_82230300(auStack_360,1,0);
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  if (stack_pair_610.second != 0) {
-    fn_822315A0();
-  }
-  fn_82365BD8(&stack_pair_610.first,puVar19);
-  fn_82365BD8(&puStack_620,&puStack_618);
-  fn_82230110(auStack_400,0xffffffff821ae9d4);
-  fn_822FED38(&stack_pair_5d8.first,param_1,iVar1,auStack_5f0,auStack_400,&uStack_608,&puStack_620,
-                    auStack_600);
-  if (stack_pair_5d8.second != 0) {
-    fn_822315A0();
-  }
-  fn_82230300(auStack_400,1,0);
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  if (stack_pair_610.second != 0) {
-    fn_822315A0();
-  }
-  fn_82365BD8(&puStack_620,puVar19);
-  fn_82365BD8(&puStack_618,puVar19);
-  fn_822FEC40(&pcStack_5a0,0xffffffff821ae9e4,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_618,auStack_600);
-  fn_82359BB0(&pcStack_5a0);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  fn_82365BD8(&puStack_620,puVar19);
-  fn_82365BD8(&puStack_618,puVar19);
-  fn_822FEC40(&puStack_560,0xffffffff821ae9f0,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_618,auStack_600);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  fn_82365BD8(&puStack_618,puVar19);
-  fn_822FEC40(&puStack_5b0,0xffffffff821ae9fc,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_618,auStack_600);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  fn_82365BD8(&puStack_620,puVar19);
-  fn_82365BD8(&puStack_618,puVar19);
-  fn_822FEC40(&puStack_550,0xffffffff821aea04,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_618,auStack_600);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  fn_82230110(appppuStack_460,0xffffffff821aea18);
-  fn_82230110(auStack_420,0xffffffff821aea20);
-  iVar13 = fn_822B6788(**(unsigned int **)(param_2 + 0x50));
-  if (iVar13 == 1) {
-    fn_82230360(appppuStack_460,0xffffffff821aea30,0xb);
-    fn_82230360(auStack_420,0xffffffff821aea3c,0x14);
-  }
-  fn_82365BD8(&puStack_620,puVar19);
-  fn_82365BD8(&puStack_618,puVar19);
-  if (uStack_44c < 0x10) {
-    appppuStack_460[0] = appppuStack_460;
-  }
-  fn_822FEC40(&puStack_4e0,appppuStack_460[0],param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_618,auStack_600);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  fn_82365BD8(&puStack_620,puVar19);
-  fn_82365BD8(&puStack_618,puVar19);
-  fn_822FED38(&stack_pair_5d8.first,param_1,iVar1,auStack_5f0,auStack_420,&uStack_608,&puStack_618,
-                    auStack_600);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  for (; puStack_4e0 != puStack_4dc; puStack_4e0 = puStack_4e0 + 2) {
-    fn_822C72A0(stack_pair_5d8.first,(unsigned __int64)*puStack_4e0 + 4,(unsigned __int64)*puStack_4e0 + 4);
-  }
-  fn_82365BD8(&puStack_620,puVar19);
-  fn_82365BD8(&puStack_618,puVar19);
-  fn_822FEC40(&puStack_500,0xffffffff821aea54,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_618,auStack_600);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  fn_82365BD8(&puStack_620,puVar19);
-  fn_82365BD8(&puStack_618,puVar19);
-  fn_822FEC40(&puStack_5c0,0xffffffff821aea60,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_618,auStack_600);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  puVar21 = puStack_500;
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-    puVar21 = puStack_500;
-  }
-  for (; puVar29 = puStack_560, puVar21 != puStack_4fc; puVar21 = puVar21 + 2) {
-    fn_822C72A0(lVar18,(unsigned __int64)*puVar21 + 4,(unsigned __int64)*puVar21 + 4);
-    puVar29 = puStack_5bc;
-    for (puVar27 = puStack_5c0; puVar5 = puStack_55c, puVar28 = puStack_560, puVar27 != puVar29;
-        puVar27 = puVar27 + 2) {
-      fn_822C72A0(*puVar21,(unsigned __int64)*puVar27 + 4,(unsigned __int64)*puVar27 + 4);
+    local.slot78.value = puVar12 + 3;
+    local.slot78.owner = puVar12;
+    fn_82365BD8(&local.slot70.ref, &local.slot78);
+    fn_822C8B40(machine, &local.slot70.ref);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    local.slot80.f = 0.1f;
+    uVar7 = fn_8265C9E0(0x34);
+    if (uVar7 != 0)
+        uVar7 = fn_822FF2F0(uVar7, &local.slot80.f, context + 0x44);
+    else
+        uVar7 = 0;
+
+    local.slot80.f = 0.1f;
+    local.slot70.f = 0.8f;
+    uVar2 = **(unsigned int **)(context + 0x50);
+    uVar3 = *(unsigned int *)(*(int *)(context + 0x48) + 4);
+    uVar8 = fn_8265C9E0(0xe4);
+    if (uVar8 != 0) {
+        uVar8 = fn_822FF3A8(uVar8, "turn", local.actor, uVar2 + 0x80, uVar3, "standturn", &local.slot70.f,
+                            &local.slot80.f, context + 0x44, (unsigned int)local.runState.value + 4,
+                            (unsigned int)*defaultState + 4);
+    } else {
+        uVar8 = 0;
     }
-    for (; puVar28 != puVar5; puVar28 = puVar28 + 2) {
-      fn_822C72A0(*puVar21,(unsigned __int64)*puVar28 + 4,(unsigned __int64)*puVar28 + 4);
+    turnValue = (unsigned int *)(uVar8 + 0xc);
+    uVar2 = *defaultState;
+    fn_82230218(fn_822C7578((unsigned int)turnValue + 0x40, uVar2 + 4), uVar2 + 4, 0, -1);
+    fn_82230218(fn_822C7578((unsigned int)turnValue + 0x40, (unsigned int)local.runState.value + 4),
+                (unsigned int)local.runState.value + 4, 0, -1);
+
+    local.slot70.ref.value = 0;
+    local.slot70.ref.owner = 0;
+    if (uVar8 != 0 && (ok = (unsigned char)fn_8223AAC0(uVar8), ok != 0)) {
+        local.slot70.ref.value = turnValue;
+        local.slot70.ref.owner = (unsigned int *)uVar8;
     }
-  }
-  for (; puVar29 != puStack_55c; puVar29 = puVar29 + 2) {
-    fn_822C72A0(lVar18,(unsigned __int64)*puVar29 + 4,(unsigned __int64)*puVar29 + 4);
-    puVar21 = puStack_5bc;
-    for (puVar27 = puStack_5c0; puVar27 != puVar21; puVar27 = puVar27 + 2) {
-      fn_822C72A0(*puVar27,(unsigned __int64)*puVar29 + 4,(unsigned __int64)*puVar29 + 4);
+    fn_822C8B40(machine, &local.slot70.ref);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    fn_82230218(fn_822C7578(*defaultState + 0x40, uVar7 + 0x10), (unsigned int)turnValue + 4, 0, -1);
+    local.slot70.ref.value = 0;
+    local.slot70.ref.owner = 0;
+    if (uVar7 != 0 && (ok = (unsigned char)fn_8223AAC0(uVar7), ok != 0)) {
+        local.slot70.ref.value = (unsigned int *)(uVar7 + 0xc);
+        local.slot70.ref.owner = (unsigned int *)uVar7;
     }
-  }
-  fn_82365BD8(&puStack_620,puVar19);
-  fn_82365BD8(&puStack_618,puVar19);
-  fn_822FEC40(&pcStack_5a0,0xffffffff821aea68,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_618,auStack_600);
-  fn_82359BB0(&pcStack_5a0);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  fn_82230110(auStack_1e0,0xffffffff821aea74);
-  fn_82230110(auStack_320,0xffffffff821aea84);
-  uVar6 = fn_82365BD8(auStack_5e0,auStack_600);
-  uVar9 = fn_82365BD8(&puStack_618,puVar19);
-  uVar10 = fn_82365BD8(&puStack_620,&uStack_608);
-  fn_822FF048(param_1,iVar1,auStack_5f0,auStack_320,auStack_1e0,uVar10,uVar9,uVar6);
-  fn_82230300(auStack_320,1,0);
-  fn_82230300(auStack_1e0,1,0);
-  uVar2 = **(unsigned int **)(param_2 + 0x50);
-  puVar14 = (unsigned int *)fn_8265C9E0(0x200);
-  if (puVar14 == (unsigned int *)0x0) {
-    puVar14 = (unsigned int *)0x0;
-  }
-  else {
-    puVar14[1] = 1;
-    puVar14[2] = 1;
-    *puVar14 = &lbl_821A8D8C;
-    if (puVar14 + 4 != (unsigned int *)0x0) {
-      fn_82304538(puVar14 + 4,auStack_5f0,(unsigned __int64)uVar2,(unsigned __int64)uVar2 + 0x244);
-    }
-  }
-  puStack_61c = puVar14;
-  puStack_620 = puStack_61c + 4;
-  fn_822C8B40(param_1,&puStack_620);
-  fn_82365BD8(&stack_pair_610.first,puVar19);
-  fn_82365BD8(&puStack_618,puVar19);
-  fn_822FEC40(&puStack_580,0xffffffff821aea98,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_618,auStack_600);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  puVar29 = puStack_580;
-  puVar21 = puStack_57c;
-  puVar14 = puStack_620;
-  if (stack_pair_610.second != 0) {
-    fn_822315A0();
-    puVar29 = puStack_580;
-    puVar21 = puStack_57c;
-    puVar14 = puStack_620;
-  }
-  for (; puVar29 != puVar21; puVar29 = puVar29 + 2) {
-    fn_822C72A0(puVar14,(unsigned __int64)*puVar29 + 4);
-  }
-  fn_82365BD8(&stack_pair_610.first,puVar19);
-  fn_82365BD8(&puStack_618,puVar19);
-  fn_822FEC40(&puStack_520,0xffffffff821aeaa0,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_618,auStack_600);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  puVar21 = puStack_520;
-  if (stack_pair_610.second != 0) {
-    fn_822315A0();
-    puVar21 = puStack_520;
-  }
-  for (; puVar21 != puStack_51c; puVar21 = puVar21 + 2) {
-    lVar20 = (unsigned __int64)*puVar21 + 4;
-    fn_822C72A0(puVar14,lVar20,lVar20);
-    puVar29 = puStack_57c;
-    for (puVar27 = puStack_580; puVar27 != puVar29; puVar27 = puVar27 + 2) {
-      fn_822C72A0(*puVar27,lVar20,lVar20);
-    }
-  }
-  fn_822FEC40(&puStack_570,0xffffffff821aeaa8,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &puStack_620,auStack_600);
-  puVar21 = puStack_56c;
-  for (puVar29 = puStack_570; puVar29 != puVar21; puVar29 = puVar29 + 2) {
-    fn_822C72A0(puVar14,(unsigned __int64)*puVar29 + 4);
-  }
-  puVar15 = (unsigned int *)
-            fn_822FF208(auStack_4c0,auStack_5f0,**(unsigned int **)(param_2 + 0x50));
-  puStack_618 = (unsigned int *)*puVar15;
-  puStack_614 = (unsigned int *)puVar15[1];
-  *puVar15 = 0;
-  puVar15[1] = 0;
-  if (iStack_4bc != 0) {
-    fn_822315A0();
-  }
-  fn_822C8B40(param_1,&puStack_618);
-  fn_82365BD8(auStack_5e0,puVar19);
-  fn_82365BD8(&stack_pair_610.first,puVar19);
-  fn_822FEC40(&puStack_4b0,0xffffffff821acea4,param_1,iVar1,auStack_5f0,&uStack_608,
-                    &stack_pair_610.first,auStack_600);
-  if (stack_pair_610.second != 0) {
-    fn_822315A0();
-  }
-  if (iStack_5dc != 0) {
-    fn_822315A0();
-  }
-  for (; puStack_4b0 != puStack_4ac; puStack_4b0 = puStack_4b0 + 2) {
-    fn_822C72A0(puStack_618,(unsigned __int64)*puStack_4b0 + 4);
-  }
-  fn_82365BD8(&stack_pair_610.first,puVar19);
-  fn_82365BD8(auStack_5e0,puVar19);
-  fn_822FEC40(&puStack_470,0xffffffff821ace98,param_1,iVar1,auStack_5f0,&uStack_608,
-                    auStack_5e0,auStack_600);
-  if (iStack_5dc != 0) {
-    fn_822315A0();
-  }
-  puVar21 = puStack_470;
-  if (stack_pair_610.second != 0) {
-    fn_822315A0();
-    puVar21 = puStack_470;
-  }
-  for (; puVar21 != puStack_46c; puVar21 = puVar21 + 2) {
-    lVar20 = (unsigned __int64)*puVar21 + 4;
-    fn_822C72A0(uStack_5d0,lVar20,lVar20);
-    fn_822C72A0(lVar18,lVar20,lVar20);
-    puVar15 = puStack_5ac;
-    for (puVar23 = puStack_5b0; puVar23 != puVar15; puVar23 = puVar23 + 2) {
-      fn_822C72A0(*puVar23,lVar20,lVar20);
-    }
-    fn_822C72A0(puVar14,lVar20,lVar20);
-    puVar29 = puStack_5bc;
-    for (puVar27 = puStack_5c0; puVar5 = puStack_57c, puVar28 = puStack_580, puVar27 != puVar29;
-        puVar27 = puVar27 + 2) {
-      fn_822C72A0(*puVar27,lVar20,lVar20);
-    }
-    for (; puVar29 = puStack_56c, puVar27 = puStack_570, puVar28 != puVar5; puVar28 = puVar28 + 2) {
-      fn_822C72A0(*puVar28,lVar20,lVar20);
-    }
-    for (; puVar27 != puVar29; puVar27 = puVar27 + 2) {
-      fn_822C72A0(*puVar27,lVar20,lVar20);
-    }
-  }
-  fn_8255FD70(&iStack_4d0,*puVar17,0xffffffff821ace80);
-  fn_8234F250(&pcStack_5a0,puVar17,appppuStack_440);
-  uVar30 = 0;
-  uVar2 = iStack_4cc - iStack_4d0 >> 2;
-  if (uVar2 != 0) {
-    puVar15 = (unsigned int *)(iStack_4d0 + -4);
+    appendCornerState(*defaultState + 0x30, &local.slot70.ref);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    local.blockF0.cornerClips[0] = "cornerkick";
+    local.blockF0.cornerClips[1] = "headerfromcorner";
+    local.blockF0.cornerClips[2] = "lefthandup";
+    local.blockF0.cornerClips[3] = "leftkickhighfromcorner";
+    local.blockF0.cornerClips[4] = "leftkicklowfromcorner";
+    local.blockF0.cornerClips[5] = "righthandup";
+    local.blockF0.cornerClips[6] = "rightkickhighfromcorner";
+    animTable = (unsigned int *)(animSet + 0x24);
+    local.blockF0.cornerClips[7] = "rightkicklowfromcorner";
+    nameIt = local.blockF0.cornerClips;
+    count = 8;
     do {
-      puVar15 = puVar15 + 1;
-      fn_82230110(auStack_2e0,*puVar15);
-      uVar6 = fn_82365BD8(auStack_5e0,auStack_600);
-      uVar9 = fn_82365BD8(&stack_pair_610.first,puVar19);
-      uVar10 = fn_82365BD8(auStack_5c8,&uStack_608);
-      fn_822FEE60(param_1,iVar1,auStack_5f0,auStack_2e0,uVar10,uVar9,uVar6,&pcStack_5a0);
-      fn_82230300(auStack_2e0,1,0);
-      uVar30 = uVar30 + 1;
-    } while (uVar30 < uVar2);
-  }
-  fn_8255FD70(auStack_490,*puVar17,0xffffffff821ace88);
-  fn_8255FD70(&puStack_4f0,*puVar17,0xffffffff821aeab4);
-  puVar15 = puStack_4f0;
-  for (lVar20 = (__int64)(iStack_4ec - (int)puStack_4f0 >> 2); lVar20 != 0; lVar20 = lVar20 + -1) {
-    fn_82230110(auStack_e0,*puVar15);
-    uVar6 = fn_82365BD8(auStack_5c8,auStack_600);
-    uVar9 = fn_82365BD8(auStack_5e0,puVar19);
-    uVar10 = fn_82365BD8(&stack_pair_610.first,&uStack_608);
-    fn_822FEE60(param_1,iVar1,auStack_5f0,auStack_e0,uVar10,uVar9,uVar6,auStack_490);
-    fn_82230300(auStack_e0,1,0);
-    fn_82230110(auStack_1a0,*puVar15);
-    fn_82230110(auStack_2a0,*puVar15);
-    fn_822C72A0(lVar18,auStack_2a0,auStack_1a0);
-    fn_82230300(auStack_2a0,1,0);
-    fn_82230300(auStack_1a0,1,0);
-    fn_82230110(auStack_3e0,*puVar15);
-    fn_82230110(auStack_260,*puVar15);
-    fn_822C72A0(puVar14,auStack_260,auStack_3e0);
-    fn_82230300(auStack_260,1,0);
-    fn_82230300(auStack_3e0,1,0);
-    puVar23 = puStack_54c;
-    for (puVar24 = puStack_550; puVar26 = puStack_5ac, puVar25 = puStack_5b0, puVar24 != puVar23;
-        puVar24 = puVar24 + 2) {
-      fn_82230110(auStack_380,*puVar15);
-      fn_82230110(auStack_3c0,*puVar15);
-      fn_822C72A0(*puVar24,auStack_3c0,auStack_380);
-      fn_82230300(auStack_3c0,1,0);
-      fn_82230300(auStack_380,1,0);
+        clipName = *nameIt;
+        if (fn_82560010(*animTable, clipName) != 0) {
+            fn_82365BD8(&local.slot80.ref, defaultState);
+            fn_82365BD8(&local.slot70.ref, defaultState);
+            fn_82230110(local.cornerClipStr, clipName);
+            fn_822FED38(&local.lastState, machine, animSet, local.actor, local.cornerClipStr, &local.runState,
+                        &local.slot70.ref, &local.transitions, &local.slot80.ref);
+            if (local.lastState.owner != 0)
+                fn_822315A0(local.lastState.owner);
+            fn_82230300(local.cornerClipStr, 1, 0);
+            if (local.slot70.ref.owner != 0)
+                fn_822315A0(local.slot70.ref.owner);
+            if (local.slot80.ref.owner != 0)
+                fn_822315A0(local.slot80.ref.owner);
+        }
+        count--;
+        nameIt++;
+    } while (count != 0);
+
+    fn_82365BD8(&local.slot80.ref, defaultState);
+    fn_82365BD8(&local.slot70.ref, &local.slot78);
+    fn_82230110(local.throwinStr, "throwin");
+    fn_822FED38(&local.lastState, machine, animSet, local.actor, local.throwinStr, &local.runState,
+                &local.slot70.ref, &local.transitions, &local.slot80.ref);
+    if (local.lastState.owner != 0)
+        fn_822315A0(local.lastState.owner);
+    fn_82230300(local.throwinStr, 1, 0);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+    if (local.slot80.ref.owner != 0)
+        fn_822315A0(local.slot80.ref.owner);
+
+    fn_82365BD8(&local.slot80.ref, defaultState);
+    fn_82365BD8(&local.slot70.ref, &local.slot78);
+    fn_82230110(local.throwinLongStr, "throwin_long");
+    fn_822FED38(&local.lastState, machine, animSet, local.actor, local.throwinLongStr, &local.runState,
+                &local.slot70.ref, &local.transitions, &local.slot80.ref);
+    if (local.lastState.owner != 0)
+        fn_822315A0(local.lastState.owner);
+    fn_82230300(local.throwinLongStr, 1, 0);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+    if (local.slot80.ref.owner != 0)
+        fn_822315A0(local.slot80.ref.owner);
+
+    fn_82365BD8(&local.slot70.ref, defaultState);
+    fn_82365BD8(&local.slot78, defaultState);
+    fn_822FEC40(&local.blockF0.tempStates, "celebrate_", machine, animSet, local.actor, &local.runState,
+                &local.slot78, &local.transitions, &local.slot70.ref);
+    fn_82359BB0(&local.blockF0.tempStates);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    fn_82365BD8(&local.slot70.ref, defaultState);
+    fn_82365BD8(&local.slot78, defaultState);
+    fn_822FEC40(&local.tapballStates, "tapball_", machine, animSet, local.actor, &local.runState,
+                &local.slot78, &local.transitions, &local.slot70.ref);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    fn_82365BD8(&local.slot78, defaultState);
+    fn_822FEC40(&local.turnStates, "turn_", machine, animSet, local.actor, &local.runState, &local.slot78,
+                &local.transitions, &local.runState);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+
+    fn_82365BD8(&local.slot70.ref, defaultState);
+    fn_82365BD8(&local.slot78, defaultState);
+    fn_822FEC40(&local.awaitStates, "awaitpass_attract_", machine, animSet, local.actor, &local.runState,
+                &local.slot78, &local.transitions, &local.slot70.ref);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    fn_82230110(&local.wallPrefix, "wall_");
+    fn_82230110(local.wallLookStr, "walllookaround");
+    if (fn_822B6788(**(unsigned int **)(context + 0x50)) == 1) {
+        fn_82230360(&local.wallPrefix, "wallfemale_", 11);
+        fn_82230360(local.wallLookStr, "wallfemalelookaround", 20);
     }
-    for (; puVar25 != puVar26; puVar25 = puVar25 + 2) {
-      fn_82230110(auStack_300,*puVar15);
-      fn_82230110(auStack_340,*puVar15);
-      fn_822C72A0(*puVar25,auStack_340,auStack_300);
-      fn_82230300(auStack_340,1,0);
-      fn_82230300(auStack_300,1,0);
+    fn_82365BD8(&local.slot70.ref, defaultState);
+    fn_82365BD8(&local.slot78, defaultState);
+    strPtr = local.wallPrefix.buf;
+    if (local.wallPrefix.cap < 16)
+        strPtr = &local.wallPrefix;
+    fn_822FEC40(&local.wallStates, strPtr, machine, animSet, local.actor, &local.runState, &local.slot78,
+                &local.transitions, &local.slot70.ref);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    fn_82365BD8(&local.slot70.ref, defaultState);
+    fn_82365BD8(&local.slot78, defaultState);
+    fn_822FED38(&local.lastState, machine, animSet, local.actor, local.wallLookStr, &local.runState,
+                &local.slot78, &local.transitions, &local.slot70.ref);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    for (it = local.wallStates.begin, end = local.wallStates.end; it != end; it += 2)
+        fn_822C72A0(local.lastState.value, *it + 1, *it + 1);
+
+    fn_82365BD8(&local.slot70.ref, defaultState);
+    fn_82365BD8(&local.slot78, defaultState);
+    fn_822FEC40(&local.standlookStates, "standlook_", machine, animSet, local.actor, &local.runState,
+                &local.slot78, &local.transitions, &local.slot70.ref);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    fn_82365BD8(&local.slot70.ref, defaultState);
+    fn_82365BD8(&local.slot78, defaultState);
+    fn_822FEC40(&local.shotStates, "shot_", machine, animSet, local.actor, &local.runState, &local.slot78,
+                &local.transitions, &local.slot70.ref);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    for (it = local.standlookStates.begin, end = local.standlookStates.end; it != end; it += 2) {
+        fn_822C72A0(turnValue, *it + 1, *it + 1);
+        for (it2 = local.shotStates.begin, end2 = local.shotStates.end; it2 != end2; it2 += 2)
+            fn_822C72A0(*it, *it2 + 1, *it2 + 1);
+        for (it2 = local.tapballStates.begin, end2 = local.tapballStates.end; it2 != end2; it2 += 2)
+            fn_822C72A0(*it, *it2 + 1, *it2 + 1);
     }
-    puVar15 = puVar15 + 1;
-  }
-  fn_8255FD70(&puStack_480,*puVar17,0xffffffff821aeac4);
-  puVar17 = puStack_480;
-  for (lVar20 = (__int64)(iStack_47c - (int)puStack_480 >> 2); lVar20 != 0; lVar20 = lVar20 + -1) {
-    fn_82230110(auStack_2c0,*puVar17);
-    uVar6 = fn_82365BD8(auStack_5c8,auStack_600);
-    uVar9 = fn_82365BD8(auStack_5e0,puVar19);
-    uVar10 = fn_82365BD8(&stack_pair_610.first,&uStack_608);
-    fn_822FEE60(param_1,iVar1,auStack_5f0,auStack_2c0,uVar10,uVar9,uVar6,auStack_490);
-    fn_82230300(auStack_2c0,1,0);
-    fn_82230110(auStack_240,*puVar17);
-    fn_82230110(auStack_280,*puVar17);
-    fn_822C72A0(lVar18,auStack_280,auStack_240);
-    fn_82230300(auStack_280,1,0);
-    fn_82230300(auStack_240,1,0);
-    fn_82230110(auStack_1c0,*puVar17);
-    fn_82230110(auStack_200,*puVar17);
-    fn_822C72A0(puVar14,auStack_200,auStack_1c0);
-    fn_82230300(auStack_200,1,0);
-    fn_82230300(auStack_1c0,1,0);
-    puVar15 = puStack_54c;
-    for (puVar23 = puStack_550; puVar24 = puStack_5ac, puVar26 = puStack_5b0, puVar23 != puVar15;
-        puVar23 = puVar23 + 2) {
-      fn_82230110(auStack_140,*puVar17);
-      fn_82230110(auStack_180,*puVar17);
-      fn_822C72A0(*puVar23,auStack_180,auStack_140);
-      fn_82230300(auStack_180,1,0);
-      fn_82230300(auStack_140,1,0);
+    for (it = local.tapballStates.begin, end = local.tapballStates.end; it != end; it += 2) {
+        fn_822C72A0(turnValue, *it + 1, *it + 1);
+        for (it2 = local.shotStates.begin, end2 = local.shotStates.end; it2 != end2; it2 += 2)
+            fn_822C72A0(*it2, *it + 1, *it + 1);
     }
-    for (; puVar26 != puVar24; puVar26 = puVar26 + 2) {
-      fn_82230110(auStack_c0,*puVar17);
-      fn_82230110(auStack_100,*puVar17);
-      fn_822C72A0(*puVar26,auStack_100,auStack_c0);
-      fn_82230300(auStack_100,1,0);
-      fn_82230300(auStack_c0,1,0);
+
+    fn_82365BD8(&local.slot70.ref, defaultState);
+    fn_82365BD8(&local.slot78, defaultState);
+    fn_822FEC40(&local.blockF0.tempStates, "penalty_", machine, animSet, local.actor, &local.runState,
+                &local.slot78, &local.transitions, &local.slot70.ref);
+    fn_82359BB0(&local.blockF0.tempStates);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+
+    fn_82230110(local.shotMinigameStr, "shot_minigame");
+    fn_82230110(local.shotStaticStr, "shotstaticforward");
+    fn_822FF048(machine, animSet, local.actor, local.shotStaticStr, local.shotMinigameStr,
+                fn_82365BD8(&local.slot70.ref, &local.runState), fn_82365BD8(&local.slot78, defaultState),
+                fn_82365BD8(&local.slotB0, &local.transitions));
+    fn_82230300(local.shotStaticStr, 1, 0);
+    fn_82230300(local.shotMinigameStr, 1, 0);
+
+    uVar2 = **(unsigned int **)(context + 0x50);
+    ballState = (unsigned int *)fn_8265C9E0(0x200);
+    if (ballState != 0) {
+        ballState[1] = 1;
+        ballState[2] = 1;
+        *ballState = (unsigned int)&lbl_821A8D8C;
+        if (ballState + 4 != 0)
+            fn_82304538(ballState + 4, local.actor, uVar2, uVar2 + 0x244);
+    } else {
+        ballState = 0;
     }
-    puVar17 = puVar17 + 1;
-  }
-  fn_822D5340(&puStack_480);
-  fn_822D5340(&puStack_4f0);
-  fn_822D5340(auStack_490);
-  fn_822D5340(&pcStack_5a0);
-  fn_822D5340(&iStack_4d0);
-  if (*(int *)(**(int **)(param_2 + 0x50) + 0x1ec) != 0) {
-    uVar6 = fn_82365BD8(auStack_5c8,auStack_600);
-    uVar9 = fn_82365BD8(auStack_5e0,&uStack_608);
-    fn_822FE028(param_1,param_2,auStack_5f0,uVar9,uVar6);
-  }
-  fn_82359BB0(&puStack_470);
-  fn_82359BB0(&puStack_4b0);
-  if (puStack_614 != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  fn_82359BB0(&puStack_570);
-  fn_82359BB0(&puStack_520);
-  fn_82359BB0(&puStack_580);
-  if (puStack_61c != (unsigned int *)0x0) {
-    fn_822315A0();
-  }
-  fn_82359BB0(&puStack_5c0);
-  fn_82359BB0(&puStack_500);
-  if (stack_pair_5d8.second != 0) {
-    fn_822315A0();
-  }
-  fn_82359BB0(&puStack_4e0);
-  fn_82230300(auStack_420,1,0);
-  fn_82230300(appppuStack_460,1,0);
-  fn_82359BB0(&puStack_550);
-  fn_82359BB0(&puStack_5b0);
-  fn_82359BB0(&puStack_560);
-  if ((uVar8 & 0xffffffff) != 0) {
-    fn_822315A0(uVar8);
-  }
-  if ((uVar7 & 0xffffffff) != 0) {
-    fn_822315A0(uVar7);
-  }
-  if (puVar12 != (unsigned int *)0x0) {
-    fn_822315A0(puVar12);
-  }
-  if (puVar11 != (unsigned int *)0x0) {
-    fn_822315A0(puVar11);
-  }
-  if (iStack_5cc != 0) {
-    fn_822315A0();
-  }
-  fn_82230300(appppuStack_540,1,0);
-  if (iStack_604 != 0) {
-    fn_822315A0();
-  }
-  fn_82230300(appppuStack_440,1,0);
-  if (iStack_5fc != 0) {
-    fn_822315A0();
-  }
-  fn_827D9C88(auStack_5f0);
-  return param_1;
+    local.slot70.ref.owner = ballState;
+    local.slot70.ref.value = local.slot70.ref.owner + 4;
+    fn_822C8B40(machine, &local.slot70.ref);
+
+    fn_82365BD8(&local.slot80.ref, defaultState);
+    fn_82365BD8(&local.slot78, defaultState);
+    fn_822FEC40(&local.passStates, "pass_", machine, animSet, local.actor, &local.runState, &local.slot78,
+                &local.transitions, &local.slot80.ref);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    if (local.slot80.ref.owner != 0)
+        fn_822315A0(local.slot80.ref.owner);
+
+    ballState = local.slot70.ref.value;
+    for (it = local.passStates.begin, end = local.passStates.end; it != end; it += 2)
+        fn_822C72A0(ballState, *it + 1, *it + 1);
+
+    fn_82365BD8(&local.slot80.ref, defaultState);
+    fn_82365BD8(&local.slot78, defaultState);
+    fn_822FEC40(&local.pointStates, "point_", machine, animSet, local.actor, &local.runState, &local.slot78,
+                &local.transitions, &local.slot80.ref);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    if (local.slot80.ref.owner != 0)
+        fn_822315A0(local.slot80.ref.owner);
+
+    for (it = local.pointStates.begin, end = local.pointStates.end; it != end; it += 2) {
+        unsigned int *namePtr = *it + 1;
+        fn_822C72A0(ballState, namePtr, namePtr);
+        for (it2 = local.passStates.begin, end2 = local.passStates.end; it2 != end2; it2 += 2)
+            fn_822C72A0(*it2, namePtr, namePtr);
+    }
+
+    fn_822FEC40(&local.footplayStates, "footplay_", machine, animSet, local.actor, &local.runState,
+                &local.slot70.ref, &local.transitions, &local.slot70.ref);
+    for (it = local.footplayStates.begin, end = local.footplayStates.end; it != end; it += 2)
+        fn_822C72A0(ballState, *it + 1, *it + 1);
+
+    puVar15 = (unsigned int *)fn_822FF208(&local.tmpState, local.actor, **(unsigned int **)(context + 0x50));
+    local.slot78.value = (unsigned int *)*puVar15;
+    local.slot78.owner = (unsigned int *)puVar15[1];
+    *puVar15 = 0;
+    puVar15[1] = 0;
+    if (local.tmpState.owner != 0)
+        fn_822315A0(local.tmpState.owner);
+    fn_822C8B40(machine, &local.slot78);
+
+    fn_82365BD8(&local.slotB0, defaultState);
+    fn_82365BD8(&local.slot80.ref, defaultState);
+    fn_822FEC40(&local.interceptStates, "intercept_pass_", machine, animSet, local.actor, &local.runState,
+                &local.slot80.ref, &local.transitions, &local.slotB0);
+    if (local.slot80.ref.owner != 0)
+        fn_822315A0(local.slot80.ref.owner);
+    if (local.slotB0.owner != 0)
+        fn_822315A0(local.slotB0.owner);
+
+    for (it = local.interceptStates.begin, end = local.interceptStates.end; it != end; it += 2)
+        fn_822C72A0(local.slot78.value, *it + 1, *it + 1);
+
+    fn_82365BD8(&local.slot80.ref, defaultState);
+    fn_82365BD8(&local.slotB0, defaultState);
+    fn_822FEC40(&local.hitreactStates, "hitreact_", machine, animSet, local.actor, &local.runState,
+                &local.slotB0, &local.transitions, &local.slot80.ref);
+    if (local.slotB0.owner != 0)
+        fn_822315A0(local.slotB0.owner);
+    if (local.slot80.ref.owner != 0)
+        fn_822315A0(local.slot80.ref.owner);
+
+    for (it = local.hitreactStates.begin, end = local.hitreactStates.end; it != end; it += 2) {
+        unsigned int *namePtr = *it + 1;
+        fn_822C72A0(local.msmdState.value, namePtr, namePtr);
+        fn_822C72A0(turnValue, namePtr, namePtr);
+        for (it2 = local.turnStates.begin, end2 = local.turnStates.end; it2 != end2; it2 += 2)
+            fn_822C72A0(*it2, namePtr, namePtr);
+        fn_822C72A0(ballState, namePtr, namePtr);
+        for (it2 = local.shotStates.begin, end2 = local.shotStates.end; it2 != end2; it2 += 2)
+            fn_822C72A0(*it2, namePtr, namePtr);
+        for (it2 = local.passStates.begin, end2 = local.passStates.end; it2 != end2; it2 += 2)
+            fn_822C72A0(*it2, namePtr, namePtr);
+        for (it2 = local.footplayStates.begin, end2 = local.footplayStates.end; it2 != end2; it2 += 2)
+            fn_822C72A0(*it2, namePtr, namePtr);
+    }
+
+    fn_8255FD70(&local.tackleNames, *animTable, "tackle_");
+    fn_8234F250(&local.blockF0.tackleRun, animTable, &local.runStr);
+    idx = 0;
+    total = (unsigned int)(local.tackleNames.end - local.tackleNames.begin);
+    if (total != 0) {
+        for (puVar15 = local.tackleNames.begin; idx < total; idx++, puVar15++) {
+            fn_82230110(local.tackleClipStr, *puVar15);
+            fn_822FEE60(machine, animSet, local.actor, local.tackleClipStr,
+                        fn_82365BD8(&local.slotC8, &local.runState),
+                        fn_82365BD8(&local.slot80.ref, defaultState),
+                        fn_82365BD8(&local.slotB0, &local.transitions), &local.blockF0.tackleRun, 0);
+            fn_82230300(local.tackleClipStr, 1, 0);
+        }
+    }
+
+    fn_8255FD70(&local.tackleReact, *animTable, "tacklereact_");
+    fn_8255FD70(&local.controlNoTurn, *animTable, "control_noturn_");
+    puVar15 = local.controlNoTurn.begin;
+    for (count = local.controlNoTurn.end - local.controlNoTurn.begin; count != 0; count--, puVar15++) {
+        fn_82230110(local.str5b0, *puVar15);
+        fn_822FEE60(machine, animSet, local.actor, local.str5b0,
+                    fn_82365BD8(&local.slot80.ref, &local.runState), fn_82365BD8(&local.slotB0, defaultState),
+                    fn_82365BD8(&local.slotC8, &local.transitions), &local.tackleReact, 1);
+        fn_82230300(local.str5b0, 1, 0);
+
+        fn_82230110(local.str4f0, *puVar15);
+        fn_82230110(local.str3f0, *puVar15);
+        fn_822C72A0(turnValue, local.str3f0, local.str4f0);
+        fn_82230300(local.str3f0, 1, 0);
+        fn_82230300(local.str4f0, 1, 0);
+
+        fn_82230110(local.str2b0, *puVar15);
+        fn_82230110(local.str430, *puVar15);
+        fn_822C72A0(ballState, local.str430, local.str2b0);
+        fn_82230300(local.str430, 1, 0);
+        fn_82230300(local.str2b0, 1, 0);
+
+        for (it = local.awaitStates.begin, end = local.awaitStates.end; it != end; it += 2) {
+            fn_82230110(local.str310, *puVar15);
+            fn_82230110(local.str2d0, *puVar15);
+            fn_822C72A0(*it, local.str2d0, local.str310);
+            fn_82230300(local.str2d0, 1, 0);
+            fn_82230300(local.str310, 1, 0);
+        }
+        for (it = local.turnStates.begin, end = local.turnStates.end; it != end; it += 2) {
+            fn_82230110(local.str390, *puVar15);
+            fn_82230110(local.str350, *puVar15);
+            fn_822C72A0(*it, local.str350, local.str390);
+            fn_82230300(local.str350, 1, 0);
+            fn_82230300(local.str390, 1, 0);
+        }
+    }
+
+    fn_8255FD70(&local.controlWithTurn, *animTable, "control_withturn_");
+    puVar15 = local.controlWithTurn.begin;
+    for (count = local.controlWithTurn.end - local.controlWithTurn.begin; count != 0; count--, puVar15++) {
+        fn_82230110(local.str3d0, *puVar15);
+        fn_822FEE60(machine, animSet, local.actor, local.str3d0,
+                    fn_82365BD8(&local.slot80.ref, &local.runState), fn_82365BD8(&local.slotB0, defaultState),
+                    fn_82365BD8(&local.slotC8, &local.transitions), &local.tackleReact, 0);
+        fn_82230300(local.str3d0, 1, 0);
+
+        fn_82230110(local.str450, *puVar15);
+        fn_82230110(local.str410, *puVar15);
+        fn_822C72A0(turnValue, local.str410, local.str450);
+        fn_82230300(local.str410, 1, 0);
+        fn_82230300(local.str450, 1, 0);
+
+        fn_82230110(local.str4d0, *puVar15);
+        fn_82230110(local.str490, *puVar15);
+        fn_822C72A0(ballState, local.str490, local.str4d0);
+        fn_82230300(local.str490, 1, 0);
+        fn_82230300(local.str4d0, 1, 0);
+
+        for (it = local.awaitStates.begin, end = local.awaitStates.end; it != end; it += 2) {
+            fn_82230110(local.str550, *puVar15);
+            fn_82230110(local.str510, *puVar15);
+            fn_822C72A0(*it, local.str510, local.str550);
+            fn_82230300(local.str510, 1, 0);
+            fn_82230300(local.str550, 1, 0);
+        }
+        for (it = local.turnStates.begin, end = local.turnStates.end; it != end; it += 2) {
+            fn_82230110(local.str5d0, *puVar15);
+            fn_82230110(local.str590, *puVar15);
+            fn_822C72A0(*it, local.str590, local.str5d0);
+            fn_82230300(local.str590, 1, 0);
+            fn_82230300(local.str5d0, 1, 0);
+        }
+    }
+
+    fn_822D5340(&local.controlWithTurn);
+    fn_822D5340(&local.controlNoTurn);
+    fn_822D5340(&local.tackleReact);
+    fn_822D5340(&local.blockF0.tackleRun);
+    fn_822D5340(&local.tackleNames);
+
+    if (*(int *)(**(int **)(context + 0x50) + 0x1ec) != 0) {
+        fn_822FE028(machine, context, local.actor, fn_82365BD8(&local.slotB0, &local.runState),
+                    fn_82365BD8(&local.slotC8, &local.transitions));
+    }
+
+    fn_82359BB0(&local.hitreactStates);
+    fn_82359BB0(&local.interceptStates);
+    if (local.slot78.owner != 0)
+        fn_822315A0(local.slot78.owner);
+    fn_82359BB0(&local.footplayStates);
+    fn_82359BB0(&local.pointStates);
+    fn_82359BB0(&local.passStates);
+    if (local.slot70.ref.owner != 0)
+        fn_822315A0(local.slot70.ref.owner);
+    fn_82359BB0(&local.shotStates);
+    fn_82359BB0(&local.standlookStates);
+    if (local.lastState.owner != 0)
+        fn_822315A0(local.lastState.owner);
+    fn_82359BB0(&local.wallStates);
+    fn_82230300(local.wallLookStr, 1, 0);
+    fn_82230300(&local.wallPrefix, 1, 0);
+    fn_82359BB0(&local.awaitStates);
+    fn_82359BB0(&local.turnStates);
+    fn_82359BB0(&local.tapballStates);
+    if (uVar8 != 0)
+        fn_822315A0(uVar8);
+    if (uVar7 != 0)
+        fn_822315A0(uVar7);
+    if (puVar12 != 0)
+        fn_822315A0(puVar12);
+    if (puVar11 != 0)
+        fn_822315A0(puVar11);
+    if (local.msmdState.owner != 0)
+        fn_822315A0(local.msmdState.owner);
+    fn_82230300(&local.msmdStr, 1, 0);
+    if (local.runState.owner != 0)
+        fn_822315A0(local.runState.owner);
+    fn_82230300(&local.runStr, 1, 0);
+    if (local.transitions.owner != 0)
+        fn_822315A0(local.transitions.owner);
+    fn_827D9C88(local.actor);
+    return machine;
 }

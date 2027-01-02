@@ -3,325 +3,170 @@
 __vector4 __vsraw(__vector4 a, __vector4 b);
 void __dcbt(int offset, const void *base);
 
-extern float lbl_8201467C;
-extern unsigned int lbl_8217D950[];
-extern unsigned int lbl_8217D9C0[];
-extern unsigned int lbl_8217D9D0[];
-extern unsigned int lbl_83264F90[];
-extern unsigned int lbl_83264FA0[];
+extern const __vector4 lbl_8217D950;
+extern const __vector4 lbl_8217D9C0;
+extern const __vector4 lbl_8217D9D0;
+extern __vector4 lbl_83264F90;
+extern unsigned int lbl_83264FA0;
+extern const float lbl_8201467C;
 
-void fn_830417D8(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct {
+    void *data;
+    unsigned int channelMask;
+    unsigned int reserved;
+    unsigned short stride;
+    unsigned short frames;
+} Buffer_830417D8;
+
+typedef struct {
+    short last[12];
+    unsigned int readOffset;
+    unsigned int writeOffset;
+    unsigned int position;
+    unsigned int step;
+} Resampler_830417D8;
+
+int fn_830417D8(Buffer_830417D8 *input, Buffer_830417D8 *output, unsigned int frameCount,
+                Resampler_830417D8 *state)
 {
-    __declspec(align(16)) unsigned char stack_buf[192];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7, r8, r9, r10, r11, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f6, f7, f8, f9, f10, f11, f12, f13;
-    __vector4 v0, v7, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr;
+    unsigned int writeOffset = state->writeOffset;
+    unsigned int available = input->frames;
+    unsigned int remaining = frameCount - writeOffset;
+    unsigned int count = remaining < available ? remaining : available;
+    const short *src = (const short *)input->data + state->readOffset * 2;
+    /* __restrict lets MSVC hoist the VMX shuffle/shift constants out of the SIMD loops */
+    float *__restrict dstL = (float *)output->data + writeOffset;
+    /* __restrict lets MSVC hoist the VMX shuffle/shift constants out of the SIMD loops */
+    float *__restrict dstR = (float *)output->data + output->stride + writeOffset;
+    unsigned int i;
+    __vector4 zero;
+    unsigned int vecFrames;
+    unsigned int remFrames;
+    const short *vecEnd;
+    unsigned int lastIdx;
 
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (28))));
-    r25 = r6 + (28);
-    r26 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (14))));
-    r27 = r3 + (14);
-    r24 = r5 - r10;
-    r30 = r24;
-    if (((r24) < (r26))) goto L_83041804;
-    r30 = r26;
-L_83041804:
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r4) + (12))));
-    r9 = 8;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (24))));
-    r28 = r6 + (24);
-    r8 = r8 + r10;
-    r11 = (unsigned int)(*(const unsigned int *)((r4)));
-    r10 = (r10 << 2);
-    r7 = (unsigned int)(*(const unsigned int *)((r3)));
-    r8 = (r8 << 2);
-    r5 = (r5 << 2);
-    ctr = r9;
-    r9 = r8 + r11;
-    r10 = r10 + r11;
-    r3 = r30 + (-1);
-    r11 = r5 + r7;
-    r8 = 0;
-L_83041844:
-    __dcbt((int)(r11), (const void *)(r8));
-    r8 = r8 + (128);
-    if (--ctr != 0) goto L_83041844;
-    r8 = (r3 << 2);
-    r5 = (unsigned int)&lbl_83264FA0;
-    r8 = r8 + r11;
-    r7 = (unsigned int)&lbl_83264F90;
-    r3 = (unsigned int)&lbl_83264F90;
-    r7 = (unsigned int)(*(const unsigned int *)((&lbl_83264FA0)));
-    r31 = (unsigned int)(*(const unsigned short *)((r8)));
-    r8 = (unsigned int)(*(const unsigned short *)(((char *)(r8) + (2))));
-    r29 = (r7 & 0x1u);
-    *(unsigned short *)((r6)) = (unsigned short)(r31);
-    *(unsigned short *)(((char *)(r6) + (2))) = (unsigned short)(r8);
-    if (((r29) != (0))) goto L_83041898;
-    v63 = __vspltisw(0x0);
-    r8 = r7 | 0x1u;
-    *(unsigned int *)((&lbl_83264FA0)) = (unsigned int)(r8);
-    *(__vector4 *)(r3) = v63;
-    goto L_8304189C;
-L_83041898:
-    v63 = *(const __vector4 *)(r3);
-L_8304189C:
-    r5 = (r30 & 0xFFFFFFF8u);
-    r8 = (r11 & 0xFu);
-    r7 = ((r30 << 2) & 0xFFFFFFE0u);
-    r29 = r30 - r5;
-    r5 = r7 + r11;
-    if (((r8) != (0))) goto L_83041A28;
-    r7 = (r10 & 0xFu);
-    if (((r7) != (0))) goto L_83041964;
-    if (((r11) >= (r5))) goto L_83041BD4;
-    r8 = (unsigned int)&lbl_8217D950;
-    r7 = (unsigned int)&lbl_8217D9D0;
-    r3 = (unsigned int)&lbl_8217D9C0;
-    r8 = (unsigned int)&lbl_8217D950;
-    r7 = (unsigned int)&lbl_8217D9D0;
-    r3 = (unsigned int)&lbl_8217D9C0;
-    v62 = *(const __vector4 *)(r8);
-    v7 = *(const __vector4 *)(r7);
-    v0 = *(const __vector4 *)(r3);
-L_830418F0:
-    r8 = 1024;
-    __dcbt((int)(r11), (const void *)(r8));
-    v61 = *(const __vector4 *)(r11);
-    r11 = r11 + (16);
-    v60 = __vperm(v61, v63, v0);
-    v59 = __vperm(v61, v63, v7);
-    v61 = *(const __vector4 *)(r11);
-    r11 = r11 + (16);
-    v58 = __vsraw(v60, v62);
-    v57 = __vsraw(v59, v62);
-    v56 = __vperm(v61, v63, v0);
-    v55 = __vperm(v61, v63, v7);
-    v54 = __vcfsx(v58, 0xf);
-    v53 = __vcfsx(v57, 0xf);
-    v52 = __vsraw(v56, v62);
-    v51 = __vsraw(v55, v62);
-    v50 = __vcfsx(v52, 0xf);
-    v49 = __vcfsx(v51, 0xf);
-    *(__vector4 *)(r10) = v54;
-    r10 = r10 + (16);
-    *(__vector4 *)(r9) = v53;
-    r9 = r9 + (16);
-    *(__vector4 *)(r10) = v50;
-    r10 = r10 + (16);
-    *(__vector4 *)(r9) = v49;
-    r9 = r9 + (16);
-    if (((r11) < (r5))) goto L_830418F0;
-    goto L_83041BD4;
-L_83041964:
-    if (((r8) != (0))) goto L_83041A28;
-    if (((r11) >= (r5))) goto L_83041BD4;
-    r8 = (unsigned int)&lbl_8217D950;
-    r31 = (unsigned int)&lbl_8217D9D0;
-    r23 = (unsigned int)&lbl_8217D9C0;
-    r22 = (unsigned int)&lbl_8217D950;
-    r31 = (unsigned int)&lbl_8217D9D0;
-    r23 = (unsigned int)&lbl_8217D9C0;
-    r7 = r9 + (16);
-    r3 = r10 - r9;
-    v62 = *(const __vector4 *)(r22);
-    r8 = 16;
-    v7 = *(const __vector4 *)(r31);
-    v0 = *(const __vector4 *)(r23);
-L_830419A4:
-    r31 = 1024;
-    __dcbt((int)(r11), (const void *)(r31));
-    v61 = *(const __vector4 *)(r11);
-    r11 = r11 + (16);
-    r31 = r3 + r7;
-    v48 = __vperm(v61, v63, v0);
-    v47 = __vperm(v61, v63, v7);
-    v61 = *(const __vector4 *)(r11);
-    r11 = r11 + (16);
-    v46 = __vsraw(v48, v62);
-    v45 = __vperm(v61, v63, v0);
-    v44 = __vsraw(v47, v62);
-    v43 = __vperm(v61, v63, v7);
-    v42 = __vcfsx(v46, 0xf);
-    v41 = __vsraw(v45, v62);
-    v40 = __vcfsx(v44, 0xf);
-    v39 = __vsraw(v43, v62);
-    v38 = __vcfsx(v41, 0xf);
-    v37 = __vcfsx(v39, 0xf);
-    __stvlx(v42, (void *)(r10), (int)(0));
-    __stvrx(v42, (void *)(r10), (int)(r8));
-    r10 = r10 + (32);
-    __stvlx(v40, (void *)(r9), (int)(0));
-    __stvrx(v40, (void *)(r9), (int)(r8));
-    r9 = r9 + (32);
-    __stvlx(v38, (void *)(r3), (int)(r7));
-    __stvrx(v38, (void *)(r31), (int)(r8));
-    __stvlx(v37, (void *)(r7), (int)(0));
-    __stvrx(v37, (void *)(r7), (int)(r8));
-    r7 = r7 + (32);
-    if (((r11) < (r5))) goto L_830419A4;
-    goto L_83041BD4;
-L_83041A28:
-    r8 = (r10 & 0xFu);
-    if (((r8) != (0))) goto L_83041AF8;
-    if (((r11) >= (r5))) goto L_83041BD4;
-    r7 = r5 - r11;
-    r5 = (unsigned int)&lbl_8217D9D0;
-    r7 = r7 + (-1);
-    r3 = (unsigned int)&lbl_8217D9C0;
-    r7 = (r7 >> 5);
-    r5 = (unsigned int)&lbl_8217D9D0;
-    r7 = r7 + (1);
-    r3 = (unsigned int)&lbl_8217D9C0;
-    r8 = 16;
-    v7 = *(const __vector4 *)(r5);
-    ctr = r7;
-    r7 = (unsigned int)&lbl_8217D950;
-    v0 = *(const __vector4 *)(r3);
-    r7 = (unsigned int)&lbl_8217D950;
-    v62 = *(const __vector4 *)(r7);
-L_83041A78:
-    r7 = 1024;
-    __dcbt((int)(r11), (const void *)(r7));
-    v36 = __lvrx((const void *)(r8), (int)(r11));
-    r7 = r11 + (16);
-    v35 = __lvlx((const void *)(r11), (int)(0));
-    r11 = r11 + (32);
-    v61 = __vor(v35, v36);
-    v34 = __lvlx((const void *)(r7), (int)(0));
-    v33 = __lvrx((const void *)(r8), (int)(r7));
-    v32 = __vperm(v61, v63, v0);
-    v60 = __vperm(v61, v63, v7);
-    v61 = __vor(v34, v33);
-    v59 = __vsraw(v32, v62);
-    v58 = __vsraw(v60, v62);
-    v57 = __vperm(v61, v63, v0);
-    v56 = __vperm(v61, v63, v7);
-    v55 = __vcfsx(v59, 0xf);
-    v54 = __vcfsx(v58, 0xf);
-    v53 = __vsraw(v57, v62);
-    v52 = __vsraw(v56, v62);
-    v51 = __vcfsx(v53, 0xf);
-    v50 = __vcfsx(v52, 0xf);
-    *(__vector4 *)(r10) = v55;
-    r10 = r10 + (16);
-    *(__vector4 *)(r9) = v54;
-    r9 = r9 + (16);
-    *(__vector4 *)(r10) = v51;
-    r10 = r10 + (16);
-    *(__vector4 *)(r9) = v50;
-    r9 = r9 + (16);
-    if (--ctr != 0) goto L_83041A78;
-    goto L_83041BD4;
-L_83041AF8:
-    if (((r11) >= (r5))) goto L_83041BD4;
-    r5 = r5 - r11;
-    r23 = (unsigned int)&lbl_8217D9D0;
-    r5 = r5 + (-1);
-    r22 = (unsigned int)&lbl_8217D9C0;
-    r31 = (r5 >> 5);
-    r23 = (unsigned int)&lbl_8217D9D0;
-    r31 = r31 + (1);
-    r22 = (unsigned int)&lbl_8217D9C0;
-    r8 = 16;
-    r7 = r10 + (16);
-    v7 = *(const __vector4 *)(r23);
-    r5 = r11 - r10;
-    ctr = r31;
-    r31 = (unsigned int)&lbl_8217D950;
-    v0 = *(const __vector4 *)(r22);
-    r3 = r9 - r10;
-    r31 = (unsigned int)&lbl_8217D950;
-    v62 = *(const __vector4 *)(r31);
-L_83041B48:
-    r31 = 1024;
-    __dcbt((int)(r11), (const void *)(r31));
-    v49 = __lvrx((const void *)(r8), (int)(r11));
-    r31 = r5 + r7;
-    v48 = __lvlx((const void *)(r11), (int)(0));
-    r11 = r11 + (32);
-    v61 = __vor(v48, v49);
-    v47 = __lvlx((const void *)(r5), (int)(r7));
-    v46 = __lvrx((const void *)(r8), (int)(r31));
-    r31 = r3 + r7;
-    v45 = __vperm(v61, v63, v0);
-    v44 = __vperm(v61, v63, v7);
-    v61 = __vor(v47, v46);
-    v43 = __vsraw(v45, v62);
-    v42 = __vperm(v61, v63, v0);
-    v41 = __vsraw(v44, v62);
-    v40 = __vperm(v61, v63, v7);
-    v39 = __vcfsx(v43, 0xf);
-    v38 = __vsraw(v42, v62);
-    v37 = __vcfsx(v41, 0xf);
-    v36 = __vsraw(v40, v62);
-    v35 = __vcfsx(v38, 0xf);
-    v34 = __vcfsx(v36, 0xf);
-    __stvlx(v39, (void *)(r10), (int)(0));
-    __stvrx(v39, (void *)(r10), (int)(r8));
-    r10 = r10 + (32);
-    __stvlx(v37, (void *)(r9), (int)(0));
-    __stvrx(v37, (void *)(r9), (int)(r8));
-    r9 = r9 + (32);
-    __stvlx(v35, (void *)(r7), (int)(0));
-    __stvrx(v35, (void *)(r7), (int)(r8));
-    __stvlx(v34, (void *)(r3), (int)(r7));
-    r7 = r7 + (32);
-    __stvrx(v34, (void *)(r31), (int)(r8));
-    if (--ctr != 0) goto L_83041B48;
-L_83041BD4:
-    if (((r29) == (0))) goto L_83041C38;
-    r8 = (unsigned int)&lbl_8201467C;
-    ctr = r29;
-    r9 = r9 + (-4);
-    r10 = r10 + (-4);
-    f0 = (double)(*(const float *)((&lbl_8201467C)));
-L_83041BF0:
-    r7 = (unsigned int)(*(const unsigned short *)((r11)));
-    r3 = (unsigned int)(*(const unsigned short *)(((char *)(r11) + (2))));
-    r11 = (unsigned int)(((char *)(r11) + (2)));
-    r8 = (unsigned int)(short)r7;
-    r7 = (unsigned int)(short)r3;
-    *(unsigned __int64 *)((stack + (-112))) = (unsigned __int64)(r8);
-    f13 = (double)(*(const double *)((stack + (-112))));
-    *(unsigned __int64 *)((stack + (-104))) = (unsigned __int64)(r7);
-    f12 = (double)(*(const double *)((stack + (-104))));
-    f11 = (double)(__int64)(f13);
-    r11 = r11 + (2);
-    f10 = (double)(__int64)(f12);
-    f9 = ((double)(float)(f11));
-    f8 = ((double)(float)(f10));
-    f7 = (double)(float)(f9 * f0);
-    *(float *)(((char *)(r10) + (4))) = (float)(f7);
-    f6 = (double)(float)(f8 * f0);
-    *(float *)(((char *)(r9) + (4))) = (float)(f6);
-    if (--ctr != 0) goto L_83041BF0;
-L_83041C38:
-    r11 = (unsigned int)(*(const unsigned short *)((r27)));
-    r10 = 0x00010000u;
-    r9 = r11 - r30;
-    *(unsigned short *)((r27)) = (unsigned short)(r9);
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r7 = r30 + r11;
-    *(unsigned short *)(((char *)(r4) + (14))) = (unsigned short)(r7);
-    *(unsigned int *)(((char *)(r6) + (32))) = (unsigned int)(r10);
-    if (((r30) != (r26))) goto L_83041C68;
-    r11 = 0;
-    goto L_83041C70;
-L_83041C68:
-    r11 = (unsigned int)(*(const unsigned int *)((r28)));
-    r11 = r11 + r30;
-L_83041C70:
-    *(unsigned int *)((r28)) = (unsigned int)(r11);
-    if (((r30) != (r24))) goto L_83041C84;
-    r3 = 45;
-    return;
-L_83041C84:
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r3 = 43;
-    r11 = r30 + r11;
-    *(unsigned int *)((r25)) = (unsigned int)(r11);
-    return;
+    for (i = 0; i < 1024; i += 128) {
+        __dcbt(i, src);
+    }
+
+    lastIdx = count - 1;
+    state->last[0] = src[lastIdx * 2];
+    state->last[1] = src[lastIdx * 2 + 1];
+
+    if (!(lbl_83264FA0 & 1)) {
+        lbl_83264FA0 |= 1;
+        lbl_83264F90 = __vspltisw(0);
+    }
+    zero = lbl_83264F90;
+
+    vecFrames = count & ~7u;
+    remFrames = count - vecFrames;
+    vecEnd = src + vecFrames * 2;
+
+    if ((((unsigned int)src & 15) == 0) && (((unsigned int)dstL & 15) == 0)) {
+        while (src < vecEnd) {
+            __vector4 v0, v1, l0, r0, l1, r1;
+            __dcbt(1024, src);
+            v0 = *(const __vector4 *)src;
+            src += 8;
+            v1 = *(const __vector4 *)src;
+            src += 8;
+            l0 = __vcfsx(__vsraw(__vperm(v0, zero, lbl_8217D9C0), lbl_8217D950), 15);
+            r0 = __vcfsx(__vsraw(__vperm(v0, zero, lbl_8217D9D0), lbl_8217D950), 15);
+            l1 = __vcfsx(__vsraw(__vperm(v1, zero, lbl_8217D9C0), lbl_8217D950), 15);
+            r1 = __vcfsx(__vsraw(__vperm(v1, zero, lbl_8217D9D0), lbl_8217D950), 15);
+            *(__vector4 *)dstL = l0;
+            dstL += 4;
+            *(__vector4 *)dstR = r0;
+            dstR += 4;
+            *(__vector4 *)dstL = l1;
+            dstL += 4;
+            *(__vector4 *)dstR = r1;
+            dstR += 4;
+        }
+    } else if (((unsigned int)src & 15) == 0) {
+        while (src < vecEnd) {
+            __vector4 v0, v1, l0, r0, l1, r1;
+            __dcbt(1024, src);
+            v0 = *(const __vector4 *)src;
+            src += 8;
+            v1 = *(const __vector4 *)src;
+            src += 8;
+            l0 = __vcfsx(__vsraw(__vperm(v0, zero, lbl_8217D9C0), lbl_8217D950), 15);
+            r0 = __vcfsx(__vsraw(__vperm(v0, zero, lbl_8217D9D0), lbl_8217D950), 15);
+            l1 = __vcfsx(__vsraw(__vperm(v1, zero, lbl_8217D9C0), lbl_8217D950), 15);
+            r1 = __vcfsx(__vsraw(__vperm(v1, zero, lbl_8217D9D0), lbl_8217D950), 15);
+            __stvlx(l0, dstL, 0);
+            __stvrx(l0, dstL, 16);
+            __stvlx(r0, dstR, 0);
+            __stvrx(r0, dstR, 16);
+            __stvlx(l1, dstL + 4, 0);
+            __stvrx(l1, dstL + 4, 16);
+            __stvlx(r1, dstR + 4, 0);
+            __stvrx(r1, dstR + 4, 16);
+            dstL += 8;
+            dstR += 8;
+        }
+    } else if (((unsigned int)dstL & 15) == 0) {
+        while (src < vecEnd) {
+            __vector4 v0, v1, l0, r0, l1, r1;
+            __dcbt(1024, src);
+            v0 = __vor(__lvlx(src, 0), __lvrx(src, 16));
+            v1 = __vor(__lvlx(src + 8, 0), __lvrx(src + 8, 16));
+            src += 16;
+            l0 = __vcfsx(__vsraw(__vperm(v0, zero, lbl_8217D9C0), lbl_8217D950), 15);
+            r0 = __vcfsx(__vsraw(__vperm(v0, zero, lbl_8217D9D0), lbl_8217D950), 15);
+            l1 = __vcfsx(__vsraw(__vperm(v1, zero, lbl_8217D9C0), lbl_8217D950), 15);
+            r1 = __vcfsx(__vsraw(__vperm(v1, zero, lbl_8217D9D0), lbl_8217D950), 15);
+            *(__vector4 *)dstL = l0;
+            dstL += 4;
+            *(__vector4 *)dstR = r0;
+            dstR += 4;
+            *(__vector4 *)dstL = l1;
+            dstL += 4;
+            *(__vector4 *)dstR = r1;
+            dstR += 4;
+        }
+    } else {
+        while (src < vecEnd) {
+            __vector4 v0, v1, l0, r0, l1, r1;
+            __dcbt(1024, src);
+            v0 = __vor(__lvlx(src, 0), __lvrx(src, 16));
+            v1 = __vor(__lvlx(src + 8, 0), __lvrx(src + 8, 16));
+            src += 16;
+            l0 = __vcfsx(__vsraw(__vperm(v0, zero, lbl_8217D9C0), lbl_8217D950), 15);
+            r0 = __vcfsx(__vsraw(__vperm(v0, zero, lbl_8217D9D0), lbl_8217D950), 15);
+            l1 = __vcfsx(__vsraw(__vperm(v1, zero, lbl_8217D9C0), lbl_8217D950), 15);
+            r1 = __vcfsx(__vsraw(__vperm(v1, zero, lbl_8217D9D0), lbl_8217D950), 15);
+            __stvlx(l0, dstL, 0);
+            __stvrx(l0, dstL, 16);
+            __stvlx(r0, dstR, 0);
+            __stvrx(r0, dstR, 16);
+            __stvlx(l1, dstL + 4, 0);
+            __stvrx(l1, dstL + 4, 16);
+            __stvlx(r1, dstR + 4, 0);
+            __stvrx(r1, dstR + 4, 16);
+            dstL += 8;
+            dstR += 8;
+        }
+    }
+
+    while (remFrames--) {
+        *dstL++ = (float)(*src++) * lbl_8201467C;
+        *dstR++ = (float)(*src++) * lbl_8201467C;
+    }
+
+    input->frames -= (unsigned short)count;
+    output->frames = (unsigned short)(state->writeOffset + count);
+    state->position = 0x10000;
+    if (count == available) {
+        state->readOffset = 0;
+    } else {
+        state->readOffset += count;
+    }
+    if (count == remaining) {
+        return 45;
+    }
+    state->writeOffset += count;
+    return 43;
 }

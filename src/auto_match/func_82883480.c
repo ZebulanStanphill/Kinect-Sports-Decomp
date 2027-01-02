@@ -153,8 +153,11 @@ int fn_82883480(Peer *self, int source, Time now, uint kind, int ignore, Stream 
         fn_82888170(source, 0, 22, length);
         record(s, source, index, 0, 0, plain, now);
         if (index >= 0) {
-            int key = index;
-            Peer *peer = *fn_82883118(&lbl_83212A00, &key);
+            Peer *peer;
+            {
+                int key = index;
+                peer = *fn_82883118(&lbl_83212A00, &key);
+            }
             if (peer->owner < 0) {
                 uint socket;
                 Buffer buffer;
@@ -189,10 +192,8 @@ int fn_82883480(Peer *self, int source, Time now, uint kind, int ignore, Stream 
     }
     case 1: {
         Time id;
-        /* Reject a truncated reply before looking up an incomplete peer ID. */
-        if (fn_828E9DA8(s) - fn_828E9D90(s) < 64)
-            break;
-        fn_828EA180(s, &id, 8);
+        if (fn_828E9DA8(s) - fn_828E9D90(s) >= 64)
+            fn_828EA180(s, &id, 8);
         findPeer(&result, self, &id);
         record(s, source, result, 1, 0, plain, now);
         if (!ignore && result != -1) {

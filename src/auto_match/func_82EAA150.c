@@ -1,41 +1,30 @@
-extern unsigned int *auStack_2e0;
-extern int fn_82E9AC18();
-extern unsigned int iStack_2f8;
-extern unsigned int *iStack_2fc;
+typedef int (*Fn1_82EAA150)(char *, int, unsigned char *, int, int, int, int);
+typedef int (*Fn2_82EAA150)(void *, int, unsigned char *, int);
 
+extern void fn_82E9AC18(void *p1, void *p2, int a, unsigned char *buf, int b, int c, int d, void *p4, int *o1,
+                        int *o2, int *o3, int p7, int p8);
 
-void fn_82EAA150(int param_1,unsigned __int64 param_2,__int64 param_3,int param_4,unsigned __int64 param_5,
-                  unsigned __int64 param_6,unsigned int param_7,unsigned int param_8)
-
+void fn_82EAA150(char *p1, void *p2, char *p3, char *p4, int p5, int p6, int p7, int p8, int *p9,
+                 Fn2_82EAA150 *p10, int *p11, int *p12)
 {
-  int (**pcVar1)();
-  int iVar2;
-  int *in_stack_00000054;
-  unsigned int *in_stack_0000005c;
-  int *in_stack_00000064;
-  unsigned int *in_stack_0000006c;
-  int iStack_2fc;
-  int iStack_2f8;
-  unsigned char auStack_2e0 [736];
-  
-  pcVar1 = (int (**)())*in_stack_0000005c;
-  (**(int (***)())(param_1 + 0xa5c))
-            ((__int64)((int)param_8 >> 2) * (__int64)*(int *)(param_1 + 0x564) +
-             (__int64)((int)param_7 >> 2) + param_3,*(int *)(param_1 + 0x564),auStack_2e0,8,
-             param_7 & 3,param_8 & 3,*(unsigned int *)(param_1 + 0x618));
-  if (*(int *)(param_1 + 0x6d74) == 0) {
-    iVar2 = (*pcVar1)(param_2,0x10,auStack_2e0,8);
-    *in_stack_00000064 = iVar2;
-    *in_stack_0000006c = 0;
-  }
-  else {
-    fn_82E9AC18(param_1,param_2,0x10,auStack_2e0,8,8,8,param_4);
-    if (*in_stack_00000054 != 0) {
-      iStack_2fc = iStack_2fc + 1;
-    }
-    *in_stack_00000064 = *(int *)(param_4 + 0x6c) * iStack_2fc + iStack_2f8;
-    *in_stack_0000006c = 0;
-  }
-  return;
-}
+    Fn2_82EAA150 fn2 = *p10;
+    unsigned char raw[672];
+    unsigned char *buf = (unsigned char *)(((unsigned int)raw + 31) & ~31);
+    int v1, v2;
+    int v0 = 0;
 
+    (*(Fn1_82EAA150 *)(p1 + 0xa5c))(p3 + (p8 >> 2) * *(int *)(p1 + 0x564) + (p7 >> 2), *(int *)(p1 + 0x564),
+                                    buf, 8, p7 & 3, p8 & 3, *(int *)(p1 + 0x618));
+
+    if (*(int *)(p1 + 0x6d74) != 0) {
+        fn_82E9AC18(p1, p2, 16, buf, 8, 8, 8, p4, &v1, &v2, &v0, p5, p6);
+        if (*p9 != 0) {
+            v1++;
+        }
+        *p11 = *(int *)(p4 + 0x6c) * v1 + v2;
+        *p12 = v0;
+    } else {
+        *p11 = fn2(p2, 16, buf, 8);
+        *p12 = 0;
+    }
+}

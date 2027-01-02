@@ -1,217 +1,205 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct Guid_82A47128 {
+    unsigned int Data1;
+    unsigned int Data2;
+    unsigned int Data3;
+    unsigned int Data4;
+} Guid_82A47128;
 
-extern int fn_82A3FF60();
-extern int fn_82A447A0();
-extern unsigned int fn_82A46138();
-extern int fn_82A48BD8();
-extern int fn_82A49AC8();
-extern void fn_82A4F4E0();
-extern int fn_82A523F0();
-extern int fn_82A57930();
-extern int fn_82A59450();
-extern void fn_82A594C8();
-extern void fn_82A59598();
-extern int memcpy();
-extern int memset();
-extern unsigned int fn_82A46E30[];
-extern unsigned int lbl_8208E050[];
+typedef struct WaveFmt_82A47128 {
+    unsigned short wFormatTag;
+    unsigned short nChannels;
+    unsigned int nSamplesPerSec;
+    unsigned int nAvgBytesPerSec;
+    unsigned short nBlockAlign;
+    unsigned short wBitsPerSample;
+    unsigned short cbSize;
+    unsigned short wValidBitsPerSample;
+    unsigned int dwChannelMask;
+    Guid_82A47128 SubFormat;
+} WaveFmt_82A47128;
+
+typedef struct S60_82A47128 {
+    unsigned int f0;
+    unsigned int f4;
+    unsigned int f8;
+    unsigned int fc;
+    unsigned int f10;
+    unsigned int f14;
+} S60_82A47128;
+
+typedef struct S80_82A47128 {
+    unsigned short f0;
+    unsigned short f2;
+    unsigned int f4;
+    unsigned int f8;
+    char pad0c[0xc];
+} S80_82A47128;
+
+typedef struct SA0_82A47128 {
+    unsigned short f0;
+    char pad02[0xa];
+    unsigned short fc;
+    char pad0e[0x4e];
+} SA0_82A47128;
+
+typedef struct S100_82A47128 {
+    unsigned int f0;
+    char pad04[0x70];
+} S100_82A47128;
+
+typedef struct S50_82A47128 {
+    unsigned int f0;
+    void *f4;
+    void *f8;
+    unsigned int fc;
+} S50_82A47128;
+
+typedef struct CbCtx_82A47128 {
+    void *owner;
+    unsigned int f4;
+    unsigned int f8;
+    unsigned int fc;
+    unsigned int f10;
+} CbCtx_82A47128;
+
+typedef __declspec(align(8)) struct Voice_82A47128 {
+    char pad00[0x40];
+    unsigned int f40;
+    unsigned int f44;
+    unsigned int f48;
+    char pad4c[0x174];
+    CbCtx_82A47128 cbCtx;
+    void *f1d4;
+    unsigned int f1d8;
+    unsigned int f1dc;
+    void *f1e0;
+    unsigned int f1e4;
+    unsigned int f1e8;
+    char pad1ec[0x6c];
+    unsigned int f258;
+    char pad25c[0xc];
+    unsigned int f268;
+} Voice_82A47128;
+
+extern void *fn_82A3FF60(void *heap, unsigned int size, unsigned int flags, unsigned int zero);
+extern int fn_82A447A0(Voice_82A47128 *self, unsigned int flags, float a3, WaveFmt_82A47128 *wfx, void *a5,
+                       void *a6);
+extern unsigned int fn_82A46138(unsigned int a, float b, unsigned int c);
+extern int fn_82A48BD8(void *p, int n);
+extern int fn_82A49AC8(WaveFmt_82A47128 *wfx);
+extern void fn_82A4F4E0(void *p);
+extern void *fn_82A523F0(int a, int b);
+extern int fn_82A57930(void *a, SA0_82A47128 *b, S60_82A47128 *c, int d, unsigned int *e, S50_82A47128 *f);
+extern int fn_82A59450(S80_82A47128 *a, S100_82A47128 *b, SA0_82A47128 *c);
+extern void fn_82A594C8(S100_82A47128 *a);
+extern void fn_82A59598(S60_82A47128 *a, S80_82A47128 *b);
+extern void *memcpy(void *dst, const void *src, unsigned int n);
+extern void *memset(void *dst, int val, unsigned int n);
+#pragma intrinsic(memset)
+extern void fn_82A46E30(void);
+extern const Guid_82A47128 lbl_8208E050;
 extern unsigned int lbl_83219D50[];
 
-void fn_82A47128(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6, unsigned int r7, unsigned int r8, double f1)
+int fn_82A47128(Voice_82A47128 *self, unsigned int flags, float a3, WaveFmt_82A47128 *wfx, void *a5, void *a6)
 {
-    __declspec(align(16)) unsigned char stack_buf[720];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r9 = 0, r10 = 0, r11 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0, f31 = 0.0;
+    WaveFmt_82A47128 *copy;
+    int hr;
+    unsigned int fmtSize;
 
-    *(double *)((stack + (-80))) = (double)(f31);
-    r11 = (unsigned int)&lbl_83219D50;
-    f31 = f1;
-    r5 = 0x20970000u;
-    r26 = (unsigned int)&lbl_83219D50;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r6) + (16))));
-    r30 = r3;
-    r27 = r4;
-    r29 = r6;
-    r6 = 0;
-    r4 = r11 + (18);
-    r5 = r5 | 0x2u;
-    r3 = r26;
-    r28 = r7;
-    r24 = r8;
-    r3 = (unsigned int)fn_82A3FF60(r3, r4, r5);
-    r31 = r3;
-    if (((r31) == (0))) goto L_82A473C8;
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (16))));
-    r4 = r29;
-    r3 = r31;
-    r5 = r11 + (18);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned short *)((r31)));
-    r25 = 16;
-    if (((r11) != (65534))) goto L_82A471EC;
-    r11 = (unsigned int)&lbl_8208E050;
-    r10 = ((unsigned int)stack) + (80);
-    r9 = (unsigned int)&lbl_8208E050;
-    r8 = 1;
-    r3 = r31 + (24);
-    r11 = (unsigned int)(*(const unsigned int *)((&lbl_8208E050)));
-    r4 = ((unsigned int)stack) + (80);
-    r5 = 16;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (4))));
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (8))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r9) + (12))));
-    *(unsigned int *)((r10)) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r7);
-    *(unsigned int *)(((char *)(r10) + (8))) = (unsigned int)(r6);
-    *(unsigned int *)(((char *)(r10) + (12))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r8);
-    r3 = (unsigned int)memcpy(r3, r4, r5);
-    *(unsigned short *)(((char *)(r31) + (18))) = (unsigned short)(r25);
-    goto L_82A471F4;
-L_82A471EC:
-    r11 = 1;
-    *(unsigned short *)((r31)) = (unsigned short)(r11);
-L_82A471F4:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r31) + (2))));
-    r8 = r24;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (4))));
-    r7 = r28;
-    r11 = ((r11 << 1) & 0x0000FFFEu);
-    *(unsigned short *)(((char *)(r31) + (14))) = (unsigned short)(r25);
-    r6 = r31;
-    f1 = f31;
-    r10 = (unsigned int)((int)r10 * (int)r11);
-    *(unsigned short *)(((char *)(r31) + (12))) = (unsigned short)(r11);
-    *(unsigned int *)(((char *)(r31) + (8))) = (unsigned int)(r10);
-    r4 = r27;
-    r3 = r30;
-    r3 = (unsigned int)fn_82A447A0(r3, r4, r5);
-    r28 = r3;
-    r3 = r31;
-    fn_82A4F4E0(r3);
-    if (((int)(r28) < (int)(0))) goto L_82A4742C;
-    r11 = ((unsigned int)stack) + (100);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r31 = 0;
-    r9 = (unsigned int)(*(const unsigned short *)(((char *)(r29) + (2))));
-    r8 = 2;
-    r5 = 22;
-    *(unsigned short *)((stack + (128))) = (unsigned short)(r31);
-    r4 = 0;
-    *(unsigned int *)((r11)) = (unsigned int)(r31);
-    r3 = ((unsigned int)stack) + (130);
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r11) + (12))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r11) + (16))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (96))) = (unsigned int)(r10);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r9);
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (108))) = (unsigned int)(r25);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r8);
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r31);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r4 = ((unsigned int)stack) + (128);
-    r3 = ((unsigned int)stack) + (96);
-    fn_82A59598(r3, r4);
-    r3 = r29;
-    r3 = (unsigned int)fn_82A49AC8(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    *(unsigned short *)((stack + (128))) = (unsigned short)(r3);
-    r5 = 112;
-    r4 = 0;
-    *(unsigned int *)((stack + (256))) = (unsigned int)(r31);
-    r3 = ((unsigned int)stack) + (260);
-    *(unsigned int *)((stack + (136))) = (unsigned int)(r11);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r3 = ((unsigned int)stack) + (256);
-    fn_82A594C8(r3);
-    r5 = 90;
-    r4 = 0;
-    *(unsigned short *)((stack + (160))) = (unsigned short)(r31);
-    r3 = ((unsigned int)stack) + (162);
-    r3 = (unsigned int)memset(r3, r4, r5);
-    r5 = ((unsigned int)stack) + (160);
-    r4 = ((unsigned int)stack) + (256);
-    r3 = ((unsigned int)stack) + (128);
-    r3 = (unsigned int)fn_82A59450(r3, r4, r5);
-    *(unsigned __int64 *)(((char *)(r30) + (448))) = (unsigned __int64)(r31);
-    *(unsigned __int64 *)(((char *)(r30) + (456))) = (unsigned __int64)(r31);
-    r10 = (~(r27 | r27));
-    *(unsigned int *)(((char *)(r30) + (464))) = (unsigned int)(r31);
-    *(unsigned int *)(((char *)(r30) + (448))) = (unsigned int)(r30);
-    r11 = 375;
-    r28 = r30 + (448);
-    r10 = (unsigned int)(*(const unsigned short *)((stack + (172))));
-    r27 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (64))));
-    *(unsigned int *)(((char *)(r30) + (460))) = (unsigned int)(r10);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (72))));
-    r9 = r10;
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r10);
-    f0 = (double)(*(const double *)((stack + (80))));
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    *(unsigned __int64 *)((stack + (80))) = (unsigned __int64)(r9);
-    f13 = (double)(*(const double *)((stack + (80))));
-    r10 = (r10 << 1);
-    f0 = ((double)(float)(f0));
-    r3 = (r10 / r11);
-    f13 = ((double)(float)(f13));
-    f0 = (double)(float)(f13 / f0);
-    f1 = (double)(float)(f0 * f31);
-    r3 = (unsigned int)fn_82A46138(r3, f1, r4);
-    r11 = (unsigned int)((int)r3 * (int)r27);
-    r11 = (r11 << 1);
-    r10 = 2048;
-    r9 = r11 + (2048);
-    *(unsigned int *)(((char *)(r30) + (484))) = (unsigned int)(r11);
-    r11 = (r10 / r11);
-    r11 = r11 + (1);
-    r5 = 0x20970000u;
-    r11 = (r11 << 1);
-    r3 = r26;
-    r4 = (unsigned int)((int)r9 * (int)r11);
-    *(unsigned int *)(((char *)(r30) + (600))) = (unsigned int)(r11);
-    *(unsigned int *)(((char *)(r30) + (488))) = (unsigned int)(r4);
-    r6 = 0;
-    r5 = r5 | 0x2u;
-    r3 = (unsigned int)fn_82A3FF60(r3, r4, r5);
-    *(unsigned int *)(((char *)(r30) + (480))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_82A473C8;
-    r4 = 0;
-    r3 = 0;
-    r3 = (unsigned int)fn_82A523F0(r3, r4, r5);
-    *(unsigned int *)(((char *)(r30) + (468))) = (unsigned int)(r3);
-    if (((r3) != (0))) goto L_82A473D4;
-L_82A473C8:
-    r28 = 0x80070000u;
-    r28 = r28 | 0xEu;
-    goto L_82A4742C;
-L_82A473D4:
-    r11 = ((unsigned int)stack) + (84);
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r31);
-    r10 = (unsigned int)&fn_82A46E30;
-    r7 = r30 + (472);
-    r10 = (unsigned int)&fn_82A46E30;
-    r8 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((r11)) = (unsigned int)(r31);
-    r6 = 0;
-    *(unsigned int *)(((char *)(r11) + (4))) = (unsigned int)(r31);
-    r5 = ((unsigned int)stack) + (96);
-    *(unsigned int *)(((char *)(r11) + (8))) = (unsigned int)(r31);
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r10);
-    r4 = ((unsigned int)stack) + (160);
-    *(unsigned int *)((stack + (88))) = (unsigned int)(r28);
-    r3 = (unsigned int)fn_82A57930(r3, r4, r5);
-    r28 = r3;
-    *(unsigned int *)(((char *)(r30) + (472))) = (unsigned int)(r31);
-    if (((int)(r28) < (int)(0))) goto L_82A4742C;
-    r4 = 8;
-    r3 = r30 + (616);
-    r3 = (unsigned int)fn_82A48BD8(r3, r4);
-    r28 = r3;
-L_82A4742C:
-    r3 = r28;
-    f31 = (double)(*(const double *)((stack + (-80))));
-    return;
+    fmtSize = wfx->cbSize + 18;
+    copy = (WaveFmt_82A47128 *)fn_82A3FF60(lbl_83219D50, fmtSize, 0x20970002u, 0);
+    if (copy == 0) {
+        goto oom;
+    }
+    memcpy(copy, wfx, wfx->cbSize + 18);
+    if (copy->wFormatTag == 0xFFFE) {
+        Guid_82A47128 guid = lbl_8208E050;
+        guid.Data1 = 1;
+        memcpy(&copy->SubFormat, &guid, sizeof(Guid_82A47128));
+        copy->wValidBitsPerSample = 16;
+    } else {
+        copy->wFormatTag = 1;
+    }
+    copy->wBitsPerSample = 16;
+    copy->nBlockAlign = (unsigned short)(copy->nChannels * 2);
+    copy->nAvgBytesPerSec = copy->nSamplesPerSec * copy->nBlockAlign;
+
+    hr = fn_82A447A0(self, flags, a3, copy, a5, a6);
+    fn_82A4F4E0(copy);
+    if (hr < 0) {
+        goto done;
+    }
+
+    {
+        S60_82A47128 s60 = {0};
+
+        s60.f0 = wfx->nSamplesPerSec;
+        s60.f4 = wfx->nChannels;
+        s60.f8 = 0;
+        s60.fc = 16;
+        s60.f10 = 2;
+        s60.f14 = 0;
+        {
+            S80_82A47128 s80 = {0};
+            fn_82A59598(&s60, &s80);
+            s80.f0 = (unsigned short)fn_82A49AC8(wfx);
+            s80.f8 = wfx->nAvgBytesPerSec;
+
+            {
+                S100_82A47128 s100 = {0};
+                fn_82A594C8(&s100);
+                {
+                    SA0_82A47128 sA0 = {0};
+                    unsigned int f40;
+                    unsigned int n;
+                    unsigned int chunk;
+                    unsigned int count;
+                    unsigned int total;
+
+                    fn_82A59450(&s80, &s100, &sA0);
+
+                    {
+                        CbCtx_82A47128 *ctx = &self->cbCtx;
+                        memset((unsigned __int64 *)ctx, 0, sizeof(*ctx));
+                        ctx->owner = self;
+                        f40 = self->f40;
+                        ctx->fc = sA0.fc;
+                    }
+                    n = fn_82A46138((self->f48 * 2) / 375u,
+                                    ((float)wfx->nSamplesPerSec / (float)self->f48) * a3, (~flags >> 1) & 1);
+                    chunk = (n * f40) * 2;
+                    self->f1e4 = chunk;
+                    count = (2048u / chunk + 1) * 2;
+                    self->f258 = count;
+                    total = (chunk + 2048u) * count;
+                    self->f1e8 = total;
+                    self->f1e0 = fn_82A3FF60(lbl_83219D50, total, 0x20970002u, 0);
+                    if (self->f1e0 == 0) {
+                        goto oom;
+                    }
+                    self->f1d4 = fn_82A523F0(0, 0);
+                    if (self->f1d4 == 0) {
+                    oom:
+                        hr = (int)0x8007000Eu;
+                        goto done;
+                    }
+
+                    {
+                        S50_82A47128 s50 = {0};
+                        s50.f4 = (void *)fn_82A46E30;
+                        s50.f8 = &self->cbCtx;
+                        hr = fn_82A57930(self->f1d4, &sA0, &s60, 0, &self->f1d8, &s50);
+                    }
+                    self->f1d8 = 0;
+                    if (hr < 0) {
+                        goto done;
+                    }
+                    hr = fn_82A48BD8(&self->f268, 8);
+                }
+            }
+        }
+    }
+
+done:
+    return hr;
 }

@@ -1,4 +1,6 @@
-#include <string.h>
+extern void *memcpy(void *dst, const void *src, unsigned int size);
+extern void *memset(void *dst, int val, unsigned int size);
+#pragma intrinsic(memcpy, memset)
 
 typedef struct Reader_82C95540 {
     unsigned __int64 cache; /* 0x00 */
@@ -140,6 +142,7 @@ static __forceinline unsigned int ReadBit(Reader_82C95540 *reader)
 static __forceinline int DecodeVlc(Reader_82C95540 *reader, HuffTable_82C95540 *table)
 {
     short *entries;
+    unsigned int index;
     int entry;
 
     if (table == 0) {
@@ -148,7 +151,8 @@ static __forceinline int DecodeVlc(Reader_82C95540 *reader, HuffTable_82C95540 *
     }
 
     entries = table->entries;
-    entry = entries[reader->cache >> (64U - table->bits)];
+    index = (unsigned int)(reader->cache >> (64U - table->bits));
+    entry = entries[index];
     if (entry >= 0) {
         unsigned int len = entry & 0xf;
         int avail = reader->available;
@@ -186,19 +190,9 @@ static __forceinline int DecodeVlc(Reader_82C95540 *reader, HuffTable_82C95540 *
     return entry;
 }
 
-static __forceinline void CopyBlock8x8(short *dst, int dstStride, const short *src)
-{
-    int row;
-    int col;
-    for (row = 0; row < 8; row++) {
-        for (col = 0; col < 8; col++) {
-            dst[row * dstStride + col] = src[row * 8 + col];
-        }
-    }
-}
-
-static const int kTtblkSubpat[8] = {0, 1, 2, 3, 1, 2, 3, 0};
+static const int kTable_820FDC38[6] = {16, 0, 2, 0, 3, 1};
 static const int kTtblkTransform[8] = {0, 1, 1, 1, 2, 2, 2, 4};
+static const int kTtblkSubpat[8] = {0, 1, 2, 3, 1, 2, 3, 0};
 
 int fn_82C95540(Decoder_82C95540 *dec, Macroblock_82C95540 *mb, unsigned char *dstY, unsigned char *dstU,
                 unsigned char *dstV, int mbX, int mbY, int refOffX, int refOffY, int refOffChromaX,
@@ -240,9 +234,9 @@ int fn_82C95540(Decoder_82C95540 *dec, Macroblock_82C95540 *mb, unsigned char *d
     blk = dec->blkBuf;
 
     for (i = 0; i < 4; i++) {
-        int isIntra = (dec->blockFlags[i] >> 2) & 1;
         int bx = (mbX << 1) + (i & 1);
         int by = (mbY << 1) + ((i >> 1) & 1);
+        int isIntra = (dec->blockFlags[i] >> 2) & 1;
         unsigned int cbpVal = cbp[i];
 
         if (bx != 0 || by != 0 || isIntra != 0 || (int)cbpVal != 0) {
@@ -273,7 +267,7 @@ int fn_82C95540(Decoder_82C95540 *dec, Macroblock_82C95540 *mb, unsigned char *d
                     memcpy(dec->overlapY[i & 2] + row * stride + x, blk + row * 8, 16);
                 }
             }
-        } else if (cbpVal != 0) {
+        } else if (cbpVal > 0U) {
             int rc;
 
             if (mb->ttmbFlag != 0 && isFirst == 0) {
@@ -281,8 +275,8 @@ int fn_82C95540(Decoder_82C95540 *dec, Macroblock_82C95540 *mb, unsigned char *d
                 if (dec->reader->status != 0 || (unsigned int)sym >= 8) {
                     return 1;
                 }
-                subpat = kTtblkSubpat[sym];
                 txType = kTtblkTransform[sym];
+                subpat = kTtblkSubpat[sym];
             }
 
             mb->blkTransform[i] = (unsigned char)txType;
@@ -351,12 +345,14 @@ int fn_82C95540(Decoder_82C95540 *dec, Macroblock_82C95540 *mb, unsigned char *d
                 memset(blk, 0, 256);
                 if (dec->d50Flag != 0) {
                     if (isFirst != 0 || mb->ttmbFlag != 0) {
+                        cbp[i] = (unsigned char)subpat;
                         sub0 = subpat & 2;
                         sub1 = subpat & 1;
-                        cbp[i] = (unsigned char)subpat;
                     } else {
                         if (ReadBit(dec->reader) == 1) {
-                            if (ReadBit(dec->reader) == 1) {
+                            int flag;
+                            flag = ReadBit(dec->reader) == 1;
+                            if (flag) {
                                 sub1 = 0;
                             } else {
                                 sub0 = 0;
@@ -440,7 +436,7 @@ int fn_82C95540(Decoder_82C95540 *dec, Macroblock_82C95540 *mb, unsigned char *d
                     ((short *)blk)[k] = (short)((int *)blk)[k];
                 }
             }
-            fn_82C93890(dec, dstY, blk, bx, by, refY);
+            fn_82C93890(dec, dstY, blk, (mbX << 1) + (i & 1), by, refY);
             isFirst = 0;
         } else {
             fn_82C93890(dec, dstY, 0, bx, by, refY);
@@ -672,8 +668,11 @@ int fn_82C95540(Decoder_82C95540 *dec, Macroblock_82C95540 *mb, unsigned char *d
         }
         blk = dec->blkBuf;
         allZero = 0;
-        rc = fn_82CB2190(dec, interAcTable, i, cbp[5], predPtr, predFlag, predDir, dcEntry, mb, quantRow, blk,
-                         8);
+        {
+            int cbp5 = cbp[5];
+            rc = fn_82CB2190(dec, interAcTable, i, cbp5, predPtr, predFlag, predDir, dcEntry, mb, quantRow,
+                             blk, 8);
+        }
         if (rc != 0) {
             return rc;
         }

@@ -2,169 +2,89 @@
 
 void __dcbt(int offset, const void *base);
 
-extern int _blkmov();
-
-void fn_82CAF0C0(unsigned int r3, unsigned int r4, unsigned int r5)
+/* Non-overlapping memcpy ranges justify __restrict and allow lowering byte/16B loops to _blkmov. */
+void fn_82CAF0C0(unsigned char *__restrict dst, const unsigned char *__restrict src, unsigned int size)
 {
-    unsigned int r6, r7, r8, r9, r10, r11, r27, r28, r29, r30, r31;
-    __vector4 v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
-    unsigned int ctr;
+    unsigned int prefetch;
+    unsigned int head;
+    unsigned int remaining;
+    unsigned int i;
 
-    r30 = r3;
-    r31 = r4;
-    r27 = r5;
-    if (((r5) < (1024))) goto L_82CAF0E4;
-    r27 = 1024;
-L_82CAF0E4:
-    r11 = (unsigned int)(-(int)r30);
-    r28 = (r11 & 0x7Fu);
-    if (((r5) >= (r28))) goto L_82CAF0F8;
-    r28 = r5;
-L_82CAF0F8:
-    r29 = r5 - r28;
-    if (((r28) == (0))) goto L_82CAF11C;
-    r5 = r28;
-    r4 = r31;
-    r3 = r30;
-    r3 = (unsigned int)_blkmov(r3, r4, r5);
-    r31 = r28 + r31;
-    r30 = r28 + r30;
-L_82CAF11C:
-    r11 = 0;
-    if (((r27) == (0))) goto L_82CAF144;
-    r10 = r27 + (-1);
-    r10 = (r10 >> 7);
-    r10 = r10 + (1);
-    ctr = r10;
-L_82CAF138:
-    __dcbt((int)(r31), (const void *)(r11));
-    r11 = r11 + (128);
-    if (--ctr != 0) goto L_82CAF138;
-L_82CAF144:
-    r11 = (r31 & 0xFu);
-    if (((r11) != (0))) goto L_82CAF214;
-    if (((r29) < (128))) goto L_82CAF1DC;
-    r11 = (r29 >> 7);
-    r5 = 16;
-    r6 = 32;
-    r7 = 48;
-    r8 = 64;
-    ctr = r11;
-    r9 = 80;
-    r10 = 96;
-    r11 = 112;
-L_82CAF17C:
-    if (((r29) <= (1024))) goto L_82CAF18C;
-    r4 = 1024;
-    __dcbt((int)(r31), (const void *)(r4));
-L_82CAF18C:
-    v63 = *(const __vector4 *)(r31);
-    r29 = r29 + (-128);
-    v62 = *(const __vector4 *)(((const char *)(r31) + (int)(r5)));
-    v61 = *(const __vector4 *)(((const char *)(r31) + (int)(r6)));
-    v60 = *(const __vector4 *)(((const char *)(r31) + (int)(r7)));
-    v59 = *(const __vector4 *)(((const char *)(r31) + (int)(r8)));
-    v58 = *(const __vector4 *)(((const char *)(r31) + (int)(r9)));
-    v57 = *(const __vector4 *)(((const char *)(r31) + (int)(r10)));
-    v56 = *(const __vector4 *)(((const char *)(r31) + (int)(r11)));
-    r31 = r31 + (128);
-    *(__vector4 *)(r30) = v63;
-    *(__vector4 *)(((const char *)(r30) + (int)(r5))) = v62;
-    *(__vector4 *)(((const char *)(r30) + (int)(r6))) = v61;
-    *(__vector4 *)(((const char *)(r30) + (int)(r7))) = v60;
-    *(__vector4 *)(((const char *)(r30) + (int)(r8))) = v59;
-    *(__vector4 *)(((const char *)(r30) + (int)(r9))) = v58;
-    *(__vector4 *)(((const char *)(r30) + (int)(r10))) = v57;
-    *(__vector4 *)(((const char *)(r30) + (int)(r11))) = v56;
-    r30 = r30 + (128);
-    if (--ctr != 0) goto L_82CAF17C;
-L_82CAF1DC:
-    if (((r29) < (16))) goto L_82CAF314;
-    r4 = r31;
-    r3 = r30;
-    r5 = (r29 & 0xFFFFFFF0u);
-    r28 = (r29 >> 4);
-    r3 = (unsigned int)_blkmov(r3, r4, r5);
-    r11 = (r29 & 0xFFFFFFF0u);
-    r31 = r11 + r31;
-    r30 = r11 + r30;
-L_82CAF204:
-    r28 = r28 + (-1);
-    r29 = r29 + (-16);
-    if (((r28) != (0))) goto L_82CAF204;
-    goto L_82CAF314;
-L_82CAF214:
-    r5 = 16;
-    if (((r29) < (128))) goto L_82CAF2E4;
-    r11 = (r29 >> 7);
-    r6 = 32;
-    r7 = 48;
-    r8 = 64;
-    r9 = 80;
-    ctr = r11;
-    r10 = 96;
-    r11 = 112;
-    r4 = 128;
-L_82CAF244:
-    if (((r29) <= (1024))) goto L_82CAF254;
-    r3 = 1024;
-    __dcbt((int)(r31), (const void *)(r3));
-L_82CAF254:
-    v55 = __lvlx((const void *)(r31), (int)(0));
-    r29 = r29 + (-128);
-    v54 = __lvrx((const void *)(r5), (int)(r31));
-    v53 = __lvrx((const void *)(r6), (int)(r31));
-    v52 = __vor(v55, v54);
-    v51 = __lvlx((const void *)(r5), (int)(r31));
-    v50 = __lvrx((const void *)(r7), (int)(r31));
-    v49 = __vor(v51, v53);
-    v48 = __lvlx((const void *)(r6), (int)(r31));
-    v47 = __lvrx((const void *)(r8), (int)(r31));
-    v46 = __vor(v48, v50);
-    v45 = __lvlx((const void *)(r7), (int)(r31));
-    v44 = __lvrx((const void *)(r9), (int)(r31));
-    v43 = __vor(v45, v47);
-    v42 = __lvlx((const void *)(r8), (int)(r31));
-    v41 = __lvrx((const void *)(r10), (int)(r31));
-    v40 = __vor(v42, v44);
-    v39 = __lvlx((const void *)(r9), (int)(r31));
-    v38 = __lvrx((const void *)(r11), (int)(r31));
-    v37 = __vor(v39, v41);
-    v36 = __lvlx((const void *)(r10), (int)(r31));
-    v35 = __lvrx((const void *)(r4), (int)(r31));
-    v34 = __vor(v36, v38);
-    v33 = __lvlx((const void *)(r11), (int)(r31));
-    r31 = r31 + (128);
-    v32 = __vor(v33, v35);
-    *(__vector4 *)(r30) = v52;
-    *(__vector4 *)(((const char *)(r30) + (int)(r5))) = v49;
-    *(__vector4 *)(((const char *)(r30) + (int)(r6))) = v46;
-    *(__vector4 *)(((const char *)(r30) + (int)(r7))) = v43;
-    *(__vector4 *)(((const char *)(r30) + (int)(r8))) = v40;
-    *(__vector4 *)(((const char *)(r30) + (int)(r9))) = v37;
-    *(__vector4 *)(((const char *)(r30) + (int)(r10))) = v34;
-    *(__vector4 *)(((const char *)(r30) + (int)(r11))) = v32;
-    r30 = r30 + (128);
-    if (--ctr != 0) goto L_82CAF244;
-L_82CAF2E4:
-    if (((r29) < (16))) goto L_82CAF314;
-    r11 = (r29 >> 4);
-    ctr = r11;
-L_82CAF2F4:
-    v63 = __lvrx((const void *)(r5), (int)(r31));
-    r29 = r29 + (-16);
-    v62 = __lvlx((const void *)(r31), (int)(0));
-    r31 = r31 + (16);
-    v61 = __vor(v62, v63);
-    *(__vector4 *)(r30) = v61;
-    r30 = r30 + (16);
-    if (--ctr != 0) goto L_82CAF2F4;
-L_82CAF314:
-    if (((r29) == (0))) goto L_82CAF32C;
-    r5 = r29;
-    r4 = r31;
-    r3 = r30;
-    r3 = (unsigned int)_blkmov(r3, r4, r5);
-L_82CAF32C:
-    return;
+    prefetch = size < 0x400 ? size : 0x400;
+    head = -(unsigned int)dst & 0x7f;
+    if (size < head)
+        head = size;
+    remaining = size - head;
+    for (i = 0; i < head; i++)
+        *dst++ = *src++;
+
+    for (i = 0; i < prefetch; i += 0x80)
+        __dcbt(i, src);
+
+    if (((int)src & 0xf) == 0) {
+        while (remaining >= 0x80) {
+            __vector4 v0, v1, v2, v3, v4, v5, v6, v7;
+            if (remaining > 0x400)
+                __dcbt(0x400, src);
+            v0 = *(const __vector4 *)(src + 0x00);
+            v1 = *(const __vector4 *)(src + 0x10);
+            v2 = *(const __vector4 *)(src + 0x20);
+            v3 = *(const __vector4 *)(src + 0x30);
+            v4 = *(const __vector4 *)(src + 0x40);
+            v5 = *(const __vector4 *)(src + 0x50);
+            v6 = *(const __vector4 *)(src + 0x60);
+            v7 = *(const __vector4 *)(src + 0x70);
+            remaining -= 0x80;
+            src += 0x80;
+            *(__vector4 *)(dst + 0x00) = v0;
+            *(__vector4 *)(dst + 0x10) = v1;
+            *(__vector4 *)(dst + 0x20) = v2;
+            *(__vector4 *)(dst + 0x30) = v3;
+            *(__vector4 *)(dst + 0x40) = v4;
+            *(__vector4 *)(dst + 0x50) = v5;
+            *(__vector4 *)(dst + 0x60) = v6;
+            *(__vector4 *)(dst + 0x70) = v7;
+            dst += 0x80;
+        }
+        while (remaining >= 0x10) {
+            *(__vector4 *)dst = *(const __vector4 *)src;
+            src += 0x10;
+            dst += 0x10;
+            remaining -= 0x10;
+        }
+    } else {
+        while (remaining >= 0x80) {
+            __vector4 v0, v1, v2, v3, v4, v5, v6, v7;
+            if (remaining > 0x400)
+                __dcbt(0x400, src);
+            v0 = __vor(__lvlx(src, 0x00), __lvrx(src, 0x10));
+            v1 = __vor(__lvlx(src, 0x10), __lvrx(src, 0x20));
+            v2 = __vor(__lvlx(src, 0x20), __lvrx(src, 0x30));
+            v3 = __vor(__lvlx(src, 0x30), __lvrx(src, 0x40));
+            v4 = __vor(__lvlx(src, 0x40), __lvrx(src, 0x50));
+            v5 = __vor(__lvlx(src, 0x50), __lvrx(src, 0x60));
+            v6 = __vor(__lvlx(src, 0x60), __lvrx(src, 0x70));
+            v7 = __vor(__lvlx(src, 0x70), __lvrx(src, 0x80));
+            remaining -= 0x80;
+            src += 0x80;
+            *(__vector4 *)(dst + 0x00) = v0;
+            *(__vector4 *)(dst + 0x10) = v1;
+            *(__vector4 *)(dst + 0x20) = v2;
+            *(__vector4 *)(dst + 0x30) = v3;
+            *(__vector4 *)(dst + 0x40) = v4;
+            *(__vector4 *)(dst + 0x50) = v5;
+            *(__vector4 *)(dst + 0x60) = v6;
+            *(__vector4 *)(dst + 0x70) = v7;
+            dst += 0x80;
+        }
+        while (remaining >= 0x10) {
+            *(__vector4 *)dst = __vor(__lvlx(src, 0), __lvrx(src, 0x10));
+            remaining -= 0x10;
+            src += 0x10;
+            dst += 0x10;
+        }
+    }
+
+    for (i = 0; i < remaining; i++)
+        *dst++ = *src++;
 }

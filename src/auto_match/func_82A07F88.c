@@ -1,232 +1,130 @@
 #include "xdk/vectorintrinsics.h"
 
-extern float fn_82A056D0();
-extern float lbl_8207F520;
+typedef struct JointRecord_82A07F88 {
+    __vector4 position;
+    __vector4 previousPosition;
+    char pad20[0x40];
+    unsigned int flags;
+    char pad64[0x18c];
+} JointRecord_82A07F88;
 
-__vector4 fn_82A07F88(unsigned int r3, unsigned int r4, double f1, double f2, double f3, double f4, double f5, double f6, double f7, double f8, double f9, double f10, double f11, double f12)
+typedef struct Pose_82A07F88 {
+    __vector4 out[40];
+    __vector4 prevOut[33];
+    JointRecord_82A07F88 joint[31];
+    float maxDist;
+} Pose_82A07F88;
+
+extern float fn_82A056D0(void *joint, float z);
+extern const float lbl_8207F520;
+
+static __forceinline __vector4 Length3(__vector4 delta)
 {
-    __declspec(align(16)) unsigned char stack_buf[432];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r5 = 0, r6 = 0, r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    double f0 = 0.0, f13 = 0.0;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v24, v25, v26, v27, v28, v29, v30, v31, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59, v60, v61, v62, v63;
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 square = __vmsum3fp(delta, delta);
+    __vector4 reciprocal = __vrsqrtefp(square);
+    __vector4 factor = __vnmsubfp(__vmulfp(square, half), __vmulfp(reciprocal, reciprocal), half);
 
-    r7 = r3;
-    r11 = 27;
-    r28 = 23;
-    r30 = 7;
-    r29 = 6;
-    r27 = 5;
-    if (((r4) != (14))) goto L_82A07FC8;
-    r11 = 28;
-    r28 = 24;
-    r30 = 11;
-    r29 = 10;
-    r27 = 9;
-L_82A07FC8:
-    f0 = (double)(*(const float *)(((char *)(r7) + (16544))));
-    r10 = (unsigned int)&lbl_8207F520;
-    f13 = (double)(*(const float *)((&lbl_8207F520)));
-    if (((f0) == (f12))) goto L_82A07FE8;
-    f13 = f0;
-L_82A07FE8:
-    r10 = (unsigned int)((int)r4 * (496));
-    v62 = __vspltisw(0x1);
-    v63 = __vspltisw(0x0);
-    v0 = __vcfsx(v62, 0x1);
-    r11 = (unsigned int)((int)r11 * (496));
-    r6 = r11 + r7;
-    r5 = r10 + r7;
-    r31 = r6 + (1168);
-    r4 = r5 + (1168);
-    r11 = ((unsigned int)stack) + (80);
-    v61 = *(const __vector4 *)(r31);
-    v62 = *(const __vector4 *)(r4);
-    v60 = __vsubfp(v61, v62);
-    v59 = __vmsum3fp(v60, v60);
-    v13 = __vrsqrtefp(v59);
-    v10 = v59;
-    v12 = __vmulfp(v59, v0);
-    v8 = __vcmpeqfp(v59, v63);
-    v11 = __vmulfp(v13, v13);
-    v9 = __vnmsubfp(v12, v11, v0);
-    v13 = __vmaddfp(v13, v9, v13);
-    v13 = __vmulfp(v59, v13);
-    v12 = __vsel(v13, v10, v8);
-    *(__vector4 *)(r11) = v12;
-    f0 = (double)(*(const float *)((stack + (80))));
-    if (((f0) <= (f13))) goto L_82A08360;
-    r3 = r31;
-    f1 = (double)(*(const float *)(((char *)(r6) + (1176))));
-    f1 = fn_82A056D0(r3, f1);
-    r3 = r4;
-    f10 = f1;
-    f1 = (double)(*(const float *)(((char *)(r5) + (1176))));
-    f1 = fn_82A056D0(r3, f1);
-    r10 = r29 + (40);
-    r11 = 1184;
-    r9 = (r10 << 4);
-    r8 = r30 + (40);
-    r3 = ((unsigned int)stack) + (80);
-    r10 = (r8 << 4);
-    v58 = *(const __vector4 *)(((const char *)(r6) + (1184)));
-    r8 = ((unsigned int)stack) + (96);
-    v57 = *(const __vector4 *)(((const char *)(r5) + (1184)));
-    v56 = __vsubfp(v61, v58);
-    v55 = *(const __vector4 *)(((const char *)(r9) + (int)(r7)));
-    v54 = __vsubfp(v62, v57);
-    v53 = __vsubfp(v61, v55);
-    r11 = ((unsigned int)stack) + (112);
-    v52 = *(const __vector4 *)(((const char *)(r10) + (int)(r7)));
-    r10 = ((unsigned int)stack) + (112);
-    v51 = __vsubfp(v62, v52);
-    v50 = __vmsum3fp(v56, v56);
-    v49 = __vmsum3fp(v54, v54);
-    v48 = __vmsum3fp(v53, v53);
-    v47 = __vmsum3fp(v51, v51);
-    v13 = __vrsqrtefp(v50);
-    v6 = v50;
-    v12 = __vrsqrtefp(v49);
-    v7 = v49;
-    v11 = __vrsqrtefp(v48);
-    v8 = v48;
-    v1 = __vmulfp(v50, v0);
-    v10 = __vrsqrtefp(v47);
-    v9 = v47;
-    v30 = __vmulfp(v49, v0);
-    v2 = __vmulfp(v48, v0);
-    v4 = __vmulfp(v47, v0);
-    v25 = __vcmpeqfp(v50, v63);
-    v26 = __vcmpeqfp(v49, v63);
-    v27 = __vcmpeqfp(v48, v63);
-    v28 = __vcmpeqfp(v47, v63);
-    v31 = __vmulfp(v13, v13);
-    v29 = __vmulfp(v12, v12);
-    v3 = __vmulfp(v11, v11);
-    v5 = __vmulfp(v10, v10);
-    v24 = __vnmsubfp(v1, v31, v0);
-    v31 = __vnmsubfp(v30, v29, v0);
-    v1 = __vnmsubfp(v2, v3, v0);
-    v0 = __vnmsubfp(v4, v5, v0);
-    v5 = __vmaddfp(v13, v24, v13);
-    v12 = __vmaddfp(v12, v31, v12);
-    v13 = __vmaddfp(v11, v1, v11);
-    v0 = __vmaddfp(v10, v0, v10);
-    v11 = __vmulfp(v50, v5);
-    v12 = __vmulfp(v49, v12);
-    v13 = __vmulfp(v48, v13);
-    v0 = __vmulfp(v47, v0);
-    v10 = __vsel(v11, v6, v25);
-    v11 = __vsel(v12, v7, v26);
-    v12 = __vsel(v13, v8, v27);
-    v13 = __vsel(v0, v9, v28);
-    *(__vector4 *)(r11) = v10;
-    f0 = (double)(*(const float *)((stack + (112))));
-    *(__vector4 *)(r8) = v12;
-    f13 = (double)(*(const float *)((stack + (96))));
-    *(__vector4 *)(r3) = v11;
-    f12 = (double)(*(const float *)((stack + (80))));
-    *(__vector4 *)(r10) = v13;
-    if (((f0) > (f13))) goto L_82A0817C;
-    f0 = f13;
-L_82A0817C:
-    f13 = (double)(*(const float *)(((char *)(r5) + (1180))));
-    if (((f13) >= (f1))) goto L_82A08198;
-    f11 = (double)(*(const float *)((stack + (112))));
-    if (((f12) > (f11))) goto L_82A08198;
-    f12 = f11;
-L_82A08198:
-    if (((f0) >= (f12))) goto L_82A08284;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (1264))));
-    r10 = (r11 & 0x1u);
-    if (((r10) != (0))) goto L_82A08360;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (1264))));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82A081F4;
-    f12 = (double)(*(const float *)(((char *)(r6) + (1180))));
-    f11 = (double)(float)(f10 * f0);
-    if (((f12) <= (f11))) goto L_82A081EC;
-    f0 = (double)(float)(f1 / f0);
-    if (((f13) < (f0))) goto L_82A08208;
-L_82A081EC:
-    if (((r11) != (0))) goto L_82A08360;
-L_82A081F4:
-    f0 = (double)(*(const float *)(((char *)(r6) + (1180))));
-    f12 = (double)(float)(f13 / f1);
-    f11 = (double)(float)(f0 / f10);
-    if (((f11) <= (f12))) goto L_82A08360;
-L_82A08208:
-    r11 = (unsigned int)((int)r28 * (496));
-    r11 = r11 + r7;
-    r10 = 1168;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (1168)));
-    r11 = (r29 << 4);
-    v46 = __vsubfp(v61, v0);
-    r9 = (r27 << 4);
-    r10 = r11 + r7;
-    v45 = __lvlx((const void *)(r6), (int)(0));
-    r11 = (r30 << 4);
-    v44 = __lvlx((const void *)(r3), (int)(0));
-    v43 = __vspltw(v45, 0x0);
-    r11 = r11 + r7;
-    v13 = __vspltw(v44, 0x0);
-    v12 = __vmulfp(v46, v43);
-    v0 = __vmaddfp(v12, v13, v0);
-    *(__vector4 *)(r4) = v0;
-    *(float *)(((char *)(r5) + (1180))) = (float)(f13);
-    v0 = *(const __vector4 *)(((const char *)(r9) + (int)(r7)));
-    v42 = *(const __vector4 *)(r10);
-    v41 = __vsubfp(v42, v0);
-    v12 = __vmulfp(v41, v43);
-    v0 = __vmaddfp(v12, v13, v0);
-    *(__vector4 *)(r11) = v0;
-    *(float *)(((char *)(r11) + (12))) = (float)(f13);
-    return v1;
-L_82A08284:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (1264))));
-    r10 = (r11 & 0x1u);
-    if (((r10) != (0))) goto L_82A08360;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r6) + (1264))));
-    r11 = (r11 & 0x1u);
-    if (((r11) == (0))) goto L_82A082D8;
-    f0 = (double)(float)(f1 * f0);
-    if (((f13) <= (f0))) goto L_82A082D0;
-    f12 = (double)(float)(f10 / f0);
-    f0 = (double)(*(const float *)(((char *)(r6) + (1180))));
-    if (((f0) < (f12))) goto L_82A082EC;
-L_82A082D0:
-    if (((r11) != (0))) goto L_82A08360;
-L_82A082D8:
-    f0 = (double)(*(const float *)(((char *)(r6) + (1180))));
-    f13 = (double)(float)(f13 / f1);
-    f12 = (double)(float)(f0 / f10);
-    if (((f13) <= (f12))) goto L_82A08360;
-L_82A082EC:
-    r11 = (unsigned int)((int)r28 * (496));
-    r11 = r11 + r7;
-    r10 = 1168;
-    v0 = *(const __vector4 *)(((const char *)(r11) + (1168)));
-    r11 = (r30 << 4);
-    v40 = __vsubfp(v62, v0);
-    r3 = (r27 << 4);
-    r10 = r11 + r7;
-    v39 = __lvlx((const void *)(r5), (int)(0));
-    r11 = (r29 << 4);
-    v38 = __lvlx((const void *)(r4), (int)(0));
-    v37 = __vspltw(v39, 0x0);
-    r11 = r11 + r7;
-    v13 = __vspltw(v38, 0x0);
-    v12 = __vmulfp(v40, v37);
-    v0 = __vmaddfp(v12, v13, v0);
-    *(__vector4 *)(r31) = v0;
-    *(float *)(((char *)(r6) + (1180))) = (float)(f0);
-    v0 = *(const __vector4 *)(((const char *)(r3) + (int)(r7)));
-    v36 = *(const __vector4 *)(r10);
-    v35 = __vsubfp(v36, v0);
-    v12 = __vmulfp(v35, v37);
-    v0 = __vmaddfp(v12, v13, v0);
-    *(__vector4 *)(r11) = v0;
-    *(float *)(((char *)(r11) + (12))) = (float)(f0);
-L_82A08360:
-    return v1;
+    reciprocal = __vmaddfp(reciprocal, factor, reciprocal);
+    return __vsel(__vmulfp(square, reciprocal), square, __vcmpeqfp(square, __vspltisw(0)));
+}
+
+static __forceinline __vector4 Replicate(float f)
+{
+    return __vspltw(__lvlx(&f, 0), 0);
+}
+
+void fn_82A07F88(Pose_82A07F88 *pose, unsigned int joint)
+{
+    unsigned int jA = 27;
+    unsigned int jMid = 23;
+    unsigned int jOut1 = 7;
+    unsigned int jOut2 = 6;
+    unsigned int jOut3 = 5;
+    float thresh;
+    JointRecord_82A07F88 *recA;
+    JointRecord_82A07F88 *recB;
+    __vector4 posA, posB;
+    float levelA, levelB;
+    float dA1, dB1, dA2, dB2;
+    float wB;
+
+    if (joint == 14) {
+        jA = 28;
+        jMid = 24;
+        jOut1 = 11;
+        jOut2 = 10;
+        jOut3 = 9;
+    }
+
+    thresh = lbl_8207F520;
+    if (pose->maxDist != 0.0f) {
+        thresh = pose->maxDist;
+    }
+
+    posA = pose->joint[jA].position;
+    posB = pose->joint[joint].position;
+
+    if (!(Length3(__vsubfp(posA, posB)).vector4_f32[0] > thresh))
+        return;
+
+    levelA = fn_82A056D0(&pose->joint[jA].position, pose->joint[jA].position.vector4_f32[2]);
+    levelB = fn_82A056D0(&pose->joint[joint].position, pose->joint[joint].position.vector4_f32[2]);
+
+    dA1 = Length3(__vsubfp(posA, pose->joint[jA].previousPosition)).vector4_f32[0];
+    dB1 = Length3(__vsubfp(posB, pose->joint[joint].previousPosition)).vector4_f32[0];
+    dA2 = Length3(__vsubfp(posA, pose->prevOut[jOut2])).vector4_f32[0];
+    dB2 = Length3(__vsubfp(posB, pose->prevOut[jOut1])).vector4_f32[0];
+
+    if (!(dA1 > dA2)) {
+        dA1 = dA2;
+    }
+    wB = pose->joint[joint].position.vector4_f32[3];
+    if (wB < levelB) {
+        if (!(dB1 > dB2)) {
+            dB1 = dB2;
+        }
+    }
+
+    if (dA1 < dB1) {
+        if ((pose->joint[jA].flags & 1) == 0) {
+            int bFlag = pose->joint[joint].flags & 1;
+            if ((bFlag && pose->joint[jA].position.vector4_f32[3] > levelA * 0.9f && wB < levelB / 3.0f) ||
+                (!bFlag && pose->joint[jA].position.vector4_f32[3] / levelA > wB / levelB)) {
+                __vector4 midPos = pose->joint[jMid].position;
+                __vector4 s1 = Replicate(4.0f);
+                __vector4 s2 = Replicate(1.0f / 3.0f);
+                __vector4 v = __vmaddfp(__vmulfp(__vsubfp(posA, midPos), s1), s2, midPos);
+                pose->joint[joint].position = v;
+                pose->joint[joint].position.vector4_f32[3] = wB;
+                {
+                    __vector4 p3 = pose->out[jOut3];
+                    __vector4 p2 = pose->out[jOut2];
+                    pose->out[jOut1] = __vmaddfp(__vmulfp(__vsubfp(p2, p3), s1), s2, p3);
+                    pose->out[jOut1].vector4_f32[3] = wB;
+                }
+                return;
+            }
+        }
+    } else {
+        if ((pose->joint[joint].flags & 1) == 0) {
+            int aFlag = pose->joint[jA].flags & 1;
+            if ((aFlag && wB > levelB * 0.9f && pose->joint[jA].position.vector4_f32[3] < levelA / 3.0f) ||
+                (!aFlag && wB / levelB > pose->joint[jA].position.vector4_f32[3] / levelA)) {
+                float wA = pose->joint[jA].position.vector4_f32[3];
+                __vector4 midPos = pose->joint[jMid].position;
+                __vector4 s1 = Replicate(2.0f);
+                __vector4 s2 = Replicate(1.0f / 3.0f);
+                __vector4 v = __vmaddfp(__vmulfp(__vsubfp(posB, midPos), s1), s2, midPos);
+                pose->joint[jA].position = v;
+                pose->joint[jA].position.vector4_f32[3] = wA;
+                {
+                    __vector4 p3 = pose->out[jOut3];
+                    __vector4 p1 = pose->out[jOut1];
+                    pose->out[jOut2] = __vmaddfp(__vmulfp(__vsubfp(p1, p3), s1), s2, p3);
+                    pose->out[jOut2].vector4_f32[3] = wA;
+                }
+            }
+        }
+    }
 }

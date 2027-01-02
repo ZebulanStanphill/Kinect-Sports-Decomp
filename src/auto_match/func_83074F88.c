@@ -34,6 +34,13 @@ extern __vector4 fn_830763C8(__vector4, float);
 extern void *memset(void *, int, unsigned int);
 extern const float lbl_82021534;
 
+static __forceinline float getTilt_83074F88(char *self, void *output, float *offset)
+{
+    float t;
+    fn_83072610(self, output, &t, offset);
+    return t;
+}
+
 void fn_83074F88(char *self, const void *input, void *output, float elapsed, float amount,
                  const Options_83074F88 *options, const int *weights)
 {
@@ -43,7 +50,7 @@ void fn_83074F88(char *self, const void *input, void *output, float elapsed, flo
     unsigned char active = left || right || center || *(float *)(self + 0x700) > 0.0f ||
                            *(float *)(self + 0x720) > 0.0f || *(float *)(self + 0x740) > 0.0f;
     unsigned char turning = 0;
-    float angle = 0.0f, tilt, offset, legAngle, lean;
+    float angle = 0.0f, offset, legAngle, lean;
     __vector4 pair[2], rotation, axis;
     if (fn_8306EAD0(&angle, *fn_83075D30(&pair[1], output, 4), *fn_83075D30(&pair[0], output, 8)))
         turning = fn_8306E888(angle) > lbl_82021534;
@@ -64,12 +71,9 @@ void fn_83074F88(char *self, const void *input, void *output, float elapsed, flo
         fn_83070F70(self, input, output, 6, 7, self + 0xc40, elapsed);
         fn_83070F70(self, input, output, 10, 11, self + 0xc90, elapsed);
     }
-    fn_83072610(self, output, &tilt, &offset);
-    if (weights[6]) {
-        fn_83072810(self, output, tilt, elapsed);
-        lean = tilt;
-    } else
-        lean = tilt;
+    lean = getTilt_83074F88(self, output, &offset);
+    if (weights[6])
+        fn_83072810(self, output, lean, elapsed);
     if (weights[7])
         fn_8306FB80(self, output);
     if (options->legs > 0.0f) {

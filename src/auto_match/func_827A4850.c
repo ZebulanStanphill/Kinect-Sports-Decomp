@@ -240,7 +240,7 @@ Byte fn_827A4850(Controller *self, int key, Byte *data)
                     pos = length;
                 else {
                     x = self->desiredX >= 0.0f ? self->desiredX : rect.x;
-                    pos = fn_827A0E48(self->editor, ++line, x);
+                    pos = fn_827A0E48(editor, ++line, x);
                 }
             }
             break;

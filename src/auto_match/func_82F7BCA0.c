@@ -201,14 +201,13 @@ int fn_82F7BCA0(int fh, void *inputbuf, unsigned int cnt)
                 if ((ch & 0x80) == 0) {
                     q++;
                 } else {
-                    char trail;
+                    int trail;
                     int count = 1;
-                    trail = lbl_831BBDA0[ch];
-                    while (trail == 0 && count <= 4 && q >= (char *)buf) {
+                    while (lbl_831BBDA0[ch] == 0 && count <= 4 && q >= (char *)buf) {
                         ch = (unsigned char)*(--q);
                         count++;
-                        trail = lbl_831BBDA0[ch];
                     }
+                    trail = lbl_831BBDA0[ch];
                     if (trail == 0) {
                         *_errno() = 0x2a;
                         retval = -1;

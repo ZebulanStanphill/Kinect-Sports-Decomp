@@ -168,14 +168,16 @@ static __forceinline void Insert(Instruction *pos, Instruction *inst)
     prev[0] = (U32)&link[1];
 }
 
-static __forceinline U32 AppendLanes(U32 swizzle, U32 count, U32 bits)
+static __forceinline U32 AppendLanes(U32 *swizzle, U32 count, U32 bits)
 {
-    while (Nonzero(bits)) {
-        U32 c = 31 - _CountLeadingZeros(bits & ~(bits - 1));
-        swizzle = SetLane(swizzle, count++, c);
-        bits -= bits & ~(bits - 1);
+    U32 extra = PopCount(bits);
+    U32 rem = bits;
+    while (Nonzero(rem)) {
+        U32 c = 31 - _CountLeadingZeros(rem & ~(rem - 1));
+        *swizzle = SetLane(*swizzle, count++, c);
+        rem -= rem & ~(rem - 1);
     }
-    return swizzle;
+    return extra;
 }
 
 Operand *fn_82AFB698(Compiler *ctx, Instruction *inst, Operand *target, Instruction *pos, Match *match)
@@ -222,8 +224,7 @@ Operand *fn_82AFB698(Compiler *ctx, Instruction *inst, Operand *target, Instruct
     swizzle = a->swizzle;
     if ((int)a->value == (int)targetCopy->value) {
         U32 bits = Used(targetCopy) & ~mask;
-        extra = PopCount(bits);
-        swizzle = AppendLanes(swizzle, count, bits);
+        extra = AppendLanes(&swizzle, count, bits);
     } else {
         extra = targetCopy->count;
         for (i = 0; i < extra; i++)

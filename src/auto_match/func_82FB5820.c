@@ -1,362 +1,342 @@
-#include "xdk/vectorintrinsics.h"
+typedef struct IObj_82FB5820 IObj_82FB5820;
 
-extern int _blkmov();
-extern int fn_82FA5190();
-extern int fn_82FA9410();
-extern int fn_82FA9648();
-extern int fn_82FABE28();
-extern int fn_82FAE168();
-extern int fn_82FB4580();
-extern int fn_82FB4740();
-extern void fn_82FB4A48();
-extern int fn_82FB4BA8();
-extern int fn_82FB4D78();
-extern int fn_82FB4E60();
-extern int fn_82FB56D8();
-extern int fn_82FB6240();
-extern unsigned int lbl_831BC768[];
+typedef struct IObjVtbl_82FB5820 {
+    void *fn0;
+    void *fn4;
+    void *fn8;
+    void *fnc;
+    void *fn10;
+    void *fn14;
+    void *fn18;
+    void *fn1c;
+    void *(*fn20)(IObj_82FB5820 *self);
+} IObjVtbl_82FB5820;
 
-void fn_82FB5820(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct IRel_82FB5820 IRel_82FB5820;
+
+typedef struct IRelVtbl_82FB5820 {
+    void *fn0;
+    void (*Release)(IRel_82FB5820 *self, int flag);
+} IRelVtbl_82FB5820;
+
+struct IRel_82FB5820 {
+    IRelVtbl_82FB5820 *vtbl;
+};
+
+struct IObj_82FB5820 {
+    IObjVtbl_82FB5820 *vtbl;
+    IRel_82FB5820 rel;
+};
+
+typedef struct Node_82FB5820 Node_82FB5820;
+typedef struct Stream_82FB5820 Stream_82FB5820;
+typedef struct Self_82FB5820 Self_82FB5820;
+
+typedef struct NodeVtbl_82FB5820 {
+    void *fn0;
+    void *fn4;
+    void *fn8;
+    Node_82FB5820 *(*next)(Node_82FB5820 *self, Self_82FB5820 *mgr, Stream_82FB5820 *stream, int *delta);
+} NodeVtbl_82FB5820;
+
+struct Node_82FB5820 {
+    NodeVtbl_82FB5820 *vtbl;
+    unsigned char pad4[0x2e];
+    unsigned short flag15 : 1; /* +0x32 bit 15 */
+    unsigned short flagsRest : 15;
+};
+
+typedef struct StreamHead_82FB5820 {
+    int pad0;
+    Node_82FB5820 *node; /* +0x4 */
+} StreamHead_82FB5820;
+
+struct Stream_82FB5820 {
+    StreamHead_82FB5820 *head;
+    Node_82FB5820 *node;
+};
+
+typedef struct Sub_82FB5820 {
+    int id;             /* +0x0 */
+    unsigned int d0[3]; /* +0x4..+0x10 */
+    unsigned int d1[3]; /* +0x10..+0x1c */
+    unsigned int flags; /* +0x1c */
+} Sub_82FB5820;
+
+typedef struct PktData_82FB5820 {
+    unsigned int w[6];
+} PktData_82FB5820;
+
+typedef struct Packet_82FB5820 {
+    unsigned int pad0[2];  /* +0x0 */
+    unsigned int hdr[4];   /* +0x8 */
+    PktData_82FB5820 data; /* +0x18 */
+    Sub_82FB5820 *sub;     /* +0x30 */
+} Packet_82FB5820;
+
+typedef struct EntryObj_82FB5820 EntryObj_82FB5820;
+
+typedef struct EntryObjVtbl_82FB5820 {
+    void *fn[6];
+    StreamHead_82FB5820 *(*getHead)(EntryObj_82FB5820 *self); /* +0x18 */
+} EntryObjVtbl_82FB5820;
+
+struct EntryObj_82FB5820 {
+    EntryObjVtbl_82FB5820 *vtbl;
+};
+
+typedef struct Entry_82FB5820 {
+    unsigned char pad0[0x1c];
+    EntryObj_82FB5820 *obj; /* +0x1c */
+    unsigned char pad20[0x28];
+    int offset; /* +0x48 */
+} Entry_82FB5820;
+
+typedef struct Vec_82FB5820 {
+    Entry_82FB5820 **begin;
+    Entry_82FB5820 **end;
+    Entry_82FB5820 **cap;
+} Vec_82FB5820;
+
+typedef struct Info_82FB5820 {
+    int id;             /* +0x0 */
+    int offset;         /* +0x4 */
+    int length;         /* +0x8 */
+    unsigned char flag; /* +0xc */
+    unsigned char pad[3];
+} Info_82FB5820;
+
+struct Self_82FB5820 {
+    unsigned char pad0[0x38];
+    void *unk38; /* +0x38 */
+    unsigned char pad3c[0x18];
+    int list54; /* +0x54 */
+};
+
+extern unsigned int lbl_831BC768;
+
+extern void *_blkmov(void *dst, const void *src, unsigned int size);
+extern void fn_82FA5190(unsigned int pool, void *ptr);
+extern int fn_82FA9410(Node_82FB5820 *node, int pos);
+extern void fn_82FA9648(Stream_82FB5820 *out, void *unk38, void *obj);
+extern int fn_82FABE28(IObj_82FB5820 *obj, void *data, int a2, int *lenOut);
+extern int fn_82FAE168(void *track);
+extern int fn_82FB4580(Self_82FB5820 *self, Packet_82FB5820 *pkt, Stream_82FB5820 *stream, IObj_82FB5820 *obj,
+                       Info_82FB5820 *info);
+extern Packet_82FB5820 *fn_82FB4740(Self_82FB5820 *self, Stream_82FB5820 *stream, IObj_82FB5820 **objPtr,
+                                    int *out, int *unk84);
+extern void fn_82FB4A48(Entry_82FB5820 *entry, void *frame, int last);
+extern unsigned char fn_82FB4BA8(Self_82FB5820 *self, int key);
+extern IObj_82FB5820 *fn_82FB4D78(Self_82FB5820 *self, int id, void *buf);
+extern unsigned char fn_82FB4E60(Self_82FB5820 *self, Stream_82FB5820 *stream, int *offset,
+                                 Vec_82FB5820 *vec);
+extern void *fn_82FB56D8(Self_82FB5820 *self, Packet_82FB5820 *pkt, Stream_82FB5820 *stream,
+                         IObj_82FB5820 *obj, Info_82FB5820 *info);
+extern Entry_82FB5820 **fn_82FB6240(int *list54);
+
+void fn_82FB5820(Self_82FB5820 *self, int key, int *out, IObj_82FB5820 **objPtr)
 {
-    __declspec(align(16)) unsigned char stack_buf[704];
-    unsigned char *stack = stack_buf + 128;
-    unsigned int r7 = 0, r8 = 0, r9 = 0, r10 = 0, r11 = 0, r15 = 0, r16 = 0, r17 = 0, r18 = 0, r19 = 0, r20 = 0, r21 = 0, r22 = 0, r23 = 0, r24 = 0, r25 = 0, r26 = 0, r27 = 0, r28 = 0, r29 = 0, r30 = 0, r31 = 0;
-    unsigned int ctr = 0;
+    Stream_82FB5820 stream;
+    Info_82FB5820 info;
+    Entry_82FB5820 **vecBegin;
+    Entry_82FB5820 **vecEnd;
+    void *frame;
+    unsigned char hasVec;
+    unsigned char failed;
+    int unk84;
+    int n;
 
-    r17 = r5;
-    r5 = r3;
-    r26 = r3;
-    r3 = ((unsigned int)stack) + (80);
-    r31 = r4;
-    r25 = r6;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r5) + (56))));
-    r3 = (unsigned int)fn_82FA9648(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    if (((r11) != (0))) goto L_82FB5884;
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r4 = 0;
-    r3 = r11 + (4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r9 = 0;
-    *(unsigned int *)((r25)) = (unsigned int)(r9);
-    return;
-L_82FB5884:
-    r24 = 0;
-    r6 = ((unsigned int)stack) + (112);
-    *(unsigned char *)((stack + (108))) = (unsigned char)(r24);
-    r5 = ((unsigned int)stack) + (100);
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r24);
-    r4 = ((unsigned int)stack) + (80);
-    *(unsigned int *)((stack + (112))) = (unsigned int)(r24);
-    r3 = r26;
-    *(unsigned int *)((stack + (116))) = (unsigned int)(r24);
-    r15 = r24;
-    *(unsigned int *)((stack + (120))) = (unsigned int)(r24);
-    r3 = (unsigned int)fn_82FB4E60(r3, r4, r5);
-    r16 = (unsigned int)(*(const unsigned int *)((stack + (116))));
-    r22 = (unsigned int)(*(const unsigned int *)((stack + (112))));
-    r21 = r3;
-    if (((r16) == (r22))) goto L_82FB58F8;
-    r4 = r31;
-    r3 = r26;
-    r3 = (unsigned int)fn_82FB4BA8(r3, r4);
-    r11 = (r3 & 0xFFu);
-    if (((r11) != (0))) goto L_82FB58F8;
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r3 = r11 + (4);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r10;
-    goto L_82FB5C50;
-L_82FB58F8:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r18 = r24;
-    *(unsigned int *)((stack + (132))) = (unsigned int)(r24);
-    r23 = r16 + (-4);
-    r20 = (unsigned int)(-1 - (int)r22);
-    r19 = 1;
-L_82FB5910:
-    r11 = (unsigned int)(*(const unsigned short *)(((char *)(r3) + (50))));
-    r10 = (r11 >> 15);
-    if (((r10) != (0))) goto L_82FB5C24;
-    r7 = ((unsigned int)stack) + (132);
-    r6 = r17;
-    r5 = r25;
-    r4 = ((unsigned int)stack) + (80);
-    r3 = r26;
-    r3 = (unsigned int)fn_82FB4740(r3, r4, r5);
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    r31 = r3;
-    if (((r11) == (0))) goto L_82FB5C24;
-    r27 = r3 + (24);
-    r6 = ((unsigned int)stack) + (104);
-    r5 = 0;
-    r4 = r27;
-    r3 = r11;
-    r3 = (unsigned int)fn_82FABE28(r3, r4, r5, r6);
-    if (((r3) != (1))) goto L_82FB5C24;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    if (((r11) == (0))) goto L_82FB5BDC;
-    r5 = ((unsigned int)stack) + (160);
-    r4 = (unsigned int)(*(const unsigned int *)((r11)));
-    r3 = r26;
-    r3 = (unsigned int)fn_82FB4D78(r3, r4, r5);
-    r30 = r3;
-    if (((r3) == (0))) goto L_82FB5BDC;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (8))));
-    r10 = ((unsigned int)stack) + (184);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (12))));
-    r6 = ((unsigned int)stack) + (124);
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (16))));
-    r5 = 0;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (20))));
-    r4 = ((unsigned int)stack) + (200);
-    r29 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    *(unsigned int *)((r10)) = (unsigned int)(r11);
-    r11 = r31 + (8);
-    *(unsigned int *)(((char *)(r10) + (4))) = (unsigned int)(r9);
-    *(unsigned int *)(((char *)(r10) + (8))) = (unsigned int)(r8);
-    *(unsigned int *)(((char *)(r10) + (12))) = (unsigned int)(r7);
-    r10 = (unsigned int)(*(const unsigned short *)((stack + (220))));
-    *(unsigned int *)((stack + (224))) = (unsigned int)(r24);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (4))));
-    r8 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (8))));
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (12))));
-    *(unsigned int *)((stack + (200))) = (unsigned int)(r9);
-    r11 = (r10 & 0x1FFFu);
-    *(unsigned int *)((stack + (212))) = (unsigned int)(r24);
-    *(unsigned int *)((stack + (204))) = (unsigned int)(r8);
-    *(unsigned short *)((stack + (220))) = (unsigned short)(r11);
-    *(unsigned int *)((stack + (208))) = (unsigned int)(r7);
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r29) + (28))));
-    r9 = (r10 >> 31);
-    r11 = (r11 & 0xFFFFEFFFu) | ((((r9 << 12) | (r9 >> 20))) & 0x00001000u);
-    *(unsigned short *)((stack + (220))) = (unsigned short)(r11);
-    r3 = (unsigned int)fn_82FABE28(r3, r4, r5, r6);
-    if (((r3) != (1))) goto L_82FB5C24;
-    r11 = (unsigned int)(*(const unsigned int *)((r30)));
-    r3 = r30;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (32))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    r3 = (unsigned int)fn_82FAE168(r3);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (104))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (124))));
-    r28 = r11;
-    r11 = r11 - r3;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r11);
-    if (((int)(r11) >= (int)(r10))) goto L_82FB5A48;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r10);
-L_82FB5A48:
-    r7 = ((unsigned int)stack) + (96);
-    r6 = r30;
-    r5 = ((unsigned int)stack) + (80);
-    r4 = ((unsigned int)stack) + (176);
-    r3 = r26;
-    r3 = (unsigned int)fn_82FB4580(r3, r4, r5, r6, r7);
-    r29 = r3;
-    if (((r3) != (1))) goto L_82FB5B2C;
-    r7 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (48))));
-    r9 = ((unsigned int)stack) + (260);
-    r6 = (unsigned int)(*(const unsigned int *)((stack + (260))));
-    r8 = 6;
-    r10 = r27 + (-4);
-    r5 = (r6 & 0x7FFFFFFu);
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (16))));
-    r11 = r5 | 0x38000000u;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (20))));
-    ctr = r8;
-    r6 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (24))));
-    *(unsigned int *)((stack + (260))) = (unsigned int)(r11);
-    *(unsigned int *)((stack + (248))) = (unsigned int)(r4);
-    *(unsigned int *)((stack + (252))) = (unsigned int)(r3);
-    *(unsigned int *)((stack + (256))) = (unsigned int)(r6);
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r7) + (28))));
-    r11 = (r11 & 0xFBFFFFFFu) | ((((r5 << 28) | (r5 >> 4))) & 0x04000000u);
-    *(unsigned int *)((stack + (260))) = (unsigned int)(r11);
-L_82FB5AB4:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    r10 = (unsigned int)(((char *)(r10) + (4)));
-    *(unsigned int *)(((char *)(r9) + (4))) = (unsigned int)(r11);
-    r9 = (unsigned int)(((char *)(r9) + (4)));
-    if (--ctr != 0) goto L_82FB5AB4;
-    r11 = (unsigned int)(*(const unsigned short *)((stack + (284))));
-    r10 = (r11 & 0xFFFFE000u);
-    if (((r10) != (8192))) goto L_82FB5AD8;
-    r11 = (r11 & 0x1FFFu);
-    *(unsigned short *)((stack + (284))) = (unsigned short)(r11);
-L_82FB5AD8:
-    r5 = r30;
-    r4 = (unsigned int)(*(const unsigned int *)(((char *)(r26) + (56))));
-    r3 = ((unsigned int)stack) + (112);
-    r3 = (unsigned int)fn_82FA9648(r3, r4, r5);
-    *(unsigned int *)((stack + (152))) = (unsigned int)(r28);
-    *(unsigned char *)((stack + (156))) = (unsigned char)(r19);
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (96))));
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r4 = r10 + r11;
-    r3 = (unsigned int)fn_82FA9410(r3, r4);
-    *(unsigned int *)((stack + (148))) = (unsigned int)(r3);
-    r7 = ((unsigned int)stack) + (144);
-    r6 = (unsigned int)(*(const unsigned int *)((r25)));
-    r5 = ((unsigned int)stack) + (112);
-    r4 = ((unsigned int)stack) + (240);
-    r3 = r26;
-    r3 = (unsigned int)fn_82FB4580(r3, r4, r5, r6, r7);
-    r29 = r3;
-    if (((r3) == (1))) goto L_82FB5D24;
-L_82FB5B2C:
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (4))));
-    r3 = r30 + (4);
-    r4 = 0;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    if (((r29) == (1))) goto L_82FB5C28;
-L_82FB5B4C:
-    r11 = (r21 & 0xFFu);
-    if (((r11) == (0))) goto L_82FB5CDC;
-    r3 = r26 + (84);
-    r31 = (unsigned int)(*(const unsigned int *)((r22)));
-    r21 = r24;
-    r3 = (unsigned int)fn_82FB6240(r3);
-    if (((r3) == (0))) goto L_82FB5C24;
-    *(unsigned int *)((r3)) = (unsigned int)(r31);
-    if (((r31) == (0))) goto L_82FB5C24;
-    if (((r22) >= (r23))) goto L_82FB5BA0;
-    r11 = r20 + r23;
-    r4 = r22 + (4);
-    r11 = (r11 >> 2);
-    r3 = r22;
-    r10 = r11 + (1);
-    r5 = (r10 << 2);
-    r3 = (unsigned int)_blkmov(r3, r4, r5);
-L_82FB5BA0:
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (28))));
-    r16 = r16 + (-4);
-    r23 = r23 + (-4);
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (24))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    *(unsigned int *)((stack + (80))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_82FB5CC8;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r3) + (4))));
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r3);
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    goto L_82FB5D18;
-L_82FB5BDC:
-    r7 = ((unsigned int)stack) + (96);
-    r6 = (unsigned int)(*(const unsigned int *)((r25)));
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r31;
-    r3 = r26;
-    r3 = (unsigned int)fn_82FB4580(r3, r4, r5, r6, r7);
-    r29 = r3;
-    if (((r3) != (1))) goto L_82FB5B4C;
-    r7 = ((unsigned int)stack) + (96);
-    r6 = (unsigned int)(*(const unsigned int *)((r25)));
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r31;
-    r3 = r26;
-    r3 = (unsigned int)fn_82FB56D8(r3, r4, r5);
-    r15 = r3;
-L_82FB5C20:
-    if (((r3) != (0))) goto L_82FB5C28;
-L_82FB5C24:
-    r18 = r19;
-L_82FB5C28:
-    r11 = (r18 & 0xFFu);
-    if (((r11) == (0))) goto L_82FB5C5C;
-    r11 = (unsigned int)(*(const unsigned int *)((r25)));
-    if (((r11) == (0))) goto L_82FB5C5C;
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (4))));
-    r3 = r11 + (4);
-    r9 = (unsigned int)(*(const unsigned int *)(((char *)(r10) + (4))));
-    ctr = r9;
-L_82FB5C50:
-    r4 = 0;
-    r3 = ((unsigned int (*)())ctr)();
-    *(unsigned int *)((r25)) = (unsigned int)(r24);
-L_82FB5C5C:
-    r11 = r16 - r22;
-    r10 = (unsigned int)((int)r11 >> 2);
-    r31 = r10 + (-1);
-    if (((int)(r31) <= (int)(0))) goto L_82FB5C90;
-    r11 = r31 + (1);
-    r11 = (r11 << 2);
-    r30 = r11 + r22;
-L_82FB5C78:
-    r5 = 0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r30) + (-4))));
-    r30 = (unsigned int)(((char *)(r30) + (-4)));
-    r4 = 0;
-    fn_82FB4A48(r3, r4, r5);
-    r31 = r31 + (-1);
-    if (((int)(r31) > (int)(0))) goto L_82FB5C78;
-L_82FB5C90:
-    if (((r31) != (0))) goto L_82FB5CA8;
-    r5 = 1;
-    r3 = (unsigned int)(*(const unsigned int *)((r22)));
-    r4 = r15;
-    fn_82FB4A48(r3, r4, r5);
-L_82FB5CA8:
-    if (((r22) == (0))) goto L_82FB5CC0;
-    r11 = (unsigned int)&lbl_831BC768;
-    r4 = r22;
-    r3 = (unsigned int)(*(const unsigned int *)((&lbl_831BC768)));
-    r3 = (unsigned int)fn_82FA5190(r3, r4);
-L_82FB5CC0:
-    return;
-L_82FB5CC8:
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r24);
-    r3 = r24;
-    r11 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (72))));
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r11);
-    goto L_82FB5D18;
-L_82FB5CDC:
-    r3 = (unsigned int)(*(const unsigned int *)((stack + (84))));
-    r6 = ((unsigned int)stack) + (128);
-    r5 = ((unsigned int)stack) + (80);
-    r4 = r26;
-    r11 = (unsigned int)(*(const unsigned int *)((r3)));
-    r10 = (unsigned int)(*(const unsigned int *)(((char *)(r11) + (12))));
-    ctr = r10;
-    r3 = ((unsigned int (*)())ctr)();
-    *(unsigned int *)((stack + (84))) = (unsigned int)(r3);
-    if (((r3) == (0))) goto L_82FB5C24;
-    r10 = (unsigned int)(*(const unsigned int *)((stack + (100))));
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (128))));
-    r9 = r11 + r10;
-    *(unsigned int *)((stack + (100))) = (unsigned int)(r9);
-L_82FB5D18:
-    if (((r29) != (1))) goto L_82FB5910;
-    goto L_82FB5C28;
-L_82FB5D24:
-    r11 = (unsigned int)(*(const unsigned int *)((stack + (124))));
-    r7 = ((unsigned int)stack) + (96);
-    r6 = r30;
-    r5 = ((unsigned int)stack) + (80);
-    r4 = ((unsigned int)stack) + (176);
-    r3 = r26;
-    *(unsigned int *)((stack + (104))) = (unsigned int)(r11);
-    r3 = (unsigned int)fn_82FB56D8(r3, r4, r5);
-    r15 = r3;
-    if (((r3) != (0))) goto L_82FB5D54;
-    r18 = r19;
-L_82FB5D54:
-    r11 = (r18 & 0xFFu);
-    if (((r11) != (0))) goto L_82FB5C28;
-    r7 = ((unsigned int)stack) + (144);
-    r6 = (unsigned int)(*(const unsigned int *)((r25)));
-    r5 = ((unsigned int)stack) + (112);
-    r4 = ((unsigned int)stack) + (240);
-    r3 = r26;
-    r3 = (unsigned int)fn_82FB56D8(r3, r4, r5);
-    goto L_82FB5C20;
+    fn_82FA9648(&stream, self->unk38, self);
+    if (stream.node == 0) {
+        (*objPtr)->rel.vtbl->Release(&(*objPtr)->rel, 0);
+        *objPtr = 0;
+        return;
+    }
+
+    info.flag = 0;
+    info.offset = 0;
+    frame = 0;
+    {
+        Vec_82FB5820 vec;
+        vec.begin = 0;
+        vec.end = 0;
+        vec.cap = 0;
+        hasVec = fn_82FB4E60(self, &stream, &info.offset, &vec);
+        vecBegin = vec.begin;
+        vecEnd = vec.end;
+    }
+
+    if (vecEnd != vecBegin && fn_82FB4BA8(self, key) == 0) {
+        (*objPtr)->rel.vtbl->Release(&(*objPtr)->rel, 0);
+        *objPtr = 0;
+    } else {
+        failed = 0;
+        unk84 = 0;
+        for (;;) {
+            Packet_82FB5820 *pkt;
+            int res;
+
+            if (stream.node->flag15 != 0) {
+                failed = 1;
+                break;
+            }
+            pkt = fn_82FB4740(self, &stream, objPtr, out, &unk84);
+            if (*objPtr == 0) {
+                failed = 1;
+                break;
+            }
+            if (fn_82FABE28(*objPtr, &pkt->data, 0, &info.length) != 1) {
+                failed = 1;
+                break;
+            }
+
+            if (pkt->sub != 0) {
+                unsigned char subBuf[16];
+                IObj_82FB5820 *subObj = fn_82FB4D78(self, pkt->sub->id, subBuf);
+                if (subObj != 0) {
+                    Packet_82FB5820 pkt1;
+                    int subLen;
+                    int pad;
+                    int origLen;
+                    Sub_82FB5820 *sub = pkt->sub;
+                    unsigned short h;
+
+                    pkt1.hdr[0] = pkt->hdr[0];
+                    pkt1.hdr[1] = pkt->hdr[1];
+                    pkt1.hdr[2] = pkt->hdr[2];
+                    pkt1.hdr[3] = pkt->hdr[3];
+                    pkt1.data.w[0] = sub->d0[0];
+                    pkt1.data.w[1] = sub->d0[1];
+                    pkt1.data.w[2] = sub->d0[2];
+                    pkt1.data.w[3] = 0;
+                    pkt1.sub = 0;
+                    h = *(unsigned short *)((unsigned char *)&pkt1.data.w[5]) & 0x1fff;
+                    *(unsigned short *)((unsigned char *)&pkt1.data.w[5]) = h;
+                    h = (h & 0xefff) | (((sub->flags >> 31) << 12) & 0x1000);
+                    *(unsigned short *)((unsigned char *)&pkt1.data.w[5]) = h;
+
+                    if (fn_82FABE28(subObj, &pkt1.data, 0, &subLen) != 1) {
+                        failed = 1;
+                        break;
+                    }
+                    pad = fn_82FAE168(subObj->vtbl->fn20(subObj));
+                    origLen = info.length;
+                    info.length -= pad;
+                    if (info.length < subLen) {
+                        info.length = subLen;
+                    }
+                    res = fn_82FB4580(self, &pkt1, &stream, subObj, &info);
+                    if (res == 1) {
+                        Packet_82FB5820 pkt2;
+                        Stream_82FB5820 stream2;
+                        Info_82FB5820 info2;
+                        unsigned short h2;
+                        unsigned int w3;
+                        Sub_82FB5820 *sub2 = pkt->sub;
+
+                        pkt2.hdr[0] = sub2->d1[0];
+                        pkt2.hdr[1] = sub2->d1[1];
+                        pkt2.hdr[2] = sub2->d1[2];
+                        w3 = (pkt2.hdr[3] & 0x07ffffffu) | 0x38000000u;
+                        pkt2.hdr[3] = w3;
+                        w3 = (w3 & 0xfbffffffu) | (((sub2->flags << 28) | (sub2->flags >> 4)) & 0x04000000u);
+                        pkt2.hdr[3] = w3;
+                        pkt2.data = pkt->data;
+                        h2 = *(unsigned short *)((unsigned char *)&pkt2.data.w[5]);
+                        if ((h2 & 0xe000) == 0x2000) {
+                            *(unsigned short *)((unsigned char *)&pkt2.data.w[5]) = h2 & 0x1fff;
+                        }
+                        fn_82FA9648(&stream2, self->unk38, subObj);
+                        info2.length = origLen;
+                        info2.flag = 1;
+                        info2.offset = fn_82FA9410(stream.node, info.id + info.offset);
+                        res = fn_82FB4580(self, &pkt2, &stream2, *objPtr, &info2);
+                        if (res == 1) {
+                            info.length = subLen;
+                            frame = fn_82FB56D8(self, &pkt1, &stream, subObj, &info);
+                            if (frame == 0) {
+                                failed = 1;
+                            }
+                            if (!failed) {
+                                if (fn_82FB56D8(self, &pkt2, &stream2, *objPtr, &info2) == 0) {
+                                    failed = 1;
+                                }
+                            }
+                            break;
+                        }
+                    }
+                    subObj->rel.vtbl->Release(&subObj->rel, 0);
+                    if (res == 1) {
+                        break;
+                    }
+                    goto retry;
+                }
+            }
+
+            res = fn_82FB4580(self, pkt, &stream, *objPtr, &info);
+            if (res == 1) {
+                frame = fn_82FB56D8(self, pkt, &stream, *objPtr, &info);
+                if (frame == 0) {
+                    failed = 1;
+                }
+                break;
+            }
+
+        retry:
+            if (hasVec != 0) {
+                Entry_82FB5820 *e = *vecBegin;
+                Entry_82FB5820 **slot;
+                hasVec = 0;
+                slot = fn_82FB6240(&self->list54);
+                if (slot == 0) {
+                    failed = 1;
+                    break;
+                }
+                *slot = e;
+                if (e == 0) {
+                    failed = 1;
+                    break;
+                }
+                if (vecBegin < vecEnd - 1) {
+                    _blkmov(vecBegin, vecBegin + 1, (unsigned int)((char *)vecEnd - (char *)(vecBegin + 1)));
+                }
+                vecEnd--;
+                stream.head = e->obj->vtbl->getHead(e->obj);
+                if (stream.head != 0) {
+                    stream.node = stream.head->node;
+                } else {
+                    stream.node = 0;
+                }
+                info.offset = e->offset;
+            } else {
+                int delta;
+                stream.node = stream.node->vtbl->next(stream.node, self, &stream, &delta);
+                if (stream.node == 0) {
+                    failed = 1;
+                    break;
+                }
+                info.offset += delta;
+            }
+            if (res == 1) {
+                break;
+            }
+        }
+
+        if (failed != 0 && *objPtr != 0) {
+            (*objPtr)->rel.vtbl->Release(&(*objPtr)->rel, 0);
+            *objPtr = 0;
+        }
+    }
+
+    n = (int)(vecEnd - vecBegin) - 1;
+    while (n > 0) {
+        fn_82FB4A48(vecBegin[n], 0, 0);
+        n--;
+    }
+    if (n == 0) {
+        fn_82FB4A48(vecBegin[0], frame, 1);
+    }
+    if (vecBegin != 0) {
+        fn_82FA5190(lbl_831BC768, vecBegin);
+    }
 }

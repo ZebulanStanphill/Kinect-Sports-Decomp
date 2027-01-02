@@ -1,71 +1,74 @@
-extern int fn_82BA02A8();
-extern int fn_82BE4AB0();
-extern int fn_82BE51A8();
-extern int fn_82BEA180();
-extern int fn_82BEA200();
-extern int fn_82BEA230();
-extern int fn_82BEEAA0();
-extern unsigned int lbl_8200133C;
-extern unsigned int lbl_820E9050;
-extern unsigned int lbl_821AAD20;
+typedef struct {
+    void *vtbl;
+    int pad4[2];
+    int err;
+    char pad10[0x6c - 0x10];
+    void *geo;
+    char f70[0x54];
+    unsigned int fc4;
+    int fc8;
+    unsigned int fcc;
+    int fd0;
+    int fd4;
+    float fd8;
+    int fdc;
+    char fe0[8];
+    char fe8[8];
+} Sub3D_82BE4B68;
 
+extern void fn_82BE51A8(void *self, void *p2, int two);
+extern void fn_82BA02A8(void *p);
+extern void fn_82BEEAA0(void *p, float a, float b);
+extern void *fn_82BE56B0(unsigned int sz);
+extern void *fn_82BEA180(void *p, const char *name, int one);
+extern int fn_82BEA200(void *p, const char *msg);
+extern void fn_82BE4AB0(void *self, void *p3);
+extern void fn_82BEA230(void *p, const char *msg);
+extern char lbl_820E9050[];
 
-unsigned int *
-fn_82BE4B68(unsigned int *param_1,unsigned __int64 param_2,unsigned __int64 param_3,unsigned int param_4,
-             unsigned int param_5)
-
+Sub3D_82BE4B68 *fn_82BE4B68(Sub3D_82BE4B68 *self, void *p2, void *p3, unsigned int p4, unsigned int p5)
 {
-  unsigned __int64 uVar1;
-  int iVar2;
-  unsigned int uVar3;
-  double dVar4;
-  
-  fn_82BE51A8(param_1,param_2,2);
-  *param_1 = &lbl_820E9050;
-  fn_82BA02A8(param_1 + 0x1c);
-  fn_82BA02A8(param_1 + 0x1f);
-  fn_82BA02A8(param_1 + 0x22);
-  fn_82BA02A8(param_1 + 0x25);
-  fn_82BA02A8(param_1 + 0x28);
-  fn_82BA02A8(param_1 + 0x2b);
-  fn_82BA02A8(param_1 + 0x2e);
-  param_1[0x33] = param_5;
-  param_1[0x31] = param_4;
-  param_1[0x32] = 0;
-  param_1[0x34] = 0;
-  uVar3 = lbl_821AAD20;
-  param_1[0x35] = 0;
-  param_1[0x36] = uVar3;
-  param_1[0x37] = 0;
-  dVar4 = (double)lbl_8200133C;
-  fn_82BEEAA0(dVar4,dVar4,param_1 + 0x38);
-  fn_82BEEAA0(dVar4,dVar4,param_1 + 0x3a);
-  uVar1 = thunk_FUN_82be5550(0x38);
-  if ((uVar1 & 0xffffffff) == 0) {
-    uVar1 = 0;
-  }
-  else {
-    uVar1 = fn_82BEA180(uVar1,0xffffffff820e913c,1);
-  }
-  param_1[0x1b] = (int)uVar1;
-  if ((uVar1 & 0xffffffff) == 0) {
-    param_1[3] = 0x65;
-  }
-  else {
-    iVar2 = fn_82BEA200(uVar1,0xffffffff820e9100);
-    if (iVar2 != 0) {
-      fn_82BE4AB0(param_1,param_3);
-      fn_82BEA230(param_1[0x1b],0xffffffff820e9100);
-      if (param_1[0x31] != 0) {
-        return param_1;
-      }
-      uVar3 = 0x1f7;
-      goto LAB_82be4cb0;
+    void *mem;
+    void *geo;
+    char *arr;
+    fn_82BE51A8(self, p2, 2);
+    self->vtbl = lbl_820E9050;
+    fn_82BA02A8(self->f70);
+    arr = self->f70 + 0xc;
+    fn_82BA02A8(arr);
+    fn_82BA02A8(arr + 0xc);
+    fn_82BA02A8(arr + 0x18);
+    fn_82BA02A8(arr + 0x24);
+    fn_82BA02A8(self->f70 + 0x3c);
+    fn_82BA02A8(self->f70 + 0x48);
+    self->fcc = p5;
+    self->fc4 = p4;
+    self->fc8 = 0;
+    self->fd0 = 0;
+    self->fd4 = 0;
+    self->fd8 = 0.0f;
+    self->fdc = 0;
+    fn_82BEEAA0(self->fe0, -1.0f, -1.0f);
+    fn_82BEEAA0(self->fe8, -1.0f, -1.0f);
+    mem = fn_82BE56B0(0x38);
+    if (mem != 0) {
+        geo = fn_82BEA180(mem, "XMassiveAdClientSubscriber3D Geometry", 1);
+    } else {
+        geo = 0;
     }
-  }
-  uVar3 = 0x69;
-LAB_82be4cb0:
-  param_1[3] = uVar3;
-  return param_1;
+    self->geo = geo;
+    if (geo == 0) {
+        self->err = 0x65;
+    }
+    if (self->geo != 0 &&
+        fn_82BEA200(self->geo, "XMassiveAdClientSubscriber3D::XMassiveAdClientSubscriber3D") != 0) {
+        fn_82BE4AB0(self, p3);
+        fn_82BEA230(self->geo, "XMassiveAdClientSubscriber3D::XMassiveAdClientSubscriber3D");
+        if (self->fc4 == 0) {
+            self->err = 0x1f7;
+        }
+    } else {
+        self->err = 0x69;
+    }
+    return self;
 }
-

@@ -161,8 +161,13 @@ restart:
                         Inst *existing;
                         for (;;) {
                             Inst *part;
-                            if (!pred->predecessors || !(pred = pred->predecessors->target))
+                            if (!pred->predecessors)
+                                goto pred_err;
+                            pred = pred->predecessors->target;
+                            if (!pred) {
+                            pred_err:
                                 fn_82AA66A8(ctx, 0x12c0);
+                            }
                             part = pred->first & 1 ? 0 : (Inst *)pred->first;
                             for (; part; part = Next(part)) {
                                 if (*((U32 *)part - 1) == tag &&
@@ -179,7 +184,7 @@ restart:
                                     Use **args = Operands(pending);
                                     i = count;
                                     do {
-                                        Inst *part = fn_82B84290(ctx, pred);
+                                        part = fn_82B84290(ctx, pred);
                                         *args = fn_82AD1978(pending, fn_82AD17B0(ctx, part));
                                         *((U32 *)part - 1) = tag;
                                         {

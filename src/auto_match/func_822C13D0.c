@@ -1,165 +1,135 @@
 #include "xdk/vectorintrinsics.h"
 
-extern int __restvmx_124();
-extern void fn_822BD460(unsigned int, unsigned int, __vector4, __vector4, unsigned int);
-extern int fn_82322160();
-extern int fn_82322290();
-extern void fn_8253FDC8();
-extern float lbl_8218E8E8;
+extern const float lbl_8218E8E8;
 
-__vector4 fn_822C13D0(unsigned int r3, unsigned int r4, unsigned int r5, unsigned int r6)
+typedef struct Entry_822C13D0 {
+    unsigned int pad00[4];
+    unsigned int first[4];
+    unsigned int second[4];
+    float angle;
+} Entry_822C13D0;
+
+typedef struct Sub_822C13D0 {
+    char pad00[0x70];
+    Entry_822C13D0 entriesA[4];
+    char pad140[0x18];
+    Entry_822C13D0 entriesB[4];
+} Sub_822C13D0;
+
+typedef struct Obj_822C13D0 {
+    char pad00[0x24];
+    void *source; /* 0x24 */
+    char pad28[0x68];
+    __vector4 orientation; /* 0x90 */
+    char padA0[0x200];
+    Sub_822C13D0 sub; /* 0x2a0 */
+    char pad4C8[0x324];
+    int target; /* 0x7ec */
+} Obj_822C13D0;
+
+extern void fn_822BD460(int a, unsigned int *b, __vector4 position, __vector4 direction, void *source);
+extern void fn_82322160(__vector4 *out, Sub_822C13D0 *sub, Obj_822C13D0 *self, unsigned int mode);
+extern void fn_82322290(__vector4 *out, Sub_822C13D0 *sub, Obj_822C13D0 *self, unsigned int mode);
+extern void fn_8253FDC8(float angle, float *s, float *c);
+
+static __forceinline __vector4 Vector3Normalize_822C13D0(__vector4 v)
 {
-    __declspec(align(16)) unsigned char stack[224];
-    unsigned int r10, r11, r12, r25, r26, r27, r28, r29, r30, r31;
-    double f0, f1, f13;
-    __vector4 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v30, v31, v71, v72, v124, v125, v126, v127;
+    __vector4 dot = __vmsum3fp(v, v);
+    __vector4 half = __vcfsx(__vspltisw(1), 1);
+    __vector4 rsq = __vrsqrtefp(dot);
+    __vector4 zero = __vspltisw(0);
+    __vector4 halfDot = __vmulfp(dot, half);
+    __vector4 rsq2 = __vmulfp(rsq, rsq);
+    __vector4 t = __vnmsubfp(halfDot, rsq2, half);
+    __vector4 invLen = __vmaddfp(rsq, t, rsq);
+    __vector4 norm = __vmulfp(v, invLen);
+    return __vsel(norm, dot, __vcmpeqfp(dot, zero));
+}
 
-    r12 = ((unsigned int)stack) + (-64);
-    r31 = r3;
-    r25 = r4;
-    r27 = r6;
-    r26 = r3 + (672);
-    if (((r6) < (3))) goto L_822C1404;
-    if (((r6) != (6))) goto L_822C140C;
-L_822C1404:
-    r29 = r26 + (112);
-    goto L_822C1410;
-L_822C140C:
-    r29 = r26 + (344);
-L_822C1410:
-    r11 = (unsigned int)((int)r25 * (13));
-    r28 = r11 + r5;
-    r11 = r28 + (4);
-    r11 = (r11 << 2);
-    r30 = r11 + r29;
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r29))));
-    if (((r11) == (0))) goto L_822C1460;
-    r6 = r27;
-    r5 = r31;
-    r4 = r26;
-    r3 = ((unsigned int)stack) + (80);
-    r3 = (unsigned int)fn_82322160(r3, r4, r5);
-    r11 = ((unsigned int)stack) + (80);
-    v2 = v72;
-    r4 = r30;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2028))));
-    v1 = *(const __vector4 *)(r11);
-    fn_822BD460(r3, r4, v1, v2, r5);
-L_822C1460:
-    r11 = r28 + (8);
-    r11 = (r11 << 2);
-    r30 = r11 + r29;
-    r11 = (unsigned int)(*(const unsigned int *)(((const char *)(r11) + (int)(r29))));
-    if (((r11) == (0))) goto L_822C1624;
-    v125 = v71;
-    r11 = (unsigned int)((int)r25 * (52));
-    v0 = __vspltisw(0x1);
-    v124 = __vmsum3fp(v125, v125);
-    v126 = __vcfsx(v0, 0x1);
-    r11 = r11 + r29;
-    r10 = (unsigned int)&lbl_8218E8E8;
-    r5 = ((unsigned int)stack) + (92);
-    r4 = ((unsigned int)stack) + (88);
-    f13 = (double)(*(const float *)(((char *)(r11) + (48))));
-    f0 = (double)(*(const float *)((&lbl_8218E8E8)));
-    f1 = (double)(float)(f13 * f0);
-    v127 = __vrsqrtefp(v124);
-    fn_8253FDC8(f1, r3, r4);
-    v0 = __vmulfp(v124, v126);
-    v11 = v126;
-    v13 = __vmulfp(v127, v127);
-    v9 = __vspltisw(0x0);
-    v12 = v124;
-    r11 = ((unsigned int)stack) + (80);
-    f0 = (double)(*(const float *)((stack + (88))));
-    v8 = __vspltisw(-0x1);
-    *(float *)((stack + (84))) = (float)(f0);
-    r10 = 144;
-    v10 = __vcmpeqfp(v124, v9);
-    v7 = __vupkd3d(v9, 0x4);
-    *(float *)((stack + (80))) = (float)(f0);
-    v9 = __vrlimi(v9, v72, 0xe, 0);
-    v5 = *(const __vector4 *)(r11);
-    v6 = v8;
-    v126 = __vslw(v8, v8);
-    r6 = r27;
-    v3 = *(const __vector4 *)(((const char *)(r31) + (144)));
-    r5 = r31;
-    v8 = __vpermwi(v9, 177);
-    r4 = r26;
-    v6 = __vslw(v6, v6);
-    v1 = __vpermwi(v3, 177);
-    v31 = __vpermwi(v3, 78);
-    r3 = ((unsigned int)stack) + (80);
-    v30 = __vpermwi(v3, 228);
-    v4 = __vpermwi(v9, 78);
-    v2 = __vpermwi(v9, 228);
-    v0 = v11;
-    v0 = __vmaddfp(v0, v127, v127);
-    v0 = __vmulfp(v125, v0);
-    v13 = __vsel(v0, v12, v10);
-    v7 = __vrlimi(v7, v13, 0xe, 0);
-    v0 = __vmulfp(v7, v5);
-    v13 = __vxor(v0, v6);
-    v12 = v13;
-    v11 = v13;
-    v10 = v13;
-    v13 = __vrlimi(v13, v0, 0xb, 0);
-    v12 = __vrlimi(v12, v0, 0x1, 0);
-    v11 = __vrlimi(v11, v0, 0xd, 0);
-    v10 = __vrlimi(v10, v0, 0x7, 0);
-    v13 = __vmsum4fp(v13, v30);
-    v0 = __vmsum4fp(v12, v3);
-    v12 = __vmsum4fp(v11, v1);
-    v11 = __vmsum4fp(v10, v31);
-    v0 = __vmrghw(v12, v0);
-    v13 = __vmrghw(v13, v11);
-    v127 = __vmrghw(v13, v0);
-    v0 = __vxor(v127, v126);
-    v0 = __vrlimi(v0, v127, 0x1, 0);
-    v13 = __vxor(v0, v126);
-    v12 = v13;
-    v11 = v13;
-    v10 = v13;
-    v13 = __vrlimi(v13, v0, 0xb, 0);
-    v12 = __vrlimi(v12, v0, 0x1, 0);
-    v11 = __vrlimi(v11, v0, 0xd, 0);
-    v10 = __vrlimi(v10, v0, 0x7, 0);
-    v13 = __vmsum4fp(v13, v2);
-    v0 = __vmsum4fp(v12, v9);
-    v12 = __vmsum4fp(v11, v8);
-    v11 = __vmsum4fp(v10, v4);
-    v0 = __vmrghw(v12, v0);
-    v13 = __vmrghw(v13, v11);
-    v125 = __vmrghw(v13, v0);
-    r3 = (unsigned int)fn_82322290(r3, r4, r5);
-    v0 = __vxor(v125, v126);
-    v11 = __vpermwi(v127, 228);
-    v13 = __vpermwi(v127, 177);
-    r11 = ((unsigned int)stack) + (80);
-    v12 = __vpermwi(v127, 78);
-    r4 = r30;
-    r5 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (36))));
-    v10 = v0;
-    r3 = (unsigned int)(*(const unsigned int *)(((char *)(r31) + (2028))));
-    v9 = v0;
-    v8 = v0;
-    v1 = *(const __vector4 *)(r11);
-    v0 = __vrlimi(v0, v125, 0xb, 0);
-    v10 = __vrlimi(v10, v125, 0x1, 0);
-    v9 = __vrlimi(v9, v125, 0xd, 0);
-    v8 = __vrlimi(v8, v125, 0x7, 0);
-    v0 = __vmsum4fp(v0, v11);
-    v10 = __vmsum4fp(v10, v127);
-    v13 = __vmsum4fp(v9, v13);
-    v12 = __vmsum4fp(v8, v12);
-    v13 = __vmrghw(v13, v10);
-    v0 = __vmrghw(v0, v12);
-    v2 = __vmrghw(v0, v13);
-    fn_822BD460(r3, r4, v1, v2, r5);
-L_822C1624:
-    r12 = ((unsigned int)stack) + (-64);
-    r3 = (unsigned int)__restvmx_124(r3, r4, r5);
-    return v1;
+static __forceinline __vector4 QuaternionMultiply_822C13D0(__vector4 q1, __vector4 q2, __vector4 signMask)
+{
+    __vector4 q2zwxy = __vpermwi(q2, 177);
+    __vector4 q2yxwz = __vpermwi(q2, 78);
+    __vector4 q2wzyx = __vpermwi(q2, 228);
+    __vector4 negated = __vxor(q1, signMask);
+    __vector4 nx = __vrlimi(negated, q1, 0xb, 0);
+    __vector4 nw = __vrlimi(negated, q1, 0x1, 0);
+    __vector4 ny = __vrlimi(negated, q1, 0xd, 0);
+    __vector4 nz = __vrlimi(negated, q1, 0x7, 0);
+    __vector4 x = __vmsum4fp(nx, q2wzyx);
+    __vector4 w = __vmsum4fp(nw, q2);
+    __vector4 y = __vmsum4fp(ny, q2zwxy);
+    __vector4 z = __vmsum4fp(nz, q2yxwz);
+    return __vmrghw(__vmrghw(x, z), __vmrghw(y, w));
+}
+
+static __forceinline __vector4 QuaternionMultiplyPlain_822C13D0(__vector4 q1, __vector4 q2)
+{
+    __vector4 signMask = __vspltisw(-1);
+    signMask = __vslw(signMask, signMask);
+    return QuaternionMultiply_822C13D0(q1, q2, signMask);
+}
+
+static __forceinline __vector4 QuaternionRotationAxis_822C13D0(__vector4 axis, float angle)
+{
+    __vector4 norm;
+    __vector4 zero;
+    __vector4 one;
+    __vector4 axis1;
+
+    __declspec(align(16)) struct {
+        float x;
+        float y;
+        float z;
+        float w;
+    } sc;
+
+    norm = Vector3Normalize_822C13D0(axis);
+    fn_8253FDC8(angle * lbl_8218E8E8, &sc.z, &sc.w);
+    sc.y = sc.z;
+    sc.x = sc.z;
+    zero = __vspltisw(0);
+    one = __vupkd3d(zero, 1);
+    axis1 = __vrlimi(one, norm, 0xe, 0);
+    return __vmulfp(axis1, *(const __vector4 *)&sc);
+}
+
+static __forceinline Entry_822C13D0 *GetEntries_822C13D0(Sub_822C13D0 *sub, unsigned int mode)
+{
+    if (mode < 3 || mode == 6) {
+        return sub->entriesA;
+    }
+    return sub->entriesB;
+}
+
+void fn_822C13D0(Obj_822C13D0 *self, unsigned int idx, unsigned int slot, unsigned int mode)
+{
+    Sub_822C13D0 *sub = &self->sub;
+    Entry_822C13D0 *entries = GetEntries_822C13D0(sub, mode);
+
+    if (entries[idx].first[slot] != 0) {
+        __vector4 pos;
+        fn_82322160(&pos, sub, self, mode);
+        fn_822BD460(self->target, &entries[idx].first[slot], pos, __VMXGetReg(72), self->source);
+    }
+
+    if (entries[idx].second[slot] != 0) {
+        __vector4 qAxis = QuaternionRotationAxis_822C13D0(__VMXGetReg(71), entries[idx].angle);
+        __vector4 q = QuaternionMultiplyPlain_822C13D0(qAxis, self->orientation);
+        __vector4 signMask = __vspltisw(-1);
+        __vector4 dir = __vrlimi(__vspltisw(0), __VMXGetReg(72), 0xe, 0);
+        __vector4 conj;
+        __vector4 tmp;
+        __vector4 rotated;
+
+        signMask = __vslw(signMask, signMask);
+        conj = __vrlimi(__vxor(q, signMask), q, 0x1, 0);
+        tmp = QuaternionMultiply_822C13D0(conj, dir, signMask);
+        {
+            __vector4 pos;
+            fn_82322290(&pos, sub, self, mode);
+            rotated = QuaternionMultiply_822C13D0(tmp, q, signMask);
+            fn_822BD460(self->target, &entries[idx].second[slot], pos, rotated, self->source);
+        }
+    }
 }

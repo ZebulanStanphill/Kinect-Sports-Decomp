@@ -52,6 +52,11 @@ extern void *memcpy(void *, const void *, uint);
 #define DST(i) REG(op->dst[i])
 #define OP(kind, n) ((kind) | ((n) & 0xfffff))
 
+static __forceinline void Set_82904370(uint *p, uint v)
+{
+    *p = v;
+}
+
 int fn_82904370(Builder *self, uint node, uint code, uint *dst, uint *x, uint *y, uint flags)
 {
     uint i, n, kind, id, nx, ny, common;
@@ -155,19 +160,28 @@ int fn_82904370(Builder *self, uint node, uint code, uint *dst, uint *x, uint *y
     ny = op->inputs - nx;
     memcpy(op->src, x, 4 * nx);
     memcpy(op->src + nx, y, 4 * ny);
-    for (i = 0; i < op->inputs; i++) {
-        r = (uint)op->src[i] < self->graph->numRegs ? SRC(i) : 0;
-        if (!r)
-            continue;
-        if (r->kind == self->graph->result && (r->flags & 0x80) && !self->preserve) {
-            r->refs++;
-            op->src[i] = fn_82964628(self->graph, self->graph->constant, 0, 0, r->value);
-            if (op->src[i] == -1)
-                return OUT_OF_MEMORY;
-            fn_829640A0(SRC(i), r);
-            SRC(i)->argument = r->argument;
-        } else
-            r->refs++;
+    i = 0;
+    if (op->inputs > 0) {
+        nx = 0;
+        do {
+            r = *(uint *)((char *)op->src + nx) < self->graph->numRegs ? REG(*(uint *)((char *)op->src + nx))
+                                                                       : 0;
+            if (r) {
+                if (r->kind == self->graph->result && (r->flags & 0x80) && !self->preserve) {
+                    r->refs++;
+                    Set_82904370(&*(uint *)((char *)op->src + nx),
+                                 fn_82964628(self->graph, self->graph->constant, 0, 0, r->value));
+                    if (*(int *)((char *)op->src + nx) == -1)
+                        return OUT_OF_MEMORY;
+                    fn_829640A0(*(Reg **)((char *)self->graph->regs + (*(int *)((char *)op->src + nx) << 2)),
+                                r);
+                    REG(*(uint *)((char *)op->src + nx))->argument = r->argument;
+                } else
+                    r->refs++;
+            }
+            i++;
+            nx += 4;
+        } while (i < op->inputs);
     }
     for (i = 0; i < n; i++) {
         int index;

@@ -239,7 +239,7 @@ void fn_82AFE7E0(Context_82AFE7E0 *context, Container_82AFE7E0 *source, unsigned
             fn_82AFA378(context, other->items[slot]->secondaryOwner);
             value = fn_82AD18C0(context, destination, 0);
             fn_82AD20C0(other, other->items[slot], context);
-            other->items[mapping >> (component * 2) & 3] = fn_82AD1978(other, value);
+            other->items[slot] = fn_82AD1978(other, value);
         }
     }
 
@@ -276,9 +276,9 @@ void fn_82AFE7E0(Context_82AFE7E0 *context, Container_82AFE7E0 *source, unsigned
                         }
                         Unlink(entry);
                         entry->nextSecondary = other->secondary;
+                        entry->secondaryOwner = other;
                         other->secondary = entry;
                         swizzle = entry->flags.bits.swizzle;
-                        entry->secondaryOwner = other;
                         entry->flags.bits.swizzle =
                             (((mapping >> (swizzle >> 5 & 6) & 3) << 2 | mapping >> (swizzle >> 3 & 6) & 3)
                                  << 2 |
